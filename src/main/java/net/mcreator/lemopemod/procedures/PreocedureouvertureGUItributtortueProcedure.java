@@ -77,7 +77,7 @@ public class PreocedureouvertureGUItributtortueProcedure {
 				}
 			}
 		} else if (Lemopemodv2ModVariables.pv(entity).afiliation_tortue == true
-				&& Lemopemodv2ModVariables.pv(entity).palier_prestige_tortue == true) {
+				&& Lemopemodv2ModVariables.pv(entity).afiliation_tortue == true) {
 			{
 				Entity _ent = entity;
 				if (_ent instanceof ServerPlayerEntity) {
@@ -97,7 +97,7 @@ public class PreocedureouvertureGUItributtortueProcedure {
 				}
 			}
 		} else if (Lemopemodv2ModVariables.pv(entity).afiliation_tortue == true
-				&& Lemopemodv2ModVariables.pv(entity).palier_prestige_tortue == false) {
+				&& Lemopemodv2ModVariables.pv(entity).afiliation_tortue == false && false) {
 			{
 				Entity _ent = entity;
 				if (_ent instanceof ServerPlayerEntity) {

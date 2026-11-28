@@ -36,3 +36,11 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - La soupe de pissenlit était impossible à faire : la recette demandait que la case 0 contienne en même temps
   deux objets différents (ET au lieu de OU). Corrigé.
 - Avec un bol, l'alambic faisait du latex au lieu de la soupe, car la recette du latex était testée avant. L'ordre est inversé.
+
+## Lot 3 : réputation de la Tribu des Tortues (refonte)
+- 6 rangs : Ami des tortues (1 000), Allié (2 500), Gardien (5 000), Champion (10 000), Héros de la tribu (15 000), Élu de la Reine (20 000).
+- La récompense de chaque rang est donnée **une seule fois**, automatiquement (message, son, particules). Avant, on pouvait la réclamer toutes les 25 secondes à l'infini.
+- Commerce avec une tortue : +5 points. Offrandes à la tablette : mêmes valeurs qu'avant, mais toute la pile posée est offerte d'un coup.
+- La tablette affiche le rang, les points et une barre de progression ; le bouton « mon rang » indique le prochain rang.
+- Quitter la tribu remet toujours tout à zéro.
+- Code : une seule classe `tortue/ReputationTortue.java`, plus de minuteur de prestige ni de fenêtres fermées/rouvertes.

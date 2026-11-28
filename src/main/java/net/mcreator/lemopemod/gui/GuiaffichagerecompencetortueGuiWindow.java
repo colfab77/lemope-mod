@@ -73,18 +73,18 @@ public class GuiaffichagerecompencetortueGuiWindow extends ContainerScreen<Guiaf
 
 	@Override
 	protected void drawGuiContainerForegroundLayer(MatrixStack ms, int mouseX, int mouseY) {
-		this.font.drawString(ms, "1 EX", 20, 186, -12829636);
-		this.font.drawString(ms, "3 EX", 20, 150, -12829636);
-		this.font.drawString(ms, "7 EX", 20, 114, -12829636);
-		this.font.drawString(ms, "8 EX", 20, 78, -12829636);
-		this.font.drawString(ms, "15 EX", 14, 42, -12829636);
-		this.font.drawString(ms, "500 EX", 9, 6, -12829636);
-		this.font.drawString(ms, "Palier 6 20000 XP", 224, 6, -12829636);
-		this.font.drawString(ms, "Palier 5 15000 XP", 224, 38, -12829636);
-		this.font.drawString(ms, "Palier 4 10000 XP", 224, 74, -12829636);
-		this.font.drawString(ms, "Palier 3  5000 XP", 224, 110, -12829636);
-		this.font.drawString(ms, "Palier 2  2500 XP", 224, 146, -12829636);
-		this.font.drawString(ms, "Palier 1  1000 XP", 224, 182, -12829636);
+		this.font.drawString(ms, "1 pts", 20, 186, -12829636);
+		this.font.drawString(ms, "3 pts", 20, 150, -12829636);
+		this.font.drawString(ms, "7 pts", 20, 114, -12829636);
+		this.font.drawString(ms, "8 pts", 20, 78, -12829636);
+		this.font.drawString(ms, "15 pts", 14, 42, -12829636);
+		this.font.drawString(ms, "500 pts", 9, 6, -12829636);
+		this.font.drawString(ms, "Élu de la Reine (20000)", 224, 6, -12829636);
+		this.font.drawString(ms, "Héros de la tribu (15000)", 224, 38, -12829636);
+		this.font.drawString(ms, "Champion (10000)", 224, 74, -12829636);
+		this.font.drawString(ms, "Gardien (5000)", 224, 110, -12829636);
+		this.font.drawString(ms, "Allié (2500)", 224, 146, -12829636);
+		this.font.drawString(ms, "Ami des tortues (1000)", 224, 182, -12829636);
 	}
 
 	@Override

@@ -249,11 +249,8 @@ public class ProceduretradetortueProcedure {
 				}
 			}
 			if (Lemopemodv2ModVariables.pv(sourceentity).afiliation_tortue) {
-				Lemopemodv2ModVariables.pv(sourceentity).nv_tortue = Lemopemodv2ModVariables.pv(sourceentity).nv_tortue;
-				Lemopemodv2ModVariables.pv(sourceentity).syncPlayerVariables(sourceentity);
-				sourceentity.getPersistentData().putDouble("nv_tortue", (sourceentity.getPersistentData().getDouble("nv_tortue") + 5));
-				Lemopemodv2ModVariables.pv(sourceentity).nv_tortue = (sourceentity.getPersistentData().getDouble("nv_tortue"));
-				Lemopemodv2ModVariables.pv(sourceentity).syncPlayerVariables(sourceentity);
+				net.mcreator.lemopemod.tortue.ReputationTortue.ajouterPoints(sourceentity,
+						net.mcreator.lemopemod.tortue.ReputationTortue.POINTS_COMMERCE);
 			}
 		}
 	}
