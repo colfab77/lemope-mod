@@ -239,8 +239,17 @@ public class GuideScreen extends Screen {
 			y = sommaire(ms, x, y, mx, my);
 		if (p.mob != null)
 			y = mob(ms, p, x, y, mx, my);
-		if (p.image != null)
-			y = image(ms, p.image, x, y, bas);
+		if (p.image != null) {
+			// on garde la place pour ce qui vient sous l'image
+			int reserve = 0;
+			if (!p.butin.isEmpty())
+				reserve += 2 + 19 * p.butin.size();
+			if (!p.objets.isEmpty())
+				reserve += 22 + 18 * ((p.objets.size() - 1) / 6);
+			if (p.apres != null)
+				reserve += 5 + 10 * couper(p.apres, PAGE_W).size();
+			y = image(ms, p.image, x, y, bas - reserve);
+		}
 		if (p.craft != null)
 			y = craft(ms, p.craft, x, y, mx, my);
 		if (!p.objets.isEmpty())
@@ -349,11 +358,11 @@ public class GuideScreen extends Screen {
 			if (i == chapitre)
 				continue;
 			objet(ms, GuideData.pile(c.icone), x, y, -1, -1);
-			boolean dessus = mx >= x && my >= y && mx < x + PAGE_W && my < y + 16;
+			boolean dessus = mx >= x && my >= y && mx < x + PAGE_W && my < y + 14;
 			font.drawString(ms, c.titre, x + 20, y + 4, dessus ? TITRE : ENCRE);
 			final int ci = i;
-			zones.add(new Zone(x, y, PAGE_W, 16, () -> aller(ci, 0, true)));
-			y += 17;
+			zones.add(new Zone(x, y, PAGE_W, 14, () -> aller(ci, 0, true)));
+			y += 14;
 		}
 		return y + 2;
 	}
@@ -404,7 +413,7 @@ public class GuideScreen extends Screen {
 		int w = PAGE_W, h;
 		if (dim[0] > 0) {
 			h = w * dim[1] / dim[0];
-			int max = Math.min(90, bas - y - 4);
+			int max = Math.max(30, Math.min(90, bas - y - 4));
 			if (h > max) {
 				h = max;
 				w = h * dim[0] / dim[1];
@@ -415,9 +424,9 @@ public class GuideScreen extends Screen {
 			minecraft.getTextureManager().bindTexture(rl);
 			AbstractGui.blit(ms, ix, y, 0F, 0F, w, h, w, h);
 		} else {
-			h = 50;
+			h = Math.max(24, Math.min(50, bas - y - 4));
 			AbstractGui.fill(ms, x, y, x + PAGE_W, y + h, 0x18000000);
-			String t = "(image a venir)";
+			String t = "(image \u00e0 venir)";
 			font.drawString(ms, t, x + (PAGE_W - font.getStringWidth(t)) / 2, y + h / 2 - 4, GRIS);
 		}
 		return y + h + 4;

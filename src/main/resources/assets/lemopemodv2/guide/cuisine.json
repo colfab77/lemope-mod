@@ -1,0 +1,142 @@
+{
+  "titre": "Cuisine et plantes",
+  "couleur": "#D9A23C",
+  "icone": "item_croissant",
+  "pages": [
+    {
+      "titre": "Cuisine et plantes",
+      "texte": [
+        "Un héros doit manger !",
+        "",
+        "Cultive des plantes magiques, prépare des remèdes et régale-toi de pâtisseries françaises."
+      ]
+    },
+    {
+      "titre": "Pâtisseries",
+      "texte": "Pose-les sur une table, clic droit pour manger.",
+      "objets": [
+        "croissant",
+        "pain_au_choco",
+        "eclaire_au_choco",
+        "religieuse",
+        "macaron",
+        "tarte_au_citron",
+        "tarte_au_fraise",
+        "tarte_au_choco",
+        "crepe",
+        "brioche",
+        "donuts",
+        "coupe_de_glace"
+      ]
+    },
+    {
+      "titre": "Plats",
+      "objets": [
+        "pizza",
+        "croque_monsieur",
+        "coq_au_vin",
+        "camenbert",
+        "sandwitch",
+        "poulet",
+        "brochettedesaumon",
+        "bierre"
+      ]
+    },
+    {
+      "titre": "La Mandragore",
+      "texte": [
+        "Arrache-la... et bouche-toi les oreilles. Elle hurle !",
+        "",
+        "Ingrédient de l'Élixir de résurrection."
+      ],
+      "objets": [
+        "mandragoreseed",
+        "mandragoreitem"
+      ]
+    },
+    {
+      "titre": "L'Ortie",
+      "texte": [
+        "Elle pique ! Mais ses fibres sont solides.",
+        "",
+        "Feuilles, fibres, blocs, soupe, chapeau."
+      ],
+      "objets": [
+        "ortieseed",
+        "feuilleortie",
+        "fibreortie",
+        "blockortie",
+        "soupeortie",
+        "chapeaudeortie_helmet"
+      ]
+    },
+    {
+      "titre": "Soupe d'ortie",
+      "craft": "soupeortie"
+    },
+    {
+      "titre": "Le Picenlit",
+      "texte": "Latex, café, salade, soupe.",
+      "objets": [
+        "grainepicenlie",
+        "latexpicenlie",
+        "caffetdepicenlie",
+        "saladepicenlie",
+        "soupedepicenlie"
+      ]
+    },
+    {
+      "titre": "Médicament à la menthe",
+      "texte": "Menthe, chèvrefeuille et latex.",
+      "craft": "medicamentalamenthe",
+      "ancres": [
+        "menthefeuille",
+        "fleure_chevrefeille"
+      ]
+    },
+    {
+      "titre": "Le Plantain",
+      "craft": "essencedeplantain",
+      "ancres": [
+        "feuilleplantain",
+        "plantainseed",
+        "saladedeplantain"
+      ]
+    },
+    {
+      "titre": "Fleur de lune",
+      "texte": "Son fruit donne une potion... et sert à ressusciter.",
+      "objets": [
+        "fleuredeluneseed",
+        "fleuredelunefruit",
+        "potiondefleurdelune"
+      ]
+    },
+    {
+      "titre": "Autres cultures",
+      "objets": [
+        "grainefleureetoile",
+        "fruitfleureetoile",
+        "gogifruit",
+        "saladeseed",
+        "chevrefeilleseed",
+        "gingembre"
+      ]
+    },
+    {
+      "titre": "Poudre d'herboriste",
+      "texte": "Fait pousser les plantes du mod.",
+      "objets": [
+        "bonemealcustomplante"
+      ]
+    },
+    {
+      "titre": "Chapeaux",
+      "texte": "Paille, coco, ortie : style et protection.",
+      "craft": "chapeaudepaille_helmet",
+      "ancres": [
+        "chapeaudecoco_helmet"
+      ]
+    }
+  ]
+}

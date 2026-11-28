@@ -1,0 +1,64 @@
+{
+  "titre": "Papillons géants",
+  "couleur": "#C46FA6",
+  "icone": "itemoeufpapillon",
+  "pages": [
+    {
+      "titre": "Les Papillons géants",
+      "texte": [
+        "Grands comme des chevaux, ils planent sur le Sanctuaire Verdoyant.",
+        "Dompte-les et le ciel est à toi."
+      ],
+      "mob": "papillongeantbleu",
+      "taille": 0.8
+    },
+    {
+      "titre": "L'œuf",
+      "texte": "Pose un œuf de papillon : il éclot en papillon géant.",
+      "objets": [
+        "itemoeufpapillon"
+      ]
+    },
+    {
+      "titre": "Les monter",
+      "texte": [
+        "Clic droit avec une §lselle§r : il devient ta monture volante."
+      ],
+      "objets": [
+        "minecraft:saddle"
+      ],
+      "mob": "papillongeantvioletselle",
+      "taille": 0.8
+    },
+    {
+      "titre": "Papillon vert",
+      "mob": "papillongeantvert"
+    },
+    {
+      "titre": "Papillon noir",
+      "mob": "papillongeantnoir"
+    },
+    {
+      "titre": "Reine des papillons",
+      "texte": "Un papillon géant enragé. À sa mort, une nuée de petits papillons s'envole.",
+      "mob": "papillongeantboss"
+    },
+    {
+      "titre": "Bâton papillon",
+      "texte": "Il appelle une nuée de papillons.",
+      "objets": [
+        "batonpapillon"
+      ]
+    },
+    {
+      "titre": "Armure papillon",
+      "texte": "Casque + plastron : tu voles.",
+      "objets": [
+        "armurepapillon_helmet",
+        "armurepapillon_chestplate",
+        "armurepapillon_leggings",
+        "armurepapillon_boots"
+      ]
+    }
+  ]
+}

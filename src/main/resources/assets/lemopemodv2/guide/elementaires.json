@@ -1,0 +1,55 @@
+{
+  "titre": "Élémentaires",
+  "couleur": "#E07A2E",
+  "icone": "tabiconeelementaire",
+  "pages": [
+    {
+      "titre": "Les Élémentaires",
+      "texte": [
+        "Les esprits des éléments.",
+        "",
+        "Feu, eau, terre, air, bois, acier, temps, ténèbres, mort et spectre."
+      ]
+    },
+    {
+      "titre": "Feu",
+      "mob": "elementairedefeu"
+    },
+    {
+      "titre": "Eau",
+      "mob": "elementaireeau"
+    },
+    {
+      "titre": "Terre",
+      "mob": "elementairedeterre"
+    },
+    {
+      "titre": "Air",
+      "mob": "elementairedair"
+    },
+    {
+      "titre": "Bois",
+      "mob": "elementairedebois"
+    },
+    {
+      "titre": "Acier",
+      "mob": "elemetaireacier"
+    },
+    {
+      "titre": "Temps",
+      "mob": "elementairedetemps"
+    },
+    {
+      "titre": "Ténèbres",
+      "mob": "elementairedetenebre"
+    },
+    {
+      "titre": "Mort",
+      "mob": "elementairedemort"
+    },
+    {
+      "titre": "Spectre",
+      "mob": "elementairedespectresecondversion"
+    }
+  ]
+}

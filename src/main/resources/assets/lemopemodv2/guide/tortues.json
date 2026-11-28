@@ -1,0 +1,109 @@
+{
+  "titre": "Tribu des Tortues",
+  "couleur": "#2E8B6A",
+  "icone": "piecetortue",
+  "pages": [
+    {
+      "titre": "La Tribu des Tortues",
+      "texte": [
+        "Au Sanctuaire Verdoyant vit un fier peuple.",
+        "Gagne sa confiance et la Reine te sacrera héros."
+      ],
+      "mob": "tortuereine",
+      "taille": 0.9
+    },
+    {
+      "titre": "Leurs villages",
+      "texte": "Palmiers, tambours, marché et labo.",
+      "image": "lemopemodv2:textures/guide/village_tortue.png"
+    },
+    {
+      "titre": "Pièce tortue",
+      "texte": "Leur monnaie. Du cuivre et une salade.",
+      "craft": "piecetortue"
+    },
+    {
+      "titre": "Le cuivre",
+      "texte": "Le minerai de cuivre se fond au four.",
+      "craft": "coopperingot",
+      "ancres": [
+        "cuivreblock",
+        "blockdecuivre"
+      ]
+    },
+    {
+      "titre": "Tortue marchande",
+      "texte": "Donne-lui une pièce tortue : elle te rend graines, riz, cuivre ou fleurs.",
+      "mob": "tortuepethabile"
+    },
+    {
+      "titre": "La Tablette ancienne",
+      "texte": [
+        "Pose-la sur son support et ouvre-la.",
+        "",
+        "Offre des pièces tortue et des fleurs (iris, hibiscus, lotus...) : ta §2réputation§r monte."
+      ],
+      "craft": "tabletteanciennedestortues",
+      "ancres": [
+        "supportatabletteancienne"
+      ]
+    },
+    {
+      "titre": "Les paliers",
+      "texte": [
+        "Ta réputation débloque des récompenses :",
+        "",
+        "1 000 - 2 500 - 5 000",
+        "10 000 - 15 000 - 20 000",
+        "",
+        "Au sommet : la §6Pièce de la Reine§r et le fruit de la Tige d'or."
+      ],
+      "objets": [
+        "piecedelareinetortue",
+        "tigedorfruit",
+        "racinedetigedor"
+      ]
+    },
+    {
+      "titre": "Les guerriers",
+      "texte": "Ils gardent les villages. Attaque une tortue... et toute la tribu se retourne contre toi.",
+      "mob": "tortuewarrior_2passif"
+    },
+    {
+      "titre": "Tortue Géante",
+      "texte": "150 PV. Calme... tant qu'on ne la provoque pas.",
+      "mob": "tortuegeant"
+    },
+    {
+      "titre": "Artisanat tortue",
+      "texte": "Vases, poteries, tambours et lanternes.",
+      "objets": [
+        "tambourtortue",
+        "vasetortuepetit",
+        "poterietributtortuereine",
+        "lanternbois",
+        "daguetortue"
+      ]
+    },
+    {
+      "titre": "Le tambour",
+      "craft": "tambourtortue",
+      "apres": "Clic droit pour jouer."
+    },
+    {
+      "titre": "Les roches de soin",
+      "texte": "Une fleur Avalvivant + de la pierre : une roche qui soigne ou rend fort.",
+      "craft": "rochemedicalsanter",
+      "ancres": [
+        "rochemedicalforce",
+        "rochemedicaldespeed",
+        "rochemedicalresistanceaufeu"
+      ]
+    },
+    {
+      "titre": "Tribulon",
+      "texte": "Les ennemis des tortues. Ils vivent dans des camps.",
+      "mob": "tribulon"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "titre": "Autres terres",
+  "couleur": "#5E8C3A",
+  "icone": "nenuphare",
+  "pages": [
+    {
+      "titre": "Autres terres",
+      "texte": [
+        "Le monde est vaste.",
+        "",
+        "Le Sanctuaire Verdoyant, les déserts de braise et leurs créatures."
+      ]
+    },
+    {
+      "titre": "Mouton verdoyant",
+      "mob": "mouton_verdoyant"
+    },
+    {
+      "titre": "Apz",
+      "mob": "apz"
+    },
+    {
+      "titre": "Apz Royal",
+      "texte": "80 PV.",
+      "mob": "apz_royal"
+    },
+    {
+      "titre": "Beezdardar",
+      "mob": "beezdardar"
+    },
+    {
+      "titre": "Champi",
+      "mob": "champi"
+    },
+    {
+      "titre": "ChompChomp",
+      "mob": "chompchomp"
+    },
+    {
+      "titre": "Arachnobulbe",
+      "mob": "arachnobulbe"
+    },
+    {
+      "titre": "Igrogne",
+      "mob": "igrogne"
+    },
+    {
+      "titre": "Verdore",
+      "mob": "verdore"
+    },
+    {
+      "titre": "Toucan",
+      "mob": "toucan"
+    },
+    {
+      "titre": "Les déserts",
+      "texte": "Désert de Braises Blanches, Dunes Sans Fin, Terres de Sécheresse, Lac de la Désolation."
+    },
+    {
+      "titre": "Hippodesable",
+      "mob": "hippodesable"
+    },
+    {
+      "titre": "Vautour",
+      "texte": "Il niche dans les déserts.",
+      "mob": "vautour",
+      "objets": [
+        "nid_vautour_plein"
+      ]
+    },
+    {
+      "titre": "Chevalier boss",
+      "texte": "150 PV. Invoqué par un bloc spécial.",
+      "mob": "chevalierboss",
+      "objets": [
+        "spawnchevalierboss"
+      ]
+    }
+  ]
+}

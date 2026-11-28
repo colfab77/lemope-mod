@@ -1,0 +1,105 @@
+{
+  "titre": "Le Grand Froid",
+  "couleur": "#6FA8D6",
+  "icone": "givrelitheitem",
+  "pages": [
+    {
+      "titre": "Le Grand Froid",
+      "texte": [
+        "Givrelame, Froidhiver, Mont Blizzard, Vallée du Blizzard, Lac de Cristalfigé.",
+        "",
+        "Des terres de glace où seuls les plus forts survivent."
+      ],
+      "image": "lemopemodv2:textures/guide/grand_froid.png"
+    },
+    {
+      "titre": "La Givrelithe",
+      "texte": "Un cristal de glace plus dur que le fer. Il se trouve dans la glace des montagnes.",
+      "objets": [
+        "givrelitheitem",
+        "givrelithe"
+      ]
+    },
+    {
+      "titre": "Épée de Givrelithe",
+      "craft": "givrelithethinks_sword",
+      "ancres": [
+        "givrelithethinks_pickaxe",
+        "givrelithethinks_axe",
+        "givrelithethinks_shovel",
+        "givrelithethinks_hoe"
+      ]
+    },
+    {
+      "titre": "Armure de Givrelithe",
+      "craft": "givrelithearmure_armor_chestplate",
+      "ancres": [
+        "givrelithearmure_armor_helmet",
+        "givrelithearmure_armor_leggings",
+        "givrelithearmure_armor_boots"
+      ]
+    },
+    {
+      "titre": "Les Flakes",
+      "texte": [
+        "Un peuple de flocons vit dans un village de glace.",
+        "",
+        "Leur Roi règne sur le froid."
+      ],
+      "mob": "roiflake"
+    },
+    {
+      "titre": "Village Flake",
+      "image": "lemopemodv2:textures/guide/village_flake.png"
+    },
+    {
+      "titre": "Villageois Flake",
+      "mob": "villageoisflake"
+    },
+    {
+      "titre": "Mini Yéti",
+      "texte": "Petit mais costaud.",
+      "mob": "miniyeti"
+    },
+    {
+      "titre": "Abominotouffe",
+      "texte": "Une boule de poils. Sa laine est précieuse.",
+      "mob": "abominotouffeb",
+      "butin": [
+        "laineabominotouffe"
+      ]
+    },
+    {
+      "titre": "Pingouin",
+      "texte": "Ils pondent des œufs sur la glace.",
+      "mob": "pinguin"
+    },
+    {
+      "titre": "Polar Puffle",
+      "mob": "polarpuffle"
+    },
+    {
+      "titre": "Escargot polaire",
+      "mob": "escargotpolaire"
+    },
+    {
+      "titre": "Louplicorn",
+      "texte": "Un loup-licorne des neiges.",
+      "mob": "louplicorn"
+    },
+    {
+      "titre": "Glacies",
+      "mob": "glacies"
+    },
+    {
+      "titre": "Blocs de glace",
+      "texte": "Neige gelée, briques de glace, escaliers et dalles.",
+      "craft": "neigegele",
+      "ancres": [
+        "icebrick",
+        "icestairs",
+        "snowstairs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "titre": "Pierres magiques",
+  "couleur": "#8A5AC8",
+  "icone": "pierre_de_vie",
+  "pages": [
+    {
+      "titre": "Pierres magiques",
+      "texte": [
+        "Des pierres qui plient les lois du monde.",
+        "",
+        "Chacune a un pouvoir unique."
+      ]
+    },
+    {
+      "titre": "Pierre de vie",
+      "texte": "Clic droit : fait tout pousser autour.",
+      "objets": [
+        "pierre_de_vie"
+      ]
+    },
+    {
+      "titre": "Pierre du temps",
+      "texte": "Change le jour en nuit.",
+      "objets": [
+        "pierre_du_temps"
+      ]
+    },
+    {
+      "titre": "Pierre de téléportation",
+      "texte": "T'envoie au loin.",
+      "objets": [
+        "pierre_de_teleportation"
+      ]
+    },
+    {
+      "titre": "Pierre de respiration",
+      "texte": "Respire sous l'eau et nage vite.",
+      "objets": [
+        "pierre_de_respiration"
+      ]
+    },
+    {
+      "titre": "Pierre d'invisibilité",
+      "texte": "Tant qu'elle est sur toi, nul ne te voit.",
+      "objets": [
+        "pierre_invisibilite"
+      ]
+    },
+    {
+      "titre": "Pierre de Midas",
+      "texte": "Ce qu'elle touche devient or.",
+      "objets": [
+        "midas_stone"
+      ]
+    },
+    {
+      "titre": "God Stone",
+      "texte": "Force et résistance divines.",
+      "objets": [
+        "god_stone",
+        "curse_stone_of_god"
+      ]
+    },
+    {
+      "titre": "Necro Stone",
+      "texte": "Inflige le Wither.",
+      "objets": [
+        "necro_stone"
+      ]
+    },
+    {
+      "titre": "Pierre de protection",
+      "texte": "Protège une zone.",
+      "objets": [
+        "protect_stone"
+      ]
+    },
+    {
+      "titre": "House Stone",
+      "texte": "Fait apparaître une maison !",
+      "objets": [
+        "house_stone"
+      ]
+    },
+    {
+      "titre": "Pierre d'enchantement",
+      "objets": [
+        "pierre_enchantement"
+      ]
+    },
+    {
+      "titre": "Pierre de passage",
+      "objets": [
+        "pierredepassage"
+      ]
+    },
+    {
+      "titre": "Void Stone",
+      "craft": "voidestone",
+      "ancres": [
+        "voidestonet_2"
+      ]
+    }
+  ]
+}
