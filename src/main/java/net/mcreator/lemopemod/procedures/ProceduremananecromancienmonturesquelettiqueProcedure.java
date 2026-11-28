@@ -75,5 +75,6 @@ public class ProceduremananecromancienmonturesquelettiqueProcedure {
 					(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("lemopemodv2:apparition_invocation")),
 					SoundCategory.NEUTRAL, (float) 1, (float) 1, false);
 		}
+		net.mcreator.lemopemod.LemopeEffets.invocation(world, x, y, z);
 	}
 }

@@ -1,6 +1,7 @@
 {
   "hurlement_mendragore": {
     "category": "neutral",
+    "subtitle": "subtitles.lemopemodv2.hurlement_mendragore",
     "sounds": [
       {
         "name": "lemopemodv2:voxscrm_hurlement_d_une_fille_4_id_1678_ls",
@@ -14,6 +15,7 @@
   },
   "tambourtortue": {
     "category": "music",
+    "subtitle": "subtitles.lemopemodv2.tambourtortue",
     "sounds": [
       {
         "name": "lemopemodv2:djansa-the-mini-vandals-featuring-mamadou-koita-and-lasso",
@@ -23,6 +25,7 @@
   },
   "destruction_invocation": {
     "category": "neutral",
+    "subtitle": "subtitles.lemopemodv2.destruction_invocation",
     "sounds": [
       {
         "name": "lemopemodv2:stones_and_water_on_cement",
@@ -32,6 +35,7 @@
   },
   "apparition_invocation": {
     "category": "neutral",
+    "subtitle": "subtitles.lemopemodv2.apparition_invocation",
     "sounds": [
       {
         "name": "lemopemodv2:swoosh",
@@ -41,6 +45,7 @@
   },
   "musiqueplayaeffect": {
     "category": "music",
+    "subtitle": "subtitles.lemopemodv2.musiqueplayaeffect",
     "sounds": [
       {
         "name": "lemopemodv2:musique_playa",

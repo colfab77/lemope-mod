@@ -32,7 +32,7 @@ public class EffectplayaPotionEffect {
 
 	public static class EffectCustom extends Effect {
 		public EffectCustom() {
-			super(EffectType.NEUTRAL, -1);
+			super(EffectType.NEUTRAL, 0xFFC94A);
 			setRegistryName("effectplaya");
 		}
 

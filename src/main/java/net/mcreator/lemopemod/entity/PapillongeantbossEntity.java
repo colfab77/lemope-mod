@@ -125,7 +125,7 @@ public class PapillongeantbossEntity extends Lemopemodv2ModElements.ModElement {
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 0;
+			experienceValue = 120;
 			setNoAI(false);
 			this.moveController = new FlyingMovementController(this, 10, true);
 			this.navigator = new FlyingPathNavigator(this, this.world);
@@ -174,13 +174,54 @@ public class PapillongeantbossEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
+		public net.minecraft.util.SoundEvent getAmbientSound() {
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.phantom.ambient"));
+		}
+
+		@Override
+		protected float getSoundPitch() {
+			return (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 0.6F;
+		}
+
+		@Override
+		protected float getSoundVolume() {
+			return 2.0F;
+		}
+
+		@Override
+		public boolean isNonBoss() {
+			return false;
+		}
+
+		private final net.minecraft.world.server.ServerBossInfo bossInfo = new net.minecraft.world.server.ServerBossInfo(this.getDisplayName(),
+				net.minecraft.world.BossInfo.Color.GREEN, net.minecraft.world.BossInfo.Overlay.NOTCHED_10);
+
+		@Override
+		public void addTrackingPlayer(net.minecraft.entity.player.ServerPlayerEntity player) {
+			super.addTrackingPlayer(player);
+			this.bossInfo.addPlayer(player);
+		}
+
+		@Override
+		public void removeTrackingPlayer(net.minecraft.entity.player.ServerPlayerEntity player) {
+			super.removeTrackingPlayer(player);
+			this.bossInfo.removePlayer(player);
+		}
+
+		@Override
+		public void updateAITasks() {
+			super.updateAITasks();
+			this.bossInfo.setPercent(this.getHealth() / this.getMaxHealth());
+		}
+
+		@Override
 		public net.minecraft.util.SoundEvent getHurtSound(DamageSource ds) {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.phantom.hurt"));
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getDeathSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.phantom.death"));
 		}
 
 		@Override

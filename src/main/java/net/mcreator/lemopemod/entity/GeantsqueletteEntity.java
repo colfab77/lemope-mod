@@ -100,9 +100,9 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.2);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 400);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 500);
 			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 5);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 6);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 14);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
 			ammma = ammma.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 10);
 			event.put(entity, ammma.create());
@@ -122,7 +122,7 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 0;
+			experienceValue = 150;
 			setNoAI(false);
 			enablePersistence();
 		}
@@ -159,13 +159,28 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
+		public net.minecraft.util.SoundEvent getAmbientSound() {
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.ravager.ambient"));
+		}
+
+		@Override
+		protected float getSoundPitch() {
+			return (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 0.6F;
+		}
+
+		@Override
+		protected float getSoundVolume() {
+			return 2.0F;
+		}
+
+		@Override
 		public net.minecraft.util.SoundEvent getHurtSound(DamageSource ds) {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither_skeleton.hurt"));
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getDeathSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.ravager.death"));
 		}
 
 		@Override

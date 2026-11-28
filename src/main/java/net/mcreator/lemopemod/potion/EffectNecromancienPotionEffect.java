@@ -33,7 +33,7 @@ public class EffectNecromancienPotionEffect {
 
 	public static class EffectCustom extends Effect {
 		public EffectCustom() {
-			super(EffectType.NEUTRAL, -1);
+			super(EffectType.NEUTRAL, 0x5A2A82);
 			setRegistryName("effect_necromancien");
 		}
 

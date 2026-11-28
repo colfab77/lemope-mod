@@ -97,9 +97,10 @@ public class EmpereurdessquelettesEntity extends Lemopemodv2ModElements.ModEleme
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.4);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 800);
-			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 5);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 1024);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 20);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 12);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 26);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
 			event.put(entity, ammma.create());
 		}
@@ -118,7 +119,7 @@ public class EmpereurdessquelettesEntity extends Lemopemodv2ModElements.ModEleme
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 0;
+			experienceValue = 1500;
 			setNoAI(false);
 			enablePersistence();
 		}
@@ -160,13 +161,54 @@ public class EmpereurdessquelettesEntity extends Lemopemodv2ModElements.ModEleme
 		}
 
 		@Override
+		public net.minecraft.util.SoundEvent getAmbientSound() {
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.ambient"));
+		}
+
+		@Override
+		protected float getSoundPitch() {
+			return (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 0.7F;
+		}
+
+		@Override
+		protected float getSoundVolume() {
+			return 2.0F;
+		}
+
+		@Override
+		public boolean isNonBoss() {
+			return false;
+		}
+
+		private final net.minecraft.world.server.ServerBossInfo bossInfo = new net.minecraft.world.server.ServerBossInfo(this.getDisplayName(),
+				net.minecraft.world.BossInfo.Color.YELLOW, net.minecraft.world.BossInfo.Overlay.NOTCHED_10);
+
+		@Override
+		public void addTrackingPlayer(net.minecraft.entity.player.ServerPlayerEntity player) {
+			super.addTrackingPlayer(player);
+			this.bossInfo.addPlayer(player);
+		}
+
+		@Override
+		public void removeTrackingPlayer(net.minecraft.entity.player.ServerPlayerEntity player) {
+			super.removeTrackingPlayer(player);
+			this.bossInfo.removePlayer(player);
+		}
+
+		@Override
+		public void updateAITasks() {
+			super.updateAITasks();
+			this.bossInfo.setPercent(this.getHealth() / this.getMaxHealth());
+		}
+
+		@Override
 		public net.minecraft.util.SoundEvent getHurtSound(DamageSource ds) {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.hurt"));
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getDeathSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.death"));
 		}
 
 		@Override

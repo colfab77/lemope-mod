@@ -1,6 +1,8 @@
 
 package net.mcreator.lemopemod.world.biome;
 
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -39,7 +41,7 @@ public class BiomesquelettiqueBiome extends Lemopemodv2ModElements.ModElement {
 		public void registerBiomes(RegistryEvent.Register<Biome> event) {
 			if (biome == null) {
 				BiomeAmbience effects = new BiomeAmbience.Builder().setFogColor(-6710887).setWaterColor(-3355444).setWaterFogColor(329011)
-						.withSkyColor(-6710887).withFoliageColor(10387789).withGrassColor(-3355444).build();
+						.withSkyColor(-6710887).withFoliageColor(10387789).withGrassColor(-3355444).setAmbientSound((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.soul_sand_valley.loop"))).setMoodSound(new net.minecraft.world.biome.MoodSoundAmbience((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.soul_sand_valley.mood")), 6000, 8, 2.0D)).setAdditionsSound(new net.minecraft.world.biome.SoundAdditionsAmbience((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.soul_sand_valley.additions")), 0.0111D)).setMusic(new net.minecraft.client.audio.BackgroundMusicSelector((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("music.nether.soul_sand_valley")), 12000, 24000, false)).setParticle(new net.minecraft.world.biome.ParticleEffectAmbience(net.minecraft.particles.ParticleTypes.ASH, 0.01F)).build();
 				BiomeGenerationSettings.Builder biomeGenerationSettings = new BiomeGenerationSettings.Builder()
 						.withSurfaceBuilder(SurfaceBuilder.DEFAULT.func_242929_a(new SurfaceBuilderConfig(BlackstoneBlock.block.getDefaultState(),
 								BlackstoneBlock.block.getDefaultState(), BlackcobblestoneBlock.block.getDefaultState())));
