@@ -1,0 +1,158 @@
+package net.mcreator.lemopemod.ui.client;
+
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.inventory.EquipmentSlotType;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.item.RobenecromancienItem;
+import net.mcreator.lemopemod.item.DaguetortueItem;
+import net.mcreator.lemopemod.item.BouteildemananecromancienItem;
+import net.mcreator.lemopemod.item.Batonnecromancien1Item;
+import net.mcreator.lemopemod.item.ArmureroidessqueletteItem;
+import net.mcreator.lemopemod.item.ArmureguerriernecomancienItem;
+import net.mcreator.lemopemod.item.AmulettemananecromancienItem;
+import net.mcreator.lemopemod.Lemopemodv2ModVariables;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.matrix.MatrixStack;
+
+/**
+ * HUD du necromancien (remplace les 2 anciens overlays et leurs 56 petites procedures).
+ *
+ * Un petit cadre a droite de la barre d'objets, visible quand on tient le baton ou la fiole de mana :
+ * mana exact et barre continue, les deux sorts du baton (clic / maj + clic), les pieces d'armure
+ * squelettique portees et l'amulette de mana. Le compteur de la dague de sacrifice s'affiche sous le viseur.
+ */
+@OnlyIn(Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "lemopemodv2", value = Dist.CLIENT)
+public final class NecroHud {
+	public static final int MANA_MAX = 800;
+	private static final int W = 66, H = 44;
+
+	private static final String[] SORTS = {null, "livre_squelette_t1", "livre_squelette_t2", "livre_squelette_t3", "livre_dragon_squelettique",
+			"livre_monture_squelettique", "livre_char_squelettique", "livre_loup_squelettique", "livre_fermier_squelettique",
+			"livre_chest_squelettique", "livre_sort_malediction_squelettique", "livre_sort_emprisonement_squelettique",
+			"livre_sort_generateur_de_squelette_ultra_agressif", "livre_sort_drenage_de_vie_necromancien", "livre_sort_zone_de_degat_necromancien",
+			"livre_eppee_squelettique", "livre_armure_squelettique", "sort_de_transmutation"};
+
+	private static final EquipmentSlotType[] PIECES = {EquipmentSlotType.HEAD, EquipmentSlotType.CHEST, EquipmentSlotType.LEGS,
+			EquipmentSlotType.FEET};
+	private static final String[] ROBE = {"overlayarmuresquelettenecromancientcasque", "overlayarmuresquelettenecromancientplastron",
+			"overlayarmuresquelettenecromancientpantalon", "overlayarmuresquelettenecromancientbotte"};
+	private static final String[] GUERRIER = {"overlayarmuresqueletteguerriernecromancientcasque",
+			"overlayarmuresqueletteguerriernecromancientplastron", "overlayarmuresqueletteguerriernecromancientpantalon",
+			"overlayarmuresqueletteguerriernecromancientbotte"};
+	private static final String[] ROI = {"armure_roi_squelette_casque_overlay", "armure_roi_squelette_armure_overlay",
+			"armure_roi_squelette_jambiere_overlay", "armure_roi_squelette_botte_overlay"};
+
+	private NecroHud() {
+	}
+
+	private static boolean tient(PlayerEntity p, Item item) {
+		return p.getHeldItemMainhand().getItem() == item || p.getHeldItemOffhand().getItem() == item;
+	}
+
+	@SubscribeEvent
+	public static void onOverlay(RenderGameOverlayEvent.Post event) {
+		if (event.getType() != RenderGameOverlayEvent.ElementType.HOTBAR)
+			return;
+		Minecraft mc = Minecraft.getInstance();
+		PlayerEntity p = mc.player;
+		if (p == null || p.isSpectator())
+			return;
+		MatrixStack ms = event.getMatrixStack();
+		int w = event.getWindow().getScaledWidth(), h = event.getWindow().getScaledHeight();
+		Lemopemodv2ModVariables.PlayerVariables v = Lemopemodv2ModVariables.pv(p);
+		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
+		if (tient(p, Batonnecromancien1Item.block) || tient(p, BouteildemananecromancienItem.block)) {
+			int x = w / 2 + 98, y = h - H - 2;
+			if (x + W > w - 2) { // fenetre etroite : au-dessus de la barre de faim
+				x = w - W - 2;
+				y = h - 52 - H;
+			}
+			dessinerMana(ms, mc, p, v, x, y);
+		}
+		if (p.getHeldItemMainhand().getItem() == DaguetortueItem.block) {
+			String t = "Sacrifices : " + (int) v.sacrifice_lance;
+			FontRenderer f = mc.fontRenderer;
+			f.drawStringWithShadow(ms, t, w / 2f - f.getStringWidth(t) / 2f, h / 2f + 9, 0xFFE07070);
+		}
+		RenderSystem.color4f(1, 1, 1, 1);
+	}
+
+	private static void dessinerMana(MatrixStack ms, Minecraft mc, PlayerEntity p, Lemopemodv2ModVariables.PlayerVariables v, int x, int y) {
+		Theme t = Theme.NECROMANCIE;
+		FontRenderer f = mc.fontRenderer;
+		LemopeUI.rect(ms, x, y, W, H, 0xFF000000);
+		LemopeUI.rect(ms, x + 1, y + 1, W - 2, H - 2, t.frameDark);
+		LemopeUI.rect(ms, x + 2, y + 2, W - 4, H - 4, 0xE0120E18);
+		// mana
+		double mana = v.mana_necromancien;
+		LemopeUI.small(ms, f, "MANA", x + 4, y + 4, t.accent);
+		String val = (int) mana + "/" + MANA_MAX;
+		ms.push();
+		ms.translate(x + W - 4 - f.getStringWidth(val) * 0.75f, y + 4, 0);
+		ms.scale(0.75f, 0.75f, 1);
+		f.drawString(ms, val, 0, 0, t.text);
+		ms.pop();
+		LemopeUI.bar(ms, x + 4, y + 12, W - 8, 4, mana / MANA_MAX, 0xFFB8FFD9, t.accent, 0xFF2F9E6E, 0xFF0B0910);
+		// sorts : clic droit = spawn_necomancien2, maj + clic droit = spawn_necomancien
+		icone(ms, mc, sort((int) v.spawn_necomancien2), x + 4, y + 20, 16);
+		icone(ms, mc, sort((int) v.spawn_necomancien), x + 23, y + 20, 16);
+		LemopeUI.small(ms, f, "clic", x + 6, y + 37, t.muted);
+		LemopeUI.small(ms, f, "maj", x + 26, y + 37, t.muted);
+		// armure
+		for (int i = 0; i < 4; i++) {
+			int ax = x + 43 + (i % 2) * 10, ay = y + 20 + (i / 2) * 10;
+			Item porte = p.getItemStackFromSlot(PIECES[i]).getItem();
+			String tex = null;
+			if (porte == piece(RobenecromancienItem.helmet, RobenecromancienItem.body, RobenecromancienItem.legs, RobenecromancienItem.boots, i))
+				tex = ROBE[i];
+			else if (porte == piece(ArmureguerriernecomancienItem.helmet, ArmureguerriernecomancienItem.body, ArmureguerriernecomancienItem.legs,
+					ArmureguerriernecomancienItem.boots, i))
+				tex = GUERRIER[i];
+			else if (porte == piece(ArmureroidessqueletteItem.helmet, ArmureroidessqueletteItem.body, ArmureroidessqueletteItem.legs,
+					ArmureroidessqueletteItem.boots, i))
+				tex = ROI[i];
+			LemopeUI.rect(ms, ax, ay, 9, 9, tex != null ? t.frame : t.frameDark);
+			LemopeUI.rect(ms, ax + 1, ay + 1, 7, 7, 0xFF0F0C14);
+			if (tex != null)
+				icone(ms, mc, tex, ax + 1, ay + 1, 7);
+		}
+		// amulette de mana dans l'inventaire
+		if (p.inventory.hasItemStack(new ItemStack(AmulettemananecromancienItem.block)))
+			icone(ms, mc, "amulette_de_mana_necromencien", x + 26, y + 3, 8);
+	}
+
+	private static Item piece(Item casque, Item plastron, Item jambieres, Item bottes, int i) {
+		return i == 0 ? casque : i == 1 ? plastron : i == 2 ? jambieres : bottes;
+	}
+
+	private static String sort(int id) {
+		return id > 0 && id < SORTS.length ? SORTS[id] : null;
+	}
+
+	private static void icone(MatrixStack ms, Minecraft mc, String tex, int x, int y, int size) {
+		if (tex == null) {
+			if (size >= 16) {
+				LemopeUI.rect(ms, x, y, size, size, 0xFF4B3D5C);
+				LemopeUI.rect(ms, x + 1, y + 1, size - 2, size - 2, 0xFF0F0C14);
+			}
+			return;
+		}
+		RenderSystem.color4f(1, 1, 1, 1);
+		mc.getTextureManager().bindTexture(new ResourceLocation("lemopemodv2", "textures/screens/" + tex + ".png"));
+		mc.ingameGUI.blit(ms, x, y, 0, 0, size, size, size, size);
+	}
+}

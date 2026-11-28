@@ -1,89 +1,33 @@
-
 package net.mcreator.lemopemod.gui;
 
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
-import net.minecraft.world.World;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.client.gui.screen.inventory.ContainerScreen;
-import net.minecraft.client.Minecraft;
 
-import java.util.HashMap;
+import net.mcreator.lemopemod.ui.client.Theme;
+import net.mcreator.lemopemod.ui.client.LemopeUI;
+import net.mcreator.lemopemod.ui.client.LemopeScreen;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class GUIvoidestonet2GuiWindow extends ContainerScreen<GUIvoidestonet2Gui.GuiContainerMod> {
-	private World world;
-	private int x, y, z;
-	private PlayerEntity entity;
-	private final static HashMap guistate = GUIvoidestonet2Gui.guistate;
-
+public class GUIvoidestonet2GuiWindow extends LemopeScreen<GUIvoidestonet2Gui.GuiContainerMod> {
 	public GUIvoidestonet2GuiWindow(GUIvoidestonet2Gui.GuiContainerMod container, PlayerInventory inventory, ITextComponent text) {
-		super(container, inventory, text);
-		this.world = container.world;
-		this.x = container.x;
-		this.y = container.y;
-		this.z = container.z;
-		this.entity = container.entity;
-		this.xSize = 176;
-		this.ySize = 166;
-	}
-
-	private static final ResourceLocation texture = new ResourceLocation("lemopemodv2:textures/screens/gu_ivoidestonet_2.png");
-
-	@Override
-	public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
-		this.renderBackground(ms);
-		super.render(ms, mouseX, mouseY, partialTicks);
-		this.renderHoveredTooltip(ms, mouseX, mouseY);
+		super(container, inventory, text, Theme.VIDE, "Pierre du Vide · T2", 182, 189);
+		hint(0, "Tout objet posé ici disparaît aussitôt");
+		highlight(0);
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(MatrixStack ms, float partialTicks, int gx, int gy) {
-		RenderSystem.color4f(1, 1, 1, 1);
-		RenderSystem.enableBlend();
-		RenderSystem.defaultBlendFunc();
-		Minecraft.getInstance().getTextureManager().bindTexture(texture);
-		int k = (this.width - this.xSize) / 2;
-		int l = (this.height - this.ySize) / 2;
-		this.blit(ms, k, l, 0, 0, this.xSize, this.ySize, this.xSize, this.ySize);
-		RenderSystem.disableBlend();
+	protected void drawBackground(MatrixStack ms, int mouseX, int mouseY) {
+		GUIvoidestoneGuiWindow.drawVoid(ms, 91, 42, container.world.getGameTime());
 	}
 
 	@Override
-	public boolean keyPressed(int key, int b, int c) {
-		if (key == 256) {
-			this.minecraft.player.closeScreen();
-			return true;
-		}
-		return super.keyPressed(key, b, c);
-	}
-
-	@Override
-	public void tick() {
-		super.tick();
-	}
-
-	@Override
-	protected void drawGuiContainerForegroundLayer(MatrixStack ms, int mouseX, int mouseY) {
-		this.font.drawString(ms, "voide stone T2", 8, 6, -12829636);
-	}
-
-	@Override
-	public void onClose() {
-		super.onClose();
-		Minecraft.getInstance().keyboardListener.enableRepeatEvents(false);
-	}
-
-	@Override
-	public void init(Minecraft minecraft, int width, int height) {
-		super.init(minecraft, width, height);
-		minecraft.keyboardListener.enableRepeatEvents(true);
+	protected void drawForeground(MatrixStack ms, int mouseX, int mouseY) {
+		LemopeUI.smallCentered(ms, font, "le vide avale tout ce que tu poses ici", 91, 14, theme.muted);
+		LemopeUI.smallCentered(ms, font, "sans retour possible", 91, 62, Theme.DANGER);
 	}
 }
