@@ -1,0 +1,390 @@
+{
+  "titre": "Nécromancie",
+  "couleur": "#5A3C6E",
+  "icone": "batonnecromancien_1",
+  "pages": [
+    {
+      "titre": "La Nécromancie",
+      "texte": [
+        "Le chemin du mage noir.",
+        "",
+        "Invoque des squelettes, maudis tes ennemis, chevauche un dragon d'os.",
+        "",
+        "Ta quête : renverser l'§4Empereur des Squelettes§r."
+      ]
+    },
+    {
+      "titre": "Valse Macabre",
+      "texte": [
+        "Le biome des morts. Arbres noirs, roches d'os, cimetières et cryptes.",
+        "",
+        "Les squelettes y rôdent jour et nuit. Viens armé."
+      ],
+      "image": "lemopemodv2:textures/guide/valse_macabre.png"
+    },
+    {
+      "titre": "Le Sang de terre",
+      "texte": [
+        "La base de toute la nécromancie. On l'obtient :",
+        "- quand un mob meurt près d'une §cFleur de la mort§r",
+        "- en capturant une Âme dans une fiole",
+        "- sur les boss"
+      ],
+      "objets": [
+        "sangtereitem",
+        "fleursdelamort",
+        "sangtereore"
+      ]
+    },
+    {
+      "titre": "Os sanctifié",
+      "texte": "Un os gorgé de sang. Cuit au four, il donne la Cendre d'os.",
+      "craft": "ossanctifier",
+      "ancres": [
+        "cendreossanctifeir"
+      ]
+    },
+    {
+      "titre": "Pierre de Sombreos",
+      "texte": "Pierre + cendre d'os. Sert pour bâtir, pour l'autel et les pièces.",
+      "craft": "blackstone",
+      "ancres": [
+        "blackcobblestone",
+        "blackstonebricks"
+      ]
+    },
+    {
+      "titre": "Bois mort noir",
+      "texte": "Une bûche de chêne + un os sanctifié.",
+      "craft": "blackdeathlog"
+    },
+    {
+      "titre": "Bâton nécromancien",
+      "texte": "Ton arme de mage. Bois mort, fer et sang de terre.",
+      "craft": "batonnecromancien_1"
+    },
+    {
+      "titre": "Le Mana",
+      "texte": [
+        "Les sorts usent ton §5mana§r (barre à l'écran).",
+        "",
+        "Porte une armure de nécromancien complète pour le recharger, ou bois une bouteille de mana."
+      ],
+      "objets": [
+        "robenecromancien_helmet",
+        "robenecromancien_chestplate",
+        "robenecromancien_leggings",
+        "robenecromancien_boots"
+      ]
+    },
+    {
+      "titre": "Bouteille de mana",
+      "craft": "bouteildemananecromancien",
+      "apres": "Rend du mana d'un coup."
+    },
+    {
+      "titre": "Amulette de mana",
+      "craft": "amulettemananecromancien",
+      "apres": "Augmente ta réserve."
+    },
+    {
+      "titre": "Livre vierge",
+      "texte": "Un livre + de la cendre d'os. On l'échange contre des sorts.",
+      "craft": "livrenecromancievierge"
+    },
+    {
+      "titre": "L'Empereur marchand",
+      "texte": [
+        "Dans son château, l'Empereur échange ses secrets contre livres vierges, sang et §6Pièces§r."
+      ],
+      "mob": "empereurdessquelettespassif"
+    },
+    {
+      "titre": "Pièces de l'Empereur",
+      "texte": "La monnaie des morts. La petite pièce sert à fabriquer la grande.",
+      "craft": "pieceempereurdessquelettes",
+      "ancres": [
+        "pieceempereurdessquelettes_2"
+      ]
+    },
+    {
+      "titre": "Grande pièce",
+      "craft": "pieceempereurdessquelettes_2",
+      "apres": "Pour les objets les plus rares."
+    },
+    {
+      "titre": "Ses livres",
+      "texte": [
+        "Contre livre vierge et sang : les livres d'invocation, du plus faible au plus fort."
+      ],
+      "objets": [
+        "livreminionsquelette_t_1",
+        "livreminionsquelette_t_2",
+        "livreminionsquelette_t_3",
+        "livrenecromanciemonturesquelettique",
+        "livrenecromanciecharsquelettique",
+        "livrenecromancienloupssquelettique"
+      ]
+    },
+    {
+      "titre": "Ses armures",
+      "texte": [
+        "Contre des pièces : armure squelettique de base, puis la robe du nécromancien."
+      ],
+      "objets": [
+        "armuresquelettiquedebase_helmet",
+        "armuresquelettiquedebase_chestplate",
+        "armuresquelettiquedebase_leggings",
+        "armuresquelettiquedebase_boots",
+        "robenecromancien_helmet",
+        "robenecromancien_chestplate"
+      ]
+    },
+    {
+      "titre": "Ses armes",
+      "texte": [
+        "Contre des pièces : les lames des morts, jusqu'à §6La Reine des Os§r."
+      ],
+      "objets": [
+        "epeesqueletique",
+        "hachesquelettique",
+        "lancesquelettique",
+        "lamedoublefauxnecromancie",
+        "epeesquelettique_4",
+        "epeequeletique_2",
+        "epeesqueletiquelegendaire"
+      ]
+    },
+    {
+      "titre": "Invocations",
+      "texte": [
+        "Livre en main, clic droit : tes serviteurs se lèvent.",
+        "",
+        "Les Mini Squelettes grandissent en 3 phases. Le Fermier cultive pour toi. Le Coffre porte ton butin."
+      ],
+      "objets": [
+        "livreminionsquelette_t_1",
+        "livrenecromancienfermiersquelettique",
+        "livrenecromancieinvocationchestsqueletique"
+      ]
+    },
+    {
+      "titre": "Mini Squelette",
+      "texte": "Ton premier soldat.",
+      "mob": "minisquelettephase_3"
+    },
+    {
+      "titre": "Loup squelettique",
+      "texte": "Rapide et fidèle.",
+      "mob": "loupssquelettique"
+    },
+    {
+      "titre": "Monture squelettique",
+      "texte": "Une monture qui ne se fatigue jamais.",
+      "mob": "monturesquelletique"
+    },
+    {
+      "titre": "Char squelettique",
+      "texte": "Une cabine, une roue, un livre de monture : le char de guerre.",
+      "craft": "livrenecromanciecharsquelettique",
+      "ancres": [
+        "cabinecharsquelettique",
+        "roue"
+      ]
+    },
+    {
+      "titre": "Dragon des Os",
+      "texte": "Le sort ultime : un dragon à toi. Son livre tombe du Dragon Squelette.",
+      "mob": "dragonsquelettiqueinvocation"
+    },
+    {
+      "titre": "Sorts de combat",
+      "texte": [
+        "Malédiction, emprisonnement, drain de vie, zone de dégâts, transmutation, armée de squelettes...",
+        "",
+        "Chacun a son livre."
+      ],
+      "objets": [
+        "livresortmaledictionnecromancien",
+        "livresortemprisonementnecromancie",
+        "livresortdrenagedevienecromancien",
+        "livresortdezonededegatnecromancien",
+        "livresortdetransmutationnecromancien",
+        "livresortgenerateurdesqueletteultraagressif"
+      ]
+    },
+    {
+      "titre": "Autel nécromancien",
+      "texte": "Le cœur de ton repaire.",
+      "craft": "autelnecromancien"
+    },
+    {
+      "titre": "Pierres tombales",
+      "texte": [
+        "Clic droit sur une tombe... et prie.",
+        "",
+        "Parfois un livre, parfois un os. Parfois un mort qui se relève."
+      ],
+      "objets": [
+        "pierretombale_1",
+        "pierretombale_2",
+        "pierretombale_3"
+      ]
+    },
+    {
+      "titre": "Arcanum Mortem",
+      "texte": [
+        "La dimension des morts.",
+        "",
+        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit en bas avec du §cSang de terre§r."
+      ],
+      "objets": [
+        "blockortie",
+        "sangtereitem"
+      ]
+    },
+    {
+      "titre": "Le portail",
+      "texte": "Entre... si tu l'oses.",
+      "image": "lemopemodv2:textures/guide/portail_arcanum_mortem.png"
+    },
+    {
+      "titre": "La crypte",
+      "texte": "Sous la Valse Macabre dorment des cryptes.",
+      "image": "lemopemodv2:textures/guide/crypte.png"
+    },
+    {
+      "titre": "Squelette à épée",
+      "texte": "Le soldat de base. Son chef, l'Alpha, frappe plus fort.",
+      "mob": "squeletteavecepee"
+    },
+    {
+      "titre": "Squelette rampant",
+      "texte": "Il se traîne vers toi sans bruit.",
+      "mob": "squeletterampant"
+    },
+    {
+      "titre": "Mini Squelette bombe",
+      "texte": "Il explose. Garde tes distances.",
+      "mob": "minisquelettebombe"
+    },
+    {
+      "titre": "Chevalier squelettique",
+      "texte": "Un cavalier des morts.",
+      "mob": "chevaliersquelettique",
+      "butin": [
+        "lancesquelettique",
+        "livrenecromanciemonturesquelettique",
+        "ossanctifier"
+      ]
+    },
+    {
+      "titre": "Les Boss",
+      "texte": [
+        "Six seigneurs règnent sur les morts. À mi-vie, chacun devient enragé et appelle des serviteurs.",
+        "1. Mage Squelettique",
+        "2. Géant Squelette",
+        "3. T-Rex squelettique",
+        "4. Dragon Squelette",
+        "5. Reine des Squelettes",
+        "6. §4L'Empereur§r"
+      ]
+    },
+    {
+      "titre": "Boss 1 : le Mage",
+      "texte": "150 PV. Le premier gardien. Il lance ses sorts de loin : fonce sur lui.",
+      "mob": "magesqueletique"
+    },
+    {
+      "titre": "Boss 2 : le Géant",
+      "texte": "500 PV. Le sol tremble à chacun de ses pas.",
+      "mob": "geantsquelette"
+    },
+    {
+      "titre": "Arène du Géant",
+      "image": "lemopemodv2:textures/guide/zone_boss_geant_squelette.png",
+      "butin": [
+        "pierre_de_vie",
+        "livreminionsquelette_t_2",
+        "armuresquelette_chestplate"
+      ]
+    },
+    {
+      "titre": "Boss 3 : le T-Rex",
+      "texte": "650 PV. Une bête préhistorique ramenée d'entre les morts.",
+      "mob": "trexsquelettique"
+    },
+    {
+      "titre": "Butin du T-Rex",
+      "butin": [
+        "pierre_du_temps",
+        "livresortdetransmutationnecromancien",
+        "bouteildemananecromancien",
+        "sangtereitem"
+      ]
+    },
+    {
+      "titre": "Boss 4 : le Dragon",
+      "texte": "900 PV. Quand il déploie ses ailes, le ciel s'éteint.",
+      "mob": "dragonsquelette"
+    },
+    {
+      "titre": "Repaire du Dragon",
+      "image": "lemopemodv2:textures/guide/zone_dragon_squelettique.png",
+      "butin": [
+        "pierre_de_teleportation",
+        "livrenecromanciedragonsquelettique",
+        "tetedragonsquellettecasque_helmet"
+      ]
+    },
+    {
+      "titre": "Boss 5 : la Reine",
+      "texte": "1000 PV, armure lourde. Ses coups sont terribles.",
+      "mob": "reinedessquelettes"
+    },
+    {
+      "titre": "Arène de la Reine",
+      "image": "lemopemodv2:textures/guide/zone_combat_reine_squelette.png",
+      "butin": [
+        "pierre_invisibilite",
+        "livrenecromancienepeesquelettique",
+        "amulettemananecromancien"
+      ]
+    },
+    {
+      "titre": "Boss final : l'Empereur",
+      "texte": "1024 PV. Le maître de la mort. Celui qui le vainc prend sa couronne.",
+      "mob": "empereurdessquelettes"
+    },
+    {
+      "titre": "Château de l'Empereur",
+      "image": "lemopemodv2:textures/guide/zone_chateau_empereur_squelettique.png",
+      "butin": [
+        "god_stone",
+        "livresortnecromancienarmuresquelettique",
+        "epeesquelettique_4"
+      ]
+    },
+    {
+      "titre": "Armures de pouvoir",
+      "texte": [
+        "Chaque armure complète donne un pouvoir :",
+        "- Squelettique : force",
+        "- Guerrier nécromancien",
+        "- Roi des squelettes",
+        "",
+        "Porte-la entière pour l'activer."
+      ],
+      "objets": [
+        "armureguerriernecomancien_helmet",
+        "armureroidessquelette_helmet",
+        "tetedragonsquellettecasque_helmet"
+      ]
+    },
+    {
+      "titre": "Élixir de résurrection",
+      "texte": "Le secret ultime des nécromanciens.",
+      "craft": "elexirederesurection"
+    }
+  ]
+}

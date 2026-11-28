@@ -652,5 +652,7 @@
   "item.lemopemodv2.fauchard": "Fauchard",
   "item.lemopemodv2.givrelithethinks_hoe": "Givrelithethinks Hoe",
   "item.lemopemodv2.minisquelettebombe_spawn_egg": "Mini Squelette Avec Bombe Spawn Egg",
-  "item.lemopemodv2.magesqueletique_spawn_egg": "Mage Squelettique Spawn Egg"
+  "item.lemopemodv2.magesqueletique_spawn_egg": "Mage Squelettique Spawn Egg",
+  "item.lemopemodv2.guide_lemope": "Guide de Lemope",
+  "item.lemopemodv2.guide_lemope.aide": "§7Clic droit pour lire. Maj + clic droit : relire les pages."
 }

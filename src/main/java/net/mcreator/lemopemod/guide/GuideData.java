@@ -1,0 +1,205 @@
+package net.mcreator.lemopemod.guide;
+
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.IResource;
+import net.minecraft.item.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.Lemopemodv2Mod;
+
+import java.util.Map;
+import java.util.List;
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.io.Reader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
+import com.google.gson.JsonParser;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonArray;
+
+/**
+ * Le contenu du guide, lu dans les fichiers JSON de assets/lemopemodv2/guide/.
+ *
+ * livre.json donne la liste des chapitres, dans l'ordre des onglets.
+ * Chaque chapitre est un fichier <id>.json avec un titre, une couleur, une icone et des pages.
+ */
+@OnlyIn(Dist.CLIENT)
+public class GuideData {
+	public static final String MODID = "lemopemodv2";
+
+	public static class Butin {
+		public String objet;
+		public String texte;
+	}
+
+	public static class Page {
+		public String titre;
+		public String texte;
+		public String apres;
+		public List<String> objets = new ArrayList<>();
+		public List<Butin> butin = new ArrayList<>();
+		public List<String> ancres = new ArrayList<>();
+		public String craft;
+		public String mob;
+		public float tailleMob = 1F;
+		public String image;
+		public boolean sommaire;
+	}
+
+	public static class Chapitre {
+		public String id;
+		public String titre;
+		public int couleur = 0xFF7A5230;
+		public String icone;
+		public List<Page> pages = new ArrayList<>();
+	}
+
+	public static class Lien {
+		public final int chapitre;
+		public final int page;
+
+		public Lien(int chapitre, int page) {
+			this.chapitre = chapitre;
+			this.page = page;
+		}
+	}
+
+	public final List<Chapitre> chapitres = new ArrayList<>();
+	/** objet -> page qui en parle (pour cliquer sur une icone) */
+	public final Map<String, Lien> liens = new HashMap<>();
+
+	public static GuideData charger() {
+		GuideData data = new GuideData();
+		try {
+			JsonObject livre = lireJson("guide/livre.json");
+			for (JsonElement e : livre.getAsJsonArray("chapitres")) {
+				String id = e.getAsString();
+				try {
+					data.chapitres.add(lireChapitre(id));
+				} catch (Exception ex) {
+					Lemopemodv2Mod.LOGGER.error("Guide : chapitre illisible " + id, ex);
+				}
+			}
+		} catch (Exception ex) {
+			Lemopemodv2Mod.LOGGER.error("Guide : impossible de lire guide/livre.json", ex);
+		}
+		for (int c = 0; c < data.chapitres.size(); c++) {
+			List<Page> pages = data.chapitres.get(c).pages;
+			for (int p = 0; p < pages.size(); p++) {
+				Page page = pages.get(p);
+				Lien lien = new Lien(c, p);
+				if (page.craft != null)
+					data.liens.putIfAbsent(page.craft, lien);
+				for (String a : page.ancres)
+					data.liens.putIfAbsent(a, lien);
+			}
+		}
+		return data;
+	}
+
+	private static JsonObject lireJson(String chemin) throws Exception {
+		IResource res = Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation(MODID, chemin));
+		try (Reader r = new InputStreamReader(res.getInputStream(), StandardCharsets.UTF_8)) {
+			return new JsonParser().parse(r).getAsJsonObject();
+		} finally {
+			res.close();
+		}
+	}
+
+	private static String texte(JsonObject o, String cle) {
+		if (!o.has(cle))
+			return null;
+		JsonElement e = o.get(cle);
+		if (e.isJsonArray()) {
+			StringBuilder sb = new StringBuilder();
+			for (JsonElement l : e.getAsJsonArray()) {
+				if (sb.length() > 0)
+					sb.append('\n');
+				sb.append(l.getAsString());
+			}
+			return sb.toString();
+		}
+		return e.getAsString();
+	}
+
+	private static List<String> liste(JsonObject o, String cle) {
+		List<String> l = new ArrayList<>();
+		if (o.has(cle)) {
+			JsonElement e = o.get(cle);
+			if (e.isJsonArray()) {
+				for (JsonElement x : e.getAsJsonArray())
+					l.add(complet(x.getAsString()));
+			} else {
+				l.add(complet(e.getAsString()));
+			}
+		}
+		return l;
+	}
+
+	/** "batonnecromancien_1" -> "lemopemodv2:batonnecromancien_1" */
+	static String complet(String id) {
+		if (id == null)
+			return null;
+		return id.contains(":") ? id : MODID + ":" + id;
+	}
+
+	private static Chapitre lireChapitre(String id) throws Exception {
+		JsonObject o = lireJson("guide/" + id + ".json");
+		Chapitre c = new Chapitre();
+		c.id = id;
+		c.titre = texte(o, "titre");
+		if (o.has("couleur")) {
+			String col = o.get("couleur").getAsString().replace("#", "");
+			c.couleur = 0xFF000000 | Integer.parseInt(col, 16);
+		}
+		c.icone = complet(texte(o, "icone"));
+		JsonArray pages = o.getAsJsonArray("pages");
+		for (JsonElement pe : pages) {
+			JsonObject po = pe.getAsJsonObject();
+			Page p = new Page();
+			p.titre = texte(po, "titre");
+			p.texte = texte(po, "texte");
+			p.apres = texte(po, "apres");
+			p.objets = liste(po, "objets");
+			p.ancres = liste(po, "ancres");
+			p.craft = complet(texte(po, "craft"));
+			p.mob = complet(texte(po, "mob"));
+			if (po.has("taille"))
+				p.tailleMob = po.get("taille").getAsFloat();
+			p.image = texte(po, "image");
+			p.sommaire = po.has("sommaire") && po.get("sommaire").getAsBoolean();
+			if (po.has("butin")) {
+				for (JsonElement be : po.getAsJsonArray("butin")) {
+					Butin b = new Butin();
+					if (be.isJsonObject()) {
+						b.objet = complet(texte(be.getAsJsonObject(), "objet"));
+						b.texte = texte(be.getAsJsonObject(), "texte");
+					} else {
+						b.objet = complet(be.getAsString());
+					}
+					p.butin.add(b);
+				}
+			}
+			c.pages.add(p);
+		}
+		return c;
+	}
+
+	public static ItemStack pile(String id) {
+		if (id == null)
+			return ItemStack.EMPTY;
+		Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+		if (item == null || item == Items.AIR)
+			return ItemStack.EMPTY;
+		return new ItemStack(item);
+	}
+}

@@ -1,0 +1,85 @@
+{
+  "titre": "L'Orient",
+  "couleur": "#C8463C",
+  "icone": "sushi_1",
+  "pages": [
+    {
+      "titre": "L'Orient",
+      "texte": [
+        "Trois terres lointaines :",
+        "",
+        "§dHanabira no Hayashi§r : la forêt de pétales.",
+        "§2Sōkōno Mori§r : la forêt de bambou.",
+        "§cRyūjin no Okoku§r : le royaume du Dieu-Dragon."
+      ]
+    },
+    {
+      "titre": "Forêt de cerisiers",
+      "texte": "Son bois rose sert à bâtir.",
+      "image": "lemopemodv2:textures/guide/cerisier.png"
+    },
+    {
+      "titre": "Bois de cerisier",
+      "craft": "cerisier_planks",
+      "ancres": [
+        "cerisier_log",
+        "porte_cerisier"
+      ]
+    },
+    {
+      "titre": "Mobilier",
+      "texte": "Tables japonaises et zabutons de toutes les couleurs.",
+      "objets": [
+        "petitetablejaponnaisecerisier",
+        "zabutonred",
+        "zabutonbleu",
+        "zabuton_blanc",
+        "zabutonpink",
+        "fleuredelotus"
+      ]
+    },
+    {
+      "titre": "Le riz",
+      "texte": "Plante les graines dans l'eau.",
+      "objets": [
+        "rizseed",
+        "riz"
+      ]
+    },
+    {
+      "titre": "Bol de riz",
+      "craft": "rizbolle"
+    },
+    {
+      "titre": "Sushi",
+      "texte": "Riz + saumon. Ajoute algue et gingembre pour les meilleurs.",
+      "craft": "sushi_1",
+      "ancres": [
+        "sushi_2",
+        "sushi_3gingembre",
+        "gingembre"
+      ]
+    },
+    {
+      "titre": "L'alambic",
+      "texte": "Pour distiller le saké.",
+      "craft": "alambic",
+      "ancres": [
+        "sake"
+      ]
+    },
+    {
+      "titre": "Plante du dragon",
+      "texte": "Une plante rare. Elle donne une gemme.",
+      "objets": [
+        "grainedefleurededragon",
+        "gemdelafleurededragon"
+      ]
+    },
+    {
+      "titre": "Aetheria",
+      "texte": "500 PV. Un être céleste... À toi de découvrir où il vit.",
+      "mob": "aetheria"
+    }
+  ]
+}
