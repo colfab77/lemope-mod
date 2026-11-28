@@ -160,13 +160,54 @@ public class EmpereurdessquelettesEntity extends Lemopemodv2ModElements.ModEleme
 		}
 
 		@Override
+		public net.minecraft.util.SoundEvent getAmbientSound() {
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.ambient"));
+		}
+
+		@Override
+		protected float getSoundPitch() {
+			return (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 0.7F;
+		}
+
+		@Override
+		protected float getSoundVolume() {
+			return 2.0F;
+		}
+
+		@Override
+		public boolean isNonBoss() {
+			return false;
+		}
+
+		private final net.minecraft.world.server.ServerBossInfo bossInfo = new net.minecraft.world.server.ServerBossInfo(this.getDisplayName(),
+				net.minecraft.world.BossInfo.Color.YELLOW, net.minecraft.world.BossInfo.Overlay.NOTCHED_10);
+
+		@Override
+		public void addTrackingPlayer(net.minecraft.entity.player.ServerPlayerEntity player) {
+			super.addTrackingPlayer(player);
+			this.bossInfo.addPlayer(player);
+		}
+
+		@Override
+		public void removeTrackingPlayer(net.minecraft.entity.player.ServerPlayerEntity player) {
+			super.removeTrackingPlayer(player);
+			this.bossInfo.removePlayer(player);
+		}
+
+		@Override
+		public void updateAITasks() {
+			super.updateAITasks();
+			this.bossInfo.setPercent(this.getHealth() / this.getMaxHealth());
+		}
+
+		@Override
 		public net.minecraft.util.SoundEvent getHurtSound(DamageSource ds) {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.hurt"));
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getDeathSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.death"));
 		}
 
 		@Override
