@@ -2082,9 +2082,8 @@ public class ProcedurechangementitemdansguiaffichagerecompenceProcedure {
 				}
 			}.start(world, (int) 100);
 		} else {
-			Lemopemodv2ModVariables.MapVariables
-					.get(world).timer_table_tortue_recompence = (Lemopemodv2ModVariables.pv(entity).timer_table_tortue_recompence - 1);
-			Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+			Lemopemodv2ModVariables.pv(entity).timer_table_tortue_recompence = (Lemopemodv2ModVariables.pv(entity).timer_table_tortue_recompence - 1);
+			Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 		}
 	}
 }

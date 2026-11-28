@@ -91,37 +91,37 @@ public class MananecromancienProcedure {
 					if (entity.isSneaking()) {
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 						entity.getPersistentData().putDouble("mana_necromancien", (entity.getPersistentData().getDouble("mana_necromancien") + 4));
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 					} else {
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 						entity.getPersistentData().putDouble("mana_necromancien", (entity.getPersistentData().getDouble("mana_necromancien") + 3));
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 					}
 				} else {
 					if (entity.isSneaking()) {
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 						entity.getPersistentData().putDouble("mana_necromancien", (entity.getPersistentData().getDouble("mana_necromancien") + 7));
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 					} else {
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 						entity.getPersistentData().putDouble("mana_necromancien", (entity.getPersistentData().getDouble("mana_necromancien") + 5));
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 					}
 				}
 			} else {
@@ -139,37 +139,37 @@ public class MananecromancienProcedure {
 					if (entity.isSneaking()) {
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 						entity.getPersistentData().putDouble("mana_necromancien", (entity.getPersistentData().getDouble("mana_necromancien") + 2));
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 					} else {
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 						entity.getPersistentData().putDouble("mana_necromancien", (entity.getPersistentData().getDouble("mana_necromancien") + 1));
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 					}
 				} else {
 					if (entity.isSneaking()) {
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 						entity.getPersistentData().putDouble("mana_necromancien", (entity.getPersistentData().getDouble("mana_necromancien") + 3));
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 					} else {
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 						entity.getPersistentData().putDouble("mana_necromancien", (entity.getPersistentData().getDouble("mana_necromancien") + 2));
 						Lemopemodv2ModVariables.pv(entity).mana_necromancien = (entity.getPersistentData()
 								.getDouble("mana_necromancien"));
-						Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+						Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 					}
 				}
 			} else {

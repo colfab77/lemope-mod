@@ -47,7 +47,7 @@ public class JoeurrejoinsjeumettretributtortueProcedure {
 		Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 		Lemopemodv2ModVariables.pv(entity).procahin_palier_prestige_tortue = (entity.getPersistentData()
 				.getDouble("procahin_palier_prestige_tortue"));
-		Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
+		Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 		Lemopemodv2ModVariables.pv(entity).nv_tortue = (entity.getPersistentData().getDouble("nv_tortue"));
 		Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 		Lemopemodv2ModVariables.pv(entity).palier_prestige_tortue = (entity.getPersistentData().getBoolean("palier_prestige_tortue"));
