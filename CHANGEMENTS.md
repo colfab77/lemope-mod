@@ -79,3 +79,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Un seul HUD nécromancien (remplace 2 overlays et 56 procédures) : à droite de la barre d'objets, mana exact (ex. 620/800)
   avec barre continue, les 2 sorts du bâton, les pièces d'armure squelettique portées, l'amulette de mana.
 - Le compteur de la dague de sacrifice s'affiche sous le viseur.
+
+## Lot 5 : réputation au combat
+- Tuer une tortue (membre de la tribu) : -50 points de réputation.
+- Tuer un Tribulon ou un Glacies : +10 points (seulement si on fait partie de la tribu).
