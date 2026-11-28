@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/squeletteblockentier"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/squeletteblockentier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/squeletteblockentier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/squeletteblockentier",
+      "y": 270
+    }
+  }
+}

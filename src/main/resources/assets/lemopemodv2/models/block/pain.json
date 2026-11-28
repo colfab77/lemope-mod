@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/pain",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_pain",
+    "particle": "lemopemodv2:blocks/texture_pain",
+    "0": "lemopemodv2:blocks/texture_pain"
+  }
+}

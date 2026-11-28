@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/knight_sword",
+  "textures": {
+    "0": "lemopemodv2:blocks/knight_sword_texture",
+    "particle": "lemopemodv2:items/knight_sword_texture"
+  }
+}

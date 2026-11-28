@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/texture_block_de_cuivre",
+    "up": "lemopemodv2:blocks/texture_block_de_cuivre",
+    "north": "lemopemodv2:blocks/texture_block_de_cuivre",
+    "east": "lemopemodv2:blocks/texture_block_de_cuivre",
+    "south": "lemopemodv2:blocks/texture_block_de_cuivre",
+    "west": "lemopemodv2:blocks/texture_block_de_cuivre",
+    "particle": "lemopemodv2:blocks/texture_block_de_cuivre"
+  }
+}

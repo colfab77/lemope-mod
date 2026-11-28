@@ -1,0 +1,6 @@
+{
+  "parent": "block/button_pressed",
+  "textures": {
+    "texture": "lemopemodv2:blocks/cerisier_planks"
+  }
+}

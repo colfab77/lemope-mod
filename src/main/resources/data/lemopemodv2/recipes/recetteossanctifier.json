@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:bone_meal"
+    },
+    "1": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "2": {
+      "item": "minecraft:bone_meal"
+    },
+    "3": {
+      "item": "minecraft:bone_meal"
+    },
+    "4": {
+      "item": "minecraft:bone"
+    },
+    "5": {
+      "item": "minecraft:bone_meal"
+    },
+    "6": {
+      "item": "minecraft:bone_meal"
+    },
+    "7": {
+      "item": "minecraft:bone_meal"
+    },
+    "8": {
+      "item": "minecraft:bone_meal"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:ossanctifier",
+    "count": 1
+  }
+}

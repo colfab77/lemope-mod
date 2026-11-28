@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/bloc_de_portail_arcanum-mortem",
+  "textures": {
+    "all": "lemopemodv2:blocks/bloc_de_portail",
+    "particle": "lemopemodv2:blocks/bloc_de_portail",
+    "1": "lemopemodv2:blocks/bloc_de_portail"
+  }
+}

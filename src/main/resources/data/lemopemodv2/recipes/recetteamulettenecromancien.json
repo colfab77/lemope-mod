@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:gold_ingot"
+    },
+    "1": {
+      "item": "lemopemodv2:bouteildemananecromancien"
+    },
+    "2": {
+      "item": "minecraft:gold_ingot"
+    },
+    "3": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "4": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "5": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "6": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "7": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "8": {
+      "item": "lemopemodv2:blackstone"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:amulettemananecromancien",
+    "count": 1
+  }
+}

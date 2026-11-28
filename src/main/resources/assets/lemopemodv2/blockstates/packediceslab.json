@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/packediceslab"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/packediceslab_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/packediceslab_full"
+    }
+  }
+}

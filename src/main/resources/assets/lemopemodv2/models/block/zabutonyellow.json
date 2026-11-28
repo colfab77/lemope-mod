@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/zabuton_yellow",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_zabuton__yellow",
+    "particle": "lemopemodv2:blocks/texture_zabuton__yellow",
+    "0": "lemopemodv2:blocks/texture_zabuton__yellow"
+  }
+}

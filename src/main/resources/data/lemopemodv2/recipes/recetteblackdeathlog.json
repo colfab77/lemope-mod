@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_log"
+    },
+    {
+      "item": "lemopemodv2:ossanctifier"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:blackdeathlog",
+    "count": 1
+  }
+}

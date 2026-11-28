@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "lemopemodv2:blocks/fleure_rouge_3",
+    "particle": "lemopemodv2:blocks/fleure_rouge_3"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:cerisier_planks"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:cerisier_button",
+    "count": 1
+  }
+}

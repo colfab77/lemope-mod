@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="Academic Free License v3.0"
+
+[[mods]]
+modId="lemopemodv2"
+version="${file.jarVersion}"
+displayName="Lemope"
+credits="Created using mod maker MCreator - https://mcreator.net/about"
+displayURL="https://mcreator.net"
+authors="fabie, MCreator"
+
+[[dependencies.lemopemodv2]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5]"
+    ordering="NONE"
+    side="BOTH"
+
+
+
+[[dependencies.lemopemodv2]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[3.0.40,)"
+    ordering="NONE"
+    side="BOTH"
+

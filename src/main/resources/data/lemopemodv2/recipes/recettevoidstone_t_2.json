@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:gold_ingot"
+    },
+    "1": {
+      "item": "lemopemodv2:blackcobblestone"
+    },
+    "2": {
+      "item": "lemopemodv2:pieceempereurdessquelettes_2"
+    },
+    "3": {
+      "item": "lemopemodv2:blackcobblestone"
+    },
+    "4": {
+      "item": "lemopemodv2:voidestone"
+    },
+    "5": {
+      "item": "lemopemodv2:blackcobblestone"
+    },
+    "6": {
+      "item": "lemopemodv2:pieceempereurdessquelettes_2"
+    },
+    "7": {
+      "item": "lemopemodv2:blackcobblestone"
+    },
+    "8": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:voidestonet_2",
+    "count": 1
+  }
+}

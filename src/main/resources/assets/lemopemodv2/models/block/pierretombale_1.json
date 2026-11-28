@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/pierre_tombale_1",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_pierre_rombale_1",
+    "particle": "lemopemodv2:blocks/texture_pierre_rombale_1",
+    "0": "lemopemodv2:blocks/texture_pierre_rombale_1"
+  }
+}

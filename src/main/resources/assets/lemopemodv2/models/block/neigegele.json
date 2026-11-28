@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "lemopemodv2:blocks/neige_gele",
+    "particle": "lemopemodv2:blocks/neige_gele"
+  }
+}

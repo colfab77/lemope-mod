@@ -1,0 +1,7 @@
+{
+  "parent": "block/fence_side",
+  "textures": {
+    "texture": "lemopemodv2:blocks/cocotier_planks",
+    "particle": "lemopemodv2:blocks/cocotier_planks"
+  }
+}

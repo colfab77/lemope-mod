@@ -1,0 +1,7 @@
+{
+  "parent": "block/door_top_rh",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/porte_cerisier_1",
+    "top": "lemopemodv2:blocks/porte_cerisier_2"
+  }
+}

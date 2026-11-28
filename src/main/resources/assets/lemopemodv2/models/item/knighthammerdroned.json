@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/hammer_knight",
+  "textures": {
+    "2": "lemopemodv2:blocks/knight_hammer_texture",
+    "particle": "lemopemodv2:items/knight_hammer_texture"
+  }
+}

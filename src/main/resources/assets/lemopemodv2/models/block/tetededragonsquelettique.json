@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/dragon_squelette_tete",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_dragon",
+    "particle": "lemopemodv2:blocks/texture_dragon",
+    "0": "lemopemodv2:blocks/texture_dragon"
+  }
+}

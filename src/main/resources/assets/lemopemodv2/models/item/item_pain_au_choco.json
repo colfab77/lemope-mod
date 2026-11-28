@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/pain_au_choco",
+  "textures": {
+    "0": "lemopemodv2:blocks/texture_pain_au_choco",
+    "particle": "lemopemodv2:items/texture_pain_au_choco"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/bush_gogiphase1",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_bush_gogiphase1",
+    "particle": "lemopemodv2:blocks/texture_bush_gogiphase1",
+    "4": "lemopemodv2:blocks/texture_bush_gogiphase1"
+  }
+}

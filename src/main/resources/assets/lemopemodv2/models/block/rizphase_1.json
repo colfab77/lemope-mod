@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "lemopemodv2:blocks/riz_phase1",
+    "particle": "lemopemodv2:blocks/riz_phase1"
+  }
+}

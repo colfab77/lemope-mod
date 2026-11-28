@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/zabuton_magenta",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_zabuton__magenta",
+    "particle": "lemopemodv2:blocks/texture_zabuton__magenta",
+    "0": "lemopemodv2:blocks/texture_zabuton__magenta"
+  }
+}

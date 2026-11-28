@@ -1,0 +1,7 @@
+{
+  "parent": "block/fence_post",
+  "textures": {
+    "texture": "lemopemodv2:blocks/black_death_plank",
+    "particle": "lemopemodv2:blocks/black_death_plank"
+  }
+}

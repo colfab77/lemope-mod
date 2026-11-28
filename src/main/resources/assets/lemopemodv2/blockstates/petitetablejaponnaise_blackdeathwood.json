@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/petitetablejaponnaise_blackdeathwood"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/petitetablejaponnaise_blackdeathwood",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/petitetablejaponnaise_blackdeathwood",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/petitetablejaponnaise_blackdeathwood",
+      "y": 270
+    }
+  }
+}

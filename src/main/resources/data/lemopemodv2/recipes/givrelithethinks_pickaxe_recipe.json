@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    " 4 ",
+    " 7 "
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "1": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "2": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "4": {
+      "item": "minecraft:stick"
+    },
+    "7": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:givrelithethinks_pickaxe",
+    "count": 1
+  }
+}

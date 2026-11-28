@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/eclaire_au_choco"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/eclaire_au_choco",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/eclaire_au_choco",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/eclaire_au_choco",
+      "y": 270
+    }
+  }
+}

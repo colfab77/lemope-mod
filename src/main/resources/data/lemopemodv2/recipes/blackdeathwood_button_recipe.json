@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:blackdeathwood_planks"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:blackdeathwood_button",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/oeuf_papillon",
+  "textures": {
+    "0": "lemopemodv2:blocks/texture_oeuf_papillon",
+    "particle": "lemopemodv2:items/texture_oeuf_papillon"
+  }
+}

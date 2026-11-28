@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=upper": {
+      "model": "lemopemodv2:block/avalvivantjaune"
+    },
+    "half=lower": {
+      "model": "lemopemodv2:block/avalvivantjaune_bottom"
+    }
+  }
+}

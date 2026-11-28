@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "1": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "2": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "3": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "4": {
+      "item": "minecraft:bone_block"
+    },
+    "5": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "6": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "7": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "8": {
+      "item": "lemopemodv2:sangtereitem"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:blackboneblock",
+    "count": 1
+  }
+}

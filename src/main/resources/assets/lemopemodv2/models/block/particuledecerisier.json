@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/feilledecerisierausol",
+  "textures": {
+    "all": "lemopemodv2:blocks/cerisier_leaves",
+    "particle": "lemopemodv2:blocks/cerisier_leaves",
+    "0": "lemopemodv2:blocks/cerisier_leaves"
+  }
+}

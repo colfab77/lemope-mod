@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/black_stones_slab"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/black_stones_slab_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/black_stones_slab_full"
+    }
+  }
+}

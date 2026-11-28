@@ -1,0 +1,10 @@
+{
+  "parent": "lemopemodv2:custom/pancarte_builder",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_pancarte_builder",
+    "particle": "lemopemodv2:blocks/texture_pancarte_builder",
+    "0": "lemopemodv2:blocks/texture_pancarte_builder",
+    "1": "lemopemodv2:blocks/texture_pancarte_builder",
+    "4": "lemopemodv2:blocks/texture_pancarte_builder"
+  }
+}

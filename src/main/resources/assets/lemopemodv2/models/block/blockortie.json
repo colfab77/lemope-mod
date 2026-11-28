@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/block_ortie_haut",
+    "up": "lemopemodv2:blocks/block_ortie_haut",
+    "north": "lemopemodv2:blocks/block_ortie_cote",
+    "east": "lemopemodv2:blocks/block_ortie_cote",
+    "south": "lemopemodv2:blocks/block_ortie_cote",
+    "west": "lemopemodv2:blocks/block_ortie_cote",
+    "particle": "lemopemodv2:blocks/block_ortie_haut"
+  }
+}

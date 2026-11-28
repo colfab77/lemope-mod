@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lemopemodv2:items/curse_stone_of_the_god"
+  }
+}

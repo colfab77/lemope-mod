@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "01",
+    "23"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:cerisier_log"
+    },
+    "1": {
+      "item": "lemopemodv2:cerisier_log"
+    },
+    "2": {
+      "item": "lemopemodv2:cerisier_log"
+    },
+    "3": {
+      "item": "lemopemodv2:cerisier_log"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cerisier_wood",
+    "count": 3
+  }
+}

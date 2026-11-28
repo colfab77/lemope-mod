@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "1": {
+      "item": "lemopemodv2:blockdecuivre"
+    },
+    "2": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "3": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "4": {
+      "item": "minecraft:brewing_stand"
+    },
+    "5": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "6": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "7": {
+      "item": "lemopemodv2:blockdecuivre"
+    },
+    "8": {
+      "item": "lemopemodv2:coopperingot"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:alambic",
+    "count": 1
+  }
+}

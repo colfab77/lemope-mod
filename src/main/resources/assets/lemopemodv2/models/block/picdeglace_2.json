@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "lemopemodv2:blocks/pic_de_glace_2",
+    "particle": "lemopemodv2:blocks/pic_de_glace_2"
+  }
+}

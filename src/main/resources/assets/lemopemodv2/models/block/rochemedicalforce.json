@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/roche_medical_de_force",
+    "up": "lemopemodv2:blocks/roche_medical_de_force",
+    "north": "lemopemodv2:blocks/roche_medical_de_force",
+    "east": "lemopemodv2:blocks/roche_medical_de_force",
+    "south": "lemopemodv2:blocks/roche_medical_de_force",
+    "west": "lemopemodv2:blocks/roche_medical_de_force",
+    "particle": "lemopemodv2:blocks/roche_medical_de_force"
+  }
+}

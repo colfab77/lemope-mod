@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "lemopemodv2:block/blackdeathwood_pressure_plate"
+    },
+    "powered=true": {
+      "model": "lemopemodv2:block/blackdeathwood_pressure_plate_down"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.mini_yeti",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "all",
+					"pivot": [0, 7, 0]
+				},
+				{
+					"name": "body",
+					"parent": "all",
+					"pivot": [0, 11, 0],
+					"cubes": [
+						{"origin": [-6, 4, -3], "size": [12, 14, 6], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "roreille",
+					"parent": "body",
+					"pivot": [-5.5, 17, -0.5],
+					"cubes": [
+						{"origin": [-6.5, 15, -2], "size": [2, 8, 3], "pivot": [-4.5, 17, -0.5], "rotation": [-32.41063, -2.30644, -24.43745], "uv": [0, 20]},
+						{"origin": [-6, 23, -2], "size": [1, 4, 1], "pivot": [-4.5, 17, -0.5], "rotation": [-32.41063, -2.30644, -24.43745], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "loreille",
+					"parent": "body",
+					"pivot": [5.5, 17, -0.5],
+					"cubes": [
+						{"origin": [5, 23, -2], "size": [1, 4, 1], "pivot": [4.5, 17, -0.5], "rotation": [-32.41063, 2.30644, 24.43745], "uv": [0, 0], "mirror": true},
+						{"origin": [4.5, 15, -2], "size": [2, 8, 3], "pivot": [4.5, 17, -0.5], "rotation": [-32.41063, 2.30644, 24.43745], "uv": [0, 20], "mirror": true}
+					]
+				},
+				{
+					"name": "lleg",
+					"parent": "all",
+					"pivot": [-3, 4, 0],
+					"cubes": [
+						{"origin": [-5, 0, -1.5], "size": [4, 4, 3], "uv": [10, 20]}
+					]
+				},
+				{
+					"name": "rleg",
+					"parent": "all",
+					"pivot": [3, 4, 0],
+					"cubes": [
+						{"origin": [1, 0, -1.5], "size": [4, 4, 3], "uv": [10, 20], "mirror": true}
+					]
+				},
+				{
+					"name": "rarm",
+					"parent": "all",
+					"pivot": [-6, 10, 0],
+					"cubes": [
+						{"origin": [-8, 5, -1], "size": [2, 6, 2], "uv": [0, 31]}
+					]
+				},
+				{
+					"name": "larm",
+					"parent": "all",
+					"pivot": [6, 10, 0],
+					"cubes": [
+						{"origin": [6, 5, -1], "size": [2, 6, 2], "uv": [0, 31], "mirror": true}
+					]
+				}
+			]
+		}
+	]
+}

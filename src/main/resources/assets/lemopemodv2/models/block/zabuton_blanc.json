@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/zabuton_blanc",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_zabuton__blanc",
+    "particle": "lemopemodv2:blocks/texture_zabuton__blanc",
+    "0": "lemopemodv2:blocks/texture_zabuton__blanc"
+  }
+}

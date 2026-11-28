@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/black_stone_bricks",
+    "top": "lemopemodv2:blocks/black_stone_bricks",
+    "side": "lemopemodv2:blocks/black_stone_bricks"
+  }
+}

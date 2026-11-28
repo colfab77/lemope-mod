@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "1": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "2": {
+      "item": "lemopemodv2:blackstone"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:black_stones_slab",
+    "count": 1
+  }
+}

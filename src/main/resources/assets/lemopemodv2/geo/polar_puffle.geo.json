@@ -1,0 +1,105 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.polar_puffle",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "all",
+					"pivot": [0, 10, 0]
+				},
+				{
+					"name": "head",
+					"parent": "all",
+					"pivot": [0, 11.5, -3],
+					"cubes": [
+						{"origin": [-3, 10, -7], "size": [6, 7, 4], "uv": [42, 49]}
+					]
+				},
+				{
+					"name": "bec",
+					"parent": "head",
+					"pivot": [0, 12.5, -7.5],
+					"cubes": [
+						{"origin": [-2.5, 12, -20], "size": [5, 1, 13], "uv": [21, 0]}
+					]
+				},
+				{
+					"name": "machoire",
+					"parent": "bec",
+					"pivot": [0, 11.41667, -6.83333],
+					"cubes": [
+						{"origin": [-2.5, 11, -20], "size": [5, 1, 13], "uv": [27, 27]},
+						{"origin": [-1.5, 4, -19], "size": [3, 7, 15], "uv": [0, 0]},
+						{"origin": [-0.5, 1, -18], "size": [1, 3, 12], "uv": [28, 49]}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "all",
+					"pivot": [0, 10, 3],
+					"cubes": [
+						{"origin": [-4, 7, -3], "size": [8, 6, 12], "uv": [0, 22]}
+					]
+				},
+				{
+					"name": "rwind",
+					"parent": "all",
+					"pivot": [3.75, 10, 3],
+					"cubes": [
+						{"origin": [4, 9, -1], "size": [12, 2, 8], "uv": [0, 41]}
+					]
+				},
+				{
+					"name": "rwind2",
+					"parent": "rwind",
+					"pivot": [15.75, 10, 2.5],
+					"cubes": [
+						{"origin": [16, 9.5, -1], "size": [12, 1, 7], "uv": [44, 0]}
+					]
+				},
+				{
+					"name": "lwind",
+					"parent": "all",
+					"pivot": [-3.75, 10, 3],
+					"cubes": [
+						{"origin": [-16, 9, -1], "size": [12, 2, 8], "uv": [28, 14]}
+					]
+				},
+				{
+					"name": "lwind2",
+					"parent": "lwind",
+					"pivot": [-15.75, 10, 2.5],
+					"cubes": [
+						{"origin": [-28, 9.5, -1], "size": [12, 1, 7], "uv": [32, 41]}
+					]
+				},
+				{
+					"name": "rlegs",
+					"parent": "all",
+					"pivot": [2, 9.5, 8.75],
+					"cubes": [
+						{"origin": [1.5, 9.5, 9], "size": [1, 1, 2], "uv": [0, 6]},
+						{"origin": [0.5, 7.5, 11], "size": [3, 3, 0], "uv": [0, 3]}
+					]
+				},
+				{
+					"name": "legs",
+					"parent": "all",
+					"pivot": [-2, 9.5, 8.75],
+					"cubes": [
+						{"origin": [-2.5, 9.5, 9], "size": [1, 1, 2], "uv": [4, 4]},
+						{"origin": [-3.5, 7.5, 11], "size": [3, 3, 0], "uv": [0, 0]}
+					]
+				}
+			]
+		}
+	]
+}

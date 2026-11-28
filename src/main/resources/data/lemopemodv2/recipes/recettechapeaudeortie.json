@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " 1 ",
+    "345"
+  ],
+  "key": {
+    "1": {
+      "item": "lemopemodv2:blockortie"
+    },
+    "3": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "4": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "5": {
+      "item": "lemopemodv2:fibreortie"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:chapeaudeortie_helmet",
+    "count": 1
+  }
+}

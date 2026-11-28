@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " 1 ",
+    "345",
+    "678"
+  ],
+  "key": {
+    "1": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "3": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "4": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "5": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "6": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "7": {
+      "item": "lemopemodv2:blackstone"
+    },
+    "8": {
+      "item": "lemopemodv2:blackstone"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:pierretombale_2",
+    "count": 1
+  }
+}

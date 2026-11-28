@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/iceslab"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/iceslab_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/iceslab_full"
+    }
+  }
+}

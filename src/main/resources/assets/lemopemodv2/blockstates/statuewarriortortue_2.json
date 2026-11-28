@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/statuewarriortortue_2"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/statuewarriortortue_2",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/statuewarriortortue_2",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/statuewarriortortue_2",
+      "y": 270
+    }
+  }
+}

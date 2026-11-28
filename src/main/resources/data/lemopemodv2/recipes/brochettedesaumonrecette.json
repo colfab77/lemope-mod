@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0  ",
+    " 4 ",
+    "  8"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:cooked_salmon"
+    },
+    "4": {
+      "item": "minecraft:stick"
+    },
+    "8": {
+      "item": "minecraft:cooked_salmon"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:brochettedesaumon",
+    "count": 1
+  }
+}

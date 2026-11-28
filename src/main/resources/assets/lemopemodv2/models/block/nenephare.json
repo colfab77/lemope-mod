@@ -1,0 +1,9 @@
+{
+  "parent": "lemopemodv2:custom/nenuphare",
+  "textures": {
+    "all": "lemopemodv2:blocks/nenuphare",
+    "particle": "lemopemodv2:blocks/nenuphare",
+    "0": "lemopemodv2:blocks/nenuphare",
+    "missing": "lemopemodv2:blocks/nenuphare"
+  }
+}

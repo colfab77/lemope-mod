@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/black_cracked_stone_bricks",
+    "up": "lemopemodv2:blocks/black_cracked_stone_bricks",
+    "north": "lemopemodv2:blocks/black_cracked_stone_bricks",
+    "east": "lemopemodv2:blocks/black_cracked_stone_bricks",
+    "south": "lemopemodv2:blocks/black_cracked_stone_bricks",
+    "west": "lemopemodv2:blocks/black_cracked_stone_bricks",
+    "particle": "lemopemodv2:blocks/black_cracked_stone_bricks"
+  }
+}

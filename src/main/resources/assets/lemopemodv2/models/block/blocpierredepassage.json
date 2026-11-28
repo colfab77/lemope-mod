@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/bloc_traversable_pierre_de_passage",
+    "up": "lemopemodv2:blocks/bloc_traversable_pierre_de_passage",
+    "north": "lemopemodv2:blocks/bloc_traversable_pierre_de_passage",
+    "east": "lemopemodv2:blocks/bloc_traversable_pierre_de_passage",
+    "south": "lemopemodv2:blocks/bloc_traversable_pierre_de_passage",
+    "west": "lemopemodv2:blocks/bloc_traversable_pierre_de_passage",
+    "particle": "lemopemodv2:blocks/bloc_traversable_pierre_de_passage"
+  }
+}

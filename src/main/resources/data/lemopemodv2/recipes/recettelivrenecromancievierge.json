@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "1": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "2": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "3": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "4": {
+      "item": "minecraft:book"
+    },
+    "5": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "6": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "7": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "8": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:livrenecromancievierge",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:chiseled_stone_bricks"
+    },
+    {
+      "item": "lemopemodv2:cendreossanctifeir"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:blackstonebrickshaut",
+    "count": 1
+  }
+}

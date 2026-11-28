@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " 12",
+    " 45",
+    "6  "
+  ],
+  "key": {
+    "1": {
+      "item": "minecraft:iron_ingot"
+    },
+    "2": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "4": {
+      "item": "lemopemodv2:blackdeathlog"
+    },
+    "5": {
+      "item": "minecraft:iron_ingot"
+    },
+    "6": {
+      "item": "lemopemodv2:blackdeathlog"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:batonnecromancien_1",
+    "count": 1
+  }
+}

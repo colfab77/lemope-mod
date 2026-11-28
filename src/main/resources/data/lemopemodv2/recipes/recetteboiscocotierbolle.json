@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:woodplank"
+    },
+    {
+      "tag": "forge:woodplank"
+    },
+    {
+      "tag": "forge:woodslabs"
+    }
+  ],
+  "result": {
+    "item": "minecraft:bowl",
+    "count": 3
+  }
+}

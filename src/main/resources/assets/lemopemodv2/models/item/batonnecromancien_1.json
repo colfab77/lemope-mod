@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/baton_de_necromancien_restilage",
+  "textures": {
+    "0": "lemopemodv2:blocks/texture_baton_necromancien_restilage",
+    "particle": "lemopemodv2:items/texture_baton_necromancien_restilage"
+  }
+}

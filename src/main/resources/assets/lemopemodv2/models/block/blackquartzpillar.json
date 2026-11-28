@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/black_quartz_pillar_top",
+    "up": "lemopemodv2:blocks/black_quartz_pillar_top",
+    "north": "lemopemodv2:blocks/black_quartz_pillar",
+    "east": "lemopemodv2:blocks/black_quartz_pillar",
+    "south": "lemopemodv2:blocks/black_quartz_pillar",
+    "west": "lemopemodv2:blocks/black_quartz_pillar",
+    "particle": "lemopemodv2:blocks/black_quartz_pillar_top"
+  }
+}

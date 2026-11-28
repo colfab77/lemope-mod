@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0  ",
+    "34 ",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "3": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "4": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "6": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "7": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "8": {
+      "item": "lemopemodv2:cocotier_planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cocotier_stairs",
+    "count": 4
+  }
+}

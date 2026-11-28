@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/blackdeathwood_slab"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/blackdeathwood_slab_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/blackdeathwood_slab_full"
+    }
+  }
+}

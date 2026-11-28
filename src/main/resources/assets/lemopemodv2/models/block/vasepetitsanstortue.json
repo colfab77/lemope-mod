@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/vase_petit_tortue",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_vase_tortue_petit_sans",
+    "particle": "lemopemodv2:blocks/texture_vase_tortue_petit_sans",
+    "0": "lemopemodv2:blocks/texture_vase_tortue_petit_sans"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/bombe1_item",
+  "textures": {
+    "0": "lemopemodv2:blocks/texturebombs1",
+    "particle": "lemopemodv2:items/texturebombs1"
+  }
+}

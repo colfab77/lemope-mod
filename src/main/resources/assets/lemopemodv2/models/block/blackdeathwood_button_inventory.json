@@ -1,0 +1,6 @@
+{
+  "parent": "block/button_inventory",
+  "textures": {
+    "texture": "lemopemodv2:blocks/black_death_plank"
+  }
+}

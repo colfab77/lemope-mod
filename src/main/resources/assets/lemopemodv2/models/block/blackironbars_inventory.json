@@ -1,0 +1,7 @@
+{
+  "parent": "block/wall_inventory",
+  "textures": {
+    "wall": "lemopemodv2:blocks/black_iron_bars",
+    "particle": "lemopemodv2:blocks/black_iron_bars"
+  }
+}

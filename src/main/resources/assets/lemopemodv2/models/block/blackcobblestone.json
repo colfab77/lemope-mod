@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/black_cobblestone",
+    "up": "lemopemodv2:blocks/black_cobblestone",
+    "north": "lemopemodv2:blocks/black_cobblestone",
+    "east": "lemopemodv2:blocks/black_cobblestone",
+    "south": "lemopemodv2:blocks/black_cobblestone",
+    "west": "lemopemodv2:blocks/black_cobblestone",
+    "particle": "lemopemodv2:blocks/black_cobblestone"
+  }
+}

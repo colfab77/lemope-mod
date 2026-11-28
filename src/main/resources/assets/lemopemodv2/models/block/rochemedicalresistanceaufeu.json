@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/roche_medical_resistance_au_feu",
+    "up": "lemopemodv2:blocks/roche_medical_resistance_au_feu",
+    "north": "lemopemodv2:blocks/roche_medical_resistance_au_feu",
+    "east": "lemopemodv2:blocks/roche_medical_resistance_au_feu",
+    "south": "lemopemodv2:blocks/roche_medical_resistance_au_feu",
+    "west": "lemopemodv2:blocks/roche_medical_resistance_au_feu",
+    "particle": "lemopemodv2:blocks/roche_medical_resistance_au_feu"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/lame_double_faux",
+  "textures": {
+    "1": "lemopemodv2:blocks/texture_lame_doube_faux",
+    "particle": "lemopemodv2:items/texture_lame_doube_faux"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/fauchard",
+  "textures": {
+    "0": "lemopemodv2:blocks/fauchard_texture",
+    "particle": "lemopemodv2:items/fauchard_texture"
+  }
+}

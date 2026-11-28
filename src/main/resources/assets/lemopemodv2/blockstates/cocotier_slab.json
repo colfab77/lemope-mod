@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/cocotier_slab"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/cocotier_slab_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/cocotier_slab_full"
+    }
+  }
+}

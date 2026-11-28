@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/epee_argent_eternel",
+  "textures": {
+    "0": "lemopemodv2:blocks/texture_epee_argent_eternel",
+    "particle": "lemopemodv2:items/texture_epee_argent_eternel"
+  }
+}

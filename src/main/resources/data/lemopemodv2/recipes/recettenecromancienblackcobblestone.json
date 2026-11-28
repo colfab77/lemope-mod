@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "lemopemodv2:cendreossanctifeir"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:blackcobblestone",
+    "count": 1
+  }
+}

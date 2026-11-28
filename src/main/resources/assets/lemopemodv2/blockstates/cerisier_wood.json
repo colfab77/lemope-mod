@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "lemopemodv2:block/cerisier_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "lemopemodv2:block/cerisier_wood"
+    },
+    "axis=z": {
+      "model": "lemopemodv2:block/cerisier_wood",
+      "x": 90
+    }
+  }
+}

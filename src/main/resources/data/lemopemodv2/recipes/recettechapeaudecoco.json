@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " 1 ",
+    "345"
+  ],
+  "key": {
+    "1": {
+      "item": "lemopemodv2:blocdefibredenoixdecoco"
+    },
+    "3": {
+      "item": "lemopemodv2:fibredecoco"
+    },
+    "4": {
+      "item": "lemopemodv2:fibredecoco"
+    },
+    "5": {
+      "item": "lemopemodv2:fibredecoco"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:chapeaudecoco_helmet",
+    "count": 1
+  }
+}

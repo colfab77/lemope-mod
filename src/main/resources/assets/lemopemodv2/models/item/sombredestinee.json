@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/sombre_destinee",
+  "textures": {
+    "0": "lemopemodv2:blocks/texture_sombre_destinee",
+    "particle": "lemopemodv2:items/texture_sombre_destinee"
+  }
+}

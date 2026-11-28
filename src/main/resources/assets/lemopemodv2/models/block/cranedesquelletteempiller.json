@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/block_de_crane_empiller",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_block_de_crane_empiller",
+    "particle": "lemopemodv2:blocks/texture_block_de_crane_empiller",
+    "1": "lemopemodv2:blocks/texture_block_de_crane_empiller"
+  }
+}

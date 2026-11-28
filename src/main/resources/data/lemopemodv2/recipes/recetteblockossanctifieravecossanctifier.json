@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "1": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "2": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "3": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "4": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "5": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "6": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "7": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "8": {
+      "item": "lemopemodv2:ossanctifier"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:blackboneblock",
+    "count": 1
+  }
+}

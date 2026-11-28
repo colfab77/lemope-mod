@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:feuilleortie"
+    },
+    "1": {
+      "item": "lemopemodv2:feuilleortie"
+    },
+    "2": {
+      "item": "lemopemodv2:feuilleortie"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:fibreortie",
+    "count": 3
+  }
+}

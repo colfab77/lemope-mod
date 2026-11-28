@@ -1,0 +1,55 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.escargot_polaire",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "all",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "body",
+					"parent": "all",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-2.5, 0, -13], "size": [5, 5, 5], "uv": [0, 0]},
+						{"origin": [-1.5, 5, -13], "size": [1, 2, 5], "uv": [7, 12]},
+						{"origin": [0.5, 5, -13], "size": [1, 2, 5], "uv": [0, 10]},
+						{"origin": [-3, 1, -8], "size": [6, 1, 20], "uv": [40, 22]},
+						{"origin": [-5, 0, -8], "size": [10, 1, 21], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "caquille",
+					"parent": "all",
+					"pivot": [-3.95077, 1.3444, 0.5],
+					"cubes": [
+						{"origin": [3.04923, 0.9694, -7], "size": [3, 7, 15], "uv": [29, 43]},
+						{"origin": [0.04923, 0.9694, -7], "size": [3, 6, 15], "uv": [41, 0]},
+						{"origin": [-5.95077, 0.9694, -7], "size": [3, 2, 15], "uv": [0, 56]},
+						{"origin": [-2.95077, 0.9694, -7], "size": [3, 4, 15], "uv": [50, 50]}
+					]
+				},
+				{
+					"name": "coquille",
+					"parent": "caquille",
+					"pivot": [-3.5, 9, 0.66667],
+					"rotation": [0, 0, -32.5],
+					"cubes": [
+						{"origin": [-11, 3, -7], "size": [15, 4, 15], "uv": [0, 22]},
+						{"origin": [-9, 7, -5], "size": [11, 4, 11], "uv": [0, 41]},
+						{"origin": [-7, 11, -3], "size": [7, 4, 7], "uv": [66, 0]}
+					]
+				}
+			]
+		}
+	]
+}

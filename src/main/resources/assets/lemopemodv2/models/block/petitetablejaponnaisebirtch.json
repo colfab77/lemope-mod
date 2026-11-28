@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/petite_table_japonnaise_birtch",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_petite_table_japonnaise_birtch",
+    "particle": "lemopemodv2:blocks/texture_petite_table_japonnaise_birtch",
+    "1": "lemopemodv2:blocks/texture_petite_table_japonnaise_birtch"
+  }
+}

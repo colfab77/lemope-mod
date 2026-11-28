@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/statue_tortue_warrior_2",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_statue_tortue_warrior_2",
+    "particle": "lemopemodv2:blocks/stone",
+    "0": "lemopemodv2:blocks/texture_statue_tortue_warrior_2"
+  }
+}

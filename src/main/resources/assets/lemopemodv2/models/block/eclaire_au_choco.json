@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/eclaire_au_chocolat",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_eclaire_au_choco",
+    "particle": "lemopemodv2:blocks/texture_eclaire_au_choco",
+    "0": "lemopemodv2:blocks/texture_eclaire_au_choco"
+  }
+}

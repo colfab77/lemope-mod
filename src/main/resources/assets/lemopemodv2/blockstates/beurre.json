@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/beurre"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/beurre",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/beurre",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/beurre",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:irisbleu"
+    },
+    "1": {
+      "item": "lemopemodv2:rochemedicalforce"
+    },
+    "2": {
+      "item": "lemopemodv2:irisbleu"
+    },
+    "3": {
+      "item": "lemopemodv2:rochemedicalsanter"
+    },
+    "4": {
+      "item": "lemopemodv2:avalvivantbleu"
+    },
+    "5": {
+      "item": "lemopemodv2:rochemedicaldespeed"
+    },
+    "6": {
+      "item": "lemopemodv2:irisbleu"
+    },
+    "7": {
+      "item": "lemopemodv2:rochemedicalresistanceaufeu"
+    },
+    "8": {
+      "item": "lemopemodv2:irisbleu"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:tabletteanciennedestortues",
+    "count": 1
+  }
+}

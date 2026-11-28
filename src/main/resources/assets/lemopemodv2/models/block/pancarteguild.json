@@ -1,0 +1,10 @@
+{
+  "parent": "lemopemodv2:custom/pancarte_guild",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_pancarte_guild",
+    "particle": "lemopemodv2:blocks/texture_pancarte_guild",
+    "0": "lemopemodv2:blocks/texture_pancarte_guild",
+    "1": "lemopemodv2:blocks/texture_pancarte_guild",
+    "4": "lemopemodv2:blocks/texture_pancarte_guild"
+  }
+}

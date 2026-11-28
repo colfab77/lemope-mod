@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/sand_crystal",
+    "up": "lemopemodv2:blocks/sand_crystal",
+    "north": "lemopemodv2:blocks/sand_crystal",
+    "east": "lemopemodv2:blocks/sand_crystal",
+    "south": "lemopemodv2:blocks/sand_crystal",
+    "west": "lemopemodv2:blocks/sand_crystal",
+    "particle": "lemopemodv2:blocks/sand_crystal"
+  }
+}

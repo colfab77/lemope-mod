@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/pizza",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_pizza",
+    "particle": "lemopemodv2:blocks/texture_pizza",
+    "0": "lemopemodv2:blocks/texture_pizza"
+  }
+}

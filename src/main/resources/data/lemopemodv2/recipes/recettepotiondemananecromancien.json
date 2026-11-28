@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "1": {
+      "item": "minecraft:potion"
+    },
+    "2": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "3": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "4": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "5": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "6": {
+      "item": "lemopemodv2:feuilleortie"
+    },
+    "7": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "8": {
+      "item": "lemopemodv2:feuilleortie"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:bouteildemananecromancien",
+    "count": 1
+  }
+}

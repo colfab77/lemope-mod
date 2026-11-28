@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/poterie_des_tortues_reine",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_poterie_des_tortues_reine",
+    "particle": "lemopemodv2:blocks/texture_poterie_des_tortues_reine",
+    "0": "lemopemodv2:blocks/texture_poterie_des_tortues_reine"
+  }
+}

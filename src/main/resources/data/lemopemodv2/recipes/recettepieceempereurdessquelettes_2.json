@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "1": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "2": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "3": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "4": {
+      "item": "lemopemodv2:pieceempereurdessquelettes"
+    },
+    "5": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "6": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "7": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "8": {
+      "item": "lemopemodv2:blackboneblock"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:pieceempereurdessquelettes_2",
+    "count": 1
+  }
+}

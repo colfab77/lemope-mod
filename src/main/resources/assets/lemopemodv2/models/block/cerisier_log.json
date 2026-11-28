@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/cerisier_log_top",
+    "up": "lemopemodv2:blocks/cerisier_log_top",
+    "north": "lemopemodv2:blocks/cerisier_log",
+    "east": "lemopemodv2:blocks/cerisier_log",
+    "south": "lemopemodv2:blocks/cerisier_log",
+    "west": "lemopemodv2:blocks/cerisier_log",
+    "particle": "lemopemodv2:blocks/cerisier_log_top"
+  }
+}

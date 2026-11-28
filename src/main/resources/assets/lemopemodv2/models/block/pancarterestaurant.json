@@ -1,0 +1,10 @@
+{
+  "parent": "lemopemodv2:custom/pancarte_restaurant",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_pancarte_restaurant",
+    "particle": "lemopemodv2:blocks/texture_pancarte_restaurant",
+    "0": "lemopemodv2:blocks/texture_pancarte_restaurant",
+    "1": "lemopemodv2:blocks/texture_pancarte_restaurant",
+    "4": "lemopemodv2:blocks/texture_pancarte_restaurant"
+  }
+}

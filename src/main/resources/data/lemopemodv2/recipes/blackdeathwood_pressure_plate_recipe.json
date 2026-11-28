@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "01"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:blackdeathwood_planks"
+    },
+    "1": {
+      "item": "lemopemodv2:blackdeathwood_planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:blackdeathwood_pressure_plate",
+    "count": 1
+  }
+}

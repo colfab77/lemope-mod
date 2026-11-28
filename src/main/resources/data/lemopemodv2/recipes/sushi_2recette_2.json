@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0",
+    "1",
+    "2"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:kelp"
+    },
+    "1": {
+      "item": "minecraft:salmon"
+    },
+    "2": {
+      "item": "lemopemodv2:riz"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:sushi_2",
+    "count": 1
+  }
+}

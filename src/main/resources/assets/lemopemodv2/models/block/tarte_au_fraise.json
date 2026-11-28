@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/tarte_fraise",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_tarte_fraise",
+    "particle": "lemopemodv2:blocks/texture_tarte_fraise",
+    "0": "lemopemodv2:blocks/texture_tarte_fraise"
+  }
+}

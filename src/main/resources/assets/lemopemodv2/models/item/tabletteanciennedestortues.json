@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/tablette_ancienne_des_tortues",
+  "textures": {
+    "1": "lemopemodv2:blocks/texture_tablette_ancienne_des_tortues",
+    "particle": "lemopemodv2:items/texture_tablette_ancienne_des_tortues"
+  }
+}

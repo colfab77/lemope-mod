@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/alembic",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_alembic",
+    "particle": "lemopemodv2:blocks/texture_alembic",
+    "0": "lemopemodv2:blocks/texture_alembic"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/texture_bas_bloc_spawn_chevalier_boss",
+    "up": "lemopemodv2:blocks/texture_bas_bloc_spawn_chevalier_boss",
+    "north": "lemopemodv2:blocks/texture_front_bloc_spawn_chevalier_boss",
+    "east": "lemopemodv2:blocks/texture_front_bloc_spawn_chevalier_boss",
+    "south": "lemopemodv2:blocks/texture_front_bloc_spawn_chevalier_boss",
+    "west": "lemopemodv2:blocks/texture_front_bloc_spawn_chevalier_boss",
+    "particle": "lemopemodv2:blocks/texture_bas_bloc_spawn_chevalier_boss"
+  }
+}

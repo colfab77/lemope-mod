@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/coq_au_vin",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_coq_au_vin",
+    "particle": "lemopemodv2:blocks/texture_coq_au_vin",
+    "0": "lemopemodv2:blocks/texture_coq_au_vin"
+  }
+}

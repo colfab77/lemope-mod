@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/lance_squelettique",
+  "textures": {
+    "0": "lemopemodv2:blocks/texture_lance_suelettique",
+    "particle": "lemopemodv2:items/texture_lance_suelettique"
+  }
+}

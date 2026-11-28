@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "lemopemodv2:blocks/minerais_givrelithe",
+    "particle": "lemopemodv2:blocks/minerais_givrelithe"
+  }
+}

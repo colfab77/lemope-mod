@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "lemopemodv2:blocks/tige_plante_avalvivant_tete",
+    "particle": "lemopemodv2:blocks/tige_plante_avalvivant_tete"
+  }
+}

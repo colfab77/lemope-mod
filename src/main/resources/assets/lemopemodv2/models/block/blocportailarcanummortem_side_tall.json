@@ -1,0 +1,7 @@
+{
+  "parent": "block/template_wall_side_tall",
+  "textures": {
+    "wall": "lemopemodv2:blocks/bloc_de_portail",
+    "particle": "lemopemodv2:blocks/bloc_de_portail"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:cerisier_log"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:cerisier_planks",
+    "count": 4
+  }
+}

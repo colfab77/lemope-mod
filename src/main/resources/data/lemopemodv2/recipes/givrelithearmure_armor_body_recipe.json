@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "2": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "3": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "4": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "5": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "6": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "7": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "8": {
+      "item": "lemopemodv2:givrelitheitem"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:givrelithearmure_armor_chestplate",
+    "count": 1
+  }
+}

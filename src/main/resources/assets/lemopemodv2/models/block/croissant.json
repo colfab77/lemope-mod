@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/croissant",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_croissant",
+    "particle": "lemopemodv2:blocks/texture_croissant",
+    "0": "lemopemodv2:blocks/texture_croissant"
+  }
+}

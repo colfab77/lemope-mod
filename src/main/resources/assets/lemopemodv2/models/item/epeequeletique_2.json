@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/epee_squelettique_2",
+  "textures": {
+    "0": "lemopemodv2:blocks/texture_eppe_squeletique_2",
+    "particle": "lemopemodv2:items/texture_eppe_squeletique_2"
+  }
+}

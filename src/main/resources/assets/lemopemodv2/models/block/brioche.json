@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/brioche",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_brioche",
+    "particle": "lemopemodv2:blocks/texture_brioche",
+    "0": "lemopemodv2:blocks/texture_brioche"
+  }
+}

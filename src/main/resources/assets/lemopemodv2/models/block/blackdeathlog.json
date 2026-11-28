@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/black_death_log_top",
+    "up": "lemopemodv2:blocks/black_death_log_top",
+    "north": "lemopemodv2:blocks/black_death_log",
+    "east": "lemopemodv2:blocks/black_death_log",
+    "south": "lemopemodv2:blocks/black_death_log",
+    "west": "lemopemodv2:blocks/black_death_log",
+    "particle": "lemopemodv2:blocks/black_death_log_top"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/poulet",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_poulet",
+    "particle": "lemopemodv2:blocks/texture_poulet",
+    "0": "lemopemodv2:blocks/texture_poulet"
+  }
+}

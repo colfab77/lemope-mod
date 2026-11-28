@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "lemopemodv2:blocks/laine_abominotouffe",
+    "particle": "lemopemodv2:blocks/laine_abominotouffe"
+  }
+}

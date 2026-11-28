@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lemopemodv2:items/gem_de_la_fleure_de_dragon"
+  }
+}

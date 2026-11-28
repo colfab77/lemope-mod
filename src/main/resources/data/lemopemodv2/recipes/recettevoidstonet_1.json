@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "67 "
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:blackcobblestone"
+    },
+    "1": {
+      "item": "lemopemodv2:blackcobblestone"
+    },
+    "2": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "3": {
+      "item": "lemopemodv2:blackcobblestone"
+    },
+    "4": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "5": {
+      "item": "lemopemodv2:blackcobblestone"
+    },
+    "6": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "7": {
+      "item": "lemopemodv2:blackcobblestone"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:voidestone",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/lanternbois"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/lanternbois",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/lanternbois",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/lanternbois",
+      "y": 270
+    }
+  }
+}

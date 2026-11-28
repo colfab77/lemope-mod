@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "lemopemodv2:blocks/plantain",
+    "particle": "lemopemodv2:blocks/plantain"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "lemopemodv2:custom/crane_de_crystal",
+  "textures": {
+    "all": "lemopemodv2:blocks/crane_de_crystal",
+    "particle": "lemopemodv2:blocks/crane_de_crystal",
+    "0": "lemopemodv2:blocks/crane_de_crystal"
+  }
+}

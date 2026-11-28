@@ -1,0 +1,10 @@
+{
+  "parent": "lemopemodv2:custom/pancarte_neutre",
+  "textures": {
+    "all": "lemopemodv2:blocks/texture_pancarte_neutre",
+    "particle": "lemopemodv2:blocks/texture_pancarte_neutre",
+    "0": "lemopemodv2:blocks/texture_pancarte_neutre",
+    "1": "lemopemodv2:blocks/texture_pancarte_neutre",
+    "4": "lemopemodv2:blocks/texture_pancarte_neutre"
+  }
+}

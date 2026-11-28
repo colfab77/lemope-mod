@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/protect_stone_block3",
+    "up": "lemopemodv2:blocks/protect_stone_block3",
+    "north": "lemopemodv2:blocks/protect_stone_block3",
+    "east": "lemopemodv2:blocks/protect_stone_block3",
+    "south": "lemopemodv2:blocks/protect_stone_block3",
+    "west": "lemopemodv2:blocks/protect_stone_block3",
+    "particle": "lemopemodv2:blocks/protect_stone_block3"
+  }
+}

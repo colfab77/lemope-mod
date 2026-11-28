@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:feuilleplantain"
+    },
+    {
+      "item": "lemopemodv2:fiolevide"
+    },
+    {
+      "item": "lemopemodv2:feuilleplantain"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:essencedeplantain",
+    "count": 1
+  }
+}

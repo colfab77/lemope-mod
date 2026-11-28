@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/cocotier_leaves"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/cocotier_leaves",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/cocotier_leaves",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/cocotier_leaves",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "1": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "2": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "3": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "4": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "5": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "6": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "7": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "8": {
+      "item": "lemopemodv2:fibreortie"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:blockortie",
+    "count": 1
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "2": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "3": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "4": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "5": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "6": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "7": {
+      "item": "lemopemodv2:cocotier_slab"
+    },
+    "8": {
+      "item": "lemopemodv2:cocotier_planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:supportatabletteancienne",
+    "count": 1
+  }
+}

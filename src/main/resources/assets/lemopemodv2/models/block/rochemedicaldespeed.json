@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/roche_medical_de_speed",
+    "up": "lemopemodv2:blocks/roche_medical_de_speed",
+    "north": "lemopemodv2:blocks/roche_medical_de_speed",
+    "east": "lemopemodv2:blocks/roche_medical_de_speed",
+    "south": "lemopemodv2:blocks/roche_medical_de_speed",
+    "west": "lemopemodv2:blocks/roche_medical_de_speed",
+    "particle": "lemopemodv2:blocks/roche_medical_de_speed"
+  }
+}

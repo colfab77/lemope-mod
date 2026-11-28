@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0",
+    "1",
+    "2"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:kelp"
+    },
+    "1": {
+      "item": "lemopemodv2:gingembre"
+    },
+    "2": {
+      "item": "lemopemodv2:sushi_1"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:sushi_3gingembre",
+    "count": 1
+  }
+}

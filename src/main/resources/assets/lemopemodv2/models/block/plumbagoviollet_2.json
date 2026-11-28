@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "lemopemodv2:blocks/plumbago_viollet",
+    "particle": "lemopemodv2:blocks/plumbago_viollet"
+  }
+}

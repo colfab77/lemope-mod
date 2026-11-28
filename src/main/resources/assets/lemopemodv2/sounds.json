@@ -1,0 +1,51 @@
+{
+  "hurlement_mendragore": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "lemopemodv2:voxscrm_hurlement_d_une_fille_4_id_1678_ls",
+        "stream": false
+      },
+      {
+        "name": "lemopemodv2:voxscrm_hurlement_1_fille_1_id_1662_ls",
+        "stream": false
+      }
+    ]
+  },
+  "tambourtortue": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lemopemodv2:djansa-the-mini-vandals-featuring-mamadou-koita-and-lasso",
+        "stream": true
+      }
+    ]
+  },
+  "destruction_invocation": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "lemopemodv2:stones_and_water_on_cement",
+        "stream": false
+      }
+    ]
+  },
+  "apparition_invocation": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "lemopemodv2:swoosh",
+        "stream": false
+      }
+    ]
+  },
+  "musiqueplayaeffect": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lemopemodv2:musique_playa",
+        "stream": true
+      }
+    ]
+  }
+}

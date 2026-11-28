@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    " 4 ",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "1": {
+      "item": "minecraft:leather"
+    },
+    "2": {
+      "item": "lemopemodv2:cocotier_planks"
+    },
+    "4": {
+      "item": "lemopemodv2:cocotier_log"
+    },
+    "6": {
+      "item": "lemopemodv2:cocotier_slab"
+    },
+    "7": {
+      "item": "lemopemodv2:cocotier_slab"
+    },
+    "8": {
+      "item": "lemopemodv2:cocotier_slab"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:tambourtortue",
+    "count": 1
+  }
+}

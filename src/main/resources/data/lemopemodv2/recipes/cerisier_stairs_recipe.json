@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0  ",
+    "34 ",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "lemopemodv2:cerisier_planks"
+    },
+    "3": {
+      "item": "lemopemodv2:cerisier_planks"
+    },
+    "4": {
+      "item": "lemopemodv2:cerisier_planks"
+    },
+    "6": {
+      "item": "lemopemodv2:cerisier_planks"
+    },
+    "7": {
+      "item": "lemopemodv2:cerisier_planks"
+    },
+    "8": {
+      "item": "lemopemodv2:cerisier_planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cerisier_stairs",
+    "count": 4
+  }
+}

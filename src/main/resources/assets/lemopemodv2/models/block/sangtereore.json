@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/sangstene_ore",
+    "up": "lemopemodv2:blocks/sangstene_ore",
+    "north": "lemopemodv2:blocks/sangstene_ore",
+    "east": "lemopemodv2:blocks/sangstene_ore",
+    "south": "lemopemodv2:blocks/sangstene_ore",
+    "west": "lemopemodv2:blocks/sangstene_ore",
+    "particle": "lemopemodv2:blocks/sangstene_ore"
+  }
+}

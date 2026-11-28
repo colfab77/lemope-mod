@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "lemopemodv2:blocks/noix_de_coco",
+    "particle": "lemopemodv2:blocks/noix_de_coco"
+  }
+}

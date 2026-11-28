@@ -1,0 +1,16 @@
+{
+  "group": "salade_seed",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:salade"
+    },
+    {
+      "item": "lemopemodv2:salade"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:saladeseed",
+    "count": 1
+  }
+}

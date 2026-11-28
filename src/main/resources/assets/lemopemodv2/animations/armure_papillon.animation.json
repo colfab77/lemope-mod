@@ -1,0 +1,71 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"vole": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"lwing": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, -60, 0]
+						},
+						"0.5": {
+							"vector": [0, 20, 0]
+						},
+						"1.0": {
+							"vector": [0, -60, 0]
+						}
+					}
+				},
+				"rwing": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 60, 0]
+						},
+						"0.5": {
+							"vector": [0, -20, 0]
+						},
+						"1.0": {
+							"vector": [0, 60, 0]
+						}
+					}
+				}
+			}
+		},
+		"immobile": {
+			"loop": true,
+			"bones": {
+				"lwing": {
+					"rotation": {
+						"vector": [0, -77.5, 0]
+					}
+				},
+				"rwing": {
+					"rotation": {
+						"vector": [0, 77.5, 0]
+					},
+					"scale": {
+						"vector": [1, 1, 1]
+					}
+				}
+			}
+		},
+		"cacher": {
+			"loop": true,
+			"bones": {
+				"lwing": {
+					"scale": {
+						"vector": [0, 1, 1]
+					}
+				},
+				"rwing": {
+					"scale": {
+						"vector": [0, 1, 1]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "lemopemodv2:blocks/roche_medical_de_santer",
+    "up": "lemopemodv2:blocks/roche_medical_de_santer",
+    "north": "lemopemodv2:blocks/roche_medical_de_santer",
+    "east": "lemopemodv2:blocks/roche_medical_de_santer",
+    "south": "lemopemodv2:blocks/roche_medical_de_santer",
+    "west": "lemopemodv2:blocks/roche_medical_de_santer",
+    "particle": "lemopemodv2:blocks/roche_medical_de_santer"
+  }
+}
