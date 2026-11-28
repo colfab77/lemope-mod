@@ -75,8 +75,8 @@
       "image": "lemopemodv2:textures/guide/nid_vautour.png"
     },
     {
-      "titre": "Chevalier boss",
-      "texte": "150 PV. Invoqué par un bloc spécial.",
+      "titre": "Le Chevalier Maudit",
+      "texte": "300 PV. Invoqué par un bloc spécial.",
       "mob": "chevalierboss",
       "objets": [
         "spawnchevalierboss"

@@ -281,7 +281,7 @@
     {
       "titre": "Les Boss",
       "texte": [
-        "Six seigneurs règnent sur les morts. Du plus faible au plus terrible :",
+        "Six seigneurs règnent sur les morts. À mi-vie, chacun devient enragé et appelle des serviteurs.",
         "1. Mage Squelettique",
         "2. Géant Squelette",
         "3. T-Rex squelettique",
@@ -292,12 +292,12 @@
     },
     {
       "titre": "Boss 1 : le Mage",
-      "texte": "Le premier gardien. Il lance ses sorts de loin : fonce sur lui.",
+      "texte": "150 PV. Le premier gardien. Il lance ses sorts de loin : fonce sur lui.",
       "mob": "magesqueletique"
     },
     {
       "titre": "Boss 2 : le Géant",
-      "texte": "400 PV. Le sol tremble à chacun de ses pas.",
+      "texte": "500 PV. Le sol tremble à chacun de ses pas.",
       "mob": "geantsquelette"
     },
     {
@@ -311,7 +311,7 @@
     },
     {
       "titre": "Boss 3 : le T-Rex",
-      "texte": "150 PV. Une bête préhistorique ramenée d'entre les morts.",
+      "texte": "650 PV. Une bête préhistorique ramenée d'entre les morts.",
       "mob": "trexsquelettique"
     },
     {
@@ -325,7 +325,7 @@
     },
     {
       "titre": "Boss 4 : le Dragon",
-      "texte": "700 PV. Quand il déploie ses ailes, le ciel s'éteint.",
+      "texte": "900 PV. Quand il déploie ses ailes, le ciel s'éteint.",
       "mob": "dragonsquelette"
     },
     {
@@ -339,7 +339,7 @@
     },
     {
       "titre": "Boss 5 : la Reine",
-      "texte": "600 PV. Ses coups sont les plus durs de tout le royaume des morts.",
+      "texte": "1000 PV, armure lourde. Ses coups sont terribles.",
       "mob": "reinedessquelettes"
     },
     {
@@ -353,7 +353,7 @@
     },
     {
       "titre": "Boss final : l'Empereur",
-      "texte": "800 PV. Le maître de la mort. Celui qui le vainc prend sa couronne.",
+      "texte": "1024 PV. Le maître de la mort. Celui qui le vainc prend sa couronne.",
       "mob": "empereurdessquelettes"
     },
     {
