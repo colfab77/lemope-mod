@@ -1,98 +1,72 @@
-
 package net.mcreator.lemopemod.gui;
 
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
-import net.minecraft.world.World;
-import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.client.gui.widget.button.Button;
-import net.minecraft.client.gui.screen.inventory.ContainerScreen;
-import net.minecraft.client.Minecraft;
 
-import net.mcreator.lemopemod.Lemopemodv2Mod;
+import net.mcreator.lemopemod.ui.client.Theme;
+import net.mcreator.lemopemod.ui.client.LemopeUI;
+import net.mcreator.lemopemod.ui.client.LemopeScreen;
+import net.mcreator.lemopemod.ui.client.LemopeButton;
 
-import java.util.HashMap;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class GuialambicGuiWindow extends ContainerScreen<GuialambicGui.GuiContainerMod> {
-	private World world;
-	private int x, y, z;
-	private PlayerEntity entity;
-	private final static HashMap guistate = GuialambicGui.guistate;
+public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainerMod> {
+	private LemopeButton distiller;
 
 	public GuialambicGuiWindow(GuialambicGui.GuiContainerMod container, PlayerInventory inventory, ITextComponent text) {
-		super(container, inventory, text);
-		this.world = container.world;
-		this.x = container.x;
-		this.y = container.y;
-		this.z = container.z;
-		this.entity = container.entity;
-		this.xSize = 176;
-		this.ySize = 166;
-	}
-
-	private static final ResourceLocation texture = new ResourceLocation("lemopemodv2:textures/screens/guialambic.png");
-
-	@Override
-	public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
-		this.renderBackground(ms);
-		super.render(ms, mouseX, mouseY, partialTicks);
-		this.renderHoveredTooltip(ms, mouseX, mouseY);
+		super(container, inventory, text, Theme.ALCHIMIE, "Alambic", 182, 189);
+		hint(0, "Ingrédient (plante, fruit, grain...)");
+		hint(1, "Contenant (fiole, bouteille, bol...)");
+		hint(2, "Résultat");
+		hint(3, "Sous-produit");
+		highlight(2);
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(MatrixStack ms, float partialTicks, int gx, int gy) {
-		RenderSystem.color4f(1, 1, 1, 1);
-		RenderSystem.enableBlend();
-		RenderSystem.defaultBlendFunc();
-		Minecraft.getInstance().getTextureManager().bindTexture(texture);
-		int k = (this.width - this.xSize) / 2;
-		int l = (this.height - this.ySize) / 2;
-		this.blit(ms, k, l, 0, 0, this.xSize, this.ySize, this.xSize, this.ySize);
-		RenderSystem.disableBlend();
-	}
-
-	@Override
-	public boolean keyPressed(int key, int b, int c) {
-		if (key == 256) {
-			this.minecraft.player.closeScreen();
-			return true;
-		}
-		return super.keyPressed(key, b, c);
+	protected void addWidgets() {
+		distiller = button(GuialambicGui.BOUTON_DISTILLER, 96, 64, 52, "Distiller", LemopeButton.Style.PRINCIPAL);
 	}
 
 	@Override
 	public void tick() {
 		super.tick();
+		boolean feu = container.hasFire();
+		distiller.active = feu;
+		distiller.tooltip = feu ? null : "Il faut un feu ou un feu de camp sous l'alambic";
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(MatrixStack ms, int mouseX, int mouseY) {
+	protected void drawBackground(MatrixStack ms, int mouseX, int mouseY) {
+		// alambic stylise : ballon + col + braises
+		boolean feu = container.hasFire();
+		int c = theme.frame, d = theme.frameDark;
+		LemopeUI.rect(ms, 55, 30, 14, 12, d);
+		LemopeUI.rect(ms, 56, 31, 12, 10, c);
+		LemopeUI.rect(ms, 60, 22, 4, 9, c);
+		LemopeUI.rect(ms, 64, 22, 14, 2, c);
+		LemopeUI.rect(ms, 58, 33, 8, 3, feu ? theme.accent : d);
+		// fleches ingredients -> ballon -> resultats
+		LemopeUI.rect(ms, 44, 26, 9, 1, d);
+		LemopeUI.rect(ms, 44, 59, 9, 1, d);
+		LemopeUI.rect(ms, 52, 26, 1, 34, d);
+		LemopeUI.rect(ms, 80, 43, 14, 2, theme.accent);
+		LemopeUI.rect(ms, 92, 41, 2, 6, theme.accent);
+		// flammes
+		int t = (int) (container.world.getGameTime() % 20);
+		for (int i = 0; i < 3; i++) {
+			int h = feu ? 3 + ((t / 3 + i * 2) % 4) : 1;
+			LemopeUI.rect(ms, 56 + i * 5, 46 + (6 - h), 3, h, feu ? (i == 1 ? 0xFFFFE08A : theme.accent) : 0xFF4A3A2A);
+		}
 	}
 
 	@Override
-	public void onClose() {
-		super.onClose();
-		Minecraft.getInstance().keyboardListener.enableRepeatEvents(false);
-	}
-
-	@Override
-	public void init(Minecraft minecraft, int width, int height) {
-		super.init(minecraft, width, height);
-		minecraft.keyboardListener.enableRepeatEvents(true);
-		this.addButton(new Button(this.guiLeft + 51, this.guiTop + 61, 61, 20, new StringTextComponent("allumer"), e -> {
-			if (true) {
-				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new GuialambicGui.ButtonPressedMessage(0, x, y, z));
-				GuialambicGui.handleButtonAction(entity, 0, x, y, z);
-			}
-		}));
+	protected void drawForeground(MatrixStack ms, int mouseX, int mouseY) {
+		LemopeUI.smallCentered(ms, font, "ingrédients", 33, 72, theme.muted);
+		LemopeUI.smallCentered(ms, font, "résultats", 122, 55, theme.muted);
+		LemopeUI.smallCentered(ms, font, container.hasFire() ? "feu allumé" : "pas de feu", 62, 54, container.hasFire() ? theme.accent : theme.muted);
 	}
 }
