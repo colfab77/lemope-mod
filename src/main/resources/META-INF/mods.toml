@@ -20,9 +20,9 @@ authors="fabie, MCreator"
 
 
 [[dependencies.lemopemodv2]]
-    modId="geckolib"
+    modId="geckolib3"
     mandatory=true
-    versionRange="[3.0.40,)"
+    versionRange="[3.0,)"
     ordering="NONE"
     side="BOTH"
 
