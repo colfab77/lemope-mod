@@ -85,7 +85,7 @@ public class ChevalierbossEntity extends Lemopemodv2ModElements.ModElement {
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 150);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 300);
 			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 7);
 			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 12);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);

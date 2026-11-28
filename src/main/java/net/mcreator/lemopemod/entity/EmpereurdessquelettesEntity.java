@@ -97,9 +97,10 @@ public class EmpereurdessquelettesEntity extends Lemopemodv2ModElements.ModEleme
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.4);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 800);
-			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 5);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 1024);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 20);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 12);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 26);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
 			event.put(entity, ammma.create());
 		}

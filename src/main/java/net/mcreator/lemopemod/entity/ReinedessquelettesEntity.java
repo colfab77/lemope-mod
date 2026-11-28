@@ -110,9 +110,10 @@ public class ReinedessquelettesEntity extends Lemopemodv2ModElements.ModElement 
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.35);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 600);
-			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 13);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 1000);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 10);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 20);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
 			ammma = ammma.createMutableAttribute(Attributes.ATTACK_KNOCKBACK, 0.2);
 			event.put(entity, ammma.create());

@@ -100,9 +100,9 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.2);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 400);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 500);
 			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 5);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 6);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 14);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
 			ammma = ammma.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 10);
 			event.put(entity, ammma.create());
