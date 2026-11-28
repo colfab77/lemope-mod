@@ -17,6 +17,7 @@ import net.minecraft.potion.Effects;
 import net.minecraft.potion.EffectInstance;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.network.play.server.STitlePacket;
+import net.minecraft.network.play.server.SStopSoundPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.effect.LightningBoltEntity;
@@ -41,6 +42,7 @@ public class LemopeBoss {
 		final String histoire;
 		final String serviteur; // null = pas de serviteurs
 		final String son;
+		String musique;
 
 		Boss(String titre, String histoire, String serviteur, String son) {
 			this.titre = titre;
@@ -67,6 +69,14 @@ public class LemopeBoss {
 		BOSS.put("empereurdessquelettes", new Boss("L'Empereur des Squelettes", "Le maître d'Arcanum Mortem s'éveille",
 				"lemopemodv2:squeletteavecepeealpha", "entity.wither.spawn"));
 		BOSS.put("papillongeantboss", new Boss("Le Papillon Géant", "La reine des ailes protège son nid", null, "entity.phantom.swoop"));
+		BOSS.get("magesqueletique").musique = "music.nether.soul_sand_valley";
+		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
+		BOSS.get("geantsquelette").musique = "music.nether.basalt_deltas";
+		BOSS.get("trexsquelettique").musique = "music.nether.basalt_deltas";
+		BOSS.get("dragonsquelette").musique = "music.dragon";
+		BOSS.get("reinedessquelettes").musique = "music.dragon";
+		BOSS.get("empereurdessquelettes").musique = "music.dragon";
+		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
 	}
 
 	private static Boss boss(Entity e) {
@@ -112,8 +122,15 @@ public class LemopeBoss {
 		if (proches.isEmpty())
 			return;
 		e.getPersistentData().putBoolean(TAG_INTRO, true);
-		for (ServerPlayerEntity p : joueursProches(e, 48))
+		SoundEvent musique = b.musique != null ? son(b.musique) : null;
+		for (ServerPlayerEntity p : joueursProches(e, 48)) {
 			titre(p, "§4§l" + b.titre, "§7§o" + b.histoire);
+			if (musique != null) {
+				// coupe la musique de fond puis lance la musique du combat
+				p.connection.sendPacket(new SStopSoundPacket(null, SoundCategory.MUSIC));
+				p.playSound(musique, SoundCategory.MUSIC, 4.0F, 1.0F);
+			}
+		}
 		eclair(e.world, e.getPosX(), e.getPosY(), e.getPosZ());
 		SoundEvent s = son(b.son);
 		if (s != null)
@@ -176,6 +193,7 @@ public class LemopeBoss {
 		}
 		SoundEvent victoire = son("ui.toast.challenge_complete");
 		for (ServerPlayerEntity p : joueursProches(e, 64)) {
+			p.connection.sendPacket(new SStopSoundPacket(null, SoundCategory.MUSIC));
 			if (victoire != null)
 				p.playSound(victoire, SoundCategory.MASTER, 1.0F, 1.0F);
 			titre(p, "§6§lVICTOIRE", "§e" + b.titre + " est vaincu");
