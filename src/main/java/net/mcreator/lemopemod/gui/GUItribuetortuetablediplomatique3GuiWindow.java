@@ -78,7 +78,12 @@ public class GUItribuetortuetablediplomatique3GuiWindow extends ContainerScreen<
 
 	@Override
 	protected void drawGuiContainerForegroundLayer(MatrixStack ms, int mouseX, int mouseY) {
-		this.font.drawString(ms, "" + (Lemopemodv2ModVariables.pv(entity).nv_tortue) + "", 57, 38, -12829636);
+		double _pts = Lemopemodv2ModVariables.pv(entity).nv_tortue;
+		this.font.drawString(ms, net.mcreator.lemopemod.tortue.ReputationTortue.texteRang(_pts), 45, 34, -12829636);
+		// barre de progression vers le rang suivant
+		int _bx = 45, _by = 45, _bw = 120;
+		fill(ms, _bx - 1, _by - 1, _bx + _bw + 1, _by + 6, 0xFF3C3C3C);
+		fill(ms, _bx, _by, _bx + (int) (_bw * net.mcreator.lemopemod.tortue.ReputationTortue.progression(_pts)), _by + 5, 0xFF4CAF50);
 	}
 
 	@Override

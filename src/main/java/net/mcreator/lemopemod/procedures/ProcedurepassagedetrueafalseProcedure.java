@@ -62,6 +62,7 @@ public class ProcedurepassagedetrueafalseProcedure {
 			((PlayerEntity) entity).sendStatusMessage(new StringTextComponent("Vous avez quitter les tortues"), (false));
 		}
 		Lemopemodv2ModVariables.pv(entity).afiliation_tortue = (false);
+		net.mcreator.lemopemod.tortue.ReputationTortue.reinitialiser(entity);
 		Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 		if (entity instanceof PlayerEntity)
 			((PlayerEntity) entity).closeScreen();

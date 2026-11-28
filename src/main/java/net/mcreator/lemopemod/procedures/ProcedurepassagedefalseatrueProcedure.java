@@ -87,7 +87,7 @@ public class ProcedurepassagedefalseatrueProcedure {
 			}
 
 			private void run() {
-				if (Lemopemodv2ModVariables.pv(entity).palier_prestige_tortue == false) {
+				if (Lemopemodv2ModVariables.pv(entity).afiliation_tortue == false && false) {
 					{
 						Entity _ent = entity;
 						if (_ent instanceof ServerPlayerEntity) {
