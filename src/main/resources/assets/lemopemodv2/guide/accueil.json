@@ -1,0 +1,16 @@
+{
+  "titre": "Bienvenue",
+  "couleur": "#7A5230",
+  "icone": "guide_lemope",
+  "pages": [
+    {
+      "titre": "Guide de Lemope",
+      "texte": ["Tu viens d'arriver dans un monde qui n'est pas le tien.", "", "Ce livre t'aidera a y survivre... puis a y regner."]
+    },
+    {
+      "titre": "Les univers",
+      "texte": "Clique sur un univers :",
+      "sommaire": true
+    }
+  ]
+}

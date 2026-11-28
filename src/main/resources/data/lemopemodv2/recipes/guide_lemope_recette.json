@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:book" },
+    { "item": "minecraft:bone" }
+  ],
+  "result": { "item": "lemopemodv2:guide_lemope", "count": 1 }
+}

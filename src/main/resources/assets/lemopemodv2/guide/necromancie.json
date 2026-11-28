@@ -1,0 +1,17 @@
+{
+  "titre": "Necromancie",
+  "couleur": "#5A3C6E",
+  "icone": "batonnecromancien_1",
+  "pages": [
+    {
+      "titre": "Elixir de resurrection",
+      "texte": "Page d'essai.",
+      "craft": "elexirederesurection"
+    },
+    {
+      "titre": "Reine des Squelettes",
+      "mob": "reinedessquelettes",
+      "butin": ["fleursdelamort", "livrenecromancienepeesquelettique"]
+    }
+  ]
+}
