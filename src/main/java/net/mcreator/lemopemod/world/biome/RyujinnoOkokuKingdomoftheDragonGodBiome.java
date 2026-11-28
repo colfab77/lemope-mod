@@ -1,6 +1,7 @@
 
 package net.mcreator.lemopemod.world.biome;
 
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -56,7 +57,7 @@ public class RyujinnoOkokuKingdomoftheDragonGodBiome extends Lemopemodv2ModEleme
 		public void registerBiomes(RegistryEvent.Register<Biome> event) {
 			if (biome == null) {
 				BiomeAmbience effects = new BiomeAmbience.Builder().setFogColor(-13057).setWaterColor(4159204).setWaterFogColor(329011)
-						.withSkyColor(-13057).withFoliageColor(10387789).withGrassColor(-15566065).build();
+						.withSkyColor(-13057).withFoliageColor(10387789).withGrassColor(-15566065).setMoodSound(new net.minecraft.world.biome.MoodSoundAmbience((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.cave")), 6000, 8, 2.0D)).setAdditionsSound(new net.minecraft.world.biome.SoundAdditionsAmbience((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.warped_forest.additions")), 0.0111D)).setMusic(new net.minecraft.client.audio.BackgroundMusicSelector((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("music.creative")), 12000, 24000, false)).build();
 				BiomeGenerationSettings.Builder biomeGenerationSettings = new BiomeGenerationSettings.Builder()
 						.withSurfaceBuilder(SurfaceBuilder.DEFAULT.func_242929_a(new SurfaceBuilderConfig(Blocks.GRASS_BLOCK.getDefaultState(),
 								Blocks.DIRT.getDefaultState(), Blocks.DIRT.getDefaultState())));
