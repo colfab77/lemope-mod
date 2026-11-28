@@ -125,7 +125,7 @@ public class PapillongeantbossEntity extends Lemopemodv2ModElements.ModElement {
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 0;
+			experienceValue = 120;
 			setNoAI(false);
 			this.moveController = new FlyingMovementController(this, 10, true);
 			this.navigator = new FlyingPathNavigator(this, this.world);

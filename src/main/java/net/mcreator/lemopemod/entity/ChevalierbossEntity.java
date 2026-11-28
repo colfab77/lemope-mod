@@ -107,7 +107,7 @@ public class ChevalierbossEntity extends Lemopemodv2ModElements.ModElement {
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 30;
+			experienceValue = 100;
 			setNoAI(false);
 		}
 

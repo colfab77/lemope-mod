@@ -122,7 +122,7 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 0;
+			experienceValue = 150;
 			setNoAI(false);
 			enablePersistence();
 		}
