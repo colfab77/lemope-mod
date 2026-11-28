@@ -49,3 +49,37 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - La fenêtre « ? » des récompenses lançait des dizaines de minuteurs (jusqu'à 35 secondes) qui continuaient après sa fermeture
   et écrivaient dans la fenêtre suivante : si cette case n'existait pas, le jeu plantait. Elle n'utilise plus aucun minuteur.
 - Sécurité ajoutée partout (659 endroits) : si une procédure vise une case de fenêtre qui n'existe pas, elle ne fait plus planter le jeu.
+
+## Refonte des écrans et du HUD
+
+### Une base commune pour tous les écrans
+- Nouveau dossier `ui/` : `LemopeMenu` (logique d'une fenêtre), `LemopeUiNetwork` (un seul message réseau « bouton cliqué »),
+  et côté joueur `LemopeScreen`, `LemopeButton`, `LemopeUI` (dessin) et `Theme` (couleurs de chaque univers).
+- Chaque fenêtre ne contient plus que ses cases et ses boutons (avant : 400 à 1 100 lignes copiées par MCreator dans chacune).
+- Les boutons ne s'exécutent plus que sur le serveur (avant : deux fois, une fois chez le joueur et une fois sur le serveur).
+- Le maj + clic respecte les cases interdites ; une fenêtre liée à un bloc ou à une créature se ferme si on s'éloigne.
+- Les objets posés dans une fenêtre sans inventaire propre sont rendus au joueur à la fermeture.
+- Les fenêtres sont dessinées par le code (plus d'images de fond grises) : Nécromancie en os et lueur verte,
+  Tortues en sable, jade et or, Alchimie en cuivre, Vide en ciel étoilé.
+
+### Écrans
+- **Alambic** : ingrédients à gauche, résultats à droite, bouton « Distiller » grisé tant qu'il n'y a pas de feu dessous.
+- **Pierre du vide T1** : bouton rouge « Détruire » ; l'objet est rendu si on ferme sans détruire. **T2** : le vide avale tout, comme avant.
+- **Autel / bâton du nécromancien** : « Grimoire du Bâton », sort du clic droit à gauche, sort du maj + clic à droite, bâton au centre.
+- **Coffre d'invocation** : 18 cases alignées et centrées.
+- **Commerce de l'Empereur des Squelettes** : réécrit. 3 onglets (Grimoires, Armures, Armes et trésors), on clique une offre
+  et le prix est pris dans l'inventaire. Mêmes prix qu'avant. Corrigé au passage : 4 échanges de la page 1 étaient inutilisables
+  (cases manquantes), la robe de la page 2 donnait un livre de char, des objets fantômes pouvaient apparaître chez le joueur,
+  et les 3 procédures de 2 500 lignes qui tournaient à chaque tick sont supprimées.
+- **Table diplomatique** : rang, points et barre dorée vers le rang suivant ; valeur de l'offrande affichée avant d'offrir ;
+  « quitter la tribu » demande une confirmation. L'écran « pas encore membre » explique la tribu.
+- **Récompenses de la tribu** : 6 cartes de rang (atteint, actuel, verrouillé) et la valeur des offrandes.
+
+### HUD
+- Un seul HUD nécromancien (remplace 2 overlays et 56 procédures) : à droite de la barre d'objets, mana exact (ex. 620/800)
+  avec barre continue, les 2 sorts du bâton, les pièces d'armure squelettique portées, l'amulette de mana.
+- Le compteur de la dague de sacrifice s'affiche sous le viseur.
+
+## Lot 5 : réputation au combat
+- Tuer une tortue (membre de la tribu) : -50 points de réputation.
+- Tuer un Tribulon ou un Glacies : +10 points (seulement si on fait partie de la tribu).

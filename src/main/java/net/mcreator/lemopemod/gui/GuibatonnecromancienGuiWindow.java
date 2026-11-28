@@ -1,101 +1,63 @@
-
 package net.mcreator.lemopemod.gui;
 
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
-import net.minecraft.world.World;
-import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.client.gui.widget.button.Button;
-import net.minecraft.client.gui.screen.inventory.ContainerScreen;
-import net.minecraft.client.Minecraft;
 
-import net.mcreator.lemopemod.Lemopemodv2Mod;
+import net.mcreator.lemopemod.ui.client.Theme;
+import net.mcreator.lemopemod.ui.client.LemopeUI;
+import net.mcreator.lemopemod.ui.client.LemopeScreen;
+import net.mcreator.lemopemod.ui.client.LemopeButton;
 
-import java.util.HashMap;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class GuibatonnecromancienGuiWindow extends ContainerScreen<GuibatonnecromancienGui.GuiContainerMod> {
-	private World world;
-	private int x, y, z;
-	private PlayerEntity entity;
-	private final static HashMap guistate = GuibatonnecromancienGui.guistate;
+public class GuibatonnecromancienGuiWindow extends LemopeScreen<GuibatonnecromancienGui.GuiContainerMod> {
+	private LemopeButton lier;
 
 	public GuibatonnecromancienGuiWindow(GuibatonnecromancienGui.GuiContainerMod container, PlayerInventory inventory, ITextComponent text) {
-		super(container, inventory, text);
-		this.world = container.world;
-		this.x = container.x;
-		this.y = container.y;
-		this.z = container.z;
-		this.entity = container.entity;
-		this.xSize = 207;
-		this.ySize = 166;
-	}
-
-	private static final ResourceLocation texture = new ResourceLocation("lemopemodv2:textures/screens/guibatonnecromancien.png");
-
-	@Override
-	public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
-		this.renderBackground(ms);
-		super.render(ms, mouseX, mouseY, partialTicks);
-		this.renderHoveredTooltip(ms, mouseX, mouseY);
+		super(container, inventory, text, Theme.NECROMANCIE, "Grimoire du Bâton", 182, 189);
+		hint(GuibatonnecromancienGui.CASE_SORT_CLIC, "Livre de sort lancé au clic droit");
+		hint(GuibatonnecromancienGui.CASE_SORT_MAJ, "Livre de sort lancé avec maj + clic droit");
+		hint(GuibatonnecromancienGui.CASE_BATON, "Bâton du nécromancien");
+		highlight(GuibatonnecromancienGui.CASE_BATON);
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(MatrixStack ms, float partialTicks, int gx, int gy) {
-		RenderSystem.color4f(1, 1, 1, 1);
-		RenderSystem.enableBlend();
-		RenderSystem.defaultBlendFunc();
-		Minecraft.getInstance().getTextureManager().bindTexture(texture);
-		int k = (this.width - this.xSize) / 2;
-		int l = (this.height - this.ySize) / 2;
-		this.blit(ms, k, l, 0, 0, this.xSize, this.ySize, this.xSize, this.ySize);
-		RenderSystem.disableBlend();
-	}
-
-	@Override
-	public boolean keyPressed(int key, int b, int c) {
-		if (key == 256) {
-			this.minecraft.player.closeScreen();
-			return true;
-		}
-		return super.keyPressed(key, b, c);
+	protected void addWidgets() {
+		lier = button(GuibatonnecromancienGui.BOUTON_LIER, 56, 66, 70, "Lier les sorts", LemopeButton.Style.PRINCIPAL);
 	}
 
 	@Override
 	public void tick() {
 		super.tick();
+		boolean baton = !container.stackIn(GuibatonnecromancienGui.CASE_BATON).isEmpty();
+		lier.active = baton;
+		lier.tooltip = baton ? "Le bâton retiendra ces deux sorts" : "Pose d'abord ton bâton au centre";
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(MatrixStack ms, int mouseX, int mouseY) {
-		this.font.drawString(ms, "shift + clic", 8, 36, -12829636);
-		this.font.drawString(ms, "clic", 49, 8, -12829636);
-		this.font.drawString(ms, "baton", 131, 23, -12829636);
+	protected void drawBackground(MatrixStack ms, int mouseX, int mouseY) {
+		// cercle rituel autour du baton
+		int cx = 91, cy = 46, r = 17;
+		long t = container.world.getGameTime();
+		for (int i = 0; i < 48; i++) {
+			double a = i * Math.PI * 2 / 48 + t / 40.0;
+			int px = cx + (int) Math.round(Math.cos(a) * r), py = cy + (int) Math.round(Math.sin(a) * r);
+			LemopeUI.rect(ms, px, py, 1, 1, i % 6 == 0 ? Theme.NECROMANCIE.accent : 0xFF6A4FB0);
+		}
+		// liens des sorts vers le baton
+		LemopeUI.rect(ms, 46, 36, 26, 1, 0xFF4B3D5C);
+		LemopeUI.rect(ms, 110, 36, 27, 1, 0xFF4B3D5C);
 	}
 
 	@Override
-	public void onClose() {
-		super.onClose();
-		Minecraft.getInstance().keyboardListener.enableRepeatEvents(false);
-	}
-
-	@Override
-	public void init(Minecraft minecraft, int width, int height) {
-		super.init(minecraft, width, height);
-		minecraft.keyboardListener.enableRepeatEvents(true);
-		this.addButton(new Button(this.guiLeft + 74, this.guiTop + 57, 51, 20, new StringTextComponent("validé"), e -> {
-			if (true) {
-				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new GuibatonnecromancienGui.ButtonPressedMessage(0, x, y, z));
-				GuibatonnecromancienGui.handleButtonAction(entity, 0, x, y, z);
-			}
-		}));
+	protected void drawForeground(MatrixStack ms, int mouseX, int mouseY) {
+		LemopeUI.smallCentered(ms, font, "pose un livre de sort de chaque côté", 91, 12, theme.muted);
+		LemopeUI.smallCentered(ms, font, "clic droit", 36, 47, theme.text);
+		LemopeUI.smallCentered(ms, font, "maj + clic", 146, 47, theme.text);
+		LemopeUI.smallCentered(ms, font, "bâton", 91, 57, theme.accent);
 	}
 }

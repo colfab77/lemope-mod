@@ -1,0 +1,53 @@
+package net.mcreator.lemopemod.ui.client;
+
+/**
+ * Les couleurs de chaque univers. Toutes les fenetres et le HUD les prennent ici :
+ * pour retoucher un univers, il suffit de changer ses valeurs.
+ * Couleurs au format 0xAARRGGBB.
+ */
+public enum Theme {
+	/** Os grave sur obsidienne violette, lueur d'ames verte. */
+	NECROMANCIE(0xFF241C2E, 0xFF1B1622, 0xFFD9CFB6, 0xFF7D715C, 0xFF1B1622, 0xFFE9E2D0, 0xFFA59D90, 0xFF7DF0B4,
+			0xFF0F0C14, 0xFF4B3D5C, 0xFF2F2540, 0xFF1A1324, 0xFF7DF0B4, 0xFF7DF0B4),
+	/** Pierre de sable, cadre de jade, corail et or. */
+	TORTUES(0xFFE8DCB6, 0xFFD6C594, 0xFF2E6B58, 0xFF1B4538, 0xFFF5ECD2, 0xFF2B2418, 0xFF6B5A38, 0xFFC4553A,
+			0xFFB9A77A, 0xFF8A7A50, 0xFF2E6B58, 0xFF1B4538, 0xFFF5ECD2, 0xFF000000),
+	/** Cuivre et bois sombre, braise ambree. */
+	ALCHIMIE(0xFF3A2C20, 0xFF2D2219, 0xFFC0813F, 0xFF6E4220, 0xFF2A1A0C, 0xFFF3E2C4, 0xFFB89F7E, 0xFFFFB84D,
+			0xFF1C140E, 0xFF6E4220, 0xFFC0813F, 0xFF6E4220, 0xFF2A1A0C, 0xFF000000),
+	/** Nuit etoilee violette, bord magenta. */
+	VIDE(0xFF1E1440, 0xFF0C0A1A, 0xFF6B4FD8, 0xFF2B1F63, 0xFFF1ECFF, 0xFFE5DCFF, 0xFFB7A6E8, 0xFFD35CFF,
+			0xFF05040C, 0xFFD35CFF, 0xFF2B1F63, 0xFF160F35, 0xFFE5DCFF, 0xFFD35CFF);
+
+	public final int bgTop, bgBottom, frame, frameDark, plateText, text, muted, accent, slotBg, slotEdge, buttonBg, buttonShade,
+			buttonText, buttonEdge;
+
+	Theme(int bgTop, int bgBottom, int frame, int frameDark, int plateText, int text, int muted, int accent, int slotBg, int slotEdge,
+			int buttonBg, int buttonShade, int buttonText, int buttonEdge) {
+		this.bgTop = bgTop;
+		this.bgBottom = bgBottom;
+		this.frame = frame;
+		this.frameDark = frameDark;
+		this.plateText = plateText;
+		this.text = text;
+		this.muted = muted;
+		this.accent = accent;
+		this.slotBg = slotBg;
+		this.slotEdge = slotEdge;
+		this.buttonBg = buttonBg;
+		this.buttonShade = buttonShade;
+		this.buttonText = buttonText;
+		this.buttonEdge = buttonEdge;
+	}
+
+	// couleurs communes
+	public static final int OR = 0xFFD9A93A;
+	public static final int OR_CLAIR = 0xFFFFE08A;
+	public static final int OR_SOMBRE = 0xFF9A7420;
+	public static final int DANGER = 0xFFFF5A5A;
+	public static final int DANGER_FOND = 0xFF3A0F18;
+	public static final int INV_FOND = 0xFF2A2A2E;
+	public static final int INV_BORD = 0xFF5B5B63;
+	public static final int INV_CASE = 0xFF161618;
+	public static final int INV_TEXTE = 0xFFA9A9B3;
+}
