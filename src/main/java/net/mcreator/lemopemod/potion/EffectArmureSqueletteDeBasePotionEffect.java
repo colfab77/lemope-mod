@@ -33,7 +33,7 @@ public class EffectArmureSqueletteDeBasePotionEffect {
 
 	public static class EffectCustom extends Effect {
 		public EffectCustom() {
-			super(EffectType.NEUTRAL, -1);
+			super(EffectType.NEUTRAL, 0xE3DAC9);
 			setRegistryName("effect_armure_squelette_de_base");
 		}
 

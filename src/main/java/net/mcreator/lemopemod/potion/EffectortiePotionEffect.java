@@ -32,7 +32,7 @@ public class EffectortiePotionEffect {
 
 	public static class EffectCustom extends Effect {
 		public EffectCustom() {
-			super(EffectType.NEUTRAL, -1);
+			super(EffectType.HARMFUL, 0x4E8A2E);
 			setRegistryName("effectortie");
 		}
 
