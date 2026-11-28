@@ -304,9 +304,9 @@
       "titre": "Arène du Géant",
       "image": "lemopemodv2:textures/guide/zone_boss_geant_squelette.png",
       "butin": [
+        "pierre_de_vie",
         "livreminionsquelette_t_2",
-        "armuresquelette_chestplate",
-        "bombes_1"
+        "armuresquelette_chestplate"
       ]
     },
     {
@@ -317,9 +317,9 @@
     {
       "titre": "Butin du T-Rex",
       "butin": [
+        "pierre_du_temps",
         "livresortdetransmutationnecromancien",
         "bouteildemananecromancien",
-        "blackboneblock",
         "sangtereitem"
       ]
     },
@@ -332,9 +332,9 @@
       "titre": "Repaire du Dragon",
       "image": "lemopemodv2:textures/guide/zone_dragon_squelettique.png",
       "butin": [
+        "pierre_de_teleportation",
         "livrenecromanciedragonsquelettique",
-        "tetedragonsquellettecasque_helmet",
-        "armureguerriernecomancien_chestplate"
+        "tetedragonsquellettecasque_helmet"
       ]
     },
     {
@@ -346,9 +346,9 @@
       "titre": "Arène de la Reine",
       "image": "lemopemodv2:textures/guide/zone_combat_reine_squelette.png",
       "butin": [
+        "pierre_invisibilite",
         "livrenecromancienepeesquelettique",
-        "amulettemananecromancien",
-        "voidestonet_2"
+        "amulettemananecromancien"
       ]
     },
     {
@@ -360,9 +360,9 @@
       "titre": "Château de l'Empereur",
       "image": "lemopemodv2:textures/guide/zone_chateau_empereur_squelettique.png",
       "butin": [
+        "god_stone",
         "livresortnecromancienarmuresquelettique",
-        "epeesquelettique_4",
-        "pieceempereurdessquelettes_2"
+        "epeesquelettique_4"
       ]
     },
     {

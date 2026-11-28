@@ -14,7 +14,10 @@
     },
     {
       "titre": "L'œuf",
-      "texte": "Pose un œuf de papillon : il éclot en papillon géant.",
+      "texte": "Pose un œuf de papillon : il éclot en papillon géant.\n§8La Reine des papillons en lâche un.",
+      "ancres": [
+        "itemoeufpapillon"
+      ],
       "objets": [
         "itemoeufpapillon"
       ]
@@ -40,19 +43,32 @@
     },
     {
       "titre": "Reine des papillons",
-      "texte": "Un papillon géant enragé. À sa mort, une nuée de petits papillons s'envole.",
-      "mob": "papillongeantboss"
+      "texte": "Un papillon géant enragé.",
+      "mob": "papillongeantboss",
+      "butin": [
+        "batonpapillon",
+        "armurepapillon_chestplate"
+      ]
     },
     {
       "titre": "Bâton papillon",
-      "texte": "Il appelle une nuée de papillons.",
+      "texte": "Il appelle une nuée de papillons.\n§8Sur la Reine des papillons.",
+      "ancres": [
+        "batonpapillon"
+      ],
       "objets": [
         "batonpapillon"
       ]
     },
     {
       "titre": "Armure papillon",
-      "texte": "Casque + plastron : tu voles.",
+      "texte": "Casque + plastron : tu voles.\n§8Pièces rares sur la Reine des papillons.",
+      "ancres": [
+        "armurepapillon_helmet",
+        "armurepapillon_chestplate",
+        "armurepapillon_leggings",
+        "armurepapillon_boots"
+      ],
       "objets": [
         "armurepapillon_helmet",
         "armurepapillon_chestplate",
