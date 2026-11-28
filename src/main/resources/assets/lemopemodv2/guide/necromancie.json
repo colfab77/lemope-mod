@@ -249,13 +249,9 @@
       "image": "lemopemodv2:textures/guide/portail_arcanum_mortem.png"
     },
     {
-      "titre": "Les morts",
-      "texte": "Ennemis de la Valse Macabre :"
-    },
-    {
-      "titre": "Mage Squelettique",
-      "texte": "Il lance des sorts à distance. Abats-le en premier.",
-      "mob": "magesqueletique"
+      "titre": "La crypte",
+      "texte": "Sous la Valse Macabre dorment des cryptes.",
+      "image": "lemopemodv2:textures/guide/crypte.png"
     },
     {
       "titre": "Squelette à épée",
@@ -286,30 +282,21 @@
       "titre": "Les Boss",
       "texte": [
         "Six seigneurs règnent sur les morts. Du plus faible au plus terrible :",
-        "",
-        "1. T-Rex squelettique",
+        "1. Mage Squelettique",
         "2. Géant Squelette",
-        "3. Reine des Squelettes",
+        "3. T-Rex squelettique",
         "4. Dragon Squelette",
-        "5. §4Empereur des Squelettes§r"
+        "5. Reine des Squelettes",
+        "6. §4L'Empereur§r"
       ]
     },
     {
-      "titre": "T-Rex squelettique",
-      "texte": "150 PV. Une bête préhistorique ramenée d'entre les morts.",
-      "mob": "trexsquelettique"
+      "titre": "Boss 1 : le Mage",
+      "texte": "Le premier gardien. Il lance ses sorts de loin : fonce sur lui.",
+      "mob": "magesqueletique"
     },
     {
-      "titre": "Butin du T-Rex",
-      "butin": [
-        "livresortdetransmutationnecromancien",
-        "bouteildemananecromancien",
-        "blackboneblock",
-        "sangtereitem"
-      ]
-    },
-    {
-      "titre": "Géant Squelette",
+      "titre": "Boss 2 : le Géant",
       "texte": "400 PV. Le sol tremble à chacun de ses pas.",
       "mob": "geantsquelette"
     },
@@ -323,21 +310,21 @@
       ]
     },
     {
-      "titre": "Reine des Squelettes",
-      "texte": "600 PV. Ses coups sont les plus durs de tout le royaume des morts.",
-      "mob": "reinedessquelettes"
+      "titre": "Boss 3 : le T-Rex",
+      "texte": "150 PV. Une bête préhistorique ramenée d'entre les morts.",
+      "mob": "trexsquelettique"
     },
     {
-      "titre": "Arène de la Reine",
-      "image": "lemopemodv2:textures/guide/zone_combat_reine_squelette.png",
+      "titre": "Butin du T-Rex",
       "butin": [
-        "livrenecromancienepeesquelettique",
-        "amulettemananecromancien",
-        "voidestonet_2"
+        "livresortdetransmutationnecromancien",
+        "bouteildemananecromancien",
+        "blackboneblock",
+        "sangtereitem"
       ]
     },
     {
-      "titre": "Dragon Squelette",
+      "titre": "Boss 4 : le Dragon",
       "texte": "700 PV. Quand il déploie ses ailes, le ciel s'éteint.",
       "mob": "dragonsquelette"
     },
@@ -351,7 +338,21 @@
       ]
     },
     {
-      "titre": "L'Empereur",
+      "titre": "Boss 5 : la Reine",
+      "texte": "600 PV. Ses coups sont les plus durs de tout le royaume des morts.",
+      "mob": "reinedessquelettes"
+    },
+    {
+      "titre": "Arène de la Reine",
+      "image": "lemopemodv2:textures/guide/zone_combat_reine_squelette.png",
+      "butin": [
+        "livrenecromancienepeesquelettique",
+        "amulettemananecromancien",
+        "voidestonet_2"
+      ]
+    },
+    {
+      "titre": "Boss final : l'Empereur",
       "texte": "800 PV. Le maître de la mort. Celui qui le vainc prend sa couronne.",
       "mob": "empereurdessquelettes"
     },

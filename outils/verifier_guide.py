@@ -46,6 +46,8 @@ for ch in livre['chapitres']:
         if p.get('mob'):
             h += 68
             if p['mob'].split(':')[-1] not in mobs: print(ch, n, 'mob inconnu', p['mob']); erreurs += 1
+        if p.get('image') and not os.path.exists(R + '/' + p['image'].split(':')[-1]):
+            print(ch, n, 'image manquante (cadre vide en jeu) :', p['image'])
         if p.get('image'):
             reserve = (2 + 19 * len(p['butin']) if p.get('butin') else 0) + (22 + 18 * ((len(p['objets']) - 1) // 6) if p.get('objets') else 0) + (5 + 10 * len(couper(txt(p['apres']))) if p.get('apres') else 0)
             h += max(34, min(94, HAUT - h - reserve))

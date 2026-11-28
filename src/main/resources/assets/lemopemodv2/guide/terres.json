@@ -34,6 +34,7 @@
     },
     {
       "titre": "ChompChomp",
+      "texte": "Rien que des mâchoires. Et des dents.",
       "mob": "chompchomp"
     },
     {
@@ -42,6 +43,7 @@
     },
     {
       "titre": "Igrogne",
+      "texte": "Un tigre sauvage. Ne lui tourne jamais le dos.",
       "mob": "igrogne"
     },
     {
@@ -67,6 +69,10 @@
       "objets": [
         "nid_vautour_plein"
       ]
+    },
+    {
+      "titre": "Nid de vautour",
+      "image": "lemopemodv2:textures/guide/nid_vautour.png"
     },
     {
       "titre": "Chevalier boss",

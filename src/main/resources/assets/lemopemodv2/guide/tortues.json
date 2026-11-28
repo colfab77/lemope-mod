@@ -18,6 +18,15 @@
       "image": "lemopemodv2:textures/guide/village_tortue.png"
     },
     {
+      "titre": "Le marché",
+      "texte": "On y commerce avec des pièces tortue.",
+      "image": "lemopemodv2:textures/guide/marche_tortue.png"
+    },
+    {
+      "titre": "Le labo",
+      "image": "lemopemodv2:textures/guide/labo_tortue.png"
+    },
+    {
       "titre": "Pièce tortue",
       "texte": "Leur monnaie. Du cuivre et une salade.",
       "craft": "piecetortue"
@@ -41,7 +50,7 @@
       "texte": [
         "Pose-la sur son support et ouvre-la.",
         "",
-        "Offre des pièces tortue et des fleurs (iris, hibiscus, lotus...) : ta §2réputation§r monte."
+        "Offre-lui pièces tortue et fleurs (iris, hibiscus, lotus...) : ta §2réputation§r monte. Commercer aussi."
       ],
       "craft": "tabletteanciennedestortues",
       "ancres": [
@@ -102,8 +111,13 @@
     },
     {
       "titre": "Tribulon",
-      "texte": "Les ennemis des tortues. Ils vivent dans des camps.",
+      "texte": "Les ennemis des tortues.",
       "mob": "tribulon"
+    },
+    {
+      "titre": "Camp tribulon",
+      "texte": "Leurs camps se cachent près des villages.",
+      "image": "lemopemodv2:textures/guide/camp_tribulon.png"
     }
   ]
 }
