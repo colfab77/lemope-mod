@@ -1,0 +1,43 @@
+{
+  "titre": "Bienvenue",
+  "couleur": "#7A5230",
+  "icone": "guide_lemope",
+  "pages": [
+    {
+      "titre": "Guide de Lemope",
+      "texte": [
+        "Tu t'es réveillé dans un monde qui n'est pas le tien.",
+        "",
+        "Ici, les morts se relèvent, les tortues bâtissent des royaumes et des papillons géants dominent le ciel.",
+        "",
+        "§oCe livre est ton seul allié.§r"
+      ]
+    },
+    {
+      "titre": "Les univers",
+      "sommaire": true
+    },
+    {
+      "titre": "Comment lire",
+      "texte": [
+        "§lOnglets§r : à droite, un par univers.",
+        "§lFlèches§r : en bas, ou molette.",
+        "§lObjets§r : survole pour le nom. Souligné en bleu ? Clique pour ouvrir sa page.",
+        "§lRetour§r : clic droit."
+      ]
+    },
+    {
+      "titre": "Ta légende",
+      "texte": [
+        "Au début tu n'es rien. Mais chaque boss vaincu te rend plus fort.",
+        "",
+        "Maîtrise la mort, gagne le respect des tortues, dompte le ciel... et deviens une légende."
+      ]
+    },
+    {
+      "titre": "Le Guide",
+      "texte": "Perdu ton livre ? Refais-le avec un livre et un os.",
+      "craft": "guide_lemope"
+    }
+  ]
+}

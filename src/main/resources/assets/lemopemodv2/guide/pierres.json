@@ -1,0 +1,143 @@
+{
+  "titre": "Pierres magiques",
+  "couleur": "#8A5AC8",
+  "icone": "pierre_de_vie",
+  "pages": [
+    {
+      "titre": "Pierres magiques",
+      "texte": [
+        "Des pierres qui plient les lois du monde.",
+        "",
+        "Seuls les grands boss les gardent. Abats-les pour t'en emparer."
+      ]
+    },
+    {
+      "titre": "Pierre de vie",
+      "texte": "Clic droit : fait tout pousser autour.\n§8Sur le Géant Squelette.",
+      "ancres": [
+        "pierre_de_vie"
+      ],
+      "objets": [
+        "pierre_de_vie"
+      ]
+    },
+    {
+      "titre": "Pierre du temps",
+      "texte": "Change le jour en nuit.\n§8Sur le T-Rex squelettique.",
+      "ancres": [
+        "pierre_du_temps"
+      ],
+      "objets": [
+        "pierre_du_temps"
+      ]
+    },
+    {
+      "titre": "Pierre de téléportation",
+      "texte": "T'envoie au loin.\n§8Sur le Dragon Squelette.",
+      "ancres": [
+        "pierre_de_teleportation"
+      ],
+      "objets": [
+        "pierre_de_teleportation"
+      ]
+    },
+    {
+      "titre": "Pierre de respiration",
+      "texte": "Respire sous l'eau et nage vite.\n§8Sur le Dragon Squelette.",
+      "ancres": [
+        "pierre_de_respiration"
+      ],
+      "objets": [
+        "pierre_de_respiration"
+      ]
+    },
+    {
+      "titre": "Pierre d'invisibilité",
+      "texte": "Tant qu'elle est sur toi, nul ne te voit.\n§8Sur la Reine des Squelettes.",
+      "ancres": [
+        "pierre_invisibilite"
+      ],
+      "objets": [
+        "pierre_invisibilite"
+      ]
+    },
+    {
+      "titre": "Pierre de Midas",
+      "texte": "Ce qu'elle touche devient or.\n§8Sur l'Empereur (rare).",
+      "ancres": [
+        "midas_stone"
+      ],
+      "objets": [
+        "midas_stone"
+      ]
+    },
+    {
+      "titre": "God Stone",
+      "texte": "Force et résistance divines.\n§8Sur l'Empereur, à coup sûr.",
+      "ancres": [
+        "god_stone"
+      ],
+      "objets": [
+        "god_stone",
+        "curse_stone_of_god"
+      ]
+    },
+    {
+      "titre": "Necro Stone",
+      "texte": "Inflige le Wither.\n§8Sur la Reine des Squelettes.",
+      "ancres": [
+        "necro_stone"
+      ],
+      "objets": [
+        "necro_stone"
+      ]
+    },
+    {
+      "titre": "Pierre de protection",
+      "texte": "Protège une zone.\n§8Sur le Géant Squelette (rare).",
+      "ancres": [
+        "protect_stone"
+      ],
+      "objets": [
+        "protect_stone"
+      ]
+    },
+    {
+      "titre": "House Stone",
+      "texte": "Fait apparaître une maison !\n§8Sur l'Empereur.",
+      "ancres": [
+        "house_stone"
+      ],
+      "objets": [
+        "house_stone"
+      ]
+    },
+    {
+      "titre": "Pierre d'enchantement",
+      "texte": "§8Sur la Reine des Squelettes (rare).",
+      "ancres": [
+        "pierre_enchantement"
+      ],
+      "objets": [
+        "pierre_enchantement"
+      ]
+    },
+    {
+      "titre": "Pierre de passage",
+      "texte": "§8Sur le Dragon Squelette (rare).",
+      "ancres": [
+        "pierredepassage"
+      ],
+      "objets": [
+        "pierredepassage"
+      ]
+    },
+    {
+      "titre": "Void Stone",
+      "craft": "voidestone",
+      "ancres": [
+        "voidestonet_2"
+      ]
+    }
+  ]
+}

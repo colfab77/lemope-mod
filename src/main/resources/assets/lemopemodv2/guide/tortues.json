@@ -1,0 +1,132 @@
+{
+  "titre": "Tribu des Tortues",
+  "couleur": "#2E8B6A",
+  "icone": "piecetortue",
+  "pages": [
+    {
+      "titre": "La Tribu des Tortues",
+      "texte": [
+        "Au Sanctuaire Verdoyant vit un fier peuple.",
+        "Gagne sa confiance et la Reine te sacrera héros."
+      ],
+      "mob": "tortuereine",
+      "taille": 0.9
+    },
+    {
+      "titre": "Leurs villages",
+      "texte": "Palmiers, tambours, marché et labo.",
+      "image": "lemopemodv2:textures/guide/village_tortue.png"
+    },
+    {
+      "titre": "Le marché",
+      "texte": "On y commerce avec des pièces tortue.",
+      "image": "lemopemodv2:textures/guide/marche_tortue.png"
+    },
+    {
+      "titre": "Le labo",
+      "image": "lemopemodv2:textures/guide/labo_tortue.png"
+    },
+    {
+      "titre": "Pièce tortue",
+      "texte": "Leur monnaie. Du cuivre et une salade.",
+      "craft": "piecetortue"
+    },
+    {
+      "titre": "Le cuivre",
+      "texte": "Le minerai de cuivre se fond au four.",
+      "craft": "coopperingot",
+      "ancres": [
+        "cuivreblock",
+        "blockdecuivre"
+      ]
+    },
+    {
+      "titre": "Tortue marchande",
+      "texte": "Donne-lui une pièce tortue : elle te rend graines, riz, cuivre ou fleurs.",
+      "mob": "tortuepethabile"
+    },
+    {
+      "titre": "La Tablette ancienne",
+      "texte": [
+        "Pose-la sur son support et ouvre-la.",
+        "",
+        "Offre-lui pièces tortue et fleurs (iris, hibiscus, lotus...) : ta §2réputation§r monte. Commercer aussi."
+      ],
+      "craft": "tabletteanciennedestortues",
+      "ancres": [
+        "supportatabletteancienne"
+      ]
+    },
+    {
+      "titre": "Tes rangs",
+      "texte": [
+        "La tablette montre ta progression.",
+        "1 000 : Ami des tortues",
+        "2 500 : Allié",
+        "5 000 : Gardien",
+        "10 000 : Champion",
+        "15 000 : Héros de la tribu",
+        "20 000 : §6Élu de la Reine§r"
+      ]
+    },
+    {
+      "titre": "Récompenses",
+      "texte": [
+        "Chaque rang t'offre un cadeau, une seule fois.",
+        "",
+        "Au sommet : la §6Pièce de la Reine§r et le fruit de la Tige d'or."
+      ],
+      "objets": [
+        "piecedelareinetortue",
+        "tigedorfruit",
+        "racinedetigedor"
+      ]
+    },
+    {
+      "titre": "Les guerriers",
+      "texte": "Ils gardent les villages. Attaque une tortue... et toute la tribu se retourne contre toi.",
+      "mob": "tortuewarrior_2passif"
+    },
+    {
+      "titre": "Tortue Géante",
+      "texte": "150 PV. Calme... tant qu'on ne la provoque pas.",
+      "mob": "tortuegeant"
+    },
+    {
+      "titre": "Artisanat tortue",
+      "texte": "Vases, poteries, tambours et lanternes.",
+      "objets": [
+        "tambourtortue",
+        "vasetortuepetit",
+        "poterietributtortuereine",
+        "lanternbois",
+        "daguetortue"
+      ]
+    },
+    {
+      "titre": "Le tambour",
+      "craft": "tambourtortue",
+      "apres": "Clic droit pour jouer."
+    },
+    {
+      "titre": "Les roches de soin",
+      "texte": "Une fleur Avalvivant + de la pierre : une roche qui soigne ou rend fort.",
+      "craft": "rochemedicalsanter",
+      "ancres": [
+        "rochemedicalforce",
+        "rochemedicaldespeed",
+        "rochemedicalresistanceaufeu"
+      ]
+    },
+    {
+      "titre": "Tribulon",
+      "texte": "Les ennemis des tortues.",
+      "mob": "tribulon"
+    },
+    {
+      "titre": "Camp tribulon",
+      "texte": "Leurs camps se cachent près des villages.",
+      "image": "lemopemodv2:textures/guide/camp_tribulon.png"
+    }
+  ]
+}
