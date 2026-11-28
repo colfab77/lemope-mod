@@ -124,6 +124,53 @@
       ]
     },
     {
+      "titre": "L'alambic",
+      "texte": [
+        "Pose l'ingrédient, puis le récipient, et allume.",
+        "Chaque ligne : ingrédient, récipient, résultat."
+      ],
+      "craft": "alambic"
+    },
+    {
+      "titre": "Recettes (1)",
+      "texte": [
+        "§lNoix de coco§r : boisson + fibre"
+      ],
+      "objets": [
+        "noixdecocoouverte",
+        "minecraft:bamboo",
+        "noixdecocoboisson",
+        "fibredecoco"
+      ],
+      "apres": "§lFleur de lune§r + verre",
+      "butin": [
+        "potiondefleurdelune"
+      ]
+    },
+    {
+      "titre": "Recettes (2)",
+      "texte": [
+        "Fleur de l'oubli + verre :"
+      ],
+      "butin": [
+        "potiondefleursdeloublie"
+      ],
+      "apres": "Ortie + bol : soupe et fibre. Riz + bol : bol de riz."
+    },
+    {
+      "titre": "Recettes (3)",
+      "texte": [
+        "Picenlit + verre : café.",
+        "Riz + bouteille vide : §6saké§r.",
+        "Plantain + fiole : essence."
+      ],
+      "objets": [
+        "caffetdepicenlie",
+        "sake",
+        "essencedeplantain"
+      ]
+    },
+    {
       "titre": "Poudre d'herboriste",
       "texte": "Fait pousser les plantes du mod.",
       "objets": [
