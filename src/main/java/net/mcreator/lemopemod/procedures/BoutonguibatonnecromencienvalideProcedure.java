@@ -56,7 +56,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -71,7 +71,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -91,7 +91,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -111,7 +111,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -131,7 +131,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -151,7 +151,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -171,7 +171,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -191,7 +191,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -211,7 +211,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -231,7 +231,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -252,7 +252,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -273,7 +273,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -294,7 +294,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -315,7 +315,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -336,7 +336,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -357,7 +357,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -378,7 +378,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -399,7 +399,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -420,7 +420,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -441,7 +441,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -461,7 +461,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -481,7 +481,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -501,7 +501,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -521,7 +521,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -541,7 +541,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -561,7 +561,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -581,7 +581,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -601,7 +601,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -622,7 +622,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -643,7 +643,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -664,7 +664,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -685,7 +685,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -706,7 +706,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -727,7 +727,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -748,7 +748,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -769,7 +769,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -790,7 +790,7 @@ public class BoutonguibatonnecromencienvalideProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}

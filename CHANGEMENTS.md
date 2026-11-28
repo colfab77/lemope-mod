@@ -44,3 +44,8 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - La tablette affiche le rang, les points et une barre de progression ; le bouton « mon rang » indique le prochain rang.
 - Quitter la tribu remet toujours tout à zéro.
 - Code : une seule classe `tortue/ReputationTortue.java`, plus de minuteur de prestige ni de fenêtres fermées/rouvertes.
+
+## Lot 4 : crash de la fenêtre des récompenses tortue
+- La fenêtre « ? » des récompenses lançait des dizaines de minuteurs (jusqu'à 35 secondes) qui continuaient après sa fermeture
+  et écrivaient dans la fenêtre suivante : si cette case n'existait pas, le jeu plantait. Elle n'utilise plus aucun minuteur.
+- Sécurité ajoutée partout (659 endroits) : si une procédure vise une case de fenêtre qui n'existe pas, elle ne fait plus planter le jeu.

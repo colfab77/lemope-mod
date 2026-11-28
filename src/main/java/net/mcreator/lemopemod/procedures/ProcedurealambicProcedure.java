@@ -85,7 +85,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -99,7 +99,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -112,7 +112,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -128,7 +128,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -142,7 +142,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -155,7 +155,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -171,7 +171,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -185,7 +185,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -199,7 +199,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -212,7 +212,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -231,7 +231,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -240,7 +240,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -259,7 +259,7 @@ public class ProcedurealambicProcedure {
 											if (_current instanceof Supplier) {
 												Object invobj = ((Supplier) _current).get();
 												if (invobj instanceof Map) {
-													ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+													ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 													if (stack != null)
 														return stack.getCount();
 												}
@@ -268,7 +268,7 @@ public class ProcedurealambicProcedure {
 										return 0;
 									}
 								}.getAmount((int) (3)) + 1));
-								((Slot) ((Map) invobj).get((int) (3))).putStack(_setstack);
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (3)).putStack(_setstack);
 								_current.detectAndSendChanges();
 							}
 						}
@@ -282,7 +282,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -296,7 +296,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -309,7 +309,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -325,7 +325,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -339,7 +339,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -353,7 +353,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -366,7 +366,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -385,7 +385,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -394,7 +394,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -407,7 +407,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -421,7 +421,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -434,7 +434,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -450,7 +450,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -464,7 +464,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -478,7 +478,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -491,7 +491,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -510,7 +510,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -519,7 +519,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -532,7 +532,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -546,7 +546,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -559,7 +559,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -575,7 +575,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -589,7 +589,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -602,7 +602,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -618,7 +618,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -632,7 +632,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -646,7 +646,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -659,7 +659,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -678,7 +678,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -687,7 +687,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -705,7 +705,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -714,7 +714,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (3)) + MathHelper.nextInt(new Random(), 0, 2)));
-							((Slot) ((Map) invobj).get((int) (3))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (3)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -727,7 +727,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -741,7 +741,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -754,7 +754,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -770,7 +770,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -784,7 +784,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -797,7 +797,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -813,7 +813,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -827,7 +827,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -841,7 +841,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -854,7 +854,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -873,7 +873,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -882,7 +882,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -900,7 +900,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -909,7 +909,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (3)) + MathHelper.nextInt(new Random(), 0, 1)));
-							((Slot) ((Map) invobj).get((int) (3))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (3)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -922,7 +922,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -936,7 +936,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -950,7 +950,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -963,7 +963,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -982,7 +982,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -991,7 +991,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -1004,7 +1004,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1018,7 +1018,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1031,7 +1031,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -1047,7 +1047,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1061,7 +1061,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1075,7 +1075,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -1088,7 +1088,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -1107,7 +1107,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1116,7 +1116,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -1129,7 +1129,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1143,7 +1143,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1157,7 +1157,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -1170,7 +1170,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -1189,7 +1189,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1198,7 +1198,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -1211,7 +1211,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1225,7 +1225,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1238,7 +1238,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -1254,7 +1254,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1268,7 +1268,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1282,7 +1282,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -1301,7 +1301,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1310,7 +1310,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -1323,7 +1323,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1337,7 +1337,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1351,7 +1351,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1364,7 +1364,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+								ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 								if (stack != null)
 									return stack.getCount();
 							}
@@ -1380,7 +1380,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1394,7 +1394,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								return ((Slot) ((Map) invobj).get(sltid)).getStack();
+								return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 							}
 						}
 					}
@@ -1408,7 +1408,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (0))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -1421,7 +1421,7 @@ public class ProcedurealambicProcedure {
 						if (_current instanceof Supplier) {
 							Object invobj = ((Supplier) _current).get();
 							if (invobj instanceof Map) {
-								((Slot) ((Map) invobj).get((int) (1))).decrStackSize((int) (1));
+								net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).decrStackSize((int) (1));
 								_current.detectAndSendChanges();
 							}
 						}
@@ -1440,7 +1440,7 @@ public class ProcedurealambicProcedure {
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1449,7 +1449,7 @@ public class ProcedurealambicProcedure {
 									return 0;
 								}
 							}.getAmount((int) (2)) + 1));
-							((Slot) ((Map) invobj).get((int) (2))).putStack(_setstack);
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
 					}
@@ -1464,7 +1464,7 @@ public class ProcedurealambicProcedure {
 			if (_current instanceof Supplier) {
 				Object invobj = ((Supplier) _current).get();
 				if (invobj instanceof Map) {
-					return ((Slot) ((Map) invobj).get(sltid)).getStack();
+					return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 				}
 			}
 		}

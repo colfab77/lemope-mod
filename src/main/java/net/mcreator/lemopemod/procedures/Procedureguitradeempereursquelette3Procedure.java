@@ -48,7 +48,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 20);
-					((Slot) ((Map) invobj).get((int) (0))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -60,7 +60,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(LamedoublefauxnecromancieItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (1))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (1)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -73,7 +73,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -87,7 +87,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -100,7 +100,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -115,7 +115,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -131,7 +131,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -145,14 +145,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (2))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (2)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -173,7 +173,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(LamedoublefauxnecromancieItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (3))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (3)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -186,7 +186,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 12);
-					((Slot) ((Map) invobj).get((int) (4))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (4)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -198,7 +198,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(HachesquelettiqueItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (5))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (5)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -211,7 +211,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -225,7 +225,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -238,7 +238,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -253,7 +253,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -269,7 +269,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -283,14 +283,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (6))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (6)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -311,7 +311,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(HachesquelettiqueItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (7))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (7)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -324,7 +324,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 					_setstack.setCount((int) 5);
-					((Slot) ((Map) invobj).get((int) (8))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (8)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -336,7 +336,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(LancesquelettiqueItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (9))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (9)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -349,7 +349,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -363,7 +363,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -376,7 +376,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -391,7 +391,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -407,7 +407,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -421,14 +421,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (10))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (10)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -449,7 +449,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(LancesquelettiqueItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (11))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (11)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -462,7 +462,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 5);
-					((Slot) ((Map) invobj).get((int) (12))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (12)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -474,7 +474,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(EpeesqueletiqueItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (13))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (13)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -487,7 +487,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -501,7 +501,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -514,7 +514,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -529,7 +529,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -545,7 +545,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -559,14 +559,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (14))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (14)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -587,7 +587,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(EpeesqueletiqueItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (15))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (15)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -600,7 +600,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 					_setstack.setCount((int) 2);
-					((Slot) ((Map) invobj).get((int) (16))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (16)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -612,7 +612,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Epeesquelettique4Item.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (17))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (17)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -625,7 +625,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -639,7 +639,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -652,7 +652,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -667,7 +667,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -683,7 +683,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -697,14 +697,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (18))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (18)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -725,7 +725,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(Epeesquelettique4Item.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (19))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (19)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -738,7 +738,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 					_setstack.setCount((int) 20);
-					((Slot) ((Map) invobj).get((int) (20))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (20)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -750,7 +750,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Epeequeletique2Item.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (21))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (21)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -763,7 +763,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -777,7 +777,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -790,7 +790,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -805,7 +805,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -821,7 +821,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -835,14 +835,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (22))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (22)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -863,7 +863,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(Epeequeletique2Item.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (23))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (23)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -876,7 +876,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 					_setstack.setCount((int) 40);
-					((Slot) ((Map) invobj).get((int) (24))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (24)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -888,7 +888,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(EpeesqueletiquelegendaireItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (25))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (25)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -901,7 +901,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -915,7 +915,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -928,7 +928,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -943,7 +943,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -959,7 +959,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -973,14 +973,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (26))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (26)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1001,7 +1001,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(EpeesqueletiquelegendaireItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (27))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (27)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -1014,7 +1014,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 20);
-					((Slot) ((Map) invobj).get((int) (28))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (28)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1026,7 +1026,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Batonnecromancien1Item.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (29))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (29)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1039,7 +1039,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1053,7 +1053,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1066,7 +1066,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1081,7 +1081,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1097,7 +1097,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1111,14 +1111,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (30))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (30)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1139,7 +1139,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(Batonnecromancien1Item.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (31))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (31)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -1152,7 +1152,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 5);
-					((Slot) ((Map) invobj).get((int) (32))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (32)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1164,7 +1164,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(AmulettemananecromancienItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (33))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (33)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1177,7 +1177,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1191,7 +1191,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1204,7 +1204,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1219,7 +1219,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1235,7 +1235,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1249,14 +1249,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (34))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (34)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1277,7 +1277,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(AmulettemananecromancienItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (35))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (35)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -1290,7 +1290,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(SangtereitemItem.block);
 					_setstack.setCount((int) 10);
-					((Slot) ((Map) invobj).get((int) (36))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (36)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1302,7 +1302,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(BouteildemananecromancienItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (37))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (37)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1315,7 +1315,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1329,7 +1329,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1342,7 +1342,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1357,7 +1357,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1373,7 +1373,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1387,14 +1387,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (38))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (38)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1415,7 +1415,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(BouteildemananecromancienItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (39))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (39)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -1428,7 +1428,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(SangtereitemItem.block);
 					_setstack.setCount((int) 10);
-					((Slot) ((Map) invobj).get((int) (40))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (40)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1440,7 +1440,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(ElexirederesurectionItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (41))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (41)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1453,7 +1453,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1467,7 +1467,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1480,7 +1480,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1495,7 +1495,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1511,7 +1511,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1525,14 +1525,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (42))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (42)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1553,7 +1553,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(ElexirederesurectionItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (43))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (43)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -1566,7 +1566,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(SangtereitemItem.block);
 					_setstack.setCount((int) 5);
-					((Slot) ((Map) invobj).get((int) (44))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (44)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1578,7 +1578,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(AutelnecromancienBlock.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (45))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (45)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1591,7 +1591,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1605,7 +1605,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1618,7 +1618,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1633,7 +1633,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1649,7 +1649,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1663,14 +1663,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (46))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (46)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1691,7 +1691,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(AutelnecromancienBlock.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (47))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (47)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -1704,7 +1704,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 5);
-					((Slot) ((Map) invobj).get((int) (48))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (48)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1716,7 +1716,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(CranedecrystalnecromancienBlock.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (49))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (49)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1729,7 +1729,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1743,7 +1743,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1756,7 +1756,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1771,7 +1771,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1787,7 +1787,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1801,14 +1801,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (50))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (50)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1829,7 +1829,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(CranedecrystalnecromancienBlock.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (51))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (51)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -1842,7 +1842,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 5);
-					((Slot) ((Map) invobj).get((int) (52))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (52)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1854,7 +1854,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (53))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (53)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1867,7 +1867,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1881,7 +1881,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1894,7 +1894,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1909,7 +1909,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -1925,7 +1925,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -1939,14 +1939,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (54))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (54)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -1967,7 +1967,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (55))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (55)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -1980,7 +1980,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (56))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (56)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -1992,7 +1992,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 5);
-					((Slot) ((Map) invobj).get((int) (57))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (57)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -2005,7 +2005,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2019,7 +2019,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2032,7 +2032,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -2047,7 +2047,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -2063,7 +2063,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2077,14 +2077,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (58))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (58)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -2105,7 +2105,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 						_setstack.setCount((int) 5);
-						((Slot) ((Map) invobj).get((int) (59))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (59)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -2118,7 +2118,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PiecetortueItem.block);
 					_setstack.setCount((int) 10);
-					((Slot) ((Map) invobj).get((int) (60))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (60)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -2130,7 +2130,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (61))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (61)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -2143,7 +2143,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2157,7 +2157,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2170,7 +2170,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -2185,7 +2185,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -2201,7 +2201,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2215,14 +2215,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (62))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (62)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -2243,7 +2243,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(PieceempereurdessquelettesItem.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (63))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (63)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -2256,7 +2256,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(SangtereitemItem.block);
 					_setstack.setCount((int) 5);
-					((Slot) ((Map) invobj).get((int) (64))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (64)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -2268,7 +2268,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(BlackdeathlogBlock.block);
 					_setstack.setCount((int) 10);
-					((Slot) ((Map) invobj).get((int) (65))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (65)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -2281,7 +2281,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2295,7 +2295,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2308,7 +2308,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -2323,7 +2323,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -2339,7 +2339,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2353,14 +2353,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (66))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (66)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -2381,7 +2381,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(BlackdeathlogBlock.block);
 						_setstack.setCount((int) 10);
-						((Slot) ((Map) invobj).get((int) (67))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (67)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}
@@ -2394,7 +2394,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(PiecedelareinetortueItem.block);
 					_setstack.setCount((int) 3);
-					((Slot) ((Map) invobj).get((int) (68))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (68)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -2406,7 +2406,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 				if (invobj instanceof Map) {
 					ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 					_setstack.setCount((int) 1);
-					((Slot) ((Map) invobj).get((int) (69))).putStack(_setstack);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (69)).putStack(_setstack);
 					_current.detectAndSendChanges();
 				}
 			}
@@ -2419,7 +2419,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2433,7 +2433,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2446,7 +2446,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -2461,7 +2461,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+							ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 							if (stack != null)
 								return stack.getCount();
 						}
@@ -2477,7 +2477,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							return ((Slot) ((Map) invobj).get(sltid)).getStack();
+							return net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();
 						}
 					}
 				}
@@ -2491,14 +2491,14 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (_current instanceof Supplier) {
 						Object invobj = ((Supplier) _current).get();
 						if (invobj instanceof Map) {
-							((Slot) ((Map) invobj).get((int) (70))).decrStackSize((int) ((new Object() {
+							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (70)).decrStackSize((int) ((new Object() {
 								public int getAmount(int sltid) {
 									if (entity instanceof ServerPlayerEntity) {
 										Container _current = ((ServerPlayerEntity) entity).openContainer;
 										if (_current instanceof Supplier) {
 											Object invobj = ((Supplier) _current).get();
 											if (invobj instanceof Map) {
-												ItemStack stack = ((Slot) ((Map) invobj).get(sltid)).getStack();;
+												ItemStack stack = net.mcreator.lemopemod.SlotSur.get((Map) invobj, sltid).getStack();;
 												if (stack != null)
 													return stack.getCount();
 											}
@@ -2519,7 +2519,7 @@ public class Procedureguitradeempereursquelette3Procedure {
 					if (invobj instanceof Map) {
 						ItemStack _setstack = new ItemStack(Pieceempereurdessquelettes2Item.block);
 						_setstack.setCount((int) 1);
-						((Slot) ((Map) invobj).get((int) (71))).putStack(_setstack);
+						net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (71)).putStack(_setstack);
 						_current.detectAndSendChanges();
 					}
 				}

@@ -25,7 +25,7 @@ public class VoidestoneprocedureProcedure {
 			if (_current instanceof Supplier) {
 				Object invobj = ((Supplier) _current).get();
 				if (invobj instanceof Map) {
-					((Slot) ((Map) invobj).get((int) (0))).putStack(ItemStack.EMPTY);
+					net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (0)).putStack(ItemStack.EMPTY);
 					_current.detectAndSendChanges();
 				}
 			}
