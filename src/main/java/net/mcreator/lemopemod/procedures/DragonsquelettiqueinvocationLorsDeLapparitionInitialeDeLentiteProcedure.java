@@ -88,6 +88,7 @@ public class DragonsquelettiqueinvocationLorsDeLapparitionInitialeDeLentiteProce
 									.getValue(new ResourceLocation("lemopemodv2:destruction_invocation")),
 							SoundCategory.NEUTRAL, (float) 1, (float) 1, false);
 				}
+				net.mcreator.lemopemod.LemopeEffets.destruction(world, x, y, z);
 				MinecraftForge.EVENT_BUS.unregister(this);
 			}
 		}.start(world, (int) (30 * 20));

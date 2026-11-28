@@ -34,7 +34,7 @@ public class EffectGuerrierNecromancienPotionEffect {
 
 	public static class EffectCustom extends Effect {
 		public EffectCustom() {
-			super(EffectType.NEUTRAL, -1);
+			super(EffectType.NEUTRAL, 0x7A1F1F);
 			setRegistryName("effect_guerrier_necromancien");
 		}
 

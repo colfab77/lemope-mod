@@ -34,7 +34,7 @@ public class EffectArmureRoiSquelettePotionEffect {
 
 	public static class EffectCustom extends Effect {
 		public EffectCustom() {
-			super(EffectType.NEUTRAL, -1);
+			super(EffectType.NEUTRAL, 0xC9A227);
 			setRegistryName("effect_armure_roi_squelette");
 		}
 
