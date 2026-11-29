@@ -1,5 +1,7 @@
 package net.mcreator.lemopemod.gui;
 
+import net.minecraft.item.ItemStack;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraftforge.fml.DeferredWorkQueue;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
@@ -42,6 +44,32 @@ public class GuibatonnecromancienGui extends Lemopemodv2ModElements.ModElement {
 			slot(CASE_SORT_CLIC, 28, 28);
 			filtered(CASE_BATON, 83, 38, stack -> stack.getItem() == Batonnecromancien1Item.block);
 			playerInventory(inv, 11, 102);
+			// case d'ou vient le baton : celle en main, sinon le premier baton de l'inventaire
+			if (inv.getCurrentItem().getItem() == Batonnecromancien1Item.block)
+				origineBaton = inv.currentItem;
+			else
+				for (int i = 0; i < inv.mainInventory.size() && origineBaton < 0; i++)
+					if (inv.mainInventory.get(i).getItem() == Batonnecromancien1Item.block)
+						origineBaton = i;
+		}
+
+		private int origineBaton = -1;
+
+		/** En fermant, le baton revient a sa place dans l'inventaire (au lieu de rester dans l'autel). */
+		@Override
+		public void onContainerClosed(PlayerEntity player) {
+			if (player instanceof ServerPlayerEntity && player.isAlive()) {
+				ItemStack baton = internal.extractItem(CASE_BATON, 64, false);
+				if (!baton.isEmpty()) {
+					if (origineBaton >= 0 && player.inventory.mainInventory.get(origineBaton).isEmpty())
+						player.inventory.mainInventory.set(origineBaton, baton);
+					else if (player.inventory.getCurrentItem().isEmpty())
+						player.inventory.mainInventory.set(player.inventory.currentItem, baton);
+					else
+						player.inventory.placeItemBackInInventory(player.world, baton);
+				}
+			}
+			super.onContainerClosed(player);
 		}
 
 		@Override

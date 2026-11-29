@@ -97,7 +97,7 @@ public class EmpereurCommerceScreen<M extends EmpereurCommerce.Menu> extends Lem
 			LemopeUI.rect(ms, cx, cy, CW, CH, i == hover && ok ? theme.accent : theme.slotEdge);
 			LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, theme.slotBg);
 			// fleche
-			int ac = ok ? theme.accent : 0xFF5E1218;
+			int ac = ok ? theme.accent : 0xFF490000;
 			LemopeUI.rect(ms, cx + 30, cy + 10, 15, 2, ac);
 			LemopeUI.rect(ms, cx + 43, cy + 8, 2, 6, ac);
 			LemopeUI.rect(ms, cx + 45, cy + 9, 1, 4, ac);
@@ -129,7 +129,7 @@ public class EmpereurCommerceScreen<M extends EmpereurCommerce.Menu> extends Lem
 			}
 		}
 		LemopeUI.text(ms, font, "Ta bourse :", 40, 186, theme.muted);
-		LemopeUI.rect(ms, 7, 178, 242, 1, 0xFF5E1218);
+		LemopeUI.rect(ms, 7, 178, 242, 1, 0xFF490000);
 	}
 
 	@Override

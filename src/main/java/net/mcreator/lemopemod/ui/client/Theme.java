@@ -6,9 +6,9 @@ package net.mcreator.lemopemod.ui.client;
  * Couleurs au format 0xAARRGGBB.
  */
 public enum Theme {
-	/** Noir, or et rouge sang, comme l'amulette de mana. */
-	NECROMANCIE(0xFF1E0A0B, 0xFF0B0506, 0xFFCCAA00, 0xFF5C4400, 0xFF1A0606, 0xFFEFE2C2, 0xFFA8927A, 0xFFD02434,
-			0xFF0A0405, 0xFF5E1218, 0xFF5E0B12, 0xFF2C0408, 0xFFF2D46A, 0xFFCCAA00),
+	/** Noir, or et rouge sang : couleurs exactes de l'amulette de mana (or #CCAA00, sang #490000 / #270000), des livres et du sang de terre. */
+	NECROMANCIE(0xFF1A0808, 0xFF0A0303, 0xFFCCAA00, 0xFF7F6A00, 0xFF130808, 0xFFD6D6D6, 0xFF999999, 0xFFCCAA00,
+			0xFF0A0303, 0xFF490000, 0xFF490000, 0xFF270000, 0xFFCCAA00, 0xFFCCAA00),
 	/** Pierre de sable, cadre de jade, corail et or. */
 	TORTUES(0xFFE8DCB6, 0xFFD6C594, 0xFF2E6B58, 0xFF1B4538, 0xFFF5ECD2, 0xFF2B2418, 0xFF6B5A38, 0xFFC4553A,
 			0xFFB9A77A, 0xFF8A7A50, 0xFF2E6B58, 0xFF1B4538, 0xFFF5ECD2, 0xFF000000),
