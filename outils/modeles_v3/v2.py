@@ -335,7 +335,8 @@ def anims_mouton():
 def tout(qui, dossier=None):
     faits = {}
     if 'empereur' in qui:
-        f = empereur()
+        import v3_empereur
+        f = v3_empereur.build()
         f.ecrire((5, 5))
         A = anims_empereur()
         fidele.ecrire_anims('empereur_squelettes', A)
@@ -345,17 +346,20 @@ def tout(qui, dossier=None):
         fidele.ecrire_anims('reine_tortue', A)
         for v, src, tex in (('reine', 'TortuereineRenderer.java.txt', 'texture_tortue_reine.png'),
                             ('robe', 'ReinetortueavecdressRenderer.java.txt', 'texture_tortue_reine_with_dress.png')):
-            f = tortue(v)
+            import v3_tortue
+            f = v3_tortue.build(v)
             f.ecrire((2, 2))
             faits['tortue_' + v] = (f, A, src, tex)
     if 'igrogne' in qui:
-        f = igrogne()
+        import v3_bonus
+        f = v3_bonus.igrogne()
         f.ecrire((9, 3))
         A = anims_igrogne()
         fidele.ecrire_anims('igrogne_v2', A)
         faits['igrogne'] = (f, A, 'igrogne', 'texture_igrogne.png')
     if 'beezdardar' in qui:
-        f = beezdardar()
+        import v3_bonus
+        f = v3_bonus.beezdardar()
         f.ecrire((6, 3))
         A = anims_beezdardar()
         fidele.ecrire_anims('beezdardar_v2', A)
@@ -364,7 +368,8 @@ def tout(qui, dossier=None):
         A = anims_mouton()
         fidele.ecrire_anims('mouton_verdoyant_v2', A)
         for t in (False, True):
-            f = mouton(t)
+            import v3_bonus
+            f = v3_bonus.mouton(t)
             f.ecrire((3, 2))
             faits['mouton' + ('_tondu' if t else '')] = (f, A, ('MoutonverdoyantTonduRenderer.java.txt' if t else 'MoutonVerdoyantRenderer.java.txt'),
                                                          ('texture_mouton_verdoyant_tondu.png' if t else 'texture_mouton_verdoyant.png'))

@@ -13,6 +13,7 @@ import math
 import numpy as np
 from PIL import Image
 import commun
+import matieres  # noqa: F401  (peintures des matieres riches)
 import ancien_geo
 import ancien_java
 from geo import Model, Cube, FACES, face_dims
@@ -56,6 +57,15 @@ class Fidele:
         self.details.append(c)
         return c
 
+    @staticmethod
+    def matiere(nom, rgb, lumineux=False):
+        """Nouvelle matiere unie (grain, ombres) dans la couleur du joueur, utilisable avec m.cube / box / segment."""
+        import texture
+        texture.PAL[nom] = tuple(rgb)
+        if lumineux:
+            texture.GLOW.add(nom)
+        return nom
+
     def os(self, nom, parent, pivot, rotation=(0, 0, 0)):
         return self.m.bone(nom, parent, list(pivot), list(rotation))
 
@@ -67,6 +77,9 @@ class Fidele:
     def _ranger_details(self):
         x, y, rowh = 0, self.H, 0
         rects = []
+        # tous les cubes ajoutes : ceux de f.cube (couleur du joueur) et ceux faits avec les outils du Model
+        # (m.cube, m.segment, m.horn, box...) qui portent une matiere de matieres.py
+        self.details = [c for b in self.m.bones for c in b.cubes if c.mat != 'old']
         for c in self.details:
             for f in (c.faces or list(FACES)):
                 w, h = face_dims(c, f)
@@ -94,9 +107,18 @@ class Fidele:
         glow = np.zeros_like(base)
         rng = np.random.RandomState(seed)
         # details : couleur unie peinte dans l'atlas (en unites d'UV)
+        import texture
         for c, f, w, h in rects:
             (u, v), _ = c.uv[f]
             zone = base[v * k:(v + h) * k, u * k:(u + w) * k]
+            if c.mat != 'detail':
+                # matiere riche (robe dechiree, or, os, lueur...) : peinte en 1x puis agrandie
+                im1 = np.zeros((h, w, 4), float)
+                gl1 = np.zeros((h, w, 4), float)
+                texture.paint_face(im1, gl1, c, f, 0, 0, w, h)
+                zone[...] = np.repeat(np.repeat(im1, k, 0), k, 1)
+                glow[v * k:(v + h) * k, u * k:(u + w) * k] = np.repeat(np.repeat(gl1, k, 0), k, 1)
+                continue
             col = np.array(c.couleur, float)
             yy, xx = np.mgrid[0:h * k, 0:w * k]
             if c.motif == 'raye':
@@ -122,6 +144,8 @@ class Fidele:
         faces = []
         for b in self.m.bones:
             for c in b.cubes:
+                if c.mat not in ('old', 'detail'):
+                    continue
                 for f, ((u, v), (w, h)) in c.uv.items():
                     faces.append((f, u, v, abs(w), abs(h), min(u, u + w), min(v, v + h)))
         for f, u, v, w, h, u0, v0 in faces:
@@ -306,3 +330,24 @@ def ajouter_racine(f, nom='racine', pivot=(0, 0, 0)):
     for b in hauts:
         b.parent = nom
     return r
+
+
+def boites(f):
+    """Boite englobante (monde, au repos) de chaque os, cubes tournes compris : pour placer les ajouts."""
+    import geo
+    import collections
+    bb = collections.defaultdict(list)
+    for v, uv, c in geo.world_quads(f.m):
+        for b in f.m.bones:
+            if c in b.cubes:
+                bb[b.name] += v
+                break
+    return {n: (np.array(p).min(0).round(1), np.array(p).max(0).round(1)) for n, p in bb.items()}
+
+
+def cadre(f, nom, bone, cube=None, pivot=None, rotation=None):
+    """Nouvel os enfant de `bone`, tourne comme `cube` (un cube tourne du modele d'origine) :
+    on y place les ajouts dans le repere « a plat » de ce cube."""
+    if cube is not None:
+        pivot, rotation = cube.pivot or [0, 0, 0], cube.rotation or [0, 0, 0]
+    return f.m.bone(nom, bone, list(pivot or [0, 0, 0]), list(rotation or [0, 0, 0]))
