@@ -66,7 +66,7 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, 0x2a2233, 0xd6ccb2, new Item.Properties().group(SquelettetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, 0x2a1418, 0xb0281e, new Item.Properties().group(SquelettetabsItemGroup.tab))
 				.setRegistryName("dragonsquelette_spawn_egg"));
 	}
 
