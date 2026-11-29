@@ -52,7 +52,7 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 			if (mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture)
 				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(1));
 			else if (mc.player.getRidingEntity() != null && PapillonPouvoirs.espece(mc.player.getRidingEntity()) != null)
-				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(2)); // pouvoir du papillon geant
+				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(9)); // pouvoir du papillon geant
 		}
 	}
 
@@ -74,7 +74,7 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public static class Souffle {
-		final int type; // 0 morsure, 1 souffle
+		final int type; // 0 morsure, 1 souffle, 2 s'envole, 3 se pose, 9 pouvoir du papillon
 
 		public Souffle(int type) {
 			this.type = type;
@@ -92,7 +92,7 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 			NetworkEvent.Context c = ctx.get();
 			c.enqueueWork(() -> {
 				ServerPlayerEntity p = c.getSender();
-				if (m.type == 2 && p != null && p.getRidingEntity() instanceof net.minecraft.entity.LivingEntity) {
+				if (m.type == 9 && p != null && p.getRidingEntity() instanceof net.minecraft.entity.LivingEntity) {
 					PapillonPouvoirs.pouvoir(p, (net.minecraft.entity.LivingEntity) p.getRidingEntity());
 					return;
 				}
@@ -101,8 +101,10 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 					if (d.isOwner(p)) {
 						if (m.type == 0)
 							d.mordre();
-						else
+						else if (m.type == 1)
 							d.souffler();
+						else
+							d.setVole(m.type == 2);
 					}
 				}
 			});

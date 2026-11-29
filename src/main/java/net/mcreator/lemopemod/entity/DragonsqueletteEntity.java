@@ -55,7 +55,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).setCustomClientFactory(CustomEntity::new).immuneToFire()
-			.size(7f, 4f)).build("dragonsquelette").setRegistryName("dragonsquelette");
+			.size(8.5f, 6f)).build("dragonsquelette").setRegistryName("dragonsquelette");
 
 	public DragonsqueletteEntity(Lemopemodv2ModElements instance) {
 		super(instance, 350);
@@ -66,7 +66,7 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, 0x2a2233, 0xd6ccb2, new Item.Properties().group(SquelettetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, 0x2a1418, 0xb0281e, new Item.Properties().group(SquelettetabsItemGroup.tab))
 				.setRegistryName("dragonsquelette_spawn_egg"));
 	}
 

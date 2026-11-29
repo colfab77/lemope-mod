@@ -309,6 +309,15 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 ## Biomes peuplés
 - Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.
 
+## Dragon : corrections après les tests
+
+- **Vrai boss** : le Dragon Squelette (œuf d'apparition rouge « BOSS ») est maintenant 1,7 fois plus grand qu'un dragon apprivoisé adulte, avec des os jaunis et des âmes rouges. Plus de confusion avec ton dragon. Il n'attaque pas les joueurs en créatif : teste-le en survie.
+- **Bâton du Dompteur** (2 os + 1 diamant, en diagonale) : clic droit dans le vide ou sur ton dragon ouvre son menu, même s'il vole loin. Déplacement, combat et « Viens ici ! ».
+- **Mode sol / mode vol** quand tu le montes : au sol il marche (comme dans l'eau). Espace le fait sauter ; garde Espace appuyé et il s'envole. Ctrl le fait descendre, il se pose et remarche.
+- Il a l'animation de vol quand il te suit en volant.
+- Il ne se téléporte vers toi qu'à plus de 48 blocs, et s'arrête plus loin de toi.
+- En mode « rester ici », il se couche.
+- **Friandises** : Biscuit d'os (5 min de croissance), Bonbon d'âme (20 min), Festin royal (1 h).
 ## Fermier et soldats : 4e retour de test
 ### Squelette fermier refait
 - Le vrai problème : il ne bêchait que près de l'eau, donc sans eau il n'y avait jamais de terre où semer. Maintenant il bêche tout son champ.
@@ -328,6 +337,14 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   - **Attaque** : chasse tous les monstres dans un rayon de 18 blocs autour de toi.
   - **Reste ici** : ne bouge plus du tout, frappe seulement ce qui arrive à son contact.
   - **Passif** : te suit sans jamais attaquer.
+## Gardes tortues et boussole des arènes
+- **Gardes tortues** : une tortue (garde à lance compris) ne frappe plus jamais un membre de la tribu qui ne l'a pas provoquée. Si tu la frappes, la colère marche comme avant.
+- **Boussole des arènes** : la Reine la vend dans « Trésors de la Reine » pour 3 pièces de la Reine. Clic droit : la plus proche arène connue de chaque boss (Empereur, Reine squelette, Géant, Dragon), avec la distance, la direction et une traînée de flammes vers celle suivie. Maj + clic droit change l'arène suivie. Les arènes sont retenues au moment où le monde les crée : il faut explorer des zones nouvelles (ou un nouveau monde) pour qu'elles apparaissent.
+- **Valse macabre** : pas de changement. Les petites zones sont normales (le bruit du terrain touche juste le biome), il existe aussi de très grandes zones.
+
+## Gardes tortues : plus d'attaque gratuite
+- Les gardes tortues (et le Géant, la Reine en robe) n'attaquent plus **aucun joueur** sans provocation, même s'il n'est pas encore membre de la tribu. Rejoindre la tribu devient plus simple. Si tu frappes une tortue, la colère marche comme avant.
+
 
 ## Nouveaux modèles : Empereur, T-Rex, papillons géants, Reine des Tortues
 Fabriqués par `outils/modeles_v3/fabriquer.py` (même boîte à outils que le Dragon, le Géant et la Reine). Les anciens modèles restent dans le dépôt pour comparer.

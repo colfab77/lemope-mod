@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:friandise_os"
+    },
+    {
+      "item": "lemopemodv2:friandise_os"
+    },
+    {
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:friandise_ame",
+    "count": 1
+  }
+}
