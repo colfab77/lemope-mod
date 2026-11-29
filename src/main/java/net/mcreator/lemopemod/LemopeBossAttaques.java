@@ -173,7 +173,7 @@ public class LemopeBossAttaques {
 		son(e, "entity.generic.explode", 2.5F, 0.5F);
 		son(e, "entity.ravager.stunned", 2.0F, 0.6F);
 		for (double r = 1; r <= rayon; r += 1.5)
-			anneau(sw, ParticleTypes.CLOUD, e.getPosX(), e.getPosY() + 0.2, e.getPosZ(), r, (int) (r * 8));
+			anneau(sw, ParticleTypes.CLOUD, e.getPosX(), e.getPosY() + 0.2, e.getPosZ(), r, (int) (r * 4));
 		anneau(sw, ParticleTypes.EXPLOSION, e.getPosX(), e.getPosY() + 0.3, e.getPosZ(), 2, 8);
 		for (PlayerEntity p : joueurs(e, rayon)) {
 			if (!p.isOnGround())
@@ -187,7 +187,7 @@ public class LemopeBossAttaques {
 	private static void rugissement(LivingEntity e, ServerWorld sw, double rayon) {
 		son(e, "entity.ravager.roar", 3.0F, 0.6F);
 		for (double r = 1; r <= rayon; r += 2)
-			anneau(sw, ParticleTypes.SNEEZE, e.getPosX(), e.getPosYHeight(0.7), e.getPosZ(), r, (int) (r * 6));
+			anneau(sw, ParticleTypes.SNEEZE, e.getPosX(), e.getPosYHeight(0.7), e.getPosZ(), r, (int) (r * 3));
 		for (PlayerEntity p : joueurs(e, rayon)) {
 			p.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 60, 2));
 			p.addPotionEffect(new EffectInstance(Effects.WEAKNESS, 100, 0));
@@ -244,18 +244,12 @@ public class LemopeBossAttaques {
 		}
 	}
 
-	/** Empereur : la foudre frappe le joueur (une vraie foudre en deuxieme phase). */
+	/** Empereur : jugement des ames sous les pieds du joueur (plus d'eclair : trop de lag). */
 	private static void jugement(LivingEntity e, LivingEntity cible, ServerWorld sw, boolean phase2) {
 		son(e, "item.trident.thunder", 3.0F, 0.8F);
 		nuage(sw, ParticleTypes.ENCHANTED_HIT, cible.getPosX(), cible.getPosY() + 1, cible.getPosZ(), 40, 0.6);
-		LightningBoltEntity foudre = EntityType.LIGHTNING_BOLT.create(sw);
-		if (foudre != null) {
-			foudre.setPosition(cible.getPosX(), cible.getPosY(), cible.getPosZ());
-			foudre.setEffectOnly(!phase2);
-			sw.addEntity(foudre);
-		}
-		if (!phase2)
-			cible.attackEntityFrom(DamageSource.causeMobDamage(e), 8);
+		sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, cible.getPosX(), cible.getPosY() + 0.1, cible.getPosZ(), 20, 0.8, 0.05, 0.8, 0.02);
+		cible.attackEntityFrom(DamageSource.causeMobDamage(e), phase2 ? 12 : 8);
 		cible.addPotionEffect(new EffectInstance(Effects.WITHER, 80, 1));
 	}
 

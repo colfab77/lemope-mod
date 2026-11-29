@@ -57,6 +57,14 @@ public class Lemopemodv2ModElements {
 				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "apparition_invocation")));
 		sounds.put(new ResourceLocation("lemopemodv2", "musiqueplayaeffect"),
 				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "musiqueplayaeffect")));
+		sounds.put(new ResourceLocation("lemopemodv2", "boss_empereur"),
+				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "boss_empereur")));
+		sounds.put(new ResourceLocation("lemopemodv2", "boss_reine"),
+				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "boss_reine")));
+		sounds.put(new ResourceLocation("lemopemodv2", "boss_bete"),
+				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "boss_bete")));
+		sounds.put(new ResourceLocation("lemopemodv2", "boss_mage"),
+				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "boss_mage")));
 		try {
 			ModFileScanData modFileInfo = ModList.get().getModFileById("lemopemodv2").getFile().getScanResult();
 			Set<ModFileScanData.AnnotationData> annotations = modFileInfo.getAnnotations();

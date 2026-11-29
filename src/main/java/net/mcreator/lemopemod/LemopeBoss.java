@@ -69,13 +69,13 @@ public class LemopeBoss {
 		BOSS.put("empereurdessquelettes", new Boss("L'Empereur des Squelettes", "Le maître d'Arcanum Mortem s'éveille",
 				"lemopemodv2:squeletteavecepeealpha", "entity.wither.spawn"));
 		BOSS.put("papillongeantboss", new Boss("Le Papillon Géant", "La reine des ailes protège son nid", null, "entity.phantom.swoop"));
-		BOSS.get("magesqueletique").musique = "music.nether.soul_sand_valley";
+		BOSS.get("magesqueletique").musique = "lemopemodv2:boss_mage";
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
-		BOSS.get("geantsquelette").musique = "music.nether.basalt_deltas";
-		BOSS.get("trexsquelettique").musique = "music.nether.basalt_deltas";
-		BOSS.get("dragonsquelette").musique = "music.dragon";
-		BOSS.get("reinedessquelettes").musique = "music.dragon";
-		BOSS.get("empereurdessquelettes").musique = "music.dragon";
+		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";
+		BOSS.get("trexsquelettique").musique = "lemopemodv2:boss_bete";
+		BOSS.get("dragonsquelette").musique = "lemopemodv2:boss_bete";
+		BOSS.get("reinedessquelettes").musique = "lemopemodv2:boss_reine";
+		BOSS.get("empereurdessquelettes").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
 	}
 
@@ -94,10 +94,10 @@ public class LemopeBoss {
 		return e.world.getEntitiesWithinAABB(ServerPlayerEntity.class, e.getBoundingBox().grow(rayon));
 	}
 
+	/** Petite notification discrete (barre d'action) au lieu d'un titre plein ecran. */
 	private static void titre(ServerPlayerEntity p, String titre, String sousTitre) {
-		p.connection.sendPacket(new STitlePacket(10, 70, 20));
-		p.connection.sendPacket(new STitlePacket(STitlePacket.Type.SUBTITLE, new StringTextComponent(sousTitre)));
-		p.connection.sendPacket(new STitlePacket(STitlePacket.Type.TITLE, new StringTextComponent(titre)));
+		String texte = titre.isEmpty() ? sousTitre : (sousTitre.isEmpty() ? titre : titre + " §8- " + sousTitre);
+		p.connection.sendPacket(new STitlePacket(STitlePacket.Type.ACTIONBAR, new StringTextComponent(texte), 5, 60, 15));
 	}
 
 	private static void eclair(World world, double x, double y, double z) {
@@ -116,27 +116,68 @@ public class LemopeBoss {
 		if (e.world.isRemote || e.ticksExisted % 10 != 0)
 			return;
 		Boss b = boss(e);
-		if (b == null || e.getPersistentData().getBoolean(TAG_INTRO))
+		if (b == null)
 			return;
+		if (e.getPersistentData().getBoolean(TAG_INTRO)) {
+			relancerMusique(e, b);
+			return;
+		}
 		List<ServerPlayerEntity> proches = joueursProches(e, 20);
 		if (proches.isEmpty())
 			return;
 		e.getPersistentData().putBoolean(TAG_INTRO, true);
+		e.getPersistentData().putLong("lemope_musique_fin", e.world.getGameTime() + duree(b));
 		SoundEvent musique = b.musique != null ? son(b.musique) : null;
 		for (ServerPlayerEntity p : joueursProches(e, 48)) {
 			titre(p, "§4§l" + b.titre, "§7§o" + b.histoire);
 			if (musique != null) {
 				// coupe la musique de fond puis lance la musique du combat
 				p.connection.sendPacket(new SStopSoundPacket(null, SoundCategory.MUSIC));
-				p.playSound(musique, SoundCategory.MUSIC, 4.0F, 1.0F);
+				p.playSound(musique, SoundCategory.RECORDS, 4.0F, 1.0F);
 			}
 		}
-		eclair(e.world, e.getPosX(), e.getPosY(), e.getPosZ());
 		SoundEvent s = son(b.son);
 		if (s != null)
 			e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), s, SoundCategory.HOSTILE, 3.0F, 0.8F);
 		if (e.world instanceof ServerWorld)
-			((ServerWorld) e.world).spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 60, 1.5, 1.5, 1.5, 0.05);
+			((ServerWorld) e.world).spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 25, 1.5, 1.5, 1.5, 0.05);
+	}
+
+	/** Duree du morceau en ticks (les morceaux font 42 a 51 s). */
+	private static long duree(Boss b) {
+		if (b.musique == null)
+			return 20 * 60;
+		switch (b.musique) {
+			case "lemopemodv2:boss_empereur" :
+				return 1018;
+			case "lemopemodv2:boss_reine" :
+				return 908;
+			case "lemopemodv2:boss_bete" :
+				return 840;
+			case "lemopemodv2:boss_mage" :
+				return 960;
+			default :
+				return 20 * 60;
+		}
+	}
+
+	/** Relance la musique du boss a la fin du morceau, tant qu'un joueur combat a proximite. */
+	private static void relancerMusique(LivingEntity e, Boss b) {
+		if (b.musique == null || !b.musique.startsWith("lemopemodv2:"))
+			return;
+		long t = e.world.getGameTime();
+		long fin = e.getPersistentData().getLong("lemope_musique_fin");
+		if (t < fin)
+			return;
+		List<ServerPlayerEntity> proches = joueursProches(e, 40);
+		if (proches.isEmpty())
+			return;
+		SoundEvent s = son(b.musique);
+		if (s == null)
+			return;
+		for (ServerPlayerEntity p : proches)
+			p.playSound(s, SoundCategory.RECORDS, 4.0F, 1.0F);
+		e.getPersistentData().putLong("lemope_musique_fin", t + duree(b));
 	}
 
 	/** Deuxieme phase : a mi-vie, le boss devient plus fort et appelle des serviteurs. */
@@ -156,11 +197,10 @@ public class LemopeBoss {
 		e.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 999999, 0, false, false));
 		for (ServerPlayerEntity p : joueursProches(e, 48))
 			titre(p, "", "§c§l" + b.titre + " entre en fureur !");
-		eclair(e.world, e.getPosX(), e.getPosY(), e.getPosZ());
 		e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), son("entity.wither.spawn"), SoundCategory.HOSTILE, 2.0F, 1.2F);
 		if (e.world instanceof ServerWorld) {
 			ServerWorld sw = (ServerWorld) e.world;
-			sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 80, 1.5, 1.5, 1.5, 0.05);
+			sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 30, 1.5, 1.5, 1.5, 0.05);
 			if (b.serviteur != null) {
 				EntityType<?> type = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(b.serviteur));
 				for (int i = 0; type != null && i < 3; i++) {
@@ -187,24 +227,34 @@ public class LemopeBoss {
 			return;
 		if (e.world instanceof ServerWorld) {
 			ServerWorld sw = (ServerWorld) e.world;
-			sw.spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 200, 2, 2, 2, 0.1);
-			sw.spawnParticle(ParticleTypes.EXPLOSION_EMITTER, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 2, 0.5, 0.5, 0.5, 0);
-			sw.spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 120, 1.5, 2, 1.5, 0.4);
+			sw.spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 60, 2, 2, 2, 0.1);
+			sw.spawnParticle(ParticleTypes.EXPLOSION_EMITTER, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 1, 0.5, 0.5, 0.5, 0);
+			sw.spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 40, 1.5, 2, 1.5, 0.4);
 		}
 		SoundEvent victoire = son("ui.toast.challenge_complete");
 		for (ServerPlayerEntity p : joueursProches(e, 64)) {
 			p.connection.sendPacket(new SStopSoundPacket(null, SoundCategory.MUSIC));
+			p.connection.sendPacket(new SStopSoundPacket(null, SoundCategory.RECORDS));
 			if (victoire != null)
 				p.playSound(victoire, SoundCategory.MASTER, 1.0F, 1.0F);
 			titre(p, "§6§lVICTOIRE", "§e" + b.titre + " est vaincu");
 		}
-		Entity tueur = event.getSource().getTrueSource();
-		MinecraftServer server = e.world.getServer();
-		if (server != null) {
-			String qui = tueur != null ? tueur.getDisplayName().getString() : "un héros inconnu";
-			StringTextComponent msg = new StringTextComponent("§6§l⚔ " + b.titre + " a été vaincu par " + qui + " !");
-			for (ServerPlayerEntity p : server.getPlayerList().getPlayers())
-				p.sendStatusMessage(msg, false);
-		}
+	}
+
+	/** Mort des morts-vivants du mod (squelettes, ames...) : leur ame s'echappe. */
+	@SubscribeEvent
+	public static void onUndeadDeath(LivingDeathEvent event) {
+		LivingEntity e = event.getEntityLiving();
+		if (e.world.isRemote || !(e.world instanceof ServerWorld) || boss(e) != null)
+			return;
+		ResourceLocation id = e.getType().getRegistryName();
+		if (id == null || !"lemopemodv2".equals(id.getNamespace()) || e.getCreatureAttribute() != net.minecraft.entity.CreatureAttribute.UNDEAD)
+			return;
+		ServerWorld sw = (ServerWorld) e.world;
+		sw.spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosYHeight(0.6), e.getPosZ(), 12, 0.3, 0.4, 0.3, 0.04);
+		sw.spawnParticle(ParticleTypes.SMOKE, e.getPosX(), e.getPosYHeight(0.5), e.getPosZ(), 15, 0.3, 0.3, 0.3, 0.02);
+		SoundEvent ame = son("particle.soul_escape");
+		if (ame != null)
+			e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), ame, SoundCategory.HOSTILE, 1.0F, 0.8F);
 	}
 }
