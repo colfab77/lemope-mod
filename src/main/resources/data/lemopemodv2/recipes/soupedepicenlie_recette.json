@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:piceliphase_2"
+    },
+    {
+      "item": "lemopemodv2:piceliphase_2"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:soupedepicenlie",
+    "count": 1
+  }
+}
