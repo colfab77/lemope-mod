@@ -25,7 +25,11 @@ public class LemopeBossRenderer<T extends LivingEntity & IAnimatable> extends Ge
 	private final ResourceLocation texture, lueur;
 
 	public LemopeBossRenderer(EntityRendererManager renderManager, String nom, float ombre) {
-		super(renderManager, new LemopeBossModel<T>(nom));
+		this(renderManager, nom, nom, ombre);
+	}
+
+	public LemopeBossRenderer(EntityRendererManager renderManager, String nom, String animations, float ombre) {
+		super(renderManager, new LemopeBossModel<T>(nom, animations));
 		this.texture = new ResourceLocation("lemopemodv2", "textures/entities/" + nom + ".png");
 		this.lueur = new ResourceLocation("lemopemodv2", "textures/entities/" + nom + "_glow.png");
 		this.shadowSize = ombre;

@@ -60,7 +60,7 @@ import java.util.AbstractMap;
 @Lemopemodv2ModElements.ModElement.Tag
 public class TortuereineEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.CREATURE)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(0.6f, 1f))
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(0.8f, 2f))
 			.build("tortuereine").setRegistryName("tortuereine");
 
 	public TortuereineEntity(Lemopemodv2ModElements instance) {

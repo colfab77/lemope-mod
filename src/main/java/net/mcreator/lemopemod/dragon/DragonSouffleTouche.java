@@ -15,6 +15,7 @@ import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.papillon.PapillonPouvoirs;
 import net.mcreator.lemopemod.entity.DragonroyalmontureEntity;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
@@ -23,6 +24,7 @@ import java.util.function.Supplier;
 
 /**
  * Quand tu montes ton dragon : clic gauche = morsure, clic droit (ou R) = souffle d'ames.
+ * Sur un papillon geant : R = pouvoir de son espece (voir PapillonPouvoirs).
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
@@ -46,9 +48,12 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	@OnlyIn(Dist.CLIENT)
 	public void onKeyInput(InputEvent.KeyInputEvent event) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == touche.getKey().getKeyCode()
-				&& mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture)
-			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(1));
+		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == touche.getKey().getKeyCode()) {
+			if (mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture)
+				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(1));
+			else if (mc.player.getRidingEntity() != null && PapillonPouvoirs.espece(mc.player.getRidingEntity()) != null)
+				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(9)); // pouvoir du papillon geant
+		}
 	}
 
 	@SubscribeEvent
@@ -69,7 +74,7 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public static class Souffle {
-		final int type; // 0 morsure, 1 souffle, 2 s'envole, 3 se pose
+		final int type; // 0 morsure, 1 souffle, 2 s'envole, 3 se pose, 9 pouvoir du papillon
 
 		public Souffle(int type) {
 			this.type = type;
@@ -87,6 +92,10 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 			NetworkEvent.Context c = ctx.get();
 			c.enqueueWork(() -> {
 				ServerPlayerEntity p = c.getSender();
+				if (m.type == 9 && p != null && p.getRidingEntity() instanceof net.minecraft.entity.LivingEntity) {
+					PapillonPouvoirs.pouvoir(p, (net.minecraft.entity.LivingEntity) p.getRidingEntity());
+					return;
+				}
 				if (p != null && p.getRidingEntity() instanceof DragonroyalmontureEntity.Monture) {
 					DragonroyalmontureEntity.Monture d = (DragonroyalmontureEntity.Monture) p.getRidingEntity();
 					if (d.isOwner(p)) {
