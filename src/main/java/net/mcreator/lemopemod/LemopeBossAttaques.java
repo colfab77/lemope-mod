@@ -45,6 +45,8 @@ public class LemopeBossAttaques {
 		if (id == null || !"lemopemodv2".equals(id.getNamespace()))
 			return;
 		String nom = id.getPath();
+		if ("dragonsqueletteroyal".equals(nom))
+			nom = "dragonsquelette"; // nouveau modele, meme combat
 		if (!estBoss(nom) || !e.isAlive())
 			return;
 		LivingEntity cible = ((MobEntity) e).getAttackTarget();
