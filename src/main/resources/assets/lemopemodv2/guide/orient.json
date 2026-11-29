@@ -27,6 +27,10 @@
       ]
     },
     {
+      "titre": "Porte en cerisier",
+      "craft": "porte_cerisier"
+    },
+    {
       "titre": "Mobilier",
       "texte": "Tables japonaises et zabutons de toutes les couleurs.",
       "objets": [
@@ -36,6 +40,43 @@
         "zabuton_blanc",
         "zabutonpink",
         "fleuredelotus"
+      ]
+    },
+    {
+      "titre": "Zabuton",
+      "texte": "2 tapis de la couleur voulue.",
+      "craft": "zabutonred",
+      "ancres": [
+        "zabuton_blanc",
+        "zabutonbleu",
+        "zabutonbrown",
+        "zabutoncyan",
+        "zabutongreen",
+        "zabutongrey",
+        "zabutonlightblue",
+        "zabutonlightgrey",
+        "zabutonlime",
+        "zabutonmagenta",
+        "zabutonnoir",
+        "zabutonorange",
+        "zabutonpink",
+        "zabutonpurple",
+        "zabutonred",
+        "zabutonyellow"
+      ]
+    },
+    {
+      "titre": "Table japonaise",
+      "texte": "3 dalles et 2 planches, pour chaque bois.",
+      "craft": "petitetablejaponnaisecerisier",
+      "ancres": [
+        "petitetablejaponnaise_blackdeathwood",
+        "petitetablejaponnaiseacacia",
+        "petitetablejaponnaisebirtch",
+        "petitetablejaponnaisecerisier",
+        "petitetablejaponnaisedarkoak",
+        "petitetablejaponnaiseoak",
+        "petitetablejaponnaisespruce"
       ]
     },
     {

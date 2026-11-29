@@ -43,6 +43,42 @@
       ]
     },
     {
+      "titre": "Pizza",
+      "texte": "Chaque plat posable a sa recette. Clique sur un plat pour la voir... ou fouille l'établi !",
+      "craft": "pizza",
+      "ancres": [
+        "pizza",
+        "croque_monsieur",
+        "coq_au_vin",
+        "camenbert",
+        "sandwitch",
+        "poulet",
+        "bierre",
+        "tassecafe",
+        "beurre"
+      ]
+    },
+    {
+      "titre": "Tartes",
+      "craft": "tarte_au_fraise",
+      "ancres": [
+        "tarte_au_citron",
+        "tarte_au_choco"
+      ]
+    },
+    {
+      "titre": "Pâtisseries",
+      "craft": "macaron",
+      "ancres": [
+        "religieuse",
+        "eclaire_au_choco",
+        "crepe",
+        "brioche",
+        "donuts",
+        "coupe_de_glace"
+      ]
+    },
+    {
       "titre": "La Mandragore",
       "texte": [
         "Arrache-la... et bouche-toi les oreilles. Elle hurle !",

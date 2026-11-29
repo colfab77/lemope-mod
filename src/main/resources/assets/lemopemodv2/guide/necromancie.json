@@ -59,6 +59,20 @@
       "craft": "blackdeathlog"
     },
     {
+      "titre": "Sombreos compacte",
+      "texte": "4 pierres de Sombreos.",
+      "craft": "blackcobbleddeepslate",
+      "ancres": [
+        "blackchiseledquartzblock",
+        "blackquartzpillar"
+      ]
+    },
+    {
+      "titre": "Pomme macabre",
+      "texte": "Une pomme dorée entourée de 8 blocs d'os.",
+      "craft": "pomme_macabre"
+    },
+    {
       "titre": "Bâton nécromancien",
       "texte": "Ton arme de mage. Bois mort, fer et sang de terre.",
       "craft": "batonnecromancien_1"
