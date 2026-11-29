@@ -1,99 +1,68 @@
 package net.mcreator.lemopemod.outils;
 
-import java.util.Map;
-import java.util.Iterator;
-import java.util.HashMap;
-
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-
 import net.minecraft.world.server.ServerWorld;
-import net.minecraft.world.World;
+import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
-import net.minecraft.util.Direction;
 import net.minecraft.particles.ParticleTypes;
-import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 
 import net.mcreator.lemopemod.block.BlocpierredepassageBlock;
 
 /**
- * Pierre de passage : ouvre un passage de 1 x 2 sur 9 blocs dans la direction regardee (ou vers le haut / le bas),
- * puis remet EXACTEMENT les memes blocs apres 10 secondes. Ne touche ni a l'air, ni aux liquides, ni a la bedrock,
- * ni aux blocs avec un inventaire (coffres...).
+ * Pierre de passage : tant qu'on maintient le clic droit, les blocs juste devant le regard (et ceux du corps)
+ * deviennent traversables. On peut ainsi avancer, monter ou descendre en continu a travers la roche.
+ * Les blocs d'origine reviennent a l'identique 6 secondes apres le passage.
+ * Jamais : air, liquides, bedrock, blocs incassables, coffres et autres blocs a inventaire.
  */
-@Mod.EventBusSubscriber
 public final class PierrePassage {
-	private static final int PROFONDEUR = 9;
-	private static final int DUREE = 200; // 10 s
-	private static final Map<ServerWorld, Map<BlockPos, Object[]>> OUVERTS = new HashMap<>();
+	private static final int DUREE = 120; // 6 s apres le dernier passage
+	private static final double PORTEE = 2.5;
 
 	private PierrePassage() {
 	}
 
-	public static void ouvrir(World world, BlockPos clic, Entity joueur) {
-		if (!(world instanceof ServerWorld))
+	private static boolean accepte(ServerWorld sw, BlockPos p, BlockState s) {
+		return !s.isAir() && s.getBlock() != Blocks.BEDROCK && s.getFluidState().isEmpty() && !s.hasTileEntity()
+				&& s.getBlockHardness(sw, p) >= 0;
+	}
+
+	/** Appele pendant que le joueur maintient le clic droit. */
+	public static void creuser(LivingEntity joueur, int tick) {
+		if (!(joueur.world instanceof ServerWorld) || tick % 2 != 0)
 			return;
-		ServerWorld sw = (ServerWorld) world;
-		Direction dir = joueur.rotationPitch < -40 ? Direction.UP : joueur.rotationPitch > 40 ? Direction.DOWN : joueur.getHorizontalFacing();
-		boolean vertical = dir.getAxis() == Direction.Axis.Y;
-		// passage horizontal : le bloc vise et celui du dessous si on vise a hauteur de tete, sinon celui du dessus
-		int dy = clic.getY() >= (int) Math.floor(joueur.getPosY()) + 1 ? -1 : 1;
-		Map<BlockPos, Object[]> ouverts = OUVERTS.computeIfAbsent(sw, k -> new HashMap<>());
-		long fin = sw.getGameTime() + DUREE;
-		for (int i = 0; i < PROFONDEUR; i++) {
-			BlockPos p = clic.offset(dir, i);
-			creuser(sw, p, ouverts, fin);
-			if (!vertical)
-				creuser(sw, p.up(dy), ouverts, fin);
+		ServerWorld sw = (ServerWorld) joueur.world;
+		Vector3d oeil = joueur.getEyePosition(1f);
+		Vector3d regard = joueur.getLook(1f);
+		BlockState passage = BlocpierredepassageBlock.block.getDefaultState();
+		boolean creuse = false;
+		// le corps : tete et pieds la ou l'on se tient
+		BlockPos pieds = joueur.getPosition();
+		for (double d = 0; d <= PORTEE; d += 0.5) {
+			Vector3d v = oeil.add(regard.scale(d));
+			BlockPos tete = new BlockPos(v);
+			BlockPos corps = new BlockPos(v.x, v.y - 1, v.z);
+			for (BlockPos p : new BlockPos[]{tete, corps}) {
+				// ne pas creuser sous les pieds quand on regarde droit devant (on tomberait)
+				if (regard.y > -0.6 && p.getY() < pieds.getY())
+					continue;
+				BlockState s = sw.getBlockState(p);
+				if (s.getBlock() != passage.getBlock() && !accepte(sw, p, s))
+					continue;
+				if (BlocsTemporaires.poser(sw, p, DUREE, st -> accepte(sw, p, st), passage) && s.getBlock() != passage.getBlock()) {
+					creuse = true;
+					sw.spawnParticle(ParticleTypes.PORTAL, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.05);
+				}
+			}
 		}
-		sw.playSound(null, clic, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.8f, 1.6f);
-	}
-
-	private static void creuser(ServerWorld sw, BlockPos p, Map<BlockPos, Object[]> ouverts, long fin) {
-		BlockState s = sw.getBlockState(p);
-		if (s.isAir() || s.getBlock() == Blocks.BEDROCK || !s.getFluidState().isEmpty() || s.hasTileEntity()
-				|| s.getBlock() == BlocpierredepassageBlock.block || s.getBlockHardness(sw, p) < 0)
-			return;
-		ouverts.put(p.toImmutable(), new Object[]{s, fin});
-		sw.setBlockState(p, BlocpierredepassageBlock.block.getDefaultState(), 2);
-		sw.spawnParticle(ParticleTypes.PORTAL, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.05);
-	}
-
-	/** Le bloc de passage demande s'il doit se refermer : renvoie le bloc d'origine, ou null s'il est encore ouvert. */
-	public static BlockState origine(ServerWorld sw, BlockPos p) {
-		Map<BlockPos, Object[]> ouverts = OUVERTS.get(sw);
-		Object[] o = ouverts == null ? null : ouverts.get(p);
-		return o == null ? null : (BlockState) o[0];
+		if (creuse && tick % 8 == 0)
+			sw.playSound(null, joueur.getPosition(), SoundEvents.ENTITY_ILLUSIONER_MIRROR_MOVE, SoundCategory.PLAYERS, 0.4f, 1.4f);
 	}
 
 	public static boolean connu(ServerWorld sw, BlockPos p) {
-		Map<BlockPos, Object[]> ouverts = OUVERTS.get(sw);
-		return ouverts != null && ouverts.containsKey(p);
-	}
-
-	@SubscribeEvent
-	public static void onTick(TickEvent.WorldTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || !(event.world instanceof ServerWorld))
-			return;
-		ServerWorld sw = (ServerWorld) event.world;
-		Map<BlockPos, Object[]> ouverts = OUVERTS.get(sw);
-		if (ouverts == null || ouverts.isEmpty())
-			return;
-		long now = sw.getGameTime();
-		Iterator<Map.Entry<BlockPos, Object[]>> it = ouverts.entrySet().iterator();
-		while (it.hasNext()) {
-			Map.Entry<BlockPos, Object[]> e = it.next();
-			if ((long) e.getValue()[1] > now)
-				continue;
-			BlockPos p = e.getKey();
-			if (sw.getBlockState(p).getBlock() == BlocpierredepassageBlock.block)
-				sw.setBlockState(p, (BlockState) e.getValue()[0], 3);
-			it.remove();
-		}
+		return BlocsTemporaires.connu(sw, p);
 	}
 }
