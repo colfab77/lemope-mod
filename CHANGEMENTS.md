@@ -309,6 +309,15 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 ## Biomes peuplés
 - Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.
 
+## Dragon : corrections après les tests
+
+- **Vrai boss** : le Dragon Squelette (œuf d'apparition rouge « BOSS ») est maintenant 1,7 fois plus grand qu'un dragon apprivoisé adulte, avec des os jaunis et des âmes rouges. Plus de confusion avec ton dragon. Il n'attaque pas les joueurs en créatif : teste-le en survie.
+- **Bâton du Dompteur** (2 os + 1 diamant, en diagonale) : clic droit dans le vide ou sur ton dragon ouvre son menu, même s'il vole loin. Déplacement, combat et « Viens ici ! ».
+- **Mode sol / mode vol** quand tu le montes : au sol il marche (comme dans l'eau). Espace le fait sauter ; garde Espace appuyé et il s'envole. Ctrl le fait descendre, il se pose et remarche.
+- Il a l'animation de vol quand il te suit en volant.
+- Il ne se téléporte vers toi qu'à plus de 48 blocs, et s'arrête plus loin de toi.
+- En mode « rester ici », il se couche.
+- **Friandises** : Biscuit d'os (5 min de croissance), Bonbon d'âme (20 min), Festin royal (1 h).
 ## Fermier et soldats : 4e retour de test
 ### Squelette fermier refait
 - Le vrai problème : il ne bêchait que près de l'eau, donc sans eau il n'y avait jamais de terre où semer. Maintenant il bêche tout son champ.

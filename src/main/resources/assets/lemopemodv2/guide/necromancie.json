@@ -557,7 +557,7 @@
     },
     {
       "titre": "Boss 4 : le Dragon",
-      "texte": "900 PV. Il vole, plonge, se cache dans les nuages, t'attrape et fait exploser le sol.",
+      "texte": "900 PV, os jaunis et âmes rouges. Il vole, plonge, t'attrape et fait exploser le sol.",
       "mob": "dragonsquelette"
     },
     {
@@ -585,24 +585,27 @@
       "titre": "Le faire grandir",
       "texte": [
         "Il grandit seul en 4 h de jeu.",
-        "",
         "Nourris-le pour aller plus vite :",
-        "- os : un peu",
-        "- chair putride : moins",
-        "- bloc d'os : beaucoup",
-        "Clic droit main vide : sa croissance."
+        "- os, bloc d'os",
+        "- Biscuit d'os : 5 min",
+        "- Bonbon d'âme : 20 min",
+        "- Festin royal : 1 h"
       ],
       "objets": [
-        "oeufdragonroyal"
+        "friandise_os",
+        "friandise_ame",
+        "friandise_royale"
       ]
     },
     {
-      "titre": "Ordres",
+      "titre": "Bâton du Dompteur",
       "texte": [
-        "Accroupi + clic droit : au sol, en vol, immobile, libre.",
-        "Clic droit + bâton : passif, défense, monstres, agressif."
+        "Clic droit : menu de ton dragon, même s'il vole loin.",
+        "Déplacement, combat, et « Viens ici ! »."
       ],
-      "mob": "dragonroyalmonture"
+      "objets": [
+        "batondragon"
+      ]
     },
     {
       "titre": "Le chevaucher",
@@ -617,12 +620,11 @@
     {
       "titre": "Voler",
       "texte": [
-        "Z / S : avancer, reculer",
-        "Espace : sauter, puis voler et monter",
-        "Ctrl : descendre",
+        "Au sol il marche.",
+        "Espace : sauter ; garde-le appuyé : il s'envole",
+        "Ctrl : descendre et se poser",
         "Clic gauche : morsure",
         "Clic droit ou R : souffle",
-        "",
         "Serveur : allow-flight=true."
       ]
     },

@@ -27,22 +27,32 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 public class DragonsqueletteroyalRenderer<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
 	public static final ResourceLocation TEXTURE = new ResourceLocation("lemopemodv2", "textures/entities/dragon_squelette_royal.png");
 	public static final ResourceLocation LUEUR = new ResourceLocation("lemopemodv2", "textures/entities/dragon_squelette_royal_glow.png");
+	/** Le boss : os jaunis et ames rouges, pour ne pas le confondre avec ton dragon. */
+	public static final ResourceLocation TEXTURE_BOSS = new ResourceLocation("lemopemodv2", "textures/entities/dragon_squelette_boss.png");
+	public static final ResourceLocation LUEUR_BOSS = new ResourceLocation("lemopemodv2", "textures/entities/dragon_squelette_boss_glow.png");
 	private final Function<T, Float> echelle;
+	private final ResourceLocation texture;
 
 	public DragonsqueletteroyalRenderer(EntityRendererManager renderManager) {
 		this(renderManager, e -> 1.0F);
 	}
 
 	public DragonsqueletteroyalRenderer(EntityRendererManager renderManager, Function<T, Float> echelle) {
+		this(renderManager, echelle, TEXTURE, LUEUR);
+	}
+
+	public DragonsqueletteroyalRenderer(EntityRendererManager renderManager, Function<T, Float> echelle, ResourceLocation texture,
+			ResourceLocation lueur) {
 		super(renderManager, new DragonsqueletteroyalModel<T>());
 		this.echelle = echelle;
+		this.texture = texture;
 		this.shadowSize = 3.0F;
-		this.addLayer(new Lueur<T>(this));
+		this.addLayer(new Lueur<T>(this, lueur));
 	}
 
 	@Override
 	public ResourceLocation getEntityTexture(T entity) {
-		return TEXTURE;
+		return this.texture;
 	}
 
 	@Override
@@ -64,14 +74,17 @@ public class DragonsqueletteroyalRenderer<T extends LivingEntity & IAnimatable> 
 
 	/** Yeux, gemmes et coeur d'ames qui brillent dans le noir. */
 	private static class Lueur<T extends LivingEntity & IAnimatable> extends GeoLayerRenderer<T> {
-		Lueur(DragonsqueletteroyalRenderer<T> renderer) {
+		private final ResourceLocation texture;
+
+		Lueur(DragonsqueletteroyalRenderer<T> renderer, ResourceLocation texture) {
 			super(renderer);
+			this.texture = texture;
 		}
 
 		@Override
 		public void render(MatrixStack matrixStackIn, IRenderTypeBuffer bufferIn, int packedLightIn, T entity, float limbSwing,
 				float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(LUEUR);
+			RenderType type = RenderType.getEyes(this.texture);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(entity)), entity, partialTicks, type,
 					matrixStackIn, bufferIn, bufferIn.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

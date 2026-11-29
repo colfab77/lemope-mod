@@ -69,7 +69,7 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public static class Souffle {
-		final int type; // 0 morsure, 1 souffle
+		final int type; // 0 morsure, 1 souffle, 2 s'envole, 3 se pose
 
 		public Souffle(int type) {
 			this.type = type;
@@ -92,8 +92,10 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 					if (d.isOwner(p)) {
 						if (m.type == 0)
 							d.mordre();
-						else
+						else if (m.type == 1)
 							d.souffler();
+						else
+							d.setVole(m.type == 2);
 					}
 				}
 			});

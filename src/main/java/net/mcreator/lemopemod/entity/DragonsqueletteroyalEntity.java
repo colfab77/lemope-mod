@@ -20,7 +20,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 public class DragonsqueletteroyalEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<RoyalEntity>create(RoyalEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).setCustomClientFactory(RoyalEntity::new).immuneToFire()
-			.size(7f, 4f)).build("dragonsqueletteroyal").setRegistryName("dragonsqueletteroyal");
+			.size(8.5f, 6f)).build("dragonsqueletteroyal").setRegistryName("dragonsqueletteroyal");
 
 	public DragonsqueletteroyalEntity(Lemopemodv2ModElements instance) {
 		super(instance, 1140);
