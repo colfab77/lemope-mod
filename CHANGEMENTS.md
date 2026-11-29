@@ -286,3 +286,5 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   - sac de **5 cases** (comme un entonnoir) ;
   - s'il est renvoyé ou disparaît, il lâche son sac et son totem s'éteint ;
   - il trouve le coffre dans son champ ou juste au bord (1 bloc de plus).
+## Biomes peuplés
+- Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.
