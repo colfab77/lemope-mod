@@ -256,3 +256,12 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   (rang « Allié » requis), et un bureau de change.
 - **Pièces** : leur description explique à quoi elles servent.
 - **Récompenses** : le rang maximum s'affiche « rang maximum ! » en or, les rangs passés « obtenu », le rang actuel en vert.
+
+## Géant d'Os et Reine des Squelettes refaits
+- Nouveaux modèles, textures (avec lueur) et animations, faits par `outils/boss_squelettes/fabriquer.py`.
+  Les anciens modèles restent dans le dossier `geo/` pour comparer.
+- Géant d'Os (plus grand, massue d'os, barils de poudre sur le dos) : Écrasement (bande au sol), Balayage (arc devant lui),
+  Séisme (onde à sauter), Barils de poudre (cercles au sol), Kamikazes en phase 2 (3 au maximum).
+- Reine (3 blocs de haut, collerette d'or, glaive) : Danse des lames (ligne rouge puis elle fonce), Valse macabre
+  (cercle rouge autour d'elle), Sentence de la Reine (cercles sous les joueurs), Crocs royaux, Garde d'honneur en phase 2 (2 au maximum).
+- La Reine n'invoque plus un squelette à chaque coup reçu et ne fuit plus à 10 PV.

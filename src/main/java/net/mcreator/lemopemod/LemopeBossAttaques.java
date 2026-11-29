@@ -90,51 +90,7 @@ public class LemopeBossAttaques {
 			case "trexsquelettique" :
 			case "dragonsquelette" :
 			case "reinedessquelettes" :
-			case "empereurdessquelettes" :
-				return true;
-			default :
-				return false;
-		}
-	}
-
-	/** Lance l'attaque du boss et renvoie le delai (en ticks) avant la suivante. */
-	private static int attaque(String nom, LivingEntity e, LivingEntity cible, ServerWorld sw, boolean phase2) {
-		int choix = e.getRNG().nextInt(2);
-		switch (nom) {
-			case "magesqueletique" :
-				if (choix == 0) {
-					teleportDerriere(e, cible, sw);
-				} else {
-					crane(e, cible, sw, 0);
-					if (phase2) {
-						crane(e, cible, sw, 0.3);
-						crane(e, cible, sw, -0.3);
-					}
-				}
-				return 80;
-			case "chevalierboss" :
-				charge(e, cible, sw, 1.4, "entity.wither_skeleton.ambient");
-				return 100;
-			case "geantsquelette" :
-				return LemopeBossMMO.geant(e, cible, sw, phase2);
-			case "trexsquelettique" :
-				if (choix == 0)
-					rugissement(e, sw, 12);
-				else
-					charge(e, cible, sw, 1.7, "entity.ravager.attack");
-				return 120;
-			case "dragonsquelette" :
-				if (e.getRNG().nextInt(4) == 0) {
-					souffle(e, cible, sw);
-					return 80;
-				}
-				return LemopeBossMMO.dragon(e, cible, sw, phase2);
-			case "reinedessquelettes" :
-				if (choix == 0)
-					crocsEnLigne(e, cible, sw);
-				else
-					cercleDeCrocs(e, sw);
-				return 100;
+				return LemopeBossMMO.reine(e, cible, sw, phase2);
 			case "empereurdessquelettes" :
 				if (phase2 && e.getRNG().nextInt(5) == 0) {
 					pluieDeCranes(e, cible, sw, 4);

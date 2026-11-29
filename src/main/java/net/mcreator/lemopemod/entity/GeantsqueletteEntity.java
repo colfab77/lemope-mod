@@ -63,7 +63,7 @@ import java.util.AbstractMap;
 public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).immuneToFire()
-			.size(2f, 5f)).build("geantsquelette").setRegistryName("geantsquelette");
+			.size(2.4f, 5.6f)).build("geantsquelette").setRegistryName("geantsquelette");
 
 	public GeantsqueletteEntity(Lemopemodv2ModElements instance) {
 		super(instance, 351);
@@ -113,8 +113,6 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	public static class CustomEntity extends MonsterEntity implements IAnimatable {
 		private AnimationFactory factory = new AnimationFactory(this);
 		public String animationprocedure = "empty";
-		private boolean swinging;
-		private long lastSwing;
 
 		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
 			this(entity, world);
@@ -250,67 +248,82 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 			this.bossInfo.setPercent(this.getHealth() / this.getMaxHealth());
 		}
 
-		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
-			if (this.animationprocedure.equals("empty")) {
-				if (event.isMoving()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.dead) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSprinting()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sprint", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSneaking()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sneak", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
-				return PlayState.CONTINUE;
-			}
-			return PlayState.STOP;
+		/** Attaque speciale en cours (cote client), choisie par LemopeBossMMO avec un setEntityState. */
+		private String speciale = "";
+		private int specialeFin;
+		private boolean frappe;
+		private long debutFrappe;
+
+		@Override
+		public void handleStatusUpdate(byte id) {
+			String nom = net.mcreator.lemopemod.LemopeBossMMO.nomAnimation(id);
+			if (nom != null) {
+				this.speciale = nom;
+				this.specialeFin = this.ticksExisted + net.mcreator.lemopemod.LemopeBossMMO.dureeAnimation(id);
+			} else
+				super.handleStatusUpdate(id);
 		}
 
-		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {
-			if (getSwingProgress(event.getPartialTick()) > 0f && !this.swinging) {
-				this.swinging = true;
-				this.lastSwing = world.getGameTime();
+		/** La mort dure 3 secondes pour laisser jouer l'animation. */
+		@Override
+		protected void onDeathUpdate() {
+			++this.deathTime;
+			if (this.deathTime >= 60) {
+				this.remove();
+				for (int i = 0; i < 30; ++i)
+					this.world.addParticle(net.minecraft.particles.ParticleTypes.SOUL, this.getPosXRandom(1.0D), this.getPosYRandom(),
+							this.getPosZRandom(1.0D), 0, 0.05, 0);
 			}
-			if (this.swinging && this.lastSwing + 15L <= world.getGameTime()) {
-				this.swinging = false;
-			}
-			if (this.swinging && event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-				event.getController().markNeedsReload();
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("attack", EDefaultLoopTypes.PLAY_ONCE));
+		}
+
+		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
+			if (this.dead || this.getHealth() <= 0) {
+				event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.HOLD_ON_LAST_FRAME));
 				return PlayState.CONTINUE;
 			}
+			if (event.isMoving()) {
+				event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
+				return PlayState.CONTINUE;
+			}
+			event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 
-		private <E extends IAnimatable> PlayState procedurePredicate(AnimationEvent<E> event) {
-			if (!(this.animationprocedure.equals("empty"))
-					&& event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-				event.getController().setAnimation(new AnimationBuilder().addAnimation(this.animationprocedure, EDefaultLoopTypes.PLAY_ONCE));
-				if (event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-					this.animationprocedure = "empty";
-					event.getController().markNeedsReload();
-				}
+		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {
+			if (this.dead || this.ticksExisted < this.specialeFin)
+				return PlayState.STOP;
+			if (getSwingProgress(event.getPartialTick()) > 0f && !this.frappe) {
+				this.frappe = true;
+				this.debutFrappe = world.getGameTime();
+				event.getController().markNeedsReload();
+				event.getController().setAnimation(new AnimationBuilder().addAnimation("attack", EDefaultLoopTypes.PLAY_ONCE));
 			}
+			if (this.frappe && this.debutFrappe + 20L <= world.getGameTime())
+				this.frappe = false;
+			return this.frappe ? PlayState.CONTINUE : PlayState.STOP;
+		}
+
+		private String joue = "";
+
+		private <E extends IAnimatable> PlayState procedurePredicate(AnimationEvent<E> event) {
+			if (this.dead || this.ticksExisted >= this.specialeFin) {
+				this.joue = "";
+				event.getController().markNeedsReload();
+				return PlayState.STOP;
+			}
+			if (!this.speciale.equals(this.joue)) {
+				this.joue = this.speciale;
+				event.getController().markNeedsReload();
+			}
+			event.getController().setAnimation(new AnimationBuilder().addAnimation(this.speciale, EDefaultLoopTypes.PLAY_ONCE));
 			return PlayState.CONTINUE;
 		}
 
 		@Override
 		public void registerControllers(AnimationData data) {
-			data.addAnimationController(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-			data.addAnimationController(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-			data.addAnimationController(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+			data.addAnimationController(new AnimationController<>(this, "movement", 5, this::movementPredicate));
+			data.addAnimationController(new AnimationController<>(this, "attacking", 2, this::attackingPredicate));
+			data.addAnimationController(new AnimationController<>(this, "procedure", 2, this::procedurePredicate));
 		}
 
 		@Override
