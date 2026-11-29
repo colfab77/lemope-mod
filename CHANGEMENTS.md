@@ -173,3 +173,10 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Le village Flake et le Roi Flake apparaissent dans la neige (Froid Hiver), plus dans le Sanctuaire Verdoyant.
 - L'Empereur, la Reine squelette et le Dragon squelette n'apparaissent plus au hasard dans la nature, seulement dans leurs arènes.
 - Des papillons volent maintenant dans la forêt de cerisiers, la forêt de bambous et le Royaume du Dieu-Dragon, qui étaient vides.
+
+## Monde : retours de test
+- Arcanum Mortem : la carte des biomes est refaite. Chaque biome a sa propre place (froid, chaud, humide, sec, montagne, étrange), au lieu de grandes bandes alignées.
+- Le Géant squelette n'apparaît plus au hasard (seulement dans son arène). Le T-Rex est 4 fois plus rare.
+- Les arènes de boss (Géant, Empereur, Reine squelette, Dragon) sont 3 fois plus fréquentes.
+- **Pierre de passage** refaite : elle ouvre un passage de 1 x 2 sur 9 blocs (devant, en haut ou en bas selon le regard) et remet **exactement les mêmes blocs** après 10 secondes. Elle ne touche plus à l'air, l'eau, la bedrock ni aux coffres. Avant : l'air et la bedrock étaient aussi remplacés, et tout redevenait de la pierre.
+- **Pierre de téléportation** corrigée : Maj + clic droit retient la position, clic droit y ramène. Avant : un passage éclair en (0, 1, 0), et on pouvait changer de dimension. Elle refuse maintenant de traverser les dimensions.
