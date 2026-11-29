@@ -91,6 +91,7 @@ public class ProcedureattaquemminisquelettebombeProcedure {
 						entity.remove();
 						if (world instanceof World && !((World) world).isRemote) {
 							((World) world).createExplosion(null, ex, ey, ez, (float) 0.7, Explosion.Mode.BREAK);
+							net.mcreator.lemopemod.LemopeEffets.bombe(world, ex, ey, ez);
 						}
 					}
 					MinecraftForge.EVENT_BUS.unregister(this);
