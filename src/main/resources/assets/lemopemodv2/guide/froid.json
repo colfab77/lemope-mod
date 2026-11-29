@@ -100,6 +100,17 @@
         "icestairs",
         "snowstairs"
       ]
+    },
+    {
+      "titre": "Briques de glace",
+      "texte": "4 blocs de glace compactée.",
+      "craft": "icebrick",
+      "ancres": [
+        "iceslab",
+        "packediceslab",
+        "packedicestairs",
+        "snowslab"
+      ]
     }
   ]
 }
