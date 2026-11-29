@@ -130,8 +130,15 @@ public class Invocations {
 
 	@SubscribeEvent
 	public static void depart(net.minecraftforge.event.entity.EntityLeaveWorldEvent event) {
-		if (!event.getWorld().isRemote())
-			CoffreCarrosse.oublier(event.getEntity());
+		if (event.getWorld().isRemote())
+			return;
+		Entity e = event.getEntity();
+		// renvoyé ou disparu (pas un simple chunk déchargé) : le fermier lâche son sac et son totem s'éteint
+		if (!e.isAlive() && FERMIER.equals(id(e)) && e instanceof LivingEntity && ((LivingEntity) e).getHealth() > 0) {
+			CoffreCarrosse.vider(e);
+			Totem.retirer(e);
+		}
+		CoffreCarrosse.oublier(e);
 	}
 
 	@SubscribeEvent
@@ -255,7 +262,7 @@ public class Invocations {
 			BlockPos p = cible.getPosition();
 			Totem.deplacer((MobEntity) cible, p);
 			dire(joueur, TextFormatting.GOLD + "Squelette fermier : " + TextFormatting.WHITE + "totem et champ déplacés ici ("
-					+ GoalFermier.RAYON * 2 + "×" + GoalFermier.RAYON * 2 + " blocs). Il récolte et replante tout seul.");
+					+ (GoalFermier.RAYON * 2 + 1) + "×" + (GoalFermier.RAYON * 2 + 1) + " blocs). Il récolte et replante tout seul.");
 			effet(cible);
 			etiquette(cible, "Champ ici");
 		} else if (SOLDATS.contains(id)) {

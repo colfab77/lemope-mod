@@ -31,7 +31,7 @@ import java.util.EnumSet;
  * sème la terre labourée vide, et range la récolte dans un coffre de la zone s'il y en a un.
  */
 public class GoalFermier extends Goal {
-	public static final int RAYON = 6;
+	public static final int RAYON = 4;
 	private final MobEntity mob;
 	private BlockPos travail;
 	private int recherche, bloque;
@@ -61,7 +61,7 @@ public class GoalFermier extends Goal {
 			return true; // revenir au champ
 		if (--recherche > 0)
 			return false;
-		recherche = 20;
+		recherche = 8;
 		travail = chercherTravail(z);
 		return travail != null;
 	}
@@ -94,9 +94,9 @@ public class GoalFermier extends Goal {
 			return;
 		}
 		mob.getLookController().setLookPosition(but.getX() + 0.5, but.getY() + 0.5, but.getZ() + 0.5);
-		if (mob.getDistanceSq(but.getX() + 0.5, but.getY(), but.getZ() + 0.5) > 2.5 * 2.5) {
-			if (mob.ticksExisted % 10 == 0)
-				mob.getNavigator().tryMoveToXYZ(but.getX() + 0.5, but.getY(), but.getZ() + 0.5, 1.0);
+		if (mob.getDistanceSq(but.getX() + 0.5, but.getY(), but.getZ() + 0.5) > 3.0 * 3.0) {
+			if (mob.ticksExisted % 6 == 0)
+				mob.getNavigator().tryMoveToXYZ(but.getX() + 0.5, but.getY(), but.getZ() + 0.5, 1.25);
 			return;
 		}
 		if (travail != null) {
@@ -234,8 +234,9 @@ public class GoalFermier extends Goal {
 		ranger((ServerWorld) mob.world, l, mob.getPosition());
 	}
 
+	/** Le coffre du champ : dans la zone, ou juste au bord (1 bloc de plus). */
 	private IItemHandler coffre(BlockPos z) {
-		for (BlockPos q : BlockPos.getAllInBoxMutable(z.add(-RAYON, -2, -RAYON), z.add(RAYON, 2, RAYON))) {
+		for (BlockPos q : BlockPos.getAllInBoxMutable(z.add(-RAYON - 1, -2, -RAYON - 1), z.add(RAYON + 1, 2, RAYON + 1))) {
 			if (mob.world.getBlockState(q).getMaterial() == Material.AIR)
 				continue;
 			TileEntity te = mob.world.getTileEntity(q);

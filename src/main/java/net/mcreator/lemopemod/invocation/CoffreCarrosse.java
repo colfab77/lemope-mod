@@ -29,13 +29,21 @@ public class CoffreCarrosse extends Inventory {
 
 	private static final java.util.Map<Entity, CoffreCarrosse> OUVERTS = new java.util.WeakHashMap<>();
 
+	/** Taille du sac : 5 cases pour le fermier, 27 pour le carrosse. */
+	static int taille(Entity e) {
+		return Invocations.FERMIER.equals(Invocations.id(e)) ? 5 : 27;
+	}
+
 	private CoffreCarrosse(Entity carrosse) {
-		super(27);
+		super(taille(carrosse));
 		this.carrosse = carrosse;
 		NonNullList<ItemStack> liste = NonNullList.withSize(27, ItemStack.EMPTY);
 		ItemStackHelper.loadAllItems(carrosse.getPersistentData().getCompound(CLE), liste);
 		for (int i = 0; i < 27; i++)
-			setInventorySlotContents(i, liste.get(i));
+			if (i < getSizeInventory())
+				setInventorySlotContents(i, liste.get(i));
+			else if (!liste.get(i).isEmpty() && !carrosse.world.isRemote())
+				carrosse.entityDropItem(liste.get(i)); // ancien grand sac : le surplus tombe par terre
 	}
 
 	@Override
@@ -57,8 +65,8 @@ public class CoffreCarrosse extends Inventory {
 	}
 
 	public void sauver() {
-		NonNullList<ItemStack> liste = NonNullList.withSize(27, ItemStack.EMPTY);
-		for (int i = 0; i < 27; i++)
+		NonNullList<ItemStack> liste = NonNullList.withSize(getSizeInventory(), ItemStack.EMPTY);
+		for (int i = 0; i < getSizeInventory(); i++)
 			liste.set(i, getStackInSlot(i));
 		CompoundNBT tag = new CompoundNBT();
 		ItemStackHelper.saveAllItems(tag, liste, true);
@@ -71,8 +79,9 @@ public class CoffreCarrosse extends Inventory {
 
 	public static void ouvrir(PlayerEntity joueur, Entity carrosse, String titre) {
 		CoffreCarrosse coffre = de(carrosse);
-		joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> ChestContainer.createGeneric9X3(id, inv, coffre),
-				new StringTextComponent(titre)));
+		joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> coffre.getSizeInventory() == 5
+				? new net.minecraft.inventory.container.HopperContainer(id, inv, coffre)
+				: ChestContainer.createGeneric9X3(id, inv, coffre), new StringTextComponent(titre)));
 		carrosse.world.playSound(null, carrosse.getPosition(), SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.NEUTRAL, 0.8f, 0.9f);
 	}
 

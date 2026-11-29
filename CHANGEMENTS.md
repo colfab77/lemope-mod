@@ -256,3 +256,16 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   (rang « Allié » requis), et un bureau de change.
 - **Pièces** : leur description explique à quoi elles servent.
 - **Récompenses** : le rang maximum s'affiche « rang maximum ! » en or, les rangs passés « obtenu », le rang actuel en vert.
+
+## Sorts et invocations : 3e retour de test
+- **Touche R réparée** : elle était partagée avec le souffle du dragon, et Minecraft ne la donnait qu'au dragon. Maintenant, bâton en main (hors monture), R ouvre la roue ; sur le dragon, R reste le souffle.
+- **Un seul sort actif** : le maj + clic droit n'est plus un sort à part. Clic droit et maj + clic droit lancent le sort choisi dans la roue.
+  L'autel n'a plus que les 4 cases de la roue, et n'accepte que des livres de sort (maj + clic sur le bâton ne le met plus dans une case de sort ; le bâton n'est pas nécessaire).
+  Le HUD montre le sort actif et 4 petits points pour les emplacements de la roue (« R »), au lieu de « clic / maj ».
+- **Squelette fermier** :
+  - il ne disparaît plus au bout de 30 secondes (un vieux minuteur de l'époque MCreator le supprimait) ;
+  - totem plus visible : un pilier d'os surmonté d'un crâne ;
+  - champ plus petit (9 × 9) et travail plus rapide (il cherche du travail 2,5 fois plus souvent, marche plus vite, travaille de plus loin) ;
+  - sac de **5 cases** (comme un entonnoir) ;
+  - s'il est renvoyé ou disparaît, il lâche son sac et son totem s'éteint ;
+  - il trouve le coffre dans son champ ou juste au bord (1 bloc de plus).

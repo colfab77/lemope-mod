@@ -37,17 +37,36 @@ public final class RoueSortsClient {
 		actif = a;
 	}
 
+	private static boolean avant, demande;
+
+	/**
+	 * On lit la touche directement (et pas via isPressed) : R sert aussi au souffle du dragon,
+	 * et Minecraft ne donne une touche partagée qu'à une seule des deux. Ici, R ouvre la roue
+	 * seulement bâton en main et hors monture ; sinon il reste au dragon.
+	 */
 	@SubscribeEvent
 	public static void onTick(TickEvent.ClientTickEvent e) {
 		if (e.phase != TickEvent.Phase.END || touche == null)
 			return;
 		Minecraft mc = Minecraft.getInstance();
+		boolean bas = !touche.isInvalid() && net.minecraft.client.util.InputMappings.isKeyDown(mc.getMainWindow().getHandle(),
+				touche.getKey().getKeyCode());
+		boolean appui = bas && !avant;
+		// à la connexion : demander une fois le contenu de la roue (pour le HUD)
+		if (mc.player == null)
+			demande = false;
+		else if (!demande) {
+			demande = true;
+			RoueSorts.envoyer(RoueSorts.DEMANDE);
+		}
+		avant = bas;
 		while (touche.isPressed()) {
-			if (mc.currentScreen == null && mc.player != null && (mc.player.getHeldItemMainhand().getItem() == Batonnecromancien1Item.block
-					|| mc.player.getHeldItemOffhand().getItem() == Batonnecromancien1Item.block)) {
-				RoueSorts.envoyer(RoueSorts.DEMANDE);
-				mc.displayGuiScreen(new RoueSortsScreen());
-			}
+		}
+		if (appui && mc.currentScreen == null && mc.player != null && !mc.player.isPassenger()
+				&& (mc.player.getHeldItemMainhand().getItem() == Batonnecromancien1Item.block
+						|| mc.player.getHeldItemOffhand().getItem() == Batonnecromancien1Item.block)) {
+			RoueSorts.envoyer(RoueSorts.DEMANDE);
+			mc.displayGuiScreen(new RoueSortsScreen());
 		}
 	}
 }
