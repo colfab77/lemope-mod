@@ -208,6 +208,11 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Il se bat exactement comme l'ancien dragon (même vie, mêmes attaques, même musique). L'ancien dragon ne change pas.
 - Outils pour le refaire : `outils/dragon_royal/`.
 
+## Quêtes : deuxième retour de test
+- Chaque PNJ garde SA quête : on la rend au même PNJ (pas à n'importe quel marchand de la même espèce), et les autres marchands proposent leurs propres quêtes au lieu de dire « tu as déjà une quête ». Il n'y a aucune limite au nombre de quêtes.
+- Boussole de quête au-dessus de la barre d'objets : flèche, nom du PNJ et distance. On choisit la quête suivie en cliquant dessus dans le journal (J).
+- Si le PNJ qui a donné la quête meurt, la quête est retirée (message dans le chat).
+- 15 quêtes tortues au lieu de 7, adaptées au Sanctuaire verdoyant : plus de noyés ni de zombies, mais Chompchomps, Arachnobulbes, Igrogne, Beezdardar, laine de mouton verdoyant, menthe, mandragore, salade, fleurs avalvivantes, hibiscus.
 ## Pierres et dimension : 3e retours de test
 - **Biomes d'Arcanum Mortem** environ 4 fois plus grands. Attention : Minecraft enregistre la génération d'une dimension dans le monde lors de sa création. Il faut **un nouveau monde** pour voir la nouvelle carte des biomes.
 - **Pierre de passage** : clic droit pour l'activer 15 s (ou la couper). Tant qu'elle est en main, les blocs devant ton regard deviennent traversables : on avance, monte ou descend en continu, sans cliquer en boucle. Le sol sous tes pieds n'est pas creusé quand tu regardes devant toi. Les blocs reviennent à l'identique 6 s après ton passage.
