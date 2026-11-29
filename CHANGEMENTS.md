@@ -173,3 +173,10 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Le village Flake et le Roi Flake apparaissent dans la neige (Froid Hiver), plus dans le Sanctuaire Verdoyant.
 - L'Empereur, la Reine squelette et le Dragon squelette n'apparaissent plus au hasard dans la nature, seulement dans leurs arènes.
 - Des papillons volent maintenant dans la forêt de cerisiers, la forêt de bambous et le Royaume du Dieu-Dragon, qui étaient vides.
+
+## Retours du test (2)
+
+- **Couleurs nécromancie** : reprises pixel pour pixel de l'amulette de mana, des livres et du sang de terre :
+  or #CCAA00 (et #7F6A00 en ombre), rouge sang #490000 / #270000, noir, texte couleur os. Barre de mana rouge sang.
+- **Autel / bâton** : en fermant l'autel, le bâton revient tout seul dans la case d'où il venait (ou dans la main),
+  au lieu de rester dans l'autel.
