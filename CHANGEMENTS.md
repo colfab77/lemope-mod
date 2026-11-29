@@ -83,3 +83,8 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 ## Lot 5 : réputation au combat
 - Tuer une tortue (membre de la tribu) : -50 points de réputation.
 - Tuer un Tribulon ou un Glacies : +10 points (seulement si on fait partie de la tribu).
+
+## Lot 6 : l'Empereur des Squelettes marchand
+- Il commerce avec tout le monde tant qu'on ne l'attaque pas.
+- Avant, n'importe quel dégât (chute, flèche d'un squelette, zombie...) le transformait en boss. Maintenant, seul un joueur qui le frappe le met en colère.
+- Le joueur qui l'a frappé : l'Empereur devient le boss et le vise, avec un cri, des flammes d'âmes et de la fumée. Ensuite, il refuse de commercer avec ce joueur pendant 3 jours de jeu.
