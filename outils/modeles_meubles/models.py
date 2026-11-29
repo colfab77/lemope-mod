@@ -1,4 +1,4 @@
-"""Ecrit les modeles de bloc (alambic, autel, tablette tortue) en JSON Minecraft 1.16."""
+"""Ecrit les modeles de bloc (alambic, tablette tortue) en JSON Minecraft 1.16."""
 import json, sys, os
 OUT = sys.argv[1]
 T = 'lemopemodv2:blocks/lemope_meubles/'
@@ -9,6 +9,7 @@ def wrap(a, b):
     if size > 16: return 0, 16
     while a < 0: a += 16; b += 16
     while b > 16: a -= 16; b -= 16
+    if a < 0: a, b = 0, size  # intervalle a cheval sur le bord : on le cale dans 0..16
     return a, b
 
 def uv(face, f, t):
@@ -53,30 +54,28 @@ write('alambic', {'cuivre': 'alambic_cuivre', 'tuyau': 'alambic_tuyau', 'verre':
     box([1.5, 3, 11.5], [4.5, 7, 14.5], 'verre', faces={'up': 'tuyau', 'down': 'tuyau'}, name='fiole'),
 ], 'alambic_cuivre')
 
-# ------------------------------------------------ AUTEL DU NECROMANCIEN
-els = [
-    box([0, 0, 0], [16, 2, 16], 'pierre', name='socle'),
-    box([1, 2, 1], [15, 4, 15], 'pierre', name='marche'),
-    box([4, 4, 4], [12, 10, 12], 'os', faces={'up': None, 'down': None}, name='colonne'),
-    box([1, 10, 1], [15, 13, 15], 'runes', faces={'up': 'pierre', 'down': 'pierre'}, name='table'),
-    box([6, 13, 7], [10, 16.5, 10.5], 'crane_cote', faces={'north': 'crane'}, uvs={'north': [0, 0, 16, 16]}, name='crane'),
-]
-for i, (x, z) in enumerate([(1.5, 1.5), (13, 1.5), (1.5, 13), (13, 13)]):
-    els.append(box([x, 13, z], [x + 1.5, 15.5, z + 1.5], 'bougie', name='bougie%d' % i))
-    els.append(box([x + 0.5, 15.5, z + 0.5], [x + 1, 16.5, z + 1], 'flamme', name='flamme%d' % i))
-write('autelnecromancien', {'pierre': 'autel_pierre', 'runes': 'autel_runes', 'os': 'autel_os', 'crane': 'autel_crane',
-                            'crane_cote': 'autel_crane_cote', 'bougie': 'autel_bougie', 'flamme': 'autel_flamme'}, els, 'autel_pierre')
-
-# ------------------------------------------------ TABLETTE ANCIENNE SUR SUPPORT (face gravee vers le joueur = nord)
-write('tabletteanciennetortueavecsupport', {'gres': 'tablette_gres', 'jade': 'tablette_jade', 'face': 'tablette_face',
-                                            'dos': 'tablette_dos'}, [
+# ------------------------------------------------ TABLETTE ANCIENNE DES TORTUES (face gravee vers le joueur = nord)
+# Le meme socle et la meme tablette servent aux trois modeles : support seul, tablette seule (objet) et assemblage.
+TEX_TAB = {'gres': 'tablette_gres', 'jade': 'tablette_jade', 'face': 'tablette_face', 'dos': 'tablette_dos'}
+socle = [
     box([3, 0, 3], [13, 2, 13], 'gres', name='socle'),
     box([5, 2, 5], [11, 3, 11], 'jade', name='anneau'),
     box([6, 3, 6], [10, 10, 10], 'gres', name='pied'),
     box([4, 10, 4], [12, 11.5, 12], 'jade', name='chapiteau'),
-    box([2, 11.5, 7], [14, 24.5, 9], 'dos', faces={'north': 'face'}, uvs={'north': [0, 0, 16, 16], 'south': [0, 0, 16, 16]},
-        rot={'angle': 22.5, 'axis': 'x', 'origin': [8, 11.5, 8]}, name='tablette'),
-    box([1.5, 11.5, 6.5], [2.5, 25, 9.5], 'jade', rot={'angle': 22.5, 'axis': 'x', 'origin': [8, 11.5, 8]}, name='bord gauche'),
-    box([13.5, 11.5, 6.5], [14.5, 25, 9.5], 'jade', rot={'angle': 22.5, 'axis': 'x', 'origin': [8, 11.5, 8]}, name='bord droit'),
-], 'tablette_gres')
+]
+def tablette(y, rot):
+    """La tablette gravee et ses deux bords de jade, posee a la hauteur y (inclinee si rot)."""
+    h = 13
+    return [
+        box([2, y, 7], [14, y + h, 9], 'dos', faces={'north': 'face'}, uvs={'north': [0, 0, 16, 16], 'south': [0, 0, 16, 16]},
+            rot=rot, name='tablette'),
+        box([1.5, y, 6.5], [2.5, y + h + 0.5, 9.5], 'jade', rot=rot, name='bord gauche'),
+        box([13.5, y, 6.5], [14.5, y + h + 0.5, 9.5], 'jade', rot=rot, name='bord droit'),
+    ]
+penche = {'angle': 22.5, 'axis': 'x', 'origin': [8, 11.5, 8]}
+write('tabletteanciennetortueavecsupport', TEX_TAB, socle + tablette(11.5, penche), 'tablette_gres')
+# support seul : le socle, avec une rainure de jade sur le chapiteau ou la tablette vient se poser
+write('supportatabletteancienne', TEX_TAB, socle + [box([2.5, 11.5, 6.5], [13.5, 12, 9.5], 'jade', name='rainure')], 'tablette_gres')
+# tablette seule (objet), droite et centree
+write('tabletteanciennedestortues', TEX_TAB, tablette(1.5, None), 'tablette_gres')
 print('ok')

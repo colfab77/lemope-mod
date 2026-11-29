@@ -116,3 +116,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   3 avec l'armure, l'amulette ajoute 1 ou 2, accroupi +1. La bouteille ne dépasse plus la réserve. Le calcul tourne
   côté serveur seulement et n'envoie la valeur au client que quand elle change.
 - **HUD** : l'amulette a sa propre case à droite de l'armure, elle ne chevauche plus le chiffre du mana.
+- **Tablette des tortues** : le support seul et la tablette seule (l'objet) reprennent exactement les pièces du support
+  assemblé (même socle de grès et jade, même tablette gravée). Corrigé aussi : certains côtés de la tablette assemblée
+  avaient des coordonnées de texture hors limites, d'où un rendu bizarre.

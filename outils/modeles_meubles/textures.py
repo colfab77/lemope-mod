@@ -1,4 +1,4 @@
-"""Peint les textures 16x16 des nouveaux modeles (alambic, autel, tablette tortue)."""
+"""Peint les textures 16x16 des nouveaux modeles (alambic, tablette tortue)."""
 import random, sys, os
 from PIL import Image
 
@@ -86,98 +86,6 @@ for y in range(3, 14):
     if y % 2: px[5, y] = px[8, y] = px[11, y] = hexc('4a4a4a')
 for x in range(16): px[x, 0] = wd; px[x, 15] = wd
 save(img, 'alambic_foyer')
-
-# ---------------------------------------------------------------- AUTEL NECROMANCIEN
-r = random.Random(2)
-st, st_l, st_d, mortar = hexc('2c2236'), hexc('3e3150'), hexc('1c1524'), hexc('120d18')
-img = new(st); px = img.load()
-for y in range(16):
-    for x in range(16):
-        row = y // 4
-        off = 4 if row % 2 else 0
-        if y % 4 == 3 or (x + off) % 8 == 7: px[x, y] = mortar
-        else:
-            px[x, y] = st_l if (y % 4 == 0 or (x + off) % 8 == 0) else st
-            if r.random() < .12: px[x, y] = st_d
-save(img, 'autel_pierre')
-
-rune = hexc('7df0b4')
-img = new(st_d); px = img.load()
-for y in range(16):
-    for x in range(16):
-        px[x, y] = st if (x + y) % 3 else st_d
-for x in range(16):
-    px[x, 0] = mortar; px[x, 15] = mortar
-    px[x, 2] = st_l
-# frise de runes vertes
-pattern = ["..#..#.##..#.#..", ".###.#..#.###.#.", "..#..##.#..#..#.", ".#.#..#.##.#.##."]
-for i, row in enumerate(pattern):
-    for x, ch in enumerate(row):
-        if ch == '#': px[x, 6 + i] = rune if r.random() < .8 else shade(rune, .7)
-save(img, 'autel_runes')
-
-bone, bone_l, bone_d, bone_dd = hexc('d9cfb6'), hexc('f0e8d4'), hexc('a89c80'), hexc('6e6450')
-img = new(bone); px = img.load()
-for y in range(16):
-    for x in range(16):
-        if y % 5 == 0: px[x, y] = bone_d  # vertebres
-        elif y % 5 == 1: px[x, y] = bone_l
-        if x in (0, 15): px[x, y] = bone_dd
-        if x in (1, 14) and y % 5 not in (0,): px[x, y] = bone_d
-noise(img, r, .05); save(img, 'autel_os')
-
-# crane (face avant)
-img = new(bone); px = img.load()
-skull = [
-    "................",
-    "................",
-    "....LLLLLLLL....",
-    "...LBBBBBBBBL...",
-    "...BBBBBBBBBB...",
-    "...BBBBBBBBBB...",
-    "...BEEBBBBEEB...",
-    "...BEGBBBBGEB...",
-    "...BEEBBBBEEB...",
-    "...BBBBNNBBBB...",
-    "....BBBBBBBB....",
-    "....BTBTBTBT....",
-    "....BDDDDDDB....",
-    ".....BBBBBB.....",
-    "................",
-    "................"]
-for y, row in enumerate(skull):
-    for x, ch in enumerate(row):
-        px[x, y] = {'.': bone, 'L': bone_l, 'B': bone, 'E': hexc('120d18'), 'G': rune, 'N': bone_dd, 'T': bone_l, 'D': bone_dd}[ch]
-# le crane occupe tout l'element (4x3.5) : on garde un fond os
-for y in range(16):
-    for x in range(16):
-        if skull[y][x] == '.': px[x, y] = bone_d if (x + y) % 2 else bone
-img2 = Image.new('RGBA', (16, 16)); p2 = img2.load()
-# version recadree : l'element fait 4 de large => on compresse le crane sur 4x4 colonnes 6..10 n'est pas lisible,
-# donc l'element du crane utilise ses uv sur toute la texture (voir modele).
-save(img, 'autel_crane')
-
-img = new(bone); px = img.load()
-for y in range(16):
-    for x in range(16):
-        px[x, y] = bone if (x * 2 + y) % 7 else bone_l
-        if y > 11: px[x, y] = bone_d
-noise(img, r, .05); save(img, 'autel_crane_cote')
-
-wax, wax_d = hexc('3a3046'), hexc('241c2e')
-img = new(wax); px = img.load()
-for y in range(16):
-    for x in range(16):
-        px[x, y] = wax if x % 4 else wax_d
-        if y < 2: px[x, y] = hexc('5a4a6e')
-save(img, 'autel_bougie')
-
-img = new(rune); px = img.load()
-for y in range(16):
-    for x in range(16):
-        px[x, y] = hexc('d8ffe8') if (x + y) % 3 == 0 else rune
-        if y > 10: px[x, y] = hexc('2f9e6e')
-save(img, 'autel_flamme')
 
 # ---------------------------------------------------------------- TABLETTE DES TORTUES
 r = random.Random(3)
