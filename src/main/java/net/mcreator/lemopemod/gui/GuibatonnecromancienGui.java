@@ -13,17 +13,21 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.client.gui.ScreenManager;
 
 import net.mcreator.lemopemod.ui.LemopeMenu;
-import net.mcreator.lemopemod.procedures.BoutonguibatonnecromencienvalideProcedure;
+import net.mcreator.lemopemod.sort.RoueSorts;
 import net.mcreator.lemopemod.item.Batonnecromancien1Item;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
- * Autel du necromancien : on lie deux livres de sort au baton.
- * Case 0 = sort du maj + clic droit, case 1 = sort du clic droit, case 2 = le baton.
+ * Autel du necromancien : on pose jusqu'a 4 livres (les 4 emplacements de la roue des sorts)
+ * et un livre pour le maj + clic droit, puis on lie. Le baton n'a plus besoin d'etre pose :
+ * les sorts sont lies au joueur. Les livres sont rendus a la fermeture.
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class GuibatonnecromancienGui extends Lemopemodv2ModElements.ModElement {
-	public static final int CASE_SORT_MAJ = 0, CASE_SORT_CLIC = 1, CASE_BATON = 2;
+	/** Case 4 = sort du maj + clic droit ; cases 0 a 3 = les 4 emplacements de la roue des sorts. */
+	public static final int CASE_SORT_MAJ = 4;
+	public static final int[] CASE_ROUE = {0, 1, 2, 3};
+	public static final int[][] POS_ROUE = {{64, 14}, {90, 40}, {64, 66}, {38, 40}};
 	public static final int BOUTON_LIER = 0;
 	private static ContainerType<GuiContainerMod> containerType = null;
 
@@ -39,43 +43,24 @@ public class GuibatonnecromancienGui extends Lemopemodv2ModElements.ModElement {
 
 	public static class GuiContainerMod extends LemopeMenu {
 		public GuiContainerMod(int id, PlayerInventory inv, PacketBuffer extraData) {
-			super(containerType, id, inv, extraData, 3, true);
-			slot(CASE_SORT_MAJ, 138, 28);
-			slot(CASE_SORT_CLIC, 28, 28);
-			filtered(CASE_BATON, 83, 38, stack -> stack.getItem() == Batonnecromancien1Item.block);
+			super(containerType, id, inv, extraData, 5, true);
+			// roue : 1 = haut, 2 = droite, 3 = bas, 4 = gauche (comme la roue de sélection en jeu)
+			slot(CASE_ROUE[0], POS_ROUE[0][0], POS_ROUE[0][1]);
+			slot(CASE_ROUE[1], POS_ROUE[1][0], POS_ROUE[1][1]);
+			slot(CASE_ROUE[2], POS_ROUE[2][0], POS_ROUE[2][1]);
+			slot(CASE_ROUE[3], POS_ROUE[3][0], POS_ROUE[3][1]);
+			slot(CASE_SORT_MAJ, 146, 40);
 			playerInventory(inv, 11, 102);
-			// case d'ou vient le baton : celle en main, sinon le premier baton de l'inventaire
-			if (inv.getCurrentItem().getItem() == Batonnecromancien1Item.block)
-				origineBaton = inv.currentItem;
-			else
-				for (int i = 0; i < inv.mainInventory.size() && origineBaton < 0; i++)
-					if (inv.mainInventory.get(i).getItem() == Batonnecromancien1Item.block)
-						origineBaton = i;
-		}
-
-		private int origineBaton = -1;
-
-		/** En fermant, le baton revient a sa place dans l'inventaire (au lieu de rester dans l'autel). */
-		@Override
-		public void onContainerClosed(PlayerEntity player) {
-			if (player instanceof ServerPlayerEntity && player.isAlive()) {
-				ItemStack baton = internal.extractItem(CASE_BATON, 64, false);
-				if (!baton.isEmpty()) {
-					if (origineBaton >= 0 && player.inventory.mainInventory.get(origineBaton).isEmpty())
-						player.inventory.mainInventory.set(origineBaton, baton);
-					else if (player.inventory.getCurrentItem().isEmpty())
-						player.inventory.mainInventory.set(player.inventory.currentItem, baton);
-					else
-						player.inventory.placeItemBackInInventory(player.world, baton);
-				}
-			}
-			super.onContainerClosed(player);
 		}
 
 		@Override
 		public void onButton(ServerPlayerEntity player, int buttonId) {
-			if (buttonId == BOUTON_LIER)
-				BoutonguibatonnecromencienvalideProcedure.executeProcedure(deps(player));
+			if (buttonId != BOUTON_LIER)
+				return;
+			int[] ids = new int[RoueSorts.TAILLE];
+			for (int i = 0; i < RoueSorts.TAILLE; i++)
+				ids[i] = RoueSorts.idDuLivre(internal.getStackInSlot(CASE_ROUE[i]));
+			RoueSorts.lier(player, ids, RoueSorts.idDuLivre(internal.getStackInSlot(CASE_SORT_MAJ)));
 		}
 	}
 }

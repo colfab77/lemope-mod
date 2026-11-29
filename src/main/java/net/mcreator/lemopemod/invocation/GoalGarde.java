@@ -32,6 +32,10 @@ public class GoalGarde extends Goal {
 		CompoundNBT d = mob.getPersistentData();
 		double gx = d.getDouble(Invocations.GARDE_X), gy = d.getDouble(Invocations.GARDE_Y), gz = d.getDouble(Invocations.GARDE_Z);
 		double dist = mob.getDistanceSq(gx, gy, gz);
+		// le poste de garde se voit : une petite flamme d'âme au sol
+		if (mob.world instanceof net.minecraft.world.server.ServerWorld)
+			((net.minecraft.world.server.ServerWorld) mob.world).spawnParticle(net.minecraft.particles.ParticleTypes.SOUL_FIRE_FLAME, gx, gy + 0.1,
+					gz, 3, 0.2, 0, 0.2, 0.005);
 		if (dist > 40 * 40) {
 			mob.setPositionAndUpdate(gx, gy, gz);
 		} else if (dist > 3 * 3) {
