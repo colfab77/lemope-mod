@@ -119,3 +119,9 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Tablette des tortues** : le support seul et la tablette seule (l'objet) reprennent exactement les pièces du support
   assemblé (même socle de grès et jade, même tablette gravée). Corrigé aussi : certains côtés de la tablette assemblée
   avaient des coordonnées de texture hors limites, d'où un rendu bizarre.
+
+## Portail d'Arcanum Mortem (cadre en blocs d'ortie)
+- Chaque joueur a son propre compteur (avant : un seul compteur pour tout le serveur, que les mobs faisaient aussi avancer).
+- Il faut rester 3 secondes dans le portail ; à l'arrivée il faut en sortir avant de pouvoir le reprendre (plus d'aller-retour en boucle).
+- On revient à l'endroit d'où on est parti, au lieu du point d'apparition du monde.
+- Un portail de retour est posé à l'arrivée s'il n'y en a pas déjà un tout près (avant : un seul pour tout le monde, une seule fois).
