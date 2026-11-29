@@ -21,7 +21,6 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 		super(container, inventory, text, Theme.NECROMANCIE, "Grimoire du Bâton", 182, 189);
 		for (int i = 0; i < 4; i++)
 			hint(GuibatonnecromancienGui.CASE_ROUE[i], "Roue des sorts : emplacement " + (i + 1) + " (" + PLACE[i] + ")");
-		hint(GuibatonnecromancienGui.CASE_SORT_MAJ, "Sort rapide : maj + clic droit");
 		net.mcreator.lemopemod.sort.RoueSorts.envoyer(net.mcreator.lemopemod.sort.RoueSorts.DEMANDE);
 	}
 
@@ -40,15 +39,14 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 			int px = cx + (int) Math.round(Math.cos(a) * r), py = cy + (int) Math.round(Math.sin(a) * r);
 			LemopeUI.rect(ms, px, py, 1, 1, i % 8 == 0 ? Theme.NECROMANCIE.accent : 0xFF7F0000);
 		}
-		// lien vers le sort rapide
-		LemopeUI.rect(ms, 110, 48, 34, 1, 0xFF490000);
 	}
 
 	@Override
 	protected void drawForeground(MatrixStack ms, int mouseX, int mouseY) {
 		LemopeUI.smallCentered(ms, font, "roue des sorts (R)", 72, 4, theme.muted);
-		LemopeUI.smallCentered(ms, font, "sort rapide", 154, 30, theme.muted);
-		LemopeUI.smallCentered(ms, font, "maj + clic", 154, 60, theme.text);
+		LemopeUI.smallCentered(ms, font, "pose tes livres", 146, 30, theme.muted);
+		LemopeUI.smallCentered(ms, font, "puis Lier", 146, 40, theme.muted);
+		LemopeUI.smallCentered(ms, font, "pas besoin du bâton", 146, 52, theme.text);
 		int actif = net.mcreator.lemopemod.sort.client.RoueSortsClient.actif;
 		LemopeUI.smallCentered(ms, font, "✦", 72, 45, theme.accent);
 		int[] roue = net.mcreator.lemopemod.sort.client.RoueSortsClient.roue;

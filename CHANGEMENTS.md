@@ -265,3 +265,34 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Reine (3 blocs de haut, collerette d'or, glaive) : Danse des lames (ligne rouge puis elle fonce), Valse macabre
   (cercle rouge autour d'elle), Sentence de la Reine (cercles sous les joueurs), Crocs royaux, Garde d'honneur en phase 2 (2 au maximum).
 - La Reine n'invoque plus un squelette à chaque coup reçu et ne fuit plus à 10 PV.
+## Dragon : nouveau modèle partout, vrai combat de boss, monture améliorée
+- L'ancien modèle de dragon est remplacé partout (boss et petit dragon invoqué). Easter egg : nommez le boss « Ancien » avec une étiquette pour revoir l'ancien.
+- Le boss Dragon Squelette a son propre combat : il vole, tourne au-dessus du joueur, crache son souffle, plonge en piqué (le sol explose), se cache dans les nuages puis s'abat (une ombre d'âmes prévient), attrape le joueur pour le lâcher de haut, atterrit en écrasant le sol, mord et fouette de la queue. Il n'appelle plus de petits dragons.
+- Monture : taille du boss une fois adulte, croissance en 4 h, Espace pour sauter puis voler, clic gauche morsure, clic droit souffle.
+- Ordres : accroupi + clic droit (au sol, en vol, immobile, libre) ; bâton (passif, défense, monstres, agressif).
+- Le dragon reste à son maître ; s'il meurt, son âme tombe dans un œuf qui le fait renaître.
+
+## Quêtes : les compagnons comptent
+- Dans les quêtes « vaincre », les mobs tués par tes compagnons, tes montures (ou un mob tué pendant que tu chevauches), tes invocations de nécromancie et leurs projectiles comptent pour toi.
+## Pierres et dimension : 3e retours de test
+- **Biomes d'Arcanum Mortem** environ 4 fois plus grands. Attention : Minecraft enregistre la génération d'une dimension dans le monde lors de sa création. Il faut **un nouveau monde** pour voir la nouvelle carte des biomes.
+- **Pierre de passage** : clic droit pour l'activer 15 s (ou la couper). Tant qu'elle est en main, les blocs devant ton regard deviennent traversables : on avance, monte ou descend en continu, sans cliquer en boucle. Le sol sous tes pieds n'est pas creusé quand tu regardes devant toi. Les blocs reviennent à l'identique 6 s après ton passage.
+- **Pierre de protection** refaite : une coque (sol, murs, plafond) se forme autour de toi pendant 12 s, se fissure, puis disparaît, plus Résistance II. Elle ne remplace que l'air et les herbes, jamais le terrain. Avant, le terrain était écrasé et le sol devenait de la pierre. Recharge : 1 minute.
+- **Pierre du temps** : ouvre un cadran avec l'heure exacte et le jour, 8 moments de la journée, ± 1 h et ± 10 min. Elle marche aussi dans Arcanum Mortem (avant, rien ne s'y passait). Avant, cliquer sur un bloc avançait le temps 2 fois, et le compteur de jours repartait à zéro.
+- **Pierre de téléportation** : elle voyage maintenant **d'un monde à l'autre**. Maj + clic droit retient l'endroit, clic droit t'y ramène. Maj + clic droit en regardant le ciel te ramène au **lieu de ta dernière mort**. La Reine tortue l'offre une fois aux membres de rang Gardien (5 000 points) ou plus.
+
+
+## Sorts et invocations : 3e retour de test
+- **Touche R réparée** : elle était partagée avec le souffle du dragon, et Minecraft ne la donnait qu'au dragon. Maintenant, bâton en main (hors monture), R ouvre la roue ; sur le dragon, R reste le souffle.
+- **Un seul sort actif** : le maj + clic droit n'est plus un sort à part. Clic droit et maj + clic droit lancent le sort choisi dans la roue.
+  L'autel n'a plus que les 4 cases de la roue, et n'accepte que des livres de sort (maj + clic sur le bâton ne le met plus dans une case de sort ; le bâton n'est pas nécessaire).
+  Le HUD montre le sort actif et 4 petits points pour les emplacements de la roue (« R »), au lieu de « clic / maj ».
+- **Squelette fermier** :
+  - il ne disparaît plus au bout de 30 secondes (un vieux minuteur de l'époque MCreator le supprimait) ;
+  - totem plus visible : un pilier d'os surmonté d'un crâne ;
+  - champ plus petit (9 × 9) et travail plus rapide (il cherche du travail 2,5 fois plus souvent, marche plus vite, travaille de plus loin) ;
+  - sac de **5 cases** (comme un entonnoir) ;
+  - s'il est renvoyé ou disparaît, il lâche son sac et son totem s'éteint ;
+  - il trouve le coffre dans son champ ou juste au bord (1 bloc de plus).
+## Biomes peuplés
+- Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.

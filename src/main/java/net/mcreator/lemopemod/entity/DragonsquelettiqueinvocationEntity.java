@@ -58,7 +58,6 @@ import net.minecraft.entity.AgeableEntity;
 import net.mcreator.lemopemod.procedures.DragonsquelettiqueinvocationLorsDeLapparitionInitialeDeLentiteProcedure;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.item.SouflededragonsquelettiqueItem;
-import net.mcreator.lemopemod.entity.renderer.DragonsquelettiqueinvocationRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import javax.annotation.Nullable;
@@ -76,7 +75,6 @@ public class DragonsquelettiqueinvocationEntity extends Lemopemodv2ModElements.M
 
 	public DragonsquelettiqueinvocationEntity(Lemopemodv2ModElements instance) {
 		super(instance, 262);
-		FMLJavaModLoadingContext.get().getModEventBus().register(new DragonsquelettiqueinvocationRenderer.ModelRegisterHandler());
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 	}
 

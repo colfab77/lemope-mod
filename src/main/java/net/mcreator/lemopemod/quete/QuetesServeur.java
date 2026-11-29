@@ -198,9 +198,13 @@ public final class QuetesServeur {
 
 	@SubscribeEvent
 	public static void onDeath(LivingDeathEvent e) {
-		if (e.isCanceled() || !(e.getSource().getTrueSource() instanceof ServerPlayerEntity))
+		if (e.isCanceled())
 			return;
-		ServerPlayerEntity p = (ServerPlayerEntity) e.getSource().getTrueSource();
+		ServerPlayerEntity p = tueur(e.getSource().getTrueSource());
+		if (p == null)
+			p = tueur(e.getSource().getImmediateSource());
+		if (p == null)
+			return;
 		String id = idDe(e.getEntity());
 		boolean change = false;
 		for (Quete q : quetesActives(p)) {
@@ -299,6 +303,27 @@ public final class QuetesServeur {
 			d.putIntArray("cible", new int[]{(int) proche.getPosX(), (int) proche.getPosY(), (int) proche.getPosZ()});
 			d.putString("cibleDim", p.world.getDimensionKey().getLocation().toString());
 		}
+	}
+
+	/** Le joueur a qui revient le kill : lui-meme, ou le maitre de son compagnon, monture ou invocation. */
+	private static ServerPlayerEntity tueur(Entity source) {
+		if (source instanceof ServerPlayerEntity)
+			return (ServerPlayerEntity) source;
+		if (source == null || source.getServer() == null)
+			return null;
+		if (source instanceof net.minecraft.entity.passive.TameableEntity) {
+			net.minecraft.entity.LivingEntity maitre = ((net.minecraft.entity.passive.TameableEntity) source).getOwner();
+			if (maitre instanceof ServerPlayerEntity)
+				return (ServerPlayerEntity) maitre;
+		}
+		CompoundNBT d = source.getPersistentData();
+		if (d.hasUniqueId(net.mcreator.lemopemod.invocation.Invocations.MAITRE))
+			return source.getServer().getPlayerList().getPlayerByUUID(d.getUniqueId(net.mcreator.lemopemod.invocation.Invocations.MAITRE));
+		// une monture : le joueur qui la chevauche
+		for (Entity passager : source.getPassengers())
+			if (passager instanceof ServerPlayerEntity)
+				return (ServerPlayerEntity) passager;
+		return null;
 	}
 
 	@SubscribeEvent

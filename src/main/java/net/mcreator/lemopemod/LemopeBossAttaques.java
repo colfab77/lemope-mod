@@ -45,8 +45,7 @@ public class LemopeBossAttaques {
 		if (id == null || !"lemopemodv2".equals(id.getNamespace()))
 			return;
 		String nom = id.getPath();
-		if ("dragonsqueletteroyal".equals(nom))
-			nom = "dragonsquelette"; // nouveau modele, meme combat
+		// le dragon a son propre combat : dragon/DragonBossIA
 		if (!estBoss(nom) || !e.isAlive())
 			return;
 		LivingEntity cible = ((MobEntity) e).getAttackTarget();
@@ -88,7 +87,6 @@ public class LemopeBossAttaques {
 			case "chevalierboss" :
 			case "geantsquelette" :
 			case "trexsquelettique" :
-			case "dragonsquelette" :
 			case "reinedessquelettes" :
 			case "empereurdessquelettes" :
 				return true;

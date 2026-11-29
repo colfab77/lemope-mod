@@ -30,7 +30,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
  * HUD du necromancien (remplace les 2 anciens overlays et leurs 56 petites procedures).
  *
  * Un petit cadre (78 x 44) a droite de la barre d'objets, visible quand on tient le baton ou la fiole de mana :
- * mana exact et barre continue, les deux sorts du baton (clic / maj + clic), les pieces d'armure
+ * mana exact et barre continue, le sort actif de la roue (R pour changer), les pieces d'armure
  * squelettique portees et l'amulette de mana. Le compteur de la dague de sacrifice s'affiche sous le viseur.
  */
 @OnlyIn(Dist.CLIENT)
@@ -107,11 +107,14 @@ public final class NecroHud {
 		f.drawString(ms, val, 0, 0, t.text);
 		ms.pop();
 		LemopeUI.bar(ms, x + 4, y + 12, W - 8, 4, Math.min(1, mana / max), 0xFF8A1C24, 0xFF600000, 0xFF270000, 0xFF0A0303);
-		// sorts : clic droit = spawn_necomancien2, maj + clic droit = spawn_necomancien
+		// sort actif de la roue (R pour changer) et les 4 emplacements en petits points
 		icone(ms, mc, sort((int) v.spawn_necomancien2), x + 4, y + 20, 16);
-		icone(ms, mc, sort((int) v.spawn_necomancien), x + 23, y + 20, 16);
-		LemopeUI.small(ms, f, "clic", x + 6, y + 37, t.muted);
-		LemopeUI.small(ms, f, "maj", x + 26, y + 37, t.muted);
+		int[] roue = net.mcreator.lemopemod.sort.client.RoueSortsClient.roue;
+		int actif = net.mcreator.lemopemod.sort.client.RoueSortsClient.actif;
+		for (int i = 0; i < roue.length; i++)
+			LemopeUI.rect(ms, x + 23, y + 20 + i * 4, 3, 3, i == actif ? t.accent : roue[i] > 0 ? t.frame : t.frameDark);
+		LemopeUI.small(ms, f, "sort", x + 5, y + 37, t.muted);
+		LemopeUI.small(ms, f, "R", x + 29, y + 26, t.text);
 		// armure
 		for (int i = 0; i < 4; i++) {
 			int ax = x + 43 + (i % 2) * 10, ay = y + 20 + (i / 2) * 10;
