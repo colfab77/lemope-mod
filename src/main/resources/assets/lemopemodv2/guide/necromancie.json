@@ -94,9 +94,7 @@
     },
     {
       "titre": "L'Empereur marchand",
-      "texte": [
-        "Dans son château, l'Empereur échange ses secrets contre livres vierges, sang et §6Pièces§r."
-      ],
+      "texte": "Clic droit : il vend contre §6Pièces§r ou §cSang§r. Frappe-le et il devient boss (3 jours de rancune).",
       "mob": "empereurdessquelettespassif"
     },
     {
@@ -113,46 +111,266 @@
       "apres": "Pour les objets les plus rares."
     },
     {
-      "titre": "Ses livres",
-      "texte": [
-        "Contre livre vierge et sang : les livres d'invocation, du plus faible au plus fort."
-      ],
-      "objets": [
-        "livreminionsquelette_t_1",
-        "livreminionsquelette_t_2",
-        "livreminionsquelette_t_3",
-        "livrenecromanciemonturesquelettique",
-        "livrenecromanciecharsquelettique",
-        "livrenecromancienloupssquelettique"
+      "titre": "Le change",
+      "texte": "L'Empereur change aussi la monnaie, même celle des tortues.",
+      "butin": [
+        {
+          "objet": "pieceempereurdessquelettes_2",
+          "texte": "1 grande pièce : 5 pièces"
+        },
+        {
+          "objet": "pieceempereurdessquelettes",
+          "texte": "5 pièces : 1 grande pièce"
+        },
+        {
+          "objet": "pieceempereurdessquelettes",
+          "texte": "1 pièce : 10 pièces tortue"
+        },
+        {
+          "objet": "pieceempereurdessquelettes_2",
+          "texte": "1 grande pièce : 3 pièces de Reine"
+        }
       ]
     },
     {
-      "titre": "Ses armures",
-      "texte": [
-        "Contre des pièces : armure squelettique de base, puis la robe du nécromancien."
-      ],
-      "objets": [
-        "armuresquelettiquedebase_helmet",
-        "armuresquelettiquedebase_chestplate",
-        "armuresquelettiquedebase_leggings",
-        "armuresquelettiquedebase_boots",
-        "robenecromancien_helmet",
-        "robenecromancien_chestplate"
+      "titre": "Ses grimoires (1/3)",
+      "butin": [
+        {
+          "objet": "livrenecromancievierge",
+          "texte": "Livre vierge : 2 livres"
+        },
+        {
+          "objet": "livreminionsquelette_t_1",
+          "texte": "Mini Squelettes I : 16 sang"
+        },
+        {
+          "objet": "livreminionsquelette_t_2",
+          "texte": "Mini Squelettes II : 24 sang"
+        },
+        {
+          "objet": "livreminionsquelette_t_3",
+          "texte": "Mini Squelettes III : 2 grandes pièces"
+        },
+        {
+          "objet": "livrenecromanciemonturesquelettique",
+          "texte": "Monture : 3 pièces"
+        },
+        {
+          "objet": "livrenecromanciecharsquelettique",
+          "texte": "Char : 1 grande pièce"
+        },
+        {
+          "objet": "livrenecromancienloupssquelettique",
+          "texte": "Loups : 2 pièces"
+        }
       ]
     },
     {
-      "titre": "Ses armes",
-      "texte": [
-        "Contre des pièces : les lames des morts, jusqu'à §6La Reine des Os§r."
-      ],
-      "objets": [
-        "epeesqueletique",
-        "hachesquelettique",
-        "lancesquelettique",
-        "lamedoublefauxnecromancie",
-        "epeesquelettique_4",
-        "epeequeletique_2",
-        "epeesqueletiquelegendaire"
+      "titre": "Ses grimoires (2/3)",
+      "butin": [
+        {
+          "objet": "livrenecromancienfermiersquelettique",
+          "texte": "Fermier : 7 pièces"
+        },
+        {
+          "objet": "livrenecromancieinvocationchestsqueletique",
+          "texte": "Coffre vivant : 12 grandes pièces"
+        },
+        {
+          "objet": "livresortmaledictionnecromancien",
+          "texte": "Malédiction : 3 pièces"
+        },
+        {
+          "objet": "livresortemprisonementnecromancie",
+          "texte": "Emprisonnement : 12 pièces"
+        },
+        {
+          "objet": "livresortgenerateurdesqueletteultraagressif",
+          "texte": "Armée d'os : 10 pièces"
+        },
+        {
+          "objet": "livresortdrenagedevienecromancien",
+          "texte": "Drain de vie : 5 grandes pièces"
+        },
+        {
+          "objet": "livresortdezonededegatnecromancien",
+          "texte": "Zone de dégâts : 50 sang"
+        }
+      ]
+    },
+    {
+      "titre": "Ses grimoires (3/3)",
+      "butin": [
+        {
+          "objet": "livresortdetransmutationnecromancien",
+          "texte": "Transmutation : 9 grandes pièces"
+        },
+        {
+          "objet": "livrenecromanciedragonsquelettique",
+          "texte": "Dragon des Os : 30 grandes pièces"
+        },
+        {
+          "objet": "livrenecromancienepeesquelettique",
+          "texte": "Épée squelettique : 39 grandes pièces"
+        },
+        {
+          "objet": "livresortnecromancienarmuresquelettique",
+          "texte": "Armure squelettique : 20 grandes pièces"
+        }
+      ]
+    },
+    {
+      "titre": "Squelettique de base",
+      "texte": "Armure vendue par l'Empereur :",
+      "butin": [
+        {
+          "objet": "armuresquelettiquedebase_helmet",
+          "texte": "Casque : 13 pièces"
+        },
+        {
+          "objet": "armuresquelettiquedebase_chestplate",
+          "texte": "Plastron : 16 pièces"
+        },
+        {
+          "objet": "armuresquelettiquedebase_leggings",
+          "texte": "Jambières : 24 pièces"
+        },
+        {
+          "objet": "armuresquelettiquedebase_boots",
+          "texte": "Bottes : 13 pièces"
+        }
+      ]
+    },
+    {
+      "titre": "Robe du nécromancien",
+      "texte": "Armure vendue par l'Empereur :",
+      "butin": [
+        {
+          "objet": "robenecromancien_helmet",
+          "texte": "Casque : 3 grandes pièces"
+        },
+        {
+          "objet": "robenecromancien_chestplate",
+          "texte": "Plastron : 5 grandes pièces"
+        },
+        {
+          "objet": "robenecromancien_leggings",
+          "texte": "Jambières : 2 grandes pièces"
+        },
+        {
+          "objet": "robenecromancien_boots",
+          "texte": "Bottes : 7 grandes pièces"
+        }
+      ]
+    },
+    {
+      "titre": "Armure de squelette",
+      "texte": "Armure vendue par l'Empereur :",
+      "butin": [
+        {
+          "objet": "armuresquelette_helmet",
+          "texte": "Casque : 8 grandes pièces"
+        },
+        {
+          "objet": "armuresquelette_chestplate",
+          "texte": "Plastron : 10 grandes pièces"
+        },
+        {
+          "objet": "armuresquelette_leggings",
+          "texte": "Jambières : 9 grandes pièces"
+        },
+        {
+          "objet": "armuresquelette_boots",
+          "texte": "Bottes : 8 grandes pièces"
+        }
+      ]
+    },
+    {
+      "titre": "Guerrier nécromancien",
+      "texte": "Armure vendue par l'Empereur :",
+      "butin": [
+        {
+          "objet": "armureguerriernecomancien_helmet",
+          "texte": "Casque : 15 grandes pièces"
+        },
+        {
+          "objet": "armureguerriernecomancien_chestplate",
+          "texte": "Plastron : 20 sang"
+        },
+        {
+          "objet": "armureguerriernecomancien_leggings",
+          "texte": "Jambières : 18 grandes pièces"
+        },
+        {
+          "objet": "armureguerriernecomancien_boots",
+          "texte": "Bottes : 15 grandes pièces"
+        }
+      ]
+    },
+    {
+      "titre": "Armes et trésors (1/2)",
+      "butin": [
+        {
+          "objet": "lamedoublefauxnecromancie",
+          "texte": "Les Jumelles : 20 pièces"
+        },
+        {
+          "objet": "hachesquelettique",
+          "texte": "Hache squelettique : 12 pièces"
+        },
+        {
+          "objet": "lancesquelettique",
+          "texte": "Lance squelettique : 5 grandes pièces"
+        },
+        {
+          "objet": "epeesqueletique",
+          "texte": "Épée Squelettique : 5 pièces"
+        },
+        {
+          "objet": "epeesquelettique_4",
+          "texte": "Charognarde : 2 grandes pièces"
+        },
+        {
+          "objet": "epeequeletique_2",
+          "texte": "Épée de l'Au-delà : 20 grandes pièces"
+        },
+        {
+          "objet": "epeesqueletiquelegendaire",
+          "texte": "La Reine des Os : 40 grandes pièces"
+        }
+      ]
+    },
+    {
+      "titre": "Armes et trésors (2/2)",
+      "butin": [
+        {
+          "objet": "batonnecromancien_1",
+          "texte": "Bâton nécromancien : 20 pièces"
+        },
+        {
+          "objet": "amulettemananecromancien",
+          "texte": "Amulette de mana : 5 pièces"
+        },
+        {
+          "objet": "bouteildemananecromancien",
+          "texte": "Bouteille de mana : 10 sang"
+        },
+        {
+          "objet": "elexirederesurection",
+          "texte": "Résurrection : 10 sang"
+        },
+        {
+          "objet": "autelnecromancien",
+          "texte": "Autel nécromancien : 5 sang"
+        },
+        {
+          "objet": "cranedecrystalnecromancien",
+          "texte": "Crâne de cristal : 5 pièces"
+        },
+        {
+          "objet": "blackdeathlog",
+          "texte": "10 Bois mort noir : 5 sang"
+        }
       ]
     },
     {
