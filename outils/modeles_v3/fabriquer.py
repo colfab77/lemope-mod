@@ -116,7 +116,30 @@ def tortues(dossier):
             apercus.grand(nom, m, img, glow, dossier)
 
 
-QUOI = {'empereur': empereur, 'trex': trex, 'papillons': papillons, 'tortues': tortues}
+def bonus(dossier):
+    import bonus as mod
+    import anim_bonus
+    for nom, geo_nom, anims_nom, An, ancien in (
+            ('igrogne', 'igrogne_v2', 'igrogne_v2', anim_bonus.igrogne(), ('igrogne', 'texture_igrogne.png')),
+            ('beezdardar', 'beezdardar_v2', 'beezdardar_v2', anim_bonus.beezdardar(), ('beezdardar', 'texture_beezdardar.png')),
+            ('mouton', 'mouton_verdoyant_v2', 'mouton_verdoyant_v2', anim_bonus.mouton(), ('MoutonVerdoyantRenderer.java', 'texture_mouton_verdoyant.png')),
+            ('mouton_tondu', 'mouton_verdoyant_v2_tondu', 'mouton_verdoyant_v2', None, ('MoutonverdoyantTonduRenderer.java', 'texture_mouton_verdoyant_tondu.png'))):
+        m = mod.build(nom)
+        img, glow = ecrire(geo_nom, m, (3, 3))
+        if An is not None:
+            ecrire_anims(anims_nom, An)
+        if dossier:
+            import apercus
+            vieux = ancien[0]
+            if vieux.endswith('.java'):
+                import ancien_java
+                vieux = ancien_java.charger(os.path.join(commun.RACINE, 'src/main/java/net/mcreator/lemopemod/entity/renderer', vieux))
+            apercus.comparaison(nom, m, img, glow, vieux, ancien[1], ('Ancien : ' + nom, 'Nouveau : ' + nom), dossier,
+                                vues=(('trois_quarts', 35, 15),))
+            apercus.grand(nom, m, img, glow, dossier, yaw=35, pitch=15, taille=(1000, 1000))
+
+
+QUOI = {'empereur': empereur, 'trex': trex, 'papillons': papillons, 'tortues': tortues, 'bonus': bonus}
 
 
 def main():
