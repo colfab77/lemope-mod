@@ -126,7 +126,7 @@ public class SortmaledictionnecromanciendistanceItem extends Lemopemodv2ModEleme
 		@Override
 		@OnlyIn(Dist.CLIENT)
 		public ItemStack getItem() {
-			return new ItemStack(LivresortmaledictionnecromancienItem.block);
+			return ItemStack.EMPTY; // plus de livre visible : orbe magique (TraineeMagique)
 		}
 
 		@Override
@@ -176,6 +176,7 @@ public class SortmaledictionnecromanciendistanceItem extends Lemopemodv2ModEleme
 		@Override
 		public void tick() {
 			super.tick();
+			net.mcreator.lemopemod.sort.TraineeMagique.tick(this);
 			double x = this.getPosX();
 			double y = this.getPosY();
 			double z = this.getPosZ();

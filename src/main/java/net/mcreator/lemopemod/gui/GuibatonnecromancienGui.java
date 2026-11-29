@@ -44,6 +44,25 @@ public class GuibatonnecromancienGui extends Lemopemodv2ModElements.ModElement {
 			playerInventory(inv, 11, 102);
 		}
 
+		/** Case de la barre rapide d'où vient le bâton : il y retourne à la fermeture. */
+		private final int caseOrigine;
+
+		{
+			caseOrigine = entity != null ? entity.inventory.currentItem : 0;
+		}
+
+		@Override
+		public void onContainerClosed(net.minecraft.entity.player.PlayerEntity player) {
+			if (player instanceof ServerPlayerEntity && player.isAlive()) {
+				net.minecraft.item.ItemStack baton = internal.getStackInSlot(CASE_BATON);
+				if (!baton.isEmpty() && player.inventory.getStackInSlot(caseOrigine).isEmpty()) {
+					player.inventory.setInventorySlotContents(caseOrigine, internal.extractItem(CASE_BATON, baton.getCount(), false));
+					player.inventory.currentItem = caseOrigine;
+				}
+			}
+			super.onContainerClosed(player);
+		}
+
 		@Override
 		public void onButton(ServerPlayerEntity player, int buttonId) {
 			if (buttonId == BOUTON_LIER)
