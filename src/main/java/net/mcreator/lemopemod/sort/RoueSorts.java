@@ -133,6 +133,9 @@ public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 		d.putIntArray(CLE, roue);
 		v.spawn_necomancien2 = roue[actif];
 		p.getPersistentData().putDouble("spawn_necomancien2", roue[actif]);
+		// un seul sort actif : clic droit et maj + clic droit lancent le même (plus de sort "maj" à part)
+		v.spawn_necomancien = roue[actif];
+		p.getPersistentData().putDouble("spawn_necomancien", roue[actif]);
 		v.syncPlayerVariables(p);
 		Lemopemodv2Mod.PACKET_HANDLER.send(net.minecraftforge.fml.network.PacketDistributor.PLAYER.with(() -> p), new Etat(roue, actif));
 		if (lies == 0) {
@@ -170,6 +173,9 @@ public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 		d.putInt(ACTIF, actif);
 		v.spawn_necomancien2 = roue[actif];
 		p.getPersistentData().putDouble("spawn_necomancien2", roue[actif]);
+		// un seul sort actif : clic droit et maj + clic droit lancent le même (plus de sort "maj" à part)
+		v.spawn_necomancien = roue[actif];
+		p.getPersistentData().putDouble("spawn_necomancien", roue[actif]);
 		v.syncPlayerVariables(p);
 		StringBuilder ligne = new StringBuilder();
 		for (int i = 0; i < TAILLE; i++) {
