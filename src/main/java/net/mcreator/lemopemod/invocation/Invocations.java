@@ -104,6 +104,10 @@ public class Invocations {
 		String id = id(mob);
 		if (id.isEmpty())
 			return;
+		if (!mob.getPersistentData().getBoolean(IA_POSEE)) {
+			mob.getPersistentData().putBoolean(IA_POSEE, true);
+			apparition(mob, id);
+		}
 		if (SOLDATS.contains(id)) {
 			mob.goalSelector.addGoal(2, new GoalGarde(mob));
 			mob.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(mob, MonsterEntity.class, 10, true, false,
@@ -120,6 +124,40 @@ public class Invocations {
 	public static void mort(LivingDeathEvent event) {
 		if (!event.getEntity().world.isRemote() && CARROSSE.equals(id(event.getEntity())))
 			CoffreCarrosse.vider(event.getEntity());
+	}
+
+	/**
+	 * Première apparition d'une invocation : elle sort de terre devant son maître (et plus dans ses pieds),
+	 * et elle lui est liée tout de suite (avant, si deux invocations étaient proches, la mauvaise pouvait être apprivoisée).
+	 */
+	private static void apparition(MobEntity mob, String id) {
+		if (!(SOLDATS.contains(id) || FERMIER.equals(id) || DRAGON.equals(id)))
+			return;
+		PlayerEntity joueur = mob.world.getClosestPlayer(mob, 3);
+		if (joueur == null || joueur.isSpectator())
+			return;
+		if (mob instanceof TameableEntity && !((TameableEntity) mob).isTamed()) {
+			((TameableEntity) mob).setTamed(true);
+			((TameableEntity) mob).setTamedBy(joueur);
+		}
+		Vector3d regard = joueur.getLookVec();
+		Vector3d avant = new Vector3d(regard.x, 0, regard.z);
+		if (avant.lengthSquared() < 1.0E-4)
+			return;
+		avant = avant.normalize().scale(2.0 + mob.getWidth());
+		BlockPos p = new BlockPos(joueur.getPosX() + avant.x, joueur.getPosY(), joueur.getPosZ() + avant.z);
+		World w = mob.world;
+		for (int dy = 1; dy >= -2; dy--) {
+			BlockPos q = p.up(dy);
+			if (w.getBlockState(q.down()).isSolid() && w.isAirBlock(q) && w.isAirBlock(q.up())) {
+				mob.setLocationAndAngles(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, joueur.rotationYaw, 0);
+				mob.rotationYawHead = joueur.rotationYaw;
+				if (w instanceof ServerWorld)
+					((ServerWorld) w).spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, q.getX() + 0.5, q.getY() + 0.2, q.getZ() + 0.5, 25, 0.4,
+							0.1, 0.4, 0.02);
+				return;
+			}
+		}
 	}
 
 	/** Un soldat en mode Défense ou Attaque choisit lui-même ses ennemis. */
