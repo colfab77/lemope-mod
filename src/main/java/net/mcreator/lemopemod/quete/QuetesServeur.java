@@ -69,6 +69,8 @@ public final class QuetesServeur {
 			q.put("actives", new CompoundNBT());
 		if (!q.contains("finies"))
 			q.put("finies", new CompoundNBT());
+		if (!q.contains("temps"))
+			q.put("temps", new CompoundNBT());
 		return q;
 	}
 
@@ -141,6 +143,9 @@ public final class QuetesServeur {
 	public static boolean disponible(PlayerEntity p, Quete q) {
 		if (active(p, q.id) || (finie(p, q.id) && !q.repetable))
 			return false;
+		// une quete repetable ne revient qu'apres un jour de jeu (20 minutes)
+		if (finie(p, q.id) && q.repetable && p.world.getGameTime() - racine(p).getCompound("temps").getLong(q.id) < q.delai)
+			return false;
 		for (String r : q.requis)
 			if (!finie(p, r))
 				return false;
@@ -194,6 +199,13 @@ public final class QuetesServeur {
 		}
 		if (change)
 			synchroniser(p);
+	}
+
+	/** Toutes les 5 secondes : les marques suivent l'inventaire, la reputation et l'heure. */
+	@SubscribeEvent
+	public static void onTick(net.minecraftforge.event.TickEvent.PlayerTickEvent e) {
+		if (e.phase == net.minecraftforge.event.TickEvent.Phase.END && e.player instanceof ServerPlayerEntity && e.player.ticksExisted % 100 == 0)
+			synchroniser((ServerPlayerEntity) e.player);
 	}
 
 	@SubscribeEvent
@@ -367,6 +379,23 @@ public final class QuetesServeur {
 			fin.add(c);
 		}
 		d.put("finies", fin);
+		// marques au-dessus des PNJ : "!" = quete a prendre, "?" = quete a rendre ou PNJ a qui parler
+		java.util.Set<String> offres = new java.util.HashSet<>(), rendus = new java.util.HashSet<>();
+		for (Quete q : QueteRegistre.liste())
+			if (disponible(p, q))
+				offres.addAll(q.pnj);
+		for (Quete q : quetesActives(p)) {
+			if (prete(p, q))
+				rendus.addAll(q.rendu());
+			int[] pr = progres(p, q);
+			for (int i = 0; i < q.objectifs.size(); i++) {
+				Quete.Objectif o = q.objectifs.get(i);
+				if (Quete.PARLER.equals(o.type) && pr[i] < o.nombre)
+					rendus.addAll(o.cibles);
+			}
+		}
+		d.put("offres", liste(new ArrayList<>(offres)));
+		d.put("rendus", liste(new ArrayList<>(rendus)));
 		QuetesReseau.envoyer(p, QuetesReseau.ETAT, d);
 	}
 
@@ -393,7 +422,7 @@ public final class QuetesServeur {
 					// le PNJ enchaine directement sur la quete suivante, s'il en a une
 					String pid = idDe(pnj);
 					for (Quete s : QueteRegistre.liste())
-						if (s.pnj.contains(pid) && disponible(p, s)) {
+						if (s != q && s.pnj.contains(pid) && disponible(p, s)) {
 							ouvrir(p, pnj, s, OFFRE, s.dialogueDebut.isEmpty() ? Collections.singletonList("J'ai encore besoin de toi.") : s.dialogueDebut);
 							break;
 						}
@@ -442,6 +471,7 @@ public final class QuetesServeur {
 		}
 		actives(p).remove(q.id);
 		finies(p).putInt(q.id, finies(p).getInt(q.id) + 1);
+		racine(p).getCompound("temps").putLong(q.id, p.world.getGameTime());
 		// recompenses
 		for (int i = 0; i < q.recompenseObjets.size(); i++) {
 			ResourceLocation r = ResourceLocation.tryCreate(q.recompenseObjets.get(i));

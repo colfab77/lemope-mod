@@ -5,6 +5,7 @@ Les quêtes sont de simples fichiers texte (JSON). Pas besoin de programmer.
 ## En jeu
 - **Accroupi + clic droit** sur un PNJ (guerrier tortue, Reine, tortue marchande, Empereur des Squelettes…) pour lui parler.
   Le clic droit normal ouvre toujours son commerce.
+- Une marque dorée flotte au-dessus des PNJ : **!** = une quête à prendre, **?** = une quête à rendre (ou un PNJ à qui parler).
 - **Touche J** : le journal de quêtes (en cours / finies). Modifiable dans Options > Commandes.
 - Commandes (mode triche / op) :
   - `/quetes liste` : toutes les quêtes connues
@@ -33,6 +34,7 @@ Les quêtes sont de simples fichiers texte (JSON). Pas besoin de programmer.
       "reputation_min": 1000,                // réputation tortue minimale (facultatif)
       "tribu_requise": true,                 // faut-il faire partie de la tribu (facultatif)
       "repetable": false,                    // peut-on la refaire
+      "delai_jours": 1,                      // si répétable : jours de jeu avant de pouvoir la refaire (1 par défaut)
       "dialogue_debut":   ["Phrase 1", "Phrase 2"],
       "dialogue_attente": ["Quand la quête est en cours"],
       "dialogue_fin":     ["Quand on la rend"],
