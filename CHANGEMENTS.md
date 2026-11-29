@@ -383,3 +383,16 @@ mêmes couleurs, mêmes noms d'os, ses animations gardées) et on les améliore 
 - **Papillons géants** : à l'éclosion, la **couleur est tirée au hasard** (4 couleurs par espèce, gardée quand on met la selle).
   **Clic droit sur l'œuf avec un iris** bleu, vert ou violet pour choisir l'espèce (sinon elle est au hasard, le noir reste une surprise).
   Code : `papillon/PapillonEclosion.java`, `papillon/PapillonColore.java`, textures faites par `outils/modeles_v3/couleurs_papillons.py`.
+
+## V3 : vraies améliorations (grandes lignes du joueur gardées)
+Les V2 changeaient trop peu. La V3 garde ses modèles comme base (os, proportions, couleurs, ses animations)
+et ajoute du vrai volume. Outils : `outils/modeles_v3/v3_empereur.py`, `v3_tortue.py`, `v3_bonus.py` (lancés par `v2.py`).
+- **Empereur** : mélange de la 1re refonte et de son squelette : son crâne, ses bras à griffes et sa queue,
+  habillés de la robe de roi-mage (robe noire et pourpre en lambeaux, haut col, cape, épaulières à crânes, manches,
+  bracelets, couronne à pointes et rubis, grimoire, fumée d'âme rouge sous la queue).
+- **Reine tortue** : carapace bombée à trois étages d'écailles et bord épais, bec, couronne à rubis, col et ceinture d'or,
+  jupe évasée, manches bouffantes, marteau royal, bottes.
+- **Igrogne** : crocs de sabre, crinière autour du visage, épines du dos, épaules et cuisses musclées, griffes recourbées,
+  oreilles roses, touffe de queue fournie.
+- **Beezdardar** : gros yeux rouges à facettes, collerette et dos poilus, anneaux en relief, dard en deux segments, pinces.
+- **Mouton verdoyant** : toison bouclée (dos, flancs, avant, arrière), bonnet de laine, queue, sabots.

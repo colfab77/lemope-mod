@@ -55,9 +55,9 @@ POSES = {
     'tortue_reine': [('idle', 1.0, 'Repos'), ('walk', 0.25, 'Marche'), ('attack', 0.3, 'Sceptre leve'), ('attack', 0.5, 'Coup'),
                      ('sneak', 0, 'Cachee'), ('death', 2.0, 'Mort')],
 }
-TITRES = {'empereur': "V2 : l'Empereur", 'tortue_reine': 'V2 : la Reine tortue', 'tortue_robe': 'V2 : la Reine (robe)',
-          'igrogne': "V2 : l'Igrogne", 'beezdardar': 'V2 : le Beezdardar', 'mouton': 'V2 : le Mouton verdoyant',
-          'mouton_tondu': 'V2 : le Mouton tondu'}
+TITRES = {'empereur': "V3 : l'Empereur", 'tortue_reine': 'V3 : la Reine tortue', 'tortue_robe': 'V3 : la Reine (robe)',
+          'igrogne': "V3 : l'Igrogne", 'beezdardar': 'V3 : le Beezdardar', 'mouton': 'V3 : le Mouton verdoyant',
+          'mouton_tondu': 'V3 : le Mouton tondu'}
 
 
 def tout(faits, dossier):
