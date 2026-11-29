@@ -51,6 +51,14 @@ public class LemopeBossAttaques {
 			return;
 		LivingEntity cible = ((MobEntity) e).getAttackTarget();
 		ServerWorld sw = (ServerWorld) e.world;
+		if (cible == null && e.ticksExisted % 20 == 0) {
+			// certains anciens boss ne prennent jamais de cible : on leur donne le joueur le plus proche
+			PlayerEntity proche = sw.getClosestPlayer(e, 16);
+			if (proche != null && !proche.isCreative() && !proche.isSpectator()) {
+				((MobEntity) e).setAttackTarget(proche);
+				cible = proche;
+			}
+		}
 		long t = sw.getGameTime();
 		// fin d'une charge en cours (Chevalier, T-Rex)
 		if (e.getPersistentData().getLong(CHARGE) > t && cible != null && e.getDistance(cible) < 3.0F) {
@@ -108,8 +116,7 @@ public class LemopeBossAttaques {
 				charge(e, cible, sw, 1.4, "entity.wither_skeleton.ambient");
 				return 100;
 			case "geantsquelette" :
-				ondeDeChoc(e, sw, 7, phase2 ? 12 : 8);
-				return 140;
+				return LemopeBossMMO.geant(e, cible, sw, phase2);
 			case "trexsquelettique" :
 				if (choix == 0)
 					rugissement(e, sw, 12);
@@ -117,8 +124,11 @@ public class LemopeBossAttaques {
 					charge(e, cible, sw, 1.7, "entity.ravager.attack");
 				return 120;
 			case "dragonsquelette" :
-				souffle(e, cible, sw);
-				return phase2 ? 70 : 100;
+				if (e.getRNG().nextInt(4) == 0) {
+					souffle(e, cible, sw);
+					return 80;
+				}
+				return LemopeBossMMO.dragon(e, cible, sw, phase2);
 			case "reinedessquelettes" :
 				if (choix == 0)
 					crocsEnLigne(e, cible, sw);
@@ -126,11 +136,11 @@ public class LemopeBossAttaques {
 					cercleDeCrocs(e, sw);
 				return 100;
 			case "empereurdessquelettes" :
-				if (choix == 0)
-					pluieDeCranes(e, cible, sw, phase2 ? 7 : 4);
-				else
-					jugement(e, cible, sw, phase2);
-				return 120;
+				if (phase2 && e.getRNG().nextInt(5) == 0) {
+					pluieDeCranes(e, cible, sw, 4);
+					return 100;
+				}
+				return LemopeBossMMO.empereur(e, cible, sw, phase2);
 			default :
 				return 200;
 		}

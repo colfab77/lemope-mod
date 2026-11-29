@@ -33,7 +33,7 @@ import java.util.Set;
 public class LemopeBossIA {
 	private static final Set<String> BOSS = new HashSet<>(Arrays.asList("magesqueletique", "chevalierboss", "geantsquelette", "trexsquelettique",
 			"dragonsquelette", "reinedessquelettes", "empereurdessquelettes", "papillongeantboss"));
-	private static final Set<String> VOLANTS = new HashSet<>(Arrays.asList("dragonsquelette", "papillongeantboss"));
+	private static final Set<String> VOLANTS = new HashSet<>(Arrays.asList("dragonsquelette", "papillongeantboss", "empereurdessquelettes")); // empereur : combat a distance (LemopeBossMMO)
 	private static final String MAISON = "lemope_ia_maison", MENACE = "lemope_ia_menace", FUREUR = "lemope_ia_fureur";
 	private static final String DERNIER_X = "lemope_ia_x", DERNIER_Z = "lemope_ia_z", COINCE = "lemope_ia_coince";
 
