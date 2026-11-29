@@ -265,3 +265,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Pierre de protection** refaite : une coque (sol, murs, plafond) se forme autour de toi pendant 12 s, se fissure, puis disparaît, plus Résistance II. Elle ne remplace que l'air et les herbes, jamais le terrain. Avant, le terrain était écrasé et le sol devenait de la pierre. Recharge : 1 minute.
 - **Pierre du temps** : ouvre un cadran avec l'heure exacte et le jour, 8 moments de la journée, ± 1 h et ± 10 min. Elle marche aussi dans Arcanum Mortem (avant, rien ne s'y passait). Avant, cliquer sur un bloc avançait le temps 2 fois, et le compteur de jours repartait à zéro.
 - **Pierre de téléportation** : elle voyage maintenant **d'un monde à l'autre**. Maj + clic droit retient l'endroit, clic droit t'y ramène. Maj + clic droit en regardant le ciel te ramène au **lieu de ta dernière mort**. La Reine tortue l'offre une fois aux membres de rang Gardien (5 000 points) ou plus.
+
+## Biomes peuplés
+- Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.
