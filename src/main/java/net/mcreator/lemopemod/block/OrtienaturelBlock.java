@@ -115,7 +115,12 @@ public class OrtienaturelBlock extends Lemopemodv2ModElements.ModElement {
 	}
 
 	@SubscribeEvent
+	@SubscribeEvent
 	public void addFeatureToBiomes(BiomeLoadingEvent event) {
+		// ortie sauvage : avant, cette methode n'etait jamais appelee et l'ortie n'apparaissait nulle part
+		String n = event.getName() == null ? "" : event.getName().toString();
+		if (!n.equals("lemopemodv2:sanctuaire_verdoyant") && !n.equals("lemopemodv2:sokono_moriforetdebambou") && !n.equals("lemopemodv2:hanabirano_hayashi_forestof_petals"))
+			return;
 		event.getGeneration().getFeatures(GenerationStage.Decoration.VEGETAL_DECORATION).add(() -> configuredFeature);
 	}
 

@@ -195,3 +195,4 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   calme et appelle un garde contre lui.
 - **Coup de poing** : frapper une tortue à mains nues (coup léger) ne la fâche plus, elle proteste seulement.
   Avec une arme, elle se fâche et le membre de la tribu perd 25 points de réputation.
+- L'**ortie sauvage** pousse enfin (Sanctuaire Verdoyant, forêts de bambous et de cerisiers) : sa génération n'était jamais branchée.
