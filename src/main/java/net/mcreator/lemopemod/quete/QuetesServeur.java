@@ -1,0 +1,476 @@
+package net.mcreator.lemopemod.quete;
+
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
+
+import net.minecraft.world.server.ServerWorld;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.SoundEvents;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.particles.ParticleTypes;
+import net.minecraft.nbt.StringNBT;
+import net.minecraft.nbt.ListNBT;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.item.Items;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.command.Commands;
+import net.minecraft.command.CommandSource;
+
+import net.mcreator.lemopemod.tortue.ReputationTortue;
+import net.mcreator.lemopemod.Lemopemodv2ModVariables;
+
+import com.mojang.brigadier.arguments.StringArgumentType;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Le moteur des quetes, cote serveur.
+ * - Accroupi + clic droit sur un PNJ : il parle (offre une quete, attend, ou recoit la quete terminee).
+ * - Les mobs tues font avancer les objectifs "tuer".
+ * - Les objets "apporter" sont comptes dans l'inventaire et pris au moment de rendre la quete.
+ * La progression est gardee dans les donnees du joueur (elle survit a la mort).
+ */
+@Mod.EventBusSubscriber
+public final class QuetesServeur {
+	public static final int OFFRE = 0, ATTENTE = 1, RENDU = 2, INFO = 3;
+	private static final String CLE = "lemope_quetes";
+
+	private QuetesServeur() {
+	}
+
+	// ---------------------------------------------------------------- donnees du joueur
+
+	private static CompoundNBT racine(PlayerEntity p) {
+		CompoundNBT root = p.getPersistentData();
+		if (!root.contains(PlayerEntity.PERSISTED_NBT_TAG))
+			root.put(PlayerEntity.PERSISTED_NBT_TAG, new CompoundNBT());
+		CompoundNBT pers = root.getCompound(PlayerEntity.PERSISTED_NBT_TAG);
+		if (!pers.contains(CLE))
+			pers.put(CLE, new CompoundNBT());
+		CompoundNBT q = pers.getCompound(CLE);
+		if (!q.contains("actives"))
+			q.put("actives", new CompoundNBT());
+		if (!q.contains("finies"))
+			q.put("finies", new CompoundNBT());
+		return q;
+	}
+
+	private static CompoundNBT actives(PlayerEntity p) {
+		return racine(p).getCompound("actives");
+	}
+
+	private static CompoundNBT finies(PlayerEntity p) {
+		return racine(p).getCompound("finies");
+	}
+
+	public static boolean active(PlayerEntity p, String id) {
+		return actives(p).contains(id);
+	}
+
+	public static boolean finie(PlayerEntity p, String id) {
+		return finies(p).contains(id);
+	}
+
+	private static List<Quete> quetesActives(PlayerEntity p) {
+		List<Quete> l = new ArrayList<>();
+		for (String id : actives(p).keySet()) {
+			Quete q = QueteRegistre.get(id);
+			if (q != null)
+				l.add(q);
+		}
+		return l;
+	}
+
+	private static int[] progres(PlayerEntity p, Quete q) {
+		int[] a = actives(p).getIntArray(q.id);
+		if (a.length != q.objectifs.size())
+			a = Arrays.copyOf(a, q.objectifs.size());
+		return a;
+	}
+
+	private static void setProgres(PlayerEntity p, Quete q, int[] a) {
+		actives(p).putIntArray(q.id, a);
+	}
+
+	public static String idDe(Entity e) {
+		ResourceLocation r = e.getType().getRegistryName();
+		return r == null ? "" : r.toString();
+	}
+
+	private static int compter(PlayerEntity p, List<String> ids) {
+		int n = 0;
+		for (ItemStack s : p.inventory.mainInventory) {
+			ResourceLocation r = s.isEmpty() ? null : s.getItem().getRegistryName();
+			if (r != null && ids.contains(r.toString()))
+				n += s.getCount();
+		}
+		return n;
+	}
+
+	private static int avance(PlayerEntity p, Quete q, int i, int[] pr) {
+		Quete.Objectif o = q.objectifs.get(i);
+		int v = Quete.APPORTER.equals(o.type) ? compter(p, o.cibles) : pr[i];
+		return Math.min(v, o.nombre);
+	}
+
+	public static boolean prete(PlayerEntity p, Quete q) {
+		int[] pr = progres(p, q);
+		for (int i = 0; i < q.objectifs.size(); i++)
+			if (avance(p, q, i, pr) < q.objectifs.get(i).nombre)
+				return false;
+		return true;
+	}
+
+	public static boolean disponible(PlayerEntity p, Quete q) {
+		if (active(p, q.id) || (finie(p, q.id) && !q.repetable))
+			return false;
+		for (String r : q.requis)
+			if (!finie(p, r))
+				return false;
+		Lemopemodv2ModVariables.PlayerVariables vars = Lemopemodv2ModVariables.pv(p);
+		if (q.tribuRequise && !vars.afiliation_tortue)
+			return false;
+		return vars.nv_tortue >= q.reputationMin;
+	}
+
+	// ---------------------------------------------------------------- evenements
+
+	@SubscribeEvent
+	public static void onInteract(PlayerInteractEvent.EntityInteract e) {
+		PlayerEntity p = e.getPlayer();
+		if (!p.isSneaking())
+			return;
+		String id = idDe(e.getTarget());
+		boolean pnj = e.getWorld().isRemote() ? QuetesReseau.pnjsClient.contains(id) : QueteRegistre.pnjs().contains(id);
+		if (!pnj)
+			return;
+		// accroupi : on parle au PNJ au lieu d'ouvrir son commerce
+		e.setCanceled(true);
+		e.setCancellationResult(ActionResultType.SUCCESS);
+		if (e.getWorld().isRemote() || e.getHand() != Hand.MAIN_HAND || !(p instanceof ServerPlayerEntity))
+			return;
+		parler((ServerPlayerEntity) p, e.getTarget(), id);
+	}
+
+	@SubscribeEvent
+	public static void onDeath(LivingDeathEvent e) {
+		if (e.isCanceled() || !(e.getSource().getTrueSource() instanceof ServerPlayerEntity))
+			return;
+		ServerPlayerEntity p = (ServerPlayerEntity) e.getSource().getTrueSource();
+		String id = idDe(e.getEntity());
+		boolean change = false;
+		for (Quete q : quetesActives(p)) {
+			int[] pr = progres(p, q);
+			boolean avant = prete(p, q);
+			for (int i = 0; i < q.objectifs.size(); i++) {
+				Quete.Objectif o = q.objectifs.get(i);
+				if (Quete.TUER.equals(o.type) && o.cibles.contains(id) && pr[i] < o.nombre) {
+					pr[i]++;
+					change = true;
+					p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + q.titre + TextFormatting.GRAY + " : " + TextFormatting.WHITE + o.texte
+							+ TextFormatting.YELLOW + " (" + pr[i] + "/" + o.nombre + ")"), true);
+				}
+			}
+			setProgres(p, q, pr);
+			if (!avant && prete(p, q))
+				annoncerPrete(p, q);
+		}
+		if (change)
+			synchroniser(p);
+	}
+
+	@SubscribeEvent
+	public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+		if (e.getPlayer() instanceof ServerPlayerEntity)
+			synchroniser((ServerPlayerEntity) e.getPlayer());
+	}
+
+	@SubscribeEvent
+	public static void onCommandes(RegisterCommandsEvent e) {
+		e.getDispatcher().register(Commands.literal("quetes").requires(s -> s.hasPermissionLevel(2))
+				.then(Commands.literal("recharger").executes(ctx -> {
+					int n = QueteRegistre.recharger();
+					for (ServerPlayerEntity p : ctx.getSource().getServer().getPlayerList().getPlayers())
+						synchroniser(p);
+					ctx.getSource().sendFeedback(new StringTextComponent(TextFormatting.GOLD + "" + n + " quêtes chargées."), true);
+					return n;
+				})).then(Commands.literal("reset").executes(ctx -> {
+					ServerPlayerEntity p = ctx.getSource().asPlayer();
+					racine(p).put("actives", new CompoundNBT());
+					racine(p).put("finies", new CompoundNBT());
+					synchroniser(p);
+					ctx.getSource().sendFeedback(new StringTextComponent(TextFormatting.GOLD + "Toutes tes quêtes ont été remises à zéro."), false);
+					return 1;
+				})).then(Commands.literal("commencer").then(Commands.argument("id", StringArgumentType.word()).executes(ctx -> {
+					ServerPlayerEntity p = ctx.getSource().asPlayer();
+					Quete q = QueteRegistre.get(StringArgumentType.getString(ctx, "id"));
+					if (q == null) {
+						ctx.getSource().sendErrorMessage(new StringTextComponent("Quête inconnue."));
+						return 0;
+					}
+					commencer(p, q);
+					return 1;
+				}))).then(Commands.literal("liste").executes(ctx -> {
+					CommandSource s = ctx.getSource();
+					for (Quete q : QueteRegistre.liste())
+						s.sendFeedback(new StringTextComponent(TextFormatting.YELLOW + q.id + TextFormatting.GRAY + " - " + q.titre), false);
+					return 1;
+				})));
+	}
+
+	// ---------------------------------------------------------------- dialogue
+
+	private static void parler(ServerPlayerEntity p, Entity pnj, String id) {
+		// 1. objectifs "aller parler a ..."
+		Quete parlee = null;
+		List<String> lignes = new ArrayList<>();
+		for (Quete q : quetesActives(p)) {
+			int[] pr = progres(p, q);
+			boolean avant = prete(p, q);
+			for (int i = 0; i < q.objectifs.size(); i++) {
+				Quete.Objectif o = q.objectifs.get(i);
+				if (Quete.PARLER.equals(o.type) && o.cibles.contains(id) && pr[i] < o.nombre) {
+					pr[i] = o.nombre;
+					parlee = q;
+					lignes.addAll(o.dialogue);
+					p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + q.titre + TextFormatting.GRAY + " : " + TextFormatting.GREEN + o.texte + " ✔"), true);
+				}
+			}
+			setProgres(p, q, pr);
+			if (parlee == q && !avant && prete(p, q) && !q.rendu().contains(id))
+				annoncerPrete(p, q);
+		}
+		if (parlee != null)
+			synchroniser(p);
+		// 2. une quete terminee a rendre a ce PNJ
+		for (Quete q : quetesActives(p))
+			if (q.rendu().contains(id) && prete(p, q)) {
+				List<String> l = new ArrayList<>(lignes);
+				l.addAll(q.dialogueFin.isEmpty() ? Collections.singletonList("Tu as accompli ce que je t'avais demandé. Merci, voyageur.") : q.dialogueFin);
+				ouvrir(p, pnj, q, RENDU, l);
+				return;
+			}
+		if (parlee != null) {
+			ouvrir(p, pnj, parlee, INFO, lignes.isEmpty() ? Collections.singletonList("...") : lignes);
+			return;
+		}
+		// 3. une nouvelle quete
+		for (Quete q : QueteRegistre.liste())
+			if (q.pnj.contains(id) && disponible(p, q)) {
+				ouvrir(p, pnj, q, OFFRE, q.dialogueDebut.isEmpty() ? Collections.singletonList("J'ai besoin de ton aide.") : q.dialogueDebut);
+				return;
+			}
+		// 4. une quete en cours
+		for (Quete q : quetesActives(p))
+			if (q.pnj.contains(id) || q.rendu().contains(id)) {
+				ouvrir(p, pnj, q, ATTENTE,
+						q.dialogueAttente.isEmpty() ? Collections.singletonList("Reviens me voir quand ce sera fait.") : q.dialogueAttente);
+				return;
+			}
+		// 5. rien pour l'instant
+		ouvrir(p, pnj, null, INFO, Collections.singletonList("Je n'ai rien à te demander pour le moment, voyageur. Reviens plus tard."));
+	}
+
+	private static void ouvrir(ServerPlayerEntity p, Entity pnj, Quete q, int mode, List<String> lignes) {
+		CompoundNBT d = q == null ? new CompoundNBT() : decrire(p, q);
+		d.putInt("entite", pnj.getEntityId());
+		d.putInt("mode", mode);
+		if (q == null) {
+			d.putString("faction", pnj.getType().getRegistryName() != null && pnj.getType().getRegistryName().getPath().contains("squelet") ? "necromancie" : "tortues");
+			d.putString("pnjId", idDe(pnj));
+		}
+		d.put("lignes", liste(lignes));
+		QuetesReseau.envoyer(p, QuetesReseau.DIALOGUE, d);
+	}
+
+	private static ListNBT liste(List<String> l) {
+		ListNBT n = new ListNBT();
+		for (String s : l)
+			n.add(StringNBT.valueOf(s));
+		return n;
+	}
+
+	/** Tout ce que le joueur doit voir d'une quete (titre, objectifs, recompenses). */
+	private static CompoundNBT decrire(PlayerEntity p, Quete q) {
+		CompoundNBT d = new CompoundNBT();
+		d.putString("id", q.id);
+		d.putString("titre", q.titre);
+		d.putString("faction", q.faction);
+		d.putString("resume", q.resume);
+		d.putString("nom", q.nomPnj);
+		d.putString("pnjId", q.rendu().isEmpty() ? "" : q.rendu().get(0));
+		boolean act = active(p, q.id);
+		int[] pr = act ? progres(p, q) : new int[q.objectifs.size()];
+		ListNBT objs = new ListNBT();
+		for (int i = 0; i < q.objectifs.size(); i++) {
+			Quete.Objectif o = q.objectifs.get(i);
+			CompoundNBT c = new CompoundNBT();
+			c.putString("t", o.texte);
+			c.putString("type", o.type);
+			c.putInt("c", act || Quete.APPORTER.equals(o.type) ? avance(p, q, i, pr) : 0);
+			c.putInt("n", o.nombre);
+			if (Quete.APPORTER.equals(o.type))
+				c.putString("objet", o.cibles.get(0));
+			objs.add(c);
+		}
+		d.put("objs", objs);
+		ListNBT rec = new ListNBT();
+		for (int i = 0; i < q.recompenseObjets.size(); i++) {
+			CompoundNBT c = new CompoundNBT();
+			c.putString("id", q.recompenseObjets.get(i));
+			c.putInt("n", q.recompenseNombres.get(i));
+			rec.add(c);
+		}
+		d.put("recomp", rec);
+		d.putInt("xp", q.xp);
+		d.putDouble("rep", q.reputation);
+		d.putBoolean("pret", act && prete(p, q));
+		return d;
+	}
+
+	public static void synchroniser(ServerPlayerEntity p) {
+		CompoundNBT d = new CompoundNBT();
+		d.put("pnjs", liste(new ArrayList<>(QueteRegistre.pnjs())));
+		ListNBT act = new ListNBT();
+		for (Quete q : quetesActives(p))
+			act.add(decrire(p, q));
+		d.put("actives", act);
+		ListNBT fin = new ListNBT();
+		for (String id : finies(p).keySet()) {
+			Quete q = QueteRegistre.get(id);
+			if (q == null)
+				continue;
+			CompoundNBT c = new CompoundNBT();
+			c.putString("id", q.id);
+			c.putString("titre", q.titre);
+			c.putString("faction", q.faction);
+			c.putString("resume", q.resume);
+			c.putString("nom", q.nomPnj);
+			c.putString("pnjId", q.rendu().isEmpty() ? "" : q.rendu().get(0));
+			fin.add(c);
+		}
+		d.put("finies", fin);
+		QuetesReseau.envoyer(p, QuetesReseau.ETAT, d);
+	}
+
+	// ---------------------------------------------------------------- actions du joueur
+
+	public static void action(ServerPlayerEntity p, String id, int action, int entite) {
+		if (action == QuetesReseau.ACTUALISER) {
+			synchroniser(p);
+			return;
+		}
+		Quete q = QueteRegistre.get(id);
+		if (q == null)
+			return;
+		Entity pnj = entite >= 0 ? p.world.getEntityByID(entite) : null;
+		boolean proche = pnj != null && pnj.isAlive() && p.getDistanceSq(pnj) < 12 * 12;
+		switch (action) {
+			case QuetesReseau.ACCEPTER :
+				if (proche && q.pnj.contains(idDe(pnj)) && disponible(p, q))
+					commencer(p, q);
+				break;
+			case QuetesReseau.RENDRE :
+				if (proche && q.rendu().contains(idDe(pnj)) && active(p, q.id) && prete(p, q)) {
+					terminer(p, q);
+					// le PNJ enchaine directement sur la quete suivante, s'il en a une
+					String pid = idDe(pnj);
+					for (Quete s : QueteRegistre.liste())
+						if (s.pnj.contains(pid) && disponible(p, s)) {
+							ouvrir(p, pnj, s, OFFRE, s.dialogueDebut.isEmpty() ? Collections.singletonList("J'ai encore besoin de toi.") : s.dialogueDebut);
+							break;
+						}
+				}
+				break;
+			case QuetesReseau.ABANDONNER :
+				if (active(p, q.id)) {
+					actives(p).remove(q.id);
+					p.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Quête abandonnée : " + q.titre), true);
+					synchroniser(p);
+				}
+				break;
+			default :
+		}
+	}
+
+	private static void commencer(ServerPlayerEntity p, Quete q) {
+		setProgres(p, q, new int[q.objectifs.size()]);
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Nouvelle quête : " + TextFormatting.YELLOW + q.titre), false);
+		p.world.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.PLAYERS, 1f, 1.2f);
+		synchroniser(p);
+	}
+
+	private static void annoncerPrete(ServerPlayerEntity p, Quete q) {
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "« " + q.titre + " » est prête : " + TextFormatting.YELLOW
+				+ "retourne voir le PNJ (accroupi + clic droit)."), false);
+		p.world.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 1f, 0.8f);
+	}
+
+	private static void terminer(ServerPlayerEntity p, Quete q) {
+		// on prend les objets demandes
+		for (Quete.Objectif o : q.objectifs) {
+			if (!Quete.APPORTER.equals(o.type))
+				continue;
+			int reste = o.nombre;
+			for (ItemStack s : p.inventory.mainInventory) {
+				if (reste <= 0)
+					break;
+				ResourceLocation r = s.isEmpty() ? null : s.getItem().getRegistryName();
+				if (r != null && o.cibles.contains(r.toString())) {
+					int pris = Math.min(reste, s.getCount());
+					s.shrink(pris);
+					reste -= pris;
+				}
+			}
+		}
+		actives(p).remove(q.id);
+		finies(p).putInt(q.id, finies(p).getInt(q.id) + 1);
+		// recompenses
+		for (int i = 0; i < q.recompenseObjets.size(); i++) {
+			ResourceLocation r = ResourceLocation.tryCreate(q.recompenseObjets.get(i));
+			Item it = r == null ? null : ForgeRegistries.ITEMS.getValue(r);
+			if (it == null || it == Items.AIR)
+				continue;
+			int n = q.recompenseNombres.get(i);
+			while (n > 0) {
+				int pile = Math.min(n, new ItemStack(it).getMaxStackSize());
+				ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(it, pile));
+				n -= pile;
+			}
+		}
+		if (q.xp > 0)
+			p.giveExperiencePoints(q.xp);
+		if (q.reputation > 0) {
+			if (Lemopemodv2ModVariables.pv(p).afiliation_tortue)
+				ReputationTortue.ajouterPoints(p, q.reputation);
+			else
+				p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "(Rejoins la tribu à la tablette diplomatique pour gagner de la réputation.)"), false);
+		}
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "✦ Quête accomplie : " + TextFormatting.YELLOW + q.titre + TextFormatting.GOLD + " ✦"), false);
+		p.world.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 0.8f, 1f);
+		if (p.world instanceof ServerWorld) {
+			boolean necro = "necromancie".equals(q.faction);
+			((ServerWorld) p.world).spawnParticle(necro ? ParticleTypes.SOUL : ParticleTypes.HAPPY_VILLAGER, p.getPosX(), p.getPosY() + 1, p.getPosZ(), 40, 0.7, 0.9,
+					0.7, 0.02);
+			((ServerWorld) p.world).spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, p.getPosX(), p.getPosY() + 1, p.getPosZ(), 30, 0.5, 0.8, 0.5, 0.25);
+		}
+		synchroniser(p);
+	}
+}

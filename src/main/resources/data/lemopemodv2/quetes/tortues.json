@@ -1,0 +1,139 @@
+{
+  "quetes": [
+    {
+      "id": "tortues_1_etranger",
+      "titre": "L'étranger venu d'ailleurs",
+      "faction": "tortues",
+      "nom_pnj": "Guerrier Tortue",
+      "resume": "Un guerrier de la Tribu de Jade se méfie de toi. Apporte des iris en signe de paix pour gagner sa confiance.",
+      "pnj": ["lemopemodv2:tortuewarrior_1passif", "lemopemodv2:tortuewarrior_2passif"],
+      "dialogue_debut": [
+        "Halte ! Ton odeur n'est pas d'ici... Tu es tombé du ciel, comme le disent les anciens contes ?",
+        "Les tiens ne marchent pas sur nos plages depuis des générations. La Tribu de Jade ne fait pas confiance aux inconnus.",
+        "Si tu viens en paix, prouve-le. Rapporte-moi 8 iris : chez nous, offrir des fleurs, c'est poser les armes."
+      ],
+      "dialogue_attente": ["Toujours pas d'iris ? Les fleurs ne vont pas venir à toi, étranger."],
+      "dialogue_fin": [
+        "Des iris... et bien choisis. Tu connais nos coutumes mieux que je ne le pensais.",
+        "Bien. Je parlerai de toi aux autres. Mais une menace rôde sur nos terres, et la confiance se mérite au combat."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des iris (toutes couleurs)",
+          "objets": ["lemopemodv2:irisrouge", "lemopemodv2:irisrose", "lemopemodv2:irisbleu", "lemopemodv2:irisjaune",
+                     "lemopemodv2:irisorange", "lemopemodv2:irisviolette", "lemopemodv2:irisblanche", "lemopemodv2:irisverte"],
+          "nombre": 8
+        }
+      ],
+      "recompenses": {
+        "objets": [{"id": "lemopemodv2:piecetortue", "nombre": 10}],
+        "xp": 30,
+        "reputation_tortue": 50
+      }
+    },
+    {
+      "id": "tortues_2_tribulons",
+      "titre": "La menace Tribulon",
+      "faction": "tortues",
+      "nom_pnj": "Guerrier Tortue",
+      "resume": "Les Tribulons, ennemis jurés des tortues, pillent les nids de la plage. Repousse-les.",
+      "pnj": ["lemopemodv2:tortuewarrior_1passif", "lemopemodv2:tortuewarrior_2passif"],
+      "requis": ["tortues_1_etranger"],
+      "dialogue_debut": [
+        "Les Tribulons. Des brutes sans honneur qui volent nos œufs et brûlent nos totems.",
+        "Nos guerriers sont braves, mais lents. Toi, tu as cette étrange force des gens d'ailleurs...",
+        "Abats 5 Tribulons. Fais-leur comprendre que la plage a un nouveau protecteur."
+      ],
+      "dialogue_attente": ["J'entends encore leurs tambours de guerre. Il en reste, étranger."],
+      "dialogue_fin": [
+        "Ils fuient ! Les jeunes chantent déjà ton nom autour du feu.",
+        "La Reine a entendu parler de toi. Elle veut te voir. Ce n'est pas un honneur qu'elle accorde souvent."
+      ],
+      "objectifs": [
+        {"type": "tuer", "texte": "Vaincre des Tribulons", "cible": "lemopemodv2:tribulon", "nombre": 5}
+      ],
+      "recompenses": {
+        "objets": [{"id": "lemopemodv2:piecetortue", "nombre": 20}, {"id": "lemopemodv2:hibiscusrouge", "nombre": 3}],
+        "xp": 80,
+        "reputation_tortue": 150
+      }
+    },
+    {
+      "id": "tortues_3_audience",
+      "titre": "Audience royale",
+      "faction": "tortues",
+      "nom_pnj": "Guerrier Tortue",
+      "resume": "La Reine des Tortues veut rencontrer l'étranger qui a repoussé les Tribulons. Va lui parler.",
+      "pnj": ["lemopemodv2:tortuewarrior_1passif", "lemopemodv2:tortuewarrior_2passif"],
+      "pnj_rendu": ["lemopemodv2:reinetortueavecdress", "lemopemodv2:tortuereine"],
+      "requis": ["tortues_2_tribulons"],
+      "dialogue_debut": [
+        "Va trouver la Reine au cœur du village. Incline-toi bas... et ne la fais pas attendre."
+      ],
+      "dialogue_attente": ["La Reine t'attend, étranger. Pas moi."],
+      "dialogue_fin": [
+        "Ainsi, c'est toi. Le voyageur d'un autre monde.",
+        "Les anciens rouleaux parlaient d'un être venu d'ailleurs, qui grandirait jusqu'à rivaliser avec les rois morts.",
+        "Je ne crois pas aux prophéties. Je crois aux actes. Et les tiens parlent pour toi. Prends ceci, en gage de mon estime."
+      ],
+      "objectifs": [],
+      "recompenses": {
+        "objets": [{"id": "lemopemodv2:piecedelareinetortue", "nombre": 1}],
+        "xp": 50,
+        "reputation_tortue": 100
+      }
+    },
+    {
+      "id": "tortues_4_glacies",
+      "titre": "Le froid qui vient du nord",
+      "faction": "tortues",
+      "nom_pnj": "Reine des Tortues",
+      "resume": "Les Glacies, cousins des Tribulons venus des terres gelées, menacent la tribu. La Reine compte sur toi.",
+      "pnj": ["lemopemodv2:reinetortueavecdress", "lemopemodv2:tortuereine"],
+      "requis": ["tortues_3_audience"],
+      "dialogue_debut": [
+        "Il y a pire que les Tribulons. Leurs cousins du nord, les Glacies, ont le cœur aussi froid que leur peau.",
+        "Ils descendent vers nos côtes. Si les deux clans s'unissent, la tribu ne survivra pas à l'hiver.",
+        "Trouve les Glacies et brise leur avant-garde. Rapporte aussi une fleur de lotus : nos chamans en ont besoin pour bénir nos guerriers."
+      ],
+      "dialogue_attente": ["Le vent du nord se fait plus froid chaque jour. Hâte-toi."],
+      "dialogue_fin": [
+        "Tu reviens vivant, et le nord s'est tu. La tribu te doit beaucoup.",
+        "À partir d'aujourd'hui, tu n'es plus un étranger. Tu es l'un des nôtres."
+      ],
+      "objectifs": [
+        {"type": "tuer", "texte": "Vaincre des Glacies", "cible": "lemopemodv2:glacies", "nombre": 3},
+        {"type": "apporter", "texte": "Apporter une fleur de lotus", "objet": "lemopemodv2:fleuredelotus", "nombre": 1}
+      ],
+      "recompenses": {
+        "objets": [{"id": "lemopemodv2:piecedelareinetortue", "nombre": 1}, {"id": "lemopemodv2:tigedorfruit", "nombre": 3}],
+        "xp": 200,
+        "reputation_tortue": 400
+      }
+    },
+    {
+      "id": "tortues_marchand_epices",
+      "titre": "Les épices du marchand",
+      "faction": "tortues",
+      "nom_pnj": "Tortue marchande",
+      "resume": "La tortue marchande manque de gingembre pour ses soupes. Une petite course, bien payée, à refaire quand tu veux.",
+      "pnj": ["lemopemodv2:tortuepethabile"],
+      "repetable": true,
+      "dialogue_debut": [
+        "Ah, un client ! Enfin... un fournisseur, j'espère ? Mes soupes manquent de piquant.",
+        "Apporte-moi 6 gingembres et je te paie en bonnes pièces de la tribu. Je t'en redemanderai, c'est promis."
+      ],
+      "dialogue_attente": ["Six gingembres, pas un de moins ! Mes clients sont exigeants."],
+      "dialogue_fin": ["Parfait, parfait ! Ça sent déjà bon. Voilà ta paie, et reviens quand tu veux."],
+      "objectifs": [
+        {"type": "apporter", "texte": "Apporter du gingembre", "objet": "lemopemodv2:gingembre", "nombre": 6}
+      ],
+      "recompenses": {
+        "objets": [{"id": "lemopemodv2:piecetortue", "nombre": 8}],
+        "xp": 15,
+        "reputation_tortue": 25
+      }
+    }
+  ]
+}

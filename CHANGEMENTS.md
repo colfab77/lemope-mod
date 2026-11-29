@@ -86,6 +86,13 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Tuer une tortue (membre de la tribu) : -50 points de réputation.
 - Tuer un Tribulon ou un Glacies : +10 points (seulement si on fait partie de la tribu).
 
+## Système de quêtes avec PNJ
+- **Accroupi + clic droit** sur un PNJ : boîte de dialogue façon RPG (portrait du mob, texte qui s'écrit, contrat de quête avec objectifs et récompenses, boutons Accepter / Rendre). Le clic droit normal ouvre toujours le commerce.
+- **Touche J** : journal de quêtes (en cours / finies, barres de progression, récompenses, abandon).
+- Couleurs selon l'univers : jade et or pour les tortues, os et lueur verte pour la nécromancie.
+- Objectifs : tuer des mobs, apporter des objets, parler à un PNJ. Récompenses : objets, XP, réputation tortue.
+- Quêtes en fichiers JSON (`data/lemopemodv2/quetes/`), et on peut ajouter les siennes dans `config/lemope_quetes/` sans recompiler. Mode d'emploi : `QUETES.md`.
+- Premières chaînes : « La Tribu de Jade » (4 quêtes jusqu'à la Reine et les Glacies), la tortue marchande (répétable), et « L'Empereur des Squelettes » (3 quêtes jusqu'à l'amulette de mana).
 ## Lot 6 : l'Empereur des Squelettes marchand
 - Il commerce avec tout le monde tant qu'on ne l'attaque pas.
 - Avant, n'importe quel dégât (chute, flèche d'un squelette, zombie...) le transformait en boss. Maintenant, seul un joueur qui le frappe le met en colère.
