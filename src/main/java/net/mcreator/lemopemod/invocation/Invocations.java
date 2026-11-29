@@ -253,7 +253,7 @@ public class Invocations {
 		CompoundNBT d = cible.getPersistentData();
 		if (FERMIER.equals(id)) {
 			BlockPos p = cible.getPosition();
-			Totem.deplacer(cible, p);
+			Totem.deplacer((MobEntity) cible, p);
 			dire(joueur, TextFormatting.GOLD + "Squelette fermier : " + TextFormatting.WHITE + "totem et champ déplacés ici ("
 					+ GoalFermier.RAYON * 2 + "×" + GoalFermier.RAYON * 2 + " blocs). Il récolte et replante tout seul.");
 			effet(cible);
