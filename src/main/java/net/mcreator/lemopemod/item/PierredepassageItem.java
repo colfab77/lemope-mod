@@ -16,7 +16,6 @@ import net.minecraft.item.Item;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.block.BlockState;
 
-import net.mcreator.lemopemod.procedures.PierredepassageLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBlocProcedure;
 import net.mcreator.lemopemod.itemgroup.PierresMagiquesItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -61,24 +60,42 @@ public class PierredepassageItem extends Lemopemodv2ModElements.ModElement {
 			return true;
 		}
 
+		// Clic droit : la pierre s'active 15 s (ou se coupe). Tant qu'elle est en main et active,
+		// les blocs devant le regard deviennent traversables : on fuit ou on traverse sans cliquer en boucle.
 		@Override
-		public ActionResultType onItemUseFirst(ItemStack stack, ItemUseContext context) {
-			ActionResultType retval = super.onItemUseFirst(stack, context);
-			World world = context.getWorld();
-			BlockPos pos = context.getPos();
-			PlayerEntity entity = context.getPlayer();
-			Direction direction = context.getFace();
-			BlockState blockstate = world.getBlockState(pos);
-			int x = pos.getX();
-			int y = pos.getY();
-			int z = pos.getZ();
-			ItemStack itemstack = context.getItem();
+		public net.minecraft.util.ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity player, net.minecraft.util.Hand hand) {
+			ItemStack stack = player.getHeldItem(hand);
+			if (!world.isRemote()) {
+				long fin = stack.getOrCreateTag().getLong("passage_fin");
+				if (fin > world.getGameTime()) {
+					stack.getOrCreateTag().putLong("passage_fin", 0);
+					player.getCooldownTracker().setCooldown(this, 60);
+					player.sendStatusMessage(new net.minecraft.util.text.StringTextComponent("\u00a77Passage refermé."), true);
+				} else {
+					stack.getOrCreateTag().putLong("passage_fin", world.getGameTime() + 300);
+					player.sendStatusMessage(new net.minecraft.util.text.StringTextComponent("\u00a7dPassage ouvert : regarde où tu veux aller (15 s)."), true);
+				}
+			}
+			return net.minecraft.util.ActionResult.resultSuccess(stack);
+		}
 
-			PierredepassageLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBlocProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z), new AbstractMap.SimpleEntry<>("entity", entity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			return retval;
+		@Override
+		public void inventoryTick(ItemStack stack, World world, net.minecraft.entity.Entity entity, int slot, boolean selected) {
+			super.inventoryTick(stack, world, entity, slot, selected);
+			if (world.isRemote() || !(entity instanceof PlayerEntity) || !stack.hasTag())
+				return;
+			long fin = stack.getTag().getLong("passage_fin");
+			if (fin == 0)
+				return;
+			PlayerEntity p = (PlayerEntity) entity;
+			if (world.getGameTime() >= fin) {
+				stack.getTag().putLong("passage_fin", 0);
+				p.getCooldownTracker().setCooldown(this, 100);
+				p.sendStatusMessage(new net.minecraft.util.text.StringTextComponent("\u00a77La pierre de passage s'éteint."), true);
+				return;
+			}
+			if (selected || p.getHeldItemOffhand() == stack)
+				net.mcreator.lemopemod.outils.PierrePassage.creuser(p, (int) world.getGameTime());
 		}
 	}
 }
