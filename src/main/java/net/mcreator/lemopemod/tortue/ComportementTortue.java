@@ -76,15 +76,48 @@ public final class ComportementTortue {
 		return id != null && "lemopemodv2".equals(id.getNamespace()) && (id.getPath().equals("tribulon") || id.getPath().equals("glacies"));
 	}
 
+	// ---------- coups legers ----------
+
+	/** Un simple coup de poing d'un joueur : la tortue proteste mais ne se fache pas (et ne prend pas de degats). */
+	private static boolean coupLeger(MobEntity m, DamageSource source, float degats) {
+		Entity src = source == null ? null : source.getTrueSource();
+		if (!(src instanceof PlayerEntity) || source.getImmediateSource() != src)
+			return false;
+		PlayerEntity p = (PlayerEntity) src;
+		if (degats >= 3 || !p.getHeldItemMainhand().isEmpty())
+			return false;
+		if (m.world instanceof ServerWorld)
+			((ServerWorld) m.world).spawnParticle(ParticleTypes.ANGRY_VILLAGER, m.getPosX(), m.getPosY() + m.getHeight() + 0.3, m.getPosZ(), 1, 0.2,
+					0.1, 0.2, 0);
+		p.sendStatusMessage(new net.minecraft.util.text.StringTextComponent(
+				net.minecraft.util.text.TextFormatting.GOLD + "La tortue te regarde de travers... Ne recommence pas avec une arme."), true);
+		return true;
+	}
+
+	/** Un membre de la tribu qui fache une tortue perd de la reputation. */
+	private static void punir(LivingEntity cible) {
+		if (!(cible instanceof PlayerEntity) || !estMembre(cible))
+			return;
+		Lemopemodv2ModVariables.PlayerVariables v = Lemopemodv2ModVariables.pv(cible);
+		v.nv_tortue = Math.max(0, v.nv_tortue - 25);
+		cible.getPersistentData().putDouble("nv_tortue", v.nv_tortue);
+		v.syncPlayerVariables(cible);
+		((PlayerEntity) cible).sendStatusMessage(new net.minecraft.util.text.StringTextComponent(
+				net.minecraft.util.text.TextFormatting.RED + "-25 réputation : tu as attaqué un membre de la tribu."), true);
+	}
+
 	// ---------- guerriers paisibles ----------
 
 	/** Appele quand un guerrier paisible est blesse. Renvoie true si le guerrier a ete remplace (le coup est alors donne au nouveau). */
 	public static boolean guerrierBlesse(MobEntity passif, DamageSource source, float degats) {
 		if (passif.world.isRemote() || passif.removed)
 			return false;
+		if (coupLeger(passif, source, degats))
+			return true;
 		LivingEntity cible = agresseur(source);
 		if (cible == null || estTribulon(cible))
 			return false; // chute, cactus, Tribulon... : il se defend normalement
+		punir(cible);
 		MobEntity hostile = enColere(passif, cible);
 		if (hostile == null)
 			return false;
@@ -151,10 +184,22 @@ public final class ComportementTortue {
 	public static boolean reineAttaquee(MobEntity reine, DamageSource source, float degats) {
 		if (reine.world.isRemote() || reine.removed)
 			return false;
+		if (coupLeger(reine, source, degats))
+			return true;
 		LivingEntity cible = agresseur(source);
 		if (cible == null || estTribulon(cible))
 			return false;
 		World world = reine.world;
+		if (!(cible instanceof PlayerEntity)) {
+			// un monstre attaque la Reine : elle reste calme et ses gardes s'en occupent
+			if (reine.getPersistentData().getInt(TAG_RENFORT) <= 0 || reine.ticksExisted - reine.getPersistentData().getInt(TAG_RENFORT) > DELAI_RENFORT) {
+				reine.getPersistentData().putInt(TAG_RENFORT, Math.max(1, reine.ticksExisted));
+				appelerGarde(reine, cible, world.getRandom().nextBoolean());
+			}
+			alerter(world, reine, cible);
+			return false;
+		}
+		punir(cible);
 		MobEntity guerre = enColere(reine, cible);
 		if (guerre == null)
 			return false;

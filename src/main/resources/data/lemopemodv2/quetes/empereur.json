@@ -6,22 +6,36 @@
       "faction": "necromancie",
       "nom_pnj": "Empereur des Squelettes",
       "resume": "L'Empereur des Squelettes tolère les vivants qui le respectent. Offre-lui un tribut d'os pour obtenir son attention.",
-      "pnj": ["lemopemodv2:empereurdessquelettespassif"],
+      "pnj": [
+        "lemopemodv2:empereurdessquelettespassif"
+      ],
       "dialogue_debut": [
         "Un vivant... qui ne tremble pas. Intéressant.",
         "Je règne sur les os de mille royaumes oubliés. Je commerce avec qui me respecte, et j'écrase qui lève la main sur moi.",
         "Un tribut, vivant. 32 os. Le prix de mon attention."
       ],
-      "dialogue_attente": ["Mon temps est éternel. Ma patience, non. Les os, vivant."],
+      "dialogue_attente": [
+        "Mon temps est éternel. Ma patience, non. Les os, vivant."
+      ],
       "dialogue_fin": [
         "Ces os chantent encore leur vie passée. Un bon tribut.",
         "Tu peux désormais commercer avec moi... et peut-être me servir. Prends cette pièce frappée à mon effigie."
       ],
       "objectifs": [
-        {"type": "apporter", "texte": "Apporter des os", "objet": "minecraft:bone", "nombre": 32}
+        {
+          "type": "apporter",
+          "texte": "Apporter des os",
+          "objet": "minecraft:bone",
+          "nombre": 32
+        }
       ],
       "recompenses": {
-        "objets": [{"id": "lemopemodv2:pieceempereurdessquelettes", "nombre": 3}],
+        "objets": [
+          {
+            "id": "lemopemodv2:pieceempereurdessquelettes",
+            "nombre": 3
+          }
+        ],
         "xp": 40
       }
     },
@@ -31,24 +45,52 @@
       "faction": "necromancie",
       "nom_pnj": "Empereur des Squelettes",
       "resume": "Des squelettes ont rompu leur serment envers l'Empereur. Il veut que tu les ramènes au silence.",
-      "pnj": ["lemopemodv2:empereurdessquelettespassif"],
-      "requis": ["empereur_1_audience_des_morts"],
+      "pnj": [
+        "lemopemodv2:empereurdessquelettespassif"
+      ],
+      "requis": [
+        "empereur_1_audience_des_morts"
+      ],
       "dialogue_debut": [
         "Certains de mes sujets ont oublié à qui ils doivent leur non-vie.",
         "Des squelettes épéistes errent sans maître et salissent mon nom. Brise 6 d'entre eux.",
         "Et rapporte 16 poudres d'os : je reforgerai leurs restes en soldats loyaux."
       ],
-      "dialogue_attente": ["Les renégats marchent encore. Je le sens dans mes os."],
+      "dialogue_attente": [
+        "Les renégats marchent encore. Je le sens dans mes os."
+      ],
       "dialogue_fin": [
         "Le silence est revenu. Bien.",
         "Tu as le goût de la mort sur les mains, vivant, et tu ne recules pas. Tu ferais un nécromancien redoutable. Prends ceci."
       ],
       "objectifs": [
-        {"type": "tuer", "texte": "Briser des squelettes épéistes", "cibles": ["lemopemodv2:squeletteavecepee", "lemopemodv2:squeletteavecepeealpha"], "nombre": 6},
-        {"type": "apporter", "texte": "Apporter de la poudre d'os", "objet": "minecraft:bone_meal", "nombre": 16}
+        {
+          "type": "tuer",
+          "texte": "Briser des squelettes épéistes",
+          "cibles": [
+            "lemopemodv2:squeletteavecepee",
+            "lemopemodv2:squeletteavecepeealpha"
+          ],
+          "nombre": 6
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter de la poudre d'os",
+          "objet": "minecraft:bone_meal",
+          "nombre": 16
+        }
       ],
       "recompenses": {
-        "objets": [{"id": "lemopemodv2:pieceempereurdessquelettes", "nombre": 6}, {"id": "lemopemodv2:bouteildemananecromancien", "nombre": 2}],
+        "objets": [
+          {
+            "id": "lemopemodv2:pieceempereurdessquelettes",
+            "nombre": 6
+          },
+          {
+            "id": "lemopemodv2:bouteildemananecromancien",
+            "nombre": 2
+          }
+        ],
         "xp": 120
       }
     },
@@ -58,25 +100,101 @@
       "faction": "necromancie",
       "nom_pnj": "Empereur des Squelettes",
       "resume": "L'Empereur veut éprouver ta force contre le Vagabond squelette, avant de te confier un vrai savoir.",
-      "pnj": ["lemopemodv2:empereurdessquelettespassif"],
-      "requis": ["empereur_2_renegats"],
+      "pnj": [
+        "lemopemodv2:empereurdessquelettespassif"
+      ],
+      "requis": [
+        "empereur_2_renegats"
+      ],
       "dialogue_debut": [
         "Le savoir des morts ne se donne pas. Il se mérite.",
         "Un vagabond squelette erre sur mes terres, assez fort pour me défier un jour. Abats-le, et ramène-moi un os sanctifié.",
         "Alors seulement, je t'apprendrai à parler aux morts."
       ],
-      "dialogue_attente": ["Le vagabond vit encore. Ou ce qui lui en tient lieu."],
+      "dialogue_attente": [
+        "Le vagabond vit encore. Ou ce qui lui en tient lieu."
+      ],
       "dialogue_fin": [
         "Tu l'as abattu. Sa force est désormais tienne, d'une certaine façon.",
         "Voici l'amulette de mana des nécromanciens. Porte-la, et les morts t'écouteront."
       ],
       "objectifs": [
-        {"type": "tuer", "texte": "Abattre le Vagabond squelette", "cible": "lemopemodv2:vagabonsquelette", "nombre": 1},
-        {"type": "apporter", "texte": "Apporter un os sanctifié", "objet": "lemopemodv2:ossanctifier", "nombre": 1}
+        {
+          "type": "tuer",
+          "texte": "Abattre le Vagabond squelette",
+          "cible": "lemopemodv2:vagabonsquelette",
+          "nombre": 1
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter un os sanctifié",
+          "objet": "lemopemodv2:ossanctifier",
+          "nombre": 1
+        }
       ],
       "recompenses": {
-        "objets": [{"id": "lemopemodv2:amulettemananecromancien", "nombre": 1}, {"id": "lemopemodv2:pieceempereurdessquelettes", "nombre": 10}],
+        "objets": [
+          {
+            "id": "lemopemodv2:amulettemananecromancien",
+            "nombre": 1
+          },
+          {
+            "id": "lemopemodv2:pieceempereurdessquelettes",
+            "nombre": 10
+          }
+        ],
         "xp": 300
+      }
+    },
+    {
+      "id": "squelette_pacifie_souvenir",
+      "titre": "Le souvenir d'un mort",
+      "faction": "necromancie",
+      "nom_pnj": "Squelette pacifié",
+      "resume": "Un squelette pacifié a oublié qui il était. Il pense que l'Empereur connaît son nom.",
+      "pnj": [
+        "lemopemodv2:squelettepacifie"
+      ],
+      "dialogue_debut": [
+        "Je... je me souviens d'une maison. D'un jardin plein de coquelicots.",
+        "Je ne me souviens plus de mon nom. L'Empereur le sait, il connaît tous ses sujets. Demande-lui pour moi... et rapporte-moi un coquelicot."
+      ],
+      "dialogue_attente": [
+        "Mon nom... l'Empereur sait mon nom."
+      ],
+      "dialogue_fin": [
+        "Aldric... Oui. Je m'appelais Aldric. Merci, vivant. Je peux enfin me reposer.",
+        "Prends ce que j'avais gardé. Les morts n'en ont plus besoin."
+      ],
+      "objectifs": [
+        {
+          "type": "parler",
+          "texte": "Demander son nom à l'Empereur",
+          "pnj": "lemopemodv2:empereurdessquelettespassif",
+          "dialogue": [
+            "Un squelette pacifié veut connaître son nom ? Comme c'est touchant.",
+            "Il s'appelait Aldric. Un jardinier. Il est mort en défendant ses fleurs. Dis-le-lui, cela ne me coûte rien."
+          ]
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter un coquelicot",
+          "objet": "minecraft:poppy",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:bouteildemananecromancien",
+            "nombre": 1
+          },
+          {
+            "id": "minecraft:bone",
+            "nombre": 16
+          }
+        ],
+        "xp": 50
       }
     }
   ]

@@ -154,11 +154,14 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Furie** à 25 % de vie : plus rapide, régénère un peu, message à l'écran.
 
 ### Roue des sorts du bâton nécromancien
-- Le clic droit du bâton a maintenant **4 emplacements de sort**. Touche **R** (réglable dans les touches) : sort suivant ; **maj + R** : sort précédent.
-  Il faut tenir le bâton. Le sort actif s'affiche en bas de l'écran et dans le HUD (icône du clic droit).
-- Pour remplir la roue : choisir l'emplacement avec R, puis lier un livre dans la case « clic droit » de la fenêtre du bâton, comme avant.
-- Le maj + clic droit garde son sort fixe : on a donc 5 sorts sous la main.
+- Le clic droit du bâton a **4 emplacements de sort**. **Maintenir R** (bâton en main) ouvre une roue de sélection :
+  on vise un sort à la souris (haut, droite, bas, gauche) et on relâche R (ou on clique).
+- Pour remplir un emplacement : le choisir dans la roue, puis lier un livre dans la case « clic droit » de l'autel, comme avant.
+- Le maj + clic droit garde son sort fixe (sort rapide, sans ouvrir la roue) : on a donc 5 sorts sous la main.
 - La roue est gardée même après la mort.
+
+### Autel et sorts lancés
+- Les sorts lancés à distance ne montrent plus un livre volant : c'est un orbe d'âme rouge sang et or, avec deux runes qui tournent autour.
 ## Tribu des Tortues : comportement revu
 - Les gardes hostiles et la tortue géante n'attaquent plus d'eux-mêmes les **membres de la tribu**. Ils visent d'abord les Tribulons.
 - Une tortue paisible ne devient hostile que si un être vivant (joueur, monstre) la frappe. Une chute, un cactus ou un Tribulon ne la change plus : elle se défend normalement.
@@ -173,3 +176,34 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Le village Flake et le Roi Flake apparaissent dans la neige (Froid Hiver), plus dans le Sanctuaire Verdoyant.
 - L'Empereur, la Reine squelette et le Dragon squelette n'apparaissent plus au hasard dans la nature, seulement dans leurs arènes.
 - Des papillons volent maintenant dans la forêt de cerisiers, la forêt de bambous et le Royaume du Dieu-Dragon, qui étaient vides.
+
+## Quêtes : retours du premier test
+- Marque dorée au-dessus des PNJ : « ! » quête à prendre, « ? » quête à rendre ou PNJ à qui parler.
+- Une quête répétable ne revient plus tout de suite : il faut attendre un jour de jeu. Le PNJ ne repropose plus la même quête juste après qu'on l'a rendue.
+- Chaque PNJ a ses quêtes : le Guerrier Tortue (la Tribu de Jade), le Guerrier vétéran (épreuve, puis ronde quotidienne contre les Tribulons), la Tortue Géante (l'histoire du monde), le Squelette pacifié (retrouver son nom auprès de l'Empereur).
+## Monde : retours de test
+- Arcanum Mortem : la carte des biomes est refaite. Chaque biome a sa propre place (froid, chaud, humide, sec, montagne, étrange), au lieu de grandes bandes alignées.
+- Le Géant squelette n'apparaît plus au hasard (seulement dans son arène). Le T-Rex est 4 fois plus rare.
+- Les arènes de boss (Géant, Empereur, Reine squelette, Dragon) sont 3 fois plus fréquentes.
+- **Pierre de passage** refaite : elle ouvre un passage de 1 x 2 sur 9 blocs (devant, en haut ou en bas selon le regard) et remet **exactement les mêmes blocs** après 10 secondes. Elle ne touche plus à l'air, l'eau, la bedrock ni aux coffres. Avant : l'air et la bedrock étaient aussi remplacés, et tout redevenait de la pierre.
+- **Pierre de téléportation** corrigée : Maj + clic droit retient la position, clic droit y ramène. Avant : un passage éclair en (0, 1, 0), et on pouvait changer de dimension. Elle refuse maintenant de traverser les dimensions.
+## Tortues : retours du test
+- **Récompenses de rang** : si un rang a été atteint sans recevoir sa récompense (ex. 20K à 64K points), elle est donnée
+  automatiquement dans les 5 secondes, et aussi en appuyant sur « Mon rang ».
+- **Tribulons et Glacies** : les tuer donne bien +10 réputation, avec un message (avant le gain était silencieux).
+- **Reine tortue** : elle ne passe en tenue de guerre que si un joueur l'attaque. Si un monstre la frappe, elle reste
+  calme et appelle un garde contre lui.
+- **Coup de poing** : frapper une tortue à mains nues (coup léger) ne la fâche plus, elle proteste seulement.
+  Avec une arme, elle se fâche et le membre de la tribu perd 25 points de réputation.
+## Retours du test (2)
+
+- **Couleurs nécromancie** : reprises pixel pour pixel de l'amulette de mana, des livres et du sang de terre :
+  or #CCAA00 (et #7F6A00 en ombre), rouge sang #490000 / #270000, noir, texte couleur os. Barre de mana rouge sang.
+- **Autel / bâton** : en fermant l'autel, le bâton revient tout seul dans la case d'où il venait (ou dans la main),
+  au lieu de rester dans l'autel.
+
+## Nouveau Dragon Squelette Royal (à comparer)
+- Nouvelle créature « Dragon Squelette Royal » (œuf dans l'onglet squelettes) : modèle GeckoLib plus détaillé, couronne d'or, cornes, armure rituelle, étendards, ailes déchirées, cœur d'âmes qui brille.
+- Animations : repos (ailes repliées), marche, vol, attaque, souffle, mort de 3 secondes.
+- Il se bat exactement comme l'ancien dragon (même vie, mêmes attaques, même musique). L'ancien dragon ne change pas.
+- Outils pour le refaire : `outils/dragon_royal/`.

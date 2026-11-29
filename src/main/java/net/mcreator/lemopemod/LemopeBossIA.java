@@ -39,7 +39,10 @@ public class LemopeBossIA {
 
 	private static String nom(Entity e) {
 		ResourceLocation id = e.getType().getRegistryName();
-		return id != null && "lemopemodv2".equals(id.getNamespace()) ? id.getPath() : "";
+		if (id == null || !"lemopemodv2".equals(id.getNamespace()))
+			return "";
+		// le Dragon Squelette Royal (nouveau modele) se bat comme le Dragon Squelette
+		return "dragonsqueletteroyal".equals(id.getPath()) ? "dragonsquelette" : id.getPath();
 	}
 
 	@SubscribeEvent

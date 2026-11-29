@@ -31,6 +31,8 @@ public final class Quete {
 	public double reputationMin = 0;
 	public boolean tribuRequise = false;
 	public boolean repetable = false;
+	/** Pour une quete repetable : temps d'attente avant de la refaire, en ticks (24000 = un jour de jeu). */
+	public long delai = 24000;
 
 	public final List<String> dialogueDebut = new ArrayList<>();
 	public final List<String> dialogueAttente = new ArrayList<>();
@@ -72,6 +74,8 @@ public final class Quete {
 		q.reputationMin = o.has("reputation_min") ? o.get("reputation_min").getAsDouble() : 0;
 		q.tribuRequise = o.has("tribu_requise") && o.get("tribu_requise").getAsBoolean();
 		q.repetable = o.has("repetable") && o.get("repetable").getAsBoolean();
+		if (o.has("delai_jours"))
+			q.delai = (long) (o.get("delai_jours").getAsDouble() * 24000);
 		liste(o, "dialogue_debut", q.dialogueDebut);
 		liste(o, "dialogue_attente", q.dialogueAttente);
 		liste(o, "dialogue_fin", q.dialogueFin);

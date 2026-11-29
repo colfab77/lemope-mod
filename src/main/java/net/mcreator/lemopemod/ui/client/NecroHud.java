@@ -95,7 +95,7 @@ public final class NecroHud {
 		FontRenderer f = mc.fontRenderer;
 		LemopeUI.rect(ms, x, y, W, H, 0xFF000000);
 		LemopeUI.rect(ms, x + 1, y + 1, W - 2, H - 2, t.frameDark);
-		LemopeUI.rect(ms, x + 2, y + 2, W - 4, H - 4, 0xE0140606);
+		LemopeUI.rect(ms, x + 2, y + 2, W - 4, H - 4, 0xE0100404);
 		// mana
 		double mana = v.mana_necromancien;
 		LemopeUI.small(ms, f, "MANA", x + 4, y + 4, t.accent);
@@ -106,7 +106,7 @@ public final class NecroHud {
 		ms.scale(0.75f, 0.75f, 1);
 		f.drawString(ms, val, 0, 0, t.text);
 		ms.pop();
-		LemopeUI.bar(ms, x + 4, y + 12, W - 8, 4, Math.min(1, mana / max), 0xFFFF8A8A, t.accent, 0xFF6E0A12, 0xFF0A0405);
+		LemopeUI.bar(ms, x + 4, y + 12, W - 8, 4, Math.min(1, mana / max), 0xFF8A1C24, 0xFF600000, 0xFF270000, 0xFF0A0303);
 		// sorts : clic droit = spawn_necomancien2, maj + clic droit = spawn_necomancien
 		icone(ms, mc, sort((int) v.spawn_necomancien2), x + 4, y + 20, 16);
 		icone(ms, mc, sort((int) v.spawn_necomancien), x + 23, y + 20, 16);
@@ -149,7 +149,7 @@ public final class NecroHud {
 	private static void icone(MatrixStack ms, Minecraft mc, String tex, int x, int y, int size) {
 		if (tex == null) {
 			if (size >= 16) {
-				LemopeUI.rect(ms, x, y, size, size, 0xFF5E1218);
+				LemopeUI.rect(ms, x, y, size, size, 0xFF490000);
 				LemopeUI.rect(ms, x + 1, y + 1, size - 2, size - 2, 0xFF0A0405);
 			}
 			return;

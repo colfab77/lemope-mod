@@ -154,6 +154,16 @@
           "chance": 0.3
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:tetededragonsquelettique",
+          "weight": 1
+        }
+      ]
     }
   ]
 }
