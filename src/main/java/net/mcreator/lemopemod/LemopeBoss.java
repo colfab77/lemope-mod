@@ -69,7 +69,7 @@ public class LemopeBoss {
 		BOSS.put("empereurdessquelettes", new Boss("L'Empereur des Squelettes", "Le maître d'Arcanum Mortem s'éveille",
 				"lemopemodv2:squeletteavecepeealpha", "entity.wither.spawn"));
 		BOSS.put("papillongeantboss", new Boss("Le Papillon Géant", "La reine des ailes protège son nid", null, "entity.phantom.swoop"));
-		BOSS.get("magesqueletique").musique = "lemopemodv2:boss_mage";
+		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
 		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";
 		BOSS.get("trexsquelettique").musique = "lemopemodv2:boss_bete";
@@ -97,8 +97,8 @@ public class LemopeBoss {
 
 	/** Petite notification discrete (barre d'action) au lieu d'un titre plein ecran. */
 	private static void titre(ServerPlayerEntity p, String titre, String sousTitre) {
-		String texte = titre.isEmpty() ? sousTitre : (sousTitre.isEmpty() ? titre : titre + " §8- " + sousTitre);
-		p.connection.sendPacket(new STitlePacket(STitlePacket.Type.ACTIONBAR, new StringTextComponent(texte), 5, 60, 15));
+		// notification discrete en haut a droite, comme un succes
+		LemopeBossMMO.notif(p, titre.isEmpty() ? "§cBoss" : titre, sousTitre);
 	}
 
 	private static void eclair(World world, double x, double y, double z) {
@@ -130,7 +130,7 @@ public class LemopeBoss {
 		e.getPersistentData().putLong("lemope_musique_fin", e.world.getGameTime() + duree(b));
 		SoundEvent musique = b.musique != null ? son(b.musique) : null;
 		for (ServerPlayerEntity p : joueursProches(e, 48)) {
-			titre(p, "§4§l" + b.titre, "§7§o" + b.histoire);
+			titre(p, "§4" + b.titre, "§7Un boss s'éveille");
 			if (musique != null) {
 				// coupe la musique de fond puis lance la musique du combat
 				p.connection.sendPacket(new SStopSoundPacket(null, SoundCategory.MUSIC));
@@ -144,19 +144,19 @@ public class LemopeBoss {
 			((ServerWorld) e.world).spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 25, 1.5, 1.5, 1.5, 0.05);
 	}
 
-	/** Duree du morceau en ticks (les morceaux font 42 a 51 s). */
+	/** Duree du morceau en ticks (les morceaux font environ 2 min). */
 	private static long duree(Boss b) {
 		if (b.musique == null)
 			return 20 * 60;
 		switch (b.musique) {
 			case "lemopemodv2:boss_empereur" :
-				return 1018;
+				return 2688;
 			case "lemopemodv2:boss_reine" :
-				return 908;
+				return 2432;
 			case "lemopemodv2:boss_bete" :
-				return 840;
+				return 2344;
 			case "lemopemodv2:boss_mage" :
-				return 960;
+				return 2590;
 			default :
 				return 20 * 60;
 		}
@@ -197,7 +197,7 @@ public class LemopeBoss {
 		e.addPotionEffect(new EffectInstance(Effects.STRENGTH, 999999, 1, false, false));
 		e.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 999999, 0, false, false));
 		for (ServerPlayerEntity p : joueursProches(e, 48))
-			titre(p, "", "§c§l" + b.titre + " entre en fureur !");
+			titre(p, "§c" + b.titre, "§6Entre en fureur !");
 		e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), son("entity.wither.spawn"), SoundCategory.HOSTILE, 2.0F, 1.2F);
 		if (e.world instanceof ServerWorld) {
 			ServerWorld sw = (ServerWorld) e.world;
@@ -238,7 +238,7 @@ public class LemopeBoss {
 			p.connection.sendPacket(new SStopSoundPacket(null, SoundCategory.RECORDS));
 			if (victoire != null)
 				p.playSound(victoire, SoundCategory.MASTER, 1.0F, 1.0F);
-			titre(p, "§6§lVICTOIRE", "§e" + b.titre + " est vaincu");
+			titre(p, "§6Victoire !", "§e" + b.titre + " est vaincu");
 		}
 	}
 
