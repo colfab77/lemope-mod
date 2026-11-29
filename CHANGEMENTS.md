@@ -161,7 +161,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - La roue est gardée même après la mort.
 
 ### Autel et sorts lancés
-- Après avoir lié des sorts à l'autel, le bâton revient tout seul dans la case de la barre rapide d'où il venait.
 - Les sorts lancés à distance ne montrent plus un livre volant : c'est un orbe d'âme rouge sang et or, avec deux runes qui tournent autour.
 ## Tribu des Tortues : comportement revu
 - Les gardes hostiles et la tortue géante n'attaquent plus d'eux-mêmes les **membres de la tribu**. Ils visent d'abord les Tribulons.
