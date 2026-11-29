@@ -21,6 +21,8 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 @OnlyIn(Dist.CLIENT)
 public class DragonsqueletteRenduChoix<T extends DragonsqueletteEntity.CustomEntity> extends EntityRenderer<T> {
 	private static final ResourceLocation ANCIENNE_TEXTURE = new ResourceLocation("lemopemodv2:textures/entities/texture_dragon_fini.png");
+	/** Le boss est bien plus grand qu'un dragon apprivoise adulte. */
+	public static final float ECHELLE = 1.7F;
 	private final DragonsqueletteroyalRenderer<T> nouveau;
 	@SuppressWarnings("rawtypes")
 	private final MobRenderer ancien;
@@ -28,14 +30,14 @@ public class DragonsqueletteRenduChoix<T extends DragonsqueletteEntity.CustomEnt
 	@SuppressWarnings({"rawtypes", "unchecked"})
 	public DragonsqueletteRenduChoix(EntityRendererManager m) {
 		super(m);
-		this.nouveau = new DragonsqueletteroyalRenderer<T>(m);
+		this.nouveau = new DragonsqueletteroyalRenderer<T>(m, e -> ECHELLE, DragonsqueletteroyalRenderer.TEXTURE_BOSS, DragonsqueletteroyalRenderer.LUEUR_BOSS);
 		this.ancien = new MobRenderer(m, new DragonsqueletteRenderer.ModelDragon_squelette(), 0.5f) {
 			@Override
 			public ResourceLocation getEntityTexture(Entity entity) {
 				return ANCIENNE_TEXTURE;
 			}
 		};
-		this.shadowSize = 3.0F;
+		this.shadowSize = 5.0F;
 	}
 
 	private boolean estAncien(T e) {
@@ -53,6 +55,6 @@ public class DragonsqueletteRenduChoix<T extends DragonsqueletteEntity.CustomEnt
 
 	@Override
 	public ResourceLocation getEntityTexture(T e) {
-		return estAncien(e) ? ANCIENNE_TEXTURE : DragonsqueletteroyalRenderer.TEXTURE;
+		return estAncien(e) ? ANCIENNE_TEXTURE : DragonsqueletteroyalRenderer.TEXTURE_BOSS;
 	}
 }
