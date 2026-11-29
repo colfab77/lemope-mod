@@ -152,3 +152,10 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Territoire** : sans ennemi, il rentre chez lui et se soigne. On ne peut plus l'attirer loin pour tricher.
 - **Anti-perchoir** : s'il est bloqué loin de sa cible pendant 6 secondes, il bondit jusqu'à elle (sauf boss volants).
 - **Furie** à 25 % de vie : plus rapide, régénère un peu, message à l'écran.
+
+### Roue des sorts du bâton nécromancien
+- Le clic droit du bâton a maintenant **4 emplacements de sort**. Touche **R** (réglable dans les touches) : sort suivant ; **maj + R** : sort précédent.
+  Il faut tenir le bâton. Le sort actif s'affiche en bas de l'écran et dans le HUD (icône du clic droit).
+- Pour remplir la roue : choisir l'emplacement avec R, puis lier un livre dans la case « clic droit » de la fenêtre du bâton, comme avant.
+- Le maj + clic droit garde son sort fixe : on a donc 5 sorts sous la main.
+- La roue est gardée même après la mort.
