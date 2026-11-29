@@ -13,11 +13,14 @@ import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.sort.RoueSorts;
+import net.mcreator.lemopemod.item.Batonnecromancien1Item;
 
-/** Touche R : sort suivant de la roue (maj + R : sort précédent). */
+/** Maintenir R (bâton en main) : la roue des sorts s'ouvre ; on vise un sort à la souris et on relâche. */
 @OnlyIn(Dist.CLIENT)
 public final class RoueSortsClient {
 	public static KeyBinding touche;
+	public static int[] roue = new int[RoueSorts.TAILLE];
+	public static int actif = 0;
 
 	private RoueSortsClient() {
 	}
@@ -28,13 +31,23 @@ public final class RoueSortsClient {
 		MinecraftForge.EVENT_BUS.register(RoueSortsClient.class);
 	}
 
+	public static void recevoir(int[] r, int a) {
+		if (r.length == RoueSorts.TAILLE)
+			roue = r;
+		actif = a;
+	}
+
 	@SubscribeEvent
 	public static void onTick(TickEvent.ClientTickEvent e) {
 		if (e.phase != TickEvent.Phase.END || touche == null)
 			return;
 		Minecraft mc = Minecraft.getInstance();
-		while (touche.isPressed())
-			if (mc.currentScreen == null && mc.player != null)
-				RoueSorts.envoyer(mc.player.isSneaking() ? -1 : 1);
+		while (touche.isPressed()) {
+			if (mc.currentScreen == null && mc.player != null && (mc.player.getHeldItemMainhand().getItem() == Batonnecromancien1Item.block
+					|| mc.player.getHeldItemOffhand().getItem() == Batonnecromancien1Item.block)) {
+				RoueSorts.envoyer(RoueSorts.DEMANDE);
+				mc.displayGuiScreen(new RoueSortsScreen());
+			}
+		}
 	}
 }
