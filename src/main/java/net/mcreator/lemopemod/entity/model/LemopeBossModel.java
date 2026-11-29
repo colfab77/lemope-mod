@@ -9,11 +9,15 @@ import software.bernie.geckolib3.core.IAnimatable;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.LivingEntity;
 
+import net.mcreator.lemopemod.papillon.PapillonColore;
+
 import java.util.List;
 
 /** Modele des nouveaux boss squelettes (Geant d'Os, Reine) : fichiers "nom", la tete suit le regard. */
 public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends AnimatedGeoModel<T> {
 	private final ResourceLocation geo, texture, anim;
+	/** Papillons geants : une texture par couleur (nom_c1.png, nom_c2.png...). */
+	private final ResourceLocation[] couleurs = new ResourceLocation[PapillonColore.NB];
 
 	public LemopeBossModel(String nom) {
 		this(nom, nom);
@@ -24,6 +28,9 @@ public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends Anima
 		this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
 		this.texture = new ResourceLocation("lemopemodv2", "textures/entities/" + nom + ".png");
 		this.anim = new ResourceLocation("lemopemodv2", "animations/" + animations + ".animation.json");
+		this.couleurs[0] = this.texture;
+		for (int i = 1; i < PapillonColore.NB; i++)
+			this.couleurs[i] = new ResourceLocation("lemopemodv2", "textures/entities/" + nom + "_c" + i + ".png");
 	}
 
 	@Override
@@ -33,6 +40,8 @@ public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends Anima
 
 	@Override
 	public ResourceLocation getTextureLocation(T entity) {
+		if (entity instanceof PapillonColore)
+			return couleurs[Math.floorMod(((PapillonColore) entity).getCouleur(), PapillonColore.NB)];
 		return texture;
 	}
 
@@ -51,6 +60,8 @@ public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends Anima
 		if (extra.isEmpty())
 			return;
 		IBone tete = this.getAnimationProcessor().getBone("tete");
+		if (tete == null)
+			tete = this.getAnimationProcessor().getBone("head"); // modeles d'origine du joueur
 		if (tete != null) {
 			tete.setRotationY(tete.getRotationY() + extra.get(0).netHeadYaw * ((float) Math.PI / 180F) * 0.7F);
 			tete.setRotationX(tete.getRotationX() + extra.get(0).headPitch * ((float) Math.PI / 180F) * 0.5F);

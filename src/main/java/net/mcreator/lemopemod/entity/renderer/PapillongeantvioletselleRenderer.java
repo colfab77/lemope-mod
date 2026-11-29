@@ -9,7 +9,7 @@ import net.mcreator.lemopemod.entity.PapillongeantvioletselleEntity;
 
 /** Papillon geant (nouveau modele, une forme par espece). L'ancien reste dans geo/papillon_geant.geo.json. */
 @OnlyIn(Dist.CLIENT)
-public class PapillongeantvioletselleRenderer extends LemopeBossRenderer<PapillongeantvioletselleEntity.CustomEntity> {
+public class PapillongeantvioletselleRenderer extends PapillonRenderer<PapillongeantvioletselleEntity.CustomEntity> {
 	public PapillongeantvioletselleRenderer(EntityRendererManager renderManager) {
 		super(renderManager, "papillon_violet_selle", "papillon_geant_v2", 0.5F);
 	}

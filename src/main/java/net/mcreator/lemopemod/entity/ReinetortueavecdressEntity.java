@@ -59,7 +59,7 @@ import java.util.AbstractMap;
 @Lemopemodv2ModElements.ModElement.Tag
 public class ReinetortueavecdressEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(0.8f, 2f))
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(0.6f, 1.2f))
 			.build("reinetortueavecdress").setRegistryName("reinetortueavecdress");
 
 	public ReinetortueavecdressEntity(Lemopemodv2ModElements instance) {

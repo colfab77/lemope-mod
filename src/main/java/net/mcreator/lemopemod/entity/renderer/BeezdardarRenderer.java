@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererManager;
 
 import net.mcreator.lemopemod.entity.BeezdardarEntity;
 
-/** Le Beezdardar, abeille geante (nouveau modele). L'ancien reste dans geo/beezdardar.geo.json. */
+/** Le Beezdardar : V2 fidele au modele du joueur (geo/beezdardar.geo.json), texture affinee, dard et collerette. */
 @OnlyIn(Dist.CLIENT)
 public class BeezdardarRenderer extends LemopeBossRenderer<BeezdardarEntity.CustomEntity> {
 	public BeezdardarRenderer(EntityRendererManager renderManager) {

@@ -41,6 +41,11 @@ public class LemopeBossRenderer<T extends LivingEntity & IAnimatable> extends Ge
 		return texture;
 	}
 
+	/** Le calque lumineux de cette bete (les papillons en ont un par couleur). */
+	protected ResourceLocation getLueur(T entity) {
+		return lueur;
+	}
+
 	@Override
 	public RenderType getRenderType(T animatable, float partialTicks, MatrixStack stack, IRenderTypeBuffer renderTypeBuffer,
 			IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
@@ -59,7 +64,7 @@ public class LemopeBossRenderer<T extends LivingEntity & IAnimatable> extends Ge
 		@Override
 		public void render(MatrixStack matrixStackIn, IRenderTypeBuffer bufferIn, int packedLightIn, T entity, float limbSwing,
 				float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.lueur);
+			RenderType type = RenderType.getEyes(rendu.getLueur(entity));
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(entity)), entity, partialTicks, type,
 					matrixStackIn, bufferIn, bufferIn.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

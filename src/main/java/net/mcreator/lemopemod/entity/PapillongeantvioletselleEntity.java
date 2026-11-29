@@ -102,9 +102,41 @@ public class PapillongeantvioletselleEntity extends Lemopemodv2ModElements.ModEl
 		}
 	}
 
-	public static class CustomEntity extends TameableEntity implements IAnimatable {
+	public static class CustomEntity extends TameableEntity implements IAnimatable, net.mcreator.lemopemod.papillon.PapillonColore {
 		private AnimationFactory factory = new AnimationFactory(this);
 		public String animationprocedure = "empty";
+
+		// ---- couleur tiree au hasard a l'eclosion (voir papillon/PapillonColore)
+		private static final net.minecraft.network.datasync.DataParameter<Integer> COULEUR = net.minecraft.network.datasync.EntityDataManager
+				.createKey(CustomEntity.class, net.minecraft.network.datasync.DataSerializers.VARINT);
+
+		@Override
+		protected void registerData() {
+			super.registerData();
+			this.dataManager.register(COULEUR, 0);
+		}
+
+		@Override
+		public int getCouleur() {
+			return this.dataManager.get(COULEUR);
+		}
+
+		@Override
+		public void setCouleur(int couleur) {
+			this.dataManager.set(COULEUR, Math.floorMod(couleur, net.mcreator.lemopemod.papillon.PapillonColore.NB));
+		}
+
+		@Override
+		public void writeAdditional(net.minecraft.nbt.CompoundNBT nbt) {
+			super.writeAdditional(nbt);
+			nbt.putInt("Couleur", this.getCouleur());
+		}
+
+		@Override
+		public void readAdditional(net.minecraft.nbt.CompoundNBT nbt) {
+			super.readAdditional(nbt);
+			this.setCouleur(nbt.getInt("Couleur"));
+		}
 
 		/** Le pouvoir de l'espece (touche R) joue l'animation "pouvoir" chez les joueurs. */
 		@Override

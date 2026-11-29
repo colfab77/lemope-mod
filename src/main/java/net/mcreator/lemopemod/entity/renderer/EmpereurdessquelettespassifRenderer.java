@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererManager;
 
 import net.mcreator.lemopemod.entity.EmpereurdessquelettespassifEntity;
 
-/** L'Empereur des Squelettes (nouveau modele). L'ancien reste dans geo/empereur_des_squelettes.geo.json. */
+/** L'Empereur des Squelettes : V2 fidele au modele du joueur (geo/empereur_des_squelettes.geo.json), couronne, rubis, cotes. */
 @OnlyIn(Dist.CLIENT)
 public class EmpereurdessquelettespassifRenderer extends LemopeBossRenderer<EmpereurdessquelettespassifEntity.CustomEntity> {
 	public EmpereurdessquelettespassifRenderer(EntityRendererManager renderManager) {

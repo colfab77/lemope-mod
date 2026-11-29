@@ -10,10 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererManager;
 
 import net.mcreator.lemopemod.entity.ReinetortueavecdressEntity;
 
-/**
- * La Reine des Tortues (nouveau modele GeckoLib, sable, jade et or).
- * L'ancien modele Java est dans l'historique git (Blockbench « tortue_reine »).
- */
+/** La Reine des Tortues en robe : V2 fidele au modele du joueur (voir outils/modeles_v3/v2.py). */
 @OnlyIn(Dist.CLIENT)
 public class ReinetortueavecdressRenderer extends LemopeBossRenderer<ReinetortueavecdressEntity.CustomEntity> {
 	public ReinetortueavecdressRenderer(EntityRendererManager renderManager) {

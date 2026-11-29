@@ -25,6 +25,10 @@ def charger(path, nom='ancien'):
                 fichier = {'north': ((u + d, v + d), (w, h)), 'east': ((u, v + d), (d, h)),
                            'south': ((u + 2 * d + w, v + d), (w, h)), 'west': ((u + d + w, v + d), (d, h)),
                            'up': ((u + d, v), (w, d)), 'down': ((u + d + w, v), (w, d))}
+                if c.get('mirror', b.get('mirror', False)):
+                    # UV miroir : est et ouest echanges, chaque face retournee
+                    fichier['east'], fichier['west'] = fichier['west'], fichier['east']
+                    fichier = {k: ((a[0] + s_[0], a[1]), (-s_[0], s_[1])) for k, (a, s_) in fichier.items()}
             else:
                 fichier = {f: (tuple(x['uv']), tuple(x['uv_size'])) for f, x in uv.items()}
             for gf, ff in FILE_FACE.items():
