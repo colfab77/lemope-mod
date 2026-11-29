@@ -256,3 +256,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   (rang « Allié » requis), et un bureau de change.
 - **Pièces** : leur description explique à quoi elles servent.
 - **Récompenses** : le rang maximum s'affiche « rang maximum ! » en or, les rangs passés « obtenu », le rang actuel en vert.
+
+## Quêtes : les compagnons comptent
+- Dans les quêtes « vaincre », les mobs tués par tes compagnons, tes montures (ou un mob tué pendant que tu chevauches), tes invocations de nécromancie et leurs projectiles comptent pour toi.
