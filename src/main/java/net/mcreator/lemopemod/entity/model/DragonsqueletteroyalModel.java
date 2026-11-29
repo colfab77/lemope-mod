@@ -6,30 +6,32 @@ import software.bernie.geckolib3.core.processor.IBone;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.entity.LivingEntity;
 
-import net.mcreator.lemopemod.entity.DragonsqueletteroyalEntity;
+import software.bernie.geckolib3.core.IAnimatable;
 
 import java.util.List;
 
-public class DragonsqueletteroyalModel extends AnimatedGeoModel<DragonsqueletteroyalEntity.RoyalEntity> {
+/** Modele commun au Dragon Squelette Royal (boss) et a sa monture apprivoisee. */
+public class DragonsqueletteroyalModel<T extends LivingEntity & IAnimatable> extends AnimatedGeoModel<T> {
 	@Override
-	public ResourceLocation getModelLocation(DragonsqueletteroyalEntity.RoyalEntity entity) {
+	public ResourceLocation getModelLocation(T entity) {
 		return new ResourceLocation("lemopemodv2", "geo/dragon_squelette_royal.geo.json");
 	}
 
 	@Override
-	public ResourceLocation getTextureLocation(DragonsqueletteroyalEntity.RoyalEntity entity) {
+	public ResourceLocation getTextureLocation(T entity) {
 		return new ResourceLocation("lemopemodv2", "textures/entities/dragon_squelette_royal.png");
 	}
 
 	@Override
-	public ResourceLocation getAnimationFileLocation(DragonsqueletteroyalEntity.RoyalEntity entity) {
+	public ResourceLocation getAnimationFileLocation(T entity) {
 		return new ResourceLocation("lemopemodv2", "animations/dragon_squelette_royal.animation.json");
 	}
 
 	@Override
 	@SuppressWarnings({"unchecked", "rawtypes"})
-	public void setCustomAnimations(DragonsqueletteroyalEntity.RoyalEntity animatable, int instanceId, AnimationEvent animationEvent) {
+	public void setCustomAnimations(T animatable, int instanceId, AnimationEvent animationEvent) {
 		super.setCustomAnimations(animatable, instanceId, animationEvent);
 		if (animatable.getHealth() <= 0)
 			return;

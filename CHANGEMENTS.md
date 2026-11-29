@@ -207,3 +207,10 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Animations : repos (ailes repliées), marche, vol, attaque, souffle, mort de 3 secondes.
 - Il se bat exactement comme l'ancien dragon (même vie, mêmes attaques, même musique). L'ancien dragon ne change pas.
 - Outils pour le refaire : `outils/dragon_royal/`.
+
+## Ton propre Dragon Royal (monture)
+- Le Dragon Squelette (ancien et royal) laisse un « Œuf de Dragon Squelette Royal ». Posé au sol, il éclot : le dragon est à toi et ne disparaît jamais.
+- Il grandit en 1 h de jeu, plus vite si on le nourrit (os, chair putride, bloc d'os).
+- Accroupi + clic droit : il te suit, reste ici ou se promène. Il défend son maître et crache un souffle d'âmes (ne brûle pas les blocs).
+- À 50 % de croissance : selle, puis on le chevauche. Espace = décoller/monter, Ctrl = descendre, R = souffle.
+- Pages ajoutées dans le guide (Nécromancie).
