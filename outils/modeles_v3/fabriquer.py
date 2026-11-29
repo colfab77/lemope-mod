@@ -96,7 +96,27 @@ def papillons(dossier):
                 apercus.grand(nom, m, img, glow, dossier, yaw=150, pitch=35, taille=(1400, 1000))
 
 
-QUOI = {'empereur': empereur, 'trex': trex, 'papillons': papillons}
+def tortues(dossier):
+    import tortue as mod
+    import anim_tortue
+    An = anim_tortue.build()
+    ecrire_anims('reine_tortue', An)
+    for v, ancien, titre in (('reine', 'texture_tortue_reine.png', 'Ancienne Reine tortue'),
+                             ('robe', 'texture_tortue_reine_with_dress.png', 'Ancienne Reine tortue (robe)')):
+        nom = 'reine_tortue' + ('_robe' if v == 'robe' else '')
+        m = mod.build(v)
+        img, glow = ecrire(nom, m, (3, 3))
+        if dossier:
+            import apercus
+            import ancien_java
+            vieux = ancien_java.ecrire_geo(v)
+            apercus.comparaison(nom, m, img, glow, vieux, ancien, (titre, 'Nouvelle : la Reine des Tortues'), dossier)
+            apercus.planche(nom, m, img, glow, An, [('idle', 0, 'Repos'), ('walk', 0.3, 'Marche'), ('attack', 0.35, 'Coup de sceptre'),
+                                                    ('sneak', 0, 'Cachee dans sa carapace'), ('death', 2.0, 'Mort')], dossier, suffixe='poses')
+            apercus.grand(nom, m, img, glow, dossier)
+
+
+QUOI = {'empereur': empereur, 'trex': trex, 'papillons': papillons, 'tortues': tortues}
 
 
 def main():

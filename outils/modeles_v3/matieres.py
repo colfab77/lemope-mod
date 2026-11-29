@@ -279,13 +279,15 @@ def paint_face(img, glow, c, f, u, v, w, h):
             bande = (yy % 4 == 0)
             col = col * (1 - bande[..., None] * 0.18)
     elif mat == 'ecaille':
-        # plaques hexagonales cerclees d'or
-        cx, cy = (xx % 6) - 2.5, (yy % 6) - 2.5
-        plaque = (np.abs(cx) + np.abs(cy) * 0.8 > 2.6)
-        col = np.where(plaque[..., None], np.array([200, 160, 60.0]), col)
-        centre = (np.abs(cx) + np.abs(cy) < 1.2)
-        col = np.where(centre[..., None], np.array([90, 170, 120.0]), col)
-        col = col * (1 + (n1[..., None] - 0.5) * 0.3)
+        # grandes plaques de jade sombre separees par des joints bruns, liseré d'or
+        cx, cy = (xx % 8) - 3.5, ((yy + (xx // 8) % 2 * 4) % 8) - 3.5
+        joint = (np.abs(cx) > 3.0) | (np.abs(cy) > 3.0)
+        liser = ((np.abs(cx) > 2.4) | (np.abs(cy) > 2.4)) & ~joint
+        anneaux = (np.abs(np.maximum(np.abs(cx), np.abs(cy)) - 1.4) < 0.5)
+        col = col * (1 + (n1[..., None] - 0.5) * 0.35)
+        col = np.where(anneaux[..., None], col * 0.82, col)
+        col = np.where(liser[..., None], np.array([196, 160, 70.0]), col)
+        col = np.where(joint[..., None], np.array([50, 40, 26.0]), col)
     elif mat == 'jade':
         veines = np.abs(np.sin(xx * 0.7 + yy * 0.4 + n1 * 6)) < 0.15
         col = np.where(veines[..., None], np.array([170, 240, 210.0]), col)

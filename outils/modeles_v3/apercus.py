@@ -20,7 +20,7 @@ def quads(m, p=None):
 
 def comparaison(nom, m, img, glow, ancien, ancienne_tex, titres, dossier, vues=(('face', 0, 8), ('trois_quarts', 35, 14), ('profil', 90, 5))):
     os.makedirs(dossier, exist_ok=True)
-    vieux = ancien_geo.charger(os.path.join(commun.ASSETS, 'geo', ancien + '.geo.json'))
+    vieux = ancien if not isinstance(ancien, str) else ancien_geo.charger(os.path.join(commun.ASSETS, 'geo', ancien + '.geo.json'))
     vtex = np.array(Image.open(os.path.join(commun.ASSETS, 'textures/entities', ancienne_tex)).convert('RGBA'))
     F = police(26)
     vq, nq = quads(vieux), quads(m)
