@@ -79,3 +79,9 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Un seul HUD nécromancien (remplace 2 overlays et 56 procédures) : à droite de la barre d'objets, mana exact (ex. 620/800)
   avec barre continue, les 2 sorts du bâton, les pièces d'armure squelettique portées, l'amulette de mana.
 - Le compteur de la dague de sacrifice s'affiche sous le viseur.
+
+## Nouveaux modèles de blocs
+- **Alambic** : foyer en bois cerclé avec braises à l'avant, chaudière en cuivre martelé, dôme, col de cygne qui descend dans un récipient d'ambre, petite fiole à l'arrière.
+- **Autel du nécromancien** : socle et table en pierre violette, frise de runes vertes, colonne de vertèbres, crâne aux yeux verts, 4 bougies à flamme verte.
+- **Tablette ancienne des tortues sur support** : socle en grès, pied et chapiteau de jade cerclés d'or, tablette inclinée gravée d'une tortue dorée.
+- Textures dans `textures/blocks/lemope_meubles/`, scripts de fabrication dans `outils/modeles_meubles/`.
