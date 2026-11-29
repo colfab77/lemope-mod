@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:item_croissant"
+    },
+    {
+      "item": "lemopemodv2:item_croissant"
+    },
+    {
+      "item": "lemopemodv2:item_croissant"
+    },
+    {
+      "item": "lemopemodv2:item_croissant"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:croissant",
+    "count": 1
+  }
+}

@@ -58,6 +58,11 @@ for ch in livre['chapitres']:
         for key in ('objets', 'ancres'):
             for i in p.get(key, []):
                 if not ok_item(i): print(ch, n, 'objet inconnu', i); erreurs += 1
+        for l in p.get('recettes', []):
+            for i in l:
+                if i != '->' and not ok_item(i): print(ch, n, 'objet inconnu', i); erreurs += 1
+            if 7 + sum(14 if i == '->' else 24 for i in l) > PAGE_W + 7: print(ch, n, 'ligne de recette trop large', l); erreurs += 1
+        if p.get('recettes'): h += 19 * len(p['recettes']) + 2
         if p.get('objets'): h += 2 + 20 + 18 * ((len(p['objets']) - 1) // 6)
         for b in p.get('butin', []):
             i = b['objet'] if isinstance(b, dict) else b

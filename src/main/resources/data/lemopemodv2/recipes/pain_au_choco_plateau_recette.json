@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:item_pain_au_choco"
+    },
+    {
+      "item": "lemopemodv2:item_pain_au_choco"
+    },
+    {
+      "item": "lemopemodv2:item_pain_au_choco"
+    },
+    {
+      "item": "lemopemodv2:item_pain_au_choco"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:pain_au_choco",
+    "count": 1
+  }
+}
