@@ -1,8 +1,523 @@
 {
-  "parent": "lemopemodv2:custom/tablette_ancienne_tortue_avec_support",
-  "textures": {
-    "all": "lemopemodv2:blocks/texture_tablette_ancienne_des_tortues",
-    "particle": "lemopemodv2:blocks/texture_tablette_ancienne_des_tortues",
-    "1": "lemopemodv2:blocks/texture_tablette_ancienne_des_tortues"
+ "parent": "block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "lemopemodv2:blocks/lemope_meubles/tablette_gres",
+  "gres": "lemopemodv2:blocks/lemope_meubles/tablette_gres",
+  "jade": "lemopemodv2:blocks/lemope_meubles/tablette_jade",
+  "face": "lemopemodv2:blocks/lemope_meubles/tablette_face",
+  "dos": "lemopemodv2:blocks/lemope_meubles/tablette_dos"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    2,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      14,
+      13,
+      16
+     ],
+     "texture": "#gres"
+    },
+    "east": {
+     "uv": [
+      3,
+      14,
+      13,
+      16
+     ],
+     "texture": "#gres"
+    },
+    "south": {
+     "uv": [
+      3,
+      14,
+      13,
+      16
+     ],
+     "texture": "#gres"
+    },
+    "west": {
+     "uv": [
+      3,
+      14,
+      13,
+      16
+     ],
+     "texture": "#gres"
+    },
+    "up": {
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ],
+     "texture": "#gres"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ],
+     "texture": "#gres"
+    }
+   },
+   "name": "socle"
+  },
+  {
+   "from": [
+    5,
+    2,
+    5
+   ],
+   "to": [
+    11,
+    3,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      13,
+      11,
+      14
+     ],
+     "texture": "#jade"
+    },
+    "east": {
+     "uv": [
+      5,
+      13,
+      11,
+      14
+     ],
+     "texture": "#jade"
+    },
+    "south": {
+     "uv": [
+      5,
+      13,
+      11,
+      14
+     ],
+     "texture": "#jade"
+    },
+    "west": {
+     "uv": [
+      5,
+      13,
+      11,
+      14
+     ],
+     "texture": "#jade"
+    },
+    "up": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#jade"
+    },
+    "down": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#jade"
+    }
+   },
+   "name": "anneau"
+  },
+  {
+   "from": [
+    6,
+    3,
+    6
+   ],
+   "to": [
+    10,
+    10,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6,
+      6,
+      10,
+      13
+     ],
+     "texture": "#gres"
+    },
+    "east": {
+     "uv": [
+      6,
+      6,
+      10,
+      13
+     ],
+     "texture": "#gres"
+    },
+    "south": {
+     "uv": [
+      6,
+      6,
+      10,
+      13
+     ],
+     "texture": "#gres"
+    },
+    "west": {
+     "uv": [
+      6,
+      6,
+      10,
+      13
+     ],
+     "texture": "#gres"
+    },
+    "up": {
+     "uv": [
+      6,
+      6,
+      10,
+      10
+     ],
+     "texture": "#gres"
+    },
+    "down": {
+     "uv": [
+      6,
+      6,
+      10,
+      10
+     ],
+     "texture": "#gres"
+    }
+   },
+   "name": "pied"
+  },
+  {
+   "from": [
+    4,
+    10,
+    4
+   ],
+   "to": [
+    12,
+    11.5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      4.5,
+      12,
+      6
+     ],
+     "texture": "#jade"
+    },
+    "east": {
+     "uv": [
+      4,
+      4.5,
+      12,
+      6
+     ],
+     "texture": "#jade"
+    },
+    "south": {
+     "uv": [
+      4,
+      4.5,
+      12,
+      6
+     ],
+     "texture": "#jade"
+    },
+    "west": {
+     "uv": [
+      4,
+      4.5,
+      12,
+      6
+     ],
+     "texture": "#jade"
+    },
+    "up": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#jade"
+    },
+    "down": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#jade"
+    }
+   },
+   "name": "chapiteau"
+  },
+  {
+   "from": [
+    2,
+    11.5,
+    7
+   ],
+   "to": [
+    14,
+    24.5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#face"
+    },
+    "east": {
+     "uv": [
+      7,
+      -8.5,
+      9,
+      4.5
+     ],
+     "texture": "#dos"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#dos"
+    },
+    "west": {
+     "uv": [
+      7,
+      -8.5,
+      9,
+      4.5
+     ],
+     "texture": "#dos"
+    },
+    "up": {
+     "uv": [
+      2,
+      7,
+      14,
+      9
+     ],
+     "texture": "#dos"
+    },
+    "down": {
+     "uv": [
+      2,
+      7,
+      14,
+      9
+     ],
+     "texture": "#dos"
+    }
+   },
+   "name": "tablette",
+   "rotation": {
+    "angle": 22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     11.5,
+     8
+    ]
+   }
+  },
+  {
+   "from": [
+    1.5,
+    11.5,
+    6.5
+   ],
+   "to": [
+    2.5,
+    25,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.5,
+      -9,
+      14.5,
+      4.5
+     ],
+     "texture": "#jade"
+    },
+    "east": {
+     "uv": [
+      6.5,
+      -9,
+      9.5,
+      4.5
+     ],
+     "texture": "#jade"
+    },
+    "south": {
+     "uv": [
+      1.5,
+      -9,
+      2.5,
+      4.5
+     ],
+     "texture": "#jade"
+    },
+    "west": {
+     "uv": [
+      6.5,
+      -9,
+      9.5,
+      4.5
+     ],
+     "texture": "#jade"
+    },
+    "up": {
+     "uv": [
+      1.5,
+      6.5,
+      2.5,
+      9.5
+     ],
+     "texture": "#jade"
+    },
+    "down": {
+     "uv": [
+      1.5,
+      6.5,
+      2.5,
+      9.5
+     ],
+     "texture": "#jade"
+    }
+   },
+   "name": "bord gauche",
+   "rotation": {
+    "angle": 22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     11.5,
+     8
+    ]
+   }
+  },
+  {
+   "from": [
+    13.5,
+    11.5,
+    6.5
+   ],
+   "to": [
+    14.5,
+    25,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.5,
+      -9,
+      2.5,
+      4.5
+     ],
+     "texture": "#jade"
+    },
+    "east": {
+     "uv": [
+      6.5,
+      -9,
+      9.5,
+      4.5
+     ],
+     "texture": "#jade"
+    },
+    "south": {
+     "uv": [
+      13.5,
+      -9,
+      14.5,
+      4.5
+     ],
+     "texture": "#jade"
+    },
+    "west": {
+     "uv": [
+      6.5,
+      -9,
+      9.5,
+      4.5
+     ],
+     "texture": "#jade"
+    },
+    "up": {
+     "uv": [
+      13.5,
+      6.5,
+      14.5,
+      9.5
+     ],
+     "texture": "#jade"
+    },
+    "down": {
+     "uv": [
+      13.5,
+      6.5,
+      14.5,
+      9.5
+     ],
+     "texture": "#jade"
+    }
+   },
+   "name": "bord droit",
+   "rotation": {
+    "angle": 22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     11.5,
+     8
+    ]
+   }
   }
+ ]
 }

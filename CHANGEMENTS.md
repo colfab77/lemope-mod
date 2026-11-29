@@ -88,3 +88,8 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Il commerce avec tout le monde tant qu'on ne l'attaque pas.
 - Avant, n'importe quel dégât (chute, flèche d'un squelette, zombie...) le transformait en boss. Maintenant, seul un joueur qui le frappe le met en colère.
 - Le joueur qui l'a frappé : l'Empereur devient le boss et le vise, avec un cri, des flammes d'âmes et de la fumée. Ensuite, il refuse de commercer avec ce joueur pendant 3 jours de jeu.
+## Nouveaux modèles de blocs
+- **Alambic** : foyer en bois cerclé avec braises à l'avant, chaudière en cuivre martelé, dôme, col de cygne qui descend dans un récipient d'ambre, petite fiole à l'arrière.
+- **Autel du nécromancien** : socle et table en pierre violette, frise de runes vertes, colonne de vertèbres, crâne aux yeux verts, 4 bougies à flamme verte.
+- **Tablette ancienne des tortues sur support** : socle en grès, pied et chapiteau de jade cerclés d'or, tablette inclinée gravée d'une tortue dorée.
+- Textures dans `textures/blocks/lemope_meubles/`, scripts de fabrication dans `outils/modeles_meubles/`.
