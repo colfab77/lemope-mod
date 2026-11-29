@@ -21,6 +21,13 @@ public final class ReputationCombat {
 	private ReputationCombat() {
 	}
 
+	/** Toutes les 5 secondes : donne les recompenses de rang qui auraient ete manquees. */
+	@SubscribeEvent
+	public static void onTick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+		if (event.phase == net.minecraftforge.event.TickEvent.Phase.END && !event.player.world.isRemote() && event.player.ticksExisted % 100 == 0)
+			ReputationTortue.rattraper(event.player);
+	}
+
 	@SubscribeEvent
 	public static void onDeath(LivingDeathEvent event) {
 		Entity tueur = event.getSource().getTrueSource();
@@ -31,8 +38,11 @@ public final class ReputationCombat {
 			return;
 		String nom = id.getPath();
 		ServerPlayerEntity joueur = (ServerPlayerEntity) tueur;
-		if (nom.equals("tribulon") || nom.equals("glacies")) {
-			ReputationTortue.ajouterPoints(joueur, GAIN_TRIBULON);
+		if (nom.contains("tribulon") || nom.contains("glacies")) {
+			if (Lemopemodv2ModVariables.pv(joueur).afiliation_tortue) {
+				ReputationTortue.ajouterPoints(joueur, GAIN_TRIBULON);
+				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "+" + GAIN_TRIBULON + " réputation : la tribu te remercie."), true);
+			}
 		} else if (nom.contains("tortue")) {
 			Lemopemodv2ModVariables.PlayerVariables vars = Lemopemodv2ModVariables.pv(joueur);
 			if (!vars.afiliation_tortue)

@@ -139,6 +139,15 @@ public final class ReputationTortue {
 		return root.getCompound(PlayerEntity.PERSISTED_NBT_TAG);
 	}
 
+	/** Rattrape les recompenses de rang manquees (points gagnes par un autre chemin, anciens mondes...). */
+	public static void rattraper(Entity entity) {
+		if (entity instanceof ServerPlayerEntity) {
+			Lemopemodv2ModVariables.PlayerVariables vars = Lemopemodv2ModVariables.pv(entity);
+			if (vars.afiliation_tortue)
+				verifierRangs((ServerPlayerEntity) entity, vars.nv_tortue);
+		}
+	}
+
 	private static void verifierRangs(ServerPlayerEntity p, double points) {
 		CompoundNBT data = donneesPersistantes(p);
 		int dejaRecompense = data.contains(TAG_RANG_RECOMPENSE) ? data.getInt(TAG_RANG_RECOMPENSE) : -1;
@@ -236,6 +245,7 @@ public final class ReputationTortue {
 	public static void afficherRang(Entity entity) {
 		if (!(entity instanceof ServerPlayerEntity))
 			return;
+		rattraper(entity);
 		double pts = Lemopemodv2ModVariables.pv(entity).nv_tortue;
 		int r = rang(pts);
 		String suite = r >= SEUILS.length - 1 ? "Rang maximum atteint !"

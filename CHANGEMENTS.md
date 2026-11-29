@@ -187,3 +187,11 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Les arènes de boss (Géant, Empereur, Reine squelette, Dragon) sont 3 fois plus fréquentes.
 - **Pierre de passage** refaite : elle ouvre un passage de 1 x 2 sur 9 blocs (devant, en haut ou en bas selon le regard) et remet **exactement les mêmes blocs** après 10 secondes. Elle ne touche plus à l'air, l'eau, la bedrock ni aux coffres. Avant : l'air et la bedrock étaient aussi remplacés, et tout redevenait de la pierre.
 - **Pierre de téléportation** corrigée : Maj + clic droit retient la position, clic droit y ramène. Avant : un passage éclair en (0, 1, 0), et on pouvait changer de dimension. Elle refuse maintenant de traverser les dimensions.
+## Tortues : retours du test
+- **Récompenses de rang** : si un rang a été atteint sans recevoir sa récompense (ex. 20K à 64K points), elle est donnée
+  automatiquement dans les 5 secondes, et aussi en appuyant sur « Mon rang ».
+- **Tribulons et Glacies** : les tuer donne bien +10 réputation, avec un message (avant le gain était silencieux).
+- **Reine tortue** : elle ne passe en tenue de guerre que si un joueur l'attaque. Si un monstre la frappe, elle reste
+  calme et appelle un garde contre lui.
+- **Coup de poing** : frapper une tortue à mains nues (coup léger) ne la fâche plus, elle proteste seulement.
+  Avec une arme, elle se fâche et le membre de la tribu perd 25 points de réputation.
