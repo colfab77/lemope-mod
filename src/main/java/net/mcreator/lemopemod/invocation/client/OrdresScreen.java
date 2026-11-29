@@ -81,8 +81,8 @@ public class OrdresScreen extends Screen {
 		// cadre doré autour de l'ordre actuel
 		if (actuel >= 0 && actuel < buttons.size()) {
 			Button b = (Button) buttons.get(actuel);
-			fill(ms, b.x - 3, b.y + 4, b.x - 1, b.y + b.getHeight() - 4, OR);
-			fill(ms, b.x + b.getWidth() + 1, b.y + 4, b.x + b.getWidth() + 3, b.y + b.getHeight() - 4, OR);
+			fill(ms, b.x - 3, b.y + 4, b.x - 1, b.y + 16, OR);
+			fill(ms, b.x + b.getWidth() + 1, b.y + 4, b.x + b.getWidth() + 3, b.y + 16, OR);
 		}
 		int aide = survol >= 0 ? survol : actuel;
 		if (aide >= 0 && aide < Invocations.AIDE_SOLDAT.length)
