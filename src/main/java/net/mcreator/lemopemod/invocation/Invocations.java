@@ -62,10 +62,12 @@ public class Invocations {
 			"loupssquelettique", FERMIER, DRAGON, CARROSSE, "coffreentitesquelettique", "squelettepacifie", "monturesquelletique",
 			"monturesquelettiquenonsquelettique", "empereurdessquelettespassif"));
 
-	public static final int ESCORTE = 0, DEFENSE = 1, ATTAQUE = 2;
-	private static final String[] NOMS_SOLDAT = {"Escorte", "Défense", "Attaque"};
-	private static final String[] AIDE_SOLDAT = {"me suit et protège son maître", "garde cet endroit et chasse les intrus",
-			"chasse tous les monstres autour de son maître"};
+	public static final int ESCORTE = 0, DEFENSE = 1, ATTAQUE = 2, RESTER = 3, PASSIF = 4;
+	public static final String[] NOMS_SOLDAT = {"Escorte", "Défense", "Attaque", "Reste ici", "Passif"};
+	public static final String[] AIDE_SOLDAT = {"Te suit et tue tout monstre qui t'attaque ou te vise",
+			"Garde cet endroit : chasse les monstres qui approchent, puis revient à son poste",
+			"Chasse tous les monstres dans un rayon de 18 blocs autour de toi", "Ne bouge plus d'ici, frappe seulement ce qui vient au contact",
+			"Te suit sans jamais attaquer"};
 
 	public static final int D_EQUILIBRE = 0, D_MELEE = 1, D_SOUFFLE = 2, D_PASSIF = 3;
 	private static final String[] NOMS_DRAGON = {"Équilibré", "Corps à corps", "Souffle à distance", "Passif"};
@@ -121,6 +123,7 @@ public class Invocations {
 			mob.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(mob, MonsterEntity.class, 10, true, false,
 					cible -> cibleValable(mob, cible)));
 			mob.goalSelector.addGoal(0, new GoalLaisse(mob));
+			mob.goalSelector.addGoal(0, new GoalImmobile(mob));
 		} else if (FERMIER.equals(id)) {
 			mob.goalSelector.addGoal(0, new GoalFermier(mob));
 		} else if (DRAGON.equals(id)) {
@@ -191,10 +194,17 @@ public class Invocations {
 	/** Un soldat en mode Défense ou Attaque choisit lui-même ses ennemis. */
 	static boolean cibleValable(MobEntity soldat, LivingEntity cible) {
 		int m = mode(soldat);
-		if (m == ESCORTE || estAmi(cible) || cible instanceof CreeperEntity)
+		if (m == PASSIF || estAmi(cible) || cible instanceof CreeperEntity)
 			return false;
 		if (cible instanceof TameableEntity && ((TameableEntity) cible).isTamed())
 			return false;
+		if (m == ESCORTE) { // seulement les monstres qui s'en prennent au maître
+			LivingEntity maitre = maitre(soldat);
+			return maitre != null && cible instanceof MobEntity && ((MobEntity) cible).getAttackTarget() == maitre
+					&& cible.getDistanceSq(maitre) < 16 * 16;
+		}
+		if (m == RESTER)
+			return cible.getDistanceSq(soldat) < 4 * 4;
 		if (m == DEFENSE) {
 			CompoundNBT d = soldat.getPersistentData();
 			return cible.getDistanceSq(d.getDouble(GARDE_X), d.getDouble(GARDE_Y), d.getDouble(GARDE_Z)) < 14 * 14;
@@ -244,6 +254,17 @@ public class Invocations {
 			}
 			return;
 		}
+		// Soldats : accroupi + clic droit (avec n'importe quoi en main) = menu des ordres
+		if (SOLDATS.contains(id) && joueur.isSneaking()) {
+			event.setCancellationResult(ActionResultType.SUCCESS);
+			event.setCanceled(true);
+			if (event.getWorld().isRemote() && estMaitre(cible, joueur))
+				net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+						() -> () -> net.mcreator.lemopemod.invocation.client.OrdresScreen.ouvrir(cible));
+			else if (!event.getWorld().isRemote() && !estMaitre(cible, joueur))
+				dire(joueur, TextFormatting.GRAY + "Cette invocation ne t'obéit pas.");
+			return;
+		}
 		if (!joueur.isSneaking() || !(joueur.getHeldItemMainhand().isEmpty()
 				|| joueur.getHeldItemMainhand().getItem() == net.mcreator.lemopemod.item.Batonnecromancien1Item.block))
 			return;
@@ -283,6 +304,23 @@ public class Invocations {
 			dire(joueur, TextFormatting.GOLD + "Dragon : " + NOMS_DRAGON[m] + TextFormatting.WHITE + " (" + AIDE_DRAGON[m] + ")");
 			effet(cible);
 		}
+	}
+
+	/** Un ordre choisi dans le menu (côté serveur, après vérification). */
+	public static void ordonner(PlayerEntity joueur, Entity cible, int m) {
+		if (!SOLDATS.contains(id(cible)) || m < 0 || m >= NOMS_SOLDAT.length || !estMaitre(cible, joueur) || joueur.getDistanceSq(cible) > 16 * 16)
+			return;
+		CompoundNBT d = cible.getPersistentData();
+		d.putInt(MODE, m);
+		d.putDouble(GARDE_X, cible.getPosX());
+		d.putDouble(GARDE_Y, cible.getPosY());
+		d.putDouble(GARDE_Z, cible.getPosZ());
+		MobEntity mob = (MobEntity) cible;
+		mob.setAttackTarget(null);
+		mob.getNavigator().clearPath();
+		dire(joueur, TextFormatting.GOLD + NOMS_SOLDAT[m] + " : " + TextFormatting.WHITE + AIDE_SOLDAT[m]);
+		etiquette(cible, NOMS_SOLDAT[m]);
+		effet(cible);
 	}
 
 	/** Le point cliqué est-il derrière la créature ? (localPos est relatif à sa position) */
