@@ -207,3 +207,10 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Animations : repos (ailes repliées), marche, vol, attaque, souffle, mort de 3 secondes.
 - Il se bat exactement comme l'ancien dragon (même vie, mêmes attaques, même musique). L'ancien dragon ne change pas.
 - Outils pour le refaire : `outils/dragon_royal/`.
+
+## Pierres et dimension : 3e retours de test
+- **Biomes d'Arcanum Mortem** environ 4 fois plus grands. Attention : Minecraft enregistre la génération d'une dimension dans le monde lors de sa création. Il faut **un nouveau monde** pour voir la nouvelle carte des biomes.
+- **Pierre de passage** : clic droit pour l'activer 15 s (ou la couper). Tant qu'elle est en main, les blocs devant ton regard deviennent traversables : on avance, monte ou descend en continu, sans cliquer en boucle. Le sol sous tes pieds n'est pas creusé quand tu regardes devant toi. Les blocs reviennent à l'identique 6 s après ton passage.
+- **Pierre de protection** refaite : une coque (sol, murs, plafond) se forme autour de toi pendant 12 s, se fissure, puis disparaît, plus Résistance II. Elle ne remplace que l'air et les herbes, jamais le terrain. Avant, le terrain était écrasé et le sol devenait de la pierre. Recharge : 1 minute.
+- **Pierre du temps** : ouvre un cadran avec l'heure exacte et le jour, 8 moments de la journée, ± 1 h et ± 10 min. Elle marche aussi dans Arcanum Mortem (avant, rien ne s'y passait). Avant, cliquer sur un bloc avançait le temps 2 fois, et le compteur de jours repartait à zéro.
+- **Pierre de téléportation** : elle voyage maintenant **d'un monde à l'autre**. Maj + clic droit retient l'endroit, clic droit t'y ramène. Maj + clic droit en regardant le ciel te ramène au **lieu de ta dernière mort**. La Reine tortue l'offre une fois aux membres de rang Gardien (5 000 points) ou plus.

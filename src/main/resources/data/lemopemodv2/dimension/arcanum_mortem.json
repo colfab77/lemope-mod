@@ -7,28 +7,28 @@
       "type": "minecraft:multi_noise",
       "seed": -7914101939541974939,
       "temperature_noise": {
-        "firstOctave": -7,
+        "firstOctave": -9,
         "amplitudes": [
           1.0,
           1.0
         ]
       },
       "humidity_noise": {
-        "firstOctave": -7,
+        "firstOctave": -9,
         "amplitudes": [
           1.0,
           1.0
         ]
       },
       "altitude_noise": {
-        "firstOctave": -7,
+        "firstOctave": -9,
         "amplitudes": [
           1.0,
           1.0
         ]
       },
       "weirdness_noise": {
-        "firstOctave": -7,
+        "firstOctave": -9,
         "amplitudes": [
           1.0,
           1.0
