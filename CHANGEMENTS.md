@@ -201,3 +201,9 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   or #CCAA00 (et #7F6A00 en ombre), rouge sang #490000 / #270000, noir, texte couleur os. Barre de mana rouge sang.
 - **Autel / bâton** : en fermant l'autel, le bâton revient tout seul dans la case d'où il venait (ou dans la main),
   au lieu de rester dans l'autel.
+
+## Nouveau Dragon Squelette Royal (à comparer)
+- Nouvelle créature « Dragon Squelette Royal » (œuf dans l'onglet squelettes) : modèle GeckoLib plus détaillé, couronne d'or, cornes, armure rituelle, étendards, ailes déchirées, cœur d'âmes qui brille.
+- Animations : repos (ailes repliées), marche, vol, attaque, souffle, mort de 3 secondes.
+- Il se bat exactement comme l'ancien dragon (même vie, mêmes attaques, même musique). L'ancien dragon ne change pas.
+- Outils pour le refaire : `outils/dragon_royal/`.

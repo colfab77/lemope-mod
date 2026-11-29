@@ -83,7 +83,8 @@ public class LemopeBoss {
 		ResourceLocation id = e.getType().getRegistryName();
 		if (id == null || !"lemopemodv2".equals(id.getNamespace()))
 			return null;
-		return BOSS.get(id.getPath());
+		// le Dragon Squelette Royal (nouveau modele) se bat comme le Dragon Squelette
+		return BOSS.get("dragonsqueletteroyal".equals(id.getPath()) ? "dragonsquelette" : id.getPath());
 	}
 
 	private static SoundEvent son(String nom) {
