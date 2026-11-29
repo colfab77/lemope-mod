@@ -69,7 +69,7 @@ public final class ComportementTortue {
 	}
 
 	/** Filtre pour les buts « attaquer le joueur le plus proche » des tortues hostiles. */
-	public static final Predicate<LivingEntity> CIBLE_JOUEUR = e -> !estMembre(e);
+	public static final Predicate<LivingEntity> CIBLE_JOUEUR = e -> false; // plus personne n'est attaque sans provocation
 
 	public static boolean estTortue(Entity e) {
 		if (e == null)
@@ -256,7 +256,7 @@ public final class ComportementTortue {
 			return;
 		}
 		LivingEntity t = m.getAttackTarget();
-		if (t instanceof PlayerEntity && !(hostileDeNature(m) && !estMembre(t)))
+		if (t instanceof PlayerEntity)
 			m.setAttackTarget(null);
 		if (m.getRevengeTarget() instanceof PlayerEntity)
 			m.setRevengeTarget(null);

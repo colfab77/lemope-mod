@@ -11,7 +11,7 @@ import net.minecraft.entity.Entity;
 
 /**
  * Garantie de paix : une tortue (meme un garde hostile de nature, place dans un village)
- * ne vise ni ne blesse JAMAIS un membre de la tribu, sauf s'il l'a vraiment fachee (voir ComportementTortue).
+ * ne vise ni ne blesse JAMAIS un joueur (membre ou non), sauf s'il l'a vraiment fachee (voir ComportementTortue).
  * Avant, un garde pouvait frapper un membre dans les instants ou il le visait encore.
  */
 @Mod.EventBusSubscriber
@@ -20,7 +20,7 @@ public final class PaixTribu {
 	}
 
 	private static boolean protege(Entity tortue, Entity joueur) {
-		return joueur instanceof PlayerEntity && ComportementTortue.estTortue(tortue) && ComportementTortue.estMembre(joueur)
+		return joueur instanceof PlayerEntity && ComportementTortue.estTortue(tortue)
 				&& !ComportementTortue.enColereContre(tortue, (PlayerEntity) joueur);
 	}
 

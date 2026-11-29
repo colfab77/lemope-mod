@@ -341,3 +341,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Gardes tortues** : une tortue (garde à lance compris) ne frappe plus jamais un membre de la tribu qui ne l'a pas provoquée. Si tu la frappes, la colère marche comme avant.
 - **Boussole des arènes** : la Reine la vend dans « Trésors de la Reine » pour 3 pièces de la Reine. Clic droit : la plus proche arène connue de chaque boss (Empereur, Reine squelette, Géant, Dragon), avec la distance, la direction et une traînée de flammes vers celle suivie. Maj + clic droit change l'arène suivie. Les arènes sont retenues au moment où le monde les crée : il faut explorer des zones nouvelles (ou un nouveau monde) pour qu'elles apparaissent.
 - **Valse macabre** : pas de changement. Les petites zones sont normales (le bruit du terrain touche juste le biome), il existe aussi de très grandes zones.
+
+## Gardes tortues : plus d'attaque gratuite
+- Les gardes tortues (et le Géant, la Reine en robe) n'attaquent plus **aucun joueur** sans provocation, même s'il n'est pas encore membre de la tribu. Rejoindre la tribu devient plus simple. Si tu frappes une tortue, la colère marche comme avant.
