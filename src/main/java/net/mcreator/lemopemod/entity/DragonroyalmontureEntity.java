@@ -45,6 +45,8 @@ import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.LookAtGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
+import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
+import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraft.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
@@ -77,8 +79,8 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			.size(3.4f, 2.4f)).build("dragonroyalmonture").setRegistryName("dragonroyalmonture");
 
 	/** Ages en ticks (20 ticks = 1 seconde). */
-	public static final int ADULTE = 72000; // 1 heure de jeu (ou moins en le nourrissant)
-	public static final int MONTABLE = ADULTE / 2;
+	public static final int ADULTE = 288000; // 4 heures de jeu (ou moins en le nourrissant)
+	public static final int MONTABLE = ADULTE * 2 / 5;
 
 	public DragonroyalmontureEntity(Lemopemodv2ModElements instance) {
 		super(instance, 1141);
@@ -108,8 +110,14 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 		private static final DataParameter<Integer> AGE = EntityDataManager.createKey(Monture.class, DataSerializers.VARINT);
 		private static final DataParameter<Boolean> SELLE = EntityDataManager.createKey(Monture.class, DataSerializers.BOOLEAN);
 		private static final DataParameter<Byte> MODE = EntityDataManager.createKey(Monture.class, DataSerializers.BYTE);
-		public static final byte SUIVRE = 0, RESTER = 1, LIBRE = 2;
-		private static final String[] NOMS_MODE = {"te suit", "reste ici", "se promène librement"};
+		private static final DataParameter<Byte> COMBAT = EntityDataManager.createKey(Monture.class, DataSerializers.BYTE);
+		/** Deplacement. */
+		public static final byte SUIVRE = 0, SUIVRE_VOL = 1, RESTER = 2, LIBRE = 3;
+		private static final String[] NOMS_MODE = {"te suit au sol", "te suit en volant", "reste immobile ici", "se promène librement"};
+		/** Combat. */
+		public static final byte PASSIF = 0, DEFENSE = 1, MONSTRES = 2, AGRESSIF = 3;
+		private static final String[] NOMS_COMBAT = {"reste passif", "attaque ta cible et te défend", "attaque les monstres agressifs",
+				"attaque tout ce qui bouge (sauf toi)"};
 		private static final byte SOUFFLE = 70;
 
 		private final AnimationFactory factory = new AnimationFactory(this);
@@ -137,6 +145,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			this.dataManager.register(AGE, 0);
 			this.dataManager.register(SELLE, false);
 			this.dataManager.register(MODE, SUIVRE);
+			this.dataManager.register(COMBAT, DEFENSE);
 		}
 
 		// ------------------------------------------------------------ age et taille
@@ -155,7 +164,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 
 		/** Taille du modele (le boss est a 1.0). */
 		public float echelle() {
-			return 0.12F + 0.43F * croissance();
+			return 0.12F + 0.88F * croissance();
 		}
 
 		public boolean estMontable() {
@@ -170,6 +179,17 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			return this.dataManager.get(MODE);
 		}
 
+		public byte getCombat() {
+			return this.dataManager.get(COMBAT);
+		}
+
+		/** Le maitre est reconnu par son identifiant, meme apres sa mort ou un changement de monde. */
+		@Override
+		public boolean isOwner(LivingEntity e) {
+			java.util.UUID id = this.getOwnerId();
+			return e != null && id != null && id.equals(e.getUniqueID());
+		}
+
 		@Override
 		public void notifyDataManagerChange(DataParameter<?> key) {
 			super.notifyDataManagerChange(key);
@@ -179,8 +199,8 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 
 		@Override
 		public EntitySize getSize(Pose pose) {
-			float s = echelle() / 0.55F;
-			return EntitySize.flexible(3.4F * s, 2.4F * s);
+			float s = echelle();
+			return EntitySize.flexible(Math.max(0.9F, 5.0F * s), Math.max(0.8F, 3.6F * s));
 		}
 
 		@Override
@@ -189,6 +209,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			nbt.putInt("DragonAge", getAge());
 			nbt.putBoolean("DragonSelle", estSelle());
 			nbt.putByte("DragonMode", getMode());
+			nbt.putByte("DragonCombat", getCombat());
 		}
 
 		@Override
@@ -197,6 +218,8 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			setAge(nbt.getInt("DragonAge"));
 			this.dataManager.set(SELLE, nbt.getBoolean("DragonSelle"));
 			this.dataManager.set(MODE, nbt.getByte("DragonMode"));
+			if (nbt.contains("DragonCombat"))
+				this.dataManager.set(COMBAT, nbt.getByte("DragonCombat"));
 		}
 
 		// ------------------------------------------------------------ IA
@@ -206,10 +229,15 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.3, true) {
 				@Override
 				public boolean shouldExecute() {
-					return !isBeingRidden() && getMode() != RESTER && super.shouldExecute();
+					return !isBeingRidden() && getMode() != RESTER && getMode() != SUIVRE_VOL && super.shouldExecute();
+				}
+
+				@Override
+				public boolean shouldContinueExecuting() {
+					return !isBeingRidden() && getMode() != RESTER && getMode() != SUIVRE_VOL && super.shouldContinueExecuting();
 				}
 			});
-			this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.2, 12, 4, false) {
+			this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.2, 14, 5, false) {
 				@Override
 				public boolean shouldExecute() {
 					return getMode() == SUIVRE && super.shouldExecute();
@@ -228,9 +256,49 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			});
 			this.goalSelector.addGoal(8, new LookAtGoal(this, PlayerEntity.class, 12.0F));
 			this.goalSelector.addGoal(9, new LookRandomlyGoal(this));
-			this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
-			this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
-			this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
+			this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this) {
+				@Override
+				public boolean shouldExecute() {
+					return getCombat() != PASSIF && super.shouldExecute();
+				}
+			});
+			this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this) {
+				@Override
+				public boolean shouldExecute() {
+					return getCombat() != PASSIF && super.shouldExecute();
+				}
+			});
+			this.targetSelector.addGoal(3, new HurtByTargetGoal(this) {
+				@Override
+				public boolean shouldExecute() {
+					return getCombat() != PASSIF && super.shouldExecute();
+				}
+			});
+			this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<MonsterEntity>(this, MonsterEntity.class, 10, true, false, null) {
+				@Override
+				public boolean shouldExecute() {
+					return (getCombat() == MONSTRES || getCombat() == AGRESSIF) && super.shouldExecute();
+				}
+			});
+			this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<LivingEntity>(this, LivingEntity.class, 10, true, false,
+					e -> !estAmi(e)) {
+				@Override
+				public boolean shouldExecute() {
+					return getCombat() == AGRESSIF && super.shouldExecute();
+				}
+			});
+		}
+
+		/** Le maitre, ses animaux et ses autres dragons. */
+		public boolean estAmi(LivingEntity e) {
+			if (e == null || e == this)
+				return true;
+			if (isOwner(e) || this.isPassenger(e))
+				return true;
+			if (e instanceof TameableEntity && ((TameableEntity) e).isTamed() && this.getOwnerId() != null
+					&& this.getOwnerId().equals(((TameableEntity) e).getOwnerId()))
+				return true;
+			return false;
 		}
 
 		@Override
@@ -256,9 +324,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 
 		@Override
 		public boolean shouldAttackEntity(LivingEntity target, LivingEntity owner) {
-			if (target instanceof TameableEntity && ((TameableEntity) target).isTamed() && ((TameableEntity) target).getOwner() == owner)
-				return false;
-			return target != owner;
+			return !estAmi(target);
 		}
 
 		@Override
@@ -267,7 +333,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 				return false;
 			Entity src = source.getTrueSource();
 			// ni le maitre ni son cavalier ne peuvent le blesser par erreur
-			if (src != null && (src == this.getOwner() || this.isPassenger(src)))
+			if (src instanceof LivingEntity && estAmi((LivingEntity) src))
 				return false;
 			return super.attackEntityFrom(source, amount);
 		}
@@ -315,8 +381,31 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 		@Override
 		protected void dropInventory() {
 			super.dropInventory();
-			if (estSelle())
+			// son ame reste a toi : un oeuf qui le fait renaitre, a la meme taille
+			if (this.getOwnerId() != null) {
+				ItemStack ame = new ItemStack(net.mcreator.lemopemod.item.OeufdragonroyalItem.block);
+				CompoundNBT t = new CompoundNBT();
+				t.putInt("Age", getAge());
+				t.putBoolean("Selle", estSelle());
+				t.putUniqueId("Maitre", this.getOwnerId());
+				if (this.hasCustomName())
+					t.putString("Nom", net.minecraft.util.text.ITextComponent.Serializer.toJson(this.getCustomName()));
+				ame.getOrCreateTag().put("Ame", t);
+				this.entityDropItem(ame);
+				LivingEntity m = this.getOwner();
+				if (m instanceof PlayerEntity)
+					dire((PlayerEntity) m, TextFormatting.DARK_AQUA + "Ton dragon est tombé... son âme t'attend dans un œuf.");
+			} else if (estSelle()) {
 				this.entityDropItem(Items.SADDLE);
+			}
+		}
+
+		/** Restaure un dragon depuis l'ame gardee dans l'oeuf. */
+		public void restaurer(CompoundNBT t) {
+			setAge(t.getInt("Age"));
+			this.dataManager.set(SELLE, t.getBoolean("Selle"));
+			if (t.contains("Nom"))
+				this.setCustomName(net.minecraft.util.text.ITextComponent.Serializer.getComponentFromJson(t.getString("Nom")));
 		}
 
 		// ------------------------------------------------------------ interactions
@@ -349,7 +438,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			}
 			if (stack.getItem() == Items.SADDLE && !estSelle()) {
 				if (!estMontable()) {
-					dire(joueur, "Trop petit pour une selle (croissance " + (int) (croissance() * 100) + " %, il faut 50 %).");
+					dire(joueur, "Trop petit pour une selle (croissance " + (int) (croissance() * 100) + " %, il faut 40 %).");
 					return ActionResultType.CONSUME;
 				}
 				if (!joueur.abilities.isCreativeMode)
@@ -358,16 +447,22 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 				this.playSound(SoundEvents.ENTITY_HORSE_SADDLE, 1.0F, 0.8F);
 				return ActionResultType.CONSUME;
 			}
-			if (joueur.isSneaking()) {
-				byte m = (byte) ((getMode() + 1) % 3);
+			if (stack.getItem() == Items.STICK) {
+				byte c = (byte) ((getCombat() + 1) % 4);
+				this.dataManager.set(COMBAT, c);
+				this.setAttackTarget(null);
+				dire(joueur, TextFormatting.GOLD + "Combat : " + TextFormatting.WHITE + "ton dragon " + NOMS_COMBAT[c] + ".");
+				return ActionResultType.CONSUME;
+			}
+			if (joueur.isSneaking() && stack.isEmpty()) {
+				byte m = (byte) ((getMode() + 1) % 4);
 				this.dataManager.set(MODE, m);
 				this.getNavigator().clearPath();
 				this.setAttackTarget(null);
-				dire(joueur, "Ton dragon " + NOMS_MODE[m] + ".");
+				dire(joueur, TextFormatting.AQUA + "Déplacement : " + TextFormatting.WHITE + "ton dragon " + NOMS_MODE[m] + ".");
 				return ActionResultType.CONSUME;
 			}
 			if (stack.isEmpty() && estSelle() && estMontable() && !this.isBeingRidden()) {
-				this.dataManager.set(MODE, SUIVRE);
 				joueur.rotationYaw = this.rotationYaw;
 				joueur.startRiding(this);
 				return ActionResultType.CONSUME;
@@ -428,11 +523,18 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 					boolean monter = this.world.isRemote && DragonTouches.monter();
 					boolean descendre = this.world.isRemote && DragonTouches.descendre();
 					boolean enVol = !this.onGround && !this.isInWater();
-					if (monter || enVol) {
+					if (monter && !enVol) {
+						// Espace au sol : il saute, puis Espace en l'air le fait voler
+						this.setNoGravity(false);
+						Vector3d m0 = this.getMotion();
+						this.setMotion(m0.x, 0.85, m0.z);
+						this.isAirBorne = true;
+						this.move(net.minecraft.entity.MoverType.SELF, this.getMotion());
+					} else if (enVol) {
 						// vol : on avance la ou le cavalier regarde
 						this.setNoGravity(true);
 						this.fallDistance = 0;
-						double vitesse = 0.9;
+						double vitesse = 0.6 + 0.5 * croissance();
 						Vector3d regard = cavalier.getLookVec();
 						double vy = monter ? 0.55 : descendre ? -0.6 : 0;
 						if (avant > 0 && !monter && !descendre)
@@ -458,11 +560,31 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			super.travel(mouvement);
 		}
 
+		/** Morsure (clic gauche quand on le monte). */
+		public void mordre() {
+			if (this.world.isRemote || this.recharge > 30 || !estMontable())
+				return;
+			this.swingArm(net.minecraft.util.Hand.MAIN_HAND);
+			float s = echelle();
+			Vector3d avant = new Vector3d(-MathHelper.sin(this.renderYawOffset * ((float) Math.PI / 180F)), 0,
+					MathHelper.cos(this.renderYawOffset * ((float) Math.PI / 180F)));
+			Vector3d tete = this.getPositionVec().add(avant.scale(110 / 16.0 * s)).add(0, 50 / 16.0 * s, 0);
+			this.world.playSound(null, tete.x, tete.y, tete.z, SoundEvents.ENTITY_EVOKER_FANGS_ATTACK, SoundCategory.NEUTRAL, 1.5F, 0.6F);
+			float degats = 6 + 16 * croissance();
+			for (LivingEntity cible : this.world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(tete, tete).grow(1.5 + 3 * s))) {
+				if (estAmi(cible))
+					continue;
+				if (cible.attackEntityFrom(DamageSource.causeMobDamage(this), degats))
+					cible.applyKnockback(1.0F + s, -avant.x, -avant.z);
+			}
+			this.recharge = Math.max(this.recharge, 12);
+		}
+
 		/** Souffle d'ames : cone de flammes devant le dragon (ne brule pas les blocs). */
 		public void souffler() {
 			if (this.world.isRemote || this.recharge > 0 || !estMontable())
 				return;
-			this.recharge = 50;
+			this.recharge = 40;
 			Entity cavalier = this.getControllingPassenger();
 			Vector3d dir = (cavalier != null ? cavalier.getLookVec() : this.getLookVec()).normalize();
 			souffleVers(dir);
@@ -485,9 +607,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			AxisAlignedBB zone = new AxisAlignedBB(bouche, bouche).grow(portee + 2);
 			float degats = 6 + 10 * croissance();
 			for (LivingEntity cible : this.world.getEntitiesWithinAABB(LivingEntity.class, zone)) {
-				if (cible == this || this.isPassenger(cible) || cible == this.getOwner())
-					continue;
-				if (cible instanceof TameableEntity && ((TameableEntity) cible).isTamed() && ((TameableEntity) cible).getOwner() == this.getOwner())
+				if (estAmi(cible))
 					continue;
 				Vector3d vers = cible.getPositionVec().add(0, cible.getHeight() / 2, 0).subtract(bouche);
 				double d = vers.length();
@@ -512,8 +632,18 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			// grandit tout seul avec le temps
 			if (getAge() < ADULTE && this.ticksExisted % 20 == 0)
 				setAge(getAge() + 20);
-			if (getMode() == RESTER && !this.isBeingRidden())
-				this.getNavigator().clearPath();
+			if (getCombat() == PASSIF && this.getAttackTarget() != null)
+				this.setAttackTarget(null);
+			if (!this.isBeingRidden()) {
+				if (getMode() == RESTER) {
+					this.getNavigator().clearPath();
+					this.setMotion(0, this.getMotion().y, 0);
+				}
+				if (getMode() == SUIVRE_VOL && estMontable())
+					suivreEnVol();
+				else if (this.hasNoGravity())
+					this.setNoGravity(false);
+			}
 			// crache son souffle sur ses ennemis quand personne ne le monte
 			LivingEntity cible = this.getAttackTarget();
 			if (!this.isBeingRidden() && cible != null && cible.isAlive() && this.recharge == 0 && estMontable() && getMode() != RESTER
@@ -522,6 +652,40 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 				this.faceEntity(cible, 360, 360);
 				souffleVers(cible.getPositionVec().add(0, cible.getHeight() / 2, 0).subtract(this.getPositionVec().add(0, 90 / 16.0 * echelle(), 0))
 						.normalize());
+			}
+		}
+
+		/** Vole a cote de son maitre (ou autour de sa cible). */
+		private void suivreEnVol() {
+			LivingEntity maitre = this.getOwner();
+			if (maitre == null || maitre.world != this.world)
+				return;
+			this.getNavigator().clearPath();
+			LivingEntity cible = this.getAttackTarget();
+			Vector3d but;
+			if (cible != null && cible.isAlive()) {
+				double a = this.ticksExisted * 0.03;
+				but = cible.getPositionVec().add(Math.cos(a) * 9, 7, Math.sin(a) * 9);
+			} else {
+				double a = this.ticksExisted * 0.02;
+				but = maitre.getPositionVec().add(Math.cos(a) * 6, 5 + 3 * croissance(), Math.sin(a) * 6);
+			}
+			if (this.getDistanceSq(maitre) > 60 * 60) {
+				this.setPositionAndUpdate(maitre.getPosX(), maitre.getPosY() + 6, maitre.getPosZ());
+				return;
+			}
+			this.setNoGravity(true);
+			this.fallDistance = 0;
+			Vector3d dir = but.subtract(this.getPositionVec());
+			double l = dir.length();
+			Vector3d voulu = l < 0.5 ? Vector3d.ZERO : dir.scale(Math.min(0.8, l * 0.25) / l);
+			this.setMotion(this.getMotion().scale(0.8).add(voulu.scale(0.2)));
+			Vector3d regard = cible != null ? cible.getPositionVec().subtract(this.getPositionVec()) : dir;
+			if (regard.x * regard.x + regard.z * regard.z > 0.04) {
+				float yaw = (float) (MathHelper.atan2(regard.z, regard.x) * (180F / Math.PI)) - 90F;
+				this.rotationYaw = this.rotationYaw + MathHelper.clamp(MathHelper.wrapDegrees(yaw - this.rotationYaw), -10F, 10F);
+				this.renderYawOffset = this.rotationYaw;
+				this.rotationYawHead = this.rotationYaw;
 			}
 		}
 
@@ -539,7 +703,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 				event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.HOLD_ON_LAST_FRAME));
 				return PlayState.CONTINUE;
 			}
-			if (!this.onGround && !this.isInWater() && (this.isBeingRidden() || this.getMotion().y < -0.15)) {
+			if (!this.onGround && !this.isInWater() && (this.isBeingRidden() || this.hasNoGravity() || this.getMotion().y < -0.15)) {
 				event.getController().setAnimation(new AnimationBuilder().addAnimation("fly", EDefaultLoopTypes.LOOP));
 				return PlayState.CONTINUE;
 			}

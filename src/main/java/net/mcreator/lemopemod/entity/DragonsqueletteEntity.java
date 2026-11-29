@@ -1,4 +1,3 @@
-
 package net.mcreator.lemopemod.entity;
 
 import software.bernie.geckolib3.core.manager.AnimationFactory;
@@ -10,65 +9,56 @@ import software.bernie.geckolib3.core.builder.AnimationBuilder;
 import software.bernie.geckolib3.core.PlayState;
 import software.bernie.geckolib3.core.IAnimatable;
 
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.fml.network.FMLPlayMessages;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.common.MinecraftForge;
 
 import net.minecraft.world.gen.Heightmap;
-import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.world.World;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvents;
 import net.minecraft.util.DamageSource;
+import net.minecraft.particles.ParticleTypes;
+import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.network.datasync.DataSerializers;
+import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.IPacket;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.Item;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.monster.MonsterEntity;
-import net.minecraft.entity.ai.goal.SwimGoal;
-import net.minecraft.entity.ai.goal.RangedAttackGoal;
-import net.minecraft.entity.ai.goal.RandomWalkingGoal;
 import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
-import net.minecraft.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.MobEntity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.CreatureEntity;
 import net.minecraft.entity.CreatureAttribute;
 
-import net.mcreator.lemopemod.procedures.DragonsqueletteChaqueMiseAJourDeTickDeLentiteProcedure;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
-import net.mcreator.lemopemod.item.SouflededragonsquelettiqueItem;
-import net.mcreator.lemopemod.entity.renderer.DragonsqueletteRenderer;
+import net.mcreator.lemopemod.dragon.DragonBossIA;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-import java.util.stream.Stream;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.AbstractMap;
-
+/**
+ * Le Dragon Squelette (boss). Nouveau modele (Dragon Squelette Royal) et nouveau combat :
+ * il vole, pique, se cache dans le ciel, atterrit en ecrasant le sol, attrape le joueur,
+ * mord, fouette de la queue et crache son souffle d'ames. Voir dragon/DragonBossIA.
+ * Easter egg : nomme-le « Ancien » avec une etiquette pour revoir l'ancien modele.
+ */
 @Lemopemodv2ModElements.ModElement.Tag
 public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).immuneToFire()
-			.size(7f, 3f)).build("dragonsquelette").setRegistryName("dragonsquelette");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).setCustomClientFactory(CustomEntity::new).immuneToFire()
+			.size(7f, 4f)).build("dragonsquelette").setRegistryName("dragonsquelette");
 
 	public DragonsqueletteEntity(Lemopemodv2ModElements instance) {
 		super(instance, 350);
-		FMLJavaModLoadingContext.get().getModEventBus().register(new DragonsqueletteRenderer.ModelRegisterHandler());
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
 	}
@@ -76,19 +66,8 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -1, -1, new Item.Properties().group(SquelettetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, 0x2a2233, 0xd6ccb2, new Item.Properties().group(SquelettetabsItemGroup.tab))
 				.setRegistryName("dragonsquelette_spawn_egg"));
-	}
-
-	@SubscribeEvent
-	public void addFeatureToBiomes(BiomeLoadingEvent event) {
-		boolean biomeCriteria = false;
-		if (new ResourceLocation("lemopemodv2:valse_macabre").equals(event.getName()))
-			biomeCriteria = true;
-		if (!biomeCriteria)
-			return;
-		// boss : apparait seulement dans son arene (plus au hasard dans la nature)
-		// event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(entity, 1, 1, 1));
 	}
 
 	@Override
@@ -100,38 +79,67 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
-			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.2);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 900);
-			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 0);
-			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 32);
-			event.put(entity, ammma.create());
+			event.put(entity, attributs().create());
 		}
 	}
 
-	public static class CustomEntity extends CreatureEntity implements IRangedAttackMob, IAnimatable {
-		private AnimationFactory factory = new AnimationFactory(this);
-		public String animationprocedure = "empty";
-		private boolean swinging;
-		private long lastSwing;
+	public static AttributeModifierMap.MutableAttribute attributs() {
+		AttributeModifierMap.MutableAttribute a = MobEntity.func_233666_p_();
+		a = a.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.28);
+		a = a.createMutableAttribute(Attributes.MAX_HEALTH, 900);
+		a = a.createMutableAttribute(Attributes.ARMOR, 10);
+		a = a.createMutableAttribute(Attributes.ATTACK_DAMAGE, 20);
+		a = a.createMutableAttribute(Attributes.FOLLOW_RANGE, 64);
+		a = a.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+		return a;
+	}
+
+	public static class CustomEntity extends CreatureEntity implements IAnimatable {
+		private static final DataParameter<Boolean> VOL = EntityDataManager.createKey(CustomEntity.class, DataSerializers.BOOLEAN);
+		private static final DataParameter<Byte> ACTION = EntityDataManager.createKey(CustomEntity.class, DataSerializers.BYTE);
+		public static final byte RIEN = 0, MORSURE = 1, QUEUE = 2, SOUFFLE = 3, PIQUE = 4, RUGIT = 5, SAISIT = 6;
+		private static final String[] ANIMS = {"", "attack", "tail", "breath", "dive", "roar", "grab"};
+
+		private final AnimationFactory factory = new AnimationFactory(this);
+		public final DragonBossIA ia = new DragonBossIA(this);
+		private byte actionJouee = RIEN;
 
 		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
 			this(entity, world);
 		}
 
-		public CustomEntity(EntityType<CustomEntity> type, World world) {
+		@SuppressWarnings({"unchecked", "rawtypes"})
+		public CustomEntity(EntityType type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 400;
+			this.experienceValue = 400;
+			this.stepHeight = 2.0F;
 			setNoAI(false);
 			enablePersistence();
 		}
 
 		@Override
-		public void livingTick() {
-			super.livingTick();
-			this.updateArmSwingProgress();
+		protected void registerData() {
+			super.registerData();
+			this.dataManager.register(VOL, false);
+			this.dataManager.register(ACTION, RIEN);
+		}
+
+		public boolean enVol() {
+			return this.dataManager.get(VOL);
+		}
+
+		public void setVol(boolean v) {
+			this.dataManager.set(VOL, v);
+			this.setNoGravity(v);
+		}
+
+		public byte getAction() {
+			return this.dataManager.get(ACTION);
+		}
+
+		public void setAction(byte a) {
+			this.dataManager.set(ACTION, a);
 		}
 
 		@Override
@@ -141,25 +149,16 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		protected void registerGoals() {
-			super.registerGoals();
-			this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 2, true) {
-				@Override
-				protected double getAttackReachSqr(LivingEntity entity) {
-					return (double) (4.0 + entity.getWidth() * entity.getWidth());
-				}
-			});
-			this.goalSelector.addGoal(2, new RandomWalkingGoal(this, 1));
-			this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
-			this.goalSelector.addGoal(4, new LookRandomlyGoal(this));
-			this.goalSelector.addGoal(5, new SwimGoal(this));
-			this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, PlayerEntity.class, false, false));
-			this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, CreatureEntity.class, false, false));
-			this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.25, 20, 10) {
-				@Override
-				public boolean shouldContinueExecuting() {
-					return this.shouldExecute();
-				}
-			});
+			this.goalSelector.addGoal(1, ia.but());
+			this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, false, false));
+		}
+
+		@Override
+		public void livingTick() {
+			super.livingTick();
+			if (!this.world.isRemote)
+				ia.tick();
 		}
 
 		@Override
@@ -173,13 +172,18 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
-		public double getMountedYOffset() {
-			return super.getMountedYOffset() + 15;
+		public boolean onLivingFall(float distance, float damageMultiplier) {
+			return false;
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getAmbientSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.ender_dragon.growl"));
+			return SoundEvents.ENTITY_ENDER_DRAGON_GROWL;
+		}
+
+		@Override
+		public int getTalkInterval() {
+			return 300;
 		}
 
 		@Override
@@ -189,7 +193,7 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		protected float getSoundVolume() {
-			return 2.5F;
+			return 3.0F;
 		}
 
 		@Override
@@ -220,115 +224,79 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public net.minecraft.util.SoundEvent getHurtSound(DamageSource ds) {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.ender_dragon.hurt"));
+			return SoundEvents.ENTITY_ENDER_DRAGON_HURT;
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getDeathSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.ender_dragon.death"));
+			return SoundEvents.ENTITY_ENDER_DRAGON_DEATH;
 		}
 
 		@Override
 		public boolean attackEntityFrom(DamageSource source, float amount) {
-			if (source == DamageSource.FALL)
+			if (source == DamageSource.FALL || source == DamageSource.DROWN || source == DamageSource.LIGHTNING_BOLT || source.isExplosion()
+					|| source == DamageSource.ANVIL || source == DamageSource.DRAGON_BREATH || source == DamageSource.WITHER
+					|| source == DamageSource.IN_WALL || source == DamageSource.CRAMMING || source.getDamageType().equals("witherSkull"))
 				return false;
-			if (source == DamageSource.DROWN)
-				return false;
-			if (source == DamageSource.LIGHTNING_BOLT)
-				return false;
-			if (source.isExplosion())
-				return false;
-			if (source == DamageSource.ANVIL)
-				return false;
-			if (source == DamageSource.DRAGON_BREATH)
-				return false;
-			if (source == DamageSource.WITHER)
-				return false;
-			if (source.getDamageType().equals("witherSkull"))
-				return false;
-			return super.attackEntityFrom(source, amount);
+			boolean r = super.attackEntityFrom(source, amount);
+			if (r && !this.world.isRemote)
+				ia.blesse(amount);
+			return r;
 		}
 
+		/** La mort dure 3 secondes pour laisser jouer l'animation d'effondrement. */
 		@Override
-		public void baseTick() {
-			super.baseTick();
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
-
-			// ancien comportement remplace par LemopeBossMMO (invocations sans limite, gros lag)
-			if (false) DragonsqueletteChaqueMiseAJourDeTickDeLentiteProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z), new AbstractMap.SimpleEntry<>("entity", entity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+		protected void onDeathUpdate() {
+			if (this.deathTime == 0 && !this.world.isRemote) {
+				ia.lacher();
+				setVol(false);
+			}
+			++this.deathTime;
+			if (this.deathTime == 60) {
+				this.remove();
+				for (int i = 0; i < 40; ++i)
+					this.world.addParticle(ParticleTypes.SOUL, this.getPosXRandom(2.0D), this.getPosYRandom(), this.getPosZRandom(2.0D), 0, 0.05, 0);
+			}
 		}
 
-		public void attackEntityWithRangedAttack(LivingEntity target, float flval) {
-			SouflededragonsquelettiqueItem.shoot(this, target);
-		}
-
-		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
-			if (this.animationprocedure.equals("empty")) {
-				if (event.isMoving()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.dead) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSprinting()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sprint", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSneaking()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sneak", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
+		// ------------------------------------------------------------ animations
+		private <E extends IAnimatable> PlayState mouvement(AnimationEvent<E> event) {
+			if (this.dead || this.getHealth() <= 0) {
+				event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.HOLD_ON_LAST_FRAME));
 				return PlayState.CONTINUE;
 			}
-			return PlayState.STOP;
-		}
-
-		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {
-			if (getSwingProgress(event.getPartialTick()) > 0f && !this.swinging) {
-				this.swinging = true;
-				this.lastSwing = world.getGameTime();
-			}
-			if (this.swinging && this.lastSwing + 15L <= world.getGameTime()) {
-				this.swinging = false;
-			}
-			if (this.swinging && event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-				event.getController().markNeedsReload();
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("attack", EDefaultLoopTypes.PLAY_ONCE));
+			if (enVol()) {
+				event.getController().setAnimation(new AnimationBuilder().addAnimation("fly", EDefaultLoopTypes.LOOP));
 				return PlayState.CONTINUE;
 			}
+			if (event.isMoving()) {
+				event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
+				return PlayState.CONTINUE;
+			}
+			event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 
-		private <E extends IAnimatable> PlayState procedurePredicate(AnimationEvent<E> event) {
-			if (!(this.animationprocedure.equals("empty"))
-					&& event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-				event.getController().setAnimation(new AnimationBuilder().addAnimation(this.animationprocedure, EDefaultLoopTypes.PLAY_ONCE));
-				if (event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-					this.animationprocedure = "empty";
-					event.getController().markNeedsReload();
-				}
+		private <E extends IAnimatable> PlayState actionAnim(AnimationEvent<E> event) {
+			byte a = getAction();
+			if (this.dead || a == RIEN || a >= ANIMS.length) {
+				this.actionJouee = RIEN;
+				event.getController().markNeedsReload();
+				return PlayState.STOP;
 			}
+			if (a != this.actionJouee) {
+				this.actionJouee = a;
+				event.getController().markNeedsReload();
+			}
+			boolean boucle = a == PIQUE || a == SAISIT;
+			event.getController().setAnimation(new AnimationBuilder().addAnimation(ANIMS[a], boucle ? EDefaultLoopTypes.LOOP : EDefaultLoopTypes.PLAY_ONCE));
 			return PlayState.CONTINUE;
 		}
 
 		@Override
 		public void registerControllers(AnimationData data) {
-			data.addAnimationController(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-			data.addAnimationController(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-			data.addAnimationController(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+			data.addAnimationController(new AnimationController<>(this, "movement", 6, this::mouvement));
+			data.addAnimationController(new AnimationController<>(this, "action", 3, this::actionAnim));
 		}
 
 		@Override

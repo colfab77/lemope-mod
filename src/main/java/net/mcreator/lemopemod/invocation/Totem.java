@@ -45,10 +45,13 @@ public final class Totem {
 			return false;
 		}
 		fermier.getPersistentData().putLong(Invocations.ZONE, pos.toLong());
-		if (w.isAirBlock(pos) && w.getBlockState(pos.down()).isSolid()) {
+		if (w.isAirBlock(pos) && w.isAirBlock(pos.up()) && w.getBlockState(pos.down()).isSolid()) {
+			// le totem : un pilier d'os surmonté d'un crâne
+			w.setBlockState(pos, Blocks.BONE_BLOCK.getDefaultState(), 3);
+			pos = pos.up();
 			w.setBlockState(pos, Blocks.SKELETON_SKULL.getDefaultState().with(SkullBlock.ROTATION, fermier.getRNG().nextInt(16)), 3);
 			fermier.getPersistentData().putLong(TOTEM, pos.toLong());
-			fermier.setPosition(pos.getX() + 1.5, pos.getY(), pos.getZ() + 0.5);
+			fermier.setPosition(pos.getX() + 1.5, pos.getY() - 1, pos.getZ() + 0.5);
 			w.playSound(null, pos, SoundEvents.BLOCK_BONE_BLOCK_PLACE, SoundCategory.BLOCKS, 1F, 0.6F);
 			((ServerWorld) w).spawnParticle(ParticleTypes.SOUL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 15, 0.3, 0.3, 0.3, 0.02);
 		}
@@ -62,8 +65,11 @@ public final class Totem {
 		if (!fermier.getPersistentData().contains(TOTEM))
 			return;
 		BlockPos p = BlockPos.fromLong(fermier.getPersistentData().getLong(TOTEM));
-		if (fermier.world.getBlockState(p).getBlock() == Blocks.SKELETON_SKULL)
+		if (fermier.world.getBlockState(p).getBlock() == Blocks.SKELETON_SKULL) {
 			fermier.world.removeBlock(p, false);
+			if (fermier.world.getBlockState(p.down()).getBlock() == Blocks.BONE_BLOCK)
+				fermier.world.removeBlock(p.down(), false);
+		}
 		fermier.getPersistentData().remove(TOTEM);
 	}
 

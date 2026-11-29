@@ -63,7 +63,7 @@ public class LemopeBoss {
 		BOSS.put("trexsquelettique", new Boss("Le T-Rex Squelettique", "Un prédateur que même la mort n'a pas arrêté",
 				"lemopemodv2:loupssquelettique", "entity.ravager.roar"));
 		BOSS.put("dragonsquelette", new Boss("Le Dragon Squelette", "Ses ailes d'os ont obscurci le ciel d'Arcanum Mortem",
-				"lemopemodv2:dragonsquelettiqueinvocation", "entity.ender_dragon.growl"));
+				null, "entity.ender_dragon.growl")); // plus de petits dragons appeles en renfort
 		BOSS.put("reinedessquelettes", new Boss("La Reine des Squelettes", "Elle règne sur les morts au nom de l'Empereur",
 				"lemopemodv2:squeletteavecepeealpha", "entity.evoker.prepare_summon"));
 		BOSS.put("empereurdessquelettes", new Boss("L'Empereur des Squelettes", "Le maître d'Arcanum Mortem s'éveille",
