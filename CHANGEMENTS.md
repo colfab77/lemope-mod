@@ -125,3 +125,37 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Il faut rester 3 secondes dans le portail ; à l'arrivée il faut en sortir avant de pouvoir le reprendre (plus d'aller-retour en boucle).
 - On revient à l'endroit d'où on est parti, au lieu du point d'apparition du monde.
 - Un portail de retour est posé à l'arrivée s'il n'y en a pas déjà un tout près (avant : un seul pour tout le monde, une seule fois).
+
+## Invocations plus malignes, carrosse et boss
+
+### Commander ses invocations (accroupi + clic droit, main vide)
+- **Squelette fermier** : fixe sa zone de travail là où il se trouve (12 × 12 blocs). Il récolte les cultures mûres,
+  replante aussitôt, sème la terre labourée vide, laboure l'herbe et la terre près de l'eau, et range la récolte
+  dans un coffre posé dans sa zone (sinon il la laisse par terre). S'il s'éloigne, il revient.
+- **Squelettes soldats (I, II, III) et loups** : 3 modes, dans l'ordre :
+  - *Escorte* : suit son maître et le protège (comme avant) ;
+  - *Défense* : garde l'endroit où on l'a mis, chasse les monstres qui approchent, puis revient à son poste ;
+  - *Attaque* : chasse tous les monstres autour de son maître.
+  Ils n'attaquent jamais les autres invocations, ni les creepers, et ne poursuivent plus un ennemi trop loin.
+- **Dragon compagnon** : 4 modes d'attaque : *Équilibré* (morsure + souffle), *Corps à corps*, *Souffle à distance*, *Passif*.
+- Seul le maître peut changer le mode. Le mode est gardé à la sauvegarde.
+
+### Apparition des invocations
+- Elles sortent de terre devant le joueur (plus dans ses pieds) et lui sont liées tout de suite.
+
+### Carrosse
+- Clic droit à l'**arrière** du carrosse : ouvre son coffre (27 cases, sauvegardé). Clic ailleurs : on monte, comme avant.
+- Si le carrosse est détruit, son contenu tombe par terre.
+
+### Boss (fichier `LemopeBossIA`, en plus de leurs attaques spéciales)
+- **Menace** : le boss frappe celui qui lui fait le plus mal. Une invocation peut donc tanker pour le joueur.
+- **Territoire** : sans ennemi, il rentre chez lui et se soigne. On ne peut plus l'attirer loin pour tricher.
+- **Anti-perchoir** : s'il est bloqué loin de sa cible pendant 6 secondes, il bondit jusqu'à elle (sauf boss volants).
+- **Furie** à 25 % de vie : plus rapide, régénère un peu, message à l'écran.
+
+### Roue des sorts du bâton nécromancien
+- Le clic droit du bâton a maintenant **4 emplacements de sort**. Touche **R** (réglable dans les touches) : sort suivant ; **maj + R** : sort précédent.
+  Il faut tenir le bâton. Le sort actif s'affiche en bas de l'écran et dans le HUD (icône du clic droit).
+- Pour remplir la roue : choisir l'emplacement avec R, puis lier un livre dans la case « clic droit » de la fenêtre du bâton, comme avant.
+- Le maj + clic droit garde son sort fixe : on a donc 5 sorts sous la main.
+- La roue est gardée même après la mort.
