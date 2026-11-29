@@ -97,6 +97,5 @@ public class PierredepassageItem extends Lemopemodv2ModElements.ModElement {
 			if (selected || p.getHeldItemOffhand() == stack)
 				net.mcreator.lemopemod.outils.PierrePassage.creuser(p, (int) world.getGameTime());
 		}
-		}
 	}
 }
