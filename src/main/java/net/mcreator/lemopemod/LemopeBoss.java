@@ -69,13 +69,13 @@ public class LemopeBoss {
 		BOSS.put("empereurdessquelettes", new Boss("L'Empereur des Squelettes", "Le maître d'Arcanum Mortem s'éveille",
 				"lemopemodv2:squeletteavecepeealpha", "entity.wither.spawn"));
 		BOSS.put("papillongeantboss", new Boss("Le Papillon Géant", "La reine des ailes protège son nid", null, "entity.phantom.swoop"));
-		BOSS.get("magesqueletique").musique = "music.nether.soul_sand_valley";
+		BOSS.get("magesqueletique").musique = "lemopemodv2:boss_mage";
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
-		BOSS.get("geantsquelette").musique = "music.nether.basalt_deltas";
-		BOSS.get("trexsquelettique").musique = "music.nether.basalt_deltas";
-		BOSS.get("dragonsquelette").musique = "music.dragon";
-		BOSS.get("reinedessquelettes").musique = "music.dragon";
-		BOSS.get("empereurdessquelettes").musique = "music.dragon";
+		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";
+		BOSS.get("trexsquelettique").musique = "lemopemodv2:boss_bete";
+		BOSS.get("dragonsquelette").musique = "lemopemodv2:boss_bete";
+		BOSS.get("reinedessquelettes").musique = "lemopemodv2:boss_reine";
+		BOSS.get("empereurdessquelettes").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
 	}
 
@@ -116,12 +116,17 @@ public class LemopeBoss {
 		if (e.world.isRemote || e.ticksExisted % 10 != 0)
 			return;
 		Boss b = boss(e);
-		if (b == null || e.getPersistentData().getBoolean(TAG_INTRO))
+		if (b == null)
 			return;
+		if (e.getPersistentData().getBoolean(TAG_INTRO)) {
+			relancerMusique(e, b);
+			return;
+		}
 		List<ServerPlayerEntity> proches = joueursProches(e, 20);
 		if (proches.isEmpty())
 			return;
 		e.getPersistentData().putBoolean(TAG_INTRO, true);
+		e.getPersistentData().putLong("lemope_musique_fin", e.world.getGameTime() + duree(b));
 		SoundEvent musique = b.musique != null ? son(b.musique) : null;
 		for (ServerPlayerEntity p : joueursProches(e, 48)) {
 			titre(p, "§4§l" + b.titre, "§7§o" + b.histoire);
@@ -136,6 +141,43 @@ public class LemopeBoss {
 			e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), s, SoundCategory.HOSTILE, 3.0F, 0.8F);
 		if (e.world instanceof ServerWorld)
 			((ServerWorld) e.world).spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 25, 1.5, 1.5, 1.5, 0.05);
+	}
+
+	/** Duree du morceau en ticks (les morceaux font 42 a 51 s). */
+	private static long duree(Boss b) {
+		if (b.musique == null)
+			return 20 * 60;
+		switch (b.musique) {
+			case "lemopemodv2:boss_empereur" :
+				return 1018;
+			case "lemopemodv2:boss_reine" :
+				return 908;
+			case "lemopemodv2:boss_bete" :
+				return 840;
+			case "lemopemodv2:boss_mage" :
+				return 960;
+			default :
+				return 20 * 60;
+		}
+	}
+
+	/** Relance la musique du boss a la fin du morceau, tant qu'un joueur combat a proximite. */
+	private static void relancerMusique(LivingEntity e, Boss b) {
+		if (b.musique == null || !b.musique.startsWith("lemopemodv2:"))
+			return;
+		long t = e.world.getGameTime();
+		long fin = e.getPersistentData().getLong("lemope_musique_fin");
+		if (t < fin)
+			return;
+		List<ServerPlayerEntity> proches = joueursProches(e, 40);
+		if (proches.isEmpty())
+			return;
+		SoundEvent s = son(b.musique);
+		if (s == null)
+			return;
+		for (ServerPlayerEntity p : proches)
+			p.playSound(s, SoundCategory.RECORDS, 4.0F, 1.0F);
+		e.getPersistentData().putLong("lemope_musique_fin", t + duree(b));
 	}
 
 	/** Deuxieme phase : a mi-vie, le boss devient plus fort et appelle des serviteurs. */
