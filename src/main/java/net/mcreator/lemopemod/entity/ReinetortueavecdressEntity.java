@@ -190,15 +190,7 @@ public class ReinetortueavecdressEntity extends Lemopemodv2ModElements.ModElemen
 		@Override
 		public void baseTick() {
 			super.baseTick();
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
-
-			ReinetortueavecdressChaqueMiseAJourDeTickDeLentiteProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+			net.mcreator.lemopemod.tortue.ComportementTortue.reineEnGuerreTick(this);
 		}
 
 		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {

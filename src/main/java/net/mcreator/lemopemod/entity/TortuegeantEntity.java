@@ -125,6 +125,12 @@ public class TortuegeantEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
+		public void livingTick() {
+			super.livingTick();
+			net.mcreator.lemopemod.tortue.ComportementTortue.tickColere(this);
+		}
+
+		@Override
 		protected void registerGoals() {
 			super.registerGoals();
 			this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, false) {
@@ -138,7 +144,7 @@ public class TortuegeantEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(4, new LookRandomlyGoal(this));
 			this.goalSelector.addGoal(5, new SwimGoal(this));
 			this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, TribulonEntity.CustomEntity.class, false, false));
-			this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, PlayerEntity.class, false, false));
+			this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, PlayerEntity.class, 10, true, false, net.mcreator.lemopemod.tortue.ComportementTortue.CIBLE_JOUEUR));
 		}
 
 		@Override

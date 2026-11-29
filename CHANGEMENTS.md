@@ -125,3 +125,18 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Il faut rester 3 secondes dans le portail ; à l'arrivée il faut en sortir avant de pouvoir le reprendre (plus d'aller-retour en boucle).
 - On revient à l'endroit d'où on est parti, au lieu du point d'apparition du monde.
 - Un portail de retour est posé à l'arrivée s'il n'y en a pas déjà un tout près (avant : un seul pour tout le monde, une seule fois).
+
+## Tribu des Tortues : comportement revu
+- Les gardes hostiles et la tortue géante n'attaquent plus d'eux-mêmes les **membres de la tribu**. Ils visent d'abord les Tribulons.
+- Une tortue paisible ne devient hostile que si un être vivant (joueur, monstre) la frappe. Une chute, un cactus ou un Tribulon ne la change plus : elle se défend normalement.
+- Elle garde sa vie et son nom en changeant, vise son agresseur et **appelle à l'aide** les tortues à 12 blocs autour.
+- Plus de contagion : avant, une tortue paisible à 2 blocs d'un garde hostile devenait hostile, et tout le village finissait par l'être.
+- **La Reine** passe en tenue de guerre seulement si on l'attaque. Elle garde sa vie (avant : vie remise au max) et appelle 2 gardes. Ensuite, elle appelle un garde toutes les 20 s au plus, seulement pendant le combat, avec 6 gardes au maximum autour d'elle. Avant : un garde toutes les ~65 s, pour toujours, sans limite.
+- **Retour au calme** : une tortue fâchée par un coup redevient paisible après 1 minute sans cible.
+- Le marchand apparaît seul ou à deux, comme une créature paisible, sur l'herbe (avant : par 4, comme un monstre).
+- Les villages tortues sont 3 fois plus fréquents.
+
+## Monde (Arcanum Mortem)
+- Le village Flake et le Roi Flake apparaissent dans la neige (Froid Hiver), plus dans le Sanctuaire Verdoyant.
+- L'Empereur, la Reine squelette et le Dragon squelette n'apparaissent plus au hasard dans la nature, seulement dans leurs arènes.
+- Des papillons volent maintenant dans la forêt de cerisiers, la forêt de bambous et le Royaume du Dieu-Dragon, qui étaient vides.
