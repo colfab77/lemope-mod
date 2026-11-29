@@ -16,9 +16,14 @@ public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends Anima
 	private final ResourceLocation geo, texture, anim;
 
 	public LemopeBossModel(String nom) {
+		this(nom, nom);
+	}
+
+	/** Plusieurs modeles peuvent partager le meme fichier d'animations (ex. les papillons geants). */
+	public LemopeBossModel(String nom, String animations) {
 		this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
 		this.texture = new ResourceLocation("lemopemodv2", "textures/entities/" + nom + ".png");
-		this.anim = new ResourceLocation("lemopemodv2", "animations/" + nom + ".animation.json");
+		this.anim = new ResourceLocation("lemopemodv2", "animations/" + animations + ".animation.json");
 	}
 
 	@Override

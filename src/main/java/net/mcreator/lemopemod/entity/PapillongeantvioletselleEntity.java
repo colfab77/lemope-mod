@@ -92,12 +92,12 @@ public class PapillongeantvioletselleEntity extends Lemopemodv2ModElements.ModEl
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
-			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 150);
+			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.33);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 130);
 			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
 			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 3);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
-			ammma = ammma.createMutableAttribute(Attributes.FLYING_SPEED, 0.3);
+			ammma = ammma.createMutableAttribute(Attributes.FLYING_SPEED, 0.36);
 			event.put(entity, ammma.create());
 		}
 	}
@@ -105,6 +105,15 @@ public class PapillongeantvioletselleEntity extends Lemopemodv2ModElements.ModEl
 	public static class CustomEntity extends TameableEntity implements IAnimatable {
 		private AnimationFactory factory = new AnimationFactory(this);
 		public String animationprocedure = "empty";
+
+		/** Le pouvoir de l'espece (touche R) joue l'animation "pouvoir" chez les joueurs. */
+		@Override
+		public void handleStatusUpdate(byte id) {
+			if (id == net.mcreator.lemopemod.papillon.PapillonPouvoirs.ANIM_POUVOIR)
+				this.animationprocedure = "pouvoir";
+			else
+				super.handleStatusUpdate(id);
+		}
 		private boolean swinging;
 		private long lastSwing;
 

@@ -65,7 +65,38 @@ def trex(dossier):
         apercus.grand('trex', m, img, glow, dossier, yaw=50)
 
 
-QUOI = {'empereur': empereur, 'trex': trex}
+ANCIENS_PAPILLONS = {'bleu': 'texture_papillon_geant_bleu', 'vert': 'texture_papillon_geant_vert', 'violet': 'texture_papillon_geant_violet',
+                     'noir': 'texture_papillon_geant_noir', 'boss': 'texture_papillon_geant_boss'}
+NOMS_PAPILLONS = {'bleu': 'le Morpho de givre', 'vert': 'la Luna des prairies', 'violet': 'le Paon arcanique', 'noir': 'le Sphinx de la nuit',
+                  'boss': 'la Reine des ailes'}
+
+
+def papillons(dossier):
+    import papillon as mod
+    import anim_papillon
+    An = anim_papillon.build()
+    ecrire_anims('papillon_geant_v2', An)
+    for e in mod.VARIANTES:
+        for selle in ((False, True) if e != 'boss' else (False,)):
+            nom = 'papillon_%s%s' % (e, '_selle' if selle else '')
+            m = mod.build(e, selle)
+            img, glow = ecrire(nom, m, (6, 3))
+            if dossier and not selle:
+                import apercus
+                apercus.comparaison(nom, m, img, glow, 'papillon_geant', ANCIENS_PAPILLONS[e] + '.png',
+                                    ('Ancien papillon ' + e, 'Nouveau : ' + NOMS_PAPILLONS[e]), dossier,
+                                    vues=(('dessus', 25, 55), ('trois_quarts', 40, 25)))
+                apercus.planche(nom, m, img, glow, An, [
+                    ('idle', 0.0, 'Ailes levees'), ('idle', 0.6, 'Ailes baissees'), ('walk', 0.15, 'Vol'),
+                    ('attack', 0.3, 'Attaque'), ('pouvoir', 0.5, 'Pouvoir (touche R)'), ('death', 2.0, 'Mort')], dossier,
+                    yaw=35, pitch=30, suffixe='poses')
+                apercus.grand(nom, m, img, glow, dossier, yaw=30, pitch=35, taille=(1400, 1000))
+            if dossier and selle:
+                import apercus
+                apercus.grand(nom, m, img, glow, dossier, yaw=150, pitch=35, taille=(1400, 1000))
+
+
+QUOI = {'empereur': empereur, 'trex': trex, 'papillons': papillons}
 
 
 def main():

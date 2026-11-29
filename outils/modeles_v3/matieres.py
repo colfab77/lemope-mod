@@ -311,3 +311,36 @@ def paint_face(img, glow, c, f, u, v, w, h):
 
 
 texture.paint_face = paint_face
+
+for nom, col in (('bande_bleu', (40, 90, 200)), ('bande_vert', (150, 210, 130)), ('bande_violet', (120, 40, 160)),
+                 ('bande_noir', (200, 80, 30)), ('bande_boss', (230, 140, 30)), ('fourrure_vert', (200, 220, 180)),
+                 ('fourrure_bleu', (70, 80, 110)), ('fourrure_violet', (80, 50, 90)), ('fourrure_noir', (40, 34, 34)),
+                 ('fourrure_boss', (90, 60, 40))):
+    texture.PAL[nom] = col
+    NOUVEAU[nom] = col
+
+
+_paint2 = texture.paint_face
+
+
+def paint_face2(img, glow, c, f, u, v, w, h):
+    if c.mat.startswith('fourrure_'):
+        c_mat = c.mat
+        texture.PAL['fourrure'] = texture.PAL[c_mat]
+        c.mat = 'fourrure'
+        _paint2(img, glow, c, f, u, v, w, h)
+        c.mat = c_mat
+        texture.PAL['fourrure'] = NOUVEAU['fourrure']
+        return
+    if c.mat.startswith('bande_'):
+        c_mat = c.mat
+        texture.PAL['chitine'] = texture.PAL[c_mat]
+        c.mat = 'chitine'
+        _paint2(img, glow, c, f, u, v, w, h)
+        c.mat = c_mat
+        texture.PAL['chitine'] = NOUVEAU['chitine']
+        return
+    return _paint2(img, glow, c, f, u, v, w, h)
+
+
+texture.paint_face = paint_face2
