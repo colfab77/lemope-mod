@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererManager;
 
 import net.mcreator.lemopemod.entity.MoutonverdoyantTonduEntity;
 
-/** Le Mouton verdoyant tondu (nouveau modele GeckoLib). L'ancien modele Java est dans l'historique git. */
+/** Le Mouton verdoyant tondu : V2 fidele au modele du joueur (voir outils/modeles_v3/v2.py). */
 @OnlyIn(Dist.CLIENT)
 public class MoutonverdoyantTonduRenderer extends LemopeBossRenderer<MoutonverdoyantTonduEntity.CustomEntity> {
 	public MoutonverdoyantTonduRenderer(EntityRendererManager renderManager) {

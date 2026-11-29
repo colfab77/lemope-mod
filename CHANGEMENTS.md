@@ -365,3 +365,21 @@ Fabriqués par `outils/modeles_v3/fabriquer.py` (même boîte à outils que le D
 - **Bonus, plus jolis** : l'**Igrogne** devient un vrai tigre à dents de sabre (rayures, crinière de pics sur le dos, bond toutes griffes dehors),
   le **Beezdardar** une abeille géante (yeux rouges lumineux, 4 ailes qui vibrent, dard qui pique par-dessous),
   le **Mouton verdoyant** porte une toison de mousse fleurie et des cornes de bois (il broute ; tondu, il ne garde qu'un duvet de mousse).
+
+## V2 fidèles : Empereur, Reine tortue, Igrogne, Beezdardar, Mouton verdoyant
+Retour du joueur : les nouveaux designs s'éloignaient trop de ses modèles. On repart donc de **ses** modèles (mêmes cubes,
+mêmes couleurs, mêmes noms d'os, ses animations gardées) et on les améliore seulement. Outil : `outils/modeles_v3/v2.py`
+(+ `fidele.py`). Les anciens modèles Java de la Reine tortue et du Mouton sont gardés dans `outils/modeles_v3/anciens/`.
+- Texture redessinée 2 à 4 fois plus fine à partir de la sienne : ombres douces, contours entre les couleurs, petit grain.
+- **Empereur** : couronne d'or à pointes et trois rubis, yeux, rubis et bagues lumineux, côtes en relief, phalanges.
+  Ses animations (repos, marche, attaque, invocation) sont gardées ; ajout de Sentence, Lances d'os, Garde royale,
+  Royaume des morts et mort pour les attaques du boss.
+- **Reine tortue** (avec et sans robe) : carapace bombée à écailles, bord écaillé, petite queue, bague d'or et rubis sur le marteau,
+  gemmes de la couronne lumineuses. Passe en GeckoLib avec de vraies animations (repos, marche, course, coup de sceptre,
+  cachée, nage, chute sur la carapace à la mort). Taille d'origine (hitbox 0,6 × 1,2).
+- **Igrogne** : griffes, crocs, moustaches, yeux lumineux ; ses animations gardées, plus course et mort.
+- **Beezdardar** : dard pointu, collerette de poils, griffes, yeux rouges lumineux ; ses animations gardées, plus course et mort.
+- **Mouton verdoyant** (et tondu) : touffes de laine, anneaux sur les cornes ; animations (il broute, marche à 6 pattes, coup de cornes, mort).
+- **Papillons géants** : à l'éclosion, la **couleur est tirée au hasard** (4 couleurs par espèce, gardée quand on met la selle).
+  **Clic droit sur l'œuf avec un iris** bleu, vert ou violet pour choisir l'espèce (sinon elle est au hasard, le noir reste une surprise).
+  Code : `papillon/PapillonEclosion.java`, `papillon/PapillonColore.java`, textures faites par `outils/modeles_v3/couleurs_papillons.py`.

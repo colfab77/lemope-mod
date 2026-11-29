@@ -131,6 +131,9 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					if (entityToSpawn instanceof MobEntity)
 						((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
 								SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
+					if (entityToSpawn instanceof net.mcreator.lemopemod.papillon.PapillonColore && entity instanceof net.mcreator.lemopemod.papillon.PapillonColore)
+						((net.mcreator.lemopemod.papillon.PapillonColore) entityToSpawn)
+								.setCouleur(((net.mcreator.lemopemod.papillon.PapillonColore) entity).getCouleur());
 					world.addEntity(entityToSpawn);
 				}
 				if ((((Entity) world
@@ -174,6 +177,9 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					if (entityToSpawn instanceof MobEntity)
 						((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
 								SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
+					if (entityToSpawn instanceof net.mcreator.lemopemod.papillon.PapillonColore && entity instanceof net.mcreator.lemopemod.papillon.PapillonColore)
+						((net.mcreator.lemopemod.papillon.PapillonColore) entityToSpawn)
+								.setCouleur(((net.mcreator.lemopemod.papillon.PapillonColore) entity).getCouleur());
 					world.addEntity(entityToSpawn);
 				}
 				if ((((Entity) world
@@ -217,6 +223,9 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					if (entityToSpawn instanceof MobEntity)
 						((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
 								SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
+					if (entityToSpawn instanceof net.mcreator.lemopemod.papillon.PapillonColore && entity instanceof net.mcreator.lemopemod.papillon.PapillonColore)
+						((net.mcreator.lemopemod.papillon.PapillonColore) entityToSpawn)
+								.setCouleur(((net.mcreator.lemopemod.papillon.PapillonColore) entity).getCouleur());
 					world.addEntity(entityToSpawn);
 				}
 				if ((((Entity) world
@@ -260,6 +269,9 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					if (entityToSpawn instanceof MobEntity)
 						((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
 								SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
+					if (entityToSpawn instanceof net.mcreator.lemopemod.papillon.PapillonColore && entity instanceof net.mcreator.lemopemod.papillon.PapillonColore)
+						((net.mcreator.lemopemod.papillon.PapillonColore) entityToSpawn)
+								.setCouleur(((net.mcreator.lemopemod.papillon.PapillonColore) entity).getCouleur());
 					world.addEntity(entityToSpawn);
 				}
 				if ((((Entity) world

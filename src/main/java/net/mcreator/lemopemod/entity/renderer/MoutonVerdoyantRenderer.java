@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererManager;
 
 import net.mcreator.lemopemod.entity.MoutonVerdoyantEntity;
 
-/** Le Mouton verdoyant, laine de mousse (nouveau modele GeckoLib). L'ancien modele Java est dans l'historique git. */
+/** Le Mouton verdoyant : V2 fidele au modele du joueur (voir outils/modeles_v3/v2.py). */
 @OnlyIn(Dist.CLIENT)
 public class MoutonVerdoyantRenderer extends LemopeBossRenderer<MoutonVerdoyantEntity.CustomEntity> {
 	public MoutonVerdoyantRenderer(EntityRendererManager renderManager) {

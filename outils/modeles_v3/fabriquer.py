@@ -139,11 +139,19 @@ def bonus(dossier):
             apercus.grand(nom, m, img, glow, dossier, yaw=35, pitch=15, taille=(1000, 1000))
 
 
-QUOI = {'empereur': empereur, 'trex': trex, 'papillons': papillons, 'tortues': tortues, 'bonus': bonus}
+# L'Empereur, la Reine tortue, l'Igrogne, le Beezdardar et le Mouton sont maintenant des V2 fideles
+# aux modeles du joueur : voir v2.py. Leurs anciennes versions « nouveau design » restent ici pour memoire
+# (python3 fabriquer.py empereur --ancien-design) mais ne sont plus fabriquees par defaut.
+QUOI = {'trex': trex, 'papillons': papillons}
+ANCIEN_DESIGN = {'empereur': empereur, 'tortues': tortues, 'bonus': bonus}
 
 
 def main():
     dossier = sys.argv[sys.argv.index('--apercus') + 1] if '--apercus' in sys.argv else None
+    if '--ancien-design' in sys.argv:
+        for n in [a for a in sys.argv[1:] if a in ANCIEN_DESIGN]:
+            ANCIEN_DESIGN[n](dossier)
+        return
     noms = [a for a in sys.argv[1:] if a in QUOI] or list(QUOI)
     for n in noms:
         QUOI[n](dossier)

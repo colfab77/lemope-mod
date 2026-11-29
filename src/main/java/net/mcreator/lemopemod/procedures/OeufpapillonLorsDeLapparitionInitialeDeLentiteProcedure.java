@@ -18,6 +18,7 @@ import net.mcreator.lemopemod.entity.PapillongeantvioletEntity;
 import net.mcreator.lemopemod.entity.PapillongeantvertEntity;
 import net.mcreator.lemopemod.entity.PapillongeantnoirEntity;
 import net.mcreator.lemopemod.entity.PapillongeantbleuEntity;
+import net.mcreator.lemopemod.papillon.PapillonEclosion;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.Random;
@@ -79,47 +80,8 @@ public class OeufpapillonLorsDeLapparitionInitialeDeLentiteProcedure {
 			private void run() {
 				if (!entity.world.isRemote())
 					entity.remove();
-				if (MathHelper.nextInt(new Random(), 1, 4) == 1) {
-					if (world instanceof ServerWorld) {
-						Entity entityToSpawn = new PapillongeantbleuEntity.CustomEntity(PapillongeantbleuEntity.entity, (World) world);
-						entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
-						if (entityToSpawn instanceof MobEntity)
-							((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world,
-									world.getDifficultyForLocation(entityToSpawn.getPosition()), SpawnReason.MOB_SUMMONED, (ILivingEntityData) null,
-									(CompoundNBT) null);
-						world.addEntity(entityToSpawn);
-					}
-				} else if (MathHelper.nextInt(new Random(), 2, 4) == 2) {
-					if (world instanceof ServerWorld) {
-						Entity entityToSpawn = new PapillongeantvertEntity.CustomEntity(PapillongeantvertEntity.entity, (World) world);
-						entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
-						if (entityToSpawn instanceof MobEntity)
-							((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world,
-									world.getDifficultyForLocation(entityToSpawn.getPosition()), SpawnReason.MOB_SUMMONED, (ILivingEntityData) null,
-									(CompoundNBT) null);
-						world.addEntity(entityToSpawn);
-					}
-				} else if (MathHelper.nextInt(new Random(), 3, 4) == 3) {
-					if (world instanceof ServerWorld) {
-						Entity entityToSpawn = new PapillongeantvioletEntity.CustomEntity(PapillongeantvioletEntity.entity, (World) world);
-						entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
-						if (entityToSpawn instanceof MobEntity)
-							((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world,
-									world.getDifficultyForLocation(entityToSpawn.getPosition()), SpawnReason.MOB_SUMMONED, (ILivingEntityData) null,
-									(CompoundNBT) null);
-						world.addEntity(entityToSpawn);
-					}
-				} else {
-					if (world instanceof ServerWorld) {
-						Entity entityToSpawn = new PapillongeantnoirEntity.CustomEntity(PapillongeantnoirEntity.entity, (World) world);
-						entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
-						if (entityToSpawn instanceof MobEntity)
-							((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world,
-									world.getDifficultyForLocation(entityToSpawn.getPosition()), SpawnReason.MOB_SUMMONED, (ILivingEntityData) null,
-									(CompoundNBT) null);
-						world.addEntity(entityToSpawn);
-					}
-				}
+				// espece choisie avec un iris, ou au hasard ; couleur toujours au hasard
+				PapillonEclosion.eclore(world, x, y, z, entity);
 				MinecraftForge.EVENT_BUS.unregister(this);
 			}
 		}.start(world, (int) (MathHelper.nextInt(new Random(), 800, 1200)));
