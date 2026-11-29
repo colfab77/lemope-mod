@@ -21,7 +21,9 @@ import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.function.Supplier;
 
-/** Touche R : ton dragon crache son souffle d'ames quand tu le montes. */
+/**
+ * Quand tu montes ton dragon : clic gauche = morsure, clic droit (ou R) = souffle d'ames.
+ */
 @Lemopemodv2ModElements.ModElement.Tag
 public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	@OnlyIn(Dist.CLIENT)
@@ -46,17 +48,39 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == touche.getKey().getKeyCode()
 				&& mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture)
-			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle());
+			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(1));
+	}
+
+	@SubscribeEvent
+	@OnlyIn(Dist.CLIENT)
+	public void onClick(InputEvent.ClickInputEvent event) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null || !(mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture))
+			return;
+		if (event.isAttack()) {
+			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(0));
+		} else if (event.isUseItem()) {
+			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(1));
+		} else {
+			return;
+		}
+		event.setSwingHand(false);
+		event.setCanceled(true);
 	}
 
 	public static class Souffle {
-		public Souffle() {
+		final int type; // 0 morsure, 1 souffle
+
+		public Souffle(int type) {
+			this.type = type;
 		}
 
 		public Souffle(PacketBuffer buf) {
+			this.type = buf.readByte();
 		}
 
 		public static void encode(Souffle m, PacketBuffer buf) {
+			buf.writeByte(m.type);
 		}
 
 		public static void handle(Souffle m, Supplier<NetworkEvent.Context> ctx) {
@@ -65,8 +89,12 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 				ServerPlayerEntity p = c.getSender();
 				if (p != null && p.getRidingEntity() instanceof DragonroyalmontureEntity.Monture) {
 					DragonroyalmontureEntity.Monture d = (DragonroyalmontureEntity.Monture) p.getRidingEntity();
-					if (d.isOwner(p))
-						d.souffler();
+					if (d.isOwner(p)) {
+						if (m.type == 0)
+							d.mordre();
+						else
+							d.souffler();
+					}
 				}
 			});
 			c.setPacketHandled(true);

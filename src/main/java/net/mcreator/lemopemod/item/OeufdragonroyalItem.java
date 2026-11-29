@@ -50,7 +50,13 @@ public class OeufdragonroyalItem extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public void addInformation(ItemStack stack, @Nullable World world, List<ITextComponent> tooltip, ITooltipFlag flag) {
-			tooltip.add(new StringTextComponent(TextFormatting.DARK_AQUA + "Pose-le au sol : ton propre dragon en sortira."));
+			if (stack.hasTag() && stack.getTag().contains("Ame")) {
+				int c = (int) (stack.getTag().getCompound("Ame").getInt("Age") * 100L / DragonroyalmontureEntity.ADULTE);
+				tooltip.add(new StringTextComponent(TextFormatting.DARK_AQUA + "L'âme de ton dragon (croissance " + c + " %)."));
+				tooltip.add(new StringTextComponent(TextFormatting.GRAY + "Pose-le au sol pour le faire renaître."));
+			} else {
+				tooltip.add(new StringTextComponent(TextFormatting.DARK_AQUA + "Pose-le au sol : ton propre dragon en sortira."));
+			}
 		}
 
 		@Override
@@ -64,13 +70,24 @@ public class OeufdragonroyalItem extends Lemopemodv2ModElements.ModElement {
 			BlockPos pos = ctx.getPos().offset(ctx.getFace());
 			DragonroyalmontureEntity.Monture dragon = new DragonroyalmontureEntity.Monture(DragonroyalmontureEntity.entity, world);
 			dragon.setLocationAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, joueur.rotationYaw + 180, 0);
+			ItemStack oeuf = ctx.getItem();
+			boolean ame = oeuf.hasTag() && oeuf.getTag().contains("Ame");
+			if (ame) {
+				net.minecraft.nbt.CompoundNBT t = oeuf.getTag().getCompound("Ame");
+				if (t.hasUniqueId("Maitre") && !t.getUniqueId("Maitre").equals(joueur.getUniqueID())) {
+					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Cette âme ne répond qu'à son maître."), true);
+					return ActionResultType.FAIL;
+				}
+				dragon.restaurer(t);
+			}
 			dragon.setTamedBy(joueur);
 			dragon.setHealth(dragon.getMaxHealth());
 			world.addEntity(dragon);
 			((ServerWorld) world).spawnParticle(ParticleTypes.SOUL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 40, 0.5, 0.5, 0.5, 0.05);
 			world.playSound(null, pos, SoundEvents.ENTITY_TURTLE_EGG_HATCH, SoundCategory.NEUTRAL, 1.0F, 0.6F);
 			world.playSound(null, pos, SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.NEUTRAL, 0.4F, 1.8F);
-			joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Un Dragon Squelette Royal est né. Nourris-le d'os pour qu'il grandisse !"), true);
+			joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD
+					+ (ame ? "Ton dragon renaît de ses cendres d'âmes !" : "Un Dragon Squelette Royal est né. Nourris-le d'os pour qu'il grandisse !")), true);
 			if (!joueur.abilities.isCreativeMode)
 				ctx.getItem().shrink(1);
 			return ActionResultType.CONSUME;
