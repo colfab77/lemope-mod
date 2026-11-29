@@ -33,6 +33,8 @@ import java.util.function.Supplier;
 @Lemopemodv2ModElements.ModElement.Tag
 public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 	public static final int TAILLE = 4;
+	/** Valeurs spéciales du message Tourner : demander l'état de la roue, ou choisir directement l'emplacement CHOIX + n. */
+	public static final int DEMANDE = 0, CHOIX = 10;
 	private static final String CLE = "lemope_roue", ACTIF = "lemope_roue_actif";
 
 	public static final String[] NOMS = {"aucun", "Mini squelettes I", "Mini squelettes II", "Mini squelettes III", "Dragon des Os",
@@ -42,6 +44,7 @@ public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 	public RoueSorts(Lemopemodv2ModElements instance) {
 		super(instance, 3);
 		elements.addNetworkMessage(Tourner.class, Tourner::encode, Tourner::new, Tourner::handle);
+		elements.addNetworkMessage(Etat.class, Etat::encode, Etat::new, Etat::handle);
 	}
 
 	@Override
@@ -71,7 +74,15 @@ public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 		Lemopemodv2ModVariables.PlayerVariables v = Lemopemodv2ModVariables.pv(p);
 		// garder le sort actuellement lié (peut venir du bouton "lier")
 		roue[actif] = (int) v.spawn_necomancien2;
-		actif = Math.floorMod(actif + (sens < 0 ? -1 : 1), TAILLE);
+		if (sens == DEMANDE) {
+			d.putIntArray(CLE, roue);
+			Lemopemodv2Mod.PACKET_HANDLER.send(net.minecraftforge.fml.network.PacketDistributor.PLAYER.with(() -> p), new Etat(roue, actif));
+			return;
+		}
+		if (sens >= CHOIX && sens < CHOIX + TAILLE)
+			actif = sens - CHOIX;
+		else
+			actif = Math.floorMod(actif + (sens < 0 ? -1 : 1), TAILLE);
 		d.putIntArray(CLE, roue);
 		d.putInt(ACTIF, actif);
 		v.spawn_necomancien2 = roue[actif];
@@ -85,6 +96,35 @@ public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 		}
 		p.sendStatusMessage(new StringTextComponent(TextFormatting.DARK_RED + "Sort " + (actif + 1) + "/" + TAILLE + " : " + ligne), true);
 		p.world.playSound(null, p.getPosition(), SoundEvents.UI_BUTTON_CLICK, SoundCategory.PLAYERS, 0.4f, 0.6f + actif * 0.15f);
+		Lemopemodv2Mod.PACKET_HANDLER.send(net.minecraftforge.fml.network.PacketDistributor.PLAYER.with(() -> p), new Etat(roue, actif));
+	}
+
+	/** Serveur -> joueur : contenu de la roue (pour l'afficher). */
+	public static class Etat {
+		final int[] roue;
+		final int actif;
+
+		public Etat(int[] roue, int actif) {
+			this.roue = roue;
+			this.actif = actif;
+		}
+
+		public Etat(PacketBuffer buf) {
+			this.roue = buf.readVarIntArray(TAILLE);
+			this.actif = buf.readVarInt();
+		}
+
+		public static void encode(Etat m, PacketBuffer buf) {
+			buf.writeVarIntArray(m.roue);
+			buf.writeVarInt(m.actif);
+		}
+
+		public static void handle(Etat m, Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+					() -> () -> net.mcreator.lemopemod.sort.client.RoueSortsClient.recevoir(m.roue, m.actif)));
+			c.setPacketHandled(true);
+		}
 	}
 
 	public static class Tourner {
@@ -115,6 +155,7 @@ public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public static void envoyer(int sens) {
+		// sens : 1 suivant, -1 précédent, DEMANDE, ou CHOIX + emplacement
 		Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Tourner(sens));
 	}
 }
