@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "minecraft:signs"
+    },
+    {
+      "item": "minecraft:iron_pickaxe"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:pancartemineur",
+    "count": 1
+  }
+}

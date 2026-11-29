@@ -186,6 +186,35 @@
           "chance": 0.5
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armureroidessquelette_helmet",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armureroidessquelette_chestplate",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armureroidessquelette_leggings",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armureroidessquelette_boots",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 2
+        }
+      ]
     }
   ]
 }

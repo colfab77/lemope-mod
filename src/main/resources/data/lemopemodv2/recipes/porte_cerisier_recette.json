@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "lemopemodv2:cerisier_planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:porte_cerisier",
+    "count": 3
+  }
+}

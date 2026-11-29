@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "lemopemodv2:salade"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:sandwitch",
+    "count": 1
+  }
+}
