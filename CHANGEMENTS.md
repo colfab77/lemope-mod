@@ -328,3 +328,20 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   - **Attaque** : chasse tous les monstres dans un rayon de 18 blocs autour de toi.
   - **Reste ici** : ne bouge plus du tout, frappe seulement ce qui arrive à son contact.
   - **Passif** : te suit sans jamais attaquer.
+
+## Nouveaux modèles : Empereur, T-Rex, papillons géants, Reine des Tortues
+Fabriqués par `outils/modeles_v3/fabriquer.py` (même boîte à outils que le Dragon, le Géant et la Reine). Les anciens modèles restent dans le dépôt pour comparer.
+- **Empereur des Squelettes** (boss et marchand) : roi-mage qui flotte, robe noire et pourpre en lambeaux, haut col, couronne à pointes,
+  sceptre à crâne et orbe, grimoire enchaîné, lueur violette. Chaque attaque a son animation : Sentence (sceptre levé),
+  Lances d'os (sceptre pointé), Garde royale (bras ouverts), Royaume des morts (il s'élève, bras en croix). Les attaques ne changent pas.
+- **T-Rex Squelettique** : os fossilisés, cœur de nécrose vert, gros crâne à double rangée de crocs, épines dorsales, chaînes brisées,
+  lances plantées. Animations de rugissement et de charge jouées avec ses attaques, morsure, chute sur le côté à la mort.
+- **Papillons géants** : chaque espèce a sa forme et son caractère (avant : 4 couleurs du même modèle).
+  - Bleu, **Morpho de givre** : le plus rapide, 120 PV. Monté : aura de givre (monstres ralentis), pas de dégâts de chute. Frappé : gèle l'attaquant.
+  - Vert, **Luna des prairies** : ailes à longues queues, 150 PV. Monté : régénération, fait fleurir le sol. Frappé : se soigne.
+  - Violet, **Paon arcanique** : grands yeux de paon lumineux, 130 PV. Monté : vision de nuit, chute lente, monstres visibles à travers les murs. Frappé : peut se téléporter.
+  - Noir, **Sphinx de la nuit** : ailes déchirées à bandes de braise, crâne sur le dos, 220 PV, armure 8, dégâts 8. Monté : force et résistance. Frappé : empoisonne.
+  - Sur la monture, **touche R** = pouvoir de l'espèce (recharge 15 s) : Rafale de givre, Pollen de vie, Ruée arcanique, Nuée de cendres.
+  - Le boss devient la **Reine des ailes** (monarque géant à runes d'or). Code : `papillon/PapillonPouvoirs.java`.
+- **Reine des Tortues** (avec et sans robe) : passe en GeckoLib, grande carapace à écailles de jade, couronne à perles, sceptre à orbe de jade,
+  robe de cérémonie jade et or. Plus grande (2 blocs). Accroupie, elle rentre la tête ; à sa mort elle se replie.
