@@ -257,6 +257,9 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Pièces** : leur description explique à quoi elles servent.
 - **Récompenses** : le rang maximum s'affiche « rang maximum ! » en or, les rangs passés « obtenu », le rang actuel en vert.
 
+## Quêtes : les compagnons comptent
+- Dans les quêtes « vaincre », les mobs tués par tes compagnons, tes montures (ou un mob tué pendant que tu chevauches), tes invocations de nécromancie et leurs projectiles comptent pour toi.
+
 ## Sorts et invocations : 3e retour de test
 - **Touche R réparée** : elle était partagée avec le souffle du dragon, et Minecraft ne la donnait qu'au dragon. Maintenant, bâton en main (hors monture), R ouvre la roue ; sur le dragon, R reste le souffle.
 - **Un seul sort actif** : le maj + clic droit n'est plus un sort à part. Clic droit et maj + clic droit lancent le sort choisi dans la roue.
