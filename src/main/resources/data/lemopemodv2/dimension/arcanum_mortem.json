@@ -7,181 +7,181 @@
       "type": "minecraft:multi_noise",
       "seed": -7914101939541974939,
       "temperature_noise": {
-        "firstOctave": -8.05,
+        "firstOctave": -7,
         "amplitudes": [
-          2,
-          2
+          1.0,
+          1.0
         ]
       },
       "humidity_noise": {
-        "firstOctave": -8.05,
+        "firstOctave": -7,
         "amplitudes": [
-          2,
-          2
+          1.0,
+          1.0
         ]
       },
       "altitude_noise": {
-        "firstOctave": -8.05,
+        "firstOctave": -7,
         "amplitudes": [
-          2,
-          2
+          1.0,
+          1.0
         ]
       },
       "weirdness_noise": {
-        "firstOctave": -8.05,
+        "firstOctave": -7,
         "amplitudes": [
-          2,
-          2
+          1.0,
+          1.0
         ]
       },
       "biomes": [
         {
           "biome": "lemopemodv2:montblizard",
           "parameters": {
-            "temperature": 1,
-            "humidity": -1,
-            "altitude": 0.75,
-            "weirdness": -1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:le_desertde_braises_blanches",
-          "parameters": {
-            "temperature": 0.857142857142,
-            "humidity": -0.857142857142,
-            "altitude": -0.75,
-            "weirdness": 1.5,
+            "temperature": -0.9,
+            "humidity": 0,
+            "altitude": 0.8,
+            "weirdness": 0,
             "offset": 0
           }
         },
         {
           "biome": "lemopemodv2:valleedu_blizzard",
           "parameters": {
-            "temperature": 0.714285714286,
-            "humidity": -0.714285714286,
-            "altitude": 0.75,
-            "weirdness": -1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:les_terres_de_secheresse",
-          "parameters": {
-            "temperature": 0.571428571428,
-            "humidity": -0.571428571428,
-            "altitude": -0.75,
-            "weirdness": 1.5,
+            "temperature": -0.8,
+            "humidity": 0.3,
+            "altitude": 0.3,
+            "weirdness": 0,
             "offset": 0
           }
         },
         {
           "biome": "lemopemodv2:givrelame",
           "parameters": {
-            "temperature": 0.428571428572,
-            "humidity": -0.428571428572,
-            "altitude": 0.75,
-            "weirdness": -1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:hanabirano_hayashi_forestof_petals",
-          "parameters": {
-            "temperature": 0.285714285714,
-            "humidity": -0.285714285714,
-            "altitude": -0.75,
-            "weirdness": 1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:sanctuaire_verdoyant",
-          "parameters": {
-            "temperature": 0.142857142858,
-            "humidity": -0.142857142858,
-            "altitude": 0.75,
-            "weirdness": -1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:valse_macabre",
-          "parameters": {
-            "temperature": 0,
-            "humidity": 0,
-            "altitude": -0.75,
-            "weirdness": 1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:sokono_moriforetdebambou",
-          "parameters": {
-            "temperature": -0.142857142858,
-            "humidity": 0.142857142858,
-            "altitude": 0.75,
-            "weirdness": -1.5,
+            "temperature": -0.7,
+            "humidity": -0.3,
+            "altitude": 0.1,
+            "weirdness": 0.3,
             "offset": 0
           }
         },
         {
           "biome": "lemopemodv2:froidhiver",
           "parameters": {
-            "temperature": -0.285714285714,
-            "humidity": 0.285714285714,
-            "altitude": -0.75,
-            "weirdness": 1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:leslacsdecraterevolcanique",
-          "parameters": {
-            "temperature": -0.428571428572,
-            "humidity": 0.428571428572,
-            "altitude": 0.75,
-            "weirdness": -1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:le_lacdela_desolation",
-          "parameters": {
-            "temperature": -0.571428571428,
-            "humidity": 0.571428571428,
-            "altitude": -0.75,
-            "weirdness": 1.5,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "lemopemodv2:les_dunes_sans_fin",
-          "parameters": {
-            "temperature": -0.714285714286,
-            "humidity": 0.714285714286,
-            "altitude": 0.75,
-            "weirdness": -1.5,
+            "temperature": -0.6,
+            "humidity": 0.2,
+            "altitude": -0.1,
+            "weirdness": -0.2,
             "offset": 0
           }
         },
         {
           "biome": "lemopemodv2:lacde_cristalfige",
           "parameters": {
-            "temperature": -0.857142857142,
-            "humidity": 0.857142857142,
-            "altitude": -0.75,
-            "weirdness": 1.5,
+            "temperature": -0.6,
+            "humidity": 0.6,
+            "altitude": -0.5,
+            "weirdness": 0.4,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:le_desertde_braises_blanches",
+          "parameters": {
+            "temperature": 0.9,
+            "humidity": -0.8,
+            "altitude": 0,
+            "weirdness": 0.3,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:les_terres_de_secheresse",
+          "parameters": {
+            "temperature": 0.7,
+            "humidity": -0.5,
+            "altitude": 0.2,
+            "weirdness": -0.3,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:les_dunes_sans_fin",
+          "parameters": {
+            "temperature": 0.9,
+            "humidity": -0.9,
+            "altitude": -0.1,
+            "weirdness": -0.2,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:le_lacdela_desolation",
+          "parameters": {
+            "temperature": 0.6,
+            "humidity": -0.3,
+            "altitude": -0.5,
+            "weirdness": 0.5,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:leslacsdecraterevolcanique",
+          "parameters": {
+            "temperature": 1.0,
+            "humidity": 0.0,
+            "altitude": 0.4,
+            "weirdness": 0.8,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:sanctuaire_verdoyant",
+          "parameters": {
+            "temperature": 0.3,
+            "humidity": 0.4,
+            "altitude": 0,
+            "weirdness": -0.4,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:hanabirano_hayashi_forestof_petals",
+          "parameters": {
+            "temperature": 0.1,
+            "humidity": 0.3,
+            "altitude": 0.2,
+            "weirdness": 0.2,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:sokono_moriforetdebambou",
+          "parameters": {
+            "temperature": 0.2,
+            "humidity": 0.8,
+            "altitude": 0.1,
+            "weirdness": 0,
             "offset": 0
           }
         },
         {
           "biome": "lemopemodv2:ryujinno_okoku_kingdomofthe_dragon_god",
           "parameters": {
-            "temperature": -1,
-            "humidity": 1,
-            "altitude": 0.75,
-            "weirdness": -1.5,
+            "temperature": 0,
+            "humidity": 0.6,
+            "altitude": 0.6,
+            "weirdness": 0.6,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:valse_macabre",
+          "parameters": {
+            "temperature": 0.1,
+            "humidity": -0.4,
+            "altitude": -0.2,
+            "weirdness": -0.9,
             "offset": 0
           }
         }
