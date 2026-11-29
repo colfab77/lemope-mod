@@ -83,7 +83,8 @@ public class EmpereurdessquelettesEntity extends Lemopemodv2ModElements.ModEleme
 			biomeCriteria = true;
 		if (!biomeCriteria)
 			return;
-		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(entity, 1, 1, 1));
+		// boss : apparait seulement dans son arene (plus au hasard dans la nature)
+		// event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(entity, 1, 1, 1));
 	}
 
 	@Override

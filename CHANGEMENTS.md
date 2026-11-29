@@ -159,3 +159,17 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Pour remplir la roue : choisir l'emplacement avec R, puis lier un livre dans la case « clic droit » de la fenêtre du bâton, comme avant.
 - Le maj + clic droit garde son sort fixe : on a donc 5 sorts sous la main.
 - La roue est gardée même après la mort.
+## Tribu des Tortues : comportement revu
+- Les gardes hostiles et la tortue géante n'attaquent plus d'eux-mêmes les **membres de la tribu**. Ils visent d'abord les Tribulons.
+- Une tortue paisible ne devient hostile que si un être vivant (joueur, monstre) la frappe. Une chute, un cactus ou un Tribulon ne la change plus : elle se défend normalement.
+- Elle garde sa vie et son nom en changeant, vise son agresseur et **appelle à l'aide** les tortues à 12 blocs autour.
+- Plus de contagion : avant, une tortue paisible à 2 blocs d'un garde hostile devenait hostile, et tout le village finissait par l'être.
+- **La Reine** passe en tenue de guerre seulement si on l'attaque. Elle garde sa vie (avant : vie remise au max) et appelle 2 gardes. Ensuite, elle appelle un garde toutes les 20 s au plus, seulement pendant le combat, avec 6 gardes au maximum autour d'elle. Avant : un garde toutes les ~65 s, pour toujours, sans limite.
+- **Retour au calme** : une tortue fâchée par un coup redevient paisible après 1 minute sans cible.
+- Le marchand apparaît seul ou à deux, comme une créature paisible, sur l'herbe (avant : par 4, comme un monstre).
+- Les villages tortues sont 3 fois plus fréquents.
+
+## Monde (Arcanum Mortem)
+- Le village Flake et le Roi Flake apparaissent dans la neige (Froid Hiver), plus dans le Sanctuaire Verdoyant.
+- L'Empereur, la Reine squelette et le Dragon squelette n'apparaissent plus au hasard dans la nature, seulement dans leurs arènes.
+- Des papillons volent maintenant dans la forêt de cerisiers, la forêt de bambous et le Royaume du Dieu-Dragon, qui étaient vides.

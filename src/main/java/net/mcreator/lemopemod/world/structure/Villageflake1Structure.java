@@ -61,7 +61,7 @@ public class Villageflake1Structure {
 							j -= 1;
 							BlockState blockAt = world.getBlockState(new BlockPos(i, j, k));
 							boolean blockCriteria = false;
-							if (blockAt.getBlock() == Blocks.GRASS_BLOCK)
+							if (blockAt.getBlock() == Blocks.SNOW_BLOCK)
 								blockCriteria = true;
 							if (!blockCriteria)
 								continue;
@@ -94,7 +94,7 @@ public class Villageflake1Structure {
 	@SubscribeEvent
 	public static void addFeatureToBiomes(BiomeLoadingEvent event) {
 		boolean biomeCriteria = false;
-		if (new ResourceLocation("lemopemodv2:sanctuaire_verdoyant").equals(event.getName()))
+		if (new ResourceLocation("lemopemodv2:froidhiver").equals(event.getName()))
 			biomeCriteria = true;
 		if (!biomeCriteria)
 			return;

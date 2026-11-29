@@ -82,7 +82,7 @@ public class RoiflakeEntity extends Lemopemodv2ModElements.ModElement {
 	@SubscribeEvent
 	public void addFeatureToBiomes(BiomeLoadingEvent event) {
 		boolean biomeCriteria = false;
-		if (new ResourceLocation("lemopemodv2:sanctuaire_verdoyant").equals(event.getName()))
+		if (new ResourceLocation("lemopemodv2:froidhiver").equals(event.getName()))
 			biomeCriteria = true;
 		if (!biomeCriteria)
 			return;

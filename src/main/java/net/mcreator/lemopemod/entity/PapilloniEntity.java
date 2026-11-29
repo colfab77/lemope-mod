@@ -79,6 +79,8 @@ public class PapilloniEntity extends Lemopemodv2ModElements.ModElement {
 		boolean biomeCriteria = false;
 		if (new ResourceLocation("lemopemodv2:sanctuaire_verdoyant").equals(event.getName()))
 			biomeCriteria = true;
+		if (new ResourceLocation("lemopemodv2:hanabirano_hayashi_forestof_petals").equals(event.getName()) || new ResourceLocation("lemopemodv2:sokono_moriforetdebambou").equals(event.getName()) || new ResourceLocation("lemopemodv2:ryujinno_okoku_kingdomofthe_dragon_god").equals(event.getName()))
+			biomeCriteria = true;
 		if (!biomeCriteria)
 			return;
 		event.getSpawns().getSpawner(EntityClassification.AMBIENT).add(new MobSpawnInfo.Spawners(entity, 20, 2, 4));
