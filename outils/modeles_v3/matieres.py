@@ -346,3 +346,90 @@ def paint_face2(img, glow, c, f, u, v, w, h):
 
 
 texture.paint_face = paint_face2
+
+
+# ---------------------------------------------------------------------------- bonus : Igrogne, Beezdardar, Mouton verdoyant
+BONUS = {
+    'tigre': (214, 112, 40),
+    'tigre_ventre': (236, 222, 196),
+    'tigre_sombre': (150, 70, 26),
+    'nez': (60, 36, 36),
+    'croc': (236, 230, 210),
+    'oeil_tigre': (250, 200, 60),
+    'abeille': (236, 186, 40),
+    'abeille_noir': (34, 28, 26),
+    'aile_insecte': (200, 226, 240),
+    'dard': (40, 34, 36),
+    'oeil_abeille': (220, 40, 40),
+    'mousse': (96, 150, 60),
+    'mousse_clair': (130, 182, 80),
+    'peau_mouton': (226, 206, 186),
+    'corne_bois': (110, 72, 42),
+    'sabot': (70, 56, 50),
+}
+texture.PAL.update(BONUS)
+NOUVEAU.update(BONUS)
+texture.GLOW.update({'oeil_tigre', 'oeil_abeille'})
+LUEURS.update({'oeil_tigre', 'oeil_abeille'})
+
+_paint3 = texture.paint_face
+
+
+def paint_face3(img, glow, c, f, u, v, w, h):
+    mat = c.mat
+    if mat not in BONUS or mat in LUEURS:
+        return _paint3(img, glow, c, f, u, v, w, h)
+    rng = np.random.RandomState(c.seed * 7 + hash(f) % 1000)
+    base = np.array(texture.PAL[mat], float)
+    yy, xx = np.mgrid[0:h, 0:w]
+    n1 = noise2(w, h, c.seed * 13 + 1, 3)
+    n2 = rng.rand(h, w)
+    edge = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+    col = np.repeat(base[None, None, :], h, 0).repeat(w, 1)
+    alpha = np.full((h, w), 255.0)
+    shade = 1.0 + (n1 - 0.5) * 0.2 + (n2 - 0.5) * 0.1
+    if mat in ('tigre', 'tigre_sombre'):
+        # rayures noires ondulees (en travers du corps)
+        axe = xx if f in ('up', 'down', 'east', 'west') and w >= h else yy if f in ('east', 'west') else xx
+        r = np.sin(axe * 0.9 + np.sin(yy * 0.5 + xx * 0.3 + c.seed) * 1.6 + n1 * 2)
+        col = np.where((r > 0.72)[..., None], np.array([30, 20, 18.0]), col)
+        poils = (np.sin(xx * 2.3 + yy * 0.8 + n1 * 5) > 0.6)
+        col = col * (1 + poils[..., None] * 0.08)
+    elif mat == 'tigre_ventre':
+        poils = (np.sin(xx * 2.3 + yy * 0.8 + n1 * 5) > 0.6)
+        col = col * (1 - poils[..., None] * 0.06)
+    elif mat in ('abeille', 'abeille_noir'):
+        if mat == 'abeille':
+            bande = (yy % 4 == 0)
+            col = np.where(bande[..., None], np.array([60, 40, 20.0]), col)
+        poils = (n2 > 0.75)
+        col = col * (1 + poils[..., None] * 0.15)
+    elif mat == 'aile_insecte':
+        nerv = (np.abs(np.sin(xx * 0.5 + yy * 0.15)) < 0.08) | (np.abs(np.sin(yy * 0.6 - xx * 0.1)) < 0.06) | (edge == 0)
+        col = np.where(nerv[..., None], np.array([50, 50, 60.0]), col * (0.9 + 0.2 * n1[..., None]))
+        reflet = (n1 > 0.7)
+        col = np.where(reflet[..., None], col * 0.85 + np.array([20, 0, 30.0]), col)
+        shade = 1 + 0 * n1
+    elif mat in ('mousse', 'mousse_clair'):
+        # laine de mousse avec petites fleurs et feuilles
+        boucles = (np.sin(xx * 1.4 + n1 * 4) * np.sin(yy * 1.4 + n1 * 3) > 0.3)
+        col = col * (1 + boucles[..., None] * 0.18 - (n2[..., None] > 0.8) * 0.2)
+        fl = rng.rand(h, w)
+        col = np.where((fl > 0.965)[..., None], np.array([250, 240, 120.0]), col)
+        col = np.where(((fl > 0.94) & (fl <= 0.955))[..., None], np.array([240, 140, 190.0]), col)
+        col = np.where(((fl > 0.925) & (fl <= 0.935))[..., None], np.array([250, 250, 250.0]), col)
+    elif mat == 'peau_mouton':
+        pass
+    elif mat == 'corne_bois':
+        anneaux = (yy % 2 == 0) if h >= w else (xx % 2 == 0)
+        col = col * (1 - anneaux[..., None] * 0.18)
+        mousse = noise2(w, h, c.seed * 3, 2) > 0.75
+        col = np.where(mousse[..., None], np.array([90, 140, 60.0]), col)
+    elif mat in ('croc', 'dard', 'sabot', 'nez'):
+        shade = shade - (edge == 0) * 0.12
+    col = np.clip(col * shade[..., None], 0, 255)
+    img[v:v + h, u:u + w, :3] = col
+    img[v:v + h, u:u + w, 3] = alpha
+
+
+texture.paint_face = paint_face3

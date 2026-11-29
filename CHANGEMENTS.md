@@ -362,3 +362,6 @@ Fabriqués par `outils/modeles_v3/fabriquer.py` (même boîte à outils que le D
   - Le boss devient la **Reine des ailes** (monarque géant à runes d'or). Code : `papillon/PapillonPouvoirs.java`.
 - **Reine des Tortues** (avec et sans robe) : passe en GeckoLib, grande carapace à écailles de jade, couronne à perles, sceptre à orbe de jade,
   robe de cérémonie jade et or. Plus grande (2 blocs). Accroupie, elle rentre la tête ; à sa mort elle se replie.
+- **Bonus, plus jolis** : l'**Igrogne** devient un vrai tigre à dents de sabre (rayures, crinière de pics sur le dos, bond toutes griffes dehors),
+  le **Beezdardar** une abeille géante (yeux rouges lumineux, 4 ailes qui vibrent, dard qui pique par-dessous),
+  le **Mouton verdoyant** porte une toison de mousse fleurie et des cornes de bois (il broute ; tondu, il ne garde qu'un duvet de mousse).
