@@ -116,10 +116,13 @@ public class LemopeBossAttaques {
 			case "geantsquelette" :
 				return LemopeBossMMO.geant(e, cible, sw, phase2);
 			case "trexsquelettique" :
-				if (choix == 0)
+				if (choix == 0) {
+					LemopeBossMMO.jouer(e, "roar");
 					rugissement(e, sw, 12);
-				else
+				} else {
+					LemopeBossMMO.jouer(e, "charge");
 					charge(e, cible, sw, 1.7, "entity.ravager.attack");
+				}
 				return 120;
 			case "dragonsquelette" :
 				if (e.getRNG().nextInt(4) == 0) {

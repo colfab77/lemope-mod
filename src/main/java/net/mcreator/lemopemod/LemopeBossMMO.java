@@ -222,6 +222,7 @@ public class LemopeBossMMO {
 		switch (choix) {
 			case 0 : { // Sentence : des colonnes d'ames jaillissent sous les joueurs
 				notifAutour(e, 32, "§6Empereur", "§eSentence de l'Empereur");
+				jouer(e, "cast");
 				son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.evoker.prepare_wololo", 2.5F, 0.5F);
 				for (PlayerEntity p : joueurs(e, 24)) {
 					for (int i = 0; i < (phase2 ? 3 : 2); i++) {
@@ -241,6 +242,7 @@ public class LemopeBossMMO {
 			}
 			case 1 : { // Lances d'os : 3 lignes de crocs en eventail vers le joueur, annoncees par de la fumee
 				notifAutour(e, 32, "§6Empereur", "§eLances d'os");
+				jouer(e, "lances");
 				son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.evoker.prepare_attack", 2.5F, 0.6F);
 				float base = (float) MathHelper.atan2(cible.getPosZ() - e.getPosZ(), cible.getPosX() - e.getPosX());
 				for (int l = -1; l <= 1; l++) {
@@ -263,12 +265,14 @@ public class LemopeBossMMO {
 			}
 			case 2 : { // Garde royale : 2 chevaliers squelettes au plus, jamais de Reine
 				notifAutour(e, 32, "§6Empereur", "§eLa garde royale répond à l'appel");
+				jouer(e, "summon");
 				son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.evoker.prepare_summon", 2.5F, 0.6F);
 				invoquer(e, sw, "lemopemodv2:chevaliersquelettique", 2, 3);
 				return 120;
 			}
 			default : { // Royaume des morts : seul le cercle autour de l'Empereur protege
 				notifAutour(e, 32, "§4Royaume des morts", "§cRejoins le cercle de l'Empereur !");
+				jouer(e, "royaume");
 				son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.wither.spawn", 2.5F, 0.6F);
 				double x = e.getPosX(), y = e.getPosY(), z = e.getPosZ();
 				for (int t = 0; t < 80; t += 5) {
@@ -369,8 +373,9 @@ public class LemopeBossMMO {
 	}
 
 	// ------------------------------------------------------------------ animations des attaques (envoyees au client)
-	private static final String[] ANIMS = {"slam", "sweep", "throw", "stomp", "roar", "dash", "spin", "cast", "summon"};
-	private static final int[] DUREES = {36, 32, 28, 32, 36, 28, 48, 32, 32};
+	private static final String[] ANIMS = {"slam", "sweep", "throw", "stomp", "roar", "dash", "spin", "cast", "summon", "lances", "royaume", "charge",
+			"bite"};
+	private static final int[] DUREES = {36, 32, 28, 32, 36, 28, 48, 32, 32, 28, 60, 36, 24};
 	private static final int PREMIER_CODE = 71;
 
 	/** Nom de l'animation pour un code recu par handleStatusUpdate (null si ce n'est pas un des notres). */
@@ -384,7 +389,7 @@ public class LemopeBossMMO {
 		return i >= 0 && i < DUREES.length ? DUREES[i] : 0;
 	}
 
-	private static void jouer(LivingEntity e, String anim) {
+	static void jouer(LivingEntity e, String anim) {
 		for (int i = 0; i < ANIMS.length; i++)
 			if (ANIMS[i].equals(anim))
 				e.world.setEntityState(e, (byte) (PREMIER_CODE + i));
