@@ -600,7 +600,6 @@
       "titre": "Ordres",
       "texte": [
         "Accroupi + clic droit : au sol, en vol, immobile, libre.",
-        "",
         "Clic droit + bâton : passif, défense, monstres, agressif."
       ],
       "mob": "dragonroyalmonture"
