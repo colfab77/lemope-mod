@@ -22,7 +22,7 @@ public class LemopeDisques {
 		for (String nom : MORCEAUX) {
 			final ResourceLocation son = new ResourceLocation("lemopemodv2", nom);
 			Item disque = new MusicDiscItem(signal++, () -> ForgeRegistries.SOUND_EVENTS.getValue(son),
-					new Item.Properties().group(ItemGroup.MISC).maxStackSize(1).rarity(Rarity.RARE));
+					new Item.Properties().group(net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup.tab).maxStackSize(1).rarity(Rarity.RARE));
 			event.getRegistry().register(disque.setRegistryName("lemopemodv2", "disque_" + nom));
 		}
 	}
