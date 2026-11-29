@@ -188,6 +188,12 @@ public class TortuereineEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
+		public net.minecraft.util.ActionResultType func_230254_b_(net.minecraft.entity.player.PlayerEntity sourceentity, net.minecraft.util.Hand hand) {
+			net.mcreator.lemopemod.gui.TortueCommerce.interagir(this, sourceentity, hand, net.mcreator.lemopemod.gui.TortueCommerce.REINE);
+			return net.minecraft.util.ActionResultType.func_233537_a_(this.world.isRemote());
+		}
+
+		@Override
 		public boolean attackEntityFrom(DamageSource source, float amount) {
 			if (net.mcreator.lemopemod.tortue.ComportementTortue.reineAttaquee(this, source, amount))
 				return false;

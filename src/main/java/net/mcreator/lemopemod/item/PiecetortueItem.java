@@ -32,6 +32,15 @@ public class PiecetortueItem extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
+		public void addInformation(net.minecraft.item.ItemStack stack, net.minecraft.world.World world, java.util.List<net.minecraft.util.text.ITextComponent> list, net.minecraft.client.util.ITooltipFlag flag) {
+			super.addInformation(stack, world, list, flag);
+			list.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.GOLD + "Monnaie de la Tribu des Tortues"));
+			list.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.GRAY + "Clic droit sur un marchand tortue : son marché"));
+			list.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.GRAY + "(pièce en main : un panier surprise)"));
+			list.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.DARK_GRAY + "16 pièces = 1 pièce de la Reine"));
+		}
+
+		@Override
 		public int getItemEnchantability() {
 			return 0;
 		}

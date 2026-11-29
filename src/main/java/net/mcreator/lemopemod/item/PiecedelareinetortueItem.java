@@ -32,6 +32,15 @@ public class PiecedelareinetortueItem extends Lemopemodv2ModElements.ModElement 
 		}
 
 		@Override
+		public void addInformation(net.minecraft.item.ItemStack stack, net.minecraft.world.World world, java.util.List<net.minecraft.util.text.ITextComponent> list, net.minecraft.client.util.ITooltipFlag flag) {
+			super.addInformation(stack, world, list, flag);
+			list.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.GOLD + "Monnaie royale de la Tribu des Tortues"));
+			list.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.GRAY + "Clic droit sur la Reine : ses trésors"));
+			list.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.GRAY + "(pierre de téléportation, trident, cœur de la mer...)"));
+			list.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.DARK_GRAY + "Rang « Allié » requis"));
+		}
+
+		@Override
 		public int getItemEnchantability() {
 			return 0;
 		}

@@ -35,9 +35,13 @@ public class GuiaffichagerecompencetortueGuiWindow extends LemopeScreen<Guiaffic
 		for (int rang = 0; rang < 6; rang++) {
 			int x = carteX(rang), y = carteY(rang);
 			boolean atteint = rang <= r;
-			int bord = rang == r ? theme.accent : atteint ? Theme.OR : 0xFF9B8A5E;
+			boolean max = rang == r && r == ReputationTortue.SEUILS.length - 1;
+			int bord = max ? Theme.OR : rang == r ? 0xFF2E6B58 : atteint ? Theme.OR : 0xFF9B8A5E;
 			LemopeUI.rect(ms, x, y, 114, 28, bord);
-			LemopeUI.rect(ms, x + 1, y + 1, 112, 26, atteint ? 0xFFF3E6BD : 0xFFCDBD8F);
+			if (max || rang == r)
+				LemopeUI.outline(ms, x + 1, y + 1, 112, 26, bord);
+			LemopeUI.rect(ms, x + (max || rang == r ? 2 : 1), y + (max || rang == r ? 2 : 1), max || rang == r ? 110 : 112, max || rang == r ? 24 : 26,
+					max ? 0xFFFFF1B8 : atteint ? 0xFFF3E6BD : 0xFFCDBD8F);
 		}
 		LemopeUI.rect(ms, 8, 122, 232, 1, theme.slotEdge);
 	}
@@ -49,8 +53,10 @@ public class GuiaffichagerecompencetortueGuiWindow extends LemopeScreen<Guiaffic
 			int x = carteX(rang), y = carteY(rang);
 			boolean atteint = rang <= r;
 			LemopeUI.text(ms, font, ReputationTortue.RANGS[rang], x + 27, y + 6, atteint ? theme.text : 0xFF6B5D3B);
-			String sous = ReputationTortue.format(ReputationTortue.SEUILS[rang]) + " pts" + (rang == r ? " · actuel" : "");
-			LemopeUI.small(ms, font, sous, x + 27, y + 17, rang == r ? theme.accent : 0xFF6B5D3B);
+			boolean max = rang == r && r == ReputationTortue.SEUILS.length - 1;
+			String sous = ReputationTortue.format(ReputationTortue.SEUILS[rang]) + " pts"
+					+ (max ? " · rang maximum !" : rang == r ? " · ton rang" : atteint ? " · obtenu" : "");
+			LemopeUI.small(ms, font, sous, x + 27, y + 17, max ? 0xFF8A6A00 : rang == r ? 0xFF2E6B58 : atteint ? 0xFF5E7A3A : 0xFF6B5D3B);
 			if (!atteint) {
 				// voile + cadenas sur la recompense pas encore gagnee
 				int sx = x + 6, sy = y + 6;

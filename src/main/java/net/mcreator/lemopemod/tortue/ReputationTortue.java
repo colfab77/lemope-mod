@@ -120,16 +120,19 @@ public final class ReputationTortue {
 	}
 
 	/** Ajoute des points (seulement si le joueur fait partie de la tribu) et donne les recompenses des nouveaux rangs. */
-	public static void ajouterPoints(Entity entity, double points) {
+	public static double ajouterPoints(Entity entity, double points) {
 		if (!(entity instanceof ServerPlayerEntity) || points <= 0)
-			return;
+			return 0;
 		Lemopemodv2ModVariables.PlayerVariables vars = Lemopemodv2ModVariables.pv(entity);
 		if (!vars.afiliation_tortue)
-			return;
+			return 0;
+		// la tribu se mefie de ceux qui l'ont attaquee : moins de reputation gagnee
+		points = points * ComportementTortue.partReputation((PlayerEntity) entity);
 		vars.nv_tortue += points;
 		entity.getPersistentData().putDouble("nv_tortue", vars.nv_tortue);
 		vars.syncPlayerVariables(entity);
 		verifierRangs((ServerPlayerEntity) entity, vars.nv_tortue);
+		return points;
 	}
 
 	private static CompoundNBT donneesPersistantes(PlayerEntity p) {
@@ -237,8 +240,9 @@ public final class ReputationTortue {
 		int nombre = stack.getCount();
 		slot.putStack(ItemStack.EMPTY);
 		c.detectAndSendChanges();
-		ajouterPoints(p, valeur * nombre);
-		p.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "+" + format(valeur * nombre) + " points de réputation"), true);
+		double gagne = ajouterPoints(p, valeur * nombre);
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "+" + format(gagne) + " points de réputation"
+				+ (gagne < valeur * nombre ? TextFormatting.GRAY + " (la tribu se méfie encore de toi)" : "")), true);
 	}
 
 	/** Bouton "mon rang". */

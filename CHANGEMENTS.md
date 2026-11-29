@@ -241,3 +241,18 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 
 ### Sorts de zone
 - Zone de dégâts, emprisonnement et armée d'os : l'ancien modèle au sol est remplacé par un **cercle runique lumineux** qui s'ouvre, tourne en deux couches et respire (rouge et or, violet, turquoise). Une seule image : aucun lag.
+## Tortues : colère « façon étoiles » et commerce
+- **Plus de transformation** : une tortue frappée n'est plus remplacée par une autre créature hostile (c'est ce qui
+  la faisait poursuivre le joueur sans fin et empêchait la réputation et le calme de marcher).
+- **Colère progressive** (marchands, guerriers, Reine, toutes les tortues) : un coup de 1 dégât ou moins (poing) compte 1 et
+  ne blesse pas, un coup d'arme compte 2. À 5 en moins de 10 secondes, la tortue et ses voisines contre-attaquent ; la Reine
+  sonne du cor et appelle 2 gardes (4 au plus).
+- **Calme** : 10 secondes sans frapper et tout le monde se calme, les gardes appelés repartent. Mais la tribu se méfie
+  (méfiance 1 à 3, baisse de 1 toutes les 10 minutes) : il faut moins de coups pour la fâcher, chaque prix coûte
+  1 pièce de plus par niveau, et la réputation gagnée baisse de 25 % par niveau. Chaque colère coûte 25 points.
+- **Commerce** : clic droit sur un marchand tortue (main vide) ouvre son marché (sushis, saké, graines, fleurs, objets de la mer...),
+  payé en pièces tortue. Pièce en main : l'ancien panier surprise. Clic droit sur la Reine : le marché, ses trésors
+  (pierre de téléportation, pierre de respiration, trident, cœur de la mer, statues, élixir...) payés en pièces de la Reine
+  (rang « Allié » requis), et un bureau de change.
+- **Pièces** : leur description explique à quoi elles servent.
+- **Récompenses** : le rang maximum s'affiche « rang maximum ! » en or, les rangs passés « obtenu », le rang actuel en vert.
