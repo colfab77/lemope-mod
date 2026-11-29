@@ -71,6 +71,8 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   et le prix est pris dans l'inventaire. Mêmes prix qu'avant. Corrigé au passage : 4 échanges de la page 1 étaient inutilisables
   (cases manquantes), la robe de la page 2 donnait un livre de char, des objets fantômes pouvaient apparaître chez le joueur,
   et les 3 procédures de 2 500 lignes qui tournaient à chaque tick sont supprimées.
+- **Guide, chapitre Nécromancie** : les pages de l'Empereur montrent maintenant tout son catalogue, objet par objet avec
+  son prix exact (grimoires, 4 armures, armes et trésors, change des pièces). L'ancien texte « contre livre vierge et sang » était faux.
 - **Table diplomatique** : rang, points et barre dorée vers le rang suivant ; valeur de l'offrande affichée avant d'offrir ;
   « quitter la tribu » demande une confirmation. L'écran « pas encore membre » explique la tribu.
 - **Récompenses de la tribu** : 6 cartes de rang (atteint, actuel, verrouillé) et la valeur des offrandes.
