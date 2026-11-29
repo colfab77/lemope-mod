@@ -71,6 +71,12 @@ public final class QuetesServeur {
 			q.put("finies", new CompoundNBT());
 		if (!q.contains("temps"))
 			q.put("temps", new CompoundNBT());
+		if (!q.contains("donneurs"))
+			q.put("donneurs", new CompoundNBT());
+		if (!q.contains("positions"))
+			q.put("positions", new CompoundNBT());
+		if (!q.contains("dims"))
+			q.put("dims", new CompoundNBT());
 		return q;
 	}
 
@@ -109,6 +115,22 @@ public final class QuetesServeur {
 
 	private static void setProgres(PlayerEntity p, Quete q, int[] a) {
 		actives(p).putIntArray(q.id, a);
+	}
+
+	/** Le PNJ precis (pas seulement son espece) qui a donne la quete. */
+	private static java.util.UUID donneur(PlayerEntity p, Quete q) {
+		CompoundNBT d = racine(p).getCompound("donneurs");
+		return d.hasUniqueId(q.id) ? d.getUniqueId(q.id) : null;
+	}
+
+	/** Peut-on rendre la quete a ce PNJ-la ? Si la quete se rend au donneur, il faut le meme individu. */
+	private static boolean bonReceveur(PlayerEntity p, Quete q, Entity pnj) {
+		if (!q.rendu().contains(idDe(pnj)))
+			return false;
+		if (!q.pnjRendu.isEmpty())
+			return true;
+		java.util.UUID u = donneur(p, q);
+		return u == null || u.equals(pnj.getUniqueID());
 	}
 
 	public static String idDe(Entity e) {
@@ -208,6 +230,77 @@ public final class QuetesServeur {
 			synchroniser((ServerPlayerEntity) e.player);
 	}
 
+	/** Le PNJ qui attendait le joueur est mort : la quete est perdue. */
+	@SubscribeEvent
+	public static void onMortPnj(LivingDeathEvent e) {
+		if (e.isCanceled() || e.getEntity().world.isRemote() || e.getEntity().getServer() == null)
+			return;
+		String id = idDe(e.getEntity());
+		if (!QueteRegistre.pnjs().contains(id))
+			return;
+		java.util.UUID mort = e.getEntity().getUniqueID();
+		for (ServerPlayerEntity p : e.getEntity().getServer().getPlayerList().getPlayers()) {
+			boolean change = false;
+			for (Quete q : quetesActives(p))
+				if (q.pnjRendu.isEmpty() && mort.equals(donneur(p, q))) {
+					actives(p).remove(q.id);
+					change = true;
+					p.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "✝ " + e.getEntity().getDisplayName().getString()
+							+ " est mort. Quête perdue : " + q.titre), false);
+				}
+			if (change)
+				synchroniser(p);
+		}
+	}
+
+	/** Ou aller : le PNJ donneur (suivi meme s'il bouge), le receveur ou le PNJ a qui parler le plus proche. */
+	private static void cible(ServerPlayerEntity p, Quete q, CompoundNBT d) {
+		List<String> types = new ArrayList<>();
+		if (prete(p, q)) {
+			if (q.pnjRendu.isEmpty()) {
+				java.util.UUID u = donneur(p, q);
+				if (u != null) {
+					for (ServerWorld w : p.getServer().getWorlds()) {
+						Entity e = w.getEntityByUuid(u);
+						if (e != null) {
+							racine(p).getCompound("positions").putIntArray(q.id, new int[]{(int) e.getPosX(), (int) e.getPosY(), (int) e.getPosZ()});
+							racine(p).getCompound("dims").putString(q.id, w.getDimensionKey().getLocation().toString());
+							break;
+						}
+					}
+					int[] pos = racine(p).getCompound("positions").getIntArray(q.id);
+					if (pos.length == 3) {
+						d.putIntArray("cible", pos);
+						d.putString("cibleDim", racine(p).getCompound("dims").getString(q.id));
+					}
+					return;
+				}
+			}
+			types.addAll(q.rendu());
+		} else {
+			int[] pr = progres(p, q);
+			for (int i = 0; i < q.objectifs.size(); i++)
+				if (Quete.PARLER.equals(q.objectifs.get(i).type) && pr[i] < q.objectifs.get(i).nombre)
+					types.addAll(q.objectifs.get(i).cibles);
+		}
+		if (types.isEmpty())
+			return;
+		Entity proche = null;
+		double best = Double.MAX_VALUE;
+		for (net.minecraft.entity.LivingEntity e : p.world.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, p.getBoundingBox().grow(160, 64, 160),
+				x -> types.contains(idDe(x)))) {
+			double dd = e.getDistanceSq(p);
+			if (dd < best) {
+				best = dd;
+				proche = e;
+			}
+		}
+		if (proche != null) {
+			d.putIntArray("cible", new int[]{(int) proche.getPosX(), (int) proche.getPosY(), (int) proche.getPosZ()});
+			d.putString("cibleDim", p.world.getDimensionKey().getLocation().toString());
+		}
+	}
+
 	@SubscribeEvent
 	public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
 		if (e.getPlayer() instanceof ServerPlayerEntity)
@@ -273,7 +366,7 @@ public final class QuetesServeur {
 			synchroniser(p);
 		// 2. une quete terminee a rendre a ce PNJ
 		for (Quete q : quetesActives(p))
-			if (q.rendu().contains(id) && prete(p, q)) {
+			if (bonReceveur(p, q, pnj) && prete(p, q)) {
 				List<String> l = new ArrayList<>(lignes);
 				l.addAll(q.dialogueFin.isEmpty() ? Collections.singletonList("Tu as accompli ce que je t'avais demandé. Merci, voyageur.") : q.dialogueFin);
 				ouvrir(p, pnj, q, RENDU, l);
@@ -283,21 +376,35 @@ public final class QuetesServeur {
 			ouvrir(p, pnj, parlee, INFO, lignes.isEmpty() ? Collections.singletonList("...") : lignes);
 			return;
 		}
-		// 3. une nouvelle quete
-		for (Quete q : QueteRegistre.liste())
-			if (q.pnj.contains(id) && disponible(p, q)) {
-				ouvrir(p, pnj, q, OFFRE, q.dialogueDebut.isEmpty() ? Collections.singletonList("J'ai besoin de ton aide.") : q.dialogueDebut);
-				return;
-			}
-		// 4. une quete en cours
+		// 4. une quete en cours donnee par CE PNJ (ou a lui rendre)
 		for (Quete q : quetesActives(p))
-			if (q.pnj.contains(id) || q.rendu().contains(id)) {
+			if (bonReceveur(p, q, pnj) || pnj.getUniqueID().equals(donneur(p, q))) {
 				ouvrir(p, pnj, q, ATTENTE,
 						q.dialogueAttente.isEmpty() ? Collections.singletonList("Reviens me voir quand ce sera fait.") : q.dialogueAttente);
 				return;
 			}
+		// 3. une nouvelle quete : chaque PNJ de la meme espece propose une quete differente
+		Quete offre = offrePour(p, pnj, id, null);
+		if (offre != null) {
+			ouvrir(p, pnj, offre, OFFRE, offre.dialogueDebut.isEmpty() ? Collections.singletonList("J'ai besoin de ton aide.") : offre.dialogueDebut);
+			return;
+		}
 		// 5. rien pour l'instant
 		ouvrir(p, pnj, null, INFO, Collections.singletonList("Je n'ai rien à te demander pour le moment, voyageur. Reviens plus tard."));
+	}
+
+	private static Quete offrePour(PlayerEntity p, Entity pnj, String id, Quete sauf) {
+		List<Quete> l = new ArrayList<>();
+		for (Quete q : QueteRegistre.liste())
+			if (q != sauf && q.pnj.contains(id) && disponible(p, q))
+				l.add(q);
+		if (l.isEmpty())
+			return null;
+		// les quetes d'histoire (avec des prerequis) passent avant les petites quetes
+		for (Quete q : l)
+			if (!q.requis.isEmpty() && !q.repetable)
+				return q;
+		return l.get(Math.floorMod(pnj.getUniqueID().hashCode(), l.size()));
 	}
 
 	private static void ouvrir(ServerPlayerEntity p, Entity pnj, Quete q, int mode, List<String> lignes) {
@@ -354,6 +461,8 @@ public final class QuetesServeur {
 		d.putInt("xp", q.xp);
 		d.putDouble("rep", q.reputation);
 		d.putBoolean("pret", act && prete(p, q));
+		if (act && p instanceof ServerPlayerEntity)
+			cible((ServerPlayerEntity) p, q, d);
 		return d;
 	}
 
@@ -380,13 +489,18 @@ public final class QuetesServeur {
 		}
 		d.put("finies", fin);
 		// marques au-dessus des PNJ : "!" = quete a prendre, "?" = quete a rendre ou PNJ a qui parler
-		java.util.Set<String> offres = new java.util.HashSet<>(), rendus = new java.util.HashSet<>();
+		java.util.Set<String> offres = new java.util.HashSet<>(), rendus = new java.util.HashSet<>(), rendusPnj = new java.util.HashSet<>();
 		for (Quete q : QueteRegistre.liste())
 			if (disponible(p, q))
 				offres.addAll(q.pnj);
 		for (Quete q : quetesActives(p)) {
-			if (prete(p, q))
-				rendus.addAll(q.rendu());
+			if (prete(p, q)) {
+				java.util.UUID u = donneur(p, q);
+				if (q.pnjRendu.isEmpty() && u != null)
+					rendusPnj.add(u.toString());
+				else
+					rendus.addAll(q.rendu());
+			}
 			int[] pr = progres(p, q);
 			for (int i = 0; i < q.objectifs.size(); i++) {
 				Quete.Objectif o = q.objectifs.get(i);
@@ -396,6 +510,7 @@ public final class QuetesServeur {
 		}
 		d.put("offres", liste(new ArrayList<>(offres)));
 		d.put("rendus", liste(new ArrayList<>(rendus)));
+		d.put("rendusPnj", liste(new ArrayList<>(rendusPnj)));
 		QuetesReseau.envoyer(p, QuetesReseau.ETAT, d);
 	}
 
@@ -413,19 +528,21 @@ public final class QuetesServeur {
 		boolean proche = pnj != null && pnj.isAlive() && p.getDistanceSq(pnj) < 12 * 12;
 		switch (action) {
 			case QuetesReseau.ACCEPTER :
-				if (proche && q.pnj.contains(idDe(pnj)) && disponible(p, q))
+				if (proche && q.pnj.contains(idDe(pnj)) && disponible(p, q)) {
+					racine(p).getCompound("donneurs").putUniqueId(q.id, pnj.getUniqueID());
+					racine(p).getCompound("positions").putIntArray(q.id, new int[]{(int) pnj.getPosX(), (int) pnj.getPosY(), (int) pnj.getPosZ()});
+					racine(p).getCompound("dims").putString(q.id, p.world.getDimensionKey().getLocation().toString());
 					commencer(p, q);
+				}
 				break;
 			case QuetesReseau.RENDRE :
-				if (proche && q.rendu().contains(idDe(pnj)) && active(p, q.id) && prete(p, q)) {
+				if (proche && bonReceveur(p, q, pnj) && active(p, q.id) && prete(p, q)) {
 					terminer(p, q);
 					// le PNJ enchaine directement sur la quete suivante, s'il en a une
 					String pid = idDe(pnj);
-					for (Quete s : QueteRegistre.liste())
-						if (s != q && s.pnj.contains(pid) && disponible(p, s)) {
-							ouvrir(p, pnj, s, OFFRE, s.dialogueDebut.isEmpty() ? Collections.singletonList("J'ai encore besoin de toi.") : s.dialogueDebut);
-							break;
-						}
+					Quete s = offrePour(p, pnj, pid, q);
+					if (s != null)
+						ouvrir(p, pnj, s, OFFRE, s.dialogueDebut.isEmpty() ? Collections.singletonList("J'ai encore besoin de toi.") : s.dialogueDebut);
 				}
 				break;
 			case QuetesReseau.ABANDONNER :
