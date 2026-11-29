@@ -1,0 +1,164 @@
+{
+  "titre": "Compagnons et montures",
+  "couleur": "#3C8CB4",
+  "icone": "minecraft:saddle",
+  "pages": [
+    {
+      "titre": "Compagnons",
+      "texte": [
+        "Un héros ne voyage jamais seul.",
+        "",
+        "Familiers, montures, serviteurs : voici comment les obtenir."
+      ],
+      "mob": "apz_royal"
+    },
+    {
+      "titre": "Commandes",
+      "texte": [
+        "§lApprivoiser§r : donne sa nourriture préférée, parfois plusieurs fois.",
+        "§lS'asseoir / suivre§r : accroupi + clic droit avec un bâton.",
+        "§lMonter§r : clic droit.",
+        "§lDescendre§r : Maj."
+      ]
+    },
+    {
+      "titre": "APZ",
+      "mob": "apz",
+      "objets": [
+        "saladepicenlie",
+        "minecraft:stick",
+        "oeufapz"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": [
+        "§lApprivoiser§r : Salade de picenlit (1 chance sur 3).",
+        "§lRester assis§r : accroupi + bâton.",
+        "§lŒufs§r : nourris-le de salade quand il est assis (1 chance sur 5)."
+      ]
+    },
+    {
+      "titre": "APZ Royal",
+      "mob": "apz_royal",
+      "objets": [
+        "armureroidessquelette_helmet"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": [
+        "Pose une couronne sur ton APZ : donne-lui le §6casque du Roi des squelettes§r. Il devient APZ Royal, bien plus fort (80 PV)."
+      ]
+    },
+    {
+      "titre": "Papillon géant",
+      "mob": "papillongeantvert",
+      "objets": [
+        "irisrose",
+        "irisbleu",
+        "irisjaune",
+        "irisviolette"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": [
+        "§lApprivoiser§r : offre-lui des iris, n'importe quelle couleur (1 chance sur 10)."
+      ]
+    },
+    {
+      "titre": "Monter un papillon",
+      "mob": "papillongeantvioletselle",
+      "objets": [
+        "minecraft:saddle",
+        "minecraft:stick"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": [
+        "Papillon apprivoisé + §lselle§r : clic droit, il devient ta monture.",
+        "§lVoler§r : il suit ton regard, avance avec la touche Avancer.",
+        "§lAssis§r : accroupi + bâton."
+      ]
+    },
+    {
+      "titre": "Abominotouffe",
+      "mob": "abominotouffepet",
+      "objets": [
+        "minecraft:shears",
+        "fleuredegivre",
+        "laineabominotouffe"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": [
+        "§lLaine§r : tonds-le avec des cisailles.",
+        "§lCompagnon§r : donne-lui une Fleur de givre, un petit Abominotouffe naît. Accroupi + clic droit pour l'adopter."
+      ]
+    },
+    {
+      "titre": "Louplicorn",
+      "mob": "louplicorn",
+      "objets": [
+        "minecraft:cod"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": "§lApprivoiser§r : du poisson cru (morue). Un loup-licorne fidèle des neiges."
+    },
+    {
+      "titre": "Vautour",
+      "mob": "vautour",
+      "objets": [
+        "minecraft:rotten_flesh"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": "§lApprivoiser§r : de la chair putréfiée. Il niche dans les déserts."
+    },
+    {
+      "titre": "Monture squelettique",
+      "mob": "monturesquelettiquenonsquelettique",
+      "objets": [
+        "livrenecromanciemonturesquelettique"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": [
+        "Une monture sauvage du Sanctuaire : clic droit pour l'enfourcher.",
+        "Le nécromancien peut aussi l'invoquer avec son livre."
+      ]
+    },
+    {
+      "titre": "Serviteurs des morts",
+      "texte": [
+        "Mini Squelettes, Loups, Fermier, Coffre, Char et Dragon des os s'invoquent avec les livres de nécromancie.",
+        "Ils te suivent et combattent pour toi tant que ton mana tient."
+      ],
+      "objets": [
+        "livreminionsquelette_t_1",
+        "livrenecromancienloupssquelettique",
+        "livrenecromancienfermiersquelettique",
+        "livrenecromancieinvocationchestsqueletique",
+        "livrenecromanciecharsquelettique",
+        "livrenecromanciedragonsquelettique"
+      ]
+    },
+    {
+      "titre": "Char squelettique",
+      "texte": "Invoque-le, puis clic droit pour monter. Le char fonce droit devant.",
+      "mob": "charsquelettique"
+    },
+    {
+      "titre": "Dragon des Os",
+      "texte": "Le sommet de la nécromancie : un dragon d'os à toi. Son livre tombe du Dragon Squelette.",
+      "mob": "dragonsquelettiqueinvocation"
+    }
+  ]
+}

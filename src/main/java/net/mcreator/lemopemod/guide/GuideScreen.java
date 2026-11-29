@@ -252,6 +252,8 @@ public class GuideScreen extends Screen {
 		}
 		if (p.craft != null)
 			y = craft(ms, p.craft, x, y, mx, my);
+		if (!p.recettes.isEmpty())
+			y = recettes(ms, p.recettes, x, y, bas, mx, my);
 		if (!p.objets.isEmpty())
 			y = rangee(ms, p.objets, x, y + 2, mx, my);
 		if (!p.butin.isEmpty())
@@ -334,6 +336,38 @@ public class GuideScreen extends Screen {
 			cx += 18;
 		}
 		return y + 20;
+	}
+
+	/** Lignes « A + B -> C » avec les icônes des objets. */
+	private int recettes(MatrixStack ms, List<List<String>> lignes, int x, int y, int bas, int mx, int my) {
+		for (List<String> ligne : lignes) {
+			if (y + 16 > bas)
+				break;
+			int cx = x;
+			boolean sortie = false, premier = true;
+			for (String id : ligne) {
+				if (id.equals("->")) {
+					AbstractGui.fill(ms, cx, y + 7, cx + 7, y + 9, 0xFF786E64);
+					for (int i = 0; i < 4; i++)
+						AbstractGui.fill(ms, cx + 7 + i, y + 4 + i, cx + 8 + i, y + 12 - i, 0xFF786E64);
+					cx += 14;
+					sortie = true;
+					premier = true;
+					continue;
+				}
+				if (!premier) {
+					font.drawString(ms, "+", cx, y + 4, GRIS);
+					cx += 7;
+				}
+				if (sortie)
+					AbstractGui.fill(ms, cx - 1, y - 1, cx + 17, y + 17, 0x30FFD700);
+				objet(ms, GuideData.pile(id), cx, y, mx, my);
+				cx += 17;
+				premier = false;
+			}
+			y += 19;
+		}
+		return y + 2;
 	}
 
 	private int butin(MatrixStack ms, List<GuideData.Butin> liste, int x, int y, int bas, int mx, int my) {

@@ -89,7 +89,8 @@
     },
     {
       "titre": "Glacies",
-      "mob": "glacies"
+      "mob": "glacies",
+      "texte": "Un cousin des Tribulons, endurci par le froid. Les tortues te demanderont peut-être de les chasser."
     },
     {
       "titre": "Blocs de glace",

@@ -30,6 +30,28 @@
       ]
     },
     {
+      "titre": "Croissant",
+      "texte": "Du beurre et du blé. 4 croissants font un plateau à poser.",
+      "craft": "item_croissant",
+      "ancres": [
+        "croissant",
+        "beurre"
+      ]
+    },
+    {
+      "titre": "Pain au chocolat",
+      "texte": "Beurre, blé et fèves de cacao.",
+      "craft": "item_pain_au_choco",
+      "ancres": [
+        "pain_au_choco"
+      ]
+    },
+    {
+      "titre": "Beurre",
+      "texte": "Deux seaux de lait.",
+      "craft": "beurre"
+    },
+    {
       "titre": "Plats",
       "objets": [
         "pizza",
@@ -111,6 +133,18 @@
       "craft": "soupeortie"
     },
     {
+      "titre": "Brochette de saumon",
+      "craft": "brochettedesaumon"
+    },
+    {
+      "titre": "Salade",
+      "craft": "saladesalade",
+      "ancres": [
+        "saladeseed",
+        "salade"
+      ]
+    },
+    {
       "titre": "Le Picenlit",
       "texte": "Latex, café, salade, soupe.",
       "objets": [
@@ -120,6 +154,15 @@
         "saladepicenlie",
         "soupedepicenlie"
       ]
+    },
+    {
+      "titre": "Salade de picenlit",
+      "texte": "Le plat préféré des APZ !",
+      "craft": "saladepicenlie"
+    },
+    {
+      "titre": "Soupe de picenlit",
+      "craft": "soupedepicenlie"
     },
     {
       "titre": "Médicament à la menthe",
@@ -162,48 +205,75 @@
     {
       "titre": "L'alambic",
       "texte": [
-        "Pose l'ingrédient, puis le récipient, et allume.",
-        "Chaque ligne : ingrédient, récipient, résultat."
+        "Pose l'ingrédient et le récipient, puis allume.",
+        "Chaque ligne : ingrédient + récipient → résultat."
       ],
       "craft": "alambic"
     },
     {
-      "titre": "Recettes (1)",
-      "texte": [
-        "§lNoix de coco§r : boisson + fibre"
-      ],
-      "objets": [
-        "noixdecocoouverte",
-        "minecraft:bamboo",
-        "noixdecocoboisson",
-        "fibredecoco"
-      ],
-      "apres": "§lFleur de lune§r + verre",
-      "butin": [
-        "potiondefleurdelune"
+      "titre": "Alambic : boissons",
+      "recettes": [
+        [
+          "noixdecocoouverte",
+          "minecraft:bamboo",
+          "->",
+          "noixdecocoboisson",
+          "fibredecoco"
+        ],
+        [
+          "rizseed",
+          "bouteillevide",
+          "->",
+          "sake"
+        ],
+        [
+          "grainepicenlie",
+          "minecraft:glass",
+          "->",
+          "caffetdepicenlie"
+        ]
       ]
     },
     {
-      "titre": "Recettes (2)",
-      "texte": [
-        "Fleur de l'oubli + verre :"
-      ],
-      "butin": [
-        "potiondefleursdeloublie"
-      ],
-      "apres": "Ortie + bol : soupe et fibre. Riz + bol : bol de riz."
+      "titre": "Alambic : potions",
+      "recettes": [
+        [
+          "fleuredelunefruit",
+          "minecraft:glass",
+          "->",
+          "potiondefleurdelune"
+        ],
+        [
+          "fleurdeloublie",
+          "minecraft:glass",
+          "->",
+          "potiondefleursdeloublie"
+        ],
+        [
+          "feuilleplantain",
+          "fiolevide",
+          "->",
+          "essencedeplantain"
+        ]
+      ]
     },
     {
-      "titre": "Recettes (3)",
-      "texte": [
-        "Picenlit + verre : café.",
-        "Riz + bouteille vide : §6saké§r.",
-        "Plantain + fiole : essence."
-      ],
-      "objets": [
-        "caffetdepicenlie",
-        "sake",
-        "essencedeplantain"
+      "titre": "Alambic : cuisine",
+      "recettes": [
+        [
+          "feuilleortie",
+          "minecraft:bowl",
+          "->",
+          "soupeortie",
+          "fibreortie"
+        ],
+        [
+          "riz",
+          "minecraft:bowl",
+          "->",
+          "rizbolle",
+          "rizseed"
+        ]
       ]
     },
     {

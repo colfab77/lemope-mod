@@ -48,6 +48,8 @@ public class GuideData {
 		public List<String> objets = new ArrayList<>();
 		public List<Butin> butin = new ArrayList<>();
 		public List<String> ancres = new ArrayList<>();
+		/** lignes « ingrédient + récipient -> résultat » : chaque ligne est une liste d'ids, "->" sépare les entrées des sorties */
+		public List<List<String>> recettes = new ArrayList<>();
 		public String craft;
 		public String mob;
 		public float tailleMob = 1F;
@@ -177,6 +179,16 @@ public class GuideData {
 				p.tailleMob = po.get("taille").getAsFloat();
 			p.image = texte(po, "image");
 			p.sommaire = po.has("sommaire") && po.get("sommaire").getAsBoolean();
+			if (po.has("recettes")) {
+				for (JsonElement le : po.getAsJsonArray("recettes")) {
+					List<String> ligne = new ArrayList<>();
+					for (JsonElement x : le.getAsJsonArray()) {
+						String t = x.getAsString();
+						ligne.add(t.equals("->") ? t : complet(t));
+					}
+					p.recettes.add(ligne);
+				}
+			}
 			if (po.has("butin")) {
 				for (JsonElement be : po.getAsJsonArray("butin")) {
 					Butin b = new Butin();

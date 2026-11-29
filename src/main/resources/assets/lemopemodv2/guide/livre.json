@@ -1,14 +1,13 @@
 {
   "chapitres": [
     "accueil",
-    "necromancie",
     "tortues",
     "papillons",
+    "compagnons",
+    "necromancie",
     "froid",
     "orient",
     "cuisine",
-    "pierres",
-    "elementaires",
-    "terres"
+    "pierres"
   ]
 }
