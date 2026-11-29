@@ -308,3 +308,23 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Le dragon reste à son maître ; s'il meurt, son âme tombe dans un œuf qui le fait renaître.
 ## Biomes peuplés
 - Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.
+
+## Fermier et soldats : 4e retour de test
+### Squelette fermier refait
+- Le vrai problème : il ne bêchait que près de l'eau, donc sans eau il n'y avait jamais de terre où semer. Maintenant il bêche tout son champ.
+- Il travaille **rang par rang, en zigzag, comme une imprimante**, et dans cet ordre :
+  1. récolter ce qui est mûr et replanter aussitôt la même culture (une graine est prise dans la récolte) ;
+  2. arracher herbes et fleurs, puis bêcher la terre et l'herbe ;
+  3. semer les graines de son sac (ou du coffre du champ quand il n'en a plus) ;
+  4. faire pousser ce qui n'est pas mûr : poudre d'os s'il en a, sinon il **arrose** (la terre reste humide, la plante pousse plus vite, petites gouttes d'eau).
+- Il ne s'arrête jamais : quand tout est fait, il fait sa ronde dans le champ et repasse.
+- Graines dans son sac ; récolte dans le coffre du champ, sinon dans son sac, sinon par terre.
+
+### Soldats (Mini Squelettes I, II, III et loups) : menu des ordres
+- **Accroupi + clic droit** sur un soldat (avec n'importe quoi en main) ouvre un **menu d'ordres** façon ARK : nom, vie, et 5 boutons.
+  L'ordre actuel est encadré d'or, l'explication s'affiche en survolant un bouton.
+  - **Escorte** : te suit et tue tout monstre qui t'attaque ou te vise.
+  - **Défense** : garde l'endroit où il est (flamme bleue au sol), chasse les monstres qui approchent, puis revient.
+  - **Attaque** : chasse tous les monstres dans un rayon de 18 blocs autour de toi.
+  - **Reste ici** : ne bouge plus du tout, frappe seulement ce qui arrive à son contact.
+  - **Passif** : te suit sans jamais attaquer.
