@@ -21,6 +21,14 @@ public class CoffreCarrosse extends Inventory {
 	private static final String CLE = "lemope_coffre";
 	private final Entity carrosse;
 
+	/** Le sac d'une créature (carrosse, squelette fermier...), ouvert ou non. */
+	public static CoffreCarrosse de(Entity e) {
+		// une seule instance par créature : la fenêtre ouverte et le travail du fermier partagent le même sac
+		return OUVERTS.computeIfAbsent(e, CoffreCarrosse::new);
+	}
+
+	private static final java.util.Map<Entity, CoffreCarrosse> OUVERTS = new java.util.WeakHashMap<>();
+
 	private CoffreCarrosse(Entity carrosse) {
 		super(27);
 		this.carrosse = carrosse;
@@ -48,7 +56,7 @@ public class CoffreCarrosse extends Inventory {
 		return carrosse.isAlive() && joueur.getDistanceSq(carrosse) < 8 * 8;
 	}
 
-	private void sauver() {
+	public void sauver() {
 		NonNullList<ItemStack> liste = NonNullList.withSize(27, ItemStack.EMPTY);
 		for (int i = 0; i < 27; i++)
 			liste.set(i, getStackInSlot(i));
@@ -58,10 +66,21 @@ public class CoffreCarrosse extends Inventory {
 	}
 
 	public static void ouvrir(PlayerEntity joueur, Entity carrosse) {
-		CoffreCarrosse coffre = new CoffreCarrosse(carrosse);
+		ouvrir(joueur, carrosse, "Coffre du carrosse");
+	}
+
+	public static void ouvrir(PlayerEntity joueur, Entity carrosse, String titre) {
+		CoffreCarrosse coffre = de(carrosse);
 		joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> ChestContainer.createGeneric9X3(id, inv, coffre),
-				new StringTextComponent("Coffre du carrosse")));
+				new StringTextComponent(titre)));
 		carrosse.world.playSound(null, carrosse.getPosition(), SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.NEUTRAL, 0.8f, 0.9f);
+	}
+
+	/** La créature quitte le monde (chunk déchargé...) : on sauve et on libère la mémoire. */
+	public static void oublier(Entity e) {
+		CoffreCarrosse c = OUVERTS.remove(e);
+		if (c != null)
+			c.sauver();
 	}
 
 	/** Fait tomber le contenu (appelé à la mort du carrosse). */
@@ -74,5 +93,6 @@ public class CoffreCarrosse extends Inventory {
 			if (!it.isEmpty())
 				carrosse.entityDropItem(it);
 		carrosse.getPersistentData().remove(CLE);
+		OUVERTS.remove(carrosse);
 	}
 }

@@ -64,6 +64,89 @@ public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 		return id > 0 && id < NOMS.length ? NOMS[id] : "vide";
 	}
 
+	/** Numéro du sort d'un livre (0 = pas un livre de sort). Mêmes numéros que le bâton. */
+	public static int idDuLivre(net.minecraft.item.ItemStack livre) {
+		if (livre.isEmpty())
+			return 0;
+		net.minecraft.item.Item i = livre.getItem();
+		if (i == net.mcreator.lemopemod.item.LivreminionsqueletteT1Item.block)
+			return 1;
+		if (i == net.mcreator.lemopemod.item.LivreminionsqueletteT2Item.block)
+			return 2;
+		if (i == net.mcreator.lemopemod.item.LivreminionsqueletteT3Item.block)
+			return 3;
+		if (i == net.mcreator.lemopemod.item.LivrenecromanciedragonsquelettiqueItem.block)
+			return 4;
+		if (i == net.mcreator.lemopemod.item.LivrenecromanciemonturesquelettiqueItem.block)
+			return 5;
+		if (i == net.mcreator.lemopemod.item.LivrenecromanciecharsquelettiqueItem.block)
+			return 6;
+		if (i == net.mcreator.lemopemod.item.LivrenecromancienloupssquelettiqueItem.block)
+			return 7;
+		if (i == net.mcreator.lemopemod.item.LivrenecromancienfermiersquelettiqueItem.block)
+			return 8;
+		if (i == net.mcreator.lemopemod.item.LivrenecromancieinvocationchestsqueletiqueItem.block)
+			return 9;
+		if (i == net.mcreator.lemopemod.item.LivresortmaledictionnecromancienItem.block)
+			return 10;
+		if (i == net.mcreator.lemopemod.item.LivresortemprisonementnecromancieItem.block)
+			return 11;
+		if (i == net.mcreator.lemopemod.item.LivresortgenerateurdesqueletteultraagressifItem.block)
+			return 12;
+		if (i == net.mcreator.lemopemod.item.LivresortdrenagedevienecromancienItem.block)
+			return 13;
+		if (i == net.mcreator.lemopemod.item.LivresortdezonededegatnecromancienItem.block)
+			return 14;
+		if (i == net.mcreator.lemopemod.item.LivrenecromancienepeesquelettiqueItem.block)
+			return 15;
+		if (i == net.mcreator.lemopemod.item.LivresortnecromancienarmuresquelettiqueItem.block)
+			return 16;
+		if (i == net.mcreator.lemopemod.item.LivresortdetransmutationnecromancienItem.block)
+			return 17;
+		return 0;
+	}
+
+	/**
+	 * L'autel lie les livres posés : ids[0..3] dans la roue (0 = on garde l'ancien sort de cet emplacement),
+	 * maj = sort du maj + clic droit (0 = on garde l'ancien).
+	 */
+	public static void lier(ServerPlayerEntity p, int[] ids, int maj) {
+		CompoundNBT d = donnees(p);
+		int[] roue = d.getIntArray(CLE);
+		if (roue.length != TAILLE)
+			roue = new int[TAILLE];
+		int actif = Math.floorMod(d.getInt(ACTIF), TAILLE);
+		Lemopemodv2ModVariables.PlayerVariables v = Lemopemodv2ModVariables.pv(p);
+		if (roue[actif] == 0)
+			roue[actif] = (int) v.spawn_necomancien2;
+		int lies = 0;
+		for (int i = 0; i < TAILLE; i++)
+			if (ids[i] > 0) {
+				roue[i] = ids[i];
+				lies++;
+			}
+		if (maj > 0) {
+			v.spawn_necomancien = maj;
+			p.getPersistentData().putDouble("spawn_necomancien", maj);
+			lies++;
+		}
+		d.putIntArray(CLE, roue);
+		v.spawn_necomancien2 = roue[actif];
+		p.getPersistentData().putDouble("spawn_necomancien2", roue[actif]);
+		v.syncPlayerVariables(p);
+		Lemopemodv2Mod.PACKET_HANDLER.send(net.minecraftforge.fml.network.PacketDistributor.PLAYER.with(() -> p), new Etat(roue, actif));
+		if (lies == 0) {
+			p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Pose au moins un livre de sort."), true);
+			return;
+		}
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "" + lies + " sort(s) lié(s). " + TextFormatting.GRAY
+				+ "Maintiens R avec le bâton pour choisir."), true);
+		p.world.playSound(null, p.getPosition(), SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.PLAYERS, 0.8f, 0.7f);
+		if (p.world instanceof net.minecraft.world.server.ServerWorld)
+			((net.minecraft.world.server.ServerWorld) p.world).spawnParticle(net.minecraft.particles.ParticleTypes.SOUL, p.getPosX(), p.getPosY() + 1,
+					p.getPosZ(), 20, 0.4, 0.6, 0.4, 0.03);
+	}
+
 	/** Côté serveur : passe au sort suivant de la roue. */
 	public static void tourner(ServerPlayerEntity p, int sens) {
 		CompoundNBT d = donnees(p);
@@ -146,7 +229,7 @@ public class RoueSorts extends Lemopemodv2ModElements.ModElement {
 			NetworkEvent.Context c = ctx.get();
 			c.enqueueWork(() -> {
 				ServerPlayerEntity p = c.getSender();
-				if (p != null && (p.getHeldItemMainhand().getItem() == Batonnecromancien1Item.block
+				if (p != null && (m.sens == DEMANDE || p.getHeldItemMainhand().getItem() == Batonnecromancien1Item.block
 						|| p.getHeldItemOffhand().getItem() == Batonnecromancien1Item.block))
 					tourner(p, m.sens);
 			});

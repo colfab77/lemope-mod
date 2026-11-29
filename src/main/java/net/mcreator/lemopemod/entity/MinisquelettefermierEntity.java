@@ -141,6 +141,11 @@ public class MinisquelettefermierEntity extends Lemopemodv2ModElements.ModElemen
 		}
 
 		@Override
+		protected boolean isDespawnPeaceful() {
+			return false; // un fermier reste même en mode paisible
+		}
+
+		@Override
 		public net.minecraft.util.SoundEvent getAmbientSound() {
 			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.skeleton.ambient"));
 		}
@@ -184,7 +189,9 @@ public class MinisquelettefermierEntity extends Lemopemodv2ModElements.ModElemen
 			double z = this.getPosZ();
 			Entity entity = this;
 
-			MinisquelettefermierChaqueMiseAJourDeTickDeLentiteProcedure.executeProcedure(Stream
+			// l'ancien comportement (blé semé au hasard sous ses pieds) seulement s'il n'a pas de champ
+			if (!this.getPersistentData().contains(net.mcreator.lemopemod.invocation.Invocations.ZONE))
+				MinisquelettefermierChaqueMiseAJourDeTickDeLentiteProcedure.executeProcedure(Stream
 					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
 							new AbstractMap.SimpleEntry<>("z", z))
 					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));

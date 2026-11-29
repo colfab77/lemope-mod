@@ -49,6 +49,7 @@ public class Invocations {
 	public static final String MODE = "lemope_mode";
 	public static final String GARDE_X = "lemope_garde_x", GARDE_Y = "lemope_garde_y", GARDE_Z = "lemope_garde_z";
 	public static final String ZONE = "lemope_zone";
+	public static final String MAITRE = "lemope_maitre";
 	private static final String IA_POSEE = "lemope_ia";
 
 	public static final Set<String> SOLDATS = new HashSet<>(Arrays.asList("minisquelettephase1", "minisquelettephase2", "minisquelettephase3",
@@ -107,6 +108,13 @@ public class Invocations {
 		if (!mob.getPersistentData().getBoolean(IA_POSEE)) {
 			mob.getPersistentData().putBoolean(IA_POSEE, true);
 			apparition(mob, id);
+			if (FERMIER.equals(id)) {
+				PlayerEntity joueur = mob.world.getClosestPlayer(mob, 6);
+				if (!Totem.poser(mob, joueur, mob.getPosition())) {
+					event.setCanceled(true);
+					return;
+				}
+			}
 		}
 		if (SOLDATS.contains(id)) {
 			mob.goalSelector.addGoal(2, new GoalGarde(mob));
@@ -121,9 +129,20 @@ public class Invocations {
 	}
 
 	@SubscribeEvent
+	public static void depart(net.minecraftforge.event.entity.EntityLeaveWorldEvent event) {
+		if (!event.getWorld().isRemote())
+			CoffreCarrosse.oublier(event.getEntity());
+	}
+
+	@SubscribeEvent
 	public static void mort(LivingDeathEvent event) {
-		if (!event.getEntity().world.isRemote() && CARROSSE.equals(id(event.getEntity())))
+		String id = id(event.getEntity());
+		if (event.getEntity().world.isRemote())
+			return;
+		if (CARROSSE.equals(id) || FERMIER.equals(id))
 			CoffreCarrosse.vider(event.getEntity());
+		if (FERMIER.equals(id))
+			Totem.retirer(event.getEntity());
 	}
 
 	/**
@@ -136,6 +155,7 @@ public class Invocations {
 		PlayerEntity joueur = mob.world.getClosestPlayer(mob, 3);
 		if (joueur == null || joueur.isSpectator())
 			return;
+		mob.getPersistentData().putUniqueId(MAITRE, joueur.getUniqueID());
 		if (mob instanceof TameableEntity && !((TameableEntity) mob).isTamed()) {
 			((TameableEntity) mob).setTamed(true);
 			((TameableEntity) mob).setTamedBy(joueur);
@@ -152,6 +172,7 @@ public class Invocations {
 			if (w.getBlockState(q.down()).isSolid() && w.isAirBlock(q) && w.isAirBlock(q.up())) {
 				mob.setLocationAndAngles(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, joueur.rotationYaw, 0);
 				mob.rotationYawHead = joueur.rotationYaw;
+
 				if (w instanceof ServerWorld)
 					((ServerWorld) w).spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, q.getX() + 0.5, q.getY() + 0.2, q.getZ() + 0.5, 25, 0.4,
 							0.1, 0.4, 0.02);
@@ -175,6 +196,15 @@ public class Invocations {
 		return maitre == null || cible.getDistanceSq(maitre) < 18 * 18;
 	}
 
+	/** Le joueur peut-il commander cette invocation ? (sans maître connu : tout le monde) */
+	static boolean estMaitre(Entity e, PlayerEntity joueur) {
+		LivingEntity m = maitre(e);
+		if (m != null)
+			return m == joueur;
+		CompoundNBT d = e.getPersistentData();
+		return !d.hasUniqueId(MAITRE) || d.getUniqueId(MAITRE).equals(joueur.getUniqueID());
+	}
+
 	static LivingEntity maitre(Entity e) {
 		return e instanceof TameableEntity ? ((TameableEntity) e).getOwner() : null;
 	}
@@ -195,7 +225,20 @@ public class Invocations {
 			event.setCanceled(true);
 			return;
 		}
-		if (!joueur.isSneaking() || !joueur.getHeldItemMainhand().isEmpty())
+		// Squelette fermier : clic droit = son sac (graines, poudre d'os, récoltes)
+		if (FERMIER.equals(id) && !joueur.isSneaking()) {
+			event.setCancellationResult(ActionResultType.SUCCESS);
+			event.setCanceled(true);
+			if (!event.getWorld().isRemote()) {
+				if (!estMaitre(cible, joueur))
+					dire(joueur, TextFormatting.GRAY + "Ce fermier ne t'obéit pas.");
+				else
+					CoffreCarrosse.ouvrir(joueur, cible, "Sac du squelette fermier");
+			}
+			return;
+		}
+		if (!joueur.isSneaking() || !(joueur.getHeldItemMainhand().isEmpty()
+				|| joueur.getHeldItemMainhand().getItem() == net.mcreator.lemopemod.item.Batonnecromancien1Item.block))
 			return;
 		if (!(SOLDATS.contains(id) || FERMIER.equals(id) || DRAGON.equals(id)))
 			return;
@@ -203,18 +246,18 @@ public class Invocations {
 		event.setCanceled(true);
 		if (event.getWorld().isRemote())
 			return;
-		LivingEntity maitre = maitre(cible);
-		if (maitre != null && maitre != joueur) {
+		if (!estMaitre(cible, joueur)) {
 			dire(joueur, TextFormatting.GRAY + "Cette invocation ne t'obéit pas.");
 			return;
 		}
 		CompoundNBT d = cible.getPersistentData();
 		if (FERMIER.equals(id)) {
 			BlockPos p = cible.getPosition();
-			d.putLong(ZONE, p.toLong());
-			dire(joueur, TextFormatting.GOLD + "Squelette fermier : " + TextFormatting.WHITE + "zone de travail fixée ici ("
+			Totem.deplacer((MobEntity) cible, p);
+			dire(joueur, TextFormatting.GOLD + "Squelette fermier : " + TextFormatting.WHITE + "totem et champ déplacés ici ("
 					+ GoalFermier.RAYON * 2 + "×" + GoalFermier.RAYON * 2 + " blocs). Il récolte et replante tout seul.");
 			effet(cible);
+			etiquette(cible, "Champ ici");
 		} else if (SOLDATS.contains(id)) {
 			int m = (mode(cible) + 1) % 3;
 			d.putInt(MODE, m);
@@ -223,11 +266,13 @@ public class Invocations {
 			d.putDouble(GARDE_Z, cible.getPosZ());
 			((MobEntity) cible).setAttackTarget(null);
 			dire(joueur, TextFormatting.GOLD + "Mode " + NOMS_SOLDAT[m] + " : " + TextFormatting.WHITE + AIDE_SOLDAT[m]);
+			etiquette(cible, NOMS_SOLDAT[m]);
 			effet(cible);
 		} else {
 			int m = (mode(cible) + 1) % 4;
 			d.putInt(MODE, m);
 			((MobEntity) cible).setAttackTarget(null);
+			etiquette(cible, NOMS_DRAGON[m]);
 			dire(joueur, TextFormatting.GOLD + "Dragon : " + NOMS_DRAGON[m] + TextFormatting.WHITE + " (" + AIDE_DRAGON[m] + ")");
 			effet(cible);
 		}
@@ -239,6 +284,13 @@ public class Invocations {
 		double avantX = -Math.sin(yaw), avantZ = Math.cos(yaw);
 		double avance = local.x * avantX + local.z * avantZ;
 		return avance < -e.getWidth() * 0.15;
+	}
+
+	/** Affiche le mode au-dessus de la tête : nom de la créature + mode, visible de près. */
+	static void etiquette(Entity e, String mode) {
+		e.setCustomName(new StringTextComponent(e.getType().getName().getString()).appendString(" ")
+				.append(new StringTextComponent("[" + mode + "]").mergeStyle(TextFormatting.GOLD)));
+		e.setCustomNameVisible(true);
 	}
 
 	static void dire(PlayerEntity joueur, String texte) {

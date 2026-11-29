@@ -219,3 +219,25 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Accroupi + clic droit : il te suit, reste ici ou se promène. Il défend son maître et crache un souffle d'âmes (ne brûle pas les blocs).
 - À 50 % de croissance : selle, puis on le chevauche. Espace = décoller/monter, Ctrl = descendre, R = souffle.
 - Pages ajoutées dans le guide (Nécromancie).
+
+
+## Sorts et invocations : 2e retour de test
+
+### Autel du nécromancien refait pour la roue
+- 4 cases en croix = les 4 emplacements de la roue (haut, droite, bas, gauche, comme en jeu), plus 1 case « sort rapide » (maj + clic droit).
+- **Le bâton ne se pose plus dans l'autel** : les sorts sont liés au joueur. Plus de risque de perdre le bâton.
+- Une case vide garde le sort déjà lié. Les livres sont rendus à la fermeture. Le sort actif de la roue est affiché.
+
+### Soldats
+- Le mode s'affiche au-dessus de la tête (ex. « Mini squelette [Défense] »). Accroupi + clic droit main vide **ou bâton en main**.
+- En Défense, le poste de garde est marqué au sol par une petite flamme d'âme.
+
+### Squelette fermier
+- Le sort pose un **totem** (un crâne) : le fermier cultive autour (12 × 12 blocs). Casser le crâne libère le fermier de son champ.
+- **3 fermiers au plus** par joueur (le sort est remboursé au-delà). Il ne disparaît plus, même en paisible.
+- **Clic droit = son sac** (27 cases) : mets-y des graines (il ne sème plus de blé gratuit) et de la poudre d'os (il s'en sert sur les pousses).
+- Il range la récolte dans un coffre du champ (ou dans son sac), reprend des graines dans le coffre quand il n'en a plus, et ramasse ce qui traîne par terre.
+- Accroupi + clic droit : déplace le totem et le champ là où il est.
+
+### Sorts de zone
+- Zone de dégâts, emprisonnement et armée d'os : l'ancien modèle au sol est remplacé par un **cercle runique lumineux** qui s'ouvre, tourne en deux couches et respire (rouge et or, violet, turquoise). Une seule image : aucun lag.

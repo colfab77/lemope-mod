@@ -14,6 +14,6 @@ public class SortdezonededegatsnecromancienGeckolibEntity {
 	@OnlyIn(Dist.CLIENT)
 	@SubscribeEvent
 	public static void registerRenderers(final FMLClientSetupEvent event) {
-		RenderingRegistry.registerEntityRenderingHandler(SortdezonededegatsnecromancienEntity.entity, SortdezonededegatsnecromancienRenderer::new);
+		RenderingRegistry.registerEntityRenderingHandler(SortdezonededegatsnecromancienEntity.entity, m -> new net.mcreator.lemopemod.entity.renderer.CercleRuniqueRenderer<>(m, "cercle_runique_degats", 1.9F));
 	}
 }
