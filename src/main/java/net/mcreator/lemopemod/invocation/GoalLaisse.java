@@ -39,6 +39,8 @@ public class GoalLaisse extends Goal {
 		boolean oublier = Invocations.estAmi(cible) || cible == maitre;
 		if (dragon && Invocations.mode(mob) == Invocations.D_PASSIF)
 			oublier = true;
+		if (!dragon && Invocations.mode(mob) == Invocations.PASSIF)
+			oublier = true;
 		if (!dragon && Invocations.mode(mob) == Invocations.DEFENSE) {
 			double gx = mob.getPersistentData().getDouble(Invocations.GARDE_X), gy = mob.getPersistentData().getDouble(Invocations.GARDE_Y),
 					gz = mob.getPersistentData().getDouble(Invocations.GARDE_Z);

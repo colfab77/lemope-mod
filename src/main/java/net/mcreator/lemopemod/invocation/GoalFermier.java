@@ -1,5 +1,6 @@
 package net.mcreator.lemopemod.invocation;
 
+import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.CapabilityItemHandler;
@@ -7,11 +8,17 @@ import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
+import net.minecraft.util.Hand;
 import net.minecraft.util.Direction;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.particles.ParticleTypes;
+import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.BoneMealItem;
+import net.minecraft.item.BlockItem;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.MobEntity;
@@ -24,17 +31,23 @@ import net.minecraft.block.Block;
 
 import java.util.List;
 import java.util.EnumSet;
+import java.util.ArrayList;
 
 /**
- * Le squelette fermier travaille dans sa zone (fixée par accroupi + clic droit main vide) :
- * il récolte les cultures mûres, replante aussitôt la même graine, laboure la terre près de l'eau,
- * sème la terre labourée vide, et range la récolte dans un coffre de la zone s'il y en a un.
+ * Le squelette fermier, un vrai fermier qui ne s'arrête jamais. Dans son champ (9 × 9 autour du totem),
+ * il parcourt les rangs un par un, comme une imprimante, et fait dans l'ordre :
+ *  1. récolter ce qui est mûr, puis replanter aussitôt la même culture ;
+ *  2. nettoyer (herbes, fleurs) et bêcher la terre et l'herbe ;
+ *  3. semer les graines de son sac (ou du coffre) sur la terre bêchée vide ;
+ *  4. faire pousser : poudre d'os s'il en a, sinon il arrose (la terre reste humide, la pousse accélère).
+ * Graines dans son sac, récolte dans le coffre du champ (ou dans son sac, sinon par terre).
  */
 public class GoalFermier extends Goal {
 	public static final int RAYON = 4;
+	private static final int RECOLTER = 0, BECHER = 1, SEMER = 2, POUSSER = 3;
 	private final MobEntity mob;
 	private BlockPos travail;
-	private int recherche, bloque;
+	private int type, attente, bloque;
 
 	public GoalFermier(MobEntity mob) {
 		this.mob = mob;
@@ -52,28 +65,15 @@ public class GoalFermier extends Goal {
 		return BlockPos.fromLong(mob.getPersistentData().getLong(Invocations.ZONE));
 	}
 
+	/** Il a toujours un champ : il ne lâche jamais son travail. */
 	@Override
 	public boolean shouldExecute() {
-		BlockPos z = zone();
-		if (z == null)
-			return false;
-		if (mob.getPosition().distanceSq(z) > (RAYON + 3) * (RAYON + 3))
-			return true; // revenir au champ
-		if (--recherche > 0)
-			return false;
-		recherche = 8;
-		travail = chercherTravail(z);
-		return travail != null;
+		return zone() != null;
 	}
 
 	@Override
 	public boolean shouldContinueExecuting() {
-		return zone() != null && (travail != null || mob.getPosition().distanceSq(zone()) > 9) && bloque < 200;
-	}
-
-	@Override
-	public void startExecuting() {
-		bloque = 0;
+		return zone() != null;
 	}
 
 	@Override
@@ -85,99 +85,157 @@ public class GoalFermier extends Goal {
 	@Override
 	public void tick() {
 		BlockPos z = zone();
-		if (z == null)
+		if (z == null || !(mob.world instanceof ServerWorld))
 			return;
-		bloque++;
-		BlockPos but = travail != null ? travail : z;
+		ServerWorld w = (ServerWorld) mob.world;
 		if (mob.getPosition().distanceSq(z) > 40 * 40) {
-			mob.setPositionAndUpdate(z.getX() + 0.5, z.getY(), z.getZ() + 0.5);
+			mob.setPositionAndUpdate(z.getX() + 1.5, z.getY(), z.getZ() + 0.5);
 			return;
 		}
-		mob.getLookController().setLookPosition(but.getX() + 0.5, but.getY() + 0.5, but.getZ() + 0.5);
-		if (mob.getDistanceSq(but.getX() + 0.5, but.getY(), but.getZ() + 0.5) > 3.0 * 3.0) {
-			if (mob.ticksExisted % 6 == 0)
-				mob.getNavigator().tryMoveToXYZ(but.getX() + 0.5, but.getY(), but.getZ() + 0.5, 1.25);
-			return;
-		}
-		if (travail != null) {
-			travailler(travail);
-			travail = chercherTravail(z);
+		if (travail == null || !aFaire(w, travail, type)) {
+			if (--attente > 0)
+				return;
+			attente = 5;
+			ramasser(w, z);
+			choisir(w, z);
 			bloque = 0;
-		}
-	}
-
-	/** Cherche, dans la zone, la tâche la plus proche : récolter, semer ou labourer. */
-	private boolean aDesGraines, aDeLaPoudre;
-
-	private BlockPos chercherTravail(BlockPos z) {
-		World w = mob.world;
-		ramasser(z);
-		CoffreCarrosse sac = CoffreCarrosse.de(mob);
-		aDesGraines = trouverGraine(sac) >= 0 || reprendreGraines(z, sac);
-		aDeLaPoudre = trouver(sac, net.minecraft.item.Items.BONE_MEAL) >= 0 && mob.getRNG().nextInt(4) == 0;
-		BlockPos meilleur = null;
-		double dMin = Double.MAX_VALUE;
-		for (BlockPos p : BlockPos.getAllInBoxMutable(z.add(-RAYON, -2, -RAYON), z.add(RAYON, 2, RAYON))) {
-			if (aFaire(w, p)) {
-				double d = mob.getPosition().distanceSq(p);
-				if (d < dMin) {
-					dMin = d;
-					meilleur = p.toImmutable();
-				}
+			if (travail == null) { // rien à faire : il fait sa ronde dans le champ
+				if (mob.getNavigator().noPath() && mob.getRNG().nextInt(4) == 0)
+					mob.getNavigator().tryMoveToXYZ(z.getX() + 0.5 + mob.getRNG().nextInt(2 * RAYON + 1) - RAYON, z.getY(),
+							z.getZ() + 0.5 + mob.getRNG().nextInt(2 * RAYON + 1) - RAYON, 0.8);
+				return;
 			}
 		}
-		return meilleur;
-	}
-
-	private boolean aFaire(World w, BlockPos p) {
-		BlockState s = w.getBlockState(p);
-		if (s.getBlock() instanceof CropsBlock)
-			return ((CropsBlock) s.getBlock()).isMaxAge(s) || (aDeLaPoudre && !((CropsBlock) s.getBlock()).isMaxAge(s));
-		if (s.getBlock() instanceof FarmlandBlock)
-			return aDesGraines && w.isAirBlock(p.up());
-		if ((s.getBlock() == Blocks.GRASS_BLOCK || s.getBlock() == Blocks.DIRT) && w.isAirBlock(p.up()))
-			return presDeLEau(w, p);
-		return false;
-	}
-
-	private static boolean presDeLEau(World w, BlockPos p) {
-		for (BlockPos q : BlockPos.getAllInBoxMutable(p.add(-4, 0, -4), p.add(4, 1, 4)))
-			if (w.getFluidState(q).getFluid().isEquivalentTo(net.minecraft.fluid.Fluids.WATER))
-				return true;
-		return false;
-	}
-
-	private void travailler(BlockPos p) {
-		World w = mob.world;
-		if (!(w instanceof ServerWorld))
+		mob.getLookController().setLookPosition(travail.getX() + 0.5, travail.getY() + 0.5, travail.getZ() + 0.5);
+		if (mob.getDistanceSq(travail.getX() + 0.5, travail.getY() + 0.5, travail.getZ() + 0.5) > 2.8 * 2.8) {
+			if (++bloque > 160) { // chemin impossible : on passe à la suite
+				travail = null;
+				return;
+			}
+			if (mob.getNavigator().noPath() || mob.ticksExisted % 10 == 0)
+				mob.getNavigator().tryMoveToXYZ(travail.getX() + 0.5, travail.getY() + 1, travail.getZ() + 0.5, 1.2);
 			return;
-		ServerWorld sw = (ServerWorld) w;
-		BlockState s = w.getBlockState(p);
-		mob.swingArm(net.minecraft.util.Hand.MAIN_HAND);
+		}
+		mob.getNavigator().clearPath();
+		travailler(w, travail, type);
+		travail = null;
+		attente = 4; // petit temps entre deux gestes, pour qu'on le voie travailler
+	}
+
+	/**
+	 * Parcourt le champ rang par rang (en zigzag, comme une imprimante) et prend la première tâche
+	 * de la plus haute priorité : récolter, puis bêcher, puis semer, puis faire pousser.
+	 */
+	private void choisir(ServerWorld w, BlockPos z) {
 		CoffreCarrosse sac = CoffreCarrosse.de(mob);
-		if (s.getBlock() instanceof CropsBlock && ((CropsBlock) s.getBlock()).isMaxAge(s)) {
-			List<ItemStack> recolte = Block.getDrops(s, sw, p, null);
-			w.playEvent(2001, p, Block.getStateId(s));
-			w.setBlockState(p, ((CropsBlock) s.getBlock()).withAge(0), 3); // replanté aussitôt (une graine de la récolte)
-			ranger(sw, recolte, p);
-		} else if (s.getBlock() instanceof CropsBlock) {
-			int i = trouver(sac, net.minecraft.item.Items.BONE_MEAL);
-			if (i >= 0 && net.minecraft.item.BoneMealItem.applyBonemeal(sac.getStackInSlot(i), w, p)) {
-				w.playEvent(2005, p, 0);
-				sac.markDirty();
+		boolean graines = trouverGraine(sac) >= 0 || reprendreGraines(w, z, sac);
+		travail = null;
+		for (int t = RECOLTER; t <= POUSSER && travail == null; t++) {
+			if (t == SEMER && !graines)
+				continue;
+			for (int dz = -RAYON; dz <= RAYON && travail == null; dz++)
+				for (int i = 0; i <= 2 * RAYON && travail == null; i++) {
+					int dx = (dz + RAYON) % 2 == 0 ? -RAYON + i : RAYON - i;
+					for (int dy = 1; dy >= -2 && travail == null; dy--) {
+						BlockPos p = z.add(dx, dy, dz);
+						if (aFaire(w, p, t)) {
+							travail = p;
+							type = t;
+						}
+					}
+				}
+		}
+	}
+
+	/** La case du totem (pilier d'os + crâne) ne se cultive jamais. */
+	private boolean estTotem(BlockPos p) {
+		if (!mob.getPersistentData().contains(Totem.TOTEM))
+			return false;
+		BlockPos t = BlockPos.fromLong(mob.getPersistentData().getLong(Totem.TOTEM));
+		return p.getX() == t.getX() && p.getZ() == t.getZ();
+	}
+
+	private boolean aFaire(World w, BlockPos p, int t) {
+		if (estTotem(p))
+			return false;
+		BlockState s = w.getBlockState(p);
+		Block b = s.getBlock();
+		switch (t) {
+			case RECOLTER :
+				return b instanceof CropsBlock && ((CropsBlock) b).isMaxAge(s);
+			case BECHER :
+				return (b == Blocks.GRASS_BLOCK || b == Blocks.DIRT || b == Blocks.GRASS_PATH || b == Blocks.COARSE_DIRT) && libreAuDessus(w, p.up());
+			case SEMER :
+				return b instanceof FarmlandBlock && w.isAirBlock(p.up());
+			case POUSSER :
+				// la pousse : une fois sur 3 par passage, pour ne pas vider la poudre d'os d'un coup
+				return b instanceof CropsBlock && !((CropsBlock) b).isMaxAge(s) && mob.getRNG().nextInt(3) == 0;
+		}
+		return false;
+	}
+
+	/** Au-dessus : de l'air, ou une herbe/fleur qu'il arrachera avant de bêcher. */
+	private static boolean libreAuDessus(World w, BlockPos p) {
+		BlockState s = w.getBlockState(p);
+		return s.isAir() || (s.getMaterial() == Material.PLANTS || s.getMaterial() == Material.TALL_PLANTS) && !(s.getBlock() instanceof CropsBlock);
+	}
+
+	private void travailler(ServerWorld w, BlockPos p, int t) {
+		BlockState s = w.getBlockState(p);
+		CoffreCarrosse sac = CoffreCarrosse.de(mob);
+		mob.swingArm(Hand.MAIN_HAND);
+		switch (t) {
+			case RECOLTER : {
+				List<ItemStack> recolte = new ArrayList<>(Block.getDrops(s, w, p, null));
+				w.playEvent(2001, p, Block.getStateId(s));
+				// replante aussitôt la même culture, avec une graine prise dans la récolte
+				ItemStack graine = new ItemStack(s.getBlock().getPickBlock(s, null, w, p, null).getItem());
+				for (ItemStack it : recolte)
+					if (!graine.isEmpty() && it.getItem() == graine.getItem() && !it.isEmpty()) {
+						it.shrink(1);
+						break;
+					}
+				w.setBlockState(p, ((CropsBlock) s.getBlock()).withAge(0), 3);
+				ranger(w, recolte, p);
+				break;
 			}
-		} else if (s.getBlock() instanceof FarmlandBlock && w.isAirBlock(p.up())) {
-			int i = trouverGraine(sac);
-			if (i >= 0) {
+			case BECHER : {
+				BlockPos haut = p.up();
+				if (!w.isAirBlock(haut))
+					w.destroyBlock(haut, true); // arrache herbes et fleurs (elles tombent, il les ramassera)
+				w.setBlockState(p, Blocks.FARMLAND.getDefaultState().with(FarmlandBlock.MOISTURE, 7), 3);
+				w.playSound(null, p, SoundEvents.ITEM_HOE_TILL, SoundCategory.BLOCKS, 1f, 1f);
+				break;
+			}
+			case SEMER : {
+				int i = trouverGraine(sac);
+				if (i < 0)
+					break;
 				ItemStack graine = sac.getStackInSlot(i);
-				w.setBlockState(p.up(), ((net.minecraft.item.BlockItem) graine.getItem()).getBlock().getDefaultState(), 3);
+				BlockState plante = ((BlockItem) graine.getItem()).getBlock().getDefaultState();
+				w.setBlockState(p.up(), plante, 3);
 				graine.shrink(1);
 				sac.markDirty();
 				w.playSound(null, p, SoundEvents.ITEM_CROP_PLANT, SoundCategory.BLOCKS, 1f, 1f);
+				break;
 			}
-		} else if ((s.getBlock() == Blocks.GRASS_BLOCK || s.getBlock() == Blocks.DIRT) && w.isAirBlock(p.up())) {
-			w.setBlockState(p, Blocks.FARMLAND.getDefaultState(), 3);
-			w.playSound(null, p, SoundEvents.ITEM_HOE_TILL, SoundCategory.BLOCKS, 1f, 1f);
+			case POUSSER : {
+				int i = trouver(sac, Items.BONE_MEAL);
+				if (i >= 0 && BoneMealItem.applyBonemeal(sac.getStackInSlot(i), w, p)) {
+					w.playEvent(2005, p, 0);
+					sac.markDirty();
+				} else {
+					// l'arrosoir : la terre reste humide et la plante pousse un peu
+					BlockPos sol = p.down();
+					if (w.getBlockState(sol).getBlock() instanceof FarmlandBlock)
+						w.setBlockState(sol, w.getBlockState(sol).with(FarmlandBlock.MOISTURE, 7), 3);
+					s.randomTick(w, p, w.rand);
+					s.randomTick(w, p, w.rand);
+					w.spawnParticle(ParticleTypes.SPLASH, p.getX() + 0.5, p.getY() + 0.6, p.getZ() + 0.5, 12, 0.3, 0.1, 0.3, 0.05);
+					w.playSound(null, p, SoundEvents.ITEM_BUCKET_EMPTY, SoundCategory.BLOCKS, 0.3f, 1.6f);
+				}
+				break;
+			}
 		}
 	}
 
@@ -188,10 +246,9 @@ public class GoalFermier extends Goal {
 		return -1;
 	}
 
-	/** Une graine qui pousse sur la terre labourée (blé, carottes, pommes de terre, betteraves, graines du mod...). */
+	/** Une graine qui se plante sur la terre bêchée (blé, carottes, pommes de terre, betteraves, cultures du mod...). */
 	static boolean estGraine(ItemStack it) {
-		return !it.isEmpty() && it.getItem() instanceof net.minecraft.item.BlockItem
-				&& ((net.minecraft.item.BlockItem) it.getItem()).getBlock() instanceof CropsBlock;
+		return !it.isEmpty() && it.getItem() instanceof BlockItem && ((BlockItem) it.getItem()).getBlock() instanceof CropsBlock;
 	}
 
 	private static int trouverGraine(CoffreCarrosse sac) {
@@ -201,15 +258,15 @@ public class GoalFermier extends Goal {
 		return -1;
 	}
 
-	/** Plus de graines dans le sac : il va en chercher dans le coffre du champ. */
-	private boolean reprendreGraines(BlockPos z, CoffreCarrosse sac) {
-		IItemHandler coffre = coffre(z);
+	/** Plus de graines dans le sac : il en prend dans le coffre du champ. */
+	private boolean reprendreGraines(ServerWorld w, BlockPos z, CoffreCarrosse sac) {
+		IItemHandler coffre = coffre(w, z);
 		if (coffre == null)
 			return false;
 		for (int i = 0; i < coffre.getSlots(); i++)
 			if (estGraine(coffre.getStackInSlot(i))) {
-				ItemStack pris = coffre.extractItem(i, 16, false);
-				ItemStack reste = ItemHandlerHelper.insertItemStacked(new net.minecraftforge.items.wrapper.InvWrapper(sac), pris, false);
+				ItemStack pris = coffre.extractItem(i, 32, false);
+				ItemStack reste = ItemHandlerHelper.insertItemStacked(new InvWrapper(sac), pris, false);
 				if (!reste.isEmpty())
 					ItemHandlerHelper.insertItemStacked(coffre, reste, false);
 				sac.markDirty();
@@ -219,27 +276,25 @@ public class GoalFermier extends Goal {
 	}
 
 	/** Il ramasse ce qui traîne par terre dans son champ. */
-	private void ramasser(BlockPos z) {
-		if (!(mob.world instanceof ServerWorld))
-			return;
-		List<ItemEntity> objets = mob.world.getEntitiesWithinAABB(ItemEntity.class,
-				new net.minecraft.util.math.AxisAlignedBB(z).grow(RAYON, 2, RAYON), e -> e.isAlive() && !e.cannotPickup());
+	private void ramasser(ServerWorld w, BlockPos z) {
+		List<ItemEntity> objets = w.getEntitiesWithinAABB(ItemEntity.class, new AxisAlignedBB(z).grow(RAYON + 1, 2, RAYON + 1),
+				e -> e.isAlive() && !e.cannotPickup());
 		if (objets.isEmpty())
 			return;
-		java.util.List<ItemStack> l = new java.util.ArrayList<>();
+		List<ItemStack> l = new ArrayList<>();
 		for (ItemEntity e : objets) {
 			l.add(e.getItem().copy());
 			e.remove();
 		}
-		ranger((ServerWorld) mob.world, l, mob.getPosition());
+		ranger(w, l, mob.getPosition());
 	}
 
 	/** Le coffre du champ : dans la zone, ou juste au bord (1 bloc de plus). */
-	private IItemHandler coffre(BlockPos z) {
+	private IItemHandler coffre(ServerWorld w, BlockPos z) {
 		for (BlockPos q : BlockPos.getAllInBoxMutable(z.add(-RAYON - 1, -2, -RAYON - 1), z.add(RAYON + 1, 2, RAYON + 1))) {
-			if (mob.world.getBlockState(q).getMaterial() == Material.AIR)
+			if (w.getBlockState(q).getMaterial() == Material.AIR)
 				continue;
-			TileEntity te = mob.world.getTileEntity(q);
+			TileEntity te = w.getTileEntity(q);
 			if (te != null) {
 				IItemHandler h = te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, Direction.UP).orElse(null);
 				if (h != null)
@@ -249,23 +304,27 @@ public class GoalFermier extends Goal {
 		return null;
 	}
 
-	/** Range la récolte : d'abord dans le coffre du champ, sinon dans son sac, sinon par terre. */
-	private void ranger(ServerWorld w, List<ItemStack> recolte, BlockPos p) {
+	/** Range : graines dans le sac (pour replanter), le reste au coffre, sinon dans le sac, sinon par terre. */
+	private void ranger(ServerWorld w, List<ItemStack> objets, BlockPos p) {
 		BlockPos z = zone();
-		IItemHandler coffre = z != null ? coffre(z) : null;
+		IItemHandler coffre = z != null ? coffre(w, z) : null;
 		CoffreCarrosse sac = CoffreCarrosse.de(mob);
-		IItemHandler hSac = new net.minecraftforge.items.wrapper.InvWrapper(sac);
-		for (ItemStack it : recolte) {
+		IItemHandler hSac = new InvWrapper(sac);
+		for (ItemStack it : objets) {
+			if (it.isEmpty())
+				continue;
 			ItemStack reste = it;
-			// les graines restent dans le sac pour replanter, le reste va au coffre
 			if (estGraine(reste))
 				reste = ItemHandlerHelper.insertItemStacked(hSac, reste, false);
 			if (coffre != null && !reste.isEmpty())
 				reste = ItemHandlerHelper.insertItemStacked(coffre, reste, false);
 			if (!reste.isEmpty())
 				reste = ItemHandlerHelper.insertItemStacked(hSac, reste, false);
-			if (!reste.isEmpty())
-				w.addEntity(new ItemEntity(w, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, reste));
+			if (!reste.isEmpty()) {
+				ItemEntity ie = new ItemEntity(w, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, reste);
+				ie.setPickupDelay(200); // pour qu'il ne la reprenne pas aussitôt
+				w.addEntity(ie);
+			}
 		}
 		sac.markDirty();
 	}
