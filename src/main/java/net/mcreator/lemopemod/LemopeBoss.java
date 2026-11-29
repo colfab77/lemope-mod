@@ -143,19 +143,19 @@ public class LemopeBoss {
 			((ServerWorld) e.world).spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 25, 1.5, 1.5, 1.5, 0.05);
 	}
 
-	/** Duree du morceau en ticks (les morceaux font 42 a 51 s). */
+	/** Duree du morceau en ticks (les morceaux font environ 2 min). */
 	private static long duree(Boss b) {
 		if (b.musique == null)
 			return 20 * 60;
 		switch (b.musique) {
 			case "lemopemodv2:boss_empereur" :
-				return 1018;
+				return 2688;
 			case "lemopemodv2:boss_reine" :
-				return 908;
+				return 2432;
 			case "lemopemodv2:boss_bete" :
-				return 840;
+				return 2344;
 			case "lemopemodv2:boss_mage" :
-				return 960;
+				return 2590;
 			default :
 				return 20 * 60;
 		}
