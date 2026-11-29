@@ -207,4 +207,21 @@ public class LemopeBoss {
 				p.sendStatusMessage(msg, false);
 		}
 	}
+
+	/** Mort des morts-vivants du mod (squelettes, ames...) : leur ame s'echappe. */
+	@SubscribeEvent
+	public static void onUndeadDeath(LivingDeathEvent event) {
+		LivingEntity e = event.getEntityLiving();
+		if (e.world.isRemote || !(e.world instanceof ServerWorld) || boss(e) != null)
+			return;
+		ResourceLocation id = e.getType().getRegistryName();
+		if (id == null || !"lemopemodv2".equals(id.getNamespace()) || e.getCreatureAttribute() != net.minecraft.entity.CreatureAttribute.UNDEAD)
+			return;
+		ServerWorld sw = (ServerWorld) e.world;
+		sw.spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosYHeight(0.6), e.getPosZ(), 12, 0.3, 0.4, 0.3, 0.04);
+		sw.spawnParticle(ParticleTypes.SMOKE, e.getPosX(), e.getPosYHeight(0.5), e.getPosZ(), 15, 0.3, 0.3, 0.3, 0.02);
+		SoundEvent ame = son("particle.soul_escape");
+		if (ame != null)
+			e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), ame, SoundCategory.HOSTILE, 1.0F, 0.8F);
+	}
 }
