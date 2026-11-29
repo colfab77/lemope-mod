@@ -114,6 +114,8 @@ public class JournalScreen extends Screen {
 			int ry = ly + (i - defil) * LIGNE;
 			if (mx >= lx && mx < lx + LISTE_W && my >= ry && my < ry + LIGNE - 1) {
 				selection = l.getCompound(i).getString("id");
+				if (!ongletFinies)
+					QuetesClient.suivie = selection;
 				confirmerAbandon = false;
 				init(minecraft, width, height);
 				return true;
@@ -214,7 +216,7 @@ public class JournalScreen extends Screen {
 				font.drawStringWithShadow(ms, "✔ Quête accomplie", dx, dy, Theme.OR_CLAIR);
 			}
 		}
-		LemopeUI.small(ms, font, "Accroupi + clic droit sur un PNJ pour lui parler", x + 10, y + H - 14, t.muted);
+		LemopeUI.small(ms, font, "Clic sur une quête : la suivre à la boussole", x + 10, y + H - 14, t.muted);
 
 		super.render(ms, mx, my, pt);
 		if (!QueteRendu.survol.isEmpty())

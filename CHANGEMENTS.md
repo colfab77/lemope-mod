@@ -208,6 +208,11 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Il se bat exactement comme l'ancien dragon (même vie, mêmes attaques, même musique). L'ancien dragon ne change pas.
 - Outils pour le refaire : `outils/dragon_royal/`.
 
+## Quêtes : deuxième retour de test
+- Chaque PNJ garde SA quête : on la rend au même PNJ (pas à n'importe quel marchand de la même espèce), et les autres marchands proposent leurs propres quêtes au lieu de dire « tu as déjà une quête ». Il n'y a aucune limite au nombre de quêtes.
+- Boussole de quête au-dessus de la barre d'objets : flèche, nom du PNJ et distance. On choisit la quête suivie en cliquant dessus dans le journal (J).
+- Si le PNJ qui a donné la quête meurt, la quête est retirée (message dans le chat).
+- 15 quêtes tortues au lieu de 7, adaptées au Sanctuaire verdoyant : plus de noyés ni de zombies, mais Chompchomps, Arachnobulbes, Igrogne, Beezdardar, laine de mouton verdoyant, menthe, mandragore, salade, fleurs avalvivantes, hibiscus.
 ## Ton propre Dragon Royal (monture)
 - Le Dragon Squelette (ancien et royal) laisse un « Œuf de Dragon Squelette Royal ». Posé au sol, il éclot : le dragon est à toi et ne disparaît jamais.
 - Il grandit en 1 h de jeu, plus vite si on le nourrit (os, chair putride, bloc d'os).
