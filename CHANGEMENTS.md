@@ -298,3 +298,5 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Monture : taille du boss une fois adulte, croissance en 4 h, Espace pour sauter puis voler, clic gauche morsure, clic droit souffle.
 - Ordres : accroupi + clic droit (au sol, en vol, immobile, libre) ; bâton (passif, défense, monstres, agressif).
 - Le dragon reste à son maître ; s'il meurt, son âme tombe dans un œuf qui le fait renaître.
+## Biomes peuplés
+- Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.
