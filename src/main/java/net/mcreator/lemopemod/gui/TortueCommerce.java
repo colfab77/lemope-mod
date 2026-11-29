@@ -199,9 +199,15 @@ public final class TortueCommerce {
 
 			@Override
 			public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
-				return new TortueCommerceGui.GuiContainerMod(id, inventory, new PacketBuffer(Unpooled.buffer()).writeBlockPos(pos).writeByte(boutique));
+				PacketBuffer b = new PacketBuffer(Unpooled.buffer());
+				b.writeBlockPos(pos);
+				b.writeByte(boutique);
+				return new TortueCommerceGui.GuiContainerMod(id, inventory, b);
 			}
-		}, buf -> buf.writeBlockPos(pos).writeByte(boutique));
+		}, buf -> {
+			buf.writeBlockPos(pos);
+			buf.writeByte(boutique);
+		});
 	}
 
 	/** Fenetre de commerce : aucune case, les offres sont dessinees par l'ecran. */
