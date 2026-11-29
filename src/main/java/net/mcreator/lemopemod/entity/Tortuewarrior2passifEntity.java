@@ -178,31 +178,15 @@ public class Tortuewarrior2passifEntity extends Lemopemodv2ModElements.ModElemen
 
 		@Override
 		public boolean attackEntityFrom(DamageSource source, float amount) {
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
-			Entity sourceentity = source.getTrueSource();
-
-			Tortuewarrior2passifQuandLentiteEstBlesseeProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z), new AbstractMap.SimpleEntry<>("entity", entity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+			if (net.mcreator.lemopemod.tortue.ComportementTortue.guerrierBlesse(this, source, amount))
+				return false;
 			return super.attackEntityFrom(source, amount);
 		}
 
 		@Override
 		public void baseTick() {
 			super.baseTick();
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
-
-			Tortuewarrior2passifChaqueMiseAJourDeTickDeLentiteProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z), new AbstractMap.SimpleEntry<>("entity", entity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+			// plus de contagion : une tortue paisible ne devient hostile que si on la frappe
 		}
 
 		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {

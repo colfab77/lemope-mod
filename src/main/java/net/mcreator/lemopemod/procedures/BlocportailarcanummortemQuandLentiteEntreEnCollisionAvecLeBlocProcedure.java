@@ -37,62 +37,6 @@ public class BlocportailarcanummortemQuandLentiteEntreEnCollisionAvecLeBlocProce
 						.warn("Failed to load dependency entity for procedure BlocportailarcanummortemQuandLentiteEntreEnCollisionAvecLeBloc!");
 			return;
 		}
-		IWorld world = (IWorld) dependencies.get("world");
-		Entity entity = (Entity) dependencies.get("entity");
-		if (Lemopemodv2ModVariables.MapVariables.get(world).timer_arcanium_mortem_portail <= 120) {
-			Lemopemodv2ModVariables.MapVariables
-					.get(world).timer_arcanium_mortem_portail = (Lemopemodv2ModVariables.MapVariables.get(world).timer_arcanium_mortem_portail + 1);
-			Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
-		} else {
-			if ((entity.world.getDimensionKey()) == (World.OVERWORLD)) {
-				if (entity instanceof LivingEntity)
-					((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.RESISTANCE, (int) 400, (int) 10));
-				{
-					Entity _ent = entity;
-					if (!_ent.world.isRemote && _ent instanceof ServerPlayerEntity) {
-						RegistryKey<World> destinationType = RegistryKey.getOrCreateKey(Registry.WORLD_KEY,
-								new ResourceLocation("lemopemodv2:arcanum_mortem"));
-						ServerWorld nextWorld = _ent.getServer().getWorld(destinationType);
-						if (nextWorld != null) {
-							((ServerPlayerEntity) _ent).connection.sendPacket(new SChangeGameStatePacket(SChangeGameStatePacket.field_241768_e_, 0));
-							((ServerPlayerEntity) _ent).teleport(nextWorld, nextWorld.getSpawnPoint().getX(), nextWorld.getSpawnPoint().getY() + 1,
-									nextWorld.getSpawnPoint().getZ(), _ent.rotationYaw, _ent.rotationPitch);
-							((ServerPlayerEntity) _ent).connection.sendPacket(new SPlayerAbilitiesPacket(((ServerPlayerEntity) _ent).abilities));
-							for (EffectInstance effectinstance : ((ServerPlayerEntity) _ent).getActivePotionEffects()) {
-								((ServerPlayerEntity) _ent).connection.sendPacket(new SPlayEntityEffectPacket(_ent.getEntityId(), effectinstance));
-							}
-							((ServerPlayerEntity) _ent).connection.sendPacket(new SPlaySoundEventPacket(1032, BlockPos.ZERO, 0, false));
-						}
-					}
-				}
-				Lemopemodv2ModVariables.MapVariables.get(world).timer_arcanium_mortem_portail = (-100);
-				Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
-			} else if ((entity.world.getDimensionKey()) == (RegistryKey.getOrCreateKey(Registry.WORLD_KEY,
-					new ResourceLocation("lemopemodv2:arcanum_mortem")))) {
-				if (entity instanceof LivingEntity)
-					((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.RESISTANCE, (int) 400, (int) 10));
-				{
-					Entity _ent = entity;
-					if (!_ent.world.isRemote && _ent instanceof ServerPlayerEntity) {
-						RegistryKey<World> destinationType = World.OVERWORLD;
-						ServerWorld nextWorld = _ent.getServer().getWorld(destinationType);
-						if (nextWorld != null) {
-							((ServerPlayerEntity) _ent).connection.sendPacket(new SChangeGameStatePacket(SChangeGameStatePacket.field_241768_e_, 0));
-							((ServerPlayerEntity) _ent).teleport(nextWorld, nextWorld.getSpawnPoint().getX(), nextWorld.getSpawnPoint().getY() + 1,
-									nextWorld.getSpawnPoint().getZ(), _ent.rotationYaw, _ent.rotationPitch);
-							((ServerPlayerEntity) _ent).connection.sendPacket(new SPlayerAbilitiesPacket(((ServerPlayerEntity) _ent).abilities));
-							for (EffectInstance effectinstance : ((ServerPlayerEntity) _ent).getActivePotionEffects()) {
-								((ServerPlayerEntity) _ent).connection.sendPacket(new SPlayEntityEffectPacket(_ent.getEntityId(), effectinstance));
-							}
-							((ServerPlayerEntity) _ent).connection.sendPacket(new SPlaySoundEventPacket(1032, BlockPos.ZERO, 0, false));
-						}
-					}
-				}
-				Lemopemodv2ModVariables.MapVariables.get(world).timer_arcanium_mortem_portail = (-100);
-				Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
-			}
-			Lemopemodv2ModVariables.MapVariables.get(world).timer_arcanium_mortem_portail = 0;
-			Lemopemodv2ModVariables.MapVariables.get(world).syncData(world);
-		}
+		net.mcreator.lemopemod.portail.PortailArcanum.contact((Entity) dependencies.get("entity"));
 	}
 }

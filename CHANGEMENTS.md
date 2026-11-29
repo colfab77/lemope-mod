@@ -86,6 +86,13 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Tuer une tortue (membre de la tribu) : -50 points de réputation.
 - Tuer un Tribulon ou un Glacies : +10 points (seulement si on fait partie de la tribu).
 
+## Système de quêtes avec PNJ
+- **Accroupi + clic droit** sur un PNJ : boîte de dialogue façon RPG (portrait du mob, texte qui s'écrit, contrat de quête avec objectifs et récompenses, boutons Accepter / Rendre). Le clic droit normal ouvre toujours le commerce.
+- **Touche J** : journal de quêtes (en cours / finies, barres de progression, récompenses, abandon).
+- Couleurs selon l'univers : jade et or pour les tortues, os et lueur verte pour la nécromancie.
+- Objectifs : tuer des mobs, apporter des objets, parler à un PNJ. Récompenses : objets, XP, réputation tortue.
+- Quêtes en fichiers JSON (`data/lemopemodv2/quetes/`), et on peut ajouter les siennes dans `config/lemope_quetes/` sans recompiler. Mode d'emploi : `QUETES.md`.
+- Premières chaînes : « La Tribu de Jade » (4 quêtes jusqu'à la Reine et les Glacies), la tortue marchande (répétable), et « L'Empereur des Squelettes » (3 quêtes jusqu'à l'amulette de mana).
 ## Lot 6 : l'Empereur des Squelettes marchand
 - Il commerce avec tout le monde tant qu'on ne l'attaque pas.
 - Avant, n'importe quel dégât (chute, flèche d'un squelette, zombie...) le transformait en boss. Maintenant, seul un joueur qui le frappe le met en colère.
@@ -98,3 +105,71 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 
 ## Lot 7 : squelette bombe
 - La bombe explose de nouveau (avec son effet visuel) même si on tue le squelette pendant son compte à rebours.
+
+## Retours du test (nécromancie)
+
+- **Autel du nécromancien** : retour à l'ancien modèle et à l'ancienne texture, plus raccord avec les objets.
+- **Couleurs nécromancie** : écrans du bâton, de l'ossuaire, du commerce de l'Empereur et HUD en noir, or et rouge sang,
+  comme l'amulette de mana.
+- **Mana** : la réserve affichée est maintenant la vraie. 800 de base, 1250 avec une armure de nécromancien complète,
+  +250 avec l'amulette dans l'inventaire (elle augmente enfin la réserve, comme le dit le livre). Recharge : 1 par tick,
+  3 avec l'armure, l'amulette ajoute 1 ou 2, accroupi +1. La bouteille ne dépasse plus la réserve. Le calcul tourne
+  côté serveur seulement et n'envoie la valeur au client que quand elle change.
+- **HUD** : l'amulette a sa propre case à droite de l'armure, elle ne chevauche plus le chiffre du mana.
+- **Tablette des tortues** : le support seul et la tablette seule (l'objet) reprennent exactement les pièces du support
+  assemblé (même socle de grès et jade, même tablette gravée). Corrigé aussi : certains côtés de la tablette assemblée
+  avaient des coordonnées de texture hors limites, d'où un rendu bizarre.
+
+## Portail d'Arcanum Mortem (cadre en blocs d'ortie)
+- Chaque joueur a son propre compteur (avant : un seul compteur pour tout le serveur, que les mobs faisaient aussi avancer).
+- Il faut rester 3 secondes dans le portail ; à l'arrivée il faut en sortir avant de pouvoir le reprendre (plus d'aller-retour en boucle).
+- On revient à l'endroit d'où on est parti, au lieu du point d'apparition du monde.
+- Un portail de retour est posé à l'arrivée s'il n'y en a pas déjà un tout près (avant : un seul pour tout le monde, une seule fois).
+
+## Invocations plus malignes, carrosse et boss
+
+### Commander ses invocations (accroupi + clic droit, main vide)
+- **Squelette fermier** : fixe sa zone de travail là où il se trouve (12 × 12 blocs). Il récolte les cultures mûres,
+  replante aussitôt, sème la terre labourée vide, laboure l'herbe et la terre près de l'eau, et range la récolte
+  dans un coffre posé dans sa zone (sinon il la laisse par terre). S'il s'éloigne, il revient.
+- **Squelettes soldats (I, II, III) et loups** : 3 modes, dans l'ordre :
+  - *Escorte* : suit son maître et le protège (comme avant) ;
+  - *Défense* : garde l'endroit où on l'a mis, chasse les monstres qui approchent, puis revient à son poste ;
+  - *Attaque* : chasse tous les monstres autour de son maître.
+  Ils n'attaquent jamais les autres invocations, ni les creepers, et ne poursuivent plus un ennemi trop loin.
+- **Dragon compagnon** : 4 modes d'attaque : *Équilibré* (morsure + souffle), *Corps à corps*, *Souffle à distance*, *Passif*.
+- Seul le maître peut changer le mode. Le mode est gardé à la sauvegarde.
+
+### Apparition des invocations
+- Elles sortent de terre devant le joueur (plus dans ses pieds) et lui sont liées tout de suite.
+
+### Carrosse
+- Clic droit à l'**arrière** du carrosse : ouvre son coffre (27 cases, sauvegardé). Clic ailleurs : on monte, comme avant.
+- Si le carrosse est détruit, son contenu tombe par terre.
+
+### Boss (fichier `LemopeBossIA`, en plus de leurs attaques spéciales)
+- **Menace** : le boss frappe celui qui lui fait le plus mal. Une invocation peut donc tanker pour le joueur.
+- **Territoire** : sans ennemi, il rentre chez lui et se soigne. On ne peut plus l'attirer loin pour tricher.
+- **Anti-perchoir** : s'il est bloqué loin de sa cible pendant 6 secondes, il bondit jusqu'à elle (sauf boss volants).
+- **Furie** à 25 % de vie : plus rapide, régénère un peu, message à l'écran.
+
+### Roue des sorts du bâton nécromancien
+- Le clic droit du bâton a maintenant **4 emplacements de sort**. Touche **R** (réglable dans les touches) : sort suivant ; **maj + R** : sort précédent.
+  Il faut tenir le bâton. Le sort actif s'affiche en bas de l'écran et dans le HUD (icône du clic droit).
+- Pour remplir la roue : choisir l'emplacement avec R, puis lier un livre dans la case « clic droit » de la fenêtre du bâton, comme avant.
+- Le maj + clic droit garde son sort fixe : on a donc 5 sorts sous la main.
+- La roue est gardée même après la mort.
+## Tribu des Tortues : comportement revu
+- Les gardes hostiles et la tortue géante n'attaquent plus d'eux-mêmes les **membres de la tribu**. Ils visent d'abord les Tribulons.
+- Une tortue paisible ne devient hostile que si un être vivant (joueur, monstre) la frappe. Une chute, un cactus ou un Tribulon ne la change plus : elle se défend normalement.
+- Elle garde sa vie et son nom en changeant, vise son agresseur et **appelle à l'aide** les tortues à 12 blocs autour.
+- Plus de contagion : avant, une tortue paisible à 2 blocs d'un garde hostile devenait hostile, et tout le village finissait par l'être.
+- **La Reine** passe en tenue de guerre seulement si on l'attaque. Elle garde sa vie (avant : vie remise au max) et appelle 2 gardes. Ensuite, elle appelle un garde toutes les 20 s au plus, seulement pendant le combat, avec 6 gardes au maximum autour d'elle. Avant : un garde toutes les ~65 s, pour toujours, sans limite.
+- **Retour au calme** : une tortue fâchée par un coup redevient paisible après 1 minute sans cible.
+- Le marchand apparaît seul ou à deux, comme une créature paisible, sur l'herbe (avant : par 4, comme un monstre).
+- Les villages tortues sont 3 fois plus fréquents.
+
+## Monde (Arcanum Mortem)
+- Le village Flake et le Roi Flake apparaissent dans la neige (Froid Hiver), plus dans le Sanctuaire Verdoyant.
+- L'Empereur, la Reine squelette et le Dragon squelette n'apparaissent plus au hasard dans la nature, seulement dans leurs arènes.
+- Des papillons volent maintenant dans la forêt de cerisiers, la forêt de bambous et le Royaume du Dieu-Dragon, qui étaient vides.

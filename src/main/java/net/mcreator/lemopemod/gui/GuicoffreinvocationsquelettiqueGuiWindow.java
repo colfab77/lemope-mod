@@ -23,10 +23,10 @@ public class GuicoffreinvocationsquelettiqueGuiWindow extends LemopeScreen<Guico
 	protected void drawBackground(MatrixStack ms, int mouseX, int mouseY) {
 		// cotes d'os de part et d'autre de la grille
 		for (int i = 0; i < 5; i++) {
-			LemopeUI.rect(ms, 16, 22 + i * 11, 14, 2, 0xFF7D715C);
-			LemopeUI.rect(ms, 152, 22 + i * 11, 14, 2, 0xFF7D715C);
+			LemopeUI.rect(ms, 16, 22 + i * 11, 14, 2, 0xFF5C4400);
+			LemopeUI.rect(ms, 152, 22 + i * 11, 14, 2, 0xFF5C4400);
 		}
-		LemopeUI.rect(ms, 22, 20, 2, 52, 0xFFD9CFB6);
-		LemopeUI.rect(ms, 158, 20, 2, 52, 0xFFD9CFB6);
+		LemopeUI.rect(ms, 22, 20, 2, 52, 0xFFCCAA00);
+		LemopeUI.rect(ms, 158, 20, 2, 52, 0xFFCCAA00);
 	}
 }

@@ -1,0 +1,120 @@
+package net.mcreator.lemopemod.sort;
+
+import net.minecraftforge.fml.network.NetworkEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.SoundEvents;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.player.PlayerEntity;
+
+import net.mcreator.lemopemod.item.Batonnecromancien1Item;
+import net.mcreator.lemopemod.Lemopemodv2ModVariables;
+import net.mcreator.lemopemod.Lemopemodv2ModElements;
+import net.mcreator.lemopemod.Lemopemodv2Mod;
+
+import java.util.function.Supplier;
+
+/**
+ * Roue des sorts du bâton nécromancien : 4 emplacements pour le sort du clic droit.
+ * La touche R (réglable) passe au sort suivant. Le bouton "lier" de la fenêtre du bâton
+ * range le livre de la case "clic droit" dans l'emplacement actif de la roue.
+ * Le sort du maj + clic droit reste un sort fixe à part (un 5e sort).
+ *
+ * Fonctionnement : le sort actif est toujours copié dans spawn_necomancien2 (la variable que lit le bâton),
+ * donc tous les sorts existants marchent sans changement.
+ */
+@Lemopemodv2ModElements.ModElement.Tag
+public class RoueSorts extends Lemopemodv2ModElements.ModElement {
+	public static final int TAILLE = 4;
+	private static final String CLE = "lemope_roue", ACTIF = "lemope_roue_actif";
+
+	public static final String[] NOMS = {"aucun", "Mini squelettes I", "Mini squelettes II", "Mini squelettes III", "Dragon des Os",
+			"Monture squelettique", "Char squelettique", "Loups squelettiques", "Squelette fermier", "Coffre vivant", "Malédiction",
+			"Emprisonnement", "Armée d'os", "Drain de vie", "Zone de dégâts", "Épée squelettique", "Armure squelettique", "Transmutation"};
+
+	public RoueSorts(Lemopemodv2ModElements instance) {
+		super(instance, 3);
+		elements.addNetworkMessage(Tourner.class, Tourner::encode, Tourner::new, Tourner::handle);
+	}
+
+	@Override
+	@OnlyIn(Dist.CLIENT)
+	public void clientLoad(FMLClientSetupEvent event) {
+		net.mcreator.lemopemod.sort.client.RoueSortsClient.init();
+	}
+
+	/** Les données de la roue, gardées même après la mort du joueur. */
+	private static CompoundNBT donnees(PlayerEntity p) {
+		CompoundNBT persiste = p.getPersistentData().getCompound(PlayerEntity.PERSISTED_NBT_TAG);
+		p.getPersistentData().put(PlayerEntity.PERSISTED_NBT_TAG, persiste);
+		return persiste;
+	}
+
+	public static String nom(int id) {
+		return id > 0 && id < NOMS.length ? NOMS[id] : "vide";
+	}
+
+	/** Côté serveur : passe au sort suivant de la roue. */
+	public static void tourner(ServerPlayerEntity p, int sens) {
+		CompoundNBT d = donnees(p);
+		int[] roue = d.getIntArray(CLE);
+		if (roue.length != TAILLE)
+			roue = new int[TAILLE];
+		int actif = Math.floorMod(d.getInt(ACTIF), TAILLE);
+		Lemopemodv2ModVariables.PlayerVariables v = Lemopemodv2ModVariables.pv(p);
+		// garder le sort actuellement lié (peut venir du bouton "lier")
+		roue[actif] = (int) v.spawn_necomancien2;
+		actif = Math.floorMod(actif + (sens < 0 ? -1 : 1), TAILLE);
+		d.putIntArray(CLE, roue);
+		d.putInt(ACTIF, actif);
+		v.spawn_necomancien2 = roue[actif];
+		p.getPersistentData().putDouble("spawn_necomancien2", roue[actif]);
+		v.syncPlayerVariables(p);
+		StringBuilder ligne = new StringBuilder();
+		for (int i = 0; i < TAILLE; i++) {
+			ligne.append(i == actif ? TextFormatting.GOLD + "" + TextFormatting.BOLD + "◆ " : TextFormatting.DARK_GRAY + "◇ ");
+			if (i == actif)
+				ligne.append(nom(roue[i])).append(TextFormatting.RESET).append("  ");
+		}
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.DARK_RED + "Sort " + (actif + 1) + "/" + TAILLE + " : " + ligne), true);
+		p.world.playSound(null, p.getPosition(), SoundEvents.UI_BUTTON_CLICK, SoundCategory.PLAYERS, 0.4f, 0.6f + actif * 0.15f);
+	}
+
+	public static class Tourner {
+		final int sens;
+
+		public Tourner(int sens) {
+			this.sens = sens;
+		}
+
+		public Tourner(PacketBuffer buf) {
+			this.sens = buf.readByte();
+		}
+
+		public static void encode(Tourner m, PacketBuffer buf) {
+			buf.writeByte(m.sens);
+		}
+
+		public static void handle(Tourner m, Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> {
+				ServerPlayerEntity p = c.getSender();
+				if (p != null && (p.getHeldItemMainhand().getItem() == Batonnecromancien1Item.block
+						|| p.getHeldItemOffhand().getItem() == Batonnecromancien1Item.block))
+					tourner(p, m.sens);
+			});
+			c.setPacketHandled(true);
+		}
+	}
+
+	public static void envoyer(int sens) {
+		Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Tourner(sens));
+	}
+}
