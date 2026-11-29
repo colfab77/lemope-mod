@@ -29,4 +29,15 @@ public final class LemopeEffets {
 			sw.spawnParticle(ParticleTypes.SOUL, x + 0.5, y + 0.8, z + 0.5, 8, 0.3, 0.3, 0.3, 0.05);
 		}
 	}
+
+	/** Explosion bien visible de la bombe du mini squelette (l'explosion elle-meme est trop petite pour en faire). */
+	public static void bombe(IWorld world, double x, double y, double z) {
+		if (world instanceof ServerWorld) {
+			ServerWorld sw = (ServerWorld) world;
+			sw.spawnParticle(ParticleTypes.EXPLOSION_EMITTER, x, y + 0.5, z, 1, 0, 0, 0, 0);
+			sw.spawnParticle(ParticleTypes.FLAME, x, y + 0.5, z, 40, 0.4, 0.4, 0.4, 0.15);
+			sw.spawnParticle(ParticleTypes.LARGE_SMOKE, x, y + 0.5, z, 30, 0.6, 0.4, 0.6, 0.05);
+			sw.spawnParticle(ParticleTypes.LAVA, x, y + 0.5, z, 10, 0.3, 0.3, 0.3, 0);
+		}
+	}
 }

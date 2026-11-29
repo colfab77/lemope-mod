@@ -172,25 +172,14 @@ public class EmpereurdessquelettespassifEntity extends Lemopemodv2ModElements.Mo
 
 		@Override
 		public boolean attackEntityFrom(DamageSource source, float amount) {
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
+			// L'Empereur marchand est intouchable par l'environnement et les autres mobs.
+			// Seul un joueur qui l'attaque le met en colere : il redevient le boss et refuse ensuite de commercer avec ce joueur.
 			Entity sourceentity = source.getTrueSource();
-
-			EmpereurdessquelettespassifQuandLentiteEstBlesseeProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z), new AbstractMap.SimpleEntry<>("entity", entity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			if (source == DamageSource.FALL)
-				return false;
-			if (source == DamageSource.DROWN)
-				return false;
-			if (source == DamageSource.LIGHTNING_BOLT)
-				return false;
-			if (source == DamageSource.ANVIL)
-				return false;
-			return super.attackEntityFrom(source, amount);
+			if (!(sourceentity instanceof net.minecraft.entity.player.PlayerEntity) || source == DamageSource.OUT_OF_WORLD)
+				return source == DamageSource.OUT_OF_WORLD && super.attackEntityFrom(source, amount);
+			if (!this.world.isRemote())
+				net.mcreator.lemopemod.procedures.EmpereurColere.offenser((net.minecraft.entity.player.PlayerEntity) sourceentity, this);
+			return false;
 		}
 
 		private final ItemStackHandler inventory = new ItemStackHandler(72) {

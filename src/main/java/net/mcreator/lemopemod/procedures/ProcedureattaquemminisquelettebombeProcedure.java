@@ -86,11 +86,14 @@ public class ProcedureattaquemminisquelettebombeProcedure {
 				}
 
 				private void run() {
-					if (entity.isAlive() && !entity.world.isRemote()) {
+					// La bombe explose meme si le squelette a ete tue pendant le compte a rebours (comme a l'origine)
+					if (!entity.world.isRemote()) {
 						double ex = entity.getPosX(), ey = entity.getPosY(), ez = entity.getPosZ();
-						entity.remove();
+						if (entity.isAlive())
+							entity.remove();
 						if (world instanceof World && !((World) world).isRemote) {
 							((World) world).createExplosion(null, ex, ey, ez, (float) 0.7, Explosion.Mode.BREAK);
+							net.mcreator.lemopemod.LemopeEffets.bombe(world, ex, ey, ez);
 						}
 					}
 					MinecraftForge.EVENT_BUS.unregister(this);

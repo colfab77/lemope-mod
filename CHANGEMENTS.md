@@ -71,6 +71,8 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   et le prix est pris dans l'inventaire. Mêmes prix qu'avant. Corrigé au passage : 4 échanges de la page 1 étaient inutilisables
   (cases manquantes), la robe de la page 2 donnait un livre de char, des objets fantômes pouvaient apparaître chez le joueur,
   et les 3 procédures de 2 500 lignes qui tournaient à chaque tick sont supprimées.
+- **Guide, chapitre Nécromancie** : les pages de l'Empereur montrent maintenant tout son catalogue, objet par objet avec
+  son prix exact (grimoires, 4 armures, armes et trésors, change des pièces). L'ancien texte « contre livre vierge et sang » était faux.
 - **Table diplomatique** : rang, points et barre dorée vers le rang suivant ; valeur de l'offrande affichée avant d'offrir ;
   « quitter la tribu » demande une confirmation. L'écran « pas encore membre » explique la tribu.
 - **Récompenses de la tribu** : 6 cartes de rang (atteint, actuel, verrouillé) et la valeur des offrandes.
@@ -91,3 +93,15 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Objectifs : tuer des mobs, apporter des objets, parler à un PNJ. Récompenses : objets, XP, réputation tortue.
 - Quêtes en fichiers JSON (`data/lemopemodv2/quetes/`), et on peut ajouter les siennes dans `config/lemope_quetes/` sans recompiler. Mode d'emploi : `QUETES.md`.
 - Premières chaînes : « La Tribu de Jade » (4 quêtes jusqu'à la Reine et les Glacies), la tortue marchande (répétable), et « L'Empereur des Squelettes » (3 quêtes jusqu'à l'amulette de mana).
+## Lot 6 : l'Empereur des Squelettes marchand
+- Il commerce avec tout le monde tant qu'on ne l'attaque pas.
+- Avant, n'importe quel dégât (chute, flèche d'un squelette, zombie...) le transformait en boss. Maintenant, seul un joueur qui le frappe le met en colère.
+- Le joueur qui l'a frappé : l'Empereur devient le boss et le vise, avec un cri, des flammes d'âmes et de la fumée. Ensuite, il refuse de commercer avec ce joueur pendant 3 jours de jeu.
+## Nouveaux modèles de blocs
+- **Alambic** : foyer en bois cerclé avec braises à l'avant, chaudière en cuivre martelé, dôme, col de cygne qui descend dans un récipient d'ambre, petite fiole à l'arrière.
+- **Autel du nécromancien** : socle et table en pierre violette, frise de runes vertes, colonne de vertèbres, crâne aux yeux verts, 4 bougies à flamme verte.
+- **Tablette ancienne des tortues sur support** : socle en grès, pied et chapiteau de jade cerclés d'or, tablette inclinée gravée d'une tortue dorée.
+- Textures dans `textures/blocks/lemope_meubles/`, scripts de fabrication dans `outils/modeles_meubles/`.
+
+## Lot 7 : squelette bombe
+- La bombe explose de nouveau (avec son effet visuel) même si on tue le squelette pendant son compte à rebours.
