@@ -557,7 +557,7 @@
     },
     {
       "titre": "Boss 4 : le Dragon",
-      "texte": "900 PV. Quand il déploie ses ailes, le ciel s'éteint.",
+      "texte": "900 PV. Il vole, plonge, se cache dans les nuages, t'attrape et fait exploser le sol.",
       "mob": "dragonsquelette"
     },
     {
@@ -584,7 +584,7 @@
     {
       "titre": "Le faire grandir",
       "texte": [
-        "Il grandit seul en 1 h de jeu.",
+        "Il grandit seul en 4 h de jeu.",
         "",
         "Nourris-le pour aller plus vite :",
         "- os : un peu",
@@ -599,31 +599,32 @@
     {
       "titre": "Ordres",
       "texte": [
-        "Accroupi + clic droit main vide : il te suit, reste ici ou se promène.",
+        "Accroupi + clic droit : au sol, en vol, immobile, libre.",
         "",
-        "Il défend son maître et crache son souffle."
+        "Clic droit + bâton : passif, défense, monstres, agressif."
       ],
       "mob": "dragonroyalmonture"
     },
     {
       "titre": "Le chevaucher",
       "texte": [
-        "À 50 % de croissance : clic droit avec une §6selle§r.",
+        "À 40 % de croissance : clic droit avec une §6selle§r.",
         "Puis clic droit main vide pour monter.",
         "",
-        "Accroupi : descendre du dragon."
+        "Accroupi : descendre.",
+        "S'il meurt, son âme reste dans un œuf."
       ]
     },
     {
       "titre": "Voler",
       "texte": [
-        "Souris : direction",
         "Z / S : avancer, reculer",
-        "Espace : décoller, monter",
-        "Ctrl : descendre, atterrir",
-        "R : souffle d'âmes",
+        "Espace : sauter, puis voler et monter",
+        "Ctrl : descendre",
+        "Clic gauche : morsure",
+        "Clic droit ou R : souffle",
         "",
-        "Sur un serveur : allow-flight=true."
+        "Serveur : allow-flight=true."
       ]
     },
     {

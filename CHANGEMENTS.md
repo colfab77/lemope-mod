@@ -256,3 +256,10 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   (rang « Allié » requis), et un bureau de change.
 - **Pièces** : leur description explique à quoi elles servent.
 - **Récompenses** : le rang maximum s'affiche « rang maximum ! » en or, les rangs passés « obtenu », le rang actuel en vert.
+
+## Dragon : nouveau modèle partout, vrai combat de boss, monture améliorée
+- L'ancien modèle de dragon est remplacé partout (boss et petit dragon invoqué). Easter egg : nommez le boss « Ancien » avec une étiquette pour revoir l'ancien.
+- Le boss Dragon Squelette a son propre combat : il vole, tourne au-dessus du joueur, crache son souffle, plonge en piqué (le sol explose), se cache dans les nuages puis s'abat (une ombre d'âmes prévient), attrape le joueur pour le lâcher de haut, atterrit en écrasant le sol, mord et fouette de la queue. Il n'appelle plus de petits dragons.
+- Monture : taille du boss une fois adulte, croissance en 4 h, Espace pour sauter puis voler, clic gauche morsure, clic droit souffle.
+- Ordres : accroupi + clic droit (au sol, en vol, immobile, libre) ; bâton (passif, défense, monstres, agressif).
+- Le dragon reste à son maître ; s'il meurt, son âme tombe dans un œuf qui le fait renaître.
