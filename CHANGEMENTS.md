@@ -257,6 +257,14 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Pièces** : leur description explique à quoi elles servent.
 - **Récompenses** : le rang maximum s'affiche « rang maximum ! » en or, les rangs passés « obtenu », le rang actuel en vert.
 
+## Géant d'Os et Reine des Squelettes refaits
+- Nouveaux modèles, textures (avec lueur) et animations, faits par `outils/boss_squelettes/fabriquer.py`.
+  Les anciens modèles restent dans le dossier `geo/` pour comparer.
+- Géant d'Os (plus grand, massue d'os, barils de poudre sur le dos) : Écrasement (bande au sol), Balayage (arc devant lui),
+  Séisme (onde à sauter), Barils de poudre (cercles au sol), Kamikazes en phase 2 (3 au maximum).
+- Reine (3 blocs de haut, collerette d'or, glaive) : Danse des lames (ligne rouge puis elle fonce), Valse macabre
+  (cercle rouge autour d'elle), Sentence de la Reine (cercles sous les joueurs), Crocs royaux, Garde d'honneur en phase 2 (2 au maximum).
+- La Reine n'invoque plus un squelette à chaque coup reçu et ne fuit plus à 10 PV.
 ## Dragon : nouveau modèle partout, vrai combat de boss, monture améliorée
 - L'ancien modèle de dragon est remplacé partout (boss et petit dragon invoqué). Easter egg : nommez le boss « Ancien » avec une étiquette pour revoir l'ancien.
 - Le boss Dragon Squelette a son propre combat : il vole, tourne au-dessus du joueur, crache son souffle, plonge en piqué (le sol explose), se cache dans les nuages puis s'abat (une ombre d'âmes prévient), attrape le joueur pour le lâcher de haut, atterrit en écrasant le sol, mord et fouette de la queue. Il n'appelle plus de petits dragons.

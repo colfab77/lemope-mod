@@ -128,11 +128,7 @@ public class LemopeBossAttaques {
 				}
 				return LemopeBossMMO.dragon(e, cible, sw, phase2);
 			case "reinedessquelettes" :
-				if (choix == 0)
-					crocsEnLigne(e, cible, sw);
-				else
-					cercleDeCrocs(e, sw);
-				return 100;
+				return LemopeBossMMO.reine(e, cible, sw, phase2);
 			case "empereurdessquelettes" :
 				if (phase2 && e.getRNG().nextInt(5) == 0) {
 					pluieDeCranes(e, cible, sw, 4);

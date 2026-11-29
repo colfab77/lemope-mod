@@ -368,57 +368,283 @@ public class LemopeBossMMO {
 		}
 	}
 
-	// ------------------------------------------------------------------ GEANT D'OS A BOMBES
+	// ------------------------------------------------------------------ animations des attaques (envoyees au client)
+	private static final String[] ANIMS = {"slam", "sweep", "throw", "stomp", "roar", "dash", "spin", "cast", "summon"};
+	private static final int[] DUREES = {36, 32, 28, 32, 36, 28, 48, 32, 32};
+	private static final int PREMIER_CODE = 71;
+
+	/** Nom de l'animation pour un code recu par handleStatusUpdate (null si ce n'est pas un des notres). */
+	public static String nomAnimation(byte id) {
+		int i = id - PREMIER_CODE;
+		return i >= 0 && i < ANIMS.length ? ANIMS[i] : null;
+	}
+
+	public static int dureeAnimation(byte id) {
+		int i = id - PREMIER_CODE;
+		return i >= 0 && i < DUREES.length ? DUREES[i] : 0;
+	}
+
+	private static void jouer(LivingEntity e, String anim) {
+		for (int i = 0; i < ANIMS.length; i++)
+			if (ANIMS[i].equals(anim))
+				e.world.setEntityState(e, (byte) (PREMIER_CODE + i));
+	}
+
+	/** Le boss reste sur place pendant qu'il prepare son coup. */
+	private static void immobiliser(LivingEntity e, int ticks) {
+		if (e instanceof MobEntity)
+			((MobEntity) e).getNavigator().clearPath();
+		e.addPotionEffect(new EffectInstance(Effects.SLOWNESS, ticks, 6, false, false));
+	}
+
+	private static final net.minecraft.particles.RedstoneParticleData ROUGE = new net.minecraft.particles.RedstoneParticleData(0.9F, 0.08F, 0.15F, 1.6F);
+
+	private static boolean dansCone(PlayerEntity p, LivingEntity e, double ang, double demiAngle, double portee) {
+		double dx = p.getPosX() - e.getPosX(), dz = p.getPosZ() - e.getPosZ();
+		if (dx * dx + dz * dz > portee * portee)
+			return false;
+		double a = Math.atan2(dz, dx);
+		return Math.abs(MathHelper.wrapDegrees(Math.toDegrees(a - ang))) <= demiAngle;
+	}
+
+	/** Distance d'un joueur au segment (x0,z0)-(x1,z1). */
+	private static double distSegment(PlayerEntity p, double x0, double z0, double x1, double z1) {
+		double vx = x1 - x0, vz = z1 - z0, wx = p.getPosX() - x0, wz = p.getPosZ() - z0;
+		double L = vx * vx + vz * vz;
+		double t = L < 1e-6 ? 0 : MathHelper.clamp((wx * vx + wz * vz) / L, 0, 1);
+		double dx = wx - t * vx, dz = wz - t * vz;
+		return Math.sqrt(dx * dx + dz * dz);
+	}
+
+	// ------------------------------------------------------------------ GEANT D'OS : massue, balayage, barils de poudre, seisme
 	public static int geant(LivingEntity e, LivingEntity cible, ServerWorld sw, boolean phase2) {
-		int choix = e.getRNG().nextInt(3);
-		switch (choix) {
-			case 0 : { // Bombardement : il lance des bombes, les points d'impact sont marques en rouge
-				notifAutour(e, 32, "§cGéant d'Os", "§6Bombardement !");
-				son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.tnt.primed", 2.5F, 0.7F);
-				for (PlayerEntity p : joueurs(e, 24)) {
-					for (int i = 0; i < (phase2 ? 4 : 3); i++) {
-						double x = p.getPosX() + (i == 0 ? 0 : (e.getRNG().nextDouble() - 0.5) * 7), z = p.getPosZ() + (i == 0 ? 0 : (e.getRNG().nextDouble() - 0.5) * 7), y = p.getPosY();
-						zoneAnnoncee(sw, x, y, z, 2.5, 35 + i * 4, ParticleTypes.FLAME, () -> {
-							if (!e.isAlive())
-								return;
-							sw.createExplosion(e, x, y, z, 1.5F, Explosion.Mode.NONE);
-							LemopeEffets.bombe(sw, x, y, z);
-							blesser(e, x, y, z, 2.5, phase2 ? 12 : 9, false);
-						});
+		double dist = e.getDistance(cible);
+		int r = e.getRNG().nextInt(100);
+		double ang = Math.atan2(cible.getPosZ() - e.getPosZ(), cible.getPosX() - e.getPosX());
+		double x = e.getPosX(), y = e.getPosY(), z = e.getPosZ();
+		if (dist <= 7 && r < 40) { // Ecrasement : une bande au sol devant lui, la massue tombe 1 s plus tard
+			jouer(e, "slam");
+			immobiliser(e, 30);
+			notifAutour(e, 32, "§cGéant d'Os", "§6Écrasement : sors de la ligne !");
+			son(sw, x, y, z, "entity.ravager.roar", 2, 0.7F);
+			double cx = Math.cos(ang), cz = Math.sin(ang);
+			for (int t = 0; t < 22; t += 5)
+				plus_tard(t, () -> {
+					for (int d = 1; d <= 8; d++)
+						for (int s = -1; s <= 1; s += 2)
+							sw.spawnParticle(ParticleTypes.FLAME, x + cx * d - cz * s * 1.6, y + 0.1, z + cz * d + cx * s * 1.6, 1, 0, 0, 0, 0);
+				});
+			plus_tard(23, () -> {
+				if (!e.isAlive())
+					return;
+				son(sw, x + cx * 4, y, z + cz * 4, "entity.generic.explode", 2, 0.6F);
+				son(sw, x + cx * 4, y, z + cz * 4, "block.anvil.land", 1.5F, 0.5F);
+				for (int d = 2; d <= 8; d += 2)
+					sw.spawnParticle(ParticleTypes.EXPLOSION, x + cx * d, y + 0.3, z + cz * d, 1, 0, 0, 0, 0);
+				for (PlayerEntity p : joueurs(e, 10))
+					if (distSegment(p, x, z, x + cx * 8, z + cz * 8) < 1.8) {
+						p.attackEntityFrom(DamageSource.causeMobDamage(e), phase2 ? 20 : 15);
+						p.addVelocity(0, 0.8, 0);
+						p.velocityChanged = true;
 					}
-				}
-				return 100;
-			}
-			case 1 : { // Seisme : une onde part du geant et avance ; il faut sauter au bon moment
-				notifAutour(e, 32, "§cGéant d'Os", "§6Saute quand l'onde arrive !");
-				son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.ravager.roar", 2.5F, 0.5F);
-				double x = e.getPosX(), y = e.getPosY(), z = e.getPosZ();
-				for (int k = 1; k <= 6; k++) {
-					final double r = k * 2;
-					plus_tard(15 + k * 4, () -> {
-						if (!e.isAlive())
-							return;
-						cercle(sw, ParticleTypes.CLOUD, x, y, z, r);
-						son(sw, x + r, y, z, "entity.generic.explode", 0.6F, 0.4F);
-						for (PlayerEntity p : joueurs(e, 14)) {
-							double dx = p.getPosX() - x, dz = p.getPosZ() - z;
-							double dd = Math.sqrt(dx * dx + dz * dz);
-							if (Math.abs(dd - r) < 1.2 && p.isOnGround()) {
-								p.attackEntityFrom(DamageSource.causeMobDamage(e), phase2 ? 12 : 9);
-								p.addVelocity(0, 0.7, 0);
-								p.velocityChanged = true;
-							}
+			});
+			return 70;
+		}
+		if (dist <= 7 && r < 75) { // Balayage : un grand arc devant lui ; recule ou passe dans son dos
+			jouer(e, "sweep");
+			immobiliser(e, 26);
+			notifAutour(e, 32, "§cGéant d'Os", "§6Balayage : recule !");
+			son(sw, x, y, z, "entity.ravager.attack", 2, 0.5F);
+			for (int t = 0; t < 20; t += 5)
+				plus_tard(t, () -> {
+					for (int k = -6; k <= 6; k++) {
+						double a = ang + k * Math.PI / 12;
+						sw.spawnParticle(ParticleTypes.CRIT, x + Math.cos(a) * 6.5, y + 0.1, z + Math.sin(a) * 6.5, 1, 0, 0, 0, 0);
+					}
+				});
+			plus_tard(22, () -> {
+				if (!e.isAlive())
+					return;
+				son(sw, x, y, z, "entity.player.attack.sweep", 2.5F, 0.5F);
+				sw.spawnParticle(ParticleTypes.SWEEP_ATTACK, x + Math.cos(ang) * 3, y + 1.5, z + Math.sin(ang) * 3, 4, 1.5, 0.3, 1.5, 0);
+				for (PlayerEntity p : joueurs(e, 8))
+					if (dansCone(p, e, ang, 95, 6.5)) {
+						p.attackEntityFrom(DamageSource.causeMobDamage(e), phase2 ? 15 : 11);
+						Vector3d d = new Vector3d(p.getPosX() - x, 0, p.getPosZ() - z).normalize();
+						p.addVelocity(d.x * 1.6, 0.4, d.z * 1.6);
+						p.velocityChanged = true;
+					}
+			});
+			return 60;
+		}
+		if (r < 85 && (dist <= 7 || r >= 60)) { // Seisme : onde a sauter
+			jouer(e, "stomp");
+			immobiliser(e, 30);
+			notifAutour(e, 32, "§cGéant d'Os", "§6Saute quand l'onde arrive !");
+			son(sw, x, y, z, "entity.ravager.roar", 2.5F, 0.5F);
+			for (int k = 1; k <= 6; k++) {
+				final double rr = k * 2;
+				plus_tard(19 + k * 4, () -> {
+					if (!e.isAlive())
+						return;
+					cercle(sw, ParticleTypes.CLOUD, x, y, z, rr);
+					son(sw, x + rr, y, z, "entity.generic.explode", 0.6F, 0.4F);
+					for (PlayerEntity p : joueurs(e, 14)) {
+						double dx = p.getPosX() - x, dz = p.getPosZ() - z;
+						if (Math.abs(Math.sqrt(dx * dx + dz * dz) - rr) < 1.2 && p.isOnGround()) {
+							p.attackEntityFrom(DamageSource.causeMobDamage(e), phase2 ? 12 : 9);
+							p.addVelocity(0, 0.7, 0);
+							p.velocityChanged = true;
 						}
-					});
-				}
-				return 110;
+					}
+				});
 			}
-			default : { // Kamikazes : 2 mini-squelettes a bombe au plus
-				notifAutour(e, 32, "§cGéant d'Os", "§6Les kamikazes arrivent !");
-				son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.evoker.prepare_summon", 2, 0.6F);
-				invoquer(e, sw, "lemopemodv2:minisquelettebombe", 2, 3);
-				return 120;
+			return 90;
+		}
+		if (phase2 && r >= 92) { // Kamikazes : 2 au plus (3 maximum en vie)
+			jouer(e, "roar");
+			immobiliser(e, 30);
+			notifAutour(e, 32, "§cGéant d'Os", "§6Les kamikazes arrivent !");
+			son(sw, x, y, z, "entity.ravager.roar", 2.5F, 0.6F);
+			invoquer(e, sw, "lemopemodv2:minisquelettebombe", 2, 3);
+			return 110;
+		}
+		// Barils de poudre : il les lance, les points d'impact sont marques au sol
+		jouer(e, "throw");
+		immobiliser(e, 20);
+		notifAutour(e, 32, "§cGéant d'Os", "§6Barils de poudre !");
+		son(sw, x, y, z, "entity.tnt.primed", 2.5F, 0.7F);
+		List<PlayerEntity> cibles = joueurs(e, 24);
+		for (int n = 0; n < Math.min(3, cibles.size()); n++) {
+			PlayerEntity p = cibles.get(n);
+			for (int i = 0; i < (phase2 ? 3 : 2); i++) {
+				double bx = p.getPosX() + (i == 0 ? 0 : (e.getRNG().nextDouble() - 0.5) * 7), bz = p.getPosZ() + (i == 0 ? 0 : (e.getRNG().nextDouble() - 0.5) * 7),
+						by = p.getPosY();
+				zoneAnnoncee(sw, bx, by, bz, 2.5, 34 + i * 5, ParticleTypes.FLAME, () -> {
+					if (!e.isAlive())
+						return;
+					sw.createExplosion(e, bx, by, bz, 1.5F, Explosion.Mode.NONE);
+					LemopeEffets.bombe(sw, bx, by, bz);
+					blesser(e, bx, by, bz, 2.5, phase2 ? 12 : 9, false);
+				});
 			}
 		}
+		return 80;
+	}
+
+	// ------------------------------------------------------------------ REINE : danse des lames, valse macabre, sentence, crocs, garde
+	public static int reine(LivingEntity e, LivingEntity cible, ServerWorld sw, boolean phase2) {
+		double dist = e.getDistance(cible);
+		int r = e.getRNG().nextInt(100);
+		double x = e.getPosX(), y = e.getPosY(), z = e.getPosZ();
+		int nb = e.getPersistentData().getInt("lemope_reine_coups") + 1;
+		e.getPersistentData().putInt("lemope_reine_coups", nb);
+		if (phase2 && nb % 4 == 0) { // Garde d'honneur : 2 gardes au plus
+			jouer(e, "summon");
+			immobiliser(e, 30);
+			notifAutour(e, 32, "§5Reine des Squelettes", "§dLa garde d'honneur se lève");
+			son(sw, x, y, z, "entity.evoker.prepare_summon", 2.5F, 0.7F);
+			invoquer(e, sw, "lemopemodv2:squeletteavecepeealpha", 2, 2);
+			return 90;
+		}
+		if (dist <= 5 && r < 45) { // Valse macabre : elle tourne lames sorties, il faut sortir du cercle
+			jouer(e, "spin");
+			immobiliser(e, 48);
+			notifAutour(e, 32, "§5Reine des Squelettes", "§dValse macabre : éloigne-toi !");
+			son(sw, x, y, z, "entity.evoker.prepare_attack", 2.5F, 0.6F);
+			for (int t = 0; t < 22; t += 4)
+				plus_tard(t, () -> cercle(sw, ROUGE, x, y, z, 4.5));
+			for (int k = 0; k < 3; k++)
+				plus_tard(22 + k * 7, () -> {
+					if (!e.isAlive())
+						return;
+					son(sw, x, y, z, "entity.player.attack.sweep", 2, 0.8F);
+					sw.spawnParticle(ParticleTypes.SWEEP_ATTACK, x, y + 1.2, z, 4, 2, 0.2, 2, 0);
+					for (PlayerEntity p : joueurs(e, 4.5)) {
+						p.attackEntityFrom(DamageSource.causeMobDamage(e), phase2 ? 9 : 7);
+						Vector3d d = new Vector3d(p.getPosX() - x, 0, p.getPosZ() - z).normalize();
+						p.addVelocity(d.x * 0.6, 0.2, d.z * 0.6);
+						p.velocityChanged = true;
+					}
+				});
+			return 70;
+		}
+		if (r < 40 || dist > 5 && r < 60) { // Danse des lames : ligne rouge vers le joueur, puis elle fonce
+			jouer(e, "dash");
+			immobiliser(e, 15);
+			notifAutour(e, 32, "§5Reine des Squelettes", "§dDanse des lames !");
+			son(sw, x, y, z, "item.trident.riptide_1", 2, 0.7F);
+			double ang = Math.atan2(cible.getPosZ() - z, cible.getPosX() - x);
+			double L = Math.min(12, dist + 3);
+			double fx = x + Math.cos(ang) * L, fz = z + Math.sin(ang) * L;
+			for (int t = 0; t < 15; t += 4)
+				plus_tard(t, () -> {
+					for (double d = 1; d <= L; d += 1)
+						sw.spawnParticle(ROUGE, x + Math.cos(ang) * d, y + 0.1, z + Math.sin(ang) * d, 1, 0.1, 0, 0.1, 0);
+				});
+			plus_tard(16, () -> {
+				if (!e.isAlive())
+					return;
+				// elle avance par petits pas pour ne pas traverser les murs
+				double px = x, pz = z;
+				for (double d = 1; d <= L; d += 1) {
+					double nx = x + Math.cos(ang) * d, nz = z + Math.sin(ang) * d;
+					net.minecraft.util.math.BlockPos bp = new net.minecraft.util.math.BlockPos(nx, y + 1, nz);
+					if (!sw.isAirBlock(bp) || !sw.isAirBlock(bp.up()))
+						break;
+					px = nx;
+					pz = nz;
+				}
+				e.setPositionAndUpdate(px, y, pz);
+				sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, (x + px) / 2, y + 1, (z + pz) / 2, 20, Math.abs(px - x) / 3, 0.3, Math.abs(pz - z) / 3, 0.01);
+				son(sw, px, y, pz, "entity.player.attack.sweep", 2, 1.2F);
+				for (PlayerEntity p : joueurs(e, 16))
+					if (distSegment(p, x, z, px, pz) < 1.6) {
+						p.attackEntityFrom(DamageSource.causeMobDamage(e), phase2 ? 16 : 12);
+						p.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 40, 1));
+					}
+			});
+			return 60;
+		}
+		if (r < 75) { // Sentence de la Reine : cercles rouges sous les joueurs, puis piliers d'ames
+			jouer(e, "cast");
+			immobiliser(e, 25);
+			notifAutour(e, 32, "§5Reine des Squelettes", "§dSentence de la Reine");
+			son(sw, x, y, z, "entity.evoker.prepare_wololo", 2.5F, 0.7F);
+			for (PlayerEntity p : joueurs(e, 24)) {
+				for (int i = 0; i < (phase2 ? 2 : 1); i++) {
+					double bx = p.getPosX() + (i == 0 ? 0 : (e.getRNG().nextDouble() - 0.5) * 6), bz = p.getPosZ() + (i == 0 ? 0 : (e.getRNG().nextDouble() - 0.5) * 6),
+							by = p.getPosY();
+					zoneAnnoncee(sw, bx, by, bz, 2, 30 + i * 6, ROUGE, () -> {
+						son(sw, bx, by, bz, "entity.zombie_villager.converted", 1.5F, 0.6F);
+						for (int k = 0; k < 6; k++)
+							sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, bx, by + k * 0.7, bz, 3, 0.3, 0.2, 0.3, 0.01);
+						blesser(e, bx, by, bz, 2, phase2 ? 14 : 10, false);
+						for (PlayerEntity q : sw.getEntitiesWithinAABB(PlayerEntity.class, new net.minecraft.util.math.AxisAlignedBB(bx - 2, by - 1, bz - 2, bx + 2, by + 3, bz + 2)))
+							q.addPotionEffect(new EffectInstance(Effects.WITHER, 40, 1));
+					});
+				}
+			}
+			return 80;
+		}
+		// Crocs royaux : lignes de fumee, puis les crocs jaillissent
+		jouer(e, "summon");
+		immobiliser(e, 25);
+		notifAutour(e, 32, "§5Reine des Squelettes", "§dCrocs royaux");
+		son(sw, x, y, z, "entity.evoker.prepare_attack", 2.5F, 0.7F);
+		float base = (float) MathHelper.atan2(cible.getPosZ() - z, cible.getPosX() - x);
+		double cy = cible.getPosY();
+		for (int l = (phase2 ? -1 : 0); l <= (phase2 ? 1 : 0); l++) {
+			float a = base + l * 0.4F;
+			for (int i = 1; i <= 14; i += 2)
+				sw.spawnParticle(ParticleTypes.LARGE_SMOKE, x + MathHelper.cos(a) * i, cy + 0.1, z + MathHelper.sin(a) * i, 1, 0.1, 0, 0.1, 0);
+			plus_tard(22, () -> {
+				if (!e.isAlive())
+					return;
+				for (int i = 1; i <= 12; i++)
+					sw.addEntity(new EvokerFangsEntity(sw, x + MathHelper.cos(a) * i * 1.1, cy, z + MathHelper.sin(a) * i * 1.1, a, i / 2, e));
+			});
+		}
+		return 80;
 	}
 }
