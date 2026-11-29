@@ -14,6 +14,6 @@ public class ZoneemprisonementnecromancienGeckolibEntity {
 	@OnlyIn(Dist.CLIENT)
 	@SubscribeEvent
 	public static void registerRenderers(final FMLClientSetupEvent event) {
-		RenderingRegistry.registerEntityRenderingHandler(ZoneemprisonementnecromancienEntity.entity, ZoneemprisonementnecromancienRenderer::new);
+		RenderingRegistry.registerEntityRenderingHandler(ZoneemprisonementnecromancienEntity.entity, m -> new net.mcreator.lemopemod.entity.renderer.CercleRuniqueRenderer<>(m, "cercle_runique_emprisonnement", 1.9F));
 	}
 }
