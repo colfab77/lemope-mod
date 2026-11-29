@@ -177,6 +177,10 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - L'Empereur, la Reine squelette et le Dragon squelette n'apparaissent plus au hasard dans la nature, seulement dans leurs arènes.
 - Des papillons volent maintenant dans la forêt de cerisiers, la forêt de bambous et le Royaume du Dieu-Dragon, qui étaient vides.
 
+## Quêtes : retours du premier test
+- Marque dorée au-dessus des PNJ : « ! » quête à prendre, « ? » quête à rendre ou PNJ à qui parler.
+- Une quête répétable ne revient plus tout de suite : il faut attendre un jour de jeu. Le PNJ ne repropose plus la même quête juste après qu'on l'a rendue.
+- Chaque PNJ a ses quêtes : le Guerrier Tortue (la Tribu de Jade), le Guerrier vétéran (épreuve, puis ronde quotidienne contre les Tribulons), la Tortue Géante (l'histoire du monde), le Squelette pacifié (retrouver son nom auprès de l'Empereur).
 ## Monde : retours de test
 - Arcanum Mortem : la carte des biomes est refaite. Chaque biome a sa propre place (froid, chaud, humide, sec, montagne, étrange), au lieu de grandes bandes alignées.
 - Le Géant squelette n'apparaît plus au hasard (seulement dans son arène). Le T-Rex est 4 fois plus rare.
