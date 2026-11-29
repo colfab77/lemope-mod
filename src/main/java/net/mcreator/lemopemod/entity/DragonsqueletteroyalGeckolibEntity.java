@@ -12,6 +12,6 @@ import net.mcreator.lemopemod.entity.renderer.DragonsqueletteroyalRenderer;
 public class DragonsqueletteroyalGeckolibEntity {
 	@SubscribeEvent
 	public static void registerRenderers(final FMLClientSetupEvent event) {
-		RenderingRegistry.registerEntityRenderingHandler(DragonsqueletteroyalEntity.entity, DragonsqueletteroyalRenderer::new);
+		RenderingRegistry.registerEntityRenderingHandler(DragonsqueletteroyalEntity.entity, DragonsqueletteroyalRenderer<DragonsqueletteroyalEntity.RoyalEntity>::new);
 	}
 }

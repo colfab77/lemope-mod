@@ -213,6 +213,13 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Boussole de quête au-dessus de la barre d'objets : flèche, nom du PNJ et distance. On choisit la quête suivie en cliquant dessus dans le journal (J).
 - Si le PNJ qui a donné la quête meurt, la quête est retirée (message dans le chat).
 - 15 quêtes tortues au lieu de 7, adaptées au Sanctuaire verdoyant : plus de noyés ni de zombies, mais Chompchomps, Arachnobulbes, Igrogne, Beezdardar, laine de mouton verdoyant, menthe, mandragore, salade, fleurs avalvivantes, hibiscus.
+## Ton propre Dragon Royal (monture)
+- Le Dragon Squelette (ancien et royal) laisse un « Œuf de Dragon Squelette Royal ». Posé au sol, il éclot : le dragon est à toi et ne disparaît jamais.
+- Il grandit en 1 h de jeu, plus vite si on le nourrit (os, chair putride, bloc d'os).
+- Accroupi + clic droit : il te suit, reste ici ou se promène. Il défend son maître et crache un souffle d'âmes (ne brûle pas les blocs).
+- À 50 % de croissance : selle, puis on le chevauche. Espace = décoller/monter, Ctrl = descendre, R = souffle.
+- Pages ajoutées dans le guide (Nécromancie).
+
 
 ## Sorts et invocations : 2e retour de test
 

@@ -566,7 +566,64 @@
       "butin": [
         "pierre_de_teleportation",
         "livrenecromanciedragonsquelettique",
-        "tetedragonsquellettecasque_helmet"
+        "tetedragonsquellettecasque_helmet",
+        "oeufdragonroyal"
+      ]
+    },
+    {
+      "titre": "Ton propre dragon",
+      "texte": [
+        "Le Dragon Squelette laisse un §5Œuf de Dragon Royal§r.",
+        "",
+        "Pose-le au sol : le dragon éclot et il est à toi. Il ne disparaît jamais."
+      ],
+      "objets": [
+        "oeufdragonroyal"
+      ]
+    },
+    {
+      "titre": "Le faire grandir",
+      "texte": [
+        "Il grandit seul en 1 h de jeu.",
+        "",
+        "Nourris-le pour aller plus vite :",
+        "- os : un peu",
+        "- chair putride : moins",
+        "- bloc d'os : beaucoup",
+        "Clic droit main vide : sa croissance."
+      ],
+      "objets": [
+        "oeufdragonroyal"
+      ]
+    },
+    {
+      "titre": "Ordres",
+      "texte": [
+        "Accroupi + clic droit main vide : il te suit, reste ici ou se promène.",
+        "",
+        "Il défend son maître et crache son souffle."
+      ],
+      "mob": "dragonroyalmonture"
+    },
+    {
+      "titre": "Le chevaucher",
+      "texte": [
+        "À 50 % de croissance : clic droit avec une §6selle§r.",
+        "Puis clic droit main vide pour monter.",
+        "",
+        "Accroupi : descendre du dragon."
+      ]
+    },
+    {
+      "titre": "Voler",
+      "texte": [
+        "Souris : direction",
+        "Z / S : avancer, reculer",
+        "Espace : décoller, monter",
+        "Ctrl : descendre, atterrir",
+        "R : souffle d'âmes",
+        "",
+        "Sur un serveur : allow-flight=true."
       ]
     },
     {
