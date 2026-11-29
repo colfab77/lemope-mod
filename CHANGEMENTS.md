@@ -308,3 +308,8 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Le dragon reste à son maître ; s'il meurt, son âme tombe dans un œuf qui le fait renaître.
 ## Biomes peuplés
 - Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.
+
+## Gardes tortues et boussole des arènes
+- **Gardes tortues** : une tortue (garde à lance compris) ne frappe plus jamais un membre de la tribu qui ne l'a pas provoquée. Si tu la frappes, la colère marche comme avant.
+- **Boussole des arènes** : la Reine la vend dans « Trésors de la Reine » pour 3 pièces de la Reine. Clic droit : la plus proche arène connue de chaque boss (Empereur, Reine squelette, Géant, Dragon), avec la distance, la direction et une traînée de flammes vers celle suivie. Maj + clic droit change l'arène suivie. Les arènes sont retenues au moment où le monde les crée : il faut explorer des zones nouvelles (ou un nouveau monde) pour qu'elles apparaissent.
+- **Valse macabre** : pas de changement. Les petites zones sont normales (le bruit du terrain touche juste le biome), il existe aussi de très grandes zones.

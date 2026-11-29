@@ -80,6 +80,8 @@ public class Zonecombatreinesquelette1Structure {
 									new PlacementSettings().setRotation(rotation).setRandom(random).setMirror(mirror)
 											.addProcessor(BlockIgnoreStructureProcessor.STRUCTURE_BLOCK).setChunk(null).setIgnoreEntities(false),
 									random);
+							if (world.getWorld() instanceof net.minecraft.world.server.ServerWorld)
+								net.mcreator.lemopemod.outils.ArenesConnues.noter((net.minecraft.world.server.ServerWorld) world.getWorld(), "reine", spawnTo);
 						}
 					}
 					return true;
