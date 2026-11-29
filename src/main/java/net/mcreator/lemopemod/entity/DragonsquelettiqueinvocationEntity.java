@@ -138,6 +138,16 @@ public class DragonsquelettiqueinvocationEntity extends Lemopemodv2ModElements.M
 			super.registerGoals();
 			this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.5, true) {
 				@Override
+				public boolean shouldExecute() {
+					return net.mcreator.lemopemod.invocation.Invocations.dragonPeutMordre(CustomEntity.this) && super.shouldExecute();
+				}
+
+				@Override
+				public boolean shouldContinueExecuting() {
+					return net.mcreator.lemopemod.invocation.Invocations.dragonPeutMordre(CustomEntity.this) && super.shouldContinueExecuting();
+				}
+
+				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
 					return (double) (4.0 + entity.getWidth() * entity.getWidth());
 				}
@@ -149,6 +159,11 @@ public class DragonsquelettiqueinvocationEntity extends Lemopemodv2ModElements.M
 			this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1, (float) 15, (float) 30, false));
 			this.goalSelector.addGoal(7, new OwnerHurtByTargetGoal(this));
 			this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.25, 20, 10) {
+				@Override
+				public boolean shouldExecute() {
+					return net.mcreator.lemopemod.invocation.Invocations.dragonPeutSouffler(CustomEntity.this) && super.shouldExecute();
+				}
+
 				@Override
 				public boolean shouldContinueExecuting() {
 					return this.shouldExecute();

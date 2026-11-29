@@ -1,0 +1,255 @@
+package net.mcreator.lemopemod.invocation;
+
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+
+import net.minecraft.world.World;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.SoundEvents;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.util.Hand;
+import net.minecraft.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.monster.MonsterEntity;
+import net.minecraft.entity.monster.CreeperEntity;
+import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
+import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.world.server.ServerWorld;
+
+import java.util.Set;
+import java.util.HashSet;
+import java.util.Arrays;
+
+/**
+ * Cerveau des invocations du nécromancien.
+ *
+ * Accroupi + clic droit main vide sur une invocation :
+ *  - squelette fermier : fixe sa zone de travail à l'endroit où il se trouve (récolte et replante tout seul) ;
+ *  - squelettes soldats : change de mode (Escorte, Défense, Attaque) ;
+ *  - dragon compagnon : change de mode d'attaque (Équilibré, Corps à corps, Souffle, Passif).
+ * Clic droit à l'arrière du carrosse : ouvre son coffre.
+ *
+ * Tout est rangé dans les données persistantes de la créature, donc gardé à la sauvegarde.
+ */
+@Mod.EventBusSubscriber
+public class Invocations {
+	public static final String MODE = "lemope_mode";
+	public static final String GARDE_X = "lemope_garde_x", GARDE_Y = "lemope_garde_y", GARDE_Z = "lemope_garde_z";
+	public static final String ZONE = "lemope_zone";
+	private static final String IA_POSEE = "lemope_ia";
+
+	public static final Set<String> SOLDATS = new HashSet<>(Arrays.asList("minisquelettephase1", "minisquelettephase2", "minisquelettephase3",
+			"loupssquelettique"));
+	public static final String FERMIER = "minisquelettefermier";
+	public static final String DRAGON = "dragonsquelettiqueinvocation";
+	public static final String CARROSSE = "charsquelettique";
+	/** Les créatures amies du nécromancien, qu'un soldat ne doit jamais attaquer. */
+	public static final Set<String> AMIS = new HashSet<>(Arrays.asList("minisquelettephase1", "minisquelettephase2", "minisquelettephase3",
+			"loupssquelettique", FERMIER, DRAGON, CARROSSE, "coffreentitesquelettique", "squelettepacifie", "monturesquelletique",
+			"monturesquelettiquenonsquelettique", "empereurdessquelettespassif"));
+
+	public static final int ESCORTE = 0, DEFENSE = 1, ATTAQUE = 2;
+	private static final String[] NOMS_SOLDAT = {"Escorte", "Défense", "Attaque"};
+	private static final String[] AIDE_SOLDAT = {"me suit et protège son maître", "garde cet endroit et chasse les intrus",
+			"chasse tous les monstres autour de son maître"};
+
+	public static final int D_EQUILIBRE = 0, D_MELEE = 1, D_SOUFFLE = 2, D_PASSIF = 3;
+	private static final String[] NOMS_DRAGON = {"Équilibré", "Corps à corps", "Souffle à distance", "Passif"};
+	private static final String[] AIDE_DRAGON = {"mord et crache son souffle", "fonce et mord, sans souffle",
+			"reste à distance et crache son souffle", "n'attaque plus, suit son maître"};
+
+	public static String id(Entity e) {
+		ResourceLocation rl = e.getType().getRegistryName();
+		return rl != null && "lemopemodv2".equals(rl.getNamespace()) ? rl.getPath() : "";
+	}
+
+	public static int mode(Entity e) {
+		return e.getPersistentData().getInt(MODE);
+	}
+
+	public static boolean estAmi(Entity e) {
+		return AMIS.contains(id(e));
+	}
+
+	// ---------- Dragon : utilisé par DragonsquelettiqueinvocationEntity ----------
+	public static boolean dragonPeutMordre(Entity dragon) {
+		int m = mode(dragon);
+		return m == D_EQUILIBRE || m == D_MELEE;
+	}
+
+	public static boolean dragonPeutSouffler(Entity dragon) {
+		int m = mode(dragon);
+		return m == D_EQUILIBRE || m == D_SOUFFLE;
+	}
+
+	// ---------- Mise en place de l'IA quand la créature arrive dans le monde ----------
+	@SubscribeEvent
+	public static void arrivee(EntityJoinWorldEvent event) {
+		if (event.getWorld().isRemote() || !(event.getEntity() instanceof MobEntity))
+			return;
+		MobEntity mob = (MobEntity) event.getEntity();
+		String id = id(mob);
+		if (id.isEmpty())
+			return;
+		if (!mob.getPersistentData().getBoolean(IA_POSEE)) {
+			mob.getPersistentData().putBoolean(IA_POSEE, true);
+			apparition(mob, id);
+		}
+		if (SOLDATS.contains(id)) {
+			mob.goalSelector.addGoal(2, new GoalGarde(mob));
+			mob.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(mob, MonsterEntity.class, 10, true, false,
+					cible -> cibleValable(mob, cible)));
+			mob.goalSelector.addGoal(0, new GoalLaisse(mob));
+		} else if (FERMIER.equals(id)) {
+			mob.goalSelector.addGoal(0, new GoalFermier(mob));
+		} else if (DRAGON.equals(id)) {
+			mob.goalSelector.addGoal(0, new GoalLaisse(mob));
+		}
+	}
+
+	@SubscribeEvent
+	public static void mort(LivingDeathEvent event) {
+		if (!event.getEntity().world.isRemote() && CARROSSE.equals(id(event.getEntity())))
+			CoffreCarrosse.vider(event.getEntity());
+	}
+
+	/**
+	 * Première apparition d'une invocation : elle sort de terre devant son maître (et plus dans ses pieds),
+	 * et elle lui est liée tout de suite (avant, si deux invocations étaient proches, la mauvaise pouvait être apprivoisée).
+	 */
+	private static void apparition(MobEntity mob, String id) {
+		if (!(SOLDATS.contains(id) || FERMIER.equals(id) || DRAGON.equals(id)))
+			return;
+		PlayerEntity joueur = mob.world.getClosestPlayer(mob, 3);
+		if (joueur == null || joueur.isSpectator())
+			return;
+		if (mob instanceof TameableEntity && !((TameableEntity) mob).isTamed()) {
+			((TameableEntity) mob).setTamed(true);
+			((TameableEntity) mob).setTamedBy(joueur);
+		}
+		Vector3d regard = joueur.getLookVec();
+		Vector3d avant = new Vector3d(regard.x, 0, regard.z);
+		if (avant.lengthSquared() < 1.0E-4)
+			return;
+		avant = avant.normalize().scale(2.0 + mob.getWidth());
+		BlockPos p = new BlockPos(joueur.getPosX() + avant.x, joueur.getPosY(), joueur.getPosZ() + avant.z);
+		World w = mob.world;
+		for (int dy = 1; dy >= -2; dy--) {
+			BlockPos q = p.up(dy);
+			if (w.getBlockState(q.down()).isSolid() && w.isAirBlock(q) && w.isAirBlock(q.up())) {
+				mob.setLocationAndAngles(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, joueur.rotationYaw, 0);
+				mob.rotationYawHead = joueur.rotationYaw;
+				if (w instanceof ServerWorld)
+					((ServerWorld) w).spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, q.getX() + 0.5, q.getY() + 0.2, q.getZ() + 0.5, 25, 0.4,
+							0.1, 0.4, 0.02);
+				return;
+			}
+		}
+	}
+
+	/** Un soldat en mode Défense ou Attaque choisit lui-même ses ennemis. */
+	static boolean cibleValable(MobEntity soldat, LivingEntity cible) {
+		int m = mode(soldat);
+		if (m == ESCORTE || estAmi(cible) || cible instanceof CreeperEntity)
+			return false;
+		if (cible instanceof TameableEntity && ((TameableEntity) cible).isTamed())
+			return false;
+		if (m == DEFENSE) {
+			CompoundNBT d = soldat.getPersistentData();
+			return cible.getDistanceSq(d.getDouble(GARDE_X), d.getDouble(GARDE_Y), d.getDouble(GARDE_Z)) < 14 * 14;
+		}
+		LivingEntity maitre = maitre(soldat);
+		return maitre == null || cible.getDistanceSq(maitre) < 18 * 18;
+	}
+
+	static LivingEntity maitre(Entity e) {
+		return e instanceof TameableEntity ? ((TameableEntity) e).getOwner() : null;
+	}
+
+	// ---------- Commandes du joueur ----------
+	@SubscribeEvent(priority = EventPriority.HIGH)
+	public static void clicPrecis(PlayerInteractEvent.EntityInteractSpecific event) {
+		Entity cible = event.getTarget();
+		PlayerEntity joueur = event.getPlayer();
+		String id = id(cible);
+		if (id.isEmpty() || event.getHand() != Hand.MAIN_HAND)
+			return;
+		// Carrosse : clic à l'arrière = coffre
+		if (CARROSSE.equals(id) && !joueur.isSneaking() && estArriere(cible, event.getLocalPos())) {
+			if (!event.getWorld().isRemote())
+				CoffreCarrosse.ouvrir(joueur, cible);
+			event.setCancellationResult(ActionResultType.SUCCESS);
+			event.setCanceled(true);
+			return;
+		}
+		if (!joueur.isSneaking() || !joueur.getHeldItemMainhand().isEmpty())
+			return;
+		if (!(SOLDATS.contains(id) || FERMIER.equals(id) || DRAGON.equals(id)))
+			return;
+		event.setCancellationResult(ActionResultType.SUCCESS);
+		event.setCanceled(true);
+		if (event.getWorld().isRemote())
+			return;
+		LivingEntity maitre = maitre(cible);
+		if (maitre != null && maitre != joueur) {
+			dire(joueur, TextFormatting.GRAY + "Cette invocation ne t'obéit pas.");
+			return;
+		}
+		CompoundNBT d = cible.getPersistentData();
+		if (FERMIER.equals(id)) {
+			BlockPos p = cible.getPosition();
+			d.putLong(ZONE, p.toLong());
+			dire(joueur, TextFormatting.GOLD + "Squelette fermier : " + TextFormatting.WHITE + "zone de travail fixée ici ("
+					+ GoalFermier.RAYON * 2 + "×" + GoalFermier.RAYON * 2 + " blocs). Il récolte et replante tout seul.");
+			effet(cible);
+		} else if (SOLDATS.contains(id)) {
+			int m = (mode(cible) + 1) % 3;
+			d.putInt(MODE, m);
+			d.putDouble(GARDE_X, cible.getPosX());
+			d.putDouble(GARDE_Y, cible.getPosY());
+			d.putDouble(GARDE_Z, cible.getPosZ());
+			((MobEntity) cible).setAttackTarget(null);
+			dire(joueur, TextFormatting.GOLD + "Mode " + NOMS_SOLDAT[m] + " : " + TextFormatting.WHITE + AIDE_SOLDAT[m]);
+			effet(cible);
+		} else {
+			int m = (mode(cible) + 1) % 4;
+			d.putInt(MODE, m);
+			((MobEntity) cible).setAttackTarget(null);
+			dire(joueur, TextFormatting.GOLD + "Dragon : " + NOMS_DRAGON[m] + TextFormatting.WHITE + " (" + AIDE_DRAGON[m] + ")");
+			effet(cible);
+		}
+	}
+
+	/** Le point cliqué est-il derrière la créature ? (localPos est relatif à sa position) */
+	static boolean estArriere(Entity e, Vector3d local) {
+		double yaw = Math.toRadians(e.rotationYaw);
+		double avantX = -Math.sin(yaw), avantZ = Math.cos(yaw);
+		double avance = local.x * avantX + local.z * avantZ;
+		return avance < -e.getWidth() * 0.15;
+	}
+
+	static void dire(PlayerEntity joueur, String texte) {
+		joueur.sendStatusMessage(new StringTextComponent(texte), true);
+	}
+
+	static void effet(Entity e) {
+		World w = e.world;
+		w.playSound(null, e.getPosition(), SoundEvents.ENTITY_SKELETON_AMBIENT, SoundCategory.NEUTRAL, 1f, 0.7f);
+		if (w instanceof ServerWorld)
+			((ServerWorld) w).spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + e.getHeight() * 0.8, e.getPosZ(), 12, 0.3, 0.3, 0.3,
+					0.02);
+	}
+}
