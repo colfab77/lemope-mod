@@ -93,3 +93,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Autel du nécromancien** : socle et table en pierre violette, frise de runes vertes, colonne de vertèbres, crâne aux yeux verts, 4 bougies à flamme verte.
 - **Tablette ancienne des tortues sur support** : socle en grès, pied et chapiteau de jade cerclés d'or, tablette inclinée gravée d'une tortue dorée.
 - Textures dans `textures/blocks/lemope_meubles/`, scripts de fabrication dans `outils/modeles_meubles/`.
+
+## Lot 7 : squelette bombe
+- La bombe explose de nouveau (avec son effet visuel) même si on tue le squelette pendant son compte à rebours.
