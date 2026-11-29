@@ -175,6 +175,8 @@ public class TortuepethabileEntity extends Lemopemodv2ModElements.ModElement {
 		public ActionResultType func_230254_b_(PlayerEntity sourceentity, Hand hand) {
 			ItemStack itemstack = sourceentity.getHeldItem(hand);
 			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
+			if (net.mcreator.lemopemod.gui.TortueCommerce.interagir(this, sourceentity, hand, net.mcreator.lemopemod.gui.TortueCommerce.MARCHAND))
+				return retval;
 			super.func_230254_b_(sourceentity, hand);
 			double x = this.getPosX();
 			double y = this.getPosY();

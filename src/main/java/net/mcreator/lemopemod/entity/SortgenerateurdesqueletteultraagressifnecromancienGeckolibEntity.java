@@ -15,6 +15,6 @@ public class SortgenerateurdesqueletteultraagressifnecromancienGeckolibEntity {
 	@SubscribeEvent
 	public static void registerRenderers(final FMLClientSetupEvent event) {
 		RenderingRegistry.registerEntityRenderingHandler(SortgenerateurdesqueletteultraagressifnecromancienEntity.entity,
-				SortgenerateurdesqueletteultraagressifnecromancienRenderer::new);
+				m -> new net.mcreator.lemopemod.entity.renderer.CercleRuniqueRenderer<>(m, "cercle_runique_invocation", 1.9F));
 	}
 }
