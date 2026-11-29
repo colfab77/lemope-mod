@@ -46,11 +46,11 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 		for (int i = 0; i < 48; i++) {
 			double a = i * Math.PI * 2 / 48 + t / 40.0;
 			int px = cx + (int) Math.round(Math.cos(a) * r), py = cy + (int) Math.round(Math.sin(a) * r);
-			LemopeUI.rect(ms, px, py, 1, 1, i % 6 == 0 ? Theme.NECROMANCIE.accent : 0xFF6A4FB0);
+			LemopeUI.rect(ms, px, py, 1, 1, i % 6 == 0 ? Theme.NECROMANCIE.accent : 0xFF8A1A22);
 		}
 		// liens des sorts vers le baton
-		LemopeUI.rect(ms, 46, 36, 26, 1, 0xFF4B3D5C);
-		LemopeUI.rect(ms, 110, 36, 27, 1, 0xFF4B3D5C);
+		LemopeUI.rect(ms, 46, 36, 26, 1, 0xFF5E1218);
+		LemopeUI.rect(ms, 110, 36, 27, 1, 0xFF5E1218);
 	}
 
 	@Override

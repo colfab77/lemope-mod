@@ -105,3 +105,17 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 
 ## Lot 7 : squelette bombe
 - La bombe explose de nouveau (avec son effet visuel) même si on tue le squelette pendant son compte à rebours.
+
+## Retours du test (nécromancie)
+
+- **Autel du nécromancien** : retour à l'ancien modèle et à l'ancienne texture, plus raccord avec les objets.
+- **Couleurs nécromancie** : écrans du bâton, de l'ossuaire, du commerce de l'Empereur et HUD en noir, or et rouge sang,
+  comme l'amulette de mana.
+- **Mana** : la réserve affichée est maintenant la vraie. 800 de base, 1250 avec une armure de nécromancien complète,
+  +250 avec l'amulette dans l'inventaire (elle augmente enfin la réserve, comme le dit le livre). Recharge : 1 par tick,
+  3 avec l'armure, l'amulette ajoute 1 ou 2, accroupi +1. La bouteille ne dépasse plus la réserve. Le calcul tourne
+  côté serveur seulement et n'envoie la valeur au client que quand elle change.
+- **HUD** : l'amulette a sa propre case à droite de l'armure, elle ne chevauche plus le chiffre du mana.
+- **Tablette des tortues** : le support seul et la tablette seule (l'objet) reprennent exactement les pièces du support
+  assemblé (même socle de grès et jade, même tablette gravée). Corrigé aussi : certains côtés de la tablette assemblée
+  avaient des coordonnées de texture hors limites, d'où un rendu bizarre.

@@ -29,15 +29,14 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 /**
  * HUD du necromancien (remplace les 2 anciens overlays et leurs 56 petites procedures).
  *
- * Un petit cadre a droite de la barre d'objets, visible quand on tient le baton ou la fiole de mana :
+ * Un petit cadre (78 x 44) a droite de la barre d'objets, visible quand on tient le baton ou la fiole de mana :
  * mana exact et barre continue, les deux sorts du baton (clic / maj + clic), les pieces d'armure
  * squelettique portees et l'amulette de mana. Le compteur de la dague de sacrifice s'affiche sous le viseur.
  */
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(modid = "lemopemodv2", value = Dist.CLIENT)
 public final class NecroHud {
-	public static final int MANA_MAX = 800;
-	private static final int W = 66, H = 44;
+	private static final int W = 78, H = 44;
 
 	private static final String[] SORTS = {null, "livre_squelette_t1", "livre_squelette_t2", "livre_squelette_t3", "livre_dragon_squelettique",
 			"livre_monture_squelettique", "livre_char_squelettique", "livre_loup_squelettique", "livre_fermier_squelettique",
@@ -96,17 +95,18 @@ public final class NecroHud {
 		FontRenderer f = mc.fontRenderer;
 		LemopeUI.rect(ms, x, y, W, H, 0xFF000000);
 		LemopeUI.rect(ms, x + 1, y + 1, W - 2, H - 2, t.frameDark);
-		LemopeUI.rect(ms, x + 2, y + 2, W - 4, H - 4, 0xE0120E18);
+		LemopeUI.rect(ms, x + 2, y + 2, W - 4, H - 4, 0xE0140606);
 		// mana
 		double mana = v.mana_necromancien;
 		LemopeUI.small(ms, f, "MANA", x + 4, y + 4, t.accent);
-		String val = (int) mana + "/" + MANA_MAX;
+		int max = net.mcreator.lemopemod.procedures.MananecromancienProcedure.max(p);
+		String val = (int) Math.min(mana, max) + "/" + max;
 		ms.push();
 		ms.translate(x + W - 4 - f.getStringWidth(val) * 0.75f, y + 4, 0);
 		ms.scale(0.75f, 0.75f, 1);
 		f.drawString(ms, val, 0, 0, t.text);
 		ms.pop();
-		LemopeUI.bar(ms, x + 4, y + 12, W - 8, 4, mana / MANA_MAX, 0xFFB8FFD9, t.accent, 0xFF2F9E6E, 0xFF0B0910);
+		LemopeUI.bar(ms, x + 4, y + 12, W - 8, 4, Math.min(1, mana / max), 0xFFFF8A8A, t.accent, 0xFF6E0A12, 0xFF0A0405);
 		// sorts : clic droit = spawn_necomancien2, maj + clic droit = spawn_necomancien
 		icone(ms, mc, sort((int) v.spawn_necomancien2), x + 4, y + 20, 16);
 		icone(ms, mc, sort((int) v.spawn_necomancien), x + 23, y + 20, 16);
@@ -126,13 +126,16 @@ public final class NecroHud {
 					ArmureroidessqueletteItem.boots, i))
 				tex = ROI[i];
 			LemopeUI.rect(ms, ax, ay, 9, 9, tex != null ? t.frame : t.frameDark);
-			LemopeUI.rect(ms, ax + 1, ay + 1, 7, 7, 0xFF0F0C14);
+			LemopeUI.rect(ms, ax + 1, ay + 1, 7, 7, 0xFF0A0405);
 			if (tex != null)
 				icone(ms, mc, tex, ax + 1, ay + 1, 7);
 		}
-		// amulette de mana dans l'inventaire
-		if (p.inventory.hasItemStack(new ItemStack(AmulettemananecromancienItem.block)))
-			icone(ms, mc, "amulette_de_mana_necromencien", x + 26, y + 3, 8);
+		// amulette de mana dans l'inventaire : sa propre case, a droite de l'armure
+		boolean amu = p.inventory.hasItemStack(new ItemStack(AmulettemananecromancienItem.block));
+		LemopeUI.rect(ms, x + 65, y + 20, 10, 19, amu ? t.frame : t.frameDark);
+		LemopeUI.rect(ms, x + 66, y + 21, 8, 17, 0xFF0A0405);
+		if (amu)
+			icone(ms, mc, "amulette_de_mana_necromencien", x + 66, y + 25, 8);
 	}
 
 	private static Item piece(Item casque, Item plastron, Item jambieres, Item bottes, int i) {
@@ -146,8 +149,8 @@ public final class NecroHud {
 	private static void icone(MatrixStack ms, Minecraft mc, String tex, int x, int y, int size) {
 		if (tex == null) {
 			if (size >= 16) {
-				LemopeUI.rect(ms, x, y, size, size, 0xFF4B3D5C);
-				LemopeUI.rect(ms, x + 1, y + 1, size - 2, size - 2, 0xFF0F0C14);
+				LemopeUI.rect(ms, x, y, size, size, 0xFF5E1218);
+				LemopeUI.rect(ms, x + 1, y + 1, size - 2, size - 2, 0xFF0A0405);
 			}
 			return;
 		}
