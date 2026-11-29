@@ -226,23 +226,24 @@
         ],
         "xp": 15,
         "reputation_tortue": 25
-      }
+      },
+      "delai_jours": 1
     },
     {
       "id": "tortues_guerrier_epreuve",
       "titre": "L'épreuve de la carapace",
       "faction": "tortues",
       "nom_pnj": "Guerrier Tortue vétéran",
-      "resume": "Un vieux guerrier tortue veut savoir si tu sais te battre. Les morts qui sortent de la mer menacent la plage la nuit.",
+      "resume": "Un vieux guerrier tortue veut savoir si tu sais te battre. Les prédateurs cachés du sanctuaire rôdent autour des nids.",
       "pnj": [
         "lemopemodv2:tortuewarrior_2passif"
       ],
       "dialogue_debut": [
         "Hm. Tu as des bras, mais as-tu du courage ?",
-        "La nuit, des noyés sortent des vagues et piétinent nos nids. Abats-en 6, puis reviens me montrer que tu es encore entier."
+        "Les Chompchomps et les Arachnobulbes se cachent dans les hautes herbes et guettent nos petits. Abats-en quelques-uns, puis reviens me montrer que tu es encore entier."
       ],
       "dialogue_attente": [
-        "Les noyés ne dorment jamais. Toi non plus, ce soir."
+        "Ils se cachent bien, hein ? Regarde là où l'herbe bouge sans vent."
       ],
       "dialogue_fin": [
         "Pas une égratignure... ou presque. Tu as l'étoffe d'un guerrier.",
@@ -251,12 +252,15 @@
       "objectifs": [
         {
           "type": "tuer",
-          "texte": "Vaincre des noyés ou des zombies",
-          "cibles": [
-            "minecraft:drowned",
-            "minecraft:zombie"
-          ],
-          "nombre": 6
+          "texte": "Vaincre des Chompchomps",
+          "cible": "lemopemodv2:chompchomp",
+          "nombre": 3
+        },
+        {
+          "type": "tuer",
+          "texte": "Vaincre des Arachnobulbes",
+          "cible": "lemopemodv2:arachnobulbe",
+          "nombre": 3
         }
       ],
       "recompenses": {
@@ -326,10 +330,10 @@
       ],
       "dialogue_debut": [
         "Mmmh... approche, petit. Je suis vieille. Si vieille que j'ai vu le ciel se fendre, autrefois.",
-        "D'autres comme toi sont tombés de ce ciel. Aucun n'est resté... Apporte-moi 24 algues, mes vieilles dents n'aiment plus que ça."
+        "D'autres comme toi sont tombés de ce ciel. Aucun n'est resté... Apporte-moi des fleurs avalvivantes, mes vieilles dents n'aiment plus que leurs pétales."
       ],
       "dialogue_attente": [
-        "Les algues, petit... j'ai le temps. Beaucoup de temps."
+        "Les fleurs, petit... j'ai le temps. Beaucoup de temps."
       ],
       "dialogue_fin": [
         "Délicieux... Écoute bien. Les rois des os règnent au loin, dans les terres macabres. Ils étaient des hommes, avant.",
@@ -338,9 +342,16 @@
       "objectifs": [
         {
           "type": "apporter",
-          "texte": "Apporter des algues",
-          "objet": "minecraft:kelp",
-          "nombre": 24
+          "texte": "Apporter des fleurs avalvivantes",
+          "objets": [
+            "lemopemodv2:avalvivantrouge",
+            "lemopemodv2:avalvivantviolet",
+            "lemopemodv2:avalvivantnoir",
+            "lemopemodv2:avalvivantjaune",
+            "lemopemodv2:avalvivantblanche",
+            "lemopemodv2:avalvivantbleu"
+          ],
+          "nombre": 10
         }
       ],
       "recompenses": {
@@ -352,6 +363,310 @@
         ],
         "xp": 60,
         "reputation_tortue": 80
+      }
+    },
+    {
+      "id": "tortues_marchand_menthe",
+      "titre": "Le thé à la menthe",
+      "faction": "tortues",
+      "nom_pnj": "Tortue marchande",
+      "resume": "La tortue marchande veut préparer son thé du soir.",
+      "pnj": [
+        "lemopemodv2:tortuepethabile"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Rien ne vaut un thé à la menthe après une journée au comptoir.",
+        "Rapporte-moi 10 feuilles de menthe, et je te paie bien."
+      ],
+      "dialogue_attente": [
+        "Dix feuilles de menthe, bien vertes !"
+      ],
+      "dialogue_fin": [
+        "Mmmh, ça sent le soir tranquille. Voilà ta paie."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des feuilles de menthe",
+          "objet": "lemopemodv2:menthefeuille",
+          "nombre": 10
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 7
+          }
+        ],
+        "xp": 15,
+        "reputation_tortue": 25
+      }
+    },
+    {
+      "id": "tortues_marchand_mandragore",
+      "titre": "La racine qui hurle",
+      "faction": "tortues",
+      "nom_pnj": "Tortue marchande",
+      "resume": "Une commande délicate : des mandragores, sans y laisser les oreilles.",
+      "pnj": [
+        "lemopemodv2:tortuepethabile"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Un client de la Reine veut des mandragores. Moi, je ne m'en approche pas : elles hurlent !",
+        "Toi, tu as l'air solide. Trois mandragores, et la paie est double."
+      ],
+      "dialogue_attente": [
+        "Trois mandragores. Bouche-toi les oreilles."
+      ],
+      "dialogue_fin": [
+        "Elles hurlent même dans le sac... Tiens, tu l'as bien mérité."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des mandragores",
+          "objet": "lemopemodv2:mandragoreitem",
+          "nombre": 3
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 14
+          }
+        ],
+        "xp": 25,
+        "reputation_tortue": 40
+      }
+    },
+    {
+      "id": "tortues_marchand_salade",
+      "titre": "Le marché du matin",
+      "faction": "tortues",
+      "nom_pnj": "Tortue marchande",
+      "resume": "Le marché ouvre bientôt et l'étal de salades est vide.",
+      "pnj": [
+        "lemopemodv2:tortuepethabile"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Le marché ouvre à l'aube et mon étal est vide ! Les gourmands vont me dévorer à la place.",
+        "Il me faut 8 salades fraîches."
+      ],
+      "dialogue_attente": [
+        "Huit salades, vite, vite !"
+      ],
+      "dialogue_fin": [
+        "Sauvé ! L'étal est plein. Voilà pour toi."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des salades",
+          "objet": "lemopemodv2:salade",
+          "nombre": 8
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 6
+          }
+        ],
+        "xp": 12,
+        "reputation_tortue": 20
+      }
+    },
+    {
+      "id": "tortues_marchand_laine",
+      "titre": "La laine des moutons verdoyants",
+      "faction": "tortues",
+      "nom_pnj": "Tortue marchande",
+      "resume": "La marchande tisse des couvertures pour l'hiver. Il lui faut de la laine.",
+      "pnj": [
+        "lemopemodv2:tortuepethabile"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "L'hiver approche, et les petits ont froid la nuit.",
+        "Tonds quelques moutons verdoyants et rapporte-moi 12 laines. Doucement, hein, on ne les blesse pas !"
+      ],
+      "dialogue_attente": [
+        "Douze laines. Et pas de mouton blessé !"
+      ],
+      "dialogue_fin": [
+        "Douce comme de la mousse... Les petits vont bien dormir. Merci !"
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter de la laine",
+          "objet": "lemopemodv2:laineabominotouffe",
+          "nombre": 12
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 9
+          }
+        ],
+        "xp": 15,
+        "reputation_tortue": 30
+      }
+    },
+    {
+      "id": "tortues_chasse_igrogne",
+      "titre": "La chasse à l'Igrogne",
+      "faction": "tortues",
+      "nom_pnj": "Guerrier Tortue",
+      "resume": "L'Igrogne, le grand prédateur du sanctuaire, dévore les moutons verdoyants dont vit la tribu.",
+      "pnj": [
+        "lemopemodv2:tortuewarrior_1passif"
+      ],
+      "requis": [
+        "tortues_2_tribulons"
+      ],
+      "dialogue_debut": [
+        "Les moutons verdoyants disparaissent. Pas les Tribulons, cette fois : des traces énormes, et des os rongés.",
+        "C'est l'Igrogne. Le roi des prédateurs du sanctuaire. Aucun guerrier de la tribu n'est revenu de sa chasse.",
+        "Toi, peut-être."
+      ],
+      "dialogue_attente": [
+        "L'Igrogne chasse à l'aube. Sois prêt."
+      ],
+      "dialogue_fin": [
+        "Tu as abattu l'Igrogne ? Seul ?!",
+        "Les anciens chanteront cette chasse pendant cent ans. Prends ces pièces de la Reine, tu les as gagnées."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Abattre l'Igrogne",
+          "cible": "lemopemodv2:igrogne",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecedelareinetortue",
+            "nombre": 1
+          },
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 25
+          }
+        ],
+        "xp": 150,
+        "reputation_tortue": 250
+      }
+    },
+    {
+      "id": "tortues_reine_dard",
+      "titre": "Le dard de Beezdardar",
+      "faction": "tortues",
+      "nom_pnj": "Reine des Tortues",
+      "resume": "La Reine veut un remède contre le venin de Beezdardar, l'autre grand prédateur du ciel.",
+      "pnj": [
+        "lemopemodv2:reinetortueavecdress",
+        "lemopemodv2:tortuereine"
+      ],
+      "requis": [
+        "tortues_4_glacies"
+      ],
+      "dialogue_debut": [
+        "Mon chaman est malade. Piqué par un Beezdardar, ce frelon géant qui règne sur le ciel du sanctuaire.",
+        "Le seul remède naît du venin de la bête elle-même. Abats un Beezdardar, et rapporte une fleur de lotus pour la potion."
+      ],
+      "dialogue_attente": [
+        "Mon chaman faiblit. Fais vite, Élu."
+      ],
+      "dialogue_fin": [
+        "Le chaman se relève déjà. Encore une fois, la tribu te doit la vie d'un des siens.",
+        "Garde ce fruit de la Tige d'or. Il ne pousse qu'une fois par saison."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Abattre un Beezdardar",
+          "cible": "lemopemodv2:beezdardar",
+          "nombre": 1
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter une fleur de lotus",
+          "objet": "lemopemodv2:fleuredelotus",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:tigedorfruit",
+            "nombre": 2
+          },
+          {
+            "id": "lemopemodv2:piecedelareinetortue",
+            "nombre": 1
+          }
+        ],
+        "xp": 250,
+        "reputation_tortue": 500
+      }
+    },
+    {
+      "id": "tortues_geant_racines",
+      "titre": "Les racines de la Tige d'or",
+      "faction": "tortues",
+      "nom_pnj": "Tortue Géante",
+      "resume": "La Tortue Géante se souvient d'un arbre sacré. Elle veut voir pousser une Tige d'or avant de s'endormir.",
+      "pnj": [
+        "lemopemodv2:tortuegeant"
+      ],
+      "requis": [
+        "tortues_geant_memoire"
+      ],
+      "dialogue_debut": [
+        "Quand j'étais jeune, une Tige d'or poussait au cœur du village. Ses fruits guérissaient tout.",
+        "Apporte-moi des hibiscus, pour que je te dise où les anciens l'ont plantée... et je te confierai sa racine."
+      ],
+      "dialogue_attente": [
+        "Les hibiscus, petit. Rouges ou bleus, peu importe."
+      ],
+      "dialogue_fin": [
+        "Ah... l'odeur de ma jeunesse. Tiens, plante cette racine là où le soleil se couche sur l'eau."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des hibiscus",
+          "objets": [
+            "lemopemodv2:hibiscusrouge",
+            "lemopemodv2:hibiscusbleu"
+          ],
+          "nombre": 6
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:racinedetigedor",
+            "nombre": 2
+          }
+        ],
+        "xp": 80,
+        "reputation_tortue": 120
       }
     }
   ]

@@ -19,6 +19,8 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.vector.Matrix4f;
 import net.minecraftforge.client.event.RenderLivingEvent;
+import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraft.util.math.MathHelper;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 
@@ -68,6 +70,7 @@ public final class QuetesClient {
 			QuetesReseau.pnjsClient = p;
 			offres = lireSet(data.getList("offres", 8));
 			rendus = lireSet(data.getList("rendus", 8));
+			rendusPnj = lireSet(data.getList("rendusPnj", 8));
 			if (mc.currentScreen instanceof JournalScreen)
 				((JournalScreen) mc.currentScreen).actualiser();
 		} else if (type == QuetesReseau.DIALOGUE) {
@@ -82,7 +85,48 @@ public final class QuetesClient {
 		return s;
 	}
 
-	public static volatile Set<String> offres = new HashSet<>(), rendus = new HashSet<>();
+	public static volatile Set<String> offres = new HashSet<>(), rendus = new HashSet<>(), rendusPnj = new HashSet<>();
+	/** Quete suivie par la boussole (choisie dans le journal). */
+	public static String suivie = "";
+	private static final String[] FLECHES = {"↑", "↗", "→", "↘", "↓", "↙", "←", "↖"};
+
+	/** La boussole de quete : fleche, nom du PNJ et distance, au-dessus de la barre d'objets. */
+	@SubscribeEvent
+	public static void onHud(RenderGameOverlayEvent.Post e) {
+		if (e.getType() != RenderGameOverlayEvent.ElementType.ALL)
+			return;
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null || mc.world == null || mc.currentScreen != null || mc.gameSettings.hideGUI)
+			return;
+		ListNBT l = etat.getList("actives", 10);
+		CompoundNBT q = null;
+		for (int i = 0; i < l.size(); i++) {
+			CompoundNBT c = l.getCompound(i);
+			if (!c.contains("cible"))
+				continue;
+			if (q == null || c.getString("id").equals(suivie))
+				q = c;
+		}
+		if (q == null || !mc.world.getDimensionKey().getLocation().toString().equals(q.getString("cibleDim")))
+			return;
+		int[] c = q.getIntArray("cible");
+		if (c.length != 3)
+			return;
+		double dx = c[0] + 0.5 - mc.player.getPosX(), dz = c[2] + 0.5 - mc.player.getPosZ();
+		double dist = Math.sqrt(dx * dx + dz * dz);
+		float cap = (float) Math.toDegrees(Math.atan2(-dx, dz));
+		float rel = MathHelper.wrapDegrees(cap - mc.player.rotationYaw);
+		String fleche = dist < 4 ? "✦" : FLECHES[Math.floorMod(Math.round(rel / 45f), 8)];
+		String nom = nomPnj(q);
+		String txt = fleche + "  " + (nom.isEmpty() ? q.getString("titre") : nom) + "  " + (int) dist + " m";
+		MatrixStack ms = e.getMatrixStack();
+		FontRenderer font = mc.fontRenderer;
+		int w = font.getStringWidth(txt) + 12;
+		int x = (e.getWindow().getScaledWidth() - w) / 2, y = e.getWindow().getScaledHeight() - 74;
+		net.minecraft.client.gui.AbstractGui.fill(ms, x, y, x + w, y + 13, 0x90000000);
+		net.minecraft.client.gui.AbstractGui.fill(ms, x, y + 12, x + w, y + 13, Theme.OR);
+		font.drawStringWithShadow(ms, txt, x + 6, y + 3, 0xFFFFE08A);
+	}
 
 	/** La marque doree qui flotte au-dessus des PNJ : "!" quete a prendre, "?" quete a rendre. */
 	@SubscribeEvent
@@ -92,7 +136,7 @@ public final class QuetesClient {
 		if (r == null)
 			return;
 		String id = r.toString();
-		boolean rendu = rendus.contains(id);
+		boolean rendu = rendus.contains(id) || rendusPnj.contains(mob.getUniqueID().toString());
 		if (!rendu && !offres.contains(id))
 			return;
 		Minecraft mc = Minecraft.getInstance();
