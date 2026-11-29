@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "P P"
+  ],
+  "key": {
+    "S": {
+      "item": "lemopemodv2:cerisier_slab"
+    },
+    "P": {
+      "item": "lemopemodv2:cerisier_planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:petitetablejaponnaisecerisier",
+    "count": 1
+  }
+}

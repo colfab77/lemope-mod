@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "Q",
+    "Q"
+  ],
+  "key": {
+    "Q": {
+      "item": "lemopemodv2:blackchiseledquartzblock"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:blackquartzpillar",
+    "count": 2
+  }
+}
