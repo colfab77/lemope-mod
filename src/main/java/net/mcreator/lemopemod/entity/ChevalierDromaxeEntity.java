@@ -22,13 +22,13 @@ import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-/** Chevalier squelettique sur un Belbe massif d'os (un seul modele). */
+/** Chevalier squelettique sur un Dromaxe d'os (un seul modele). */
 @Lemopemodv2ModElements.ModElement.Tag
-public class ChevalierBelbeMassifEntity extends Lemopemodv2ModElements.ModElement {
+public class ChevalierDromaxeEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 3.0f)).build("chevalier_belbe_massif").setRegistryName("chevalier_belbe_massif");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 3.2f)).build("chevalier_dromaxe").setRegistryName("chevalier_dromaxe");
 
-	public ChevalierBelbeMassifEntity(Lemopemodv2ModElements instance) {
+	public ChevalierDromaxeEntity(Lemopemodv2ModElements instance) {
 		super(instance, 9323);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
@@ -38,7 +38,7 @@ public class ChevalierBelbeMassifEntity extends Lemopemodv2ModElements.ModElemen
 	public void initElements() {
 		elements.entities.add(() -> entity);
 		elements.items.add(() -> new SpawnEggItem(entity, -1, -1, new Item.Properties().group(SquelettetabsItemGroup.tab))
-				.setRegistryName("chevalier_belbe_massif_spawn_egg"));
+				.setRegistryName("chevalier_dromaxe_spawn_egg"));
 	}
 
 	@Override

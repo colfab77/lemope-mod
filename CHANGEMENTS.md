@@ -477,13 +477,15 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Mousquetaire** : il épaule et **vise 1,6 s** avant de tirer (bruit de chien qu'on arme, la mèche fume puis crépite).
 - **Livre** : nouveau chapitre « Le peuple des Rats » (chaque classe, la monture, le vautour, comment les obtenir).
 
-## Le Belbe bleu d'origine, le Belbe massif et les Wylkroms
-- **Belbe bleu** (œuf de la tribu des tortues) : retrouve **exactement ton modèle et ta texture violet et orange** (converti en GeckoLib, géométrie identique), avec marche, course, coup, cri et mort animés.
-  7 variantes de couleur tirées de ta texture (violet/orange d'origine, vert/jaune, rouge/crème, doré/brun, nuit/cyan, blanc/rose, et la version os).
-  `/summon lemopemodv2:monturesquelettiquenonsquelettique ~ ~ ~ {Variante:3}` choisit la couleur (0 à 5 ; 6 = os).
-- Apprivoisement : viande en main + clic droit (1 chance sur 3). Ensuite : Bâton du Dompteur, selle au clic droit, clic droit pour monter, coffre en main = deux petits coffres visibles (9 cases, Maj + clic droit main vide).
+## Le Belbe bleu d'origine, le Dromaxe et les Wylkroms
+- **Belbe bleu** (œuf de la tribu des tortues, sanctuaire verdoyant) : ton modèle et ta texture violet et orange exacts (converti en GeckoLib, géométrie identique), avec marche, course, coup, cri et mort animés.
+  8 couleurs tirées de ta texture, pensées pour se camoufler dans la prairie fleurie : violet/orange d'origine, vert prairie, vert tendre à fleurs roses, doré, blanc et rose, bleu ciel, herbe sèche, et la version os.
+  `/summon lemopemodv2:monturesquelettiquenonsquelettique ~ ~ ~ {Variante:3}` choisit la couleur (0 à 5, 7 ; 6 = os).
+- Apprivoisement : viande en main + clic droit (1 chance sur 3), puis Bâton du Dompteur. **Ni selle ni coffres** : il ne se monte pas.
 - **Monture squelettique, chevalier squelettique et char squelettique** : remis à l'identique (modèles et textures d'origine).
-- **Belbe massif** (œufs de créatif, sans zone d'apparition) : l'autre modèle d'oiseau, plus large, avec ses animations. 8 pelages, version squelettique, et **Chevalier sur Belbe massif**.
+- **Dromaxe** (œufs de créatif, sans zone d'apparition) : l'ancien « Belbe massif » transformé en créature à part, coureur des dunes au long cou d'autruche, cornes courbes, voile dorsal et queue à massue.
+  Climat chaud et sec ; il se nourrit de viande et se laisse apprivoiser, se selle et porte de petits coffres. 8 pelages de désert (sable, terre, ombre, sel, cuivre, dune, crépuscule, os),
+  version squelettique et **Chevalier sur Dromaxe**.
 - **Wylkroms** : le petit dragon quadrupède, gardé et renommé : Wylkroms, Wylkroms squelettique, Chevalier sur Wylkroms, **Char de Wylkroms** (œufs de créatif).
 - Les tortues lancières à dos de Belbe et de Wylkroms sont supprimées.
 - Modèles fabriqués par `outils/belbe/original.py` (Belbe d'origine) et `outils/belbe/fabriquer.py` ; fiches Java par `outils/belbe/generer_java.py`.

@@ -61,7 +61,7 @@ public class Invocations {
 	public static final String CARROSSE_WYLKROMS = "char_wylkroms";
 	/** Les créatures amies du nécromancien, qu'un soldat ne doit jamais attaquer. */
 	public static final Set<String> AMIS = new HashSet<>(Arrays.asList("minisquelettephase_1", "minisquelettephase_2", "minisquelettephase_3",
-			"loupssquelettique", FERMIER, DRAGON, CARROSSE, CARROSSE_WYLKROMS, "wylkroms_squelettique", "belbe_massif_squelettique", "coffreentitesquelettique", "squelettepacifie", "monturesquelletique",
+			"loupssquelettique", FERMIER, DRAGON, CARROSSE, CARROSSE_WYLKROMS, "wylkroms_squelettique", "dromaxe_squelettique", "coffreentitesquelettique", "squelettepacifie", "monturesquelletique",
 			"monturesquelettiquenonsquelettique", "empereurdessquelettespassif"));
 
 	public static final int ESCORTE = 0, DEFENSE = 1, ATTAQUE = 2, RESTER = 3, PASSIF = 4;

@@ -239,11 +239,12 @@ class ModelDy:
         return getattr(self.m, n)
 
 
-def barde_oiseau(m):
-    """Barde du Belbe (oiseau) : chanfrein sur le bec, plastron sur le poitrail."""
-    m.cube('tete', [-3.7, 29.4, -39.6], [7.4, 0.8, 9.6], 'k_armor')
-    m.cube('tete', [-3.9, 29.3, -39.8], [7.8, 0.4, 0.8], 'k_gold')
-    m.cube('tete', [-0.6, 30.2, -39.4], [1.2, 1.0, 5.4], 'k_gold')
+def barde_oiseau(m, dy=0.0, dz=0.0):
+    """Barde du Belbe (oiseau) : chanfrein sur le bec, plastron sur le poitrail (dy, dz : tete deplacee)."""
+    T = ModelDy(m, dy, dz)
+    T.cube('tete', [-3.7, 29.4, -39.6], [7.4, 0.8, 9.6], 'k_armor')
+    T.cube('tete', [-3.9, 29.3, -39.8], [7.8, 0.4, 0.8], 'k_gold')
+    T.cube('tete', [-0.6, 30.2, -39.4], [1.2, 1.0, 5.4], 'k_gold')
     m.cube('corps', [-5.2, 13.6, -17.6], [10.4, 8.4, 1.4], 'k_armor')
     m.cube('corps', [-0.6, 14.4, -18.0], [1.2, 6.4, 0.5], 'k_gold')
     m.cube('corps', [-5.4, 21.4, -17.4], [10.8, 1.0, 1.2], 'k_armor_hi')

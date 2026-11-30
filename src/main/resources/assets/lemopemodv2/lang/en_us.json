@@ -719,10 +719,10 @@
   "item.lemopemodv2.chevalier_wylkroms_spawn_egg": "Chevalier sur Wylkroms Spawn Egg",
   "entity.lemopemodv2.char_wylkroms": "Char de Wylkroms",
   "item.lemopemodv2.char_wylkroms_spawn_egg": "Char de Wylkroms Spawn Egg",
-  "entity.lemopemodv2.belbe_massif": "Belbe massif",
-  "item.lemopemodv2.belbe_massif_spawn_egg": "Belbe massif Spawn Egg",
-  "entity.lemopemodv2.belbe_massif_squelettique": "Belbe massif squelettique",
-  "item.lemopemodv2.belbe_massif_squelettique_spawn_egg": "Belbe massif squelettique Spawn Egg",
-  "entity.lemopemodv2.chevalier_belbe_massif": "Chevalier sur Belbe massif",
-  "item.lemopemodv2.chevalier_belbe_massif_spawn_egg": "Chevalier sur Belbe massif Spawn Egg"
+  "entity.lemopemodv2.dromaxe": "Dromaxe",
+  "item.lemopemodv2.dromaxe_spawn_egg": "Dromaxe Spawn Egg",
+  "entity.lemopemodv2.dromaxe_squelettique": "Dromaxe squelettique",
+  "item.lemopemodv2.dromaxe_squelettique_spawn_egg": "Dromaxe squelettique Spawn Egg",
+  "entity.lemopemodv2.chevalier_dromaxe": "Chevalier sur Dromaxe",
+  "item.lemopemodv2.chevalier_dromaxe_spawn_egg": "Chevalier sur Dromaxe Spawn Egg"
 }

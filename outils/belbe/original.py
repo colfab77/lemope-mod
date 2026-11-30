@@ -17,11 +17,12 @@ TEX_W, TEX_H = 64, 96          # unites du modele : la texture fait 128 x 192 pi
 
 # (corps, accent, plaque d'oeil)
 VARIANTES = [None,
-             ((96, 150, 98), (232, 184, 60), (255, 120, 60)),
-             ((176, 70, 60), (240, 226, 180), (255, 230, 120)),
-             ((204, 160, 70), (124, 66, 38), (90, 220, 120)),
-             ((60, 66, 104), (70, 224, 232), (120, 255, 240)),
-             ((226, 228, 238), (232, 122, 146), (230, 70, 80))]
+             ((96, 150, 98), (232, 184, 60), (255, 120, 60)),        # vert prairie, accent jaune
+             ((128, 176, 104), (236, 120, 170), (255, 230, 120)),    # vert tendre, accent rose (fleurs)
+             ((204, 160, 70), (124, 66, 38), (90, 220, 120)),        # dore
+             ((226, 228, 238), (232, 122, 146), (230, 70, 80)),      # blanc et rose
+             ((110, 150, 210), (250, 220, 80), (255, 120, 60))]      # bleu ciel, accent jaune
+EXTRA = ((160, 170, 100), (230, 150, 60), (90, 200, 230))            # herbe seche (variante 7)
 BALAIS = {'cuir': (110, 70, 40), 'planche': (150, 108, 64), 'sangle': (84, 54, 34), 'fer': (150, 150, 160)}
 BU = {'cuir': (0, 64), 'planche': (4, 64), 'sangle': (8, 64), 'fer': (12, 64)}
 
@@ -156,6 +157,7 @@ def main():
     sources = [Image.open(os.path.join(ICI, 'belbe_violet.png')).convert('RGBA')]
     sources += [recolorier(sources[0], c) for c in VARIANTES[1:]]
     sources.append(Image.open(os.path.join(ICI, 'belbe_os.png')).convert('RGBA'))
+    sources.append(recolorier(sources[0], EXTRA))
     for k, img in enumerate(sources):
         t = Image.new('RGBA', (128, 192), (0, 0, 0, 0))
         t.paste(img, (0, 0))

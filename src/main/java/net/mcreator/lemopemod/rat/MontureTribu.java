@@ -161,7 +161,7 @@ public class MontureTribu extends RatTribuEntity {
 	}
 
 	// ------------------------------------------------------------------ clics du joueur
-	private static boolean estViande(ItemStack s) {
+	protected static boolean estViande(ItemStack s) {
 		Item i = s.getItem();
 		return i.isFood() && i.getFood().isMeat();
 	}
@@ -189,8 +189,7 @@ public class MontureTribu extends RatTribuEntity {
 				if (this.rand.nextInt(3) == 0) {
 					apprivoiser(joueur);
 					particules(ParticleTypes.HEART, 12);
-					dire(joueur, TextFormatting.GREEN + "Belbe apprivoisé ! " + TextFormatting.WHITE
-							+ "Selle en main pour le seller, puis clic droit pour le monter. Bâton du Dompteur pour lui donner des ordres.");
+					dire(joueur, TextFormatting.GREEN + "Belbe apprivoisé ! " + TextFormatting.WHITE + conseilApprivoise());
 				} else {
 					particules(ParticleTypes.SMOKE, 8);
 					dire(joueur, TextFormatting.YELLOW + "Il hésite encore… offre-lui un autre morceau de viande.");
@@ -261,6 +260,10 @@ public class MontureTribu extends RatTribuEntity {
 	@Override
 	protected boolean peutEtreMonte() {
 		return aSelle();
+	}
+
+	protected String conseilApprivoise() {
+		return "Selle en main pour le seller, puis clic droit pour le monter. Bâton du Dompteur pour lui donner des ordres.";
 	}
 
 	// ------------------------------------------------------------------ monte : meme conduite que la monture rat
@@ -384,6 +387,30 @@ public class MontureTribu extends RatTribuEntity {
 		super.playAmbientSound();
 		if (!this.world.isRemote && !this.isBeingRidden() && this.rand.nextInt(3) == 0)
 			this.world.setEntityState(this, ANIM_CRI);
+	}
+
+	// ================================================================== Belbe bleu d'origine : apprivoisable, mais ni selle ni coffres
+	public static class Libre extends MontureTribu {
+		public Libre(EntityType<? extends MonsterEntity> type, World world) {
+			super(type, world);
+		}
+
+		@Override
+		protected boolean peutEtreMonte() {
+			return false;
+		}
+
+		@Override
+		protected String conseilApprivoise() {
+			return "Bâton du Dompteur pour lui donner des ordres.";
+		}
+
+		@Override
+		public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
+			if (estViande(joueur.getHeldItem(main)) && (sauvage() || isOwner(joueur)))
+				return super.func_230254_b_(joueur, main);
+			return ActionResultType.PASS;
+		}
 	}
 
 	// ================================================================== monture squelettique du necromancien

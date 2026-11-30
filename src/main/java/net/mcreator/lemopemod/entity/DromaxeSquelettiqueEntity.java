@@ -22,13 +22,13 @@ import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-/** Belbe massif squelettique : pelage d'os, toujours selle, que tout le monde peut monter. */
+/** Dromaxe squelettique : pelage d'os, toujours selle, que tout le monde peut monter. */
 @Lemopemodv2ModElements.ModElement.Tag
-public class BelbeMassifSquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
+public class DromaxeSquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 2.1f)).build("belbe_massif_squelettique").setRegistryName("belbe_massif_squelettique");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 2.6f)).build("dromaxe_squelettique").setRegistryName("dromaxe_squelettique");
 
-	public BelbeMassifSquelettiqueEntity(Lemopemodv2ModElements instance) {
+	public DromaxeSquelettiqueEntity(Lemopemodv2ModElements instance) {
 		super(instance, 9322);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
@@ -38,7 +38,7 @@ public class BelbeMassifSquelettiqueEntity extends Lemopemodv2ModElements.ModEle
 	public void initElements() {
 		elements.entities.add(() -> entity);
 		elements.items.add(() -> new SpawnEggItem(entity, -3355444, -16724788, new Item.Properties().group(SquelettetabsItemGroup.tab))
-				.setRegistryName("belbe_massif_squelettique_spawn_egg"));
+				.setRegistryName("dromaxe_squelettique_spawn_egg"));
 	}
 
 	@Override
