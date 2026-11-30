@@ -51,7 +51,7 @@ public class MandragoreitemLorsqueLitemEstDansEnMainProcedure {
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
 		if (!(((entity instanceof LivingEntity) ? ((LivingEntity) entity).getItemStackFromSlot(EquipmentSlotType.HEAD) : ItemStack.EMPTY)
-				.getItem() == Items.LEATHER_HELMET)) {
+				.getItem() == Items.LEATHER_HELMET) && !net.mcreator.lemopemod.item.CasquelaineverdoyanteItem.porte(entity)) {
 			if (world instanceof World && !world.isRemote()) {
 				((World) world)
 						.playSound(null, new BlockPos(x, y, z),

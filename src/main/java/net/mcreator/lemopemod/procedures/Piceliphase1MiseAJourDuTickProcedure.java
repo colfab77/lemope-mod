@@ -43,6 +43,8 @@ public class Piceliphase1MiseAJourDuTickProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
+		if (!net.mcreator.lemopemod.outils.Cultures.pousse(world, new BlockPos(x, y, z)))
+			return;
 		{
 			BlockPos _bp = new BlockPos(x, y, z);
 			BlockState _bs = Piceliphase2Block.block.getDefaultState();

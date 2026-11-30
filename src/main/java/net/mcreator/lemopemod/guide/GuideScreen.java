@@ -237,6 +237,8 @@ public class GuideScreen extends Screen {
 		y = texte(ms, p.texte, x, y, bas);
 		if (p.sommaire)
 			y = sommaire(ms, x, y, mx, my);
+		if (!p.sousmenu.isEmpty())
+			y = sousMenu(ms, p.sousmenu, x, y, mx, my);
 		if (p.mob != null)
 			y = mob(ms, p, x, y, mx, my);
 		if (p.image != null) {
@@ -384,6 +386,21 @@ public class GuideScreen extends Screen {
 			y += 19;
 		}
 		return y;
+	}
+
+	/** Sous-menu d'un chapitre : une ligne cliquable par entree, qui mene a une autre page du chapitre. */
+	private int sousMenu(MatrixStack ms, List<GuideData.Entree> entrees, int x, int y, int mx, int my) {
+		y += 2;
+		for (GuideData.Entree en : entrees) {
+			boolean dessus = mx >= x && my >= y && mx < x + PAGE_W && my < y + 14;
+			AbstractGui.fill(ms, x, y, x + PAGE_W, y + 13, dessus ? 0x30000000 : 0x14000000);
+			font.drawString(ms, "> " + en.titre, x + 4, y + 3, dessus ? TITRE : ENCRE);
+			final int cible = en.vers;
+			final int ch = chapitre;
+			zones.add(new Zone(x, y, PAGE_W, 14, () -> aller(ch, cible, true)));
+			y += 15;
+		}
+		return y + 2;
 	}
 
 	private int sommaire(MatrixStack ms, int x, int y, int mx, int my) {

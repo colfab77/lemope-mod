@@ -29,6 +29,8 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
+import net.mcreator.lemopemod.outils.Cultures;
+
 import java.util.List;
 import java.util.EnumSet;
 import java.util.ArrayList;
@@ -171,14 +173,14 @@ public class GoalFermier extends Goal {
 		Block b = s.getBlock();
 		switch (t) {
 			case RECOLTER :
-				return b instanceof CropsBlock && ((CropsBlock) b).isMaxAge(s);
+				return b instanceof CropsBlock && ((CropsBlock) b).isMaxAge(s) || Cultures.recoltable(s);
 			case BECHER :
 				return (b == Blocks.GRASS_BLOCK || b == Blocks.DIRT || b == Blocks.GRASS_PATH || b == Blocks.COARSE_DIRT) && libreAuDessus(w, p.up());
 			case SEMER :
 				return b instanceof FarmlandBlock && w.isAirBlock(p.up());
 			case POUSSER :
 				// la pousse : une fois sur 3 par passage, pour ne pas vider la poudre d'os d'un coup
-				return b instanceof CropsBlock && !((CropsBlock) b).isMaxAge(s) && mob.getRNG().nextInt(3) == 0;
+				return (b instanceof CropsBlock && !((CropsBlock) b).isMaxAge(s) || Cultures.prochaine(b) != null) && mob.getRNG().nextInt(3) == 0;
 		}
 		return false;
 	}
@@ -186,7 +188,8 @@ public class GoalFermier extends Goal {
 	/** Au-dessus : de l'air, ou une herbe/fleur qu'il arrachera avant de bêcher. */
 	private static boolean libreAuDessus(World w, BlockPos p) {
 		BlockState s = w.getBlockState(p);
-		return s.isAir() || (s.getMaterial() == Material.PLANTS || s.getMaterial() == Material.TALL_PLANTS) && !(s.getBlock() instanceof CropsBlock);
+		return s.isAir() || (s.getMaterial() == Material.PLANTS || s.getMaterial() == Material.TALL_PLANTS) && !(s.getBlock() instanceof CropsBlock)
+				&& !Cultures.estCulture(s);
 	}
 
 	private void travailler(ServerWorld w, BlockPos p, int t) {
@@ -204,7 +207,10 @@ public class GoalFermier extends Goal {
 						it.shrink(1);
 						break;
 					}
-				w.setBlockState(p, ((CropsBlock) s.getBlock()).withAge(0), 3);
+				if (s.getBlock() instanceof CropsBlock)
+					w.setBlockState(p, ((CropsBlock) s.getBlock()).withAge(0), 3);
+				else
+					w.setBlockState(p, Cultures.premiere(s.getBlock()).getDefaultState(), 3);
 				ranger(w, recolte, p);
 				break;
 			}
@@ -221,7 +227,8 @@ public class GoalFermier extends Goal {
 				if (i < 0)
 					break;
 				ItemStack graine = sac.getStackInSlot(i);
-				BlockState plante = ((BlockItem) graine.getItem()).getBlock().getDefaultState();
+				Block bloc = Cultures.blocDeGraine(graine.getItem());
+				BlockState plante = (bloc != null ? bloc : ((BlockItem) graine.getItem()).getBlock()).getDefaultState();
 				w.setBlockState(p.up(), plante, 3);
 				graine.shrink(1);
 				sac.markDirty();
@@ -230,7 +237,12 @@ public class GoalFermier extends Goal {
 			}
 			case POUSSER : {
 				int i = trouver(sac, Items.BONE_MEAL);
-				if (i >= 0 && BoneMealItem.applyBonemeal(sac.getStackInSlot(i), w, p)) {
+				if (i >= 0 && Cultures.prochaine(s.getBlock()) != null) {
+					w.setBlockState(p, Cultures.prochaine(s.getBlock()).getDefaultState(), 3);
+					sac.getStackInSlot(i).shrink(1);
+					w.playEvent(2005, p, 0);
+					sac.markDirty();
+				} else if (i >= 0 && BoneMealItem.applyBonemeal(sac.getStackInSlot(i), w, p)) {
 					w.playEvent(2005, p, 0);
 					sac.markDirty();
 				} else {
@@ -257,7 +269,8 @@ public class GoalFermier extends Goal {
 
 	/** Une graine qui se plante sur la terre bêchée (blé, carottes, pommes de terre, betteraves, cultures du mod...). */
 	static boolean estGraine(ItemStack it) {
-		return !it.isEmpty() && it.getItem() instanceof BlockItem && ((BlockItem) it.getItem()).getBlock() instanceof CropsBlock;
+		return !it.isEmpty() && (it.getItem() instanceof BlockItem && ((BlockItem) it.getItem()).getBlock() instanceof CropsBlock
+				|| Cultures.blocDeGraine(it.getItem()) != null);
 	}
 
 	private static int trouverGraine(CoffreCarrosse sac) {

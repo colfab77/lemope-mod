@@ -38,6 +38,8 @@ public class Fleureetoilephase1MiseAJourDuTickProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
+		if (!net.mcreator.lemopemod.outils.Cultures.pousse(world, new BlockPos(x, y, z)))
+			return;
 		if (world.getWorldInfo().getDayTime() >= 12000 && (world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 1
 				|| world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 3 || world.getDimensionType()
 						.getMoonPhase(world.func_241851_ab()) == 5) == (((world instanceof World) ? ((World) world).isDaytime() : false) == false)) {
