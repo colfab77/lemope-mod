@@ -15,14 +15,18 @@ NOM = 'dragon_dore'
 CY = 60   # hauteur de l'axe du cou et de la tete
 
 
-# (x, y, z de l'attache, taille, lacet au repos : + vers l'avant)
-AILES = {'ailA': (11, 52, -14, 4.2, 52), 'ailB': (10.5, 51, 8, 3.6, -52)}
+# bras-ailes : (x, y, z de l'epaule, taille, lacet au repos : + vers l'avant)
+# la paire avant part haut sur le poitrail, la paire arriere plus bas sur les flancs
+AILES = {'ailA': (8, 63, -16, 1.0, 16), 'ailB': (8.5, 53, 10, 0.86, -24)}
 # corps et queue elargis
 LARGEUR = 1.35
+# longueurs du bras et de l'avant-bras (px, pour la taille 1)
+BRAS, AVANT_BRAS = 42, 48
 
 
-# rayons de l'eventail : un os par rayon (l'aile se replie et ondule), angle en degres (+ vers l'arriere)
-RAYONS = [-80 + j * 160 / 9 for j in range(10)]
+# doigts de la main en eventail : angle depuis l'axe du bras (degres, + vers l'arriere)
+DOIGTS = [0, 20, 40, 60, 80, 100]
+RAYONS = DOIGTS
 
 
 def rayon(pre, j, s):
@@ -45,32 +49,66 @@ def elargir(m, noms, kx):
                 cu.size = [cu.size[0] * kx, cu.size[1], cu.size[2]]
 
 
-def eventail(m, c, pre, s, ex, ey, ez, k, lacet):
-    """Aile en eventail (comme les nageoires du Glaucus) : bras court, poignet, puis dix rayons articules qui
-    s'ouvrent en eventail ; une voile pleine tendue entre eux. Construite vers +x puis tournee de lacet.
-    Renvoie le poignet et les pointes (cote gauche)."""
-    a1, a2 = pre + '1_' + cote(s), pre + '2_' + cote(s)
-    m.bone(a1, c, P(s, ex, ey, ez), [0, s * lacet, 0])
-    xc = ex + 12 + 6 * k
-    m.bone(a2, a1, P(s, xc, ey, ez), [0, 0, 0])
+def anneaux(m, bone, s, x0, x1, y, z, t0, t1, pas=8.0):
+    """Membre segmente : troncons qui s'affinent, separes par des anneaux plus sombres et un peu plus gros."""
+    n = max(2, int(round((x1 - x0) / pas)))
+    L = (x1 - x0) / n
+    for i in range(n):
+        t = t0 + (t1 - t0) * (i + 0.5) / n
+        x = x0 + i * L
+        box(m, bone, s, x, y - t / 2, z - t / 2, L - 1.0, t, t, 'ecaille_clair')
+        box(m, bone, s, x + L - 1.4, y - t / 2 - 0.5, z - t / 2 - 0.5, 1.8, t + 1, t + 1, 'ecaille')
+
+
+def dents(a, b, centre, n=4, creux=0.22, pointe=0.04):
+    """Bord dentele entre deux pointes de doigts : alternance de creux (tires vers le poignet) et de petites dents."""
+    pts = []
+    for i in range(1, 2 * n):
+        t = i / (2 * n)
+        x, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        arc = math.sin(math.pi * t)
+        k = (creux if i % 2 else pointe) * (0.5 + arc)
+        pts.append((x + (centre[0] - x) * k, z + (centre[1] - z) * k))
+    return pts
+
+
+def bras_aile(m, c, pre, s, ex, ey, ez, k, lacet):
+    """Bras-aile : bras puis avant-bras longs et segmentes, coude a eperon, et une main en eventail de cinq doigts
+    (la toile est surtout au bout, comme une main palmee). Construit a plat vers +x ; les animations le levent.
+    Renvoie le poignet et les pointes des doigts (cote gauche)."""
+    n1, n2, n3 = ['%s%d_%s' % (pre, i, cote(s)) for i in (1, 2, 3)]
+    xe = ex + BRAS * k
+    xw = xe + AVANT_BRAS * k
+    m.bone(n1, c, P(s, ex, ey, ez), [0, s * lacet, 0])
+    m.bone(n2, n1, P(s, xe, ey, ez), [0, 0, 0])
+    m.bone(n3, n2, P(s, xw, ey, ez), [0, 0, 0])
     m.mirror_group(pre)
-    box(m, a1, s, ex, ey - 3.5, ez - 3.5, xc - ex + 1, 7, 7, 'ecaille_clair')
-    box(m, a2, s, xc - 2, ey - 3, ez - 4, 7, 6, 8, 'ecaille')
-    e = 2 + 0.5 * k
-    box(m, a2, s, xc - 2, ey - e / 2 - 1, ez - 7, 9, e + 2, 14, 'ecaille_clair')
+    # epaule : grosse articulation en boule
+    box(m, n1, s, ex - 3, ey - 5.5 * k, ez - 5.5 * k, 9 * k, 11 * k, 11 * k, 'ecaille')
+    anneaux(m, n1, s, ex + 4, xe, ey, ez, 8.5 * k, 6.5 * k)
+    # coude : rotule et eperon rouge vers l'arriere
+    box(m, n2, s, xe - 3.5, ey - 4.2 * k, ez - 4.2 * k, 7, 8.4 * k, 8.4 * k, 'ecaille')
+    m.horn(n2, P(s, xe, ey, ez + 3 * k), [s * -0.3, 0.05, 1], 11 * k, 3.2, 'griffe', bend=(0, 0, 0), parts=3)
+    anneaux(m, n2, s, xe + 3, xw - 1, ey, ez, 6.5 * k, 5.0 * k)
+    # poignet / paume
+    box(m, n3, s, xw - 3, ey - 3.5 * k, ez - 4 * k, 8, 7 * k, 9 * k, 'ecaille')
     tips = []
-    n = len(RAYONS)
-    for j, deg in enumerate(RAYONS):
+    for j, deg in enumerate(DOIGTS):
         r = rayon(pre, j, s)
-        m.bone(r, a2, P(s, xc + 2, ey, ez), [0, 0, 0])
+        m.bone(r, n3, P(s, xw + 2, ey, ez), [0, 0, 0])
         ang = math.radians(deg)
         d = [math.cos(ang), 0, math.sin(ang)]
-        L = (31 + 7 * (1 - abs(j - (n - 1) / 2) / ((n - 1) / 2))) * k
-        _, end = m.segment(r, P(s, xc + 2, ey, ez), [s * d[0], 0, d[2]], L, e * (1 - 0.15 * abs(j - 4.5) / 4.5), e, 'ecaille')
-        m.horn(r, end, [s * d[0], -0.1, d[2]], 6 * k, 2.2, 'griffe', bend=(0, -0.06, 0), parts=2)
+        L = (98 - 6 * j) * k
+        e = (3.6 - 0.12 * j) * k
+        o = P(s, xw + 2, ey, ez)
+        _, mid = m.segment(r, o, [s * d[0], 0, d[2]], L * 0.5, e, e, 'ecaille')
+        _, end = m.segment(r, mid, [s * d[0], 0, d[2]], L * 0.5, e * 0.7, e * 0.7, 'ecaille')
+        # jointure du doigt
+        m.segment(r, [mid[0] - s * d[0] * 1.2, mid[1], mid[2] - d[2] * 1.2], [s * d[0], 0, d[2]], 2.4, e * 1.25, e * 1.25, 'ecaille_clair')
+        m.horn(r, end, [s * d[0], -0.15, d[2]], 8 * k, 2.6, 'griffe', bend=(0, -0.08, 0), parts=2)
         tips.append((s * end[0], end[2]))
     m.mirror_group(None)
-    return xc, tips
+    return xw, tips
 
 
 def build(selle_visible=True):
@@ -101,23 +139,19 @@ def build(selle_visible=True):
     for k, z in enumerate((2, 8, 14)):
         m.horn(c, [0, 66, z], [0, 1, 0.7], 9 - k, 3.6, 'corne', bend=(0, -0.05, 0.08), parts=3)
 
-    # ------------------------------------------------------------------ quatre ailes en X, basses sur les flancs (comme des pattes)
+    # ------------------------------------------------------------------ quatre bras-ailes : la paire avant haute, l'arriere plus basse
     matieres.VEINES[:] = []
     for pre, (ex, ey, ez, k, lacet) in AILES.items():
         for s in (1, -1):
-            xc, tips = eventail(m, c, pre, s, ex, ey, ez, k, lacet)
+            xw, tips = bras_aile(m, c, pre, s, ex, ey, ez, k, lacet)
+        poignet = (xw + 2, ez)
         for t in tips:
-            matieres.VEINES.append((xc, ez, t[0], t[1], 0.4))
-        # voile pleine : un pan entre chaque paire de rayons, porte par le rayon de derriere (bord a peine festonne)
-        poignet = (xc + 2, ez)
+            matieres.VEINES.append((poignet[0], poignet[1], t[0], t[1], 0.4))
+        # main palmee : une toile entre chaque paire de doigts, portee par le doigt de derriere, bord dentele
         for j in range(1, len(tips)):
-            pan = [poignet, tips[j - 1], scallop(tips[j - 1], tips[j], poignet, 0.1), tips[j]]
+            pan = [poignet, tips[j - 1]] + dents(tips[j - 1], tips[j], poignet) + [tips[j]]
             for s in (1, -1):
-                membrane(m, s, pan, [(rayon(pre, j, s), xc - 4, xc + 400)], ey - 0.4 - j * 0.02, step=4.0, groupe='mb%s%d' % (pre, j))
-        # pan du bras (entre le corps et le premier/dernier rayon)
-        bras = [(ex, ez - 3), (xc + 2, ez - 6), (xc + 2, ez + 6), (ex, ez + 3)]
-        for s in (1, -1):
-            membrane(m, s, bras, [(pre + '1_' + cote(s), ex, xc), (pre + '2_' + cote(s), xc, xc + 3)], ey - 0.4, groupe='mb' + pre)
+                membrane(m, s, pan, [(rayon(pre, j, s), xw - 6, xw + 400)], ey - 0.2 - j * 0.03, step=2.0, groupe='mb%s%d' % (pre, j))
 
     # ------------------------------------------------------------------ cou dresse
     prev, pz = c, -22
