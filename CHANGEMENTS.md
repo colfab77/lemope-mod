@@ -476,3 +476,12 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Les montures apprivoisées ne sont plus attaquées par toi (sauf accroupi) ; les rats sauvages les attaquent, et elles se défendent.
 - **Mousquetaire** : il épaule et **vise 1,6 s** avant de tirer (bruit de chien qu'on arme, la mèche fume puis crépite).
 - **Livre** : nouveau chapitre « Le peuple des Rats » (chaque classe, la monture, le vautour, comment les obtenir).
+
+## Retour de test 3 : dragon, bâton, papillons
+- Dragon : verrouillage automatique des ennemis (demi-sphère devant lui, sur les côtés et en dessous, jamais derrière) pour le souffle, en vol comme au sol quand la cible est loin.
+- Dragon : en mode « Me suivre au sol » il se bat au corps à corps et ne s'envole plus ; le piqué ne se fait qu'en mode « Me suivre en volant ».
+- Dragon : ses attaques épargnent tous les familiers du joueur (invocations, rats, papillons, chevaux).
+- Bâton du Dompteur : boutons « < Précédent » / « Suivant > » dans le menu pour passer d'un familier à l'autre, même éloigné.
+- Papillons : les sacoches (maintenant en bois) n'apparaissent sur le modèle que si le papillon en porte (deux modèles : `_selle` et `_selle_sac`).
+- Œufs de papillons du menu créatif renommés.
+- Livre d'invocation du dragon : retiré du menu créatif et de la boutique de l'Empereur (les exemplaires déjà possédés fonctionnent encore).
