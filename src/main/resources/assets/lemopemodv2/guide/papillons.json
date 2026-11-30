@@ -18,25 +18,49 @@
       "sousmenu": [
         {
           "titre": "Papillon bleu",
-          "vers": 2
-        },
-        {
-          "titre": "Papillon vert",
-          "vers": 3
-        },
-        {
-          "titre": "Papillon noir",
           "vers": 4
         },
         {
-          "titre": "Papillon violet",
+          "titre": "Papillon vert",
           "vers": 5
         },
         {
-          "titre": "Reine des papillons",
+          "titre": "Papillon noir",
           "vers": 6
+        },
+        {
+          "titre": "Papillon violet",
+          "vers": 7
+        },
+        {
+          "titre": "Reine des papillons",
+          "vers": 8
         }
       ]
+    },
+    {
+      "titre": "Catalogue : bleu et vert",
+      "texte": [
+        "§bBleu§r : givre. Rafale glacée.",
+        "§aVert§r : vie. Soigne et fait fleurir."
+      ],
+      "galerie": [
+        "papillongeantbleu",
+        "papillongeantvert"
+      ],
+      "taille": 0.8
+    },
+    {
+      "titre": "Catalogue : noir et violet",
+      "texte": [
+        "§8Noir§r : cendres. Nuée qui flétrit.",
+        "§5Violet§r : arcane. Grand bond."
+      ],
+      "galerie": [
+        "papillongeantnoir",
+        "papillongeantviolet"
+      ],
+      "taille": 0.8
     },
     {
       "titre": "Papillon bleu",

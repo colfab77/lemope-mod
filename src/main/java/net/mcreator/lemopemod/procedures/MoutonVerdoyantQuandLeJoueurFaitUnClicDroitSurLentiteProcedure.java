@@ -15,7 +15,7 @@ import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.Entity;
 
 import net.mcreator.lemopemod.entity.MoutonverdoyantTonduEntity;
-import net.mcreator.lemopemod.block.LaineabominotouffeBlock;
+import net.mcreator.lemopemod.block.LaineverdoyanteBlock;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.Random;
@@ -85,7 +85,7 @@ public class MoutonVerdoyantQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 			}
 			for (int index0 = 0; index0 < (int) (MathHelper.nextDouble(new Random(), 1, 4)); index0++) {
 				if (world instanceof World && !world.isRemote()) {
-					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LaineabominotouffeBlock.block));
+					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LaineverdoyanteBlock.block));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}

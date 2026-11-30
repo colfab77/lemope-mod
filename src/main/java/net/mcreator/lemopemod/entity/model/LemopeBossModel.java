@@ -16,6 +16,8 @@ import java.util.List;
 /** Modele des nouveaux boss squelettes (Geant d'Os, Reine) : fichiers "nom", la tete suit le regard. */
 public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends AnimatedGeoModel<T> {
 	private final ResourceLocation geo, texture, anim;
+	/** Papillons sellés : un second modele avec les sacoches en bois, utilise seulement quand il en porte. */
+	private final ResourceLocation geoSacoches;
 	/** Papillons geants : une texture par couleur (nom_c1.png, nom_c2.png...). */
 	private final ResourceLocation[] couleurs = new ResourceLocation[PapillonColore.NB];
 
@@ -26,6 +28,7 @@ public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends Anima
 	/** Plusieurs modeles peuvent partager le meme fichier d'animations (ex. les papillons geants). */
 	public LemopeBossModel(String nom, String animations) {
 		this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
+		this.geoSacoches = nom.endsWith("_selle") ? new ResourceLocation("lemopemodv2", "geo/" + nom + "_sac.geo.json") : null;
 		this.texture = new ResourceLocation("lemopemodv2", "textures/entities/" + nom + ".png");
 		this.anim = new ResourceLocation("lemopemodv2", "animations/" + animations + ".animation.json");
 		this.couleurs[0] = this.texture;
@@ -35,6 +38,8 @@ public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends Anima
 
 	@Override
 	public ResourceLocation getModelLocation(T entity) {
+		if (geoSacoches != null && net.mcreator.lemopemod.papillon.PapillonGestion.aSacoches(entity))
+			return geoSacoches;
 		return geo;
 	}
 
