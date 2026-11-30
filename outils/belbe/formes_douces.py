@@ -12,7 +12,7 @@ def arrondir(m, mats=CHAIR, seuil=3.0):
             if c.faces is not None or c.mat not in mats or min(c.size) < seuil:
                 neuf.append(c)
                 continue
-            ch = min(3.0, max(0.6, 0.3 * min(c.size)))
+            ch = min(1.5, max(0.5, 0.2 * min(c.size)))
             for i in range(3):
                 o, s = list(c.origin), list(c.size)
                 for ax in range(3):

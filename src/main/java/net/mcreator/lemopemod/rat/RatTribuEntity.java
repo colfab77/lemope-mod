@@ -102,6 +102,11 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	}
 
 	/** Animation quand il ne bouge pas. */
+	/** Animation de course (le Dromaxe passe au « sprint » a pleine vitesse). */
+	protected String animCourse() {
+		return "run";
+	}
+
 	protected String animRepos() {
 		return "idle";
 	}
@@ -553,7 +558,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 			return PlayState.CONTINUE;
 		}
 		if (event.isMoving()) {
-			c.setAnimation(new AnimationBuilder().addAnimation(this.enCombat() ? "run" : "walk", EDefaultLoopTypes.LOOP));
+			c.setAnimation(new AnimationBuilder().addAnimation(this.enCombat() ? animCourse() : "walk", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 		c.setAnimation(new AnimationBuilder().addAnimation(animRepos(), EDefaultLoopTypes.LOOP));

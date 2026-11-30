@@ -662,3 +662,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Chaque aile est maintenant une vraie voile pleine et plus large (dix rayons, bord à peine festonné).
 - Chaque rayon est articulé : au sol l'éventail se replie à moitié, couché il se replie davantage ; en vol il se déploie
   en entier et une ondulation court le long de la voile (plus douce quand il plane, plus forte sur place).
+
+## Montures : plus de selle ni de coffres à l'état sauvage ; Dromaxe plus rapide
+- **Correctif de fond** : en jeu, GeckoLib ne cachait pas la selle et les coffres. Le Belbe, le Dromaxe et le Wylkroms ont maintenant
+  un modèle **nu** (à l'état sauvage), un modèle **avec selle**, et pour le Wylkroms un modèle **avec selle et coffres** : on passe de l'un
+  à l'autre quand on lui pose une selle ou des coffres.
+- **Belbe bleu** : son modèle n'a plus du tout de selle ni de coffres. Un Belbe sellé par une ancienne version rend sa selle et ses coffres
+  (avec leur contenu) au sol.
+- **Wylkroms** : le trou sur le flanc (entre le ventre et le corps) est bouché ; arrondis plus discrets.
+- **Dromaxe** : sprint plus rapide dès le départ, puis la vitesse **grimpe de façon exponentielle pendant 20 s**, suivie de
+  **5 s de pointe à pleine vitesse** (« POINTE ! » au-dessus de la barre d'objets), puis 6 s pour souffler.
+  Nouvelles animations : **sprint** (tout en flèche, ailes plaquées) et **saut** (pattes repliées, ailes ouvertes).

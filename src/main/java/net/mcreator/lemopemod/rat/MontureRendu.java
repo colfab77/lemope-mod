@@ -43,7 +43,12 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 	private final Modele modele;
 
 	public MontureRendu(EntityRendererManager manager, String dossier, String nom, int pelages, float ombre) {
-		this(manager, new Modele(dossier, nom, pelages), ombre);
+		this(manager, dossier, nom, pelages, ombre, 0);
+	}
+
+	/** equipement : 0 = un seul modele ; 1 = nu ou selle ; 2 = nu, selle, ou selle + coffres. */
+	public MontureRendu(EntityRendererManager manager, String dossier, String nom, int pelages, float ombre, int equipement) {
+		this(manager, new Modele(dossier, nom, pelages, equipement), ombre);
 	}
 
 	private MontureRendu(EntityRendererManager manager, Modele modele, float ombre) {
@@ -71,11 +76,17 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 	}
 
 	static class Modele extends AnimatedGeoModel<MontureTribu> {
-		private final ResourceLocation geo, anim;
+		private final ResourceLocation geo, anim, geoSelle, geoSelleCoffre;
 		final ResourceLocation[] textures, lueurs;
 
-		Modele(String dossier, String nom, int pelages) {
+		/**
+		 * GeckoLib ne cache pas les os a la volee en jeu : la selle et les coffres sont dans des modeles a part
+		 * (nom_selle, nom_selle_coffre). Sans selle ni coffres (bete sauvage), le modele « nom » est nu.
+		 */
+		Modele(String dossier, String nom, int pelages, int equipement) {
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
+			this.geoSelle = equipement >= 1 ? new ResourceLocation("lemopemodv2", "geo/" + nom + "_selle.geo.json") : geo;
+			this.geoSelleCoffre = equipement >= 2 ? new ResourceLocation("lemopemodv2", "geo/" + nom + "_selle_coffre.geo.json") : geoSelle;
 			this.anim = new ResourceLocation("lemopemodv2", "animations/" + nom + ".animation.json");
 			this.textures = new ResourceLocation[pelages];
 			this.lueurs = new ResourceLocation[pelages];
@@ -91,6 +102,8 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 
 		@Override
 		public ResourceLocation getModelLocation(MontureTribu e) {
+			if (e.aSelle())
+				return e.aCoffre() ? geoSelleCoffre : geoSelle;
 			return geo;
 		}
 
@@ -108,9 +121,6 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public void setCustomAnimations(MontureTribu e, int id, AnimationEvent event) {
 			super.setCustomAnimations(e, id, event);
-			cacher("selle", !e.aSelle());
-			cacher("coffre_l", !e.aCoffre());
-			cacher("coffre_r", !e.aCoffre());
 			if (e.getHealth() <= 0)
 				return;
 			List<EntityModelData> extra = event.getExtraDataOfType(EntityModelData.class);
@@ -121,11 +131,6 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 			tete.setRotationX(tete.getRotationX() + extra.get(0).headPitch * ((float) Math.PI / 180F) * 0.5F);
 		}
 
-		private void cacher(String os, boolean cache) {
-			IBone b = this.getAnimationProcessor().getBone(os);
-			if (b != null)
-				b.setHidden(cache);
-		}
 	}
 
 	/** Les yeux (et les flammes d'ame) brillent dans le noir. */
@@ -154,15 +159,15 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 			// le Belbe bleu d'origine (modele de l'auteur) et le Dromaxe (autre oiseau, coureur des dunes)
 			RenderingRegistry.registerEntityRenderingHandler(MonturesquelettiquenonsquelettiqueEntity.entity,
 					m -> new MontureRendu(m, "belbe", "belbe", 8, 0.7F));
-			RenderingRegistry.registerEntityRenderingHandler(DromaxeEntity.entity, m -> new MontureRendu(m, "dromaxe", "dromaxe", 8, 0.8F));
+			RenderingRegistry.registerEntityRenderingHandler(DromaxeEntity.entity, m -> new MontureRendu(m, "dromaxe", "dromaxe", 8, 0.8F, 1));
 			RenderingRegistry.registerEntityRenderingHandler(DromaxeSquelettiqueEntity.entity,
-					m -> new MontureRendu(m, "dromaxe", "dromaxe", 8, 0.8F));
+					m -> new MontureRendu(m, "dromaxe", "dromaxe", 8, 0.8F, 1));
 			RenderingRegistry.registerEntityRenderingHandler(ChevalierDromaxeEntity.entity,
 					m -> new MontureRendu(m, "dromaxe", "chevalier_dromaxe", 1, 0.8F));
 			// le Wylkroms (reptile quadrupede) et ses variantes
-			RenderingRegistry.registerEntityRenderingHandler(WylkromsEntity.entity, m -> new MontureRendu(m, "wylkroms", "wylkroms", 8, 0.9F));
+			RenderingRegistry.registerEntityRenderingHandler(WylkromsEntity.entity, m -> new MontureRendu(m, "wylkroms", "wylkroms", 8, 0.9F, 2));
 			RenderingRegistry.registerEntityRenderingHandler(WylkromsSquelettiqueEntity.entity,
-					m -> new MontureRendu(m, "wylkroms", "wylkroms", 8, 0.9F));
+					m -> new MontureRendu(m, "wylkroms", "wylkroms", 8, 0.9F, 2));
 			RenderingRegistry.registerEntityRenderingHandler(ChevalierWylkromsEntity.entity,
 					m -> new MontureRendu(m, "wylkroms", "chevalier_wylkroms", 1, 0.9F));
 		}
