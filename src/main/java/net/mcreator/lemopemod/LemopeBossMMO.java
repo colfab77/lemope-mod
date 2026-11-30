@@ -55,7 +55,7 @@ public class LemopeBossMMO {
 	private static final List<Action> ACTIONS = new ArrayList<>();
 	private static long tick = 0;
 
-	private static void plus_tard(int ticks, Runnable r) {
+	static void plus_tard(int ticks, Runnable r) {
 		if (ACTIONS.size() < 400)
 			ACTIONS.add(new Action(tick + ticks, r));
 	}
@@ -130,19 +130,19 @@ public class LemopeBossMMO {
 	}
 
 	// ------------------------------------------------------------------ outils
-	private static List<PlayerEntity> joueurs(LivingEntity e, double rayon) {
+	static List<PlayerEntity> joueurs(LivingEntity e, double rayon) {
 		return e.world.getEntitiesWithinAABB(PlayerEntity.class, e.getBoundingBox().grow(rayon),
 				p -> p.isAlive() && !p.isSpectator() && !p.isCreative() && p.getDistance(e) <= rayon);
 	}
 
-	private static void son(ServerWorld sw, double x, double y, double z, String nom, float vol, float pitch) {
+	static void son(ServerWorld sw, double x, double y, double z, String nom, float vol, float pitch) {
 		SoundEvent s = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nom));
 		if (s != null)
 			sw.playSound(null, x, y, z, s, SoundCategory.HOSTILE, vol, pitch);
 	}
 
 	/** Cercle de particules au sol (peu de particules : lisible et sans lag). */
-	private static void cercle(ServerWorld sw, IParticleData p, double x, double y, double z, double r) {
+	static void cercle(ServerWorld sw, IParticleData p, double x, double y, double z, double r) {
 		int n = (int) Math.max(8, Math.min(28, r * 5));
 		for (int i = 0; i < n; i++) {
 			double a = 2 * Math.PI * i / n;
@@ -151,7 +151,7 @@ public class LemopeBossMMO {
 	}
 
 	/** Zone de danger annoncee : le cercle clignote pendant 'duree' ticks, puis l'impact a lieu. */
-	private static void zoneAnnoncee(ServerWorld sw, double x, double y, double z, double r, int duree, IParticleData marque, Runnable impact) {
+	static void zoneAnnoncee(ServerWorld sw, double x, double y, double z, double r, int duree, IParticleData marque, Runnable impact) {
 		for (int t = 0; t < duree; t += 5) {
 			final double rr = r * (0.4 + 0.6 * t / (double) duree);
 			plus_tard(t, () -> {
@@ -162,7 +162,7 @@ public class LemopeBossMMO {
 		plus_tard(duree, impact);
 	}
 
-	private static void blesser(LivingEntity source, double x, double y, double z, double r, float degats, boolean auSolSeulement) {
+	static void blesser(LivingEntity source, double x, double y, double z, double r, float degats, boolean auSolSeulement) {
 		if (!source.isAlive())
 			return;
 		for (PlayerEntity p : source.world.getEntitiesWithinAABB(PlayerEntity.class,
@@ -178,11 +178,11 @@ public class LemopeBossMMO {
 	}
 
 	/** Nombre de creatures d'un type autour du boss (pour plafonner les invocations). */
-	private static int compter(LivingEntity e, EntityType<?> type, double rayon) {
+	static int compter(LivingEntity e, EntityType<?> type, double rayon) {
 		return e.world.getEntitiesWithinAABB(Entity.class, e.getBoundingBox().grow(rayon), x -> x.getType() == type && x.isAlive()).size();
 	}
 
-	private static void invoquer(LivingEntity e, ServerWorld sw, String id, int nombre, int max) {
+	static void invoquer(LivingEntity e, ServerWorld sw, String id, int nombre, int max) {
 		EntityType<?> type = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(id));
 		if (type == null)
 			return;
@@ -374,8 +374,8 @@ public class LemopeBossMMO {
 
 	// ------------------------------------------------------------------ animations des attaques (envoyees au client)
 	private static final String[] ANIMS = {"slam", "sweep", "throw", "stomp", "roar", "dash", "spin", "cast", "summon", "lances", "royaume", "charge",
-			"bite"};
-	private static final int[] DUREES = {36, 32, 28, 32, 36, 28, 48, 32, 32, 28, 60, 36, 24};
+			"bite", "breath", "leap", "blizzard"};
+	private static final int[] DUREES = {36, 32, 28, 32, 36, 28, 48, 32, 32, 28, 60, 36, 24, 50, 40, 60};
 	private static final int PREMIER_CODE = 71;
 
 	/** Nom de l'animation pour un code recu par handleStatusUpdate (null si ce n'est pas un des notres). */
@@ -396,15 +396,15 @@ public class LemopeBossMMO {
 	}
 
 	/** Le boss reste sur place pendant qu'il prepare son coup. */
-	private static void immobiliser(LivingEntity e, int ticks) {
+	static void immobiliser(LivingEntity e, int ticks) {
 		if (e instanceof MobEntity)
 			((MobEntity) e).getNavigator().clearPath();
 		e.addPotionEffect(new EffectInstance(Effects.SLOWNESS, ticks, 6, false, false));
 	}
 
-	private static final net.minecraft.particles.RedstoneParticleData ROUGE = new net.minecraft.particles.RedstoneParticleData(0.9F, 0.08F, 0.15F, 1.6F);
+	static final net.minecraft.particles.RedstoneParticleData ROUGE = new net.minecraft.particles.RedstoneParticleData(0.9F, 0.08F, 0.15F, 1.6F);
 
-	private static boolean dansCone(PlayerEntity p, LivingEntity e, double ang, double demiAngle, double portee) {
+	static boolean dansCone(PlayerEntity p, LivingEntity e, double ang, double demiAngle, double portee) {
 		double dx = p.getPosX() - e.getPosX(), dz = p.getPosZ() - e.getPosZ();
 		if (dx * dx + dz * dz > portee * portee)
 			return false;
@@ -413,7 +413,7 @@ public class LemopeBossMMO {
 	}
 
 	/** Distance d'un joueur au segment (x0,z0)-(x1,z1). */
-	private static double distSegment(PlayerEntity p, double x0, double z0, double x1, double z1) {
+	static double distSegment(PlayerEntity p, double x0, double z0, double x1, double z1) {
 		double vx = x1 - x0, vz = z1 - z0, wx = p.getPosX() - x0, wz = p.getPosZ() - z0;
 		double L = vx * vx + vz * vz;
 		double t = L < 1e-6 ? 0 : MathHelper.clamp((wx * vx + wz * vz) / L, 0, 1);
