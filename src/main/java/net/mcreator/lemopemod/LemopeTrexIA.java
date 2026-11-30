@@ -205,6 +205,14 @@ public class LemopeTrexIA {
 					son(m, "entity.ravager.roar", 2.0F, 0.8F);
 				}
 		}
+		// les raptors : 3 au debut du combat, puis il en rappelle si la bande est decimee
+		if (t - d.getLong("lemope_trex_raptors") > 600) {
+			d.putLong("lemope_trex_raptors", t);
+			int vivants = sw.getEntitiesWithinAABB(net.mcreator.lemopemod.entity.RaptorsquelettiqueEntity.CustomEntity.class,
+					e.getBoundingBox().grow(40)).size();
+			if (vivants < 2)
+				net.mcreator.lemopemod.entity.RaptorsquelettiqueEntity.appeler(e, c, 3 - vivants);
+		}
 		double dist = e.getDistance(c);
 		int etat = d.getInt(ETAT);
 		switch (etat) {
