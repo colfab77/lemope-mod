@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 import commun  # noqa
 import matieres
-import geo, texture, anims, dense
+import geo, texture, anims, dense2
 from rendu import render, view_matrix
 from apercus import police
 import fennec
@@ -15,7 +15,7 @@ TXT = (235, 200, 150)
 
 
 def peint(m, pel='sable', tis='indigo', car=None):
-    W, H, pl = dense.pack(m, W=512)
+    W, H, pl = dense2.pack(m)
     matieres.variante(pel, tis)
     if car:
         matieres.carapace(car)

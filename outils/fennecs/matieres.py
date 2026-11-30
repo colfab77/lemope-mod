@@ -14,7 +14,7 @@ from texture import noise2
 # ------------------------------------------------------------------ variantes
 PELAGES = {
     # nom : (pelage, dos, ventre, oreille interieure, bout de queue)
-    'sable': ((214, 178, 128), (170, 124, 78), (240, 228, 204), (222, 170, 150), (46, 34, 30)),
+    'sable': ((214, 178, 128), (170, 124, 78), (240, 228, 204), (214, 140, 130), (46, 34, 30)),
     'cendre': ((150, 140, 132), (98, 90, 86), (210, 204, 196), (196, 156, 150), (30, 26, 28)),
     'rouille': ((196, 118, 70), (132, 70, 42), (236, 210, 176), (220, 150, 130), (40, 26, 22)),
     'nuit': ((96, 76, 64), (56, 44, 40), (186, 168, 146), (170, 120, 112), (226, 214, 196)),
@@ -30,7 +30,7 @@ ORDRE_TISSUS = ['indigo', 'sang', 'ocre']
 NOUVEAU = {
     # fennec
     'f_fur': (214, 178, 128), 'f_fur_dark': (170, 124, 78), 'f_fur_light': (240, 228, 204),
-    'f_ear_in': (222, 170, 150), 'f_tip': (46, 34, 30), 'f_mark': (70, 46, 34), 'f_nose': (24, 20, 22),
+    'f_ear_in': (222, 150, 140), 'f_ear_front': (222, 170, 150), 'f_ear_back': (214, 178, 128), 'f_tip': (46, 34, 30), 'f_mark': (70, 46, 34), 'f_nose': (24, 20, 22),
     'f_claw': (40, 34, 34), 'f_eye': (255, 176, 50),
     # equipement
     'f_cloth': (46, 52, 92), 'f_cloth_dark': (30, 34, 62), 'f_cloth_torn': (46, 52, 92), 'f_veil': (200, 180, 140),
@@ -154,6 +154,40 @@ def paint_face(img, glow, c, f, u, v, w, h):
         if side and h >= 4:
             pointe = (yy == h - 1) & (rng.rand(h, w) < 0.4)
             col = np.where(pointe[..., None], np.minimum(col * 1.08 + 8, 255), col)
+    elif mat in ('f_ear_front', 'f_ear_back'):
+        # triangle a pointe arrondie (texture plus fine : le plan est peint en sur-echantillonnage)
+        t = (yy + 0.5) / h                       # 0 en haut (pointe), 1 en bas (base)
+        demi = (w / 2) * np.clip(t, 0, 1) ** 0.8
+        dx = np.abs(xx + 0.5 - w / 2)
+        dedans = dx <= demi + 0.25
+        alpha = np.where(dedans, 255, 0)
+        fur = np.array(P['f_fur'], float)
+        bord = (demi - dx) / np.maximum(demi, 0.5)  # 0 au bord, 1 au milieu
+        if mat == 'f_ear_front':
+            rose = np.array(P['f_ear_in'], float)
+            clair = np.array(P['f_fur_light'], float)
+            interieur = np.clip((bord - 0.2) * 2.6, 0, 1)[..., None] * np.clip((t[..., None] - 0.12) * 4, 0, 1)
+            col = fur * (1 - interieur) + rose * interieur
+            col = col * (1 - 0.18 * np.clip(bord - 0.5, 0, 1)[..., None] * (t[..., None] < 0.7))   # creux d'ombre au centre
+            # longs poils blancs qui montent de la base vers le centre (meches, pas de damier)
+            rng2 = np.random.RandomState(c.seed)
+            for _ in range(max(3, w // 4)):
+                x0 = rng2.uniform(w * 0.2, w * 0.8)
+                L = rng2.uniform(0.25, 0.45) * h
+                pente = (w / 2 - x0) / h * 0.6
+                for k in range(int(L)):
+                    yk = h - 1 - k
+                    xk = int(round(x0 + pente * k))
+                    if 0 <= xk < w and dedans[yk, xk]:
+                        col[yk, xk] = clair * (0.9 + 0.1 * rng2.rand())
+        else:
+            me = _meches(w, h, rng, vertical=True, dens=0.3)
+            shade = shade + me * 0.06
+            col = fur * (0.92 + 0.12 * t[..., None])
+        pointe = np.clip((0.2 - t) / 0.12, 0, 1)[..., None]
+        col = col * (1 - pointe) + np.array(P['f_tip'], float) * pointe
+        liseré = (demi - dx < 0.9) & dedans
+        col = np.where(liseré[..., None], col * 0.72, col)
     elif mat == 'f_ear_in':
         # interieur de l'oreille : veines, bord de fourrure
         veine = np.abs(xx - w / 2 + np.sin(yy * 0.6) * 0.8) < 0.6

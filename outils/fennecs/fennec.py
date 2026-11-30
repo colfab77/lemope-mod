@@ -101,20 +101,14 @@ def corps(m):
         o = 'oreille_' + cote(s)
         m.bone(o, h, P(s, 1.7, 24.0, -2.8), [-12, s * -10, s * -34])
         m.mirror_group('oreille')
-        H, Lb, ep = 9.6, 7.0, 0.7
-        ang = math.degrees(math.atan2(Lb / 2 - 0.9, H))
-        base = P(s, 1.7, 24.0, -2.8)
-        bx_, by_, bz_ = base
-        for k in (1, -1):
-            lame(m, o, [bx_ + k * 2.2, by_, bz_], 2.6, H + 0.3, ep, 'f_fur', rot=(0, 0, k * ang))
-        lame(m, o, [bx_, by_, bz_], 4.2, H * 0.62, ep, 'f_fur')
-        # interieur clair (cote avant), un peu plus petit
-        for k in (1, -1):
-            lame(m, o, [bx_ + k * 1.5, by_ + 0.5, bz_ - 0.45], 2.0, H - 1.8, 0.25, 'f_ear_in', rot=(0, 0, k * ang))
-        lame(m, o, [bx_, by_ + 0.4, bz_ - 0.45], 3.0, H * 0.5, 0.25, 'f_ear_in')
-        # touffe blanche a la base, pointe sombre
-        lame(m, o, [bx_, by_ + 0.2, bz_ - 0.7], 4.4, 2.0, 0.3, 'f_fur_light', rot=(-18, 0, 0))
-        lame(m, o, [bx_, by_ + H - 1.2, bz_], 0.9, 1.6, 0.8, 'f_tip')
+        # une oreille = deux plans (devant : interieur rose borde de poils ; derriere : fourrure), decoupes en
+        # triangle par la texture (bord net, pointe arrondie), + une nervure qui lui donne de l'epaisseur de profil
+        H, Lb = 10.0, 7.2
+        bx_, by_, bz_ = P(s, 1.7, 24.0, -2.8)
+        m.cube(o, [bx_ - Lb / 2, by_, bz_ - 0.15], [Lb, H, 0], 'f_ear_front', faces=['north'])
+        m.cube(o, [bx_ - Lb / 2, by_, bz_ + 0.15], [Lb, H, 0], 'f_ear_back', faces=['south'])
+        m.cube(o, [bx_ - 1.0, by_, bz_ + 0.15], [2.0, 3.2, 0.6], 'f_fur')                      # attache epaisse
+        lame(m, o, [bx_, by_ - 0.2, bz_ - 0.6], 4.0, 1.8, 0.6, 'f_fur_light', rot=(-14, 0, 0))
         m.mirror_group(None)
 
     # ------------------------------------------------------------------ bras fins
