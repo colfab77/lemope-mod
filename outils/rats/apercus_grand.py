@@ -48,13 +48,9 @@ def faire(dossier):
         o.paste(im, (i * 560, 0))
     o.save(os.path.join(dossier, 'rat_general_marteau.png'))
 
-    # 2. le grand vautour et ses plateformes, avec l'equipage pose aux places du jeu
-    AG = anim_grand.build()
-    EQ = {'plat_tour': ['mousquetaire', 'mousquetaire'], 'plat_fort': ['general', 'mousquetaire', 'mousquetaire'],
-          'plat_logi': ['soldat', 'soldat'], 'plat_mili': ['soldat', 'soldat', 'mousquetaire', 'mousquetaire']}
-    NOMS = {'plat_tour': "Tour d'observation", 'plat_fort': 'Fortification + general', 'plat_logi': 'Logistique (tonneaux, grue)',
-            'plat_mili': 'Militaire (balistes, balafre, borgne)'}
-    PLUM = {'plat_tour': ('blanc', 'rouge'), 'plat_fort': ('gris', 'rouge'), 'plat_logi': ('brun', 'sable'), 'plat_mili': ('noir', 'vert')}
+    # 2. le grand vautour et ses combinaisons de nacelles, avec l'equipage pose aux places du jeu
+    NOMS = {'plat_tour': 'Tour', 'plat_fort': 'Fort', 'plat_logi': 'Logistique', 'plat_mili': 'Militaire'}
+    PLUM = [('blanc', 'rouge'), ('gris', 'rouge'), ('brun', 'sable'), ('noir', 'vert')]
     rats_tex = {}
     for cl in ('soldat', 'mousquetaire', 'general'):
         m = rat.build(cl)
@@ -65,27 +61,31 @@ def faire(dossier):
                     b.cubes = []
         matieres.variante('gris', 'rouge')
         rats_tex[cl] = (m, *texture.paint(m, W, H, pl))
-    o = Image.new('RGB', (900 * 2, 820 * 2), FOND)
-    for i, cfg in enumerate(CONFIGS):
-        m = gvm.build()
-        W, H, pl = dense.pack(m, W=512, D=1)
-        mili = cfg == 'plat_mili'
-        garder(m, cfg, oeil=not mili, balafres=mili)
-        gvm.variante(*PLUM[cfg])
+    base = gvm.build()
+    W, H, pl = dense.pack(base, W=512, D=1)
+    TW, TH = 600, 560
+    o = Image.new('RGB', (TW * 4, TH * 3), FOND)
+    for c in range(len(gvm.COMBOS)):
+        m = copy.deepcopy(base)
+        nac = gvm.nacelles(c)
+        mili = 'plat_mili' in nac and c != len(gvm.COMBOS) - 1
+        garder(m, nac, oeil=not mili, balafres=mili)
+        gvm.variante(*PLUM[c % 4])
         img, gl = texture.paint(m, W, H, pl)
         Q, T, G = quads(m, 0), [img], [gl]
-        places = [gvm.SIEGES['pilote']] + gvm.SIEGES[cfg]
-        equipe = ['soldat'] + EQ[cfg]
-        for k, (cl, (x, y, z)) in enumerate(zip(equipe, places)):
+        joueur = gvm.COMBOS[c] == 15
+        equipe = [] if joueur else [('soldat', 'P') + gvm.PILOTE] + gvm.EQUIPAGES[gvm.COMBOS[c]]
+        for k, (cl, role, x, y, z) in enumerate(equipe):
             rm, ri, rg = rats_tex[cl]
             pose = anims.pose(AR['monte'], 0) if k == 0 else None
-            dy = (y - 8.3 * 0 + (-0.0)) if k else 2.4 * 16
+            dy = 2.4 * 16 if k == 0 else y
             T.append(ri), G.append(rg)
-            Q += [([[vx + x, vy + dy, vz + z] for vx, vy, vz in v], uv, len(T) - 1) for v, uv, c in geo.world_quads(rm, pose)]
-        im = render(Q, T, (900, 820), 35, 12, glow_textures=G, bg=FOND)[0]
-        titre(im, NOMS[cfg], 30)
-        o.paste(im, ((i % 2) * 900, (i // 2) * 820))
-    o.save(os.path.join(dossier, 'grand_vautour_plateformes.png'))
+            Q += [([[vx + x, vy + dy, vz + z] for vx, vy, vz in v], uv, len(T) - 1) for v, uv, cc in geo.world_quads(rm, pose)]
+        im = render(Q, T, (TW, TH), 35, 12, glow_textures=G, bg=FOND)[0]
+        titre(im, ('Toutes reunies (ton vautour)' if joueur else ' + '.join(NOMS[n] for n in nac)) + ('' if joueur else '  -  %d rats' % len(equipe)), 24)
+        o.paste(im, ((c % 4) * TW, (c // 4) * TH))
+    o.save(os.path.join(dossier, 'grand_vautour_nacelles.png'))
+    AG = anim_grand.build()
     # 3. en vol, en pique, de face
     m = gvm.build()
     W, H, pl = dense.pack(m, W=512, D=1)

@@ -11,11 +11,12 @@ CONFIGS = ['plat_tour', 'plat_fort', 'plat_logi', 'plat_mili']
 
 
 def garder(m, cfg, oeil=True, balafres=False):
-    """Vide les os des autres plateformes (comme le jeu les cache)."""
+    """Vide les os des nacelles absentes. cfg : un nom de nacelle, une liste de nacelles, ou None (general)."""
+    garde = [cfg] if isinstance(cfg, str) else cfg
     for b in m.bones:
-        if cfg is not None and b.name in CONFIGS and b.name != cfg:
+        if garde is not None and b.name in CONFIGS and b.name not in garde:
             b.cubes = []
-        if b.name in ('armure_mili', 'casque_mili') and cfg is not None and cfg != 'plat_mili':
+        if b.name in ('armure_mili', 'casque_mili') and garde is not None and 'plat_mili' not in garde:
             b.cubes = []
         if b.name == 'oeil_l' and not oeil or b.name == 'orbite_l' and oeil:
             b.cubes = []

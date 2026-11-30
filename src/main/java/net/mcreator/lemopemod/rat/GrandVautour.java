@@ -49,20 +49,37 @@ import java.util.ArrayList;
  * de plateforme ; accroupi + clic droit : coffre ; ses amis peuvent monter sur la plateforme).
  */
 public class GrandVautour extends RatsClasses.Vautour {
-	public static final int TOUR = 0, FORT = 1, LOGISTIQUE = 2, MILITAIRE = 3;
-	public static final String[] NOMS_PLATEFORMES = {"Tour d'observation", "Fortification du général", "Logistique (tonneaux et grue)",
-			"Militaire (balistes)"};
+	/** Nacelles (bits du masque). */
+	public static final int TOUR = 1, FORT = 2, LOGISTIQUE = 4, MILITAIRE = 8;
+	private static final String[] NOMS_NACELLES = {"Tour", "Fort", "Logistique", "Militaire"};
 	private static final DataParameter<Byte> PLATEFORME = EntityDataManager.createKey(GrandVautour.class, DataSerializers.BYTE);
 	private static final DataParameter<Integer> PROIE = EntityDataManager.createKey(GrandVautour.class, DataSerializers.VARINT);
 
-	/** Pont de la plateforme (pixels), places (x, y des pieds, z) en pixels ; l'avant est -z. Voir outils/rats/grand_vautour.py. */
+	/** Combinaisons de nacelles (masque : tour 1, fort 2, logistique 4, militaire 8), genere par outils/rats/grand_vautour.py.
+	 * Les 10 premieres (1 ou 2 nacelles) pour les rats ; la derniere (toutes reunies) pour le vautour du joueur. */
+	public static final int[] COMBOS = {1, 2, 4, 8, 3, 5, 9, 6, 10, 12, 15};
+	private static final int COMBOS_SAUVAGES = 10;
+	/** Dessus du plancher de la plateforme (pixels). */
 	private static final int PONT = 54;
+	/** Places de l'equipage (x, y des pieds, z en pixels ; l'avant est -z), par combinaison : chacune a sa place. */
 	private static final double[][][] PLACES = {
-			{{0, PONT + 28, 8}, {-10, PONT, -4}},
-			{{0, PONT + 2, 11}, {-10, PONT, -5}, {10, PONT, -5}},
-			{{-8, PONT, 0}, {4, PONT, 8}},
-			{{-9, PONT, 5}, {9, PONT, 5}, {-9, PONT, 20}, {9, PONT, 20}}};
-	/** Selle du pilote : assis (rat) ; le joueur est un peu plus haut. */
+			{{0, 82, 8}, {-11, 54, 6}},
+			{{0, 56, 10}, {-11, 54, -6}, {11, 54, -6}},
+			{{-11, 54, 8}, {9, 54, 4}},
+			{{-10.5, 54, 5}, {10.5, 54, 5}, {-10, 54, 20}, {10, 54, 20}},
+			{{-3, 82, 5}, {3, 82, 10}, {-11, 54, -6}, {11, 54, -6}},
+			{{0, 82, 8}, {-12, 54, 10}, {-11, 54, -4}, {11, 54, 4}},
+			{{-10.5, 54, 5}, {0, 82, 8}, {10.5, 54, 5}, {-6, 54, 21}},
+			{{0, 56, 9}, {-11, 54, 6}, {-11, 54, -7}, {9, 54, 2}},
+			{{-10.5, 54, 5}, {0, 56, 12}, {10.5, 54, 5}, {-10, 54, 20}},
+			{{-10.5, 54, 5}, {0, 54, 1}, {10.5, 54, 5}, {5, 54, 10}},
+			{{0, 82, 8}, {-12, 54, -4}, {12, 54, 6}, {-6, 54, 21}}};
+	/** Role de chaque place : G guetteur, T tireur, E general, D largueur de barils, A artilleur de baliste. */
+	private static final String[] ROLES = {"GT", "ETT", "DD", "AATT", "GETT", "GDTD", "AGAT", "EDTD", "AEAT", "ADAD", "TTTT"};
+	/** Classe de chaque rat : M mousquetaire, S soldat, E general. */
+	private static final String[] CLASSES = {"MM", "EMM", "SS", "SSMM", "MEMM", "MSMS", "SMSM", "ESMS", "SESM", "SSSS", "----"};
+
+		/** Selle du pilote : assis (rat) ; le joueur est un peu plus haut. */
 	private static final double PILOTE_Y = 2.4, PILOTE_AVANT = 1.06;
 
 	private int[] recharge = new int[6];
@@ -80,12 +97,27 @@ public class GrandVautour extends RatsClasses.Vautour {
 		this.dataManager.register(PROIE, -1);
 	}
 
+	/** Indice de la combinaison de nacelles (0 a 10). */
 	public int getPlateforme() {
-		return Math.floorMod(this.dataManager.get(PLATEFORME), 4);
+		return Math.floorMod(this.dataManager.get(PLATEFORME), COMBOS.length);
 	}
 
 	public void setPlateforme(int p) {
-		this.dataManager.set(PLATEFORME, (byte) Math.floorMod(p, 4));
+		this.dataManager.set(PLATEFORME, (byte) Math.floorMod(p, COMBOS.length));
+	}
+
+	public boolean a(int nacelle) {
+		return (COMBOS[getPlateforme()] & nacelle) != 0;
+	}
+
+	public String nomNacelles() {
+		if (COMBOS[getPlateforme()] == 15)
+			return "Toutes les nacelles réunies";
+		StringBuilder b = new StringBuilder();
+		for (int k = 0; k < 4; k++)
+			if ((COMBOS[getPlateforme()] & (1 << k)) != 0)
+				b.append(b.length() > 0 ? " + " : "").append(NOMS_NACELLES[k]);
+		return b.toString();
 	}
 
 	@Nullable
@@ -113,20 +145,19 @@ public class GrandVautour extends RatsClasses.Vautour {
 
 	@Override
 	protected int rangeesCoffre() {
-		return getPlateforme() == LOGISTIQUE ? 3 : 1;
+		return a(LOGISTIQUE) ? 3 : 1;
 	}
 
 	@Override
 	protected String nomCoffre() {
-		return getPlateforme() == LOGISTIQUE ? "Cargaison du grand vautour" : "Coffre du grand vautour";
+		return a(LOGISTIQUE) ? "Cargaison du grand vautour" : "Coffre du grand vautour";
 	}
 
 	@Override
 	protected int marquesAuHasard() {
 		// les vautours militaires sont balafres et souvent borgnes
-		if (getPlateforme() == MILITAIRE)
-			return (this.rand.nextInt(5) > 0 ? 1 : 0) | (this.rand.nextInt(3) > 0 ? 2 : 0);
-		return (this.rand.nextInt(6) == 0 ? 1 : 0) | (this.rand.nextInt(10) == 0 ? 2 : 0);
+		// (le modele n'a que deux etats : intact, ou balafre et borgne)
+		return this.rand.nextInt(a(MILITAIRE) ? 4 : 8) < (a(MILITAIRE) ? 3 : 1) ? 3 : 0;
 	}
 
 	// ------------------------------------------------------------------ equipage
@@ -223,7 +254,7 @@ public class GrandVautour extends RatsClasses.Vautour {
 				} else {
 					setPlateforme(getPlateforme() + 1);
 					this.world.playSound(null, this.getPosition(), SoundEvents.BLOCK_WOOD_PLACE, SoundCategory.NEUTRAL, 1F, 0.8F);
-					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Plateforme : " + TextFormatting.WHITE + NOMS_PLATEFORMES[getPlateforme()]), true);
+					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Nacelles : " + TextFormatting.WHITE + nomNacelles()), true);
 				}
 			}
 			return ActionResultType.func_233537_a_(this.world.isRemote);
@@ -245,7 +276,7 @@ public class GrandVautour extends RatsClasses.Vautour {
 	@Override
 	public net.minecraft.entity.ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, net.minecraft.entity.SpawnReason reason,
 			@Nullable net.minecraft.entity.ILivingEntityData data, @Nullable CompoundNBT tag) {
-		setPlateforme(this.rand.nextInt(4));
+		setPlateforme(this.rand.nextInt(COMBOS_SAUVAGES));
 		return super.onInitialSpawn(world, difficulty, reason, data, tag);
 	}
 
@@ -254,26 +285,9 @@ public class GrandVautour extends RatsClasses.Vautour {
 	protected void equipage(IServerWorld world, DifficultyInstance difficulty) {
 		List<EntityType<? extends RatTribuEntity>> l = new ArrayList<>();
 		l.add(RatsTribu.soldat);
-		switch (getPlateforme()) {
-			case TOUR :
-				l.add(RatsTribu.mousquetaire);
-				l.add(RatsTribu.mousquetaire);
-				break;
-			case FORT :
-				l.add(RatsTribu.general);
-				l.add(RatsTribu.mousquetaire);
-				l.add(RatsTribu.mousquetaire);
-				break;
-			case LOGISTIQUE :
-				l.add(RatsTribu.soldat);
-				l.add(RatsTribu.soldat);
-				break;
-			default :
-				l.add(RatsTribu.soldat);
-				l.add(RatsTribu.soldat);
-				l.add(RatsTribu.mousquetaire);
-				l.add(RatsTribu.mousquetaire);
-		}
+		for (char c : CLASSES[getPlateforme()].toCharArray())
+			if (c != '-')
+				l.add(c == 'M' ? RatsTribu.mousquetaire : c == 'E' ? RatsTribu.general : RatsTribu.soldat);
 		for (int i = 0; i < l.size(); i++) {
 			RatTribuEntity r = l.get(i).create(world.getWorld());
 			if (r == null)
@@ -328,7 +342,7 @@ public class GrandVautour extends RatsClasses.Vautour {
 		if (cible != null && (!cible.isAlive() || memeCamp(cible) || cible instanceof PlayerEntity && (((PlayerEntity) cible).isCreative() || cible.isSpectator())))
 			this.setAttackTarget(cible = null);
 		// le guetteur de la tour voit loin
-		if (cible == null && sauvage() && getPlateforme() == TOUR && this.ticksExisted % 20 == 0 && aUnPilote()) {
+		if (cible == null && sauvage() && a(TOUR) && this.ticksExisted % 20 == 0 && aUnPilote()) {
 			PlayerEntity p = this.world.getClosestPlayer(this.getPosX(), this.getPosY(), this.getPosZ(), 44, e -> e instanceof PlayerEntity
 					&& !((PlayerEntity) e).isCreative() && !e.isSpectator());
 			if (p != null) {
@@ -361,7 +375,8 @@ public class GrandVautour extends RatsClasses.Vautour {
 		int s = Math.min(r.getSiege(), recharge.length - 1);
 		if (recharge[s] > 0 || r instanceof RatsClasses.Mousquetaire || r instanceof RatsClasses.Chaman)
 			return;
-		int p = getPlateforme();
+		String roles = ROLES[getPlateforme()];
+		char role = r.getSiege() - 1 < roles.length() ? roles.charAt(r.getSiege() - 1) : 'T';
 		double dh = Math.sqrt(Math.pow(cible.getPosX() - this.getPosX(), 2) + Math.pow(cible.getPosZ() - this.getPosZ(), 2));
 		if (r instanceof RatsClasses.General) {
 			// le general harangue l'equipage et lance des javelots
@@ -376,13 +391,13 @@ public class GrandVautour extends RatsClasses.Vautour {
 			}
 			tirer(r, cible, 2.2F, 3.0, 4F, false);
 			recharge[s] = 50;
-		} else if (p == MILITAIRE && (s == 1 || s == 2)) {
+		} else if (role == 'A') {
 			// baliste : gros carreau rapide et precis
 			if (r.canEntityBeSeen(cible) && this.getDistance(cible) < 40) {
 				tirer(r, cible, 3.2F, 4.0, 1F, true);
 				recharge[s] = 50;
 			}
-		} else if (p == LOGISTIQUE) {
+		} else if (role == 'D') {
 			// largueurs : un baril de poudre quand la cible est juste dessous
 			if (dh < 4 && this.getPosY() > cible.getPosY() + 3) {
 				BarilPoudre b = new BarilPoudre(this.world, r.getPosX(), r.getPosY(), r.getPosZ(), r);
@@ -533,7 +548,7 @@ public class GrandVautour extends RatsClasses.Vautour {
 			}
 			// cercle au-dessus de la cible, hors de portee d'epee
 			this.angle += 0.035F;
-			double R = 10, H = getPlateforme() == TOUR ? 12 : 9;
+			double R = 10, H = a(TOUR) ? 12 : 9;
 			getMoveHelper().setMoveTo(c.getPosX() + MathHelper.cos(this.angle) * R, c.getPosY() + H, c.getPosZ() + MathHelper.sin(this.angle) * R, 1.0);
 		}
 	}
