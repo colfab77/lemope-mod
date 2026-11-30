@@ -64,17 +64,19 @@ public class DragonMenuClient {
 		Minecraft.getInstance().displayGuiScreen(new Ecran(d));
 	}
 
+	/** Tous tes familiers geres par le baton, dans un ordre stable. */
+	static List<LivingEntity> mesFamiliers(Minecraft mc) {
+		List<LivingEntity> l = new java.util.ArrayList<>();
+		for (Entity e : mc.world.getAllEntities())
+			if (e instanceof LivingEntity && e.isAlive() && e.getDistanceSq(mc.player) < 160 * 160 && aMoi(e, mc.player))
+				l.add((LivingEntity) e);
+		l.sort((a, b) -> Integer.compare(a.getEntityId(), b.getEntityId()));
+		return l;
+	}
+
 	static boolean aMoi(net.minecraft.entity.Entity e, LivingEntity joueur) {
 		return (e instanceof DragonroyalmontureEntity.Monture && ((DragonroyalmontureEntity.Monture) e).isOwner(joueur))
 				|| (e instanceof FamilierGerable && ((FamilierGerable) e).isOwner(joueur));
-	}
-
-	/** Tous tes familiers geres par le baton (dragons, rats geants, vautours...) a moins de 128 blocs, dans un ordre fixe. */
-	static List<LivingEntity> mesFamiliers(Minecraft mc) {
-		List<LivingEntity> l = mc.world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(mc.player.getPosition()).grow(128),
-				e -> e.isAlive() && aMoi(e, mc.player));
-		l.sort(java.util.Comparator.comparingInt(Entity::getEntityId));
-		return l;
 	}
 
 	/** Le dragon, ou un autre familier (rat geant, vautour de guerre...). */
@@ -113,7 +115,7 @@ public class DragonMenuClient {
 		@Override
 		protected void init() {
 			int x = this.width / 2;
-			int y = this.height / 2 - 106;
+			int y = this.height / 2 - 92;
 			for (int i = 0; i < 4; i++) {
 				final int n = i;
 				boutonsMode[i] = this.addButton(new Button(x - 205, y + 40 + i * 24, 200, 20, StringTextComponent.EMPTY, b -> {
@@ -127,15 +129,14 @@ public class DragonMenuClient {
 					textes();
 				}));
 			}
-			// changer de familier gere, comme avec le baton des papillons
-			this.addButton(new Button(x - 205, y + 146, 200, 20, new StringTextComponent("< Familier précédent"), b -> voisin(-1)));
-			this.addButton(new Button(x + 5, y + 146, 200, 20, new StringTextComponent("Familier suivant >"), b -> voisin(1)));
-			this.addButton(new Button(x - 100, y + 170, 200, 20, new StringTextComponent("Viens ici !"), b -> {
+			this.addButton(new Button(x - 100, y + 146, 200, 20, new StringTextComponent("Viens ici !"), b -> {
 				envoyer(DragonOrdres.RAPPEL);
 				this.mode = 0;
 				this.closeScreen();
 			}));
-			this.addButton(new Button(x - 100, y + 194, 200, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+			this.addButton(new Button(x - 100, y + 172, 200, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+			this.addButton(new Button(x - 205, y + 172, 100, 20, new StringTextComponent("< Précédent"), b -> changer(-1)));
+			this.addButton(new Button(x + 105, y + 172, 100, 20, new StringTextComponent("Suivant >"), b -> changer(1)));
 			textes();
 		}
 
@@ -146,7 +147,8 @@ public class DragonMenuClient {
 			}
 		}
 
-		private void voisin(int sens) {
+		/** Passe au familier precedent / suivant (dragon, rats, vautours...), sans quitter le menu. */
+		private void changer(int sens) {
 			List<LivingEntity> l = mesFamiliers(this.minecraft);
 			if (l.size() < 2)
 				return;
@@ -162,11 +164,9 @@ public class DragonMenuClient {
 		public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
 			this.renderBackground(ms);
 			int x = this.width / 2;
-			int y = this.height / 2 - 106;
+			int y = this.height / 2 - 92;
 			String nom = this.dragon.hasCustomName() ? this.dragon.getCustomName().getString() : this.title.getString();
-			List<LivingEntity> l = mesFamiliers(this.minecraft);
-			int rang = Math.max(0, l.indexOf(this.dragon)) + 1;
-			drawCenteredString(ms, this.font, TextFormatting.GOLD + nom + TextFormatting.GRAY + "  (" + rang + " / " + Math.max(1, l.size()) + ")", x, y, 0xFFFFFF);
+			drawCenteredString(ms, this.font, TextFormatting.GOLD + nom, x, y, 0xFFFFFF);
 			String croissance = this.dragon instanceof DragonroyalmontureEntity.Monture
 					? "Croissance " + (int) (((DragonroyalmontureEntity.Monture) this.dragon).croissance() * 100) + " %   -   "
 					: "";
@@ -174,6 +174,9 @@ public class DragonMenuClient {
 					croissance + "Vie " + (int) this.dragon.getHealth() + " / " + (int) this.dragon.getMaxHealth() + "   -   à "
 							+ (int) this.dragon.getDistance(this.minecraft.player) + " blocs",
 					x, y + 12, 0xCCCCCC);
+			List<LivingEntity> tous = mesFamiliers(this.minecraft);
+			if (tous.size() > 1)
+				drawCenteredString(ms, this.font, TextFormatting.GRAY + "Familier " + (tous.indexOf(this.dragon) + 1) + " sur " + tous.size(), x, y - 12, 0xFFFFFF);
 			drawCenteredString(ms, this.font, TextFormatting.AQUA + "Déplacement", x - 105, y + 28, 0xFFFFFF);
 			drawCenteredString(ms, this.font, TextFormatting.RED + "Combat", x + 105, y + 28, 0xFFFFFF);
 			super.render(ms, mouseX, mouseY, partialTicks);

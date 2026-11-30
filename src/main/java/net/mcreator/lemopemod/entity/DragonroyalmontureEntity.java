@@ -415,6 +415,16 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			if (e instanceof TameableEntity && ((TameableEntity) e).isTamed() && this.getOwnerId() != null
 					&& this.getOwnerId().equals(((TameableEntity) e).getOwnerId()))
 				return true;
+			// tous les autres familiers et invocations du maitre (squelettes, rats, chevaux...)
+			LivingEntity maitre = this.getOwner();
+			if (maitre instanceof PlayerEntity && net.mcreator.lemopemod.invocation.Invocations.estMaitre(e, (PlayerEntity) maitre))
+				return true;
+			if (e instanceof net.mcreator.lemopemod.dragon.FamilierGerable && maitre != null
+					&& ((net.mcreator.lemopemod.dragon.FamilierGerable) e).isOwner(maitre))
+				return true;
+			if (e instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity && this.getOwnerId() != null
+					&& this.getOwnerId().equals(((net.minecraft.entity.passive.horse.AbstractHorseEntity) e).getOwnerUniqueId()))
+				return true;
 			return false;
 		}
 
@@ -733,12 +743,48 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			return this.getPositionVec().add(0, 90 / 16.0 * echelle(), 0).add(new Vector3d(dir.x, 0, dir.z).normalize().scale(130 / 16.0 * echelle()));
 		}
 
-		/** Ou il crache : la ou regarde le cavalier ; seul, vers sa cible ; sinon droit devant. */
+		/**
+		 * Verrouillage automatique : quand le dragon est seul, il cherche l'ennemi le plus proche dans une demi-sphere devant lui
+		 * (cote et dessous compris, pas derriere) et crache dessus. Sa cible d'attaque passe en premier.
+		 */
+		private LivingEntity cibleVerrouillee() {
+			LivingEntity cible = this.getAttackTarget();
+			if (cible != null && cible.isAlive() && !estAmi(cible))
+				return cible;
+			if (getCombat() == PASSIF)
+				return null;
+			Vector3d bouche = this.getPositionVec().add(0, 90 / 16.0 * echelle(), 0);
+			double ry = this.renderYawOffset * ((float) Math.PI / 180F);
+			Vector3d avant = new Vector3d(-MathHelper.sin((float) ry), 0, MathHelper.cos((float) ry));
+			LivingEntity meilleur = null;
+			double dmin = Double.MAX_VALUE;
+			LivingEntity maitre = this.getOwner();
+			double portee = porteeFlammes();
+			for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(portee))) {
+				if (!c.isAlive() || estAmi(c))
+					continue;
+				boolean voulu = getCombat() == AGRESSIF || (c instanceof MonsterEntity && getCombat() >= MONSTRES)
+						|| (c instanceof MobEntity && maitre != null && ((MobEntity) c).getAttackTarget() == maitre);
+				if (!voulu)
+					continue;
+				Vector3d vers = c.getPositionVec().add(0, c.getHeight() / 2, 0).subtract(bouche);
+				double d = vers.lengthSquared();
+				if (d > portee * portee || d >= dmin)
+					continue;
+				if (vers.x * avant.x + vers.z * avant.z < 0 || vers.y > 3) // devant (180 degres), a son niveau ou en dessous
+					continue;
+				dmin = d;
+				meilleur = c;
+			}
+			return meilleur;
+		}
+
+		/** Ou il crache : la ou regarde le cavalier ; seul, sur la cible verrouillee ; sinon droit devant. */
 		private Vector3d directionFlammes() {
 			Entity cavalier = this.getControllingPassenger();
 			if (cavalier != null)
 				return cavalier.getLookVec().normalize();
-			LivingEntity cible = this.getAttackTarget();
+			LivingEntity cible = cibleVerrouillee();
 			if (cible != null && cible.isAlive())
 				return cible.getPositionVec().add(0, cible.getHeight() / 2, 0).subtract(this.getPositionVec().add(0, 90 / 16.0 * echelle(), 0))
 						.normalize();
@@ -872,11 +918,20 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			}
 			LivingEntity cibleAir = this.getAttackTarget();
 			boolean raid = !this.isBeingRidden() && cibleAir != null && cibleAir.isAlive() && estMontable() && getCombat() != PASSIF
-					&& getMode() != RESTER && croissance() >= 0.4F && this.getDistanceSq(cibleAir) < 70 * 70;
+					&& getMode() == SUIVRE_VOL && croissance() >= 0.4F && this.getDistanceSq(cibleAir) < 70 * 70;
 			if (raid) {
 				attaqueAerienne(cibleAir);
 			} else if (!this.isBeingRidden()) {
 				this.phaseAir = 0;
+				// crache sur les ennemis verrouilles : en vol (devant, sur les cotes, en dessous) ou au sol quand ils sont loin
+				if (this.recharge == 0 && this.souffleReste <= 0 && getCombat() != PASSIF && estMontable() && croissance() >= 0.3F
+						&& getMode() != RESTER && (vole() || this.getAttackTarget() != null)) {
+					LivingEntity v = cibleVerrouillee();
+					if (v != null && this.getDistanceSq(v) < porteeFlammes() * porteeFlammes() && (vole() || this.getDistanceSq(v) > 8 * 8)) {
+						this.recharge = 100;
+						lancerFlammes(40);
+					}
+				}
 				if (getMode() == RESTER) {
 					this.getNavigator().clearPath();
 					this.setMotion(0, this.getMotion().y, 0);

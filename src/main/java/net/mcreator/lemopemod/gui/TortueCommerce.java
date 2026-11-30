@@ -147,6 +147,7 @@ public final class TortueCommerce {
 		retirer(player, prix, n);
 		ItemHandlerHelper.giveItemToPlayer(player, offre.objetStack());
 		player.container.detectAndSendChanges();
+		player.openContainer.detectAndSendChanges();
 		player.world.playSound(null, player.getPosX(), player.getPosY(), player.getPosZ(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL,
 				0.6f, 0.7f);
 		if (Lemopemodv2ModVariables.pv(player).afiliation_tortue)
@@ -221,6 +222,8 @@ public final class TortueCommerce {
 
 		public Menu(ContainerType<?> type, int id, PlayerInventory inv, PacketBuffer extraData) {
 			super(type, id, inv, extraData, 0, false);
+			// cases du joueur cachees hors de l'ecran : elles font synchroniser l'inventaire apres chaque achat
+			playerInventory(inv, -4000, -4000);
 			this.boutique = extraData != null && extraData.readableBytes() >= 1 ? extraData.readByte() : MARCHAND;
 			this.surtaxe = extraData != null && extraData.readableBytes() >= 1 ? extraData.readByte() : 0;
 		}

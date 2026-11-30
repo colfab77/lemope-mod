@@ -477,6 +477,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Mousquetaire** : il épaule et **vise 1,6 s** avant de tirer (bruit de chien qu'on arme, la mèche fume puis crépite).
 - **Livre** : nouveau chapitre « Le peuple des Rats » (chaque classe, la monture, le vautour, comment les obtenir).
 
+## Retour de test 3 : dragon, bâton, papillons
+- Dragon : verrouillage automatique des ennemis (demi-sphère devant lui, sur les côtés et en dessous, jamais derrière) pour le souffle, en vol comme au sol quand la cible est loin.
+- Dragon : en mode « Me suivre au sol » il se bat au corps à corps et ne s'envole plus ; le piqué ne se fait qu'en mode « Me suivre en volant ».
+- Dragon : ses attaques épargnent tous les familiers du joueur (invocations, rats, papillons, chevaux).
+- Bâton du Dompteur : boutons « < Précédent » / « Suivant > » dans le menu pour passer d'un familier à l'autre, même éloigné.
+- Papillons : les sacoches (maintenant en bois) n'apparaissent sur le modèle que si le papillon en porte (deux modèles : `_selle` et `_selle_sac`).
+- Œufs de papillons du menu créatif renommés.
+- Livre d'invocation du dragon : retiré du menu créatif et de la boutique de l'Empereur (les exemplaires déjà possédés fonctionnent encore).
 ## Rats : grand vautour de guerre, général, vautour messager
 - L'ancien vautour devient le **vautour messager** : il garde son modèle, et a maintenant un **vrai coffre** (9 cases) :
   accroupi + clic droit (son maître). Le coffre tombe à sa mort.
@@ -495,5 +503,4 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Rat général** (nouveau, œuf de créatif) : armure lourde et propre, épaulières serrées par des serres de rapace,
   casque à cornes (crête balayée), **marteau de guerre** à deux mains qui étourdit et soulève. Cri de guerre (force, résistance).
   12 variantes, et au hasard des **balafres** et/ou un **œil en moins**.
-- **Bâton du Dompteur** : boutons « Familier précédent / suivant » dans le menu, pour choisir quelle créature on gère (comme le bâton des papillons).
 - Livre : pages du général, du vautour messager et du grand vautour.

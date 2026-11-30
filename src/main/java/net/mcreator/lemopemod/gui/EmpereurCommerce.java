@@ -79,7 +79,7 @@ public final class EmpereurCommerce {
 					o(12, p2, LivrenecromancieinvocationchestsqueletiqueItem.block), o(3, p1, LivresortmaledictionnecromancienItem.block),
 					o(12, p1, LivresortemprisonementnecromancieItem.block), o(10, p1, LivresortgenerateurdesqueletteultraagressifItem.block),
 					o(5, p2, LivresortdrenagedevienecromancienItem.block), o(50, sang, LivresortdezonededegatnecromancienItem.block),
-					o(9, p2, LivresortdetransmutationnecromancienItem.block), o(30, p2, LivrenecromanciedragonsquelettiqueItem.block),
+					o(9, p2, LivresortdetransmutationnecromancienItem.block),
 					o(39, p2, LivrenecromancienepeesquelettiqueItem.block), o(20, p2, LivresortnecromancienarmuresquelettiqueItem.block)),
 					Arrays.asList( // Armures
 							o(13, p1, ArmuresquelettiquedebaseItem.helmet), o(16, p1, ArmuresquelettiquedebaseItem.body),
@@ -133,6 +133,7 @@ public final class EmpereurCommerce {
 		}
 		ItemHandlerHelper.giveItemToPlayer(player, offre.objetStack());
 		player.container.detectAndSendChanges();
+		player.openContainer.detectAndSendChanges();
 		player.world.playSound(null, player.getPosX(), player.getPosY(), player.getPosZ(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP,
 				SoundCategory.PLAYERS, 0.5f, 0.8f);
 	}
@@ -143,6 +144,8 @@ public final class EmpereurCommerce {
 
 		public Menu(ContainerType<?> type, int id, PlayerInventory inv, PacketBuffer extraData, int ongletDepart) {
 			super(type, id, inv, extraData, 0, false);
+			// cases du joueur cachees hors de l'ecran : elles font synchroniser l'inventaire apres chaque achat
+			playerInventory(inv, -4000, -4000);
 			this.ongletDepart = ongletDepart;
 			this.checkDistanceToPos = true;
 		}
