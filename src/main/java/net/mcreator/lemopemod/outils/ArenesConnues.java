@@ -12,9 +12,9 @@ import net.minecraft.nbt.CompoundNBT;
 /** Les arenes de boss notees au moment ou le monde les genere (pour la boussole des arenes). */
 public class ArenesConnues extends WorldSavedData {
 	public static final String NOM = "lemope_arenes";
-	public static final String[] TYPES = {"empereur", "reine", "geant", "dragon"};
+	public static final String[] TYPES = {"empereur", "reine", "geant", "dragon", "yeti"};
 	public static final String[] NOMS = {"Château de l'Empereur", "Arène de la Reine squelette", "Arène du Géant squelette",
-			"Repaire du Dragon squelette"};
+			"Repaire du Dragon squelette", "Antre du Grand Yéti"};
 	private final List<Object[]> arenes = new ArrayList<>();
 
 	public ArenesConnues() {

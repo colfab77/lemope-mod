@@ -89,6 +89,7 @@ public class LemopeBossAttaques {
 			case "trexsquelettique" :
 			case "reinedessquelettes" :
 			case "empereurdessquelettes" :
+			case "grandyeti" :
 				return true;
 			default :
 				return false;
@@ -132,6 +133,8 @@ public class LemopeBossAttaques {
 				return LemopeBossMMO.dragon(e, cible, sw, phase2);
 			case "reinedessquelettes" :
 				return LemopeBossMMO.reine(e, cible, sw, phase2);
+			case "grandyeti" :
+				return LemopeBossYeti.attaque(e, cible, sw, phase2);
 			case "empereurdessquelettes" :
 				if (phase2 && e.getRNG().nextInt(5) == 0) {
 					pluieDeCranes(e, cible, sw, 4);

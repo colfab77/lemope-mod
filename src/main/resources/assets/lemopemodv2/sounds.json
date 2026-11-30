@@ -92,5 +92,15 @@
         "stream": true
       }
     ]
+  },
+  "boss_yeti": {
+    "category": "record",
+    "subtitle": "subtitles.lemopemodv2.boss_yeti",
+    "sounds": [
+      {
+        "name": "lemopemodv2:boss_yeti",
+        "stream": true
+      }
+    ]
   }
 }

@@ -23,7 +23,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
  * Boussole des arenes, vendue par la Reine tortue. Clic droit : direction et distance des arenes de boss
- * nécromanciens les plus proches (Empereur, Reine squelette, Geant, Dragon), et une trainee de lumiere
+ * les plus proches (Empereur, Reine squelette, Geant, Dragon, Grand Yeti), et une trainee de lumiere
  * vers la plus proche. Maj + clic droit : change l'arene suivie.
  */
 @Lemopemodv2ModElements.ModElement.Tag
@@ -88,7 +88,7 @@ public class BoussoleArenesItem extends Lemopemodv2ModElements.ModElement {
 			}
 			if (aucune) {
 				p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY
-						+ "Aucune arène connue dans ce monde pour l'instant. Explore la Valse macabre d'Arcanum Mortem : la boussole retient chaque arène dès qu'elle apparaît."),
+						+ "Aucune arène connue dans ce monde pour l'instant. Explore la Valse macabre et le Grand Froid d'Arcanum Mortem : la boussole retient chaque arène dès qu'elle apparaît."),
 						false);
 			}
 			BlockPos cible = ArenesConnues.plusProche(sw, ArenesConnues.TYPES[suivie], ici);
