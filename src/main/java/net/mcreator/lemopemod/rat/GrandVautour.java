@@ -220,7 +220,7 @@ public class GrandVautour extends RatsClasses.Vautour {
 				for (Entity e : this.getPassengers()) {
 					if (e == p)
 						break;
-					if (e instanceof PlayerEntity && !isOwner((LivingEntity) e))
+					if (e instanceof PlayerEntity && !isOwner((LivingEntity) e) || e instanceof RatTribuEntity && ((RatTribuEntity) e).getSiege() < 0)
 						k++;
 				}
 			}
@@ -472,7 +472,9 @@ public class GrandVautour extends RatsClasses.Vautour {
 		super.removePassenger(p);
 		if (p.getEntityId() == this.dataManager.get(PROIE))
 			this.dataManager.set(PROIE, -1);
-		if (p instanceof RatTribuEntity)
+		// seulement cote serveur : le client retire puis remet tous les passagers a chaque mise a jour de l'equipage,
+		// et y effacer le poste mettait tous les rats a la meme place (empiles)
+		if (p instanceof RatTribuEntity && !this.world.isRemote)
 			((RatTribuEntity) p).setSiege(-1);
 	}
 

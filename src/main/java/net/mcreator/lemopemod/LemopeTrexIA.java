@@ -156,6 +156,45 @@ public class LemopeTrexIA {
 		}
 	}
 
+	/**
+	 * Les raptors sont les yeux du T-Rex : un raptor qui colle un joueur lui crie sa position (toutes les secondes).
+	 * Le T-Rex de la bande (jusqu'a 64 blocs) reprend la cible s'il l'avait perdue, et fonce vers elle s'il traine.
+	 */
+	@SubscribeEvent
+	public static void raptorSignale(LivingEvent.LivingUpdateEvent event) {
+		LivingEntity le = event.getEntityLiving();
+		if (le.world.isRemote || !(le instanceof net.mcreator.lemopemod.entity.RaptorsquelettiqueEntity.CustomEntity) || !le.isAlive()
+				|| le.ticksExisted % 20 != 0 || !(le.world instanceof ServerWorld))
+			return;
+		MobEntity r = (MobEntity) le;
+		LivingEntity c = r.getAttackTarget();
+		if (!(c instanceof PlayerEntity) || !c.isAlive() || ((PlayerEntity) c).isCreative() || c.isSpectator() || r.getDistance(c) > 24)
+			return;
+		ServerWorld sw = (ServerWorld) r.world;
+		long t = sw.getGameTime();
+		for (MobEntity m : sw.getEntitiesWithinAABB(MobEntity.class, r.getBoundingBox().grow(64, 24, 64))) {
+			if (!m.isAlive() || !estTrex(m))
+				continue;
+			CompoundNBT d = m.getPersistentData();
+			LivingEntity actuelle = m.getAttackTarget();
+			boolean appel = false;
+			if (actuelle == null || !actuelle.isAlive()) {
+				m.setAttackTarget(c);
+				appel = true;
+			}
+			// il a la bonne cible mais il est loin et ne charge pas : il fonce vers le raptor qui crie
+			if (m.getAttackTarget() == c && d.getInt(ETAT) == RODE && m.getDistance(c) > 14) {
+				m.getNavigator().tryMoveToEntityLiving(c, 1.35);
+				appel = true;
+			}
+			if (appel && t - d.getLong("lemope_trex_appel") > 100) {
+				d.putLong("lemope_trex_appel", t);
+				son(r, "entity.fox.screech", 2.2F, 0.6F);
+				son(m, "entity.ravager.roar", 2.4F, 0.7F);
+			}
+		}
+	}
+
 	@SubscribeEvent
 	public static void tick(LivingEvent.LivingUpdateEvent event) {
 		LivingEntity le = event.getEntityLiving();
