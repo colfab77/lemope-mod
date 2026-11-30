@@ -18,7 +18,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 
-import net.mcreator.lemopemod.rat.BelbeEntity;
+import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -26,7 +26,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 @Lemopemodv2ModElements.ModElement.Tag
 public class ChevaliersquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.5f, 2.6f)).build("chevaliersquelettique").setRegistryName("chevaliersquelettique");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 3.0f)).build("chevaliersquelettique").setRegistryName("chevaliersquelettique");
 
 	public ChevaliersquelettiqueEntity(Lemopemodv2ModElements instance) {
 		super(instance, 347);
@@ -57,11 +57,11 @@ public class ChevaliersquelettiqueEntity extends Lemopemodv2ModElements.ModEleme
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			event.put(entity, BelbeEntity.attributs(0.40, 25, 2, 5).create());
+			event.put(entity, MontureTribu.attributs(0.40, 25, 2, 5).create());
 		}
 	}
 
-	public static class CustomEntity extends BelbeEntity.Cavalier {
+	public static class CustomEntity extends MontureTribu.Cavalier {
 		public CustomEntity(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
 		}

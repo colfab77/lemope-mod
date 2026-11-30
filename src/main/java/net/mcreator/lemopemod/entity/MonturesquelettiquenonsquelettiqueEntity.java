@@ -18,15 +18,15 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 
-import net.mcreator.lemopemod.rat.BelbeEntity;
+import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-/** Le Belbe (oeufs de la tribu des tortues) : sauvage, apprivoisable, selle, petits coffres. Voir rat/BelbeEntity. */
+/** Le Belbe bleu (oeufs de la tribu des tortues) : oiseau coureur sauvage, apprivoisable, selle, petits coffres. Voir rat/MontureTribu. */
 @Lemopemodv2ModElements.ModElement.Tag
 public class MonturesquelettiquenonsquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.5f, 1.6f)).build("monturesquelettiquenonsquelettique").setRegistryName("monturesquelettiquenonsquelettique");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 2.1f)).build("monturesquelettiquenonsquelettique").setRegistryName("monturesquelettiquenonsquelettique");
 
 	public MonturesquelettiquenonsquelettiqueEntity(Lemopemodv2ModElements instance) {
 		super(instance, 14);
@@ -37,7 +37,7 @@ public class MonturesquelettiquenonsquelettiqueEntity extends Lemopemodv2ModElem
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, 0x6278C4, 0xEE682C, new Item.Properties().group(TributdestortuetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, 0x9E8FBD, 0xF0622C, new Item.Properties().group(TributdestortuetabsItemGroup.tab))
 				.setRegistryName("monturesquelettiquenonsquelettique_spawn_egg"));
 	}
 
@@ -57,13 +57,18 @@ public class MonturesquelettiquenonsquelettiqueEntity extends Lemopemodv2ModElem
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			event.put(entity, BelbeEntity.attributs(0.30, 40, 2, 6).create());
+			event.put(entity, MontureTribu.attributs(0.30, 40, 2, 6).create());
 		}
 	}
 
-	public static class CustomEntity extends BelbeEntity {
+	public static class CustomEntity extends MontureTribu {
 		public CustomEntity(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
+		}
+
+		@Override
+		protected double siege() {
+			return 1.16D;
 		}
 	}
 }

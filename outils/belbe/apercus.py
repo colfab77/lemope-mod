@@ -16,7 +16,7 @@ def quads(m, p=None):
     return [(v, uv, 0) for v, uv, c in geo.world_quads(m, p)]
 
 
-def belbe(m, imgs, A, dossier, vues=((35, 14),)):
+def belbe(m, imgs, A, dossier, vues=((35, 14),), prefixe='belbe'):
     os.makedirs(dossier, exist_ok=True)
     q = quads(m)
     for i, (yaw, pitch) in enumerate(vues):
@@ -28,7 +28,7 @@ def belbe(m, imgs, A, dossier, vues=((35, 14),)):
             im, _ = render(q, [img], (450, 400), yaw, pitch, glow_textures=[glow], fit=fit)
             ImageDraw.Draw(im).text((12, 8), nom, fill=(255, 220, 160), font=police(24))
             out.paste(im, ((k % 4) * 450, (k // 4) * 400))
-        out.save(os.path.join(dossier, 'belbe_pelages_%d.png' % i))
+        out.save(os.path.join(dossier, '%s_pelages_%d.png' % (prefixe, i)))
     img, glow = list(imgs.values())[0]
     poses = [('idle', 0.0), ('walk', 0.1), ('run', 0.1), ('attack', 0.4), ('cri', 0.7), ('death', 1.3)]
     Q = [quads(m, anims.pose(A[a], t)) for a, t in poses]
@@ -40,7 +40,7 @@ def belbe(m, imgs, A, dossier, vues=((35, 14),)):
         im, _ = render(qq, [img], (600, 420), 90, 6, glow_textures=[glow], fit=fit)
         ImageDraw.Draw(im).text((12, 8), a, fill=(255, 220, 160), font=police(24))
         out.paste(im, ((k % 3) * 600, (k // 3) * 420))
-    out.save(os.path.join(dossier, 'belbe_poses.png'))
+    out.save(os.path.join(dossier, '%s_poses.png' % prefixe))
 
 
 def cavalier(nom, m, imgs, A, dossier):

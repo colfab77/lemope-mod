@@ -50,14 +50,16 @@ import java.util.List;
  * </ul>
  * Les variantes {@link Os}, {@link Cavalier} (chevalier squelettique) et {@link Lancier} (tortue lanciere) partagent le meme code.
  */
-public class BelbeEntity extends RatTribuEntity {
+public class MontureTribu extends RatTribuEntity {
 	public static final int PELAGE_OS = 6;
+	/** Le pelage lavande et orange d'origine du Belbe. */
+	public static final int PELAGE_ANCIEN = 7;
 	public static final int NB_PELAGES = 6; // les pelages « vivants » (0 a 5)
-	public static final String[] NOMS = {"bleu", "vert", "rouge", "doré", "nuit", "blanc", "squelettique"};
-	private static final DataParameter<Boolean> SELLE = EntityDataManager.createKey(BelbeEntity.class, DataSerializers.BOOLEAN);
-	private static final DataParameter<Boolean> COFFRE = EntityDataManager.createKey(BelbeEntity.class, DataSerializers.BOOLEAN);
+	public static final String[] NOMS = {"principal", "vert", "rouge", "doré", "nuit", "blanc", "squelettique", "special"};
+	private static final DataParameter<Boolean> SELLE = EntityDataManager.createKey(MontureTribu.class, DataSerializers.BOOLEAN);
+	private static final DataParameter<Boolean> COFFRE = EntityDataManager.createKey(MontureTribu.class, DataSerializers.BOOLEAN);
 
-	public BelbeEntity(EntityType<? extends MonsterEntity> type, World world) {
+	public MontureTribu(EntityType<? extends MonsterEntity> type, World world) {
 		super(type, world);
 		this.stepHeight = 1.1F;
 		this.experienceValue = 4;
@@ -102,6 +104,8 @@ public class BelbeEntity extends RatTribuEntity {
 	/** Pelage tire au sort (le bleu est le plus courant). */
 	public static int pelageAuHasard(Random r) {
 		int x = r.nextInt(100);
+		if (x >= 92)
+			return PELAGE_ANCIEN;
 		return x < 36 ? 0 : x < 52 ? 1 : x < 68 ? 2 : x < 82 ? 3 : x < 94 ? 4 : 5;
 	}
 
@@ -145,8 +149,8 @@ public class BelbeEntity extends RatTribuEntity {
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
-		List<BelbeEntity> autour = this.world.getEntitiesWithinAABB(BelbeEntity.class, this.getBoundingBox().grow(14, 6, 14));
-		for (BelbeEntity b : autour)
+		List<MontureTribu> autour = this.world.getEntitiesWithinAABB(MontureTribu.class, this.getBoundingBox().grow(14, 6, 14));
+		for (MontureTribu b : autour)
 			if (b != this && b.sauvage() && b.getAttackTarget() == null && b.agressionPossible())
 				b.setAttackTarget(agresseur);
 	}
@@ -262,6 +266,11 @@ public class BelbeEntity extends RatTribuEntity {
 	// ------------------------------------------------------------------ monte : meme conduite que la monture rat
 	@Override
 	public double getMountedYOffset() {
+		return siege();
+	}
+
+	/** Hauteur du siege du cavalier (selon le modele). */
+	protected double siege() {
 		return 1.0D;
 	}
 
@@ -379,7 +388,7 @@ public class BelbeEntity extends RatTribuEntity {
 
 	// ================================================================== monture squelettique du necromancien
 	/** Pelage d'os, toujours selle, tout le monde peut la monter ; ne se bat pas. */
-	public static class Os extends BelbeEntity {
+	public static class Os extends MontureTribu {
 		public Os(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
 		}
@@ -445,7 +454,7 @@ public class BelbeEntity extends RatTribuEntity {
 	}
 
 	// ================================================================== chevalier squelettique (cavalier + monture d'os, un seul modele)
-	public static class Cavalier extends BelbeEntity {
+	public static class Cavalier extends MontureTribu {
 		public Cavalier(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
 			this.experienceValue = 8;
@@ -505,7 +514,7 @@ public class BelbeEntity extends RatTribuEntity {
 
 	// ================================================================== tortue lanciere a dos de Belbe (rare)
 	/** Une tortue de la tribu, lance au poing, chevauche un Belbe. Pacifique tant qu'on ne la provoque pas (comme la tribu). */
-	public static class Lancier extends BelbeEntity {
+	public static class Lancier extends MontureTribu {
 		public Lancier(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
 			this.experienceValue = 10;

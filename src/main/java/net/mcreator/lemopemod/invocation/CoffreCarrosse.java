@@ -31,7 +31,7 @@ public class CoffreCarrosse extends Inventory {
 
 	/** Taille du sac : 5 cases pour le fermier, 9 pour les petits coffres du Belbe, 27 pour le carrosse. */
 	static int taille(Entity e) {
-		if (e instanceof net.mcreator.lemopemod.rat.BelbeEntity)
+		if (e instanceof net.mcreator.lemopemod.rat.MontureTribu)
 			return 9;
 		return Invocations.FERMIER.equals(Invocations.id(e)) ? 5 : 27;
 	}
