@@ -29,8 +29,10 @@ public class CoffreCarrosse extends Inventory {
 
 	private static final java.util.Map<Entity, CoffreCarrosse> OUVERTS = new java.util.WeakHashMap<>();
 
-	/** Taille du sac : 5 cases pour le fermier, 27 pour le carrosse. */
+	/** Taille du sac : 5 cases pour le fermier, 9 pour les petits coffres du Belbe, 27 pour le carrosse. */
 	static int taille(Entity e) {
+		if (e instanceof net.mcreator.lemopemod.rat.BelbeEntity)
+			return 9;
 		return Invocations.FERMIER.equals(Invocations.id(e)) ? 5 : 27;
 	}
 
@@ -81,7 +83,8 @@ public class CoffreCarrosse extends Inventory {
 		CoffreCarrosse coffre = de(carrosse);
 		joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> coffre.getSizeInventory() == 5
 				? new net.minecraft.inventory.container.HopperContainer(id, inv, coffre)
-				: ChestContainer.createGeneric9X3(id, inv, coffre), new StringTextComponent(titre)));
+				: coffre.getSizeInventory() == 9 ? new net.minecraft.inventory.container.DispenserContainer(id, inv, coffre)
+						: ChestContainer.createGeneric9X3(id, inv, coffre), new StringTextComponent(titre)));
 		carrosse.world.playSound(null, carrosse.getPosition(), SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.NEUTRAL, 0.8f, 0.9f);
 	}
 
