@@ -15,6 +15,7 @@ import belbe
 import oiseau
 import dromaxe as dro
 import cavaliers
+import formes_douces
 import char
 
 
@@ -78,8 +79,11 @@ def wylkroms_chevalier(m):
     cavaliers.barde_wylkroms(m)
 
 
-def produire(nom, fabrique, pelages, dossier_tex, anims_, bornes, dossier_apercu, apercu, dz=0.0, taille=256):
+def produire(nom, fabrique, pelages, dossier_tex, anims_, bornes, dossier_apercu, apercu, dz=0.0, taille=256, doux=False):
     m = modele(nom, fabrique, dz)
+    pb.DOUX[0] = doux
+    if doux:
+        formes_douces.arrondir(m, formes_douces.CHAIR + ('b_crest',))
     W, H, plist = texture.pack(m, taille)
     imgs = sortir(nom, m, W, H, plist, pelages, bornes, anims_, dossier_tex)
     if dossier_apercu:
@@ -99,11 +103,12 @@ def main():
     produire('chevalier_dromaxe', oiseau_chevalier, ['os'], TEX_D,
              cavaliers.fusionner(dro.animations(), cavaliers.anim_chevalier()), (6, 4), dossier, 'cav', dz=-dro.SIEGE_Z)
     # ---- le Wylkroms (reptile quadrupede) et ses variantes
-    produire('wylkroms', wylkroms, ORDRE_W, TEX_W, belbe.animations(), (4, 3), dossier, 'belbe')
+    produire('wylkroms', wylkroms, ORDRE_W, TEX_W, belbe.animations(), (4, 3), dossier, 'belbe', doux=True)
     produire('chevalier_wylkroms', wylkroms_chevalier, ['os'], TEX_W,
-             cavaliers.fusionner(belbe.animations(), cavaliers.anim_chevalier()), (4, 4), dossier, 'cav')
+             cavaliers.fusionner(belbe.animations(), cavaliers.anim_chevalier()), (4, 4), dossier, 'cav', doux=True)
     # ---- le char de Wylkroms (le char squelettique d'origine reste intact)
-    m = char.build()
+    m = formes_douces.arrondir(char.build(), formes_douces.CHAIR + ('b_crest',))
+    pb.DOUX[0] = True
     W, H, plist = texture.pack(m, 512)
     pb.set_pelage('os')
     img, glow = texture.paint(m, W, H, plist)

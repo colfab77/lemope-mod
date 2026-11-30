@@ -7,6 +7,7 @@ Un Belbe est construit par belbe(m, parent, pref, ox, oz) : tous ses os portent 
 import math
 import commun  # noqa: F401
 from anims import anim
+from formes_douces import troncon
 
 
 def bx(m, bone, s, cx, x, y, z, sx, sy, sz, mat, **kw):
@@ -130,13 +131,13 @@ def belbe(m, parent, pref='', ox=0.0, oz=0.0, selle=True, coffres=True):
             B(pi, s, dx, 0, 3.6, 1.2, 1.2, 1.8, 'b_claw')
     # ---- queue
     m.bone(n('queue1'), c, P(0, 15.5, 9))
-    m.cube(n('queue1'), [ox - 3, 12.6, oz + 8.6], [6, 5.8, 6.4], 'b_hide')
+    troncon(m, n('queue1'), ox, 15.5, oz + 8.6, oz + 15.0, 6.4, 6.2, 0.82, 'b_hide')
     m.cube(n('queue1'), [ox - 1, 18.4, oz + 9.6], [2, 2.4, 2.4], 'b_crest')
     m.bone(n('queue2'), n('queue1'), P(0, 15.5, 15))
-    m.cube(n('queue2'), [ox - 2.3, 13.2, oz + 14.6], [4.6, 4.6, 6.4], 'b_hide')
+    troncon(m, n('queue2'), ox, 15.5, oz + 14.6, oz + 21.0, 5.2, 5.0, 0.72, 'b_hide')
     m.cube(n('queue2'), [ox - 0.9, 17.6, oz + 15.4], [1.8, 2.2, 2.2], 'b_crest')
     m.bone(n('queue3'), n('queue2'), P(0, 15.5, 21))
-    m.cube(n('queue3'), [ox - 1.6, 13.8, oz + 20.6], [3.2, 3.4, 5.4], 'b_hide')
+    troncon(m, n('queue3'), ox, 15.4, oz + 20.6, oz + 26.0, 3.8, 3.8, 0.8, 'b_hide')
     m.cube(n('queue3'), [ox - 3, 12.4, oz + 25.6], [6, 4.4, 4.4], 'b_crest')   # massue de queue
     for s in (1, -1):
         B(n('queue3'), s, 2.6, 13.4, 26.4, 1.4, 1.4, 2.2, 'b_tooth')

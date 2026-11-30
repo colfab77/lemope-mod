@@ -596,3 +596,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Au sol il rampe comme un serpent, ailes repliées le long du dos comme une libellule ; il vole très bien.
 - Pouvoirs : souffle de sable qui aveugle, ralentit et repousse ; onde de sable autour de lui ; en vol, une tornade qui soulève et aveugle tout ce qui est sous lui.
 - Apprivoisement : lapin, pépites, lingots, blocs d'or, pomme d'or.
+## Wylkroms moins cubique
+- Le Wylkroms (et son chevalier, son squelettique et le Char de Wylkroms) reçoit la même retouche que les dragons légendaires :
+  arêtes chanfreinées sur tout le corps, queue qui s'affine en pièces successives, peau sans quadrillage noir avec une ombre continue
+  du dos (sombre) au ventre (clair) et des taches douces. Silhouette, couleurs et animations inchangées.
