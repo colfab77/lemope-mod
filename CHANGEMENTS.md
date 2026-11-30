@@ -541,3 +541,17 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Conduite du Dromaxe** : en sprint, il monte en vitesse pendant 2 s jusqu'à environ 2,4 fois sa vitesse de course et **tient la pointe 30 s**
   (jauge « Élan » au-dessus de la barre d'objets), puis se repose. Pas de côté plus vifs, bond allongé avec Espace, peu de dégâts de chute.
   Même conduite pour le Dromaxe squelettique. Le chevalier sur Dromaxe suit le nouveau modèle.
+## Dragons légendaires : le Dragon de Feu
+- Nouveau **Dragon de Feu** (œuf d'apparition, onglet des créatures), créé de zéro : un géant d'environ 6 blocs au garrot,
+  ailes de près de 28 blocs d'envergure qui lui servent aussi de pattes avant (il marche sur ses poignets griffus),
+  pattes arrière digitigrades, cou aussi long que le corps, grande tête à cornes balayées et lourde mâchoire,
+  longue queue terminée par un éventail de plumes de braise. Écailles d'obsidienne rougie, plaques du ventre ambre,
+  membranes veinées de lave qui brillent dans le noir.
+- Sauvage, il est neutre. **Apprivoisement** : viande cuite (1), crème de magma ou poudre de blaze (2), bâton de blaze (4) ; il en faut 16.
+  En créatif, une seule bouchée suffit.
+- Apprivoisé : Bâton du Dompteur (mêmes ordres que le dragon royal), **selle** pour le monter (cisailles + accroupi pour la retirer).
+  Monté : Espace saute, Espace gardé en l'air = il s'envole ; en vol, Espace monte, Ctrl descend.
+  Clic gauche : morsure (au sol) ou **pluie de braises** sous lui (en vol). Clic droit ou R : **torrent de flammes** (28 blocs).
+  Seul, il crache sur sa cible et balaie d'un **coup d'ailes enflammé** les ennemis collés à lui.
+- Animations : repos, marche, course, vol, plané, vol sur place, morsure, souffle, coup d'ailes, rugissement, couché, mort.
+- Outils : `outils/dragons/` (modèle, peinture, animations, aperçus) servira aussi aux autres dragons légendaires.
