@@ -52,6 +52,8 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	/** 4 pelages (noir, gris, brun, blanc) x 3 vetements (vert, rouge, sable). */
 	public static final int NB_VARIANTES = 12;
 	private static final DataParameter<Integer> VARIANTE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.VARINT);
+	/** En combat (synchronise) : il court alors a quatre pattes. */
+	private static final DataParameter<Boolean> COMBAT = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BOOLEAN);
 
 	public static final byte ANIM_TIR = 70, ANIM_RECHARGE = 71, ANIM_SORT = 72, ANIM_BLOQUE = 73;
 
@@ -81,6 +83,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	protected void registerData() {
 		super.registerData();
 		this.dataManager.register(VARIANTE, 0);
+		this.dataManager.register(COMBAT, false);
 	}
 
 	public int getVariante() {
@@ -163,7 +166,11 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	public void livingTick() {
 		super.livingTick();
 		if (!this.world.isRemote)
-			this.setAggressive(this.getAttackTarget() != null && this.getAttackTarget().isAlive());
+			this.dataManager.set(COMBAT, this.getAttackTarget() != null && this.getAttackTarget().isAlive());
+	}
+
+	public boolean enCombat() {
+		return this.dataManager.get(COMBAT);
 	}
 
 	/** Le rat est-il dans le dos de sa cible ? */
@@ -239,7 +246,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 			return PlayState.CONTINUE;
 		}
 		if (event.isMoving()) {
-			c.setAnimation(new AnimationBuilder().addAnimation(this.isAggressive() ? "run" : "walk", EDefaultLoopTypes.LOOP));
+			c.setAnimation(new AnimationBuilder().addAnimation(this.enCombat() ? "run" : "walk", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 		c.setAnimation(new AnimationBuilder().addAnimation(animRepos(), EDefaultLoopTypes.LOOP));
