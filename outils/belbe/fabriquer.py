@@ -34,7 +34,7 @@ def sortir(nom, m, W, H, plist, pelages, bornes, A, dossier_tex='textures/entiti
     return imgs
 
 
-ORDRE_D = ['jade', 'argent', 'ocean', 'corail', 'vase', 'or', 'os', 'nacre']    # Dromaxe : couleurs d'ecailles de poisson et de reptile
+ORDRE_D = dro.PELAGES                                                             # Dromaxe : couleurs du desert
 ORDRE_W = ['bleu', 'vert', 'rouge', 'dore', 'nuit', 'blanc', 'os', 'ancien']       # Wylkroms : 7 = pelage historique du Belbe
 TEX_D, TEX_W = 'textures/entities/dromaxe', 'textures/entities/wylkroms'
 
@@ -95,9 +95,9 @@ def main():
     if dossier:
         import apercus
     # ---- le Belbe bleu (oiseau) et ses variantes
-    produire('dromaxe', oiseau_selle, ORDRE_D, TEX_D, dro.animations(), (4, 3), dossier, 'belbe', dz=-dro.SIEGE_Z)
+    produire('dromaxe', oiseau_selle, ORDRE_D, TEX_D, dro.animations(), (6, 3), dossier, 'belbe', dz=-dro.SIEGE_Z)
     produire('chevalier_dromaxe', oiseau_chevalier, ['os'], TEX_D,
-             cavaliers.fusionner(dro.animations(), cavaliers.anim_chevalier()), (4, 4), dossier, 'cav', dz=-dro.SIEGE_Z)
+             cavaliers.fusionner(dro.animations(), cavaliers.anim_chevalier()), (6, 4), dossier, 'cav', dz=-dro.SIEGE_Z)
     # ---- le Wylkroms (reptile quadrupede) et ses variantes
     produire('wylkroms', wylkroms, ORDRE_W, TEX_W, belbe.animations(), (4, 3), dossier, 'belbe')
     produire('chevalier_wylkroms', wylkroms_chevalier, ['os'], TEX_W,
