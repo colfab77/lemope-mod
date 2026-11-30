@@ -39,7 +39,7 @@ public class GroupeScreen extends Screen {
 	public static KeyBinding touche;
 	private static boolean avant;
 
-	public static void init() {
+	public static void enregistrer() {
 		touche = new KeyBinding("key.lemopemodv2.ordres_invocations", GLFW.GLFW_KEY_G, "key.categories.misc");
 		ClientRegistry.registerKeyBinding(touche);
 		MinecraftForge.EVENT_BUS.register(GroupeScreen.class);

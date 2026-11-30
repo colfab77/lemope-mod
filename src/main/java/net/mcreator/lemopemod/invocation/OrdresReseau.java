@@ -22,7 +22,7 @@ public class OrdresReseau extends Lemopemodv2ModElements.ModElement {
 	@Override
 	@net.minecraftforge.api.distmarker.OnlyIn(net.minecraftforge.api.distmarker.Dist.CLIENT)
 	public void clientLoad(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
-		net.mcreator.lemopemod.invocation.client.GroupeScreen.init();
+		net.mcreator.lemopemod.invocation.client.GroupeScreen.enregistrer();
 	}
 
 	public static void envoyer(int entite, int mode) {
