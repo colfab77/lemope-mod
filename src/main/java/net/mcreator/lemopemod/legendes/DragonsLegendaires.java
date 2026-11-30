@@ -25,7 +25,10 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(5.0F, 6.0F).build("dragon_feu");
 	public static final EntityType<DragonGlace> dragon_glace = EntityType.Builder.<DragonGlace>create(DragonGlace::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(5.0F, 6.0F).build("dragon_glace");
+	public static final EntityType<DragonAcier> dragon_acier = EntityType.Builder.<DragonAcier>create(DragonAcier::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(5.0F, 6.0F).build("dragon_acier");
 	static {
+		dragon_acier.setRegistryName("dragon_acier");
 		dragon_feu.setRegistryName("dragon_feu");
 		dragon_glace.setRegistryName("dragon_glace");
 	}
@@ -43,6 +46,9 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> dragon_glace);
 		elements.items.add(() -> new SpawnEggItem(dragon_glace, 0x141A28, 0x8ED8FF, new Item.Properties().group(MajbiomeItemGroup.tab))
 				.setRegistryName("dragon_glace_spawn_egg"));
+		elements.entities.add(() -> dragon_acier);
+		elements.items.add(() -> new SpawnEggItem(dragon_acier, 0x1C1D22, 0xC0C6D0, new Item.Properties().group(MajbiomeItemGroup.tab))
+				.setRegistryName("dragon_acier_spawn_egg"));
 	}
 
 	private static class Attributs {
@@ -52,6 +58,10 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 					.createMutableAttribute(Attributes.MAX_HEALTH, 360).createMutableAttribute(Attributes.ARMOR, 12)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 16)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(dragon_acier, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.36)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 340).createMutableAttribute(Attributes.ARMOR, 20)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 10).createMutableAttribute(Attributes.ATTACK_DAMAGE, 20)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
 			event.put(dragon_feu, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 400).createMutableAttribute(Attributes.ARMOR, 14)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 18)

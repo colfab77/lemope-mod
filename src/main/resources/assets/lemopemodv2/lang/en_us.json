@@ -728,5 +728,7 @@
   "entity.lemopemodv2.dromaxe_squelettique": "Dromaxe squelettique",
   "item.lemopemodv2.dromaxe_squelettique_spawn_egg": "Dromaxe squelettique Spawn Egg",
   "entity.lemopemodv2.chevalier_dromaxe": "Chevalier sur Dromaxe",
-  "item.lemopemodv2.chevalier_dromaxe_spawn_egg": "Chevalier sur Dromaxe Spawn Egg"
+  "item.lemopemodv2.chevalier_dromaxe_spawn_egg": "Chevalier sur Dromaxe Spawn Egg",
+  "entity.lemopemodv2.dragon_acier": "Dragon d'Acier",
+  "item.lemopemodv2.dragon_acier_spawn_egg": "Œuf du Dragon d'Acier"
 }
