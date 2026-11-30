@@ -61,7 +61,7 @@ public class LemopeBoss {
 		BOSS.put("geantsquelette", new Boss("Le Géant d'Os", "Le sol tremble sous les pas des anciens",
 				"lemopemodv2:squeletteavecepee", "entity.ravager.roar"));
 		BOSS.put("trexsquelettique", new Boss("Le T-Rex Squelettique", "Un prédateur que même la mort n'a pas arrêté",
-				"lemopemodv2:loupssquelettique", "entity.ravager.roar"));
+				null, "entity.ravager.roar")); // les raptors sont appeles par LemopeTrexIA
 		BOSS.put("dragonsquelette", new Boss("Le Dragon Squelette", "Ses ailes d'os ont obscurci le ciel d'Arcanum Mortem",
 				null, "entity.ender_dragon.growl")); // plus de petits dragons appeles en renfort
 		BOSS.put("reinedessquelettes", new Boss("La Reine des Squelettes", "Elle règne sur les morts au nom de l'Empereur",
