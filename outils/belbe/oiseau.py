@@ -8,12 +8,13 @@ import math
 import commun  # noqa: F401
 from anims import anim
 from belbe import bx
+from cavaliers import ModelDy
 
 SIEGE_Y = 24.2
 SIEGE_Z = -5.0
 
 
-def oiseau(m, parent, selle=True, coffres=True):
+def oiseau(m, parent, selle=True, coffres=True, style='massif'):
     def B(bone, s, x, y, z, sx, sy, sz, mat, **kw):
         return bx(m, bone, s, 0, x, y, z, sx, sy, sz, mat, **kw)
 
@@ -23,9 +24,14 @@ def oiseau(m, parent, selle=True, coffres=True):
     m.cube(c, [-5.8, 13, -15.5], [11.6, 9.2, 15.6], 'b_hide')
     m.cube(c, [-5.0, 12.2, -14.6], [10, 1.2, 13.6], 'b_belly')
     m.cube(c, [-5.2, 13.4, -16.3], [10.4, 8, 1.2], 'b_belly')                  # poitrail
-    m.cube(c, [-4.4, 21.8, -3.2], [8.8, 2.4, 14.2], 'b_crest')                  # manteau (dos, croupe)
-    m.cube(c, [-3.6, 24.0, 1.8], [7.2, 1.6, 8.4], 'b_crest')
-    m.cube(c, [-5.2, 21.6, -15], [10.4, 1.6, 6.2], 'b_crest')                   # epaules
+    if style == 'dromaxe':
+        for k, (z, h) in enumerate(((-13.0, 5.6), (-10.2, 7.0), (-1.0, 8.4), (2.0, 9.6), (5.0, 8.4), (8.0, 6.6))):   # voile dorsal
+            m.cube(c, [-0.6, 22, z], [1.2, h, 1.8], 'b_crest' if k % 2 == 0 else 'b_marks')
+        m.cube(c, [-4.0, 21.8, -3.2], [8, 1.2, 14], 'b_marks')
+    else:
+        m.cube(c, [-4.4, 21.8, -3.2], [8.8, 2.4, 14.2], 'b_crest')                  # manteau (dos, croupe)
+        m.cube(c, [-3.6, 24.0, 1.8], [7.2, 1.6, 8.4], 'b_crest')
+        m.cube(c, [-5.2, 21.6, -15], [10.4, 1.6, 6.2], 'b_crest')                   # epaules
     for z in (-13.4, -1.8):                                                    # bandes orange sur les flancs
         for s in (1, -1):
             B(c, s, 5.7, 14.2, z, 0.5, 7.2, 2.2, 'b_crest')
@@ -59,36 +65,54 @@ def oiseau(m, parent, selle=True, coffres=True):
     # ---- cou court et enorme tete
     m.bone('cou', c, [0, 20, -14])
     cou = 'cou'
-    m.cube(cou, [-3.9, 16, -22.6], [7.8, 8.4, 8.2], 'b_hide')
-    m.cube(cou, [-3.6, 20, -24.8], [7.2, 6.8, 6.6], 'b_hide')
-    m.cube(cou, [-3.0, 17.2, -23.6], [6, 1.4, 6.4], 'b_belly')                  # gorge
-    m.cube(cou, [-1.6, 24.6, -23], [3.2, 3.2, 8.6], 'b_crest')                  # crinière du cou
-    m.bone('tete', cou, [0, 24, -22])
+    if style == 'dromaxe':                                                      # long cou d'autruche
+        m.cube(cou, [-3.2, 16, -20.4], [6.4, 9, 6.8], 'b_hide')
+        m.cube(cou, [-2.6, 24, -22.0], [5.2, 8, 5.2], 'b_hide')
+        m.cube(cou, [-2.2, 31, -24.0], [4.4, 5, 4.4], 'b_hide')
+        m.cube(cou, [-2.4, 16.6, -21.2], [4.8, 9, 1.2], 'b_belly')
+        m.cube(cou, [-2.0, 24.4, -22.8], [4.0, 8, 1.2], 'b_belly')
+        for y, z in ((18.6, -14.8), (22.6, -16.6), (26.6, -18.4), (30.6, -20.2)):
+            m.cube(cou, [-0.6, y, z], [1.2, 2.6, 1.6], 'b_crest')
+        H = ModelDy(m, 8.0, 5.0)
+    else:
+        m.cube(cou, [-3.9, 16, -22.6], [7.8, 8.4, 8.2], 'b_hide')
+        m.cube(cou, [-3.6, 20, -24.8], [7.2, 6.8, 6.6], 'b_hide')
+        m.cube(cou, [-3.0, 17.2, -23.6], [6, 1.4, 6.4], 'b_belly')                  # gorge
+        m.cube(cou, [-1.6, 24.6, -23], [3.2, 3.2, 8.6], 'b_crest')                  # crinière du cou
+        H = m
+
+    def BH(bone, s, x, y, z, sx, sy, sz, mat, **kw):
+        return bx(H, bone, s, 0, x, y, z, sx, sy, sz, mat, **kw)
+    H.bone('tete', cou, [0, 24, -22])
     t = 'tete'
-    m.cube(t, [-5.8, 20.6, -34.4], [11.6, 9.2, 11.8], 'b_hide')                 # crane
-    m.cube(t, [-3.9, 21.4, -39.4], [7.8, 7.8, 5.2], 'b_hide')                   # museau
-    m.cube(t, [-3.9, 28.0, -38.6], [7.8, 1.3, 5.6], 'b_crest')                  # dessus du museau
-    m.cube(t, [-3.2, 26.4, -39.6], [6.4, 1.8, 0.6], 'b_crest')                  # bec : pointe
+    H.cube(t, [-5.8, 20.6, -34.4], [11.6, 9.2, 11.8], 'b_hide')                 # crane
+    H.cube(t, [-3.9, 21.4, -39.4], [7.8, 7.8, 5.2], 'b_hide')                   # museau
+    H.cube(t, [-3.9, 28.0, -38.6], [7.8, 1.3, 5.6], 'b_crest')                  # dessus du museau
+    H.cube(t, [-3.2, 26.4, -39.6], [6.4, 1.8, 0.6], 'b_crest')                  # bec : pointe
     for x in (-2.4, 0.9):
-        m.cube(t, [x, 25.4, -39.7], [1.4, 1.2, 0.4], 'b_claw')                  # narines
-    m.cube(t, [-5.9, 27.8, -33.8], [11.8, 1.6, 4.6], 'b_crest')                 # arcade
+        H.cube(t, [x, 25.4, -39.7], [1.4, 1.2, 0.4], 'b_claw')                  # narines
+    H.cube(t, [-5.9, 27.8, -33.8], [11.8, 1.6, 4.6], 'b_crest')                 # arcade
     for s in (1, -1):
-        B(t, s, 5.7, 23.0, -31.0, 1.2, 4.6, 4.4, 'b_eye')                       # plaque d'oeil bleue
-        B(t, s, 5.6, 22.2, -31.6, 1.0, 0.8, 5.6, 'b_crest')                     # liseres orange
-        B(t, s, 5.6, 27.4, -31.6, 1.0, 0.8, 5.6, 'b_crest')
-        B(t, s, 5.6, 22.2, -31.6, 1.0, 5.6, 0.8, 'b_crest')
-        B(t, s, 5.6, 22.2, -26.8, 1.0, 5.6, 0.8, 'b_crest')
-    # crete de plumes orange
-    m.cube(t, [-1.9, 29.8, -29], [3.8, 2.6, 5.2], 'b_crest')
-    m.cube(t, [-1.9, 29.2, -23.8], [3.8, 4.4, 4.4], 'b_crest')
-    m.cube(t, [-1.5, 32.6, -23], [3, 2.6, 3.6], 'b_crest')
-    for k, (dz, hh) in enumerate(((-21.2, 5.4), (-19.4, 4.2), (-17.6, 3.0))):  # plumes qui retombent derriere
-        m.cube(t, [-1.2, 28.6 - hh + 4.4, dz], [2.4, hh, 1.6], 'b_crest')
+        BH(t, s, 5.7, 23.0, -31.0, 1.2, 4.6, 4.4, 'b_eye')                       # plaque d'oeil bleue
+        BH(t, s, 5.6, 22.2, -31.6, 1.0, 0.8, 5.6, 'b_crest')                     # liseres orange
+        BH(t, s, 5.6, 27.4, -31.6, 1.0, 0.8, 5.6, 'b_crest')
+        BH(t, s, 5.6, 22.2, -31.6, 1.0, 5.6, 0.8, 'b_crest')
+        BH(t, s, 5.6, 22.2, -26.8, 1.0, 5.6, 0.8, 'b_crest')
+    # crete de plumes orange (dromaxe : deux cornes courbees en arriere)
+    if style == 'dromaxe':
+        for s in (1, -1):
+            H.horn(t, [s * 3.6, 28.4, -26.2], [s * 0.45, 0.55, 0.7], 13, 3.0, 'b_crest', bend=(-0.04, 0, 0), parts=5)
+    else:
+        H.cube(t, [-1.9, 29.8, -29], [3.8, 2.6, 5.2], 'b_crest')
+        H.cube(t, [-1.9, 29.2, -23.8], [3.8, 4.4, 4.4], 'b_crest')
+        H.cube(t, [-1.5, 32.6, -23], [3, 2.6, 3.6], 'b_crest')
+        for k, (dz, hh) in enumerate(((-21.2, 5.4), (-19.4, 4.2), (-17.6, 3.0))):  # plumes qui retombent derriere
+            H.cube(t, [-1.2, 28.6 - hh + 4.4, dz], [2.4, hh, 1.6], 'b_crest')
     # machoire (bec du bas, orange)
-    m.bone('machoire', t, [0, 22, -30])
+    H.bone('machoire', t, [0, 22, -30])
     mc = 'machoire'
-    m.cube(mc, [-3.7, 19.8, -39.6], [7.4, 1.6, 9.6], 'b_crest')
-    m.cube(mc, [-3.2, 21.4, -39.0], [6.4, 0.7, 8.6], 'b_claw')
+    H.cube(mc, [-3.7, 19.8, -39.6], [7.4, 1.6, 9.6], 'b_crest')
+    H.cube(mc, [-3.2, 21.4, -39.0], [6.4, 0.7, 8.6], 'b_claw')
     # ---- ailes courtes (plumes lavande bordees d'orange)
     for s in (1, -1):
         nom = 'aile' + ('_l' if s > 0 else '_r')
@@ -121,13 +145,19 @@ def oiseau(m, parent, selle=True, coffres=True):
     m.cube('queue2', [-2.6, 16.8, 6.2], [5.2, 4.6, 6.4], 'b_hide')
     m.cube('queue2', [-1.8, 21.0, 6.4], [3.6, 1.6, 5.4], 'b_crest')
     m.bone('queue3', 'queue2', [0, 19, 12])
-    m.cube('queue3', [-1.4, 17.6, 12], [2.8, 3.6, 7], 'b_crest')
-    for s, ang in ((1, 30), (-1, -30), (1, 14), (-1, -14)):
-        nom = 'plume_%s%d' % ('l' if s > 0 else 'r', abs(ang))
-        m.bone(nom, 'queue3', [0, 19, 12], [0, ang, 0])
-        m.cube(nom, [-0.9, 17.8, 12.4], [1.8, 2.6, 11], 'b_crest')
-        m.cube(nom, [-0.7, 18.0, 22.6], [1.4, 2.0, 3.4], 'b_hide')
-    m.cube('queue3', [-1.0, 20.2, 14], [2, 2.2, 8], 'b_hide')
+    if style == 'dromaxe':                                                      # queue a massue
+        m.cube('queue3', [-1.4, 17.6, 12], [2.8, 3.2, 6], 'b_hide')
+        m.cube('queue3', [-3.4, 16.4, 17.6], [6.8, 5.4, 5.4], 'b_crest')
+        for s_ in (1, -1):
+            bx(m, 'queue3', s_, 0, 3.0, 18.2, 19.0, 1.4, 1.4, 2.4, 'b_marks')
+    else:
+        m.cube('queue3', [-1.4, 17.6, 12], [2.8, 3.6, 7], 'b_crest')
+        for s, ang in ((1, 30), (-1, -30), (1, 14), (-1, -14)):
+            nom = 'plume_%s%d' % ('l' if s > 0 else 'r', abs(ang))
+            m.bone(nom, 'queue3', [0, 19, 12], [0, ang, 0])
+            m.cube(nom, [-0.9, 17.8, 12.4], [1.8, 2.6, 11], 'b_crest')
+            m.cube(nom, [-0.7, 18.0, 22.6], [1.4, 2.0, 3.4], 'b_hide')
+        m.cube('queue3', [-1.0, 20.2, 14], [2, 2.2, 8], 'b_hide')
     return [b.name for b in m.bones]
 
 

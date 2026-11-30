@@ -22,13 +22,13 @@ import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-/** Belbe massif : oiseau coureur trapu, apprivoisable, selle, petits coffres (pas de zone d'apparition : oeuf de creatif). */
+/** Dromaxe : grand coureur des dunes au long cou, apprivoisable, selle, petits coffres (pas de zone d'apparition : oeuf de creatif). */
 @Lemopemodv2ModElements.ModElement.Tag
-public class BelbeMassifEntity extends Lemopemodv2ModElements.ModElement {
+public class DromaxeEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 2.1f)).build("belbe_massif").setRegistryName("belbe_massif");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 2.6f)).build("dromaxe").setRegistryName("dromaxe");
 
-	public BelbeMassifEntity(Lemopemodv2ModElements instance) {
+	public DromaxeEntity(Lemopemodv2ModElements instance) {
 		super(instance, 9321);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
@@ -37,8 +37,8 @@ public class BelbeMassifEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, 0x9E8FBD, 0xF0622C, new Item.Properties().group(TributdestortuetabsItemGroup.tab))
-				.setRegistryName("belbe_massif_spawn_egg"));
+		elements.items.add(() -> new SpawnEggItem(entity, 0xD0B076, 0xB25434, new Item.Properties().group(TributdestortuetabsItemGroup.tab))
+				.setRegistryName("dromaxe_spawn_egg"));
 	}
 
 	@Override
