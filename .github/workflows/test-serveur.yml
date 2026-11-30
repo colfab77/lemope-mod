@@ -27,7 +27,7 @@ jobs:
           (gradle runServer --no-daemon < cmd.fifo > serveur.log 2>&1 &)
           exec 3>cmd.fifo
           for i in $(seq 1 240); do grep -q 'Done (' serveur.log && break; sleep 3; done
-          grep -q 'Done (' serveur.log || { echo "Le serveur n'a pas demarre"; tail -80 serveur.log; exit 1; }
+          grep -q 'Done (' serveur.log || { echo "Le serveur n'a pas demarre"; grep -n "Caused by\|lemopemod" serveur.log | head -60; for f in run/crash-reports/*.txt; do echo "== $f"; sed -n 1,60p "$f"; done; grep -rn "ClientPlayerEntity" run/logs/*.log | head -20; exit 1; }
           sleep 5
           for boss in dragonsquelette trexsquelettique reinedessquelettes empereurdessquelettes; do
             echo "summon lemopemodv2:$boss 8 120 8" >&3
