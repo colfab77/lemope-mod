@@ -60,6 +60,7 @@ public class GuideData {
 		public List<List<String>> recettes = new ArrayList<>();
 		public String craft;
 		public String mob;
+		public List<String> galerie = new ArrayList<>();
 		public float tailleMob = 1F;
 		public String image;
 		public boolean sommaire;
@@ -181,6 +182,7 @@ public class GuideData {
 			p.apres = texte(po, "apres");
 			p.objets = liste(po, "objets");
 			p.ancres = liste(po, "ancres");
+			p.galerie = liste(po, "galerie");
 			p.craft = complet(texte(po, "craft"));
 			p.mob = complet(texte(po, "mob"));
 			if (po.has("taille"))

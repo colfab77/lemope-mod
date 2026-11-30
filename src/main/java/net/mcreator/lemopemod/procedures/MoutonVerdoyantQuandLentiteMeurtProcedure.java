@@ -7,7 +7,7 @@ import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.item.ItemEntity;
 
-import net.mcreator.lemopemod.block.LaineabominotouffeBlock;
+import net.mcreator.lemopemod.block.LaineverdoyanteBlock;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.Random;
@@ -49,7 +49,7 @@ public class MoutonVerdoyantQuandLentiteMeurtProcedure {
 		}
 		for (int index1 = 0; index1 < (int) (MathHelper.nextInt(new Random(), 1, 3)); index1++) {
 			if (world instanceof World && !world.isRemote()) {
-				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LaineabominotouffeBlock.block));
+				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LaineverdoyanteBlock.block));
 				entityToSpawn.setPickupDelay((int) 10);
 				world.addEntity(entityToSpawn);
 			}

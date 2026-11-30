@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "lemopemodv2:blocks/laine_verdoyante",
+    "particle": "lemopemodv2:blocks/laine_verdoyante"
+  }
+}

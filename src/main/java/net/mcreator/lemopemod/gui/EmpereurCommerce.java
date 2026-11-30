@@ -133,6 +133,7 @@ public final class EmpereurCommerce {
 		}
 		ItemHandlerHelper.giveItemToPlayer(player, offre.objetStack());
 		player.container.detectAndSendChanges();
+		player.openContainer.detectAndSendChanges();
 		player.world.playSound(null, player.getPosX(), player.getPosY(), player.getPosZ(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP,
 				SoundCategory.PLAYERS, 0.5f, 0.8f);
 	}
@@ -143,6 +144,8 @@ public final class EmpereurCommerce {
 
 		public Menu(ContainerType<?> type, int id, PlayerInventory inv, PacketBuffer extraData, int ongletDepart) {
 			super(type, id, inv, extraData, 0, false);
+			// cases du joueur cachees hors de l'ecran : elles font synchroniser l'inventaire apres chaque achat
+			playerInventory(inv, -4000, -4000);
 			this.ongletDepart = ongletDepart;
 			this.checkDistanceToPos = true;
 		}

@@ -132,7 +132,8 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 		private static final String[] ANIMS = {"", "attack", "tail", "breath", "dive", "roar", "grab"};
 
 		private final AnimationFactory factory = new AnimationFactory(this);
-		public final DragonBossIA ia = new DragonBossIA(this);
+		/** Cree dans registerGoals (appele par le constructeur de MobEntity, avant les champs de cette classe). */
+		public DragonBossIA ia;
 		private byte actionJouee = RIEN;
 
 		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
@@ -180,6 +181,8 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		protected void registerGoals() {
+			if (ia == null)
+				ia = new DragonBossIA(this);
 			this.goalSelector.addGoal(1, ia.but());
 			this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, false, false));
