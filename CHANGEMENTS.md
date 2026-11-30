@@ -588,3 +588,11 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Coup de langue (R / clic droit) : sa langue fouette une proie jusqu'à 16 blocs, l'empoisonne et la ramène vers sa gueule.
   Seul, il bondit sur ses proies et balaie d'un coup de queue ce qui s'approche trop.
 - Apprivoisement : tranches de melon, baies, poulet ou lapin cru, fèves de cacao, melon entier, et surtout la tranche de pastèque scintillante.
+
+## Dragons légendaires : le Dragon de Sable
+- Nouveau **Dragon de Sable** (œuf d'apparition) : seigneur des déserts sans pattes, porté par **quatre ailes** (une grande paire devant,
+  une plus petite derrière, qui battent en décalé). Tête couronnée de cornes, très longue queue qui traîne au sol puis se dresse,
+  terminée par une pointe en fer de lance. Bronze noirci et or terni, membranes ambre veinées d'or.
+- Au sol il rampe comme un serpent, ailes repliées le long du dos comme une libellule ; il vole très bien.
+- Pouvoirs : souffle de sable qui aveugle, ralentit et repousse ; onde de sable autour de lui ; en vol, une tornade qui soulève et aveugle tout ce qui est sous lui.
+- Apprivoisement : lapin, pépites, lingots, blocs d'or, pomme d'or.

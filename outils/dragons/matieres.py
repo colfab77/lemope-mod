@@ -97,6 +97,38 @@ PALETTES = {
         'acier': (58, 62, 72),
         'lame': (70, 74, 86),
     },
+    # Dragon de sable : bronze noirci et or terni, cornes d'obsidienne aux pointes d'os,
+    # membranes ambre sombre veinees d'or, yeux d'or en fusion
+    'sable': {
+        'ecaille': (46, 34, 22),
+        'ecaille_clair': (96, 70, 38),
+        'ecaille_sombre': (26, 18, 12),
+        'ventre': (138, 112, 70),
+        'ventre_sombre': (96, 76, 46),
+        'corne': (28, 22, 18),
+        'corne_pointe': (226, 206, 160),
+        'griffe': (24, 20, 16),
+        'membrane': (96, 56, 26),
+        'membrane_bord': (40, 24, 12),
+        'veine': (255, 196, 80),
+        'plume': (110, 70, 30),
+        'plume_milieu': (190, 140, 60),
+        'plume_pointe': (255, 220, 120),
+        'dent': (226, 214, 180),
+        'bouche': (90, 30, 20),
+        'langue': (140, 50, 40),
+        'magma': (255, 190, 70),
+        'magma_vif': (255, 236, 160),
+        'oeil': (255, 210, 90),
+        'cuir_selle': (70, 44, 26),
+        'tissu_selle': (110, 30, 20),
+        'or_selle': (214, 170, 70),
+        'masque': (180, 150, 100),
+        'cristal': (255, 190, 70),
+        'acier': (120, 96, 60),
+        'lame': (150, 110, 50),
+        'nageoire': (96, 56, 26),
+    },
     # Dragon de la jungle : vert mousse et brun de sous-bois en taches de camouflage, cornes jaunes,
     # nageoires veinees de jaune, yeux de reptile ambre ; lueurs bioluminescentes discretes
     'jungle': {
@@ -159,6 +191,7 @@ def palette(nom):
     texture.PAL.update(P)
     texture.GLOW.update(GLOW_MATS)
     CAMO[0] = False
+    HAUTEUR[:] = [0.0, 110.0]
     # couleurs des lueurs : on les reprend de la palette (elles changent selon le dragon)
 
 
