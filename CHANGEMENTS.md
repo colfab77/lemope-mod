@@ -572,3 +572,8 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Apprivoisement : viande crue, lingots de fer, blocs de fer. Monture très rapide au sol comme en vol.
 - Pouvoirs : **charge tranchante** (R / clic droit) qui fauche tout sur son passage, **piqué** (clic gauche en vol) qui s'écrase
   au sol avec une onde de choc, et ses ailes-lames tranchent ce qui passe près de lui quand il vole vite. Pas de dégâts de chute.
+
+## Dragons légendaires : moins « cubiques »
+- Les gros volumes (corps, cou, tête, pattes, queue) ont maintenant leurs arêtes chanfreinées : chaque masse est faite de trois cubes emboîtés, elle paraît arrondie.
+- Cous et queues s'affinent progressivement au lieu d'être des poutres droites ; plaques du ventre et du dos ne dépassent plus en marches d'escalier.
+- Textures : écailles plus grandes et moins contrastées (plus de quadrillage noir qui souligne chaque cube), ombrage du haut vers le bas continu d'une pièce à l'autre, ventre du Dragon de Feu moins orange.

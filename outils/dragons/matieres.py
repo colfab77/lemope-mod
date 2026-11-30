@@ -16,8 +16,8 @@ PALETTES = {
         'ecaille': (58, 22, 24),          # ecailles du dos : obsidienne rougie
         'ecaille_clair': (138, 34, 26),   # flancs : rouge sang
         'ecaille_sombre': (30, 14, 16),   # creux, dessous des ailes
-        'ventre': (206, 122, 48),         # plaques du ventre : ambre
-        'ventre_sombre': (150, 74, 30),
+        'ventre': (132, 72, 36),          # plaques du ventre : ambre brule
+        'ventre_sombre': (120, 60, 28),
         'corne': (34, 26, 28),            # cornes : noires, pointes os brule
         'corne_pointe': (226, 196, 150),
         'griffe': (24, 20, 22),
@@ -97,12 +97,45 @@ PALETTES = {
         'acier': (58, 62, 72),
         'lame': (70, 74, 86),
     },
+    # Dragon de la jungle : vert mousse et brun de sous-bois en taches de camouflage, cornes jaunes,
+    # nageoires veinees de jaune, yeux de reptile ambre ; lueurs bioluminescentes discretes
+    'jungle': {
+        'ecaille': (30, 44, 26),
+        'ecaille_clair': (60, 82, 38),
+        'ecaille_sombre': (14, 20, 12),
+        'ventre': (128, 120, 66),
+        'ventre_sombre': (88, 80, 44),
+        'corne': (150, 108, 22),
+        'corne_pointe': (250, 214, 80),
+        'griffe': (26, 22, 16),
+        'membrane': (40, 62, 30),
+        'membrane_bord': (16, 24, 14),
+        'veine': (226, 206, 60),
+        'plume': (36, 56, 28),
+        'plume_milieu': (82, 110, 40),
+        'plume_pointe': (230, 200, 70),
+        'dent': (214, 206, 170),
+        'bouche': (90, 26, 30),
+        'langue': (176, 60, 80),
+        'magma': (170, 240, 70),
+        'magma_vif': (230, 255, 150),
+        'oeil': (255, 186, 30),
+        'cuir_selle': (70, 44, 26),
+        'tissu_selle': (40, 60, 26),
+        'or_selle': (190, 150, 60),
+        'masque': (110, 100, 70),
+        'cristal': (170, 240, 70),
+        'acier': (90, 92, 80),
+        'lame': (60, 80, 40),
+        'nageoire': (34, 54, 28),
+    },
 }
 # matieres ajoutees apres coup : valeurs par defaut pour les palettes qui ne les definissent pas
 for _p in PALETTES.values():
     _p.setdefault('acier', _p['masque'])
     _p.setdefault('lame', _p['plume_milieu'])
-MATS = set(PALETTES['acier'])
+    _p.setdefault('nageoire', _p['membrane'])
+MATS = set(PALETTES['jungle'])
 
 GLOW_MATS = {'magma', 'magma_vif', 'oeil', 'cristal'}
 ECAILLES = ('ecaille', 'ecaille_clair', 'ecaille_sombre')
@@ -115,12 +148,17 @@ BRAISE = [0.0]
 # joints lumineux entre les plaques du ventre ; force de la lueur au bout des plumes
 PLAQUES_LUMINEUSES = [True]
 LUEUR_PLUMES = [0.8]
+# taches de camouflage sur les ecailles
+CAMO = [False]
+# hauteurs (px) entre lesquelles on assombrit vers le bas : (bas, haut)
+HAUTEUR = [0.0, 110.0]
 
 
 def palette(nom):
     P = PALETTES[nom]
     texture.PAL.update(P)
     texture.GLOW.update(GLOW_MATS)
+    CAMO[0] = False
     # couleurs des lueurs : on les reprend de la palette (elles changent selon le dragon)
 
 
@@ -173,24 +211,26 @@ def paint_face(img, glow, c, f, u, v, w, h):
     shade = 1.0 + (n1 - 0.5) * 0.06 + (n2 - 0.5) * 0.015
     side = f in SIDE
     if mat in ECAILLES:
-        # grandes ecailles en demi-lunes, nettes : rangees decalees, bord bas noir, liseré clair en haut,
-        # chaque ecaille avec sa propre teinte (aspect de plaques, pas de laine)
-        row = yy // 3
-        cell = (xx + (row % 2) * 2) // 4
-        lx = (xx + (row % 2) * 2) % 4 - 1.5
-        ly = yy % 3
-        arc = (lx / 2.0) ** 2 + ((ly - 0.2) / 2.6) ** 2
-        bord = arc > 0.78
-        reflet = (ly == 0) & (np.abs(lx) < 1.2)
-        teinte = ((cell * 7 + row * 13 + c.seed) % 5 - 2) * 0.035
-        shade = shade + teinte - bord * 0.30 + reflet * 0.16
-        # degrade : plus clair sur le dessus du corps, plus sombre en bas des flancs
-        if side:
-            g = yy / max(1, h - 1)
-            shade = shade + 0.07 - g * 0.16
+        # ecailles en demi-lunes, assez grandes et peu contrastees : la forme doit venir de la lumiere,
+        # pas d'un quadrillage noir qui souligne chaque cube
+        gx, gy = (6, 4) if min(w, h) >= 10 else (4, 3)
+        row = yy // gy
+        cell = (xx + (row % 2) * (gx // 2)) // gx
+        lx = (xx + (row % 2) * (gx // 2)) % gx - (gx - 1) / 2
+        ly = yy % gy
+        arc = (lx / (gx / 2.0)) ** 2 + ((ly - 0.2) / (gy - 0.4)) ** 2
+        bord = arc > 0.8
+        reflet = (ly == 0) & (np.abs(lx) < gx * 0.3)
+        teinte = ((cell * 7 + row * 13 + c.seed) % 5 - 2) * 0.025
+        shade = shade + teinte - bord * 0.16 + reflet * 0.08
         tache = noise2(w, h, c.seed * 3 + 5, 4) > 0.7
         col = np.where(tache[..., None], col * 0.82, col)
-        col = col * (1 - (edge == 0)[..., None] * 0.12)
+        if CAMO[0]:
+            nc = noise2(w, h, c.seed * 19 + 7, 6)
+            sombre = nc > 0.6
+            brun = (nc < 0.32)
+            col = np.where(sombre[..., None], col * 0.5, col)
+            col = np.where(brun[..., None], col * 0.45 + np.array([96, 74, 40.0]) * 0.55, col)
         if BRAISE[0] > 0 and side and w >= 6 and h >= 6:
             # fissures de braise entre les ecailles (lueur)
             fis = np.abs(np.sin(xx * 0.55 + yy * 0.9 + noise2(w, h, c.seed * 5 + 1, 2.2) * 7)) < 0.09
@@ -206,9 +246,7 @@ def paint_face(img, glow, c, f, u, v, w, h):
             k = yy % 5
         pl = (k == 4)
         biseau = (k == 0)
-        shade = shade - pl * 0.38 + biseau * 0.14
-        g = (xx / max(1, w - 1)) if f in ('up', 'down') else yy / max(1, h - 1)
-        shade = shade + 0.06 - np.abs(g - 0.5) * 0.16
+        shade = shade - pl * 0.22 + biseau * 0.07
         if BRAISE[0] > 0 and PLAQUES_LUMINEUSES[0]:
             m = pl & (noise2(w, h, c.seed * 9 + 4, 3) > 0.55)
             col = np.where(m[..., None], np.array(P['magma'], float), col)
@@ -259,6 +297,24 @@ def paint_face(img, glow, c, f, u, v, w, h):
         brille = dedans & (t > 0.88) & ~oeil
         _lueur(glow, v, u, brille, P['plume_pointe'], LUEUR_PLUMES[0])
         shade = 1 + (n1 - 0.5) * 0.08
+    elif mat == 'nageoire':
+        # nageoire / collerette : rayons jaunes qui partent de la base, toile sombre entre eux, bord festonne
+        t = 1 - (yy + 0.5) / h
+        nr = max(2, int(round(w / 3.0)))
+        pos = (xx + 0.5) / w * nr
+        fr = pos - np.floor(pos)
+        rayon = np.abs(fr - 0.5) < 0.17
+        feston = 1 - 0.16 * (1 - np.abs(fr - 0.5) * 2)
+        dedans = t < feston
+        alpha = np.where(dedans, 255, 0)
+        col = col * (0.75 + 0.5 * t[..., None])
+        col = col * (0.9 + 0.2 * n1[..., None])
+        col = np.where(rayon[..., None], np.array(P['corne'], float) * (0.6 + 0.6 * t[..., None]), col)
+        pointe = dedans & rayon & (t > 0.8)
+        col = np.where(pointe[..., None], np.array(P['corne_pointe'], float), col)
+        bord = dedans & (t > feston - 0.08) & ~rayon
+        col = np.where(bord[..., None], col * 0.6 + np.array(P['veine'], float) * 0.4, col)
+        shade = 1 + (n1 - 0.5) * 0.05
     elif mat == 'acier':
         # plaque d'armure : chanfrein clair sur le bord haut, bord bas noir, rivets, rayures, crasse
         haut = (yy == 1) if side else (edge == 1)
@@ -313,6 +369,16 @@ def paint_face(img, glow, c, f, u, v, w, h):
     elif mat == 'or_selle':
         col = col * (1 + (n1[..., None] - 0.5) * 0.35)
         shade = shade - (edge == 0) * 0.2
+    if mat in ECAILLES + ('ventre', 'ventre_sombre', 'acier', 'masque') and not c.rotation:
+        y0, sy = c.origin[1], c.size[1]
+        if f == 'up':
+            Y = np.full((h, w), y0 + sy)
+        elif f == 'down':
+            Y = np.full((h, w), y0)
+        else:
+            Y = y0 + sy - (yy + 0.5) / h * sy
+        k = np.clip((Y - HAUTEUR[0]) / max(1.0, HAUTEUR[1] - HAUTEUR[0]), 0, 1)
+        shade = shade * (0.68 + 0.42 * k) * (0.82 if f == 'down' else 1.0)
     col = np.clip(col * shade[..., None], 0, 255)
     img[v:v + h, u:u + w, :3] = col
     img[v:v + h, u:u + w, 3] = alpha

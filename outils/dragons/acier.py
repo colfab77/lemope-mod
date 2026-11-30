@@ -12,7 +12,7 @@ import commun  # noqa: F401
 import matieres
 from geo import Model
 from dragon import box, P, scale_bones
-from formes import cote, plume
+from formes import arrondir, troncon, cote, plume
 import feu
 
 NOM = 'dragon_acier'
@@ -118,8 +118,8 @@ def build(selle_visible=True):
     for k, (n, rx, w, hh) in enumerate(cous):
         m.bone(n, prev, [0, 88, pz], [rx, 0, 0])
         L = 16
-        m.cube(n, [-w / 2, 88 - hh / 2, pz - L - 1], [w, hh, L + 2], 'ecaille_clair')
-        m.cube(n, [-w / 2 + 2, 88 - hh / 2 - 2, pz - L], [w - 4, 3, L], 'ventre')
+        troncon(m, n, 88, pz + 1, pz - L - 1, w, hh, 0.86, 'ecaille_clair')
+        m.cube(n, [-w / 2 + 2.5, 88 - hh / 2 - 1, pz - L + 1], [w - 5, 2.5, L - 1], 'ventre')
         # anneau d'armure (gorgerin) : plaque dessus et sur les cotes
         m.cube(n, [-w / 2 - 1, 88 + hh / 2 - 3, pz - L + 2], [w + 2, 4.5, L - 1], 'acier')
         for s in (1, -1):
@@ -209,9 +209,9 @@ def build(selle_visible=True):
     for i, (L, w, hh, rx) in enumerate(((18, 16, 14, 14), (14, 12, 10, 4))):
         n = 'queue%d' % (i + 1)
         m.bone(n, prev, [0, y0, z0], [rx, 0, 0])
-        m.cube(n, [-w / 2, y0 - hh / 2, z0 - 1], [w, hh, L + 2], 'ecaille_clair')
+        troncon(m, n, y0, z0 - 1, z0 + L + 1, w, hh, 0.84, 'ecaille_clair')
         m.cube(n, [-w / 2 - 0.5, y0 + hh / 2 - 2.5, z0], [w + 1, 3.5, L], 'acier')
-        m.cube(n, [-w / 2 + 1.5, y0 - hh / 2 - 2, z0], [w - 3, 2.5, L], 'ventre')
+        m.cube(n, [-w / 2 + 2, y0 - hh / 2 - 0.8, z0], [w - 4, 2, L * 0.9], 'ventre')
         prev, z0 = n, z0 + L
     q = prev
     for k, yaw in enumerate((-48, -32, -16, 0, 16, 32, 48)):
@@ -221,7 +221,7 @@ def build(selle_visible=True):
 
     if selle_visible:
         feu.selle(m, c)
-    return m
+    return arrondir(m)
 
 
 if __name__ == '__main__':
