@@ -38,6 +38,10 @@ import net.mcreator.lemopemod.block.IrisjauneBlock;
 import net.mcreator.lemopemod.block.IrisbleuBlock;
 import net.mcreator.lemopemod.block.IrisblancheBlock;
 import net.mcreator.lemopemod.item.BatonpapillonnierItem;
+import net.mcreator.lemopemod.item.SacochepapillonItem;
+import net.mcreator.lemopemod.invocation.CoffreCarrosse;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraft.inventory.EquipmentSlotType;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.EnumSet;
@@ -55,7 +59,7 @@ import java.util.EnumSet;
 public class PapillonGestion {
 	public static final String MODE = "lemope_pap_mode";
 	public static final int SUIVRE = 0, RESTER = 1, PROMENADE = 2;
-	public static final int RAPPEL = 20;
+	public static final int RAPPEL = 20, SACOCHES = 30;
 	public static final String[] NOMS = {"Me suivre", "Rester ici (vol stationnaire)", "Se promener librement"};
 	private static final String[] PHRASES = {"te suit de près", "reste ici en vol stationnaire", "se promène librement autour de toi"};
 
@@ -74,6 +78,20 @@ public class PapillonGestion {
 
 	public static int mode(Entity e) {
 		return e.getPersistentData().getInt(MODE);
+	}
+
+	/** Les sacoches sont rangées dans l'emplacement « torse » du papillon : l'équipement est synchronisé, donc visible par le client. */
+	public static boolean aSacoches(Entity e) {
+		return e instanceof LivingEntity && ((LivingEntity) e).getItemStackFromSlot(EquipmentSlotType.CHEST).getItem() == SacochepapillonItem.block;
+	}
+
+	@SubscribeEvent
+	public static void mort(LivingDeathEvent event) {
+		Entity e = event.getEntity();
+		if (e.world.isRemote() || !estGeant(e) || !aSacoches(e))
+			return;
+		CoffreCarrosse.vider(e);
+		e.entityDropItem(new ItemStack(SacochepapillonItem.block));
 	}
 
 	private static boolean estIris(Item i) {
@@ -207,6 +225,32 @@ public class PapillonGestion {
 				dire(joueur, TextFormatting.GRAY + "Ce papillon appartient à quelqu'un d'autre.");
 			return;
 		}
+		// 3b. Sacoches : poser (objet en main) ou ouvrir (accroupi, main vide)
+		if (main.getItem() == SacochepapillonItem.block) {
+			event.setCancellationResult(ActionResultType.SUCCESS);
+			event.setCanceled(true);
+			if (serveur) {
+				if (!estSelle(cible))
+					dire(joueur, TextFormatting.YELLOW + "Il faut d'abord seller ce papillon.");
+				else if (aSacoches(cible))
+					dire(joueur, TextFormatting.YELLOW + "Il porte déjà des sacoches.");
+				else {
+					((LivingEntity) cible).setItemStackToSlot(EquipmentSlotType.CHEST, new ItemStack(SacochepapillonItem.block));
+					((MobEntity) cible).setDropChance(EquipmentSlotType.CHEST, 0.0F);
+					if (!joueur.abilities.isCreativeMode)
+						main.shrink(1);
+					dire(joueur, TextFormatting.GREEN + "Sacoches posées. " + TextFormatting.WHITE + "Maj + clic droit à main vide pour les ouvrir.");
+				}
+			}
+			return;
+		}
+		if (estSelle(cible) && aSacoches(cible) && joueur.isSneaking() && main.isEmpty()) {
+			event.setCancellationResult(ActionResultType.SUCCESS);
+			event.setCanceled(true);
+			if (serveur)
+				CoffreCarrosse.ouvrir(joueur, cible, "Sacoches du papillon");
+			return;
+		}
 		// 4. Mon papillon sellé : clic droit à main vide (ou autre objet) = monter
 		if (estSelle(cible) && !joueur.isSneaking()) {
 			event.setCancellationResult(ActionResultType.SUCCESS);
@@ -244,6 +288,12 @@ public class PapillonGestion {
 				((MobEntity) e).setAttackTarget(null);
 			}
 			dire(joueur, TextFormatting.AQUA + "Ton papillon " + TextFormatting.WHITE + PHRASES[action] + ".");
+		} else if (action == SACOCHES) {
+			if (aSacoches(e))
+				CoffreCarrosse.ouvrir(joueur, e, "Sacoches du papillon");
+			else
+				dire(joueur, TextFormatting.YELLOW + "Ce papillon ne porte pas de sacoches (il faut le seller, puis poser des sacoches).");
+			return;
 		} else if (action == RAPPEL) {
 			e.getPersistentData().putInt(MODE, SUIVRE);
 			if (!e.isBeingRidden()) {

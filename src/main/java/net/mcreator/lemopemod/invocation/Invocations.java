@@ -170,6 +170,8 @@ public class Invocations {
 			((TameableEntity) mob).setTamed(true);
 			((TameableEntity) mob).setTamedBy(joueur);
 		}
+		if (SOLDATS.contains(id))
+			limiter(mob, joueur);
 		Vector3d regard = joueur.getLookVec();
 		Vector3d avant = new Vector3d(regard.x, 0, regard.z);
 		if (avant.lengthSquared() < 1.0E-4)
@@ -189,6 +191,21 @@ public class Invocations {
 				return;
 			}
 		}
+	}
+
+	public static final int LIMITE = 5;
+
+	/** Au plus 5 soldats en vie par nécromancien : une 6e invocation fait se dissiper la plus ancienne. */
+	private static void limiter(MobEntity nouveau, PlayerEntity joueur) {
+		java.util.List<MobEntity> siens = new java.util.ArrayList<>(nouveau.world.getEntitiesWithinAABB(MobEntity.class,
+				joueur.getBoundingBox().grow(160), m -> m != nouveau && m.isAlive() && SOLDATS.contains(id(m)) && estMaitre(m, joueur)));
+		if (siens.size() < LIMITE)
+			return;
+		siens.sort((a, b) -> Integer.compare(b.ticksExisted, a.ticksExisted));
+		MobEntity ancien = siens.get(0);
+		effet(ancien);
+		ancien.remove();
+		dire(joueur, TextFormatting.YELLOW + "Limite de " + LIMITE + " invocations : la plus ancienne se dissipe.");
 	}
 
 	/** Un soldat en mode Défense ou Attaque choisit lui-même ses ennemis. */
@@ -214,7 +231,7 @@ public class Invocations {
 	}
 
 	/** Le joueur peut-il commander cette invocation ? Il faut en être le maître : une créature sauvage n'obéit à personne. */
-	static boolean estMaitre(Entity e, PlayerEntity joueur) {
+	public static boolean estMaitre(Entity e, PlayerEntity joueur) {
 		LivingEntity m = maitre(e);
 		if (m != null)
 			return m == joueur;
@@ -308,7 +325,7 @@ public class Invocations {
 	public static final int RAPPEL = 20, RENVOYER = 21;
 
 	public static void ordonner(PlayerEntity joueur, Entity cible, int m) {
-		if (!SOLDATS.contains(id(cible)) || !(cible instanceof MobEntity) || !estMaitre(cible, joueur) || joueur.getDistanceSq(cible) > 64 * 64)
+		if (!SOLDATS.contains(id(cible)) || !(cible instanceof MobEntity) || !estMaitre(cible, joueur) || joueur.getDistanceSq(cible) > 160 * 160)
 			return;
 		MobEntity mob = (MobEntity) cible;
 		if (m == RAPPEL) {
