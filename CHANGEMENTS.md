@@ -642,3 +642,10 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Les quatre ailes du Dragon de Sable sont maintenant des éventails frangés attachés bas sur les flancs, en X (deux vers l'avant,
   deux vers l'arrière), comme le Glaucus. Au sol elles lui servent de pattes : il marche dessus en diagonale comme un lézard ;
   couché, il les pose à plat. En vol elles s'ouvrent à plat et battent.
+
+## Dragon de Sable : ailes géantes et queue travaillée
+- Ses quatre ailes en X sont maintenant immenses (neuf rayons chacune) : il plane sur l'air chaud du désert.
+  Au sol, celles de devant se rabattent un peu vers l'arrière et toutes prennent appui sur le sol.
+- Queue retravaillée : une dorsale continue tout du long, trois collerettes de nageoires, des piquants rouges sur les flancs
+  et un éventail de nageoires au bout.
+- Il reste affiché même quand seul le bout de ses ailes est à l'écran.

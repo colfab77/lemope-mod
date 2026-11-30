@@ -16,7 +16,7 @@ CY = 60   # hauteur de l'axe du cou et de la tete
 
 
 # (x, y, z de l'attache, taille, lacet au repos : + vers l'avant)
-AILES = {'ailA': (8, 50, -14, 1.5, 40), 'ailB': (8, 49, 8, 1.35, -40)}
+AILES = {'ailA': (8, 52, -14, 2.7, 52), 'ailB': (8, 51, 8, 2.3, -52)}
 
 
 def eventail(m, c, pre, s, ex, ey, ez, k, lacet):
@@ -24,17 +24,19 @@ def eventail(m, c, pre, s, ex, ey, ez, k, lacet):
     membrane frangee entre eux. Construite vers +x puis tournee de lacet. Renvoie le poignet et les pointes (cote gauche)."""
     a1, a2 = pre + '1_' + cote(s), pre + '2_' + cote(s)
     m.bone(a1, c, P(s, ex, ey, ez), [0, s * lacet, 0])
-    xc = ex + 16 * k
+    xc = ex + 12 + 6 * k
     m.bone(a2, a1, P(s, xc, ey, ez), [0, 0, 0])
     m.mirror_group(pre)
     box(m, a1, s, ex, ey - 3.5, ez - 3.5, xc - ex + 1, 7, 7, 'ecaille_clair')
     box(m, a2, s, xc - 2, ey - 3, ez - 4, 7, 6, 8, 'ecaille')
     tips = []
-    for j in range(7):
-        ang = math.radians(-66 + j * 22)
+    e = 2 + 0.5 * k
+    box(m, a2, s, xc - 2, ey - e / 2 - 1, ez - 6, 9, e + 2, 12, 'ecaille_clair')
+    for j in range(9):
+        ang = math.radians(-56 + j * 14)
         d = [math.cos(ang), 0, math.sin(ang)]
-        L = (28 + 4 * (3 - abs(j - 3))) * k
-        _, end = m.segment(a2, P(s, xc + 2, ey, ez), [s * d[0], 0, d[2]], L, 2.6, 2.6, 'ecaille')
+        L = (30 + 3 * (4 - abs(j - 4))) * k
+        _, end = m.segment(a2, P(s, xc + 2, ey, ez), [s * d[0], 0, d[2]], L, e, e, 'ecaille')
         m.horn(a2, end, [s * d[0], -0.1, d[2]], 7 * k, 2.2, 'griffe', bend=(0, -0.06, 0), parts=2)
         tips.append((s * end[0], end[2]))
     m.mirror_group(None)
@@ -83,7 +85,7 @@ def build(selle_visible=True):
             poly.append(t)
         poly += [(xc, ez + 4), (ex, ez + 3)]
         for s in (1, -1):
-            membrane(m, s, poly, [(pre + '1_' + cote(s), ex, xc), (pre + '2_' + cote(s), xc, xc + 200)], ey - 0.4, groupe='mb' + pre)
+            membrane(m, s, poly, [(pre + '1_' + cote(s), ex, xc), (pre + '2_' + cote(s), xc, xc + 400)], ey - 0.4, groupe='mb' + pre)
 
     # ------------------------------------------------------------------ cou dresse
     prev, pz = c, -22
@@ -153,18 +155,28 @@ def build(selle_visible=True):
         m.bone(n, prev, [0, y0, z0], [rx, 0, 0])
         troncon(m, n, y0, z0 - 1, z0 + L + 1, w, hh, 0.88, 'ecaille_clair')
         m.cube(n, [-w / 2 + 1.5, y0 - hh / 2 - 0.6, z0], [w - 3, 1.5, L * 0.92], 'ventre')
-        if i >= 5:
-            for k in range(0, L - 2, 4):
-                plume(m, n, [0, y0 + hh / 2 - 0.5, z0 + k], 0, 70, 3 + i * 0.6, 3, roll=90, mat='nageoire')
-        elif i % 2 == 0:
-            m.horn(n, [0, y0 + hh / 2 - 0.5, z0 + L / 2], [0, 1, 0.8], max(3, 8 - i * 0.6), max(1.6, 3.2 - i * 0.18), 'corne', parts=2)
+        # dorsale : une nageoire continue tout le long de la queue
+        haut = max(5, 15 - i * 1.0)
+        for k in range(0, L, 3):
+            plume(m, n, [0, y0 + hh / 2 - 0.8, z0 + k], 0, 58, haut, 3.6, roll=90, mat='nageoire')
+        for s in (1, -1):
+            m.mirror_group('q%d' % i)
+            # piquants rouges sur les flancs
+            m.horn(n, P(s, w / 2 - 1, y0 + hh * 0.15, z0 + L * 0.5), [s * 1, 0.25, 0.7], max(3, 9 - i * 0.6), max(1.4, 3 - i * 0.15), 'griffe', parts=2)
+            # collerettes : eventails de nageoires autour de la queue
+            if i in (1, 5, 8):
+                g = 1.0 if i == 1 else 0.8 if i == 5 else 0.6
+                for yaw, pitch in ((55, 30), (80, 12), (105, -6), (130, -20)):
+                    plume(m, n, P(s, w / 2 - 1.5, y0, z0 + 2), s * yaw, pitch, 18 * g, 8 * g, roll=s * -20, mat='nageoire')
+            m.mirror_group(None)
         prev, z0 = n, z0 + L
     q = prev
     # pointe en fer de lance : lame centrale et deux crochets
     m.horn(q, [0, y0, z0 - 1], [0, 0, 1], 10, 4, 'corne', bend=(0, 0.1, 0), parts=3)
     for s in (1, -1):
         m.mirror_group('lance')
-        plume(m, q, P(s, 1, y0, z0 - 8), s * 40, 0, 12, 7, mat='nageoire')
+        plume(m, q, P(s, 1, y0, z0 - 8), s * 40, 0, 18, 9, mat='nageoire')
+        plume(m, q, P(s, 1, y0, z0 - 6), s * 15, 20, 20, 8, mat='nageoire')
         m.mirror_group(None)
 
     if selle_visible:
