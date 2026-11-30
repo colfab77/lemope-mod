@@ -11,7 +11,7 @@ import commun  # noqa: F401
 import matieres
 from geo import Model
 from dragon import box, P, scale_bones
-from formes import cote, plume
+from formes import arrondir, troncon, cote, plume
 import feu
 
 NOM = 'dragon_glace'
@@ -49,9 +49,9 @@ def build(selle_visible=True):
     for k, (n, rx, w, hh) in enumerate(cous):
         m.bone(n, prev, [0, 88, pz], [rx, 0, 0])
         L = 18
-        m.cube(n, [-w / 2, 88 - hh / 2, pz - L - 1], [w, hh, L + 2], 'ecaille_clair')
-        m.cube(n, [-w / 2 + 2, 88 - hh / 2 - 2.5, pz - L], [w - 4, 3, L], 'ventre')
-        m.cube(n, [-w / 2 + 1.5, 88 + hh / 2 - 0.5, pz - L], [w - 3, 2, L], 'ecaille')
+        troncon(m, n, 88, pz + 1, pz - L - 1, w, hh, 0.86, 'ecaille_clair')
+        m.cube(n, [-w / 2 + 2.5, 88 - hh / 2 - 1, pz - L + 1], [w - 5, 2.5, L - 1], 'ventre')
+        m.cube(n, [-w / 2 + 2.5, 88 + hh / 2 - 1.2, pz - L + 1], [w - 5, 2, L - 1], 'ecaille')
         # criniere : plumes longues couchees vers l'arriere sur la nuque
         for j in range(2):
             z = pz - 5 - j * 9
@@ -137,9 +137,9 @@ def build(selle_visible=True):
     for i, (L, w, hh, rx) in enumerate(queues):
         n = 'queue%d' % (i + 1)
         m.bone(n, prev, [0, y0, z0], [rx, 0, 0])
-        m.cube(n, [-w / 2, y0 - hh / 2, z0 - 1], [w, hh, L + 2], 'ecaille_clair')
-        m.cube(n, [-w / 2 + 1.5, y0 - hh / 2 - 2, z0], [w - 3, 2.5, L], 'ventre')
-        m.cube(n, [-w / 2 + 1, y0 + hh / 2 - 0.5, z0], [w - 2, 1.5, L], 'ecaille')
+        troncon(m, n, y0, z0 - 1, z0 + L + 1, w, hh, 0.84, 'ecaille_clair')
+        m.cube(n, [-w / 2 + 2, y0 - hh / 2 - 0.8, z0], [w - 4, 2, L * 0.9], 'ventre')
+        m.cube(n, [-w / 2 + 2, y0 + hh / 2 - 1, z0], [w - 4, 1.5, L * 0.9], 'ecaille')
         for k in range(0, L - 4, 8):
             if i < 3:
                 eclat(m, n, [0, y0 + hh / 2 + 0.5, z0 + k + 3], [0, 1, 0.9], max(5, 11 - i * 2), max(2.4, 4.4 - i * 0.6))
@@ -159,7 +159,7 @@ def build(selle_visible=True):
 
     if selle_visible:
         feu.selle(m, c)
-    return m
+    return arrondir(m)
 
 
 if __name__ == '__main__':

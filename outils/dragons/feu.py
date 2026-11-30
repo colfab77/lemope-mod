@@ -12,7 +12,7 @@ import commun  # noqa: F401
 import matieres
 from geo import Model
 from dragon import box, P, scale_bones
-from formes import cote, membrane, plume, scallop
+from formes import arrondir, troncon, cote, membrane, plume, scallop
 
 NOM = 'dragon_feu'
 # hauteur des epaules (os des ailes) et du dos
@@ -32,7 +32,7 @@ def corps(m):
     m.cube(c, [-14, 67, 8], [28, 27, 26], 'ecaille_clair')
     m.cube(c, [-11, 94, 10], [22, 4, 22], 'ecaille')
     # poitrail bombe et plaques du ventre
-    m.cube(c, [-13, 66, -46], [26, 26, 5], 'ventre')
+    m.cube(c, [-11, 66, -45], [22, 24, 4], 'ventre')
     m.cube(c, [-12, 58.5, -42], [24, 4, 30], 'ventre')
     m.cube(c, [-11, 61.5, -12], [22, 4, 22], 'ventre')
     m.cube(c, [-10, 64.5, 8], [20, 3, 24], 'ventre')
@@ -169,9 +169,9 @@ def build(selle_visible=True):
     for k, (n, rx, w, hh) in enumerate(cous):
         m.bone(n, prev, [0, 88, pz], [rx, 0, 0])
         L = 26
-        m.cube(n, [-w / 2, 88 - hh / 2, pz - L - 1], [w, hh, L + 2], 'ecaille_clair')
-        m.cube(n, [-w / 2 + 2, 88 - hh / 2 - 2.5, pz - L], [w - 4, 3, L], 'ventre')
-        m.cube(n, [-w / 2 + 1.5, 88 + hh / 2 - 0.5, pz - L], [w - 3, 2, L], 'ecaille')
+        troncon(m, n, 88, pz + 1, pz - L - 1, w, hh, 0.86, 'ecaille_clair')
+        m.cube(n, [-w / 2 + 2.5, 88 - hh / 2 - 1, pz - L + 1], [w - 5, 2.5, L - 1], 'ventre')
+        m.cube(n, [-w / 2 + 2.5, 88 + hh / 2 - 1.2, pz - L + 1], [w - 5, 2, L - 1], 'ecaille')
         for j in range(3):
             z = pz - 6 - j * 8
             m.horn(n, [0, 88 + hh / 2 + 1, z], [0, 1, 0.6], 10 - k * 1.5 - j * 0.6, 4 - k * 0.4, 'corne', bend=(0, -0.05, 0.08), parts=3)
@@ -190,9 +190,10 @@ def build(selle_visible=True):
     z0 = pz  # -118
     m.cube(h, [-11, 79, z0 - 22], [22, 19, 24], 'ecaille_clair')          # crane
     m.cube(h, [-9, 97, z0 - 20], [18, 3, 18], 'ecaille')
-    m.cube(h, [-8.5, 80, z0 - 48], [17, 12, 28], 'ecaille_clair')         # museau
-    m.cube(h, [-6.5, 92, z0 - 46], [13, 3, 24], 'ecaille')
-    m.cube(h, [-7, 81, z0 - 52], [14, 10, 5], 'ecaille')                  # bout du museau
+    m.cube(h, [-8.5, 80, z0 - 34], [17, 12.5, 14], 'ecaille_clair')       # museau, qui s'affine vers l'avant
+    m.cube(h, [-7.5, 80, z0 - 48], [15, 11, 15], 'ecaille_clair')
+    m.cube(h, [-6, 91, z0 - 46], [12, 3, 24], 'ecaille', pivot=[0, 93, z0 - 22], rotation=[-4, 0, 0])
+    m.cube(h, [-6.5, 80.5, z0 - 52], [13, 9.5, 5], 'ecaille')             # bout du museau
     m.cube(h, [-4, 86, z0 - 53], [8, 4, 1.5], 'ecaille_sombre')
     for s in (1, -1):
         m.mirror_group('visage')
@@ -255,9 +256,9 @@ def build(selle_visible=True):
     for i, (L, w, hh, rx) in enumerate(queues):
         n = 'queue%d' % (i + 1)
         m.bone(n, prev, [0, y0, z0], [rx, 0, 0])
-        m.cube(n, [-w / 2, y0 - hh / 2, z0 - 1], [w, hh, L + 2], 'ecaille_clair')
-        m.cube(n, [-w / 2 + 1.5, y0 - hh / 2 - 2, z0], [w - 3, 2.5, L], 'ventre')
-        m.cube(n, [-w / 2 + 1, y0 + hh / 2 - 0.5, z0], [w - 2, 1.5, L], 'ecaille')
+        troncon(m, n, y0, z0 - 1, z0 + L + 1, w, hh, 0.84, 'ecaille_clair')
+        m.cube(n, [-w / 2 + 2, y0 - hh / 2 - 0.8, z0], [w - 4, 2, L * 0.9], 'ventre')
+        m.cube(n, [-w / 2 + 2, y0 + hh / 2 - 1, z0], [w - 4, 1.5, L * 0.9], 'ecaille')
         for k in range(0, L - 4, 7):
             m.horn(n, [0, y0 + hh / 2 + 0.5, z0 + k + 3], [0, 1, 0.8], max(4, 10 - i * 1.6), max(2, 4.2 - i * 0.5), 'corne', parts=2)
         prev, z0 = n, z0 + L
@@ -276,7 +277,7 @@ def build(selle_visible=True):
         plume(m, q5 if zz > 140 else q4, [0, y0 + 3, zz], 0, p, L, 10, roll=90)
     if selle_visible:
         selle(m, c)
-    return m
+    return arrondir(m)
 
 
 if __name__ == '__main__':
