@@ -733,8 +733,16 @@
   "item.lemopemodv2.dragon_acier_spawn_egg": "Œuf du Dragon d'Acier",
   "entity.lemopemodv2.dragon_jungle": "Dragon de la Jungle",
   "item.lemopemodv2.dragon_jungle_spawn_egg": "Œuf du Dragon de la Jungle",
-  "entity.lemopemodv2.dragon_sable": "Dragon de Sable",
-  "item.lemopemodv2.dragon_sable_spawn_egg": "Œuf du Dragon de Sable",
+  "entity.lemopemodv2.dragon_sable": "Dragon des Dunes",
+  "item.lemopemodv2.dragon_sable_spawn_egg": "Œuf du Dragon des Dunes",
   "entity.lemopemodv2.dragon_eau": "Dragon d'Eau",
-  "item.lemopemodv2.dragon_eau_spawn_egg": "Œuf du Dragon d'Eau"
+  "item.lemopemodv2.dragon_eau_spawn_egg": "Œuf du Dragon d'Eau",
+  "entity.lemopemodv2.dragon_vouivre": "Vouivre",
+  "item.lemopemodv2.dragon_vouivre_spawn_egg": "Œuf de Vouivre",
+  "entity.lemopemodv2.dragon_wyverne": "Wyverne d'orage",
+  "item.lemopemodv2.dragon_wyverne_spawn_egg": "Œuf de Wyverne d'orage",
+  "entity.lemopemodv2.dragon_dore": "Dragon de Sable",
+  "item.lemopemodv2.dragon_dore_spawn_egg": "Œuf du Dragon de Sable",
+  "entity.lemopemodv2.dragon_simoun": "Simoun",
+  "item.lemopemodv2.dragon_simoun_spawn_egg": "Œuf de Simoun"
 }

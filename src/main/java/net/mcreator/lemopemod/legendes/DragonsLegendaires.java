@@ -33,7 +33,19 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.0F, 4.2F).build("dragon_sable");
 	public static final EntityType<DragonEau> dragon_eau = EntityType.Builder.<DragonEau>create(DragonEau::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(4.5F, 2.8F).build("dragon_eau");
+	public static final EntityType<DragonVouivre> dragon_vouivre = EntityType.Builder.<DragonVouivre>create(DragonVouivre::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(2.6F, 2.4F).build("dragon_vouivre");
+	public static final EntityType<DragonWyverne> dragon_wyverne = EntityType.Builder.<DragonWyverne>create(DragonWyverne::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(3.2F, 3.8F).build("dragon_wyverne");
+	public static final EntityType<DragonDore> dragon_dore = EntityType.Builder.<DragonDore>create(DragonDore::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.0F, 4.2F).build("dragon_dore");
+	public static final EntityType<DragonSimoun> dragon_simoun = EntityType.Builder.<DragonSimoun>create(DragonSimoun::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.3F, 4.0F).build("dragon_simoun");
 	static {
+		dragon_simoun.setRegistryName("dragon_simoun");
+		dragon_dore.setRegistryName("dragon_dore");
+		dragon_wyverne.setRegistryName("dragon_wyverne");
+		dragon_vouivre.setRegistryName("dragon_vouivre");
 		dragon_eau.setRegistryName("dragon_eau");
 		dragon_sable.setRegistryName("dragon_sable");
 		dragon_jungle.setRegistryName("dragon_jungle");
@@ -67,6 +79,18 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> dragon_eau);
 		elements.items.add(() -> new SpawnEggItem(dragon_eau, 0x0E1620, 0x3CE6D2, new Item.Properties().group(MajbiomeItemGroup.tab))
 				.setRegistryName("dragon_eau_spawn_egg"));
+		elements.entities.add(() -> dragon_vouivre);
+		elements.items.add(() -> new SpawnEggItem(dragon_vouivre, 0x120E18, 0xFF2030, new Item.Properties().group(MajbiomeItemGroup.tab))
+				.setRegistryName("dragon_vouivre_spawn_egg"));
+		elements.entities.add(() -> dragon_wyverne);
+		elements.items.add(() -> new SpawnEggItem(dragon_wyverne, 0x1A1E26, 0x9ADCFF, new Item.Properties().group(MajbiomeItemGroup.tab))
+				.setRegistryName("dragon_wyverne_spawn_egg"));
+		elements.entities.add(() -> dragon_dore);
+		elements.items.add(() -> new SpawnEggItem(dragon_dore, 0xC4922C, 0x8A1418, new Item.Properties().group(MajbiomeItemGroup.tab))
+				.setRegistryName("dragon_dore_spawn_egg"));
+		elements.entities.add(() -> dragon_simoun);
+		elements.items.add(() -> new SpawnEggItem(dragon_simoun, 0x5A3420, 0xE07A2C, new Item.Properties().group(MajbiomeItemGroup.tab))
+				.setRegistryName("dragon_simoun_spawn_egg"));
 	}
 
 	private static class Attributs {
@@ -76,6 +100,22 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 					.createMutableAttribute(Attributes.MAX_HEALTH, 360).createMutableAttribute(Attributes.ARMOR, 12)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 16)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(dragon_simoun, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.34)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 240).createMutableAttribute(Attributes.ARMOR, 9)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 3).createMutableAttribute(Attributes.ATTACK_DAMAGE, 14)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.7).create());
+			event.put(dragon_dore, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 320).createMutableAttribute(Attributes.ARMOR, 12)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 4).createMutableAttribute(Attributes.ATTACK_DAMAGE, 16)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(dragon_wyverne, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.34)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 220).createMutableAttribute(Attributes.ARMOR, 9)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 3).createMutableAttribute(Attributes.ATTACK_DAMAGE, 13)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.7).create());
+			event.put(dragon_vouivre, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 240).createMutableAttribute(Attributes.ARMOR, 10)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 3).createMutableAttribute(Attributes.ATTACK_DAMAGE, 14)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 44).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.8).create());
 			event.put(dragon_eau, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.22)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 420).createMutableAttribute(Attributes.ARMOR, 12)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 20)

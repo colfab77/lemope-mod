@@ -99,6 +99,68 @@ PALETTES = {
     },
     # Dragon de sable : bronze noirci et or terni, cornes d'obsidienne aux pointes d'os,
     # membranes ambre sombre veinees d'or, yeux d'or en fusion
+    # Dragon de Sable : or vieilli, taches noires, cornes de belier rouge sang, membranes creme bordees de rouge
+    'dore': {
+        'ecaille': (150, 104, 30),
+        'ecaille_clair': (196, 146, 44),
+        'ecaille_sombre': (46, 28, 12),
+        'ventre': (196, 160, 92),
+        'ventre_sombre': (170, 140, 84),
+        'corne': (128, 20, 24),
+        'corne_pointe': (52, 8, 10),
+        'griffe': (110, 18, 20),
+        'membrane': (214, 176, 96),
+        'membrane_bord': (150, 36, 26),
+        'veine': (255, 110, 50),
+        'nageoire': (220, 184, 104),
+        'plume': (190, 130, 40),
+        'plume_milieu': (220, 170, 70),
+        'plume_pointe': (255, 220, 120),
+        'dent': (236, 224, 196),
+        'bouche': (110, 20, 22),
+        'langue': (160, 40, 40),
+        'magma': (255, 120, 50),
+        'magma_vif': (255, 220, 140),
+        'oeil': (255, 70, 40),
+        'cuir_selle': (70, 40, 26),
+        'tissu_selle': (110, 22, 20),
+        'or_selle': (236, 196, 90),
+        'masque': (128, 20, 24),
+        'cristal': (255, 60, 40),
+        'acier': (120, 100, 70),
+        'lame': (128, 20, 24),
+    },
+    # Simoun : dragon du desert a plumes, cuir brun, bec et cornes d'or, plumes orange a pointe blanche
+    'simoun': {
+        'ecaille': (78, 46, 28),
+        'ecaille_clair': (110, 66, 40),
+        'ecaille_sombre': (34, 20, 12),
+        'ventre': (160, 112, 72),
+        'ventre_sombre': (120, 82, 52),
+        'corne': (206, 164, 34),
+        'corne_pointe': (255, 228, 110),
+        'griffe': (214, 172, 40),
+        'membrane': (180, 80, 30),
+        'membrane_bord': (240, 236, 226),
+        'veine': (255, 160, 60),
+        'nageoire': (200, 96, 36),
+        'plume': (176, 70, 26),
+        'plume_milieu': (226, 124, 48),
+        'plume_pointe': (246, 242, 232),
+        'dent': (240, 230, 210),
+        'bouche': (120, 36, 40),
+        'langue': (190, 80, 90),
+        'magma': (255, 170, 60),
+        'magma_vif': (255, 236, 160),
+        'oeil': (255, 190, 60),
+        'cuir_selle': (60, 36, 22),
+        'tissu_selle': (30, 60, 90),
+        'or_selle': (226, 186, 70),
+        'masque': (206, 164, 34),
+        'cristal': (255, 200, 80),
+        'acier': (120, 100, 70),
+        'lame': (226, 124, 48),
+    },
     'sable': {
         'ecaille': (46, 34, 22),
         'ecaille_clair': (96, 70, 38),
@@ -160,6 +222,68 @@ PALETTES = {
         'lame': (40, 80, 100),
         'nageoire': (20, 40, 56),
     },
+    # Vouivre : serpent aile noir a reflets violets, membranes pourpres veinees de venin, escarboucle rouge au front
+    'vouivre': {
+        'ecaille': (18, 14, 24),
+        'ecaille_clair': (62, 46, 80),
+        'ecaille_sombre': (8, 6, 12),
+        'ventre': (70, 62, 54),
+        'ventre_sombre': (46, 40, 36),
+        'corne': (24, 20, 28),
+        'corne_pointe': (210, 196, 200),
+        'griffe': (16, 12, 18),
+        'membrane': (52, 16, 46),
+        'membrane_bord': (20, 6, 18),
+        'veine': (170, 255, 90),
+        'plume': (40, 20, 50),
+        'plume_milieu': (90, 40, 100),
+        'plume_pointe': (170, 255, 90),
+        'dent': (226, 220, 200),
+        'bouche': (70, 20, 40),
+        'langue': (120, 30, 70),
+        'magma': (160, 255, 80),
+        'magma_vif': (220, 255, 170),
+        'oeil': (190, 255, 90),
+        'cuir_selle': (44, 30, 30),
+        'tissu_selle': (60, 16, 50),
+        'or_selle': (170, 150, 110),
+        'masque': (120, 110, 120),
+        'cristal': (255, 30, 40),
+        'acier': (80, 76, 90),
+        'lame': (60, 40, 80),
+        'nageoire': (52, 16, 46),
+    },
+    # Wyverne d'orage : ardoise et fer noirci, membranes gris d'orage veinees d'eclairs bleu-blanc
+    'orage': {
+        'ecaille': (26, 30, 38),
+        'ecaille_clair': (58, 64, 78),
+        'ecaille_sombre': (10, 12, 16),
+        'ventre': (84, 88, 96),
+        'ventre_sombre': (56, 60, 68),
+        'corne': (22, 24, 30),
+        'corne_pointe': (214, 222, 236),
+        'griffe': (16, 18, 22),
+        'membrane': (40, 46, 60),
+        'membrane_bord': (14, 16, 24),
+        'veine': (150, 210, 255),
+        'plume': (30, 36, 50),
+        'plume_milieu': (70, 84, 110),
+        'plume_pointe': (190, 230, 255),
+        'dent': (220, 222, 226),
+        'bouche': (50, 30, 50),
+        'langue': (90, 50, 80),
+        'magma': (140, 200, 255),
+        'magma_vif': (230, 246, 255),
+        'oeil': (190, 230, 255),
+        'cuir_selle': (44, 36, 32),
+        'tissu_selle': (30, 40, 70),
+        'or_selle': (180, 186, 196),
+        'masque': (130, 136, 148),
+        'cristal': (160, 215, 255),
+        'acier': (80, 86, 98),
+        'lame': (70, 84, 110),
+        'nageoire': (40, 46, 60),
+    },
     # Dragon de la jungle : vert mousse et brun de sous-bois en taches de camouflage, cornes jaunes,
     # nageoires veinees de jaune, yeux de reptile ambre ; lueurs bioluminescentes discretes
     'jungle': {
@@ -213,6 +337,8 @@ PLAQUES_LUMINEUSES = [True]
 LUEUR_PLUMES = [0.8]
 # taches de camouflage sur les ecailles
 CAMO = [False]
+# taches noires (leopard) sur les ecailles
+TACHES = [False]
 # hauteurs (px) entre lesquelles on assombrit vers le bas : (bas, haut)
 HAUTEUR = [0.0, 110.0]
 
@@ -222,6 +348,7 @@ def palette(nom):
     texture.PAL.update(P)
     texture.GLOW.update(GLOW_MATS)
     CAMO[0] = False
+    TACHES[0] = False
     HAUTEUR[:] = [0.0, 110.0]
     # couleurs des lueurs : on les reprend de la palette (elles changent selon le dragon)
 
@@ -295,6 +422,9 @@ def paint_face(img, glow, c, f, u, v, w, h):
             brun = (nc < 0.32)
             col = np.where(sombre[..., None], col * 0.5, col)
             col = np.where(brun[..., None], col * 0.45 + np.array([96, 74, 40.0]) * 0.55, col)
+        if TACHES[0]:
+            nt = noise2(w, h, c.seed * 23 + 11, 5.0)
+            col = np.where((nt > 0.8)[..., None], col * 0.18, col)
         if BRAISE[0] > 0 and side and w >= 6 and h >= 6:
             # fissures de braise entre les ecailles (lueur)
             fis = np.abs(np.sin(xx * 0.55 + yy * 0.9 + noise2(w, h, c.seed * 5 + 1, 2.2) * 7)) < 0.09
