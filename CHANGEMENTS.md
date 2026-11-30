@@ -600,3 +600,12 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Le Wylkroms (et son chevalier, son squelettique et le Char de Wylkroms) reçoit la même retouche que les dragons légendaires :
   arêtes chanfreinées sur tout le corps, queue qui s'affine en pièces successives, peau sans quadrillage noir avec une ombre continue
   du dos (sombre) au ventre (clair) et des taches douces. Silhouette, couleurs et animations inchangées.
+
+## Dragons légendaires : le Dragon d'Eau
+- Nouveau **Dragon d'Eau** (œuf d'apparition) : léviathan des abysses entre la baleine et le mosasaure. Corps de cétacé massif,
+  ventre plissé, bernacles, taches bioluminescentes, immenses nageoires de baleine à bosse (bordées de tubercules) qui lui servent d'ailes,
+  tête de crocodile géant à la mâchoire très longue et très large hérissée de dents, queue de mosasaure et caudale en croissant.
+- Lent à terre (il rampe sur ses nageoires), très rapide dans l'eau : sous l'eau on le pilote comme en vol (regard, Espace pour monter,
+  Ctrl pour descendre) et le cavalier respire et voit sous l'eau. Il vole au ras des vagues en battant ses nageoires.
+- Pouvoirs : trombe d'eau qui repousse et éteint les feux, coup de queue en raz-de-marée, déluge en vol.
+- Apprivoisement : morue, saumon, algues, poissons tropicaux, poissons-globes, cristaux de prismarine, coquille de nautile, cœur de la mer.

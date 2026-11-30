@@ -31,7 +31,10 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(1).size(2.2F, 2.0F).build("dragon_jungle");
 	public static final EntityType<DragonSable> dragon_sable = EntityType.Builder.<DragonSable>create(DragonSable::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.0F, 4.2F).build("dragon_sable");
+	public static final EntityType<DragonEau> dragon_eau = EntityType.Builder.<DragonEau>create(DragonEau::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(4.5F, 2.8F).build("dragon_eau");
 	static {
+		dragon_eau.setRegistryName("dragon_eau");
 		dragon_sable.setRegistryName("dragon_sable");
 		dragon_jungle.setRegistryName("dragon_jungle");
 		dragon_acier.setRegistryName("dragon_acier");
@@ -61,6 +64,9 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> dragon_sable);
 		elements.items.add(() -> new SpawnEggItem(dragon_sable, 0x2E2216, 0xE2B050, new Item.Properties().group(MajbiomeItemGroup.tab))
 				.setRegistryName("dragon_sable_spawn_egg"));
+		elements.entities.add(() -> dragon_eau);
+		elements.items.add(() -> new SpawnEggItem(dragon_eau, 0x0E1620, 0x3CE6D2, new Item.Properties().group(MajbiomeItemGroup.tab))
+				.setRegistryName("dragon_eau_spawn_egg"));
 	}
 
 	private static class Attributs {
@@ -70,6 +76,10 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 					.createMutableAttribute(Attributes.MAX_HEALTH, 360).createMutableAttribute(Attributes.ARMOR, 12)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 16)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(dragon_eau, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.22)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 420).createMutableAttribute(Attributes.ARMOR, 12)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 20)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
 			event.put(dragon_sable, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 300).createMutableAttribute(Attributes.ARMOR, 12)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 4).createMutableAttribute(Attributes.ATTACK_DAMAGE, 15)

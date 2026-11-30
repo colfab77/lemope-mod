@@ -35,6 +35,7 @@ public class DragonLegendeRendu {
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_acier, m -> new Rendu<DragonAcier>(m, "dragon_acier", 4.0F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_jungle, m -> new Rendu<DragonJungle>(m, "dragon_jungle", 1.6F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_sable, m -> new Rendu<DragonSable>(m, "dragon_sable", 2.5F));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_eau, m -> new Rendu<DragonEau>(m, "dragon_eau", 3.5F));
 	}
 
 	@OnlyIn(Dist.CLIENT)
