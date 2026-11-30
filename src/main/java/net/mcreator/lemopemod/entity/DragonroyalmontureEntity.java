@@ -124,6 +124,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 
 		private final AnimationFactory factory = new AnimationFactory(this);
 		private int souffleAnim;
+		private int souffleReste;
 		private int recharge;
 		private boolean frappe;
 		private long debutFrappe;
@@ -710,43 +711,133 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			this.recharge = Math.max(this.recharge, 12);
 		}
 
-		/** Souffle d'ames : cone de flammes devant le dragon (ne brule pas les blocs). */
+		/** Lance-flammes d'ames : un long jet de flammes, tenu environ 2,5 secondes, qui suit le regard du cavalier. */
 		public void souffler() {
 			if (this.world.isRemote || this.recharge > 0 || !estMontable())
 				return;
-			this.recharge = 40;
-			Entity cavalier = this.getControllingPassenger();
-			Vector3d dir = (cavalier != null ? cavalier.getLookVec() : this.getLookVec()).normalize();
-			souffleVers(dir);
+			this.recharge = 100;
+			lancerFlammes(50);
 		}
 
-		private void souffleVers(Vector3d dir) {
+		private void lancerFlammes(int ticks) {
+			this.souffleReste = ticks;
+			this.world.setEntityState(this, SOUFFLE);
+		}
+
+		/** Portee du jet : de 24 blocs (jeune) a 48 blocs (adulte). */
+		private double porteeFlammes() {
+			return 20 + 28 * croissance();
+		}
+
+		private Vector3d boucheFlammes(Vector3d dir) {
+			return this.getPositionVec().add(0, 90 / 16.0 * echelle(), 0).add(new Vector3d(dir.x, 0, dir.z).normalize().scale(130 / 16.0 * echelle()));
+		}
+
+		/** Ou il crache : la ou regarde le cavalier ; seul, vers sa cible ; sinon droit devant. */
+		private Vector3d directionFlammes() {
+			Entity cavalier = this.getControllingPassenger();
+			if (cavalier != null)
+				return cavalier.getLookVec().normalize();
+			LivingEntity cible = this.getAttackTarget();
+			if (cible != null && cible.isAlive())
+				return cible.getPositionVec().add(0, cible.getHeight() / 2, 0).subtract(this.getPositionVec().add(0, 90 / 16.0 * echelle(), 0))
+						.normalize();
+			return this.getLookVec().normalize();
+		}
+
+		/** Un tick de jet : traînée de flammes visible sur toute la portée, et brûlure de ce qui est dedans. */
+		private void jetDeFlammes() {
 			ServerWorld sw = (ServerWorld) this.world;
-			float s = echelle();
-			Vector3d bouche = this.getPositionVec().add(0, 90 / 16.0 * s, 0)
-					.add(new Vector3d(dir.x, 0, dir.z).normalize().scale(130 / 16.0 * s));
-			double portee = 6 + 12 * croissance();
-			for (int i = 0; i < 40; i++) {
-				double t = this.rand.nextDouble() * portee;
+			Vector3d dir = directionFlammes();
+			Vector3d bouche = boucheFlammes(dir);
+			double portee = porteeFlammes();
+			for (double t = 0; t < portee; t += 1.1) {
 				Vector3d p = bouche.add(dir.scale(t));
-				double r = 0.2 + t * 0.25;
-				sw.spawnParticle(i % 3 == 0 ? ParticleTypes.SOUL : ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 2, r * 0.5, r * 0.5, r * 0.5, 0.02);
+				double r = 0.1 + t * 0.03;
+				sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 2, r, r, r, 0.01);
+				if (((int) t) % 3 == 0)
+					sw.spawnParticle(ParticleTypes.FLAME, p.x, p.y, p.z, 1, r, r, r, 0.01);
 			}
-			this.world.playSound(null, this.getPosX(), this.getPosY(), this.getPosZ(), SoundEvents.ENTITY_ENDER_DRAGON_SHOOT, SoundCategory.NEUTRAL,
-					1.5F, 0.7F);
-			AxisAlignedBB zone = new AxisAlignedBB(bouche, bouche).grow(portee + 2);
-			float degats = 6 + 10 * croissance();
+			if (this.souffleReste % 10 == 0)
+				this.world.playSound(null, this.getPosX(), this.getPosY(), this.getPosZ(), SoundEvents.ENTITY_BLAZE_SHOOT, SoundCategory.NEUTRAL, 2.0F, 0.6F);
+			if (this.souffleReste % 5 != 0)
+				return;
+			float degats = 3 + 5 * croissance();
+			AxisAlignedBB zone = new AxisAlignedBB(bouche, bouche.add(dir.scale(portee))).grow(3);
 			for (LivingEntity cible : this.world.getEntitiesWithinAABB(LivingEntity.class, zone)) {
 				if (estAmi(cible))
 					continue;
 				Vector3d vers = cible.getPositionVec().add(0, cible.getHeight() / 2, 0).subtract(bouche);
-				double d = vers.length();
-				if (d > portee || d < 0.01 || vers.normalize().dotProduct(dir) < 0.85)
+				double t = vers.dotProduct(dir);
+				if (t < 0 || t > portee)
+					continue;
+				double ecart = vers.subtract(dir.scale(t)).length();
+				if (ecart > 1.2 + t * 0.07 + cible.getWidth() / 2)
 					continue;
 				if (cible.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), degats))
-					cible.setFire(4);
+					cible.setFire(5);
 			}
-			this.world.setEntityState(this, SOUFFLE);
+		}
+
+		// ------------------------------------------------------------ attaque aerienne : recul, piqué en crachant, remontee
+		/** 0 rien, 1 prend du recul en montant, 2 pique en crachant, 3 remonte. */
+		private int phaseAir, phaseTick;
+
+		private void attaqueAerienne(LivingEntity cible) {
+			setVole(true);
+			this.setNoGravity(true);
+			this.fallDistance = 0;
+			this.getNavigator().clearPath();
+			Vector3d pos = this.getPositionVec();
+			Vector3d tpos = cible.getPositionVec().add(0, cible.getHeight() / 2, 0);
+			Vector3d vers = tpos.subtract(pos);
+			double d = vers.length();
+			phaseTick++;
+			Vector3d voulu;
+			if (this.phaseAir == 0) {
+				this.phaseAir = 1;
+				this.phaseTick = 0;
+			}
+			if (this.phaseAir == 1) {
+				Vector3d h = new Vector3d(-vers.x, 0, -vers.z);
+				h = h.lengthSquared() < 1.0E-4 ? new Vector3d(1, 0, 0) : h.normalize();
+				Vector3d but = tpos.add(h.scale(24 + 8 * echelle())).add(0, 12 + 4 * echelle(), 0);
+				Vector3d dir = but.subtract(pos);
+				double l = Math.max(0.01, dir.length());
+				voulu = dir.scale(Math.min(0.9, l * 0.2) / l);
+				if (l < 6 || this.phaseTick > 100) {
+					this.phaseAir = 2;
+					this.phaseTick = 0;
+					if (this.souffleReste <= 0)
+						lancerFlammes(70);
+				}
+			} else if (this.phaseAir == 2) {
+				voulu = vers.scale(1.0 / Math.max(0.01, d)).scale(1.0 + 0.3 * echelle());
+				if (this.souffleReste < 20)
+					this.souffleReste = 20; // il crache tout le long du piqué
+				if (d < 5 || this.phaseTick > 70) {
+					this.phaseAir = 3;
+					this.phaseTick = 0;
+					this.souffleReste = 0;
+				}
+			} else {
+				Vector3d h = new Vector3d(vers.x, 0, vers.z);
+				h = h.lengthSquared() < 1.0E-4 ? new Vector3d(0, 0, 0) : h.normalize().scale(0.4);
+				voulu = new Vector3d(h.x, 0.7, h.z);
+				if (this.phaseTick > 25) {
+					this.phaseAir = 1;
+					this.phaseTick = 0;
+				}
+			}
+			this.setMotion(this.getMotion().scale(0.7).add(voulu.scale(0.3)));
+			this.move(net.minecraft.entity.MoverType.SELF, this.getMotion());
+			Vector3d regard = this.phaseAir == 3 ? this.getMotion() : vers;
+			if (regard.x * regard.x + regard.z * regard.z > 0.04) {
+				float yaw = (float) (MathHelper.atan2(regard.z, regard.x) * (180F / Math.PI)) - 90F;
+				this.rotationYaw = this.rotationYaw + MathHelper.clamp(MathHelper.wrapDegrees(yaw - this.rotationYaw), -15F, 15F);
+				this.renderYawOffset = this.rotationYaw;
+				this.rotationYawHead = this.rotationYaw;
+			}
 		}
 
 		@Override
@@ -764,7 +855,28 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 				setAge(getAge() + 20);
 			if (getCombat() == PASSIF && this.getAttackTarget() != null)
 				this.setAttackTarget(null);
-			if (!this.isBeingRidden()) {
+			if (this.souffleReste > 0) {
+				this.souffleReste--;
+				jetDeFlammes();
+			}
+			// plus de vie en grandissant, et il se soigne doucement quand on ne le frappe plus
+			if (this.ticksExisted % 20 == 0) {
+				double pvMax = 150 + 650 * croissance();
+				if (Math.abs(this.getAttribute(Attributes.MAX_HEALTH).getBaseValue() - pvMax) > 0.5) {
+					float rapport = this.getHealth() / this.getMaxHealth();
+					this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(pvMax);
+					this.setHealth((float) (pvMax * rapport));
+				} else if (this.getHealth() < this.getMaxHealth() && this.hurtTime == 0 && this.getAttackTarget() == null) {
+					this.heal(2 + 4 * croissance());
+				}
+			}
+			LivingEntity cibleAir = this.getAttackTarget();
+			boolean raid = !this.isBeingRidden() && cibleAir != null && cibleAir.isAlive() && estMontable() && getCombat() != PASSIF
+					&& getMode() != RESTER && croissance() >= 0.4F && this.getDistanceSq(cibleAir) < 70 * 70;
+			if (raid) {
+				attaqueAerienne(cibleAir);
+			} else if (!this.isBeingRidden()) {
+				this.phaseAir = 0;
 				if (getMode() == RESTER) {
 					this.getNavigator().clearPath();
 					this.setMotion(0, this.getMotion().y, 0);
@@ -774,15 +886,6 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 					suivreEnVol();
 				else if (vole() || this.hasNoGravity())
 					atterrir();
-			}
-			// crache son souffle sur ses ennemis quand personne ne le monte
-			LivingEntity cible = this.getAttackTarget();
-			if (!this.isBeingRidden() && cible != null && cible.isAlive() && this.recharge == 0 && estMontable() && getMode() != RESTER
-					&& this.getDistanceSq(cible) < 16 * 16 && this.canEntityBeSeen(cible)) {
-				this.recharge = 80;
-				this.faceEntity(cible, 360, 360);
-				souffleVers(cible.getPositionVec().add(0, cible.getHeight() / 2, 0).subtract(this.getPositionVec().add(0, 90 / 16.0 * echelle(), 0))
-						.normalize());
 			}
 		}
 

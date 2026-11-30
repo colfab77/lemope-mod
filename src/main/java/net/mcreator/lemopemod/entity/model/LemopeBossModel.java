@@ -54,6 +54,10 @@ public class LemopeBossModel<T extends LivingEntity & IAnimatable> extends Anima
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public void setCustomAnimations(T animatable, int instanceId, AnimationEvent animationEvent) {
 		super.setCustomAnimations(animatable, instanceId, animationEvent);
+		// papillons : les sacoches ne se voient que si le papillon en porte
+		IBone sacoches = this.getAnimationProcessor().getBone("sacoches");
+		if (sacoches != null)
+			sacoches.setHidden(!net.mcreator.lemopemod.papillon.PapillonGestion.aSacoches(animatable));
 		if (animatable.getHealth() <= 0)
 			return;
 		List<EntityModelData> extra = animationEvent.getExtraDataOfType(EntityModelData.class);

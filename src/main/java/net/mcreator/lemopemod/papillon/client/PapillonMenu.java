@@ -95,9 +95,13 @@ public class PapillonMenu {
 				PapillonOrdres.ordonner(this.cible.getEntityId(), PapillonGestion.RAPPEL);
 				this.closeScreen();
 			}));
-			this.addButton(new Button(x - 110, bas + 24, 108, 20, new StringTextComponent("< Précédent"), b -> voisin(-1)));
-			this.addButton(new Button(x + 2, bas + 24, 108, 20, new StringTextComponent("Suivant >"), b -> voisin(1)));
-			this.addButton(new Button(x - 110, bas + 48, 220, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+			this.addButton(new Button(x - 110, bas + 24, 220, 20, new StringTextComponent("Ouvrir les sacoches"), b -> {
+				PapillonOrdres.ordonner(this.cible.getEntityId(), PapillonGestion.SACOCHES);
+				this.closeScreen();
+			}));
+			this.addButton(new Button(x - 110, bas + 48, 108, 20, new StringTextComponent("< Précédent"), b -> voisin(-1)));
+			this.addButton(new Button(x + 2, bas + 48, 108, 20, new StringTextComponent("Suivant >"), b -> voisin(1)));
+			this.addButton(new Button(x - 110, bas + 72, 220, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
 			textes();
 		}
 

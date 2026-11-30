@@ -11,26 +11,15 @@ import java.util.EnumSet;
  * (ou de son poste de garde), n'attaque jamais un allié, et le dragon en mode Passif oublie ses cibles.
  * Ne prend aucun contrôle (pas de drapeau) : tourne à côté des autres comportements.
  */
-public class GoalLaisse extends Goal {
-	private final MobEntity mob;
-
-	public GoalLaisse(MobEntity mob) {
-		this.mob = mob;
-		this.setMutexFlags(EnumSet.noneOf(Goal.Flag.class));
+public class GoalLaisse {
+	private GoalLaisse() {
 	}
 
-	@Override
-	public boolean shouldExecute() {
-		return mob.getAttackTarget() != null;
-	}
-
-	@Override
-	public boolean shouldContinueExecuting() {
-		return false;
-	}
-
-	@Override
-	public void startExecuting() {
+	/**
+	 * Appelé avant l'IA (événement de mise à jour), jamais pendant : effacer la cible au milieu du tick faisait planter
+	 * le but d'attaque (NullPointerException dans LookController).
+	 */
+	public static void verifier(MobEntity mob) {
 		LivingEntity cible = mob.getAttackTarget();
 		if (cible == null)
 			return;
