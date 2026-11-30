@@ -95,12 +95,12 @@
    "mob": "grand_vautour"
   },
   {
-   "titre": "Ses plateformes",
+   "titre": "Ses nacelles",
    "texte": [
-    "Tour : un guetteur voit de très loin.",
-    "Fort : le général et ses tireurs.",
-    "Logistique : barils de poudre largués.",
-    "Militaire : deux balistes."
+    "Tour : guetteur. Fort : général.",
+    "Logistique : barils largués.",
+    "Militaire : balistes.",
+    "Les rats en combinent jusqu'à 2."
    ]
   },
   {
@@ -120,9 +120,9 @@
   {
    "titre": "Ton grand vautour",
    "texte": [
-    "Œuf rare. Planche + clic droit : change de plateforme.",
-    "Accroupi + clic droit : coffre (3 rangées en logistique).",
-    "Tes amis montent sur la plateforme."
+    "Œuf rare. Planche + clic droit : change de nacelles (ou toutes réunies !).",
+    "Accroupi + clic droit : coffre.",
+    "Tes amis montent dessus."
    ],
    "objets": [
     "oeuf_grand_vautour",

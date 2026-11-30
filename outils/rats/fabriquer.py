@@ -56,10 +56,11 @@ def main():
     # un fichier par plateforme x marques (le jeu choisit le bon : cacher des os en jeu ne marchait pas)
     import copy
     from voir_gv import garder, CONFIGS
-    for p, cfg in enumerate(CONFIGS):
-        for mq in range(4):
-            mm = garder(copy.deepcopy(m), cfg, oeil=not mq & 2, balafres=bool(mq & 1))
-            geo.export_geo(mm, W, H, os.path.join(A, 'geo/grand_vautour_p%d_m%d.geo.json' % (p, mq)), bounds=(8, 7))
+    # (marques : 0 = intact, 1 = balafre et borgne)
+    for c in range(len(grand_vautour.COMBOS)):
+        for mq in range(2):
+            mm = garder(copy.deepcopy(m), grand_vautour.nacelles(c), oeil=not mq, balafres=bool(mq))
+            geo.export_geo(mm, W, H, os.path.join(A, 'geo/grand_vautour_c%d_m%d.geo.json' % (c, mq)), bounds=(8, 8))
     anims.export(anim_grand.build(), os.path.join(A, 'animations/grand_vautour.animation.json'))
     print('grand_vautour : %d os, %d cubes, texture %dx%d' % (len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
     anims.export(anim_rat.build(), os.path.join(A, 'animations/rat_tribu.animation.json'))

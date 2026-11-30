@@ -18,14 +18,34 @@ from rat import plan, cote
 
 # hauteur du plancher de la plateforme (dessus des planches)
 PONT = 54
-# places de l'equipage (x, y des pieds, z) en pixels ; la 0 est la selle du pilote (assis)
-SIEGES = {
-    'pilote': (0, 43, -18),
-    'plat_tour': [(0, PONT + 28, 8), (-10, PONT, -4)],
-    'plat_fort': [(0, PONT + 2, 11), (-10, PONT, -5), (10, PONT, -5)],
-    'plat_logi': [(-8, PONT, 0), (4, PONT, 8)],
-    'plat_mili': [(-9, PONT, 5), (9, PONT, 5), (-9, PONT, 20), (9, PONT, 20)],
+# combinaisons de nacelles (masque : tour 1, fort 2, logistique 4, militaire 8) ; les rats en ont 1 ou 2,
+# la derniere (toutes reunies) est reservee au vautour du joueur. L'indice est celui du jeu (GrandVautour).
+NACELLES = ['plat_tour', 'plat_fort', 'plat_logi', 'plat_mili']
+COMBOS = [1, 2, 4, 8, 3, 5, 9, 6, 10, 12, 15]
+PILOTE = (0, 43, -18)
+# equipage de chaque combinaison (sans le pilote) : (classe, role, x, y des pieds, z) en pixels, l'avant vers -z.
+# Roles : G guetteur, T tireur, E general, D largueur de barils, A artilleur de baliste.
+# Les places sont choisies pour ne pas se chevaucher ni rentrer dans les nacelles.
+H = PONT + 28
+EQUIPAGES = {
+    1: [('mousquetaire', 'G', 0, H, 8), ('mousquetaire', 'T', -11, PONT, 6)],
+    2: [('general', 'E', 0, PONT + 2, 10), ('mousquetaire', 'T', -11, PONT, -6), ('mousquetaire', 'T', 11, PONT, -6)],
+    4: [('soldat', 'D', -11, PONT, 8), ('soldat', 'D', 9, PONT, 4)],
+    8: [('soldat', 'A', -10.5, PONT, 5), ('soldat', 'A', 10.5, PONT, 5), ('mousquetaire', 'T', -10, PONT, 20), ('mousquetaire', 'T', 10, PONT, 20)],
+    3: [('mousquetaire', 'G', -3, H, 5), ('general', 'E', 3, H, 10), ('mousquetaire', 'T', -11, PONT, -6), ('mousquetaire', 'T', 11, PONT, -6)],
+    5: [('mousquetaire', 'G', 0, H, 8), ('soldat', 'D', -12, PONT, 10), ('mousquetaire', 'T', -11, PONT, -4), ('soldat', 'D', 11, PONT, 4)],
+    9: [('soldat', 'A', -10.5, PONT, 5), ('mousquetaire', 'G', 0, H, 8), ('soldat', 'A', 10.5, PONT, 5), ('mousquetaire', 'T', -6, PONT, 21)],
+    6: [('general', 'E', 0, PONT + 2, 9), ('soldat', 'D', -11, PONT, 6), ('mousquetaire', 'T', -11, PONT, -7), ('soldat', 'D', 9, PONT, 2)],
+    10: [('soldat', 'A', -10.5, PONT, 5), ('general', 'E', 0, PONT + 2, 12), ('soldat', 'A', 10.5, PONT, 5), ('mousquetaire', 'T', -10, PONT, 20)],
+    12: [('soldat', 'A', -10.5, PONT, 5), ('soldat', 'D', 0, PONT, 1), ('soldat', 'A', 10.5, PONT, 5), ('soldat', 'D', 5, PONT, 10)],
+    # toutes reunies (joueur) : places pour les amis
+    15: [(None, 'T', 0, H, 8), (None, 'T', -12, PONT, -4), (None, 'T', 12, PONT, 6), (None, 'T', -6, PONT, 21)],
 }
+
+
+def nacelles(combo):
+    return [n for k, n in enumerate(NACELLES) if COMBOS[combo] & (1 << k)]
+
 
 # plumages : (plume, ombre/remiges, clair/criniere, face nue)
 GV = {

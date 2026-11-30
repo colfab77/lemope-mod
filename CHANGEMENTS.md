@@ -516,3 +516,10 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   casque à cornes (crête balayée), **marteau de guerre** à deux mains qui étourdit et soulève. Cri de guerre (force, résistance).
   12 variantes, et au hasard des **balafres** et/ou un **œil en moins**.
 - Livre : pages du général, du vautour messager et du grand vautour.
+
+## Grand vautour : nacelles combinées
+- Les vautours des rats portent maintenant **1 ou 2 nacelles** à la fois (10 combinaisons : tour + fort, logistique + militaire...),
+  avec un équipage de 2 à 5 rats. **Chaque rat a sa propre place**, choisie pour qu'ils ne se superposent plus et ne rentrent pas dans les nacelles.
+  Son rôle (guetteur, tireur, général, largueur de barils, artilleur de baliste) dépend de sa place.
+- **Ton** grand vautour peut en plus avoir **toutes les nacelles réunies** (planche + clic droit pour passer d'une combinaison à l'autre).
+- Les marques du vautour : intact, ou balafré et borgne (surtout les militaires).

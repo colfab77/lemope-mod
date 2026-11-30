@@ -85,10 +85,12 @@ public class RatRendu extends GeoEntityRenderer<RatTribuEntity> {
 		 */
 		private ResourceLocation[] geos;
 
-		Modele parMarques(String nom, int plateformes) {
-			this.geos = new ResourceLocation[plateformes * 4];
+		/** Le general : 4 modeles (marques). Le grand vautour : 2 par combinaison de nacelles (intact / balafre et borgne). */
+		Modele parMarques(String nom, int combinaisons) {
+			int m = combinaisons > 1 ? 2 : 4;
+			this.geos = new ResourceLocation[combinaisons * m];
 			for (int i = 0; i < this.geos.length; i++)
-				this.geos[i] = new ResourceLocation("lemopemodv2", "geo/" + nom + (plateformes > 1 ? "_p" + (i / 4) : "") + "_m" + (i % 4) + ".geo.json");
+				this.geos[i] = new ResourceLocation("lemopemodv2", "geo/" + nom + (combinaisons > 1 ? "_c" + (i / m) : "") + "_m" + (i % m) + ".geo.json");
 			return this;
 		}
 
@@ -96,8 +98,9 @@ public class RatRendu extends GeoEntityRenderer<RatTribuEntity> {
 		public ResourceLocation getModelLocation(RatTribuEntity e) {
 			if (this.geos == null)
 				return geo;
-			int p = e instanceof GrandVautour ? ((GrandVautour) e).getPlateforme() : 0;
-			return this.geos[Math.min(this.geos.length - 1, p * 4 + (e.getMarques() & 3))];
+			if (e instanceof GrandVautour)
+				return this.geos[Math.min(this.geos.length - 1, ((GrandVautour) e).getPlateforme() * 2 + (e.getMarques() != 0 ? 1 : 0))];
+			return this.geos[Math.min(this.geos.length - 1, e.getMarques() & 3)];
 		}
 
 		@Override
@@ -154,7 +157,7 @@ public class RatRendu extends GeoEntityRenderer<RatTribuEntity> {
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.monture, m -> new RatRendu(m, "rat_monture", "rat_monture", 0.9F));
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.vautour, m -> new RatRendu(m, "vautour_guerre", "vautour_guerre", 1.0F));
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.general, m -> new RatRendu(m, "rat_general", "rat_tribu", 0.55F, 1));
-			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.grand_vautour, m -> new RatRendu(m, "grand_vautour", "grand_vautour", 1.8F, 4));
+			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.grand_vautour, m -> new RatRendu(m, "grand_vautour", "grand_vautour", 1.8F, GrandVautour.COMBOS.length));
 		}
 	}
 }
