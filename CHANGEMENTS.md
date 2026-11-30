@@ -524,6 +524,12 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Ton** grand vautour peut en plus avoir **toutes les nacelles réunies** (planche + clic droit pour passer d'une combinaison à l'autre).
 - Les marques du vautour : intact, ou balafré et borgne (surtout les militaires).
 
+## Grand vautour : lag corrigé
+- Les rats de l'équipage faisaient calculer au vautour des trajets de vol vers leur propre cible plusieurs fois par seconde
+  (très coûteux pour une bête de 3 x 4 blocs), et le tiraient contre son propre vol : lag et saccades. L'équipage ne
+  déplace plus le vautour, et sa recherche de trajet est bornée. Mesuré sur serveur : l'équipage coûte 4 à 6 fois moins.
+- Faire apparaître un grand vautour (ou un vautour messager) avec `/summon` marche maintenant : avant, la commande
+  échouait et laissait l'équipage figé dans le vide.
 ## Belbe bleu monté à cru, Dromaxe refait en « chocobo du désert »
 - **Belbe bleu** : il se monte **sans selle** (rien n'apparaît sur son modèle) et **sans l'apprivoiser** : clic droit à main vide.
   Un Belbe sauvage se laisse monter par tout le monde ; un Belbe apprivoisé (viande), seulement par son maître.

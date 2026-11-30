@@ -819,7 +819,7 @@ public class RatsClasses {
 					cav.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
 					cav.onInitialSpawn(world, difficulty, SpawnReason.JOCKEY, null, null);
 					cav.setVariante(this.getVariante());
-					world.addEntity(cav);
+					// le monde ajoute le vautour avec son cavalier
 					cav.startRiding(this);
 				}
 			}
