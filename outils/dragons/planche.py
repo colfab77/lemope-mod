@@ -13,7 +13,14 @@ def faire(nom, out, poses, yaw=35, pitch=14, taille=(700, 560), col=3):
     W, H, pl = texture.pack(m, 1024)
     img, glow = texture.paint(m, W, H, pl)
     A = importlib.import_module('anim_' + nom).build()
-    Q = [[(v, uv, 0) for v, uv, c in geo.world_quads(m, anims.pose(A[a], t) if a else None)] for a, t, _ in poses]
+    def pose(a, t):
+        if not a:
+            return None
+        p = {}
+        for n in a.split('+'):
+            p.update(anims.pose(A[n], t if n == a.split('+')[-1] else 0))
+        return p
+    Q = [[(v, uv, 0) for v, uv, c in geo.world_quads(m, pose(a, t))] for a, t, _ in poses]
     V = view_matrix(yaw, pitch)
     Pp = np.array([v for q in Q for qq in q for v in qq[0]]) @ V.T
     fit = (Pp.min(0), Pp.max(0))

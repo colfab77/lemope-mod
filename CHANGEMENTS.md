@@ -565,3 +565,10 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Pouvoirs : **souffle de givre** (ralentit, fatigue, gèle l'eau en glace qui fond), **onde de givre** au sol,
   **tempête de grêle** sous lui en vol. Plus rapide en vol que le Dragon de Feu, mais pas insensible au feu.
 - Peinture des écailles revue pour tous les dragons légendaires : écailles plus grandes et plus nettes, moins de bruit (fini l'effet « laine »).
+
+## Dragons légendaires : le Dragon d'Acier
+- Nouveau **Dragon d'Acier** (œuf d'apparition) : rapace de guerre en fer noirci, ailes faites de lames d'acier qui se chevauchent,
+  tête casquée avec un bec-poignard crochu et des yeux de forge, cou court cerclé d'anneaux d'armure, queue très courte en éventail de lames.
+- Apprivoisement : viande crue, lingots de fer, blocs de fer. Monture très rapide au sol comme en vol.
+- Pouvoirs : **charge tranchante** (R / clic droit) qui fauche tout sur son passage, **piqué** (clic gauche en vol) qui s'écrase
+  au sol avec une onde de choc, et ses ailes-lames tranchent ce qui passe près de lui quand il vole vite. Pas de dégâts de chute.

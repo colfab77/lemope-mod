@@ -67,7 +67,42 @@ PALETTES = {
         'masque': (150, 156, 168),
         'cristal': (150, 220, 255),
     },
+    # Dragon d'acier : fer noirci, plaques d'armure rivetees, lames polies, yeux et gorge de forge
+    'acier': {
+        'ecaille': (28, 30, 36),
+        'ecaille_clair': (52, 55, 64),
+        'ecaille_sombre': (11, 11, 14),
+        'ventre': (44, 42, 46),
+        'ventre_sombre': (28, 26, 30),
+        'corne': (24, 24, 28),
+        'corne_pointe': (196, 202, 212),
+        'griffe': (18, 18, 22),
+        'membrane': (30, 30, 36),
+        'membrane_bord': (12, 12, 16),
+        'veine': (255, 70, 30),
+        'plume': (22, 24, 30),
+        'plume_milieu': (60, 64, 74),
+        'plume_pointe': (170, 178, 190),
+        'dent': (196, 196, 190),
+        'bouche': (70, 16, 14),
+        'langue': (110, 30, 30),
+        'magma': (255, 74, 24),
+        'magma_vif': (255, 184, 96),
+        'oeil': (255, 44, 20),
+        'cuir_selle': (40, 30, 26),
+        'tissu_selle': (84, 12, 12),
+        'or_selle': (150, 118, 62),
+        'masque': (84, 88, 98),
+        'cristal': (255, 84, 30),
+        'acier': (58, 62, 72),
+        'lame': (70, 74, 86),
+    },
 }
+# matieres ajoutees apres coup : valeurs par defaut pour les palettes qui ne les definissent pas
+for _p in PALETTES.values():
+    _p.setdefault('acier', _p['masque'])
+    _p.setdefault('lame', _p['plume_milieu'])
+MATS = set(PALETTES['acier'])
 
 GLOW_MATS = {'magma', 'magma_vif', 'oeil', 'cristal'}
 ECAILLES = ('ecaille', 'ecaille_clair', 'ecaille_sombre')
@@ -125,7 +160,7 @@ def _dist_segments(X, Z, segs):
 def paint_face(img, glow, c, f, u, v, w, h):
     mat = c.mat
     P = texture.PAL
-    if mat in GLOW_MATS or mat not in PALETTES['feu']:
+    if mat in GLOW_MATS or mat not in MATS:
         return _orig(img, glow, c, f, u, v, w, h)
     rng = np.random.RandomState((c.seed * 7 + ('up', 'down', 'north', 'south', 'east', 'west').index(f)) % 2**31)
     base = np.array(P[mat], float)
@@ -224,6 +259,37 @@ def paint_face(img, glow, c, f, u, v, w, h):
         brille = dedans & (t > 0.88) & ~oeil
         _lueur(glow, v, u, brille, P['plume_pointe'], LUEUR_PLUMES[0])
         shade = 1 + (n1 - 0.5) * 0.08
+    elif mat == 'acier':
+        # plaque d'armure : chanfrein clair sur le bord haut, bord bas noir, rivets, rayures, crasse
+        haut = (yy == 1) if side else (edge == 1)
+        shade = shade - (edge == 0) * 0.34 + haut * 0.22
+        if side:
+            shade = shade + 0.10 - (yy / max(1, h - 1)) * 0.22
+        riv = (yy == 2) & (xx % 7 == 3) & side & (w >= 7) & (h >= 6)
+        col = np.where(riv[..., None], np.array(P['corne_pointe'], float) * 0.55, col)
+        rayure = (np.abs(np.sin(xx * 0.9 - yy * 0.45 + c.seed)) < 0.04) & (noise2(w, h, c.seed * 11 + 3, 3) > 0.72)
+        col = np.where(rayure[..., None], col * 1.35, col)
+        crasse = noise2(w, h, c.seed * 17 + 2, 4)
+        col = col * (0.86 + 0.22 * crasse[..., None])
+    elif mat == 'lame':
+        # lame-plume : flancs droits qui s'effilent en pointe, gouttiere sombre au centre, fil poli sur le bord
+        t = 1 - (yy + 0.5) / h
+        demi = (w / 2) * np.where(t < 0.12, 0.55 + t / 0.12 * 0.45, np.where(t < 0.62, 1.0, np.clip((1 - t) / 0.38, 0, 1) ** 0.85))
+        dx = np.abs(xx + 0.5 - w / 2)
+        dedans = dx < np.maximum(demi, 0.6) * (t < 0.985)
+        alpha = np.where(dedans, 255, 0)
+        fil = dedans & (dx > demi - 1.0)
+        gouttiere = dx < max(0.8, w * 0.07)
+        g = 0.7 + 0.4 * t
+        col = col * g[..., None]
+        # bande sombre le long de la gouttiere, plus claire vers le fil (biseau)
+        col = col * (0.8 + 0.35 * np.clip(dx / np.maximum(demi, 1), 0, 1))[..., None]
+        col = np.where(gouttiere[..., None], col * 0.5, col)
+        col = np.where(fil[..., None], col * 0.4 + np.array(P['corne_pointe'], float) * 0.45, col)
+        # crans de la lame (dents de scie) sur la moitie basse
+        cran = dedans & (dx > demi - 2.2) & (dx <= demi - 1.3) & ((yy % 4) == 0) & (t < 0.6)
+        col = np.where(cran[..., None], col * 0.35, col)
+        shade = 1 + (n1 - 0.5) * 0.1
     elif mat in ('masque',):
         # masque d'os : plaques lisses, fissures fines, bords sombres
         fis = np.abs(np.sin(xx * 0.8 + yy * 1.7 + noise2(w, h, c.seed * 3, 2.5) * 6)) < 0.06
