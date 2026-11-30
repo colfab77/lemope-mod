@@ -8,7 +8,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.block.BlockState;
 
-import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 @Lemopemodv2ModElements.ModElement.Tag
@@ -27,7 +26,7 @@ public class LivrenecromanciedragonsquelettiqueItem extends Lemopemodv2ModElemen
 
 	public static class ItemCustom extends Item {
 		public ItemCustom() {
-			super(new Item.Properties().group(SquelettetabsItemGroup.tab).maxStackSize(1).rarity(Rarity.UNCOMMON));
+			super(new Item.Properties().maxStackSize(1).rarity(Rarity.UNCOMMON));
 			setRegistryName("livrenecromanciedragonsquelettique");
 		}
 

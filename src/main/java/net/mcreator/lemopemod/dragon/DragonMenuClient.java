@@ -64,6 +64,16 @@ public class DragonMenuClient {
 		Minecraft.getInstance().displayGuiScreen(new Ecran(d));
 	}
 
+	/** Tous tes familiers geres par le baton, dans un ordre stable. */
+	static List<LivingEntity> mesFamiliers(Minecraft mc) {
+		List<LivingEntity> l = new java.util.ArrayList<>();
+		for (Entity e : mc.world.getAllEntities())
+			if (e instanceof LivingEntity && e.isAlive() && e.getDistanceSq(mc.player) < 160 * 160 && aMoi(e, mc.player))
+				l.add((LivingEntity) e);
+		l.sort((a, b) -> Integer.compare(a.getEntityId(), b.getEntityId()));
+		return l;
+	}
+
 	static boolean aMoi(net.minecraft.entity.Entity e, LivingEntity joueur) {
 		return (e instanceof DragonroyalmontureEntity.Monture && ((DragonroyalmontureEntity.Monture) e).isOwner(joueur))
 				|| (e instanceof FamilierGerable && ((FamilierGerable) e).isOwner(joueur));
@@ -125,6 +135,8 @@ public class DragonMenuClient {
 				this.closeScreen();
 			}));
 			this.addButton(new Button(x - 100, y + 172, 200, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+			this.addButton(new Button(x - 205, y + 172, 100, 20, new StringTextComponent("< Précédent"), b -> changer(-1)));
+			this.addButton(new Button(x + 105, y + 172, 100, 20, new StringTextComponent("Suivant >"), b -> changer(1)));
 			textes();
 		}
 
@@ -133,6 +145,15 @@ public class DragonMenuClient {
 				boutonsMode[i].setMessage(new StringTextComponent((i == mode ? TextFormatting.GOLD + "> " : "") + MODES[i]));
 				boutonsCombat[i].setMessage(new StringTextComponent((i == combat ? TextFormatting.GOLD + "> " : "") + COMBATS[i]));
 			}
+		}
+
+		/** Passe au familier precedent / suivant (dragon, rats, vautours...), sans quitter le menu. */
+		private void changer(int sens) {
+			List<LivingEntity> l = mesFamiliers(this.minecraft);
+			if (l.size() < 2)
+				return;
+			int i = l.indexOf(this.dragon);
+			ouvrirFamilier(l.get(Math.floorMod(i + sens, l.size())));
 		}
 
 		private void envoyer(int action) {
@@ -153,6 +174,9 @@ public class DragonMenuClient {
 					croissance + "Vie " + (int) this.dragon.getHealth() + " / " + (int) this.dragon.getMaxHealth() + "   -   à "
 							+ (int) this.dragon.getDistance(this.minecraft.player) + " blocs",
 					x, y + 12, 0xCCCCCC);
+			List<LivingEntity> tous = mesFamiliers(this.minecraft);
+			if (tous.size() > 1)
+				drawCenteredString(ms, this.font, TextFormatting.GRAY + "Familier " + (tous.indexOf(this.dragon) + 1) + " sur " + tous.size(), x, y - 12, 0xFFFFFF);
 			drawCenteredString(ms, this.font, TextFormatting.AQUA + "Déplacement", x - 105, y + 28, 0xFFFFFF);
 			drawCenteredString(ms, this.font, TextFormatting.RED + "Combat", x + 105, y + 28, 0xFFFFFF);
 			super.render(ms, mouseX, mouseY, partialTicks);
