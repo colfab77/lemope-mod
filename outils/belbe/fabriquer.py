@@ -13,6 +13,7 @@ import geo
 import anims
 import belbe
 import oiseau
+import dromaxe as dro
 import cavaliers
 import char
 
@@ -33,7 +34,7 @@ def sortir(nom, m, W, H, plist, pelages, bornes, A, dossier_tex='textures/entiti
     return imgs
 
 
-ORDRE_D = ['sable', 'terre', 'ombre', 'sel', 'cuivre', 'dune', 'os', 'crepuscule']    # Dromaxe (coureur des dunes)
+ORDRE_D = ['jade', 'argent', 'ocean', 'corail', 'vase', 'or', 'os', 'nacre']    # Dromaxe : couleurs d'ecailles de poisson et de reptile
 ORDRE_W = ['bleu', 'vert', 'rouge', 'dore', 'nuit', 'blanc', 'os', 'ancien']       # Wylkroms : 7 = pelage historique du Belbe
 TEX_D, TEX_W = 'textures/entities/dromaxe', 'textures/entities/wylkroms'
 
@@ -58,13 +59,13 @@ def modele(nom, fabrique, dz=0.0):
 
 
 def oiseau_selle(m):
-    oiseau.oiseau(m, 'root', style='dromaxe')
+    dro.dromaxe(m, 'root')
 
 
 def oiseau_chevalier(m):
-    oiseau.oiseau(m, 'root', selle='fixe', coffres=False, style='dromaxe')
-    cavaliers.chevalier(cavaliers.ModelDy(m, oiseau.SIEGE_Y - 21.0, oiseau.SIEGE_Z - 0.4), 'corps')
-    cavaliers.barde_oiseau(m, 8.0, 5.0)
+    dro.dromaxe(m, 'root', selle='fixe')
+    cavaliers.chevalier(cavaliers.ModelDy(m, dro.SIEGE_Y - 21.0, dro.SIEGE_Z - 0.4), 'corps')
+    dro.barde(m)
 
 
 def wylkroms(m):
@@ -94,9 +95,9 @@ def main():
     if dossier:
         import apercus
     # ---- le Belbe bleu (oiseau) et ses variantes
-    produire('dromaxe', oiseau_selle, ORDRE_D, TEX_D, oiseau.animations(), (4, 3), dossier, 'belbe', dz=-oiseau.SIEGE_Z)
+    produire('dromaxe', oiseau_selle, ORDRE_D, TEX_D, dro.animations(), (4, 3), dossier, 'belbe', dz=-dro.SIEGE_Z)
     produire('chevalier_dromaxe', oiseau_chevalier, ['os'], TEX_D,
-             cavaliers.fusionner(oiseau.animations(), cavaliers.anim_chevalier()), (4, 4), dossier, 'cav', dz=-oiseau.SIEGE_Z)
+             cavaliers.fusionner(dro.animations(), cavaliers.anim_chevalier()), (4, 4), dossier, 'cav', dz=-dro.SIEGE_Z)
     # ---- le Wylkroms (reptile quadrupede) et ses variantes
     produire('wylkroms', wylkroms, ORDRE_W, TEX_W, belbe.animations(), (4, 3), dossier, 'belbe')
     produire('chevalier_wylkroms', wylkroms_chevalier, ['os'], TEX_W,

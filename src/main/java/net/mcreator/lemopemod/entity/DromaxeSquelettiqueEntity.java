@@ -26,7 +26,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 @Lemopemodv2ModElements.ModElement.Tag
 public class DromaxeSquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 2.6f)).build("dromaxe_squelettique").setRegistryName("dromaxe_squelettique");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.1f, 1.7f)).build("dromaxe_squelettique").setRegistryName("dromaxe_squelettique");
 
 	public DromaxeSquelettiqueEntity(Lemopemodv2ModElements instance) {
 		super(instance, 9322);
@@ -59,7 +59,7 @@ public class DromaxeSquelettiqueEntity extends Lemopemodv2ModElements.ModElement
 
 		@Override
 		protected double siege() {
-			return 1.16D;
+			return 1.04D;
 		}
 	}
 }

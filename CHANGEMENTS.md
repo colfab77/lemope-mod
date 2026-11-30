@@ -483,9 +483,9 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   `/summon lemopemodv2:monturesquelettiquenonsquelettique ~ ~ ~ {Variante:3}` choisit la couleur (0 à 5, 7 ; 6 = os).
 - Apprivoisement : viande en main + clic droit (1 chance sur 3), puis Bâton du Dompteur. **Ni selle ni coffres** : il ne se monte pas.
 - **Monture squelettique, chevalier squelettique et char squelettique** : remis à l'identique (modèles et textures d'origine).
-- **Dromaxe** (œufs de créatif, sans zone d'apparition) : l'ancien « Belbe massif » transformé en créature à part, coureur des dunes au long cou d'autruche, cornes courbes, voile dorsal et queue à massue.
-  Climat chaud et sec ; il se nourrit de viande et se laisse apprivoiser, se selle et porte de petits coffres. 8 pelages de désert (sable, terre, ombre, sel, cuivre, dune, crépuscule, os),
-  version squelettique et **Chevalier sur Dromaxe**.
+- **Dromaxe** (œufs de créatif, sans zone d'apparition) : créature à part, coureur fin et aérodynamique des rivages et des dunes. Corps tendu vers l'avant, cou court presque horizontal, petite tête à une corne avec deux ailettes,
+  longues ailes fines repliées qu'il déploie pour courir, pattes hautes et musclées à griffes, queue aussi longue que le corps. Couleurs d'écailles de poisson et de reptile (jade, argent, océan, corail, vase, or, nacre, os).
+  Il se nourrit de viande et s'apprivoise ; **selle de course, pas de coffres**. Version squelettique et **Chevalier sur Dromaxe**.
 - **Wylkroms** : le petit dragon quadrupède, gardé et renommé : Wylkroms, Wylkroms squelettique, Chevalier sur Wylkroms, **Char de Wylkroms** (œufs de créatif).
 - Les tortues lancières à dos de Belbe et de Wylkroms sont supprimées.
 - Modèles fabriqués par `outils/belbe/original.py` (Belbe d'origine) et `outils/belbe/fabriquer.py` ; fiches Java par `outils/belbe/generer_java.py`.
