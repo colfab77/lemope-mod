@@ -530,6 +530,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   déplace plus le vautour, et sa recherche de trajet est bornée. Mesuré sur serveur : l'équipage coûte 4 à 6 fois moins.
 - Faire apparaître un grand vautour (ou un vautour messager) avec `/summon` marche maintenant : avant, la commande
   échouait et laissait l'équipage figé dans le vide.
+
+## Grand vautour : chaque rat à son poste, raptors éclaireurs du T-Rex
+- Les rats de l'équipage s'empilaient tous au même endroit **dans ton jeu** (côté serveur, ils étaient bien placés) :
+  à chaque mise à jour de l'équipage, le jeu effaçait leur poste. Maintenant chacun garde le sien : le pilote sur la selle,
+  la vigie en haut de la tour, les tireurs sur le pont, les largueurs à l'arrière, les artilleurs aux balistes.
+- **Raptors** : un raptor qui te colle crie ta position au T-Rex de la bande (jusqu'à 64 blocs). S'il t'avait perdu, il te
+  reprend pour cible, et s'il traîne loin il fonce vers toi (cri du raptor + rugissement).
+
 ## Belbe bleu monté à cru, Dromaxe refait en « chocobo du désert »
 - **Belbe bleu** : il se monte **sans selle** (rien n'apparaît sur son modèle) et **sans l'apprivoiser** : clic droit à main vide.
   Un Belbe sauvage se laisse monter par tout le monde ; un Belbe apprivoisé (viande), seulement par son maître.
