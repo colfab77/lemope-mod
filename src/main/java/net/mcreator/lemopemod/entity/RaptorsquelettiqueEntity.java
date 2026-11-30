@@ -71,10 +71,10 @@ public class RaptorsquelettiqueEntity extends Lemopemodv2ModElements.ModElement 
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute a = MobEntity.func_233666_p_();
-			a = a.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.42);
+			a = a.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32);
 			a = a.createMutableAttribute(Attributes.MAX_HEALTH, 70);
 			a = a.createMutableAttribute(Attributes.ARMOR, 4);
-			a = a.createMutableAttribute(Attributes.ATTACK_DAMAGE, 8);
+			a = a.createMutableAttribute(Attributes.ATTACK_DAMAGE, 1.5);
 			a = a.createMutableAttribute(Attributes.FOLLOW_RANGE, 40);
 			event.put(entity, a.create());
 		}
@@ -262,42 +262,40 @@ public class RaptorsquelettiqueEntity extends Lemopemodv2ModElements.ModElement 
 				repos--;
 			double dist = r.getDistance(c);
 			r.getLookController().setLookPositionWithEntity(c, 30, 30);
-			if (dist < 2.3 && repos == 0) {
+			// un cycle de 200 ticks : il juge a distance (0-110), previent les autres (110), puis s'engage (110-160), puis se retire
+			int phase = (cycle + r.getEntityId() * 37) % 200;
+			if (phase == 110) {
+				r.playSound(net.minecraft.util.SoundEvents.ENTITY_SKELETON_AMBIENT, 1.2F, 1.4F);
+				for (CustomEntity autre : r.world.getEntitiesWithinAABB(CustomEntity.class, r.getBoundingBox().grow(20)))
+					if (autre != r && autre.getAttackTarget() == null)
+						autre.setAttackTarget(c);
+			}
+			boolean engage = phase >= 110 && phase < 160;
+			if (engage && dist < 2.3 && repos == 0) {
 				r.swingArm(net.minecraft.util.Hand.MAIN_HAND);
-				r.attackEntityAsMob(c);
-				repos = 20;
-				if (r.role == 2)
-					cycle = 0; // le harceleur mord puis recule
+				if (r.attackEntityAsMob(c))
+					c.addPotionEffect(new net.minecraft.potion.EffectInstance(net.minecraft.potion.Effects.SLOWNESS, 50, 1));
+				repos = 30;
 			}
-			switch (r.role) {
-				case 0 : { // coupe-route : il court la ou tu vas etre
+			if (!engage) {
+				// il garde ses distances : tourne autour de la proie, 8 a 10 blocs
+				double cote = r.role == 1 ? 1 : r.role == 2 ? -1 : 0;
+				double dx = r.getPosX() - c.getPosX(), dz = r.getPosZ() - c.getPosZ();
+				double n = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
+				double ideal = 8 + r.role;
+				double ax = dx / n, az = dz / n;
+				double tx = c.getPosX() + ax * ideal - az * cote * 3;
+				double tz = c.getPosZ() + az * ideal + ax * cote * 3;
+				if (r.role == 0) { // le coupe-route se place sur la trajectoire de fuite
 					Vector3d v = c.getMotion();
-					double tx = c.getPosX() + v.x * 14, tz = c.getPosZ() + v.z * 14;
-					if (dist > 7)
-						aller(tx, c.getPosY(), tz, 1.4);
-					else
-						aller(c.getPosX(), c.getPosY(), c.getPosZ(), 1.5);
-					break;
+					tx = c.getPosX() + v.x * 25 + ax * 4;
+					tz = c.getPosZ() + v.z * 25 + az * 4;
 				}
-				case 1 : { // flanqueur : tourne autour a 6 blocs, puis fonce par le cote
-					if (cycle % 120 < 80 && dist > 3) {
-						double a = Math.toRadians(c.rotationYaw + (r.getEntityId() % 2 == 0 ? 90 : -90));
-						aller(c.getPosX() - Math.sin(a) * 6, c.getPosY(), c.getPosZ() + Math.cos(a) * 6, 1.3);
-					} else
-						aller(c.getPosX(), c.getPosY(), c.getPosZ(), 1.6);
-					break;
-				}
-				default : { // harceleur : mord, recule, revient
-					if (cycle < 30)
-						aller(c.getPosX(), c.getPosY(), c.getPosZ(), 1.5);
-					else if (cycle < 55) {
-						double dx = r.getPosX() - c.getPosX(), dz = r.getPosZ() - c.getPosZ();
-						double n = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
-						aller(r.getPosX() + dx / n * 5, r.getPosY(), r.getPosZ() + dz / n * 5, 1.5);
-					} else
-						cycle = 0;
-				}
+				if (Math.abs(n - ideal) > 1.5 || r.role != 2)
+					aller(tx, c.getPosY(), tz, 0.9);
+				return;
 			}
+			aller(c.getPosX(), c.getPosY(), c.getPosZ(), 1.1);
 		}
 	}
 }

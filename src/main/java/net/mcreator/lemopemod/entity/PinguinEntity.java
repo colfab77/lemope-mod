@@ -171,7 +171,7 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(6, new TemptGoal(this, 1, Ingredient.fromItems(Items.COD), false));
 			this.goalSelector.addGoal(7, new TemptGoal(this, 1, Ingredient.fromItems(Items.SALMON), false));
 			this.goalSelector.addGoal(8, new TemptGoal(this, 1, Ingredient.fromItems(Items.TROPICAL_FISH), false));
-			this.goalSelector.addGoal(9, new MeleeAttackGoal(this, 1.2, false) {
+			this.goalSelector.addGoal(9, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, false) {
 				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
 					return (double) (4.0 + entity.getWidth() * entity.getWidth());

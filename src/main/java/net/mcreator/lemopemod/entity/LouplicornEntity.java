@@ -207,7 +207,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 				}
 			});
-			this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true) {
+			this.goalSelector.addGoal(3, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, true) {
 				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
 					return (double) (4.0 + entity.getWidth() * entity.getWidth());

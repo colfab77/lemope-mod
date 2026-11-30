@@ -134,7 +134,7 @@ public class DragonsquelettiqueinvocationEntity extends Lemopemodv2ModElements.M
 		@Override
 		protected void registerGoals() {
 			super.registerGoals();
-			this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.5, true) {
+			this.goalSelector.addGoal(1, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.5, true) {
 				@Override
 				public boolean shouldExecute() {
 					return net.mcreator.lemopemod.invocation.Invocations.dragonPeutMordre(CustomEntity.this) && super.shouldExecute();
