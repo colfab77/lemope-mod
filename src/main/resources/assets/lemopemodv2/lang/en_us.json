@@ -732,5 +732,7 @@
   "entity.lemopemodv2.dragon_acier": "Dragon d'Acier",
   "item.lemopemodv2.dragon_acier_spawn_egg": "Œuf du Dragon d'Acier",
   "entity.lemopemodv2.dragon_jungle": "Dragon de la Jungle",
-  "item.lemopemodv2.dragon_jungle_spawn_egg": "Œuf du Dragon de la Jungle"
+  "item.lemopemodv2.dragon_jungle_spawn_egg": "Œuf du Dragon de la Jungle",
+  "entity.lemopemodv2.dragon_sable": "Dragon de Sable",
+  "item.lemopemodv2.dragon_sable_spawn_egg": "Œuf du Dragon de Sable"
 }
