@@ -637,3 +637,8 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   cornes d'or qui filent vers l'arrière, griffes d'or. Il ne craint pas le feu.
 - Pouvoirs du Simoun : vent brûlant chargé de sable qui enflamme et repousse, bourrasque d'ailes qui projette tout en l'air,
   pluie de plumes tranchantes en vol. Apprivoisement : lapin, poulet, mouton, cactus, viande cuite, or.
+
+## Dragon de Sable : ailes en X
+- Les quatre ailes du Dragon de Sable sont maintenant des éventails frangés attachés bas sur les flancs, en X (deux vers l'avant,
+  deux vers l'arrière), comme le Glaucus. Au sol elles lui servent de pattes : il marche dessus en diagonale comme un lézard ;
+  couché, il les pose à plat. En vol elles s'ouvrent à plat et battent.

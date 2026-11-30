@@ -9,10 +9,36 @@ import matieres
 from geo import Model
 from dragon import box, P, scale_bones
 from formes import arrondir, troncon, cote, membrane, scallop, plume
-from sable import aile
+import math
 
 NOM = 'dragon_dore'
 CY = 60   # hauteur de l'axe du cou et de la tete
+
+
+# (x, y, z de l'attache, taille, lacet au repos : + vers l'avant)
+AILES = {'ailA': (8, 50, -14, 1.5, 40), 'ailB': (8, 49, 8, 1.35, -40)}
+
+
+def eventail(m, c, pre, s, ex, ey, ez, k, lacet):
+    """Aile en eventail (comme les nageoires du Glaucus) : bras court puis cinq rayons qui s'ouvrent en eventail,
+    membrane frangee entre eux. Construite vers +x puis tournee de lacet. Renvoie le poignet et les pointes (cote gauche)."""
+    a1, a2 = pre + '1_' + cote(s), pre + '2_' + cote(s)
+    m.bone(a1, c, P(s, ex, ey, ez), [0, s * lacet, 0])
+    xc = ex + 16 * k
+    m.bone(a2, a1, P(s, xc, ey, ez), [0, 0, 0])
+    m.mirror_group(pre)
+    box(m, a1, s, ex, ey - 3.5, ez - 3.5, xc - ex + 1, 7, 7, 'ecaille_clair')
+    box(m, a2, s, xc - 2, ey - 3, ez - 4, 7, 6, 8, 'ecaille')
+    tips = []
+    for j in range(7):
+        ang = math.radians(-66 + j * 22)
+        d = [math.cos(ang), 0, math.sin(ang)]
+        L = (28 + 4 * (3 - abs(j - 3))) * k
+        _, end = m.segment(a2, P(s, xc + 2, ey, ez), [s * d[0], 0, d[2]], L, 2.6, 2.6, 'ecaille')
+        m.horn(a2, end, [s * d[0], -0.1, d[2]], 7 * k, 2.2, 'griffe', bend=(0, -0.06, 0), parts=2)
+        tips.append((s * end[0], end[2]))
+    m.mirror_group(None)
+    return xc, tips
 
 
 def build(selle_visible=True):
@@ -43,22 +69,21 @@ def build(selle_visible=True):
     for k, z in enumerate((2, 8, 14)):
         m.horn(c, [0, 66, z], [0, 1, 0.7], 9 - k, 3.6, 'corne', bend=(0, -0.05, 0.08), parts=3)
 
-    # ------------------------------------------------------------------ quatre ailes
-    contours = {}
-    for s in (1, -1):
-        contours['ailA', s] = aile(m, c, 'ailA', s, 9, 64, -14, 1.5)
-        contours['ailB', s] = aile(m, c, 'ailB', s, 8, 61, 4, 1.05)
+    # ------------------------------------------------------------------ quatre ailes en X, basses sur les flancs (comme des pattes)
     matieres.VEINES[:] = []
-    for pre, (ex, ey, ez) in (('ailA', (9, 64, -14)), ('ailB', (8, 61, 4))):
-        a1, a2, xc, xp, tips = contours[pre, 1]
-        for t in tips:
-            matieres.VEINES.append((xp, ez, t[0], t[1], 0.45))
-        matieres.VEINES.append((xc, ez, (xc + tips[2][0]) / 2, tips[2][1] * 0.8 + ez * 0.2, 0.25))
-        poly = [(ex, ez - 2), (xc, ez - 3), (xp, ez - 2.5), tips[0], scallop(tips[0], tips[1], (xp, ez), 0.42), tips[1],
-                scallop(tips[1], tips[2], (xp, ez), 0.42), tips[2], (xc - 4, ez + 22 * (xc - ex) / 30), (ex + 1, ez + 10)]
+    for pre, (ex, ey, ez, k, lacet) in AILES.items():
         for s in (1, -1):
-            a1s, a2s = pre + '1_' + cote(s), pre + '2_' + cote(s)
-            membrane(m, s, poly, [(a1s, ex, xc), (a2s, xc, xp + 90)], ey - 0.4, groupe='mb' + pre)
+            xc, tips = eventail(m, c, pre, s, ex, ey, ez, k, lacet)
+        for t in tips:
+            matieres.VEINES.append((xc, ez, t[0], t[1], 0.4))
+        poly = [(ex, ez - 3), (xc, ez - 4)]
+        for i, t in enumerate(tips):
+            if i:
+                poly.append(scallop(tips[i - 1], t, (xc, ez), 0.38))
+            poly.append(t)
+        poly += [(xc, ez + 4), (ex, ez + 3)]
+        for s in (1, -1):
+            membrane(m, s, poly, [(pre + '1_' + cote(s), ex, xc), (pre + '2_' + cote(s), xc, xc + 200)], ey - 0.4, groupe='mb' + pre)
 
     # ------------------------------------------------------------------ cou dresse
     prev, pz = c, -22
