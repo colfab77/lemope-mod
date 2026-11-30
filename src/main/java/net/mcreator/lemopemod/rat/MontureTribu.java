@@ -219,11 +219,11 @@ public class MontureTribu extends RatTribuEntity {
 				if (!joueur.abilities.isCreativeMode)
 					objet.shrink(1);
 				this.playSound(SoundEvents.ENTITY_HORSE_SADDLE, 0.8F, 1.0F);
-				dire(joueur, TextFormatting.GREEN + "Selle posée. " + TextFormatting.WHITE + "Clic droit à main vide pour le monter. Avec la selle, un coffre en main ajoute de petits coffres.");
+				dire(joueur, TextFormatting.GREEN + "Selle posée. " + TextFormatting.WHITE + "Clic droit à main vide pour le monter." + (accepteCoffre() ? " Avec la selle, un coffre en main ajoute de petits coffres." : ""));
 			}
 			return ActionResultType.func_233537_a_(!serveur);
 		}
-		if (objet.getItem() == Items.CHEST && !aCoffre()) {
+		if (objet.getItem() == Items.CHEST && !aCoffre() && accepteCoffre()) {
 			if (serveur) {
 				if (!aSelle()) {
 					dire(joueur, TextFormatting.YELLOW + "Il faut d'abord seller ce Belbe.");
@@ -260,6 +260,11 @@ public class MontureTribu extends RatTribuEntity {
 	@Override
 	protected boolean peutEtreMonte() {
 		return aSelle();
+	}
+
+	/** Faux pour les montures de course : une selle, jamais de coffres. */
+	protected boolean accepteCoffre() {
+		return true;
 	}
 
 	protected String conseilApprivoise() {
@@ -387,6 +392,18 @@ public class MontureTribu extends RatTribuEntity {
 		super.playAmbientSound();
 		if (!this.world.isRemote && !this.isBeingRidden() && this.rand.nextInt(3) == 0)
 			this.world.setEntityState(this, ANIM_CRI);
+	}
+
+	// ================================================================== monture de course (Dromaxe) : selle, pas de coffres
+	public static class Course extends MontureTribu {
+		public Course(EntityType<? extends MonsterEntity> type, World world) {
+			super(type, world);
+		}
+
+		@Override
+		protected boolean accepteCoffre() {
+			return false;
+		}
 	}
 
 	// ================================================================== Belbe bleu d'origine : apprivoisable, mais ni selle ni coffres
