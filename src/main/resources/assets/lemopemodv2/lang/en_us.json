@@ -98,7 +98,7 @@
   "item.lemopemodv2.givrelitheitem": "Givrelithe",
   "item.lemopemodv2.apz_spawn_egg": "Apz Spawn Egg",
   "item.lemopemodv2.villageoisflake_spawn_egg": "Villageoisflake Spawn Egg",
-  "entity.lemopemodv2.monturesquelettiquenonsquelettique": "Monture Squelletique",
+  "entity.lemopemodv2.monturesquelettiquenonsquelettique": "Belbe",
   "item.lemopemodv2.latexpicenlie": "Latex de picenlie",
   "block.lemopemodv2.blackchiseledquartzblock": "block taille de Sombreos",
   "item.lemopemodv2.robenecromancien_helmet": "Casque De Necromancien",
@@ -177,7 +177,7 @@
   "item.lemopemodv2.chompchomp_spawn_egg": "ChompChomp Spawn Egg",
   "item.lemopemodv2.armureguerriernecomancien_helmet": "Casque De Guerrier Necomancien",
   "effect.effect_armure_roi_squelette": "armure roi squelette",
-  "item.lemopemodv2.monturesquelettiquenonsquelettique_spawn_egg": "Monture Squelletique Spawn Egg",
+  "item.lemopemodv2.monturesquelettiquenonsquelettique_spawn_egg": "Belbe bleu Spawn Egg",
   "item.lemopemodv2.igrogne_spawn_egg": "Igrogne Spawn Egg",
   "block.lemopemodv2.petitetablejaponnaisebirtch": "petite table japonnaise birtch",
   "block.lemopemodv2.nid_vautour_plein": "Nid Vautour Plein",
@@ -710,5 +710,7 @@
   "item.lemopemodv2.rat_general_spawn_egg": "Oeuf d'apparition : Rat général",
   "entity.lemopemodv2.grand_vautour": "Grand vautour de guerre",
   "item.lemopemodv2.grand_vautour_spawn_egg": "Oeuf d'apparition : Grand vautour de guerre (avec son équipage)",
-  "item.lemopemodv2.oeuf_grand_vautour": "Oeuf de grand vautour de guerre"
+  "item.lemopemodv2.oeuf_grand_vautour": "Oeuf de grand vautour de guerre",
+  "entity.lemopemodv2.belbe_tortue_lancier": "Tortue lancière sur Belbe",
+  "item.lemopemodv2.belbe_tortue_lancier_spawn_egg": "Tortue lancière sur Belbe Spawn Egg"
 }

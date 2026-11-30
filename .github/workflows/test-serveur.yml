@@ -22,28 +22,40 @@ jobs:
         run: |
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          printf 'online-mode=false\nlevel-seed=1\ndifficulty=normal\nspawn-protection=0\nview-distance=4\n' > run/server.properties
-          rm -f cmd.fifo; mkfifo cmd.fifo
-          (gradle runServer --no-daemon < cmd.fifo > serveur.log 2>&1 &)
-          exec 3>cmd.fifo
+          printf 'online-mode=false\nlevel-seed=1\ndifficulty=normal\nspawn-protection=0\nview-distance=4\nenable-rcon=true\nrcon.port=25575\nrcon.password=test\n' > run/server.properties
+          (gradle runServer --no-daemon > serveur.log 2>&1 &)
           for i in $(seq 1 240); do grep -q 'Done (' serveur.log && break; sleep 3; done
-          grep -q 'Done (' serveur.log || { echo "Le serveur n'a pas demarre"; grep -n -B2 -A25 "ERROR\]\|invalid dist\|Caused by" serveur.log | head -250; for f in run/crash-reports/*.txt; do echo "== $f"; sed -n 1,60p "$f"; done; grep -rn "ClientPlayerEntity" run/logs/*.log | head -20; exit 1; }
+          grep -q 'Done (' serveur.log || { echo "Le serveur n'a pas demarre"; grep -n -B2 -A25 "ERROR\]\|invalid dist\|Caused by" serveur.log | head -250; exit 1; }
           sleep 5
-          for boss in dragonsquelette trexsquelettique reinedessquelettes empereurdessquelettes; do
-            echo "summon lemopemodv2:$boss 8 120 8" >&3
-            sleep 4
-          done
-          sleep 15
-          echo "execute if entity @e[type=lemopemodv2:dragonsquelette]" >&3
-          sleep 2
-          echo "data get entity @e[type=lemopemodv2:dragonsquelette,limit=1] Health" >&3
-          sleep 2
-          echo "execute store result score x run list" >&3
-          sleep 1
-          echo "stop" >&3
-          sleep 15
+          cat > rcon.py <<'PY'
+          import socket, struct, sys, time
+          def pkt(i, t, b):
+              d = struct.pack('<ii', i, t) + b.encode() + b'\x00\x00'
+              return struct.pack('<i', len(d)) + d
+          def lire(s):
+              n = struct.unpack('<i', s.recv(4))[0]
+              d = b''
+              while len(d) < n:
+                  d += s.recv(n - len(d))
+              return d[8:-2].decode(errors='replace')
+          s = socket.create_connection(('127.0.0.1', 25575))
+          s.sendall(pkt(1, 3, 'test')); lire(s)
+          def cmd(c):
+              s.sendall(pkt(2, 2, c))
+              r = lire(s)
+              print('>', c, '=>', r, flush=True)
+          for boss in ['dragonsquelette', 'dragonsqueletteroyal', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes', 'raptorsquelettique']:
+              cmd('summon lemopemodv2:' + boss + ' 8 120 8')
+          time.sleep(20)
+          for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
+              cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
+          cmd('stop')
+          PY
+          sed -i 's/^          //' rcon.py
+          python3 rcon.py || true
+          sleep 10
           echo "=== LOG DU SERVEUR (extraits) ==="
-          grep -n -i "dragonsquelette\|trexsquelettique\|exception\|error\|summon\|Health\|Done (\|No entity\|Test passed\|Entity" serveur.log | tail -120
+          grep -n -i "exception\|ERROR\]\|Exception loading" serveur.log | tail -40
       - uses: actions/upload-artifact@v4
         if: always()
         with:
