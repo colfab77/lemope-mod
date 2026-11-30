@@ -31,6 +31,7 @@ public class DragonLegendeRendu {
 	@SubscribeEvent
 	public static void enregistrer(FMLClientSetupEvent event) {
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_feu, m -> new Rendu<DragonFeu>(m, "dragon_feu", 4.0F));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_glace, m -> new Rendu<DragonGlace>(m, "dragon_glace", 4.0F));
 	}
 
 	@OnlyIn(Dist.CLIENT)

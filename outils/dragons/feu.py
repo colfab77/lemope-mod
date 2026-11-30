@@ -21,9 +21,7 @@ EPAULE = (16, 94, -30)
 DOIGTS = [([1, 0, -0.06], 104), ([0.82, 0, 0.5], 110), ([0.45, 0, 0.9], 98), ([0.1, 0, 1], 84)]
 
 
-def build(selle=True):
-    m = Model(NOM)
-    m.bone('root', None, [0, 0, 0])
+def corps(m):
     m.bone('corps', 'root', [0, 80, 0])
     c = 'corps'
     # ------------------------------------------------------------------ corps (poitrail massif, taille fine, hanches)
@@ -53,6 +51,118 @@ def build(selle=True):
     for z in (-40, -34, -28, -22, -16, -10):
         m.cube(c, [-2, 101.5, z], [4, 1.5, 4], 'ecaille_sombre')
 
+    return c
+
+
+def ailes(m, c):
+    # ------------------------------------------------------------------ ailes (deployees) = pattes avant
+    ex, ey, ez = EPAULE
+    tips_all = {}
+    for s in (1, -1):
+        a1, a2, a3 = 'aile1_' + cote(s), 'aile2_' + cote(s), 'aile3_' + cote(s)
+        m.bone(a1, c, P(s, ex, ey, ez), [0, 0, 0])
+        m.bone(a2, a1, P(s, 64, ey, ez), [0, 0, 0])
+        m.bone(a3, a2, P(s, 128, ey, ez), [0, 0, 0])
+        m.mirror_group('aile')
+        # bras : humerus massif + epaule cornue
+        box(m, a1, s, 14, ey - 5, ez - 5, 52, 10, 10, 'ecaille')
+        box(m, a1, s, 20, ey - 6, ez - 6, 22, 12, 12, 'ecaille_clair')
+        m.horn(a1, P(s, 24, ey + 6, ez - 2), [s * 0.3, 1, 0.5], 12, 4, 'corne', parts=3)
+        m.horn(a1, P(s, 62, ey + 3, ez + 2), [s * 0.6, 0.4, 1], 14, 4, 'corne', parts=3)        # coude
+        # avant-bras
+        box(m, a2, s, 63, ey - 4, ez - 4, 66, 8, 8, 'ecaille')
+        box(m, a2, s, 63, ey - 4.5, ez - 4.5, 18, 9, 9, 'ecaille_clair')
+        # poignet = « main » sur laquelle il marche : gros pouce griffu + deux griffes
+        box(m, a2, s, 122, ey - 6, ez - 6, 12, 12, 12, 'ecaille_clair')
+        m.horn(a2, P(s, 128, ey - 2, ez - 6), [s * 0.2, -0.35, -1], 20, 5, 'griffe', bend=(0, -0.12, 0.05), parts=4)
+        m.horn(a2, P(s, 132, ey - 4, ez - 3), [s * 0.8, -0.5, -0.6], 13, 3.6, 'griffe', bend=(0, -0.1, 0), parts=3)
+        m.horn(a2, P(s, 124, ey - 4, ez - 3), [s * -0.2, -0.6, -0.8], 11, 3.4, 'griffe', bend=(0, -0.1, 0), parts=3)
+        m.horn(a2, P(s, 128, ey + 5, ez + 2), [s * 0.3, 1, 0.8], 10, 3.4, 'corne', parts=2)
+        # doigts de l'aile : un os par doigt (ils se replient en eventail l'un sur l'autre)
+        tips = []
+        for k, (d, L) in enumerate(DOIGTS):
+            dk = 'doigt%d_%s' % (k, cote(s))
+            m.bone(dk, a3, P(s, 128, ey, ez), [0, 0, 0])
+            n = (d[0] ** 2 + d[2] ** 2) ** 0.5
+            dd = [s * d[0] / n, 0, d[2] / n]
+            _, end = m.segment(dk, P(s, 128, ey, ez), dd, L, 4.6 - k * 0.5, 4.6 - k * 0.5, 'ecaille')
+            m.horn(dk, end, dd, 10, 3, 'griffe', parts=2)
+            tips.append((s * end[0], end[2]))
+        m.mirror_group(None)
+        tips_all[s] = tips
+    # membranes : un pan entre chaque paire de doigts (porte par le doigt de derriere), puis le grand pan du flanc
+    tips = tips_all[1]
+    wrist = (128, ez)
+    matieres.VEINES[:] = [(128, ez, t[0], t[1], 0.5) for t in tips]
+    for a, b in zip(tips, tips[1:]):
+        mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        matieres.VEINES.append((128 + (mx - 128) * 0.35, ez + (mz - ez) * 0.35, mx * 0.92 + 128 * 0.08, mz * 0.92 + ez * 0.08, 0.2))
+    matieres.VEINES.append((60, ez, 40, 36, 0.3))
+    matieres.VEINES.append((100, ez, 70, 34, 0.3))
+    flanc = [(14, ez - 3), (64, ez - 4.5), wrist, tips[3], (74, 36), (44, 40), (16, 34)]
+    for s in (1, -1):
+        for k in (1, 2, 3):
+            pan = [wrist, tips[k - 1], scallop(tips[k - 1], tips[k], wrist, 0.22), tips[k]]
+            membrane(m, s, pan, [('doigt%d_%s' % (k, cote(s)), 128, 260)], ey - 0.5 - k * 0.05, groupe='pan%d' % k)
+        membrane(m, s, flanc, [('aile1_' + cote(s), 14, 64), ('aile2_' + cote(s), 64, 128), ('doigt3_' + cote(s), 128, 260)], ey - 0.5)
+
+
+
+def pattes(m, c):
+    # ------------------------------------------------------------------ pattes arriere (puissantes, digitigrades)
+    for s in (1, -1):
+        cu, ti, pi, do = 'cuisse_' + cote(s), 'tibia_' + cote(s), 'pied_' + cote(s), 'orteils_' + cote(s)
+        m.bone(cu, c, P(s, 16, 84, 22), [26, 0, s * -4])
+        m.bone(ti, cu, P(s, 17, 50, 22), [-62, 0, 0])
+        m.bone(pi, ti, P(s, 17, 20, 22), [46, 0, s * 4])
+        m.bone(do, pi, P(s, 17, 3, 22), [-10, 0, 0])
+        m.mirror_group('patte')
+        box(m, cu, s, 8, 52, 10, 17, 34, 24, 'ecaille_clair')
+        box(m, cu, s, 9, 74, 8, 15, 14, 27, 'ecaille')
+        m.horn(cu, P(s, 24, 70, 18), [s * 1, 0.2, 0.5], 9, 3.4, 'corne', parts=2)
+        box(m, ti, s, 11, 20, 15, 12, 32, 13, 'ecaille_clair')
+        box(m, ti, s, 12, 22, 25, 10, 26, 4, 'ecaille')
+        m.horn(ti, P(s, 17, 48, 27), [0, 0.6, 1], 9, 3.6, 'corne', parts=2)                  # eperon du genou
+        box(m, pi, s, 12.5, 2, 17, 9, 19, 9, 'ecaille')
+        m.horn(pi, P(s, 17, 6, 25), [0, -0.3, 1], 8, 3.2, 'griffe', parts=2)                 # ergot
+        # orteils et grandes griffes
+        box(m, do, s, 10, 0, 6, 14, 5, 15, 'ecaille_clair')
+        for k, dx in enumerate((-4.2, 0, 4.2)):
+            box(m, do, s, 17 + dx - 1.8, 0.5, 2, 3.6, 4, 6, 'ecaille')
+            m.horn(do, P(s, 17 + dx, 2.4, 2), [s * dx * 0.05, -0.3, -1], 11 - abs(dx) * 0.4, 3.2, 'griffe', bend=(0, -0.15, 0), parts=3)
+        m.mirror_group(None)
+
+
+
+def selle(m, c):
+    m.bone('selle', c, [0, 100, -28])
+    b = 'selle'
+    m.cube(b, [-13, 101.5, -42], [26, 1, 30], 'tissu_selle')
+    m.cube(b, [-9, 102.5, -38], [18, 3, 20], 'cuir_selle')
+    m.cube(b, [-8, 105.5, -21], [16, 6, 3], 'cuir_selle')
+    m.cube(b, [-7, 111.5, -21], [14, 1.5, 3.4], 'or_selle')
+    m.cube(b, [-2, 105.5, -39], [4, 6, 3], 'or_selle')
+    m.cube(b, [-3, 111.5, -40], [6, 2, 4], 'or_selle')
+    for s in (1, -1):
+        m.mirror_group('selle')
+        box(m, b, s, 13, 86, -40, 0.6, 16, 26, 'tissu_selle')
+        box(m, b, s, 17.2, 60, -30, 0.6, 42, 4, 'cuir_selle')
+        box(m, b, s, 16.8, 78, -31, 1.4, 4, 6, 'or_selle')
+        # etriers
+        box(m, b, s, 14, 82, -27, 1, 18, 1, 'cuir_selle')
+        box(m, b, s, 12.5, 80, -29, 4, 2, 5, 'or_selle')
+        m.mirror_group(None)
+    m.cube(b, [-12, 58, -30], [24, 1, 4], 'cuir_selle')
+
+
+def build(selle_visible=True):
+    matieres.palette('feu')
+    matieres.BRAISE[0] = 0.0
+    matieres.PLAQUES_LUMINEUSES[0] = True
+    matieres.LUEUR_PLUMES[0] = 0.8
+    m = Model(NOM)
+    m.bone('root', None, [0, 0, 0])
+    c = corps(m)
     # ------------------------------------------------------------------ cou (aussi long que le corps)
     prev, pz = c, -40
     cous = [('cou1', 36, 23, 20), ('cou2', 10, 20, 17.5), ('cou3', -4, 17.5, 15.5)]
@@ -137,80 +247,8 @@ def build(selle=True):
     m.horn(j, [0, 70, z0 - 49], [0, -1, 0.4], 10, 3.4, 'corne', parts=3)
     scale_bones(m, ('tete', 'machoire'), [0, 88, z0], 1.25)
 
-    # ------------------------------------------------------------------ ailes (deployees) = pattes avant
-    ex, ey, ez = EPAULE
-    tips_all = {}
-    for s in (1, -1):
-        a1, a2, a3 = 'aile1_' + cote(s), 'aile2_' + cote(s), 'aile3_' + cote(s)
-        m.bone(a1, c, P(s, ex, ey, ez), [0, 0, 0])
-        m.bone(a2, a1, P(s, 64, ey, ez), [0, 0, 0])
-        m.bone(a3, a2, P(s, 128, ey, ez), [0, 0, 0])
-        m.mirror_group('aile')
-        # bras : humerus massif + epaule cornue
-        box(m, a1, s, 14, ey - 5, ez - 5, 52, 10, 10, 'ecaille')
-        box(m, a1, s, 20, ey - 6, ez - 6, 22, 12, 12, 'ecaille_clair')
-        m.horn(a1, P(s, 24, ey + 6, ez - 2), [s * 0.3, 1, 0.5], 12, 4, 'corne', parts=3)
-        m.horn(a1, P(s, 62, ey + 3, ez + 2), [s * 0.6, 0.4, 1], 14, 4, 'corne', parts=3)        # coude
-        # avant-bras
-        box(m, a2, s, 63, ey - 4, ez - 4, 66, 8, 8, 'ecaille')
-        box(m, a2, s, 63, ey - 4.5, ez - 4.5, 18, 9, 9, 'ecaille_clair')
-        # poignet = « main » sur laquelle il marche : gros pouce griffu + deux griffes
-        box(m, a2, s, 122, ey - 6, ez - 6, 12, 12, 12, 'ecaille_clair')
-        m.horn(a2, P(s, 128, ey - 2, ez - 6), [s * 0.2, -0.35, -1], 20, 5, 'griffe', bend=(0, -0.12, 0.05), parts=4)
-        m.horn(a2, P(s, 132, ey - 4, ez - 3), [s * 0.8, -0.5, -0.6], 13, 3.6, 'griffe', bend=(0, -0.1, 0), parts=3)
-        m.horn(a2, P(s, 124, ey - 4, ez - 3), [s * -0.2, -0.6, -0.8], 11, 3.4, 'griffe', bend=(0, -0.1, 0), parts=3)
-        m.horn(a2, P(s, 128, ey + 5, ez + 2), [s * 0.3, 1, 0.8], 10, 3.4, 'corne', parts=2)
-        # doigts de l'aile : un os par doigt (ils se replient en eventail l'un sur l'autre)
-        tips = []
-        for k, (d, L) in enumerate(DOIGTS):
-            dk = 'doigt%d_%s' % (k, cote(s))
-            m.bone(dk, a3, P(s, 128, ey, ez), [0, 0, 0])
-            n = (d[0] ** 2 + d[2] ** 2) ** 0.5
-            dd = [s * d[0] / n, 0, d[2] / n]
-            _, end = m.segment(dk, P(s, 128, ey, ez), dd, L, 4.6 - k * 0.5, 4.6 - k * 0.5, 'ecaille')
-            m.horn(dk, end, dd, 10, 3, 'griffe', parts=2)
-            tips.append((s * end[0], end[2]))
-        m.mirror_group(None)
-        tips_all[s] = tips
-    # membranes : un pan entre chaque paire de doigts (porte par le doigt de derriere), puis le grand pan du flanc
-    tips = tips_all[1]
-    wrist = (128, ez)
-    matieres.VEINES[:] = [(128, ez, t[0], t[1], 0.5) for t in tips]
-    for a, b in zip(tips, tips[1:]):
-        mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        matieres.VEINES.append((128 + (mx - 128) * 0.35, ez + (mz - ez) * 0.35, mx * 0.92 + 128 * 0.08, mz * 0.92 + ez * 0.08, 0.2))
-    matieres.VEINES.append((60, ez, 40, 36, 0.3))
-    matieres.VEINES.append((100, ez, 70, 34, 0.3))
-    flanc = [(14, ez - 3), (64, ez - 4.5), wrist, tips[3], (74, 36), (44, 40), (16, 34)]
-    for s in (1, -1):
-        for k in (1, 2, 3):
-            pan = [wrist, tips[k - 1], scallop(tips[k - 1], tips[k], wrist, 0.22), tips[k]]
-            membrane(m, s, pan, [('doigt%d_%s' % (k, cote(s)), 128, 260)], ey - 0.5 - k * 0.05, groupe='pan%d' % k)
-        membrane(m, s, flanc, [('aile1_' + cote(s), 14, 64), ('aile2_' + cote(s), 64, 128), ('doigt3_' + cote(s), 128, 260)], ey - 0.5)
-
-    # ------------------------------------------------------------------ pattes arriere (puissantes, digitigrades)
-    for s in (1, -1):
-        cu, ti, pi, do = 'cuisse_' + cote(s), 'tibia_' + cote(s), 'pied_' + cote(s), 'orteils_' + cote(s)
-        m.bone(cu, c, P(s, 16, 84, 22), [26, 0, s * -4])
-        m.bone(ti, cu, P(s, 17, 50, 22), [-62, 0, 0])
-        m.bone(pi, ti, P(s, 17, 20, 22), [46, 0, s * 4])
-        m.bone(do, pi, P(s, 17, 3, 22), [-10, 0, 0])
-        m.mirror_group('patte')
-        box(m, cu, s, 8, 52, 10, 17, 34, 24, 'ecaille_clair')
-        box(m, cu, s, 9, 74, 8, 15, 14, 27, 'ecaille')
-        m.horn(cu, P(s, 24, 70, 18), [s * 1, 0.2, 0.5], 9, 3.4, 'corne', parts=2)
-        box(m, ti, s, 11, 20, 15, 12, 32, 13, 'ecaille_clair')
-        box(m, ti, s, 12, 22, 25, 10, 26, 4, 'ecaille')
-        m.horn(ti, P(s, 17, 48, 27), [0, 0.6, 1], 9, 3.6, 'corne', parts=2)                  # eperon du genou
-        box(m, pi, s, 12.5, 2, 17, 9, 19, 9, 'ecaille')
-        m.horn(pi, P(s, 17, 6, 25), [0, -0.3, 1], 8, 3.2, 'griffe', parts=2)                 # ergot
-        # orteils et grandes griffes
-        box(m, do, s, 10, 0, 6, 14, 5, 15, 'ecaille_clair')
-        for k, dx in enumerate((-4.2, 0, 4.2)):
-            box(m, do, s, 17 + dx - 1.8, 0.5, 2, 3.6, 4, 6, 'ecaille')
-            m.horn(do, P(s, 17 + dx, 2.4, 2), [s * dx * 0.05, -0.3, -1], 11 - abs(dx) * 0.4, 3.2, 'griffe', bend=(0, -0.15, 0), parts=3)
-        m.mirror_group(None)
-
+    ailes(m, c)
+    pattes(m, c)
     # ------------------------------------------------------------------ queue (longue, eventail de plumes au bout)
     prev, z0, y0 = c, 32, 86
     queues = [(30, 17, 15, 12), (28, 14, 12.5, 6), (27, 11.5, 10, -4), (25, 9, 8, -8), (24, 7, 6.5, -8)]
@@ -236,26 +274,8 @@ def build(selle=True):
     # plumes dressees au-dessus (crete de braise)
     for k, (zz, L, p) in enumerate(((140, 24, 50), (148, 30, 44), (156, 34, 36))):
         plume(m, q5 if zz > 140 else q4, [0, y0 + 3, zz], 0, p, L, 10, roll=90)
-    # ------------------------------------------------------------------ selle (cachee tant qu'il n'est pas selle)
-    if selle:
-        m.bone('selle', c, [0, 100, -28])
-        b = 'selle'
-        m.cube(b, [-13, 101.5, -42], [26, 1, 30], 'tissu_selle')
-        m.cube(b, [-9, 102.5, -38], [18, 3, 20], 'cuir_selle')
-        m.cube(b, [-8, 105.5, -21], [16, 6, 3], 'cuir_selle')
-        m.cube(b, [-7, 111.5, -21], [14, 1.5, 3.4], 'or_selle')
-        m.cube(b, [-2, 105.5, -39], [4, 6, 3], 'or_selle')
-        m.cube(b, [-3, 111.5, -40], [6, 2, 4], 'or_selle')
-        for s in (1, -1):
-            m.mirror_group('selle')
-            box(m, b, s, 13, 86, -40, 0.6, 16, 26, 'tissu_selle')
-            box(m, b, s, 17.2, 60, -30, 0.6, 42, 4, 'cuir_selle')
-            box(m, b, s, 16.8, 78, -31, 1.4, 4, 6, 'or_selle')
-            # etriers
-            box(m, b, s, 14, 82, -27, 1, 18, 1, 'cuir_selle')
-            box(m, b, s, 12.5, 80, -29, 4, 2, 5, 'or_selle')
-            m.mirror_group(None)
-        m.cube(b, [-12, 58, -30], [24, 1, 4], 'cuir_selle')
+    if selle_visible:
+        selle(m, c)
     return m
 
 

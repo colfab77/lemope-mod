@@ -36,10 +36,40 @@ PALETTES = {
         'cuir_selle': (84, 46, 28),
         'tissu_selle': (110, 16, 18),
         'or_selle': (214, 166, 60),
+        'masque': (206, 190, 170),
+        'cristal': (255, 150, 60),
+    },
+    # Dragon de glace : ecailles presque noires, givre et runes bleu pale, plumes d'ardoise givrees
+    'glace': {
+        'ecaille': (16, 20, 32),
+        'ecaille_clair': (36, 46, 66),
+        'ecaille_sombre': (8, 10, 18),
+        'ventre': (78, 90, 110),
+        'ventre_sombre': (50, 58, 76),
+        'corne': (40, 46, 62),
+        'corne_pointe': (196, 226, 244),
+        'griffe': (14, 16, 24),
+        'membrane': (20, 26, 46),
+        'membrane_bord': (8, 10, 20),
+        'veine': (120, 214, 255),
+        'plume': (20, 24, 36),
+        'plume_milieu': (64, 78, 104),
+        'plume_pointe': (214, 236, 252),
+        'dent': (214, 222, 230),
+        'bouche': (30, 40, 70),
+        'langue': (60, 80, 120),
+        'magma': (110, 210, 255),
+        'magma_vif': (210, 248, 255),
+        'oeil': (150, 236, 255),
+        'cuir_selle': (36, 34, 40),
+        'tissu_selle': (30, 40, 70),
+        'or_selle': (170, 182, 196),
+        'masque': (150, 156, 168),
+        'cristal': (150, 220, 255),
     },
 }
 
-GLOW_MATS = {'magma', 'magma_vif', 'oeil'}
+GLOW_MATS = {'magma', 'magma_vif', 'oeil', 'cristal'}
 ECAILLES = ('ecaille', 'ecaille_clair', 'ecaille_sombre')
 SIDE = ('north', 'south', 'east', 'west')
 
@@ -47,6 +77,9 @@ SIDE = ('north', 'south', 'east', 'west')
 VEINES = []
 # fissures de braise sur les ecailles (0 = aucune)
 BRAISE = [0.0]
+# joints lumineux entre les plaques du ventre ; force de la lueur au bout des plumes
+PLAQUES_LUMINEUSES = [True]
+LUEUR_PLUMES = [0.8]
 
 
 def palette(nom):
@@ -102,17 +135,20 @@ def paint_face(img, glow, c, f, u, v, w, h):
     edge = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
     col = np.repeat(base[None, None, :], h, 0).repeat(w, 1)
     alpha = np.full((h, w), 255.0)
-    shade = 1.0 + (n1 - 0.5) * 0.14 + (n2 - 0.5) * 0.05
+    shade = 1.0 + (n1 - 0.5) * 0.06 + (n2 - 0.5) * 0.015
     side = f in SIDE
     if mat in ECAILLES:
-        # ecailles imbriquees en demi-lunes : rangees decalees, bord bas sombre, reflet en haut
+        # grandes ecailles en demi-lunes, nettes : rangees decalees, bord bas noir, liseré clair en haut,
+        # chaque ecaille avec sa propre teinte (aspect de plaques, pas de laine)
         row = yy // 3
+        cell = (xx + (row % 2) * 2) // 4
         lx = (xx + (row % 2) * 2) % 4 - 1.5
         ly = yy % 3
         arc = (lx / 2.0) ** 2 + ((ly - 0.2) / 2.6) ** 2
         bord = arc > 0.78
-        reflet = (arc < 0.3) & (ly == 0)
-        shade = shade - bord * 0.17 + reflet * 0.12
+        reflet = (ly == 0) & (np.abs(lx) < 1.2)
+        teinte = ((cell * 7 + row * 13 + c.seed) % 5 - 2) * 0.035
+        shade = shade + teinte - bord * 0.30 + reflet * 0.16
         # degrade : plus clair sur le dessus du corps, plus sombre en bas des flancs
         if side:
             g = yy / max(1, h - 1)
@@ -128,15 +164,17 @@ def paint_face(img, glow, c, f, u, v, w, h):
             col = np.where(m[..., None], np.array(P['magma'], float), col)
             _lueur(glow, v, u, m, P['magma'], 0.9)
     elif mat in ('ventre', 'ventre_sombre'):
-        # grandes plaques transversales (le long du corps)
-        if f in ('up', 'down'):
-            pl = (yy % 4 == 3)
+        # grandes plaques transversales nettes : joint noir, chanfrein clair juste apres
+        if f in ('east', 'west'):
+            k = xx % 5
         else:
-            pl = (xx % 4 == 3) if f in ('east', 'west') else (yy % 4 == 3)
-        shade = shade - pl * 0.22 + (n1 - 0.5) * 0.1
+            k = yy % 5
+        pl = (k == 4)
+        biseau = (k == 0)
+        shade = shade - pl * 0.38 + biseau * 0.14
         g = (xx / max(1, w - 1)) if f in ('up', 'down') else yy / max(1, h - 1)
         shade = shade + 0.06 - np.abs(g - 0.5) * 0.16
-        if BRAISE[0] > 0:
+        if BRAISE[0] > 0 and PLAQUES_LUMINEUSES[0]:
             m = pl & (noise2(w, h, c.seed * 9 + 4, 3) > 0.55)
             col = np.where(m[..., None], np.array(P['magma'], float), col)
             _lueur(glow, v, u, m, P['magma'], 0.8)
@@ -184,8 +222,14 @@ def paint_face(img, glow, c, f, u, v, w, h):
         oeil = ((dx / max(1.0, w * 0.22)) ** 2 + ((t - 0.78) / 0.07) ** 2) < 1
         col = np.where(oeil[..., None], col * 0.35, col)
         brille = dedans & (t > 0.88) & ~oeil
-        _lueur(glow, v, u, brille, P['plume_pointe'], 0.8)
+        _lueur(glow, v, u, brille, P['plume_pointe'], LUEUR_PLUMES[0])
         shade = 1 + (n1 - 0.5) * 0.08
+    elif mat in ('masque',):
+        # masque d'os : plaques lisses, fissures fines, bords sombres
+        fis = np.abs(np.sin(xx * 0.8 + yy * 1.7 + noise2(w, h, c.seed * 3, 2.5) * 6)) < 0.06
+        col = col * (1 - fis[..., None] * 0.35) * (1 - (edge == 0)[..., None] * 0.25)
+        g = (yy / max(1, h - 1)) if side else 0.5
+        col = col * (1.05 - 0.2 * np.asarray(g)[..., None] if side else 1)
     elif mat == 'dent':
         g = (yy / max(1, h - 1)) if side else xx / max(1, w - 1)
         col = col * (1.04 - 0.16 * g[..., None])

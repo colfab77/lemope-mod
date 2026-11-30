@@ -555,3 +555,13 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   Seul, il crache sur sa cible et balaie d'un **coup d'ailes enflammé** les ennemis collés à lui.
 - Animations : repos, marche, course, vol, plané, vol sur place, morsure, souffle, coup d'ailes, rugissement, couché, mort.
 - Outils : `outils/dragons/` (modèle, peinture, animations, aperçus) servira aussi aux autres dragons légendaires.
+
+## Dragons légendaires : le Dragon de Glace
+- Nouveau **Dragon de Glace** (œuf d'apparition), style plus sombre : écailles presque noires, masque d'os, bec crochu,
+  **une seule grande corne** au bout du museau, cou plus court, crinière et collerette de plumes d'ardoise givrées,
+  duvet sur le poitrail, bras des ailes emplumés, éclats de glace sur les épaules, queue encore plus longue bordée de plumes,
+  runes de givre qui luisent entre les écailles.
+- Apprivoisement : poisson cru (1), glace compactée (2), glace bleue (4) ; il en faut 16 (une bouchée en créatif).
+- Pouvoirs : **souffle de givre** (ralentit, fatigue, gèle l'eau en glace qui fond), **onde de givre** au sol,
+  **tempête de grêle** sous lui en vol. Plus rapide en vol que le Dragon de Feu, mais pas insensible au feu.
+- Peinture des écailles revue pour tous les dragons légendaires : écailles plus grandes et plus nettes, moins de bruit (fini l'effet « laine »).
