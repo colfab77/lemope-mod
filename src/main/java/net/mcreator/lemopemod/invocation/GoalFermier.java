@@ -47,7 +47,9 @@ public class GoalFermier extends Goal {
 	private static final int RECOLTER = 0, BECHER = 1, SEMER = 2, POUSSER = 3;
 	private final MobEntity mob;
 	private BlockPos travail;
-	private int type, attente, bloque;
+	private int type, attente, bloque, depotBloque;
+	private BlockPos depot;
+	private long dernierDepot;
 
 	public GoalFermier(MobEntity mob) {
 		this.mob = mob;
@@ -79,6 +81,7 @@ public class GoalFermier extends Goal {
 	@Override
 	public void resetTask() {
 		travail = null;
+		depot = null;
 		mob.getNavigator().clearPath();
 	}
 
@@ -92,11 +95,17 @@ public class GoalFermier extends Goal {
 			mob.setPositionAndUpdate(z.getX() + 1.5, z.getY(), z.getZ() + 0.5);
 			return;
 		}
+		if (depot != null) {
+			allerAuCoffre(w, z);
+			return;
+		}
 		if (travail == null || !aFaire(w, travail, type)) {
 			if (--attente > 0)
 				return;
 			attente = 5;
 			ramasser(w, z);
+			if (doitDeposer(w, z))
+				return;
 			choisir(w, z);
 			bloque = 0;
 			if (travail == null) { // rien à faire : il fait sa ronde dans le champ
@@ -289,19 +298,120 @@ public class GoalFermier extends Goal {
 		ranger(w, l, mob.getPosition());
 	}
 
-	/** Le coffre du champ : dans la zone, ou juste au bord (1 bloc de plus). */
-	private IItemHandler coffre(ServerWorld w, BlockPos z) {
-		for (BlockPos q : BlockPos.getAllInBoxMutable(z.add(-RAYON - 1, -2, -RAYON - 1), z.add(RAYON + 1, 2, RAYON + 1))) {
+	/** Les blocs qui ne sont pas un coffre de stockage (pas question d'y vider le sac). */
+	private static boolean pasUnCoffre(TileEntity te) {
+		return te instanceof net.minecraft.tileentity.HopperTileEntity || te instanceof net.minecraft.tileentity.DispenserTileEntity
+				|| te instanceof net.minecraft.tileentity.AbstractFurnaceTileEntity || te instanceof net.minecraft.tileentity.BrewingStandTileEntity;
+	}
+
+	/** Position du coffre le plus proche du champ (jusqu'a 8 blocs du totem). */
+	private BlockPos coffrePos(ServerWorld w, BlockPos z) {
+		BlockPos meilleur = null;
+		double dmin = Double.MAX_VALUE;
+		int r = RAYON + 4;
+		for (BlockPos q : BlockPos.getAllInBoxMutable(z.add(-r, -3, -r), z.add(r, 3, r))) {
 			if (w.getBlockState(q).getMaterial() == Material.AIR)
 				continue;
 			TileEntity te = w.getTileEntity(q);
-			if (te != null) {
-				IItemHandler h = te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, Direction.UP).orElse(null);
-				if (h != null)
-					return h;
+			if (te == null || pasUnCoffre(te))
+				continue;
+			if (!te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, Direction.UP).isPresent())
+				continue;
+			double d = q.distanceSq(z);
+			if (d < dmin) {
+				dmin = d;
+				meilleur = q.toImmutable();
 			}
 		}
-		return null;
+		return meilleur;
+	}
+
+	private IItemHandler coffre(ServerWorld w, BlockPos z) {
+		BlockPos q = coffrePos(w, z);
+		if (q == null)
+			return null;
+		TileEntity te = w.getTileEntity(q);
+		return te == null ? null : te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, Direction.UP).orElse(null);
+	}
+
+	/** Dans le sac, il garde graines et poudre d'os : tout le reste est a deposer. */
+	private static boolean aDeposer(ItemStack it) {
+		return !it.isEmpty() && !estGraine(it) && it.getItem() != Items.BONE_MEAL;
+	}
+
+	/** Quand le sac se remplit (ou qu'il n'a plus rien a faire), il va vider sa recolte au coffre, en marchant. */
+	private boolean doitDeposer(ServerWorld w, BlockPos z) {
+		CoffreCarrosse sac = CoffreCarrosse.de(mob);
+		int pleins = 0, libres = 0;
+		for (int i = 0; i < sac.getSizeInventory(); i++) {
+			ItemStack it = sac.getStackInSlot(i);
+			if (it.isEmpty())
+				libres++;
+			else if (aDeposer(it))
+				pleins++;
+		}
+		if (pleins == 0 || w.getGameTime() - dernierDepot < 100)
+			return false;
+		if (libres > 2 && pleins < 6 && travail != null)
+			return false;
+		BlockPos c = coffrePos(w, z);
+		if (c == null)
+			return false;
+		// sans rien d'autre a faire, ou le sac bien rempli : on y va
+		if (libres <= 2 || pleins >= 6 || !troveTache(w, z)) {
+			depot = c;
+			depotBloque = 0;
+			return true;
+		}
+		return false;
+	}
+
+	private boolean troveTache(ServerWorld w, BlockPos z) {
+		BlockPos ancien = travail;
+		int t = type;
+		choisir(w, z);
+		boolean oui = travail != null;
+		travail = ancien;
+		type = t;
+		return oui;
+	}
+
+	private void allerAuCoffre(ServerWorld w, BlockPos z) {
+		TileEntity te = w.getTileEntity(depot);
+		IItemHandler h = te == null ? null : te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, Direction.UP).orElse(null);
+		if (h == null) {
+			depot = null;
+			return;
+		}
+		mob.getLookController().setLookPosition(depot.getX() + 0.5, depot.getY() + 0.5, depot.getZ() + 0.5);
+		if (mob.getDistanceSq(depot.getX() + 0.5, depot.getY() + 0.5, depot.getZ() + 0.5) > 3.2 * 3.2) {
+			if (++depotBloque > 200) { // il n'arrive pas jusqu'au coffre : il le vide a distance
+				viderDansCoffre(w, h);
+				return;
+			}
+			if (mob.getNavigator().noPath() || mob.ticksExisted % 10 == 0)
+				mob.getNavigator().tryMoveToXYZ(depot.getX() + 0.5, depot.getY(), depot.getZ() + 0.5, 1.2);
+			return;
+		}
+		mob.getNavigator().clearPath();
+		viderDansCoffre(w, h);
+	}
+
+	private void viderDansCoffre(ServerWorld w, IItemHandler h) {
+		CoffreCarrosse sac = CoffreCarrosse.de(mob);
+		mob.swingArm(Hand.MAIN_HAND);
+		for (int i = 0; i < sac.getSizeInventory(); i++) {
+			ItemStack it = sac.getStackInSlot(i);
+			if (!aDeposer(it))
+				continue;
+			ItemStack reste = ItemHandlerHelper.insertItemStacked(h, it.copy(), false);
+			sac.setInventorySlotContents(i, reste);
+		}
+		sac.markDirty();
+		w.playSound(null, depot, SoundEvents.BLOCK_CHEST_CLOSE, SoundCategory.BLOCKS, 0.6f, 1.0f);
+		dernierDepot = w.getGameTime();
+		depot = null;
+		attente = 4;
 	}
 
 	/** Range : graines dans le sac (pour replanter), le reste au coffre, sinon dans le sac, sinon par terre. */
@@ -314,12 +424,10 @@ public class GoalFermier extends Goal {
 			if (it.isEmpty())
 				continue;
 			ItemStack reste = it;
-			if (estGraine(reste))
-				reste = ItemHandlerHelper.insertItemStacked(hSac, reste, false);
+			// tout va dans son sac : il ira le vider au coffre en marchant (voir doitDeposer)
+			reste = ItemHandlerHelper.insertItemStacked(hSac, reste, false);
 			if (coffre != null && !reste.isEmpty())
 				reste = ItemHandlerHelper.insertItemStacked(coffre, reste, false);
-			if (!reste.isEmpty())
-				reste = ItemHandlerHelper.insertItemStacked(hSac, reste, false);
 			if (!reste.isEmpty()) {
 				ItemEntity ie = new ItemEntity(w, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, reste);
 				ie.setPickupDelay(200); // pour qu'il ne la reprenne pas aussitôt

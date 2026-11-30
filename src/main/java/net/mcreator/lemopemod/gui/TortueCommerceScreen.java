@@ -82,7 +82,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 	}
 
 	private boolean abordable(TortueCommerce.Offre o) {
-		return permis() && TortueCommerce.compter(playerInventory.player, o.prix.asItem()) >= TortueCommerce.prix(playerInventory.player, o);
+		return permis() && TortueCommerce.compter(playerInventory.player, o.prix.asItem()) >= o.nbPrix + container.surtaxe;
 	}
 
 	@Override
@@ -113,7 +113,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 			LemopeUI.rect(ms, cx + 30, cy + 10, 15, 2, ac);
 			LemopeUI.rect(ms, cx + 43, cy + 8, 2, 6, ac);
 			LemopeUI.rect(ms, cx + 45, cy + 9, 1, 4, ac);
-			ItemStack prix = new ItemStack(o.prix, TortueCommerce.prix(playerInventory.player, o)), objet = o.objetStack();
+			ItemStack prix = new ItemStack(o.prix, o.nbPrix + container.surtaxe), objet = o.objetStack();
 			itemRenderer.renderItemAndEffectIntoGUI(prix, cx + 4, cy + 3);
 			itemRenderer.renderItemOverlayIntoGUI(font, prix, cx + 4, cy + 3, null);
 			itemRenderer.renderItemAndEffectIntoGUI(objet, cx + 57, cy + 3);
@@ -139,7 +139,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 				LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, 0x88E8DCB6);
 			}
 		}
-		int sur = ComportementTortue.surtaxe(playerInventory.player);
+		int sur = container.surtaxe;
 		String info;
 		if (!permis())
 			info = "Rang « " + ReputationTortue.RANGS[TortueCommerce.RANG_MIN[onglet]] + " » requis pour ces trésors.";
@@ -163,7 +163,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 			this.renderTooltip(ms, o.objetStack(), mouseX, mouseY);
 		} else {
 			int a = TortueCommerce.compter(playerInventory.player, o.prix.asItem());
-			String t = "Prix : " + TortueCommerce.prix(playerInventory.player, o) + " × " + new ItemStack(o.prix).getDisplayName().getString()
+			String t = "Prix : " + (o.nbPrix + container.surtaxe) + " × " + new ItemStack(o.prix).getDisplayName().getString()
 					+ " (tu en as " + a + ")";
 			this.renderTooltip(ms, new StringTextComponent(t), mouseX, mouseY);
 		}

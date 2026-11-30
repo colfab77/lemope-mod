@@ -45,6 +45,29 @@ public class LemopeBossIA {
 		return "dragonsqueletteroyal".equals(id.getPath()) ? "dragonsquelette" : id.getPath();
 	}
 
+	/** Un serviteur du boss (creature du mod, ni joueur ni invocation du joueur). */
+	private static boolean serviteur(Entity e) {
+		if (!(e instanceof MobEntity) || nom(e).isEmpty() || BOSS.contains(nom(e)))
+			return false;
+		return !net.mcreator.lemopemod.invocation.Invocations.estAmi(e);
+	}
+
+	/** Les attaques de zone d'un boss ne blessent pas ses propres serviteurs (sinon ils se retournent contre lui). */
+	@SubscribeEvent
+	public static void pasDeTirFratricide(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+		Entity attaquant = event.getSource().getTrueSource();
+		if (attaquant != null && BOSS.contains(nom(attaquant)) && serviteur(event.getEntityLiving()))
+			event.setCanceled(true);
+	}
+
+	/** Un serviteur ne vise jamais un boss. */
+	@SubscribeEvent
+	public static void pasContreLeBoss(net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent event) {
+		LivingEntity cible = event.getTarget();
+		if (cible != null && BOSS.contains(nom(cible)) && serviteur(event.getEntityLiving()))
+			((MobEntity) event.getEntityLiving()).setAttackTarget(null);
+	}
+
 	@SubscribeEvent
 	public static void blesse(LivingHurtEvent event) {
 		LivingEntity e = event.getEntityLiving();

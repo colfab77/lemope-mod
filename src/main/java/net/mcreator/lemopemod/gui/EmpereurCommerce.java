@@ -117,7 +117,8 @@ public final class EmpereurCommerce {
 		Offre offre = offres().get(onglet).get(index);
 		Item prix = offre.prix.asItem();
 		if (compter(player, prix) < offre.nbPrix) {
-			player.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Il te manque de quoi payer."), true);
+			player.sendStatusMessage(new StringTextComponent(
+					TextFormatting.RED + "Il te manque de quoi payer : " + offre.nbPrix + " × " + new ItemStack(prix).getDisplayName().getString()), false);
 			return;
 		}
 		int reste = offre.nbPrix;

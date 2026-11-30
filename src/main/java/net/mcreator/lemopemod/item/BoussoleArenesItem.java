@@ -47,6 +47,29 @@ public class BoussoleArenesItem extends Lemopemodv2ModElements.ModElement {
 		return d[Math.floorMod((int) Math.round(a / 45.0), 8)];
 	}
 
+	private static String nom(int i) {
+		return i < ArenesConnues.NOMS.length ? ArenesConnues.NOMS[i] : "Biome Valse macabre";
+	}
+
+	/** Le biome Valse macabre le plus proche : on cherche par anneaux de plus en plus grands (rapide si il est pres). */
+	private static BlockPos biomeProche(ServerWorld sw, BlockPos centre) {
+		net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation("lemopemodv2", "valse_macabre");
+		final int pas = 48, max = 4000 / pas;
+		for (int r = 0; r <= max; r++) {
+			for (int i = -r; i <= r; i++) {
+				for (int j = -r; j <= r; j++) {
+					if (Math.max(Math.abs(i), Math.abs(j)) != r)
+						continue;
+					BlockPos q = new BlockPos(centre.getX() + i * pas, 64, centre.getZ() + j * pas);
+					net.minecraft.world.biome.Biome b = sw.getBiome(q);
+					if (b != null && id.equals(b.getRegistryName()))
+						return q;
+				}
+			}
+		}
+		return null;
+	}
+
 	public static class ItemCustom extends Item {
 		public ItemCustom() {
 			super(new Item.Properties().group(TributdestortuetabsItemGroup.tab).maxStackSize(1).rarity(Rarity.RARE));
@@ -57,8 +80,8 @@ public class BoussoleArenesItem extends Lemopemodv2ModElements.ModElement {
 		public void addInformation(ItemStack stack, World world, java.util.List<net.minecraft.util.text.ITextComponent> list,
 				net.minecraft.client.util.ITooltipFlag flag) {
 			list.add(new StringTextComponent(TextFormatting.GOLD + "Cadeau des cartographes de la Reine tortue"));
-			list.add(new StringTextComponent(TextFormatting.GRAY + "Clic droit : où sont les arènes des boss"));
-			list.add(new StringTextComponent(TextFormatting.GRAY + "Maj + clic droit : changer l'arène suivie"));
+			list.add(new StringTextComponent(TextFormatting.GRAY + "Clic droit : où est la cible suivie (arène de boss ou biome Valse macabre)"));
+			list.add(new StringTextComponent(TextFormatting.GRAY + "Maj + clic droit : changer de cible"));
 		}
 
 		@Override
@@ -67,32 +90,31 @@ public class BoussoleArenesItem extends Lemopemodv2ModElements.ModElement {
 			if (!(world instanceof ServerWorld))
 				return ActionResult.resultSuccess(stack);
 			ServerWorld sw = (ServerWorld) world;
-			int suivie = stack.getOrCreateTag().getInt("suivie");
+			int nb = ArenesConnues.TYPES.length + 1; // les arenes + le biome Valse macabre
+			int suivie = stack.getOrCreateTag().getInt("suivie") % nb;
 			if (p.isSneaking()) {
-				suivie = (suivie + 1) % ArenesConnues.TYPES.length;
+				suivie = (suivie + 1) % nb;
 				stack.getTag().putInt("suivie", suivie);
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Arène suivie : " + ArenesConnues.NOMS[suivie]), true);
+				p.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Cible suivie : " + nom(suivie)), true);
 				return ActionResult.resultSuccess(stack);
 			}
 			BlockPos ici = p.getPosition();
-			boolean aucune = true;
-			for (int i = 0; i < ArenesConnues.TYPES.length; i++) {
-				BlockPos a = ArenesConnues.plusProche(sw, ArenesConnues.TYPES[i], ici);
-				if (a == null)
-					continue;
-				aucune = false;
-				int dist = (int) Math.sqrt(a.distanceSq(ici));
-				p.sendMessage(new StringTextComponent((i == suivie ? TextFormatting.GOLD + "» " : TextFormatting.GRAY + "  ") + ArenesConnues.NOMS[i]
-						+ TextFormatting.WHITE + " : " + dist + " blocs au " + direction(ici, a) + TextFormatting.DARK_GRAY + " (" + a.getX() + ", "
-						+ a.getZ() + ")"), p.getUniqueID());
+			BlockPos cible;
+			if (suivie < ArenesConnues.TYPES.length) {
+				cible = ArenesConnues.plusProche(sw, ArenesConnues.TYPES[suivie], ici);
+				if (cible == null)
+					p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + nom(suivie)
+							+ " : inconnue pour l'instant. La boussole retient chaque arène dès qu'elle apparaît dans le monde ; essaie de suivre le biome Valse macabre (maj + clic droit)."),
+							false);
+			} else {
+				cible = biomeProche(sw, ici);
+				if (cible == null)
+					p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Aucun biome Valse macabre trouvé à moins de 4000 blocs."), false);
 			}
-			if (aucune) {
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY
-						+ "Aucune arène connue dans ce monde pour l'instant. Explore la Valse macabre et le Grand Froid d'Arcanum Mortem : la boussole retient chaque arène dès qu'elle apparaît."),
-						false);
-			}
-			BlockPos cible = ArenesConnues.plusProche(sw, ArenesConnues.TYPES[suivie], ici);
 			if (cible != null) {
+				int dist = (int) Math.sqrt(cible.distanceSq(new BlockPos(ici.getX(), cible.getY(), ici.getZ())));
+				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom(suivie) + TextFormatting.WHITE + " : " + dist + " blocs au "
+						+ direction(ici, cible) + TextFormatting.DARK_GRAY + " (" + cible.getX() + ", " + cible.getZ() + ")"), false);
 				double dx = cible.getX() - p.getPosX(), dz = cible.getZ() - p.getPosZ();
 				double n = Math.max(1, Math.sqrt(dx * dx + dz * dz));
 				for (int k = 1; k <= 12; k++)
@@ -100,7 +122,7 @@ public class BoussoleArenesItem extends Lemopemodv2ModElements.ModElement {
 							0, 0, 0);
 			}
 			sw.playSound(null, ici, SoundEvents.ITEM_LODESTONE_COMPASS_LOCK, SoundCategory.PLAYERS, 0.6f, 1f);
-			p.getCooldownTracker().setCooldown(this, 40);
+			p.getCooldownTracker().setCooldown(this, 60);
 			return ActionResult.resultSuccess(stack);
 		}
 	}
