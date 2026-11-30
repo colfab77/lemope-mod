@@ -211,6 +211,37 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		return "Ton familier";
 	}
 
+	/** Navigateur qui ne cherche jamais de chemin : pour l'equipage du grand vautour. */
+	private net.minecraft.pathfinding.PathNavigator navEquipage;
+
+	/**
+	 * Par defaut, un passager utilise le navigateur de sa monture : l'equipage du grand vautour lui faisait calculer
+	 * des chemins de vol tres couteux (bete de 3x4 blocs) vers sa propre cible, plusieurs fois par seconde, et le
+	 * tirait dans tous les sens contre son propre vol (lag et saccades). Sur le grand vautour, l'equipage ne se
+	 * deplace donc plus du tout : c'est le vautour qui vole, eux tirent.
+	 */
+	@Override
+	public net.minecraft.pathfinding.PathNavigator getNavigator() {
+		if (this.getRidingEntity() instanceof GrandVautour) {
+			if (this.navEquipage == null)
+				this.navEquipage = new net.minecraft.pathfinding.GroundPathNavigator(this, this.world) {
+					@Nullable
+					@Override
+					public net.minecraft.pathfinding.Path getPathToPos(BlockPos pos, int precision) {
+						return null;
+					}
+
+					@Nullable
+					@Override
+					public net.minecraft.pathfinding.Path getPathToEntity(Entity cible, int precision) {
+						return null;
+					}
+				};
+			return this.navEquipage;
+		}
+		return super.getNavigator();
+	}
+
 	@Override
 	public void ordre(PlayerEntity joueur, int action) {
 		String[] combats = {"est passif", "te défend et attaque ta cible", "attaque les monstres", "attaque tout (sauf toi)"};

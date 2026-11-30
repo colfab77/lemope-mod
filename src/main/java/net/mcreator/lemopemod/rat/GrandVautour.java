@@ -304,6 +304,21 @@ public class GrandVautour extends RatsClasses.Vautour {
 	}
 
 	// ------------------------------------------------------------------ IA
+	/** Recherche de chemin de vol bornee : la bete est enorme (3x4 blocs), chaque noeud coute cher. */
+	@Override
+	protected net.minecraft.pathfinding.PathNavigator createNavigator(World world) {
+		net.minecraft.pathfinding.FlyingPathNavigator n = new net.minecraft.pathfinding.FlyingPathNavigator(this, world) {
+			@Override
+			protected net.minecraft.pathfinding.PathFinder getPathFinder(int noeuds) {
+				return super.getPathFinder(Math.min(noeuds, 240));
+			}
+		};
+		n.setCanOpenDoors(false);
+		n.setCanSwim(false);
+		n.setCanEnterDoors(true);
+		return n;
+	}
+
 	@Override
 	protected void butsDeVol() {
 		this.goalSelector.addGoal(2, new Harceler());
@@ -507,6 +522,7 @@ public class GrandVautour extends RatsClasses.Vautour {
 		public void startExecuting() {
 			this.plonge = 0;
 			this.angle = rand.nextFloat() * 6.28F;
+			getNavigator().clearPath();
 			if (onGround)
 				setMotion(getMotion().add(0, 0.7, 0));
 		}
