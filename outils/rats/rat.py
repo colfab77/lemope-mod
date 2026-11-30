@@ -8,7 +8,7 @@ import commun  # noqa: F401
 from geo import Model
 from dragon import box, P
 
-CLASSES = ['soldat', 'assassin', 'chaman', 'chef', 'mousquetaire']
+CLASSES = ['soldat', 'assassin', 'chaman', 'chef', 'mousquetaire', 'general']
 
 
 def cote(s):
@@ -278,6 +278,93 @@ def kit_chef(m):
         m.cube('avbras_l', [5.8, 9.4, dz], [0.4, 1.2, 0.5], 'bone_old')
 
 
+def kit_general(m):
+    """General : armure lourde et propre, epaulieres a serres de rapace, casque a cornes, marteau de guerre."""
+    b, t, h = 'bassin', 'torse', 'tete'
+    # les oreilles passent sous le casque ; l'oeil gauche a son propre os (il peut manquer)
+    for s in (1, -1):
+        m.by_name['oreille_' + cote(s)].cubes = []
+    yeux = [c for c in m.by_name[h].cubes if c.mat == 'eye_red' and c.origin[0] > 0]
+    m.bone('oeil_l', h, [2.1, 22.3, -4.7])
+    for c in yeux:
+        m.by_name[h].cubes.remove(c)
+        m.by_name['oeil_l'].cubes.append(c)
+    m.bone('orbite_l', h, [2.1, 22.3, -4.7])
+    m.cube('orbite_l', [1.55, 21.8, -5.42], [1.25, 1.1, 1.5], 'orbite')
+    m.cube('orbite_l', [2.0, 20.6, -5.5], [0.9, 3.4, 0.3], 'balafre')
+    # balafres (os qu'on montre ou cache selon le rat)
+    m.bone('balafres', h, [0, 21, -6])
+    m.cube('balafres', [1.75, 20.0, -8.4], [0.05, 2.4, 3.2], 'balafre', faces=['east'])
+    m.cube('balafres', [-1.8, 20.0, -8.0], [0.05, 2.4, 2.6], 'balafre', faces=['west'])
+    m.bone('balafres_bras', 'bras_r', [-4.6, 15, 0.6])
+    m.cube('balafres_bras', [-5.85, 13.4, -0.8], [0.05, 3.2, 2.6], 'balafre', faces=['west'])
+
+    # ceinture de cuir a boucle doree, tabard propre, cape lourde a col de fourrure
+    m.cube(b, [-3.9, 11, -2.4], [7.8, 1.2, 6.8], 'leather')
+    m.cube(b, [-0.8, 10.9, -2.7], [1.6, 1.4, 0.4], 'gold')
+    plan(m, b, -2.1, 4.6, -2.75, 4.2, 6.6, 'cloth', 'north')
+    plan(m, b, -2.3, 5.2, 4.45, 4.6, 6, 'cloth', 'south')
+    # tassettes
+    for s in (1, -1):
+        box(m, b, s, 0.4, 8.0, -2.65, 3.6, 3.0, 0.5, 'acier')
+        box(m, b, s, 3.6, 8.0, -2.2, 0.5, 3.2, 5.4, 'acier_sombre')
+    # cuirasse, dossiere, gorgerin
+    m.cube(t, [-4.1, 12.8, -3.1], [8.2, 6.8, 1.0], 'acier')
+    m.cube(t, [-0.4, 13.0, -3.45], [0.8, 6.4, 0.4], 'gold')
+    m.cube(t, [-3.9, 11.6, -2.9], [7.8, 1.3, 0.8], 'acier_sombre')
+    m.cube(t, [-3.9, 13.0, 3.6], [7.8, 6.5, 1.0], 'acier')
+    m.cube(t, [-4.2, 18.4, 3.0], [8.4, 1.9, 2.6], 'fur_dark')                   # col de fourrure
+    plan(m, t, -3.9, 5.0, 4.75, 7.8, 14, 'cloth', 'south', pivot=[0, 19.5, 4.75], rotation=[6, 0, 0])
+    m.cube('cou', [-2.4, 18.6, -2.0], [4.8, 1.9, 4.0], 'acier_sombre')
+    # epaulieres en trois lames, serrees par des serres de rapace
+    for s in (1, -1):
+        bb = 'bras_' + cote(s)
+        m.mirror_group('epauliere_g')
+        box(m, bb, s, 2.6, 17.1, -1.8, 4.0, 2.1, 4.8, 'acier')
+        box(m, bb, s, 2.9, 15.9, -1.6, 3.7, 1.3, 4.4, 'acier_sombre')
+        box(m, bb, s, 3.2, 14.9, -1.4, 3.4, 1.1, 4.0, 'acier')
+        box(m, bb, s, 3.4, 18.9, -1.0, 2.0, 0.8, 3.0, 'gold')                   # le « poing » de la serre
+        for dz in (-1.0, 0.5, 2.0):
+            m.horn(bb, P(s, 4.4, 19.4, dz - 0.4), [s * 1, -0.25, 0], 2.8, 0.75, 'claw', bend=(0, -0.5, 0), parts=3)
+        m.horn(bb, P(s, 3.6, 19.4, 2.6), [-s * 0.6, -0.3, 1], 2.2, 0.7, 'claw', bend=(0, -0.5, 0), parts=2)
+        m.horn(bb, P(s, 5.0, 19.0, 0.4), [s * 0.25, 1, 0.3], 2.8, 1.0, 'horn', parts=2)
+        m.mirror_group(None)
+        f, mn = 'avbras_' + cote(s), 'main_' + cote(s)
+        m.mirror_group('canon_g')
+        box(m, f, s, 3.45, 9.6, -0.65, 2.3, 3.8, 2.3, 'acier')
+        box(m, f, s, 3.35, 12.8, -0.75, 2.5, 0.6, 2.5, 'gold')
+        box(m, mn, s, 3.35, 8.4, -0.85, 2.4, 1.2, 2.8, 'acier_sombre')
+        box(m, 'cuisse_' + cote(s), s, 1.0, 7.0, -2.65, 3.8, 3.4, 0.6, 'acier')
+        box(m, 'tibia_' + cote(s), s, 1.85, 1.6, -0.95, 2.1, 3.2, 0.5, 'acier')
+        box(m, 'tibia_' + cote(s), s, 1.75, 4.5, -1.1, 2.3, 1.3, 0.6, 'gold')
+        m.mirror_group(None)
+    # casque : calotte, longue crete balayee vers l'arriere (facon elite), couvre-museau en bec, joues, cornes
+    m.cube(h, [-2.8, 22.9, -5.7], [5.6, 1.7, 6.3], 'acier')
+    m.cube(h, [-2.9, 22.7, -5.8], [5.8, 0.45, 6.5], 'gold')
+    m.segment(h, [0, 24.2, -5.4], [0, 0.22, 1], 8.5, 1.0, 2.0, 'acier_sombre')
+    m.segment(h, [0, 23.6, -0.6], [0, -0.2, 1], 4.4, 4.6, 1.6, 'acier')         # nuque
+    m.cube(h, [-2.9, 19.6, -0.9], [5.8, 3.6, 1.0], 'acier')
+    for s in (1, -1):
+        box(m, h, s, 1.95, 19.5, -5.6, 1.0, 2.2, 4.4, 'acier')                  # joues (fente des yeux au-dessus)
+        box(m, h, s, 2.2, 21.2, -6.4, 0.6, 0.9, 1.2, 'gold')
+        m.horn(h, P(s, 2.7, 24.0, -3.2), [s * 1, 0.25, -0.55], 7.5, 1.7, 'horn', bend=(s * -0.3, 0.38, -0.05), parts=4)
+    m.segment(h, [0, 22.85, -5.2], [0, -0.12, -1], 4.6, 3.6, 0.6, 'acier')      # couvre-museau
+    m.segment(h, [0, 23.25, -5.2], [0, -0.12, -1], 4.4, 0.6, 0.5, 'gold')
+    # marteau de guerre a deux mains : hampe cerclee, masse en bas, bec en haut, pointe devant
+    a = 'arme'
+    m.segment(a, [-4.6, 8.4, 8.5], [0, 0.02, -1], 24, 1.1, 1.1, 'wood_pole')
+    for z in (-3, 4, 8.6):
+        m.cube(a, [-5.25, 7.75, z], [1.3, 1.3, 0.8], 'acier_sombre')
+    m.cube(a, [-5.3, 7.7, -0.4], [1.4, 1.4, 2.4], 'leather')
+    m.cube(a, [-6.0, 7.0, -17.0], [2.8, 2.8, 3.4], 'acier')
+    m.cube(a, [-6.25, 3.0, -17.3], [3.3, 4.0, 4.0], 'acier_sombre')            # la masse
+    m.cube(a, [-6.35, 2.7, -17.4], [3.5, 0.6, 4.2], 'acier')
+    m.cube(a, [-6.1, 6.6, -16.6], [3.0, 0.5, 2.6], 'gold')
+    m.horn(a, [-4.6, 9.7, -15.3], [0, 1, 0.3], 5.5, 1.7, 'acier', bend=(0, -0.05, 0.3), parts=3)
+    m.horn(a, [-4.6, 8.4, -17.0], [0, 0.05, -1], 2.6, 1.1, 'acier', parts=2)
+    m.cube(a, [-5.1, 7.9, 8.6], [1.0, 1.0, 1.2], 'gold')                       # pommeau
+
+
 def kit_mousquetaire(m):
     b, t, h = 'bassin', 'torse', 'tete'
     vetements_de_base(m)
@@ -327,7 +414,7 @@ def build(classe):
     m = Model('rat_' + classe)
     corps(m, classe)
     {'soldat': kit_soldat, 'assassin': kit_assassin, 'chaman': kit_chaman,
-     'chef': kit_chef, 'mousquetaire': kit_mousquetaire}[classe](m)
+     'chef': kit_chef, 'mousquetaire': kit_mousquetaire, 'general': kit_general}[classe](m)
     if classe == 'chaman':
         m.by_name['arme'].rotation = [-30, 0, 0]   # le baton reste droit
     scale_model(m, TAILLE[classe])
@@ -335,7 +422,7 @@ def build(classe):
 
 
 # 1 bloc = 16 px : les rats font de 1,2 a 1,5 bloc, le chef un peu plus
-TAILLE = {'soldat': 0.88, 'assassin': 0.84, 'chaman': 0.86, 'chef': 1.04, 'mousquetaire': 0.88}
+TAILLE = {'soldat': 0.88, 'assassin': 0.84, 'chaman': 0.86, 'chef': 1.04, 'mousquetaire': 0.88, 'general': 1.12}
 
 
 def monture():

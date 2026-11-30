@@ -476,3 +476,24 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Les montures apprivoisées ne sont plus attaquées par toi (sauf accroupi) ; les rats sauvages les attaquent, et elles se défendent.
 - **Mousquetaire** : il épaule et **vise 1,6 s** avant de tirer (bruit de chien qu'on arme, la mèche fume puis crépite).
 - **Livre** : nouveau chapitre « Le peuple des Rats » (chaque classe, la monture, le vautour, comment les obtenir).
+
+## Rats : grand vautour de guerre, général, vautour messager
+- L'ancien vautour devient le **vautour messager** : il garde son modèle, et a maintenant un **vrai coffre** (9 cases) :
+  accroupi + clic droit (son maître). Le coffre tombe à sa mort.
+- **Grand vautour de guerre** (nouveau, œuf de créatif, sans zone d'apparition) : rapace du désert décharné façon percnoptère
+  (côtes et brechet saillants, face nue jaune, bec fin crochu), **grandes cornes**, crête osseuse, crinière, **énormes serres**.
+  4 plumages × 3 couleurs de tribu. Sur son dos, une plateforme en 4 versions, chacune avec son équipage :
+  **tour d'observation** (guetteur qui repère de très loin + tireurs), **fortification** (le général et 2 tireurs),
+  **logistique** (tonneaux, caisses, grue ; ses rats larguent des **barils de poudre** qui ne cassent pas le terrain),
+  **militaire** (2 **balistes** à gros carreaux, 2 tireurs ; armure, casque, souvent balafré et borgne).
+- IA : tant qu'il a un **pilote** et une cible, il **reste en l'air** et tourne au-dessus d'elle pendant que l'équipage tire ;
+  de temps en temps il **pique, attrape sa proie dans ses serres** et l'emporte avant de la lâcher (accroupi pour se libérer).
+  Sans pilote, il se pose et se bat au sol. Sans cible, il se pose.
+- **Œuf de grand vautour** (6 % sur un grand vautour tué par un joueur) : **ton** grand vautour. Tu le pilotes depuis la selle ;
+  planche en main + clic droit : change de plateforme ; accroupi + clic droit : coffre (3 rangées en logistique) ;
+  tes amis peuvent monter sur la plateforme (clic droit).
+- **Rat général** (nouveau, œuf de créatif) : armure lourde et propre, épaulières serrées par des serres de rapace,
+  casque à cornes (crête balayée), **marteau de guerre** à deux mains qui étourdit et soulève. Cri de guerre (force, résistance).
+  12 variantes, et au hasard des **balafres** et/ou un **œil en moins**.
+- **Bâton du Dompteur** : boutons « Familier précédent / suivant » dans le menu, pour choisir quelle créature on gère (comme le bâton des papillons).
+- Livre : pages du général, du vautour messager et du grand vautour.

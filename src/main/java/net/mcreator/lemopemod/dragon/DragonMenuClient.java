@@ -69,6 +69,14 @@ public class DragonMenuClient {
 				|| (e instanceof FamilierGerable && ((FamilierGerable) e).isOwner(joueur));
 	}
 
+	/** Tous tes familiers geres par le baton (dragons, rats geants, vautours...) a moins de 128 blocs, dans un ordre fixe. */
+	static List<LivingEntity> mesFamiliers(Minecraft mc) {
+		List<LivingEntity> l = mc.world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(mc.player.getPosition()).grow(128),
+				e -> e.isAlive() && aMoi(e, mc.player));
+		l.sort(java.util.Comparator.comparingInt(Entity::getEntityId));
+		return l;
+	}
+
 	/** Le dragon, ou un autre familier (rat geant, vautour de guerre...). */
 	public static void ouvrirFamilier(LivingEntity e) {
 		if (e instanceof DragonroyalmontureEntity.Monture)
@@ -105,7 +113,7 @@ public class DragonMenuClient {
 		@Override
 		protected void init() {
 			int x = this.width / 2;
-			int y = this.height / 2 - 92;
+			int y = this.height / 2 - 106;
 			for (int i = 0; i < 4; i++) {
 				final int n = i;
 				boutonsMode[i] = this.addButton(new Button(x - 205, y + 40 + i * 24, 200, 20, StringTextComponent.EMPTY, b -> {
@@ -119,12 +127,15 @@ public class DragonMenuClient {
 					textes();
 				}));
 			}
-			this.addButton(new Button(x - 100, y + 146, 200, 20, new StringTextComponent("Viens ici !"), b -> {
+			// changer de familier gere, comme avec le baton des papillons
+			this.addButton(new Button(x - 205, y + 146, 200, 20, new StringTextComponent("< Familier précédent"), b -> voisin(-1)));
+			this.addButton(new Button(x + 5, y + 146, 200, 20, new StringTextComponent("Familier suivant >"), b -> voisin(1)));
+			this.addButton(new Button(x - 100, y + 170, 200, 20, new StringTextComponent("Viens ici !"), b -> {
 				envoyer(DragonOrdres.RAPPEL);
 				this.mode = 0;
 				this.closeScreen();
 			}));
-			this.addButton(new Button(x - 100, y + 172, 200, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+			this.addButton(new Button(x - 100, y + 194, 200, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
 			textes();
 		}
 
@@ -135,6 +146,14 @@ public class DragonMenuClient {
 			}
 		}
 
+		private void voisin(int sens) {
+			List<LivingEntity> l = mesFamiliers(this.minecraft);
+			if (l.size() < 2)
+				return;
+			int i = l.indexOf(this.dragon);
+			ouvrirFamilier(l.get(Math.floorMod(i + sens, l.size())));
+		}
+
 		private void envoyer(int action) {
 			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new DragonOrdres.Ordre(this.dragon.getEntityId(), action));
 		}
@@ -143,9 +162,11 @@ public class DragonMenuClient {
 		public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
 			this.renderBackground(ms);
 			int x = this.width / 2;
-			int y = this.height / 2 - 92;
+			int y = this.height / 2 - 106;
 			String nom = this.dragon.hasCustomName() ? this.dragon.getCustomName().getString() : this.title.getString();
-			drawCenteredString(ms, this.font, TextFormatting.GOLD + nom, x, y, 0xFFFFFF);
+			List<LivingEntity> l = mesFamiliers(this.minecraft);
+			int rang = Math.max(0, l.indexOf(this.dragon)) + 1;
+			drawCenteredString(ms, this.font, TextFormatting.GOLD + nom + TextFormatting.GRAY + "  (" + rang + " / " + Math.max(1, l.size()) + ")", x, y, 0xFFFFFF);
 			String croissance = this.dragon instanceof DragonroyalmontureEntity.Monture
 					? "Croissance " + (int) (((DragonroyalmontureEntity.Monture) this.dragon).croissance() * 100) + " %   -   "
 					: "";

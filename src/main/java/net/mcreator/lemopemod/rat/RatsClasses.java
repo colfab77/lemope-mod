@@ -8,6 +8,7 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.Hand;
+import net.minecraft.util.ActionResultType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundEvent;
@@ -402,6 +403,67 @@ public class RatsClasses {
 		}
 	}
 
+	// ================================================================== general : armure lourde, marteau de guerre, commande la tribu
+	public static class General extends RatTribuEntity {
+		public General(EntityType<? extends MonsterEntity> type, World world) {
+			super(type, world);
+			this.experienceValue = 40;
+		}
+
+		@Override
+		protected String animAttaque() {
+			return "attack_marteau";
+		}
+
+		@Override
+		protected void registerGoals() {
+			super.registerGoals();
+			this.goalSelector.addGoal(2, new Frapper(this, 1.1, 2.9));
+		}
+
+		/** Balafre, borgne, les deux... ou intact. */
+		@Override
+		protected int marquesAuHasard() {
+			return (this.rand.nextInt(2) == 0 ? 1 : 0) | (this.rand.nextInt(3) == 0 ? 2 : 0);
+		}
+
+		/** Le coup de marteau sonne : la cible est projetee en l'air et etourdie. */
+		@Override
+		public boolean attackEntityAsMob(Entity cible) {
+			boolean ok = super.attackEntityAsMob(cible);
+			if (ok && cible instanceof LivingEntity) {
+				LivingEntity c = (LivingEntity) cible;
+				c.setMotion(c.getMotion().add(0, 0.45, 0));
+				c.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 50, 2));
+				this.world.playSound(null, c.getPosition(), SoundEvents.ENTITY_IRON_GOLEM_ATTACK, SoundCategory.HOSTILE, 1.2F, 0.6F);
+				if (this.world instanceof ServerWorld)
+					((ServerWorld) this.world).spawnParticle(ParticleTypes.CRIT, c.getPosX(), c.getPosY() + 0.4, c.getPosZ(), 16, 0.5, 0.2, 0.5, 0.2);
+			}
+			return ok;
+		}
+
+		/** Au sol, il commande : cri de guerre (force et resistance) et la tribu autour prend sa cible. */
+		@Override
+		public void livingTick() {
+			super.livingTick();
+			if (this.world.isRemote || this.getAttackTarget() == null || this.isPassenger() || this.ticksExisted % 200 != 0)
+				return;
+			this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_RAVAGER_ROAR, SoundCategory.HOSTILE, 1.5F, 1.4F);
+			((ServerWorld) this.world).spawnParticle(ParticleTypes.ANGRY_VILLAGER, this.getPosX(), this.getPosY() + 2.3, this.getPosZ(), 6, 0.4, 0.2, 0.4, 0);
+			for (RatTribuEntity r : this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(16, 6, 16), r -> memeCamp(r))) {
+				r.addPotionEffect(new EffectInstance(Effects.STRENGTH, 160, 0));
+				r.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 160, 0));
+				if (r.getAttackTarget() == null)
+					r.setAttackTarget(this.getAttackTarget());
+			}
+		}
+
+		@Override
+		protected float getSoundPitch() {
+			return 0.5F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.08F;
+		}
+	}
+
 	// ================================================================== monture du chef : rat geant (le joueur peut l'avoir : raton de monte)
 	public static class Monture extends RatTribuEntity {
 		public Monture(EntityType<? extends MonsterEntity> type, World world) {
@@ -549,6 +611,10 @@ public class RatsClasses {
 		@Override
 		protected void registerGoals() {
 			super.registerGoals();
+			butsDeVol();
+		}
+
+		protected void butsDeVol() {
 			this.goalSelector.addGoal(2, new Piquer(this));
 			this.goalSelector.addGoal(5, new net.minecraft.entity.ai.goal.WaterAvoidingRandomFlyingGoal(this, 1.0) {
 				@Override
@@ -560,7 +626,71 @@ public class RatsClasses {
 
 		@Override
 		public String nomFamilier() {
-			return "Ton vautour de guerre";
+			return "Ton vautour messager";
+		}
+
+		// ------------------------------------------------------------------ coffre (le vautour messager porte un petit coffre)
+		protected final net.minecraft.inventory.Inventory coffre = new net.minecraft.inventory.Inventory(27);
+
+		/** Rangees de coffre ouvertes (1 rangee = 9 cases). */
+		protected int rangeesCoffre() {
+			return 1;
+		}
+
+		protected String nomCoffre() {
+			return "Coffre du vautour messager";
+		}
+
+		/** Accroupi + clic droit (le maitre) : ouvre le coffre. */
+		@Override
+		public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
+			if (!sauvage() && isOwner(joueur) && joueur.isSecondaryUseActive() && rangeesCoffre() > 0) {
+				if (!this.world.isRemote) {
+					final int r = rangeesCoffre();
+					net.minecraft.inventory.container.ContainerType<?> t = r >= 3 ? net.minecraft.inventory.container.ContainerType.GENERIC_9X3
+							: net.minecraft.inventory.container.ContainerType.GENERIC_9X1;
+					joueur.openContainer(new net.minecraft.inventory.container.SimpleNamedContainerProvider(
+							(id, inv, p) -> new net.minecraft.inventory.container.ChestContainer(t, id, inv, this.coffre, r >= 3 ? 3 : 1),
+							new net.minecraft.util.text.StringTextComponent(nomCoffre())));
+					this.world.playSound(null, this.getPosition(), SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.NEUTRAL, 0.8F, 1.0F);
+				}
+				return ActionResultType.func_233537_a_(this.world.isRemote);
+			}
+			return super.func_230254_b_(joueur, main);
+		}
+
+		@Override
+		public void writeAdditional(CompoundNBT nbt) {
+			super.writeAdditional(nbt);
+			net.minecraft.nbt.ListNBT l = new net.minecraft.nbt.ListNBT();
+			for (int i = 0; i < this.coffre.getSizeInventory(); i++) {
+				ItemStack st = this.coffre.getStackInSlot(i);
+				if (!st.isEmpty()) {
+					CompoundNBT t = new CompoundNBT();
+					t.putByte("Slot", (byte) i);
+					st.write(t);
+					l.add(t);
+				}
+			}
+			nbt.put("Coffre", l);
+		}
+
+		@Override
+		public void readAdditional(CompoundNBT nbt) {
+			super.readAdditional(nbt);
+			net.minecraft.nbt.ListNBT l = nbt.getList("Coffre", 10);
+			for (int i = 0; i < l.size(); i++) {
+				CompoundNBT t = l.getCompound(i);
+				int k = t.getByte("Slot") & 255;
+				if (k < this.coffre.getSizeInventory())
+					this.coffre.setInventorySlotContents(k, ItemStack.read(t));
+			}
+		}
+
+		@Override
+		protected void dropInventory() {
+			super.dropInventory();
+			net.minecraft.inventory.InventoryHelper.dropInventoryItems(this.world, this, this.coffre);
 		}
 
 		@Override
@@ -676,8 +806,14 @@ public class RatsClasses {
 		public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
 				@Nullable CompoundNBT tag) {
 			ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
-			// un rat tireur le chevauche (mousquetaire ou chaman)
-			if (reason != SpawnReason.MOB_SUMMONED && reason != SpawnReason.BREEDING) {
+			if (reason != SpawnReason.MOB_SUMMONED && reason != SpawnReason.BREEDING)
+				equipage(world, difficulty);
+			return r;
+		}
+
+		/** Un rat tireur le chevauche (mousquetaire ou chaman). */
+		protected void equipage(IServerWorld world, DifficultyInstance difficulty) {
+			{
 				RatTribuEntity cav = (this.rand.nextBoolean() ? RatsTribu.mousquetaire : RatsTribu.chaman).create(world.getWorld());
 				if (cav != null) {
 					cav.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
@@ -687,7 +823,6 @@ public class RatsClasses {
 					cav.startRiding(this);
 				}
 			}
-			return r;
 		}
 
 		@Override

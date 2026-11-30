@@ -6,7 +6,8 @@ from geo import face_dims, FACES
 D = 2
 
 
-def pack(model, W=256):
+def pack(model, W=256, D=None):
+    D = D or globals()['D']
     rects = []
     for b in model.bones:
         for c in b.cubes:
