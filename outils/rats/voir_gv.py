@@ -13,9 +13,9 @@ CONFIGS = ['plat_tour', 'plat_fort', 'plat_logi', 'plat_mili']
 def garder(m, cfg, oeil=True, balafres=False):
     """Vide les os des autres plateformes (comme le jeu les cache)."""
     for b in m.bones:
-        if b.name in CONFIGS and b.name != cfg:
+        if cfg is not None and b.name in CONFIGS and b.name != cfg:
             b.cubes = []
-        if b.name in ('armure_mili', 'casque_mili') and cfg != 'plat_mili':
+        if b.name in ('armure_mili', 'casque_mili') and cfg is not None and cfg != 'plat_mili':
             b.cubes = []
         if b.name == 'oeil_l' and not oeil or b.name == 'orbite_l' and oeil:
             b.cubes = []
