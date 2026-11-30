@@ -101,11 +101,7 @@ public class DragonFeu extends DragonLegendaire {
 		for (double t = 0; t < portee; t += 0.9) {
 			Vector3d p = b.add(dir.scale(t));
 			double r = 0.15 + t * 0.06;
-			sw.spawnParticle(ParticleTypes.FLAME, p.x, p.y, p.z, 3, r, r, r, 0.02);
-			if (((int) (t * 10)) % 27 == 0)
-				sw.spawnParticle(ParticleTypes.LARGE_SMOKE, p.x, p.y, p.z, 1, r, r, r, 0.01);
-			if (((int) (t * 10)) % 45 == 0)
-				sw.spawnParticle(ParticleTypes.LAVA, p.x, p.y, p.z, 1, r, r, r, 0.0);
+			particulesJet(sw, p, r, t);
 		}
 		if (this.souffleReste % 8 == 0)
 			this.world.playSound(null, b.x, b.y, b.z, SoundEvents.ENTITY_BLAZE_SHOOT, this.getSoundCategory(), 3.0F, 0.5F);
@@ -121,9 +117,28 @@ public class DragonFeu extends DragonLegendaire {
 				continue;
 			if (vers.subtract(dir.scale(t)).length() > 1.4 + t * 0.09 + c.getWidth() / 2)
 				continue;
-			if (c.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), 7))
-				c.setFire(6);
+			toucheJet(c);
 		}
+		effetBlocsJet(b, dir, portee);
+	}
+
+	/** Particules d'un point du jet (t = distance a la bouche, r = largeur). */
+	protected void particulesJet(ServerWorld sw, Vector3d p, double r, double t) {
+		sw.spawnParticle(ParticleTypes.FLAME, p.x, p.y, p.z, 3, r, r, r, 0.02);
+		if (((int) (t * 10)) % 27 == 0)
+			sw.spawnParticle(ParticleTypes.LARGE_SMOKE, p.x, p.y, p.z, 1, r, r, r, 0.01);
+		if (((int) (t * 10)) % 45 == 0)
+			sw.spawnParticle(ParticleTypes.LAVA, p.x, p.y, p.z, 1, r, r, r, 0.0);
+	}
+
+	/** Ce que le jet fait a une creature touchee (toutes les 4 ticks). */
+	protected void toucheJet(LivingEntity c) {
+		if (c.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), 7))
+			c.setFire(6);
+	}
+
+	/** Ce que le jet fait aux blocs. */
+	protected void effetBlocsJet(Vector3d b, Vector3d dir, double portee) {
 		// sauvage seulement : il met le feu au sol au bout du jet (un dragon apprivoise ne brule pas ta maison)
 		if (!isTamed() && this.souffleReste % 8 == 0 && net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(this.world, this)) {
 			BlockPos p = new BlockPos(b.add(dir.scale(portee * (0.5 + this.rand.nextDouble() * 0.5))));
@@ -142,8 +157,7 @@ public class DragonFeu extends DragonLegendaire {
 		ServerWorld sw = (ServerWorld) this.world;
 		Vector3d av = avant();
 		Vector3d centre = this.getPositionVec().add(av.scale(5)).add(0, 1, 0);
-		sw.spawnParticle(ParticleTypes.FLAME, centre.x, centre.y, centre.z, 120, 4, 1, 4, 0.15);
-		sw.spawnParticle(ParticleTypes.CLOUD, centre.x, centre.y, centre.z, 40, 4, 0.5, 4, 0.2);
+		particulesFrappe(sw, centre);
 		this.world.playSound(null, centre.x, centre.y, centre.z, SoundEvents.ENTITY_ENDER_DRAGON_FLAP, this.getSoundCategory(), 4.0F, 0.6F);
 		for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(9, 3, 9))) {
 			if (c == this || estAmi(c) || this.isPassenger(c))
@@ -151,12 +165,23 @@ public class DragonFeu extends DragonLegendaire {
 			Vector3d vers = c.getPositionVec().subtract(this.getPositionVec());
 			if (vers.x * av.x + vers.z * av.z < -2)
 				continue;
-			if (c.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), 10)) {
-				c.setFire(4);
+			if (toucheFrappe(c)) {
 				c.applyKnockback(2.5F, -vers.x, -vers.z);
 				c.setMotion(c.getMotion().add(0, 0.5, 0));
 			}
 		}
+	}
+
+	protected void particulesFrappe(ServerWorld sw, Vector3d centre) {
+		sw.spawnParticle(ParticleTypes.FLAME, centre.x, centre.y, centre.z, 120, 4, 1, 4, 0.15);
+		sw.spawnParticle(ParticleTypes.CLOUD, centre.x, centre.y, centre.z, 40, 4, 0.5, 4, 0.2);
+	}
+
+	protected boolean toucheFrappe(LivingEntity c) {
+		if (!c.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), 10))
+			return false;
+		c.setFire(4);
+		return true;
 	}
 
 	// ------------------------------------------------------------ pluie de braises (en vol)
@@ -167,15 +192,28 @@ public class DragonFeu extends DragonLegendaire {
 		ServerWorld sw = (ServerWorld) this.world;
 		Vector3d c = this.getPositionVec();
 		this.world.playSound(null, c.x, c.y, c.z, SoundEvents.ENTITY_ENDER_DRAGON_FLAP, this.getSoundCategory(), 4.0F, 0.7F);
-		for (int k = 0; k < 30; k++)
-			sw.spawnParticle(ParticleTypes.FLAME, c.x, c.y - k * 0.8, c.z, 12, 3 + k * 0.1, 0.3, 3 + k * 0.1, 0.05);
-		sw.spawnParticle(ParticleTypes.LAVA, c.x, c.y - 2, c.z, 30, 4, 4, 4, 0.0);
+		particulesPluie(sw, c);
 		for (LivingEntity e : this.world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(c.x - 7, c.y - 24, c.z - 7, c.x + 7, c.y, c.z + 7))) {
 			if (e == this || estAmi(e) || this.isPassenger(e))
 				continue;
-			if (e.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), 9))
-				e.setFire(6);
+			touchePluie(e);
 		}
+	}
+
+	protected void particulesPluie(ServerWorld sw, Vector3d c) {
+		for (int k = 0; k < 30; k++)
+			sw.spawnParticle(ParticleTypes.FLAME, c.x, c.y - k * 0.8, c.z, 12, 3 + k * 0.1, 0.3, 3 + k * 0.1, 0.05);
+		sw.spawnParticle(ParticleTypes.LAVA, c.x, c.y - 2, c.z, 30, 4, 4, 4, 0.0);
+	}
+
+	protected void touchePluie(LivingEntity e) {
+		if (e.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), 9))
+			e.setFire(6);
+	}
+
+	/** Fumee (ou givre) qui sort des naseaux. */
+	protected void haleine(ServerWorld sw, Vector3d b) {
+		sw.spawnParticle(ParticleTypes.SMOKE, b.x, b.y + 0.4, b.z, 2, 0.2, 0.1, 0.2, 0.01);
 	}
 
 	@Override
@@ -198,7 +236,7 @@ public class DragonFeu extends DragonLegendaire {
 		// fumee aux naseaux
 		if (this.ticksExisted % 10 == 0) {
 			Vector3d b = positionBouche(vole());
-			((ServerWorld) this.world).spawnParticle(ParticleTypes.SMOKE, b.x, b.y + 0.4, b.z, 2, 0.2, 0.1, 0.2, 0.01);
+			haleine((ServerWorld) this.world, b);
 		}
 	}
 

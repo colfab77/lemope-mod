@@ -15,7 +15,7 @@ import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
- * Les dragons legendaires (crees de zero) : pour l'instant le Dragon de Feu.
+ * Les dragons legendaires (crees de zero) : Dragon de Feu, Dragon de Glace.
  * Pas d'apparition naturelle : on les fait venir avec leur oeuf d'apparition (creatif).
  * Modeles, textures et animations : outils/dragons/fabriquer.py.
  */
@@ -23,8 +23,11 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<DragonFeu> dragon_feu = EntityType.Builder.<DragonFeu>create(DragonFeu::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(5.0F, 6.0F).build("dragon_feu");
+	public static final EntityType<DragonGlace> dragon_glace = EntityType.Builder.<DragonGlace>create(DragonGlace::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(5.0F, 6.0F).build("dragon_glace");
 	static {
 		dragon_feu.setRegistryName("dragon_feu");
+		dragon_glace.setRegistryName("dragon_glace");
 	}
 
 	public DragonsLegendaires(Lemopemodv2ModElements instance) {
@@ -37,11 +40,18 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> dragon_feu);
 		elements.items.add(() -> new SpawnEggItem(dragon_feu, 0x3A1618, 0xFF8A1E, new Item.Properties().group(MajbiomeItemGroup.tab))
 				.setRegistryName("dragon_feu_spawn_egg"));
+		elements.entities.add(() -> dragon_glace);
+		elements.items.add(() -> new SpawnEggItem(dragon_glace, 0x141A28, 0x8ED8FF, new Item.Properties().group(MajbiomeItemGroup.tab))
+				.setRegistryName("dragon_glace_spawn_egg"));
 	}
 
 	private static class Attributs {
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
+			event.put(dragon_glace, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 360).createMutableAttribute(Attributes.ARMOR, 12)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 16)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
 			event.put(dragon_feu, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 400).createMutableAttribute(Attributes.ARMOR, 14)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 18)
