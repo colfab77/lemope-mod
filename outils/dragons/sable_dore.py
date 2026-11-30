@@ -19,9 +19,18 @@ CY = 60   # hauteur de l'axe du cou et de la tete
 AILES = {'ailA': (8, 52, -14, 2.7, 52), 'ailB': (8, 51, 8, 2.3, -52)}
 
 
+# rayons de l'eventail : un os par rayon (l'aile se replie et ondule), angle en degres (+ vers l'arriere)
+RAYONS = [-72 + j * 16 for j in range(10)]
+
+
+def rayon(pre, j, s):
+    return '%sr%d_%s' % (pre, j, cote(s))
+
+
 def eventail(m, c, pre, s, ex, ey, ez, k, lacet):
-    """Aile en eventail (comme les nageoires du Glaucus) : bras court puis cinq rayons qui s'ouvrent en eventail,
-    membrane frangee entre eux. Construite vers +x puis tournee de lacet. Renvoie le poignet et les pointes (cote gauche)."""
+    """Aile en eventail (comme les nageoires du Glaucus) : bras court, poignet, puis dix rayons articules qui
+    s'ouvrent en eventail ; une voile pleine tendue entre eux. Construite vers +x puis tournee de lacet.
+    Renvoie le poignet et les pointes (cote gauche)."""
     a1, a2 = pre + '1_' + cote(s), pre + '2_' + cote(s)
     m.bone(a1, c, P(s, ex, ey, ez), [0, s * lacet, 0])
     xc = ex + 12 + 6 * k
@@ -29,15 +38,18 @@ def eventail(m, c, pre, s, ex, ey, ez, k, lacet):
     m.mirror_group(pre)
     box(m, a1, s, ex, ey - 3.5, ez - 3.5, xc - ex + 1, 7, 7, 'ecaille_clair')
     box(m, a2, s, xc - 2, ey - 3, ez - 4, 7, 6, 8, 'ecaille')
-    tips = []
     e = 2 + 0.5 * k
-    box(m, a2, s, xc - 2, ey - e / 2 - 1, ez - 6, 9, e + 2, 12, 'ecaille_clair')
-    for j in range(9):
-        ang = math.radians(-56 + j * 14)
+    box(m, a2, s, xc - 2, ey - e / 2 - 1, ez - 7, 9, e + 2, 14, 'ecaille_clair')
+    tips = []
+    n = len(RAYONS)
+    for j, deg in enumerate(RAYONS):
+        r = rayon(pre, j, s)
+        m.bone(r, a2, P(s, xc + 2, ey, ez), [0, 0, 0])
+        ang = math.radians(deg)
         d = [math.cos(ang), 0, math.sin(ang)]
-        L = (30 + 3 * (4 - abs(j - 4))) * k
-        _, end = m.segment(a2, P(s, xc + 2, ey, ez), [s * d[0], 0, d[2]], L, e, e, 'ecaille')
-        m.horn(a2, end, [s * d[0], -0.1, d[2]], 7 * k, 2.2, 'griffe', bend=(0, -0.06, 0), parts=2)
+        L = (31 + 7 * (1 - abs(j - (n - 1) / 2) / ((n - 1) / 2))) * k
+        _, end = m.segment(r, P(s, xc + 2, ey, ez), [s * d[0], 0, d[2]], L, e * (1 - 0.15 * abs(j - 4.5) / 4.5), e, 'ecaille')
+        m.horn(r, end, [s * d[0], -0.1, d[2]], 6 * k, 2.2, 'griffe', bend=(0, -0.06, 0), parts=2)
         tips.append((s * end[0], end[2]))
     m.mirror_group(None)
     return xc, tips
@@ -78,14 +90,16 @@ def build(selle_visible=True):
             xc, tips = eventail(m, c, pre, s, ex, ey, ez, k, lacet)
         for t in tips:
             matieres.VEINES.append((xc, ez, t[0], t[1], 0.4))
-        poly = [(ex, ez - 3), (xc, ez - 4)]
-        for i, t in enumerate(tips):
-            if i:
-                poly.append(scallop(tips[i - 1], t, (xc, ez), 0.38))
-            poly.append(t)
-        poly += [(xc, ez + 4), (ex, ez + 3)]
+        # voile pleine : un pan entre chaque paire de rayons, porte par le rayon de derriere (bord a peine festonne)
+        poignet = (xc + 2, ez)
+        for j in range(1, len(tips)):
+            pan = [poignet, tips[j - 1], scallop(tips[j - 1], tips[j], poignet, 0.1), tips[j]]
+            for s in (1, -1):
+                membrane(m, s, pan, [(rayon(pre, j, s), xc - 4, xc + 400)], ey - 0.4 - j * 0.02, groupe='mb%s%d' % (pre, j))
+        # pan du bras (entre le corps et le premier/dernier rayon)
+        bras = [(ex, ez - 3), (xc + 2, ez - 6), (xc + 2, ez + 6), (ex, ez + 3)]
         for s in (1, -1):
-            membrane(m, s, poly, [(pre + '1_' + cote(s), ex, xc), (pre + '2_' + cote(s), xc, xc + 400)], ey - 0.4, groupe='mb' + pre)
+            membrane(m, s, bras, [(pre + '1_' + cote(s), ex, xc), (pre + '2_' + cote(s), xc, xc + 3)], ey - 0.4, groupe='mb' + pre)
 
     # ------------------------------------------------------------------ cou dresse
     prev, pz = c, -22

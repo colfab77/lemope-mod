@@ -1,6 +1,9 @@
 """Animations du Dragon de Sable dore : squelette du Dragon des Dunes (anim_sable), mais ses quatre ailes en X,
 basses sur les flancs, lui servent de pattes au sol (comme le Glaucus)."""
+import math
 import anim_sable
+from anims import anim
+from sable_dore import RAYONS
 from anim_sable import a, add, ondule
 
 # au sol : les ailes s'inclinent vers le bas et prennent appui sur le sol
@@ -28,6 +31,25 @@ def marche(T, amp):
     })
 
 
+RAYS = tuple('ail%sr%d' % (p, j) for p in 'AB' for j in range(len(RAYONS)))
+REPLI = 0.55   # au sol l'eventail se replie a moitie
+
+
+def rayons(T, loop, amp, plie, per=None):
+    """Pistes des rayons : repli de l'eventail (plie, 0..1) et ondulation qui court du bord d'attaque vers l'arriere."""
+    per = per or T
+    pistes = {}
+    for p in 'AB':
+        for j, deg in enumerate(RAYONS):
+            yaw = deg * plie
+            if amp:
+                keys = {round(T * i / 8, 3): (0, yaw, amp * math.sin(2 * math.pi * (i / 8) * (T / per) - j * 0.55)) for i in range(9)}
+            else:
+                keys = (0, yaw, 0)
+            pistes['ail%sr%d' % (p, j)] = {'rot': keys}
+    return anim(T, loop, pistes, RAYS)['bones']
+
+
 def build():
     old = anim_sable.PLI
     anim_sable.PLI = PLI
@@ -36,7 +58,14 @@ def build():
     finally:
         anim_sable.PLI = old
     A['walk'] = marche(1.6, 18)
+    # rayons des ailes : replies au sol, deployes et ondulants en vol
+    ray = {'idle': rayons(4.0, True, 2, REPLI), 'fly': rayons(1.4, True, 9, 0), 'glide': rayons(3.0, True, 4, 0),
+           'hover': rayons(1.0, True, 11, 0), 'sit': rayons(4.0, True, 0, REPLI + 0.2), 'death': rayons(3.0, 'hold', 0, REPLI)}
     A['run'] = marche(0.9, 24)
+    ray['walk'] = rayons(1.6, True, 3, REPLI)
+    ray['run'] = rayons(0.9, True, 4, REPLI)
+    for nom, pistes in ray.items():
+        A[nom]['bones'].update(pistes)
     # couche : ailes a plat sur le sol, corps pose entre elles
     for n, sg in (('ailA1_l', 1), ('ailB1_l', 1), ('ailA1_r', -1), ('ailB1_r', -1)):
         for k in A['sit']['bones'][n]['rotation'].values():
