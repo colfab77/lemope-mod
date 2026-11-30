@@ -677,5 +677,9 @@
   "item.lemopemodv2.batondragon": "Bâton du Dompteur",
   "item.lemopemodv2.friandise_os": "Biscuit d'os (friandise de dragon)",
   "item.lemopemodv2.friandise_ame": "Bonbon d'âme (friandise de dragon)",
-  "item.lemopemodv2.friandise_royale": "Festin royal (friandise de dragon)"
+  "item.lemopemodv2.friandise_royale": "Festin royal (friandise de dragon)",
+  "entity.lemopemodv2.grandyeti": "Le Grand Yéti",
+  "item.lemopemodv2.grandyeti_spawn_egg": "Œuf du Grand Yéti",
+  "item.lemopemodv2.coeur_yeti": "Cœur du Grand Yéti",
+  "subtitles.lemopemodv2.boss_yeti": "Musique du Grand Yéti"
 }

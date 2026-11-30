@@ -68,6 +68,7 @@ public class LemopeBoss {
 				"lemopemodv2:squeletteavecepeealpha", "entity.evoker.prepare_summon"));
 		BOSS.put("empereurdessquelettes", new Boss("L'Empereur des Squelettes", "Le maître d'Arcanum Mortem s'éveille",
 				"lemopemodv2:squeletteavecepeealpha", "entity.wither.spawn"));
+		BOSS.put("grandyeti", new Boss("Le Grand Yéti", "Le blizzard se lève avec lui", null, "entity.polar_bear.warning"));
 		BOSS.put("papillongeantboss", new Boss("Le Papillon Géant", "La reine des ailes protège son nid", null, "entity.phantom.swoop"));
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
@@ -76,6 +77,7 @@ public class LemopeBoss {
 		BOSS.get("dragonsquelette").musique = "lemopemodv2:boss_bete";
 		BOSS.get("reinedessquelettes").musique = "lemopemodv2:boss_reine";
 		BOSS.get("empereurdessquelettes").musique = "lemopemodv2:boss_empereur";
+		BOSS.get("grandyeti").musique = "lemopemodv2:boss_yeti";
 		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
 	}
 
@@ -144,6 +146,9 @@ public class LemopeBoss {
 			((ServerWorld) e.world).spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 25, 1.5, 1.5, 1.5, 0.05);
 	}
 
+	/** Duree de la musique du Grand Yeti (outils/yeti/musique.py). */
+	private static final long DUREE_YETI = 2400;
+
 	/** Duree du morceau en ticks (les morceaux font environ 2 min). */
 	private static long duree(Boss b) {
 		if (b.musique == null)
@@ -155,6 +160,8 @@ public class LemopeBoss {
 				return 2432;
 			case "lemopemodv2:boss_bete" :
 				return 2344;
+			case "lemopemodv2:boss_yeti" :
+				return DUREE_YETI;
 			case "lemopemodv2:boss_mage" :
 				return 2590;
 			default :

@@ -62,6 +62,30 @@
       "mob": "miniyeti"
     },
     {
+      "titre": "Boss : le Grand Yéti",
+      "texte": "600 PV. Ses coups sont marqués au sol : sors des cercles, saute les ondes.",
+      "mob": "grandyeti"
+    },
+    {
+      "titre": "Tempête blanche",
+      "texte": [
+        "Sous 40 % de vie, le Grand Yéti appelle le blizzard.",
+        "",
+        "Cours dans un des trois cercles bleus avant la fin, sinon le froid te glace.",
+        "",
+        "Il appelle aussi de petits yétis (3 au plus)."
+      ]
+    },
+    {
+      "titre": "Antre du Grand Yéti",
+      "image": "lemopemodv2:textures/guide/antre_grand_yeti.png",
+      "butin": [
+        "coeur_yeti",
+        "givrelitheitem",
+        "laineabominotouffe"
+      ]
+    },
+    {
       "titre": "Abominotouffe",
       "texte": "Une boule de poils. Sa laine est précieuse.",
       "mob": "abominotouffeb",

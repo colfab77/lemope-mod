@@ -396,3 +396,21 @@ et ajoute du vrai volume. Outils : `outils/modeles_v3/v3_empereur.py`, `v3_tortu
   oreilles roses, touffe de queue fournie.
 - **Beezdardar** : gros yeux rouges à facettes, collerette et dos poilus, anneaux en relief, dard en deux segments, pinces.
 - **Mouton verdoyant** : toison bouclée (dos, flancs, avant, arrière), bonnet de laine, queue, sabots.
+
+## Nouveau boss : le Grand Yéti (Grand Froid)
+- **Le Grand Yéti** : colosse des neiges de plus de 4 blocs, fourrure blanche, cornes de glace recourbées, cristaux lumineux sur le dos,
+  brassards de glace à runes, flocon de givre sur le poitrail. 600 PV, barre de vie bleue, sa propre musique (« boss_yeti », 2 min).
+  Modèle, textures, animations, musique et arène faits par `outils/yeti/` (`fabriquer.py`, `arene.py`, `musique.py`). Code : `LemopeBossYeti.java`.
+- **Attaques**, toutes annoncées au sol (avec une petite notification) et esquivables :
+  - Martèlement : les deux poings tombent dans un cercle devant lui.
+  - Onde de givre : des anneaux de glace partent de lui, il faut sauter quand ils arrivent.
+  - Rocher de glace : il jette un bloc de glace, le cercle bleu montre où il tombe (3 en phase 2).
+  - Souffle glacial : un cône devant lui, qui blesse et ralentit tant qu'on reste dedans.
+  - Bond du Yéti : il saute et retombe dans le cercle marqué (onde de choc autour).
+  - Phase 2 (mi-vie) : Pluie de stalactites (petits cercles), Petits yétis (2 par appel, **3 au maximum**).
+  - Sous 40 % : **Tempête blanche** : 3 cercles bleus apparaissent, seuls eux protègent du blizzard. Fureur à 25 % comme les autres boss.
+- **Antre du Grand Yéti** : arène ronde de glace (piliers couronnés de cristaux, anneau de runes en glace bleue, carcasse de mammouth au fond),
+  dans Froidhiver, Givrelame, le Mont Blizzard et la Vallée du Blizzard. Le boss y attend. Il faut explorer des zones nouvelles.
+- **Boussole des arènes** : elle retrouve aussi l'Antre du Grand Yéti (Maj + clic droit pour la suivre).
+- **Butin** : Cœur du Grand Yéti (clic droit : Force et Résistance 90 s, enlève la lenteur, recharge 3 min), givrelithe, laine d'Abominotouffe,
+  glace bleue, parfois diamants ou émeraudes. Pages ajoutées au livre (chapitre Grand Froid).
