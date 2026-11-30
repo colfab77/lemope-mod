@@ -74,7 +74,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	private static final DataParameter<Byte> MODE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
 	private static final DataParameter<Byte> MODE_COMBAT = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
 
-	public static final byte ANIM_TIR = 70, ANIM_RECHARGE = 71, ANIM_SORT = 72, ANIM_BLOQUE = 73;
+	public static final byte ANIM_TIR = 70, ANIM_RECHARGE = 71, ANIM_SORT = 72, ANIM_BLOQUE = 73, ANIM_CRI = 74;
 
 	private final AnimationFactory factory = new AnimationFactory(this);
 
@@ -226,6 +226,11 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		return super.func_230254_b_(joueur, main);
 	}
 
+	/** Un animal sauvage de cette espece attaque-t-il de lui-meme les joueurs (les rats oui, le Belbe non) ? */
+	protected boolean agressif() {
+		return true;
+	}
+
 	/** Le joueur peut-il le chevaucher (seulement les montures) ? */
 	protected boolean peutEtreMonte() {
 		return false;
@@ -299,10 +304,10 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 				return !memeCamp(getRevengeTarget()) && (sauvage() || getCombat() > 0) && super.shouldExecute();
 			}
 		});
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, 10, true, false, e -> sauvage()));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillagerEntity.class, 10, false, false, e -> sauvage()));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, 10, true, false, e -> sauvage() && agressif()));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillagerEntity.class, 10, false, false, e -> sauvage() && agressif()));
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, RatTribuEntity.class, 10, true, false,
-				e -> sauvage() && !((RatTribuEntity) e).sauvage()));
+				e -> sauvage() && agressif() && !((RatTribuEntity) e).sauvage()));
 	}
 
 	@Override
@@ -443,10 +448,11 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 
 	@Override
 	public void handleStatusUpdate(byte id) {
-		String nom = id == ANIM_TIR ? "tir" : id == ANIM_RECHARGE ? "recharge" : id == ANIM_SORT ? "sort" : id == ANIM_BLOQUE ? "bloque" : null;
+		String nom = id == ANIM_TIR ? "tir" : id == ANIM_RECHARGE ? "recharge" : id == ANIM_SORT ? "sort" : id == ANIM_BLOQUE ? "bloque"
+				: id == ANIM_CRI ? "cri" : null;
 		if (nom != null) {
 			this.speciale = nom;
-			this.specialeFin = this.ticksExisted + (id == ANIM_RECHARGE ? 40 : id == ANIM_TIR ? 46 : id == ANIM_SORT ? 24 : 14);
+			this.specialeFin = this.ticksExisted + (id == ANIM_RECHARGE ? 40 : id == ANIM_TIR ? 46 : id == ANIM_SORT ? 24 : id == ANIM_CRI ? 28 : 14);
 		} else
 			super.handleStatusUpdate(id);
 	}
