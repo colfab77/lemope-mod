@@ -572,3 +572,8 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Apprivoisement : viande crue, lingots de fer, blocs de fer. Monture très rapide au sol comme en vol.
 - Pouvoirs : **charge tranchante** (R / clic droit) qui fauche tout sur son passage, **piqué** (clic gauche en vol) qui s'écrase
   au sol avec une onde de choc, et ses ailes-lames tranchent ce qui passe près de lui quand il vole vite. Pas de dégâts de chute.
+
+## Wylkroms moins cubique
+- Le Wylkroms (et son chevalier, son squelettique et le Char de Wylkroms) reçoit la même retouche que les dragons légendaires :
+  arêtes chanfreinées sur tout le corps, queue qui s'affine en pièces successives, peau sans quadrillage noir avec une ombre continue
+  du dos (sombre) au ventre (clair) et des taches douces. Silhouette, couleurs et animations inchangées.

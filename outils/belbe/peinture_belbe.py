@@ -62,6 +62,8 @@ texture.PAL.update(NOUVEAU)
 texture.GLOW.update({'b_eye', 't_gem', 'k_soul', 'c_soul'})
 
 _pelage = ['bleu']
+# DOUX[0] = True : peau sans quadrillage noir, ombre continue du dos (sombre) au ventre (clair) -- Wylkroms
+DOUX = [False]
 
 
 def set_pelage(nom):
@@ -99,7 +101,33 @@ def paint_face(img, glow, c, f, u, v, w, h):
     shade = 1.0 + (n1 - 0.5) * 0.22 + (n2 - 0.5) * 0.10
     sq = _pelage[0] == 'os'
 
-    if mat == 'b_hide':
+    if mat in ('b_hide', 'b_marks') and DOUX[0]:
+        # peau douce : petites ecailles a peine marquees, ombre continue dos -> ventre, pas de contour noir
+        if f in ('north', 'south', 'east', 'west'):
+            g = yy / max(1, h - 1)
+            shade = 0.86 + 0.24 * g + (n1 - 0.5) * 0.12
+        elif f == 'up':
+            shade = 0.86 + (n1 - 0.5) * 0.12
+        else:
+            shade = 1.1 + (n1 - 0.5) * 0.08
+        ec = (((xx // 2) + (yy // 2)) % 2 == 0)
+        shade = shade + ec * 0.025
+        if mat == 'b_hide' and (f in ('east', 'west', 'up')) and h >= 6 and w >= 6:
+            bandes = noise2(w, h, c.seed * 7 + 3, 4) > 0.62
+            col = np.where(bandes[..., None], col * 0.2 + np.array(texture.PAL['b_marks'], float) * 0.8, col)
+        if sq:
+            for _ in range(max(1, (w * h) // 60)):
+                cx, cy = rng.randint(0, w), rng.randint(0, h)
+                for _k in range(rng.randint(2, 6)):
+                    if 0 <= cx < w and 0 <= cy < h:
+                        col[cy, cx] *= 0.7
+                    cx += rng.randint(-1, 2)
+                    cy += 1
+    elif mat == 'b_belly' and DOUX[0]:
+        plaques = (yy % 3 == 2) if f != 'up' else (xx % 3 == 2)
+        col = np.where(plaques[..., None], col * 0.93, col)
+        shade = 1.02 + (n1 - 0.5) * 0.1
+    elif mat == 'b_hide':
         # ecailles en quinconce + bandes sombres sur le dos
         ec = (((xx // 2) + (yy // 2)) % 2 == 0)
         shade = shade + ec * 0.07 - (edge == 0) * 0.10
