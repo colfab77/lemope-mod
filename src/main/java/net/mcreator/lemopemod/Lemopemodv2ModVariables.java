@@ -332,7 +332,7 @@ public class Lemopemodv2ModVariables {
 			NetworkEvent.Context context = contextSupplier.get();
 			context.enqueueWork(() -> {
 				if (!context.getDirection().getReceptionSide().isServer()) {
-					PlayerVariables variables = pv(Minecraft.getInstance().player);
+					PlayerVariables variables = pv(CoteClient.joueur());
 					variables.afiliation_tortue = message.data.afiliation_tortue;
 					variables.palier_prestige_tortue = message.data.palier_prestige_tortue;
 					variables.procahin_palier_prestige_tortue = message.data.procahin_palier_prestige_tortue;
@@ -346,6 +346,13 @@ public class Lemopemodv2ModVariables {
 				}
 			});
 			context.setPacketHandled(true);
+		}
+	}
+
+	/** Acces au joueur client dans une classe a part : un serveur dedie ne la charge jamais (sinon le mod plante au demarrage). */
+	static class CoteClient {
+		static Entity joueur() {
+			return Minecraft.getInstance().player;
 		}
 	}
 }
