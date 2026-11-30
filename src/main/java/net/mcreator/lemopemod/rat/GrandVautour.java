@@ -296,7 +296,8 @@ public class GrandVautour extends RatsClasses.Vautour {
 			r.onInitialSpawn(world, difficulty, net.minecraft.entity.SpawnReason.JOCKEY, null, null);
 			r.setSiege(i);
 			r.enablePersistence();
-			world.addEntity(r);
+			// pas de world.addEntity ici : le monde ajoute le vautour avec ses passagers (sinon /summon echoue
+			// et laisse l'equipage fige dans le vide, accroche a un vautour qui n'existe pas)
 			r.startRiding(this, true);
 		}
 		this.enablePersistence();

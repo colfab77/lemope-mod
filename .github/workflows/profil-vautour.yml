@@ -67,7 +67,7 @@ jobs:
           sleep 10
           for f in run/debug/profile-results-*.txt; do
             echo "##### $f"; grep -n "Time span\|Tick span\|ticks per\|^\[0[0-4]\]" "$f" | head -60
-            grep -n "grand_vautour\|rat_soldat\|rat_mousquetaire\|rat_general\|villager\|pathfind\|navigation\|goalSelector\|targetSelector" "$f" | head -60
+            grep -n "lemopemodv2\|grand_vautour\|rat_soldat\|rat_mousquetaire\|rat_general\|villager\|pathfind\|navigation\|goalSelector\|targetSelector" "$f" | head -120
           done
           grep -n -i "exception\|ERROR\]" serveur.log | tail -20
       - uses: actions/upload-artifact@v4
