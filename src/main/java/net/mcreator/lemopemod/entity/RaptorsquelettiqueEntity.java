@@ -1,8 +1,8 @@
 package net.mcreator.lemopemod.entity;
 
-import net.minecraftforge.fml.network.PlayMessages;
+import net.minecraftforge.fml.network.FMLPlayMessages;
 import net.minecraftforge.fml.network.NetworkHooks;
-import net.minecraftforge.fml.javafml.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
@@ -99,7 +99,7 @@ public class RaptorsquelettiqueEntity extends Lemopemodv2ModElements.ModElement 
 		private final AnimationFactory factory = new AnimationFactory(this);
 		private int role;
 
-		public CustomEntity(PlayMessages.SpawnEntity packet, World world) {
+		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
 			this(entity, world);
 		}
 
