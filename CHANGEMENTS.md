@@ -685,3 +685,11 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Dragon d'Eau : plus long et plus massif.
 - Nouvel onglet créatif « Dragons » : œufs des dragons légendaires, Dromaxe, Wylkroms et le Bâton du Dompteur.
 - Nouvel onglet créatif « Tribu des rats » : œufs des rats, raton de monte et œufs de vautours.
+
+## Dragon de Sable : bras-ailes
+- Les quatre ailes en éventail sont remplacées par quatre longs bras segmentés et tachetés (épaule en boule, coude à éperon rouge),
+  terminés par des mains palmées en éventail : six doigts, toile au bord dentelé, griffes rouges.
+- Au repos en l'air, la paire avant se lève en V vers le haut et l'extérieur, la paire arrière reste plus basse, mains pendantes.
+  En vol les bras battent en coup de fouet (bras, puis avant-bras, puis main), les doigts se replient à la remontée ;
+  en plané les bras sont à plat, mains grandes ouvertes.
+- L'envergure reste la même.
