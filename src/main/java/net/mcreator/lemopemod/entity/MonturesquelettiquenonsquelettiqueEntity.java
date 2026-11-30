@@ -22,11 +22,11 @@ import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-/** Le Belbe bleu (oeufs de la tribu des tortues) : oiseau coureur sauvage, apprivoisable, selle, petits coffres. Voir rat/MontureTribu. */
+/** Le Belbe bleu (oeufs de la tribu des tortues) : modele d'origine, variantes de couleur, apprivoisable, selle, petits coffres. Voir rat/MontureTribu. */
 @Lemopemodv2ModElements.ModElement.Tag
 public class MonturesquelettiquenonsquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 2.1f)).build("monturesquelettiquenonsquelettique").setRegistryName("monturesquelettiquenonsquelettique");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.5f, 1.4f)).build("monturesquelettiquenonsquelettique").setRegistryName("monturesquelettiquenonsquelettique");
 
 	public MonturesquelettiquenonsquelettiqueEntity(Lemopemodv2ModElements instance) {
 		super(instance, 14);
@@ -68,7 +68,7 @@ public class MonturesquelettiquenonsquelettiqueEntity extends Lemopemodv2ModElem
 
 		@Override
 		protected double siege() {
-			return 1.16D;
+			return 0.72D;
 		}
 	}
 }
