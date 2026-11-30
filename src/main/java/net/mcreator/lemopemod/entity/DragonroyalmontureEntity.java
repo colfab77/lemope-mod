@@ -343,7 +343,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 		@Override
 		protected void registerGoals() {
 			this.goalSelector.addGoal(1, new SwimGoal(this));
-			this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.3, true) {
+			this.goalSelector.addGoal(3, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.3, true) {
 				@Override
 				public boolean shouldExecute() {
 					return !isBeingRidden() && getMode() != RESTER && getMode() != SUIVRE_VOL && super.shouldExecute();

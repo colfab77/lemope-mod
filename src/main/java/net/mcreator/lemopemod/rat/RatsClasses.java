@@ -45,7 +45,7 @@ import java.util.List;
 public class RatsClasses {
 
 	/** Corps a corps avec une portee reglable (la naginata du chef porte loin). */
-	static class Frapper extends MeleeAttackGoal {
+	static class Frapper extends net.mcreator.lemopemod.outils.MeleeSur {
 		private final double portee;
 
 		Frapper(RatTribuEntity rat, double vitesse, double portee) {
