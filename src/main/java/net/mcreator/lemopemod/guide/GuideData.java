@@ -45,7 +45,6 @@ public class GuideData {
 	public static class Entree {
 		public String titre;
 		public String mob;
-		public List<String> galerie = new ArrayList<>();
 		public int vers;
 	}
 
@@ -61,6 +60,7 @@ public class GuideData {
 		public List<List<String>> recettes = new ArrayList<>();
 		public String craft;
 		public String mob;
+		public List<String> galerie = new ArrayList<>();
 		public float tailleMob = 1F;
 		public String image;
 		public boolean sommaire;
