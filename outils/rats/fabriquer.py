@@ -1,0 +1,48 @@
+"""Fabrique la tribu des rats : modeles, 12 textures par rat (4 pelages x 3 vetements), animations.
+
+    python3 outils/rats/fabriquer.py                    (depuis la racine du depot)
+    python3 outils/rats/fabriquer.py --apercus DOSSIER
+"""
+import os
+import sys
+import commun
+import matieres
+from PIL import Image
+import texture
+import geo
+import anims
+import dense
+import rat
+import anim_rat
+
+
+def variantes():
+    """Ordre des variantes, le meme que RatTribuEntity : indice = pelage * 3 + vetement."""
+    for f in matieres.ORDRE_FOURRURES:
+        for t in matieres.ORDRE_TISSUS:
+            yield f, t
+
+
+def main():
+    A = commun.ASSETS
+    os.makedirs(os.path.join(A, 'textures/entities/rats'), exist_ok=True)
+    for cl in rat.CLASSES + ['monture']:
+        m = rat.monture() if cl == 'monture' else rat.build(cl)
+        nom = 'rat_' + cl
+        W, H, pl = dense.pack(m)
+        for i, (f, t) in enumerate(variantes()):
+            matieres.variante(f, t)
+            img, glow = texture.paint(m, W, H, pl)
+            Image.fromarray(img, 'RGBA').save(os.path.join(A, 'textures/entities/rats/%s_%d.png' % (nom, i)), optimize=True)
+        Image.fromarray(glow, 'RGBA').save(os.path.join(A, 'textures/entities/rats/%s_glow.png' % nom), optimize=True)
+        geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % nom), bounds=(4, 3))
+        print('%s : %d os, %d cubes, texture %dx%d' % (nom, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
+    anims.export(anim_rat.build(), os.path.join(A, 'animations/rat_tribu.animation.json'))
+    anims.export(anim_rat.build_monture(), os.path.join(A, 'animations/rat_monture.animation.json'))
+    if '--apercus' in sys.argv:
+        import apercus_rats
+        apercus_rats.faire(sys.argv[sys.argv.index('--apercus') + 1])
+
+
+if __name__ == '__main__':
+    main()
