@@ -192,6 +192,10 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	}
 
 	@Override
+	public boolean estMaitre(LivingEntity e) {
+		return isOwner(e);
+	}
+
 	public boolean isOwner(LivingEntity e) {
 		return e != null && this.dataManager.get(MAITRE).map(u -> u.equals(e.getUniqueID())).orElse(false);
 	}
