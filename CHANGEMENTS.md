@@ -523,3 +523,18 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   Son rôle (guetteur, tireur, général, largueur de barils, artilleur de baliste) dépend de sa place.
 - **Ton** grand vautour peut en plus avoir **toutes les nacelles réunies** (planche + clic droit pour passer d'une combinaison à l'autre).
 - Les marques du vautour : intact, ou balafré et borgne (surtout les militaires).
+
+## Dragons légendaires : le Dragon de Feu
+- Nouveau **Dragon de Feu** (œuf d'apparition, onglet des créatures), créé de zéro : un géant d'environ 6 blocs au garrot,
+  ailes de près de 28 blocs d'envergure qui lui servent aussi de pattes avant (il marche sur ses poignets griffus),
+  pattes arrière digitigrades, cou aussi long que le corps, grande tête à cornes balayées et lourde mâchoire,
+  longue queue terminée par un éventail de plumes de braise. Écailles d'obsidienne rougie, plaques du ventre ambre,
+  membranes veinées de lave qui brillent dans le noir.
+- Sauvage, il est neutre. **Apprivoisement** : viande cuite (1), crème de magma ou poudre de blaze (2), bâton de blaze (4) ; il en faut 16.
+  En créatif, une seule bouchée suffit.
+- Apprivoisé : Bâton du Dompteur (mêmes ordres que le dragon royal), **selle** pour le monter (cisailles + accroupi pour la retirer).
+  Monté : Espace saute, Espace gardé en l'air = il s'envole ; en vol, Espace monte, Ctrl descend.
+  Clic gauche : morsure (au sol) ou **pluie de braises** sous lui (en vol). Clic droit ou R : **torrent de flammes** (28 blocs).
+  Seul, il crache sur sa cible et balaie d'un **coup d'ailes enflammé** les ennemis collés à lui.
+- Animations : repos, marche, course, vol, plané, vol sur place, morsure, souffle, coup d'ailes, rugissement, couché, mort.
+- Outils : `outils/dragons/` (modèle, peinture, animations, aperçus) servira aussi aux autres dragons légendaires.

@@ -49,7 +49,8 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	public void onKeyInput(InputEvent.KeyInputEvent event) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == touche.getKey().getKeyCode()) {
-			if (mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture)
+			if (mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture
+					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire)
 				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(1));
 			else if (mc.player.getRidingEntity() != null && PapillonPouvoirs.espece(mc.player.getRidingEntity()) != null)
 				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(9)); // pouvoir du papillon geant
@@ -60,7 +61,8 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	@OnlyIn(Dist.CLIENT)
 	public void onClick(InputEvent.ClickInputEvent event) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null || !(mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture))
+		if (mc.player == null || !(mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture
+				|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire))
 			return;
 		if (event.isAttack()) {
 			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(0));
@@ -94,6 +96,18 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 				ServerPlayerEntity p = c.getSender();
 				if (m.type == 9 && p != null && p.getRidingEntity() instanceof net.minecraft.entity.LivingEntity) {
 					PapillonPouvoirs.pouvoir(p, (net.minecraft.entity.LivingEntity) p.getRidingEntity());
+					return;
+				}
+				if (p != null && p.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire) {
+					net.mcreator.lemopemod.legendes.DragonLegendaire d = (net.mcreator.lemopemod.legendes.DragonLegendaire) p.getRidingEntity();
+					if (d.isOwner(p)) {
+						if (m.type == 0)
+							d.mordre();
+						else if (m.type == 1)
+							d.souffler();
+						else
+							d.setVole(m.type == 2);
+					}
 					return;
 				}
 				if (p != null && p.getRidingEntity() instanceof DragonroyalmontureEntity.Monture) {
