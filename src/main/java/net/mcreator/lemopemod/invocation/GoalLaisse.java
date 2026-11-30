@@ -11,12 +11,8 @@ import java.util.EnumSet;
  * (ou de son poste de garde), n'attaque jamais un allié, et le dragon en mode Passif oublie ses cibles.
  * Ne prend aucun contrôle (pas de drapeau) : tourne à côté des autres comportements.
  */
-public class GoalLaisse extends Goal {
-	private final MobEntity mob;
-
-	public GoalLaisse(MobEntity mob) {
-		this.mob = mob;
-		this.setMutexFlags(EnumSet.noneOf(Goal.Flag.class));
+public class GoalLaisse {
+	private GoalLaisse() {
 	}
 
 	/**
