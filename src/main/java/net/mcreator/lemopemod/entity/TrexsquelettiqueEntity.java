@@ -92,10 +92,12 @@ public class TrexsquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 650);
-			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 16);
-			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 1100);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 10);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6);
+			ammma = ammma.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 24);
+			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 40);
 			event.put(entity, ammma.create());
 		}
 	}

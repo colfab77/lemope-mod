@@ -117,14 +117,10 @@ public class LemopeBossAttaques {
 			case "geantsquelette" :
 				return LemopeBossMMO.geant(e, cible, sw, phase2);
 			case "trexsquelettique" :
-				if (choix == 0) {
-					LemopeBossMMO.jouer(e, "roar");
-					rugissement(e, sw, 12);
-				} else {
-					LemopeBossMMO.jouer(e, "charge");
-					charge(e, cible, sw, 1.7, "entity.ravager.attack");
-				}
-				return 120;
+				// la charge, le contournement et le flair sont geres par LemopeTrexIA ; ici, seulement le rugissement
+				LemopeBossMMO.jouer(e, "roar");
+				rugissement(e, sw, 12);
+				return 240;
 			case "dragonsquelette" :
 				if (e.getRNG().nextInt(4) == 0) {
 					souffle(e, cible, sw);

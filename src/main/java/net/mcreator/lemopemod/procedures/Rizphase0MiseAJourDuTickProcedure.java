@@ -35,6 +35,8 @@ public class Rizphase0MiseAJourDuTickProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
+		if (!net.mcreator.lemopemod.outils.Cultures.pousse(world, new BlockPos(x, y, z)))
+			return;
 		world.setBlockState(new BlockPos(x, y, z), Rizphase1Block.block.getDefaultState(), 3);
 	}
 }

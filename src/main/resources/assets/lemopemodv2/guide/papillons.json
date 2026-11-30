@@ -13,6 +13,61 @@
       "taille": 0.8
     },
     {
+      "titre": "Les variantes",
+      "texte": "Quatre espèces, quatre pouvoirs. Touche une ligne pour voir la fiche.",
+      "sousmenu": [
+        {
+          "titre": "Papillon bleu",
+          "vers": 2
+        },
+        {
+          "titre": "Papillon vert",
+          "vers": 3
+        },
+        {
+          "titre": "Papillon noir",
+          "vers": 4
+        },
+        {
+          "titre": "Papillon violet",
+          "vers": 5
+        },
+        {
+          "titre": "Reine des papillons",
+          "vers": 6
+        }
+      ]
+    },
+    {
+      "titre": "Papillon bleu",
+      "texte": "Pouvoir (touche R sur la monture) : §bRafale de givre§r. Un cône de glace devant toi qui blesse et ralentit.",
+      "mob": "papillongeantbleu"
+    },
+    {
+      "titre": "Papillon vert",
+      "texte": "Pouvoir : §aPollen de vie§r. Soigne toi, ta monture et les joueurs proches, et fait fleurir le sol.",
+      "mob": "papillongeantvert"
+    },
+    {
+      "titre": "Papillon noir",
+      "texte": "Pouvoir : §8Nuée de cendres§r. Aveugle, empoisonne et flétrit les ennemis autour de toi.",
+      "mob": "papillongeantnoir"
+    },
+    {
+      "titre": "Papillon violet",
+      "texte": "Pouvoir : §5Ruée arcanique§r. Un grand bond dans la direction du regard, chute amortie.",
+      "mob": "papillongeantviolet"
+    },
+    {
+      "titre": "Reine des papillons",
+      "texte": "Un papillon géant enragé.",
+      "mob": "papillongeantboss",
+      "butin": [
+        "batonpapillon",
+        "armurepapillon_chestplate"
+      ]
+    },
+    {
       "titre": "L'œuf",
       "texte": "Pose un œuf de papillon : il éclot en papillon géant.\n§8La Reine des papillons en lâche un.",
       "ancres": [
@@ -23,31 +78,34 @@
       ]
     },
     {
+      "titre": "Apprivoiser",
+      "texte": [
+        "Tiens une §lfleur d'iris§r et fais clic droit sur un papillon sauvage.",
+        "Une chance sur trois par fleur : s'il hésite, recommence."
+      ],
+      "mob": "papillongeantbleu",
+      "taille": 0.8
+    },
+    {
       "titre": "Les monter",
       "texte": [
-        "Clic droit avec une §lselle§r : il devient ta monture volante."
+        "§lSelle§r en main, clic droit sur ton papillon. Puis main vide pour monter.",
+        "Espace : monter."
       ],
       "objets": [
         "minecraft:saddle"
       ],
       "mob": "papillongeantvioletselle",
-      "taille": 0.8
+      "taille": 0.7
     },
     {
-      "titre": "Papillon vert",
-      "mob": "papillongeantvert"
-    },
-    {
-      "titre": "Papillon noir",
-      "mob": "papillongeantnoir"
-    },
-    {
-      "titre": "Reine des papillons",
-      "texte": "Un papillon géant enragé.",
-      "mob": "papillongeantboss",
-      "butin": [
-        "batonpapillon",
-        "armurepapillon_chestplate"
+      "titre": "Bâton du Papillonnier",
+      "texte": "Gère tes papillons un par un : me suivre, rester ici, se promener. Les flèches du menu passent de l'un à l'autre.",
+      "ancres": [
+        "batonpapillonnier"
+      ],
+      "objets": [
+        "batonpapillonnier"
       ]
     },
     {

@@ -415,6 +415,32 @@ et ajoute du vrai volume. Outils : `outils/modeles_v3/v3_empereur.py`, `v3_tortu
 - **Butin** : Cœur du Grand Yéti (clic droit : Force et Résistance 90 s, enlève la lenteur, recharge 3 min), givrelithe, laine d'Abominotouffe,
   glace bleue, parfois diamants ou émeraudes. Pages ajoutées au livre (chapitre Grand Froid).
 
+## Corrections après le test en jeu (novembre)
+- **Œuf du Dragon boss** : œuf d'apparition réécrit (le dragon est posé au-dessus du sol, message si impossible) ; rendu du boss simplifié (même chemin que le dragon apprivoisé).
+- **Squelette fermier** : il remplit son sac, puis marche jusqu'au coffre (jusqu'à 8 blocs du totem) pour le vider. Il reconnaît aussi les cultures du mod.
+- **Commerce Reine tortue / Empereur** : la surtaxe de méfiance est maintenant connue de l'écran (avant, l'écran affichait un prix trop bas) ; le message « il te manque de quoi payer » s'écrit dans le chat avec le prix exact ; l'Empereur n'ouvre plus sa fenêtre deux fois (et respecte sa rancune).
+- **Boussole des arènes** : une seule cible à la fois (moins de lag), nouvelle cible « Biome Valse macabre » (recherche en anneaux jusqu'à 4000 blocs). Maj + clic droit change de cible.
+- **Reine des squelettes** : ses serviteurs ne se retournent plus contre elle (ni contre aucun boss) ; les attaques de zone d'un boss ne blessent plus ses serviteurs.
+- **Empereur** : il ne recule plus que toutes les 10 s et seulement vers un endroit libre (plus de murs ni de sol).
+- **Reine des papillons** : plus de barre de boss.
+- **Tribulon** : sons de diablotin (vex).
+- **Modèles** : Mouton verdoyant et Beezdardar reviennent à la première version (fichiers `*_v1`) ; la version améliorée reste dans `*_v2`. La Reine tortue (avec et sans robe) retrouve ses tout premiers modèles faits à la main ; la version Claude reste dans `TortuereineRendererV3` / `ReinetortueavecdressRendererV3`.
+- **T-Rex** : nouvelle IA (`LemopeTrexIA`) : il flaire et piste, te contourne, prépare une charge (rugissement, 1 s) puis fonce tout droit (esquive de côté : il se cogne et s'assomme), peut t'attraper et te lancer en l'air. Plus costaud (1100 PV, armure 10, résistance au recul).
+- **Cultures du mod** : poussent lentement (plus vite sur terre humide), la poudre d'os les fait avancer (`outils/Cultures`). Apparence non modifiée (à discuter).
+- **Casque de laine verdoyante** : protège du hurlement de la mandragore et coupe tous les sons du jeu.
+- **Livre** : sous-menu des variantes dans le chapitre Papillons (nouvelle option `sousmenu` dans les pages du guide).
+## Familiers comme le dragon : invocations et papillons
+### Invocations des livres de nécromancie (Nécro-Initié, Combattant, Maître)
+- **Le vrai bug** : le menu d'ordres cherchait les noms `minisquelettephase1/2/3`, mais les vraies créatures s'appellent `minisquelettephase_1/2/3`. Les invocations des livres n'avaient donc jamais de menu, et seuls les loups squelettiques (ceux du T-Rex) l'avaient.
+- Le menu ne s'ouvre plus que sur **tes** invocations (Maj + clic droit). Une créature sauvage n'ouvre plus rien.
+- Menu refait dans le style de celui du dragon : 5 ordres (Escorte, Défense, Attaque, Reste ici, Passif), « Viens ici ! » et « Renvoyer ».
+- **Plus de durée de vie** : les invocations restent jusqu'à ce que tu les renvoies (menu) ou qu'elles meurent.
+### Papillons géants
+- **Bâton du Papillonnier** (2 bâtons + 1 diamant, en diagonale) : clic droit sur un papillon ou dans le vide ouvre son menu. Ordres : Me suivre, Rester ici (vol stationnaire), Se promener, « Viens ici ! ». Les flèches du menu passent d'un papillon à l'autre.
+- **Apprivoisement plus clair** : fleur d'iris en main, clic droit sur le papillon. Une chance sur trois par fleur, avec un message à chaque essai.
+- **Monture plus claire** : selle en main sur ton papillon, puis clic droit à main vide pour monter. Seul le propriétaire peut monter. Les touches s'affichent à la montée.
+- **Déplacement** : lâcher Espace fait flotter sur place (avant, il retombait sans fin) ; en avançant, regarder vers le haut ou le bas fait monter ou descendre.
+- **Taille** : les papillons apprivoisés sont 30 % plus grands, la hitbox est plus haute (elle était trop basse), et le cavalier est assis sur la selle.
 ## Nouvelle tribu : les rats des Terres de Sécheresse
 Modèles faits entièrement par Claude (`outils/rats/fabriquer.py`, aperçus avec `--apercus DOSSIER`).
 Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) ; il marche debout et **court à quatre pattes** quand il attaque.

@@ -49,43 +49,7 @@ public class Minisquelettephase1LorsDeLapparitionInitialeDeLentiteProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
+		// Plus de durée de vie : l'invocation reste jusqu'à ce que son maître la renvoie (menu) ou qu'elle meure.
 
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
-			}
-
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
-				}
-			}
-
-			private void run() {
-				if (!entity.world.isRemote())
-					entity.remove();
-				if (world instanceof World && !world.isRemote()) {
-					((World) world).playSound(null, new BlockPos(x, y, z),
-							(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
-									.getValue(new ResourceLocation("lemopemodv2:destruction_invocation")),
-							SoundCategory.NEUTRAL, (float) 1, (float) 1);
-				} else {
-					((World) world).playSound(x, y, z,
-							(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
-									.getValue(new ResourceLocation("lemopemodv2:destruction_invocation")),
-							SoundCategory.NEUTRAL, (float) 1, (float) 1, false);
-				}
-				net.mcreator.lemopemod.LemopeEffets.destruction(world, x, y, z);
-				MinecraftForge.EVENT_BUS.unregister(this);
-			}
-		}.start(world, (int) (30 * 20));
 	}
 }

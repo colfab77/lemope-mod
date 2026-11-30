@@ -199,7 +199,7 @@ public class PapillongeantbossEntity extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public void addTrackingPlayer(net.minecraft.entity.player.ServerPlayerEntity player) {
 			super.addTrackingPlayer(player);
-			this.bossInfo.addPlayer(player);
+			// pas de barre de boss en haut de l'ecran : elle prenait trop de place
 		}
 
 		@Override
@@ -211,7 +211,7 @@ public class PapillongeantbossEntity extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public void updateAITasks() {
 			super.updateAITasks();
-			this.bossInfo.setPercent(this.getHealth() / this.getMaxHealth());
+
 		}
 
 		@Override
