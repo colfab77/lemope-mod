@@ -46,7 +46,13 @@ public class DragonDore extends DragonSable {
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public AxisAlignedBB getRenderBoundingBox() {
-		return this.getBoundingBox().grow(10, 3, 10);
+		return this.getBoundingBox().grow(16, 4, 16);
+	}
+
+	/** Il ne se pose jamais : ses ailes geantes le portent sur l'air chaud du desert. */
+	@Override
+	protected boolean volPermanent() {
+		return true;
 	}
 
 	@Override

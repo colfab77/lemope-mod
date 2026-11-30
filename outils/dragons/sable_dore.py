@@ -16,15 +16,33 @@ CY = 60   # hauteur de l'axe du cou et de la tete
 
 
 # (x, y, z de l'attache, taille, lacet au repos : + vers l'avant)
-AILES = {'ailA': (8, 52, -14, 2.7, 52), 'ailB': (8, 51, 8, 2.3, -52)}
+AILES = {'ailA': (11, 52, -14, 4.2, 52), 'ailB': (10.5, 51, 8, 3.6, -52)}
+# corps et queue elargis
+LARGEUR = 1.35
 
 
 # rayons de l'eventail : un os par rayon (l'aile se replie et ondule), angle en degres (+ vers l'arriere)
-RAYONS = [-72 + j * 16 for j in range(10)]
+RAYONS = [-80 + j * 160 / 9 for j in range(10)]
 
 
 def rayon(pre, j, s):
     return '%sr%d_%s' % (pre, j, cote(s))
+
+
+def elargir(m, noms, kx):
+    """Elargit (en x) les os nommes : les blocs droits sont etires, les blocs tournes (cornes, nageoires) ecartes."""
+    for b in m.bones:
+        if b.name not in noms:
+            continue
+        for cu in b.cubes:
+            if cu.rotation and any(abs(r) > 0.01 for r in cu.rotation):
+                dx = (cu.pivot[0] if cu.pivot else cu.origin[0] + cu.size[0] / 2) * (kx - 1)
+                cu.origin = [cu.origin[0] + dx, cu.origin[1], cu.origin[2]]
+                if cu.pivot:
+                    cu.pivot = [cu.pivot[0] + dx, cu.pivot[1], cu.pivot[2]]
+            else:
+                cu.origin = [cu.origin[0] * kx, cu.origin[1], cu.origin[2]]
+                cu.size = [cu.size[0] * kx, cu.size[1], cu.size[2]]
 
 
 def eventail(m, c, pre, s, ex, ey, ez, k, lacet):
@@ -95,7 +113,7 @@ def build(selle_visible=True):
         for j in range(1, len(tips)):
             pan = [poignet, tips[j - 1], scallop(tips[j - 1], tips[j], poignet, 0.1), tips[j]]
             for s in (1, -1):
-                membrane(m, s, pan, [(rayon(pre, j, s), xc - 4, xc + 400)], ey - 0.4 - j * 0.02, groupe='mb%s%d' % (pre, j))
+                membrane(m, s, pan, [(rayon(pre, j, s), xc - 4, xc + 400)], ey - 0.4 - j * 0.02, step=4.0, groupe='mb%s%d' % (pre, j))
         # pan du bras (entre le corps et le premier/dernier rayon)
         bras = [(ex, ez - 3), (xc + 2, ez - 6), (xc + 2, ez + 6), (ex, ez + 3)]
         for s in (1, -1):
@@ -206,6 +224,7 @@ def build(selle_visible=True):
             box(m, b, s, 10.6, 52, -16, 0.6, 15, 3, 'cuir_selle')
             box(m, b, s, 10.2, 50, -17, 1.6, 2, 5, 'or_selle')
             m.mirror_group(None)
+    elargir(m, ['corps', 'selle'] + ['queue%d' % i for i in range(1, 11)], LARGEUR)
     return arrondir(m)
 
 

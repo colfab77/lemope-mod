@@ -19,7 +19,7 @@ import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.EntityType;
 import net.minecraft.client.util.ITooltipFlag;
 
-import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.TribuRatsItemGroup;
 
 import javax.annotation.Nullable;
 
@@ -33,7 +33,7 @@ public class RatsObjets {
 		private final String aide;
 
 		public Eclosion(String nom, Supplier<EntityType<? extends RatTribuEntity>> type, String aide) {
-			super(new Item.Properties().group(MajbiomeItemGroup.tab).maxStackSize(16).rarity(Rarity.RARE));
+			super(new Item.Properties().group(TribuRatsItemGroup.tab).maxStackSize(16).rarity(Rarity.RARE));
 			this.type = type;
 			this.aide = aide;
 			setRegistryName(nom);

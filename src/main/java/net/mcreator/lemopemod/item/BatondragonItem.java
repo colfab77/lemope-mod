@@ -18,7 +18,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.client.util.ITooltipFlag;
 
-import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
+import net.mcreator.lemopemod.itemgroup.DragonsItemGroup;
 import net.mcreator.lemopemod.entity.DragonroyalmontureEntity;
 import net.mcreator.lemopemod.dragon.DragonMenuClient;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
@@ -47,7 +47,7 @@ public class BatondragonItem extends Lemopemodv2ModElements.ModElement {
 
 	public static class ItemCustom extends Item {
 		public ItemCustom() {
-			super(new Item.Properties().group(SquelettetabsItemGroup.tab).maxStackSize(1).rarity(Rarity.RARE));
+			super(new Item.Properties().group(DragonsItemGroup.tab).maxStackSize(1).rarity(Rarity.RARE));
 			setRegistryName("batondragon");
 		}
 

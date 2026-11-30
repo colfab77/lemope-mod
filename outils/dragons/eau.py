@@ -14,6 +14,9 @@ from dragon import box, P, scale_bones
 from formes import arrondir, troncon, cote
 
 NOM = 'dragon_eau'
+# encore plus long, plus grand et plus massif : queue allongee, puis toute la bete agrandie
+ALLONGE = 1.4
+ECHELLE = 1.45
 R = random.Random(11)
 
 
@@ -149,6 +152,7 @@ def build(selle_visible=True):
     prev, z0, y0 = c, 44, 24
     queues = [(18, 28, 24, 6), (18, 24, 20, 4), (18, 20, 17, 2), (17, 16, 14, 0), (16, 13, 11, -2), (15, 10, 8, -4), (14, 7, 6, -4)]
     for i, (L, w, hh, rx) in enumerate(queues):
+        L = round(L * ALLONGE)
         n = 'queue%d' % (i + 1)
         m.bone(n, prev, [0, y0, z0], [rx, 0, 0])
         troncon(m, n, y0, z0 - 1, z0 + L + 1, w, hh, 0.86, 'ecaille_clair')
@@ -185,6 +189,8 @@ def build(selle_visible=True):
             box(m, b, s, 20.5, 20, -16, 0.6, 20, 3, 'cuir_selle')
             box(m, b, s, 20.1, 18, -17, 1.6, 2, 5, 'or_selle')
             m.mirror_group(None)
+    scale_bones(m, [b.name for b in m.bones], [0, 0, 0], ECHELLE)
+    matieres.HAUTEUR[:] = [x * ECHELLE for x in matieres.HAUTEUR]
     return arrondir(m)
 
 
