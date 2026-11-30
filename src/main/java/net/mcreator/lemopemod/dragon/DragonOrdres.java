@@ -51,6 +51,8 @@ public class DragonOrdres extends Lemopemodv2ModElements.ModElement {
 				if (e instanceof DragonroyalmontureEntity.Monture && ((DragonroyalmontureEntity.Monture) e).isOwner(p)
 						&& e.getDistanceSq(p) < 256 * 256)
 					((DragonroyalmontureEntity.Monture) e).ordre(p, m.action);
+				else if (e instanceof FamilierGerable && ((FamilierGerable) e).isOwner(p) && e.getDistanceSq(p) < 256 * 256)
+					((FamilierGerable) e).ordre(p, m.action);
 			});
 			c.setPacketHandled(true);
 		}

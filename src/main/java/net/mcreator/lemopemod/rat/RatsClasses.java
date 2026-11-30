@@ -7,6 +7,8 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.SoundCategory;
@@ -260,14 +262,15 @@ public class RatsClasses {
 			this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, 90, 18F));
 		}
 
-		/** Il epaule : le coup part 0,95 s plus tard (le temps de viser, comme dans l'animation). */
+		/** Il epaule et vise longuement (1,6 s, meche qui fume) : on a le temps de se mettre a couvert. */
 		@Override
 		public void attackEntityWithRangedAttack(LivingEntity cible, float distance) {
 			if (this.tirDans >= 0)
 				return;
 			this.vise = cible;
-			this.tirDans = 19;
+			this.tirDans = 32;
 			this.world.setEntityState(this, ANIM_TIR);
+			this.world.playSound(null, this.getPosition(), SoundEvents.ITEM_CROSSBOW_LOADING_START, SoundCategory.HOSTILE, 1.2F, 0.6F);
 		}
 
 		@Override
@@ -277,8 +280,21 @@ public class RatsClasses {
 				return;
 			if (this.vise != null)
 				this.getLookController().setLookPositionWithEntity(this.vise, 30F, 30F);
-			if (--this.tirDans > 0)
+			if (--this.tirDans > 0) {
+				// la meche fume sur la platine pendant qu'il vise, puis crepite juste avant le coup
+				ServerWorld sw = (ServerWorld) this.world;
+				float yaw = this.renderYawOffset * ((float) Math.PI / 180F);
+				double px = this.getPosX() - MathHelper.sin(yaw) * 0.35 - MathHelper.cos(yaw) * 0.3;
+				double pz = this.getPosZ() + MathHelper.cos(yaw) * 0.35 - MathHelper.sin(yaw) * 0.3;
+				if (this.tirDans % 3 == 0)
+					sw.spawnParticle(ParticleTypes.SMOKE, px, this.getPosY() + 1.3, pz, 1, 0.02, 0.02, 0.02, 0.01);
+				if (this.tirDans < 8) {
+					sw.spawnParticle(ParticleTypes.FLAME, px, this.getPosY() + 1.3, pz, 1, 0.03, 0.03, 0.03, 0.0);
+					if (this.tirDans == 7)
+						this.world.playSound(null, this.getPosition(), SoundEvents.BLOCK_FIRE_EXTINGUISH, SoundCategory.HOSTILE, 0.5F, 1.8F);
+				}
 				return;
+			}
 			this.tirDans = -1;
 			tirer();
 			this.world.setEntityState(this, ANIM_RECHARGE);
@@ -386,7 +402,7 @@ public class RatsClasses {
 		}
 	}
 
-	// ================================================================== monture du chef : rat geant
+	// ================================================================== monture du chef : rat geant (le joueur peut l'avoir : raton de monte)
 	public static class Monture extends RatTribuEntity {
 		public Monture(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
@@ -399,15 +415,79 @@ public class RatsClasses {
 			this.goalSelector.addGoal(2, new Frapper(this, 1.3, 1.8));
 		}
 
-		/** Le siege : le bassin du chef pose sur la selle. */
+		@Override
+		public String nomFamilier() {
+			return "Ton rat géant";
+		}
+
+		@Override
+		public String[] nomsModes() {
+			return new String[]{"Me suivre", "Me suivre (de près)", "Rester ici", "Se promener"};
+		}
+
+		@Override
+		protected boolean peutEtreMonte() {
+			return true;
+		}
+
+		/** Le siege : le bassin du chef (ou du joueur) pose sur la selle. */
 		@Override
 		public double getMountedYOffset() {
 			return 0.7D;
 		}
 
 		@Override
+		public void updatePassenger(Entity passager) {
+			if (!this.isPassenger(passager))
+				return;
+			double y = passager instanceof PlayerEntity ? 1.22 : getMountedYOffset();
+			passager.setPosition(this.getPosX(), this.getPosY() + y + passager.getYOffset(), this.getPosZ());
+		}
+
+		@Nullable
+		@Override
+		public Entity getControllingPassenger() {
+			return this.getPassengers().isEmpty() ? null : this.getPassengers().get(0);
+		}
+
+		@Override
 		public boolean canBeSteered() {
-			return false;
+			Entity e = getControllingPassenger();
+			return e instanceof PlayerEntity && this.isOwner((LivingEntity) e);
+		}
+
+		/** Monte par son maitre : il court la ou le joueur regarde, Espace pour sauter (tres haut). */
+		@Override
+		public void travel(Vector3d mouvement) {
+			if (this.isAlive() && this.isBeingRidden() && this.canBeSteered()) {
+				LivingEntity c = (LivingEntity) this.getControllingPassenger();
+				this.rotationYaw = c.rotationYaw;
+				this.prevRotationYaw = this.rotationYaw;
+				this.rotationPitch = c.rotationPitch * 0.5F;
+				this.setRotation(this.rotationYaw, this.rotationPitch);
+				this.renderYawOffset = this.rotationYaw;
+				this.rotationYawHead = this.rotationYaw;
+				float avant = c.moveForward, cote = c.moveStrafing * 0.5F;
+				if (avant < 0)
+					avant *= 0.4F;
+				if (this.canPassengerSteer()) {
+					if (this.world.isRemote && net.mcreator.lemopemod.dragon.DragonTouches.monter() && this.onGround) {
+						Vector3d m = this.getMotion();
+						this.setMotion(m.x, 0.72, m.z);
+						this.isAirBorne = true;
+					}
+					this.setAIMoveSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED) * (c.isSprinting() ? 1.6F : 1.25F));
+					super.travel(new Vector3d(cote, mouvement.y, avant));
+				} else
+					this.setMotion(Vector3d.ZERO);
+				return;
+			}
+			super.travel(mouvement);
+		}
+
+		@Override
+		public boolean onLivingFall(float distance, float multiplier) {
+			return super.onLivingFall(Math.max(0, distance - 4), multiplier);
 		}
 
 		/** Elle suit la cible de son cavalier. */
@@ -416,9 +496,9 @@ public class RatsClasses {
 			super.livingTick();
 			if (this.world.isRemote)
 				return;
-			Entity cavalier = this.getPassengers().isEmpty() ? null : this.getPassengers().get(0);
-			if (cavalier instanceof Chef) {
-				LivingEntity c = ((Chef) cavalier).getAttackTarget();
+			Entity cavalier = this.getControllingPassenger();
+			if (cavalier instanceof RatTribuEntity) {
+				LivingEntity c = ((RatTribuEntity) cavalier).getAttackTarget();
 				if (c != null && c.isAlive() && this.getAttackTarget() != c)
 					this.setAttackTarget(c);
 			}
@@ -432,6 +512,264 @@ public class RatsClasses {
 		@Override
 		protected SoundEvent getAmbientSound() {
 			return SoundEvents.ENTITY_HOGLIN_AMBIENT;
+		}
+	}
+
+	// ================================================================== vautour de guerre : monture volante de la tribu
+	public static class Vautour extends RatTribuEntity {
+		private static final net.minecraft.network.datasync.DataParameter<Boolean> VOL = net.minecraft.network.datasync.EntityDataManager
+				.createKey(Vautour.class, net.minecraft.network.datasync.DataSerializers.BOOLEAN);
+		private int enLAir;
+
+		public Vautour(EntityType<? extends MonsterEntity> type, World world) {
+			super(type, world);
+			this.moveController = new net.minecraft.entity.ai.controller.FlyingMovementController(this, 12, false);
+			this.experienceValue = 20;
+		}
+
+		@Override
+		protected net.minecraft.pathfinding.PathNavigator createNavigator(World world) {
+			net.minecraft.pathfinding.FlyingPathNavigator n = new net.minecraft.pathfinding.FlyingPathNavigator(this, world);
+			n.setCanOpenDoors(false);
+			n.setCanSwim(false);
+			n.setCanEnterDoors(true);
+			return n;
+		}
+
+		@Override
+		protected void registerData() {
+			super.registerData();
+			this.dataManager.register(VOL, false);
+		}
+
+		public boolean enVol() {
+			return this.dataManager.get(VOL);
+		}
+
+		@Override
+		protected void registerGoals() {
+			super.registerGoals();
+			this.goalSelector.addGoal(2, new Piquer(this));
+			this.goalSelector.addGoal(5, new net.minecraft.entity.ai.goal.WaterAvoidingRandomFlyingGoal(this, 1.0) {
+				@Override
+				public boolean shouldExecute() {
+					return (sauvage() || getMode() == 3) && !isBeingRidden() && super.shouldExecute();
+				}
+			});
+		}
+
+		@Override
+		public String nomFamilier() {
+			return "Ton vautour de guerre";
+		}
+
+		@Override
+		protected boolean peutEtreMonte() {
+			return true;
+		}
+
+		@Override
+		protected String animAttaque() {
+			return enVol() ? "pique" : "attack";
+		}
+
+		@Override
+		public boolean onLivingFall(float distance, float multiplier) {
+			return false;
+		}
+
+		@Override
+		protected void updateFallState(double y, boolean onGround, net.minecraft.block.BlockState state, BlockPos pos) {
+		}
+
+		@Override
+		public double getMountedYOffset() {
+			return 1.42D;
+		}
+
+		@Override
+		public void updatePassenger(Entity passager) {
+			if (!this.isPassenger(passager))
+				return;
+			double y = passager instanceof PlayerEntity ? 1.78 : getMountedYOffset();
+			float a = this.renderYawOffset * ((float) Math.PI / 180F);
+			passager.setPosition(this.getPosX() + MathHelper.sin(a) * 0.15, this.getPosY() + y + passager.getYOffset(), this.getPosZ() - MathHelper.cos(a) * 0.15);
+		}
+
+		@Nullable
+		@Override
+		public Entity getControllingPassenger() {
+			return this.getPassengers().isEmpty() ? null : this.getPassengers().get(0);
+		}
+
+		@Override
+		public boolean canBeSteered() {
+			Entity e = getControllingPassenger();
+			return e instanceof PlayerEntity && this.isOwner((LivingEntity) e);
+		}
+
+		/** Monte par le joueur : au sol il marche, Espace pour s'envoler ; en vol il va ou tu regardes, Espace monte, Ctrl descend. */
+		@Override
+		public void travel(Vector3d mouvement) {
+			if (this.isAlive() && this.isBeingRidden() && this.canBeSteered()) {
+				LivingEntity c = (LivingEntity) this.getControllingPassenger();
+				this.rotationYaw = c.rotationYaw;
+				this.prevRotationYaw = this.rotationYaw;
+				this.rotationPitch = c.rotationPitch * 0.5F;
+				this.setRotation(this.rotationYaw, this.rotationPitch);
+				this.renderYawOffset = this.rotationYaw;
+				this.rotationYawHead = this.rotationYaw;
+				float avant = c.moveForward, cote = c.moveStrafing * 0.5F;
+				if (avant < 0)
+					avant *= 0.4F;
+				if (!this.canPassengerSteer()) {
+					this.setMotion(Vector3d.ZERO);
+					return;
+				}
+				boolean monter = this.world.isRemote && net.mcreator.lemopemod.dragon.DragonTouches.monter();
+				boolean descendre = this.world.isRemote && net.mcreator.lemopemod.dragon.DragonTouches.descendre();
+				if (this.onGround && !monter) {
+					this.setNoGravity(false);
+					this.setAIMoveSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED));
+					super.travel(new Vector3d(cote, mouvement.y, avant));
+					return;
+				}
+				this.setNoGravity(true);
+				this.fallDistance = 0;
+				double vitesse = c.isSprinting() ? 1.15 : 0.8;
+				Vector3d regard = c.getLookVec();
+				double vy = monter ? 0.5 : descendre ? -0.55 : avant > 0 ? regard.y * vitesse * avant : -0.03;
+				float yaw = this.rotationYaw * ((float) Math.PI / 180F);
+				double fx = -MathHelper.sin(yaw), fz = MathHelper.cos(yaw);
+				double vx = fx * vitesse * avant + fz * vitesse * cote;
+				double vz = fz * vitesse * avant - fx * vitesse * cote;
+				Vector3d m = this.getMotion();
+				this.setMotion(m.x * 0.65 + vx * 0.35, m.y * 0.5 + vy * 0.5, m.z * 0.65 + vz * 0.35);
+				this.move(net.minecraft.entity.MoverType.SELF, this.getMotion());
+				return;
+			}
+			if (!(this.moveController instanceof net.minecraft.entity.ai.controller.FlyingMovementController) || this.onGround && !this.isBeingRidden())
+				this.setNoGravity(false);
+			super.travel(mouvement);
+		}
+
+		@Override
+		public void livingTick() {
+			super.livingTick();
+			// planer doucement quand il tombe
+			Vector3d m = this.getMotion();
+			if (!this.onGround && m.y < -0.08 && !this.hasNoGravity())
+				this.setMotion(m.x, m.y * 0.6, m.z);
+			if (this.world.isRemote)
+				return;
+			this.enLAir = this.onGround || this.isInWater() ? 0 : this.enLAir + 1;
+			this.dataManager.set(VOL, this.enLAir > 4);
+			Entity cavalier = this.getControllingPassenger();
+			if (cavalier instanceof RatTribuEntity) {
+				LivingEntity c = ((RatTribuEntity) cavalier).getAttackTarget();
+				if (c != null && c.isAlive() && this.getAttackTarget() != c)
+					this.setAttackTarget(c);
+			}
+		}
+
+		@Override
+		public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
+				@Nullable CompoundNBT tag) {
+			ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
+			// un rat tireur le chevauche (mousquetaire ou chaman)
+			if (reason != SpawnReason.MOB_SUMMONED && reason != SpawnReason.BREEDING) {
+				RatTribuEntity cav = (this.rand.nextBoolean() ? RatsTribu.mousquetaire : RatsTribu.chaman).create(world.getWorld());
+				if (cav != null) {
+					cav.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
+					cav.onInitialSpawn(world, difficulty, SpawnReason.JOCKEY, null, null);
+					cav.setVariante(this.getVariante());
+					world.addEntity(cav);
+					cav.startRiding(this);
+				}
+			}
+			return r;
+		}
+
+		@Override
+		protected SoundEvent getAmbientSound() {
+			return SoundEvents.ENTITY_PHANTOM_AMBIENT;
+		}
+
+		@Override
+		protected SoundEvent getHurtSound(DamageSource ds) {
+			return SoundEvents.ENTITY_PARROT_HURT;
+		}
+
+		@Override
+		protected SoundEvent getDeathSound() {
+			return SoundEvents.ENTITY_PHANTOM_DEATH;
+		}
+
+		@Override
+		protected float getSoundPitch() {
+			return 0.55F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.08F;
+		}
+
+		@Override
+		protected boolean estEnVol() {
+			return enVol();
+		}
+
+		@Override
+		protected String animVol() {
+			return this.getMotion().y < -0.06 ? "plane" : "vol";
+		}
+	}
+
+	/** Le vautour monte au-dessus de sa proie puis pique sur elle, serres en avant. */
+	static class Piquer extends Goal {
+		private final Vautour v;
+		private boolean plonge;
+		private int attente;
+
+		Piquer(Vautour v) {
+			this.v = v;
+			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			LivingEntity c = this.v.getAttackTarget();
+			return c != null && c.isAlive() && !(this.v.getControllingPassenger() instanceof PlayerEntity);
+		}
+
+		@Override
+		public void startExecuting() {
+			this.plonge = false;
+			this.attente = 0;
+		}
+
+		@Override
+		public void tick() {
+			LivingEntity c = this.v.getAttackTarget();
+			if (c == null)
+				return;
+			this.v.getLookController().setLookPositionWithEntity(c, 30F, 30F);
+			if (this.attente > 0) {
+				this.attente--;
+				this.v.getMoveHelper().setMoveTo(c.getPosX() + 6, c.getPosY() + 9, c.getPosZ() + 6, 1.0);
+				return;
+			}
+			double dh = Math.sqrt(Math.pow(this.v.getPosX() - c.getPosX(), 2) + Math.pow(this.v.getPosZ() - c.getPosZ(), 2));
+			if (!this.plonge) {
+				this.v.getMoveHelper().setMoveTo(c.getPosX(), c.getPosY() + 8, c.getPosZ(), 1.2);
+				if (dh < 4 && this.v.getPosY() > c.getPosY() + 5)
+					this.plonge = true;
+				return;
+			}
+			this.v.getMoveHelper().setMoveTo(c.getPosX(), c.getPosYHeight(0.5), c.getPosZ(), 2.0);
+			if (this.v.getDistanceSq(c) < 6.5) {
+				this.v.swingArm(Hand.MAIN_HAND);
+				this.v.attackEntityAsMob(c);
+				this.plonge = false;
+				this.attente = 50;
+			} else if (this.v.getPosY() < c.getPosY() - 1)
+				this.plonge = false;
 		}
 	}
 }

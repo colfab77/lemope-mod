@@ -98,3 +98,37 @@ def faire(dossier):
         o.paste(im, ((i % 3) * 600, (i // 3) * 560))
     o.save(os.path.join(dossier, 'rats_poses.png'))
     print('apercus rats ->', dossier)
+
+
+def vautour(dossier):
+    """Le vautour de guerre : repos, vol, plane, pique, et en vol avec son rat mousquetaire."""
+    os.makedirs(dossier, exist_ok=True)
+    AV, AR = anim_rat.build_vautour(), anim_rat.build()
+    v = rat.vautour()
+    iv, gv = peint(v, 'brun', 'rouge')
+    mq = rat.build('mousquetaire')
+    im_, gm = peint(mq, 'gris', 'rouge')
+    VUES = [('Au repos', None, 0, 35), ('En vol', 'vol', 0.0, 30), ('Plane', 'plane', 0.0, 20), ('Pique, serres en avant', 'pique', 0.35, 60)]
+    o = Image.new('RGB', (700 * 3, 640 * 2), FOND)
+    for i, (t, an, tt, yaw) in enumerate(VUES):
+        q = quads(v, 0, anims.pose(AV[an], tt) if an else None)
+        im = render(q, [iv], (700, 640), yaw, 12, glow_textures=[gv], bg=FOND)[0]
+        titre(im, 'Vautour de guerre - ' + t)
+        o.paste(im, ((i % 3) * 700, (i // 3) * 640))
+    # en vol avec son cavalier : le rat est assis sur la selle (1,42 bloc au-dessus des pattes)
+    for k, (t, yaw) in enumerate((('Avec son cavalier', 35), ('Avec son cavalier, de profil', 90))):
+        q = quads(v, 0, anims.pose(AV['vol'], 0.1)) + quads(mq, 1, anims.pose(AR['monte'], 0), dy=1.42 * 16 + 2)
+        im = render(q, [iv, im_], (700, 640), yaw, 12, glow_textures=[gv, gm], bg=FOND)[0]
+        titre(im, t)
+        o.paste(im, ((4 + k) % 3 * 700, (4 + k) // 3 * 640))
+    o.save(os.path.join(dossier, 'vautour_guerre.png'))
+    # le mousquetaire qui vise (nouvelle animation)
+    m = rat.build('mousquetaire')
+    img, gl = peint(m, 'brun', 'vert')
+    o = Image.new('RGB', (600 * 3, 560), FOND)
+    for i, (t, s) in enumerate(((0.4, 'Il épaule'), (1.2, 'Il vise (la meche fume)'), (1.65, 'Feu !'))):
+        q = quads(m, 0, anims.pose(AR['tir'], t))
+        im = render(q, [img], (600, 560), 70, 8, glow_textures=[gl], bg=FOND)[0]
+        titre(im, s, 24)
+        o.paste(im, (i * 600, 0))
+    o.save(os.path.join(dossier, 'mousquetaire_vise.png'))

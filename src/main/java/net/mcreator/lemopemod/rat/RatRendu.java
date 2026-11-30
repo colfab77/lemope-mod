@@ -131,6 +131,7 @@ public class RatRendu extends GeoEntityRenderer<RatTribuEntity> {
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.chef, m -> new RatRendu(m, "rat_chef", "rat_tribu", 0.55F));
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.mousquetaire, m -> new RatRendu(m, "rat_mousquetaire", "rat_tribu", 0.45F));
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.monture, m -> new RatRendu(m, "rat_monture", "rat_monture", 0.9F));
+			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.vautour, m -> new RatRendu(m, "vautour_guerre", "vautour_guerre", 1.0F));
 		}
 	}
 }

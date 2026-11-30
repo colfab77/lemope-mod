@@ -40,6 +40,7 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<RatsClasses.Chef> chef = type("rat_chef", RatsClasses.Chef::new, 0.8F, 1.7F);
 	public static final EntityType<RatsClasses.Mousquetaire> mousquetaire = type("rat_mousquetaire", RatsClasses.Mousquetaire::new, 0.7F, 1.4F);
 	public static final EntityType<RatsClasses.Monture> monture = type("rat_monture", RatsClasses.Monture::new, 1.3F, 1.3F);
+	public static final EntityType<RatsClasses.Vautour> vautour = type("vautour_guerre", RatsClasses.Vautour::new, 1.5F, 1.9F);
 
 	private static <T extends RatTribuEntity> EntityType<T> type(String nom, EntityType.IFactory<T> f, float l, float h) {
 		EntityType<T> t = EntityType.Builder.create(f, EntityClassification.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
@@ -62,12 +63,18 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> chef);
 		elements.entities.add(() -> mousquetaire);
 		elements.entities.add(() -> monture);
+		elements.entities.add(() -> vautour);
 		oeuf(soldat, "rat_soldat", 0x6E6A66, 0x7C2822);
 		oeuf(assassin, "rat_assassin", 0x2E2B30, 0x4E6032);
 		oeuf(chaman, "rat_chaman", 0x74503A, 0x5AFF6E);
 		oeuf(chef, "rat_chef", 0xDED8CE, 0x5C3E2E);
 		oeuf(mousquetaire, "rat_mousquetaire", 0x7A7674, 0xB08840);
 		oeuf(monture, "rat_monture", 0x2E2B30, 0xB08084);
+		oeuf(vautour, "vautour_guerre", 0x684830, 0xC46056);
+		elements.items.add(() -> new RatsObjets.Eclosion("raton_de_monte", () -> monture,
+				"Un raton de rat géant. Pose-le au sol : il grandit et devient ta monture."));
+		elements.items.add(() -> new RatsObjets.Eclosion("oeuf_vautour_guerre", () -> vautour,
+				"Pose-le au sol : il éclot et devient ton vautour de guerre, que tu peux chevaucher."));
 	}
 
 	private void oeuf(EntityType<?> t, String nom, int c1, int c2) {
@@ -122,6 +129,8 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 			event.put(chef, base(0.28, 60, 10, 10).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6).create());
 			event.put(mousquetaire, base(0.25, 20, 3, 4).create());
 			event.put(monture, base(0.33, 36, 4, 7).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.4).create());
+			event.put(vautour, base(0.25, 50, 4, 8).createMutableAttribute(Attributes.FLYING_SPEED, 0.7)
+					.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.3).create());
 		}
 	}
 }

@@ -26,9 +26,9 @@ def variantes():
 def main():
     A = commun.ASSETS
     os.makedirs(os.path.join(A, 'textures/entities/rats'), exist_ok=True)
-    for cl in rat.CLASSES + ['monture']:
-        m = rat.monture() if cl == 'monture' else rat.build(cl)
-        nom = 'rat_' + cl
+    for cl in rat.CLASSES + ['monture', 'vautour']:
+        m = rat.monture() if cl == 'monture' else rat.vautour() if cl == 'vautour' else rat.build(cl)
+        nom = 'vautour_guerre' if cl == 'vautour' else 'rat_' + cl
         W, H, pl = dense.pack(m)
         for i, (f, t) in enumerate(variantes()):
             matieres.variante(f, t)
@@ -39,6 +39,9 @@ def main():
         print('%s : %d os, %d cubes, texture %dx%d' % (nom, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
     anims.export(anim_rat.build(), os.path.join(A, 'animations/rat_tribu.animation.json'))
     anims.export(anim_rat.build_monture(), os.path.join(A, 'animations/rat_monture.animation.json'))
+    anims.export(anim_rat.build_vautour(), os.path.join(A, 'animations/vautour_guerre.animation.json'))
+    import objets
+    objets.faire(A)
     if '--apercus' in sys.argv:
         import apercus_rats
         apercus_rats.faire(sys.argv[sys.argv.index('--apercus') + 1])

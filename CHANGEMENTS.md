@@ -465,3 +465,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 ### Papillons
 - **Cavalier moins haut** : il est assis dans la selle (sa position suit la taille du papillon et le modèle de chaque espèce).
 - **Sacoches de papillon** (cuir + coffre) : clic droit sur ton papillon sellé pour les poser (elles se voient sur le papillon), Maj + clic droit à main vide pour les ouvrir (27 cases), ou bouton « Ouvrir les sacoches » du Bâton du Papillonnier. Le contenu tombe si le papillon meurt.
+## Rats : vautour de guerre, montures du joueur, livre
+- **Vautour de guerre** (nouveau, sans zone d'apparition : œuf de créatif) : rapace géant au cou nu, casque et plaque de fer, selle et bannière de la tribu.
+  Il vole, plane, monte au-dessus de sa proie puis **pique serres en avant**. Son œuf d'apparition le fait venir avec un rat tireur sur le dos (mousquetaire ou chaman).
+- **Œuf de vautour de guerre** (7 % sur un vautour tué par un joueur) : posé au sol, il éclot en **ton** vautour. Clic droit pour le monter ;
+  au sol il marche, Espace pour décoller et monter, Ctrl pour descendre, il va là où tu regardes (Sprint = plus vite).
+- **Raton de monte** (12 % sur un rat géant tué par un joueur) : posé au sol, il devient **ton** rat géant. Clic droit pour le monter, Espace pour sauter.
+- **Bâton du Dompteur** : il gère aussi ces montures, avec le même menu que le dragon (déplacement, combat, « Viens ici ! »).
+  Nouvelle interface `FamilierGerable` (paquet dragon) pour les prochains familiers.
+- Les montures apprivoisées ne sont plus attaquées par toi (sauf accroupi) ; les rats sauvages les attaquent, et elles se défendent.
+- **Mousquetaire** : il épaule et **vise 1,6 s** avant de tirer (bruit de chien qu'on arme, la mèche fume puis crépite).
+- **Livre** : nouveau chapitre « Le peuple des Rats » (chaque classe, la monture, le vautour, comment les obtenir).
