@@ -66,8 +66,39 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, 0x2a1418, 0xb0281e, new Item.Properties().group(SquelettetabsItemGroup.tab))
+		elements.items.add(() -> new OeufBoss(entity, 0x2a1418, 0xb0281e, new Item.Properties().group(SquelettetabsItemGroup.tab))
 				.setRegistryName("dragonsquelette_spawn_egg"));
+	}
+
+	/**
+	 * Oeuf d'apparition du boss. Le dragon est tres grand (8,5 x 6 blocs) : on le pose toujours au-dessus du sol
+	 * et on le fait apparaitre nous-memes, pour que l'oeuf fonctionne meme dans un espace etroit.
+	 */
+	public static class OeufBoss extends SpawnEggItem {
+		public OeufBoss(EntityType<?> type, int c1, int c2, Item.Properties p) {
+			super(type, c1, c2, p);
+		}
+
+		@Override
+		public net.minecraft.util.ActionResultType onItemUse(net.minecraft.item.ItemUseContext ctx) {
+			World world = ctx.getWorld();
+			if (world.isRemote)
+				return net.minecraft.util.ActionResultType.SUCCESS;
+			PlayerEntity joueur = ctx.getPlayer();
+			net.minecraft.util.math.BlockPos pos = ctx.getPos().offset(ctx.getFace());
+			CustomEntity boss = new CustomEntity(entity, world);
+			boss.setLocationAndAngles(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, joueur != null ? joueur.rotationYaw + 180 : 0, 0);
+			boss.onInitialSpawn((net.minecraft.world.server.ServerWorld) world, world.getDifficultyForLocation(pos),
+					net.minecraft.entity.SpawnReason.SPAWN_EGG, null, null);
+			if (!world.addEntity(boss)) {
+				if (joueur != null)
+					joueur.sendStatusMessage(new net.minecraft.util.text.StringTextComponent("§cLe dragon n'a pas pu apparaître ici."), true);
+				return net.minecraft.util.ActionResultType.FAIL;
+			}
+			if (joueur != null && !joueur.abilities.isCreativeMode)
+				ctx.getItem().shrink(1);
+			return net.minecraft.util.ActionResultType.CONSUME;
+		}
 	}
 
 	@Override

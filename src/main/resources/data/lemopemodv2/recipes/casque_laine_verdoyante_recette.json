@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "item": "lemopemodv2:laineabominotouffe"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:casque_laine_verdoyante_helmet",
+    "count": 1
+  }
+}

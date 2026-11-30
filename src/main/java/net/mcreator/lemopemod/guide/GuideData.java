@@ -41,7 +41,15 @@ public class GuideData {
 		public String texte;
 	}
 
+	/** Une entree d'un sous-menu : un titre et la page du meme chapitre ou elle mene. */
+	public static class Entree {
+		public String titre;
+		public String mob;
+		public int vers;
+	}
+
 	public static class Page {
+		public List<Entree> sousmenu = new ArrayList<>();
 		public String titre;
 		public String texte;
 		public String apres;
@@ -179,6 +187,16 @@ public class GuideData {
 				p.tailleMob = po.get("taille").getAsFloat();
 			p.image = texte(po, "image");
 			p.sommaire = po.has("sommaire") && po.get("sommaire").getAsBoolean();
+			if (po.has("sousmenu")) {
+				for (JsonElement se : po.getAsJsonArray("sousmenu")) {
+					JsonObject so = se.getAsJsonObject();
+					Entree en = new Entree();
+					en.titre = texte(so, "titre");
+					en.mob = complet(texte(so, "mob"));
+					en.vers = so.has("vers") ? so.get("vers").getAsInt() : 0;
+					p.sousmenu.add(en);
+				}
+			}
 			if (po.has("recettes")) {
 				for (JsonElement le : po.getAsJsonArray("recettes")) {
 					List<String> ligne = new ArrayList<>();

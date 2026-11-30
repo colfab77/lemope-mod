@@ -140,7 +140,8 @@ public final class TortueCommerce {
 		Item prix = offre.prix.asItem();
 		int n = prix(player, offre);
 		if (compter(player, prix) < n) {
-			player.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Il te manque de quoi payer."), true);
+			player.sendStatusMessage(new StringTextComponent(
+					TextFormatting.RED + "Il te manque de quoi payer : " + n + " × " + new ItemStack(prix).getDisplayName().getString()), false);
 			return;
 		}
 		retirer(player, prix, n);
@@ -202,21 +203,26 @@ public final class TortueCommerce {
 				PacketBuffer b = new PacketBuffer(Unpooled.buffer());
 				b.writeBlockPos(pos);
 				b.writeByte(boutique);
+				b.writeByte(ComportementTortue.surtaxe(p));
 				return new TortueCommerceGui.GuiContainerMod(id, inventory, b);
 			}
 		}, buf -> {
 			buf.writeBlockPos(pos);
 			buf.writeByte(boutique);
+			buf.writeByte(ComportementTortue.surtaxe(p));
 		});
 	}
 
 	/** Fenetre de commerce : aucune case, les offres sont dessinees par l'ecran. */
 	public static class Menu extends LemopeMenu {
 		public final int boutique;
+		/** Surtaxe de mefiance : calculee par le serveur, car le joueur ne connait pas sa mefiance. */
+		public final int surtaxe;
 
 		public Menu(ContainerType<?> type, int id, PlayerInventory inv, PacketBuffer extraData) {
 			super(type, id, inv, extraData, 0, false);
 			this.boutique = extraData != null && extraData.readableBytes() >= 1 ? extraData.readByte() : MARCHAND;
+			this.surtaxe = extraData != null && extraData.readableBytes() >= 1 ? extraData.readByte() : 0;
 		}
 
 		/** Bouton = onglet * 100 + numero de l'offre. */

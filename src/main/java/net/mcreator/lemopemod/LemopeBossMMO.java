@@ -204,15 +204,38 @@ public class LemopeBossMMO {
 		}
 	}
 
+	/** Cherche un endroit libre (sol plein dessous, 3 blocs d'air) autour de la direction donnee et s'y deplace. */
+	static boolean tpSur(ServerWorld sw, LivingEntity e, double angleBase, double[] distances) {
+		double[] decal = {0, 0.5, -0.5, 1.0, -1.0};
+		for (double d : distances) {
+			for (double dec : decal) {
+				double a = angleBase + dec;
+				double x = e.getPosX() + Math.cos(a) * d, z = e.getPosZ() + Math.sin(a) * d;
+				for (int dy = 2; dy >= -3; dy--) {
+					net.minecraft.util.math.BlockPos pied = new net.minecraft.util.math.BlockPos(x, e.getPosY() + dy, z);
+					if (sw.getBlockState(pied.down()).isSolid() && sw.isAirBlock(pied) && sw.isAirBlock(pied.up()) && sw.isAirBlock(pied.up(2))
+							&& sw.getBlockState(pied.up(3)).getMaterial() != net.minecraft.block.material.Material.LAVA) {
+						e.setPositionAndUpdate(pied.getX() + 0.5, pied.getY(), pied.getZ() + 0.5);
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	// ------------------------------------------------------------------ EMPEREUR : roi-mage qui garde ses distances
 	public static int empereur(LivingEntity e, LivingEntity cible, ServerWorld sw, boolean phase2) {
 		// s'il est trop pres, il se retire dans un voile d'ames
-		if (e.getDistance(cible) < 6) {
-			Vector3d dir = new Vector3d(e.getPosX() - cible.getPosX(), 0, e.getPosZ() - cible.getPosZ()).normalize().scale(10);
+		if (e.getDistance(cible) < 6 && sw.getGameTime() >= e.getPersistentData().getLong("lemope_recul_fin")) {
+			// il ne recule que de temps en temps, et seulement vers un endroit libre (jamais dans un mur ni sous le sol)
+			double base = Math.atan2(e.getPosZ() - cible.getPosZ(), e.getPosX() - cible.getPosX());
 			sw.spawnParticle(ParticleTypes.SOUL, e.getPosX(), e.getPosY() + 1, e.getPosZ(), 20, 0.5, 1, 0.5, 0.02);
-			e.setPositionAndUpdate(e.getPosX() + dir.x, e.getPosY(), e.getPosZ() + dir.z);
-			son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.illusioner.mirror_move", 2, 0.6F);
-			return 20;
+			if (tpSur(sw, e, base, new double[]{9, 7, 5})) {
+				e.getPersistentData().putLong("lemope_recul_fin", sw.getGameTime() + 200);
+				son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), "entity.illusioner.mirror_move", 2, 0.6F);
+				return 40;
+			}
 		}
 		int choix = e.getRNG().nextInt(phase2 ? 4 : 3);
 		if (phase2 && !e.getPersistentData().getBoolean("lemope_royaume_fait") && e.getHealth() < e.getMaxHealth() * 0.4F) {

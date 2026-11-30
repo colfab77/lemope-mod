@@ -10,11 +10,11 @@ import net.minecraft.client.renderer.entity.EntityRendererManager;
 
 import net.mcreator.lemopemod.entity.MoutonverdoyantTonduEntity;
 
-/** Le Mouton verdoyant tondu : V2 fidele au modele du joueur (voir outils/modeles_v3/v2.py). */
+/** Le Mouton verdoyant tondu : premiere version de Claude (v1). La version amelioree reste en stockage : fichiers *_v2 dans geo/, textures/ et animations/. */
 @OnlyIn(Dist.CLIENT)
 public class MoutonverdoyantTonduRenderer extends LemopeBossRenderer<MoutonverdoyantTonduEntity.CustomEntity> {
 	public MoutonverdoyantTonduRenderer(EntityRendererManager renderManager) {
-		super(renderManager, "mouton_verdoyant_v2_tondu", "mouton_verdoyant_v2", 0.6F);
+		super(renderManager, "mouton_verdoyant_v1_tondu", "mouton_verdoyant_v1", 0.6F);
 	}
 
 	public static class ModelRegisterHandler {
