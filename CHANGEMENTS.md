@@ -588,3 +588,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Coup de langue (R / clic droit) : sa langue fouette une proie jusqu'à 16 blocs, l'empoisonne et la ramène vers sa gueule.
   Seul, il bondit sur ses proies et balaie d'un coup de queue ce qui s'approche trop.
 - Apprivoisement : tranches de melon, baies, poulet ou lapin cru, fèves de cacao, melon entier, et surtout la tranche de pastèque scintillante.
+## Wylkroms moins cubique
+- Le Wylkroms (et son chevalier, son squelettique et le Char de Wylkroms) reçoit la même retouche que les dragons légendaires :
+  arêtes chanfreinées sur tout le corps, queue qui s'affine en pièces successives, peau sans quadrillage noir avec une ombre continue
+  du dos (sombre) au ventre (clair) et des taches douces. Silhouette, couleurs et animations inchangées.
