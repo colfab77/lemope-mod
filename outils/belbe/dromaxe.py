@@ -226,9 +226,32 @@ def animations(ph=0.0):
     b['cou'] = {'rot': {0: (-20, 0, 0), 0.18: (-18, 0, 0), 0.36: (-20, 0, 0)}}
     b['tete'] = {'rot': {0: (10, 0, 0), 0.18: (9, 0, 0), 0.36: (10, 0, 0)}}
     b['collerette'] = {'rot': {0: (30, 0, 0), 0.36: (30, 0, 0)}}
-    b.update(queue(d, 1.5, (-4, 0, 0)))
+    b.update(queue(d, 1.5, (-2, 0, 0)))
     b.update(ailes(0.72, 4, d, 6))
     A['run'] = a(d, True, b)
+    # ---- sprint (pointe de vitesse) : tout le corps en fleche, foulees tres rapides, ailes plaquees en arriere
+    d = 0.26
+    b = _pas(d, 66, 86, n=8, decal=ph)
+    b['corps'] = {'pos': {0: (0, -1.4, 0), 0.065: (0, -2.8, 0), 0.13: (0, -1.4, 0), 0.195: (0, -2.8, 0), 0.26: (0, -1.4, 0)},
+                  'rot': {0: (7, 0, 0.6), 0.13: (7, 0, -0.6), 0.26: (7, 0, 0.6)}}
+    b['cou'] = {'rot': {0: (-27, 0, 0), 0.26: (-27, 0, 0)}}
+    b['tete'] = {'rot': {0: (14, 0, 0), 0.26: (14, 0, 0)}}
+    b['collerette'] = {'rot': {0: (45, 0, 0), 0.26: (45, 0, 0)}}
+    b.update(queue(d, 0.8, (-1.5, 0, 0)))
+    b.update(ailes(0.55, 2, d, -4))
+    A['sprint'] = a(d, True, b)
+    # ---- saut : pattes repliees sous le corps, ailes ouvertes pour planer, queue en balancier
+    b = {'corps': {'rot': {0: (-6, 0, 0), 0.5: (4, 0, 0), 1.0: (-6, 0, 0)}},
+         'cou': {'rot': {0: (-12, 0, 0), 1.0: (-12, 0, 0)}},
+         'tete': {'rot': {0: (8, 0, 0), 1.0: (8, 0, 0)}},
+         'collerette': {'rot': {0: (-20, 0, 0), 1.0: (-20, 0, 0)}}}
+    for sf in ('_l', '_r'):
+        b['cuisse' + sf] = {'rot': {0: (-38, 0, 0), 1.0: (-38, 0, 0)}}
+        b['tibia' + sf] = {'rot': {0: (-70, 0, 0), 1.0: (-70, 0, 0)}}
+        b['pied' + sf] = {'rot': {0: (60, 0, 0), 1.0: (60, 0, 0)}}
+    b.update(queue(1.0, 3, (2, 0, 0), axe=0))
+    b.update(ailes(1.0, 14, 1.0, 12))
+    A['saut'] = a(1.0, True, b)
     # ---- attaque : coup de bec et de defenses, puis coup de griffe en faucille
     A['attack'] = a(0.8, False, {
         'corps': {'rot': {0: (0, 0, 0), 0.2: (-8, 0, 0), 0.4: (9, 0, 0), 0.8: (0, 0, 0)},

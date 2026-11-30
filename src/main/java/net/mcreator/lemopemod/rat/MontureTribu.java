@@ -305,35 +305,53 @@ public class MontureTribu extends RatTribuEntity {
 		return false;
 	}
 
-	/** Pointe de vitesse du coureur : souffle en ticks (30 s a fond), elan de 0 a 1 (montee en 2 s). */
-	public static final int SOUFFLE_MAX = 600;
-	private int souffle = SOUFFLE_MAX;
+	/**
+	 * Course du coureur (Dromaxe) en sprint : la vitesse grimpe de facon exponentielle pendant RAMPE ticks,
+	 * puis POINTE ticks a pleine vitesse, puis il doit souffler (REPOS ticks).
+	 */
+	public static final int RAMPE = 400, POINTE = 100, REPOS = 120;
+	private int course, repos;
 	private float elan;
-	private boolean essouffle;
 
 	/** Multiplicateur de vitesse du coureur monte (calcule par le jeu du cavalier). */
 	private float vitesseCoureur(LivingEntity c, boolean sprint) {
-		boolean pousse = sprint && c.moveForward > 0 && !essouffle;
+		boolean pousse = sprint && c.moveForward > 0 && this.repos == 0;
 		if (pousse) {
-			this.elan = Math.min(1.0F, this.elan + 0.025F);
-			if (--this.souffle <= 0)
-				this.essouffle = true;
+			if (++this.course >= RAMPE + POINTE) {
+				this.course = 0;
+				this.repos = REPOS;
+			}
 		} else {
-			this.elan = Math.max(0.0F, this.elan - 0.04F);
-			this.souffle = Math.min(SOUFFLE_MAX, this.souffle + (c.moveForward > 0 ? 2 : 4));
-			if (this.essouffle && this.souffle > SOUFFLE_MAX / 4)
-				this.essouffle = false;
+			this.course = Math.max(0, this.course - 6);
+			if (this.repos > 0)
+				this.repos--;
 		}
-		if (this.world.isRemote && c instanceof PlayerEntity && this.ticksExisted % 5 == 0 && (sprint || this.souffle < SOUFFLE_MAX)) {
-			int n = Math.round(10.0F * this.souffle / SOUFFLE_MAX);
+		float mult;
+		if (this.repos > 0)
+			mult = 1.15F;
+		else if (!pousse)
+			mult = 1.25F;
+		else if (this.course < RAMPE) {
+			double t = this.course / (double) RAMPE;
+			mult = 1.6F + 0.8F * (float) ((Math.exp(3.0 * t) - 1.0) / (Math.exp(3.0) - 1.0));
+		} else
+			mult = 3.0F;
+		this.elan = Math.max(0.0F, Math.min(1.0F, (mult - 1.25F) / 1.75F));
+		if (this.world.isRemote && c instanceof PlayerEntity && this.ticksExisted % 4 == 0 && (pousse || this.repos > 0 || this.course > 0)) {
 			StringBuilder b = new StringBuilder();
-			for (int i = 0; i < 10; i++)
+			int n = Math.round(12.0F * this.course / (RAMPE + POINTE));
+			for (int i = 0; i < 12; i++)
 				b.append(i < n ? '\u25AE' : '\u25AF');
-			TextFormatting coul = this.essouffle ? TextFormatting.RED : this.elan > 0.95F ? TextFormatting.GOLD : TextFormatting.YELLOW;
-			((PlayerEntity) c).sendStatusMessage(new StringTextComponent(coul + "Élan " + b + (this.essouffle ? "  essoufflé…" : "")), true);
+			String texte;
+			if (this.repos > 0)
+				texte = TextFormatting.RED + "Il souffle… " + (this.repos / 20 + 1) + " s";
+			else if (this.course >= RAMPE)
+				texte = TextFormatting.GOLD + "" + TextFormatting.BOLD + "POINTE ! " + b + " " + ((RAMPE + POINTE - this.course) / 20 + 1) + " s";
+			else
+				texte = TextFormatting.YELLOW + "Élan " + b;
+			((PlayerEntity) c).sendStatusMessage(new StringTextComponent(texte), true);
 		}
-		float base = sprint && !essouffle ? 1.5F : 1.2F;
-		return base + 0.85F * this.elan;
+		return mult;
 	}
 
 	/** Monte : il va la ou le joueur regarde ; Espace = grand saut ; il court quand le joueur sprinte. */
@@ -373,8 +391,9 @@ public class MontureTribu extends RatTribuEntity {
 		}
 		if (coureur()) {
 			this.elan = 0;
-			this.souffle = Math.min(SOUFFLE_MAX, this.souffle + 4);
-			this.essouffle = this.essouffle && this.souffle <= SOUFFLE_MAX / 4;
+			this.course = 0;
+			if (this.repos > 0)
+				this.repos--;
 		}
 		super.travel(mouvement);
 	}
@@ -391,6 +410,26 @@ public class MontureTribu extends RatTribuEntity {
 			this.setAttackTarget(null); // monte, il laisse le cavalier se battre
 	}
 
+	/** Coureur lance a pleine vitesse : animation « sprint ». */
+	@Override
+	protected String animCourse() {
+		if (!coureur())
+			return "run";
+		double dx = this.getPosX() - this.prevPosX, dz = this.getPosZ() - this.prevPosZ;
+		return dx * dx + dz * dz > 0.36 ? "sprint" : "run";
+	}
+
+	/** Coureur en l'air (bond) : animation « saut ». */
+	@Override
+	protected boolean estEnVol() {
+		return coureur() ? !this.onGround && !this.isInWater() && this.fallDistance < 6 && Math.abs(this.getMotion().y) > 0.06 : super.estEnVol();
+	}
+
+	@Override
+	protected String animVol() {
+		return coureur() ? "saut" : super.animVol();
+	}
+
 	/** Monte et en train de courir : il galope (animation « run »). */
 	@Override
 	public boolean enCombat() {
@@ -400,6 +439,19 @@ public class MontureTribu extends RatTribuEntity {
 			return false;
 		double dx = this.getPosX() - this.prevPosX, dz = this.getPosZ() - this.prevPosZ;
 		return dx * dx + dz * dz > 0.026;
+	}
+
+	/** Retire la selle et les coffres (objets lâchés au sol, contenu des coffres compris). */
+	protected void rendreEquipement() {
+		if (this.dataManager.get(SELLE)) {
+			this.dataManager.set(SELLE, false);
+			this.entityDropItem(new ItemStack(Items.SADDLE));
+		}
+		if (this.dataManager.get(COFFRE)) {
+			this.dataManager.set(COFFRE, false);
+			CoffreCarrosse.vider(this);
+			this.entityDropItem(new ItemStack(Items.CHEST));
+		}
 	}
 
 	// ------------------------------------------------------------------ mort : la selle et les coffres tombent
@@ -487,6 +539,24 @@ public class MontureTribu extends RatTribuEntity {
 		@Override
 		protected String conseilApprivoise() {
 			return "Clic droit à main vide pour le monter. Bâton du Dompteur pour lui donner des ordres.";
+		}
+
+		@Override
+		public boolean aSelle() {
+			return false;
+		}
+
+		@Override
+		public boolean aCoffre() {
+			return false;
+		}
+
+		/** Un Belbe selle ou equipe de coffres par une ancienne version rend sa selle et ses coffres (avec leur contenu). */
+		@Override
+		public void livingTick() {
+			super.livingTick();
+			if (!this.world.isRemote && this.ticksExisted % 40 == 5)
+				rendreEquipement();
 		}
 
 		/** Assis a cru sur le dos (le dos du modele est en avant du centre de l'entite). */

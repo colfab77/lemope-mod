@@ -40,6 +40,39 @@ ORDRE_W = ['bleu', 'vert', 'rouge', 'dore', 'nuit', 'blanc', 'os', 'ancien']    
 TEX_D, TEX_W = 'textures/entities/dromaxe', 'textures/entities/wylkroms'
 
 
+EQUIPEMENT = ('selle', 'coffre_l', 'coffre_r')
+
+
+def sans_os(path_in, path_out, retirer):
+    """Copie d'un .geo.json sans certains os (et leurs enfants) : GeckoLib ne cache pas les os a la volee en jeu,
+    on change donc de modele selon l'equipement (nu, selle, selle + coffres)."""
+    import json
+    d = json.load(open(path_in))
+    for g in d['minecraft:geometry']:
+        out = set(retirer)
+        changed = True
+        while changed:
+            changed = False
+            for b in g['bones']:
+                if b.get('parent') in out and b['name'] not in out:
+                    out.add(b['name'])
+                    changed = True
+        g['bones'] = [b for b in g['bones'] if b['name'] not in out]
+    with open(path_out, 'w') as fh:
+        json.dump(d, fh, indent=1)
+
+
+def variantes_equipement(nom, coffres):
+    """nom.geo.json (complet) -> nom_selle[_coffre].geo.json ; nom.geo.json devient la bete nue (a l'etat sauvage)."""
+    g = os.path.join(commun.ASSETS, 'geo/%s.geo.json')
+    if coffres:
+        sans_os(g % nom, g % (nom + '_selle_coffre'), ())
+        sans_os(g % nom, g % (nom + '_selle'), ('coffre_l', 'coffre_r'))
+    else:
+        sans_os(g % nom, g % (nom + '_selle'), ('coffre_l', 'coffre_r'))
+    sans_os(g % nom, g % nom, EQUIPEMENT)
+
+
 def decaler_z(m, dz):
     """Avance tout le modele de dz pixels (la selle de l'oiseau est ainsi centree sur l'entite, la ou le cavalier est pose)."""
     for b in m.bones:
@@ -102,10 +135,14 @@ def main():
     produire('dromaxe', oiseau_selle, ORDRE_D, TEX_D, dro.animations(), (6, 3), dossier, 'belbe', dz=-dro.SIEGE_Z)
     produire('chevalier_dromaxe', oiseau_chevalier, ['os'], TEX_D,
              cavaliers.fusionner(dro.animations(), cavaliers.anim_chevalier()), (6, 4), dossier, 'cav', dz=-dro.SIEGE_Z)
+    variantes_equipement('dromaxe', False)
+    # ---- le Belbe bleu d'origine : jamais de selle ni de coffres sur son modele
+    sans_os(os.path.join(commun.ASSETS, 'geo/belbe.geo.json'), os.path.join(commun.ASSETS, 'geo/belbe.geo.json'), EQUIPEMENT)
     # ---- le Wylkroms (reptile quadrupede) et ses variantes
     produire('wylkroms', wylkroms, ORDRE_W, TEX_W, belbe.animations(), (4, 3), dossier, 'belbe', doux=True)
     produire('chevalier_wylkroms', wylkroms_chevalier, ['os'], TEX_W,
              cavaliers.fusionner(belbe.animations(), cavaliers.anim_chevalier()), (4, 4), dossier, 'cav', doux=True)
+    variantes_equipement('wylkroms', True)
     # ---- le char de Wylkroms (le char squelettique d'origine reste intact)
     m = formes_douces.arrondir(char.build(), formes_douces.CHAIR + ('b_crest',))
     pb.DOUX[0] = True

@@ -48,7 +48,7 @@ public class DromaxeSquelettiqueEntity extends Lemopemodv2ModElements.ModElement
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			event.put(entity, MontureTribu.attributs(0.34, 30, 0, 0).create());
+			event.put(entity, MontureTribu.attributs(0.36, 30, 0, 0).create());
 		}
 	}
 
