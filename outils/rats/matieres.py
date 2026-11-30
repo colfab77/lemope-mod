@@ -222,3 +222,62 @@ def paint_face(img, glow, c, f, u, v, w, h):
 
 
 texture.paint_face = paint_face
+
+
+# ------------------------------------------------------------------ vautour de guerre : plumes selon le pelage de la variante
+PLUMES = {'noir': ((52, 44, 42), (30, 26, 26), (120, 108, 96)), 'gris': ((112, 104, 98), (74, 68, 64), (190, 182, 170)),
+          'brun': ((104, 72, 46), (66, 44, 28), (196, 170, 130)), 'blanc': ((214, 206, 192), (168, 156, 140), (240, 236, 226))}
+texture.PAL.update({'plume': (104, 72, 46), 'plume_dark': (66, 44, 28), 'plume_light': (196, 170, 130), 'plume_torn': (66, 44, 28),
+                    'peau_vautour': (196, 96, 86), 'bec': (214, 196, 150), 'bec_dark': (80, 70, 60)})
+_variante_rat = variante
+
+
+def variante(fourrure, tissu):
+    _variante_rat(fourrure, tissu)
+    p, d, l = PLUMES[fourrure]
+    texture.PAL['plume'], texture.PAL['plume_dark'], texture.PAL['plume_light'], texture.PAL['plume_torn'] = p, d, l, d
+
+
+_paint_rat = texture.paint_face
+
+
+def paint_vautour(img, glow, c, f, u, v, w, h):
+    mat = c.mat
+    if mat not in ('plume', 'plume_dark', 'plume_light', 'plume_torn', 'peau_vautour', 'bec', 'bec_dark'):
+        return _paint_rat(img, glow, c, f, u, v, w, h)
+    rng = np.random.RandomState(c.seed * 7 + hash(f) % 1000)
+    base = np.array(texture.PAL[mat], float)
+    yy, xx = np.mgrid[0:h, 0:w]
+    n1 = noise2(w, h, c.seed * 13 + 1, 4)
+    col = np.repeat(base[None, None, :], h, 0).repeat(w, 1)
+    alpha = np.full((h, w), 255.0)
+    shade = 1.0 + (n1 - 0.5) * 0.12 + (rng.rand(h, w) - 0.5) * 0.05
+    if mat.startswith('plume'):
+        # rangees de plumes en ecailles, tige claire, pointes sombres
+        rang = (yy % 4)
+        decal = ((yy // 4) % 2) * 2
+        bord = ((xx + decal) % 4 == 0)
+        shade = shade - (rang == 3) * 0.16 - bord * 0.08 + (rang == 0) * 0.06
+        tige = ((xx + decal) % 4 == 2) & (rang < 2)
+        col = np.where(tige[..., None], np.minimum(col * 1.25 + 10, 255), col)
+        if mat == 'plume_torn':
+            # remiges : longues plumes aux bouts effiles et dechires
+            dents = (np.abs(((xx % 4) - 1.5)) * 0.9 + noise2(w, 1, c.seed + 5, 1.2)[0][None, :] * 2.4)
+            alpha = np.where((h - 1 - yy) < dents, 0, 255)
+            tige = (xx % 4 == 2)
+            col = np.where(tige[..., None], np.minimum(col * 1.3 + 12, 255), col)
+            shade = 1 + (n1 - 0.5) * 0.12 - ((xx % 4) == 0) * 0.15 + (yy / max(1, h - 1)) * -0.12
+    elif mat == 'peau_vautour':
+        verrue = noise2(w, h, c.seed * 3 + 1, 2) > 0.7
+        col = np.where(verrue[..., None], col * np.array([1.1, 0.8, 0.8]), col)
+        rides = np.sin(yy * 2.0 + n1 * 4) > 0.7
+        col = col * (1 - rides[..., None] * 0.12)
+    else:
+        g = yy / max(1, h - 1)
+        col = col * (1.05 - 0.2 * g[..., None])
+    col = np.clip(col * shade[..., None], 0, 255)
+    img[v:v + h, u:u + w, :3] = col
+    img[v:v + h, u:u + w, 3] = alpha
+
+
+texture.paint_face = paint_vautour

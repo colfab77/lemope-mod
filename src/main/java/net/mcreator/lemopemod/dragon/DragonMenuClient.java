@@ -9,6 +9,7 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.EntityRayTraceResult;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.entity.projectile.ProjectileHelper;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.client.gui.screen.Screen;
@@ -32,32 +33,55 @@ public class DragonMenuClient {
 		Vector3d oeil = mc.player.getEyePosition(1.0F);
 		Vector3d fin = oeil.add(mc.player.getLookVec().scale(96));
 		EntityRayTraceResult vise = ProjectileHelper.rayTraceEntities(mc.world, mc.player, oeil, fin,
-				mc.player.getBoundingBox().grow(96), e -> e instanceof DragonroyalmontureEntity.Monture
-						&& ((DragonroyalmontureEntity.Monture) e).isOwner(mc.player));
+				mc.player.getBoundingBox().grow(96), e -> aMoi(e, mc.player));
 		if (vise != null) {
-			ouvrir((DragonroyalmontureEntity.Monture) vise.getEntity());
+			ouvrirFamilier((LivingEntity) vise.getEntity());
 			return;
 		}
+		// d'abord le dragon le plus proche (comme avant), sinon l'autre familier le plus proche
 		List<DragonroyalmontureEntity.Monture> l = mc.world.getEntitiesWithinAABB(DragonroyalmontureEntity.Monture.class,
 				new AxisAlignedBB(mc.player.getPosition()).grow(128), d -> d.isOwner(mc.player));
 		DragonroyalmontureEntity.Monture proche = null;
 		for (DragonroyalmontureEntity.Monture d : l)
 			if (proche == null || d.getDistanceSq(mc.player) < proche.getDistanceSq(mc.player))
 				proche = d;
-		if (proche != null)
+		if (proche != null) {
 			ouvrir(proche);
+			return;
+		}
+		LivingEntity autre = null;
+		for (LivingEntity e : mc.world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(mc.player.getPosition()).grow(128),
+				e -> e instanceof FamilierGerable && ((FamilierGerable) e).isOwner(mc.player)))
+			if (autre == null || e.getDistanceSq(mc.player) < autre.getDistanceSq(mc.player))
+				autre = e;
+		if (autre != null)
+			ouvrirFamilier(autre);
 		else
-			mc.player.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Aucun de tes dragons n'est assez près."), true);
+			mc.player.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Aucun de tes familiers n'est assez près."), true);
 	}
 
 	public static void ouvrir(DragonroyalmontureEntity.Monture d) {
 		Minecraft.getInstance().displayGuiScreen(new Ecran(d));
 	}
 
+	static boolean aMoi(net.minecraft.entity.Entity e, LivingEntity joueur) {
+		return (e instanceof DragonroyalmontureEntity.Monture && ((DragonroyalmontureEntity.Monture) e).isOwner(joueur))
+				|| (e instanceof FamilierGerable && ((FamilierGerable) e).isOwner(joueur));
+	}
+
+	/** Le dragon, ou un autre familier (rat geant, vautour de guerre...). */
+	public static void ouvrirFamilier(LivingEntity e) {
+		if (e instanceof DragonroyalmontureEntity.Monture)
+			ouvrir((DragonroyalmontureEntity.Monture) e);
+		else if (e instanceof FamilierGerable)
+			Minecraft.getInstance().displayGuiScreen(new Ecran(e));
+	}
+
 	static class Ecran extends Screen {
-		private static final String[] MODES = {"Me suivre au sol", "Me suivre en volant", "Rester ici (couché)", "Se promener"};
+		private static final String[] MODES_DRAGON = {"Me suivre au sol", "Me suivre en volant", "Rester ici (couché)", "Se promener"};
+		private final String[] MODES;
 		private static final String[] COMBATS = {"Passif", "Me défendre et attaquer ma cible", "Attaquer les monstres", "Attaquer tout (sauf moi)"};
-		private final DragonroyalmontureEntity.Monture dragon;
+		private final LivingEntity dragon;
 		private final Button[] boutonsMode = new Button[4];
 		private final Button[] boutonsCombat = new Button[4];
 		private int mode, combat;
@@ -65,8 +89,17 @@ public class DragonMenuClient {
 		Ecran(DragonroyalmontureEntity.Monture d) {
 			super(new StringTextComponent("Ton dragon"));
 			this.dragon = d;
+			this.MODES = MODES_DRAGON;
 			this.mode = d.getMode();
 			this.combat = d.getCombat();
+		}
+
+		Ecran(LivingEntity e) {
+			super(new StringTextComponent(((FamilierGerable) e).nomFamilier()));
+			this.dragon = e;
+			this.MODES = ((FamilierGerable) e).nomsModes();
+			this.mode = ((FamilierGerable) e).getMode();
+			this.combat = ((FamilierGerable) e).getCombat();
 		}
 
 		@Override
@@ -88,7 +121,7 @@ public class DragonMenuClient {
 			}
 			this.addButton(new Button(x - 100, y + 146, 200, 20, new StringTextComponent("Viens ici !"), b -> {
 				envoyer(DragonOrdres.RAPPEL);
-				this.mode = DragonroyalmontureEntity.Monture.SUIVRE;
+				this.mode = 0;
 				this.closeScreen();
 			}));
 			this.addButton(new Button(x - 100, y + 172, 200, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
@@ -111,11 +144,14 @@ public class DragonMenuClient {
 			this.renderBackground(ms);
 			int x = this.width / 2;
 			int y = this.height / 2 - 92;
-			String nom = this.dragon.hasCustomName() ? this.dragon.getCustomName().getString() : "Ton dragon";
+			String nom = this.dragon.hasCustomName() ? this.dragon.getCustomName().getString() : this.title.getString();
 			drawCenteredString(ms, this.font, TextFormatting.GOLD + nom, x, y, 0xFFFFFF);
+			String croissance = this.dragon instanceof DragonroyalmontureEntity.Monture
+					? "Croissance " + (int) (((DragonroyalmontureEntity.Monture) this.dragon).croissance() * 100) + " %   -   "
+					: "";
 			drawCenteredString(ms, this.font,
-					"Croissance " + (int) (this.dragon.croissance() * 100) + " %   -   Vie " + (int) this.dragon.getHealth() + " / "
-							+ (int) this.dragon.getMaxHealth() + "   -   à " + (int) this.dragon.getDistance(this.minecraft.player) + " blocs",
+					croissance + "Vie " + (int) this.dragon.getHealth() + " / " + (int) this.dragon.getMaxHealth() + "   -   à "
+							+ (int) this.dragon.getDistance(this.minecraft.player) + " blocs",
 					x, y + 12, 0xCCCCCC);
 			drawCenteredString(ms, this.font, TextFormatting.AQUA + "Déplacement", x - 105, y + 28, 0xFFFFFF);
 			drawCenteredString(ms, this.font, TextFormatting.RED + "Combat", x + 105, y + 28, 0xFFFFFF);

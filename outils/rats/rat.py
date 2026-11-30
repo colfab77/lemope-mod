@@ -434,3 +434,108 @@ if __name__ == '__main__':
         print(c, len(mod.bones), 'os', sum(len(x.cubes) for x in mod.bones), 'cubes')
     mod = monture()
     print('monture', len(mod.bones), 'os', sum(len(x.cubes) for x in mod.bones), 'cubes')
+
+
+AILE2, AILE3 = (90, 165), (0, -160)
+
+
+def vautour():
+    """Le vautour de guerre : rapace geant au cou nu, ailes immenses, harnache par la tribu (selle, armure, banniere)."""
+    m = Model('vautour_guerre')
+    m.bone('root', None, [0, 0, 0])
+    m.bone('corps', 'root', [0, 22, 0], [-14, 0, 0])
+    c = 'corps'
+    m.cube(c, [-7, 15, -9], [14, 13, 20], 'plume')                 # tronc
+    m.cube(c, [-6, 13.5, -7], [12, 2, 15], 'plume_light')          # ventre
+    m.cube(c, [-6, 27.5, -7], [12, 2, 16], 'plume_dark')           # dos
+    m.cube(c, [-5.5, 17, -11], [11, 10, 2.5], 'plume_light')       # jabot
+    # plaque de poitrail rouillee et sangles
+    m.cube(c, [-5, 16.5, -11.8], [10, 7, 1], 'rust')
+    m.cube(c, [-0.6, 17.5, -12.3], [1.2, 3, 0.6], 'bone_old')
+    for s in (1, -1):
+        box(m, c, s, 6.9, 14.5, -2, 0.6, 14, 1.6, 'leather')       # sangle de ventre
+    m.cube(c, [-7.1, 14.2, -2], [14.2, 0.6, 1.6], 'leather')
+    # selle, couverture dechiree, sacoches et trophees
+    m.cube(c, [-5, 29, -5], [10, 1.6, 10], 'leather')
+    m.cube(c, [-3, 30.4, -5.6], [6, 2.4, 1.6], 'leather')
+    m.cube(c, [-4, 30.4, 4], [8, 2.8, 1.6], 'leather')
+    m.cube(c, [-7.2, 28, -6], [14.4, 1.4, 12], 'cloth')
+    for s in (1, -1):
+        plan(m, c, s * 7.25, 21, -6, 12, 7, 'cloth_torn', 'east' if s > 0 else 'west')
+        box(m, c, s, 7.3, 22, 2, 2, 4, 4, 'leather')                # sacoche
+        box(m, c, s, 7.5, 21, -4, 0.6, 2, 2, 'bone_old')            # crane-trophee
+    # banniere de la tribu plantee derriere la selle
+    m.segment(c, [3.5, 29, 6], [0, 1, 0.2], 18, 0.8, 0.8, 'wood_pole')
+    m.cube(c, [3.4, 44, 8.4], [0.4, 1, 6], 'wood_pole')
+    plan(m, c, 3.6, 36, 8.6, 6, 8, 'cloth_torn', 'east')
+    m.horn(c, [3.5, 46.5, 9.3], [0, 1, 0], 2, 0.8, 'rust', parts=1)
+    m.bone('selle', c, [0, 31, 0])
+
+    # ------------------------------------------------------------------ cou nu, collerette, tete
+    m.bone('cou', c, [0, 25, -9], [55, 0, 0])
+    m.cube('cou', [-6, 22, -12], [12, 7, 6], 'plume_light')         # collerette de plumes
+    m.cube('cou', [-6.5, 23, -11], [13, 4, 4], 'plume_light')
+    m.cube('cou', [-2.2, 25, -16], [4.4, 4, 7], 'peau_vautour')
+    m.cube('cou', [-3, 24, -13.6], [6, 1.6, 3], 'iron_dark')        # collier a pointes
+    for x in (-2, 0, 2):
+        m.horn('cou', [x, 25.6, -12.6], [0, 1, -0.2], 1.6, 0.8, 'rust', parts=1)
+    m.bone('cou2', 'cou', [0, 27, -15.5], [-15, 0, 0])
+    m.cube('cou2', [-2, 25.2, -22], [4, 3.6, 7], 'peau_vautour')
+    m.bone('tete', 'cou2', [0, 27, -21.5], [-45, 0, 0])
+    h = 'tete'
+    m.cube(h, [-2.8, 24.5, -27], [5.6, 5.2, 6], 'peau_vautour')
+    m.cube(h, [-3, 28.8, -27.2], [6, 1.4, 6.4], 'rust')            # casque de fer
+    m.cube(h, [-0.5, 29.9, -27.6], [1, 1.5, 6], 'rust')
+    m.cube(h, [-1.6, 25.5, -31], [3.2, 3.4, 4.2], 'bec')
+    m.horn(h, [0, 27.5, -31], [0, -0.6, -1], 4, 2.6, 'bec_dark', bend=(0, -0.5, 0.2), parts=3)
+    m.cube(h, [-2, 24, -26], [4, 1.4, 3], 'peau_vautour')           # caroncule
+    for s in (1, -1):
+        m.mirror_group('yeux_v')
+        box(m, h, s, 2.7, 27, -25.6, 0.3, 1.2, 1.4, 'eye_red')
+        box(m, h, s, 2.6, 28.1, -26, 0.4, 0.7, 2, 'peau_vautour')
+        m.mirror_group(None)
+    m.bone('bec_bas', h, [0, 25.4, -27])
+    m.cube('bec_bas', [-1.4, 24.4, -31.5], [2.8, 1.2, 4.8], 'bec')
+
+    # ------------------------------------------------------------------ ailes (repliees au repos, deployees en vol)
+    for s in (1, -1):
+        a1, a2, a3 = 'aile1_' + cote(s), 'aile2_' + cote(s), 'aile3_' + cote(s)
+        m.bone(a1, c, P(s, 6.5, 27, -6), [0, s * -84, s * 10])
+        m.bone(a2, a1, P(s, 18, 27, -6), [AILE2[0], s * AILE2[1], 0])
+        m.bone(a3, a2, P(s, 31, 27, -6), [AILE3[0], s * AILE3[1], 0])
+        m.mirror_group('aile')
+        box(m, a1, s, 6, 25, -8, 12.5, 3, 5, 'plume')
+        box(m, a1, s, 6, 24.9, -3, 12.5, 0.01, 12, 'plume_torn', faces=['up'])
+        box(m, a1, s, 6, 25.6, -3, 12, 0.01, 6, 'plume_dark', faces=['up'])
+        box(m, a2, s, 18, 25.4, -7.5, 13.5, 2.2, 4, 'plume')
+        box(m, a2, s, 18, 25.3, -3.5, 13.5, 0.01, 14, 'plume_torn', faces=['up'])
+        box(m, a2, s, 18, 26, -3.5, 13.5, 0.01, 6, 'plume_dark', faces=['up'])
+        box(m, a3, s, 31, 25.6, -7, 8, 1.6, 3, 'plume_dark')
+        # remiges ecartees comme des doigts
+        for k in range(5):
+            ang = s * (-8 + k * 14)
+            box(m, a3, s, 34, 25.9 + k * 0.05, -6.8, 18 - k * 1.6, 0.01, 3.2, 'plume_torn', faces=['up'],
+                pivot=P(s, 34, 26, -5.2), rotation=[0, ang + s * -8, 0])
+        m.mirror_group(None)
+    # queue en eventail
+    m.bone('queue', c, [0, 21, 11], [-10, 0, 0])
+    for k in range(5):
+        m.cube('queue', [-2, 20.5 + k * 0.05, 10], [4, 0.01, 13], 'plume_torn', faces=['up'], pivot=[0, 20.5, 11], rotation=[0, -28 + k * 14, 0])
+    m.cube('queue', [-4, 20, 9], [8, 2, 4], 'plume_dark')
+
+    # ------------------------------------------------------------------ pattes
+    for s in (1, -1):
+        ci, ti, pi = 'cuisse_' + cote(s), 'tibia_' + cote(s), 'pied_' + cote(s)
+        m.bone(ci, c, P(s, 4, 17, 2), [14, 0, 0])
+        m.bone(ti, ci, P(s, 4.5, 10, 2), [-10, 0, 0])
+        m.bone(pi, ti, P(s, 4.5, 2, 2))
+        m.mirror_group('patte_v')
+        box(m, ci, s, 2, 9, -1, 5, 9, 6, 'plume')                   # culotte de plumes
+        box(m, ti, s, 3.5, 1.5, 1, 2, 9, 2, 'bec_dark')
+        box(m, pi, s, 3, 0, -1, 3, 1.5, 3, 'bec_dark')
+        for dx in (-1.2, 0, 1.2):
+            m.horn(pi, P(s, 4.5 + dx, 0.8, -1), [0, -0.3, -1], 4.5, 1, 'bec_dark', bend=(0, -0.3, 0), parts=2)
+            m.horn(pi, P(s, 4.5 + dx, 0.6, -5.2), [0, -1, -0.3], 1.6, 0.7, 'claw', parts=1)
+        m.horn(pi, P(s, 4.5, 0.8, 2), [0, -0.2, 1], 3, 1, 'bec_dark', parts=2)
+        m.mirror_group(None)
+    return m

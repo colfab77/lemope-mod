@@ -1,0 +1,82 @@
+{
+  "titre": "Le peuple des Rats",
+  "couleur": "#8A6A4A",
+  "icone": "raton_de_monte",
+  "pages": [
+    {
+      "titre": "Le peuple des Rats",
+      "texte": [
+        "Une tribu des Terres de Sécheresse.",
+        "Frappe un rat : toute la tribu t'attaque."
+      ],
+      "mob": "rat_soldat"
+    },
+    {
+      "titre": "Rat soldat",
+      "texte": [
+        "Épée ébréchée et bouclier rond.",
+        "",
+        "Il pare les coups qui viennent de face. Prends-le à revers !"
+      ],
+      "mob": "rat_soldat"
+    },
+    {
+      "titre": "Rat assassin",
+      "texte": [
+        "Il se cache (petite fumée) et frappe dans le dos."
+      ],
+      "mob": "rat_assassin"
+    },
+    {
+      "titre": "Rat chaman",
+      "texte": [
+        "Potions de poison et de lenteur. Soigne la tribu."
+      ],
+      "mob": "rat_chaman"
+    },
+    {
+      "titre": "Rat mousquetaire",
+      "texte": [
+        "Il vise longtemps (la mèche fume) : à couvert !"
+      ],
+      "mob": "rat_mousquetaire"
+    },
+    {
+      "titre": "Rat chef de guerre",
+      "texte": [
+        "Naginata qui frappe de loin, cri de guerre."
+      ],
+      "mob": "rat_chef"
+    },
+    {
+      "titre": "Rat géant de monte",
+      "texte": [
+        "Peut laisser un Raton de monte : ta monture !"
+      ],
+      "mob": "rat_monture",
+      "objets": [
+        "raton_de_monte"
+      ]
+    },
+    {
+      "titre": "Vautour de guerre",
+      "texte": [
+        "Monté par un tireur. Il pique sur sa proie."
+      ],
+      "mob": "vautour_guerre"
+    },
+    {
+      "titre": "Ton vautour",
+      "texte": [
+        "Il laisse parfois un Œuf de vautour de guerre : pose-le au sol, il éclot.",
+        "",
+        "Clic droit pour monter. Espace : décoller et monter. Ctrl : descendre.",
+        "Bâton du Dompteur : ses ordres, comme le dragon."
+      ],
+      "objets": [
+        "oeuf_vautour_guerre",
+        "batondragon"
+      ]
+    }
+  ]
+}
