@@ -53,7 +53,7 @@ public class BatondragonItem extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public void addInformation(ItemStack stack, @Nullable World world, List<ITextComponent> tooltip, ITooltipFlag flag) {
-			tooltip.add(new StringTextComponent(TextFormatting.DARK_AQUA + "Clic droit : ouvre le menu de ton dragon."));
+			tooltip.add(new StringTextComponent(TextFormatting.DARK_AQUA + "Clic droit : ouvre le menu de ton dragon (ou de ton rat géant, de ton vautour de guerre)."));
 			tooltip.add(new StringTextComponent(TextFormatting.GRAY + "Marche de loin, même s'il vole au-dessus de toi."));
 		}
 
@@ -66,9 +66,10 @@ public class BatondragonItem extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public ActionResultType itemInteractionForEntity(ItemStack stack, PlayerEntity joueur, LivingEntity cible, Hand main) {
-			if (cible instanceof DragonroyalmontureEntity.Monture && ((DragonroyalmontureEntity.Monture) cible).isOwner(joueur)) {
+			if ((cible instanceof DragonroyalmontureEntity.Monture && ((DragonroyalmontureEntity.Monture) cible).isOwner(joueur))
+					|| (cible instanceof net.mcreator.lemopemod.dragon.FamilierGerable && ((net.mcreator.lemopemod.dragon.FamilierGerable) cible).isOwner(joueur))) {
 				if (joueur.world.isRemote)
-					DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DragonMenuClient.ouvrir((DragonroyalmontureEntity.Monture) cible));
+					DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DragonMenuClient.ouvrirFamilier(cible));
 				return ActionResultType.SUCCESS;
 			}
 			return ActionResultType.PASS;

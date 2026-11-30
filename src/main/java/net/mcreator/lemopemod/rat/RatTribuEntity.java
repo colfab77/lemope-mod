@@ -40,7 +40,22 @@ import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.entity.ai.goal.Goal;
+import net.minecraft.entity.monster.IMob;
+
+import net.mcreator.lemopemod.dragon.FamilierGerable;
+
 import javax.annotation.Nullable;
+
+import java.util.UUID;
+import java.util.Optional;
+import java.util.EnumSet;
 
 import java.util.List;
 
@@ -48,12 +63,16 @@ import java.util.List;
  * Base commune de la tribu des rats : variante de pelage et de vetements (12 combinaisons),
  * solidarite de la tribu, immunite au poison, animations (debout au repos, a quatre pattes en courant).
  */
-public abstract class RatTribuEntity extends MonsterEntity implements IAnimatable {
+public abstract class RatTribuEntity extends MonsterEntity implements IAnimatable, FamilierGerable {
 	/** 4 pelages (noir, gris, brun, blanc) x 3 vetements (vert, rouge, sable). */
 	public static final int NB_VARIANTES = 12;
 	private static final DataParameter<Integer> VARIANTE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.VARINT);
 	/** En combat (synchronise) : il court alors a quatre pattes. */
 	private static final DataParameter<Boolean> COMBAT = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BOOLEAN);
+	/** Maitre (montures apprivoisees : raton de monte, oeuf de vautour) ; vide = rat sauvage. */
+	private static final DataParameter<Optional<UUID>> MAITRE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.OPTIONAL_UNIQUE_ID);
+	private static final DataParameter<Byte> MODE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
+	private static final DataParameter<Byte> MODE_COMBAT = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
 
 	public static final byte ANIM_TIR = 70, ANIM_RECHARGE = 71, ANIM_SORT = 72, ANIM_BLOQUE = 73;
 
@@ -67,6 +86,15 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	/** Nom de l'animation de corps a corps. */
 	protected String animAttaque() {
 		return "attack";
+	}
+
+	/** Les montures volantes (vautour). */
+	protected boolean estEnVol() {
+		return false;
+	}
+
+	protected String animVol() {
+		return "vol";
 	}
 
 	/** Animation quand il ne bouge pas. */
@@ -84,6 +112,9 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		super.registerData();
 		this.dataManager.register(VARIANTE, 0);
 		this.dataManager.register(COMBAT, false);
+		this.dataManager.register(MAITRE, Optional.empty());
+		this.dataManager.register(MODE, (byte) 0);
+		this.dataManager.register(MODE_COMBAT, (byte) 1);
 	}
 
 	public int getVariante() {
@@ -98,12 +129,147 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	public void writeAdditional(CompoundNBT nbt) {
 		super.writeAdditional(nbt);
 		nbt.putInt("Variante", getVariante());
+		this.dataManager.get(MAITRE).ifPresent(u -> nbt.putUniqueId("Maitre", u));
+		nbt.putByte("Mode", (byte) getMode());
+		nbt.putByte("ModeCombat", (byte) getCombat());
 	}
 
 	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
 		setVariante(nbt.getInt("Variante"));
+		if (nbt.hasUniqueId("Maitre"))
+			setMaitre(nbt.getUniqueId("Maitre"));
+		this.dataManager.set(MODE, nbt.getByte("Mode"));
+		this.dataManager.set(MODE_COMBAT, nbt.contains("ModeCombat") ? nbt.getByte("ModeCombat") : (byte) 1);
+	}
+
+	// ------------------------------------------------------------------ apprivoise (montures du joueur)
+	public boolean sauvage() {
+		return !this.dataManager.get(MAITRE).isPresent();
+	}
+
+	public void setMaitre(@Nullable UUID u) {
+		this.dataManager.set(MAITRE, Optional.ofNullable(u));
+		if (u != null)
+			this.enablePersistence();
+	}
+
+	@Nullable
+	public PlayerEntity getMaitre() {
+		return this.dataManager.get(MAITRE).map(u -> this.world.getPlayerByUuid(u)).orElse(null);
+	}
+
+	@Override
+	public boolean isOwner(LivingEntity e) {
+		return e != null && this.dataManager.get(MAITRE).map(u -> u.equals(e.getUniqueID())).orElse(false);
+	}
+
+	@Override
+	public int getMode() {
+		return this.dataManager.get(MODE);
+	}
+
+	@Override
+	public int getCombat() {
+		return this.dataManager.get(MODE_COMBAT);
+	}
+
+	@Override
+	public String nomFamilier() {
+		return "Ton familier";
+	}
+
+	@Override
+	public void ordre(PlayerEntity joueur, int action) {
+		String[] combats = {"est passif", "te défend et attaque ta cible", "attaque les monstres", "attaque tout (sauf toi)"};
+		if (action >= 0 && action < 4) {
+			this.dataManager.set(MODE, (byte) action);
+			this.getNavigator().clearPath();
+			joueur.sendStatusMessage(new StringTextComponent(TextFormatting.AQUA + "Déplacement : " + TextFormatting.WHITE + nomsModes()[action]), true);
+		} else if (action >= 10 && action < 14) {
+			this.dataManager.set(MODE_COMBAT, (byte) (action - 10));
+			this.setAttackTarget(null);
+			joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Combat : " + TextFormatting.WHITE + nomFamilier() + " " + combats[action - 10]), true);
+		} else if (action == net.mcreator.lemopemod.dragon.DragonOrdres.RAPPEL) {
+			this.dataManager.set(MODE, (byte) 0);
+			this.setAttackTarget(null);
+			if (!this.isBeingRidden())
+				this.setPositionAndUpdate(joueur.getPosX() + 1.5, joueur.getPosY() + 0.5, joueur.getPosZ() + 1.5);
+			joueur.sendStatusMessage(new StringTextComponent(TextFormatting.AQUA + nomFamilier() + " revient près de toi."), true);
+		}
+	}
+
+	/** Meme camp : deux rats sauvages, ou deux familiers du meme joueur (et le joueur lui-meme). */
+	public boolean memeCamp(@Nullable Entity e) {
+		if (e == null)
+			return false;
+		if (e instanceof RatTribuEntity) {
+			RatTribuEntity r = (RatTribuEntity) e;
+			if (this.sauvage() || r.sauvage())
+				return this.sauvage() && r.sauvage();
+			return r.dataManager.get(MAITRE).equals(this.dataManager.get(MAITRE));
+		}
+		return !sauvage() && e instanceof LivingEntity && isOwner((LivingEntity) e);
+	}
+
+	/** Clic droit du maitre : il monte dessus (les montures le permettent). */
+	@Override
+	public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
+		if (!sauvage() && isOwner(joueur) && peutEtreMonte() && !this.isBeingRidden() && !joueur.isSecondaryUseActive()) {
+			if (!this.world.isRemote) {
+				joueur.rotationYaw = this.rotationYaw;
+				joueur.startRiding(this);
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
+		}
+		return super.func_230254_b_(joueur, main);
+	}
+
+	/** Le joueur peut-il le chevaucher (seulement les montures) ? */
+	protected boolean peutEtreMonte() {
+		return false;
+	}
+
+	/** Rend la monture du joueur : apprivoisee, en mode « suivre » et « defendre ». */
+	public void apprivoiser(PlayerEntity joueur) {
+		setMaitre(joueur.getUniqueID());
+		this.dataManager.set(MODE, (byte) 0);
+		this.dataManager.set(MODE_COMBAT, (byte) 1);
+		this.setAttackTarget(null);
+	}
+
+	/** Choix de la cible d'un familier selon son mode de combat. */
+	protected void cibleDuFamilier() {
+		PlayerEntity m = getMaitre();
+		int c = getCombat();
+		LivingEntity t = this.getAttackTarget();
+		if (c == 0 || (t != null && (memeCamp(t) || !t.isAlive()))) {
+			this.setAttackTarget(null);
+			if (c == 0)
+				return;
+		}
+		if (this.getAttackTarget() != null)
+			return;
+		if (m != null) {
+			LivingEntity menace = m.getRevengeTarget();
+			if (menace == null && m.ticksExisted - m.getLastAttackedEntityTime() < 100)
+				menace = m.getLastAttackedEntity();
+			if (menace != null && menace.isAlive() && !memeCamp(menace) && menace.getDistanceSq(this) < 40 * 40) {
+				this.setAttackTarget(menace);
+				return;
+			}
+		}
+		if (c >= 2) {
+			LivingEntity proche = null;
+			for (LivingEntity e : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(14, 6, 14),
+					e -> e.isAlive() && !memeCamp(e) && e != this && !(e instanceof PlayerEntity && (((PlayerEntity) e).isCreative() || e.isSpectator()))
+							&& (getCombat() == 3 || e instanceof IMob)))
+				if (proche == null || e.getDistanceSq(this) < proche.getDistanceSq(this))
+					proche = e;
+			if (proche != null)
+				this.setAttackTarget(proche);
+		}
 	}
 
 	@Override
@@ -118,30 +284,84 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new SwimGoal(this));
-		this.goalSelector.addGoal(6, new WaterAvoidingRandomWalkingGoal(this, 0.8));
+		this.goalSelector.addGoal(4, new SuivreMaitre());
+		this.goalSelector.addGoal(6, new WaterAvoidingRandomWalkingGoal(this, 0.8) {
+			@Override
+			public boolean shouldExecute() {
+				return (sauvage() || getMode() == 3) && !isBeingRidden() && super.shouldExecute();
+			}
+		});
 		this.goalSelector.addGoal(7, new LookAtGoal(this, PlayerEntity.class, 10F));
 		this.goalSelector.addGoal(8, new LookRandomlyGoal(this));
-		this.targetSelector.addGoal(1, new HurtByTargetGoal(this, RatTribuEntity.class));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, true));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillagerEntity.class, false));
-	}
-
-	public static boolean estRat(Entity e) {
-		return e instanceof RatTribuEntity;
+		this.targetSelector.addGoal(1, new HurtByTargetGoal(this, RatTribuEntity.class) {
+			@Override
+			public boolean shouldExecute() {
+				return !memeCamp(getRevengeTarget()) && (sauvage() || getCombat() > 0) && super.shouldExecute();
+			}
+		});
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, 10, true, false, e -> sauvage()));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillagerEntity.class, 10, false, false, e -> sauvage()));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, RatTribuEntity.class, 10, true, false,
+				e -> sauvage() && !((RatTribuEntity) e).sauvage()));
 	}
 
 	@Override
 	public boolean isOnSameTeam(Entity other) {
-		return estRat(other) || super.isOnSameTeam(other);
+		return memeCamp(other) || super.isOnSameTeam(other);
+	}
+
+	/** Le familier suit son maitre (mode 0 et 1) ; il reste sur place en mode 2. */
+	class SuivreMaitre extends Goal {
+		private int recalcul;
+
+		SuivreMaitre() {
+			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE));
+		}
+
+		private boolean actif() {
+			PlayerEntity m = getMaitre();
+			return !sauvage() && getMode() <= 1 && !isBeingRidden() && m != null && m.isAlive() && !m.isSpectator() && getAttackTarget() == null;
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			return actif() && getDistance(getMaitre()) > 7;
+		}
+
+		@Override
+		public boolean shouldContinueExecuting() {
+			return actif() && getDistance(getMaitre()) > 4;
+		}
+
+		@Override
+		public void resetTask() {
+			getNavigator().clearPath();
+		}
+
+		@Override
+		public void tick() {
+			PlayerEntity m = getMaitre();
+			getLookController().setLookPositionWithEntity(m, 10F, getVerticalFaceSpeed());
+			if (--this.recalcul > 0)
+				return;
+			this.recalcul = 10;
+			if (getDistance(m) > 40) {
+				BlockPos p = m.getPosition().add(rand.nextInt(5) - 2, 1, rand.nextInt(5) - 2);
+				setLocationAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, rotationYaw, rotationPitch);
+				getNavigator().clearPath();
+				return;
+			}
+			getNavigator().tryMoveToEntityLiving(m, 1.3);
+		}
 	}
 
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
 		Entity src = source.getTrueSource();
-		if (estRat(src))
-			return false; // pas de tirs amis dans la tribu
+		if (memeCamp(src) && !(src instanceof PlayerEntity && ((PlayerEntity) src).isSecondaryUseActive()))
+			return false; // pas de tirs amis (le maitre peut quand meme frapper sa monture en etant accroupi)
 		boolean ok = super.attackEntityFrom(source, amount);
-		if (ok && src instanceof LivingEntity && !this.world.isRemote)
+		if (ok && src instanceof LivingEntity && !this.world.isRemote && sauvage())
 			appelerLaTribu((LivingEntity) src);
 		return ok;
 	}
@@ -152,11 +372,16 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 			return;
 		List<RatTribuEntity> autour = this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(16, 6, 16));
 		for (RatTribuEntity r : autour)
-			if (r != this && r.getAttackTarget() == null)
+			if (r != this && r.sauvage() && r.getAttackTarget() == null)
 				r.setAttackTarget(agresseur);
 	}
 
 	/** Les rats de la peste ne craignent pas le poison (les potions du chaman eclaboussent sans danger). */
+	@Override
+	public boolean canDespawn(double distance) {
+		return sauvage() && !this.isPassenger() && super.canDespawn(distance);
+	}
+
 	@Override
 	public boolean isPotionApplicable(EffectInstance effect) {
 		return effect.getPotion() != Effects.POISON && super.isPotionApplicable(effect);
@@ -165,8 +390,11 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	@Override
 	public void livingTick() {
 		super.livingTick();
-		if (!this.world.isRemote)
+		if (!this.world.isRemote) {
+			if (!sauvage() && this.ticksExisted % 10 == 0)
+				cibleDuFamilier();
 			this.dataManager.set(COMBAT, this.getAttackTarget() != null && this.getAttackTarget().isAlive());
+		}
 	}
 
 	public boolean enCombat() {
@@ -218,7 +446,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		String nom = id == ANIM_TIR ? "tir" : id == ANIM_RECHARGE ? "recharge" : id == ANIM_SORT ? "sort" : id == ANIM_BLOQUE ? "bloque" : null;
 		if (nom != null) {
 			this.speciale = nom;
-			this.specialeFin = this.ticksExisted + (id == ANIM_RECHARGE ? 40 : id == ANIM_TIR ? 28 : id == ANIM_SORT ? 24 : 14);
+			this.specialeFin = this.ticksExisted + (id == ANIM_RECHARGE ? 40 : id == ANIM_TIR ? 46 : id == ANIM_SORT ? 24 : 14);
 		} else
 			super.handleStatusUpdate(id);
 	}
@@ -243,6 +471,10 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		}
 		if (this.getRidingEntity() != null) {
 			c.setAnimation(new AnimationBuilder().addAnimation("monte", EDefaultLoopTypes.LOOP));
+			return PlayState.CONTINUE;
+		}
+		if (estEnVol()) {
+			c.setAnimation(new AnimationBuilder().addAnimation(animVol(), EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 		if (event.isMoving()) {

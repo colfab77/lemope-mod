@@ -7,7 +7,7 @@ from rendu import render
 from PIL import Image
 import rat
 cl = sys.argv[1]
-m = rat.monture() if cl == 'monture' else rat.build(cl)
+m = rat.monture() if cl == 'monture' else rat.vautour() if cl == 'vautour' else rat.build(cl)
 if len(sys.argv) > 6:
     matieres.variante(sys.argv[5], sys.argv[6])
 W, H, pl = dense.pack(m)

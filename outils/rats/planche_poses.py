@@ -8,11 +8,11 @@ from rendu import render, view_matrix
 from PIL import Image
 import rat, anim_rat
 cl = sys.argv[2]
-m = rat.monture() if cl == 'monture' else rat.build(cl)
+m = rat.monture() if cl == 'monture' else rat.vautour() if cl == 'vautour' else rat.build(cl)
 matieres.variante('gris', 'rouge')
 W, H, pl = dense.pack(m)
 img, glow = texture.paint(m, W, H, pl)
-A = anim_rat.build_monture() if cl == 'monture' else anim_rat.build()
+A = anim_rat.build_monture() if cl == 'monture' else anim_rat.build_vautour() if cl == 'vautour' else anim_rat.build()
 poses = [x.split(':') for x in sys.argv[3:]]
 Q = [[(v, uv, 0) for v, uv, c in geo.world_quads(m, anims.pose(A[n], float(t)))] for n, t in poses]
 yaw = float(__import__("os").environ.get("YAW", 60))

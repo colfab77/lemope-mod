@@ -696,5 +696,9 @@
   "item.lemopemodv2.rat_mousquetaire_spawn_egg": "Oeuf d'apparition : Rat mousquetaire",
   "entity.lemopemodv2.rat_monture": "Rat géant de monte",
   "item.lemopemodv2.rat_monture_spawn_egg": "Oeuf d'apparition : Rat géant de monte",
-  "death.attack.lemope_balle": "%1$s a pris une balle de mousquet de %2$s"
+  "death.attack.lemope_balle": "%1$s a pris une balle de mousquet de %2$s",
+  "entity.lemopemodv2.vautour_guerre": "Vautour de guerre",
+  "item.lemopemodv2.vautour_guerre_spawn_egg": "Oeuf d'apparition : Vautour de guerre (avec son cavalier)",
+  "item.lemopemodv2.raton_de_monte": "Raton de monte",
+  "item.lemopemodv2.oeuf_vautour_guerre": "Oeuf de vautour de guerre"
 }
