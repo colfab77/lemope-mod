@@ -6,7 +6,10 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.client.renderer.IRenderTypeBuffer;
+import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
 
 import net.mcreator.lemopemod.papillon.PapillonColore;
@@ -38,5 +41,18 @@ public class PapillonRenderer<T extends LivingEntity & IAnimatable> extends Lemo
 	@Override
 	protected ResourceLocation getLueur(T entity) {
 		return lueurs[couleur(entity)];
+	}
+
+	/** Un papillon apprivoisé est plus grand (x1,3) : plus imposant à monter, et plus facile à viser. */
+	public static final float ECHELLE_APPRIVOISE = 1.3F;
+
+	@Override
+	public void render(T entity, float entityYaw, float partialTicks, MatrixStack stack, IRenderTypeBuffer bufferIn, int packedLightIn) {
+		boolean apprivoise = entity instanceof TameableEntity && ((TameableEntity) entity).isTamed();
+		stack.push();
+		if (apprivoise)
+			stack.scale(ECHELLE_APPRIVOISE, ECHELLE_APPRIVOISE, ECHELLE_APPRIVOISE);
+		super.render(entity, entityYaw, partialTicks, stack, bufferIn, packedLightIn);
+		stack.pop();
 	}
 }

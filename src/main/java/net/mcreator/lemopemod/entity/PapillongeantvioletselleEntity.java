@@ -70,7 +70,7 @@ import java.util.AbstractMap;
 @Lemopemodv2ModElements.ModElement.Tag
 public class PapillongeantvioletselleEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(1f, 1f))
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(1.8f, 2.4f))
 			.build("papillongeantvioletselle").setRegistryName("papillongeantvioletselle");
 
 	public PapillongeantvioletselleEntity(Lemopemodv2ModElements instance) {
@@ -274,7 +274,8 @@ public class PapillongeantvioletselleEntity extends Lemopemodv2ModElements.ModEl
 
 		@Override
 		public double getMountedYOffset() {
-			return super.getMountedYOffset() + 0.1;
+			// le haut de la selle du modele (1.5625 bloc) x 1.3 (taille a l'ecran) + le decalage du joueur
+			return 2.38;
 		}
 
 		@Override

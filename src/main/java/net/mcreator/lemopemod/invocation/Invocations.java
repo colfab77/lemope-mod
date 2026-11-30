@@ -52,13 +52,13 @@ public class Invocations {
 	public static final String MAITRE = "lemope_maitre";
 	private static final String IA_POSEE = "lemope_ia";
 
-	public static final Set<String> SOLDATS = new HashSet<>(Arrays.asList("minisquelettephase1", "minisquelettephase2", "minisquelettephase3",
+	public static final Set<String> SOLDATS = new HashSet<>(Arrays.asList("minisquelettephase_1", "minisquelettephase_2", "minisquelettephase_3",
 			"loupssquelettique"));
 	public static final String FERMIER = "minisquelettefermier";
 	public static final String DRAGON = "dragonsquelettiqueinvocation";
 	public static final String CARROSSE = "charsquelettique";
 	/** Les créatures amies du nécromancien, qu'un soldat ne doit jamais attaquer. */
-	public static final Set<String> AMIS = new HashSet<>(Arrays.asList("minisquelettephase1", "minisquelettephase2", "minisquelettephase3",
+	public static final Set<String> AMIS = new HashSet<>(Arrays.asList("minisquelettephase_1", "minisquelettephase_2", "minisquelettephase_3",
 			"loupssquelettique", FERMIER, DRAGON, CARROSSE, "coffreentitesquelettique", "squelettepacifie", "monturesquelletique",
 			"monturesquelettiquenonsquelettique", "empereurdessquelettespassif"));
 
@@ -213,13 +213,13 @@ public class Invocations {
 		return maitre == null || cible.getDistanceSq(maitre) < 18 * 18;
 	}
 
-	/** Le joueur peut-il commander cette invocation ? (sans maître connu : tout le monde) */
+	/** Le joueur peut-il commander cette invocation ? Il faut en être le maître : une créature sauvage n'obéit à personne. */
 	static boolean estMaitre(Entity e, PlayerEntity joueur) {
 		LivingEntity m = maitre(e);
 		if (m != null)
 			return m == joueur;
 		CompoundNBT d = e.getPersistentData();
-		return !d.hasUniqueId(MAITRE) || d.getUniqueId(MAITRE).equals(joueur.getUniqueID());
+		return d.hasUniqueId(MAITRE) && d.getUniqueId(MAITRE).equals(joueur.getUniqueID());
 	}
 
 	static LivingEntity maitre(Entity e) {
@@ -254,15 +254,13 @@ public class Invocations {
 			}
 			return;
 		}
-		// Soldats : accroupi + clic droit (avec n'importe quoi en main) = menu des ordres
-		if (SOLDATS.contains(id) && joueur.isSneaking()) {
+		// Soldats : accroupi + clic droit (avec n'importe quoi en main) = menu des ordres (seulement pour son maître)
+		if (SOLDATS.contains(id) && joueur.isSneaking() && estMaitre(cible, joueur)) {
 			event.setCancellationResult(ActionResultType.SUCCESS);
 			event.setCanceled(true);
-			if (event.getWorld().isRemote() && estMaitre(cible, joueur))
+			if (event.getWorld().isRemote())
 				net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
 						() -> () -> net.mcreator.lemopemod.invocation.client.OrdresScreen.ouvrir(cible));
-			else if (!event.getWorld().isRemote() && !estMaitre(cible, joueur))
-				dire(joueur, TextFormatting.GRAY + "Cette invocation ne t'obéit pas.");
 			return;
 		}
 		if (!joueur.isSneaking() || !(joueur.getHeldItemMainhand().isEmpty()
@@ -306,16 +304,34 @@ public class Invocations {
 		}
 	}
 
-	/** Un ordre choisi dans le menu (côté serveur, après vérification). */
+	/** Un ordre choisi dans le menu (côté serveur, après vérification). 0..4 = mode, RAPPEL = viens ici, RENVOYER = disparaît. */
+	public static final int RAPPEL = 20, RENVOYER = 21;
+
 	public static void ordonner(PlayerEntity joueur, Entity cible, int m) {
-		if (!SOLDATS.contains(id(cible)) || m < 0 || m >= NOMS_SOLDAT.length || !estMaitre(cible, joueur) || joueur.getDistanceSq(cible) > 16 * 16)
+		if (!SOLDATS.contains(id(cible)) || !(cible instanceof MobEntity) || !estMaitre(cible, joueur) || joueur.getDistanceSq(cible) > 64 * 64)
+			return;
+		MobEntity mob = (MobEntity) cible;
+		if (m == RAPPEL) {
+			mob.getNavigator().clearPath();
+			mob.setAttackTarget(null);
+			mob.setLocationAndAngles(joueur.getPosX(), joueur.getPosY(), joueur.getPosZ(), mob.rotationYaw, 0);
+			dire(joueur, TextFormatting.GOLD + "Il te rejoint.");
+			effet(cible);
+			return;
+		}
+		if (m == RENVOYER) {
+			effet(cible);
+			dire(joueur, TextFormatting.GOLD + "Invocation renvoyée.");
+			cible.remove();
+			return;
+		}
+		if (m < 0 || m >= NOMS_SOLDAT.length)
 			return;
 		CompoundNBT d = cible.getPersistentData();
 		d.putInt(MODE, m);
 		d.putDouble(GARDE_X, cible.getPosX());
 		d.putDouble(GARDE_Y, cible.getPosY());
 		d.putDouble(GARDE_Z, cible.getPosZ());
-		MobEntity mob = (MobEntity) cible;
 		mob.setAttackTarget(null);
 		mob.getNavigator().clearPath();
 		dire(joueur, TextFormatting.GOLD + NOMS_SOLDAT[m] + " : " + TextFormatting.WHITE + AIDE_SOLDAT[m]);
