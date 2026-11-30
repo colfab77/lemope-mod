@@ -681,5 +681,18 @@
   "entity.lemopemodv2.grandyeti": "Le Grand Yéti",
   "item.lemopemodv2.grandyeti_spawn_egg": "Œuf du Grand Yéti",
   "item.lemopemodv2.coeur_yeti": "Cœur du Grand Yéti",
-  "subtitles.lemopemodv2.boss_yeti": "Musique du Grand Yéti"
+  "subtitles.lemopemodv2.boss_yeti": "Musique du Grand Yéti",
+  "entity.lemopemodv2.rat_soldat": "Rat soldat",
+  "item.lemopemodv2.rat_soldat_spawn_egg": "Oeuf d'apparition : Rat soldat",
+  "entity.lemopemodv2.rat_assassin": "Rat assassin",
+  "item.lemopemodv2.rat_assassin_spawn_egg": "Oeuf d'apparition : Rat assassin",
+  "entity.lemopemodv2.rat_chaman": "Rat chaman",
+  "item.lemopemodv2.rat_chaman_spawn_egg": "Oeuf d'apparition : Rat chaman",
+  "entity.lemopemodv2.rat_chef": "Rat chef de guerre",
+  "item.lemopemodv2.rat_chef_spawn_egg": "Oeuf d'apparition : Rat chef de guerre",
+  "entity.lemopemodv2.rat_mousquetaire": "Rat mousquetaire",
+  "item.lemopemodv2.rat_mousquetaire_spawn_egg": "Oeuf d'apparition : Rat mousquetaire",
+  "entity.lemopemodv2.rat_monture": "Rat géant de monte",
+  "item.lemopemodv2.rat_monture_spawn_egg": "Oeuf d'apparition : Rat géant de monte",
+  "death.attack.lemope_balle": "%1$s a pris une balle de mousquet de %2$s"
 }

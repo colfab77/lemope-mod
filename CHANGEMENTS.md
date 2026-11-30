@@ -414,3 +414,16 @@ et ajoute du vrai volume. Outils : `outils/modeles_v3/v3_empereur.py`, `v3_tortu
 - **Boussole des arènes** : elle retrouve aussi l'Antre du Grand Yéti (Maj + clic droit pour la suivre).
 - **Butin** : Cœur du Grand Yéti (clic droit : Force et Résistance 90 s, enlève la lenteur, recharge 3 min), givrelithe, laine d'Abominotouffe,
   glace bleue, parfois diamants ou émeraudes. Pages ajoutées au livre (chapitre Grand Froid).
+
+## Nouvelle tribu : les rats des Terres de Sécheresse
+Modèles faits entièrement par Claude (`outils/rats/fabriquer.py`, aperçus avec `--apercus DOSSIER`).
+Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) ; il marche debout et **court à quatre pattes** quand il attaque.
+12 variantes par rat : pelage noir, gris, brun ou blanc (chacun avec ses marques) × vêtements vert, rouge ou sable, usés et rapiécés. Yeux rouges.
+- **Soldat** (épée ébréchée, bouclier rond) : pare 40 % des coups de face au bouclier, jamais ceux dans le dos.
+- **Assassin** (deux dagues, capuche) : invisible quand il est loin de sa proie (petite fumée à ses pieds), la contourne et frappe dans le dos (dégâts × 2,5).
+- **Chaman** (bâton à crâne et cristal vert) : lance des potions de poison, lenteur ou faiblesse, et soigne les rats blessés autour de lui.
+- **Chef de guerre** (naginata, armure, casque à cornes) : arrive sur son **rat géant de monte**, frappe de loin, cri de guerre (Force et Vitesse à la tribu).
+  Dans la nature, il vient avec un soldat et un chaman.
+- **Mousquetaire** (essai, mousquet à poudre noire) : épaule, tire (fumée, flamme, détonation), puis longue recharge. Moins précis de loin.
+- Toute la tribu se retourne contre celui qui frappe un des siens ; pas de tirs amis ; immunisés au poison.
+- Apparition : Terres de Sécheresse (surtout la nuit, plus rarement le jour). Œufs dans l'onglet des biomes.
