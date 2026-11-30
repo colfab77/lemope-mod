@@ -241,6 +241,8 @@ public class GuideScreen extends Screen {
 			y = sousMenu(ms, p.sousmenu, x, y, mx, my);
 		if (p.mob != null)
 			y = mob(ms, p, x, y, mx, my);
+		if (!p.galerie.isEmpty())
+			y = galerie(ms, p.galerie, p.tailleMob, x, y, mx, my);
 		if (p.image != null) {
 			// on garde la place pour ce qui vient sous l'image
 			int reserve = 0;
@@ -421,32 +423,47 @@ public class GuideScreen extends Screen {
 	private int mob(MatrixStack ms, GuideData.Page p, int x, int y, int mx, int my) {
 		int boite = 64;
 		AbstractGui.fill(ms, x, y, x + PAGE_W, y + boite, 0x20000000);
-		LivingEntity e = mobs.get(p.mob);
-		if (e == null && !mobs.containsKey(p.mob)) {
+		mobDans(p.mob, p.tailleMob, x, y, PAGE_W, boite, mx, my);
+		return y + boite + 4;
+	}
+
+	/** Galerie : plusieurs creatures cote a cote, deux par ligne. */
+	private int galerie(MatrixStack ms, List<String> ids, float taille, int x, int y, int mx, int my) {
+		int cw = PAGE_W / 2 - 2, ch = 62;
+		for (int i = 0; i < ids.size(); i++) {
+			int cx = x + (i % 2) * (cw + 4), cy = y + (i / 2) * (ch + 3);
+			AbstractGui.fill(ms, cx, cy, cx + cw, cy + ch, 0x20000000);
+			mobDans(ids.get(i), taille, cx, cy, cw, ch, mx, my);
+		}
+		return y + ((ids.size() + 1) / 2) * (ch + 3) + 2;
+	}
+
+	private void mobDans(String id, float echelle, int x, int y, int w, int boite, int mx, int my) {
+		LivingEntity e = mobs.get(id);
+		if (e == null && !mobs.containsKey(id)) {
 			try {
-				EntityType<?> type = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(p.mob));
+				EntityType<?> type = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(id));
 				Entity ent = type == null ? null : type.create(minecraft.world);
 				e = ent instanceof LivingEntity ? (LivingEntity) ent : null;
 			} catch (Throwable t) {
-				Lemopemodv2Mod.LOGGER.warn("Guide : impossible d'afficher " + p.mob, t);
+				Lemopemodv2Mod.LOGGER.warn("Guide : impossible d'afficher " + id, t);
 			}
-			mobs.put(p.mob, e);
+			mobs.put(id, e);
 		}
 		if (e != null) {
 			float taille = Math.max(e.getHeight(), e.getWidth() * 0.9F);
-			int scale = (int) Math.max(4, Math.min(34, (boite - 10) / taille * p.tailleMob));
-			int cx = x + PAGE_W / 2, cy = y + boite - 5;
+			int scale = (int) Math.max(4, Math.min(34, (boite - 10) / taille * echelle));
+			int cx = x + w / 2, cy = y + boite - 5;
 			try {
 				e.ticksExisted = minecraft.player != null ? minecraft.player.ticksExisted : 0;
 				InventoryScreen.drawEntityOnScreen(cx, cy, scale, cx - mx, cy - boite / 2 - my, e);
 			} catch (Throwable t) {
-				mobs.put(p.mob, null);
-				Lemopemodv2Mod.LOGGER.warn("Guide : rendu impossible pour " + p.mob, t);
+				mobs.put(id, null);
+				Lemopemodv2Mod.LOGGER.warn("Guide : rendu impossible pour " + id, t);
 			}
-			if (mx >= x && my >= y && mx < x + PAGE_W && my < y + boite)
+			if (mx >= x && my >= y && mx < x + w && my < y + boite)
 				survolTexte = e.getDisplayName().getString();
 		}
-		return y + boite + 4;
 	}
 
 	private int image(MatrixStack ms, String chemin, int x, int y, int bas) {

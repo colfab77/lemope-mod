@@ -45,6 +45,7 @@ public class GuideData {
 	public static class Entree {
 		public String titre;
 		public String mob;
+		public List<String> galerie = new ArrayList<>();
 		public int vers;
 	}
 
@@ -181,6 +182,7 @@ public class GuideData {
 			p.apres = texte(po, "apres");
 			p.objets = liste(po, "objets");
 			p.ancres = liste(po, "ancres");
+			p.galerie = liste(po, "galerie");
 			p.craft = complet(texte(po, "craft"));
 			p.mob = complet(texte(po, "mob"));
 			if (po.has("taille"))
