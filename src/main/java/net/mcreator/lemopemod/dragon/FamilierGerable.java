@@ -8,7 +8,11 @@ import net.minecraft.entity.LivingEntity;
  * Deplacement 0..3 et combat 0..3 comme le dragon ; 20 = viens ici.
  */
 public interface FamilierGerable {
-	boolean isOwner(LivingEntity e);
+	/**
+	 * Ce joueur est-il son maitre ? (Pas « isOwner » : ce nom-la est celui de TameableEntity, renomme a la compilation
+	 * du mod ; l'interface se retrouvait sans implementation en jeu et le baton faisait planter.)
+	 */
+	boolean estMaitre(LivingEntity e);
 
 	int getMode();
 

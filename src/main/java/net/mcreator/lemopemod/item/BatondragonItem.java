@@ -67,7 +67,7 @@ public class BatondragonItem extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public ActionResultType itemInteractionForEntity(ItemStack stack, PlayerEntity joueur, LivingEntity cible, Hand main) {
 			if ((cible instanceof DragonroyalmontureEntity.Monture && ((DragonroyalmontureEntity.Monture) cible).isOwner(joueur))
-					|| (cible instanceof net.mcreator.lemopemod.dragon.FamilierGerable && ((net.mcreator.lemopemod.dragon.FamilierGerable) cible).isOwner(joueur))) {
+					|| (cible instanceof net.mcreator.lemopemod.dragon.FamilierGerable && ((net.mcreator.lemopemod.dragon.FamilierGerable) cible).estMaitre(joueur))) {
 				if (joueur.world.isRemote)
 					DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DragonMenuClient.ouvrirFamilier(cible));
 				return ActionResultType.SUCCESS;

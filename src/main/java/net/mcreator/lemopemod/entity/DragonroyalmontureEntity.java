@@ -420,7 +420,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			if (maitre instanceof PlayerEntity && net.mcreator.lemopemod.invocation.Invocations.estMaitre(e, (PlayerEntity) maitre))
 				return true;
 			if (e instanceof net.mcreator.lemopemod.dragon.FamilierGerable && maitre != null
-					&& ((net.mcreator.lemopemod.dragon.FamilierGerable) e).isOwner(maitre))
+					&& ((net.mcreator.lemopemod.dragon.FamilierGerable) e).estMaitre(maitre))
 				return true;
 			if (e instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity && this.getOwnerId() != null
 					&& this.getOwnerId().equals(((net.minecraft.entity.passive.horse.AbstractHorseEntity) e).getOwnerUniqueId()))

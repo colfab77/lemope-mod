@@ -51,7 +51,7 @@ public class DragonMenuClient {
 		}
 		LivingEntity autre = null;
 		for (LivingEntity e : mc.world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(mc.player.getPosition()).grow(128),
-				e -> e instanceof FamilierGerable && ((FamilierGerable) e).isOwner(mc.player)))
+				e -> e instanceof FamilierGerable && ((FamilierGerable) e).estMaitre(mc.player)))
 			if (autre == null || e.getDistanceSq(mc.player) < autre.getDistanceSq(mc.player))
 				autre = e;
 		if (autre != null)
@@ -76,7 +76,7 @@ public class DragonMenuClient {
 
 	static boolean aMoi(net.minecraft.entity.Entity e, LivingEntity joueur) {
 		return (e instanceof DragonroyalmontureEntity.Monture && ((DragonroyalmontureEntity.Monture) e).isOwner(joueur))
-				|| (e instanceof FamilierGerable && ((FamilierGerable) e).isOwner(joueur));
+				|| (e instanceof FamilierGerable && ((FamilierGerable) e).estMaitre(joueur));
 	}
 
 	/** Le dragon, ou un autre familier (rat geant, vautour de guerre...). */

@@ -258,9 +258,14 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	}
 
 	@Override
-	public boolean isOwner(LivingEntity e) {
+	public boolean estMaitre(LivingEntity e) {
 		java.util.UUID id = this.getOwnerId();
 		return e != null && id != null && id.equals(e.getUniqueID());
+	}
+
+	@Override
+	public boolean isOwner(LivingEntity e) {
+		return estMaitre(e);
 	}
 
 	static void dire(PlayerEntity p, String texte) {
@@ -417,7 +422,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		LivingEntity maitre = this.getOwner();
 		if (maitre instanceof PlayerEntity && net.mcreator.lemopemod.invocation.Invocations.estMaitre(e, (PlayerEntity) maitre))
 			return true;
-		if (e instanceof FamilierGerable && maitre != null && ((FamilierGerable) e).isOwner(maitre))
+		if (e instanceof FamilierGerable && maitre != null && ((FamilierGerable) e).estMaitre(maitre))
 			return true;
 		if (e instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity && this.getOwnerId() != null
 				&& this.getOwnerId().equals(((net.minecraft.entity.passive.horse.AbstractHorseEntity) e).getOwnerUniqueId()))
