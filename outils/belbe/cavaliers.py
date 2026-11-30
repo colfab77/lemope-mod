@@ -159,14 +159,17 @@ def chevalier(m, corps):
         bx(m, nom, s, 0, 5.8, 12.4, -1.4, 2.4, 8.2, 2.4, 'k_bone')
         bx(m, nom, s, 0, 5.6, 14.0, -1.8, 3.0, 2.6, 3.2, 'k_armor_hi')
         bx(m, nom, s, 0, 5.6, 10.6, -3.6, 3, 1.8, 5, 'k_armor')
-    # barde du Belbe : chanfrein sur le museau, plastron sur le poitrail, couverture rouge sur la croupe
+    return t
+
+
+def barde_wylkroms(m):
+    """Barde du Wylkroms (reptile) : chanfrein sur le museau, plastron sur le poitrail, couverture rouge sur la croupe."""
     m.cube('tete', [-3.6, 22.8, -29.8], [7.2, 0.8, 8.4], 'k_armor')
     m.cube('tete', [-3.8, 22.7, -29.9], [7.6, 0.4, 0.8], 'k_gold')
     m.cube('corps', [-4.8, 10, -10.2], [9.6, 8, 1.4], 'k_armor')
     m.cube('corps', [-0.6, 11, -10.6], [1.2, 6, 0.5], 'k_gold')
     for s in (1, -1):
         bx(m, 'corps', s, 0, 6.1, 11, -8, 0.6, 7, 12, 'k_cloth', faces=['east' if s > 0 else 'west'])
-    return t
 
 
 def anim_chevalier():
@@ -209,3 +212,86 @@ def fusionner(A_belbe, extra):
         add = anim(length, loop, bones, ())
         out[nom]['bones'].update(add['bones'])
     return out
+
+
+class ModelDy:
+    """Decale tout ce qui est ajoute au modele (les cavaliers sont ecrits pour le siege du Wylkroms : y = 21, z = 1)."""
+
+    def __init__(self, m, dy=0.0, dz=0.0):
+        self.m, self.dy, self.dz = m, dy, dz
+
+    def _p(self, p):
+        return [p[0], p[1] + self.dy, p[2] + self.dz]
+
+    def bone(self, name, parent, pivot, rotation=(0, 0, 0)):
+        return self.m.bone(name, parent, self._p(pivot), rotation)
+
+    def cube(self, bone, origin, size, mat, **kw):
+        return self.m.cube(bone, self._p(origin), size, mat, **kw)
+
+    def segment(self, bone, start, direction, length, w, h, mat, **kw):
+        return self.m.segment(bone, self._p(start), direction, length, w, h, mat, **kw)
+
+    def horn(self, bone, start, *a, **kw):
+        return self.m.horn(bone, self._p(start), *a, **kw)
+
+    def __getattr__(self, n):
+        return getattr(self.m, n)
+
+
+def barde_oiseau(m):
+    """Barde du Belbe (oiseau) : chanfrein sur le bec, plastron sur le poitrail."""
+    m.cube('tete', [-3.7, 29.4, -39.6], [7.4, 0.8, 9.6], 'k_armor')
+    m.cube('tete', [-3.9, 29.3, -39.8], [7.8, 0.4, 0.8], 'k_gold')
+    m.cube('tete', [-0.6, 30.2, -39.4], [1.2, 1.0, 5.4], 'k_gold')
+    m.cube('corps', [-5.2, 13.6, -17.6], [10.4, 8.4, 1.4], 'k_armor')
+    m.cube('corps', [-0.6, 14.4, -18.0], [1.2, 6.4, 0.5], 'k_gold')
+    m.cube('corps', [-5.4, 21.4, -17.4], [10.8, 1.0, 1.2], 'k_armor_hi')
+    for s in (1, -1):
+        bx(m, 'corps', s, 0, 5.4, 13.6, -17.0, 0.6, 5.8, 1.2, 'k_armor_hi')
+
+
+# ====================================================================== la tortue guerriere d'origine, a dos de Belbe
+def tortue_guerriere(m):
+    """La tortue guerriere 1 (verte, plastron gris, carapace orange, lance) assise sur la selle du Belbe (y = 24, z = -5)."""
+    t = 't_tronc'
+    m.bone(t, 'corps', [0, 24.2, -4.6])
+    m.cube(t, [-4.6, 23.4, -7.6], [9.2, 3.2, 6.4], 'w_green_dark')              # bassin
+    m.cube(t, [-4.8, 25.8, -7.8], [9.6, 1.2, 6.8], 'w_yellow')                  # ceinture
+    m.cube(t, [-4.4, 27.0, -7.0], [8.8, 7.2, 5.4], 'w_green')                   # torse
+    m.cube(t, [-4.8, 27.2, -8.0], [9.6, 7.0, 1.4], 'w_gray')                    # plastron gris
+    m.cube(t, [-1.8, 28.4, -8.2], [1.4, 1.4, 0.4], 'w_black')
+    m.cube(t, [0.4, 28.4, -8.2], [1.4, 1.4, 0.4], 'w_black')
+    m.cube(t, [-1.4, 30.4, -8.2], [2.8, 2.2, 0.4], 'w_black')
+    m.cube(t, [-5.8, 27.0, -2.0], [11.6, 10.6, 2.4], 'w_orange')                # carapace
+    m.cube(t, [-4.6, 28.2, -0.2], [9.2, 8.2, 0.8], 'w_yellow')
+    m.cube(t, [-5.9, 26.8, -2.2], [11.8, 0.9, 2.8], 'w_orange')
+    m.cube(t, [-5.9, 37.0, -2.2], [11.8, 0.9, 2.8], 'w_orange')
+    for s in (1, -1):
+        bx(m, t, s, 0, 3.8, 33.2, -7.2, 3.2, 2.6, 5.2, 'w_gray')              # epaulieres
+    m.bone('t_tete', t, [0, 34.6, -4.6])
+    h = 't_tete'
+    m.cube(h, [-3.6, 34.0, -8.0], [7.2, 7.0, 7.0], 'w_green')
+    m.cube(h, [-1.8, 34.2, -10.0], [3.6, 3.4, 2.2], 'w_green_dark')
+    m.cube(h, [-0.9, 36.4, -10.4], [1.8, 0.8, 0.6], 'w_green_dark')
+    m.cube(h, [-1.6, 40.8, -7.0], [3.2, 1.2, 4.6], 'w_green')                   # crete
+    m.cube(h, [-1.6, 35.2, -1.4], [3.2, 3.6, 1.4], 'w_green')                   # nuque
+    for s in (1, -1):
+        bx(m, h, s, 0, 0.6, 38.0, -8.2, 2.6, 2.4, 0.6, 'w_eye')                  # yeux blancs
+        bx(m, h, s, 0, 1.6, 38.4, -8.5, 1.0, 1.4, 0.4, 'w_black')
+    # bras gauche tient les renes, bras droit tient la lance
+    _arm(m, 't_bras_l', 't_avbras_l', t, 1, 'w_green', 'w_green', 'w_green_dark', (5.6, 33.2, -4.4), rest_u=(40, 0, 6), rest_f=(40, 0, 0))
+    _arm(m, 't_bras_r', 't_avbras_r', t, -1, 'w_green', 'w_green', 'w_green_dark', (5.6, 33.2, -4.4), rest_u=(70, 0, -6), rest_f=(20, 0, 0))
+    # la lance : long manche de bois, fer d'acier, calee sous le bras droit
+    m.bone('t_lance', t, [-5.8, 30.4, -10.5], [-8, 0, 0])
+    m.cube('t_lance', [-6.4, 29.8, -37], [1.2, 1.2, 42], 'w_wood')
+    m.cube('t_lance', [-6.5, 29.7, -29.5], [1.4, 1.4, 3], 'w_steel')
+    m.segment('t_lance', [-5.8, 30.4, -37], [0, 0, -1], 8, 1.9, 1.9, 'w_steel')
+    # jambes a califourchon
+    for s in (1, -1):
+        nom = 't_jambe' + ('_l' if s > 0 else '_r')
+        m.bone(nom, t, [s * 4.6, 24.2, -4])
+        bx(m, nom, s, 0, 3.6, 23.0, -8, 3.2, 3.0, 7, 'w_green')
+        bx(m, nom, s, 0, 6.6, 15.6, -4.6, 2.8, 8.2, 3, 'w_green')
+        bx(m, nom, s, 0, 6.4, 14.4, -6.4, 3.2, 1.8, 5.2, 'w_green_dark')
+    return t

@@ -18,7 +18,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 
-import net.mcreator.lemopemod.rat.BelbeEntity;
+import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -26,7 +26,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 @Lemopemodv2ModElements.ModElement.Tag
 public class MonturesquelletiqueEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.5f, 1.6f)).build("monturesquelletique").setRegistryName("monturesquelletique");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 2.1f)).build("monturesquelletique").setRegistryName("monturesquelletique");
 
 	public MonturesquelletiqueEntity(Lemopemodv2ModElements instance) {
 		super(instance, 259);
@@ -48,13 +48,18 @@ public class MonturesquelletiqueEntity extends Lemopemodv2ModElements.ModElement
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			event.put(entity, BelbeEntity.attributs(0.34, 30, 0, 0).create());
+			event.put(entity, MontureTribu.attributs(0.34, 30, 0, 0).create());
 		}
 	}
 
-	public static class CustomEntity extends BelbeEntity.Os {
+	public static class CustomEntity extends MontureTribu.Os {
 		public CustomEntity(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
+		}
+
+		@Override
+		protected double siege() {
+			return 1.16D;
 		}
 	}
 }

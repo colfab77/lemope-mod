@@ -98,7 +98,7 @@
   "item.lemopemodv2.givrelitheitem": "Givrelithe",
   "item.lemopemodv2.apz_spawn_egg": "Apz Spawn Egg",
   "item.lemopemodv2.villageoisflake_spawn_egg": "Villageoisflake Spawn Egg",
-  "entity.lemopemodv2.monturesquelettiquenonsquelettique": "Belbe",
+  "entity.lemopemodv2.monturesquelettiquenonsquelettique": "Belbe bleu",
   "item.lemopemodv2.latexpicenlie": "Latex de picenlie",
   "block.lemopemodv2.blackchiseledquartzblock": "block taille de Sombreos",
   "item.lemopemodv2.robenecromancien_helmet": "Casque De Necromancien",
@@ -711,6 +711,16 @@
   "entity.lemopemodv2.grand_vautour": "Grand vautour de guerre",
   "item.lemopemodv2.grand_vautour_spawn_egg": "Oeuf d'apparition : Grand vautour de guerre (avec son équipage)",
   "item.lemopemodv2.oeuf_grand_vautour": "Oeuf de grand vautour de guerre",
-  "entity.lemopemodv2.belbe_tortue_lancier": "Tortue lancière sur Belbe",
-  "item.lemopemodv2.belbe_tortue_lancier_spawn_egg": "Tortue lancière sur Belbe Spawn Egg"
+  "entity.lemopemodv2.belbe_tortue_lancier": "Tortue guerrière sur Belbe",
+  "item.lemopemodv2.belbe_tortue_lancier_spawn_egg": "Tortue guerrière sur Belbe Spawn Egg",
+  "entity.lemopemodv2.wylkroms": "Wylkroms",
+  "item.lemopemodv2.wylkroms_spawn_egg": "Wylkroms Spawn Egg",
+  "entity.lemopemodv2.wylkroms_squelettique": "Wylkroms squelettique",
+  "item.lemopemodv2.wylkroms_squelettique_spawn_egg": "Wylkroms squelettique Spawn Egg",
+  "entity.lemopemodv2.chevalier_wylkroms": "Chevalier sur Wylkroms",
+  "item.lemopemodv2.chevalier_wylkroms_spawn_egg": "Chevalier sur Wylkroms Spawn Egg",
+  "entity.lemopemodv2.wylkroms_tortue_lancier": "Tortue lancière sur Wylkroms",
+  "item.lemopemodv2.wylkroms_tortue_lancier_spawn_egg": "Tortue lancière sur Wylkroms Spawn Egg",
+  "entity.lemopemodv2.char_wylkroms": "Char de Wylkroms",
+  "item.lemopemodv2.char_wylkroms_spawn_egg": "Char de Wylkroms Spawn Egg"
 }

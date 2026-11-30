@@ -57,9 +57,11 @@ public class Invocations {
 	public static final String FERMIER = "minisquelettefermier";
 	public static final String DRAGON = "dragonsquelettiqueinvocation";
 	public static final String CARROSSE = "charsquelettique";
+	/** Le char de Wylkroms : même carrosse, autres montures. */
+	public static final String CARROSSE_WYLKROMS = "char_wylkroms";
 	/** Les créatures amies du nécromancien, qu'un soldat ne doit jamais attaquer. */
 	public static final Set<String> AMIS = new HashSet<>(Arrays.asList("minisquelettephase_1", "minisquelettephase_2", "minisquelettephase_3",
-			"loupssquelettique", FERMIER, DRAGON, CARROSSE, "coffreentitesquelettique", "squelettepacifie", "monturesquelletique",
+			"loupssquelettique", FERMIER, DRAGON, CARROSSE, CARROSSE_WYLKROMS, "wylkroms_squelettique", "coffreentitesquelettique", "squelettepacifie", "monturesquelletique",
 			"monturesquelettiquenonsquelettique", "empereurdessquelettespassif"));
 
 	public static final int ESCORTE = 0, DEFENSE = 1, ATTAQUE = 2, RESTER = 3, PASSIF = 4;
@@ -77,6 +79,10 @@ public class Invocations {
 	public static String id(Entity e) {
 		ResourceLocation rl = e.getType().getRegistryName();
 		return rl != null && "lemopemodv2".equals(rl.getNamespace()) ? rl.getPath() : "";
+	}
+
+	public static boolean estCarrosse(String id) {
+		return CARROSSE.equals(id) || CARROSSE_WYLKROMS.equals(id);
 	}
 
 	public static int mode(Entity e) {
@@ -157,7 +163,7 @@ public class Invocations {
 		String id = id(event.getEntity());
 		if (event.getEntity().world.isRemote())
 			return;
-		if (CARROSSE.equals(id) || FERMIER.equals(id))
+		if (estCarrosse(id) || FERMIER.equals(id))
 			CoffreCarrosse.vider(event.getEntity());
 		if (FERMIER.equals(id))
 			Totem.retirer(event.getEntity());
@@ -260,7 +266,7 @@ public class Invocations {
 		if (id.isEmpty() || event.getHand() != Hand.MAIN_HAND)
 			return;
 		// Carrosse : clic à l'arrière = coffre
-		if (CARROSSE.equals(id) && !joueur.isSneaking() && estArriere(cible, event.getLocalPos())) {
+		if (estCarrosse(id) && !joueur.isSneaking() && estArriere(cible, event.getLocalPos())) {
 			if (!event.getWorld().isRemote())
 				CoffreCarrosse.ouvrir(joueur, cible);
 			event.setCancellationResult(ActionResultType.SUCCESS);

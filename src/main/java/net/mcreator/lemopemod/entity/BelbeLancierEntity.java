@@ -18,15 +18,15 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 
-import net.mcreator.lemopemod.rat.BelbeEntity;
+import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-/** Tortue lanciere a dos de Belbe : rare, pacifique tant que la tribu n'est pas provoquee. */
+/** Tortue guerriere a lance sur un Belbe : rare, pacifique tant que la tribu n'est pas provoquee. */
 @Lemopemodv2ModElements.ModElement.Tag
 public class BelbeLancierEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.5f, 2.9f)).build("belbe_tortue_lancier").setRegistryName("belbe_tortue_lancier");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 3.0f)).build("belbe_tortue_lancier").setRegistryName("belbe_tortue_lancier");
 
 	public BelbeLancierEntity(Lemopemodv2ModElements instance) {
 		super(instance, 9301);
@@ -37,7 +37,7 @@ public class BelbeLancierEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, 0x56863F, 0xC49634, new Item.Properties().group(TributdestortuetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, 0x1A9634, 0xCE4E16, new Item.Properties().group(TributdestortuetabsItemGroup.tab))
 				.setRegistryName("belbe_tortue_lancier_spawn_egg"));
 	}
 
@@ -57,11 +57,11 @@ public class BelbeLancierEntity extends Lemopemodv2ModElements.ModElement {
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			event.put(entity, BelbeEntity.attributs(0.30, 40, 5, 7).create());
+			event.put(entity, MontureTribu.attributs(0.30, 40, 5, 7).create());
 		}
 	}
 
-	public static class CustomEntity extends BelbeEntity.Lancier {
+	public static class CustomEntity extends MontureTribu.Lancier {
 		public CustomEntity(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
 		}

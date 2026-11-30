@@ -24,6 +24,10 @@ import net.mcreator.lemopemod.entity.MonturesquelettiquenonsquelettiqueEntity;
 import net.mcreator.lemopemod.entity.MonturesquelletiqueEntity;
 import net.mcreator.lemopemod.entity.ChevaliersquelettiqueEntity;
 import net.mcreator.lemopemod.entity.BelbeLancierEntity;
+import net.mcreator.lemopemod.entity.WylkromsEntity;
+import net.mcreator.lemopemod.entity.WylkromsSquelettiqueEntity;
+import net.mcreator.lemopemod.entity.ChevalierWylkromsEntity;
+import net.mcreator.lemopemod.entity.WylkromsLancierEntity;
 
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
@@ -36,14 +40,14 @@ import java.util.List;
  * Modeles faits par outils/belbe/fabriquer.py.
  */
 @OnlyIn(Dist.CLIENT)
-public class BelbeRendu extends GeoEntityRenderer<BelbeEntity> {
+public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 	private final Modele modele;
 
-	public BelbeRendu(EntityRendererManager manager, String nom, int pelages, float ombre) {
-		this(manager, new Modele(nom, pelages), ombre);
+	public MontureRendu(EntityRendererManager manager, String dossier, String nom, int pelages, float ombre) {
+		this(manager, new Modele(dossier, nom, pelages), ombre);
 	}
 
-	private BelbeRendu(EntityRendererManager manager, Modele modele, float ombre) {
+	private MontureRendu(EntityRendererManager manager, Modele modele, float ombre) {
 		super(manager, modele);
 		this.modele = modele;
 		this.shadowSize = ombre;
@@ -51,59 +55,59 @@ public class BelbeRendu extends GeoEntityRenderer<BelbeEntity> {
 	}
 
 	@Override
-	public ResourceLocation getEntityTexture(BelbeEntity entity) {
+	public ResourceLocation getEntityTexture(MontureTribu entity) {
 		return modele.getTextureLocation(entity);
 	}
 
 	@Override
-	public RenderType getRenderType(BelbeEntity animatable, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffer, IVertexBuilder builder,
+	public RenderType getRenderType(MontureTribu animatable, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffer, IVertexBuilder builder,
 			int light, ResourceLocation texture) {
 		return RenderType.getEntityCutoutNoCull(texture);
 	}
 
 	/** L'animation « death » le couche toute seule : pas de bascule en plus. */
 	@Override
-	protected float getDeathMaxRotation(BelbeEntity entity) {
+	protected float getDeathMaxRotation(MontureTribu entity) {
 		return 0.0F;
 	}
 
-	static class Modele extends AnimatedGeoModel<BelbeEntity> {
+	static class Modele extends AnimatedGeoModel<MontureTribu> {
 		private final ResourceLocation geo, anim;
 		final ResourceLocation[] textures, lueurs;
 
-		Modele(String nom, int pelages) {
+		Modele(String dossier, String nom, int pelages) {
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
 			this.anim = new ResourceLocation("lemopemodv2", "animations/" + nom + ".animation.json");
 			this.textures = new ResourceLocation[pelages];
 			this.lueurs = new ResourceLocation[pelages];
 			for (int i = 0; i < pelages; i++) {
-				this.textures[i] = new ResourceLocation("lemopemodv2", "textures/entities/belbe/" + nom + "_" + i + ".png");
-				this.lueurs[i] = new ResourceLocation("lemopemodv2", "textures/entities/belbe/" + nom + "_" + i + "_glow.png");
+				this.textures[i] = new ResourceLocation("lemopemodv2", "textures/entities/" + dossier + "/" + nom + "_" + i + ".png");
+				this.lueurs[i] = new ResourceLocation("lemopemodv2", "textures/entities/" + dossier + "/" + nom + "_" + i + "_glow.png");
 			}
 		}
 
-		int indice(BelbeEntity e) {
+		int indice(MontureTribu e) {
 			return Math.min(e.getVariante(), textures.length - 1);
 		}
 
 		@Override
-		public ResourceLocation getModelLocation(BelbeEntity e) {
+		public ResourceLocation getModelLocation(MontureTribu e) {
 			return geo;
 		}
 
 		@Override
-		public ResourceLocation getTextureLocation(BelbeEntity e) {
+		public ResourceLocation getTextureLocation(MontureTribu e) {
 			return textures[indice(e)];
 		}
 
 		@Override
-		public ResourceLocation getAnimationFileLocation(BelbeEntity e) {
+		public ResourceLocation getAnimationFileLocation(MontureTribu e) {
 			return anim;
 		}
 
 		@Override
 		@SuppressWarnings({"unchecked", "rawtypes"})
-		public void setCustomAnimations(BelbeEntity e, int id, AnimationEvent event) {
+		public void setCustomAnimations(MontureTribu e, int id, AnimationEvent event) {
 			super.setCustomAnimations(e, id, event);
 			cacher("selle", !e.aSelle());
 			cacher("coffre_l", !e.aCoffre());
@@ -126,16 +130,16 @@ public class BelbeRendu extends GeoEntityRenderer<BelbeEntity> {
 	}
 
 	/** Les yeux (et les flammes d'ame) brillent dans le noir. */
-	private static class Lueur extends GeoLayerRenderer<BelbeEntity> {
-		private final BelbeRendu rendu;
+	private static class Lueur extends GeoLayerRenderer<MontureTribu> {
+		private final MontureRendu rendu;
 
-		Lueur(BelbeRendu r) {
+		Lueur(MontureRendu r) {
 			super(r);
 			this.rendu = r;
 		}
 
 		@Override
-		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, BelbeEntity e, float limbSwing, float limbSwingAmount,
+		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, MontureTribu e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
 			RenderType type = RenderType.getEyes(rendu.modele.lueurs[rendu.modele.indice(e)]);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,
@@ -148,11 +152,22 @@ public class BelbeRendu extends GeoEntityRenderer<BelbeEntity> {
 		@SubscribeEvent
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public static void rendus(final FMLClientSetupEvent event) {
-			RenderingRegistry.registerEntityRenderingHandler(MonturesquelettiquenonsquelettiqueEntity.entity, m -> new BelbeRendu(m, "belbe", 7, 0.9F));
-			RenderingRegistry.registerEntityRenderingHandler(MonturesquelletiqueEntity.entity, m -> new BelbeRendu(m, "belbe", 7, 0.9F));
+			// le Belbe (oiseau coureur) et ses variantes
+			RenderingRegistry.registerEntityRenderingHandler(MonturesquelettiquenonsquelettiqueEntity.entity,
+					m -> new MontureRendu(m, "belbe", "belbe", 8, 0.8F));
+			RenderingRegistry.registerEntityRenderingHandler(MonturesquelletiqueEntity.entity, m -> new MontureRendu(m, "belbe", "belbe", 8, 0.8F));
 			RenderingRegistry.registerEntityRenderingHandler(ChevaliersquelettiqueEntity.entity,
-					m -> new BelbeRendu(m, "chevalier_squelettique", 1, 0.9F));
-			RenderingRegistry.registerEntityRenderingHandler(BelbeLancierEntity.entity, m -> new BelbeRendu(m, "belbe_tortue_lancier", 6, 0.9F));
+					m -> new MontureRendu(m, "belbe", "chevalier_squelettique", 1, 0.8F));
+			RenderingRegistry.registerEntityRenderingHandler(BelbeLancierEntity.entity,
+					m -> new MontureRendu(m, "belbe", "belbe_tortue_lancier", 8, 0.8F));
+			// le Wylkroms (reptile quadrupede) et ses variantes
+			RenderingRegistry.registerEntityRenderingHandler(WylkromsEntity.entity, m -> new MontureRendu(m, "wylkroms", "wylkroms", 8, 0.9F));
+			RenderingRegistry.registerEntityRenderingHandler(WylkromsSquelettiqueEntity.entity,
+					m -> new MontureRendu(m, "wylkroms", "wylkroms", 8, 0.9F));
+			RenderingRegistry.registerEntityRenderingHandler(ChevalierWylkromsEntity.entity,
+					m -> new MontureRendu(m, "wylkroms", "chevalier_wylkroms", 1, 0.9F));
+			RenderingRegistry.registerEntityRenderingHandler(WylkromsLancierEntity.entity,
+					m -> new MontureRendu(m, "wylkroms", "wylkroms_tortue_lancier", 8, 0.9F));
 		}
 	}
 }

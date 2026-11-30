@@ -203,3 +203,25 @@ def paint_face(img, glow, c, f, u, v, w, h):
 
 
 texture.paint_face = paint_face
+
+# ---- pelage historique (lavande et orange : le Belbe d'origine) et matieres de la tortue guerriere d'origine
+PELAGES['ancien'] = ((158, 143, 189), (190, 176, 216), (240, 98, 44), (236, 90, 36), (60, 170, 230))
+NOUVEAU2 = {'w_green': (26, 150, 52), 'w_green_dark': (18, 104, 38), 'w_gray': (160, 160, 164), 'w_orange': (206, 78, 22),
+            'w_yellow': (226, 214, 110), 'w_wood': (126, 82, 36), 'w_steel': (174, 176, 182), 'w_eye': (236, 236, 226), 'w_black': (18, 18, 20)}
+NOUVEAU.update(NOUVEAU2)
+texture.PAL.update(NOUVEAU2)
+_orig2 = texture.paint_face
+
+
+def _paint2(img, glow, c, f, u, v, w, h):
+    if c.mat not in NOUVEAU2:
+        return _orig2(img, glow, c, f, u, v, w, h)
+    rng = np.random.RandomState(_seed(c, f))
+    base = np.array(texture.PAL[c.mat], float)
+    n = noise2(w, h, c.seed * 13 + 1, 3)
+    shade = 1.0 + (n - 0.5) * 0.18 + (rng.rand(h, w) - 0.5) * 0.14
+    img[v:v + h, u:u + w, :3] = np.clip(base[None, None, :] * shade[..., None], 0, 255)
+    img[v:v + h, u:u + w, 3] = 255
+
+
+texture.paint_face = _paint2
