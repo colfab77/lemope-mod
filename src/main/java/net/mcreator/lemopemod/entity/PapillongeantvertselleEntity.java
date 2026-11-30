@@ -274,8 +274,8 @@ public class PapillongeantvertselleEntity extends Lemopemodv2ModElements.ModElem
 
 		@Override
 		public double getMountedYOffset() {
-			// le haut de la selle du modele (1.5 bloc) x 1.3 (taille a l'ecran) + le decalage du joueur
-			return 2.3;
+			// assise de la selle du modele (1.349 bloc) x 1.3 (taille a l'ecran), le cavalier a les jambes dans la selle
+			return 1.95;
 		}
 
 		@Override

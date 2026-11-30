@@ -19,6 +19,12 @@ public class OrdresReseau extends Lemopemodv2ModElements.ModElement {
 		elements.addNetworkMessage(Ordre.class, Ordre::encode, Ordre::new, Ordre::handle);
 	}
 
+	@Override
+	@net.minecraftforge.api.distmarker.OnlyIn(net.minecraftforge.api.distmarker.Dist.CLIENT)
+	public void clientLoad(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
+		net.mcreator.lemopemod.invocation.client.GroupeScreen.enregistrer();
+	}
+
 	public static void envoyer(int entite, int mode) {
 		Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Ordre(entite, mode));
 	}

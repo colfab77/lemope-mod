@@ -453,3 +453,15 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Mousquetaire** (essai, mousquet à poudre noire) : épaule, tire (fumée, flamme, détonation), puis longue recharge. Moins précis de loin.
 - Toute la tribu se retourne contre celui qui frappe un des siens ; pas de tirs amis ; immunisés au poison.
 - Apparition : Terres de Sécheresse (surtout la nuit, plus rarement le jour). Œufs dans l'onglet des biomes.
+
+## Retour de test 2 : dragon, invocations, papillons
+### Dragon apprivoisé
+- **Plus de vie** : de 150 PV (bébé) à 800 PV (adulte) au lieu de 250 fixes. Il se soigne doucement quand il ne combat plus.
+- **Lance-flammes** : le souffle est maintenant un long jet de flammes visible (flammes d'âmes), tenu environ 2,5 secondes, qui suit le regard du cavalier. Portée de 24 à 48 blocs, jet étroit donc facile à viser.
+- **Piqué** : sans cavalier, un dragon assez grand (40 % de croissance) qui a une cible prend du recul en montant (environ 25 blocs, 12 de haut), pique sur elle en crachant tout le long, puis remonte et recommence.
+### Invocations de nécromancie
+- **Limite de 5 invocations en vie** par nécromancien : une 6e fait se dissiper la plus ancienne.
+- **Ordres de groupe** : bâton de nécromancien en main, touche **G** (réglable) : liste de tes invocations avec cases à cocher, et le même ordre pour toutes celles qui sont cochées (Escorte, Défense, Attaque, Reste ici, Passif, Viens ici, Renvoyer).
+### Papillons
+- **Cavalier moins haut** : il est assis dans la selle (sa position suit la taille du papillon et le modèle de chaque espèce).
+- **Sacoches de papillon** (cuir + coffre) : clic droit sur ton papillon sellé pour les poser (elles se voient sur le papillon), Maj + clic droit à main vide pour les ouvrir (27 cases), ou bouton « Ouvrir les sacoches » du Bâton du Papillonnier. Le contenu tombe si le papillon meurt.
