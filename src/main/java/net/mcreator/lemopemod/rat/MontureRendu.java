@@ -21,13 +21,12 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
 
 import net.mcreator.lemopemod.entity.MonturesquelettiquenonsquelettiqueEntity;
-import net.mcreator.lemopemod.entity.MonturesquelletiqueEntity;
-import net.mcreator.lemopemod.entity.ChevaliersquelettiqueEntity;
-import net.mcreator.lemopemod.entity.BelbeLancierEntity;
+import net.mcreator.lemopemod.entity.BelbeMassifEntity;
+import net.mcreator.lemopemod.entity.BelbeMassifSquelettiqueEntity;
+import net.mcreator.lemopemod.entity.ChevalierBelbeMassifEntity;
 import net.mcreator.lemopemod.entity.WylkromsEntity;
 import net.mcreator.lemopemod.entity.WylkromsSquelettiqueEntity;
 import net.mcreator.lemopemod.entity.ChevalierWylkromsEntity;
-import net.mcreator.lemopemod.entity.WylkromsLancierEntity;
 
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
@@ -152,22 +151,20 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 		@SubscribeEvent
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public static void rendus(final FMLClientSetupEvent event) {
-			// le Belbe (oiseau coureur) et ses variantes
+			// le Belbe bleu d'origine (modele de l'auteur) et le Belbe massif (autre modele d'oiseau, avec ses variantes)
 			RenderingRegistry.registerEntityRenderingHandler(MonturesquelettiquenonsquelettiqueEntity.entity,
-					m -> new MontureRendu(m, "belbe", "belbe", 8, 0.8F));
-			RenderingRegistry.registerEntityRenderingHandler(MonturesquelletiqueEntity.entity, m -> new MontureRendu(m, "belbe", "belbe", 8, 0.8F));
-			RenderingRegistry.registerEntityRenderingHandler(ChevaliersquelettiqueEntity.entity,
-					m -> new MontureRendu(m, "belbe", "chevalier_squelettique", 1, 0.8F));
-			RenderingRegistry.registerEntityRenderingHandler(BelbeLancierEntity.entity,
-					m -> new MontureRendu(m, "belbe", "belbe_tortue_lancier", 8, 0.8F));
+					m -> new MontureRendu(m, "belbe", "belbe", 7, 0.7F));
+			RenderingRegistry.registerEntityRenderingHandler(BelbeMassifEntity.entity, m -> new MontureRendu(m, "belbe", "belbe_massif", 8, 0.8F));
+			RenderingRegistry.registerEntityRenderingHandler(BelbeMassifSquelettiqueEntity.entity,
+					m -> new MontureRendu(m, "belbe", "belbe_massif", 8, 0.8F));
+			RenderingRegistry.registerEntityRenderingHandler(ChevalierBelbeMassifEntity.entity,
+					m -> new MontureRendu(m, "belbe", "chevalier_belbe_massif", 1, 0.8F));
 			// le Wylkroms (reptile quadrupede) et ses variantes
 			RenderingRegistry.registerEntityRenderingHandler(WylkromsEntity.entity, m -> new MontureRendu(m, "wylkroms", "wylkroms", 8, 0.9F));
 			RenderingRegistry.registerEntityRenderingHandler(WylkromsSquelettiqueEntity.entity,
 					m -> new MontureRendu(m, "wylkroms", "wylkroms", 8, 0.9F));
 			RenderingRegistry.registerEntityRenderingHandler(ChevalierWylkromsEntity.entity,
 					m -> new MontureRendu(m, "wylkroms", "chevalier_wylkroms", 1, 0.9F));
-			RenderingRegistry.registerEntityRenderingHandler(WylkromsLancierEntity.entity,
-					m -> new MontureRendu(m, "wylkroms", "wylkroms_tortue_lancier", 8, 0.9F));
 		}
 	}
 }

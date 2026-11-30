@@ -61,11 +61,6 @@ def oiseau_selle(m):
     oiseau.oiseau(m, 'root')
 
 
-def oiseau_lancier(m):
-    oiseau.oiseau(m, 'root', selle='fixe', coffres=False)
-    cavaliers.tortue_guerriere(m)
-
-
 def oiseau_chevalier(m):
     oiseau.oiseau(m, 'root', selle='fixe', coffres=False)
     cavaliers.chevalier(cavaliers.ModelDy(m, oiseau.SIEGE_Y - 21.0, oiseau.SIEGE_Z - 0.4), 'corps')
@@ -74,11 +69,6 @@ def oiseau_chevalier(m):
 
 def wylkroms(m):
     belbe.belbe(m, 'root')
-
-
-def wylkroms_lancier(m):
-    belbe.belbe(m, 'root', selle='fixe', coffres=False)
-    cavaliers.tortue(m, 'corps')
 
 
 def wylkroms_chevalier(m):
@@ -104,15 +94,11 @@ def main():
     if dossier:
         import apercus
     # ---- le Belbe bleu (oiseau) et ses variantes
-    produire('belbe', oiseau_selle, ORDRE_B, TEX_B, oiseau.animations(), (4, 3), dossier, 'belbe', dz=-oiseau.SIEGE_Z)
-    produire('belbe_tortue_lancier', oiseau_lancier, ORDRE_B, TEX_B,
-             cavaliers.fusionner(oiseau.animations(), cavaliers.anim_tortue()), (4, 4), dossier, 'cav', dz=-oiseau.SIEGE_Z)
-    produire('chevalier_squelettique', oiseau_chevalier, ['os'], TEX_B,
+    produire('belbe_massif', oiseau_selle, ORDRE_B, TEX_B, oiseau.animations(), (4, 3), dossier, 'belbe', dz=-oiseau.SIEGE_Z)
+    produire('chevalier_belbe_massif', oiseau_chevalier, ['os'], TEX_B,
              cavaliers.fusionner(oiseau.animations(), cavaliers.anim_chevalier()), (4, 4), dossier, 'cav', dz=-oiseau.SIEGE_Z)
     # ---- le Wylkroms (reptile quadrupede) et ses variantes
     produire('wylkroms', wylkroms, ORDRE_W, TEX_W, belbe.animations(), (4, 3), dossier, 'belbe')
-    produire('wylkroms_tortue_lancier', wylkroms_lancier, ORDRE_W, TEX_W,
-             cavaliers.fusionner(belbe.animations(), cavaliers.anim_tortue()), (4, 4), dossier, 'cav')
     produire('chevalier_wylkroms', wylkroms_chevalier, ['os'], TEX_W,
              cavaliers.fusionner(belbe.animations(), cavaliers.anim_chevalier()), (4, 4), dossier, 'cav')
     # ---- le char de Wylkroms (le char squelettique d'origine reste intact)

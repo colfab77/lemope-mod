@@ -81,7 +81,7 @@ SPAWN_AUCUN = '''
 SIEGE = '''
 		@Override
 		protected double siege() {
-			return 1.16D;
+			return @S@D;
 		}
 '''
 B = dict(L=1.3, H=2.1)
@@ -89,18 +89,20 @@ BC = dict(L=1.3, H=3.0)
 W_ = dict(L=1.5, H=1.6)
 WC = dict(L=1.5, H=2.6)
 FICHES = [
+    # le Belbe bleu d'origine (modele de l'auteur en GeckoLib : outils/belbe/original.py), plus ses variantes de couleur
     dict(CLASSE='MonturesquelettiquenonsquelettiqueEntity', NOM='monturesquelettiquenonsquelettique', ID=14, TAB='Tributdestortuetabs',
-         DOC="Le Belbe bleu (oeufs de la tribu des tortues) : oiseau coureur sauvage, apprivoisable, selle, petits coffres. Voir rat/MontureTribu.",
-         C1='0x9E8FBD', C2='0xF0622C', ATTR='0.30, 40, 2, 6', BASE='MontureTribu', spawn=('sanctuaire_verdoyant', 3, 1, 1), siege=True, **B),
-    dict(CLASSE='MonturesquelletiqueEntity', NOM='monturesquelletique', ID=259, TAB='Squelettetabs',
-         DOC="Monture squelettique du necromancien : un Belbe au pelage d'os, toujours selle, que tout le monde peut monter.",
-         C1='-3355444', C2='-16724788', ATTR='0.34, 30, 0, 0', BASE='MontureTribu.Os', spawn=None, siege=True, **B),
-    dict(CLASSE='ChevaliersquelettiqueEntity', NOM='chevaliersquelettique', ID=347, TAB='Squelettetabs',
-         DOC="Chevalier squelettique : un cavalier d'os sur un Belbe squelettique (un seul modele).",
-         C1='-1', C2='-1', ATTR='0.40, 25, 2, 5', BASE='MontureTribu.Cavalier', spawn=('valse_macabre', 17, 2, 4), siege=False, **BC),
-    dict(CLASSE='BelbeLancierEntity', NOM='belbe_tortue_lancier', ID=9301, TAB='Tributdestortuetabs',
-         DOC="Tortue guerriere a lance sur un Belbe : rare, pacifique tant que la tribu n'est pas provoquee.",
-         C1='0x1A9634', C2='0xCE4E16', ATTR='0.30, 40, 5, 7', BASE='MontureTribu.Lancier', spawn=('sanctuaire_verdoyant', 1, 1, 1), siege=False, **BC),
+         DOC="Le Belbe bleu (oeufs de la tribu des tortues) : modele d'origine, variantes de couleur, apprivoisable, selle, petits coffres. Voir rat/MontureTribu.",
+         C1='0x9E8FBD', C2='0xF0622C', ATTR='0.30, 40, 2, 6', BASE='MontureTribu', spawn=('sanctuaire_verdoyant', 3, 1, 1), siege=0.72, L=1.5, H=1.4),
+    # le Belbe massif : l'autre modele d'oiseau (animations validees), en oeufs de creatif
+    dict(CLASSE='BelbeMassifEntity', NOM='belbe_massif', ID=9321, TAB='Tributdestortuetabs',
+         DOC="Belbe massif : oiseau coureur trapu, apprivoisable, selle, petits coffres (pas de zone d'apparition : oeuf de creatif).",
+         C1='0x9E8FBD', C2='0xF0622C', ATTR='0.30, 40, 2, 6', BASE='MontureTribu', spawn=None, siege=1.16, **B),
+    dict(CLASSE='BelbeMassifSquelettiqueEntity', NOM='belbe_massif_squelettique', ID=9322, TAB='Squelettetabs',
+         DOC="Belbe massif squelettique : pelage d'os, toujours selle, que tout le monde peut monter.",
+         C1='-3355444', C2='-16724788', ATTR='0.34, 30, 0, 0', BASE='MontureTribu.Os', spawn=None, siege=1.16, **B),
+    dict(CLASSE='ChevalierBelbeMassifEntity', NOM='chevalier_belbe_massif', ID=9323, TAB='Squelettetabs',
+         DOC="Chevalier squelettique sur un Belbe massif d'os (un seul modele).",
+         C1='-1', C2='-1', ATTR='0.40, 25, 2, 5', BASE='MontureTribu.Cavalier', spawn=None, siege=False, **BC),
     dict(CLASSE='WylkromsEntity', NOM='wylkroms', ID=9311, TAB='Tributdestortuetabs',
          DOC="Le Wylkroms : sorte de petit dragon quadrupede, apprivoisable, selle, petits coffres (pas de zone d'apparition : oeuf de creatif). Voir rat/MontureTribu.",
          C1='0x6278C4', C2='0xEE682C', ATTR='0.30, 40, 2, 6', BASE='MontureTribu', spawn=None, siege=False, **W_),
@@ -110,9 +112,6 @@ FICHES = [
     dict(CLASSE='ChevalierWylkromsEntity', NOM='chevalier_wylkroms', ID=9313, TAB='Squelettetabs',
          DOC="Chevalier squelettique sur un Wylkroms d'os (un seul modele).",
          C1='-1', C2='-1', ATTR='0.40, 25, 2, 5', BASE='MontureTribu.Cavalier', spawn=None, siege=False, **WC),
-    dict(CLASSE='WylkromsLancierEntity', NOM='wylkroms_tortue_lancier', ID=9314, TAB='Tributdestortuetabs',
-         DOC="Tortue lanciere sur un Wylkroms : pacifique tant que la tribu n'est pas provoquee.",
-         C1='0x56863F', C2='0xC49634', ATTR='0.30, 40, 5, 7', BASE='MontureTribu.Lancier', spawn=None, siege=False, L=1.5, H=2.9),
 ]
 
 
@@ -125,7 +124,7 @@ def main():
             s = s.replace('@SPAWN@', SPAWN_BIOME.replace('@BIOME@', sp[0]).replace('@POIDS@', str(sp[1])).replace('@MIN@', str(sp[2])).replace('@MAX@', str(sp[3])))
         else:
             s = s.replace('@SPAWN@', SPAWN_AUCUN)
-        s = s.replace('@SIEGE@', SIEGE if f['siege'] else '')
+        s = s.replace('@SIEGE@', SIEGE.replace('@S@', str(f['siege'])) if f['siege'] else '')
         for k in ('CLASSE', 'NOM', 'ID', 'TAB', 'DOC', 'C1', 'C2', 'ATTR', 'BASE', 'L', 'H'):
             s = s.replace('@%s@' % k, str(f[k]))
         open(os.path.join(dossier, f['CLASSE'] + '.java'), 'w').write(s)

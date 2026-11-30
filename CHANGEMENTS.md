@@ -477,17 +477,16 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Mousquetaire** : il épaule et **vise 1,6 s** avant de tirer (bruit de chien qu'on arme, la mèche fume puis crépite).
 - **Livre** : nouveau chapitre « Le peuple des Rats » (chaque classe, la monture, le vautour, comment les obtenir).
 
-## Le Belbe bleu (oiseau coureur) et les Wylkroms
-- **Belbe bleu** (œuf de la tribu des tortues) : retrouve sa forme d'origine, l'oiseau coureur trapu (une sorte d'autruche) lavande et orange, avec sa grosse tête à plaque d'œil bleue.
-  Modèle amélioré (plumes, ailes, queue en éventail, pattes à trois doigts), nouvelle texture et nouvelles animations (marche, course, coup de bec et de patte, cri, mort).
-- 8 pelages : le Belbe d'origine (lavande et orange), vert, rouge, doré, nuit, blanc, os, et un bleu vif très rare.
-  `/summon lemopemodv2:monturesquelettiquenonsquelettique ~ ~ ~ {Variante:3}` choisit le pelage (0 à 5 ; 6 = os, 7 = bleu vif).
+## Le Belbe bleu d'origine, le Belbe massif et les Wylkroms
+- **Belbe bleu** (œuf de la tribu des tortues) : retrouve **exactement ton modèle et ta texture violet et orange** (converti en GeckoLib, géométrie identique), avec marche, course, coup, cri et mort animés.
+  7 variantes de couleur tirées de ta texture (violet/orange d'origine, vert/jaune, rouge/crème, doré/brun, nuit/cyan, blanc/rose, et la version os).
+  `/summon lemopemodv2:monturesquelettiquenonsquelettique ~ ~ ~ {Variante:3}` choisit la couleur (0 à 5 ; 6 = os).
 - Apprivoisement : viande en main + clic droit (1 chance sur 3). Ensuite : Bâton du Dompteur, selle au clic droit, clic droit pour monter, coffre en main = deux petits coffres visibles (9 cases, Maj + clic droit main vide).
-- Retrouvent leur forme d'oiseau : la **monture squelettique** (œuf du nécromancien), le **chevalier squelettique** (même chevalier remis aux nouvelles normes : armure, cape, bouclier, épée, barde sur l'oiseau) et le **char squelettique** d'origine (modèle, texture et animations inchangés).
-- **Tortue guerrière sur Belbe** (`belbe_tortue_lancier`, très rare, zone du sanctuaire verdoyant) : la tortue guerrière d'origine (verte, plastron gris, carapace orange) avec sa lance, à dos de Belbe. Pacifique tant que la tribu n'est pas provoquée.
-- **Wylkroms** : le petit dragon quadrupède (créé par erreur à la place du Belbe) est gardé et renommé. Mêmes capacités que le Belbe, 8 pelages (le 8e est le pelage historique lavande et orange du Belbe), œufs de créatif sans zone d'apparition :
-  Wylkroms (tribu des tortues), Wylkroms squelettique, Chevalier sur Wylkroms, Tortue lancière sur Wylkroms (onglet tribu) et **Char de Wylkroms** (le nouveau char, deux Wylkroms d'os).
-- Modèles fabriqués par `outils/belbe/fabriquer.py` ; fiches Java par `outils/belbe/generer_java.py`.
+- **Monture squelettique, chevalier squelettique et char squelettique** : remis à l'identique (modèles et textures d'origine).
+- **Belbe massif** (œufs de créatif, sans zone d'apparition) : l'autre modèle d'oiseau, plus large, avec ses animations. 8 pelages, version squelettique, et **Chevalier sur Belbe massif**.
+- **Wylkroms** : le petit dragon quadrupède, gardé et renommé : Wylkroms, Wylkroms squelettique, Chevalier sur Wylkroms, **Char de Wylkroms** (œufs de créatif).
+- Les tortues lancières à dos de Belbe et de Wylkroms sont supprimées.
+- Modèles fabriqués par `outils/belbe/original.py` (Belbe d'origine) et `outils/belbe/fabriquer.py` ; fiches Java par `outils/belbe/generer_java.py`.
 ## Retour de test 3 : dragon, bâton, papillons
 - Dragon : verrouillage automatique des ennemis (demi-sphère devant lui, sur les côtés et en dessous, jamais derrière) pour le souffle, en vol comme au sol quand la cible est loin.
 - Dragon : en mode « Me suivre au sol » il se bat au corps à corps et ne s'envole plus ; le piqué ne se fait qu'en mode « Me suivre en volant ».
