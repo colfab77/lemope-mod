@@ -3,7 +3,7 @@ import math
 import commun  # noqa
 from geo import face_dims, FACES
 
-FIN = {'f_ear_front': 5, 'f_ear_back': 5}
+FIN = {'f_ear_front': 5, 'f_ear_back': 5, 'f_ear_bloc': 4}
 
 
 def pack(model, W=512, D=2):

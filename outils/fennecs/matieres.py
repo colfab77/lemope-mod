@@ -30,7 +30,7 @@ ORDRE_TISSUS = ['indigo', 'sang', 'ocre']
 NOUVEAU = {
     # fennec
     'f_fur': (214, 178, 128), 'f_fur_dark': (170, 124, 78), 'f_fur_light': (240, 228, 204),
-    'f_ear_in': (222, 150, 140), 'f_ear_front': (222, 170, 150), 'f_ear_back': (214, 178, 128), 'f_tip': (46, 34, 30), 'f_mark': (70, 46, 34), 'f_nose': (24, 20, 22),
+    'f_ear_in': (222, 150, 140), 'f_ear_front': (222, 170, 150), 'f_ear_bloc': (214, 178, 128), 'f_ear_back': (214, 178, 128), 'f_tip': (46, 34, 30), 'f_mark': (70, 46, 34), 'f_nose': (24, 20, 22),
     'f_claw': (40, 34, 34), 'f_eye': (255, 176, 50),
     # equipement
     'f_cloth': (46, 52, 92), 'f_cloth_dark': (30, 34, 62), 'f_cloth_torn': (46, 52, 92), 'f_veil': (200, 180, 140),
@@ -154,6 +154,25 @@ def paint_face(img, glow, c, f, u, v, w, h):
         if side and h >= 4:
             pointe = (yy == h - 1) & (rng.rand(h, w) < 0.4)
             col = np.where(pointe[..., None], np.minimum(col * 1.08 + 8, 255), col)
+    elif mat == 'f_ear_bloc':
+        fur = np.array(P['f_fur'], float)
+        if f == 'north':
+            # devant : rose borde de fourrure, pointe sombre, poils blancs a la base
+            rose = np.array(P['f_ear_in'], float)
+            bordx = np.minimum(xx, w - 1 - xx) / max(1, w / 2)
+            inte = np.clip((bordx - 0.25) * 3, 0, 1)[..., None] * np.clip((gy[..., None] - 0.1) * 5, 0, 1)
+            col = fur * (1 - inte) + rose * inte
+            rng2 = np.random.RandomState(c.seed)
+            for _ in range(max(2, w // 3)):
+                x0 = rng2.randint(1, max(2, w - 1))
+                for k in range(int(h * rng2.uniform(0.2, 0.4))):
+                    col[h - 1 - k, x0] = np.array(P['f_fur_light'], float)
+        else:
+            col = fur * (0.9 + 0.12 * gy[..., None]) if side else fur * 0.95
+            shade = shade + _meches(w, h, rng, vertical=True, dens=0.3) * 0.06
+        if side:
+            tip = np.clip((0.18 - gy) / 0.12, 0, 1)[..., None]
+            col = col * (1 - tip) + np.array(P['f_tip'], float) * tip
     elif mat in ('f_ear_front', 'f_ear_back'):
         # triangle a pointe arrondie (texture plus fine : le plan est peint en sur-echantillonnage)
         t = (yy + 0.5) / h                       # 0 en haut (pointe), 1 en bas (base)

@@ -13,6 +13,7 @@ from geo import Model
 from dragon import box, P
 from formes import chanfrein, lame, fuseau, effile
 
+OREILLE = ['mixte']  # 'plans' (deux feuilles), 'rect' (pave seul), 'mixte' (pave + feuilles)
 CLASSES = ['eclaireur', 'pisteur', 'trappeur', 'marchand', 'chef']
 
 
@@ -105,9 +106,17 @@ def corps(m):
         # triangle par la texture (bord net, pointe arrondie), + une nervure qui lui donne de l'epaisseur de profil
         H, Lb = 10.0, 7.2
         bx_, by_, bz_ = P(s, 1.7, 24.0, -2.8)
-        m.cube(o, [bx_ - Lb / 2, by_, bz_ - 0.15], [Lb, H, 0], 'f_ear_front', faces=['north'])
-        m.cube(o, [bx_ - Lb / 2, by_, bz_ + 0.15], [Lb, H, 0], 'f_ear_back', faces=['south'])
-        m.cube(o, [bx_ - 1.0, by_, bz_ + 0.15], [2.0, 3.2, 0.6], 'f_fur')                      # attache epaisse
+        mode = OREILLE[0]
+        if mode in ('rect', 'mixte'):
+            # un vrai pave de 1 px d'epaisseur (volume visible de profil), devant rose, dos en fourrure
+            rw, rh = (4.4, 8.6) if mode == 'rect' else (3.6, 7.0)
+            m.cube(o, [bx_ - rw / 2, by_, bz_ - 0.5], [rw, rh, 1.0], 'f_ear_bloc')
+        if mode in ('plans', 'mixte'):
+            e = 0.15 if mode == 'plans' else 0.53
+            m.cube(o, [bx_ - Lb / 2, by_, bz_ - e], [Lb, H, 0], 'f_ear_front', faces=['north'])
+            m.cube(o, [bx_ - Lb / 2, by_, bz_ + e], [Lb, H, 0], 'f_ear_back', faces=['south'])
+        if mode == 'plans':
+            m.cube(o, [bx_ - 1.0, by_, bz_ + 0.15], [2.0, 3.2, 0.6], 'f_fur')                      # attache epaisse
         lame(m, o, [bx_, by_ - 0.2, bz_ - 0.6], 4.0, 1.8, 0.6, 'f_fur_light', rot=(-14, 0, 0))
         m.mirror_group(None)
 

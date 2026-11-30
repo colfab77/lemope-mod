@@ -119,3 +119,15 @@ def chef_monte(dossier, car='braise'):
     E = [(q, [i1, i2], [g1, g2], y, p, 'Chef de caravane sur scorpion de %s - %s' % (car, n)) for n, y, p in
          (('trois quarts', 35, -16), ('profil', 90, -4), ('face', -20, -10), ('dos', 210, -18))]
     planche(os.path.join(dossier, 'chef_scorpion_%s.png' % car), E, 900, 760, 2)
+
+
+def oreilles(dossier):
+    rows = []
+    for mode, nom in (('plans', 'A - deux feuilles (actuel)'), ('rect', 'B - pave de 1 px seul'), ('mixte', 'C - pave de 1 px + feuilles')):
+        fennec.OREILLE[0] = mode
+        m = fennec.build('eclaireur')
+        img, gl = peint(m, *VAR['eclaireur'])
+        q = quads(m)
+        for vue, y, p in (('trois quarts', 35, -10), ('profil', 90, -4), ('face', 0, -6)):
+            rows.append((q, [img], [gl], y, p, '%s - %s' % (nom, vue)))
+    planche(os.path.join(dossier, 'oreilles_3_options.png'), rows, 640, 640, 3)
