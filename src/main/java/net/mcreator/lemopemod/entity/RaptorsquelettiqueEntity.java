@@ -71,7 +71,7 @@ public class RaptorsquelettiqueEntity extends Lemopemodv2ModElements.ModElement 
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute a = MobEntity.func_233666_p_();
-			a = a.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32);
+			a = a.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.5);
 			a = a.createMutableAttribute(Attributes.MAX_HEALTH, 70);
 			a = a.createMutableAttribute(Attributes.ARMOR, 4);
 			a = a.createMutableAttribute(Attributes.ATTACK_DAMAGE, 1.5);
@@ -270,32 +270,32 @@ public class RaptorsquelettiqueEntity extends Lemopemodv2ModElements.ModElement 
 					if (autre != r && autre.getAttackTarget() == null)
 						autre.setAttackTarget(c);
 			}
-			boolean engage = phase >= 110 && phase < 160;
+			boolean engage = phase >= 110 && phase < 150;
 			if (engage && dist < 2.3 && repos == 0) {
 				r.swingArm(net.minecraft.util.Hand.MAIN_HAND);
 				if (r.attackEntityAsMob(c))
 					c.addPotionEffect(new net.minecraft.potion.EffectInstance(net.minecraft.potion.Effects.SLOWNESS, 50, 1));
-				repos = 30;
+				repos = 25;
 			}
 			if (!engage) {
-				// il garde ses distances : tourne autour de la proie, 8 a 10 blocs
-				double cote = r.role == 1 ? 1 : r.role == 2 ? -1 : 0;
+				// avant-garde : il se poste devant le joueur, entre lui et le T-Rex, a 10-13 blocs, et recule s'il approche
 				double dx = r.getPosX() - c.getPosX(), dz = r.getPosZ() - c.getPosZ();
 				double n = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
-				double ideal = 8 + r.role;
+				double ideal = 11 + r.role * 1.5;
 				double ax = dx / n, az = dz / n;
-				double tx = c.getPosX() + ax * ideal - az * cote * 3;
-				double tz = c.getPosZ() + az * ideal + ax * cote * 3;
-				if (r.role == 0) { // le coupe-route se place sur la trajectoire de fuite
-					Vector3d v = c.getMotion();
-					tx = c.getPosX() + v.x * 25 + ax * 4;
-					tz = c.getPosZ() + v.z * 25 + az * 4;
+				double cote = r.role == 1 ? 1 : r.role == 2 ? -1 : 0;
+				double tx = c.getPosX() + ax * ideal - az * cote * 4;
+				double tz = c.getPosZ() + az * ideal + ax * cote * 4;
+				Vector3d v = c.getMotion();
+				if (r.role == 0) { // le coupe-route anticipe : il se place loin devant ta course
+					tx = c.getPosX() + v.x * 40 + ax * 3;
+					tz = c.getPosZ() + v.z * 40 + az * 3;
 				}
-				if (Math.abs(n - ideal) > 1.5 || r.role != 2)
-					aller(tx, c.getPosY(), tz, 0.9);
+				if (n < ideal - 3 || n > ideal + 2 || r.role == 0)
+					aller(tx, c.getPosY(), tz, 1.5);
 				return;
 			}
-			aller(c.getPosX(), c.getPosY(), c.getPosZ(), 1.1);
+			aller(c.getPosX(), c.getPosY(), c.getPosZ(), 1.6);
 		}
 	}
 }

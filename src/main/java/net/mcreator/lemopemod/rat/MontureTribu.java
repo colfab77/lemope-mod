@@ -5,6 +5,7 @@ import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.SoundEvents;
@@ -299,6 +300,42 @@ public class MontureTribu extends RatTribuEntity {
 		return false;
 	}
 
+	/** Les coureurs (Dromaxe) : longue pointe de vitesse, tres maniables. */
+	protected boolean coureur() {
+		return false;
+	}
+
+	/** Pointe de vitesse du coureur : souffle en ticks (30 s a fond), elan de 0 a 1 (montee en 2 s). */
+	public static final int SOUFFLE_MAX = 600;
+	private int souffle = SOUFFLE_MAX;
+	private float elan;
+	private boolean essouffle;
+
+	/** Multiplicateur de vitesse du coureur monte (calcule par le jeu du cavalier). */
+	private float vitesseCoureur(LivingEntity c, boolean sprint) {
+		boolean pousse = sprint && c.moveForward > 0 && !essouffle;
+		if (pousse) {
+			this.elan = Math.min(1.0F, this.elan + 0.025F);
+			if (--this.souffle <= 0)
+				this.essouffle = true;
+		} else {
+			this.elan = Math.max(0.0F, this.elan - 0.04F);
+			this.souffle = Math.min(SOUFFLE_MAX, this.souffle + (c.moveForward > 0 ? 2 : 4));
+			if (this.essouffle && this.souffle > SOUFFLE_MAX / 4)
+				this.essouffle = false;
+		}
+		if (this.world.isRemote && c instanceof PlayerEntity && this.ticksExisted % 5 == 0 && (sprint || this.souffle < SOUFFLE_MAX)) {
+			int n = Math.round(10.0F * this.souffle / SOUFFLE_MAX);
+			StringBuilder b = new StringBuilder();
+			for (int i = 0; i < 10; i++)
+				b.append(i < n ? '\u25AE' : '\u25AF');
+			TextFormatting coul = this.essouffle ? TextFormatting.RED : this.elan > 0.95F ? TextFormatting.GOLD : TextFormatting.YELLOW;
+			((PlayerEntity) c).sendStatusMessage(new StringTextComponent(coul + "Élan " + b + (this.essouffle ? "  essoufflé…" : "")), true);
+		}
+		float base = sprint && !essouffle ? 1.5F : 1.2F;
+		return base + 0.85F * this.elan;
+	}
+
 	/** Monte : il va la ou le joueur regarde ; Espace = grand saut ; il court quand le joueur sprinte. */
 	@Override
 	public void travel(Vector3d mouvement) {
@@ -310,27 +347,41 @@ public class MontureTribu extends RatTribuEntity {
 			this.setRotation(this.rotationYaw, this.rotationPitch);
 			this.renderYawOffset = this.rotationYaw;
 			this.rotationYawHead = this.rotationYaw;
-			float avant = c.moveForward, cote = c.moveStrafing * 0.5F;
+			boolean coureur = coureur();
+			float avant = c.moveForward, cote = c.moveStrafing * (coureur ? 0.85F : 0.5F);
 			if (avant < 0)
-				avant *= 0.4F;
+				avant *= coureur ? 0.6F : 0.4F;
 			if (this.canPassengerSteer()) {
+				boolean sprint = c.isSprinting() || (this.world.isRemote && DragonTouches.descendre());
+				float mult = coureur ? vitesseCoureur(c, sprint) : sprint ? 1.6F : 1.2F;
 				if (this.world.isRemote && DragonTouches.monter() && this.onGround) {
 					Vector3d m = this.getMotion();
-					this.setMotion(m.x, 0.62, m.z);
+					if (coureur && avant > 0) {
+						// bond allonge : il garde (et pousse) sa vitesse vers l'avant
+						float r = this.rotationYaw * ((float) Math.PI / 180F);
+						double pousse = 0.25 + 0.35 * this.elan;
+						this.setMotion(m.x - MathHelper.sin(r) * pousse, 0.66, m.z + MathHelper.cos(r) * pousse);
+					} else
+						this.setMotion(m.x, 0.62, m.z);
 					this.isAirBorne = true;
 				}
-				this.setAIMoveSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED) * (c.isSprinting() ? 1.6F : 1.2F));
+				this.setAIMoveSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED) * mult);
 				super.travel(new Vector3d(cote, mouvement.y, avant));
 			} else
 				this.setMotion(Vector3d.ZERO);
 			return;
+		}
+		if (coureur()) {
+			this.elan = 0;
+			this.souffle = Math.min(SOUFFLE_MAX, this.souffle + 4);
+			this.essouffle = this.essouffle && this.souffle <= SOUFFLE_MAX / 4;
 		}
 		super.travel(mouvement);
 	}
 
 	@Override
 	public boolean onLivingFall(float distance, float multiplier) {
-		return super.onLivingFall(Math.max(0, distance - 4), multiplier);
+		return super.onLivingFall(Math.max(0, distance - (coureur() ? 7 : 4)), multiplier);
 	}
 
 	@Override
@@ -401,12 +452,22 @@ public class MontureTribu extends RatTribuEntity {
 		}
 
 		@Override
+		protected boolean coureur() {
+			return true;
+		}
+
+		@Override
+		protected String conseilApprivoise() {
+			return "Selle en main pour le seller, puis clic droit pour le monter. Sprint = pointe de vitesse, Espace = grand bond.";
+		}
+
+		@Override
 		protected boolean accepteCoffre() {
 			return false;
 		}
 	}
 
-	// ================================================================== Belbe bleu d'origine : apprivoisable, mais ni selle ni coffres
+	// ================================================================== Belbe bleu d'origine : se monte a cru (ni selle ni coffres), sans l'apprivoiser
 	public static class Libre extends MontureTribu {
 		public Libre(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
@@ -414,19 +475,55 @@ public class MontureTribu extends RatTribuEntity {
 
 		@Override
 		protected boolean peutEtreMonte() {
-			return false;
+			return true;
+		}
+
+		/** Un Belbe sauvage se laisse monter par tout le monde ; un Belbe apprivoise, seulement par son maitre. */
+		@Override
+		protected boolean monteParTous() {
+			return sauvage();
 		}
 
 		@Override
 		protected String conseilApprivoise() {
-			return "Bâton du Dompteur pour lui donner des ordres.";
+			return "Clic droit à main vide pour le monter. Bâton du Dompteur pour lui donner des ordres.";
+		}
+
+		/** Assis a cru sur le dos (le dos du modele est en avant du centre de l'entite). */
+		@Override
+		protected double siege() {
+			return 0.86D;
+		}
+
+		@Override
+		public void updatePassenger(Entity passager) {
+			if (!this.isPassenger(passager))
+				return;
+			float r = this.renderYawOffset * ((float) Math.PI / 180F);
+			double avance = 0.36D;
+			passager.setPosition(this.getPosX() - MathHelper.sin(r) * avance, this.getPosY() + this.getMountedYOffset() + passager.getYOffset(),
+					this.getPosZ() + MathHelper.cos(r) * avance);
 		}
 
 		@Override
 		public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
-			if (estViande(joueur.getHeldItem(main)) && (sauvage() || isOwner(joueur)))
+			ItemStack objet = joueur.getHeldItem(main);
+			if (estViande(objet) && (sauvage() || isOwner(joueur)))
 				return super.func_230254_b_(joueur, main);
-			return ActionResultType.PASS;
+			if (this.isBeingRidden() || joueur.isSecondaryUseActive() || !objet.isEmpty())
+				return ActionResultType.PASS;
+			if (!sauvage() && !isOwner(joueur)) {
+				if (!this.world.isRemote)
+					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Ce Belbe appartient à quelqu'un d'autre."), true);
+				return ActionResultType.func_233537_a_(this.world.isRemote);
+			}
+			if (!this.world.isRemote) {
+				this.setAttackTarget(null);
+				joueur.rotationYaw = this.rotationYaw;
+				joueur.startRiding(this);
+				this.world.setEntityState(this, ANIM_CRI);
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
 		}
 	}
 
