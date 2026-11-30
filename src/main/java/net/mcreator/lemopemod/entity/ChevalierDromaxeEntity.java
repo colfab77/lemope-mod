@@ -26,7 +26,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 @Lemopemodv2ModElements.ModElement.Tag
 public class ChevalierDromaxeEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.1f, 3.0f)).build("chevalier_dromaxe").setRegistryName("chevalier_dromaxe");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 3.0f)).build("chevalier_dromaxe").setRegistryName("chevalier_dromaxe");
 
 	public ChevalierDromaxeEntity(Lemopemodv2ModElements instance) {
 		super(instance, 9323);

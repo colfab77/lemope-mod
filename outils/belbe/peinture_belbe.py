@@ -36,6 +36,7 @@ PELAGES.update({
     'vase': ((110, 124, 76), (196, 196, 140), (200, 120, 56), (66, 80, 46), (255, 180, 60)),
     'or': ((200, 160, 70), (244, 226, 170), (70, 110, 90), (140, 100, 44), (80, 220, 160)),
     'nacre': ((190, 176, 214), (238, 230, 246), (90, 200, 190), (130, 116, 160), (255, 150, 200)),
+    'mirage': ((70, 112, 132), (204, 210, 196), (236, 150, 56), (38, 64, 86), (255, 222, 90)),
 })
 ORDRE = ['bleu', 'vert', 'rouge', 'dore', 'nuit', 'blanc', 'os']
 
@@ -45,6 +46,7 @@ NOUVEAU = {
     'b_claw': (40, 34, 40), 'b_tooth': (236, 228, 200),
     'b_leather': (110, 70, 40), 'b_strap': (84, 54, 34), 'b_plank': (150, 108, 64), 'b_plank_dark': (112, 78, 46),
     'b_iron': (150, 150, 160),
+    'b_plume': (150, 140, 120), 'b_horn': (226, 214, 186),
     # cavaliers
     't_skin': (84, 134, 66), 't_skin_dark': (58, 100, 50), 't_plast': (196, 176, 124), 't_beak': (128, 88, 40),
     't_gold': (196, 150, 52), 't_gem': (60, 210, 170), 't_cloth': (24, 110, 96), 't_wood': (120, 80, 44), 't_steel': (190, 196, 206),
@@ -67,6 +69,8 @@ def set_pelage(nom):
     p, v, c, mk, y = PELAGES[nom]
     texture.PAL['b_hide'], texture.PAL['b_belly'], texture.PAL['b_crest'] = p, v, c
     texture.PAL['b_marks'], texture.PAL['b_eye'] = mk, y
+    texture.PAL['b_plume'] = tuple(int(p[i] * 0.55 + v[i] * 0.45) for i in range(3))
+    texture.PAL['b_horn'] = (150, 136, 134) if nom == 'os' else (226, 214, 186)
 
 
 def _seed(c, f):
@@ -124,6 +128,21 @@ def paint_face(img, glow, c, f, u, v, w, h):
         col = col * (1.18 - 0.4 * g[..., None])
         stries = (xx % 2 == 0) if f in ('north', 'south', 'east', 'west') else (yy % 2 == 0)
         col = col * (1 - stries[..., None] * 0.10)
+    elif mat == 'b_plume':
+        # plume : rachis sombre au milieu, barbes en biais, pointe de la couleur de la crete
+        g = _grad(f, xx, yy, w, h)
+        pointe = np.array(texture.PAL['b_crest'], float)
+        col = col * (1 - g[..., None] * 0.35) + pointe * (g[..., None] ** 2) * 0.35
+        barbes = ((xx + yy) % 3 == 0)
+        col = col * (1 - barbes[..., None] * 0.12)
+        if min(w, h) >= 3:
+            ax = (xx == w // 2) if f in ('up', 'down') else (yy == h // 2)
+            col = np.where(ax[..., None], np.array(texture.PAL['b_marks'], float), col)
+    elif mat == 'b_horn':
+        g = _grad(f, xx, yy, w, h)
+        col = col * (1.05 - 0.45 * g[..., None])
+        anneaux = (yy % 3 == 0) if f in ('north', 'south', 'east', 'west') else (xx % 3 == 0)
+        col = col * (1 - anneaux[..., None] * 0.1)
     elif mat == 'b_eye':
         col[:] = np.array(texture.PAL['b_eye'], float)
         if w >= 2 and h >= 2:

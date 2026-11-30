@@ -1,119 +1,169 @@
-"""Le Dromaxe : coureur fin et aerodynamique des rivages et des dunes, ecailles de poisson et de reptile.
+"""Le Dromaxe : le « chocobo du desert ». Une fleche : long, fin, profile, fait pour la vitesse.
 
-Corps tendu vers l'avant, cou court presque horizontal (un tiers du corps), petite tete a une corne et deux ailettes,
-longues ailes fines qu'il deploie pour courir et se stabiliser, pattes hautes et musclees a griffes, queue aussi longue que le corps.
-Unites : pixels, sol a y = 0, l'avant vers -Z, cote +1 = os '_l'. Siege : y = 22.2, z = SIEGE_Z.
+1,6 bloc de haut (tete et collerette), environ 5 blocs de long dont plus de la moitie de queue.
+Inspirations : Grand Geocoucou, velociraptor, archeopteryx, Avimimus.
+- bec fin et long, deux defenses vers l'avant, deux cornes qui partent vers l'arriere, aigrette de plumes ;
+- collerette de plumes autour de la nuque (elle s'ouvre pour le cri et se plaque en course) ;
+- ailes emplumees a doigts griffus, repliees le long des flancs, ouvertes en fleche quand il court ;
+- pattes de coureur (cuisse musclee, long metatarse, griffe en faucille) ;
+- tres longue queue garnie de plumes de chaque cote et terminee par un eventail.
+Unites : pixels, sol a y = 0, l'avant vers -Z, cote +1 = os '_l'. Siege : y = SIEGE_Y, z = SIEGE_Z.
 """
 import math
 import commun  # noqa: F401
 from anims import anim
 from belbe import bx
-from cavaliers import ModelDy
 from oiseau import _pas
 
-SIEGE_Y = 22.2
-SIEGE_Z = -2.5
+SIEGE_Y = 21.4
+SIEGE_Z = -3.0
+# couleurs du desert (index 6 = os : la version squelettique)
+AILE_REPLIEE = (80, -80, 0)   # rotation de repos de l'aile gauche : repliee le long du flanc
+PELAGES = ['sable', 'dune', 'mirage', 'terre', 'sel', 'crepuscule', 'os', 'ombre']
 
 
 def dromaxe(m, parent, selle=True):
     def B(bone, s, x, y, z, sx, sy, sz, mat, **kw):
         return bx(m, bone, s, 0, x, y, z, sx, sy, sz, mat, **kw)
 
-    m.bone('corps', parent, [0, 17, -2])
+    def P(s, x, y, z):
+        return [s * x, y, z]
+
+    m.bone('corps', parent, [0, 16, 0])
     c = 'corps'
-    # ---- torse fuselage
-    m.cube(c, [-3.4, 14.6, -10], [6.8, 6.8, 15], 'b_hide')
-    m.cube(c, [-2.8, 15.4, -12.4], [5.6, 5.4, 3], 'b_hide')                   # poitrine effilee
-    m.cube(c, [-2.6, 13.9, -11], [5.2, 1.0, 15], 'b_belly')                   # ventre a plaques
-    m.cube(c, [-2.4, 21.2, -9], [4.8, 0.6, 14], 'b_marks')                    # ligne du dos
-    for k, z in enumerate((-8, -5, -2, 1, 4)):                                # petites ecailles dorsales
-        m.cube(c, [-0.5, 21.8, z], [1.0, 1.0 + (k % 2) * 0.6, 1.6], 'b_crest')
+    # ---- torse en fuseau (plus haut a la poitrine, effile vers la queue)
+    m.cube(c, [-3.2, 13.4, -11], [6.4, 7.0, 11], 'b_hide')
+    m.cube(c, [-3.6, 13.8, 0], [7.2, 6.4, 5], 'b_hide')                        # hanches
+    m.cube(c, [-2.6, 12.4, -13.2], [5.2, 6.6, 4], 'b_hide')                    # brechet
+    m.cube(c, [-2.2, 12.0, -12.6], [4.4, 1.2, 13], 'b_belly')                  # ventre
+    m.cube(c, [-2.6, 20.2, -10], [5.2, 0.6, 14], 'b_marks')                    # ligne du dos
     for s in (1, -1):
-        B(c, s, 3.3, 15.6, -9, 0.4, 3.0, 4.4, 'b_marks')                      # barres sur les flancs
-        B(c, s, 3.3, 15.6, -2, 0.4, 3.0, 4.4, 'b_marks')
-    # ---- selle de course
+        B(c, s, 3.1, 14.6, -10.0, 0.4, 4.4, 1.4, 'b_marks')                    # rayures des flancs
+        B(c, s, 3.1, 14.2, -6.8, 0.4, 5.0, 1.4, 'b_marks')
+        B(c, s, 3.4, 14.6, 1.0, 0.4, 4.6, 1.4, 'b_marks')
+    # plumes du poitrail (jabot) et du dos
+    for k, z in enumerate((-13.6, -12.4)):
+        m.cube(c, [-2.0 + k * 0.4, 11.0 + k * 0.6, z], [4.0 - k * 0.8, 3.0, 1.0], 'b_belly')
+    for z in (-9.5, -6.5, 1.5, 4.0):
+        m.segment(c, [0, 20.6, z], [0, 0.35, 1], 3.6, 2.6, 0.5, 'b_plume')
+    # ---- selle de course (basse, profilee)
     if selle:
         s_ = c
         if selle != 'fixe':
             s_ = 'selle'
-            m.bone(s_, c, [0, 21, SIEGE_Z])
-        m.cube(s_, [-3.6, 21.0, -6.0], [7.2, 1.2, 7.0], 'b_leather')
-        m.cube(s_, [-2.6, 22.2, 0.2], [5.2, 1.2, 1.2], 'b_leather')
-        m.cube(s_, [-0.8, 22.2, -7.0], [1.6, 1.4, 1.2], 'b_leather')
-        m.cube(s_, [-4.0, 14.6, -4.2], [8.0, 6.6, 1.4], 'b_strap')              # sangle
+            m.bone(s_, c, [0, 20.4, SIEGE_Z])
+        z0 = SIEGE_Z
+        m.cube(s_, [-3.4, 20.2, z0 - 3.6], [6.8, 1.0, 7.2], 'b_leather')
+        m.cube(s_, [-2.4, 21.2, z0 + 2.6], [4.8, 1.4, 1.2], 'b_leather')      # troussequin
+        m.cube(s_, [-0.9, 21.2, z0 - 4.2], [1.8, 1.8, 1.2], 'b_leather')      # pommeau
+        m.cube(s_, [-3.7, 13.2, z0 - 0.4], [7.4, 7.2, 1.2], 'b_strap')       # sangle
         for s in (1, -1):
-            B(s_, s, 3.8, 17.0, -3.8, 0.4, 4.2, 0.8, 'b_strap')
-            B(s_, s, 3.6, 15.2, -4.6, 0.8, 0.8, 2.6, 'b_iron')                 # etrier
-    # ---- cou court (un tiers du corps), presque horizontal
-    m.bone('cou', c, [0, 18, -11.5])
-    m.cube('cou', [-2.0, 16.6, -17.6], [4.0, 4.2, 6.4], 'b_hide')
-    m.cube('cou', [-1.6, 16.2, -17.4], [3.2, 0.8, 6], 'b_belly')
-    m.cube('cou', [-0.5, 20.8, -17], [1.0, 0.8, 5], 'b_crest')
-    # ---- petite tete, une corne, deux ailettes
-    m.bone('tete', 'cou', [0, 18.6, -17.4])
+            B(s_, s, 3.5, 15.4, z0 - 0.2, 0.4, 4.4, 0.8, 'b_strap')
+            B(s_, s, 3.4, 14.8, z0 - 1.0, 0.8, 0.7, 2.4, 'b_iron')           # etrier
+    # ---- cou (monte en avant, comme un oiseau coureur)
+    m.bone('cou', c, [0, 17.6, -12])
+    m.segment('cou', [0, 17.6, -11.6], [0, 0.42, -1], 7.6, 4.0, 4.6, 'b_hide')
+    m.segment('cou', [0, 15.8, -11.6], [0, 0.42, -1], 7.0, 3.0, 1.0, 'b_belly')
+    m.segment('cou', [0, 19.9, -11.0], [0, 0.42, -1], 7.4, 1.0, 1.0, 'b_marks')
+    # ---- tete fine : bec, defenses, cornes vers l'arriere, aigrette, collerette
+    m.bone('tete', 'cou', [0, 21.0, -18.6])
     t = 'tete'
-    m.cube(t, [-2.4, 17.2, -22.6], [4.8, 4.2, 5.4], 'b_hide')
-    m.cube(t, [-1.7, 17.6, -27.6], [3.4, 2.8, 5.2], 'b_hide')                  # museau
-    m.cube(t, [-1.4, 20.2, -27.4], [2.8, 0.6, 4.6], 'b_marks')
-    for x in (-1.0, 0.4):
-        m.cube(t, [x, 19.4, -27.7], [0.6, 0.6, 0.3], 'b_claw')                 # narines
+    m.cube(t, [-2.2, 19.8, -24.2], [4.4, 4.0, 5.2], 'b_hide')                 # crane
+    m.cube(t, [-1.5, 20.2, -30.0], [3.0, 2.8, 6.0], 'b_hide')                 # bec
+    m.cube(t, [-1.0, 20.0, -31.4], [2.0, 2.6, 1.6], 'b_claw')                 # pointe du bec (crochue)
+    m.cube(t, [-1.2, 22.8, -29.6], [2.4, 0.5, 5.2], 'b_marks')                # arete du bec
+    m.cube(t, [-2.3, 23.6, -23.6], [4.6, 0.6, 3.6], 'b_marks')                # sourcils osseux
+    for x in (-1.1, 0.5):
+        m.cube(t, [x, 21.6, -30.2], [0.6, 0.5, 0.4], 'b_claw')                # narines
     for s in (1, -1):
-        B(t, s, 2.3, 19.2, -23.4, 0.5, 1.0, 1.0, 'b_eye')                      # petits yeux
-    m.horn(t, [0, 21.2, -21.8], [0, 0.78, -0.62], 8.5, 2.2, 'b_crest', bend=(0.03, 0, 0), parts=4)
+        B(t, s, 2.1, 22.0, -23.0, 0.4, 1.0, 1.2, 'b_eye')                      # petits yeux
+        B(t, s, 2.1, 21.6, -21.6, 0.4, 1.6, 1.6, 'b_marks')                    # masque
+    # cornes qui partent vers l'arriere (et un peu vers le haut)
     for s in (1, -1):
-        nom = 'ailette' + ('_l' if s > 0 else '_r')
-        m.bone(nom, t, [s * 2.3, 19.8, -20.6], [0, 0, s * 22])
-        B(nom, s, 2.3, 19.3, -24.0, 0.5, 2.6, 5.6, 'b_crest')
-        B(nom, s, 2.3, 20.9, -22.4, 0.5, 2.2, 3.4, 'b_marks')
-    m.bone('machoire', t, [0, 18, -22])
-    m.cube('machoire', [-1.5, 16.6, -27.2], [3.0, 1.1, 5.2], 'b_belly')
-    m.cube('machoire', [-1.1, 17.6, -26.8], [2.2, 0.5, 4.4], 'b_claw')
-    # ---- longues ailes fines (repliees le long du corps, deployees pour courir)
+        m.horn(t, P(s, 1.4, 23.2, -21.0), [s * 0.32, 0.34, 1], 12.0, 2.3, 'b_horn', bend=(s * 0.03, -0.09, 0), parts=5)
+    # defenses vers l'avant, sous le bec
+    for s in (1, -1):
+        m.horn(t, P(s, 1.3, 20.2, -26.6), [s * 0.3, -0.32, -1], 6.2, 1.3, 'b_tooth', bend=(s * 0.05, 0.26, 0), parts=3)
+    # aigrette (plumes de tete vers l'arriere)
+    for k, (x, a) in enumerate(((0, 0.55), (-0.9, 0.35), (0.9, 0.35))):
+        m.segment(t, [x, 23.9, -22.4], [x * 0.25, a, 1], 6.4 - k * 0.8, 0.9, 0.35, 'b_crest')
+    m.bone('machoire', t, [0, 20.2, -24])
+    m.cube('machoire', [-1.3, 19.0, -29.6], [2.6, 1.2, 5.8], 'b_belly')
+    # collerette : un eventail de plumes autour de la nuque
+    m.bone('collerette', t, [0, 22.0, -19.8])
+    for k in range(11):
+        ang = math.radians(-95 + k * 19)                                       # de bas-gauche a bas-droite, par le haut
+        dx, dy = math.sin(ang), math.cos(ang)
+        L = 7.0 - abs(k - 5) * 0.45
+        mat = 'b_crest' if k % 2 == 0 else 'b_plume'
+        m.segment('collerette', [dx * 1.8, 22.0 + dy * 1.8, -19.8], [dx, dy, 0.45], L, 2.4, 0.4, mat, roll=-math.degrees(ang))
+    # ---- ailes emplumees (archeopteryx / geocoucou) : construites ouvertes, repliees le long des flancs par la rotation de l'os
     for s in (1, -1):
         nom = 'aile' + ('_l' if s > 0 else '_r')
-        m.bone(nom, c, [s * 3.4, 20.6, -6], [0, -s * 84, 0])
-        B(nom, s, 3.4, 20.2, -6.8, 17, 0.9, 1.2, 'b_hide')                     # bras de l'aile
-        B(nom, s, 3.4, 20.5, -5.6, 16, 0.3, 7.6, 'b_crest')                    # membrane
-        B(nom, s, 8.0, 20.5, 2.0, 11, 0.3, 3.0, 'b_marks')                     # plumes de bord
-        B(nom, s, 15.4, 19.6, -7.2, 1.4, 1.0, 1.6, 'b_claw')                   # griffe d'aile
-    # ---- pattes hautes et musclees a griffes
+        m.bone(nom, c, [s * 3.5, 19.0, -9.5], [AILE_REPLIEE[0], s * AILE_REPLIEE[1], s * AILE_REPLIEE[2]])
+        _, coude = m.segment(nom, P(s, 3.5, 19.0, -9.5), [s, 0, 0.35], 6.0, 1.4, 1.2, 'b_hide')     # bras
+        _, poignet = m.segment(nom, coude, [s, 0, -0.12], 6.0, 1.1, 1.0, 'b_hide')                    # avant-bras
+        for dz, dy in ((-0.4, 0.3), (0.4, -0.3)):                                                      # doigts griffus
+            m.horn(nom, [poignet[0], poignet[1] + dy, poignet[2] + dz], [s * 0.5, 0, -1], 2.6, 0.8, 'b_claw',
+                   bend=(0, -0.2, 0.1), parts=2)
+        # remiges : des secondaires le long du bras aux longues primaires du poignet
+        for k in range(9):
+            t_ = k / 8.0
+            if t_ <= 0.5:
+                base = [3.5 * s + (coude[0] - 3.5 * s) * t_ * 2, 19.0, -9.5 + (coude[2] + 9.5) * t_ * 2]
+            else:
+                base = [coude[0] + (poignet[0] - coude[0]) * (t_ - 0.5) * 2, 19.0, coude[2] + (poignet[2] - coude[2]) * (t_ - 0.5) * 2]
+            L = 5.0 + 6.0 * t_ ** 1.5
+            mat = 'b_crest' if k >= 7 else ('b_plume' if k % 2 else 'b_marks')
+            m.segment(nom, base, [s * (0.15 + 0.5 * t_), 0, 1], L, 2.2, 0.35, mat)
+    # ---- pattes de coureur
     for s in (1, -1):
         sf = '_l' if s > 0 else '_r'
         cu, ti, pi = 'cuisse' + sf, 'tibia' + sf, 'pied' + sf
-        m.bone(cu, c, [s * 3.2, 16.4, 0.5])
-        B(cu, s, 2.0, 9.6, -2.4, 3.4, 8.2, 5.6, 'b_hide')
-        B(cu, s, 1.8, 14.2, -2.6, 3.8, 1.6, 6.0, 'b_marks')
-        m.bone(ti, cu, [s * 3.6, 10, 0.2])
-        B(ti, s, 2.9, 3.6, -0.6, 2.2, 7.2, 2.8, 'b_hide')
-        B(ti, s, 2.7, 8.6, -0.8, 2.6, 1.2, 3.2, 'b_marks')
-        m.bone(pi, ti, [s * 3.9, 4, 0.8])
-        B(pi, s, 3.3, 0.6, 0.0, 1.8, 3.6, 1.8, 'b_hide')
-        B(pi, s, 2.2, 0.0, -3.8, 3.6, 1.0, 5.4, 'b_claw')
-        for dx in (2.4, 3.3, 4.2):
-            B(pi, s, dx, 0.0, -8.2, 0.9, 1.0, 4.6, 'b_claw')
-        B(pi, s, 3.3, 0.0, 1.4, 0.9, 1.0, 2.2, 'b_claw')
-    # ---- longue queue fine, aussi longue que le corps, avec un aileron au bout
-    m.bone('queue1', c, [0, 18, 5])
-    m.cube('queue1', [-2.6, 15.8, 4.6], [5.2, 4.8, 6.4], 'b_hide')
-    m.cube('queue1', [-0.5, 20.6, 5], [1.0, 1.0, 5], 'b_crest')
-    m.bone('queue2', 'queue1', [0, 18, 10.8])
-    m.cube('queue2', [-2.1, 16.2, 10.4], [4.2, 3.9, 6.4], 'b_hide')
-    m.cube('queue2', [-0.5, 20.0, 10.6], [1.0, 1.0, 5.6], 'b_crest')
-    m.bone('queue3', 'queue2', [0, 18, 16.6])
-    m.cube('queue3', [-1.6, 16.6, 16.2], [3.2, 3.0, 6.4], 'b_hide')
-    m.bone('queue4', 'queue3', [0, 18, 22.4])
-    m.cube('queue4', [-1.1, 16.9, 22.0], [2.2, 2.2, 6.4], 'b_hide')
-    m.cube('queue4', [-0.3, 15.2, 26.6], [0.6, 5.4, 4.6], 'b_crest')
-    m.cube('queue4', [-3.4, 17.6, 27.0], [6.8, 0.6, 3.6], 'b_crest')
+        m.bone(cu, c, [s * 3.4, 16.0, 1.5])
+        B(cu, s, 1.8, 9.4, -1.4, 3.8, 7.6, 5.4, 'b_hide')                      # cuisse musclee
+        B(cu, s, 2.0, 9.0, 2.8, 3.4, 4.0, 1.6, 'b_plume')                      # culotte de plumes
+        m.bone(ti, cu, [s * 3.7, 10.0, 1.0])
+        m.segment(ti, P(s, 3.7, 10.4, 0.6), [0, -1, 0.5], 7.0, 2.4, 2.6, 'b_hide')
+        m.segment(ti, P(s, 3.7, 10.4, 1.6), [0, -1, 0.5], 4.0, 2.8, 1.6, 'b_marks')
+        m.bone(pi, ti, [s * 3.7, 4.2, 3.6])
+        m.segment(pi, P(s, 3.7, 4.6, 3.8), [0, -1, -0.32], 4.2, 1.6, 1.6, 'b_hide')   # long metatarse
+        for dx, L in ((-0.9, 3.4), (0.0, 4.4), (0.9, 3.4)):                    # trois doigts vers l'avant
+            m.segment(pi, P(s, 3.7 + dx, 0.5, 2.8), [s * dx * 0.3, 0, -1], L, 0.9, 0.9, 'b_hide')
+        for dx, L in ((-0.9, 3.4), (0.0, 4.4), (0.9, 3.4)):
+            m.cube(pi, P(s, 3.7 + dx - 0.35 * s, 0.1, 2.8 - L - 0.9) if s > 0 else [-(3.7 + dx) - 0.35, 0.1, 2.8 - L - 0.9],
+                   [0.7, 0.8, 1.2], 'b_claw')
+        m.horn(pi, P(s, 3.7 - 0.9, 1.4, 2.2), [0, 0.8, -0.6], 2.8, 0.9, 'b_claw', bend=(0, -0.35, -0.1), parts=3)   # faucille
+    # ---- tres longue queue, plumes de chaque cote et eventail au bout
+    m.bone('queue1', c, [0, 17.4, 4.8])
+    q = [('queue1', 5.2, 4.8, 6.8), ('queue2', 4.2, 4.0, 6.8), ('queue3', 3.4, 3.2, 6.6),
+         ('queue4', 2.6, 2.6, 6.6), ('queue5', 2.0, 2.0, 6.6), ('queue6', 1.4, 1.5, 6.6)]
+    z = 4.6
+    for k, (nom, w, h, L) in enumerate(q):
+        if k > 0:
+            m.bone(nom, q[k - 1][0], [0, 17.4, z])
+        m.cube(nom, [-w / 2, 17.4 - h / 2, z - 0.2], [w, h, L + 0.4], 'b_hide')
+        m.cube(nom, [-w / 2 + 0.3, 17.4 - h / 2 - 0.3, z], [w - 0.6, 0.4, L], 'b_belly')
+        m.cube(nom, [-0.4, 17.4 + h / 2, z + 0.5], [0.8, 0.5, L - 1], 'b_marks')
+        if k >= 1:                                                               # plumes laterales (archeopteryx)
+            for s in (1, -1):
+                for j in (0.6, 4.0):
+                    lp = 2.2 + k * 0.55
+                    m.segment(nom, P(s, w / 2 - 0.2, 17.4, z + j), [s, 0, 1.4], lp, 1.6, 0.3, 'b_plume' if j < 1 else 'b_crest')
+        z += L
+    for k, a in enumerate((-50, -25, 0, 25, 50)):                                # eventail terminal
+        r_ = math.radians(a)
+        m.segment('queue6', [0, 17.4, z - 0.6], [math.sin(r_), 0, math.cos(r_)], 5.4 - abs(a) / 50, 2.0, 0.3,
+                  'b_crest' if k % 2 == 0 else 'b_plume')
     return [b.name for b in m.bones]
 
 
 def barde(m):
-    """Barde legere du Dromaxe monte par le chevalier : chanfrein sur le museau et plastron sur la poitrine."""
-    m.cube('tete', [-2.0, 20.8, -28.0], [4.0, 0.7, 6.4], 'k_armor')
-    m.cube('tete', [-2.2, 20.7, -28.2], [4.4, 0.4, 0.7], 'k_gold')
-    m.cube('corps', [-3.4, 15.0, -13.2], [6.8, 5.8, 1.2], 'k_armor')
-    m.cube('corps', [-0.5, 15.8, -13.6], [1.0, 4.2, 0.5], 'k_gold')
+    """Barde legere du Dromaxe monte par le chevalier : chanfrein sur le bec et plastron sur le poitrail."""
+    m.cube('tete', [-1.8, 23.0, -29.8], [3.6, 0.6, 6.0], 'k_armor')
+    m.cube('tete', [-2.0, 22.9, -30.0], [4.0, 0.4, 0.7], 'k_gold')
+    m.cube('corps', [-3.0, 13.0, -14.0], [6.0, 6.0, 1.0], 'k_armor')
+    m.cube('corps', [-0.5, 13.8, -14.4], [1.0, 4.4, 0.5], 'k_gold')
 
 
 def animations(ph=0.0):
@@ -122,82 +172,95 @@ def animations(ph=0.0):
     def a(length, loop, bones):
         return anim(length, loop, bones, ())
 
-    def sw(period, amp, axis=1, phase=0.0, base=(0, 0, 0)):
+    def sw(period, amp, axis=1, phase=0.0, base=(0, 0, 0), n=4):
         keys = {}
-        for i in range(5):
+        for i in range(n + 1):
             v = list(base)
-            v[axis] += amp * math.sin(2 * math.pi * (i / 4 + phase))
-            keys[round(period * i / 4, 3)] = tuple(v)
+            v[axis] += amp * math.sin(2 * math.pi * (i / n + phase))
+            keys[round(period * i / n, 3)] = tuple(v)
         return keys
 
-    def queue(p, amp, base=(0, 0, 0)):
-        return {'queue1': {'rot': sw(p, amp, 1, 0.0, base)}, 'queue2': {'rot': sw(p, amp * 1.3, 1, 0.12, base)},
-                'queue3': {'rot': sw(p, amp * 1.6, 1, 0.25, base)}, 'queue4': {'rot': sw(p, amp * 2.0, 1, 0.37, base)}}
+    def queue(p, amp, base=(0, 0, 0), axe=1):
+        return {'queue%d' % (k + 1): {'rot': sw(p, amp * (1 + 0.3 * k), axe, 0.1 * k, base)} for k in range(6)}
 
-    def ailes(deploy, flap=0.0, d=1.0):
-        """Ailes : deployees de `deploy` degres, battement optionnel."""
+    def ailes(f, flap=0.0, d=1.0, lever=0.0):
+        """Ailes : f = 0 repliees, 1 grandes ouvertes ; flap = battement ; lever = remonte les ailes."""
         out = {}
         for nom, s in (('aile_l', 1), ('aile_r', -1)):
             keys = {}
             for i in range(5):
-                keys[round(d * i / 4, 3)] = (0, s * deploy, s * flap * math.sin(2 * math.pi * i / 4))
+                keys[round(d * i / 4, 3)] = (-AILE_REPLIEE[0] * f, -s * AILE_REPLIEE[1] * f, s * (lever + flap * math.sin(2 * math.pi * i / 4)))
             out[nom] = {'rot': keys}
         return out
 
+    def aile_cles(cles):
+        """{t: (f, lever)} -> cles des deux ailes."""
+        out = {'aile_l': {'rot': {}}, 'aile_r': {'rot': {}}}
+        for t, (f, lever) in cles.items():
+            for nom, s in (('aile_l', 1), ('aile_r', -1)):
+                out[nom]['rot'][t] = (-AILE_REPLIEE[0] * f, -s * AILE_REPLIEE[1] * f, s * lever)
+        return out
+
+    # ---- repos : respire, regarde autour, gonfle la collerette
     b = {'corps': {'pos': {0: (0, 0, 0), 1.6: (0, 0.3, 0), 3.2: (0, 0, 0)}, 'rot': {0: (0, 0, 0), 1.6: (1, 0, 0), 3.2: (0, 0, 0)}},
          'cou': {'rot': {0: (0, 0, 0), 0.8: (-3, 10, 0), 1.6: (2, 10, 0), 2.4: (-2, -10, 0), 3.2: (0, 0, 0)}},
-         'tete': {'rot': {0: (0, 0, 0), 0.8: (4, -4, 0), 1.2: (9, 6, 3), 1.6: (2, 6, 0), 2.4: (-3, -6, 0), 3.2: (0, 0, 0)}},
-         'ailette_l': {'rot': {0: (0, 0, 0), 2.0: (0, 0, 0), 2.2: (0, 0, 22), 2.5: (0, 0, 0), 3.2: (0, 0, 0)}},
-         'ailette_r': {'rot': {0: (0, 0, 0), 2.6: (0, 0, 0), 2.8: (0, 0, -22), 3.1: (0, 0, 0), 3.2: (0, 0, 0)}}}
-    b.update(queue(3.2, 4))
+         'tete': {'rot': {0: (0, 0, 0), 0.8: (4, -4, 0), 1.2: (9, 6, 4), 1.6: (2, 6, 0), 2.4: (-3, -6, 0), 3.2: (0, 0, 0)}},
+         'collerette': {'rot': {0: (0, 0, 0), 2.0: (0, 0, 0), 2.2: (-18, 0, 0), 2.6: (0, 0, 0), 3.2: (0, 0, 0)}}}
+    b.update(queue(3.2, 3))
     A['idle'] = a(3.2, True, b)
     A['monte'] = A['idle']
-    d = 0.7
-    b = _pas(d, 24, 42, decal=ph)
-    b['corps'] = {'pos': {0: (0, 0.4, 0), 0.175: (0, -0.4, 0), 0.35: (0, 0.4, 0), 0.525: (0, -0.4, 0), 0.7: (0, 0.4, 0)},
-                  'rot': {0: (0, 0, 2), 0.35: (0, 0, -2), 0.7: (0, 0, 2)}}
-    b['cou'] = {'rot': {0: (0, 4, 0), 0.35: (0, -4, 0), 0.7: (0, 4, 0)}}
-    b['tete'] = {'rot': {0: (0, -5, 0), 0.175: (-3, -2, 0), 0.35: (0, 5, 0), 0.525: (-3, 2, 0), 0.7: (0, -5, 0)}}
-    b.update(queue(d, 5))
+    # ---- marche
+    d = 0.8
+    b = _pas(d, 26, 44, decal=ph)
+    b['corps'] = {'pos': {0: (0, 0.4, 0), 0.2: (0, -0.3, 0), 0.4: (0, 0.4, 0), 0.6: (0, -0.3, 0), 0.8: (0, 0.4, 0)},
+                  'rot': {0: (0, 0, 1.5), 0.4: (0, 0, -1.5), 0.8: (0, 0, 1.5)}}
+    b['cou'] = {'rot': {0: (-3, 0, 0), 0.2: (3, 0, 0), 0.4: (-3, 0, 0), 0.6: (3, 0, 0), 0.8: (-3, 0, 0)}}
+    b['tete'] = {'rot': {0: (3, 0, 0), 0.2: (-3, 0, 0), 0.4: (3, 0, 0), 0.6: (-3, 0, 0), 0.8: (3, 0, 0)}}
+    b.update(queue(d, 3))
     A['walk'] = a(d, True, b)
-    d = 0.4
-    b = _pas(d, 50, 74, n=8, decal=ph)
-    b['corps'] = {'pos': {0: (0, 1.4, 0), 0.1: (0, -0.2, 0), 0.2: (0, 1.4, 0), 0.3: (0, -0.2, 0), 0.4: (0, 1.4, 0)},
-                  'rot': {0: (10, 0, 1.5), 0.2: (10, 0, -1.5), 0.4: (10, 0, 1.5)}}
-    b['cou'] = {'rot': {0: (-8, 2, 0), 0.2: (-6, -2, 0), 0.4: (-8, 2, 0)}}
-    b['tete'] = {'rot': {0: (-4, 0, 0), 0.2: (-1, 0, 0), 0.4: (-4, 0, 0)}}
-    b['ailette_l'] = {'rot': {0: (0, 0, 40), 0.4: (0, 0, 40)}}
-    b['ailette_r'] = {'rot': {0: (0, 0, -40), 0.4: (0, 0, -40)}}
-    b.update(queue(d, 3, (-8, 0, 0)))
-    b.update(ailes(84, 6, d))
+    # ---- course : une fleche. Corps bas et tendu, cou a l'horizontale, ailes ouvertes en fleche, collerette plaquee
+    d = 0.36
+    b = _pas(d, 58, 80, n=8, decal=ph)
+    b['corps'] = {'pos': {0: (0, -0.6, 0), 0.09: (0, -2.0, 0), 0.18: (0, -0.6, 0), 0.27: (0, -2.0, 0), 0.36: (0, -0.6, 0)},
+                  'rot': {0: (4, 0, 1), 0.18: (4, 0, -1), 0.36: (4, 0, 1)}}
+    b['cou'] = {'rot': {0: (-20, 0, 0), 0.18: (-18, 0, 0), 0.36: (-20, 0, 0)}}
+    b['tete'] = {'rot': {0: (10, 0, 0), 0.18: (9, 0, 0), 0.36: (10, 0, 0)}}
+    b['collerette'] = {'rot': {0: (30, 0, 0), 0.36: (30, 0, 0)}}
+    b.update(queue(d, 1.5, (-4, 0, 0)))
+    b.update(ailes(0.72, 4, d, 6))
     A['run'] = a(d, True, b)
+    # ---- attaque : coup de bec et de defenses, puis coup de griffe en faucille
     A['attack'] = a(0.8, False, {
         'corps': {'rot': {0: (0, 0, 0), 0.2: (-8, 0, 0), 0.4: (9, 0, 0), 0.8: (0, 0, 0)},
                   'pos': {0: (0, 0, 0), 0.2: (0, 0.6, 1.4), 0.4: (0, -0.4, -3), 0.8: (0, 0, 0)}},
-        'cou': {'rot': {0: (0, 0, 0), 0.2: (16, 0, 0), 0.4: (-24, 0, 0), 0.8: (0, 0, 0)}},
-        'tete': {'rot': {0: (0, 0, 0), 0.2: (12, 0, 0), 0.4: (-12, 0, 0), 0.8: (0, 0, 0)}},
-        'machoire': {'rot': {0: (0, 0, 0), 0.2: (-32, 0, 0), 0.4: (-36, 0, 0), 0.5: (0, 0, 0), 0.8: (0, 0, 0)}},
-        'cuisse_l': {'rot': {0: (0, 0, 0), 0.2: (-14, 0, 0), 0.4: (52, 0, 0), 0.8: (0, 0, 0)}},
-        'tibia_l': {'rot': {0: (0, 0, 0), 0.2: (-30, 0, 0), 0.4: (-10, 0, 0), 0.8: (0, 0, 0)}},
-        'ailette_l': {'rot': {0: (0, 0, 0), 0.2: (0, 0, 45), 0.8: (0, 0, 0)}},
-        'ailette_r': {'rot': {0: (0, 0, 0), 0.2: (0, 0, -45), 0.8: (0, 0, 0)}},
+        'cou': {'rot': {0: (0, 0, 0), 0.2: (22, 0, 0), 0.4: (-22, 0, 0), 0.8: (0, 0, 0)}},
+        'tete': {'rot': {0: (0, 0, 0), 0.2: (8, 14, 0), 0.4: (-10, -14, 0), 0.8: (0, 0, 0)}},
+        'machoire': {'rot': {0: (0, 0, 0), 0.2: (-30, 0, 0), 0.4: (-34, 0, 0), 0.5: (0, 0, 0), 0.8: (0, 0, 0)}},
+        'collerette': {'rot': {0: (0, 0, 0), 0.2: (-25, 0, 0), 0.6: (-25, 0, 0), 0.8: (0, 0, 0)}},
+        'cuisse_l': {'rot': {0: (0, 0, 0), 0.25: (-30, 0, 0), 0.45: (58, 0, 0), 0.8: (0, 0, 0)}},
+        'tibia_l': {'rot': {0: (0, 0, 0), 0.25: (-40, 0, 0), 0.45: (-6, 0, 0), 0.8: (0, 0, 0)}},
+        'pied_l': {'rot': {0: (0, 0, 0), 0.25: (40, 0, 0), 0.45: (-20, 0, 0), 0.8: (0, 0, 0)}},
+        **aile_cles({0: (0, 0), 0.25: (0.85, 20), 0.5: (0.7, 0), 0.8: (0, 0)}),
         'queue1': {'rot': {0: (0, 0, 0), 0.2: (10, 0, 0), 0.4: (-8, 0, 0), 0.8: (0, 0, 0)}}})
+    # ---- cri : collerette grande ouverte, ailes deployees, tete vers le ciel
     A['cri'] = a(1.4, False, {
         'corps': {'rot': {0: (0, 0, 0), 0.4: (-9, 0, 0), 1.0: (-9, 0, 0), 1.4: (0, 0, 0)}},
-        'cou': {'rot': {0: (0, 0, 0), 0.4: (26, 0, 0), 1.0: (26, 0, 0), 1.4: (0, 0, 0)}},
-        'tete': {'rot': {0: (0, 0, 0), 0.4: (18, 0, 0), 0.7: (14, 8, 0), 1.0: (18, -8, 0), 1.4: (0, 0, 0)}},
-        'machoire': {'rot': {0: (0, 0, 0), 0.4: (-40, 0, 0), 0.6: (-28, 0, 0), 0.8: (-40, 0, 0), 1.0: (-36, 0, 0), 1.4: (0, 0, 0)}},
-        'aile_l': {'rot': {0: (0, 0, 0), 0.4: (0, 84, 0), 1.0: (0, 84, 0), 1.4: (0, 0, 0)}},
-        'aile_r': {'rot': {0: (0, 0, 0), 0.4: (0, -84, 0), 1.0: (0, -84, 0), 1.4: (0, 0, 0)}},
-        'ailette_l': {'rot': {0: (0, 0, 0), 0.4: (0, 0, 50), 1.0: (0, 0, 50), 1.4: (0, 0, 0)}},
-        'ailette_r': {'rot': {0: (0, 0, 0), 0.4: (0, 0, -50), 1.0: (0, 0, -50), 1.4: (0, 0, 0)}},
-        'queue1': {'rot': {0: (0, 0, 0), 0.5: (-14, 0, 0), 1.0: (-14, 0, 0), 1.4: (0, 0, 0)}}})
+        'cou': {'rot': {0: (0, 0, 0), 0.4: (24, 0, 0), 1.0: (24, 0, 0), 1.4: (0, 0, 0)}},
+        'tete': {'rot': {0: (0, 0, 0), 0.4: (16, 0, 0), 0.7: (12, 8, 0), 1.0: (16, -8, 0), 1.4: (0, 0, 0)}},
+        'machoire': {'rot': {0: (0, 0, 0), 0.4: (-38, 0, 0), 0.6: (-26, 0, 0), 0.8: (-38, 0, 0), 1.0: (-34, 0, 0), 1.4: (0, 0, 0)}},
+        'collerette': {'rot': {0: (0, 0, 0), 0.4: (-30, 0, 0), 1.0: (-30, 0, 0), 1.4: (0, 0, 0)}},
+        **aile_cles({0: (0, 0), 0.4: (1, 25), 0.55: (1, 5), 0.7: (1, 25), 0.85: (1, 5), 1.0: (1, 25), 1.4: (0, 0)}),
+        'queue1': {'rot': {0: (0, 0, 0), 0.5: (-12, 0, 0), 1.0: (-12, 0, 0), 1.4: (0, 0, 0)}},
+        'queue6': {'rot': {0: (0, 0, 0), 0.5: (-10, 0, 0), 1.0: (-10, 0, 0), 1.4: (0, 0, 0)}}})
     A['death'] = a(1.3, 'hold', {
-        'corps': {'rot': {0: (0, 0, 0), 0.5: (0, 0, 50), 1.3: (0, 0, 90)}, 'pos': {0: (0, 0, 0), 0.5: (0, -3, 0), 1.3: (-2, -13, 0)}},
-        'cou': {'rot': {0: (0, 0, 0), 1.3: (8, 24, 0)}},
+        'corps': {'rot': {0: (0, 0, 0), 0.5: (0, 0, 50), 1.3: (0, 0, 90)}, 'pos': {0: (0, 0, 0), 0.5: (0, -3, 0), 1.3: (-2, -12, 0)}},
+        'cou': {'rot': {0: (0, 0, 0), 1.3: (10, 24, 0)}},
         'tete': {'rot': {0: (0, 0, 0), 1.3: (-6, 18, 0)}},
         'machoire': {'rot': {0: (0, 0, 0), 0.6: (-26, 0, 0), 1.3: (-18, 0, 0)}},
+        'collerette': {'rot': {0: (0, 0, 0), 1.3: (30, 0, 0)}},
+        **aile_cles({0: (0, 0), 1.3: (0.6, -20)}),
         'cuisse_l': {'rot': {0: (0, 0, 0), 1.3: (40, 0, 20)}}, 'cuisse_r': {'rot': {0: (0, 0, 0), 1.3: (-30, 0, 20)}},
         'tibia_l': {'rot': {0: (0, 0, 0), 1.3: (-30, 0, 0)}}, 'tibia_r': {'rot': {0: (0, 0, 0), 1.3: (-20, 0, 0)}},
-        'queue1': {'rot': {0: (0, 0, 0), 1.3: (0, 26, 0)}}, 'queue2': {'rot': {0: (0, 0, 0), 1.3: (0, 30, 0)}}})
+        'queue1': {'rot': {0: (0, 0, 0), 1.3: (0, 20, 0)}}, 'queue2': {'rot': {0: (0, 0, 0), 1.3: (0, 18, 0)}},
+        'queue3': {'rot': {0: (0, 0, 0), 1.3: (0, 14, 0)}}})
     return A

@@ -22,11 +22,11 @@ import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-/** Dromaxe : coureur fin des rivages et des dunes, apprivoisable, selle de course, sans coffres (pas de zone d'apparition : oeuf de creatif). */
+/** Dromaxe : le « chocobo du desert », une fleche de 5 blocs ; apprivoisable, selle de course, longues pointes de vitesse (pas de zone d apparition : oeuf de creatif). */
 @Lemopemodv2ModElements.ModElement.Tag
 public class DromaxeEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.1f, 1.7f)).build("dromaxe").setRegistryName("dromaxe");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.3f, 1.6f)).build("dromaxe").setRegistryName("dromaxe");
 
 	public DromaxeEntity(Lemopemodv2ModElements instance) {
 		super(instance, 9321);
@@ -48,7 +48,7 @@ public class DromaxeEntity extends Lemopemodv2ModElements.ModElement {
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			event.put(entity, MontureTribu.attributs(0.34, 36, 2, 5).create());
+			event.put(entity, MontureTribu.attributs(0.36, 36, 2, 5).create());
 		}
 	}
 
@@ -59,7 +59,7 @@ public class DromaxeEntity extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		protected double siege() {
-			return 1.04D;
+			return 1.12D;
 		}
 	}
 }
