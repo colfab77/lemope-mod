@@ -4,7 +4,8 @@ import anim_sable
 from anim_sable import a, add, ondule
 
 # au sol : les ailes s'inclinent vers le bas et prennent appui sur le sol
-PLI = {'ailA1': (0, 0, -42), 'ailA2': (0, 0, 14), 'ailB1': (0, 0, -42), 'ailB2': (0, 0, 14)}
+# (ailes geantes : celles de devant se rabattent un peu vers l'arriere, le bout de l'eventail se releve)
+PLI = {'ailA1': (0, -30, -31), 'ailA2': (0, 0, 15), 'ailB1': (0, 10, -31), 'ailB2': (0, 0, 15)}
 
 DESCENTE_COUCHE = -38
 

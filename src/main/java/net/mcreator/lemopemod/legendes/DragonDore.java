@@ -9,11 +9,15 @@ import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
 
 /**
  * Le Dragon de Sable : seigneur dore des deserts, long corps serpentin tachete de noir, quatre ailes frangees,
  * cornes de belier rouge sang. Il a les pouvoirs du Dragon des Dunes (sable qui aveugle, onde, tornade),
- * mais son souffle est un rayon d'or brulant comme le soleil du desert. Il adore l'or.
+ * mais son souffle est un rayon d'or brulant comme le soleil du desert. Ses quatre ailes geantes en X lui
+ * permettent de planer sur l'air chaud du desert. Il adore l'or.
  */
 public class DragonDore extends DragonSable {
 	private static final RedstoneParticleData OR = new RedstoneParticleData(1.0F, 0.78F, 0.2F, 1.3F);
@@ -36,6 +40,13 @@ public class DragonDore extends DragonSable {
 		if (s.getItem() == Items.GOLD_NUGGET || s.getItem() == Items.RABBIT || s.getItem() == Items.COOKED_RABBIT)
 			return 1;
 		return 0;
+	}
+
+	/** Ses ailes geantes depassent largement de sa boite : on l'affiche meme quand seul le bout des ailes est a l'ecran. */
+	@Override
+	@OnlyIn(Dist.CLIENT)
+	public AxisAlignedBB getRenderBoundingBox() {
+		return this.getBoundingBox().grow(10, 3, 10);
 	}
 
 	@Override
