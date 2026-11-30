@@ -590,7 +590,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Apprivoisement : tranches de melon, baies, poulet ou lapin cru, fèves de cacao, melon entier, et surtout la tranche de pastèque scintillante.
 
 ## Dragons légendaires : le Dragon de Sable
-- Nouveau **Dragon de Sable** (œuf d'apparition) : seigneur des déserts sans pattes, porté par **quatre ailes** (une grande paire devant,
+- Nouveau **Dragon de Sable** (renommé ensuite **Dragon des Dunes**) (œuf d'apparition) : seigneur des déserts sans pattes, porté par **quatre ailes** (une grande paire devant,
   une plus petite derrière, qui battent en décalé). Tête couronnée de cornes, très longue queue qui traîne au sol puis se dresse,
   terminée par une pointe en fer de lance. Bronze noirci et or terni, membranes ambre veinées d'or.
 - Au sol il rampe comme un serpent, ailes repliées le long du dos comme une libellule ; il vole très bien.
@@ -600,3 +600,40 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Le Wylkroms (et son chevalier, son squelettique et le Char de Wylkroms) reçoit la même retouche que les dragons légendaires :
   arêtes chanfreinées sur tout le corps, queue qui s'affine en pièces successives, peau sans quadrillage noir avec une ombre continue
   du dos (sombre) au ventre (clair) et des taches douces. Silhouette, couleurs et animations inchangées.
+
+## Dragons légendaires : le Dragon d'Eau
+- Nouveau **Dragon d'Eau** (œuf d'apparition) : léviathan des abysses entre la baleine et le mosasaure. Corps de cétacé massif,
+  ventre plissé, bernacles, taches bioluminescentes, immenses nageoires de baleine à bosse (bordées de tubercules) qui lui servent d'ailes,
+  tête de crocodile géant à la mâchoire très longue et très large hérissée de dents, queue de mosasaure et caudale en croissant.
+- Lent à terre (il rampe sur ses nageoires), très rapide dans l'eau : sous l'eau on le pilote comme en vol (regard, Espace pour monter,
+  Ctrl pour descendre) et le cavalier respire et voit sous l'eau. Il vole au ras des vagues en battant ses nageoires.
+- Pouvoirs : trombe d'eau qui repousse et éteint les feux, coup de queue en raz-de-marée, déluge en vol.
+- Apprivoisement : morue, saumon, algues, poissons tropicaux, poissons-globes, cristaux de prismarine, coquille de nautile, cœur de la mer.
+
+## Dragons légendaires : la Vouivre
+- Nouvelle **Vouivre** (œuf d'apparition) : serpent ailé des légendes, sans aucune patte. Long corps de serpent qui ondule au sol,
+  avant du corps dressé comme un cobra avec un capuchon de membranes, deux grandes ailes, tête de vipère aux crochets venimeux,
+  langue fourchue, et au front l'escarboucle, la gemme rouge des légendes. Écailles noires à reflets violets, membranes pourpres veinées de venin.
+- Elle rampe vite au sol et vole très vite. Elle ne craint ni le poison ni le flétrissement.
+- Pouvoirs : souffle de venin (poison et flétrissement) qui laisse des nappes toxiques au sol, coup de queue empoisonné, pluie de venin en vol.
+- Apprivoisement : œil d'araignée, lapin, poulet, œil d'araignée fermenté, émeraude, diamant.
+
+## Dragons légendaires : la Wyverne d'orage
+- Nouvelle **Wyverne d'orage** (œuf d'apparition) : plus petite et bien plus vive que le Dragon de Feu, la plus rapide en vol.
+  Tête longue coiffée d'une crête de lames de corne, cou fin, longue queue terminée par un dard barbelé en fer de flèche.
+  Ardoise et fer noirci, membranes gris d'orage veinées d'éclairs bleu-blanc.
+- Pouvoirs : souffle d'arcs électriques qui paralyse (lenteur, faiblesse, ennemis surlignés), coup d'ailes qui fait tomber la foudre
+  autour d'elle, et en vol elle abat des éclairs sur les ennemis en dessous. La foudre ne lui fait rien.
+- Apprivoisement : morue, saumon, poulet, lapin, redstone, poudre lumineuse, bloc de redstone, cristaux de prismarine.
+
+## Dragons légendaires : nouveau Dragon de Sable et Simoun
+- L'ancien Dragon de Sable s'appelle maintenant **Dragon des Dunes** (inchangé sinon).
+- Nouveau **Dragon de Sable** (œuf d'apparition) : seigneur doré des déserts, long corps serpentin d'or vieilli tacheté de noir,
+  quatre ailes aux membranes crème bordées de rouge, deux cornes de bélier rouge sang enroulées, bec crochu, collerette de nageoires,
+  queue qui s'enroule au bout, bordée d'une frange. Mêmes pouvoirs de sable que le Dragon des Dunes, mais son souffle est un rayon d'or
+  qui brûle. Il adore l'or (pépites, lingots, carottes et pastèques dorées, pommes d'or, blocs d'or).
+- Nouveau **Simoun** (œuf d'apparition) : dragon-rapace des déserts couvert de plumes. Cuir brun, grandes ailes de plumes orange à pointe
+  blanche au bord d'attaque d'or hérissé d'épines, crête de plumes sur le dos et la queue, tête de rapace casquée d'or au bec crochu,
+  cornes d'or qui filent vers l'arrière, griffes d'or. Il ne craint pas le feu.
+- Pouvoirs du Simoun : vent brûlant chargé de sable qui enflamme et repousse, bourrasque d'ailes qui projette tout en l'air,
+  pluie de plumes tranchantes en vol. Apprivoisement : lapin, poulet, mouton, cactus, viande cuite, or.

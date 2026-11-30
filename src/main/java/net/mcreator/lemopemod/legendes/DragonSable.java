@@ -16,7 +16,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.block.Blocks;
 
 /**
- * Le Dragon de Sable : seigneur des deserts, sans pattes, porte par quatre ailes. Il rampe au sol comme un serpent
+ * Le Dragon des Dunes (ancien Dragon de Sable) : seigneur des deserts, sans pattes, porte par quatre ailes. Il rampe au sol comme un serpent
  * et vole tres bien. Souffle de sable qui aveugle et repousse, onde de sable autour de lui, et en vol une tornade
  * qui souleve et aveugle tout ce qui est sous lui. Il aime l'or et le lapin.
  */
@@ -30,7 +30,7 @@ public class DragonSable extends DragonFeu {
 
 	@Override
 	public String nomFamilier() {
-		return "Dragon de Sable";
+		return "Dragon des Dunes";
 	}
 
 	@Override
