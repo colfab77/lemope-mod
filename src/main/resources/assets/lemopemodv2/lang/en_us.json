@@ -730,5 +730,7 @@
   "entity.lemopemodv2.chevalier_dromaxe": "Chevalier sur Dromaxe",
   "item.lemopemodv2.chevalier_dromaxe_spawn_egg": "Chevalier sur Dromaxe Spawn Egg",
   "entity.lemopemodv2.dragon_acier": "Dragon d'Acier",
-  "item.lemopemodv2.dragon_acier_spawn_egg": "Œuf du Dragon d'Acier"
+  "item.lemopemodv2.dragon_acier_spawn_egg": "Œuf du Dragon d'Acier",
+  "entity.lemopemodv2.dragon_jungle": "Dragon de la Jungle",
+  "item.lemopemodv2.dragon_jungle_spawn_egg": "Œuf du Dragon de la Jungle"
 }

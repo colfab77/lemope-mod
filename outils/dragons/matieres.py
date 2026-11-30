@@ -103,8 +103,8 @@ PALETTES = {
         'ecaille': (30, 44, 26),
         'ecaille_clair': (60, 82, 38),
         'ecaille_sombre': (14, 20, 12),
-        'ventre': (128, 120, 66),
-        'ventre_sombre': (88, 80, 44),
+        'ventre': (92, 88, 50),
+        'ventre_sombre': (64, 60, 34),
         'corne': (150, 108, 22),
         'corne_pointe': (250, 214, 80),
         'griffe': (26, 22, 16),
@@ -119,7 +119,7 @@ PALETTES = {
         'langue': (176, 60, 80),
         'magma': (170, 240, 70),
         'magma_vif': (230, 255, 150),
-        'oeil': (255, 186, 30),
+        'oeil': (230, 150, 20),
         'cuir_selle': (70, 44, 26),
         'tissu_selle': (40, 60, 26),
         'or_selle': (190, 150, 60),
@@ -226,7 +226,7 @@ def paint_face(img, glow, c, f, u, v, w, h):
         tache = noise2(w, h, c.seed * 3 + 5, 4) > 0.7
         col = np.where(tache[..., None], col * 0.82, col)
         if CAMO[0]:
-            nc = noise2(w, h, c.seed * 19 + 7, 6)
+            nc = noise2(w, h, c.seed * 19 + 7, 14)
             sombre = nc > 0.6
             brun = (nc < 0.32)
             col = np.where(sombre[..., None], col * 0.5, col)

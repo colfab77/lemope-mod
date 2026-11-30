@@ -577,3 +577,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Les gros volumes (corps, cou, tête, pattes, queue) ont maintenant leurs arêtes chanfreinées : chaque masse est faite de trois cubes emboîtés, elle paraît arrondie.
 - Cous et queues s'affinent progressivement au lieu d'être des poutres droites ; plaques du ventre et du dos ne dépassent plus en marches d'escalier.
 - Textures : écailles plus grandes et moins contrastées (plus de quadrillage noir qui souligne chaque cube), ombrage du haut vers le bas continu d'une pièce à l'autre, ventre du Dragon de Feu moins orange.
+
+## Dragons légendaires : le Dragon de la Jungle
+- Nouveau **Dragon de la Jungle** (œuf d'apparition) : prédateur des canopées sans ailes, à mi-chemin entre le dragon et le caméléon.
+  Écailles en taches de camouflage, deux cornes jaunes, yeux en tourelles, collerette et crête de nageoires veinées de jaune,
+  longue queue bordée de nageoires qui se termine en feuille. Longues griffes en crochets.
+- Il grimpe aux murs (comme une araignée), saute très haut et très loin, ne prend pas de dégâts de chute, et ne vole pas.
+- Camouflage : immobile 3 secondes, il devient invisible (son cavalier aussi). Attaquer depuis le camouflage fait une
+  embuscade : gros dégâts qui ignorent l'armure, poison et lenteur.
+- Coup de langue (R / clic droit) : sa langue fouette une proie jusqu'à 16 blocs, l'empoisonne et la ramène vers sa gueule.
+  Seul, il bondit sur ses proies et balaie d'un coup de queue ce qui s'approche trop.
+- Apprivoisement : tranches de melon, baies, poulet ou lapin cru, fèves de cacao, melon entier, et surtout la tranche de pastèque scintillante.

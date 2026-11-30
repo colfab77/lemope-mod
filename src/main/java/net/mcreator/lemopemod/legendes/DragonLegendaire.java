@@ -130,6 +130,22 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		return 0.9;
 	}
 
+	/** Elan vers l'avant ajoute au saut (bonds). */
+	protected double sautAvant() {
+		return 0;
+	}
+
+	/** Peut-il voler ? (les dragons sans ailes restent au sol) */
+	protected boolean peutVoler() {
+		return true;
+	}
+
+	/** Animation de mouvement imposee (escalade, saut...), ou null pour le choix normal. */
+	@Nullable
+	protected String animSpeciale() {
+		return null;
+	}
+
 	/** Animations d'action, dans l'ordre de leur numero (0 = attaque). */
 	protected String[] actions() {
 		return new String[]{"attack", "breath", "buffet", "roar", "flap"};
@@ -184,6 +200,8 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	}
 
 	public void setVole(boolean v) {
+		if (v && !peutVoler())
+			return;
 		if (v != vole())
 			this.dataManager.set(VOLE, v);
 		this.setNoGravity(v);
@@ -590,9 +608,10 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 					this.setNoGravity(false);
 					if (monter && this.onGround && !this.isInWater()) {
 						Vector3d m0 = this.getMotion();
-						this.setMotion(m0.x, saut(), m0.z);
+						Vector3d av = avant().scale(sautAvant() * Math.max(0, avant));
+						this.setMotion(m0.x + av.x, saut(), m0.z + av.z);
 						this.isAirBorne = true;
-					} else if (monter && !this.onGround && !this.isInWater() && this.getMotion().y < 0.2) {
+					} else if (monter && peutVoler() && !this.onGround && !this.isInWater() && this.getMotion().y < 0.2) {
 						changerVol(true);
 					}
 					if (!vole()) {
@@ -751,7 +770,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 			this.getNavigator().clearPath();
 			this.setMotion(0, this.getMotion().y, 0);
 		}
-		if (isTamed() && getMode() == SUIVRE_VOL)
+		if (isTamed() && getMode() == SUIVRE_VOL && peutVoler())
 			suivreEnVol();
 		else if (vole() || this.hasNoGravity())
 			atterrir();
@@ -811,9 +830,12 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		EDefaultLoopTypes boucle = EDefaultLoopTypes.LOOP;
 		Vector3d m = this.getMotion();
 		double vh = Math.sqrt(m.x * m.x + m.z * m.z);
+		String speciale = animSpeciale();
 		if (this.dead || this.getHealth() <= 0) {
 			anim = "death";
 			boucle = EDefaultLoopTypes.HOLD_ON_LAST_FRAME;
+		} else if (speciale != null) {
+			anim = speciale;
 		} else if (vole() || (!this.onGround && !this.isInWater() && m.y < -0.6)) {
 			anim = vh < 0.12 ? "hover" : (m.y < -0.08 && vh > 0.3) ? "glide" : "fly";
 		} else if (event.isMoving()) {
