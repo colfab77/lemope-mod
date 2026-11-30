@@ -1,18 +1,5 @@
-
 package net.mcreator.lemopemod.entity;
 
-import software.bernie.geckolib3.core.manager.AnimationFactory;
-import software.bernie.geckolib3.core.manager.AnimationData;
-import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
-import software.bernie.geckolib3.core.controller.AnimationController;
-import software.bernie.geckolib3.core.builder.ILoopType.EDefaultLoopTypes;
-import software.bernie.geckolib3.core.builder.AnimationBuilder;
-import software.bernie.geckolib3.core.PlayState;
-import software.bernie.geckolib3.core.IAnimatable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.fml.network.NetworkHooks;
-import net.minecraftforge.fml.network.FMLPlayMessages;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -24,41 +11,25 @@ import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.world.World;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.DamageSource;
-import net.minecraft.network.IPacket;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.Item;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.monster.MonsterEntity;
-import net.minecraft.entity.ai.goal.SwimGoal;
-import net.minecraft.entity.ai.goal.RandomWalkingGoal;
-import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
-import net.minecraft.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.entity.ai.goal.LookRandomlyGoal;
-import net.minecraft.entity.ai.goal.HurtByTargetGoal;
-import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.ai.attributes.AttributeModifierMap;
-import net.minecraft.entity.MobEntity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
-import net.minecraft.entity.CreatureEntity;
-import net.minecraft.entity.CreatureAttribute;
 
+import net.mcreator.lemopemod.rat.BelbeEntity;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
-import net.mcreator.lemopemod.entity.renderer.ChevaliersquelettiqueRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
+/** Chevalier squelettique : un cavalier d'os sur un Belbe squelettique (un seul modele). */
 @Lemopemodv2ModElements.ModElement.Tag
 public class ChevaliersquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(1f, 2.4f))
-			.build("chevaliersquelettique").setRegistryName("chevaliersquelettique");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(1.5f, 2.6f)).build("chevaliersquelettique").setRegistryName("chevaliersquelettique");
 
 	public ChevaliersquelettiqueEntity(Lemopemodv2ModElements instance) {
 		super(instance, 347);
-		FMLJavaModLoadingContext.get().getModEventBus().register(new ChevaliersquelettiqueRenderer.ModelRegisterHandler());
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
 	}
@@ -72,10 +43,7 @@ public class ChevaliersquelettiqueEntity extends Lemopemodv2ModElements.ModEleme
 
 	@SubscribeEvent
 	public void addFeatureToBiomes(BiomeLoadingEvent event) {
-		boolean biomeCriteria = false;
-		if (new ResourceLocation("lemopemodv2:valse_macabre").equals(event.getName()))
-			biomeCriteria = true;
-		if (!biomeCriteria)
+		if (!new ResourceLocation("lemopemodv2:valse_macabre").equals(event.getName()))
 			return;
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(entity, 17, 2, 4));
 	}
@@ -89,146 +57,13 @@ public class ChevaliersquelettiqueEntity extends Lemopemodv2ModElements.ModEleme
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
-			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.45);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 25);
-			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 2);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 5);
-			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
-			event.put(entity, ammma.create());
+			event.put(entity, BelbeEntity.attributs(0.40, 25, 2, 5).create());
 		}
 	}
 
-	public static class CustomEntity extends CreatureEntity implements IAnimatable {
-		private AnimationFactory factory = new AnimationFactory(this);
-		public String animationprocedure = "empty";
-		private boolean swinging;
-		private long lastSwing;
-
-		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
-			this(entity, world);
-		}
-
-		public CustomEntity(EntityType<CustomEntity> type, World world) {
+	public static class CustomEntity extends BelbeEntity.Cavalier {
+		public CustomEntity(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
-			experienceValue = 0;
-			setNoAI(false);
-		}
-
-		@Override
-		public void livingTick() {
-			super.livingTick();
-			this.updateArmSwingProgress();
-		}
-
-		@Override
-		public IPacket<?> createSpawnPacket() {
-			return NetworkHooks.getEntitySpawningPacket(this);
-		}
-
-		@Override
-		protected void registerGoals() {
-			super.registerGoals();
-			this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.3, false) {
-				@Override
-				protected double getAttackReachSqr(LivingEntity entity) {
-					return (double) (4.0 + entity.getWidth() * entity.getWidth());
-				}
-			});
-			this.goalSelector.addGoal(2, new RandomWalkingGoal(this, 1));
-			this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
-			this.goalSelector.addGoal(4, new LookRandomlyGoal(this));
-			this.goalSelector.addGoal(5, new SwimGoal(this));
-			this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, PlayerEntity.class, false, false));
-		}
-
-		@Override
-		public CreatureAttribute getCreatureAttribute() {
-			return CreatureAttribute.UNDEFINED;
-		}
-
-		@Override
-		public net.minecraft.util.SoundEvent getAmbientSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither_skeleton.ambient"));
-		}
-
-		@Override
-		public net.minecraft.util.SoundEvent getHurtSound(DamageSource ds) {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither_skeleton.hurt"));
-		}
-
-		@Override
-		public net.minecraft.util.SoundEvent getDeathSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither_skeleton.death"));
-		}
-
-		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
-			if (this.animationprocedure.equals("empty")) {
-				if (event.isMoving()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.dead) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSprinting()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sprint", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSneaking()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sneak", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
-				return PlayState.CONTINUE;
-			}
-			return PlayState.STOP;
-		}
-
-		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {
-			if (getSwingProgress(event.getPartialTick()) > 0f && !this.swinging) {
-				this.swinging = true;
-				this.lastSwing = world.getGameTime();
-			}
-			if (this.swinging && this.lastSwing + 15L <= world.getGameTime()) {
-				this.swinging = false;
-			}
-			if (this.swinging && event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-				event.getController().markNeedsReload();
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("attack", EDefaultLoopTypes.PLAY_ONCE));
-				return PlayState.CONTINUE;
-			}
-			return PlayState.CONTINUE;
-		}
-
-		private <E extends IAnimatable> PlayState procedurePredicate(AnimationEvent<E> event) {
-			if (!(this.animationprocedure.equals("empty"))
-					&& event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-				event.getController().setAnimation(new AnimationBuilder().addAnimation(this.animationprocedure, EDefaultLoopTypes.PLAY_ONCE));
-				if (event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-					this.animationprocedure = "empty";
-					event.getController().markNeedsReload();
-				}
-			}
-			return PlayState.CONTINUE;
-		}
-
-		@Override
-		public void registerControllers(AnimationData data) {
-			data.addAnimationController(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-			data.addAnimationController(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-			data.addAnimationController(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
-		}
-
-		@Override
-		public AnimationFactory getFactory() {
-			return this.factory;
 		}
 	}
 }

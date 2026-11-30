@@ -476,3 +476,12 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Les montures apprivoisées ne sont plus attaquées par toi (sauf accroupi) ; les rats sauvages les attaquent, et elles se défendent.
 - **Mousquetaire** : il épaule et **vise 1,6 s** avant de tirer (bruit de chien qu'on arme, la mèche fume puis crépite).
 - **Livre** : nouveau chapitre « Le peuple des Rats » (chaque classe, la monture, le vautour, comment les obtenir).
+
+## Le Belbe bleu et le char squelettique
+- Œuf « Belbe bleu » (onglet tribu des tortues) : 6 pelages (bleu, vert, rouge, doré, nuit, blanc), nouveau modèle et animations (marche, course, morsure, cri, mort).
+- Apprivoisement : viande en main + clic droit (1 chance sur 3). Ensuite : Bâton du Dompteur, selle au clic droit, clic droit pour monter, coffre en main = deux petits coffres visibles (9 cases, Maj + clic droit main vide).
+- `/summon lemopemodv2:monturesquelettiquenonsquelettique ~ ~ ~ {Variante:2}` choisit le pelage (0 à 5).
+- Monture squelettique, chevalier squelettique : même Belbe, pelage d'os. Le chevalier est un nouveau modèle (cavalier d'os, épée, bouclier).
+- Nouvelle variante rare : tortue lancière sur Belbe (`belbe_tortue_lancier`), pacifique tant que la tribu n'est pas provoquée.
+- Char squelettique : nouveau modèle, texture et animations (roues, attelage de deux Belbes d'os).
+- Modèles fabriqués par `outils/belbe/fabriquer.py`.
