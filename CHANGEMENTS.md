@@ -493,3 +493,22 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Papillons : les sacoches (maintenant en bois) n'apparaissent sur le modèle que si le papillon en porte (deux modèles : `_selle` et `_selle_sac`).
 - Œufs de papillons du menu créatif renommés.
 - Livre d'invocation du dragon : retiré du menu créatif et de la boutique de l'Empereur (les exemplaires déjà possédés fonctionnent encore).
+## Rats : grand vautour de guerre, général, vautour messager
+- L'ancien vautour devient le **vautour messager** : il garde son modèle, et a maintenant un **vrai coffre** (9 cases) :
+  accroupi + clic droit (son maître). Le coffre tombe à sa mort.
+- **Grand vautour de guerre** (nouveau, œuf de créatif, sans zone d'apparition) : rapace du désert décharné façon percnoptère
+  (côtes et brechet saillants, face nue jaune, bec fin crochu), **grandes cornes**, crête osseuse, crinière, **énormes serres**.
+  4 plumages × 3 couleurs de tribu. Sur son dos, une plateforme en 4 versions, chacune avec son équipage :
+  **tour d'observation** (guetteur qui repère de très loin + tireurs), **fortification** (le général et 2 tireurs),
+  **logistique** (tonneaux, caisses, grue ; ses rats larguent des **barils de poudre** qui ne cassent pas le terrain),
+  **militaire** (2 **balistes** à gros carreaux, 2 tireurs ; armure, casque, souvent balafré et borgne).
+- IA : tant qu'il a un **pilote** et une cible, il **reste en l'air** et tourne au-dessus d'elle pendant que l'équipage tire ;
+  de temps en temps il **pique, attrape sa proie dans ses serres** et l'emporte avant de la lâcher (accroupi pour se libérer).
+  Sans pilote, il se pose et se bat au sol. Sans cible, il se pose.
+- **Œuf de grand vautour** (6 % sur un grand vautour tué par un joueur) : **ton** grand vautour. Tu le pilotes depuis la selle ;
+  planche en main + clic droit : change de plateforme ; accroupi + clic droit : coffre (3 rangées en logistique) ;
+  tes amis peuvent monter sur la plateforme (clic droit).
+- **Rat général** (nouveau, œuf de créatif) : armure lourde et propre, épaulières serrées par des serres de rapace,
+  casque à cornes (crête balayée), **marteau de guerre** à deux mains qui étourdit et soulève. Cri de guerre (force, résistance).
+  12 variantes, et au hasard des **balafres** et/ou un **œil en moins**.
+- Livre : pages du général, du vautour messager et du grand vautour.

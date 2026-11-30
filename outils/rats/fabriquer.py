@@ -37,6 +37,18 @@ def main():
         Image.fromarray(glow, 'RGBA').save(os.path.join(A, 'textures/entities/rats/%s_glow.png' % nom), optimize=True)
         geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % nom), bounds=(4, 3))
         print('%s : %d os, %d cubes, texture %dx%d' % (nom, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
+    # le grand vautour de guerre : 1 texel par pixel (il est immense), plumages propres a lui
+    import grand_vautour, anim_grand
+    m = grand_vautour.build()
+    W, H, pl = dense.pack(m, W=512, D=1)
+    for i, (f, t) in enumerate(variantes()):
+        grand_vautour.variante(f, t)
+        img, glow = texture.paint(m, W, H, pl)
+        Image.fromarray(img, 'RGBA').save(os.path.join(A, 'textures/entities/rats/grand_vautour_%d.png' % i), optimize=True)
+    Image.fromarray(glow, 'RGBA').save(os.path.join(A, 'textures/entities/rats/grand_vautour_glow.png'), optimize=True)
+    geo.export_geo(m, W, H, os.path.join(A, 'geo/grand_vautour.geo.json'), bounds=(8, 7))
+    anims.export(anim_grand.build(), os.path.join(A, 'animations/grand_vautour.animation.json'))
+    print('grand_vautour : %d os, %d cubes, texture %dx%d' % (len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
     anims.export(anim_rat.build(), os.path.join(A, 'animations/rat_tribu.animation.json'))
     anims.export(anim_rat.build_monture(), os.path.join(A, 'animations/rat_monture.animation.json'))
     anims.export(anim_rat.build_vautour(), os.path.join(A, 'animations/vautour_guerre.animation.json'))

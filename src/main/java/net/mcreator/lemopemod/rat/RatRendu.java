@@ -89,10 +89,32 @@ public class RatRendu extends GeoEntityRenderer<RatTribuEntity> {
 			return anim;
 		}
 
+		private void cacher(String os, boolean cache) {
+			IBone b = this.getAnimationProcessor().getBone(os);
+			if (b != null)
+				b.setHidden(cache);
+		}
+
 		@Override
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public void setCustomAnimations(RatTribuEntity e, int id, AnimationEvent event) {
 			super.setCustomAnimations(e, id, event);
+			// marques de guerre (oeil en moins, balafres) et plateforme du grand vautour : on cache les os qui ne servent pas
+			int mq = e.getMarques();
+			cacher("oeil_l", (mq & 2) != 0);
+			cacher("orbite_l", (mq & 2) == 0);
+			cacher("balafres", (mq & 1) == 0);
+			cacher("balafres_bras", (mq & 1) == 0);
+			cacher("balafres_corps", (mq & 1) == 0);
+			if (e instanceof GrandVautour) {
+				int p = ((GrandVautour) e).getPlateforme();
+				cacher("plat_tour", p != GrandVautour.TOUR);
+				cacher("plat_fort", p != GrandVautour.FORT);
+				cacher("plat_logi", p != GrandVautour.LOGISTIQUE);
+				cacher("plat_mili", p != GrandVautour.MILITAIRE);
+				cacher("armure_mili", p != GrandVautour.MILITAIRE);
+				cacher("casque_mili", p != GrandVautour.MILITAIRE);
+			}
 			if (e.getHealth() <= 0)
 				return;
 			List<EntityModelData> extra = event.getExtraDataOfType(EntityModelData.class);
@@ -132,6 +154,8 @@ public class RatRendu extends GeoEntityRenderer<RatTribuEntity> {
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.mousquetaire, m -> new RatRendu(m, "rat_mousquetaire", "rat_tribu", 0.45F));
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.monture, m -> new RatRendu(m, "rat_monture", "rat_monture", 0.9F));
 			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.vautour, m -> new RatRendu(m, "vautour_guerre", "vautour_guerre", 1.0F));
+			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.general, m -> new RatRendu(m, "rat_general", "rat_tribu", 0.55F));
+			RenderingRegistry.registerEntityRenderingHandler(RatsTribu.grand_vautour, m -> new RatRendu(m, "grand_vautour", "grand_vautour", 1.8F));
 		}
 	}
 }

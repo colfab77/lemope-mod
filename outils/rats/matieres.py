@@ -228,7 +228,7 @@ texture.paint_face = paint_face
 PLUMES = {'noir': ((52, 44, 42), (30, 26, 26), (120, 108, 96)), 'gris': ((112, 104, 98), (74, 68, 64), (190, 182, 170)),
           'brun': ((104, 72, 46), (66, 44, 28), (196, 170, 130)), 'blanc': ((214, 206, 192), (168, 156, 140), (240, 236, 226))}
 texture.PAL.update({'plume': (104, 72, 46), 'plume_dark': (66, 44, 28), 'plume_light': (196, 170, 130), 'plume_torn': (66, 44, 28),
-                    'peau_vautour': (196, 96, 86), 'bec': (214, 196, 150), 'bec_dark': (80, 70, 60)})
+                    'peau_vautour': (196, 96, 86), 'criniere': (196, 170, 130), 'bec': (214, 196, 150), 'bec_dark': (80, 70, 60)})
 _variante_rat = variante
 
 
@@ -243,7 +243,7 @@ _paint_rat = texture.paint_face
 
 def paint_vautour(img, glow, c, f, u, v, w, h):
     mat = c.mat
-    if mat not in ('plume', 'plume_dark', 'plume_light', 'plume_torn', 'peau_vautour', 'bec', 'bec_dark'):
+    if mat not in ('plume', 'plume_dark', 'plume_light', 'plume_torn', 'criniere', 'peau_vautour', 'bec', 'bec_dark'):
         return _paint_rat(img, glow, c, f, u, v, w, h)
     rng = np.random.RandomState(c.seed * 7 + hash(f) % 1000)
     base = np.array(texture.PAL[mat], float)
@@ -252,7 +252,7 @@ def paint_vautour(img, glow, c, f, u, v, w, h):
     col = np.repeat(base[None, None, :], h, 0).repeat(w, 1)
     alpha = np.full((h, w), 255.0)
     shade = 1.0 + (n1 - 0.5) * 0.12 + (rng.rand(h, w) - 0.5) * 0.05
-    if mat.startswith('plume'):
+    if mat.startswith('plume') or mat == 'criniere':
         # rangees de plumes en ecailles, tige claire, pointes sombres
         rang = (yy % 4)
         decal = ((yy // 4) % 2) * 2
@@ -260,7 +260,7 @@ def paint_vautour(img, glow, c, f, u, v, w, h):
         shade = shade - (rang == 3) * 0.16 - bord * 0.08 + (rang == 0) * 0.06
         tige = ((xx + decal) % 4 == 2) & (rang < 2)
         col = np.where(tige[..., None], np.minimum(col * 1.25 + 10, 255), col)
-        if mat == 'plume_torn':
+        if mat in ('plume_torn', 'criniere'):
             # remiges : longues plumes aux bouts effiles et dechires
             dents = (np.abs(((xx % 4) - 1.5)) * 0.9 + noise2(w, 1, c.seed + 5, 1.2)[0][None, :] * 2.4)
             alpha = np.where((h - 1 - yy) < dents, 0, 255)
@@ -281,3 +281,55 @@ def paint_vautour(img, glow, c, f, u, v, w, h):
 
 
 texture.paint_face = paint_vautour
+
+
+# ------------------------------------------------------------------ general et grand vautour : acier propre, balafres, orbite vide
+texture.PAL.update({'acier': (128, 132, 142), 'acier_sombre': (78, 82, 92), 'balafre': (176, 104, 104), 'orbite': (60, 28, 32),
+                    'corne_gv': (64, 56, 50), 'peau_cou': (214, 180, 120)})
+_paint_avant_acier = texture.paint_face
+
+
+def paint_acier(img, glow, c, f, u, v, w, h):
+    mat = c.mat
+    if mat not in ('acier', 'acier_sombre', 'balafre', 'orbite', 'corne_gv', 'peau_cou'):
+        return _paint_avant_acier(img, glow, c, f, u, v, w, h)
+    rng = np.random.RandomState(c.seed * 7 + hash(f) % 1000)
+    base = np.array(texture.PAL[mat], float)
+    yy, xx = np.mgrid[0:h, 0:w]
+    n1 = noise2(w, h, c.seed * 13 + 1, 4)
+    col = np.repeat(base[None, None, :], h, 0).repeat(w, 1)
+    alpha = np.full((h, w), 255.0)
+    edge = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+    shade = 1.0 + (n1 - 0.5) * 0.08 + (rng.rand(h, w) - 0.5) * 0.04
+    if mat in ('acier', 'acier_sombre'):
+        # plaque polie : reflet en haut, bord ourle plus clair, rivets, quelques rayures
+        g = yy / max(1, h - 1)
+        shade = shade + 0.16 - g * 0.28
+        bord = edge == 0
+        col = np.where(bord[..., None], np.minimum(col * 1.25 + 14, 255), col)
+        if w > 5 and h > 5:
+            for (rx, ry) in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)):
+                col[ry, rx] = np.array(texture.PAL['gold'], float)
+        ray = (np.abs(np.sin(xx * 0.8 - yy * 1.3 + n1 * 3)) < 0.05)
+        col = np.where(ray[..., None], col * 0.82, col)
+    elif mat == 'balafre':
+        # cicatrices : traits roses en diagonale, le reste transparent (pose par-dessus le pelage)
+        trait = (np.abs((xx - yy * 0.8) % 6 - 3) < 0.6)
+        alpha = np.where(trait, 255, 0)
+        point = trait & ((yy % 2) == 0)
+        col = np.where(point[..., None], col * 0.75, col)
+    elif mat == 'orbite':
+        # paupiere cousue
+        col = col * (1 - (yy == h // 2)[..., None] * 0.4)
+    elif mat == 'corne_gv':
+        anneau = (yy % 3 == 0) if h >= w else (xx % 3 == 0)
+        col = col * (1.15 - 0.25 * (yy / max(1, h - 1))[..., None]) * (1 - anneau[..., None] * 0.18)
+    elif mat == 'peau_cou':
+        rides = np.sin(yy * 1.8 + n1 * 4) > 0.65
+        col = col * (1 - rides[..., None] * 0.14)
+    col = np.clip(col * shade[..., None], 0, 255)
+    img[v:v + h, u:u + w, :3] = col
+    img[v:v + h, u:u + w, 3] = alpha
+
+
+texture.paint_face = paint_acier

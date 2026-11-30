@@ -41,6 +41,8 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<RatsClasses.Mousquetaire> mousquetaire = type("rat_mousquetaire", RatsClasses.Mousquetaire::new, 0.7F, 1.4F);
 	public static final EntityType<RatsClasses.Monture> monture = type("rat_monture", RatsClasses.Monture::new, 1.3F, 1.3F);
 	public static final EntityType<RatsClasses.Vautour> vautour = type("vautour_guerre", RatsClasses.Vautour::new, 1.5F, 1.9F);
+	public static final EntityType<RatsClasses.General> general = type("rat_general", RatsClasses.General::new, 0.8F, 1.8F);
+	public static final EntityType<GrandVautour> grand_vautour = type("grand_vautour", GrandVautour::new, 2.6F, 3.3F);
 
 	private static <T extends RatTribuEntity> EntityType<T> type(String nom, EntityType.IFactory<T> f, float l, float h) {
 		EntityType<T> t = EntityType.Builder.create(f, EntityClassification.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
@@ -64,6 +66,8 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> mousquetaire);
 		elements.entities.add(() -> monture);
 		elements.entities.add(() -> vautour);
+		elements.entities.add(() -> general);
+		elements.entities.add(() -> grand_vautour);
 		oeuf(soldat, "rat_soldat", 0x6E6A66, 0x7C2822);
 		oeuf(assassin, "rat_assassin", 0x2E2B30, 0x4E6032);
 		oeuf(chaman, "rat_chaman", 0x74503A, 0x5AFF6E);
@@ -71,10 +75,14 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 		oeuf(mousquetaire, "rat_mousquetaire", 0x7A7674, 0xB08840);
 		oeuf(monture, "rat_monture", 0x2E2B30, 0xB08084);
 		oeuf(vautour, "vautour_guerre", 0x684830, 0xC46056);
+		oeuf(general, "rat_general", 0x80848E, 0xC49634);
+		oeuf(grand_vautour, "grand_vautour", 0xE2D6BE, 0x281E1A);
 		elements.items.add(() -> new RatsObjets.Eclosion("raton_de_monte", () -> monture,
 				"Un raton de rat géant. Pose-le au sol : il grandit et devient ta monture."));
 		elements.items.add(() -> new RatsObjets.Eclosion("oeuf_vautour_guerre", () -> vautour,
-				"Pose-le au sol : il éclot et devient ton vautour de guerre, que tu peux chevaucher."));
+				"Pose-le au sol : il éclot et devient ton vautour messager, que tu peux chevaucher (accroupi + clic droit : son coffre)."));
+		elements.items.add(() -> new RatsObjets.Eclosion("oeuf_grand_vautour", () -> grand_vautour,
+				"Pose-le au sol : il éclot et devient ton grand vautour de guerre. Planche en main + clic droit : change de plateforme. Tes amis peuvent monter dessus."));
 	}
 
 	private void oeuf(EntityType<?> t, String nom, int c1, int c2) {
@@ -131,6 +139,9 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 			event.put(monture, base(0.33, 36, 4, 7).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.4).create());
 			event.put(vautour, base(0.25, 50, 4, 8).createMutableAttribute(Attributes.FLYING_SPEED, 0.7)
 					.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.3).create());
+			event.put(general, base(0.26, 90, 14, 13).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.8).create());
+			event.put(grand_vautour, base(0.25, 160, 8, 14).createMutableAttribute(Attributes.FLYING_SPEED, 0.75)
+					.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.9).createMutableAttribute(Attributes.FOLLOW_RANGE, 48).create());
 		}
 	}
 }

@@ -73,6 +73,10 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	private static final DataParameter<Optional<UUID>> MAITRE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.OPTIONAL_UNIQUE_ID);
 	private static final DataParameter<Byte> MODE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
 	private static final DataParameter<Byte> MODE_COMBAT = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
+	/** Marques de guerre : 1 = balafres, 2 = un oeil en moins (le modele cache ou montre ces os). */
+	private static final DataParameter<Byte> MARQUES = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
+	/** Place sur la plateforme du grand vautour (-1 = aucune ; 0 = pilote). */
+	private static final DataParameter<Byte> SIEGE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
 
 	public static final byte ANIM_TIR = 70, ANIM_RECHARGE = 71, ANIM_SORT = 72, ANIM_BLOQUE = 73, ANIM_CRI = 74;
 
@@ -115,6 +119,29 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		this.dataManager.register(MAITRE, Optional.empty());
 		this.dataManager.register(MODE, (byte) 0);
 		this.dataManager.register(MODE_COMBAT, (byte) 1);
+		this.dataManager.register(MARQUES, (byte) 0);
+		this.dataManager.register(SIEGE, (byte) -1);
+	}
+
+	public int getMarques() {
+		return this.dataManager.get(MARQUES);
+	}
+
+	public void setMarques(int m) {
+		this.dataManager.set(MARQUES, (byte) (m & 3));
+	}
+
+	public int getSiege() {
+		return this.dataManager.get(SIEGE);
+	}
+
+	public void setSiege(int s) {
+		this.dataManager.set(SIEGE, (byte) s);
+	}
+
+	/** Chance d'avoir des marques de guerre a l'apparition (le general, les vautours militaires). */
+	protected int marquesAuHasard() {
+		return 0;
 	}
 
 	public int getVariante() {
@@ -132,6 +159,8 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		this.dataManager.get(MAITRE).ifPresent(u -> nbt.putUniqueId("Maitre", u));
 		nbt.putByte("Mode", (byte) getMode());
 		nbt.putByte("ModeCombat", (byte) getCombat());
+		nbt.putByte("Marques", (byte) getMarques());
+		nbt.putByte("Siege", (byte) getSiege());
 	}
 
 	@Override
@@ -142,6 +171,8 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 			setMaitre(nbt.getUniqueId("Maitre"));
 		this.dataManager.set(MODE, nbt.getByte("Mode"));
 		this.dataManager.set(MODE_COMBAT, nbt.contains("ModeCombat") ? nbt.getByte("ModeCombat") : (byte) 1);
+		setMarques(nbt.getByte("Marques"));
+		setSiege(nbt.contains("Siege") ? nbt.getByte("Siege") : -1);
 	}
 
 	// ------------------------------------------------------------------ apprivoise (montures du joueur)
@@ -282,6 +313,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 			@Nullable CompoundNBT tag) {
 		ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
 		setVariante(this.rand.nextInt(NB_VARIANTES));
+		setMarques(marquesAuHasard());
 		return r;
 	}
 
@@ -476,7 +508,9 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 			return PlayState.CONTINUE;
 		}
 		if (this.getRidingEntity() != null) {
-			c.setAnimation(new AnimationBuilder().addAnimation("monte", EDefaultLoopTypes.LOOP));
+			// sur la plateforme du grand vautour, l'equipage se tient debout (seul le pilote est assis)
+			boolean debout = this.getRidingEntity() instanceof GrandVautour && getSiege() > 0;
+			c.setAnimation(new AnimationBuilder().addAnimation(debout ? animRepos() : "monte", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 		if (estEnVol()) {
