@@ -19,18 +19,11 @@ public class GoalLaisse extends Goal {
 		this.setMutexFlags(EnumSet.noneOf(Goal.Flag.class));
 	}
 
-	@Override
-	public boolean shouldExecute() {
-		return mob.getAttackTarget() != null;
-	}
-
-	@Override
-	public boolean shouldContinueExecuting() {
-		return false;
-	}
-
-	@Override
-	public void startExecuting() {
+	/**
+	 * Appelé avant l'IA (événement de mise à jour), jamais pendant : effacer la cible au milieu du tick faisait planter
+	 * le but d'attaque (NullPointerException dans LookController).
+	 */
+	public static void verifier(MobEntity mob) {
 		LivingEntity cible = mob.getAttackTarget();
 		if (cible == null)
 			return;

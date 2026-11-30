@@ -122,13 +122,21 @@ public class Invocations {
 			mob.goalSelector.addGoal(2, new GoalGarde(mob));
 			mob.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(mob, MonsterEntity.class, 10, true, false,
 					cible -> cibleValable(mob, cible)));
-			mob.goalSelector.addGoal(0, new GoalLaisse(mob));
 			mob.goalSelector.addGoal(0, new GoalImmobile(mob));
 		} else if (FERMIER.equals(id)) {
 			mob.goalSelector.addGoal(0, new GoalFermier(mob));
-		} else if (DRAGON.equals(id)) {
-			mob.goalSelector.addGoal(0, new GoalLaisse(mob));
 		}
+	}
+
+	/** La « laisse » : avant l'IA de chaque tick, jamais pendant (sinon le but d'attaque perd sa cible en plein tick et plante). */
+	@SubscribeEvent
+	public static void laisse(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent event) {
+		Entity e = event.getEntity();
+		if (e.world.isRemote() || !(e instanceof MobEntity) || ((MobEntity) e).getAttackTarget() == null)
+			return;
+		String id = id(e);
+		if (SOLDATS.contains(id) || DRAGON.equals(id))
+			GoalLaisse.verifier((MobEntity) e);
 	}
 
 	@SubscribeEvent
