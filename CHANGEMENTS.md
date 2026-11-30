@@ -649,3 +649,8 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Queue retravaillée : une dorsale continue tout du long, trois collerettes de nageoires, des piquants rouges sur les flancs
   et un éventail de nageoires au bout.
 - Il reste affiché même quand seul le bout de ses ailes est à l'écran.
+
+## Dragon de Sable : ailes en voiles articulées
+- Chaque aile est maintenant une vraie voile pleine et plus large (dix rayons, bord à peine festonné).
+- Chaque rayon est articulé : au sol l'éventail se replie à moitié, couché il se replie davantage ; en vol il se déploie
+  en entier et une ondulation court le long de la voile (plus douce quand il plane, plus forte sur place).
