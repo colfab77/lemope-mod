@@ -30,7 +30,9 @@ public class FairemonterentityvolanteOnKeyReleasedProcedure {
 				|| (entity.getRidingEntity()) instanceof PapillongeantbleuselleEntity.CustomEntity == true
 				|| (entity.getRidingEntity()) instanceof ElementairedespectresecondversionEntity.CustomEntity == true
 				|| (entity.getRidingEntity()) instanceof PapillongeantbleuselleEntity.CustomEntity == true) {
-			(entity.getRidingEntity()).getPersistentData().putDouble("VerticalMovement", (-1));
+			// papillons : on lâche la touche = vol stationnaire (avant, ils retombaient sans fin) ; les élémentaires gardent leur chute
+			double v = (entity.getRidingEntity()) instanceof ElementairedespectresecondversionEntity.CustomEntity ? -1 : 0;
+			(entity.getRidingEntity()).getPersistentData().putDouble("VerticalMovement", v);
 		}
 	}
 }

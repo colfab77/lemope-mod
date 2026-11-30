@@ -414,3 +414,16 @@ et ajoute du vrai volume. Outils : `outils/modeles_v3/v3_empereur.py`, `v3_tortu
 - **Boussole des arènes** : elle retrouve aussi l'Antre du Grand Yéti (Maj + clic droit pour la suivre).
 - **Butin** : Cœur du Grand Yéti (clic droit : Force et Résistance 90 s, enlève la lenteur, recharge 3 min), givrelithe, laine d'Abominotouffe,
   glace bleue, parfois diamants ou émeraudes. Pages ajoutées au livre (chapitre Grand Froid).
+
+## Familiers comme le dragon : invocations et papillons
+### Invocations des livres de nécromancie (Nécro-Initié, Combattant, Maître)
+- **Le vrai bug** : le menu d'ordres cherchait les noms `minisquelettephase1/2/3`, mais les vraies créatures s'appellent `minisquelettephase_1/2/3`. Les invocations des livres n'avaient donc jamais de menu, et seuls les loups squelettiques (ceux du T-Rex) l'avaient.
+- Le menu ne s'ouvre plus que sur **tes** invocations (Maj + clic droit). Une créature sauvage n'ouvre plus rien.
+- Menu refait dans le style de celui du dragon : 5 ordres (Escorte, Défense, Attaque, Reste ici, Passif), « Viens ici ! » et « Renvoyer ».
+- **Plus de durée de vie** : les invocations restent jusqu'à ce que tu les renvoies (menu) ou qu'elles meurent.
+### Papillons géants
+- **Bâton du Papillonnier** (2 bâtons + 1 diamant, en diagonale) : clic droit sur un papillon ou dans le vide ouvre son menu. Ordres : Me suivre, Rester ici (vol stationnaire), Se promener, « Viens ici ! ». Les flèches du menu passent d'un papillon à l'autre.
+- **Apprivoisement plus clair** : fleur d'iris en main, clic droit sur le papillon. Une chance sur trois par fleur, avec un message à chaque essai.
+- **Monture plus claire** : selle en main sur ton papillon, puis clic droit à main vide pour monter. Seul le propriétaire peut monter. Les touches s'affichent à la montée.
+- **Déplacement** : lâcher Espace fait flotter sur place (avant, il retombait sans fin) ; en avançant, regarder vers le haut ou le bas fait monter ou descendre.
+- **Taille** : les papillons apprivoisés sont 30 % plus grands, la hitbox est plus haute (elle était trop basse), et le cavalier est assis sur la selle.

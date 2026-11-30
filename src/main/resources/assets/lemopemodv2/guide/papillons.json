@@ -23,15 +23,35 @@
       ]
     },
     {
+      "titre": "Apprivoiser",
+      "texte": [
+        "Tiens une §lfleur d'iris§r et fais clic droit sur un papillon sauvage.",
+        "Une chance sur trois par fleur : s'il hésite, recommence."
+      ],
+      "mob": "papillongeantbleu",
+      "taille": 0.8
+    },
+    {
       "titre": "Les monter",
       "texte": [
-        "Clic droit avec une §lselle§r : il devient ta monture volante."
+        "§lSelle§r en main, clic droit sur ton papillon. Puis main vide pour monter.",
+        "Espace : monter."
       ],
       "objets": [
         "minecraft:saddle"
       ],
       "mob": "papillongeantvioletselle",
-      "taille": 0.8
+      "taille": 0.7
+    },
+    {
+      "titre": "Bâton du Papillonnier",
+      "texte": "Gère tes papillons un par un : me suivre, rester ici, se promener. Les flèches du menu passent de l'un à l'autre.",
+      "ancres": [
+        "batonpapillonnier"
+      ],
+      "objets": [
+        "batonpapillonnier"
+      ]
     },
     {
       "titre": "Papillon vert",
