@@ -73,17 +73,17 @@ public class DragonAcier extends DragonLegendaire {
 
 	@Override
 	protected double hauteurSelle() {
-		return 6.1;
+		return 3.35;
 	}
 
 	@Override
 	protected double avantSelle() {
-		return 1.75;
+		return 0.96;
 	}
 
 	@Override
 	protected Vector3d bouche(boolean enVol) {
-		return enVol ? new Vector3d(9.5, 6, 0) : new Vector3d(9.0, 7.2, 0);
+		return enVol ? new Vector3d(5.2, 3.3, 0) : new Vector3d(5.0, 4.0, 0);
 	}
 
 	@Override

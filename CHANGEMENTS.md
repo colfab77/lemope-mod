@@ -673,3 +673,15 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Dromaxe** : sprint plus rapide dès le départ, puis la vitesse **grimpe de façon exponentielle pendant 20 s**, suivie de
   **5 s de pointe à pleine vitesse** (« POINTE ! » au-dessus de la barre d'objets), puis 6 s pour souffler.
   Nouvelles animations : **sprint** (tout en flèche, ailes plaquées) et **saut** (pattes repliées, ailes ouvertes).
+
+## Retours des tests en jeu (dragons)
+- Plus de crash avec le Bâton du Dompteur sur un dragon apprivoisé (déjà corrigé dans la version précédente).
+- Selle invisible tant que le dragon n'est pas sellé : chaque dragon a maintenant deux modèles, un « sauvage » sans selle
+  et un avec selle, choisi selon qu'on lui a mis une selle.
+- Dragon de Sable : corps et queue plus larges, il ne se pose jamais (il vole sans arrêt, même sauvage ; sauvage il plane
+  à quelques blocs au-dessus du sol ou tourne autour de sa cible).
+- Simoun : il marche maintenant comme un oiseau, debout sur ses deux pattes, ailes repliées, avec le mouvement de tête.
+- Dragon d'Acier : deux fois plus petit, à peu près la taille de la Wyverne.
+- Dragon d'Eau : plus long et plus massif.
+- Nouvel onglet créatif « Dragons » : œufs des dragons légendaires, Dromaxe, Wylkroms et le Bâton du Dompteur.
+- Nouvel onglet créatif « Tribu des rats » : œufs des rats, raton de monte et œufs de vautours.

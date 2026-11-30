@@ -20,6 +20,7 @@ import net.minecraft.entity.EntityClassification;
 
 import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
+import net.mcreator.lemopemod.itemgroup.DragonsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /** Dromaxe : le « chocobo du desert », une fleche de 5 blocs ; apprivoisable, selle de course, longues pointes de vitesse (pas de zone d apparition : oeuf de creatif). */
@@ -37,7 +38,7 @@ public class DromaxeEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, 0xD0B076, 0xB25434, new Item.Properties().group(TributdestortuetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, 0xD0B076, 0xB25434, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dromaxe_spawn_egg"));
 	}
 

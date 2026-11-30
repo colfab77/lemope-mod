@@ -57,17 +57,17 @@ public class DragonEau extends DragonFeu {
 
 	@Override
 	protected double hauteurSelle() {
-		return 2.45;
+		return 3.55;
 	}
 
 	@Override
 	protected double avantSelle() {
-		return 0.85;
+		return 1.25;
 	}
 
 	@Override
 	protected Vector3d bouche(boolean enVol) {
-		return enVol ? new Vector3d(7.6, 1.0, 0) : new Vector3d(7.4, 1.3, 0);
+		return enVol ? new Vector3d(11.0, 1.5, 0) : new Vector3d(10.7, 1.9, 0);
 	}
 
 	@Override
