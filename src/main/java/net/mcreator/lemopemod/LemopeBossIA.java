@@ -139,7 +139,9 @@ public class LemopeBossIA {
 			boss.setAttackTarget(meilleur);
 
 		LivingEntity cible = boss.getAttackTarget();
-		// 2. Territoire : sans combat, rentrer et se soigner
+		// 2. Territoire : sans combat, rentrer et se soigner (sauf un T-Rex qui piste une trace d'odeur)
+		if ((cible == null || !cible.isAlive()) && d.getLong("lemope_trex_piste") > sw.getGameTime())
+			return;
 		if (cible == null || !cible.isAlive()) {
 			if (e.getPosition().distanceSq(maison) > 24 * 24) {
 				boss.getNavigator().tryMoveToXYZ(maison.getX() + 0.5, maison.getY(), maison.getZ() + 0.5, 1.0);

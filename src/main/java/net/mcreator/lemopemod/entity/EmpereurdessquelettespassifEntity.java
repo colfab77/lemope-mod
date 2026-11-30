@@ -227,7 +227,27 @@ public class EmpereurdessquelettespassifEntity extends Lemopemodv2ModElements.Mo
 		public ActionResultType func_230254_b_(PlayerEntity sourceentity, Hand hand) {
 			ItemStack itemstack = sourceentity.getHeldItem(hand);
 			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
-			// la fenetre de commerce est ouverte par la procedure ci-dessous (qui verifie aussi la rancune de l'Empereur)
+			// la fenetre de commerce (la procedure ci-dessous recoit l'Empereur et non le joueur : elle ne peut pas l'ouvrir)
+			if (sourceentity instanceof ServerPlayerEntity) {
+				if (net.mcreator.lemopemod.procedures.EmpereurColere.rancune(sourceentity)) {
+					net.mcreator.lemopemod.procedures.EmpereurColere.refuser(sourceentity);
+				} else {
+					final BlockPos posEmpereur = this.getPosition();
+					NetworkHooks.openGui((ServerPlayerEntity) sourceentity, new INamedContainerProvider() {
+						@Override
+						public ITextComponent getDisplayName() {
+							return new StringTextComponent("Empereur Des Squelettes");
+						}
+
+						@Override
+						public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
+							PacketBuffer packetBuffer = new PacketBuffer(Unpooled.buffer());
+							packetBuffer.writeBlockPos(posEmpereur);
+							return new Guitradeempereursquelette1Gui.GuiContainerMod(id, inventory, packetBuffer);
+						}
+					}, buf -> buf.writeBlockPos(posEmpereur));
+				}
+			}
 			super.func_230254_b_(sourceentity, hand);
 			double x = this.getPosX();
 			double y = this.getPosY();
