@@ -42,15 +42,24 @@ public class DragonLegendeRendu {
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_wyverne, m -> new Rendu<DragonWyverne>(m, "dragon_wyverne", 2.2F));
 	}
 
+	/** Textures des pelages : nom.png (d'origine) puis nom_p1.png ... (variantes de couleurs). */
+	static ResourceLocation[] textures(String nom, String suffixe) {
+		ResourceLocation[] t = new ResourceLocation[DragonLegendaire.PELAGES];
+		for (int i = 0; i < t.length; i++)
+			t[i] = new ResourceLocation("lemopemodv2", "textures/entities/dragons/" + nom + (i == 0 ? "" : "_p" + i) + suffixe + ".png");
+		return t;
+	}
+
 	@OnlyIn(Dist.CLIENT)
 	public static class Modele<T extends DragonLegendaire> extends AnimatedGeoModel<T> {
-		private final ResourceLocation geo, geoSauvage, texture, anim;
+		private final ResourceLocation geo, geoSauvage, anim;
+		private final ResourceLocation[] textures;
 
 		public Modele(String nom) {
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
 			// sans selle : GeckoLib ne cache pas un os a la volee en jeu, on change donc de modele
 			this.geoSauvage = new ResourceLocation("lemopemodv2", "geo/" + nom + "_sauvage.geo.json");
-			this.texture = new ResourceLocation("lemopemodv2", "textures/entities/dragons/" + nom + ".png");
+			this.textures = textures(nom, "");
 			this.anim = new ResourceLocation("lemopemodv2", "animations/" + nom + ".animation.json");
 		}
 
@@ -61,7 +70,7 @@ public class DragonLegendeRendu {
 
 		@Override
 		public ResourceLocation getTextureLocation(T e) {
-			return texture;
+			return textures[Math.floorMod(e.getPelage(), textures.length)];
 		}
 
 		@Override
@@ -97,18 +106,18 @@ public class DragonLegendeRendu {
 
 	@OnlyIn(Dist.CLIENT)
 	public static class Rendu<T extends DragonLegendaire> extends GeoEntityRenderer<T> {
-		private final ResourceLocation texture;
+		private final ResourceLocation[] textures;
 
 		public Rendu(EntityRendererManager m, String nom, float ombre) {
 			super(m, new Modele<T>(nom));
-			this.texture = new ResourceLocation("lemopemodv2", "textures/entities/dragons/" + nom + ".png");
+			this.textures = textures(nom, "");
 			this.shadowSize = ombre;
-			this.addLayer(new Lueur<T>(this, new ResourceLocation("lemopemodv2", "textures/entities/dragons/" + nom + "_glow.png")));
+			this.addLayer(new Lueur<T>(this, textures(nom, "_glow")));
 		}
 
 		@Override
 		public ResourceLocation getEntityTexture(T e) {
-			return texture;
+			return textures[Math.floorMod(e.getPelage(), textures.length)];
 		}
 
 		@Override
@@ -121,17 +130,17 @@ public class DragonLegendeRendu {
 
 	@OnlyIn(Dist.CLIENT)
 	private static class Lueur<T extends DragonLegendaire> extends GeoLayerRenderer<T> {
-		private final ResourceLocation texture;
+		private final ResourceLocation[] textures;
 
-		Lueur(Rendu<T> r, ResourceLocation texture) {
+		Lueur(Rendu<T> r, ResourceLocation[] textures) {
 			super(r);
-			this.texture = texture;
+			this.textures = textures;
 		}
 
 		@Override
 		public void render(MatrixStack ms, IRenderTypeBuffer buffers, int light, T e, float limbSwing, float limbSwingAmount, float partialTicks,
 				float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(this.texture);
+			RenderType type = RenderType.getEyes(this.textures[Math.floorMod(e.getPelage(), this.textures.length)]);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, ms, buffers,
 					buffers.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

@@ -55,6 +55,11 @@ import net.mcreator.lemopemod.dragon.FamilierGerable;
 import net.mcreator.lemopemod.dragon.DragonTouches;
 import net.mcreator.lemopemod.dragon.DragonOrdres;
 
+import net.minecraft.world.IServerWorld;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.ILivingEntityData;
+
 import javax.annotation.Nullable;
 
 import java.util.List;
@@ -69,6 +74,9 @@ import java.util.EnumSet;
  */
 public abstract class DragonLegendaire extends TameableEntity implements IAnimatable, FamilierGerable {
 	private static final DataParameter<Boolean> SELLE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BOOLEAN);
+	/** Pelage (texture) : 0 = d'origine, 1 a 3 = variantes de couleurs, tire au hasard a l'apparition. */
+	private static final DataParameter<Integer> PELAGE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.VARINT);
+	public static final int PELAGES = 4;
 	private static final DataParameter<Byte> MODE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BYTE);
 	private static final DataParameter<Byte> COMBAT = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BYTE);
 	private static final DataParameter<Boolean> VOLE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BOOLEAN);
@@ -181,6 +189,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	protected void registerData() {
 		super.registerData();
 		this.dataManager.register(SELLE, false);
+		this.dataManager.register(PELAGE, 0);
 		this.dataManager.register(MODE, SUIVRE);
 		this.dataManager.register(COMBAT, DEFENSE);
 		this.dataManager.register(VOLE, false);
@@ -188,6 +197,18 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 
 	public boolean estSelle() {
 		return this.dataManager.get(SELLE);
+	}
+
+	public int getPelage() {
+		return this.dataManager.get(PELAGE);
+	}
+
+	@Override
+	@Nullable
+	public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
+			@Nullable CompoundNBT tag) {
+		this.dataManager.set(PELAGE, this.rand.nextInt(PELAGES));
+		return super.onInitialSpawn(world, difficulty, reason, data, tag);
 	}
 
 	@Override
@@ -220,6 +241,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	public void writeAdditional(CompoundNBT nbt) {
 		super.writeAdditional(nbt);
 		nbt.putBoolean("Selle", estSelle());
+		nbt.putByte("Pelage", (byte) getPelage());
 		nbt.putByte("Mode", (byte) getMode());
 		nbt.putByte("Combat", (byte) getCombat());
 		nbt.putBoolean("Vole", vole());
@@ -230,6 +252,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
 		this.dataManager.set(SELLE, nbt.getBoolean("Selle"));
+		this.dataManager.set(PELAGE, Math.floorMod(nbt.getByte("Pelage"), PELAGES));
 		this.dataManager.set(MODE, nbt.getByte("Mode"));
 		if (nbt.contains("Combat"))
 			this.dataManager.set(COMBAT, nbt.getByte("Combat"));
