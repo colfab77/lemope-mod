@@ -1,6 +1,7 @@
 """Fabrique le clan porcin : modeles, textures, calques lumineux, animations.
 
     python3 outils/porcins/fabriquer.py        (depuis la racine du depot)
+    python3 outils/porcins/fabriquer.py v2     (seulement la v2 : Hures, verrat monstre, mammouth de guerre)
 
 Troupes : 6 rangs x 2 configurations ('' et '_b'), 4 pelages chacune (brun, gris, roux, suie).
 Betes : sanglier de guerre, mastodonte, traineau de guerre ; 3 configurations chacune
@@ -20,6 +21,10 @@ import sanglier
 import mastodonte
 import traineau
 import anim_porcins
+import hure
+import verrat
+import mammouth
+import sys
 
 A = outils_porcins.ASSETS
 DT = os.path.join(A, 'textures/entities/porcins')
@@ -36,15 +41,15 @@ def _tailler(full, partiel):
     return m
 
 
-def troupes():
-    for rang in porcin.CLASSES:
+def troupes(module=porcin, prefixe='porcin_', pelages=MP.PORCINS, peindre=MP.variante):
+    for rang in module.CLASSES:
         for conf in ('', '_b'):
-            m = porcin.build(rang, conf)
-            nom = 'porcin_' + rang + conf
+            m = module.build(rang, conf)
+            nom = prefixe + rang + conf
             W, H, pl = dense2.pack(m)
             glow = None
-            for i, p in enumerate(MP.PORCINS):
-                MP.variante(p)
+            for i, p in enumerate(pelages):
+                peindre(p)
                 img, gl = texture.paint(m, W, H, pl)
                 Image.fromarray(img, 'RGBA').save(os.path.join(DT, '%s_%d.png' % (nom, i)), optimize=True)
                 if glow is None:
@@ -52,7 +57,8 @@ def troupes():
             Image.fromarray(glow, 'RGBA').save(os.path.join(DT, '%s_glow.png' % nom), optimize=True)
             geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % nom), bounds=(6, 6))
             print('%s : %d os, %d cubes, texture %dx%d' % (nom, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
-    anims.export(anim_porcins.troupes(), os.path.join(A, 'animations/porcin_clan.animation.json'))
+    if module is porcin:
+        anims.export(anim_porcins.troupes(), os.path.join(A, 'animations/porcin_clan.animation.json'))
 
 
 def bete(nom, build, peintures, D=2, W=512, bornes=(10, 8)):
@@ -68,8 +74,19 @@ def bete(nom, build, peintures, D=2, W=512, bornes=(10, 8)):
     print('%s : %d os, %d cubes, texture %dx%d' % (nom, len(full.bones), sum(len(b.cubes) for b in full.bones), W_, H))
 
 
+def v2():
+    """Les Hures (troupes monstrueuses), le verrat monstre, le mammouth de guerre a double defense."""
+    troupes(hure, 'hure_', MP.LES_HURES, MP.hure)
+    bete('verrat_monstre', verrat.build, [(lambda p: lambda: MP.hure(p))(p) for p in MP.LES_HURES], D=1, bornes=(10, 8))
+    anims.export(anim_porcins.quadrupede(), os.path.join(A, 'animations/verrat_monstre.animation.json'))
+    bete('mammouth_guerre', mammouth.build, [(lambda p: lambda: MP.laine_guerre(p))(p) for p in MP.LAINES], D=1, W=1024, bornes=(18, 16))
+    anims.export(anim_porcins.quadrupede(lourd=True, trompe=True), os.path.join(A, 'animations/mammouth_guerre.animation.json'))
+
+
 def main():
     os.makedirs(DT, exist_ok=True)
+    if 'v2' in sys.argv[1:]:
+        return v2()
     troupes()
     bete('sanglier_guerre', sanglier.build, [(lambda p: lambda: MP.variante(p))(p) for p in MP.PORCINS], D=1, bornes=(10, 8))
     anims.export(anim_porcins.quadrupede(), os.path.join(A, 'animations/sanglier_guerre.animation.json'))

@@ -851,3 +851,11 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Traîneau de guerre** : patins en côtes de mammouth, peaux cousues, quartiers de chair ficelés, proue en crâne de mammouth, tiré par deux sangliers de guerre. Tout le monde peut le conduire ; rapide sur la neige et la glace, lent ailleurs ; lancé, les sangliers embrochent. Traîneau seul (1 place), de raid (2 places, pointes, brasero) ou de butin (3 places, coffre).
 - Comportement : territoriaux (ils chargent quand on approche à ~20 blocs). Frapper l'un d'eux met tout le clan autour contre toi, bêtes comprises.
 - Pour l'instant : œufs d'apparition dans l'onglet « Clan porcin » (pas encore d'apparition naturelle ni de biome froid). Modèles : `outils/porcins/fabriquer.py`.
+
+## Clan porcin v2 : les Hures (à côté de la v1, pour comparer)
+- Nouvelle version **plus monstrueuse** (orc / ogre à tête de verrat), la v1 reste en jeu. Tout est marqué « (v2) » dans l'onglet « Clan porcin ».
+- Les Hures : 3 à 3,8 blocs, voûtées, torse en tonneau, bras de gorille et gros poings, jambes arquées sur sabots, peau nue marbrée (cicatrices, griffes de peinture de guerre), crête de soies noires, gueule à dents, grandes défenses, yeux rouges. 4 peaux (rose, cendre, brun, noir), 2 configurations par troupe.
+- **Brute** (hache à barbe / deux tranchoirs), **Traqueur** (javelots / haches de jet), **Sorcier du feu** (crâne et brasero / cornes et cage à braises ; brûle sa cible, soigne les siens), **Tambour de guerre** (cor et bannière / tambour ; force et vitesse au clan), **Massacreur** (armure à pointes, fléau et bouclier / masse géante ; onde de choc), **Seigneur Hure** (couronne de cornes et crâne, manteau d'ours ; tranchoir géant / hache double).
+- **Verrat monstre** : gueule ouverte, défenses en crochet, cornes d'os sur le groin, plaques d'os sur l'échine. Sauvage, selle de guerre, ou barde lourde avec trophées.
+- **Mammouth de guerre** : double défense (grandes en spirale + paire basse en lances), yeux rouges. Sauvage, ou **structure de guerre** (plateforme, toit de peaux en tente, bannières, échelle, boucliers, 3 places), ou avec tambours, brasero, cors et cargaison.
+- Modèles : `python3 outils/porcins/fabriquer.py v2`.
