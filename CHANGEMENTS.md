@@ -718,3 +718,12 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Nouvel onglet créatif **Clan des fennecs** avec tous les œufs.
 - Modèles faits en code (outils/fennecs) : bords biseautés, pièces inclinées, oreilles à la manière de Hytale (pavé fin dont la
   texture découpe la forme + touffe de poils en feuille).
+
+## Dragons : pelages
+- Chaque dragon a maintenant 4 pelages (l'original + 3 variantes de couleurs), tiré au hasard quand il apparaît (œuf ou
+  nature). Même modèle, seules les couleurs changent : écailles, membranes, cornes et lueurs.
+- Les dragons déjà présents dans un monde gardent leur pelage d'origine.
+- Feu : Charbon, Or rouge, Flamme bleue. Glace : Blanc polaire, Aurore, Améthyste. Acier : Bronze, Acier bleui, Fer noir et or.
+  Jungle : Orchidée, Écorce, Lagon. Dunes : Grès rouge, Obsidienne, Os blanchi. Sable : Argent, Bronze sombre, Ivoire et jade.
+  Simoun : Faucon gris, Rouge du désert, Nuit. Eau : Abysses, Corail, Lagon. Vouivre : Sang, Venin, Spectre.
+  Wyverne : Tempête rouge, Ciel clair, Orage violet.
