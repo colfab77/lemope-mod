@@ -24,8 +24,7 @@ public class DragonsItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				SpawnEggItem oeuf = SpawnEggItem.getEgg(DragonsLegendaires.dragon_feu);
-				return new ItemStack(oeuf != null ? oeuf : Items.DRAGON_HEAD);
+				return new ItemStack(IconesOnglets.dragons != null ? IconesOnglets.dragons : Items.DRAGON_HEAD);
 			}
 		};
 	}

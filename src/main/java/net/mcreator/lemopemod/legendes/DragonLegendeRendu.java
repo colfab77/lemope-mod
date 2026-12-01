@@ -87,6 +87,10 @@ public class DragonLegendeRendu {
 				selle.setHidden(!e.estSelle());
 			if (e.getHealth() <= 0)
 				return;
+			// le corps suit la pente du terrain (nez vers le haut en montee)
+			IBone root = this.getAnimationProcessor().getBone("root");
+			if (root != null && e.suitPente())
+				root.setRotationX(root.getRotationX() - (float) Math.toRadians(e.getPente(event.getPartialTick())));
 			List<EntityModelData> extra = event.getExtraDataOfType(EntityModelData.class);
 			if (extra.isEmpty())
 				return;

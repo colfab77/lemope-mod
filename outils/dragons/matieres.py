@@ -574,8 +574,26 @@ def paint_face(img, glow, c, f, u, v, w, h):
         k = np.clip((Y - HAUTEUR[0]) / max(1.0, HAUTEUR[1] - HAUTEUR[0]), 0, 1)
         shade = shade * (0.68 + 0.42 * k) * (0.82 if f == 'down' else 1.0)
     col = np.clip(col * shade[..., None], 0, 255)
+    if mat in ECAILLES + ('ventre', 'ventre_sombre', 'nageoire', 'masque'):
+        col = plancher(col, P)
     img[v:v + h, u:u + w, :3] = col
     img[v:v + h, u:u + w, 3] = alpha
+
+
+# en jeu, les pixels presque noirs du corps (taches, camouflage, ecailles sombres, ventre dans l'ombre)
+# se lisent comme des trous dans le modele : on garde toujours un minimum de lumiere, dans la teinte du dragon
+PLANCHER = 0.7
+
+
+def plancher(col, P):
+    ref = np.array(P['ecaille_clair'], float)
+    lref = max(1.0, 0.3 * ref[0] + 0.59 * ref[1] + 0.11 * ref[2])
+    mini = max(24.0, PLANCHER * lref)
+    L = 0.3 * col[..., 0] + 0.59 * col[..., 1] + 0.11 * col[..., 2]
+    # sous le plancher : on garde un quart du detail et on remonte vers la couleur du dragon (et pas vers le gris),
+    # la luminosite va alors de 0.75 a 1 fois le plancher
+    cible = ref * (mini / lref)
+    return np.where(L[..., None] < mini, col * 0.25 + cible * 0.75, col)
 
 
 texture.paint_face = paint_face

@@ -68,7 +68,9 @@ def arrondir(m, mats=CORPS_MATS, seuil=4.0):
             if c.faces is not None or c.mat not in mats or min(c.size) < seuil:
                 neuf.append(c)
                 continue
-            ch = min(6.0, max(0.8, 0.28 * min(c.size)))
+            # chanfrein leger : trop profond (jusqu'a 6 px), il creusait des encoches qui laissaient voir a travers
+            # le corps aux jonctions des gros blocs (poitrail, ventre, hanches, crane)
+            ch = min(1.6, max(0.6, 0.1 * min(c.size)))
             for i in range(3):
                 o = list(c.origin)
                 s = list(c.size)

@@ -317,51 +317,26 @@ public class MontureTribu extends RatTribuEntity {
 	}
 
 	/**
-	 * Course du coureur (Dromaxe) en sprint : la vitesse grimpe de facon exponentielle pendant RAMPE ticks,
-	 * puis POINTE ticks a pleine vitesse, puis il doit souffler (REPOS ticks).
+	 * Course du coureur (Dromaxe) en sprint : la vitesse grimpe de facon exponentielle pendant RAMPE ticks
+	 * jusqu'a sa vitesse maximale, puis il la garde tant qu'on sprinte (pas de surchauffe, pas de jauge).
 	 */
-	public static final int RAMPE = 400, POINTE = 100, REPOS = 120;
-	private int course, repos;
+	public static final int RAMPE = 300;
+	private int course;
 	private float elan;
 
 	/** Multiplicateur de vitesse du coureur monte (calcule par le jeu du cavalier). */
 	private float vitesseCoureur(LivingEntity c, boolean sprint) {
-		boolean pousse = sprint && c.moveForward > 0 && this.repos == 0;
-		if (pousse) {
-			if (++this.course >= RAMPE + POINTE) {
-				this.course = 0;
-				this.repos = REPOS;
-			}
-		} else {
+		boolean pousse = sprint && c.moveForward > 0;
+		if (!this.onGround) {
+			// en l'air (saut, trou) : l'elan est garde tel quel
+		} else if (pousse)
+			this.course = Math.min(RAMPE, this.course + 1);
+		else
 			this.course = Math.max(0, this.course - 6);
-			if (this.repos > 0)
-				this.repos--;
-		}
-		float mult;
-		if (this.repos > 0)
-			mult = 1.15F;
-		else if (!pousse)
-			mult = 1.25F;
-		else if (this.course < RAMPE) {
-			double t = this.course / (double) RAMPE;
-			mult = 1.6F + 0.8F * (float) ((Math.exp(3.0 * t) - 1.0) / (Math.exp(3.0) - 1.0));
-		} else
-			mult = 3.0F;
+		double t = this.course / (double) RAMPE;
+		float mult = (pousse || !this.onGround) && this.course > 0 ? 1.6F + 1.4F * (float) ((Math.exp(3.0 * t) - 1.0) / (Math.exp(3.0) - 1.0))
+				: pousse ? 1.6F : 1.25F;
 		this.elan = Math.max(0.0F, Math.min(1.0F, (mult - 1.25F) / 1.75F));
-		if (this.world.isRemote && c instanceof PlayerEntity && this.ticksExisted % 4 == 0 && (pousse || this.repos > 0 || this.course > 0)) {
-			StringBuilder b = new StringBuilder();
-			int n = Math.round(12.0F * this.course / (RAMPE + POINTE));
-			for (int i = 0; i < 12; i++)
-				b.append(i < n ? '\u25AE' : '\u25AF');
-			String texte;
-			if (this.repos > 0)
-				texte = TextFormatting.RED + "Il souffle… " + (this.repos / 20 + 1) + " s";
-			else if (this.course >= RAMPE)
-				texte = TextFormatting.GOLD + "" + TextFormatting.BOLD + "POINTE ! " + b + " " + ((RAMPE + POINTE - this.course) / 20 + 1) + " s";
-			else
-				texte = TextFormatting.YELLOW + "Élan " + b;
-			((PlayerEntity) c).sendStatusMessage(new StringTextComponent(texte), true);
-		}
 		return mult;
 	}
 
@@ -395,7 +370,24 @@ public class MontureTribu extends RatTribuEntity {
 					this.isAirBorne = true;
 				}
 				this.setAIMoveSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED) * mult);
+				Vector3d avantSaut = this.getMotion();
+				boolean enLAir = coureur && !this.onGround && !this.isInWater();
 				super.travel(new Vector3d(cote, mouvement.y, avant));
+				if (enLAir) {
+					// en l'air, le jeu freine fort : le coureur garde sa vitesse au sol, orientee la ou regarde le cavalier
+					double v = Math.sqrt(avantSaut.x * avantSaut.x + avantSaut.z * avantSaut.z) * 0.99;
+					Vector3d m = this.getMotion();
+					double vm = Math.sqrt(m.x * m.x + m.z * m.z);
+					if (v > vm && v > 0.05) {
+						float r = this.rotationYaw * ((float) Math.PI / 180F);
+						double fx = -MathHelper.sin(r), fz = MathHelper.cos(r);
+						double ox = avantSaut.x / (v / 0.99), oz = avantSaut.z / (v / 0.99);
+						double dx = ox * 0.75 + fx * 0.25, dz = oz * 0.75 + fz * 0.25;
+						double n = Math.sqrt(dx * dx + dz * dz);
+						if (n > 1.0E-4)
+							this.setMotion(dx / n * v, m.y, dz / n * v);
+					}
+				}
 			} else
 				this.setMotion(Vector3d.ZERO);
 			return;
@@ -403,8 +395,6 @@ public class MontureTribu extends RatTribuEntity {
 		if (coureur()) {
 			this.elan = 0;
 			this.course = 0;
-			if (this.repos > 0)
-				this.repos--;
 		}
 		super.travel(mouvement);
 	}

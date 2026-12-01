@@ -7,7 +7,7 @@ import os
 import sys
 import importlib
 import commun
-import matieres  # noqa: F401
+import matieres
 from PIL import Image
 import texture
 import geo
@@ -29,6 +29,16 @@ def fabriquer(nom):
         pi, pg = pelages.peindre(m, W, H, plist, cibles)
         Image.fromarray(pi, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s_p%d.png' % (mod.NOM, i)))
         Image.fromarray(pg, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s_p%d_glow.png' % (mod.NOM, i)))
+    # dernier pelage : la texture d'origine, plus contrastee (sans le plancher de luminosite), pour comparer en jeu
+    n = len(pelages.VARIANTES.get(nom, [])) + 1
+    plancher = matieres.plancher
+    matieres.plancher = lambda col, P: col
+    try:
+        ci, cg = texture.paint(m, W, H, plist)
+    finally:
+        matieres.plancher = plancher
+    Image.fromarray(ci, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s_p%d.png' % (mod.NOM, n)))
+    Image.fromarray(cg, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s_p%d_glow.png' % (mod.NOM, n)))
     geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % mod.NOM), bounds=(30, 14))
     # meme modele sans la selle (dragon sauvage ou pas selle) : GeckoLib ne sait pas cacher un os en jeu
     selle = {b.name for b in m.bones if b.name == 'selle'}

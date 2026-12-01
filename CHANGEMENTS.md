@@ -742,6 +742,45 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   Invulnérable sous le sable. Trois tailles (jeune, adulte, ancien), 4 peaux, barre de boss.
 - **Char à voile des dunes** (recette : laine et os) : rapide sur le sable, lent ailleurs ; colorant pour la voile (4 couleurs),
   coffre pour la cargaison et une 2e place ; un coup à pied pour le replier.
+## Dragons : apprivoisement et finitions des modèles
+
+- **Apprivoisement** : un dragon sauvage à qui l'on tend un objet qu'il ne mange pas affiche maintenant dans le chat
+  la liste de ce qu'il mange (les premiers aliments comptent plus).
+- **« Trous » dans le corps** : c'étaient des zones presque noires de la texture (écailles sombres, taches, camouflage
+  de la jungle, ventre dans l'ombre) qui se lisaient comme des trous. Le corps garde maintenant toujours un minimum de
+  lumière, dans la teinte du dragon. Même disposition de texture : les pelages sont régénérés automatiquement.
+- **Têtes** :
+  - Jungle : la lame du casque, qui flottait au-dessus du crâne, est posée dessus.
+  - Vouivre : la couronne de la gemme du front repose sur la tête (il y avait un vide dessous) ; le bout du museau rejoint l'arête.
+  - Eau : le museau et la mâchoire s'affinent en 8 marches au lieu de 4 (plus de crans sombres) ; les bosses du museau sont en os clair au lieu de noir.
+
+## Dromaxe : vitesse sans surchauffe, élan gardé en l'air
+- En sprint, la vitesse grimpe de façon exponentielle (environ 15 s) jusqu'à sa vitesse maximale (3 fois sa vitesse de marche montée),
+  puis il la **garde tant qu'on sprinte** : plus de pointe limitée, plus de temps de repos, plus de jauge affichée.
+- **Saut ou trou** : il ne perd plus sa vitesse en l'air, il garde son élan (en suivant le regard du cavalier), et sa montée en vitesse
+  n'est pas remise à zéro.
+## Dragons : retour de test (vitesses, Jungle grimpeur, onglets)
+
+- **Pour les tests** : tous les dragons s'apprivoisent aussi avec du poulet (cru ou cuit), comme leur meilleur aliment.
+  C'est temporaire (`DragonLegendaire.POULET_POUR_TESTS`), en attendant un vrai système comme celui du dragon squelettique.
+- **Acier** : un peu plus rapide (au sol et en vol).
+- **Eau** : nage bien plus vite. Près de la surface, la touche de montée le fait jaillir hors de l'eau ; en la gardant
+  enfoncée il vole un instant, jamais à plus de 4 blocs au-dessus de l'eau, puis replonge (comme un dauphin ou une orque).
+  Il ne vole plus au-dessus de la terre.
+- **Jungle** :
+  - saut : il se cabre d'abord sur ses pattes arrière, puis pousse et bondit ; en l'air il reste dressé, pattes avant en avant ;
+  - murs : il monte plus vite (avancer contre la paroi), descend avec la touche de descente, reste accroché sans rien toucher ;
+    depuis le haut d'une falaise, avancer dans le vide en gardant la descente le fait descendre la paroi, tête en bas ;
+  - son corps s'incline avec la pente du terrain.
+- **Onglets créatifs** : icônes dessinées (tête de dragon, de rat, de fennec) ; œufs d'apparition aux couleurs plus
+  différentes (dragons, et les fennecs ou rats qui se ressemblaient).
+
+## Dragons : les vrais trous du buste
+
+- La cause : l'outil qui « arrondit » les gros blocs du corps (trois blocs emboîtés par cube) creusait des chanfreins
+  jusqu'à 6 pixels à chaque arête. Aux jonctions poitrail / ventre / hanches, et sur les crânes, ces encoches
+  laissaient voir à travers le corps. Le chanfrein est maintenant léger (0,6 à 1,6 px) : même silhouette, corps plein.
+- 5e pelage : la texture d'origine, plus contrastée, pour comparer en jeu.
 
 ## Fennecs : vie du clan, ver des sables géant, pirates des sables
 

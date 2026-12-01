@@ -72,11 +72,11 @@ def build(selle_visible=True):
     m.cube(h, [-9, cy - 6, z0 - 16], [18, 13, 18], 'ecaille_clair')          # crane large (vipere)
     m.cube(h, [-7.5, cy + 6.5, z0 - 15], [15, 2.5, 14], 'ecaille')
     m.cube(h, [-6.5, cy - 5.5, z0 - 30], [13, 9.5, 15], 'ecaille_clair')
-    m.cube(h, [-5, cy - 5, z0 - 36], [10, 8, 7], 'ecaille_clair')
+    m.cube(h, [-5, cy - 5, z0 - 36], [10, 9, 7], 'ecaille_clair')
     m.cube(h, [-4.5, cy + 3.5, z0 - 34], [9, 2, 20], 'ecaille')
     m.cube(h, [-5.5, cy - 6, z0 - 35], [11, 1, 20], 'bouche')
     # l'escarboucle : gemme rouge enchassee dans une couronne d'os au milieu du front
-    m.cube(h, [-3.2, cy + 7.5, z0 - 22], [6.4, 1.6, 6.4], 'masque')
+    m.cube(h, [-3.2, cy + 3.5, z0 - 22], [6.4, 5.6, 6.4], 'masque')        # monte du museau, sans vide dessous
     m.cube(h, [-2.2, cy + 8.6, z0 - 21], [4.4, 2.6, 4.4], 'cristal')
     for s in (1, -1):
         m.mirror_group('tete')

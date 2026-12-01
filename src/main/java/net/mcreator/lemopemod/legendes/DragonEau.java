@@ -5,6 +5,7 @@ import net.minecraft.world.World;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.DamageSource;
 import net.minecraft.potion.Effects;
@@ -32,6 +33,31 @@ import javax.annotation.Nullable;
 public class DragonEau extends DragonFeu {
 	public DragonEau(EntityType<? extends DragonEau> type, World world) {
 		super(type, world);
+	}
+
+	/** Vol limite : jamais plus de 4 blocs au-dessus de l'eau, et par bonds courts (comme un dauphin ou une orque). */
+	private static final double HAUT_MAX = 4;
+	private static final int BOND_MAX = 50;
+	/** Cote client du cavalier : ticks passes en l'air depuis la sortie de l'eau. */
+	private int bond;
+
+	/** Hauteur au-dessus de la surface de l'eau juste en dessous (99 s'il y a d'abord du sol, ou rien). */
+	private double hauteurEau() {
+		BlockPos.Mutable p = new BlockPos.Mutable();
+		int y0 = MathHelper.floor(this.getPosY());
+		for (int y = y0; y >= y0 - 8; y--) {
+			p.setPos(MathHelper.floor(this.getPosX()), y, MathHelper.floor(this.getPosZ()));
+			if (this.world.getFluidState(p).isTagged(FluidTags.WATER))
+				return this.getPosY() - (y + 1);
+			if (!this.world.getBlockState(p).getCollisionShape(this.world, p).isEmpty())
+				return 99;
+		}
+		return 99;
+	}
+
+	@Override
+	protected boolean peutVoler() {
+		return this.bond <= BOND_MAX && hauteurEau() <= HAUT_MAX;
 	}
 
 	@Override
@@ -117,8 +143,19 @@ public class DragonEau extends DragonFeu {
 	public void travel(Vector3d mouvement) {
 		if (!this.isAlive() || !this.isInWater()) {
 			super.travel(mouvement);
+			if (this.isAlive() && this.world.isRemote && this.isBeingRidden() && this.canPassengerSteer() && vole()) {
+				// en l'air : pas plus haut que 4 blocs au-dessus de l'eau, et retour a l'eau au bout d'un court bond
+				this.bond++;
+				double h = hauteurEau();
+				Vector3d m = this.getMotion();
+				if (h > HAUT_MAX && m.y > -0.15)
+					this.setMotion(m.x, -0.15, m.z);
+				if (this.bond > BOND_MAX || h >= 99)
+					changerVol(false);
+			}
 			return;
 		}
+		this.bond = 0;
 		this.fallDistance = 0;
 		if (vole())
 			setVole(false);
@@ -146,15 +183,18 @@ public class DragonEau extends DragonFeu {
 			float cote = cavalier.moveStrafing * 0.5F;
 			if (avant < 0)
 				avant *= 0.4F;
-			double v = 0.95;
+			double v = 1.4;
 			Vector3d regard = cavalier.getLookVec();
 			double vy = monter ? 0.45 : descendre ? -0.45 : avant > 0 ? regard.y * v * avant : 0;
+			// pres de la surface, la touche de montee le fait jaillir hors de l'eau (puis la garder enfoncee : il vole un instant)
+			if (monter && !this.world.getFluidState(new BlockPos(this.getPosX(), this.getPosY() + this.getHeight() + 0.5, this.getPosZ())).isTagged(FluidTags.WATER))
+				vy = 0.95;
 			float yaw = this.rotationYaw * ((float) Math.PI / 180F);
 			double fx = -MathHelper.sin(yaw), fz = MathHelper.cos(yaw);
 			double vx = fx * v * avant + fz * v * cote;
 			double vz = fz * v * avant - fx * v * cote;
 			Vector3d m = this.getMotion();
-			this.setMotion(m.x * 0.8 + vx * 0.2, m.y * 0.7 + vy * 0.3, m.z * 0.8 + vz * 0.2);
+			this.setMotion(m.x * 0.75 + vx * 0.25, m.y * 0.7 + vy * 0.3, m.z * 0.75 + vz * 0.25);
 			this.move(MoverType.SELF, this.getMotion());
 		} else if (cavalier instanceof PlayerEntity) {
 			this.setMotion(Vector3d.ZERO);
@@ -175,6 +215,9 @@ public class DragonEau extends DragonFeu {
 				this.heal(2);
 		} else if (!vole() && !this.isBeingRidden()) {
 			this.setNoGravity(false);
+		} else if (vole() && !this.isBeingRidden() && hauteurEau() > HAUT_MAX + 2) {
+			// seul, il ne vole pas non plus loin de l'eau
+			setVole(false);
 		}
 	}
 

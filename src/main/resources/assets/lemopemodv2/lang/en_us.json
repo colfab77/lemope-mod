@@ -776,5 +776,8 @@
   "entity.lemopemodv2.ver_des_sables": "Ver des sables géant",
   "item.lemopemodv2.ver_des_sables_spawn_egg": "Oeuf d'apparition : Ver des sables géant",
   "entity.lemopemodv2.char_a_voile": "Char à voile des dunes",
-  "item.lemopemodv2.char_a_voile": "Char à voile des dunes"
+  "item.lemopemodv2.char_a_voile": "Char à voile des dunes",
+  "item.lemopemodv2.icone_dragons": "Icône : Dragons",
+  "item.lemopemodv2.icone_rats": "Icône : Tribu des rats",
+  "item.lemopemodv2.icone_fennecs": "Icône : Clan des fennecs"
 }

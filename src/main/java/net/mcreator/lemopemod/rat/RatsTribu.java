@@ -72,10 +72,10 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 		oeuf(assassin, "rat_assassin", 0x2E2B30, 0x4E6032);
 		oeuf(chaman, "rat_chaman", 0x74503A, 0x5AFF6E);
 		oeuf(chef, "rat_chef", 0xDED8CE, 0x5C3E2E);
-		oeuf(mousquetaire, "rat_mousquetaire", 0x7A7674, 0xB08840);
-		oeuf(monture, "rat_monture", 0x2E2B30, 0xB08084);
+		oeuf(mousquetaire, "rat_mousquetaire", 0x3A4A8A, 0xD0A040);
+		oeuf(monture, "rat_monture", 0x4A3A30, 0xE090A0);
 		oeuf(vautour, "vautour_guerre", 0x684830, 0xC46056);
-		oeuf(general, "rat_general", 0x80848E, 0xC49634);
+		oeuf(general, "rat_general", 0x8A1E1E, 0xE0B040);
 		oeuf(grand_vautour, "grand_vautour", 0xE2D6BE, 0x281E1A);
 		elements.items.add(() -> new RatsObjets.Eclosion("raton_de_monte", () -> monture,
 				"Un raton de rat géant. Pose-le au sol : il grandit et devient ta monture."));
