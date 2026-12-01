@@ -12,6 +12,7 @@ from PIL import Image
 import texture
 import geo
 import anims
+import pelages
 
 
 def fabriquer(nom):
@@ -23,6 +24,11 @@ def fabriquer(nom):
     os.makedirs(os.path.join(A, 'textures/entities/dragons'), exist_ok=True)
     Image.fromarray(img, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s.png' % mod.NOM))
     Image.fromarray(glow, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s_glow.png' % mod.NOM))
+    # pelages : memes UV, couleurs differentes
+    for i, (_, cibles) in enumerate(pelages.VARIANTES.get(nom, []), 1):
+        pi, pg = pelages.peindre(m, W, H, plist, cibles)
+        Image.fromarray(pi, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s_p%d.png' % (mod.NOM, i)))
+        Image.fromarray(pg, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s_p%d_glow.png' % (mod.NOM, i)))
     geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % mod.NOM), bounds=(30, 14))
     # meme modele sans la selle (dragon sauvage ou pas selle) : GeckoLib ne sait pas cacher un os en jeu
     selle = {b.name for b in m.bones if b.name == 'selle'}
