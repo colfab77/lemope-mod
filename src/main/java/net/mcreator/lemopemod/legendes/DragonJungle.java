@@ -17,9 +17,14 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
+
+import net.mcreator.lemopemod.dragon.DragonTouches;
 
 import javax.annotation.Nullable;
 
@@ -27,12 +32,16 @@ import javax.annotation.Nullable;
  * Le Dragon de la Jungle : predateur des canopees, sans ailes. Il grimpe aux parois, bondit tres haut et tres loin,
  * ne craint pas les chutes et chasse comme un cameleon : immobile, il se fond dans le decor (invisible) ;
  * sa langue fouette une proie jusqu'a 16 blocs et la ramene dans sa gueule. Frapper depuis le camouflage fait tres mal.
+ * Apprivoise, il ne se camoufle plus tout seul : c'est le cavalier qui l'active (touche V). En l'air, si le cavalier
+ * garde la touche de saut enfoncee, il ecarte les pattes et deploie ses membranes de flanc pour planer.
  */
 public class DragonJungle extends DragonLegendaire {
 	private static final DataParameter<Boolean> GRIMPE = EntityDataManager.createKey(DragonJungle.class, DataSerializers.BOOLEAN);
 	private static final RedstoneParticleData LANGUE = new RedstoneParticleData(0.85F, 0.28F, 0.42F, 1.4F);
 	private int immobile;
 	private int langueAttente;
+	/** Camouflage demande par le cavalier (dragon apprivoise). */
+	private boolean camoVoulu;
 	@Nullable
 	private LivingEntity langueCible;
 
@@ -125,7 +134,57 @@ public class DragonJungle extends DragonLegendaire {
 			return null;
 		if (isOnLadder())
 			return "climb";
+		if (plane())
+			return "glide";
 		return Math.abs(this.getMotion().y) > 0.1 ? "jump" : null;
+	}
+
+	/** En vol plane : il descend doucement en avancant vite. */
+	private boolean plane() {
+		Vector3d m = this.getMotion();
+		double vh = m.x * m.x + m.z * m.z;
+		return this.isBeingRidden() && !this.onGround && !this.isInWater() && m.y < -0.02 && m.y > -0.22 && vh > 0.09;
+	}
+
+	@Override
+	public void travel(Vector3d mouvement) {
+		super.travel(mouvement);
+		// le cavalier garde la touche de saut en l'air : membranes deployees, il plane
+		if (this.isAlive() && this.world.isRemote && this.isBeingRidden() && this.canPassengerSteer() && !this.onGround && !this.isInWater()
+				&& !isOnLadder() && DragonTouches.monter()) {
+			Vector3d m = this.getMotion();
+			if (m.y < 0) {
+				float yaw = this.rotationYaw * ((float) Math.PI / 180F);
+				double fx = -MathHelper.sin(yaw), fz = MathHelper.cos(yaw);
+				double v = 0.85;
+				this.setMotion(m.x * 0.92 + fx * v * 0.08, Math.max(m.y, -0.12), m.z * 0.92 + fz * v * 0.08);
+				this.fallDistance = 0;
+			}
+		}
+	}
+
+	@Override
+	public void capacite(PlayerEntity cavalier) {
+		if (!this.isBeingRidden())
+			return;
+		this.camoVoulu = !this.camoVoulu;
+		cavalier.sendStatusMessage(new StringTextComponent(this.camoVoulu ? "Camouflage activé" : "Camouflage désactivé"), true);
+		if (!this.camoVoulu)
+			finCamouflage();
+	}
+
+	private void finCamouflage() {
+		this.removePotionEffect(Effects.INVISIBILITY);
+		for (Entity p : this.getPassengers())
+			if (p instanceof LivingEntity)
+				((LivingEntity) p).removePotionEffect(Effects.INVISIBILITY);
+	}
+
+	private void camoufler() {
+		this.addPotionEffect(new EffectInstance(Effects.INVISIBILITY, 40, 0, false, false));
+		for (Entity p : this.getPassengers())
+			if (p instanceof LivingEntity)
+				((LivingEntity) p).addPotionEffect(new EffectInstance(Effects.INVISIBILITY, 40, 0, false, false));
 	}
 
 	private boolean camoufle() {
@@ -134,10 +193,8 @@ public class DragonJungle extends DragonLegendaire {
 
 	/** Sortie du camouflage : coup d'embuscade (degats + poison) sur la cible. */
 	private void embuscade(LivingEntity c) {
-		this.removePotionEffect(Effects.INVISIBILITY);
-		for (Entity p : this.getPassengers())
-			if (p instanceof LivingEntity)
-				((LivingEntity) p).removePotionEffect(Effects.INVISIBILITY);
+		finCamouflage();
+		this.camoVoulu = false;
 		this.immobile = 0;
 		c.attackEntityFrom(DamageSource.causeMobDamage(this).setDamageBypassesArmor(), 12);
 		c.addPotionEffect(new EffectInstance(Effects.POISON, 100, 1));
@@ -240,22 +297,35 @@ public class DragonJungle extends DragonLegendaire {
 		this.dataManager.set(GRIMPE, this.collidedHorizontally);
 		if (this.langueAttente > 0 && --this.langueAttente == 0)
 			langue();
-		// camouflage : immobile quelques secondes, il disparait (et son cavalier avec lui)
+		// camouflage
 		Vector3d m = this.getMotion();
-		if (m.x * m.x + m.z * m.z < 0.0004 && this.hurtTime == 0 && this.onGround)
-			this.immobile++;
-		else
+		if (!this.isBeingRidden())
+			this.camoVoulu = false;
+		if (this.isTamed()) {
+			// apprivoise : seulement quand le cavalier le demande (touche V), jamais tout seul
 			this.immobile = 0;
-		if (this.immobile >= 60 && this.ticksExisted % 20 == 0) {
-			if (!camoufle())
-				sw.spawnParticle(ParticleTypes.HAPPY_VILLAGER, this.getPosX(), this.getPosYHeight(0.5), this.getPosZ(), 20, 1.2, 0.8, 1.2, 0);
-			this.addPotionEffect(new EffectInstance(Effects.INVISIBILITY, 40, 0, false, false));
-			for (Entity p : this.getPassengers())
-				if (p instanceof LivingEntity)
-					((LivingEntity) p).addPotionEffect(new EffectInstance(Effects.INVISIBILITY, 40, 0, false, false));
+			if (this.camoVoulu) {
+				if (!camoufle())
+					sw.spawnParticle(ParticleTypes.HAPPY_VILLAGER, this.getPosX(), this.getPosYHeight(0.5), this.getPosZ(), 20, 1.2, 0.8, 1.2, 0);
+				if (this.ticksExisted % 20 == 0 || !camoufle())
+					camoufler();
+			} else if (camoufle()) {
+				finCamouflage();
+			}
+		} else {
+			// sauvage : immobile quelques secondes, il disparait
+			if (m.x * m.x + m.z * m.z < 0.0004 && this.hurtTime == 0 && this.onGround)
+				this.immobile++;
+			else
+				this.immobile = 0;
+			if (this.immobile >= 60 && this.ticksExisted % 20 == 0) {
+				if (!camoufle())
+					sw.spawnParticle(ParticleTypes.HAPPY_VILLAGER, this.getPosX(), this.getPosYHeight(0.5), this.getPosZ(), 20, 1.2, 0.8, 1.2, 0);
+				camoufler();
+			}
+			if (this.immobile == 0 && camoufle() && m.x * m.x + m.z * m.z > 0.02)
+				this.removePotionEffect(Effects.INVISIBILITY);
 		}
-		if (this.immobile == 0 && camoufle() && m.x * m.x + m.z * m.z > 0.02)
-			this.removePotionEffect(Effects.INVISIBILITY);
 		// seul : coup de queue sur un ennemi colle a lui
 		LivingEntity cible = cibleSeul();
 		if (!this.isBeingRidden() && cible != null && this.recharge[2] <= 0 && this.getDistance(cible) < 4.5) {

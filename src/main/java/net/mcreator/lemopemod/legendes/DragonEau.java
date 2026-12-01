@@ -95,6 +95,12 @@ public class DragonEau extends DragonFeu {
 		return true;
 	}
 
+	// sous l'eau, le cavalier reste en selle (par defaut Minecraft fait descendre le cavalier d'une monture qui plonge)
+	@Override
+	public boolean canBeRiddenInWater() {
+		return true;
+	}
+
 	@Override
 	public boolean isPushedByWater() {
 		return false;

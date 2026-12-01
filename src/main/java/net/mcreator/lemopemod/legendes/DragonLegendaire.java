@@ -689,6 +689,10 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		}
 	}
 
+	/** Touche V du cavalier : capacite propre a chaque dragon (camouflage du Dragon de la Jungle...). */
+	public void capacite(PlayerEntity cavalier) {
+	}
+
 	/** Clic droit / R du cavalier : grand pouvoir. */
 	public void souffler() {
 		if (this.world.isRemote || this.recharge[1] > 0)

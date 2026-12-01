@@ -9,9 +9,21 @@ import commun  # noqa: F401
 import matieres
 from geo import Model
 from dragon import box, P, scale_bones
-from formes import arrondir, troncon, cote, plume
+from formes import arrondir, troncon, cote, plume, membrane, scallop
+import math
 
 NOM = 'dragon_jungle'
+
+# membranes de flanc pour planer (comme le lezard volant Draco) : cotes allongees en eventail entre les pattes,
+# repliees le long du corps au repos, deployees en vol plane. Angle des cotes (+ vers l'arriere), longueur.
+COTES = [-52, -26, 0, 26, 52]
+LONG_COTE = 46
+PIVOT_COTES = (9.5, 26, -7)
+REPLI_COTES = 82   # au repos les cotes pointent vers l'arriere
+
+
+def cote_os(j, s):
+    return 'flanc%d_%s' % (j, cote(s))
 
 
 def nageoire(m, bone, base, yaw, pitch, L, W, roll=0):
@@ -81,6 +93,35 @@ def build(selle_visible=True):
             m.horn(pi, P(s, 12.2 + dx, 2, 9), [s * dx * 0.08, -0.15, -1], 9 - abs(dx) * 0.5, 2.2, 'griffe', bend=(0, -0.2, 0.02), parts=4)
         m.horn(pi, P(s, 12, 3, 17), [0, -0.2, 1], 5, 1.8, 'griffe', parts=2)          # ergot
         m.mirror_group(None)
+
+    # ------------------------------------------------------------------ membranes de flanc (vol plane)
+    px, py, pz = PIVOT_COTES
+    for s in (1, -1):
+        m.mirror_group('flancs_cotes')
+        for j, deg in enumerate(COTES):
+            n = cote_os(j, s)
+            m.bone(n, c, P(s, px, py, pz), [0, s * -(REPLI_COTES - deg), 0])
+            ang = math.radians(deg)
+            d = [math.cos(ang), 0, math.sin(ang)]
+            L = LONG_COTE * (1 - 0.12 * abs(j - 2))
+            _, mid = m.segment(n, P(s, px, py, pz), [s * d[0], 0, d[2]], L * 0.55, 2.4, 2.4, 'ecaille')
+            _, end = m.segment(n, mid, [s * d[0], 0, d[2]], L * 0.45, 1.7, 1.7, 'ecaille')
+            m.horn(n, end, [s * d[0], 0, d[2]], 4, 1.6, 'griffe', parts=2)
+        m.mirror_group(None)
+    tips = []
+    for j, deg in enumerate(COTES):
+        ang = math.radians(deg)
+        L = LONG_COTE * (1 - 0.12 * abs(j - 2)) + 2
+        tips.append((px + math.cos(ang) * L, pz + math.sin(ang) * L))
+        matieres.VEINES.append((px, pz, tips[-1][0], tips[-1][1], 0.35))
+    for j in range(1, len(tips)):
+        pan = [(px, pz), tips[j - 1], scallop(tips[j - 1], tips[j], (px, pz), 0.18), tips[j]]
+        for s in (1, -1):
+            membrane(m, s, pan, [(cote_os(j, s), px - 2, px + 60)], py - 0.3 - j * 0.03, step=2.0, groupe='mbflanc%d' % j)
+    # petite toile entre la premiere cote et le bras, et entre la derniere et la cuisse
+    for j, poly in ((0, [(px, pz), (px - 1, pz - 14), tips[0]]), (len(tips) - 1, [(px, pz), tips[-1], (px - 1, pz + 16)])):
+        for s in (1, -1):
+            membrane(m, s, poly, [(cote_os(j, s), px - 3, px + 60)], py - 0.5, step=2.0, groupe='mbflanc_bout%d' % j)
 
     # ------------------------------------------------------------------ cou
     m.bone('cou1', c, [0, 28, -24], [28, 0, 0])

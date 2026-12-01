@@ -32,7 +32,7 @@ public class DragonLegendeRendu {
 	public static void enregistrer(FMLClientSetupEvent event) {
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_feu, m -> new Rendu<DragonFeu>(m, "dragon_feu", 4.0F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_glace, m -> new Rendu<DragonGlace>(m, "dragon_glace", 4.0F));
-		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_acier, m -> new Rendu<DragonAcier>(m, "dragon_acier", 2.2F));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_acier, m -> new Rendu<DragonAcier>(m, "dragon_acier", 1.8F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_jungle, m -> new Rendu<DragonJungle>(m, "dragon_jungle", 1.6F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_sable, m -> new Rendu<DragonSable>(m, "dragon_sable", 2.5F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_dore, m -> new Rendu<DragonDore>(m, "dragon_dore", 2.5F));
