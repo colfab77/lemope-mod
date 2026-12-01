@@ -87,13 +87,33 @@ def dessin(lignes, couleurs, chemin):
     im.save(chemin)
 
 
+CHAR = [
+    "........w.......",
+    "........wR......",
+    "........wRR.....",
+    "........wRRR....",
+    "........wRYRR...",
+    "........wRRRRR..",
+    "........wRYYRRR.",
+    "........wRRRRRRR",
+    "........wYYYYYYY",
+    "........wwwwwwww",
+    "...wwwwwwwwwwww.",
+    "..b...ww....b...",
+    ".bbb........bbb.",
+    "bwbwb......bwbwb",
+    ".bbb........bbb.",
+    "..b..........b..",
+]
+
+
 def faire(A):
     d = os.path.join(A, 'textures/items')
     os.makedirs(d, exist_ok=True)
     dessin(CAGE, BASE, os.path.join(d, 'cage_de_capture.png'))
     dessin(PLEINE, BASE, os.path.join(d, 'cage_de_capture_pleine.png'))
-    dessin(FILET, BASE, os.path.join(d, 'filet_fennec.png'))
     os_ = dict(BASE, a=(226, 216, 190), b=(150, 136, 110), c=(90, 200, 240), B=(170, 156, 128))
     braise = dict(BASE, a=(50, 44, 46), b=(255, 130, 40), c=(255, 190, 80), B=(30, 26, 28))
     dessin(OEUF, os_, os.path.join(d, 'oeuf_scorpion_os.png'))
     dessin(OEUF, braise, os.path.join(d, 'oeuf_scorpion_braise.png'))
+    dessin(CHAR, {'w': (226, 216, 190), 'b': (150, 136, 110), 'R': (176, 54, 40), 'Y': (232, 214, 176)}, os.path.join(d, 'char_a_voile.png'))

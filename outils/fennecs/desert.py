@@ -1,0 +1,206 @@
+"""Matieres des nouvelles betes du desert (scarabee de bat, lezard a collerette, ver des sables, char a voile).
+
+Meme principe que les fennecs : pas de grain pixel par pixel, des degrades, des plaques, des ecailles
+et des plis lisibles. Chaque bete a 4 palettes (SKINS) : on repeint la meme disposition de texture.
+"""
+import numpy as np
+import commun  # noqa: F401
+import texture
+import matieres  # noqa: F401  (installe la peinture des fennecs, on se branche par-dessus)
+from texture import noise2
+
+MATS = {
+    # scarabee : chitine irisee (couleur, reflet, sombre), ventre, pattes, yeux
+    'k_shell': (150, 110, 40), 'k_shell_dark': (70, 46, 20), 'k_belly': (60, 44, 30), 'k_leg': (40, 30, 24), 'k_eye': (20, 16, 14),
+    'k_horn': (40, 30, 24),
+    # lezard : ecailles, dos, ventre, collerette, veines de collerette, yeux, griffes
+    'l_scale': (196, 150, 90), 'l_scale_dark': (130, 90, 50), 'l_belly': (226, 206, 160), 'l_frill': (220, 110, 50), 'l_frill_edge': (90, 40, 40),
+    'l_eye': (250, 200, 60), 'l_claw': (40, 32, 28), 'l_mouth': (180, 70, 70),
+    # ver des sables : peau annelee, plaques dorsales, ventre, gueule, crocs
+    'w_skin': (180, 140, 100), 'w_plate': (120, 90, 64), 'w_belly': (214, 186, 150), 'w_mouth': (120, 30, 40), 'w_teeth': (232, 222, 196),
+    'w_eye': (255, 170, 40), 'w_sand': (222, 196, 140),
+    # char a voile et tentes : toile teinte, toile claire
+    'c_sail': (176, 60, 44), 'c_sail_band': (230, 210, 170), 'c_canvas': (214, 196, 160), 'c_lamp': (255, 190, 90),
+}
+GLOWS = {'k_eye', 'l_eye', 'w_eye', 'c_lamp'}
+texture.PAL.update(MATS)
+texture.GLOW.update({'w_eye', 'c_lamp'})
+
+# reflet irise de la chitine (couleur de bascule) : rempli par skin()
+IRIS = {'k': (90, 160, 60)}
+SKINS = {
+    'scarabee': {
+        'or': {'k_shell': (170, 120, 40), 'k_shell_dark': (80, 50, 20), 'k_belly': (70, 50, 30), 'k_leg': (46, 34, 24), 'iris': (120, 170, 60)},
+        'jade': {'k_shell': (40, 130, 90), 'k_shell_dark': (16, 56, 44), 'k_belly': (30, 50, 40), 'k_leg': (24, 34, 30), 'iris': (60, 120, 200)},
+        'obsidienne': {'k_shell': (36, 36, 54), 'k_shell_dark': (14, 14, 22), 'k_belly': (34, 30, 36), 'k_leg': (22, 20, 26), 'iris': (90, 70, 190)},
+        'carmin': {'k_shell': (150, 30, 30), 'k_shell_dark': (60, 12, 16), 'k_belly': (50, 26, 24), 'k_leg': (34, 22, 22), 'iris': (220, 120, 40)},
+    },
+    'lezard': {
+        'dune': {'l_scale': (204, 160, 100), 'l_scale_dark': (140, 96, 56), 'l_belly': (232, 212, 170), 'l_frill': (226, 120, 50), 'l_frill_edge': (110, 40, 30)},
+        'turquoise': {'l_scale': (90, 150, 140), 'l_scale_dark': (44, 84, 86), 'l_belly': (200, 214, 190), 'l_frill': (240, 200, 60), 'l_frill_edge': (40, 70, 120)},
+        'cendre': {'l_scale': (120, 116, 112), 'l_scale_dark': (64, 60, 62), 'l_belly': (196, 190, 180), 'l_frill': (200, 40, 50), 'l_frill_edge': (30, 24, 28)},
+        'braise': {'l_scale': (70, 50, 44), 'l_scale_dark': (36, 26, 26), 'l_belly': (160, 110, 80), 'l_frill': (255, 120, 30), 'l_frill_edge': (255, 220, 90)},
+    },
+    'ver': {
+        'dune': {'w_skin': (196, 154, 104), 'w_plate': (132, 96, 62), 'w_belly': (226, 200, 160), 'w_mouth': (130, 34, 44), 'w_eye': (255, 170, 40)},
+        'os': {'w_skin': (210, 200, 180), 'w_plate': (150, 140, 122), 'w_belly': (232, 226, 210), 'w_mouth': (80, 40, 60), 'w_eye': (120, 230, 255)},
+        'braise': {'w_skin': (66, 46, 42), 'w_plate': (34, 24, 24), 'w_belly': (120, 70, 50), 'w_mouth': (255, 110, 30), 'w_eye': (255, 140, 30)},
+        'rouille': {'w_skin': (170, 90, 56), 'w_plate': (100, 46, 30), 'w_belly': (220, 170, 130), 'w_mouth': (90, 20, 30), 'w_eye': (200, 255, 120)},
+    },
+    'char': {
+        'garance': {'c_sail': (176, 54, 40), 'c_sail_band': (232, 214, 176)},
+        'indigo': {'c_sail': (46, 56, 110), 'c_sail_band': (220, 190, 110)},
+        'safran': {'c_sail': (220, 160, 50), 'c_sail_band': (120, 40, 30)},
+        'os': {'c_sail': (226, 216, 196), 'c_sail_band': (60, 50, 46)},
+    },
+}
+ETAT = {'iris': (120, 170, 60), 'braise': False}
+
+
+def skin(bete, nom):
+    pal = dict(SKINS[bete][nom])
+    ETAT['iris'] = pal.pop('iris', ETAT['iris'])
+    ETAT['braise'] = nom == 'braise'
+    texture.PAL.update(pal)
+
+
+_avant = texture.paint_face
+
+
+def paint_face(img, glow, c, f, u, v, w, h):
+    mat = c.mat
+    if mat not in MATS:
+        return _avant(img, glow, c, f, u, v, w, h)
+    P = texture.PAL
+    base = np.array(P[mat], float)
+    yy, xx = np.mgrid[0:h, 0:w]
+    gy = yy / max(1, h - 1)
+    gx = xx / max(1, w - 1)
+    side = f not in ('up', 'down')
+    n1 = noise2(w, h, c.seed * 13 + 1, 5)
+    col = np.repeat(base[None, None, :], h, 0).repeat(w, 1)
+    shade = 1.0 + (n1 - 0.5) * 0.10
+    alpha = np.full((h, w), 255.0)
+    lum = mat in GLOWS and mat != 'k_eye' and mat != 'l_eye'
+    if mat in ('k_shell', 'k_shell_dark'):
+        # chitine laquee : degrade vers le bas, reflet irise qui glisse, liseré sombre, stries fines
+        iris = np.array(ETAT['iris'], float)
+        t = np.clip((gy if side else gx) * 0.7 + n1 * 0.5, 0, 1)
+        mix = np.clip(np.sin(t * 3.2) * 0.5, 0, 0.5)
+        col = col * (1 - mix[..., None]) + iris * mix[..., None]
+        if side:
+            shade = shade + (0.16 - gy * 0.32)
+        else:
+            shade = shade + 0.12 - np.abs(gx - 0.5) * 0.3
+        reflet = np.clip(1 - np.abs((gy if side else gx) - 0.25) / 0.18, 0, 1) * 0.22
+        col = col * (1 - reflet[..., None]) + 255 * reflet[..., None]
+        if min(w, h) >= 4:
+            e = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+            col = np.where((e == 0)[..., None], col * 0.84, col)
+        points = noise2(w, h, c.seed * 9 + 4, 1.2) > 0.86
+        col = np.where(points[..., None], col * 0.8, col)
+    elif mat in ('k_belly', 'k_leg', 'k_horn'):
+        anneaux = (yy % 3 == 2) if side else (xx % 3 == 2)
+        col = np.where(anneaux[..., None], col * 0.7, col)
+        shade = shade + (0.12 - (gy if side else gx) * 0.2)
+        if mat == 'k_leg' and side and h >= 4:
+            poils = (noise2(w, h, c.seed + 5, 1.5) > 0.8)
+            col = np.where(poils[..., None], col * 1.5 + 20, col)
+    elif mat in ('l_scale', 'l_scale_dark', 'l_belly'):
+        # ecailles en quinconce : bord inferieur sombre, centre bombe
+        ox = ((yy // 3) % 2) * 2
+        cx = (xx + ox) % 4
+        cy = yy % 3
+        bombe = (cx >= 1) & (cx <= 2) & (cy == 0)
+        bord = (cy == 2) & (cx != 0)
+        col = np.where(bombe[..., None], col * 1.05 + 3, col)
+        col = np.where(bord[..., None], col * 0.9, col)
+        if mat == 'l_scale':
+            dos = np.array(P['l_scale_dark'], float)
+            taches = noise2(w, h, c.seed * 7 + 2, 4.5) > 0.7
+            col = np.where(taches[..., None], dos * (1.0 + 0.1 * bombe[..., None]), col)
+            if side:
+                ventre = np.array(P['l_belly'], float)
+                k = np.clip((gy - 0.65) / 0.35, 0, 1)
+                col = col * (1 - k[..., None]) + ventre * k[..., None]
+        if mat == 'l_belly':
+            bandes = (yy % 2 == 1) if side else (xx % 2 == 1)
+            col = np.where(bandes[..., None], col * 0.88, col)
+    elif mat in ('l_frill', 'l_frill_edge'):
+        bord = np.array(P['l_frill_edge'], float)
+        if mat == 'l_frill' and side:
+            veines = (xx % 3 == 0)
+            col = np.where(veines[..., None], col * 0.72, col)
+            k = np.clip((0.3 - gy) / 0.3, 0, 1)
+            col = col * (1 - k[..., None]) + bord * k[..., None]
+            ocelle = (np.abs(gx - 0.5) < 0.16) & (np.abs(gy - 0.45) < 0.12)
+            col = np.where(ocelle[..., None], bord, col)
+        if ETAT['braise'] and mat == 'l_frill':
+            lum = True
+    elif mat == 'l_mouth':
+        shade = shade + gy * -0.2
+    elif mat in ('w_skin', 'w_belly'):
+        anneau = (yy % 4 == 3) if side else (xx % 4 == 3)
+        pli = (yy % 4 == 0) if side else (xx % 4 == 0)
+        col = np.where(anneau[..., None], col * 0.68, col)
+        col = np.where(pli[..., None], col * 1.1 + 4, col)
+        if mat == 'w_skin' and side:
+            ventre = np.array(P['w_belly'], float)
+            k = np.clip((gy - 0.7) / 0.3, 0, 1)
+            col = col * (1 - k[..., None]) + ventre * k[..., None]
+        cicat = noise2(w, h, c.seed * 5 + 9, 2.2) > 0.8
+        col = np.where(cicat[..., None], col * 0.85, col)
+        if ETAT['braise'] and w * h > 30:
+            fis = matieres._fissures(w, h, np.random.RandomState(c.seed), max(1, w * h // 120))
+            em = np.array((255, 120, 30), float)
+            col = np.where(fis[..., None], em, col)
+            glow[v:v + h, u:u + w, :3] = np.where(fis[..., None], em, glow[v:v + h, u:u + w, :3])
+            glow[v:v + h, u:u + w, 3] = np.where(fis, 255, glow[v:v + h, u:u + w, 3])
+    elif mat == 'w_plate':
+        shade = shade + (0.14 - (gy if side else np.abs(gx - 0.5)) * 0.3)
+        if min(w, h) >= 3:
+            e = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+            col = np.where((e == 0)[..., None], col * 0.8, col)
+        bosse = noise2(w, h, c.seed * 11 + 3, 2.0) > 0.74
+        col = np.where(bosse[..., None], col * 1.15 + 6, col)
+    elif mat == 'w_mouth':
+        shade = shade - 0.25 + 0.3 * (1 - gy)
+        if ETAT['braise']:
+            lum = True
+    elif mat == 'w_sand':
+        rides = np.sin((xx + yy * 0.6) * 0.9 + n1 * 5) * 0.07
+        shade = shade + rides + (0.06 if not side else 0.1 - gy * 0.2)
+        grains = noise2(w, h, c.seed * 3 + 1, 1.0) > 0.85
+        col = np.where(grains[..., None], col * 0.9, col)
+    elif mat == 'w_teeth':
+        shade = shade + (0.15 - gy * 0.3)
+    elif mat in ('c_sail', 'c_canvas'):
+        # toile : coutures tous les 4 texels, plis doux, bande de couleur pres du bord
+        cout = (yy % 5 == 4) if side else (xx % 5 == 4)
+        col = np.where(cout[..., None], col * 0.82, col)
+        shade = shade + np.sin(xx * 0.7 + n1 * 3) * 0.06
+        if mat == 'c_sail':
+            band = np.array(P['c_sail_band'], float)
+            bande = ((gy > 0.72) & (gy < 0.84)) if side else ((gx > 0.72) & (gx < 0.84))
+            col = np.where(bande[..., None], band, col)
+            if side and w >= 24 and h >= 24:
+                # soleil des nomades peint au milieu
+                d = np.sqrt((gx - 0.5) ** 2 + ((gy - 0.42) * h / w) ** 2)
+                col = np.where(((d > 0.12) & (d < 0.17))[..., None] | (d < 0.06)[..., None], band, col)
+    elif mat == 'c_lamp':
+        lum = True
+        col = col * (0.85 + 0.3 * (1 - gy))[..., None]
+    if mat in ('k_eye', 'l_eye'):
+        shade = shade + 0.25 * (1 - gy)
+        if mat == 'l_eye':
+            pupille = np.abs(gx - 0.5) < 0.2
+            col = np.where(pupille[..., None], col * 0.15, col)
+    col = np.clip(col * shade[..., None] if np.ndim(shade) else col * shade, 0, 255)
+    img[v:v + h, u:u + w, :3] = col
+    img[v:v + h, u:u + w, 3] = alpha
+    if lum:
+        glow[v:v + h, u:u + w, :3] = col
+        glow[v:v + h, u:u + w, 3] = 255
+
+
+texture.paint_face = paint_face
