@@ -817,3 +817,19 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Ils n'attaquent jamais les premiers. Frapper l'un d'eux met toute sa cour autour (20 blocs) contre toi, pas la cour rivale.
 - Pour l'instant : œufs d'apparition dans l'onglet « Cours félines » (pas encore d'apparition naturelle). À venir : réputation par cour, grades, cités.
 - Modèles faits par `outils/felins/fabriquer.py` (aperçus : `outils/felins/voir.py`).
+
+## Clan porcin : premiers modèles et comportement
+
+- **Hommes-sangliers du grand froid** : massifs, voûtés, bosse d'épaules hérissée de soies, gros ventre, sabots fendus, défenses, petits yeux de braise. Tous poilus et couverts de fourrures.
+  Chaque troupe a **deux configurations** (tirées au sort) et **4 pelages** (brun, gris, roux, suie) :
+  - **Fendeur** : énorme hache de guerre à deux têtes ; casque à cornes de bélier, ou capuche en peau de loup.
+  - **Harponneur des glaces** : parka à col de fourrure, lunettes de neige en os ; harpon barbelé (gros dégâts, ralentit fort) ou volée de 3 javelots et bouclier de peau.
+  - **Groin-Sorcier du givre** : robe de peaux, givre sur les épaules, bâton-totem à cristal de glace ; masque de crâne de mammouth, ou bois de cerf et tambour. Éclats de glace (dégâts, lenteur, fatigue), soigne les siens.
+  - **Sonneur de cor** : bannière de crânes ; grand cor en défense de mammouth ou tambour de guerre. Au combat il sonne toutes les 12 s : force et vitesse pour le clan autour.
+  - **Général à pointes** : armure de fer hérissée, heaume à pointes ; traîne une masse cloutée et un boulet à chaîne, ou deux haches. Un coup sur trois fait une onde de choc.
+  - **Le Grand Verrat** (chef) : énorme, manteau d'ours blanc, couronne de défenses ; tranchoir en mâchoire de mammouth et corne à boire, ou trône d'os porté sur le dos. Un coup sur deux fait une onde de choc.
+- **Sanglier de guerre** : grand comme un rhinocéros, défenses d'éléphant. Sauvage, sellé pour la guerre (frontal à pointes, barde), ou sellé avec coffres et collier à pointes. Viande pour l'apprivoiser ; monté au galop, il embroche ce qui est devant.
+- **Mastodonte de guerre** : mammouth à longue laine. Sauvage, cuirassé avec une **tour de guerre** (3 places), ou tour armée (tambours, brasero, bannières, cargaison). Il s'apprivoise au blé ou au foin (botte de foin : bien plus efficace).
+- **Traîneau de guerre** : patins en côtes de mammouth, peaux cousues, quartiers de chair ficelés, proue en crâne de mammouth, tiré par deux sangliers de guerre. Tout le monde peut le conduire ; rapide sur la neige et la glace, lent ailleurs ; lancé, les sangliers embrochent. Traîneau seul (1 place), de raid (2 places, pointes, brasero) ou de butin (3 places, coffre).
+- Comportement : territoriaux (ils chargent quand on approche à ~20 blocs). Frapper l'un d'eux met tout le clan autour contre toi, bêtes comprises.
+- Pour l'instant : œufs d'apparition dans l'onglet « Clan porcin » (pas encore d'apparition naturelle ni de biome froid). Modèles : `outils/porcins/fabriquer.py`.
