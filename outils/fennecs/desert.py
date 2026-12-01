@@ -21,8 +21,10 @@ MATS = {
     'w_eye': (255, 170, 40), 'w_sand': (222, 196, 140),
     # char a voile et tentes : toile teinte, toile claire
     'c_sail': (176, 60, 44), 'c_sail_band': (230, 210, 170), 'c_canvas': (214, 196, 160), 'c_lamp': (255, 190, 90), 'c_patch': (150, 120, 84), 'c_rope': (150, 120, 80),
+    'p_iron': (70, 64, 66), 'p_blade': (150, 146, 140), 'p_ember': (255, 120, 40), 'p_crane': (220, 210, 190), 'p_flag': (30, 26, 28),
+    'p_gem': (60, 200, 110),
 }
-GLOWS = {'k_eye', 'l_eye', 'w_eye', 'c_lamp'}
+GLOWS = {'k_eye', 'l_eye', 'w_eye', 'c_lamp', 'p_ember'}
 texture.PAL.update(MATS)
 texture.GLOW.update({'w_eye', 'c_lamp'})
 
@@ -52,6 +54,13 @@ SKINS = {
         'indigo': {'c_sail': (58, 64, 104), 'c_sail_band': (196, 170, 104), 'c_patch': (150, 100, 62)},
         'safran': {'c_sail': (196, 146, 60), 'c_sail_band': (112, 46, 34), 'c_patch': (96, 84, 70)},
         'os': {'c_sail': (204, 192, 166), 'c_sail_band': (72, 58, 50), 'c_patch': (140, 70, 50)},
+    },
+    # voiles de pirates : sombres, sales, crane peint (p_crane prend la teinte de la bande)
+    'char_pirate': {
+        'noire': {'c_sail': (40, 36, 38), 'c_sail_band': (214, 204, 180), 'c_patch': (110, 40, 36), 'p_crane': (214, 204, 180), 'p_flag': (26, 22, 24)},
+        'sang': {'c_sail': (110, 26, 28), 'c_sail_band': (30, 24, 24), 'c_patch': (70, 64, 60), 'p_crane': (226, 214, 190), 'p_flag': (110, 26, 28)},
+        'rouille': {'c_sail': (140, 70, 36), 'c_sail_band': (36, 28, 26), 'c_patch': (60, 70, 90), 'p_crane': (30, 24, 24), 'p_flag': (196, 120, 64)},
+        'os_sale': {'c_sail': (150, 140, 116), 'c_sail_band': (100, 24, 26), 'c_patch': (60, 50, 44), 'p_crane': (100, 24, 26), 'p_flag': (150, 140, 116)},
     },
 }
 ETAT = {'iris': (120, 170, 60), 'braise': False}
@@ -204,6 +213,39 @@ def paint_face(img, glow, c, f, u, v, w, h):
             accroc = (bord <= 1) & (noise2(w, h, c.seed * 23 + 5, 1.2) > 0.55)
             trous = noise2(w, h, c.seed * 29 + 7, 1.5) > 0.93
             alpha = np.where(accroc | trous, 0.0, alpha)
+    elif mat in ('p_crane', 'p_flag'):
+        # crane et os croises peints a la va-vite (ecailles de peinture) ; p_crane : transparent autour (decal sur la voile)
+        crane = np.array(P['p_crane'], float)
+        def rond(x, y, r):
+            return (gx - x) ** 2 + ((gy - y) * h / max(1, w)) ** 2 < r * r
+        def trait(x0, y0, x1, y1, e):
+            dx, dy = x1 - x0, y1 - y0
+            t = np.clip(((gx - x0) * dx + (gy - y0) * dy) / (dx * dx + dy * dy), 0, 1)
+            return (gx - x0 - t * dx) ** 2 + (gy - y0 - t * dy) ** 2 < e * e
+        motif = rond(0.5, 0.36, 0.26) | ((gx > 0.37) & (gx < 0.63) & (gy > 0.5) & (gy < 0.7))
+        motif = motif | trait(0.14, 0.66, 0.86, 0.94, 0.05) | trait(0.86, 0.66, 0.14, 0.94, 0.05)
+        trous = rond(0.39, 0.38, 0.08) | rond(0.61, 0.38, 0.08) | ((np.abs(gx - 0.5) < 0.03) & (gy > 0.48) & (gy < 0.54))
+        trous = trous | ((gy > 0.6) & (gy < 0.7) & (np.abs(gx - 0.5) < 0.12) & (xx % 2 == 0))
+        motif = motif & ~trous & (noise2(w, h, c.seed * 31 + 3, 1.3) > 0.18)
+        if side and w >= 12 and h >= 12:
+            if mat == 'p_crane':
+                col = np.where(motif[..., None], crane, col)
+                alpha = np.where(motif, 255.0, 0.0)
+            else:
+                col = np.where(motif[..., None], crane, col)
+                accroc = (np.minimum(xx, w - 1 - xx) <= 0) & (noise2(w, h, c.seed * 23 + 5, 1.2) > 0.5)
+                alpha = np.where(accroc, 0.0, alpha)
+        elif mat == 'p_crane':
+            alpha = np.zeros((h, w))
+    elif mat in ('p_iron', 'p_blade'):
+        shade = shade + (0.12 - gy * 0.24 if side else 0.05)
+        rouille = noise2(w, h, c.seed * 13 + 7, 2) > 0.62
+        col = np.where(rouille[..., None], np.array([120, 66, 40], float), col)
+        if mat == 'p_blade':
+            fil = (np.minimum(yy, h - 1 - yy) == 0) if side else np.zeros((h, w), bool)
+            col = np.where(fil[..., None], np.array([220, 220, 214], float), col)
+    elif mat == 'p_ember':
+        lum = True
     elif mat == 'c_lamp':
         lum = True
         col = col * (0.85 + 0.3 * (1 - gy))[..., None]

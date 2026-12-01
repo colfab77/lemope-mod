@@ -799,3 +799,8 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Nouvelle animation « bond » hors de l'eau : dos en arc, nageoires plaquées en arrière, caudale qui bat de haut en bas.
 - Pendant le bond, le corps suit sa trajectoire : nez vers le ciel en jaillissant, puis vers l'eau en replongeant
   (et sous l'eau, monté, il pique ou remonte avec son élan).
+## Fennecs : le char à voile des pirates
+
+- Nouveau **char pirate** : faux recourbées aux roues (elles tournent avec et blessent ceux qu'il frôle), éperon en côtes d'os et crâne de bête aux orbites qui luisent, pointes sur les flancs, grelots et petits crânes pendus à la bôme, totem d'os et pavillon à crâne en haut du mât, grand crâne peint en travers de la voile.
+- Deux configurations : **pillard** (un pilote) et **baliste** (deuxième pirate, baliste à harpon géant, coffres de butin, sacs d'émeraudes et une cage avec un prisonnier). Quatre voiles : noire, sang, rouille, os sale.
+- Pirates plus **déglingués** : lunettes de laiton relevées (un verre qui luit), collier de dents, épaulière de carapace hérissée, couteaux plantés dans la ceinture, gourde. La folie du désert : ils ricanent, sautent sur place, et lancent des jarres de braises depuis le char.
