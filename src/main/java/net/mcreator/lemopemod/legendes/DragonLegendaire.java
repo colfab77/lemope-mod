@@ -62,7 +62,10 @@ import net.minecraft.entity.ILivingEntityData;
 
 import javax.annotation.Nullable;
 
+import java.util.Map;
 import java.util.List;
+import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.EnumSet;
 
 /**
@@ -298,6 +301,33 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		return estMaitre(e);
 	}
 
+	private static final Map<Class<?>, List<net.minecraft.item.Item>> GOUTS = new HashMap<>();
+
+	/** Tout ce qu'il mange (les meilleurs d'abord), trouve en essayant chaque objet du jeu une seule fois. */
+	private List<net.minecraft.item.Item> gouts() {
+		return GOUTS.computeIfAbsent(this.getClass(), k -> {
+			List<net.minecraft.item.Item> l = new ArrayList<>();
+			for (net.minecraft.item.Item it : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValues())
+				if (nourriture(new ItemStack(it)) > 0)
+					l.add(it);
+			l.sort((a, b) -> nourriture(new ItemStack(b)) - nourriture(new ItemStack(a)));
+			return l;
+		});
+	}
+
+	private void direGouts(PlayerEntity joueur) {
+		List<net.minecraft.item.Item> l = gouts();
+		if (l.isEmpty())
+			return;
+		net.minecraft.util.text.IFormattableTextComponent t = new StringTextComponent(TextFormatting.GOLD + nomFamilier() + " mange : " + TextFormatting.WHITE);
+		for (int i = 0; i < l.size(); i++) {
+			if (i > 0)
+				t = t.appendString(", ");
+			t = t.append(new ItemStack(l.get(i)).getDisplayName());
+		}
+		joueur.sendStatusMessage(t.appendString(TextFormatting.GRAY + " (les premiers comptent plus)"), false);
+	}
+
 	static void dire(PlayerEntity p, String texte) {
 		p.sendStatusMessage(new StringTextComponent(texte), true);
 	}
@@ -520,8 +550,12 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		ItemStack stack = joueur.getHeldItem(main);
 		int gain = nourriture(stack);
 		if (!this.isTamed()) {
-			if (gain <= 0)
+			if (gain <= 0) {
+				// mauvais objet : il montre ce qu'il mange
+				if (!this.world.isRemote && main == Hand.MAIN_HAND)
+					direGouts(joueur);
 				return super.func_230254_b_(joueur, main);
+			}
 			if (this.world.isRemote)
 				return ActionResultType.SUCCESS;
 			if (!joueur.abilities.isCreativeMode)
