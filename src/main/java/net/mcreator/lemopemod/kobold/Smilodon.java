@@ -103,7 +103,7 @@ public class Smilodon extends MontureTribu {
 
 	@Override
 	protected double siege() {
-		return 1.70D;
+		return this.getType() == KoboldsClan.smilodonFeroce ? 1.80D : 1.70D;
 	}
 
 	@Override

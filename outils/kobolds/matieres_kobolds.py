@@ -8,6 +8,7 @@ On garde le peintre des fennecs (fourrure f_fur..., cuir, os, bois, fer, oreille
 - k_paint : peinture de guerre bleue ; k_tooth : dents et crocs (ivoire jauni) ;
 - k_horn : corne et bois de cerf (stries, bout plus fonce).
 """
+import copy
 import numpy as np
 import chemins  # noqa: F401
 import texture
@@ -39,13 +40,22 @@ SMILODONS = {
 }
 ORDRE_SMILODON = ['fauve', 'givre', 'blanc', 'suie']
 
+# smilodon feroce : robes tachetees a grandes rosettes (le motif est agrandi, ECHELLE_MOTIF)
+FEROCES = {
+    'fauve': ((196, 150, 96), (140, 98, 58), (238, 226, 204), (160, 110, 90), (44, 30, 24), (92, 56, 30), 'rosettes', (255, 196, 60)),
+    'givre': ((184, 182, 176), (128, 126, 124), (240, 240, 236), (150, 120, 120), (36, 36, 40), (70, 68, 72), 'rosettes', (140, 230, 255)),
+    'neige': ((236, 232, 222), (204, 198, 186), (252, 250, 246), (200, 160, 156), (50, 46, 46), (120, 104, 90), 'taches', (150, 240, 255)),
+    'cendre': ((96, 84, 76), (58, 50, 46), (170, 156, 142), (100, 76, 70), (22, 18, 18), (36, 28, 24), 'rayures', (255, 120, 40)),
+}
+ORDRE_FEROCE = ['fauve', 'givre', 'neige', 'cendre']
+
 NOUVEAU = {
     'k_pelt': (232, 230, 224), 'k_pelt_dark': (108, 102, 100), 'k_ice': (170, 222, 244), 'k_ice_glow': (70, 170, 235),
     'k_hide': (200, 172, 132), 'k_paint': (60, 110, 200), 'k_tooth': (232, 220, 180), 'k_horn': (150, 126, 96),
 }
 texture.PAL.update(NOUVEAU)
 texture.GLOW.update({'k_ice_glow'})
-ETAT = {'pelage': 'loup'}
+ETAT = {'pelage': 'loup', 'echelle_motif': 1.0}
 
 
 def _commun():
@@ -82,6 +92,7 @@ def _commun():
 def variante(pelage):
     """Pelage d'un kobold."""
     _commun()
+    ETAT['echelle_motif'] = 1.0
     fur, dos, ventre, oreille, bout, coll, yeux = PELAGES[pelage]
     P = texture.PAL
     P['f_fur'], P['f_fur_dark'], P['f_fur_light'] = fur, dos, ventre
@@ -93,9 +104,10 @@ def variante(pelage):
     ETAT['pelage'] = pelage
 
 
-def variante_smilodon(robe):
+def variante_smilodon(robe, feroce=False):
     _commun()
-    fur, dos, ventre, oreille, bout, motif, typ, yeux = SMILODONS[robe]
+    ETAT['echelle_motif'] = 2.6 if feroce else 1.0
+    fur, dos, ventre, oreille, bout, motif, typ, yeux = (FEROCES if feroce else SMILODONS)[robe]
     P = texture.PAL
     P['f_fur'], P['f_fur_dark'], P['f_fur_light'] = fur, dos, ventre
     P['f_ear_in'], P['f_tip'] = oreille, bout
@@ -105,7 +117,7 @@ def variante_smilodon(robe):
     P['f_eye'] = yeux
     MF.MOTIF['type'] = typ
     # « albatre » : motif bien marque, pas de reflet satine ; « onyx » pour la robe de suie (taches fantomes)
-    MF.ETAT['cour'] = 'onyx' if robe == 'suie' else 'albatre'
+    MF.ETAT['cour'] = 'onyx' if robe in ('suie', 'cendre') else 'albatre'
     ETAT['pelage'] = robe
 
 
@@ -116,6 +128,14 @@ def _bord(w, h):
 
 def paint_face(img, glow, c, f, u, v, w, h):
     mat = c.mat
+    if mat in ('f_fur', 'f_fur_dark', 'f_fur_light', 'f_tip') and ETAT['echelle_motif'] != 1.0:
+        # grande bete : motif agrandi (on peint avec un cube ramene a plus petite echelle)
+        e = ETAT['echelle_motif']
+        c2 = copy.copy(c)
+        c2.origin = [x / e for x in c.origin]
+        c2.size = [x / e for x in c.size]
+        c2.pivot = [x / e for x in c.pivot] if c.pivot else c.pivot
+        return _suivant(img, glow, c2, f, u, v, w, h)
     if mat not in NOUVEAU:
         # les metaux des felins prennent le style d'Onyx (fer noirci) : on remet la cour juste pour eux
         if mat.startswith('c_') and MF.ETAT['cour'] != 'onyx':

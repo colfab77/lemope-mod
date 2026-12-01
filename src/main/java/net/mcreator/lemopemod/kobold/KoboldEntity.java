@@ -201,7 +201,7 @@ public abstract class KoboldEntity extends RatTribuEntity {
 
 	/** Fait apparaitre un smilodon selle sous ce kobold (dresseurs, chefs, quelques chasseurs). */
 	protected void monterSmilodon(IServerWorld world, DifficultyInstance difficulty, boolean guerre) {
-		MontureTribu b = KoboldsClan.smilodon.create(world.getWorld());
+		MontureTribu b = (this.rand.nextBoolean() ? KoboldsClan.smilodonFeroce : KoboldsClan.smilodon).create(world.getWorld());
 		if (b == null)
 			return;
 		b.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
