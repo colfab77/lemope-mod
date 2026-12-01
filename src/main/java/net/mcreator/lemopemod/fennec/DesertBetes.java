@@ -468,4 +468,39 @@ public class DesertBetes {
 			world.addEntity(c);
 		}
 	}
+
+	/** Le char des pirates : meme engin, herisse (faux aux roues, eperon, baliste). Voile noire, sang, rouille ou os sale. */
+	public static class CharPirate extends CharAVoile {
+		public CharPirate(EntityType<? extends MonsterEntity> type, World world) {
+			super(type, world);
+		}
+
+		@Override
+		public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
+				@Nullable CompoundNBT tag) {
+			ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
+			setVariante(this.rand.nextInt(4));
+			return r;
+		}
+
+		@Override
+		protected String nomEspece() {
+			return "char pirate";
+		}
+
+		/** Les faux des roues taillent ceux qu'il frole quand il file. */
+		@Override
+		public void livingTick() {
+			super.livingTick();
+			if (this.world.isRemote || this.ticksExisted % 5 != 0 || !this.isBeingRidden())
+				return;
+			double dx = this.getPosX() - this.prevPosX, dz = this.getPosZ() - this.prevPosZ;
+			if (dx * dx + dz * dz < 0.02)
+				return;
+			Entity pilote = this.getControllingPassenger();
+			for (net.minecraft.entity.LivingEntity l : this.world.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, this.getBoundingBox().grow(0.8, 0, 0.8),
+					l -> !this.isPassenger(l) && l != this && !(pilote instanceof FennecEntity && l instanceof FennecEntity)))
+				l.attackEntityFrom(net.minecraft.util.DamageSource.causeMobDamage(this), 4F);
+		}
+	}
 }

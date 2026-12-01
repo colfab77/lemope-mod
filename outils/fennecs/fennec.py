@@ -383,6 +383,22 @@ def kit_pirate(m):
     m.segment(a, [-4.0, 9.9, -2.0], [0, 0.08, -1], 4.6, 0.3, 1.4, 'f_iron')
     m.segment(a, [-4.0, 10.3, -6.4], [0, 0.35, -1], 3.6, 0.3, 1.7, 'f_iron')
     m.segment(a, [-4.0, 11.5, -9.7], [0, 0.9, -1], 2.2, 0.3, 1.2, 'f_iron')
+    # la folie du desert : lunettes de laiton relevees (un verre fele), collier de dents et de vertebres,
+    # epauliere de carapace herissee, couteaux plantes partout dans la ceinture, gourde de tord-boyaux
+    m.cube(h, [-2.7, 24.6, -5.4], [5.4, 0.6, 0.8], 'f_strap')
+    for s in (1, -1):
+        box(m, h, s, 0.6, 24.2, -6.2, 1.8, 1.6, 1.2, 'f_brass')
+        box(m, h, s, 0.9, 24.5, -6.3, 1.2, 1.0, 0.2, 'f_glass' if s > 0 else 'f_ember')
+    for k in range(6):
+        m.cube(t, [-2.6 + k * 1.0, 17.6 - abs(k - 2.5) * 0.4, -3.1], [0.6, 1.0 if k % 2 else 0.6, 0.4], 'f_bone')
+    m.cube('bras_l', [3.2, 17.4, -1.6], [3.0, 1.2, 3.6], 's_shell')
+    for k in range(3):
+        m.horn('bras_l', [4.4 + k * 0.5, 18.6, -0.8 + k * 0.9], [0.5, 1, 0.1], 2.6 - k * 0.4, 0.9, 's_shell', parts=2)
+    for k in range(3):
+        m.segment('bassin', [-1.6 + k * 1.4, 12.6, -2.2], [0.1 * (k - 1), 1, -0.2], 2.6, 0.3, 0.7, 'f_iron')
+        m.cube('bassin', [-1.85 + k * 1.4, 10.8, -2.3], [0.5, 1.8, 0.5], 'f_wood')
+    m.cube('bassin', [2.8, 7.4, 0.6], [2.0, 2.8, 2.0], 'f_leather')
+    m.cube('bassin', [3.3, 10.2, 1.1], [1.0, 0.8, 1.0], 'f_wood')
     # petit crane de gerboise pendu a la ceinture (trophee)
     m.cube('bassin', [-3.9, 7.6, -0.8], [1.4, 1.4, 1.6], 'f_bone')
     m.cube('bassin', [-3.95, 8.0, -0.9], [0.2, 0.4, 0.4], 'f_mark')

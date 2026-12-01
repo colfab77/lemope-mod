@@ -106,6 +106,16 @@ def char(d):
     planche(os.path.join(d, 'char.png'), E, 600, 800, 4)
 
 
+def char_pirate(d):
+    import char_pirate as cp
+    E = []
+    for i, s in enumerate(cp.SKINS):
+        m = cp.build(1 + i % 2)
+        img, gl = peint(m, 'char_pirate', s)
+        E.append((quads(m), [img], [gl], (35, 210, 120, 320)[i], -12, 'Char pirate - %s%s' % (s, ' (baliste)' if i % 2 else ' (pillard)')))
+    planche(os.path.join(d, 'char_pirate.png'), E, 640, 800, 4)
+
+
 if __name__ == '__main__':
     d = sys.argv[1]
     os.makedirs(d, exist_ok=True)

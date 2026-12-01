@@ -130,6 +130,10 @@ def desert():
     ecrire('char_a_voile', char.build(2), [('', char.build(1)), ('_selle', char.build(1)), ('_selle_coffre', char.build(2))], char.SKINS,
            lambda s: dz.skin('char', s))
     anims.export(anim_desert.char(), os.path.join(A, 'animations/char_a_voile.animation.json'))
+    import char_pirate
+    ecrire('char_pirate', char_pirate.build(2), [('', char_pirate.build(1)), ('_selle', char_pirate.build(1)), ('_selle_coffre', char_pirate.build(2))],
+           char_pirate.SKINS, lambda s: dz.skin('char_pirate', s))
+    anims.export(anim_desert.char(), os.path.join(A, 'animations/char_pirate.animation.json'))
 
     dv = os.path.join(A, 'textures/entities/ver')
     os.makedirs(dv, exist_ok=True)
