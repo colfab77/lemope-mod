@@ -674,6 +674,37 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   **5 s de pointe à pleine vitesse** (« POINTE ! » au-dessus de la barre d'objets), puis 6 s pour souffler.
   Nouvelles animations : **sprint** (tout en flèche, ailes plaquées) et **saut** (pattes repliées, ailes ouvertes).
 
+## Retours des tests en jeu (dragons)
+- Plus de crash avec le Bâton du Dompteur sur un dragon apprivoisé (déjà corrigé dans la version précédente).
+- Selle invisible tant que le dragon n'est pas sellé : chaque dragon a maintenant deux modèles, un « sauvage » sans selle
+  et un avec selle, choisi selon qu'on lui a mis une selle.
+- Dragon de Sable : corps et queue plus larges, il ne se pose jamais (il vole sans arrêt, même sauvage ; sauvage il plane
+  à quelques blocs au-dessus du sol ou tourne autour de sa cible).
+- Simoun : il marche maintenant comme un oiseau, debout sur ses deux pattes, ailes repliées, avec le mouvement de tête.
+- Dragon d'Acier : deux fois plus petit, à peu près la taille de la Wyverne.
+- Dragon d'Eau : plus long et plus massif.
+- Nouvel onglet créatif « Dragons » : œufs des dragons légendaires, Dromaxe, Wylkroms et le Bâton du Dompteur.
+- Nouvel onglet créatif « Tribu des rats » : œufs des rats, raton de monte et œufs de vautours.
+
+## Dragon de Sable : bras-ailes
+- Les quatre ailes en éventail sont remplacées par quatre longs bras segmentés et tachetés (épaule en boule, coude à éperon rouge),
+  terminés par des mains palmées en éventail : six doigts, toile au bord dentelé, griffes rouges.
+- Au repos en l'air, la paire avant se lève en V vers le haut et l'extérieur, la paire arrière reste plus basse, mains pendantes.
+  En vol les bras battent en coup de fouet (bras, puis avant-bras, puis main), les doigts se replient à la remontée ;
+  en plané les bras sont à plat, mains grandes ouvertes.
+- L'envergure reste la même.
+
+## Retours des tests en jeu (2)
+- Dragon de Sable : membranes des ailes bien plus grandes (doigts 1,5 fois plus longs) et une grande toile de fuite qui part
+  de l'éperon rouge du coude jusqu'au dernier doigt.
+- Dragon d'Acier : encore plus petit.
+- Dragon d'Eau : le cavalier reste en selle sous l'eau (il respire et voit sous l'eau).
+- Dragon de la Jungle :
+  - apprivoisé, il ne se camoufle plus tout seul ; une fois sur son dos, la nouvelle touche **V** (« Capacité du dragon »,
+    réglable dans les commandes) active ou coupe le camouflage. Sauvage, il se camoufle toujours en chasse ;
+  - nouvelles membranes de flanc (côtes en éventail, comme un lézard volant) repliées le long du corps ;
+  - en l'air, garder la touche de saut enfoncée : il écarte les pattes, déploie ses membranes et plane (nouvelle animation).
+
 ## Nouveau peuple : le clan des fennecs
 - Nomades du désert (Désert de braises blanches et Dunes sans fin), **neutres** : ils n'attaquent que si on les frappe,
   mais certains tendent des **embuscades** (ils jaillissent des dunes) et peuvent **voler un objet** puis s'enfuir

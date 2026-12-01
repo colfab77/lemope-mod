@@ -16,6 +16,7 @@ from formes import arrondir, troncon, cote, plume
 import feu
 
 NOM = 'dragon_acier'
+ECHELLE = 0.45
 
 
 def lame(m, bone, base, yaw, pitch, L, W, roll=0):
@@ -221,6 +222,10 @@ def build(selle_visible=True):
 
     if selle_visible:
         feu.selle(m, c)
+    # deux fois plus petit que le Dragon de Feu (a peu pres la taille de la Wyverne)
+    scale_bones(m, [b.name for b in m.bones], [0, 0, 0], ECHELLE)
+    matieres.VEINES[:] = [(a * ECHELLE, b * ECHELLE, c_ * ECHELLE, d * ECHELLE, e * ECHELLE) for a, b, c_, d, e in matieres.VEINES]
+    matieres.HAUTEUR[:] = [x * ECHELLE for x in matieres.HAUTEUR]
     return arrondir(m)
 
 

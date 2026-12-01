@@ -24,6 +24,20 @@ def fabriquer(nom):
     Image.fromarray(img, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s.png' % mod.NOM))
     Image.fromarray(glow, 'RGBA').save(os.path.join(A, 'textures/entities/dragons/%s_glow.png' % mod.NOM))
     geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % mod.NOM), bounds=(30, 14))
+    # meme modele sans la selle (dragon sauvage ou pas selle) : GeckoLib ne sait pas cacher un os en jeu
+    selle = {b.name for b in m.bones if b.name == 'selle'}
+    if selle:
+        while True:
+            plus = {b.name for b in m.bones if b.parent in selle} - selle
+            if not plus:
+                break
+            selle |= plus
+        tous = m.bones
+        m.bones = [b for b in tous if b.name not in selle]
+        try:
+            geo.export_geo(m, W, H, os.path.join(A, 'geo/%s_sauvage.geo.json' % mod.NOM), bounds=(30, 14))
+        finally:
+            m.bones = tous
     anims.export(importlib.import_module('anim_' + nom).build(), os.path.join(A, 'animations/%s.animation.json' % mod.NOM))
     print('%s : %d os, %d cubes, texture %dx%d' % (mod.NOM, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
     return m, img, glow

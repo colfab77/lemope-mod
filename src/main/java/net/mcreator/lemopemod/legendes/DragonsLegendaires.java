@@ -11,7 +11,7 @@ import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntityClassification;
 
-import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.DragonsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
@@ -26,13 +26,13 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<DragonGlace> dragon_glace = EntityType.Builder.<DragonGlace>create(DragonGlace::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(5.0F, 6.0F).build("dragon_glace");
 	public static final EntityType<DragonAcier> dragon_acier = EntityType.Builder.<DragonAcier>create(DragonAcier::new, EntityClassification.CREATURE)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(5.0F, 6.0F).build("dragon_acier");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(2.3F, 2.7F).build("dragon_acier");
 	public static final EntityType<DragonJungle> dragon_jungle = EntityType.Builder.<DragonJungle>create(DragonJungle::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(1).size(2.2F, 2.0F).build("dragon_jungle");
 	public static final EntityType<DragonSable> dragon_sable = EntityType.Builder.<DragonSable>create(DragonSable::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.0F, 4.2F).build("dragon_sable");
 	public static final EntityType<DragonEau> dragon_eau = EntityType.Builder.<DragonEau>create(DragonEau::new, EntityClassification.CREATURE)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(4.5F, 2.8F).build("dragon_eau");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(6.5F, 4.0F).build("dragon_eau");
 	public static final EntityType<DragonVouivre> dragon_vouivre = EntityType.Builder.<DragonVouivre>create(DragonVouivre::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(2.6F, 2.4F).build("dragon_vouivre");
 	public static final EntityType<DragonWyverne> dragon_wyverne = EntityType.Builder.<DragonWyverne>create(DragonWyverne::new, EntityClassification.CREATURE)
@@ -62,34 +62,34 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> dragon_feu);
-		elements.items.add(() -> new SpawnEggItem(dragon_feu, 0x3A1618, 0xFF8A1E, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_feu, 0x3A1618, 0xFF8A1E, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_feu_spawn_egg"));
 		elements.entities.add(() -> dragon_glace);
-		elements.items.add(() -> new SpawnEggItem(dragon_glace, 0x141A28, 0x8ED8FF, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_glace, 0x141A28, 0x8ED8FF, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_glace_spawn_egg"));
 		elements.entities.add(() -> dragon_acier);
-		elements.items.add(() -> new SpawnEggItem(dragon_acier, 0x1C1D22, 0xC0C6D0, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_acier, 0x1C1D22, 0xC0C6D0, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_acier_spawn_egg"));
 		elements.entities.add(() -> dragon_jungle);
-		elements.items.add(() -> new SpawnEggItem(dragon_jungle, 0x26381E, 0xE0B83A, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_jungle, 0x26381E, 0xE0B83A, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_jungle_spawn_egg"));
 		elements.entities.add(() -> dragon_sable);
-		elements.items.add(() -> new SpawnEggItem(dragon_sable, 0x2E2216, 0xE2B050, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_sable, 0x2E2216, 0xE2B050, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_sable_spawn_egg"));
 		elements.entities.add(() -> dragon_eau);
-		elements.items.add(() -> new SpawnEggItem(dragon_eau, 0x0E1620, 0x3CE6D2, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_eau, 0x0E1620, 0x3CE6D2, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_eau_spawn_egg"));
 		elements.entities.add(() -> dragon_vouivre);
-		elements.items.add(() -> new SpawnEggItem(dragon_vouivre, 0x120E18, 0xFF2030, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_vouivre, 0x120E18, 0xFF2030, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_vouivre_spawn_egg"));
 		elements.entities.add(() -> dragon_wyverne);
-		elements.items.add(() -> new SpawnEggItem(dragon_wyverne, 0x1A1E26, 0x9ADCFF, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_wyverne, 0x1A1E26, 0x9ADCFF, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_wyverne_spawn_egg"));
 		elements.entities.add(() -> dragon_dore);
-		elements.items.add(() -> new SpawnEggItem(dragon_dore, 0xC4922C, 0x8A1418, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_dore, 0xC4922C, 0x8A1418, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_dore_spawn_egg"));
 		elements.entities.add(() -> dragon_simoun);
-		elements.items.add(() -> new SpawnEggItem(dragon_simoun, 0x5A3420, 0xE07A2C, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_simoun, 0x5A3420, 0xE07A2C, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_simoun_spawn_egg"));
 	}
 

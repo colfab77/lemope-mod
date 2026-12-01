@@ -140,6 +140,11 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		return true;
 	}
 
+	/** Ne se pose jamais : il vole sans arret (seul, il plane au-dessus du sol). */
+	protected boolean volPermanent() {
+		return false;
+	}
+
 	/** Animation de mouvement imposee (escalade, saut...), ou null pour le choix normal. */
 	@Nullable
 	protected String animSpeciale() {
@@ -200,6 +205,8 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	}
 
 	public void setVole(boolean v) {
+		if (!v && volPermanent() && this.isAlive())
+			v = true;
 		if (v && !peutVoler())
 			return;
 		if (v != vole())
@@ -682,6 +689,10 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		}
 	}
 
+	/** Touche V du cavalier : capacite propre a chaque dragon (camouflage du Dragon de la Jungle...). */
+	public void capacite(PlayerEntity cavalier) {
+	}
+
 	/** Clic droit / R du cavalier : grand pouvoir. */
 	public void souffler() {
 		if (this.world.isRemote || this.recharge[1] > 0)
@@ -758,6 +769,8 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		if (getCombat() == PASSIF && isTamed() && this.getAttackTarget() != null)
 			this.setAttackTarget(null);
 		tickPouvoirs();
+		if (volPermanent() && !vole())
+			setVole(true);
 		if (this.ticksExisted % 40 == 0 && this.getHealth() < this.getMaxHealth() && this.hurtTime == 0 && this.getAttackTarget() == null)
 			this.heal(4);
 		if (this.isBeingRidden())
@@ -775,10 +788,51 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 			this.getNavigator().clearPath();
 			this.setMotion(0, this.getMotion().y, 0);
 		}
-		if (isTamed() && getMode() == SUIVRE_VOL && peutVoler())
+		if (isTamed() && (getMode() == SUIVRE_VOL || (volPermanent() && getMode() == SUIVRE)) && peutVoler())
 			suivreEnVol();
+		else if (volPermanent())
+			planer();
 		else if (vole() || this.hasNoGravity())
 			atterrir();
+	}
+
+	/** Vol permanent, seul : il plane a quelques blocs du sol, et tourne autour de sa cible s'il en a une. */
+	private void planer() {
+		this.fallDistance = 0;
+		this.setNoGravity(true);
+		LivingEntity cible = cibleSeul();
+		Vector3d m = this.getMotion();
+		if (cible != null && getMode() != RESTER) {
+			double a = this.ticksExisted * 0.03;
+			Vector3d but = cible.getPositionVec().add(Math.cos(a) * 11, 7, Math.sin(a) * 11);
+			Vector3d dir = but.subtract(this.getPositionVec());
+			double l = dir.length();
+			Vector3d voulu = l < 0.5 ? Vector3d.ZERO : dir.scale(Math.min(0.8, l * 0.2) / l);
+			this.setMotion(m.scale(0.8).add(voulu.scale(0.2)));
+			Vector3d regard = cible.getPositionVec().subtract(this.getPositionVec());
+			float yaw = (float) (MathHelper.atan2(regard.z, regard.x) * (180F / Math.PI)) - 90F;
+			this.rotationYaw = this.rotationYaw + MathHelper.clamp(MathHelper.wrapDegrees(yaw - this.rotationYaw), -8F, 8F);
+			this.renderYawOffset = this.rotationYaw;
+			this.rotationYawHead = this.rotationYaw;
+			return;
+		}
+		// hauteur voulue : 6 blocs au-dessus du sol (ou de l'eau)
+		BlockPos p = this.getPosition();
+		int sol = p.getY();
+		while (sol > 0 && p.getY() - sol < 24 && this.world.isAirBlock(new BlockPos(p.getX(), sol - 1, p.getZ())))
+			sol--;
+		double dy = (sol + 6) - this.getPosY();
+		double vy = MathHelper.clamp(dy * 0.05, -0.15, 0.15) + Math.sin(this.ticksExisted * 0.05) * 0.02;
+		double k = getMode() == RESTER ? 0.6 : 0.95;
+		this.setMotion(m.x * k, m.y * 0.6 + vy * 0.4, m.z * k);
+		// seul et sauvage, il derive doucement en planant
+		if (getMode() != RESTER && this.getNavigator().noPath() && this.rand.nextInt(120) == 0) {
+			float yaw = this.rotationYaw + (this.rand.nextFloat() - 0.5F) * 90F;
+			this.rotationYaw = yaw;
+			this.renderYawOffset = yaw;
+			double r = yaw * Math.PI / 180;
+			this.setMotion(this.getMotion().add(-Math.sin(r) * 0.25, 0, Math.cos(r) * 0.25));
+		}
 	}
 
 	private void atterrir() {

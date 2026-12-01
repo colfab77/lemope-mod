@@ -23,7 +23,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 
-import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.TribuRatsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.Random;
@@ -86,7 +86,7 @@ public class RatsTribu extends Lemopemodv2ModElements.ModElement {
 	}
 
 	private void oeuf(EntityType<?> t, String nom, int c1, int c2) {
-		elements.items.add(() -> new SpawnEggItem(t, c1, c2, new Item.Properties().group(MajbiomeItemGroup.tab)).setRegistryName(nom + "_spawn_egg"));
+		elements.items.add(() -> new SpawnEggItem(t, c1, c2, new Item.Properties().group(TribuRatsItemGroup.tab)).setRegistryName(nom + "_spawn_egg"));
 	}
 
 	@SubscribeEvent

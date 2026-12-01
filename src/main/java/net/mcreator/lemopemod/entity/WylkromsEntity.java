@@ -20,6 +20,7 @@ import net.minecraft.entity.EntityClassification;
 
 import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
+import net.mcreator.lemopemod.itemgroup.DragonsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /** Le Wylkroms : sorte de petit dragon quadrupede, apprivoisable, selle, petits coffres (pas de zone d'apparition : oeuf de creatif). Voir rat/MontureTribu. */
@@ -37,7 +38,7 @@ public class WylkromsEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, 0x6278C4, 0xEE682C, new Item.Properties().group(TributdestortuetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, 0x6278C4, 0xEE682C, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("wylkroms_spawn_egg"));
 	}
 
