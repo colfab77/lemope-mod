@@ -81,7 +81,7 @@ def pelages(dossier):
     for p in matieres.ORDRE_PELAGES:
         img, gl = peint(m, p, 'indigo')
         E.append((quads(m), [img], [gl], 35, -10, 'Pelage ' + p))
-    planche(os.path.join(dossier, 'fennecs_pelages.png'), E, 600, 760, 4)
+    planche(os.path.join(dossier, 'fennecs_pelages.png'), E, 500, 700, 6)
 
 
 if __name__ == '__main__':
@@ -102,8 +102,7 @@ def scorpions(dossier):
     for car in scorpion.SOUCHES:
         m = scorpion.build()
         img, gl = peint(m, car=car)
-        for n, y, p in (('trois quarts', 35, -20), ('profil', 90, -4)):
-            E.append((quads(m), [img], [gl], y, p, 'Scorpion %s (sauvage) - %s' % ("d'os" if car == 'os' else 'de braise', n)))
+        E.append((quads(m), [img], [gl], 35, -20, 'Scorpion ' + car))
     planche(os.path.join(dossier, 'scorpions.png'), E, 800, 640, 2)
 
 
@@ -114,8 +113,10 @@ def chef_monte(dossier, car='braise'):
     i1, g1 = peint(sc, car=car)
     i2, g2 = peint(ch, *VAR['chef'], car=car)
     # le chef assis (jambes un peu ecartees) : pose simple
-    pose = {'cuisse_l': (-70, 0, -20, 0, 0, 0), 'cuisse_r': (-70, 0, 20, 0, 0, 0), 'tibia_l': (60, 0, 0, 0, 0, 0), 'tibia_r': (60, 0, 0, 0, 0, 0)}
-    q = quads(sc, 0) + quads(ch, 1, pose, dy=scorpion.SIEGE_Y - 9.0, dz=scorpion.SIEGE_Z)
+    import anim_fennec
+    pose = anims.pose(anim_fennec.build()['monte'], 0)
+    # en jeu : siege a 0.42 bloc + decalage du fennec -0.30 -> pieds a 0.12 bloc ; 0.22 bloc vers l'avant
+    q = quads(sc, 0) + quads(ch, 1, pose, dy=0.12 * 16, dz=-0.22 * 16)
     E = [(q, [i1, i2], [g1, g2], y, p, 'Chef de caravane sur scorpion de %s - %s' % (car, n)) for n, y, p in
          (('trois quarts', 35, -16), ('profil', 90, -4), ('face', -20, -10), ('dos', 210, -18))]
     planche(os.path.join(dossier, 'chef_scorpion_%s.png' % car), E, 900, 760, 2)
@@ -131,3 +132,24 @@ def oreilles(dossier):
         for vue, y, p in (('trois quarts', 35, -10), ('profil', 90, -4), ('face', 0, -6)):
             rows.append((q, [img], [gl], y, p, '%s - %s' % (nom, vue)))
     planche(os.path.join(dossier, 'oreilles_3_options.png'), rows, 640, 640, 3)
+
+
+def queue(dossier):
+    import scorpion
+    m = scorpion.build()
+    img, gl = peint(m, car='os')
+    E = [(quads(m), [img], [gl], y, p, n) for n, y, p in (('profil', 90, -4), ('dessus', 60, -50), ('arriere', 160, -20))]
+    planche(os.path.join(dossier, 'scorpion_queue.png'), E, 800, 640, 3)
+
+
+def allures(dossier, cl='eclaireur'):
+    import anim_fennec
+    A = anim_fennec.build()
+    m = fennec.build(cl)
+    img, gl = peint(m, *VAR[cl])
+    E = []
+    for nom in ('walk', 'run'):
+        L = A[nom]['animation_length']
+        for k in range(4):
+            E.append((quads(m, 0, anims.pose(A[nom], L * k / 4)), [img], [gl], 90, -4, '%s  t=%.2f' % ('marche' if nom == 'walk' else 'course', L * k / 4)))
+    planche(os.path.join(dossier, 'fennec_allures.png'), E, 480, 620, 4)

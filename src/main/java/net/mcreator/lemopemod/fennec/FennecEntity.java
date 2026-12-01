@@ -42,6 +42,20 @@ public abstract class FennecEntity extends RatTribuEntity {
 	private int fuite;
 	private int prochaineEmbuscade;
 
+	/** 6 pelages (sable, cendre, rouille, nuit, albinos, braise) x 3 tissus. */
+	public static final int NB_VARIANTES_FENNEC = 18;
+
+	@Override
+	protected int nbVariantes() {
+		return NB_VARIANTES_FENNEC;
+	}
+
+	/** Assis sur la selle du scorpion (le bassin du fennec est a 11 px du sol). */
+	@Override
+	public double getYOffset() {
+		return this.getRidingEntity() instanceof Scorpion ? -0.30D : super.getYOffset();
+	}
+
 	protected FennecEntity(EntityType<? extends MonsterEntity> type, World world) {
 		super(type, world);
 		this.experienceValue = 7;
@@ -71,13 +85,43 @@ public abstract class FennecEntity extends RatTribuEntity {
 		return super.memeCamp(e);
 	}
 
+	/** Celui qui a frappe le clan : chaque fennec appele s'en souvient un moment (il ne lache pas la cible). */
+	@Nullable
+	private LivingEntity ennemi;
+	private int colere;
+
 	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
-		for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(24, 8, 24)))
-			if (f != this && f.sauvage() && f.getAttackTarget() == null)
-				f.setAttackTarget(agresseur);
+		if (this.fuite == 0 && this.sauvage()) {
+			this.ennemi = agresseur;
+			this.colere = 400;
+		}
+		boolean alerte = false;
+		for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(32, 10, 32))) {
+			if (f == this || !f.sauvage() || f.memeCamp(agresseur))
+				continue;
+			LivingEntity t = f.getAttackTarget();
+			if (t == agresseur || (t != null && t.isAlive() && t instanceof PlayerEntity))
+				continue;
+			f.rejoindreLeCombat(agresseur);
+			alerte = true;
+		}
+		if (alerte)
+			this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_FOX_SCREECH, net.minecraft.util.SoundCategory.HOSTILE, 1.6F, 1.1F);
+	}
+
+	/** Appele par un frere de clan : il fond sur l'agresseur et le garde en memoire 20 s. */
+	public void rejoindreLeCombat(LivingEntity agresseur) {
+		this.ennemi = agresseur;
+		this.colere = 400;
+		this.fuite = 0;
+		this.setRevengeTarget(agresseur);
+		this.setAttackTarget(agresseur);
+		if (this.world instanceof ServerWorld)
+			((ServerWorld) this.world).spawnParticle(ParticleTypes.ANGRY_VILLAGER, this.getPosX(), this.getPosY() + this.getHeight() + 0.3, this.getPosZ(), 2,
+					0.2, 0.1, 0.2, 0);
 	}
 
 	// ------------------------------------------------------------------ richesses et embuscades
@@ -101,6 +145,16 @@ public abstract class FennecEntity extends RatTribuEntity {
 		super.livingTick();
 		if (this.world.isRemote)
 			return;
+		if (this.colere > 0) {
+			this.colere--;
+			LivingEntity e = this.ennemi;
+			if (e == null || !e.isAlive() || e.getDistanceSq(this) > 48 * 48
+					|| (e instanceof PlayerEntity && (((PlayerEntity) e).isCreative() || e.isSpectator()))) {
+				this.colere = 0;
+				this.ennemi = null;
+			} else if (this.getAttackTarget() == null && this.fuite == 0)
+				this.setAttackTarget(e);
+		}
 		if (this.fuite > 0) {
 			this.fuite--;
 			this.setAttackTarget(null);

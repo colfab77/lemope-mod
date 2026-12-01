@@ -18,13 +18,15 @@ PELAGES = {
     'cendre': ((150, 140, 132), (98, 90, 86), (210, 204, 196), (196, 156, 150), (30, 26, 28)),
     'rouille': ((196, 118, 70), (132, 70, 42), (236, 210, 176), (220, 150, 130), (40, 26, 22)),
     'nuit': ((96, 76, 64), (56, 44, 40), (186, 168, 146), (170, 120, 112), (226, 214, 196)),
+    'albinos': ((234, 226, 214), (206, 196, 182), (250, 246, 240), (238, 168, 170), (196, 184, 172)),
+    'braise': ((74, 62, 60), (40, 34, 36), (160, 126, 104), (210, 96, 60), (236, 110, 40)),
 }
 TISSUS = {
     'indigo': (46, 52, 92),
     'sang': (104, 30, 34),
     'ocre': (170, 120, 60),
 }
-ORDRE_PELAGES = ['sable', 'cendre', 'rouille', 'nuit']
+ORDRE_PELAGES = ['sable', 'cendre', 'rouille', 'nuit', 'albinos', 'braise']
 ORDRE_TISSUS = ['indigo', 'sang', 'ocre']
 
 NOUVEAU = {
@@ -54,6 +56,8 @@ CARAPACES = {
     'os': ((226, 216, 190), (164, 150, 122), (92, 78, 64), (200, 188, 160), (70, 60, 52), (120, 230, 255), False),
     'braise': ((46, 40, 42), (24, 20, 24), (70, 30, 20), (66, 46, 40), (30, 24, 26), (255, 150, 40), True),
     'sable': ((198, 158, 96), (134, 98, 56), (84, 60, 40), (220, 196, 150), (60, 40, 30), (255, 210, 90), False),
+    # nuit : chitine bleu-noir, fissures et dard turquoise
+    'nuit': ((40, 46, 70), (20, 22, 38), (36, 56, 76), (58, 64, 88), (20, 22, 30), (90, 255, 230), True, (60, 230, 220)),
 }
 
 
@@ -70,8 +74,9 @@ def variante(pelage, tissu):
 
 
 def carapace(nom):
-    sh, dk, jt, be, st, ey, _ = CARAPACES[nom]
+    sh, dk, jt, be, st, ey = CARAPACES[nom][:6]
     P = texture.PAL
+    P['s_ember'] = CARAPACES[nom][7] if len(CARAPACES[nom]) > 7 else (255, 120, 30)
     P['s_shell'], P['s_shell_dark'], P['s_joint'], P['s_belly'], P['s_sting'], P['s_eye'] = sh, dk, jt, be, st, ey
     P['s_dard'] = st
     ETAT['carapace'] = nom

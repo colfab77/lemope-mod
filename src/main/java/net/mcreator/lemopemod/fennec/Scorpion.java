@@ -18,6 +18,12 @@ import net.minecraft.entity.Entity;
 
 import net.mcreator.lemopemod.rat.MontureTribu;
 
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.player.PlayerEntity;
 import javax.annotation.Nullable;
 
 /**
@@ -26,7 +32,8 @@ import javax.annotation.Nullable;
  * Sauvage, il est nu et neutre ; viande = apprivoisement (comme le Belbe), selle = monture, coffre = sacoches et cage.
  */
 public class Scorpion extends MontureTribu {
-	public static final int OS = 0, BRAISE = 1;
+	/** 0 = os, 1 = braise, 2 = sable dore, 3 = nuit (carapace bleu-noir, yeux turquoise). */
+	public static final int OS = 0, BRAISE = 1, SABLE = 2, NUIT = 3, NB_SOUCHES = 4;
 
 	public Scorpion(EntityType<? extends MonsterEntity> type, World world) {
 		super(type, world);
@@ -42,7 +49,7 @@ public class Scorpion extends MontureTribu {
 	public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
 			@Nullable CompoundNBT tag) {
 		ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
-		setVariante(this.rand.nextInt(2));
+		setVariante(this.rand.nextInt(NB_SOUCHES));
 		return r;
 	}
 
@@ -59,7 +66,16 @@ public class Scorpion extends MontureTribu {
 
 	@Override
 	public String nomFamilier() {
-		return braise() ? "Ton scorpion de braise" : "Ton scorpion d'os";
+		switch (getVariante()) {
+		case BRAISE:
+			return "Ton scorpion de braise";
+		case SABLE:
+			return "Ton scorpion des sables";
+		case NUIT:
+			return "Ton scorpion de nuit";
+		default:
+			return "Ton scorpion d'os";
+		}
 	}
 
 	@Override
@@ -69,7 +85,41 @@ public class Scorpion extends MontureTribu {
 
 	@Override
 	protected double siege() {
-		return 0.82D;
+		return 0.42D;
+	}
+
+	// ------------------------------------------------------------------ deux places : le conducteur, et un passager en croupe (sans sacoches)
+	@Override
+	protected boolean canFitPassenger(Entity passager) {
+		return this.getPassengers().size() < (aCoffre() ? 1 : 2);
+	}
+
+	@Override
+	public void updatePassenger(Entity passager) {
+		if (!this.isPassenger(passager))
+			return;
+		int i = this.getPassengers().indexOf(passager);
+		float r = this.renderYawOffset * ((float) Math.PI / 180F);
+		double avance = i == 0 ? 0.22D : -0.42D;
+		passager.setPosition(this.getPosX() - MathHelper.sin(r) * avance, this.getPosY() + this.getMountedYOffset() + passager.getYOffset() + (i == 0 ? 0 : 0.04D),
+				this.getPosZ() + MathHelper.cos(r) * avance);
+	}
+
+	@Override
+	public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
+		if (!sauvage() && aSelle() && this.isBeingRidden() && joueur.getHeldItem(main).isEmpty() && !joueur.isSecondaryUseActive()
+				&& !this.isPassenger(joueur)) {
+			if (!this.world.isRemote) {
+				if (canFitPassenger(joueur)) {
+					joueur.rotationYaw = this.rotationYaw;
+					joueur.startRiding(this);
+				} else
+					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY
+							+ (aCoffre() ? "La cage et les sacoches prennent la place du passager." : "Il n'y a plus de place.")), true);
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
+		}
+		return super.func_230254_b_(joueur, main);
 	}
 
 	/** Pinces puis dard : venin (os) ou brulure (braise). */

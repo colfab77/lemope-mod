@@ -353,11 +353,6 @@ public class FennecsClasses {
 		}
 
 		@Override
-		public double getYOffset() {
-			return 0.0D;
-		}
-
-		@Override
 		protected float getSoundPitch() {
 			return 0.8F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.1F;
 		}
