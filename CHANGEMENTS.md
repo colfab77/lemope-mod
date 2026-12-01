@@ -704,3 +704,17 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
     réglable dans les commandes) active ou coupe le camouflage. Sauvage, il se camoufle toujours en chasse ;
   - nouvelles membranes de flanc (côtes en éventail, comme un lézard volant) repliées le long du corps ;
   - en l'air, garder la touche de saut enfoncée : il écarte les pattes, déploie ses membranes et plane (nouvelle animation).
+
+## Nouveau peuple : le clan des fennecs
+- Nomades du désert (Désert de braises blanches et Dunes sans fin), **neutres** : ils n'attaquent que si on les frappe,
+  mais certains tendent des **embuscades** (ils jaillissent des dunes) et peuvent **voler un objet** puis s'enfuir
+  (on le récupère en les battant).
+- Cinq métiers, chacun avec sa tenue et son arme : **éclaireur** (vue très longue), **pisteur**, **trappeur**, **marchand**
+  et **chef** de caravane. 12 variantes de pelage et de tissu.
+- **Scorpion géant** (variantes **d'os** et **de braise**, dard lumineux) : sauvage sans selle ; s'apprivoise à la viande,
+  se selle, porte un coffre et deux cavaliers. Le chef peut apparaître monté dessus.
+- **Cage de capture** : affaiblir un monstre (un tiers de sa vie), clic droit pour l'enfermer vivant, clic droit sur un bloc pour le relâcher.
+- **Marchand fennec** : achète les bêtes en cage (émeraudes), vend des cages (3 émeraudes) et, accroupi, des œufs de scorpion (24 émeraudes).
+- Nouvel onglet créatif **Clan des fennecs** avec tous les œufs.
+- Modèles faits en code (outils/fennecs) : bords biseautés, pièces inclinées, oreilles à la manière de Hytale (pavé fin dont la
+  texture découpe la forme + touffe de poils en feuille).

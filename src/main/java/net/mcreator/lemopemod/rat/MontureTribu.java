@@ -88,6 +88,12 @@ public class MontureTribu extends RatTribuEntity {
 		return this.dataManager.get(COFFRE);
 	}
 
+	/** Equipe la bete (monture d'un chef sauvage, oeuf de la tribu...). */
+	public void poserSelle(boolean coffre) {
+		this.dataManager.set(SELLE, true);
+		this.dataManager.set(COFFRE, coffre);
+	}
+
 	@Override
 	public void writeAdditional(CompoundNBT nbt) {
 		super.writeAdditional(nbt);
@@ -190,7 +196,7 @@ public class MontureTribu extends RatTribuEntity {
 				if (this.rand.nextInt(3) == 0) {
 					apprivoiser(joueur);
 					particules(ParticleTypes.HEART, 12);
-					dire(joueur, TextFormatting.GREEN + "Belbe apprivoisé ! " + TextFormatting.WHITE + conseilApprivoise());
+					dire(joueur, TextFormatting.GREEN + nomEspece() + " apprivoisé ! " + TextFormatting.WHITE + conseilApprivoise());
 				} else {
 					particules(ParticleTypes.SMOKE, 8);
 					dire(joueur, TextFormatting.YELLOW + "Il hésite encore… offre-lui un autre morceau de viande.");
@@ -201,7 +207,7 @@ public class MontureTribu extends RatTribuEntity {
 		// 2. Le Belbe de quelqu'un d'autre
 		if (!isOwner(joueur)) {
 			if (serveur)
-				dire(joueur, TextFormatting.GRAY + "Ce Belbe appartient à quelqu'un d'autre.");
+				dire(joueur, TextFormatting.GRAY + "Ce " + nomEspece() + " appartient à quelqu'un d'autre.");
 			return ActionResultType.func_233537_a_(!serveur);
 		}
 		// 3. Mon Belbe : soigner, seller, equiper de coffres, ouvrir les coffres, monter
@@ -227,7 +233,7 @@ public class MontureTribu extends RatTribuEntity {
 		if (objet.getItem() == Items.CHEST && !aCoffre() && accepteCoffre()) {
 			if (serveur) {
 				if (!aSelle()) {
-					dire(joueur, TextFormatting.YELLOW + "Il faut d'abord seller ce Belbe.");
+					dire(joueur, TextFormatting.YELLOW + "Il faut d'abord seller ce " + nomEspece() + ".");
 				} else {
 					this.dataManager.set(COFFRE, true);
 					if (!joueur.abilities.isCreativeMode)
@@ -241,9 +247,9 @@ public class MontureTribu extends RatTribuEntity {
 		if (joueur.isSecondaryUseActive() && objet.isEmpty()) {
 			if (aCoffre()) {
 				if (serveur)
-					CoffreCarrosse.ouvrir(joueur, this, "Petits coffres du Belbe");
+					CoffreCarrosse.ouvrir(joueur, this, "Petits coffres du " + nomEspece());
 			} else if (serveur) {
-				dire(joueur, TextFormatting.GRAY + "Ce Belbe ne porte pas de coffres (selle, puis un coffre en main).");
+				dire(joueur, TextFormatting.GRAY + "Ce " + nomEspece() + " ne porte pas de coffres (selle, puis un coffre en main).");
 			}
 			return ActionResultType.func_233537_a_(!serveur);
 		}
@@ -266,6 +272,11 @@ public class MontureTribu extends RatTribuEntity {
 	/** Faux pour les montures de course : une selle, jamais de coffres. */
 	protected boolean accepteCoffre() {
 		return true;
+	}
+
+	/** Nom de l'espece dans les messages (« Belbe apprivoisé ! »). */
+	protected String nomEspece() {
+		return "Belbe";
 	}
 
 	protected String conseilApprivoise() {
@@ -506,6 +517,11 @@ public class MontureTribu extends RatTribuEntity {
 		@Override
 		protected boolean coureur() {
 			return true;
+		}
+
+		@Override
+		protected String nomEspece() {
+			return "Dromaxe";
 		}
 
 		@Override
