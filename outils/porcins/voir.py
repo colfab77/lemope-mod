@@ -108,3 +108,36 @@ if __name__ == '__main__':
                  for n, t in ((0, 'traineau de guerre'), (1, 'traineau de raid'), (2, 'traineau de butin'))],
                 larg=900, haut=700)
         vues(os.path.join(d, 'traineau_vues.png'), traineau.build(1), lambda: MP.traineau('sang', 'brun'), 'Traineau de guerre', larg=900, haut=700)
+    # ------------------------------------------------------------------ v2 : les Hures
+    import hure
+
+    def hp(p):
+        return lambda: MP.hure(p)
+    if 'hures' in what:
+        planche(os.path.join(d, 'hures.png'),
+                [(hure.build(r), hp(MP.LES_HURES[i % 4]), hure.RANGS[r][5], None) for i, r in enumerate(hure.CLASSES)])
+    if 'hures_b' in what:
+        planche(os.path.join(d, 'hures_configs.png'),
+                [(hure.build(r, '_b'), hp(MP.LES_HURES[(i + 2) % 4]), '%s (%s)' % (hure.RANGS[r][5], hure.CONFIGS[r][1]), None)
+                 for i, r in enumerate(hure.CLASSES)])
+    for w in what:
+        if w.startswith('hvues:'):
+            r, _, c = w[6:].partition(',')
+            c = '_b' if c else ''
+            vues(os.path.join(d, 'hure_' + r + c + '_vues.png'), hure.build(r, c), hp('rose'), hure.RANGS[r][5])
+        if w.startswith('hpelages:'):
+            r = w[9:]
+            planche(os.path.join(d, 'hure_' + r + '_pelages.png'), [(hure.build(r), hp(p), 'peau ' + p, None) for p in MP.LES_HURES])
+    if 'verrat' in what:
+        import verrat
+        planche(os.path.join(d, 'verrat_configs.png'),
+                [(verrat.build(n), hp(MP.LES_HURES[n]), t, None) for n, t in ((0, 'sauvage'), (1, 'selle de guerre'), (2, 'barde lourde, trophees'))],
+                larg=900, haut=760)
+        vues(os.path.join(d, 'verrat_vues.png'), verrat.build(1), hp('brun'), 'Verrat monstre', larg=800, haut=760)
+    if 'mammouth' in what:
+        import mammouth
+        lp = lambda p: lambda: MP.laine_guerre(p)  # noqa: E731
+        planche(os.path.join(d, 'mammouth_configs.png'),
+                [(mammouth.build(n), lp(MP.LAINES[n]), t, None) for n, t in ((0, 'sauvage'), (1, 'structure de guerre'), (2, 'tambours, brasero, cargaison'))],
+                larg=1000, haut=1000)
+        vues(os.path.join(d, 'mammouth_vues.png'), mammouth.build(2), lp('brun'), 'Mammouth de guerre', larg=900, haut=900)

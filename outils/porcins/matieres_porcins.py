@@ -13,6 +13,7 @@ On garde celles des felins (metaux, mailles, tissus, fourrure de manteau, crinie
 - p_frost : givre et glacons (gris-bleu translucide) ;
 - p_paint : peinture de guerre (ocre rouge), p_ember : braises.
 """
+import math
 import numpy as np
 import outils_porcins  # noqa: F401
 import texture
@@ -137,6 +138,8 @@ def paint_face(img, glow, c, f, u, v, w, h):
     mat = c.mat
     if mat in METAUX:
         return _fer(img, c, f, u, v, w, h)
+    if mat in PEAUX:
+        return _peau(img, c, f, u, v, w, h)
     if mat not in NOUVEAU:
         return _avant(img, glow, c, f, u, v, w, h)
     P = texture.PAL
@@ -263,6 +266,90 @@ def _fer(img, c, f, u, v, w, h):
         col = np.where(riv[..., None], np.array([170, 160, 150.0]), col)
     rouille = noise2(w, h, c.seed * 9 + 2, 3.0) > 0.86
     col = np.where(rouille[..., None], col * 0.75 + np.array([70, 34, 18.0]) * 0.25, col)
+    img[v:v + h, u:u + w, :3] = np.clip(col, 0, 255)
+    img[v:v + h, u:u + w, 3] = 255
+
+
+# ====================================================================== v2 : les Hures (porcins monstrueux)
+#   peau, peau sombre (dos), ventre, oreille, bout, soies, groin, defense, peinture de guerre
+HURES = {
+    'rose': ((178, 128, 114), (132, 90, 82), (198, 156, 138), (204, 132, 124), (60, 40, 40), (44, 32, 30), (196, 122, 116), (232, 220, 188), (36, 34, 38)),
+    'cendre': ((118, 118, 104), (80, 80, 72), (148, 146, 130), (170, 118, 112), (36, 34, 32), (30, 28, 26), (150, 118, 112), (226, 214, 178), (168, 38, 28)),
+    'brun': ((128, 88, 64), (86, 58, 42), (158, 118, 90), (178, 112, 100), (40, 28, 22), (32, 24, 20), (164, 104, 96), (230, 214, 170), (220, 212, 192)),
+    'noir': ((74, 66, 66), (46, 40, 42), (104, 94, 90), (146, 98, 98), (22, 20, 20), (16, 14, 16), (124, 92, 94), (216, 200, 160), (184, 48, 30)),
+}
+LES_HURES = ['rose', 'cendre', 'brun', 'noir']
+PEAUX = ('h_skin', 'h_dark', 'h_belly')
+texture.PAL.update({'h_skin': (178, 128, 114), 'h_dark': (132, 90, 82), 'h_belly': (198, 156, 138), 'h_paint': (168, 38, 28)})
+
+
+def hure(pelage):
+    """Pelage d'une Hure (v2) ou d'un verrat monstre : peau nue, soies noires, yeux rouges."""
+    peau, dos, ventre, oreille, bout, soies, groin, defense, peinture = HURES[pelage]
+    _clan()
+    P = texture.PAL
+    P['h_skin'], P['h_dark'], P['h_belly'], P['h_paint'] = peau, dos, ventre, peinture
+    P['f_fur'] = tuple(int(a * 0.6 + b * 0.4) for a, b in zip(soies, dos))
+    P['f_fur_dark'] = soies
+    P['f_fur_light'] = tuple(int(a * 0.5 + b * 0.5) for a, b in zip(soies, ventre))
+    P['f_ear_in'], P['f_tip'] = oreille, bout
+    P['c_mane'] = P['c_mane_tuft'] = P['p_bristle'] = soies
+    P['p_snout'] = groin
+    P['p_tusk'] = defense
+    P['p_wool'] = (70, 54, 44)
+    P['p_paint'] = peinture
+    P['p_skin'] = tuple(int(x * 0.85) for x in dos)
+    P['f_eye'] = P['p_eye'] = (255, 46, 24)
+    P['f_nose'] = (50, 30, 30)
+    # equipement plus brut que la v1 : fer noirci et rouille, chiffons rouge sang
+    P['c_metal'], P['c_metal2'] = (72, 70, 72), (54, 50, 52)
+    P['c_cloth'] = P['c_tabard'] = P['c_cape'] = (110, 28, 22)
+    P['c_cloth2'] = (52, 46, 40)
+    P['c_fur_cape'] = (58, 46, 38)
+    ETAT['peuple'], ETAT['pelage'] = 'hure', pelage
+
+
+def laine_guerre(pelage):
+    """Mammouth de guerre (v2) : la laine du mastodonte, des yeux rouges."""
+    laine(pelage)
+    texture.PAL['f_eye'] = texture.PAL['p_eye'] = (255, 46, 24)
+
+
+def _peau(img, c, f, u, v, w, h):
+    """Peau nue et epaisse : marbrures, cicatrices claires, quelques poils raides, peinture de guerre en griffes."""
+    P = texture.PAL
+    rng = np.random.RandomState((c.seed * 11 + sum(ord(x) for x in f) * 7) % 2**31)
+    base = np.array(P[c.mat], float)
+    yy, xx = np.mgrid[0:h, 0:w]
+    gy = yy / max(1, h - 1)
+    side = f in SIDE
+    n1 = noise2(w, h, c.seed * 17 + 2, 4)
+    n2 = noise2(w, h, c.seed * 5 + 11, 1.6)
+    col = np.repeat(base[None, None, :], h, 0).repeat(w, 1)
+    shade = 1.0 + (n1 - 0.5) * 0.12
+    shade = shade + (0.08 - gy * 0.18 if side else (0.1 if f == 'up' else -0.16))
+    col = np.where((n2 > 0.7)[..., None], col * 0.9, col)                         # marbrures
+    col = col * shade[..., None]
+    if min(w, h) >= 6 and c.mat != 'h_belly':
+        for _ in range(rng.randint(0, 3)):
+            x0, y0 = rng.randint(0, w), rng.randint(0, h)
+            ang = rng.uniform(0, math.pi)
+            L = rng.randint(3, max(4, min(w, h)))
+            for t in range(L):
+                x = int(round(x0 + math.cos(ang) * t)); y = int(round(y0 + math.sin(ang) * t))
+                if 0 <= x < w and 0 <= y < h:
+                    col[y, x] = np.clip(base * 1.25 + 24, 0, 255)
+                    if y + 1 < h:
+                        col[y + 1, x] = col[y + 1, x] * 0.8
+    if c.mat == 'h_skin' and f in ('north', 'south') and w >= 7 and h >= 6 and rng.rand() < 0.5:
+        # trois griffes de peinture de guerre
+        x0 = rng.randint(1, max(2, w - 5))
+        for i in range(3):
+            xs = x0 + i * 2 + (gy * 1.5).astype(int)
+            m = (xx == xs) & (gy > 0.15) & (gy < 0.85)
+            col = np.where(m[..., None], np.array(P['h_paint'], float), col)
+    poils = rng.rand(h, w) > 0.993
+    col = np.where(poils[..., None], np.array(P['p_bristle'], float), col)
     img[v:v + h, u:u + w, :3] = np.clip(col, 0, 255)
     img[v:v + h, u:u + w, 3] = 255
 
