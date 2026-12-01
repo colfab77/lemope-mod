@@ -190,7 +190,7 @@ public abstract class KoboldEntity extends RatTribuEntity {
 			if (r instanceof KoboldEntity)
 				k++;
 			if (centre.world instanceof ServerWorld)
-				((ServerWorld) centre.world).spawnParticle(ParticleTypes.SNOWFLAKE, r.getPosX(), r.getPosY() + r.getHeight(), r.getPosZ(), 8, 0.3, 0.3, 0.3,
+				((ServerWorld) centre.world).spawnParticle(ParticleTypes.ITEM_SNOWBALL, r.getPosX(), r.getPosY() + r.getHeight(), r.getPosZ(), 8, 0.3, 0.3, 0.3,
 						0.02);
 		}
 		centre.world.playSound(null, centre.getPosition(), SoundEvents.ENTITY_WOLF_HOWL, SoundCategory.NEUTRAL, 1.6F, 0.8F);

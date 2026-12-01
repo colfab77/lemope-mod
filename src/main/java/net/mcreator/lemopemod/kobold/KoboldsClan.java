@@ -80,7 +80,7 @@ public class KoboldsClan extends Lemopemodv2ModElements.ModElement {
 			ok |= new ResourceLocation("lemopemodv2", b).equals(event.getName());
 		if (!ok)
 			return;
-		MobSpawnInfo.Builder s = event.getSpawns();
+		net.minecraftforge.common.world.MobSpawnInfoBuilder s = event.getSpawns();
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(chasseur, 6, 2, 3));
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(guerrier, 5, 1, 3));
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(chaman, 2, 1, 1));
