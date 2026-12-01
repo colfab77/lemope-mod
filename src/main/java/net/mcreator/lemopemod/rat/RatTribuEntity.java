@@ -302,6 +302,11 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		return super.func_230254_b_(joueur, main);
 	}
 
+	/** Immobile (un fennec tapi dans le sable) : il ne se promene pas. */
+	protected boolean immobile() {
+		return false;
+	}
+
 	/** Un animal sauvage de cette espece attaque-t-il de lui-meme les joueurs (les rats oui, le Belbe non) ? */
 	protected boolean agressif() {
 		return true;
@@ -370,7 +375,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		this.goalSelector.addGoal(6, new WaterAvoidingRandomWalkingGoal(this, 0.8) {
 			@Override
 			public boolean shouldExecute() {
-				return (sauvage() || getMode() == 3) && !isBeingRidden() && super.shouldExecute();
+				return (sauvage() || getMode() == 3) && !isBeingRidden() && !immobile() && super.shouldExecute();
 			}
 		});
 		this.goalSelector.addGoal(7, new LookAtGoal(this, PlayerEntity.class, 10F));

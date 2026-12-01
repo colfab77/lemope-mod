@@ -66,13 +66,26 @@ def char(m, niveau=1):
     lame(m, 'mat', [0, 60.0, -6.0], 0.3, 3.0, 5.0, 'c_sail', rot=(0, 0, 0))                          # flamme en tete de mat
     m.bone('voile', 'mat', [0, 14.0, -5.6])
     m.segment('voile', [0, 14.0, -5.6], [0, -0.02, 1], 26.0, 1.2, 1.2, 's_wood')                    # bome
-    # voile triangulaire en bandes : large en bas, pointue en haut (la toile reste fine, de cote)
+    # voile triangulaire en bandes, usee : bord libre dechiquete, bandes un peu de travers (la toile pend),
+    # pieces rapiecees cousues par-dessus, ligatures de corde au mat ; la toile reste fine, de cote
     hb = 5.6
+    usure = [0.0, -1.6, 0.8, -2.4, 0.4, -1.2, -0.6, 0.2]
+    pente = [0, 1.2, -0.8, 1.6, -1.0, 0.6, 2.2, -1.4]
     for k in range(8):
         y = 15.0 + k * hb
-        L = 25.0 * (1 - k / 8.4)
-        m.cube('voile', [-0.25, y, -5.2], [0.5, hb + 0.2, L], 'c_sail')
+        L = 25.0 * (1 - k / 8.4) + usure[k]
+        m.cube('voile', [-0.25, y, -5.2], [0.5, hb + 0.2, L], 'c_sail', pivot=[0, y, -5.2], rotation=[pente[k], 0, 0])
+    # pieces rapiecees (autre toile, cousue en relief des deux cotes)
+    for (y, z, hh, ll) in ((19.0, 4.0, 4.6, 6.0), (31.5, -1.0, 3.6, 5.0), (40.0, 2.4, 3.0, 3.6)):
+        m.cube('voile', [-0.45, y, z], [0.9, hh, ll], 'c_patch')
+    # lambeaux qui pendent du bord libre
+    for (y, z, ll) in ((16.0, 19.6, 4.0), (27.0, 13.8, 3.2), (38.5, 7.6, 2.6)):
+        m.segment('voile', [0, y, z], [0, -1, 0.35], ll, 0.2, 1.4, 'c_sail')
     m.segment('voile', [0, 15.0, 19.4], [0, 1, -0.53], 47.0, 0.4, 0.4, 's_strap')                  # chute (bord libre)
+    # ligatures de corde qui tiennent la voile au mat, et un hauban
+    for k in range(6):
+        m.cube('mat', [-1.0, 17.0 + k * 7.0, -6.8], [2.0, 0.8, 2.0], 'c_rope')
+    m.segment('mat', [0, 56.0, -6.0], [0, -1, -0.62], 50.0, 0.3, 0.3, 'c_rope')
     if niveau >= 2:
         cargo(m)
 

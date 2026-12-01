@@ -15,8 +15,11 @@ from scarabee import voute
 
 SKINS = ['dune', 'os', 'braise', 'rouille']
 R0 = 13.0
-N = 7
+N = 14
 H = 10.0
+PLI = 3.0          # courbure de repos par anneau (degres)
+PLI_TETE = 40.0
+RAYONS = [0.6, 0.76, 0.88, 0.96] + [1.0 - 0.012 * k for k in range(N - 4)]
 Z0 = 0.0           # la base (au sol) dans le repere couche ; le corps s'etend vers -Z
 
 
@@ -33,8 +36,8 @@ def ver(m):
     for k in range(N):
         za = Z0 - k * H                 # debut de l'anneau (cote base)
         nom = 'anneau%d' % (k + 1)
-        m.bone(nom, par, [0, 0, za], [90, 0, 0] if k == 0 else [-5, 0, 0])
-        r = R0 * (1.0 - 0.025 * k)
+        m.bone(nom, par, [0, 0, za], [90, 0, 0] if k == 0 else [-PLI, 0, 0])
+        r = R0 * RAYONS[k]
         zs = za + (6.0 if k == 0 else 0.6)
         ovoide(m, nom, [0, 0, zs], [0, 0, za - H - 0.4], r, 'w_skin', n=2, ep=1.0, bouts=0.88)
         # cuirasse dorsale (le dos = +Y couche = l'arriere une fois dresse) : plaques en voute
@@ -42,9 +45,14 @@ def ver(m):
             voute(m, nom, s, 0.0, 0.0, r + 1.6, 18, 90, 3, 2.4, za - H + 0.2, H + 0.4, 'w_plate')
         # epine sur la crete, pointee vers le haut et l'arriere
         m.horn(nom, [0, r + 2.6, za - H * 0.55], [0, 1, -0.7], 7.0 - k * 0.35, 3.0, 'w_teeth', bend=(0, -0.1, -0.25), parts=3)
+        if k % 2 == 1 and k > 1:      # rangees d'epines laterales
+            for sd in (1, -1):
+                m.horn(nom, [sd * (r + 0.6), r * 0.35, za - H * 0.5], [sd, 0.45, -0.25], 4.2, 2.0, 'w_teeth', bend=(0, -0.05, -0.2), parts=2)
+        if k == 0:                    # queue en pointe (sous le sable quand il se dresse)
+            m.horn(nom, [0, 0, zs - 1.0], [0, -0.15, 1], 16.0, r * 1.5, 'w_plate', bend=(0, 0.1, 0), parts=4)
         par = nom
     # ---------------------------------------------------------------- tete : capsule blindee plus large que le corps
-    m.bone('tete', par, [0, 0, Z0 - N * H], [-62, 0, 0])
+    m.bone('tete', par, [0, 0, Z0 - N * H], [-PLI_TETE, 0, 0])
     h = 'tete'
     Rt = 14.5
     zt = Z0 - N * H

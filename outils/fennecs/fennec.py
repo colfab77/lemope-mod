@@ -14,7 +14,7 @@ from dragon import box, P
 from formes import chanfrein, lame, fuseau, effile
 
 OREILLE = ['pave']  # 'plans' (deux feuilles), 'rect' (pave seul), 'mixte' (pave + feuilles)
-CLASSES = ['eclaireur', 'pisteur', 'trappeur', 'marchand', 'chef']
+CLASSES = ['eclaireur', 'pisteur', 'trappeur', 'marchand', 'chef', 'pirate']
 
 
 def cote(s):
@@ -346,7 +346,49 @@ def kit_chef(m):
     m.segment(a, [-3.8, 9.0, -8.6], [0, 0.18, -1], 3.4, 0.1, 0.4, 'f_ember')
 
 
-KITS = {'eclaireur': kit_eclaireur, 'pisteur': kit_pisteur, 'trappeur': kit_trappeur, 'marchand': kit_marchand, 'chef': kit_chef}
+def kit_pirate(m):
+    """Pirate des sables : foulard noue (pans qui flottent), bandeau sur l'oeil, anneau d'or a l'oreille, gilet de cuir
+    clouté d'os, large ceinture de tissu, sabre courbe et harpon de chasse dans le dos (il chasse depuis son char)."""
+    tenue_base(m)
+    t, h = 'torse', 'tete'
+    # gilet de cuir ouvert, cloute de petits os
+    for z in (-2.6, 2.8):
+        m.cube(t, [-3.5, 13.4, z], [7.0, 6.2, 0.6], 'f_leather')
+    for k in range(4):
+        m.cube(t, [-3.0 + k * 1.9, 18.2, -2.9], [0.6, 0.6, 0.4], 'f_bone')
+    # large ceinture de tissu nouee sur le cote, pans qui pendent
+    m.cube('bassin', [-3.3, 10.4, -2.0], [6.6, 2.0, 5.6], 'f_cloth')
+    plan(m, 'bassin', 3.35, 5.6, -0.6, 2.0, 5.0, 'f_cloth_torn', 'east')
+    # foulard noue sur la tete (entre les oreilles), deux pans qui flottent derriere
+    m.cube(h, [-2.9, 23.2, -5.2], [5.8, 1.6, 4.8], 'f_cloth_dark')
+    m.cube(h, [-0.8, 23.0, -0.6], [1.6, 1.6, 1.0], 'f_cloth_dark')
+    lame(m, h, [0.6, 23.4, 0.6], 1.4, 5.0, 0.3, 'f_cloth_torn', rot=(150, 14, 0))
+    lame(m, h, [-0.6, 23.0, 0.6], 1.2, 4.0, 0.3, 'f_cloth_torn', rot=(140, -18, 0))
+    # bandeau de cuir sur l'oeil gauche et sa lanière
+    m.cube(h, [0.9, 22.1, -5.8], [2.1, 1.6, 0.5], 'f_strap', pivot=[1.9, 22.9, -5.5], rotation=[0, -20, 12])
+    m.segment(h, [2.6, 23.5, -5.0], [0.15, -0.2, 1], 4.6, 0.3, 0.3, 'f_strap')
+    m.segment(h, [-2.6, 23.4, -5.0], [-0.15, -0.1, 1], 4.6, 0.3, 0.3, 'f_strap')
+    # anneau d'or a la base de l'oreille droite
+    m.cube(h, [-3.2, 23.6, -2.6], [0.4, 1.2, 1.2], 'f_brass')
+    # harpon de chasse en bandouliere (pointe barbelee d'os, corde enroulee)
+    m.segment(t, [-3.4, 11.0, 3.6], [0.55, 1, 0.08], 17, 0.5, 0.5, 'f_wood')
+    m.horn(t, [-3.4 + 0.55 * 14.5, 11.0 + 14.5, 3.6 + 1.2], [0.5, 1, 0.08], 3.2, 1.2, 'f_bone', parts=2)
+    m.horn(t, [-3.4 + 0.55 * 13.8, 11.0 + 13.8, 3.6 + 1.1], [0.9, -0.4, 0.05], 1.6, 0.6, 'f_bone', parts=1)
+    for k in range(3):
+        m.cube(t, [-2.2 + k * 0.3, 13.2 + k * 0.5, 3.3], [2.0, 0.6, 0.6], 'f_rope')
+    # sabre courbe (main droite) : garde de laiton, lame qui s'elargit puis s'incurve
+    a = 'arme'
+    m.cube(a, [-4.45, 9.2, -1.0], [0.9, 1.4, 2.0], 'f_leather')
+    m.cube(a, [-4.6, 9.6, -1.6], [1.2, 0.8, 0.6], 'f_brass')
+    m.segment(a, [-4.0, 9.9, -2.0], [0, 0.08, -1], 4.6, 0.3, 1.4, 'f_iron')
+    m.segment(a, [-4.0, 10.3, -6.4], [0, 0.35, -1], 3.6, 0.3, 1.7, 'f_iron')
+    m.segment(a, [-4.0, 11.5, -9.7], [0, 0.9, -1], 2.2, 0.3, 1.2, 'f_iron')
+    # petit crane de gerboise pendu a la ceinture (trophee)
+    m.cube('bassin', [-3.9, 7.6, -0.8], [1.4, 1.4, 1.6], 'f_bone')
+    m.cube('bassin', [-3.95, 8.0, -0.9], [0.2, 0.4, 0.4], 'f_mark')
+
+
+KITS = {'eclaireur': kit_eclaireur, 'pisteur': kit_pisteur, 'trappeur': kit_trappeur, 'marchand': kit_marchand, 'chef': kit_chef, 'pirate': kit_pirate}
 
 
 def build(classe):

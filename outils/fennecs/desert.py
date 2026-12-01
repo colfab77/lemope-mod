@@ -20,7 +20,7 @@ MATS = {
     'w_skin': (180, 140, 100), 'w_plate': (120, 90, 64), 'w_belly': (214, 186, 150), 'w_mouth': (120, 30, 40), 'w_teeth': (232, 222, 196),
     'w_eye': (255, 170, 40), 'w_sand': (222, 196, 140),
     # char a voile et tentes : toile teinte, toile claire
-    'c_sail': (176, 60, 44), 'c_sail_band': (230, 210, 170), 'c_canvas': (214, 196, 160), 'c_lamp': (255, 190, 90),
+    'c_sail': (176, 60, 44), 'c_sail_band': (230, 210, 170), 'c_canvas': (214, 196, 160), 'c_lamp': (255, 190, 90), 'c_patch': (150, 120, 84), 'c_rope': (150, 120, 80),
 }
 GLOWS = {'k_eye', 'l_eye', 'w_eye', 'c_lamp'}
 texture.PAL.update(MATS)
@@ -48,10 +48,10 @@ SKINS = {
         'rouille': {'w_skin': (170, 90, 56), 'w_plate': (100, 46, 30), 'w_belly': (220, 170, 130), 'w_mouth': (90, 20, 30), 'w_eye': (200, 255, 120)},
     },
     'char': {
-        'garance': {'c_sail': (176, 54, 40), 'c_sail_band': (232, 214, 176)},
-        'indigo': {'c_sail': (46, 56, 110), 'c_sail_band': (220, 190, 110)},
-        'safran': {'c_sail': (220, 160, 50), 'c_sail_band': (120, 40, 30)},
-        'os': {'c_sail': (226, 216, 196), 'c_sail_band': (60, 50, 46)},
+        'garance': {'c_sail': (160, 62, 46), 'c_sail_band': (214, 196, 160), 'c_patch': (132, 112, 78)},
+        'indigo': {'c_sail': (58, 64, 104), 'c_sail_band': (196, 170, 104), 'c_patch': (150, 100, 62)},
+        'safran': {'c_sail': (196, 146, 60), 'c_sail_band': (112, 46, 34), 'c_patch': (96, 84, 70)},
+        'os': {'c_sail': (204, 192, 166), 'c_sail_band': (72, 58, 50), 'c_patch': (140, 70, 50)},
     },
 }
 ETAT = {'iris': (120, 170, 60), 'braise': False}
@@ -174,19 +174,36 @@ def paint_face(img, glow, c, f, u, v, w, h):
         col = np.where(grains[..., None], col * 0.9, col)
     elif mat == 'w_teeth':
         shade = shade + (0.15 - gy * 0.3)
-    elif mat in ('c_sail', 'c_canvas'):
-        # toile : coutures tous les 4 texels, plis doux, bande de couleur pres du bord
-        cout = (yy % 5 == 4) if side else (xx % 5 == 4)
-        col = np.where(cout[..., None], col * 0.82, col)
-        shade = shade + np.sin(xx * 0.7 + n1 * 3) * 0.06
+    elif mat in ('c_sail', 'c_canvas', 'c_patch'):
+        # vieille toile : trame grossiere, coutures irregulieres, delavee par le soleil en haut, crasse et
+        # taches en bas, accrocs et effilochures (pixels transparents) sur le bord libre
+        trame = ((xx + yy) % 2 == 0) * 0.04
+        shade = shade + trame + np.sin(xx * 0.7 + n1 * 3) * 0.05
+        cout = (yy % 6 == 5) if side else (xx % 6 == 5)
+        cout = cout & (noise2(w, h, c.seed * 5 + 2, 2) > 0.25)
+        col = np.where(cout[..., None], col * 0.78, col)
         if mat == 'c_sail':
             band = np.array(P['c_sail_band'], float)
-            bande = ((gy > 0.72) & (gy < 0.84)) if side else ((gx > 0.72) & (gx < 0.84))
-            col = np.where(bande[..., None], band, col)
+            bande = ((gy > 0.70) & (gy < 0.82)) if side else ((gx > 0.70) & (gx < 0.82))
+            bande = bande & (noise2(w, h, c.seed * 7 + 3, 3) > 0.3)          # bande ecaillee
+            col = np.where(bande[..., None], band * 0.9, col)
             if side and w >= 24 and h >= 24:
-                # soleil des nomades peint au milieu
                 d = np.sqrt((gx - 0.5) ** 2 + ((gy - 0.42) * h / w) ** 2)
-                col = np.where(((d > 0.12) & (d < 0.17))[..., None] | (d < 0.06)[..., None], band, col)
+                soleil = (((d > 0.12) & (d < 0.17)) | (d < 0.06)) & (noise2(w, h, c.seed * 11, 2) > 0.35)
+                col = np.where(soleil[..., None], band * 0.85, col)
+        # delave en haut, sale en bas, taches
+        if side:
+            col = col * (1.0 - 0.18 * gy)[..., None] + np.array([210, 190, 150]) * (0.18 * (1 - gy))[..., None]
+        taches = noise2(w, h, c.seed * 17 + 9, 3) > 0.78
+        col = np.where(taches[..., None], col * 0.72, col)
+        if mat == 'c_patch':
+            e = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+            col = np.where(((e == 1) & ((xx + yy) % 2 == 0))[..., None], col * 0.55, col)   # points de couture
+        elif mat == 'c_sail' and side:
+            bord = np.minimum(xx, w - 1 - xx)
+            accroc = (bord <= 1) & (noise2(w, h, c.seed * 23 + 5, 1.2) > 0.55)
+            trous = noise2(w, h, c.seed * 29 + 7, 1.5) > 0.93
+            alpha = np.where(accroc | trous, 0.0, alpha)
     elif mat == 'c_lamp':
         lum = True
         col = col * (0.85 + 0.3 * (1 - gy))[..., None]

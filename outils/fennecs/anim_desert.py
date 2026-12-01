@@ -162,7 +162,9 @@ def _gueule(keys):
     return out
 
 
-def _onde(T, amp, phase_par_anneau=0.12, axe=1, n=7):
+def _onde(T, amp, phase_par_anneau=0.06, axe=1, n=None, base=None):
+    import ver as v
+    n = n or v.N
     out = {}
     for k in range(1, n + 1):
         ph = k * phase_par_anneau * T
@@ -170,51 +172,129 @@ def _onde(T, amp, phase_par_anneau=0.12, axe=1, n=7):
         for i in range(5):
             t = round(T * i / 4, 3)
             s = [0, 1, 0, -1, 0][(i + int(round(ph / (T / 4)))) % 4] if i < 4 else [0, 1, 0, -1][int(round(ph / (T / 4))) % 4]
-            v = [0, 0, 0]
-            v[axe] = amp * s * (0.5 + k / n)
-            keys[t] = tuple(v)
+            vv = [0, 0, 0]
+            vv[axe] = amp * s * (0.4 + k / n)
+            keys[t] = tuple(vv)
         out['anneau%d' % k] = {'rot': keys}
+    if base is not None:
+        out['anneau1']['pos'] = {0: (0, base, 0)}
     return out
 
 
+# hauteurs de l'anneau de base (pixels) : enfoui tout entier, dehors (un peu plus de la moitie hors du sable)
+VER_ENFOUI = -200
+VER_DEHORS = -62
+# bond : cercle de rayon R (pixels) dont le centre est un peu sous le sable ; il jaillit derriere et replonge devant
+BOND_R = 60.0
+BOND_YC = -0.18
+BOND_T = 3.5
+
+
+def _bond():
+    """Le bond : le corps glisse le long d'un meme cercle (chaque anneau suit le precedent) : on voit
+    un arc immense sortir du sable derriere, passer au-dessus et replonger devant, la queue en dernier."""
+    import math
+    import ver as v
+    R, yc = BOND_R, BOND_YC * BOND_R
+    L = v.N * v.H + 26.0
+    alpha = v.H / R                                         # courbure par anneau (radians)
+    f0 = -L / R - 0.25                                      # tout sous le sable, la tete juste sous la surface
+    f1 = math.pi + 0.35                                     # la queue vient de replonger devant
+    T = BOND_T
+    n = 35
+    pos, rot, dune = {}, {}, {}
+    for i in range(n + 1):
+        t = round(T * i / n, 3)
+        f = f0 + (f1 - f0) * i / n
+        pos[t] = (0, round(yc + R * math.sin(f), 2), round(R * math.cos(f), 2))
+        rot[t] = (round(math.degrees(f + alpha / 2), 2), 0, 0)
+    a_deg = math.degrees(alpha)
+    B = {'anneau1': {'pos': pos, 'rot': rot}}
+    for k in range(2, v.N + 1):
+        B['anneau%d' % k] = {'rot': {0: (round(a_deg - v.PLI, 2), 0, 0)}}
+    B['tete'] = {'rot': {0: (round(1.3 * a_deg - v.PLI_TETE, 2), 0, 0)}}
+    # la dune : au point de sortie (derriere), puis au point de plongee (devant) quand la queue a quitte le sable
+    xs = R * math.cos(math.asin(-BOND_YC))
+    tq = T * (0.0 - f0) / (f1 - f0)
+    tq = round(tq, 2)
+    B['dune'] = {'pos': {0: (0, 0, round(xs, 1)), tq: (0, 1.5, round(xs, 1)), round(tq + 0.05, 2): (0, 0, round(-xs, 1)), T: (0, 0, round(-xs, 1))}}
+    # gueule ouverte pendant tout le vol
+    B.update(_gueule({0: 0.3, 0.6: 1.0, T * 0.55: 1.0, T * 0.62: 0.4, T: 0.4}))
+    # instants utiles au code Java (fraction du bond) : sortie de la tete, plongee de la tete
+    th = (math.asin(-BOND_YC) - L / R - f0) / (f1 - f0)
+    tp = (math.pi - math.asin(-BOND_YC) - L / R - f0) / (f1 - f0)
+    print('bond : sortie tete %.2f, plongee tete %.2f, queue partie %.2f, portee %.2f px' % (th, tp, tq / T, xs))
+    return B
+
+
+def _avant(B):
+    """Mes pistes du ver sont ecrites \"x positif = vers l'avant\" ; le format interne veut l'inverse."""
+    for nom, ch in B.items():
+        if nom.startswith('anneau') or nom == 'tete':
+            if 'rot' in ch:
+                ch['rot'] = {t: (-x, y, z) for t, (x, y, z) in ch['rot'].items()}
+    return B
+
+
 def ver():
+    import ver as v
+    N = v.N
+    E, D = VER_ENFOUI, VER_DEHORS
     A = {}
     A['enfoui'] = a(2.0, True, {
-        'anneau1': {'pos': {0: (0, -96, 0)}},
-        'dune': {'pos': {0: (0, 0, 0), 0.5: (0, 0.4, 0), 1.0: (0, 0, 0), 1.5: (0, 0.3, 0), 2.0: (0, 0, 0)}},
+        'anneau1': {'pos': {0: (0, E, 0)}},
+        'dune': {'pos': {0: (0, 0, 0), 0.5: (0, 0.5, 0), 1.0: (0, 0, 0), 1.5: (0, 0.35, 0), 2.0: (0, 0, 0)}},
     })
-    s = {'anneau1': {'pos': {0: (0, -96, 0), 0.6: (0, -30, 0), 0.9: (0, 6, 0), 1.2: (0, 0, 0)}},
-         'dune': {'pos': {0: (0, 0, 0), 0.3: (0, 2, 0), 0.6: (0, 0, 0)}},
-         'tete': {'rot': {0: (0, 0, 0), 0.9: (-20, 0, 0), 1.2: (0, 0, 0)}}}
-    s.update(_gueule({0: 0, 0.8: 0, 1.0: 1, 1.2: 0.3}))
-    A['surgir'] = a(1.2, 'hold', s)
-    A['plonger'] = a(1.0, 'hold', {
-        'anneau1': {'pos': {0: (0, 0, 0), 0.2: (0, 4, 0), 1.0: (0, -96, 0)}},
-        'tete': {'rot': {0: (0, 0, 0), 0.3: (30, 0, 0), 1.0: (30, 0, 0)}},
-    })
-    idle = _onde(4.0, 2.5, axe=2)
-    idle.update(_gueule({0: 0.05, 2.0: 0.2, 4.0: 0.05}))
-    idle['tete'] = {'rot': {0: (0, 0, 0), 2.0: (-6, 8, 0), 4.0: (0, 0, 0)}}
-    A['idle'] = a(4.0, True, idle)
-    w = _onde(1.6, 5, axe=2)
-    w.update(_gueule({0: 0.1, 0.8: 0.3, 1.6: 0.1}))
-    A['walk'] = a(1.6, True, w)
-    r = _onde(0.9, 7, axe=2)
-    r.update(_gueule({0: 0.5, 0.45: 0.8, 0.9: 0.5}))
-    A['run'] = a(0.9, True, r)
-    # morsure : il se ramasse en arriere puis plonge sur sa proie, gueule grande ouverte, et claque
-    at = {'anneau%d' % k: {'rot': {0: (0, 0, 0), 0.3: (5, 0, 0), 0.5: (-9, 0, 0), 0.9: (0, 0, 0)}} for k in range(3, 8)}
-    at['tete'] = {'rot': {0: (0, 0, 0), 0.3: (-16, 0, 0), 0.5: (14, 0, 0), 0.9: (0, 0, 0)}}
-    at.update(_gueule({0: 0.1, 0.3: 1.0, 0.48: 1.0, 0.55: 0.0, 0.9: 0.1}))
-    A['attack'] = a(0.9, False, at)
-    cri = {'anneau%d' % k: {'rot': {0: (0, 0, 0), 0.4: (4, 0, 0), 1.6: (4, 0, 0), 2.0: (0, 0, 0)}} for k in range(4, 8)}
-    cri['tete'] = {'rot': {0: (0, 0, 0), 0.4: (-30, 0, 0), 0.5: (-28, 3, 0), 0.6: (-30, -3, 0), 0.7: (-28, 3, 0), 0.8: (-30, -3, 0), 1.6: (-30, 0, 0), 2.0: (0, 0, 0)}}
-    cri.update(_gueule({0: 0.1, 0.4: 1.2, 1.6: 1.2, 2.0: 0.1}))
-    A['cri'] = a(2.0, False, cri)
-    de = {'anneau%d' % k: {'rot': {0: (0, 0, 0), 1.4: (0, 0, 6 if k > 1 else 30)}} for k in range(1, 8)}
-    de['anneau1']['pos'] = {0: (0, 0, 0), 1.0: (0, 0, 0), 2.0: (0, -40, 0)}
-    de.update(_gueule({0: 0.5, 0.4: 1.2, 2.0: 1.2}))
-    A['death'] = a(2.0, 'hold', de)
+    # surgir : il creve la dune, monte trop haut d'un coup, retombe, se secoue, gueule beante
+    s = {'anneau1': {'pos': {0: (0, E, 0), 0.5: (0, E * 0.45, 0), 0.9: (0, D + 30, 0), 1.2: (0, D + 18, 0), 1.6: (0, D, 0)},
+                     'rot': {0: (0, 0, 0), 0.9: (-10, 0, 0), 1.3: (4, 0, 0), 1.6: (0, 0, 0)}},
+         'dune': {'pos': {0: (0, 0, 0), 0.3: (0, 3, 0), 0.7: (0, 0, 0)}},
+         'tete': {'rot': {0: (0, 0, 0), 0.9: (-34, 0, 0), 1.1: (-30, 10, 0), 1.3: (-30, -10, 0), 1.6: (0, 0, 0)}}}
+    for k in range(2, N + 1):
+        s['anneau%d' % k] = {'rot': {0: (0, 0, 0), 0.9: (-2, 0, 0), 1.25: (1.5, 0, 0), 1.6: (0, 0, 0)}}
+    s.update(_gueule({0: 0, 0.7: 0, 1.0: 1.2, 1.3: 1.2, 1.6: 0.3}))
+    A['surgir'] = a(1.6, 'hold', _avant(s))
+    # plonger : il se courbe vers l'avant, tete la premiere, et s'enfonce
+    pl = {'anneau1': {'pos': {0: (0, D, 0), 0.25: (0, D + 6, 0), 1.2: (0, E, 0)}, 'rot': {0: (0, 0, 0), 0.4: (24, 0, 0), 1.2: (40, 0, 0)}},
+          'tete': {'rot': {0: (0, 0, 0), 0.3: (30, 0, 0), 1.2: (40, 0, 0)}}}
+    for k in range(2, N + 1):
+        pl['anneau%d' % k] = {'rot': {0: (0, 0, 0), 0.4: (4, 0, 0), 1.2: (5, 0, 0)}}
+    A['plonger'] = a(1.2, 'hold', _avant(pl))
+    idle = _onde(5.0, 2.0, axe=2, base=D)
+    idle.update(_gueule({0: 0.05, 2.5: 0.25, 5.0: 0.05}))
+    idle['tete'] = {'rot': {0: (0, 0, 0), 1.5: (-8, 12, 0), 3.0: (-4, -10, 0), 5.0: (0, 0, 0)}}
+    A['idle'] = a(5.0, True, _avant(idle))
+    w = _onde(1.8, 4, axe=2, base=D)
+    w.update(_gueule({0: 0.1, 0.9: 0.35, 1.8: 0.1}))
+    A['walk'] = a(1.8, True, w)
+    r = _onde(1.0, 6, axe=2, base=D)
+    r.update(_gueule({0: 0.5, 0.5: 0.9, 1.0: 0.5}))
+    A['run'] = a(1.0, True, r)
+    # morsure : il se rejette en arriere, puis tout le corps s'abat vers l'avant, gueule grande ouverte, et claque
+    at = {'anneau%d' % k: {'rot': {0: (0, 0, 0), 0.35: (-2.2, 0, 0), 0.6: (4.5 if k > 7 else 1.0, 0, 0), 1.1: (0, 0, 0)}} for k in range(2, N + 1)}
+    at['anneau1'] = {'pos': {0: (0, D, 0), 0.35: (0, D + 6, 0), 0.6: (0, D + 10, 0), 1.1: (0, D, 0)}}
+    at['tete'] = {'rot': {0: (0, 0, 0), 0.35: (-24, 0, 0), 0.6: (18, 0, 0), 1.1: (0, 0, 0)}}
+    at.update(_gueule({0: 0.1, 0.3: 1.3, 0.56: 1.3, 0.64: 0.0, 1.1: 0.1}))
+    A['attack'] = a(1.1, False, _avant(at))
+    # rugissement : la tete vers le ciel, le corps tendu qui vibre, les quatre machoires grandes ouvertes
+    cri = {'anneau%d' % k: {'rot': {0: (0, 0, 0), 0.5: (-2.6, 0, 0), 2.0: (-2.6, 0, 0), 2.6: (0, 0, 0)}} for k in range(2, N + 1)}
+    for k in range(6, N + 1, 2):
+        cri['anneau%d' % k]['rot'].update({0.9: (-2.6, 0, 1.5), 1.1: (-2.6, 0, -1.5), 1.3: (-2.6, 0, 1.5), 1.5: (-2.6, 0, -1.5)})
+    cri['anneau1'] = {'pos': {0: (0, D, 0), 0.5: (0, D + 8, 0), 2.0: (0, D + 8, 0), 2.6: (0, D, 0)}}
+    cri['tete'] = {'rot': {0: (0, 0, 0), 0.5: (-46, 0, 0), 0.6: (-44, 4, 0), 0.7: (-46, -4, 0), 0.8: (-44, 4, 0), 0.9: (-46, -4, 0), 2.0: (-46, 0, 0), 2.6: (0, 0, 0)}}
+    cri.update(_gueule({0: 0.1, 0.5: 1.4, 2.0: 1.4, 2.6: 0.1}))
+    A['cri'] = a(2.6, False, _avant(cri))
+    # mort : la colonne s'effondre de tout son long sur le sable, puis s'enfonce a moitie
+    de = {'anneau%d' % k: {'rot': {0: (0, 0, 0), 0.8: (-1, 0, 0), 1.6: (-0.5, 0, 2 if k % 2 else -2), 3.0: (-0.5, 0, 2 if k % 2 else -2)}} for k in range(2, N + 1)}
+    de['anneau1'] = {'pos': {0: (0, D, 0), 0.8: (0, D + 14, 0), 1.6: (0, -2, 30), 3.0: (0, -6, 30)},
+                     'rot': {0: (0, 0, 0), 0.8: (-10, 0, 0), 1.6: (80, 0, 0), 1.8: (76, 0, 0), 3.0: (80, 0, 0)}}
+    de['tete'] = {'rot': {0: (0, 0, 0), 0.8: (-40, 0, 0), 1.6: (10, 0, 20), 3.0: (10, 0, 20)}}
+    de.update(_gueule({0: 0.5, 0.8: 1.4, 1.6: 1.0, 3.0: 0.7}))
+    A['death'] = a(3.0, 'hold', _avant(de))
+    A['bond'] = a(BOND_T, 'hold', _avant(_bond()))
+    _lineaire(A, 'bond', ['anneau1'])
+    for k in A['bond']['bones']['anneau1']['position'].values():
+        k['easing'] = 'linear'
     return A
 
 

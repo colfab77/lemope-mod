@@ -46,6 +46,19 @@ public class FennecRendu extends GeoEntityRenderer<RatTribuEntity> {
 		this.addLayer(new Lueur(this));
 	}
 
+	/** Tapi dans le sable : on l'enfonce, seules les oreilles (et les yeux qui brillent) depassent. */
+	@Override
+	public void render(RatTribuEntity e, float yaw, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffer, int light) {
+		boolean cache = e instanceof FennecEntity && ((FennecEntity) e).estCache();
+		if (cache) {
+			stack.push();
+			stack.translate(0, -1.12, 0);
+		}
+		super.render(e, yaw, partialTicks, stack, buffer, light);
+		if (cache)
+			stack.pop();
+	}
+
 	@Override
 	public ResourceLocation getEntityTexture(RatTribuEntity entity) {
 		return modele.getTextureLocation(entity);
@@ -125,6 +138,7 @@ public class FennecRendu extends GeoEntityRenderer<RatTribuEntity> {
 			RenderingRegistry.registerEntityRenderingHandler(FennecsClan.trappeur, m -> new FennecRendu(m, "fennec_trappeur", 0.4F));
 			RenderingRegistry.registerEntityRenderingHandler(FennecsClan.marchand, m -> new FennecRendu(m, "fennec_marchand", 0.4F));
 			RenderingRegistry.registerEntityRenderingHandler(FennecsClan.chef, m -> new FennecRendu(m, "fennec_chef", 0.5F));
+			RenderingRegistry.registerEntityRenderingHandler(FennecsClan.pirate, m -> new FennecRendu(m, "fennec_pirate", 0.4F));
 			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) FennecsClan.scorpion,
 					m -> new MontureRendu(m, "scorpion", "scorpion_fennec", Scorpion.NB_SOUCHES, 1.1F, 2));
 			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) FennecsClan.scarabee,

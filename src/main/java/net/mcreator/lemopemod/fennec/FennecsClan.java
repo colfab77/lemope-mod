@@ -41,6 +41,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<FennecsClasses.Trappeur> trappeur = type("fennec_trappeur", FennecsClasses.Trappeur::new, 0.6F, 1.5F);
 	public static final EntityType<FennecsClasses.Marchand> marchand = type("fennec_marchand", FennecsClasses.Marchand::new, 0.6F, 1.5F);
 	public static final EntityType<FennecsClasses.Chef> chef = type("fennec_chef", FennecsClasses.Chef::new, 0.7F, 1.6F);
+	public static final EntityType<FennecsClasses.Pirate> pirate = type("fennec_pirate", FennecsClasses.Pirate::new, 0.6F, 1.5F);
 	public static final EntityType<Scorpion> scorpion = type("scorpion_fennec", Scorpion::new, 1.8F, 1.1F);
 	public static final EntityType<DesertBetes.ScarabeeBat> scarabee = type("scarabee_bat", DesertBetes.ScarabeeBat::new, 1.9F, 1.4F);
 	public static final EntityType<DesertBetes.GerboiseCourse> gerboise = type("gerboise_course", DesertBetes.GerboiseCourse::new, 1.0F, 1.6F);
@@ -70,6 +71,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> trappeur);
 		elements.entities.add(() -> marchand);
 		elements.entities.add(() -> chef);
+		elements.entities.add(() -> pirate);
 		elements.entities.add(() -> scorpion);
 		elements.entities.add(() -> scarabee);
 		elements.entities.add(() -> gerboise);
@@ -81,6 +83,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		oeuf(trappeur, "fennec_trappeur", 0x968C84, 0xAA783C);
 		oeuf(marchand, "fennec_marchand", 0x8E3A9E, 0xF0C860);
 		oeuf(chef, "fennec_chef", 0x604C40, 0xFF8228);
+		oeuf(pirate, "fennec_pirate", 0x4A3E3C, 0x8A2228);
 		oeuf(scorpion, "scorpion_fennec", 0xE2D8BE, 0x2E282A);
 		oeuf(scarabee, "scarabee_bat", 0xAA7828, 0x3C2814);
 		oeuf(gerboise, "gerboise_course", 0xF4E6C8, 0x6A4A30);
@@ -110,6 +113,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(marchand, 3, 1, 1));
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(chef, 2, 1, 1));
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(scorpion, 3, 1, 1));
+		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(pirate, 2, 1, 1));
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(scarabee, 3, 1, 2));
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(gerboise, 4, 1, 3));
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(lezard, 5, 1, 2));
@@ -130,6 +134,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		placer(trappeur);
 		placer(marchand);
 		placer(chef);
+		placer(pirate);
 		placer(scorpion);
 		placer(scarabee);
 		placer(gerboise);
@@ -157,6 +162,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 			event.put(pisteur, base(0.34, 24, 3, 5).create());
 			event.put(trappeur, base(0.29, 26, 4, 5).create());
 			event.put(marchand, base(0.26, 24, 2, 3).create());
+			event.put(pirate, base(0.32, 26, 4, 6).create());
 			event.put(chef, base(0.29, 70, 10, 10).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6).create());
 			event.put(scorpion, MontureTribu.attributs(0.27, 50, 8, 7).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6).create());
 			event.put(scarabee, MontureTribu.attributs(0.22, 70, 12, 6).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.8).create());
