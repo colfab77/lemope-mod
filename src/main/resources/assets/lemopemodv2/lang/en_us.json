@@ -744,5 +744,22 @@
   "entity.lemopemodv2.dragon_dore": "Dragon de Sable",
   "item.lemopemodv2.dragon_dore_spawn_egg": "Œuf du Dragon de Sable",
   "entity.lemopemodv2.dragon_simoun": "Simoun",
-  "item.lemopemodv2.dragon_simoun_spawn_egg": "Œuf de Simoun"
+  "item.lemopemodv2.dragon_simoun_spawn_egg": "Œuf de Simoun",
+  "entity.lemopemodv2.fennec_eclaireur": "Fennec éclaireur",
+  "item.lemopemodv2.fennec_eclaireur_spawn_egg": "Oeuf d'apparition : Fennec éclaireur",
+  "entity.lemopemodv2.fennec_pisteur": "Fennec pisteur",
+  "item.lemopemodv2.fennec_pisteur_spawn_egg": "Oeuf d'apparition : Fennec pisteur",
+  "entity.lemopemodv2.fennec_trappeur": "Fennec trappeur",
+  "item.lemopemodv2.fennec_trappeur_spawn_egg": "Oeuf d'apparition : Fennec trappeur",
+  "entity.lemopemodv2.fennec_marchand": "Fennec marchand",
+  "item.lemopemodv2.fennec_marchand_spawn_egg": "Oeuf d'apparition : Fennec marchand",
+  "entity.lemopemodv2.fennec_chef": "Chef des fennecs",
+  "item.lemopemodv2.fennec_chef_spawn_egg": "Oeuf d'apparition : Chef des fennecs",
+  "entity.lemopemodv2.scorpion_fennec": "Scorpion géant",
+  "item.lemopemodv2.scorpion_fennec_spawn_egg": "Oeuf d'apparition : Scorpion géant",
+  "item.lemopemodv2.cage_de_capture": "Cage de capture",
+  "item.lemopemodv2.cage_de_capture_pleine": "Cage de capture (occupée)",
+  "item.lemopemodv2.oeuf_scorpion_os": "Oeuf de scorpion d'os",
+  "item.lemopemodv2.oeuf_scorpion_braise": "Oeuf de scorpion de braise",
+  "itemGroup.tabclan_fennecs": "Clan des fennecs"
 }
