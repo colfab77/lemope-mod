@@ -804,3 +804,16 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Nouveau **char pirate** : faux recourbées aux roues (elles tournent avec et blessent ceux qu'il frôle), éperon en côtes d'os et crâne de bête aux orbites qui luisent, pointes sur les flancs, grelots et petits crânes pendus à la bôme, totem d'os et pavillon à crâne en haut du mât, grand crâne peint en travers de la voile.
 - Deux configurations : **pillard** (un pilote) et **baliste** (deuxième pirate, baliste à harpon géant, coffres de butin, sacs d'émeraudes et une cage avec un prisonnier). Quatre voiles : noire, sang, rouille, os sale.
 - Pirates plus **déglingués** : lunettes de laiton relevées (un verre qui luit), collier de dents, épaulière de carapace hérissée, couteaux plantés dans la ceinture, gourde. La folie du désert : ils ricanent, sautent sur place, et lancent des jarres de braises depuis le char.
+## Félins : les deux cours rivales (premiers modèles)
+
+- **Deux cours ennemies**, ni gentilles ni méchantes, en guerre froide :
+  - **Cour d'Onyx** (félins noirs, rouge sang et bronze, yeux de braise) : massifs, voûtés, armures noircies à pointes, capes en lambeaux.
+    Garde de Suie (tigre noir, couperet), Rôdeuse d'Onyx (panthère noire, arbalète lourde), Augure des Cendres (lynx noir, manteau de plumes,
+    encensoir de braises), Lame du Serment (lion noir, épée à deux mains), le Roi-Sombre (vieux lion noir, couronne d'épines de fer, manteau d'ours).
+  - **Cour d'Albâtre** (félins blancs, blanc, bleu nuit et or pâle, yeux de givre) : grands, minces, droits, robes et tabards aux chevilles.
+    Hallebardier (tigre blanc, casque pointu, hallebarde, écu), Archère de l'Aube (guépard blanc, grand arc), Oracle de Givre (panthère des neiges,
+    voile de dentelle, encensoir de givre, soigne les siens), Paladin (lion blanc, armure d'argent, écu rond), la Reine-Pâle (lionne blanche, auréole d'argent).
+- 4 pelages par modèle (Onyx : jais, fumé, charbon, mordoré ; Albâtre : neige, ivoire, perle, givre). Rayures et rosettes suivent le corps ; chez les noirs elles restent en reflet.
+- Ils n'attaquent jamais les premiers. Frapper l'un d'eux met toute sa cour autour (20 blocs) contre toi, pas la cour rivale.
+- Pour l'instant : œufs d'apparition dans l'onglet « Cours félines » (pas encore d'apparition naturelle). À venir : réputation par cour, grades, cités.
+- Modèles faits par `outils/felins/fabriquer.py` (aperçus : `outils/felins/voir.py`).
