@@ -48,7 +48,7 @@ public class PorcinsClan extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public PorcinsClan(Lemopemodv2ModElements instance) {
-		super(instance, 9360);
+		super(instance, 9370);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new Attributs());
 	}
 
