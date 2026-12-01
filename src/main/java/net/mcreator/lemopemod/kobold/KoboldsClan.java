@@ -40,6 +40,8 @@ public class KoboldsClan extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<KoboldEntity.Ecraseur> ecraseur = type("kobold_ecraseur", KoboldEntity.Ecraseur::new, 0.8F, 1.6F);
 	public static final EntityType<KoboldEntity.Chef> chef = type("kobold_chef", KoboldEntity.Chef::new, 0.7F, 1.55F);
 	public static final EntityType<Smilodon> smilodon = type("smilodon_kobold", Smilodon::new, 1.6F, 2.0F);
+	/** Deuxieme version, plus massive et bestiale (les deux restent en jeu pour comparer). */
+	public static final EntityType<Smilodon> smilodonFeroce = type("smilodon_feroce", Smilodon::new, 1.9F, 2.2F);
 
 	private static <T extends MonsterEntity> EntityType<T> type(String nom, EntityType.IFactory<T> f, float l, float h) {
 		EntityType<T> t = EntityType.Builder.create(f, EntityClassification.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
@@ -63,6 +65,7 @@ public class KoboldsClan extends Lemopemodv2ModElements.ModElement {
 		ajouter(ecraseur, "kobold_ecraseur", 0x52565F, 0xE8DCB4);
 		ajouter(chef, "kobold_chef", 0xE8E6E0, 0x46AAEB);
 		ajouter(smilodon, "smilodon_kobold", 0xC6A06E, 0xE8DCB4);
+		ajouter(smilodonFeroce, "smilodon_feroce", 0xC49660, 0x5C381E);
 	}
 
 	private void ajouter(EntityType<?> t, String nom, int c1, int c2) {
@@ -87,7 +90,8 @@ public class KoboldsClan extends Lemopemodv2ModElements.ModElement {
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(dresseur, 3, 1, 1));
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(ecraseur, 2, 1, 1));
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(chef, 1, 1, 1));
-		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(smilodon, 2, 1, 1));
+		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(smilodon, 1, 1, 1));
+		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(smilodonFeroce, 2, 1, 1));
 	}
 
 	@Override
@@ -99,6 +103,7 @@ public class KoboldsClan extends Lemopemodv2ModElements.ModElement {
 		placer(ecraseur);
 		placer(chef);
 		placer(smilodon);
+		placer(smilodonFeroce);
 	}
 
 	private static <T extends MonsterEntity> void placer(EntityType<T> t) {
@@ -122,6 +127,8 @@ public class KoboldsClan extends Lemopemodv2ModElements.ModElement {
 			event.put(ecraseur, base(0.26, 60, 12, 10).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.7).create());
 			event.put(chef, base(0.3, 90, 12, 11).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.7).create());
 			event.put(smilodon, MontureTribu.attributs(0.31, 60, 6, 9).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 32).create());
+			event.put(smilodonFeroce, MontureTribu.attributs(0.29, 85, 8, 12).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.8)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 32).create());
 		}
 	}

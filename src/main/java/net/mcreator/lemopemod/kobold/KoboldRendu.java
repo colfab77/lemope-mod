@@ -128,6 +128,8 @@ public class KoboldRendu extends GeoEntityRenderer<RatTribuEntity> {
 			RenderingRegistry.registerEntityRenderingHandler(KoboldsClan.chef, m -> new KoboldRendu(m, "kobold_chef", 0.6F));
 			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) KoboldsClan.smilodon,
 					m -> new MontureRendu(m, "kobolds", "smilodon_kobold", KoboldEntity.NB_PELAGES, 1.1F, 2));
+			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) KoboldsClan.smilodonFeroce,
+					m -> new MontureRendu(m, "kobolds", "smilodon_feroce", KoboldEntity.NB_PELAGES, 1.4F, 2));
 		}
 	}
 }

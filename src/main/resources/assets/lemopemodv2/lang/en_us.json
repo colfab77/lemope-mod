@@ -836,6 +836,7 @@
   "entity.lemopemodv2.traineau_guerre": "Traîneau de guerre",
   "item.lemopemodv2.traineau_guerre_spawn_egg": "Oeuf d'apparition : Traîneau de guerre",
   "itemGroup.tabclan_porcin": "Clan porcin",
+<<<<<<< HEAD
   "entity.lemopemodv2.hure_brute": "Hure brute (v2)",
   "item.lemopemodv2.hure_brute_spawn_egg": "Oeuf d'apparition : Hure brute (v2)",
   "entity.lemopemodv2.hure_traqueur": "Hure traqueur (v2)",
@@ -853,3 +854,8 @@
   "entity.lemopemodv2.mammouth_guerre": "Mammouth de guerre (v2)",
   "item.lemopemodv2.mammouth_guerre_spawn_egg": "Oeuf d'apparition : Mammouth de guerre (v2)"
 }
+=======
+  "entity.lemopemodv2.smilodon_feroce": "Smilodon féroce",
+  "item.lemopemodv2.smilodon_feroce_spawn_egg": "Oeuf d'apparition : Smilodon féroce"
+}
+>>>>>>> origin/main

@@ -17,6 +17,7 @@ import anims
 import dense2
 import kobold
 import smilodon
+import smilodon_feroce
 import anim_kobold
 import anim_smilodon
 
@@ -63,6 +64,18 @@ def main():
     for suffixe, niv in (('', 0), ('_selle', 1), ('_selle_coffre', 2)):
         geo.export_geo(tailler(full, smilodon.build(niv)), W, H, os.path.join(A, 'geo/smilodon_kobold%s.geo.json' % suffixe), bounds=(6, 5))
     anims.export(anim_smilodon.build(), os.path.join(A, 'animations/smilodon_kobold.animation.json'))
+    # smilodon feroce (deuxieme version, plus bestiale : les deux restent en jeu)
+    full = smilodon_feroce.build(2)
+    W, H, pl = dense2.pack(full, D=2)
+    for i, r in enumerate(MK.ORDRE_FEROCE):
+        MK.variante_smilodon(r, feroce=True)
+        img, gl = texture.paint(full, W, H, pl)
+        Image.fromarray(img, 'RGBA').save(os.path.join(dt, 'smilodon_feroce_%d.png' % i), optimize=True)
+        Image.fromarray(gl, 'RGBA').save(os.path.join(dt, 'smilodon_feroce_%d_glow.png' % i), optimize=True)
+    for suffixe, niv in (('', 0), ('_selle', 1), ('_selle_coffre', 2)):
+        geo.export_geo(tailler(full, smilodon_feroce.build(niv)), W, H, os.path.join(A, 'geo/smilodon_feroce%s.geo.json' % suffixe), bounds=(6, 5))
+    anims.export(anim_smilodon.build_feroce(), os.path.join(A, 'animations/smilodon_feroce.animation.json'))
+    print('smilodon feroce : %d os, %d cubes, texture %dx%d' % (len(full.bones), sum(len(b.cubes) for b in full.bones), W, H))
     print('smilodon : %d os, %d cubes, texture %dx%d' % (len(full.bones), sum(len(b.cubes) for b in full.bones), W, H))
 
 
