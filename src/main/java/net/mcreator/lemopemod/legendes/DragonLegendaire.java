@@ -79,7 +79,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	private static final DataParameter<Boolean> SELLE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BOOLEAN);
 	/** Pelage (texture) : 0 = d'origine, 1 a 3 = variantes de couleurs, tire au hasard a l'apparition. */
 	private static final DataParameter<Integer> PELAGE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.VARINT);
-	public static final int PELAGES = 4;
+	public static final int PELAGES = 5;
 	private static final DataParameter<Byte> MODE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BYTE);
 	private static final DataParameter<Byte> COMBAT = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BYTE);
 	private static final DataParameter<Boolean> VOLE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BOOLEAN);

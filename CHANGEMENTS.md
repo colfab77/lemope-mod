@@ -774,3 +774,10 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   - son corps s'incline avec la pente du terrain.
 - **Onglets créatifs** : icônes dessinées (tête de dragon, de rat, de fennec) ; œufs d'apparition aux couleurs plus
   différentes (dragons, et les fennecs ou rats qui se ressemblaient).
+
+## Dragons : les vrais trous du buste
+
+- La cause : l'outil qui « arrondit » les gros blocs du corps (trois blocs emboîtés par cube) creusait des chanfreins
+  jusqu'à 6 pixels à chaque arête. Aux jonctions poitrail / ventre / hanches, et sur les crânes, ces encoches
+  laissaient voir à travers le corps. Le chanfrein est maintenant léger (0,6 à 1,6 px) : même silhouette, corps plein.
+- 5e pelage : la texture d'origine, plus contrastée, pour comparer en jeu.
