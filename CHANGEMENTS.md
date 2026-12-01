@@ -793,3 +793,17 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Ver des sables géant** : 14 anneaux, queue en pointe, épines latérales. Trois tailles : l'ancien « ancien » est maintenant le plus petit (×1,35), puis ×1,9 et ×2,6 (~30 blocs de long). Nouveau **bond** : il jaillit derrière, passe tout entier au-dessus du sable en un arc immense et replonge devant (le sable explose aux deux bouts). Sortie, rugissement, morsure, plongée et mort refaites. Plus de vie (273 / 541 / 1014).
 - **Char à voile** moins moderne : voile usée, délavée, tachée, effilochée, pièces rapiécées, ligatures de corde.
 - **Nouveau : pirates des sables** (fennecs à foulard, bandeau sur l'œil, sabre et harpon). Ils arrivent à deux sur un char à voile, te prennent en chasse et te harponnent pour te tirer vers le char. Ils volent aussi.
+
+## Félins : les deux cours rivales (premiers modèles)
+
+- **Deux cours ennemies**, ni gentilles ni méchantes, en guerre froide :
+  - **Cour d'Onyx** (félins noirs, rouge sang et bronze, yeux de braise) : massifs, voûtés, armures noircies à pointes, capes en lambeaux.
+    Garde de Suie (tigre noir, couperet), Rôdeuse d'Onyx (panthère noire, arbalète lourde), Augure des Cendres (lynx noir, manteau de plumes,
+    encensoir de braises), Lame du Serment (lion noir, épée à deux mains), le Roi-Sombre (vieux lion noir, couronne d'épines de fer, manteau d'ours).
+  - **Cour d'Albâtre** (félins blancs, blanc, bleu nuit et or pâle, yeux de givre) : grands, minces, droits, robes et tabards aux chevilles.
+    Hallebardier (tigre blanc, casque pointu, hallebarde, écu), Archère de l'Aube (guépard blanc, grand arc), Oracle de Givre (panthère des neiges,
+    voile de dentelle, encensoir de givre, soigne les siens), Paladin (lion blanc, armure d'argent, écu rond), la Reine-Pâle (lionne blanche, auréole d'argent).
+- 4 pelages par modèle (Onyx : jais, fumé, charbon, mordoré ; Albâtre : neige, ivoire, perle, givre). Rayures et rosettes suivent le corps ; chez les noirs elles restent en reflet.
+- Ils n'attaquent jamais les premiers. Frapper l'un d'eux met toute sa cour autour (20 blocs) contre toi, pas la cour rivale.
+- Pour l'instant : œufs d'apparition dans l'onglet « Cours félines » (pas encore d'apparition naturelle). À venir : réputation par cour, grades, cités.
+- Modèles faits par `outils/felins/fabriquer.py` (aperçus : `outils/felins/voir.py`).
