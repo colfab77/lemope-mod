@@ -61,3 +61,17 @@ def fuseau(m, bone, a, b, ra, rb, mat, n=3, ep=None, gonfle=0.0):
         r = ra + (rb - ra) * tm + gonfle * math.sin(math.pi * tm)
         p = [a[i] + d[i] * t0 for i in range(3)]
         m.segment(bone, p, d, L / n + 0.5, r, r * ep, mat)
+
+
+def ovoide(m, bone, a, b, R, mat, n=6, ep=1.0, oeuf=0.0, bouts=0.28):
+    """Volume en oeuf de a vers b : tranches a section octogonale (deux poutres croisees) dont le rayon
+    suit une ellipse ; oeuf > 0 grossit le cote b, oeuf < 0 le cote a ; bouts = rayon minimal aux extremites."""
+    d = [b[i] - a[i] for i in range(3)]
+    L = math.sqrt(sum(x * x for x in d))
+    for k in range(n):
+        t0, t1 = k / n, (k + 1) / n
+        tm = (t0 + t1) / 2
+        r = R * max(bouts, math.sqrt(max(0.0, 1 - (2 * tm - 1) ** 2))) * (1 + oeuf * (tm - 0.5))
+        p = [a[i] + d[i] * t0 for i in range(3)]
+        m.segment(bone, p, d, L / n + 0.4, 2 * r, 2 * r * ep * 0.7, mat)
+        m.segment(bone, p, d, L / n + 0.4, 2 * r * 0.7, 2 * r * ep, mat)

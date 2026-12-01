@@ -1,6 +1,9 @@
 package net.mcreator.lemopemod.fennec;
 
 import net.minecraft.world.World;
+import net.minecraft.entity.SpawnReason;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.IServerWorld;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
@@ -50,10 +53,10 @@ public abstract class FennecEntity extends RatTribuEntity {
 		return NB_VARIANTES_FENNEC;
 	}
 
-	/** Assis sur la selle du scorpion (le bassin du fennec est a 11 px du sol). */
+	/** Assis sur une selle (scorpion, gerboise, scarabee...) : le bassin du fennec est a 11 px du sol. */
 	@Override
 	public double getYOffset() {
-		return this.getRidingEntity() instanceof Scorpion ? -0.30D : super.getYOffset();
+		return this.getRidingEntity() instanceof net.mcreator.lemopemod.rat.MontureTribu ? -0.30D : super.getYOffset();
 	}
 
 	protected FennecEntity(EntityType<? extends MonsterEntity> type, World world) {
@@ -122,6 +125,19 @@ public abstract class FennecEntity extends RatTribuEntity {
 		if (this.world instanceof ServerWorld)
 			((ServerWorld) this.world).spawnParticle(ParticleTypes.ANGRY_VILLAGER, this.getPosX(), this.getPosY() + this.getHeight() + 0.3, this.getPosZ(), 2,
 					0.2, 0.1, 0.2, 0);
+	}
+
+	/** Fait apparaitre une monture sellee sous ce fennec (eclaireur sur gerboise, marchand sur son scarabee de caravane). */
+	protected void monter(IServerWorld world, DifficultyInstance difficulty, EntityType<? extends net.mcreator.lemopemod.rat.MontureTribu> type,
+			boolean coffre) {
+		net.mcreator.lemopemod.rat.MontureTribu b = type.create(world.getWorld());
+		if (b == null)
+			return;
+		b.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
+		b.onInitialSpawn(world, difficulty, SpawnReason.JOCKEY, null, null);
+		b.poserSelle(coffre);
+		world.addEntity(b);
+		this.startRiding(b);
 	}
 
 	// ------------------------------------------------------------------ richesses et embuscades

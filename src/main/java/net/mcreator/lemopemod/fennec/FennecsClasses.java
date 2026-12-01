@@ -76,6 +76,15 @@ public class FennecsClasses {
 		}
 
 		@Override
+		public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
+				@Nullable CompoundNBT tag) {
+			ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
+			if ((reason == SpawnReason.NATURAL || reason == SpawnReason.STRUCTURE) && this.rand.nextFloat() < 0.3F)
+				monter(world, difficulty, FennecsClan.gerboise, false);
+			return r;
+		}
+
+		@Override
 		protected boolean embusqueur() {
 			return true;
 		}
@@ -216,6 +225,15 @@ public class FennecsClasses {
 
 		public Marchand(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
+		}
+
+		@Override
+		public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
+				@Nullable CompoundNBT tag) {
+			ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
+			if ((reason == SpawnReason.NATURAL || reason == SpawnReason.STRUCTURE) && this.rand.nextFloat() < 0.5F)
+				monter(world, difficulty, FennecsClan.scarabee, true);
+			return r;
 		}
 
 		@Override
