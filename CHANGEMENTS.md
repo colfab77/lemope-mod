@@ -851,3 +851,11 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Traîneau de guerre** : patins en côtes de mammouth, peaux cousues, quartiers de chair ficelés, proue en crâne de mammouth, tiré par deux sangliers de guerre. Tout le monde peut le conduire ; rapide sur la neige et la glace, lent ailleurs ; lancé, les sangliers embrochent. Traîneau seul (1 place), de raid (2 places, pointes, brasero) ou de butin (3 places, coffre).
 - Comportement : territoriaux (ils chargent quand on approche à ~20 blocs). Frapper l'un d'eux met tout le clan autour contre toi, bêtes comprises.
 - Pour l'instant : œufs d'apparition dans l'onglet « Clan porcin » (pas encore d'apparition naturelle ni de biome froid). Modèles : `outils/porcins/fabriquer.py`.
+## Kobolds : le smilodon féroce (deuxième version, plus bestiale)
+
+- Nouveau **smilodon féroce**, à côté du premier (gardé pour comparer) : silhouette d'ours-fauve, énorme avant-train bossu, pattes courtes et très épaisses,
+  pattes avant gigantesques aux griffes sorties, tête large et lourde aux babines retroussées (gueule entrouverte au repos), sabres plus longs et épais,
+  fourrure hirsute (crinière, crête hérissée sur l'échine, franges), balafres. Robes à grandes rosettes : fauve, givre, neige, cendre.
+- Harnais de guerre : boucliers ronds de peau sur les flancs, chanfrein de crâne à corne, collier à pointes, médaillons d'os, totem.
+- Démarche plus lourde, grondement au repos. Plus solide (85 PV) et plus fort.
+- Les dresseurs et chefs kobolds arrivent sur l'un ou l'autre au hasard ; œuf à part dans l'onglet.
