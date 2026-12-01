@@ -135,7 +135,27 @@ public class DragonEau extends DragonFeu {
 	@Override
 	@Nullable
 	protected String animSpeciale() {
-		return this.isInWater() ? "swim" : null;
+		if (this.isInWater())
+			return "swim";
+		// hors de l'eau, en l'air : bond de dauphin (dos en arc, caudale qui bat)
+		return !this.onGround && (vole() || hauteurEau() < 99) ? "bond" : null;
+	}
+
+	// pendant un bond, le corps suit sa trajectoire : nez en l'air en sortant de l'eau, vers l'eau en replongeant
+	@Override
+	protected boolean suitPente() {
+		return true;
+	}
+
+	@Override
+	protected float penteCible() {
+		if (this.onGround || this.isInWater() && !this.isBeingRidden())
+			return 0F;
+		double dx = this.getPosX() - this.prevPosX, dy = this.getPosY() - this.prevPosY, dz = this.getPosZ() - this.prevPosZ;
+		double h = Math.sqrt(dx * dx + dz * dz);
+		if (h < 0.05 && Math.abs(dy) < 0.05)
+			return 0F;
+		return (float) MathHelper.clamp(Math.toDegrees(Math.atan2(dy, Math.max(h, 0.15))), -55, 55);
 	}
 
 	// ------------------------------------------------------------ nage : dans l'eau il se pilote comme en vol

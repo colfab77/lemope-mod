@@ -169,6 +169,11 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		return this.pentePrec + (this.pente - this.pentePrec) * partialTicks;
 	}
 
+	/** Inclinaison voulue du corps : par defaut celle du terrain sous ses pattes. */
+	protected float penteCible() {
+		return this.onGround && !this.isInWater() && !vole() ? calculPente() : 0F;
+	}
+
 	private float calculPente() {
 		double L = Math.max(1.0, this.getWidth() * 0.7);
 		Vector3d f = Vector3d.fromPitchYaw(0, this.renderYawOffset);
@@ -867,8 +872,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		if (this.world.isRemote) {
 			if (suitPente()) {
 				this.pentePrec = this.pente;
-				float cible = this.onGround && !this.isInWater() && !vole() ? calculPente() : 0F;
-				this.pente += (cible - this.pente) * 0.25F;
+				this.pente += (penteCible() - this.pente) * 0.25F;
 			}
 			return;
 		}

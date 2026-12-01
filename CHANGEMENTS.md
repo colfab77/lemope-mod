@@ -794,6 +794,11 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Char à voile** moins moderne : voile usée, délavée, tachée, effilochée, pièces rapiécées, ligatures de corde.
 - **Nouveau : pirates des sables** (fennecs à foulard, bandeau sur l'œil, sabre et harpon). Ils arrivent à deux sur un char à voile, te prennent en chasse et te harponnent pour te tirer vers le char. Ils volent aussi.
 
+## Dragon d'Eau : vrai bond de dauphin
+
+- Nouvelle animation « bond » hors de l'eau : dos en arc, nageoires plaquées en arrière, caudale qui bat de haut en bas.
+- Pendant le bond, le corps suit sa trajectoire : nez vers le ciel en jaillissant, puis vers l'eau en replongeant
+  (et sous l'eau, monté, il pique ou remonte avec son élan).
 ## Fennecs : le char à voile des pirates
 
 - Nouveau **char pirate** : faux recourbées aux roues (elles tournent avec et blessent ceux qu'il frôle), éperon en côtes d'os et crâne de bête aux orbites qui luisent, pointes sur les flancs, grelots et petits crânes pendus à la bôme, totem d'os et pavillon à crâne en haut du mât, grand crâne peint en travers de la voile.

@@ -64,6 +64,17 @@ def build():
         'nageB1': {'rot': {0: (0, 0, 14), 0.9: (0, 0, -12), 1.6: (0, 0, 14)}},
         **ondule(4, 1.6, axe=0),
     })
+    # bond hors de l'eau (dauphin, orque) : dos en arc, tete et queue plus basses que le dos, nageoires plaquees
+    # en arriere, la caudale bat de haut en bas. L'inclinaison du corps (nez en l'air puis vers l'eau) suit la
+    # trajectoire, cote jeu.
+    A['bond'] = a(0.8, True, {
+        'corps': {'rot': {0: (0, 0, -2), 0.4: (0, 0, 2), 0.8: (0, 0, -2)}},
+        'cou1': {'rot': (-10, 0, 0)}, 'tete': {'rot': (-6, 0, 0)},
+        'machoire': {'rot': (0, 0, 0)},
+        'nageA1': {'rot': (0, -38, -10)}, 'nageA2': {'rot': (0, -12, 0)}, 'nageB1': {'rot': (0, -32, -6)},
+        **{n: {'rot': {t: add(v, (3 + i * 0.8, 0, 0)) for t, v in sway(6 + i * 2, 0.8, axis=0, phase=i % 4).items()}}
+           for i, n in enumerate(QUEUE)},
+    })
     A['glide'] = a(3.0, True, {
         'corps': {'rot': {0: (0, 0, -3), 1.5: (0, 0, 3), 3: (0, 0, -3)}},
         'nageA1': {'rot': {0: (0, 0, 6), 1.5: (0, 0, 2), 3: (0, 0, 6)}}, 'nageA2': {'rot': {0: (0, 0, -3), 1.5: (0, 0, 0), 3: (0, 0, -3)}},
