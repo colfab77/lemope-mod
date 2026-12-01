@@ -30,7 +30,7 @@ ORDRE_TISSUS = ['indigo', 'sang', 'ocre']
 NOUVEAU = {
     # fennec
     'f_fur': (214, 178, 128), 'f_fur_dark': (170, 124, 78), 'f_fur_light': (240, 228, 204),
-    'f_ear_in': (222, 150, 140), 'f_ear_front': (222, 170, 150), 'f_ear_bloc': (214, 178, 128), 'f_ear_back': (214, 178, 128), 'f_tip': (46, 34, 30), 'f_mark': (70, 46, 34), 'f_nose': (24, 20, 22),
+    'f_ear_in': (222, 150, 140), 'f_ear_front': (222, 170, 150), 'f_ear_bloc': (214, 178, 128), 'f_ear_h': (214, 178, 128), 'f_ear_touffe': (240, 228, 204), 'f_ear_pointe': (46, 34, 30), 'f_ear_back': (214, 178, 128), 'f_tip': (46, 34, 30), 'f_mark': (70, 46, 34), 'f_nose': (24, 20, 22),
     'f_claw': (40, 34, 34), 'f_eye': (255, 176, 50),
     # equipement
     'f_cloth': (46, 52, 92), 'f_cloth_dark': (30, 34, 62), 'f_cloth_torn': (46, 52, 92), 'f_veil': (200, 180, 140),
@@ -119,6 +119,71 @@ def _fissures(w, h, rng, n):
     return m
 
 
+def _flammes(w, h, seed, n, haut=0.55, larg=0.16):
+    """Meches en forme de flamme qui montent du bas (fourrure peinte a la Hytale) : masque 0..1."""
+    r = np.random.RandomState(seed)
+    yy, xx = np.mgrid[0:h, 0:w]
+    t = 1 - (yy + 0.5) / h                                   # 0 en bas, 1 en haut
+    out = np.zeros((h, w))
+    for _ in range(n):
+        x0 = r.uniform(0.1, 0.9) * w
+        H_ = r.uniform(haut * 0.6, haut) 
+        L = r.uniform(larg * 0.7, larg) * w
+        pench = r.uniform(-0.25, 0.25) * w
+        prof = np.clip(1 - t / H_, 0, 1)                    # 1 en bas -> 0 a la pointe
+        cx = x0 + pench * (t / H_)
+        d = np.abs(xx + 0.5 - cx) / np.maximum(L * prof ** 0.7, 0.3)
+        out = np.maximum(out, np.clip(1 - d, 0, 1) * (prof > 0))
+    return out
+
+
+def _oreille_peinte(mat, f, w, h, seed):
+    P = texture.PAL
+    fur = np.array(P['f_fur'], float)
+    dos = np.array(P['f_fur_dark'], float)
+    clair = np.array(P['f_fur_light'], float)
+    rose = np.array(P['f_ear_in'], float)
+    bout = np.array(P['f_tip'], float)
+    yy, xx = np.mgrid[0:h, 0:w]
+    t = (yy + 0.5) / h                                       # 0 en haut, 1 en bas
+    if mat == 'f_ear_h':
+        if f not in ('north', 'south'):
+            return np.zeros((h, w, 3)), np.zeros((h, w))
+        # feuille pointue, bord legerement bombe, base un peu resserree
+        demi = (w / 2) * (np.clip(t, 0, 1) ** 0.62) * (1 - 0.12 * np.clip(t - 0.8, 0, 1) / 0.2)
+        dx = np.abs(xx + 0.5 - w / 2)
+        bord = np.clip((demi - dx) / np.maximum(demi, 0.5), 0, 1)   # 0 au bord, 1 au milieu
+        dedans = dx <= demi
+        if f == 'north':
+            # devant : fourrure au bord, creux rose-orange au centre qui fonce vers le fond, flammes claires a la base
+            inte = np.clip((bord - 0.22) * 2.4, 0, 1) * np.clip((t - 0.1) * 4, 0, 1)
+            creux = rose * 0.78 + dos * 0.22
+            col = fur[None, None] * (1 - inte[..., None]) + (creux * (0.85 + 0.25 * t[..., None])) * inte[..., None]
+            fl = _flammes(w, h, seed, 7, haut=0.5, larg=0.14) * (bord > 0.15)
+            col = col * (1 - fl[..., None] * 0.85) + clair * fl[..., None] * 0.85
+            liser = np.clip(1 - bord / 0.12, 0, 1)
+            col = col * (1 - liser[..., None] * 0.25)
+        else:
+            # dos : fourrure en degrade, plus sombre vers la pointe, quelques flammes claires
+            col = fur[None, None] * (0.8 + 0.25 * t[..., None]) + dos * (1 - t[..., None]) * 0.2
+            fl = _flammes(w, h, seed + 3, 5, haut=0.35, larg=0.12)
+            col = col * (1 - fl[..., None] * 0.35) + clair * fl[..., None] * 0.35
+            col = col * (1 - np.clip(1 - bord / 0.15, 0, 1)[..., None] * 0.18)
+        pointe = np.clip((0.2 - t) / 0.14, 0, 1)
+        col = col * (1 - pointe[..., None]) + bout * pointe[..., None]
+        return col, np.where(dedans, 255, 0)
+    if mat == 'f_ear_touffe':
+        fl = _flammes(w, h, seed, 9, haut=0.95, larg=0.13)
+        col = clair[None, None] * (0.9 + 0.12 * (1 - t[..., None]))
+        col = col * (1 - (fl < 0.45)[..., None] * 0.1)
+        return col, np.where(fl > 0.18, 255, 0)
+    # pointe : une meche sombre effilee
+    fl = _flammes(w, h, seed, 3, haut=1.0, larg=0.3)
+    fl = fl[::-1]
+    col = bout[None, None] * (1 + 0.3 * t[..., None])
+    return col, np.where(fl > 0.2, 255, 0)
+
+
 def paint_face(img, glow, c, f, u, v, w, h):
     mat = c.mat
     if mat not in NOUVEAU:
@@ -154,6 +219,9 @@ def paint_face(img, glow, c, f, u, v, w, h):
         if side and h >= 4:
             pointe = (yy == h - 1) & (rng.rand(h, w) < 0.4)
             col = np.where(pointe[..., None], np.minimum(col * 1.08 + 8, 255), col)
+    elif mat in ('f_ear_h', 'f_ear_touffe', 'f_ear_pointe'):
+        col, alpha = _oreille_peinte(mat, f, w, h, c.seed)
+        shade = np.ones((h, w))
     elif mat == 'f_ear_bloc':
         fur = np.array(P['f_fur'], float)
         if f == 'north':

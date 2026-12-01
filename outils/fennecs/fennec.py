@@ -13,7 +13,7 @@ from geo import Model
 from dragon import box, P
 from formes import chanfrein, lame, fuseau, effile
 
-OREILLE = ['mixte']  # 'plans' (deux feuilles), 'rect' (pave seul), 'mixte' (pave + feuilles)
+OREILLE = ['pave']  # 'plans' (deux feuilles), 'rect' (pave seul), 'mixte' (pave + feuilles)
 CLASSES = ['eclaireur', 'pisteur', 'trappeur', 'marchand', 'chef']
 
 
@@ -107,6 +107,11 @@ def corps(m):
         H, Lb = 10.0, 7.2
         bx_, by_, bz_ = P(s, 1.7, 24.0, -2.8)
         mode = OREILLE[0]
+        if mode == 'pave':
+            # corps : un pave fin dont la texture decoupe la forme (comme les modeles de Hytale) ;
+            # feuilles en plus pour le detail : touffe de poils blancs devant, meche a la pointe
+            m.cube(o, [bx_ - Lb / 2, by_, bz_ - 0.3], [Lb, H, 0.6], 'f_ear_h')
+            lame(m, o, [bx_, by_ - 0.3, bz_ - 0.45], Lb * 0.72, H * 0.55, 0, 'f_ear_touffe', rot=(-16, 0, 0), faces=['north'])
         if mode in ('rect', 'mixte'):
             # un vrai pave de 1 px d'epaisseur (volume visible de profil), devant rose, dos en fourrure
             rw, rh = (4.4, 8.6) if mode == 'rect' else (3.6, 7.0)

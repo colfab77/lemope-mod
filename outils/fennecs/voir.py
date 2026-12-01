@@ -123,7 +123,7 @@ def chef_monte(dossier, car='braise'):
 
 def oreilles(dossier):
     rows = []
-    for mode, nom in (('plans', 'A - deux feuilles (actuel)'), ('rect', 'B - pave de 1 px seul'), ('mixte', 'C - pave de 1 px + feuilles')):
+    for mode, nom in (('rect', 'B - pave de 1 px seul'), ('pave', 'Nouveau : pave fin decoupe + feuilles de detail')):
         fennec.OREILLE[0] = mode
         m = fennec.build('eclaireur')
         img, gl = peint(m, *VAR['eclaireur'])
