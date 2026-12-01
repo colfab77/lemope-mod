@@ -817,3 +817,20 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Ils n'attaquent jamais les premiers. Frapper l'un d'eux met toute sa cour autour (20 blocs) contre toi, pas la cour rivale.
 - Pour l'instant : œufs d'apparition dans l'onglet « Cours félines » (pas encore d'apparition naturelle). À venir : réputation par cour, grades, cités.
 - Modèles faits par `outils/felins/fabriquer.py` (aperçus : `outils/felins/voir.py`).
+## Kobolds : le clan des terres gelées et leurs smilodons (premiers modèles)
+
+- **Six rangs** de petits canins voûtés au long museau de loup, collerette de fourrure, queue de chien de traîneau :
+  Chasseur des neiges (capuche en tête de loup, javelots d'os qui ralentissent), Croc-de-Givre (crâne de bouquetin, plastron de côtes,
+  hache-omoplate, bouclier de peau qui pare souvent), Chaman du Givre (crâne de cerf aux grands bois, bâton à cristal de glace qui luit :
+  éclats de givre, soigne le clan), Maître-Crocs (dresseur, lunettes de neige en os, fouet, toujours en selle), Écraseur (brute en armure,
+  massue en défense de mammouth qui envoie voler), Chef de Meute (crâne de smilodon en casque, manteau de yéti, hache double à lames de glace).
+- 4 pelages : loup, neige, roux, suie. Ils courent à quatre pattes.
+- **Smilodon des glaciers** (tigre à dents de sabre) : 3 modèles (sauvage, sellé, harnais de guerre avec crâne, collier à pointes, totem et
+  sacoches), 4 robes (fauve, givre, blanc, suie). Animations : marche, trot, galop, bond, coup de sabres gueule grande ouverte, rugissement.
+  Sauvage, il attaque. Monté : sprint = galop qui accélère, Espace = grand bond. Viande pour l'apprivoiser (difficile).
+- **Ils servent le plus fort** : près du Grand Yéti, ils se jettent sur ce qu'il attaque et ne le frappent jamais. Celui qui porte le
+  **Cœur du Grand Yéti** n'est jamais attaqué le premier ; clic droit avec le cœur sur un kobold (ou un de leurs smilodons) : tout le clan
+  autour (32 blocs) lui jure fidélité (serviteurs, ordres au Bâton du Dompteur). Clic droit sur ton smilodon monté par un de tes kobolds : il te cède la place.
+- Œufs dans l'onglet « Clan des kobolds » ; apparition rare dans les biomes de l'antre du Grand Yéti.
+- Les œufs des félins avaient une icône manquante : corrigé.
+- Modèles faits par `outils/kobolds/fabriquer.py` (aperçus : `outils/kobolds/voir.py`).
