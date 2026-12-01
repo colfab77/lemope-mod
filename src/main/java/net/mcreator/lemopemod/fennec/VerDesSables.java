@@ -66,12 +66,17 @@ import java.util.EnumSet;
  * Se chasse en groupe : c'est quand il est dehors qu'il faut frapper.
  */
 public class VerDesSables extends MonsterEntity implements IAnimatable {
-	public static final int ENFOUI = 0, SURGIT = 1, DEHORS = 2, PLONGE = 3;
+	public static final int ENFOUI = 0, SURGIT = 1, DEHORS = 2, PLONGE = 3, BOND = 4;
 	public static final byte ANIM_CRI = 74;
 	private static final DataParameter<Integer> ETAT = EntityDataManager.createKey(VerDesSables.class, DataSerializers.VARINT);
 	private static final DataParameter<Integer> PEAU = EntityDataManager.createKey(VerDesSables.class, DataSerializers.VARINT);
 	private static final DataParameter<Integer> TAILLE = EntityDataManager.createKey(VerDesSables.class, DataSerializers.VARINT);
-	private static final float[] ECHELLES = {0.7F, 1.0F, 1.35F};
+	/** Trois tailles : le plus petit est deja enorme (l'ancien « ancien »), le plus grand fait ~30 blocs de long. */
+	private static final float[] ECHELLES = {1.35F, 1.9F, 2.6F};
+	/** Le bond (outils/fennecs/anim_desert.py) : 3,5 s ; portee du point de sortie / plongee = 59 px x echelle. */
+	public static final int BOND_TICKS = 70;
+	private static final double BOND_PORTEE = 59.0 / 16.0;
+	private int prochainBond = 100;
 	private final AnimationFactory factory = new AnimationFactory(this);
 	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.YELLOW, BossInfo.Overlay.NOTCHED_10);
 	private int chrono;
@@ -130,7 +135,9 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 		int e = getEtat();
 		if (e == ENFOUI)
 			return EntitySize.flexible(2.2F * k, 0.5F);
-		return EntitySize.flexible(1.9F * k, 5.2F * k);
+		if (e == BOND)
+			return EntitySize.flexible(2.4F * k, 3.2F * k);
+		return EntitySize.flexible(1.9F * k, 5.4F * k);
 	}
 
 	@Override
@@ -139,10 +146,11 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 		ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
 		this.dataManager.set(PEAU, this.rand.nextInt(4));
 		int x = this.rand.nextInt(10);
-		int t = x < 3 ? 0 : x < 8 ? 1 : 2;
+		int t = x < 5 ? 0 : x < 9 ? 1 : 2;
 		this.dataManager.set(TAILLE, t);
-		this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(180 * ECHELLES[t] * ECHELLES[t]);
-		this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(12 * ECHELLES[t]);
+		this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(150 * ECHELLES[t] * ECHELLES[t]);
+		this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(10 * ECHELLES[t]);
+		this.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(48);
 		this.setHealth(this.getMaxHealth());
 		this.recalculateSize();
 		return r;
@@ -159,7 +167,7 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
 		this.dataManager.set(PEAU, nbt.getInt("Peau"));
-		this.dataManager.set(TAILLE, nbt.contains("Taille") ? nbt.getInt("Taille") : 1);
+		this.dataManager.set(TAILLE, MathHelper.clamp(nbt.contains("Taille") ? nbt.getInt("Taille") : 0, 0, 2));
 		this.dataManager.set(ETAT, ENFOUI);
 		if (this.hasCustomName())
 			this.barre.setName(this.getDisplayName());
@@ -195,13 +203,18 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 			double d = getDistanceSq(t);
 			int e = getEtat();
 			if (e == ENFOUI) {
+				double saut = 2 * BOND_PORTEE * echelle();
+				if (ticksExisted > prochainBond && d > saut * saut * 0.8 && d < 48 * 48 && rand.nextInt(3) == 0) {
+					bondir(t.getPosX(), t.getPosZ());
+					return;
+				}
 				getNavigator().tryMoveToEntityLiving(t, 1.2);
 				if (d < 4.5 * 4.5 * echelle() * echelle())
 					surgir();
 			} else if (e == DEHORS) {
 				getNavigator().clearPath();
 				getLookController().setLookPositionWithEntity(t, 30F, 30F);
-				double portee = 4.6 * echelle();
+				double portee = 4.8 * echelle();
 				if (--this.cooldown <= 0 && d < portee * portee + t.getWidth()) {
 					this.cooldown = 24;
 					swingArm(Hand.MAIN_HAND);
@@ -223,6 +236,54 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 		}
 	}
 
+	private float bondYaw;
+
+	/**
+	 * Le bond : il se place au milieu de l'arc, jaillit derriere (la ou il etait), passe tout entier au-dessus du sable
+	 * en un arc immense et replonge devant, la queue en dernier. A la fin, il est enfoui au point de plongee.
+	 */
+	private void bondir(double vx, double vz) {
+		double dx = vx - this.getPosX(), dz = vz - this.getPosZ();
+		float yaw = (float) (MathHelper.atan2(dz, dx) * (180D / Math.PI)) - 90F;
+		Vector3d centre = devant(yaw, BOND_PORTEE * echelle());
+		this.bondYaw = yaw;
+		this.rotationYaw = this.prevRotationYaw = this.renderYawOffset = this.rotationYawHead = yaw;
+		this.getNavigator().clearPath();
+		this.setPositionAndUpdate(centre.x, centre.y, centre.z);
+		setEtat(BOND);
+		this.prochainBond = this.ticksExisted + 200 + this.rand.nextInt(200);
+		this.world.playSound(null, this.getPosX(), this.getPosY(), this.getPosZ(), SoundEvents.ENTITY_RAVAGER_ROAR, SoundCategory.HOSTILE, 4F, 0.4F);
+	}
+
+	/** Le point au sol a une distance donnee devant (selon un angle). */
+	private Vector3d devant(float yaw, double dist) {
+		double r = yaw * Math.PI / 180D;
+		double x = this.getPosX() - Math.sin(r) * dist, z = this.getPosZ() + Math.cos(r) * dist;
+		int y = this.world.getHeight(net.minecraft.world.gen.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, MathHelper.floor(x), MathHelper.floor(z));
+		if (Math.abs(y - this.getPosY()) > 8)
+			y = MathHelper.floor(this.getPosY());
+		return new Vector3d(x, y, z);
+	}
+
+	/** Gerbe de sable et coup de boutoir la ou il creve le sable. */
+	private void impact(Vector3d p, float force) {
+		float k = echelle();
+		if (this.world instanceof ServerWorld) {
+			BlockState sable = this.world.getBlockState(new net.minecraft.util.math.BlockPos(p).down());
+			if (sable.isAir())
+				sable = Blocks.SAND.getDefaultState();
+			((ServerWorld) this.world).spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, sable), p.x, p.y + 0.5, p.z, 90, 1.4 * k, 1.2 * k, 1.4 * k, 0.3);
+			((ServerWorld) this.world).spawnParticle(ParticleTypes.CLOUD, p.x, p.y + 0.5, p.z, 12, 1.0 * k, 0.5, 1.0 * k, 0.05);
+		}
+		this.world.playSound(null, p.x, p.y, p.z, SoundEvents.ENTITY_GENERIC_EXPLODE, SoundCategory.HOSTILE, 1.6F, 0.5F);
+		net.minecraft.util.math.AxisAlignedBB zone = new net.minecraft.util.math.AxisAlignedBB(p.x - 2 * k, p.y - 1, p.z - 2 * k, p.x + 2 * k, p.y + 3 * k, p.z + 2 * k);
+		for (LivingEntity l : this.world.getEntitiesWithinAABB(LivingEntity.class, zone, l -> l != this && !(l instanceof VerDesSables))) {
+			l.attackEntityFrom(DamageSource.causeMobDamage(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * force);
+			l.setMotion(l.getMotion().add((l.getPosX() - p.x) * 0.15, 0.8 + 0.2 * k, (l.getPosZ() - p.z) * 0.15));
+			l.velocityChanged = true;
+		}
+	}
+
 	private void poussiere(int n) {
 		if (!(this.world instanceof ServerWorld))
 			return;
@@ -237,18 +298,49 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 	@Override
 	public void livingTick() {
 		super.livingTick();
+		if (getEtat() == BOND) {
+			this.renderYawOffset = this.prevRenderYawOffset = this.rotationYawHead = this.prevRotationYawHead = this.rotationYaw;
+		}
 		if (this.world.isRemote)
 			return;
 		this.chrono++;
 		int e = getEtat();
 		LivingEntity t = this.getAttackTarget();
+		if (e != ENFOUI && e != PLONGE && this.ticksExisted % 20 == 0)
+			FennecEntity.susAuVer(this, 48);
 		if (e == ENFOUI) {
 			if (this.ticksExisted % 4 == 0 && this.getMotion().lengthSquared() > 0.002)
 				poussiere(6);
+			// sans proie, il fait parfois un bond pour se montrer a qui passe (et changer de terrain de chasse)
+			if (t == null && this.ticksExisted > this.prochainBond && this.ticksExisted % 20 == 0 && this.rand.nextInt(12) == 0) {
+				PlayerEntity p = this.world.getClosestPlayer(this, 56);
+				if (p != null && !p.isSpectator()) {
+					float yaw = this.rand.nextFloat() * 360F;
+					Vector3d v = devant(yaw, 10);
+					bondir(v.x, v.z);
+				}
+			}
+		} else if (e == BOND) {
+			this.setMotion(0, 0, 0);
+			int c = this.chrono;
+			float k = echelle();
+			if (c == 5)
+				impact(devant(this.bondYaw + 180F, BOND_PORTEE * k), 0.7F);
+			if (c == 34)
+				impact(devant(this.bondYaw, BOND_PORTEE * k), 0.9F);
+			if (c > 5 && c < 50 && c % 4 == 0)
+				poussiere(4);
+			if (c == 18)
+				this.world.setEntityState(this, ANIM_CRI);
+			if (c >= BOND_TICKS) {
+				Vector3d fin = devant(this.bondYaw, BOND_PORTEE * k);
+				this.setPositionAndUpdate(fin.x, fin.y, fin.z);
+				setEtat(ENFOUI);
+			}
 		} else if (e == SURGIT) {
 			if (this.chrono % 3 == 0)
 				poussiere(10);
-			if (this.chrono >= 24) {
+			if (this.chrono >= 32) {
 				setEtat(DEHORS);
 				this.world.setEntityState(this, ANIM_CRI);
 			}
@@ -256,6 +348,10 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 			this.setMotion(0, Math.min(0, this.getMotion().y), 0);
 			boolean loin = t == null || !t.isAlive() || this.getDistanceSq(t) > 9 * 9 * echelle() * echelle();
 			if (this.chrono > 260 || (loin && this.chrono > 60)) {
+				if (this.rand.nextInt(3) == 0 && t != null) {
+					bondir(t.getPosX(), t.getPosZ());
+					return;
+				}
 				setEtat(PLONGE);
 				this.world.playSound(null, this.getPosX(), this.getPosY(), this.getPosZ(), SoundEvents.BLOCK_SAND_BREAK, SoundCategory.HOSTILE, 3F, 0.5F);
 			} else if (this.chrono % 120 == 60)
@@ -264,7 +360,7 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 			this.setMotion(0, Math.min(0, this.getMotion().y), 0);
 			if (this.chrono % 3 == 0)
 				poussiere(10);
-			if (this.chrono >= 20)
+			if (this.chrono >= 24)
 				setEtat(ENFOUI);
 		}
 		this.barre.setPercent(this.getHealth() / this.getMaxHealth());
@@ -273,7 +369,7 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 	@Override
 	public void handleStatusUpdate(byte id) {
 		if (id == ANIM_CRI) {
-			this.criFin = this.ticksExisted + 40;
+			this.criFin = this.ticksExisted + 52;
 			this.world.playSound(this.getPosX(), this.getPosY(), this.getPosZ(), SoundEvents.ENTITY_RAVAGER_ROAR, SoundCategory.HOSTILE, 3F, 0.4F, false);
 		} else
 			super.handleStatusUpdate(id);
@@ -304,6 +400,18 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 	@Override
 	public boolean isImmuneToFire() {
 		return getPeau() == 2 || super.isImmuneToFire();
+	}
+
+	/** Le corps deborde largement de la boite (bond de ~30 blocs) : on le dessine de loin et meme hors du cadre. */
+	@Override
+	public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+		double k = echelle();
+		return this.getBoundingBox().grow(5 * k, 4 * k, 5 * k);
+	}
+
+	@Override
+	public boolean isInRangeToRenderDist(double d) {
+		return d < 256 * 256;
 	}
 
 	@Override
@@ -373,7 +481,9 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 	@Override
 	protected void onDeathUpdate() {
 		++this.deathTime;
-		if (this.deathTime >= 40) {
+		if (this.deathTime == 32)
+			poussiere(80);
+		if (this.deathTime >= 60) {
 			this.remove();
 			poussiere(80);
 		}
@@ -386,9 +496,9 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 			a = "death";
 		else {
 			int e = getEtat();
-			a = e == ENFOUI ? "enfoui" : e == SURGIT ? "surgir" : e == PLONGE ? "plonger" : this.ticksExisted < this.criFin ? "cri" : "idle";
+			a = e == ENFOUI ? "enfoui" : e == SURGIT ? "surgir" : e == PLONGE ? "plonger" : e == BOND ? "bond" : this.ticksExisted < this.criFin ? "cri" : "idle";
 		}
-		c.setAnimation(new AnimationBuilder().addAnimation(a, a.equals("surgir") || a.equals("plonger") || a.equals("death") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME
+		c.setAnimation(new AnimationBuilder().addAnimation(a, a.equals("surgir") || a.equals("plonger") || a.equals("death") || a.equals("bond") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME
 				: a.equals("cri") ? EDefaultLoopTypes.PLAY_ONCE : EDefaultLoopTypes.LOOP));
 		return PlayState.CONTINUE;
 	}

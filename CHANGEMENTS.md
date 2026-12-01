@@ -742,3 +742,15 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   Invulnérable sous le sable. Trois tailles (jeune, adulte, ancien), 4 peaux, barre de boss.
 - **Char à voile des dunes** (recette : laine et os) : rapide sur le sable, lent ailleurs ; colorant pour la voile (4 couleurs),
   coffre pour la cargaison et une 2e place ; un coup à pied pour le replier.
+
+## Fennecs : vie du clan, ver des sables géant, pirates des sables
+
+- **Embuscades visibles** : les pisteurs, éclaireurs et chefs se tapissent dans le sable (seules les oreilles dépassent). Un voyageur qui porte des richesses (4 objets précieux : fer, or, diamants, émeraudes, lapis... ou une arme enchantée en main) les fait tous jaillir en même temps. Passer juste à côté d'un fennec caché le fait sortir du sable sans attaquer.
+- **Vols** : le pisteur vole plus souvent, et toujours au premier coup d'une embuscade.
+- **Montures et caravanes** : les éclaireurs montent souvent une gerboise et les marchands mènent une caravane (scarabée chargé, scarabée de bât qui suit, pisteur et éclaireur d'escorte) qui voyage de dune en dune. Fonctionne aussi avec les œufs d'apparition.
+- **Vie du clan** : le pisteur flaire les bêtes sauvages (lézard, gerboise, scorpion, scarabée), les marque (elles brillent) et envoie un trappeur. Le trappeur les affaiblit sans les tuer, les met en cage et les rapporte au marchand. Les bêtes rapportées deviennent des montures sellées du clan : tout fennec peut les prendre au besoin (inventaire commun). Les lézards (et le surplus) vont dans l'enclos du marchand : accroupi + émeraudes pour acheter une bête capturée.
+- **L'éclaireur veille** (rayon de 40 blocs) : il repère monstres, proies et voyageurs riches, les fait briller, glapit et appelle des renforts.
+- **Ver des sables : ennemi juré**. Dès qu'il sort du sable, tous les fennecs autour (48 blocs) se jettent sur lui ensemble.
+- **Ver des sables géant** : 14 anneaux, queue en pointe, épines latérales. Trois tailles : l'ancien « ancien » est maintenant le plus petit (×1,35), puis ×1,9 et ×2,6 (~30 blocs de long). Nouveau **bond** : il jaillit derrière, passe tout entier au-dessus du sable en un arc immense et replonge devant (le sable explose aux deux bouts). Sortie, rugissement, morsure, plongée et mort refaites. Plus de vie (273 / 541 / 1014).
+- **Char à voile** moins moderne : voile usée, délavée, tachée, effilochée, pièces rapiécées, ligatures de corde.
+- **Nouveau : pirates des sables** (fennecs à foulard, bandeau sur l'œil, sabre et harpon). Ils arrivent à deux sur un char à voile, te prennent en chasse et te harponnent pour te tirer vers le char. Ils volent aussi.

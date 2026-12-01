@@ -43,9 +43,9 @@ def planche(fichier, elems, larg, haut, cols):
 
 
 VAR = {'eclaireur': ('sable', 'indigo'), 'pisteur': ('rouille', 'sang'), 'trappeur': ('cendre', 'ocre'), 'marchand': ('sable', 'sang'),
-       'chef': ('nuit', 'indigo')}
+       'chef': ('nuit', 'indigo'), 'pirate': ('braise', 'sang')}
 NOMS = {'eclaireur': 'Eclaireur (longue-vue, arc)', 'pisteur': 'Pisteur (masque d\'os, javelots)', 'trappeur': 'Trappeur (filet, cage)',
-        'marchand': 'Marchand (ballot, lanterne)', 'chef': 'Chef de caravane'}
+        'marchand': 'Marchand (ballot, lanterne)', 'chef': 'Chef de caravane', 'pirate': 'Pirate des sables'}
 
 
 def classes(dossier):
@@ -58,7 +58,7 @@ def classes(dossier):
     V = view_matrix(30, -8)
     Pp = np.array([v for q in Q for qq in q for v in qq[0]]) @ V.T
     fit = (Pp.min(0), Pp.max(0))
-    o = Image.new('RGB', (560 * 5, 800), FOND)
+    o = Image.new('RGB', (560 * len(fennec.CLASSES), 800), FOND)
     for i, cl in enumerate(fennec.CLASSES):
         im = render(Q[i], [T[i]], (560, 800), 30, -8, glow_textures=[G[i]], fit=fit, bg=FOND)[0]
         titre(im, NOMS[cl], 22)

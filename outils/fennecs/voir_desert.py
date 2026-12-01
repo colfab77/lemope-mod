@@ -71,11 +71,18 @@ def ver_anim(d):
     A = anim_desert.ver()
     m = v.build()
     img, gl = peint(m, 'ver', 'dune', D=1)
-    E = []
-    for nom, t in (('surgir', 0.7), ('idle', 1.0), ('attack', 0.4), ('attack', 0.55), ('cri', 1.0), ('death', 2.0)):
-        E.append((quads(m, 0, anims.pose(A[nom], t)), [img], [gl], 40, -8, '%s t=%.2f' % (nom, t)))
-    planche(os.path.join(d, 'ver_anim.png'), E, 560, 760, 6)
 
+    def hors_sable(q):
+        return [x for x in q if max(p[1] for p in x[0]) > 0.3]
+    E = []
+    for nom, t in (('surgir', 0.95), ('idle', 1.0), ('attack', 0.35), ('attack', 0.62), ('cri', 1.0), ('death', 3.0)):
+        E.append((hors_sable(quads(m, 0, anims.pose(A[nom], t))), [img], [gl], 40, -8, '%s t=%.2f' % (nom, t)))
+    planche(os.path.join(d, 'ver_anim.png'), E, 560, 760, 6)
+    E = []
+    T = anim_desert.BOND_T
+    for f in (0.08, 0.2, 0.32, 0.45, 0.6, 0.75):
+        E.append((hors_sable(quads(m, 0, anims.pose(A['bond'], T * f))), [img], [gl], 90, -6, 'bond %d%%' % (f * 100)))
+    planche(os.path.join(d, 'ver_bond.png'), E, 700, 520, 3)
 
 
 def lezard(d):

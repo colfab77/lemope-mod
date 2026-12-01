@@ -133,7 +133,7 @@ def desert():
 
     dv = os.path.join(A, 'textures/entities/ver')
     os.makedirs(dv, exist_ok=True)
-    ecrire('ver_des_sables', ver.build(), [('', ver.build())], ver.SKINS, lambda s: dz.skin('ver', s), D=1, dossier=dv, bornes=(12, 14))
+    ecrire('ver_des_sables', ver.build(), [('', ver.build())], ver.SKINS, lambda s: dz.skin('ver', s), D=1, dossier=dv, bornes=(24, 20))
     anims.export(anim_desert.ver(), os.path.join(A, 'animations/ver_des_sables.animation.json'))
 
 

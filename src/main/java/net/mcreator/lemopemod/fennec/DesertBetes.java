@@ -55,6 +55,40 @@ public class DesertBetes {
 		public boolean canDespawn(double distance) {
 			return sauvage() && !aSelle() && !this.isBeingRidden() && distance > 96 * 96;
 		}
+
+		@Override
+		protected void registerGoals() {
+			super.registerGoals();
+			this.goalSelector.addGoal(5, new SuivreLeClan());
+		}
+
+		/** Bete de bat du clan (sellee, libre) : elle suit la caravane du marchand. */
+		class SuivreLeClan extends net.minecraft.entity.ai.goal.Goal {
+			private Entity chef;
+
+			SuivreLeClan() {
+				this.setMutexFlags(java.util.EnumSet.of(net.minecraft.entity.ai.goal.Goal.Flag.MOVE));
+			}
+
+			@Override
+			public boolean shouldExecute() {
+				if (!sauvage() || !aSelle() || isBeingRidden() || getAttackTarget() != null || ticksExisted % 20 != 0)
+					return false;
+				this.chef = FennecEntity.meneur(Bete.this, 32);
+				return this.chef != null && getDistanceSq(this.chef) > 7 * 7;
+			}
+
+			@Override
+			public boolean shouldContinueExecuting() {
+				return this.chef != null && this.chef.isAlive() && !isBeingRidden() && getDistanceSq(this.chef) > 4 * 4;
+			}
+
+			@Override
+			public void tick() {
+				if (ticksExisted % 10 == 0)
+					getNavigator().tryMoveToXYZ(this.chef.getPosX(), this.chef.getPosY(), this.chef.getPosZ(), getDistanceSq(this.chef) > 16 * 16 ? 1.3 : 1.0);
+			}
+		}
 	}
 
 	// ================================================================== scarabee de bat : lent, tres solide, porte la tente de caravane
@@ -281,9 +315,13 @@ public class DesertBetes {
 			return "Ton char à voile";
 		}
 
+		/** Le char des pirates (sauvage) disparait au loin s'il n'y a pas de joueur dessus ; le tien, jamais. */
 		@Override
 		public boolean canDespawn(double distance) {
-			return false;
+			for (Entity e : this.getPassengers())
+				if (e instanceof PlayerEntity)
+					return false;
+			return sauvage() && distance > 128 * 128;
 		}
 
 		@Override
