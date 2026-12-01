@@ -142,6 +142,17 @@ public class PorcinRendu extends GeoEntityRenderer<RatTribuEntity> {
 					m -> new MontureRendu(m, "porcins", "mastodonte", 4, 2.4F, 2));
 			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) PorcinsClan.traineau,
 					m -> new MontureRendu(m, "porcins", "traineau_guerre", 4, 1.6F, 2));
+			// v2 : les Hures, le verrat monstre, le mammouth de guerre
+			RenderingRegistry.registerEntityRenderingHandler(PorcinsV2.brute, m -> new PorcinRendu(m, "hure_brute", 1.0F));
+			RenderingRegistry.registerEntityRenderingHandler(PorcinsV2.traqueur, m -> new PorcinRendu(m, "hure_traqueur", 0.9F));
+			RenderingRegistry.registerEntityRenderingHandler(PorcinsV2.sorcier, m -> new PorcinRendu(m, "hure_sorcier", 0.9F));
+			RenderingRegistry.registerEntityRenderingHandler(PorcinsV2.tambour, m -> new PorcinRendu(m, "hure_tambour", 1.0F));
+			RenderingRegistry.registerEntityRenderingHandler(PorcinsV2.massacreur, m -> new PorcinRendu(m, "hure_massacreur", 1.2F));
+			RenderingRegistry.registerEntityRenderingHandler(PorcinsV2.seigneur, m -> new PorcinRendu(m, "hure_seigneur", 1.4F));
+			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) PorcinsV2.verrat,
+					m -> new MontureRendu(m, "porcins", "verrat_monstre", 4, 1.6F, 2));
+			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) PorcinsV2.mammouth,
+					m -> new MontureRendu(m, "porcins", "mammouth_guerre", 4, 2.8F, 2));
 		}
 	}
 }
