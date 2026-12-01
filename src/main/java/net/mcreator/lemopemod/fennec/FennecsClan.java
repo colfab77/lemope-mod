@@ -42,8 +42,13 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<FennecsClasses.Marchand> marchand = type("fennec_marchand", FennecsClasses.Marchand::new, 0.6F, 1.5F);
 	public static final EntityType<FennecsClasses.Chef> chef = type("fennec_chef", FennecsClasses.Chef::new, 0.7F, 1.6F);
 	public static final EntityType<Scorpion> scorpion = type("scorpion_fennec", Scorpion::new, 1.8F, 1.1F);
+	public static final EntityType<DesertBetes.ScarabeeBat> scarabee = type("scarabee_bat", DesertBetes.ScarabeeBat::new, 1.9F, 1.4F);
+	public static final EntityType<DesertBetes.GerboiseCourse> gerboise = type("gerboise_course", DesertBetes.GerboiseCourse::new, 1.0F, 1.6F);
+	public static final EntityType<DesertBetes.LezardCollerette> lezard = type("lezard_collerette", DesertBetes.LezardCollerette::new, 1.2F, 0.9F);
+	public static final EntityType<DesertBetes.CharAVoile> charVoile = type("char_a_voile", DesertBetes.CharAVoile::new, 2.0F, 1.2F);
+	public static final EntityType<VerDesSables> ver = type("ver_des_sables", VerDesSables::new, 2.2F, 0.5F);
 
-	public static Item cage, cagePleine, oeufOs, oeufBraise;
+	public static Item cage, cagePleine, oeufOs, oeufBraise, charObjet;
 
 	private static <T extends MonsterEntity> EntityType<T> type(String nom, EntityType.IFactory<T> f, float l, float h) {
 		EntityType<T> t = EntityType.Builder.create(f, EntityClassification.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
@@ -66,12 +71,22 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> marchand);
 		elements.entities.add(() -> chef);
 		elements.entities.add(() -> scorpion);
+		elements.entities.add(() -> scarabee);
+		elements.entities.add(() -> gerboise);
+		elements.entities.add(() -> lezard);
+		elements.entities.add(() -> charVoile);
+		elements.entities.add(() -> ver);
 		oeuf(eclaireur, "fennec_eclaireur", 0xD6B280, 0x2E3460);
 		oeuf(pisteur, "fennec_pisteur", 0xC47646, 0xDED2B4);
 		oeuf(trappeur, "fennec_trappeur", 0x968C84, 0xAA783C);
 		oeuf(marchand, "fennec_marchand", 0xD6B280, 0x681E22);
 		oeuf(chef, "fennec_chef", 0x604C40, 0xFF8228);
 		oeuf(scorpion, "scorpion_fennec", 0xE2D8BE, 0x2E282A);
+		oeuf(scarabee, "scarabee_bat", 0xAA7828, 0x3C2814);
+		oeuf(gerboise, "gerboise_course", 0xD6B280, 0x2E2220);
+		oeuf(lezard, "lezard_collerette", 0xCCA064, 0xE2782E);
+		oeuf(ver, "ver_des_sables", 0xC49A68, 0x82222C);
+		elements.items.add(() -> charObjet = new CharAVoileObjet());
 		elements.items.add(() -> cage = new CageDeCapture("cage_de_capture", false));
 		elements.items.add(() -> cagePleine = new CageDeCapture("cage_de_capture_pleine", true));
 		elements.items.add(() -> oeufOs = new OeufScorpion("oeuf_scorpion_os", Scorpion.OS));
@@ -95,6 +110,10 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(marchand, 3, 1, 1));
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(chef, 2, 1, 1));
 		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(scorpion, 3, 1, 1));
+		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(scarabee, 3, 1, 2));
+		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(gerboise, 4, 1, 3));
+		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(lezard, 5, 1, 2));
+		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(ver, 1, 1, 1));
 	}
 
 	/** Nomades : de nuit comme de jour (un peu moins de jour). */
@@ -112,6 +131,11 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		placer(marchand);
 		placer(chef);
 		placer(scorpion);
+		placer(scarabee);
+		placer(gerboise);
+		placer(lezard);
+		EntitySpawnPlacementRegistry.register(ver, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+				VerDesSables::peutApparaitre);
 	}
 
 	private static <T extends MonsterEntity> void placer(EntityType<T> t) {
@@ -135,6 +159,11 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 			event.put(marchand, base(0.26, 24, 2, 3).create());
 			event.put(chef, base(0.29, 70, 10, 10).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6).create());
 			event.put(scorpion, MontureTribu.attributs(0.27, 50, 8, 7).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6).create());
+			event.put(scarabee, MontureTribu.attributs(0.22, 70, 12, 6).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.8).create());
+			event.put(gerboise, MontureTribu.attributs(0.32, 26, 2, 3).create());
+			event.put(lezard, MontureTribu.attributs(0.26, 30, 4, 4).create());
+			event.put(charVoile, MontureTribu.attributs(0.16, 40, 0, 0).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(ver, VerDesSables.attributs().create());
 		}
 	}
 }

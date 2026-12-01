@@ -764,5 +764,15 @@
   "item.lemopemodv2.cage_de_capture_pleine": "Cage de capture (occupée)",
   "item.lemopemodv2.oeuf_scorpion_os": "Oeuf de scorpion d'os",
   "item.lemopemodv2.oeuf_scorpion_braise": "Oeuf de scorpion de braise",
-  "itemGroup.tabclan_fennecs": "Clan des fennecs"
+  "itemGroup.tabclan_fennecs": "Clan des fennecs",
+  "entity.lemopemodv2.scarabee_bat": "Scarabée de bât",
+  "item.lemopemodv2.scarabee_bat_spawn_egg": "Oeuf d'apparition : Scarabée de bât",
+  "entity.lemopemodv2.gerboise_course": "Gerboise de course",
+  "item.lemopemodv2.gerboise_course_spawn_egg": "Oeuf d'apparition : Gerboise de course",
+  "entity.lemopemodv2.lezard_collerette": "Lézard à collerette",
+  "item.lemopemodv2.lezard_collerette_spawn_egg": "Oeuf d'apparition : Lézard à collerette",
+  "entity.lemopemodv2.ver_des_sables": "Ver des sables géant",
+  "item.lemopemodv2.ver_des_sables_spawn_egg": "Oeuf d'apparition : Ver des sables géant",
+  "entity.lemopemodv2.char_a_voile": "Char à voile des dunes",
+  "item.lemopemodv2.char_a_voile": "Char à voile des dunes"
 }

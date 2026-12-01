@@ -79,3 +79,63 @@ if __name__ == '__main__':
     s1 = scorpion.build(selle=1)
     NB_SELLE[0] = len(s1.by_name['selle'].cubes)
     main()
+
+
+# ====================================================================== betes du desert (scarabee, gerboise, lezard, char, ver)
+def _tailler(full, partiel):
+    """Copie du modele complet ou chaque os garde seulement les cubes du modele partiel (meme texture pour toutes les configurations)."""
+    import copy
+    m = copy.deepcopy(full)
+    noms = {b.name: b for b in partiel.bones}
+    m.bones = [b for b in m.bones if b.name in noms]
+    for b in m.bones:
+        b.cubes = b.cubes[:len(noms[b.name].cubes)]
+    m.by_name = {b.name: b for b in m.bones}
+    return m
+
+
+def desert():
+    import desert as dz
+    import anim_desert
+    import scarabee, gerboise, lezard, char, ver
+    A = commun.ASSETS
+    dd = os.path.join(A, 'textures/entities/desert')
+    os.makedirs(dd, exist_ok=True)
+
+    def ecrire(nom, full, configs, skins, peindre, D=2, dossier=dd, bornes=(8, 8)):
+        W, H, pl = dense2.pack(full, D=D)
+        for i, s in enumerate(skins):
+            peindre(s)
+            img, glow = texture.paint(full, W, H, pl)
+            Image.fromarray(img, 'RGBA').save(os.path.join(dossier, '%s_%d.png' % (nom, i)), optimize=True)
+            Image.fromarray(glow, 'RGBA').save(os.path.join(dossier, '%s_%d_glow.png' % (nom, i)), optimize=True)
+        for suffixe, partiel in configs:
+            geo.export_geo(_tailler(full, partiel), W, H, os.path.join(A, 'geo/%s%s.geo.json' % (nom, suffixe)), bounds=bornes)
+        print('%s : %d os, %d cubes, texture %dx%d' % (nom, len(full.bones), sum(len(b.cubes) for b in full.bones), W, H))
+
+    ecrire('scarabee_bat', scarabee.build(2), [('', scarabee.build(0)), ('_selle', scarabee.build(1)), ('_selle_coffre', scarabee.build(2))],
+           scarabee.SKINS, lambda s: dz.skin('scarabee', s))
+    anims.export(anim_desert.scarabee(), os.path.join(A, 'animations/scarabee_bat.animation.json'))
+
+    def pel(s):
+        matieres.variante(s, 'sang')
+        dz.skin('char', 'garance')
+    ecrire('gerboise_course', gerboise.build(2), [('', gerboise.build(0)), ('_selle', gerboise.build(1)), ('_selle_coffre', gerboise.build(2))],
+           gerboise.PELAGES, pel)
+    anims.export(anim_desert.gerboise(), os.path.join(A, 'animations/gerboise_course.animation.json'))
+
+    ecrire('lezard_collerette', lezard.build(1), [('', lezard.build(0)), ('_selle', lezard.build(1))], lezard.SKINS, lambda s: dz.skin('lezard', s))
+    anims.export(anim_desert.lezard(), os.path.join(A, 'animations/lezard_collerette.animation.json'))
+
+    ecrire('char_a_voile', char.build(2), [('', char.build(1)), ('_selle', char.build(1)), ('_selle_coffre', char.build(2))], char.SKINS,
+           lambda s: dz.skin('char', s))
+    anims.export(anim_desert.char(), os.path.join(A, 'animations/char_a_voile.animation.json'))
+
+    dv = os.path.join(A, 'textures/entities/ver')
+    os.makedirs(dv, exist_ok=True)
+    ecrire('ver_des_sables', ver.build(), [('', ver.build())], ver.SKINS, lambda s: dz.skin('ver', s), D=1, dossier=dv, bornes=(12, 14))
+    anims.export(anim_desert.ver(), os.path.join(A, 'animations/ver_des_sables.animation.json'))
+
+
+if __name__ == '__main__' and os.environ.get('DESERT', '1') == '1':
+    desert()

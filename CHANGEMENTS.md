@@ -727,3 +727,18 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   Jungle : Orchidée, Écorce, Lagon. Dunes : Grès rouge, Obsidienne, Os blanchi. Sable : Argent, Bronze sombre, Ivoire et jade.
   Simoun : Faucon gris, Rouge du désert, Nuit. Eau : Abysses, Corail, Lagon. Vouivre : Sang, Venin, Spectre.
   Wyverne : Tempête rouge, Ciel clair, Orage violet.
+
+## Fennecs : retour de test et nouvelles bêtes du désert
+- **Correctifs** : la queue du scorpion est reliée au corps ; cavaliers assis sur la selle (joueur et fennec) ; place en croupe
+  sur le scorpion sans sacoches ; les fennecs se défendent en groupe (rayon 32 blocs, ils gardent l'agresseur en mémoire 20 s).
+- **Allures propres aux fennecs** : repos, marche et course droites et légères (plus celles des rats).
+- **Skins** : fennecs 6 pelages (18 textures par métier), scorpion 4 souches (os, braise, sable, nuit).
+- **Scarabée de bât** : sauvage / sellé / caravane (tente de nomade, sacs, jarres, lanterne). 4 carapaces irisées (or, jade,
+  obsidienne, carmin). Lent, très solide, les flèches ricochent. Le marchand fennec voyage souvent dessus.
+- **Gerboise de course** : sauvage / sellée / messager (étuis, fanion). 4 pelages. Coureuse : sprint et grands bonds.
+  L'éclaireur fennec la monte parfois.
+- **Lézard à collerette** : sauvage / sellé. 4 peaux. Déploie sa collerette et siffle quand on s'approche ; donne cuir et viande.
+- **Ver des sables géant** : enfoui sous la dune, il file vers sa proie, jaillit (gueule à quatre mâchoires), mord, rugit et replonge.
+  Invulnérable sous le sable. Trois tailles (jeune, adulte, ancien), 4 peaux, barre de boss.
+- **Char à voile des dunes** (recette : laine et os) : rapide sur le sable, lent ailleurs ; colorant pour la voile (4 couleurs),
+  coffre pour la cargaison et une 2e place ; un coup à pied pour le replier.
