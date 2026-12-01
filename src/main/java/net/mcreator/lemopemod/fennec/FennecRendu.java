@@ -149,6 +149,8 @@ public class FennecRendu extends GeoEntityRenderer<RatTribuEntity> {
 					m -> new MontureRendu(m, "desert", "lezard_collerette", 4, 0.7F, 1));
 			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) FennecsClan.charVoile,
 					m -> new MontureRendu(m, "desert", "char_a_voile", 4, 1.0F, 2));
+			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) FennecsClan.charPirate,
+					m -> new MontureRendu(m, "desert", "char_pirate", 4, 1.0F, 2));
 			RenderingRegistry.registerEntityRenderingHandler(FennecsClan.ver, VerRendu::new);
 		}
 	}

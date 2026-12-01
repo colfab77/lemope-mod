@@ -47,6 +47,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<DesertBetes.GerboiseCourse> gerboise = type("gerboise_course", DesertBetes.GerboiseCourse::new, 1.0F, 1.6F);
 	public static final EntityType<DesertBetes.LezardCollerette> lezard = type("lezard_collerette", DesertBetes.LezardCollerette::new, 1.2F, 0.9F);
 	public static final EntityType<DesertBetes.CharAVoile> charVoile = type("char_a_voile", DesertBetes.CharAVoile::new, 2.0F, 1.2F);
+	public static final EntityType<DesertBetes.CharPirate> charPirate = type("char_pirate", DesertBetes.CharPirate::new, 2.0F, 1.2F);
 	public static final EntityType<VerDesSables> ver = type("ver_des_sables", VerDesSables::new, 2.2F, 0.5F);
 
 	public static Item cage, cagePleine, oeufOs, oeufBraise, charObjet;
@@ -77,6 +78,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> gerboise);
 		elements.entities.add(() -> lezard);
 		elements.entities.add(() -> charVoile);
+		elements.entities.add(() -> charPirate);
 		elements.entities.add(() -> ver);
 		oeuf(eclaireur, "fennec_eclaireur", 0xE0B880, 0x2E50A0);
 		oeuf(pisteur, "fennec_pisteur", 0xC47646, 0xDED2B4);
@@ -169,6 +171,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 			event.put(gerboise, MontureTribu.attributs(0.32, 26, 2, 3).create());
 			event.put(lezard, MontureTribu.attributs(0.26, 30, 4, 4).create());
 			event.put(charVoile, MontureTribu.attributs(0.16, 40, 0, 0).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(charPirate, MontureTribu.attributs(0.16, 40, 0, 0).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
 			event.put(ver, VerDesSables.attributs().create());
 		}
 	}

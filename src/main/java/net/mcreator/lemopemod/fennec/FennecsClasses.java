@@ -788,16 +788,17 @@ public class FennecsClasses {
 		public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
 				@Nullable CompoundNBT tag) {
 			ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
-			if (apparitionVivante(reason) && reason != SpawnReason.MOB_SUMMONED && this.rand.nextFloat() < 0.8F) {
+			if (apparitionVivante(reason) && reason != SpawnReason.MOB_SUMMONED && this.rand.nextFloat() < 0.85F) {
 				ServerWorld sw = world.getWorld();
-				DesertBetes.CharAVoile c = FennecsClan.charVoile.create(sw);
+				DesertBetes.CharPirate c = FennecsClan.charPirate.create(sw);
 				if (c != null) {
+					boolean baliste = this.rand.nextBoolean();
 					c.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
 					c.onInitialSpawn(world, difficulty, SpawnReason.JOCKEY, null, null);
-					c.poserSelle(true);
+					c.poserSelle(baliste);
 					world.addEntity(c);
 					this.startRiding(c);
-					Pirate p2 = FennecsClan.pirate.create(sw);
+					Pirate p2 = baliste ? FennecsClan.pirate.create(sw) : null;
 					if (p2 != null) {
 						p2.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
 						p2.onInitialSpawn(world, difficulty, SpawnReason.MOB_SUMMONED, null, null);
@@ -807,6 +808,27 @@ public class FennecsClasses {
 				}
 			}
 			return r;
+		}
+
+		/** Un ricanement aigu de fennec rendu fou par le desert. */
+		void ricaner() {
+			this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_FOX_SCREECH, SoundCategory.HOSTILE, 1.4F, 1.6F + this.rand.nextFloat() * 0.3F);
+		}
+
+		/** Il ricane tout seul, et parfois saute sur place en hurlant. */
+		@Override
+		public void playAmbientSound() {
+			super.playAmbientSound();
+			if (!this.world.isRemote && this.rand.nextInt(3) == 0) {
+				ricaner();
+				if (this.onGround && !this.isPassenger())
+					this.setMotion(this.getMotion().add(0, 0.42, 0));
+			}
+		}
+
+		@Override
+		protected float getSoundPitch() {
+			return 1.3F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.25F;
 		}
 
 		/** Sur le char, il lance son harpon : la proie est blessee et tiree vers le char. */
@@ -821,7 +843,16 @@ public class FennecsClasses {
 			if (c == null || this.harpon > 0 || !this.isPassenger() || !this.canEntityBeSeen(c))
 				return;
 			double d = this.getDistanceSq(c);
-			if (d > 9 && d < 22 * 22) {
+			if (d > 9 && d < 22 * 22 && this.rand.nextInt(3) == 0) {
+				// la folie du desert : il lance une jarre de braises en ricanant
+				this.harpon = 60;
+				this.world.setEntityState(this, ANIM_SORT);
+				net.minecraft.entity.projectile.SmallFireballEntity bombe = new net.minecraft.entity.projectile.SmallFireballEntity(this.world, this,
+						c.getPosX() - this.getPosX(), c.getPosYHeight(0.5) - this.getPosYHeight(0.8), c.getPosZ() - this.getPosZ());
+				bombe.setPosition(this.getPosX(), this.getPosYHeight(0.8), this.getPosZ());
+				this.world.addEntity(bombe);
+				ricaner();
+			} else if (d > 9 && d < 22 * 22) {
 				this.harpon = 70;
 				this.world.setEntityState(this, ANIM_SORT);
 				tirer(this, c, 4.0, 1.8F, 3.0F, new EffectInstance(Effects.SLOWNESS, 50, 1));
