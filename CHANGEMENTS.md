@@ -754,6 +754,11 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   - Vouivre : la couronne de la gemme du front repose sur la tête (il y avait un vide dessous) ; le bout du museau rejoint l'arête.
   - Eau : le museau et la mâchoire s'affinent en 8 marches au lieu de 4 (plus de crans sombres) ; les bosses du museau sont en os clair au lieu de noir.
 
+## Dromaxe : vitesse sans surchauffe, élan gardé en l'air
+- En sprint, la vitesse grimpe de façon exponentielle (environ 15 s) jusqu'à sa vitesse maximale (3 fois sa vitesse de marche montée),
+  puis il la **garde tant qu'on sprinte** : plus de pointe limitée, plus de temps de repos, plus de jauge affichée.
+- **Saut ou trou** : il ne perd plus sa vitesse en l'air, il garde son élan (en suivant le regard du cavalier), et sa montée en vitesse
+  n'est pas remise à zéro.
 ## Dragons : retour de test (vitesses, Jungle grimpeur, onglets)
 
 - **Pour les tests** : tous les dragons s'apprivoisent aussi avec du poulet (cru ou cuit), comme leur meilleur aliment.
