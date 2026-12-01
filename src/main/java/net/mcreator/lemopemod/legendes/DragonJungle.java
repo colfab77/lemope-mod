@@ -23,6 +23,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.MoverType;
 
 import net.mcreator.lemopemod.dragon.DragonTouches;
 
@@ -44,6 +45,9 @@ public class DragonJungle extends DragonLegendaire {
 	private boolean camoVoulu;
 	@Nullable
 	private LivingEntity langueCible;
+	/** Cote client du cavalier : il se cabre sur ses pattes arriere avant de bondir (0 = non, sinon ticks ecoules). */
+	private int cabre;
+	private static final int CABRE = 6;
 
 	public DragonJungle(EntityType<? extends DragonJungle> type, World world) {
 		super(type, world);
@@ -107,14 +111,20 @@ public class DragonJungle extends DragonLegendaire {
 		return 1.9;
 	}
 
+	// monte, c'est lui qui gere son saut (cabre puis bond, voir travel) : le saut normal ne fait rien
 	@Override
 	protected double saut() {
-		return 1.35;
+		return 0;
 	}
 
 	@Override
 	protected double sautAvant() {
-		return 0.9;
+		return 0;
+	}
+
+	@Override
+	protected boolean suitPente() {
+		return true;
 	}
 
 	@Override
@@ -130,10 +140,14 @@ public class DragonJungle extends DragonLegendaire {
 	@Override
 	@Nullable
 	protected String animSpeciale() {
-		if (this.onGround || this.isInWater())
+		if (this.cabre > 0)
+			return "cabre";
+		if (this.isInWater())
 			return null;
-		if (isOnLadder())
-			return "climb";
+		if (isOnLadder() && (!this.onGround || this.collidedHorizontally))
+			return this.getMotion().y < -0.05 ? "climb_down" : "climb";
+		if (this.onGround)
+			return null;
 		if (plane())
 			return "glide";
 		return Math.abs(this.getMotion().y) > 0.1 ? "jump" : null;
@@ -146,12 +160,40 @@ public class DragonJungle extends DragonLegendaire {
 		return this.isBeingRidden() && !this.onGround && !this.isInWater() && m.y < -0.02 && m.y > -0.22 && vh > 0.09;
 	}
 
+	/** Une paroi touche ses flancs, son nez ou sa queue (le sol sous ses pattes ne compte pas). */
+	private boolean contreMur() {
+		return !this.world.hasNoCollisions(this, this.getBoundingBox().grow(0.35, -0.25, 0.35));
+	}
+
 	@Override
 	public void travel(Vector3d mouvement) {
+		boolean pilote = this.isAlive() && this.world.isRemote && this.isBeingRidden() && this.canPassengerSteer()
+				&& this.getControllingPassenger() instanceof LivingEntity;
+		if (pilote && !this.isInWater()) {
+			LivingEntity c = (LivingEntity) this.getControllingPassenger();
+			if (grimper(c))
+				return;
+			if (this.cabre == 0 && DragonTouches.monter() && this.onGround)
+				this.cabre = 1;
+		} else {
+			this.cabre = 0;
+		}
 		super.travel(mouvement);
+		if (!pilote)
+			return;
+		LivingEntity c = (LivingEntity) this.getControllingPassenger();
+		// saut cabre : dresse sur les pattes arriere quelques ticks, puis il pousse et bondit tres haut
+		if (this.cabre > 0 && ++this.cabre > CABRE) {
+			this.cabre = 0;
+			if (this.onGround) {
+				Vector3d av = avant().scale(0.9 * Math.max(0, c.moveForward));
+				Vector3d m = this.getMotion();
+				this.setMotion(m.x + av.x, 1.45, m.z + av.z);
+				this.isAirBorne = true;
+			}
+		}
 		// le cavalier garde la touche de saut en l'air : membranes deployees, il plane
-		if (this.isAlive() && this.world.isRemote && this.isBeingRidden() && this.canPassengerSteer() && !this.onGround && !this.isInWater()
-				&& !isOnLadder() && DragonTouches.monter()) {
+		if (!this.onGround && !this.isInWater() && this.cabre == 0 && !isOnLadder() && DragonTouches.monter()) {
 			Vector3d m = this.getMotion();
 			if (m.y < 0) {
 				float yaw = this.rotationYaw * ((float) Math.PI / 180F);
@@ -161,6 +203,36 @@ public class DragonJungle extends DragonLegendaire {
 				this.fallDistance = 0;
 			}
 		}
+	}
+
+	/**
+	 * Escalade pilotee : contre une paroi, avancer le fait monter vite, la touche de descente le fait descendre,
+	 * sans rien il reste accroche. Depuis le haut d'une falaise, avancer dans le vide en gardant la descente
+	 * le fait descendre la paroi au lieu de tomber. Renvoie vrai si ce tick etait de l'escalade.
+	 */
+	private boolean grimper(LivingEntity c) {
+		if (!contreMur())
+			return false;
+		float avant = c.moveForward;
+		boolean descendre = DragonTouches.descendre();
+		if (this.onGround && !(avant > 0 && this.collidedHorizontally))
+			return false;
+		this.cabre = 0;
+		this.rotationYaw = c.rotationYaw;
+		this.prevRotationYaw = this.rotationYaw;
+		this.setRotation(this.rotationYaw, 0);
+		this.renderYawOffset = this.rotationYaw;
+		this.rotationYawHead = this.renderYawOffset;
+		float yaw = this.rotationYaw * ((float) Math.PI / 180F);
+		double fx = -MathHelper.sin(yaw), fz = MathHelper.cos(yaw);
+		float cote = c.moveStrafing * 0.5F;
+		double vy = descendre ? -0.45 : avant > 0 ? 0.6 : avant < 0 ? -0.3 : 0;
+		double pousse = descendre ? 0 : 0.2 * Math.max(0, avant);
+		this.setNoGravity(false);
+		this.setMotion(fx * pousse + fz * 0.15 * cote, vy, fz * pousse - fx * 0.15 * cote);
+		this.move(MoverType.SELF, this.getMotion());
+		this.fallDistance = 0;
+		return true;
 	}
 
 	@Override
@@ -294,7 +366,7 @@ public class DragonJungle extends DragonLegendaire {
 	@Override
 	protected void tickPouvoirs() {
 		ServerWorld sw = (ServerWorld) this.world;
-		this.dataManager.set(GRIMPE, this.collidedHorizontally);
+		this.dataManager.set(GRIMPE, this.collidedHorizontally || (!this.onGround && !this.isInWater() && contreMur()));
 		if (this.langueAttente > 0 && --this.langueAttente == 0)
 			langue();
 		// camouflage

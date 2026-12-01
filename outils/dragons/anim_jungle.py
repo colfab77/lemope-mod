@@ -64,13 +64,24 @@ def build():
         'tete': {'rot': {0: (8, 0, 0), T / 2: (2, 0, 0), T: (8, 0, 0)}},
         **queue(4, T, base=(-6, 0, 0), axe=0),
     })
-    # saut (en l'air) : pattes avant tendues, arriere repliees, queue en balancier
-    A['jump'] = a(1.0, True, {
-        'corps': {'rot': (-10, 0, 0)},
-        'bras': {'rot': (-50, 0, -8)}, 'avbras': {'rot': (10, 0, 0)}, 'main': {'rot': (20, 0, 0)},
-        'cuisse': {'rot': (50, 0, 8)}, 'tibia': {'rot': (-20, 0, 0)}, 'pied': {'rot': (-30, 0, 0)},
-        'cou1': {'rot': (-12, 0, 0)}, 'tete': {'rot': (14, 0, 0)},
-        **queue(3, 1.0, base=(6, 0, 0)),
+    # cabre (avant le bond) : dresse sur les pattes arriere qui se plient pour pousser, pattes avant levees
+    A['cabre'] = a(0.3, 'hold', {
+        'corps': {'rot': {0: (0, 0, 0), 0.3: (42, 0, 0)}, 'pos': {0: (0, 0, 0), 0.3: (0, 2, 3)}},
+        'bras': {'rot': {0: (0, 0, 0), 0.3: (-70, 0, -10)}}, 'avbras': {'rot': {0: (0, 0, 0), 0.3: (70, 0, 0)}},
+        'main': {'rot': {0: (0, 0, 0), 0.3: (20, 0, 0)}},
+        'cuisse': {'rot': {0: (0, 0, 0), 0.3: (-70, 0, 6)}}, 'tibia': {'rot': {0: (0, 0, 0), 0.3: (55, 0, 0)}},
+        'pied': {'rot': {0: (0, 0, 0), 0.3: (-27, 0, 0)}},
+        'cou1': {'rot': {0: (0, 0, 0), 0.3: (-24, 0, 0)}}, 'tete': {'rot': {0: (0, 0, 0), 0.3: (-14, 0, 0)}},
+        **{n: {'rot': {0: (0, 0, 0), 0.3: (-30 if i == 0 else -5, 0, 0)}} for i, n in enumerate(QUEUE)},
+    })
+    # saut (en l'air) : toujours cabre, pattes arriere tendues apres la poussee, pattes avant qui griffent l'air
+    A['jump'] = a(0.8, True, {
+        'corps': {'rot': (30, 0, 0)},
+        'bras': {'rot': {0: (-80, 0, -12), 0.4: (-55, 0, -12), 0.8: (-80, 0, -12)}}, 'avbras': {'rot': {0: (50, 0, 0), 0.4: (20, 0, 0), 0.8: (50, 0, 0)}},
+        'main': {'rot': (10, 0, 0)},
+        'cuisse': {'rot': (-5, 0, 6)}, 'tibia': {'rot': (-15, 0, 0)}, 'pied': {'rot': (40, 0, 0)},
+        'cou1': {'rot': (-18, 0, 0)}, 'tete': {'rot': (-8, 0, 0)},
+        **queue(3, 0.8, base=(-14, 0, 0)),
     })
     # escalade : le corps se dresse contre la paroi, les pattes grimpent
     A['climb'] = a(1.0, True, {
@@ -81,6 +92,16 @@ def build():
         'tibia': {'rot': (20, 0, 0)},
         'cou1': {'rot': (-40, 0, 0)}, 'tete': {'rot': (-10, 0, 0)},
         **queue(5, 1.0, base=(-12, 0, 0)),
+    })
+    # descente d'une paroi : tete en bas, comme un lezard, les pattes reculent une a une
+    A['climb_down'] = a(1.0, True, {
+        'corps': {'rot': (-70, 0, 0), 'pos': (0, 10, 6)},
+        'bras': {'rot': {0: (-30, 0, 12), 0.5: (10, 0, 12), 1.0: (-30, 0, 12)}, 'rot_r': {0: (10, 0, 12), 0.5: (-30, 0, 12), 1.0: (10, 0, 12)}},
+        'avbras': {'rot': (-20, 0, 0)},
+        'cuisse': {'rot': {0: (10, 0, 10), 0.5: (-24, 0, 10), 1.0: (10, 0, 10)}, 'rot_r': {0: (-24, 0, 10), 0.5: (10, 0, 10), 1.0: (-24, 0, 10)}},
+        'tibia': {'rot': (20, 0, 0)},
+        'cou1': {'rot': (36, 0, 0)}, 'tete': {'rot': (20, 0, 0)},
+        **queue(5, 1.0, base=(10, 0, 0)),
     })
     # couche : ventre au sol, queue enroulee en spirale (cameleon)
     A['sit'] = a(4.0, True, {

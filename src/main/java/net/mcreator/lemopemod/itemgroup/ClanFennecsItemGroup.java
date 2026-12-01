@@ -23,7 +23,7 @@ public class ClanFennecsItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(FennecsClan.cage != null ? FennecsClan.cage : Items.SAND);
+				return new ItemStack(IconesOnglets.fennecs != null ? IconesOnglets.fennecs : Items.SAND);
 			}
 		};
 	}

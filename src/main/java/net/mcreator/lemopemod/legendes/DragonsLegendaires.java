@@ -62,34 +62,34 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> dragon_feu);
-		elements.items.add(() -> new SpawnEggItem(dragon_feu, 0x3A1618, 0xFF8A1E, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_feu, 0xA8281C, 0xFFC030, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_feu_spawn_egg"));
 		elements.entities.add(() -> dragon_glace);
-		elements.items.add(() -> new SpawnEggItem(dragon_glace, 0x141A28, 0x8ED8FF, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_glace, 0xCDEBFF, 0x2A4A90, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_glace_spawn_egg"));
 		elements.entities.add(() -> dragon_acier);
-		elements.items.add(() -> new SpawnEggItem(dragon_acier, 0x1C1D22, 0xC0C6D0, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_acier, 0x8E949E, 0x24262C, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_acier_spawn_egg"));
 		elements.entities.add(() -> dragon_jungle);
-		elements.items.add(() -> new SpawnEggItem(dragon_jungle, 0x26381E, 0xE0B83A, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_jungle, 0x3E7A26, 0xE8C03A, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_jungle_spawn_egg"));
 		elements.entities.add(() -> dragon_sable);
-		elements.items.add(() -> new SpawnEggItem(dragon_sable, 0x2E2216, 0xE2B050, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_sable, 0xB48A52, 0x4A2E18, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_sable_spawn_egg"));
 		elements.entities.add(() -> dragon_eau);
-		elements.items.add(() -> new SpawnEggItem(dragon_eau, 0x0E1620, 0x3CE6D2, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_eau, 0x1A5A82, 0x50F0DC, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_eau_spawn_egg"));
 		elements.entities.add(() -> dragon_vouivre);
-		elements.items.add(() -> new SpawnEggItem(dragon_vouivre, 0x120E18, 0xFF2030, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_vouivre, 0x5A2E7A, 0xFF2A3A, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_vouivre_spawn_egg"));
 		elements.entities.add(() -> dragon_wyverne);
-		elements.items.add(() -> new SpawnEggItem(dragon_wyverne, 0x1A1E26, 0x9ADCFF, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_wyverne, 0x5C6880, 0xFFF060, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_wyverne_spawn_egg"));
 		elements.entities.add(() -> dragon_dore);
-		elements.items.add(() -> new SpawnEggItem(dragon_dore, 0xC4922C, 0x8A1418, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_dore, 0xF0C040, 0x9A1418, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_dore_spawn_egg"));
 		elements.entities.add(() -> dragon_simoun);
-		elements.items.add(() -> new SpawnEggItem(dragon_simoun, 0x5A3420, 0xE07A2C, new Item.Properties().group(DragonsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(dragon_simoun, 0xD8803A, 0x3A2010, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_simoun_spawn_egg"));
 	}
 
@@ -128,7 +128,7 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 					.createMutableAttribute(Attributes.MAX_HEALTH, 180).createMutableAttribute(Attributes.ARMOR, 8)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 2).createMutableAttribute(Attributes.ATTACK_DAMAGE, 12)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6).create());
-			event.put(dragon_acier, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.36)
+			event.put(dragon_acier, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.4)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 340).createMutableAttribute(Attributes.ARMOR, 20)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 10).createMutableAttribute(Attributes.ATTACK_DAMAGE, 20)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());

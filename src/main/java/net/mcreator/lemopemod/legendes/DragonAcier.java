@@ -88,12 +88,12 @@ public class DragonAcier extends DragonLegendaire {
 
 	@Override
 	protected double vitesseSol() {
-		return 1.7;
+		return 1.95;
 	}
 
 	@Override
 	protected double vitesseVol() {
-		return 1.6;
+		return 1.85;
 	}
 
 	@Override

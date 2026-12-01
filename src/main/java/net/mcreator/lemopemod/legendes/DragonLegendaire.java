@@ -115,6 +115,17 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	/** Points de confiance donnes par cette nourriture (0 = il n'en veut pas). */
 	protected abstract int nourriture(ItemStack stack);
 
+	/** Temporaire, pour les tests : tous les dragons acceptent aussi le poulet (cru ou cuit), comme leur meilleur aliment.
+	 * A retirer quand les dragons auront leur vrai systeme d'apprivoisement. */
+	public static final boolean POULET_POUR_TESTS = true;
+
+	private int gainNourriture(ItemStack stack) {
+		int g = nourriture(stack);
+		if (POULET_POUR_TESTS && (stack.getItem() == Items.CHICKEN || stack.getItem() == Items.COOKED_CHICKEN))
+			g = Math.max(g, 4);
+		return g;
+	}
+
 	/** Points de confiance a atteindre pour l'apprivoiser. */
 	protected int confianceVoulue() {
 		return 8;
@@ -144,6 +155,41 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	/** Elan vers l'avant ajoute au saut (bonds). */
 	protected double sautAvant() {
 		return 0;
+	}
+
+	/** Le corps s'incline avec la pente du terrain (cote client, pour le rendu). */
+	protected boolean suitPente() {
+		return false;
+	}
+
+	private float pente, pentePrec;
+
+	/** Inclinaison du corps en degres (+ = nez vers le haut), lissee entre deux ticks. */
+	public float getPente(float partialTicks) {
+		return this.pentePrec + (this.pente - this.pentePrec) * partialTicks;
+	}
+
+	private float calculPente() {
+		double L = Math.max(1.0, this.getWidth() * 0.7);
+		Vector3d f = Vector3d.fromPitchYaw(0, this.renderYawOffset);
+		double hf = hauteurSol(this.getPosX() + f.x * L, this.getPosZ() + f.z * L);
+		double hb = hauteurSol(this.getPosX() - f.x * L, this.getPosZ() - f.z * L);
+		if (Double.isNaN(hf) || Double.isNaN(hb))
+			return 0F;
+		return (float) MathHelper.clamp(Math.toDegrees(Math.atan2(hf - hb, 2 * L)), -35, 35);
+	}
+
+	/** Dessus du premier bloc solide en descendant depuis un peu au-dessus de lui. */
+	private double hauteurSol(double x, double z) {
+		BlockPos.Mutable p = new BlockPos.Mutable();
+		int y0 = MathHelper.floor(this.getPosY());
+		for (int y = y0 + 2; y >= y0 - 3; y--) {
+			p.setPos(MathHelper.floor(x), y, MathHelper.floor(z));
+			net.minecraft.util.math.shapes.VoxelShape forme = this.world.getBlockState(p).getCollisionShape(this.world, p);
+			if (!forme.isEmpty())
+				return y + forme.getEnd(net.minecraft.util.Direction.Axis.Y);
+		}
+		return Double.NaN;
 	}
 
 	/** Peut-il voler ? (les dragons sans ailes restent au sol) */
@@ -308,9 +354,9 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		return GOUTS.computeIfAbsent(this.getClass(), k -> {
 			List<net.minecraft.item.Item> l = new ArrayList<>();
 			for (net.minecraft.item.Item it : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValues())
-				if (nourriture(new ItemStack(it)) > 0)
+				if (gainNourriture(new ItemStack(it)) > 0)
 					l.add(it);
-			l.sort((a, b) -> nourriture(new ItemStack(b)) - nourriture(new ItemStack(a)));
+			l.sort((a, b) -> gainNourriture(new ItemStack(b)) - gainNourriture(new ItemStack(a)));
 			return l;
 		});
 	}
@@ -548,7 +594,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	@Override
 	public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
 		ItemStack stack = joueur.getHeldItem(main);
-		int gain = nourriture(stack);
+		int gain = gainNourriture(stack);
 		if (!this.isTamed()) {
 			if (gain <= 0) {
 				// mauvais objet : il montre ce qu'il mange
@@ -716,7 +762,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	}
 
 	/** Cote client du cavalier : change de mode et previent le serveur. */
-	private void changerVol(boolean v) {
+	protected void changerVol(boolean v) {
 		setVole(v);
 		if (this.world.isRemote)
 			net.mcreator.lemopemod.Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new net.mcreator.lemopemod.dragon.DragonSouffleTouche.Souffle(v ? 2 : 3));
@@ -818,8 +864,14 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		this.updateArmSwingProgress();
 		if (this.actionTicks > 0)
 			this.actionTicks--;
-		if (this.world.isRemote)
+		if (this.world.isRemote) {
+			if (suitPente()) {
+				this.pentePrec = this.pente;
+				float cible = this.onGround && !this.isInWater() && !vole() ? calculPente() : 0F;
+				this.pente += (cible - this.pente) * 0.25F;
+			}
 			return;
+		}
 		for (int i = 0; i < this.recharge.length; i++)
 			if (this.recharge[i] > 0)
 				this.recharge[i]--;
