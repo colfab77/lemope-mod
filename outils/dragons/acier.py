@@ -16,7 +16,7 @@ from formes import arrondir, troncon, cote, plume
 import feu
 
 NOM = 'dragon_acier'
-ECHELLE = 0.55
+ECHELLE = 0.45
 
 
 def lame(m, bone, base, yaw, pitch, L, W, roll=0):

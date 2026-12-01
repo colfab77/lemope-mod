@@ -26,7 +26,7 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<DragonGlace> dragon_glace = EntityType.Builder.<DragonGlace>create(DragonGlace::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(5.0F, 6.0F).build("dragon_glace");
 	public static final EntityType<DragonAcier> dragon_acier = EntityType.Builder.<DragonAcier>create(DragonAcier::new, EntityClassification.CREATURE)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(2.8F, 3.3F).build("dragon_acier");
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(2.3F, 2.7F).build("dragon_acier");
 	public static final EntityType<DragonJungle> dragon_jungle = EntityType.Builder.<DragonJungle>create(DragonJungle::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(96).setUpdateInterval(1).size(2.2F, 2.0F).build("dragon_jungle");
 	public static final EntityType<DragonSable> dragon_sable = EntityType.Builder.<DragonSable>create(DragonSable::new, EntityClassification.CREATURE)

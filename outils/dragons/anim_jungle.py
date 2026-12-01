@@ -2,7 +2,10 @@
 import commun  # noqa: F401
 from anims import anim, sway
 
-SIDED = ('bras', 'avbras', 'main', 'cuisse', 'tibia', 'pied')
+from jungle import COTES, REPLI_COTES
+
+FLANCS = tuple('flanc%d' % j for j in range(len(COTES)))
+SIDED = ('bras', 'avbras', 'main', 'cuisse', 'tibia', 'pied') + FLANCS
 QUEUE = ('queue1', 'queue2', 'queue3', 'queue4', 'queue5', 'queue6')
 
 
@@ -87,8 +90,21 @@ def build():
         'cou1': {'rot': (-20, 0, 0)}, 'tete': {'rot': {0: (14, -14, 0), 2: (12, -18, 0), 4: (14, -14, 0)}},
         **{n: {'rot': (-14 - i * 6, 0, 0)} for i, n in enumerate(QUEUE)},
     })
-    # vol plane impossible : il retombe ; on reutilise le saut
-    A['fly'] = A['glide'] = A['hover'] = A['jump']
+    # vol plane : pattes ecartees a plat, cotes deployees (membranes de flanc tendues), queue droite en gouvernail
+    T = 2.0
+    def flanc(j, deg):
+        o = REPLI_COTES - deg
+        return {'rot': {0: (0, o, 2), T / 2: (0, o - 3, -3 + j * 0.5), T: (0, o, 2)}}
+    A['glide'] = a(T, True, {
+        'corps': {'rot': {0: (4, 0, -3), T / 2: (2, 0, 3), T: (4, 0, -3)}},
+        'bras': {'rot': (-45, 0, 70)}, 'avbras': {'rot': (0, 0, -6)}, 'main': {'rot': (40, 0, 0)},
+        'cuisse': {'rot': (45, 0, 70)}, 'tibia': {'rot': (0, 0, -6)}, 'pied': {'rot': (-40, 0, 0)},
+        'cou1': {'rot': (-16, 0, 0)}, 'tete': {'rot': (16, 0, 0)},
+        **{n: {'rot': {0: (-2, -3, 0), T / 2: (-2, 3, 0), T: (-2, -3, 0)}} for n in QUEUE},
+        **{n: flanc(j, deg) for j, (n, deg) in enumerate(zip(FLANCS, COTES))},
+    })
+    # pas de vrai vol : en l'air il plane
+    A['fly'] = A['hover'] = A['glide']
     A['death'] = a(2.0, 'hold', {
         'corps': {'rot': {0: (0, 0, 0), 2: (0, 0, 80)}, 'pos': {0: (0, 0, 0), 2: (0, -10, 0)}},
         'cou1': {'rot': {0: (0, 0, 0), 2: (-20, 20, 0)}}, 'tete': {'rot': {0: (0, 0, 0), 2: (20, 10, 0)}},

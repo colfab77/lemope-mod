@@ -26,6 +26,8 @@ BRAS, AVANT_BRAS = 42, 48
 
 # doigts de la main en eventail : angle depuis l'axe du bras (degres, + vers l'arriere)
 DOIGTS = [0, 20, 40, 60, 80, 100]
+# longueur des doigts (toile de la main agrandie)
+DOIGT = 1.5
 RAYONS = DOIGTS
 
 
@@ -98,7 +100,7 @@ def bras_aile(m, c, pre, s, ex, ey, ez, k, lacet):
         m.bone(r, n3, P(s, xw + 2, ey, ez), [0, 0, 0])
         ang = math.radians(deg)
         d = [math.cos(ang), 0, math.sin(ang)]
-        L = (98 - 6 * j) * k
+        L = (98 - 6 * j) * DOIGT * k
         e = (3.6 - 0.12 * j) * k
         o = P(s, xw + 2, ey, ez)
         _, mid = m.segment(r, o, [s * d[0], 0, d[2]], L * 0.5, e, e, 'ecaille')
@@ -108,7 +110,7 @@ def bras_aile(m, c, pre, s, ex, ey, ez, k, lacet):
         m.horn(r, end, [s * d[0], -0.15, d[2]], 8 * k, 2.6, 'griffe', bend=(0, -0.08, 0), parts=2)
         tips.append((s * end[0], end[2]))
     m.mirror_group(None)
-    return xw, tips
+    return xw, xe, tips
 
 
 def build(selle_visible=True):
@@ -143,7 +145,7 @@ def build(selle_visible=True):
     matieres.VEINES[:] = []
     for pre, (ex, ey, ez, k, lacet) in AILES.items():
         for s in (1, -1):
-            xw, tips = bras_aile(m, c, pre, s, ex, ey, ez, k, lacet)
+            xw, xe, tips = bras_aile(m, c, pre, s, ex, ey, ez, k, lacet)
         poignet = (xw + 2, ez)
         for t in tips:
             matieres.VEINES.append((poignet[0], poignet[1], t[0], t[1], 0.4))
@@ -151,7 +153,14 @@ def build(selle_visible=True):
         for j in range(1, len(tips)):
             pan = [poignet, tips[j - 1]] + dents(tips[j - 1], tips[j], poignet) + [tips[j]]
             for s in (1, -1):
-                membrane(m, s, pan, [(rayon(pre, j, s), xw - 6, xw + 400)], ey - 0.2 - j * 0.03, step=2.0, groupe='mb%s%d' % (pre, j))
+                membrane(m, s, pan, [(rayon(pre, j, s), xw - 40, xw + 400)], ey - 0.2 - j * 0.03, step=2.5, groupe='mb%s%d' % (pre, j))
+        # grande toile de fuite : de l'eperon rouge du coude jusqu'au dernier doigt, portee par l'avant-bras
+        dernier = tips[-1]
+        eperon = (xe - 3, ez + 14 * k)
+        fuite = [eperon, (xe + 2, ez + 3), (xw + 2, ez + 3), dernier] + dents(dernier, eperon, (xw, ez), n=5, creux=0.16)
+        for s in (1, -1):
+            membrane(m, s, fuite, [(pre + '2_' + cote(s), xe - 10, xw + 400)], ey + 0.15, step=3.0, groupe='mbf' + pre)
+        matieres.VEINES.append((xe, ez + 3, dernier[0], dernier[1], 0.4))
 
     # ------------------------------------------------------------------ cou dresse
     prev, pz = c, -22

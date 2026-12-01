@@ -693,3 +693,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   En vol les bras battent en coup de fouet (bras, puis avant-bras, puis main), les doigts se replient à la remontée ;
   en plané les bras sont à plat, mains grandes ouvertes.
 - L'envergure reste la même.
+
+## Retours des tests en jeu (2)
+- Dragon de Sable : membranes des ailes bien plus grandes (doigts 1,5 fois plus longs) et une grande toile de fuite qui part
+  de l'éperon rouge du coude jusqu'au dernier doigt.
+- Dragon d'Acier : encore plus petit.
+- Dragon d'Eau : le cavalier reste en selle sous l'eau (il respire et voit sous l'eau).
+- Dragon de la Jungle :
+  - apprivoisé, il ne se camoufle plus tout seul ; une fois sur son dos, la nouvelle touche **V** (« Capacité du dragon »,
+    réglable dans les commandes) active ou coupe le camouflage. Sauvage, il se camoufle toujours en chasse ;
+  - nouvelles membranes de flanc (côtes en éventail, comme un lézard volant) repliées le long du corps ;
+  - en l'air, garder la touche de saut enfoncée : il écarte les pattes, déploie ses membranes et plane (nouvelle animation).

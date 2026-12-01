@@ -30,6 +30,7 @@ import java.util.function.Supplier;
 public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	@OnlyIn(Dist.CLIENT)
 	private KeyBinding touche;
+	private KeyBinding capacite;
 
 	public DragonSouffleTouche(Lemopemodv2ModElements instance) {
 		super(instance, 1142);
@@ -41,6 +42,8 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		touche = new KeyBinding("key.lemopemodv2.souffle_dragon", GLFW.GLFW_KEY_R, "key.categories.lemope");
 		ClientRegistry.registerKeyBinding(touche);
+		capacite = new KeyBinding("key.lemopemodv2.capacite_dragon", GLFW.GLFW_KEY_V, "key.categories.lemope");
+		ClientRegistry.registerKeyBinding(capacite);
 		MinecraftForge.EVENT_BUS.register(this);
 	}
 
@@ -48,6 +51,11 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	@OnlyIn(Dist.CLIENT)
 	public void onKeyInput(InputEvent.KeyInputEvent event) {
 		Minecraft mc = Minecraft.getInstance();
+		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && capacite != null
+				&& event.getKey() == capacite.getKey().getKeyCode() && mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire) {
+			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(4));
+			return;
+		}
 		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == touche.getKey().getKeyCode()) {
 			if (mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture
 					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire)
@@ -76,7 +84,7 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public static class Souffle {
-		final int type; // 0 morsure, 1 souffle, 2 s'envole, 3 se pose, 9 pouvoir du papillon
+		final int type; // 0 morsure, 1 souffle, 2 s'envole, 3 se pose, 4 capacite, 9 pouvoir du papillon
 
 		public Souffle(int type) {
 			this.type = type;
@@ -105,6 +113,8 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 							d.mordre();
 						else if (m.type == 1)
 							d.souffler();
+						else if (m.type == 4)
+							d.capacite(p);
 						else
 							d.setVole(m.type == 2);
 					}

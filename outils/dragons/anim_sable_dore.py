@@ -12,9 +12,9 @@ SIDED = tuple('ail%s%d' % (p, i) for p in PAIRES for i in (1, 2, 3)) + \
 
 # (cote gauche) pour bras, avant-bras, main : (roulis : la main se tourne, + vers le bas ; lacet + vers l'avant ; levee + vers le haut)
 # bras leves en V, mains ouvertes vers l'avant ; la paire arriere plus basse, mains pendantes
-LEVE = {'A': ((0, 10, 24), (70, -4, 14), (0, 0, 6)), 'B': ((0, -8, 4), (35, 4, 14), (0, 0, 4))}
+LEVE = {'A': ((0, 10, 24), (70, -4, 14), (0, 0, 0)), 'B': ((0, -8, 4), (35, 4, 14), (0, 0, 0))}
 # bras etendus a plat pour planer
-PLAT = {'A': ((0, 0, 8), (0, 0, -2), (0, 0, 0)), 'B': ((0, 0, 2), (0, 0, 0), (0, 0, -2))}
+PLAT = {'A': ((0, 0, 8), (0, 0, -2), (0, 0, 0)), 'B': ((0, 0, 2), (0, 0, 0), (0, 0, 0))}
 
 
 def a(length, loop, bones):
@@ -46,8 +46,10 @@ def bras(T, base, amp, decale=0.0, retard=0.12, pli=0.0, n=8):
         for j, deg in enumerate(DOIGTS):
             def g(ph, j=j, deg=deg, d=d):
                 x = math.cos(2 * math.pi * (ph - d - 0.3))
+                if j == len(DOIGTS) - 1:
+                    return (0, 0, 0)   # le dernier doigt tient la grande toile de fuite : il suit l'avant-bras
                 ferme = pli * max(0.0, -x)
-                onde = (amp[p][2] * 0.25 + 2) * math.sin(2 * math.pi * (ph - d) - j * 0.6)
+                onde = (amp[p][1] * 0.3 + 2) * math.sin(2 * math.pi * (ph - d) - j * 0.6)
                 return (0, deg * ferme, onde)
             pistes['ail%sr%d' % (p, j)] = {'rot': cycle(T, n, g)}
     return pistes
@@ -60,13 +62,14 @@ def immobile(base, ouvert=1.0):
             roulis, lacet, levee = base[p][i]
             pistes['ail%s%d' % (p, i + 1)] = {'rot': (roulis, lacet, levee)}
         for j, deg in enumerate(DOIGTS):
-            pistes['ail%sr%d' % (p, j)] = {'rot': (0, deg * (1 - ouvert), 0)}
+            ferme = 0 if j == len(DOIGTS) - 1 else 1 - ouvert
+            pistes['ail%sr%d' % (p, j)] = {'rot': (0, deg * ferme, 0)}
     return pistes
 
 
-AMP_VOL = {'A': (30, 22, 14), 'B': (20, 16, 10)}
-AMP_SUR_PLACE = {'A': (18, 14, 10), 'B': (12, 10, 8)}
-AMP_PLANE = {'A': (3, 2, 2), 'B': (2, 2, 2)}
+AMP_VOL = {'A': (30, 22, 0), 'B': (20, 16, 0)}
+AMP_SUR_PLACE = {'A': (18, 14, 0), 'B': (12, 10, 0)}
+AMP_PLANE = {'A': (3, 2, 0), 'B': (2, 2, 0)}
 
 
 def remplace_ailes(anim_d, pistes, T, loop):
@@ -96,6 +99,6 @@ def build():
     # plane : bras a plat, mains grandes ouvertes, la toile ondule a peine
     A['glide'] = remplace_ailes(A['glide'], bras(3.0, PLAT, AMP_PLANE, decale=0.5), 3.0, True)
     # mort : les bras retombent
-    mort = immobile({'A': ((0, 0, -40), (0, 0, -20), (0, 0, -10)), 'B': ((0, 0, -45), (0, 0, -15), (0, 0, -10))}, 0.4)
+    mort = immobile({'A': ((0, 0, -40), (0, 0, -20), (0, 0, 0)), 'B': ((0, 0, -45), (0, 0, -15), (0, 0, 0))}, 0.4)
     A['death'] = remplace_ailes(A['death'], mort, 3.0, 'hold')
     return A
