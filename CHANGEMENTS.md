@@ -753,3 +753,19 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   - Jungle : la lame du casque, qui flottait au-dessus du crâne, est posée dessus.
   - Vouivre : la couronne de la gemme du front repose sur la tête (il y avait un vide dessous) ; le bout du museau rejoint l'arête.
   - Eau : le museau et la mâchoire s'affinent en 8 marches au lieu de 4 (plus de crans sombres) ; les bosses du museau sont en os clair au lieu de noir.
+
+## Dragons : retour de test (vitesses, Jungle grimpeur, onglets)
+
+- **Pour les tests** : tous les dragons s'apprivoisent aussi avec du poulet (cru ou cuit), comme leur meilleur aliment.
+  C'est temporaire (`DragonLegendaire.POULET_POUR_TESTS`), en attendant un vrai système comme celui du dragon squelettique.
+- **Acier** : un peu plus rapide (au sol et en vol).
+- **Eau** : nage bien plus vite. Près de la surface, la touche de montée le fait jaillir hors de l'eau ; en la gardant
+  enfoncée il vole un instant, jamais à plus de 4 blocs au-dessus de l'eau, puis replonge (comme un dauphin ou une orque).
+  Il ne vole plus au-dessus de la terre.
+- **Jungle** :
+  - saut : il se cabre d'abord sur ses pattes arrière, puis pousse et bondit ; en l'air il reste dressé, pattes avant en avant ;
+  - murs : il monte plus vite (avancer contre la paroi), descend avec la touche de descente, reste accroché sans rien toucher ;
+    depuis le haut d'une falaise, avancer dans le vide en gardant la descente le fait descendre la paroi, tête en bas ;
+  - son corps s'incline avec la pente du terrain.
+- **Onglets créatifs** : icônes dessinées (tête de dragon, de rat, de fennec) ; œufs d'apparition aux couleurs plus
+  différentes (dragons, et les fennecs ou rats qui se ressemblaient).

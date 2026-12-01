@@ -24,8 +24,7 @@ public class TribuRatsItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				SpawnEggItem oeuf = SpawnEggItem.getEgg(RatsTribu.chef);
-				return new ItemStack(oeuf != null ? oeuf : Items.RABBIT_HIDE);
+				return new ItemStack(IconesOnglets.rats != null ? IconesOnglets.rats : Items.RABBIT_HIDE);
 			}
 		};
 	}
