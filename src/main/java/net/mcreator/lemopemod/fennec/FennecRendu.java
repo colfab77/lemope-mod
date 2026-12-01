@@ -59,7 +59,7 @@ public class FennecRendu extends GeoEntityRenderer<RatTribuEntity> {
 
 	static class Modele extends AnimatedGeoModel<RatTribuEntity> {
 		private final ResourceLocation geo, anim;
-		final ResourceLocation[] textures = new ResourceLocation[RatTribuEntity.NB_VARIANTES];
+		final ResourceLocation[] textures = new ResourceLocation[FennecEntity.NB_VARIANTES_FENNEC];
 
 		Modele(String nom) {
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
@@ -126,7 +126,7 @@ public class FennecRendu extends GeoEntityRenderer<RatTribuEntity> {
 			RenderingRegistry.registerEntityRenderingHandler(FennecsClan.marchand, m -> new FennecRendu(m, "fennec_marchand", 0.4F));
 			RenderingRegistry.registerEntityRenderingHandler(FennecsClan.chef, m -> new FennecRendu(m, "fennec_chef", 0.5F));
 			RenderingRegistry.registerEntityRenderingHandler((net.minecraft.entity.EntityType) FennecsClan.scorpion,
-					m -> new MontureRendu(m, "scorpion", "scorpion_fennec", 2, 1.1F, 2));
+					m -> new MontureRendu(m, "scorpion", "scorpion_fennec", Scorpion.NB_SOUCHES, 1.1F, 2));
 		}
 	}
 }

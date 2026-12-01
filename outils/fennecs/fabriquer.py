@@ -19,6 +19,7 @@ import fennec
 import scorpion
 import anim_scorpion
 import anim_rat
+import anim_fennec
 
 
 def variantes():
@@ -43,7 +44,7 @@ def main():
         Image.fromarray(glow, 'RGBA').save(os.path.join(dt, '%s_glow.png' % nom), optimize=True)
         geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % nom), bounds=(4, 4))
         print('%s : %d os, %d cubes, texture %dx%d' % (nom, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
-    anims.export(anim_rat.build(), os.path.join(A, 'animations/fennec_tribu.animation.json'))
+    anims.export(anim_fennec.build(), os.path.join(A, 'animations/fennec_tribu.animation.json'))
     ds = os.path.join(A, 'textures/entities/scorpion')
     os.makedirs(ds, exist_ok=True)
     full = scorpion.build(selle=2)

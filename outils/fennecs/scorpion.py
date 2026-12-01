@@ -15,7 +15,7 @@ from formes import chanfrein, lame
 
 SIEGE_Y = 14.0
 SIEGE_Z = -4.0
-SOUCHES = ['os', 'braise']
+SOUCHES = ['os', 'braise', 'sable', 'nuit']
 
 
 def cote(s):
@@ -51,6 +51,13 @@ def scorpion(m, selle=False):
         m.cube(c, [-0.9, 12.6 + k * 0.05, z + 0.4], [1.8, 0.8, 2.4], 's_shell_dark', pivot=[0, 8.0, z], rotation=[-7, 0, 0])
         for s in (1, -1):
             box(m, c, s, w / 2 - 0.4, 9.0, z + 0.4, 0.8, 2.0, 2.4, 's_joint')       # membrane des flancs
+    # ---------------------------------------------------------------- jonction abdomen -> queue : deux anneaux qui s'affinent et remontent
+    for k, (w, hh, rx) in enumerate(((9.6, 4.8, -12), (7.4, 4.4, -24), (6.0, 4.4, -34))):
+        z = 14.4 + k * 2.4
+        y = 8.4 + k * 0.9
+        m.cube(c, [-w / 2, y, z], [w, hh, 3.4], 's_shell', pivot=[0, y, z], rotation=[rx, 0, 0])
+        m.cube(c, [-w / 2 + 0.6, y - 0.6, z + 0.2], [w - 1.2, 1.0, 3.0], 's_belly', pivot=[0, y, z], rotation=[rx, 0, 0])
+        m.cube(c, [-0.8, y + hh - 0.3, z + 0.4], [1.6, 0.7, 2.6], 's_shell_dark', pivot=[0, y, z], rotation=[rx, 0, 0])
     # ---------------------------------------------------------------- queue (metasoma) : cinq anneaux qui montent en arc, puis le dard
     par, z0, y0 = c, 21.0, 11.0
     secs = [(5.4, 6.2), (5.0, 5.8), (4.6, 5.6), (4.4, 5.6), (4.2, 6.0)]

@@ -66,6 +66,11 @@ import java.util.List;
 public abstract class RatTribuEntity extends MonsterEntity implements IAnimatable, FamilierGerable {
 	/** 4 pelages (noir, gris, brun, blanc) x 3 vetements (vert, rouge, sable). */
 	public static final int NB_VARIANTES = 12;
+
+	/** Nombre de textures de l'espece (12 pour les rats : 4 pelages x 3 tissus). */
+	protected int nbVariantes() {
+		return NB_VARIANTES;
+	}
 	private static final DataParameter<Integer> VARIANTE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.VARINT);
 	/** En combat (synchronise) : il court alors a quatre pattes. */
 	private static final DataParameter<Boolean> COMBAT = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BOOLEAN);
@@ -150,11 +155,11 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	}
 
 	public int getVariante() {
-		return Math.floorMod(this.dataManager.get(VARIANTE), NB_VARIANTES);
+		return Math.floorMod(this.dataManager.get(VARIANTE), nbVariantes());
 	}
 
 	public void setVariante(int v) {
-		this.dataManager.set(VARIANTE, Math.floorMod(v, NB_VARIANTES));
+		this.dataManager.set(VARIANTE, Math.floorMod(v, nbVariantes()));
 	}
 
 	@Override
@@ -352,7 +357,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
 			@Nullable CompoundNBT tag) {
 		ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
-		setVariante(this.rand.nextInt(NB_VARIANTES));
+		setVariante(this.rand.nextInt(nbVariantes()));
 		setMarques(marquesAuHasard());
 		return r;
 	}
