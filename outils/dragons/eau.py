@@ -104,14 +104,14 @@ def build(selle_visible=True):
     h = 'tete'
     m.cube(h, [-14, 16, -66], [28, 18, 24], 'ecaille_clair')           # crane
     m.cube(h, [-11, 33.5, -64], [22, 2, 20], 'ecaille')
-    troncon(m, h, 19.5, -64, -110, 26, 11, 0.78, 'ecaille_clair', n=4)  # museau long et large
+    troncon(m, h, 19.5, -64, -110, 26, 11, 0.78, 'ecaille_clair', n=8)  # museau long et large
     m.cube(h, [-10, 14, -122], [20, 9, 14], 'ecaille_clair')            # bout du museau, elargi
     m.cube(h, [-9, 13.6, -120], [18, 1, 56], 'bouche')
     m.cube(h, [-6, 14.5, -70], [12, 2, 8], 'magma')                      # gorge lumineuse
     # osteodermes : rangees de bosses sur le crane et le museau
     for k, z in enumerate(range(-112, -66, 6)):
         for s in (1, -1):
-            box(m, h, s, 2.5 + (k % 2), 24.5 - max(0, (-z - 70)) * 0.03, z, 2.6, 1.6, 3, 'ecaille_sombre')
+            box(m, h, s, 2.5 + (k % 2), 24.5 - max(0, (-z - 70)) * 0.03, z, 2.6, 1.6, 3, 'corne')
     bernacles(m, h, ((-10, 10), 34.6, (-62, -48)), 6)
     for s in (1, -1):
         m.mirror_group('tete')
@@ -133,7 +133,7 @@ def build(selle_visible=True):
 
     m.bone('machoire', h, [0, 16, -60], [0, 0, 0])
     j = 'machoire'
-    troncon(m, j, 10, -62, -112, 27, 10, 0.8, 'ecaille_clair', n=4)
+    troncon(m, j, 10, -62, -112, 27, 10, 0.8, 'ecaille_clair', n=8)
     m.cube(j, [-10.5, 5, -124], [21, 9, 14], 'ecaille_clair')
     m.cube(j, [-11, 4.6, -112], [22, 1.2, 50], 'ventre')
     m.cube(j, [-9, 14.4, -122], [18, 0.6, 58], 'bouche')

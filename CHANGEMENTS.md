@@ -742,3 +742,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   Invulnérable sous le sable. Trois tailles (jeune, adulte, ancien), 4 peaux, barre de boss.
 - **Char à voile des dunes** (recette : laine et os) : rapide sur le sable, lent ailleurs ; colorant pour la voile (4 couleurs),
   coffre pour la cargaison et une 2e place ; un coup à pied pour le replier.
+## Dragons : apprivoisement et finitions des modèles
+
+- **Apprivoisement** : un dragon sauvage à qui l'on tend un objet qu'il ne mange pas affiche maintenant dans le chat
+  la liste de ce qu'il mange (les premiers aliments comptent plus).
+- **« Trous » dans le corps** : c'étaient des zones presque noires de la texture (écailles sombres, taches, camouflage
+  de la jungle, ventre dans l'ombre) qui se lisaient comme des trous. Le corps garde maintenant toujours un minimum de
+  lumière, dans la teinte du dragon. Même disposition de texture : les pelages sont régénérés automatiquement.
+- **Têtes** :
+  - Jungle : la lame du casque, qui flottait au-dessus du crâne, est posée dessus.
+  - Vouivre : la couronne de la gemme du front repose sur la tête (il y avait un vide dessous) ; le bout du museau rejoint l'arête.
+  - Eau : le museau et la mâchoire s'affinent en 8 marches au lieu de 4 (plus de crans sombres) ; les bosses du museau sont en os clair au lieu de noir.

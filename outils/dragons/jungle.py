@@ -142,7 +142,7 @@ def build(selle_visible=True):
     m.cube(h, [-4, 29.5, -67], [8, 2, 10], 'ecaille')                # chanfrein
     # casque : lame d'os qui monte vers l'arriere
     m.cube(h, [-2.5, 32.5, -57], [5, 4, 12], 'ecaille')
-    m.cube(h, [-1.5, 35.5, -52], [3, 4, 9], 'ecaille', pivot=[0, 35.5, -52], rotation=[-20, 0, 0])
+    m.cube(h, [-1.5, 34, -54], [3, 4, 10], 'ecaille', pivot=[0, 34, -54], rotation=[-14, 0, 0])
     m.horn(h, [0, 37, -45], [0, 0.35, 1], 8, 3, 'corne', parts=3)
     m.cube(h, [-4.5, 21.5, -68], [9, 1, 12], 'bouche')
     for s in (1, -1):
