@@ -16,6 +16,7 @@ import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
@@ -90,8 +91,9 @@ public class KoboldsClan extends Lemopemodv2ModElements.ModElement {
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(dresseur, 3, 1, 1));
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(ecraseur, 2, 1, 1));
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(chef, 1, 1, 1));
+		// l'ancien smilodon des glaciers n'est plus qu'un oeuf de Paques (voir placer : 1 chance sur 10 de plus)
 		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(smilodon, 1, 1, 1));
-		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(smilodonFeroce, 2, 1, 1));
+		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(smilodonFeroce, 3, 1, 1));
 	}
 
 	@Override
@@ -102,13 +104,19 @@ public class KoboldsClan extends Lemopemodv2ModElements.ModElement {
 		placer(dresseur);
 		placer(ecraseur);
 		placer(chef);
-		placer(smilodon);
+		placer(smilodon, 10);
 		placer(smilodonFeroce);
 	}
 
 	private static <T extends MonsterEntity> void placer(EntityType<T> t) {
+		placer(t, 1);
+	}
+
+	/** rarete : 1 = normal ; n = encore une chance sur n de plus (easter egg). */
+	private static <T extends MonsterEntity> void placer(EntityType<T> t, int rarete) {
 		EntitySpawnPlacementRegistry.register(t, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
-				(tt, w, r, p, rnd) -> MonsterEntity.canMonsterSpawnInLight(tt, w, r, p, rnd) || (rnd.nextInt(3) == 0 && MobEntity.canSpawnOn(tt, w, r, p, rnd)));
+				(tt, w, r, p, rnd) -> (rarete <= 1 || r != SpawnReason.NATURAL || rnd.nextInt(rarete) == 0)
+						&& (MonsterEntity.canMonsterSpawnInLight(tt, w, r, p, rnd) || (rnd.nextInt(3) == 0 && MobEntity.canSpawnOn(tt, w, r, p, rnd))));
 	}
 
 	private static class Attributs {
