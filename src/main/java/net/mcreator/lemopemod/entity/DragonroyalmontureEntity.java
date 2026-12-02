@@ -796,6 +796,18 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			ServerWorld sw = (ServerWorld) this.world;
 			Vector3d dir = directionFlammes();
 			Vector3d bouche = boucheFlammes(dir);
+			LivingEntity visee = this.getControllingPassenger() == null ? cibleVerrouillee() : null;
+			if (visee != null && visee.isAlive()) {
+				// seul, il vise depuis sa gueule (et pas depuis son corps) : de pres, la gueule ne depasse plus la cible
+				Vector3d centre = this.getPositionVec().add(0, 90 / 16.0 * echelle(), 0);
+				Vector3d t = visee.getPositionVec().add(0, visee.getHeight() / 2, 0);
+				Vector3d h = new Vector3d(t.x - centre.x, 0, t.z - centre.z);
+				double hd = h.length();
+				bouche = hd < 0.01 ? centre : centre.add(h.scale(Math.min(130 / 16.0 * echelle(), hd * 0.5) / hd));
+				Vector3d vers = t.subtract(bouche);
+				if (vers.lengthSquared() > 1.0E-4)
+					dir = vers.normalize();
+			}
 			double portee = porteeFlammes();
 			for (double t = 0; t < portee; t += 1.1) {
 				Vector3d p = bouche.add(dir.scale(t));
@@ -815,10 +827,11 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 					continue;
 				Vector3d vers = cible.getPositionVec().add(0, cible.getHeight() / 2, 0).subtract(bouche);
 				double t = vers.dotProduct(dir);
-				if (t < 0 || t > portee)
+				boolean contre = vers.length() < 2.5 + cible.getWidth() / 2; // collee a la gueule : touchee aussi
+				if (!contre && (t < 0 || t > portee))
 					continue;
 				double ecart = vers.subtract(dir.scale(t)).length();
-				if (ecart > 1.2 + t * 0.07 + cible.getWidth() / 2)
+				if (!contre && ecart > 1.2 + t * 0.07 + cible.getWidth() / 2)
 					continue;
 				if (cible.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), degats))
 					cible.setFire(5);
@@ -966,7 +979,8 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			Vector3d but;
 			if (cible != null && cible.isAlive()) {
 				double a = this.ticksExisted * 0.03;
-				but = cible.getPositionVec().add(Math.cos(a) * 9, 7, Math.sin(a) * 9);
+				double r = 12 + 6 * echelle();
+				but = cible.getPositionVec().add(Math.cos(a) * r, 8 + 2 * echelle(), Math.sin(a) * r);
 			} else {
 				double a = this.ticksExisted * 0.02;
 				double r = 8 + 6 * echelle();
