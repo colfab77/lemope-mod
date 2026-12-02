@@ -12,7 +12,9 @@ apply plugin: 'net.minecraftforge.gradle'
 
 version = mod_version
 group = 'net.mcreator.lemopemod'
-archivesBaseName = 'lemope'
+// Variante GeckoLib : -Pgeckolib_version=3.0.106 pour le profil avec Mowzie, Ice and Fire...
+def geckoVersion = project.findProperty('geckolib_version') ?: '3.0.+'
+archivesBaseName = project.hasProperty('geckolib_version') ? "lemope-geckolib-${geckoVersion}" : 'lemope'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
@@ -39,7 +41,7 @@ repositories {
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.34'
-    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.+')
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.16.5:${geckoVersion}")
 }
 
 jar {

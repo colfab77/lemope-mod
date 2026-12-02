@@ -8,6 +8,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nom: lemope-mod-jar
+            options: ''
+          - nom: lemope-mod-jar-geckolib-3.0.106
+            options: '-Pgeckolib_version=3.0.106'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -17,10 +25,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '7.6.4'
+      - name: Version de GeckoLib utilisee
+        run: gradle dependencies --configuration compileClasspath --no-daemon ${{ matrix.options }} | grep -i geckolib || true
       - name: Compiler
-        run: gradle build --no-daemon --stacktrace
+        run: gradle build --no-daemon --stacktrace ${{ matrix.options }}
       - name: Mettre le .jar a disposition
         uses: actions/upload-artifact@v4
         with:
-          name: lemope-mod-jar
+          name: ${{ matrix.nom }}
           path: build/libs/*.jar
