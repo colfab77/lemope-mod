@@ -869,6 +869,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Mammouth de guerre** : double défense (grandes en spirale + paire basse en lances), yeux rouges. Sauvage, ou **structure de guerre** (plateforme, toit de peaux en tente, bannières, échelle, boucliers, 3 places), ou avec tambours, brasero, cors et cargaison.
 - Modèles : `python3 outils/porcins/fabriquer.py v2`.
 
+
+## Retrait : plus de mini-squelette en marchant
+- Supprimé : marcher sur du sable, de la terre, de la pierre ou de la neige ne fait plus apparaître de mini-squelette agressif au hasard (procédure « Procedureminioncachersousblock »).
+- Les mini-squelettes eux-mêmes restent dans le jeu (invocations, boss, œufs).
+
+## Clan porcin : correctifs après les tests
+- Les œufs du clan porcin (v1 et v2) n'avaient pas de texture : modèles d'objet ajoutés.
+- Les troupes tiennent vraiment leur arme : la hache, la masse ou le tranchoir part du poing en avant et c'est la lame qui frappe, plus le poing (poignet qui casse à l'impact).
 ## Fennecs : retours de test (4e tour)
 - **Version propre pour CurseForge** : plus de surbrillance sur les cibles, plus de messages de chat pour les actions des fennecs (on garde seulement ceux qui demandent une réponse du joueur : rançon, marchand, monture récupérée).
 - **Petits groupes** : quand un éclaireur repère une cible, seuls les 3 fennecs libres les plus proches y vont. Tout le clan ne se lève que contre une vraie menace (le ver des sables).
