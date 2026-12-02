@@ -897,3 +897,13 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Armes** : l'éclaireur (arc à gauche) et le marchand (lanterne à gauche) tapaient à mains nues. Ils ont maintenant une dague / un khanjar dans la main droite et une attaque à la dague.
 - **Scarabée de caravane** : tente plus grande et plus haute (toit à deux pans, murs de toile, mât central et fanion). Le scarabée du **marchand** porte un **pavillon de soie pourpre et or** à toit en bulbe, tapis drapés, lanternes et bannière : on le reconnaît de loin.
 - Modèles : `python3 outils/fennecs/fabriquer.py`.
+## Félins : retour de test (Onyx)
+
+- **Lame du Serment** refaite : une **tigresse noire, reine de guerre** (plus de confusion avec le roi). Couronne de lames de bronze,
+  panache de crins rouges, une seule grande épaulière, demi-cape, cuirasse à lamelles, anneaux de bronze à la queue.
+  Son sabre dort au fourreau sur sa hanche : elle le **dégaine** quand elle se bat (et le garde en main tant que le combat dure), puis le rengaine.
+- **Roi-Sombre** vraiment royal : crinière grisonnante, grande couronne d'or noirci à fleurons et gemmes de braise, haut col de cour,
+  manteau de velours rouge à traîne, col de fourrure mouchetée, chaîne d'office et sceptre à orbe de braise.
+- **Armes en main** : le couperet du Garde, l'épée du Paladin et le sabre sont maintenant tenus lame en avant, et suivent le bras pendant
+  l'attaque (avant, la lame longeait l'avant-bras et ils semblaient frapper à mains nues). Nouveau coup de sabre en diagonale.
+- Nouveau **rugissement** quand un félin prend une cible.

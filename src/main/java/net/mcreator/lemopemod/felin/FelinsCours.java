@@ -22,7 +22,7 @@ import static net.mcreator.lemopemod.felin.FelinEntity.ALBATRE;
 /**
  * Les deux cours felines rivales (premiere etape : les modeles en jeu, par les oeufs de l'onglet « Cours felines »).
  * Cour d'Onyx : Garde de Suie (tigre noir), Rodeuse (panthere noire), Augure des Cendres (lynx noir),
- * Lame du Serment (lion noir), le Roi-Sombre.
+ * Lame du Serment (tigresse noire, reine de guerre), le Roi-Sombre.
  * Cour d'Albatre : Hallebardier (tigre blanc), Archere de l'Aube (guepard blanc), Oracle de Givre (panthere des neiges),
  * Paladin (lion blanc), la Reine-Pale.
  * A venir : reputation par cour, grades du joueur, cites.
@@ -34,7 +34,7 @@ public class FelinsCours extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<FelinEntity.Tireur> onyxRodeuse = type("felin_onyx_rodeuse", (t, w) -> new FelinEntity.Tireur(t, w, ONYX), 0.7F, 2.0F);
 	public static final EntityType<FelinEntity.Mystique> onyxAugure = type("felin_onyx_augure", (t, w) -> new FelinEntity.Mystique(t, w, ONYX), 0.7F, 2.0F);
 	public static final EntityType<FelinEntity.Guerrier> onyxChevalier = type("felin_onyx_chevalier",
-			(t, w) -> new FelinEntity.Guerrier(t, w, ONYX, 2.6, "attack"), 0.9F, 2.4F);
+			(t, w) -> new FelinEntity.Guerrier(t, w, ONYX, 2.8, "attack_sabre"), 0.8F, 2.4F);
 	public static final EntityType<FelinEntity.Guerrier> onyxRoi = type("felin_onyx_roi",
 			(t, w) -> new FelinEntity.Guerrier(t, w, ONYX, 3.0, "attack_marteau"), 1.1F, 2.7F);
 	public static final EntityType<FelinEntity.Guerrier> albatreHallebardier = type("felin_albatre_hallebardier",

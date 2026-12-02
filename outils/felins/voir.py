@@ -31,8 +31,11 @@ def peint(rang, pelage=None):
     return m, img, gl
 
 
-def quads(m, pose=None):
-    return [(v, uv, 0) for v, uv, c in geo.world_quads(m, pose)]
+def quads(m, pose=None, cacher=None):
+    if cacher is None:
+        cacher = ('arme',) if m.name[6:] in felin.DEGAINE else ()
+    ids = {id(c) for b in cacher for c in m.by_name[b].cubes}
+    return [(v, uv, 0) for v, uv, c in geo.world_quads(m, pose) if id(c) not in ids]
 
 
 def titre(im, s, taille=22):
@@ -87,6 +90,31 @@ def pelages(dossier, rang):
 ONYX = [r for r in felin.CLASSES if r.startswith('onyx')]
 ALB = [r for r in felin.CLASSES if r.startswith('albatre')]
 
+def attaque(dossier, rang, nom=None, n=5):
+    """Images-cles d'une animation (profil et trois quarts) pour verifier l'arme en main."""
+    import anims
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('fabriquer_felins', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fabriquer.py'))
+    fabriquer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fabriquer)
+    A = fabriquer.animations(rang)
+    nom = nom or fabriquer.ANIM_ATTAQUE.get(rang, 'attack')
+    m, img, gl = peint(rang)
+    L = A[nom]['animation_length']
+    o = Image.new('RGB', (420 * n, 560 * 2), FOND)
+    for row, (yaw, pitch) in enumerate(((70, -6), (25, -8))):
+        for k in range(n):
+            t = L * k / (n - 1) * 0.999
+            cach = [b_ for b_, ch in A[nom]['bones'].items() if 'scale' in ch and ch['scale']['0.00']['vector'][0] < 0.01]
+            q = quads(m, anims.pose(A[nom], t), cacher=cach)
+            im = render(q, [img], (420, 560), yaw, pitch, glow_textures=[gl], bg=FOND)[0]
+            titre(im, '%s t=%.2f' % (nom, t), 18)
+            o.paste(im, (k * 420, row * 560))
+    f = os.path.join(dossier, '%s_%s.png' % (rang, nom))
+    o.save(f)
+    print('->', f)
+
+
 if __name__ == '__main__':
     d = sys.argv[1]
     os.makedirs(d, exist_ok=True)
@@ -102,3 +130,7 @@ if __name__ == '__main__':
             vues(d, w[5:])
         if w.startswith('pelages:'):
             pelages(d, w[8:])
+        if w.startswith('attaque:'):
+            r_, _, n_ = w[8:].partition('/')
+            attaque(d, r_, n_ or None)
+

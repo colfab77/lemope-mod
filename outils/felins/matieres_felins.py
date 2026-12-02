@@ -48,7 +48,7 @@ NOUVEAU = {
     'c_cloth': (112, 22, 26), 'c_cloth2': (44, 30, 30), 'c_tabard': (112, 22, 26), 'c_cape': (112, 22, 26), 'c_robe': (236, 232, 222),
     'c_trim': (168, 110, 58), 'c_metal': (54, 52, 58), 'c_metal2': (30, 28, 34), 'c_chain': (70, 68, 74),
     'c_gem': (255, 110, 30), 'c_fur_cape': (58, 44, 36), 'c_mane': (22, 20, 24), 'c_mane_tuft': (22, 20, 24),
-    'c_ear': (40, 38, 44), 'c_whisker': (230, 226, 220), 'c_lace': (236, 232, 222), 'c_feather': (24, 22, 28),
+    'c_ear': (40, 38, 44), 'c_hermine': (200, 196, 190), 'c_whisker': (230, 226, 220), 'c_lace': (236, 232, 222), 'c_feather': (24, 22, 28),
 }
 texture.PAL.update(NOUVEAU)
 texture.GLOW.update({'c_gem'})
@@ -62,6 +62,10 @@ def variante(cour, pelage):
     P['f_ear_in'], P['f_tip'] = oreille, bout
     P['f_mark'] = motif
     P['c_mane'] = P['c_mane_tuft'] = criniere
+    if ETAT.get('vieux'):
+        # vieux roi : criniere grisonnante
+        P['c_mane'] = tuple(int(c * 0.45 + 120 * 0.55) for c in criniere)
+        P['c_mane_tuft'] = tuple(int(c * 0.6 + 110 * 0.4) for c in criniere)
     P['c_ear'] = fur
     P['f_eye'] = (255, 150, 40) if cour == 'onyx' else (130, 215, 255)  # un seul calque lumineux par modele
     P['f_nose'] = (40, 30, 34) if cour == 'onyx' else (170, 112, 118)
@@ -342,6 +346,14 @@ def paint_face(img, glow, c, f, u, v, w, h):
                 if MOTIF['type'] == 'rayures':
                     oc = ((dx ** 2 + ((t - 0.55) * 2) ** 2) < 0.18)
                     col = np.where(oc[..., None], np.array(P['f_fur_light'], float), col)
+    elif mat == 'c_hermine':
+        # fourrure de cour : gris pale moucheture de queues noires
+        me = matieres._meches(w, h, rng, vertical=True, dens=0.3)
+        shade = shade + me * 0.08
+        if cour == 'onyx':
+            col = col * 0.55
+        q = ((xx % 4 == 1) & ((yy + (xx // 4) * 2) % 5 == 2)) | ((xx % 4 == 1) & ((yy + (xx // 4) * 2) % 5 == 3))
+        col = np.where(q[..., None], np.array([20, 18, 20.0]), col)
     elif mat == 'c_whisker':
         shade = np.ones((h, w))
     elif mat == 'c_feather':
