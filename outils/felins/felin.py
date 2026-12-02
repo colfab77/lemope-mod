@@ -23,6 +23,7 @@ import matieres_felins as MF
 ESPECES = {
     'lion': dict(tete=1.12, museau=1.15, oreille=(2.8, 2.4, 0), queue=(1.0, 0.8, 'touffe'), motif=None, joues=0.6),
     'lionne': dict(tete=1.0, museau=1.1, oreille=(2.8, 2.6, 0), queue=(1.0, 0.75, 'touffe'), motif=None, joues=0.3),
+    'tigresse': dict(tete=1.0, museau=0.95, oreille=(2.6, 2.6, 0), queue=(1.1, 0.9, None), motif='rayures', joues=1.0),
     'tigre': dict(tete=1.1, museau=1.05, oreille=(2.8, 2.6, 0), queue=(1.05, 1.0, None), motif='rayures', joues=1.3),
     'panthere': dict(tete=0.92, museau=0.9, oreille=(2.4, 2.2, 0), queue=(1.2, 0.95, None), motif='rosettes', joues=0.3),
     'once': dict(tete=0.9, museau=0.85, oreille=(2.2, 2.0, 0), queue=(1.25, 1.6, None), motif='rosettes', joues=0.8),
@@ -37,7 +38,7 @@ RANGS = {
     'onyx_garde': ('onyx', 'tigre', 1.42, 1.32, -22, 0, 'Garde de Suie (tigre noir)'),
     'onyx_rodeuse': ('onyx', 'panthere', 1.30, 0.98, -26, 0, 'Rodeuse d\'Onyx (panthere noire)'),
     'onyx_augure': ('onyx', 'lynx', 1.26, 1.05, -30, 0, 'Augure des Cendres (lynx noir)'),
-    'onyx_chevalier': ('onyx', 'lion', 1.44, 1.24, -16, 0.9, 'Lame du Serment (lion noir)'),
+    'onyx_chevalier': ('onyx', 'tigresse', 1.42, 1.12, -12, 0, 'Lame du Serment (tigresse noire, reine de guerre)'),
     'onyx_roi': ('onyx', 'lion', 1.62, 1.42, -20, 1.6, 'Le Roi-Sombre (vieux lion noir)'),
     # ---- Cour d'Albatre
     'albatre_hallebardier': ('albatre', 'tigre', 1.44, 0.98, -4, 0, 'Hallebardier d\'Albatre (tigre blanc)'),
@@ -362,66 +363,111 @@ def kit_onyx_augure(m, d):
 
 
 def kit_onyx_chevalier(m, d):
-    """Lame du Serment : jeune lion noir, armure complete a filets de bronze, cape rouge, grande epee a deux mains."""
+    """Lame du Serment : tigresse noire, reine de guerre. Couronne de lames, panache rouge, une seule grande epauliere,
+    demi-cape, cuirasse a lamelles de bronze, anneaux de bronze a la queue, sabre de guerre qu'elle degaine pour se battre."""
     k, ax, tw = d['k'], d['ax'], d['tw']
     t, b, h = 'torse', 'bassin', 'tete'
-    m.cube(t, [-3.8 * k, 14.4, -2.7], [7.6 * k, 5.6, 0.6], 'c_metal')
-    m.cube(t, [-1.0, 14.8, -2.9], [2.0, 4.8, 0.3], 'c_trim')                       # arete de bronze
-    m.cube(t, [-3.0 * k, 12.0, -2.3], [6.0 * k, 2.8, 0.5], 'c_metal2')
-    m.cube(t, [-3.8 * k, 14.4, 2.9], [7.6 * k, 5.6, 0.5], 'c_metal')
+    # cuirasse a lamelles : bandes de metal noirci separees par des filets de bronze
+    for i in range(4):
+        y = 12.2 + i * 1.9
+        m.cube(t, [-3.6 * k + i * 0.05, y, -2.65], [7.2 * k - i * 0.1, 1.6, 0.6], 'c_metal')
+        m.cube(t, [-3.6 * k, y + 1.55, -2.75], [7.2 * k, 0.35, 0.5], 'c_trim')
+    m.cube(t, [-3.6 * k, 14.4, 2.9], [7.2 * k, 5.6, 0.5], 'c_metal')
+    m.cube(t, [-2.4 * k, 19.4, -2.5], [4.8 * k, 1.8, 5.2], 'c_trim')                     # haut gorgerin de bronze
+    # une seule epauliere enorme a gauche (cote bouclier), le bras droit libre pour le sabre
+    epauliere(m, 1, ax, 1.35, pointes=3, couches=3)
+    box(m, 'bras_r', -1, ax - 0.7, 15.2, -1.2, 2.6, 2.4, 2.9, 'c_cloth')                  # bras droit : brassard de tissu
     for s in (1, -1):
-        epauliere(m, s, ax, 1.15, pointes=1, couches=3)
         box(m, 'avbras_' + cote(s), s, ax - 0.6, 10.4, -1.0, 2.6, 3.2, 2.5, 'c_metal')
-        box(m, 'bras_' + cote(s), s, ax - 0.6, 14.0, -1.0, 2.6, 2.0, 2.5, 'c_metal2')
         box(m, 'tibia_' + cote(s), s, 2.2 * k - 1.25, 1.4, -1.0, 2.7, 4.4, 2.6, 'c_metal')
-        box(m, 'cuisse_' + cote(s), s, 2.2 * k - 2.0, 6.0, -2.5, 4.0 * k, 4.4, 0.5, 'c_metal')
-        box(m, 'pied_' + cote(s), s, 2.2 * k - 1.4, 0.0, -3.2, 3.0, 1.6, 3.0, 'c_metal2')
-    jupe(m, 12.0, 6.4, 6.6 * k, 'c_metal2', cotes=False)
-    jupe(m, 12.2, 3.6, 3.4, 'c_tabard', derriere=False, cotes=False, z0=-2.8)
-    cape(m, 8.0 * k, 17.0, 'c_cape', col=True, z=3.5)
-    # cercle de bronze sur le front, brise par une griffe
-    m.cube(h, [-tw / 2 - 0.1, 23.6, -5.6], [tw + 0.2, 0.8, 5.0], 'c_trim')
-    # epee batarde portee a deux mains, pointe en bas
+        box(m, 'cuisse_' + cote(s), s, 2.2 * k - 1.9, 6.6, -2.4, 0.5, 3.6, 4.6, 'c_metal2')   # tassettes de cote
+    # jupe fendue : deux longs pans rouges devant et derriere
+    m.cube(b, [-1.7, 2.6, -2.5], [3.4, 9.6, 0.4], 'c_tabard')
+    m.cube(b, [-2.0, 2.0, 3.4], [4.0, 10.2, 0.4], 'c_tabard')
+    m.cube(b, [-3.2 * k, 11.6, -2.2], [6.4 * k, 1.0, 5.8], 'c_trim')                     # ceinture de bronze
+    # demi-cape rouge sur l'epaule gauche
+    m.cube(t, [0.4, 4.0, 3.4], [3.6 * k, 16.4, 0.5], 'c_cape', pivot=[2.0, 20.4, 3.4], rotation=[8, 0, -6])
+    # couronne de guerre : cercle de bronze, lames qui se recourbent vers l'avant, gemme de braise
+    m.cube(h, [-tw / 2 - 0.2, 23.6, -5.6], [tw + 0.4, 1.0, 5.2], 'c_trim')
+    m.cube(h, [-0.5, 23.7, -6.0], [1.0, 0.9, 0.5], 'c_gem')
+    for x, L, a in ((-2.2, 3.0, -18), (-1.1, 4.2, -8), (0.0, 5.0, 0), (1.1, 4.2, 8), (2.2, 3.0, 18)):
+        m.horn(h, [x * tw / 5.6, 24.4, -5.4], [math.sin(math.radians(a)), 1, -0.35], L, 1.1, 'c_trim', bend=(0, 0, -0.25), parts=3)
+    # panache de crins rouges qui jaillit de l'arriere du cercle et retombe dans le dos
+    m.segment(h, [0, 25.0, -1.4], [0, 0.6, 1], 3.0, 1.4, 1.0, 'c_trim')
+    m.horn(h, [0, 26.6, 0.8], [0, 0.2, 1], 9.0, 1.6, 'c_mane_tuft', bend=(0, -0.35, 0), parts=4)
+    m.horn(h, [0, 26.4, 0.6], [0.2, 0.1, 1], 8.0, 1.2, 'c_cloth', bend=(0, -0.4, 0), parts=4)
+    # anneaux de bronze sur la queue
+    for bone, z in (('queue1', 5.4), ('queue2', 12.0)):
+        m.cube(bone, [-1.2, 9.2, z], [2.4, 2.4, 0.8], 'c_trim')
+    # fourreau sur la hanche gauche, et l'epee qui y dort (os a part : visible au repos, cachee quand elle degaine)
+    fx = 3.6 * k
+    m.cube(b, [fx - 0.4, 2.4, 0.4], [1.0, 9.0, 2.0], 'f_leather', pivot=[fx, 11, 1.4], rotation=[-28, 0, 0])
+    m.cube(b, [fx - 0.5, 10.0, 0.3], [1.2, 1.4, 2.2], 'c_trim', pivot=[fx, 11, 1.4], rotation=[-28, 0, 0])
+    m.bone('fourreau', b, [fx, 11.0, 1.4], [-28, 0, 0])
+    m.cube('fourreau', [fx - 0.45, 11.4, 0.6], [0.9, 3.0, 0.9], 'f_leather')
+    m.cube('fourreau', [fx - 0.6, 11.2, -0.6], [1.2, 0.6, 3.4], 'c_trim')
+    m.cube('fourreau', [fx - 0.55, 14.3, 0.5], [1.1, 1.0, 1.1], 'c_trim')
+    # le sabre de guerre en main (cache au repos) : long, legerement courbe, contre-tranchant
     a = 'arme'
     x0 = -(ax + 0.6)
-    m.cube(a, [x0 - 0.5, 8.0, -0.3], [1.0, 3.4, 1.0], 'f_leather')
-    m.cube(a, [x0 - 0.6, 11.4, -2.2], [1.2, 0.8, 4.8], 'c_trim')
-    m.cube(a, [x0 - 0.7, 7.0, -0.5], [1.4, 1.2, 1.4], 'c_trim')
-    m.cube(a, [x0 - 0.2, 12.2, -0.9], [0.4, 15.0, 2.2], 'c_metal')
-    m.horn(a, [x0, 27.0, 0.2], [0, 1, 0], 2.2, 1.6, 'c_metal', parts=2)
+    m.cube(a, [x0 - 0.45, 7.4, -0.45], [0.9, 3.4, 0.9], 'f_leather')
+    m.cube(a, [x0 - 0.55, 6.8, -0.55], [1.1, 0.8, 1.1], 'c_trim')
+    m.cube(a, [x0 - 0.6, 10.8, -1.8], [1.2, 0.7, 3.6], 'c_trim')
+    m.cube(a, [x0 - 0.2, 11.5, -1.1], [0.4, 7.0, 2.2], 'c_metal')
+    m.horn(a, [x0, 18.2, 0.0], [0, 1, -0.12], 9.0, 2.0, 'c_metal', bend=(0, 0, -0.16), parts=4)
 
 
 def kit_onyx_roi(m, d):
-    """Le Roi-Sombre : vieux lion noir enorme, criniere grise, couronne d'epines de fer, manteau d'ours, masse royale."""
+    """Le Roi-Sombre : vieux lion noir a criniere grise. Grande couronne d'or noirci a fleurons et epines, haut col de cour,
+    manteau royal de velours rouge a traine, col de fourrure tachetee, chaine d'office, sceptre a orbe de braise."""
     k, ax, tw = d['k'], d['ax'], d['tw']
     t, b, h = 'torse', 'bassin', 'tete'
+    # cuirasse d'apparat sous le manteau
     m.cube(t, [-3.9 * k, 14.2, -2.8], [7.8 * k, 5.8, 0.6], 'c_metal')
-    m.cube(t, [-2.6, 15.2, -3.0], [5.2, 3.6, 0.3], 'c_trim')
     m.cube(t, [-3.2 * k, 12.0, -2.4], [6.4 * k, 2.6, 0.5], 'c_metal2')
     robe(m, 12.2, 7.2 * k, z0=-2.4, z1=3.8)
-    # manteau de fourrure d'ours, tres large, qui tombe jusqu'au sol, col enorme
-    m.cube(t, [-5.6 * k, 0.6, 3.6], [11.2 * k, 20.0, 0.8], 'c_fur_cape', pivot=[0, 20.4, 3.6], rotation=[6, 0, 0])
-    m.cube(t, [-4.8 * k, 18.6, -2.8], [9.6 * k, 2.6, 7.0], 'c_fur_cape')
+    # chaine d'office : maillons d'or en arc sur la poitrine, grand medaillon a gemme
+    for i in range(9):
+        u = -1 + 2 * i / 8
+        x = u * 3.4 * k
+        y = 19.0 - (1 - u * u) * 3.2
+        m.cube(t, [x - 0.45, y - 0.45, -3.25], [0.9, 0.9, 0.5], 'c_trim')
+    m.cube(t, [-1.3, 14.0, -3.4], [2.6, 2.6, 0.6], 'c_trim')
+    m.cube(t, [-0.7, 14.6, -3.7], [1.4, 1.4, 0.4], 'c_gem')
+    # manteau royal : velours rouge brode, tres large, jusqu'au sol et avec une traine
+    m.cube(t, [-5.8 * k, 1.0, 3.8], [11.6 * k, 19.6, 0.8], 'c_robe', pivot=[0, 20.4, 3.8], rotation=[7, 0, 0])
+    m.cube(b, [-4.8 * k, 0.0, 4.6], [9.6 * k, 0.8, 9.0], 'c_robe')
     for s in (1, -1):
-        box(m, t, s, 3.2 * k, 5.0, -2.0, 0.8, 15.0, 6.0, 'c_fur_cape', pivot=P(s, 4, 20, 0), rotation=[0, 0, s * 4])
-        epauliere(m, s, ax, 1.3, pointes=0, couches=2)
-        box(m, 'avbras_' + cote(s), s, ax - 0.6, 10.4, -1.0, 2.6, 3.2, 2.5, 'c_metal')
-    # couronne d'epines de fer forge, gemme de braise au front
-    m.cube(h, [-tw / 2 - 0.4, 24.4, -5.8], [tw + 0.8, 1.2, 5.8], 'c_metal2')
-    m.cube(h, [-0.7, 24.6, -6.3], [1.4, 1.0, 0.6], 'c_gem')
-    epines = [(-2.6, 3.2, -14), (-1.4, 4.6, -6), (0.0, 5.8, 0), (1.4, 4.6, 6), (2.6, 3.2, 14), (-3.2, 2.6, -24), (3.2, 2.6, 24)]
-    for x, L, a in epines:
-        m.horn(h, [x * tw / 5.6, 25.4, -5.6], [math.sin(math.radians(a)), 1, -0.15], L, 0.9, 'c_metal2', bend=(0, 0, 0.12), parts=3)
-    for x in (-2.2, 0.0, 2.2):
-        m.horn(h, [x * tw / 5.6, 25.4, -1.0], [x * 0.2, 1, 0.3], 2.6, 0.8, 'c_metal2', parts=2)
-    # masse royale a tete de crocs (main droite, posee)
+        box(m, t, s, 3.4 * k, 3.0, -2.6, 0.8, 17.4, 6.6, 'c_robe', pivot=P(s, 4, 20, 0), rotation=[0, 0, s * 5])
+        epauliere(m, s, ax, 1.15, mat='c_trim', pointes=0, couches=1)
+        box(m, 'avbras_' + cote(s), s, ax - 0.7, 10.0, -1.1, 2.8, 3.6, 2.7, 'c_robe')
+    # col de fourrure tachetee (hermine de la cour noire) et haut col de cour en eventail derriere la tete
+    m.cube(t, [-5.0 * k, 18.4, -3.0], [10.0 * k, 2.8, 7.4], 'c_hermine')
+    for s in (1, -1):
+        box(m, t, s, 0.6, 20.0, 2.4, 4.6 * k, 7.0, 0.6, 'c_robe', pivot=P(s, 0.6, 20.0, 2.6), rotation=[-16, s * -24, 0])
+        box(m, t, s, 0.6, 26.8, 2.2, 4.6 * k, 0.5, 0.8, 'c_trim', pivot=P(s, 0.6, 20.0, 2.6), rotation=[-16, s * -24, 0])
+    # grande couronne : bandeau d'or noirci serti de gemmes, bonnet de velours, fleurons hauts et epines de fer entre eux
+    R = tw / 2 + 0.5
+    m.cube(h, [-R, 24.0, -5.9], [2 * R, 1.8, 6.2], 'c_trim')
+    m.cube(h, [-R + 0.6, 25.6, -5.2], [2 * R - 1.2, 2.2, 4.8], 'c_cloth')
+    for x in (-1.8, 0.0, 1.8):
+        m.cube(h, [x - 0.4, 24.4, -6.2], [0.8, 0.9, 0.4], 'c_gem')
+    for x, z, L in ((0.0, -5.6, 6.0), (-2.6, -5.0, 4.6), (2.6, -5.0, 4.6), (-3.2, -2.4, 4.0), (3.2, -2.4, 4.0), (0.0, 0.0, 4.6)):
+        m.cube(h, [x - 0.5, 25.6, z - 0.3], [1.0, L, 0.6], 'c_trim')
+        m.cube(h, [x - 0.9, 25.6 + L - 1.8, z - 0.35], [1.8, 1.0, 0.7], 'c_trim')                 # fleur-de-lis : les bras
+        m.cube(h, [x - 0.4, 25.6 + L, z - 0.4], [0.8, 0.8, 0.8], 'c_gem')
+    for x, z in ((-1.3, -5.4), (1.3, -5.4), (-3.0, -3.8), (3.0, -3.8)):
+        m.horn(h, [x, 25.6, z], [x * 0.08, 1, -0.1], 3.2, 0.7, 'c_metal2', parts=2)
+    # sceptre royal : hampe d'or, bagues, orbe de braise dans une cage de griffes
     a = 'arme'
     x0 = -(ax + 0.6)
-    m.segment(a, [x0, 2.0, 0.2], [0, 1, -0.06], 12, 1.0, 1.0, 'f_wood')
-    m.cube(a, [x0 - 0.6, 8.2, -0.4], [1.2, 2.4, 1.2], 'c_trim')
-    m.cube(a, [x0 - 1.4, 0.0, -1.0], [2.8, 3.2, 2.8], 'c_metal')
+    m.segment(a, [x0, 5.0, 0.2], [0, 1, 0], 17.0, 0.8, 0.8, 'c_trim')
+    for y in (8.6, 12.0, 17.0):
+        m.cube(a, [x0 - 0.6, y, -0.4], [1.2, 0.6, 1.2], 'c_metal2')
+    m.cube(a, [x0 - 0.9, 21.6, -0.7], [1.8, 1.8, 1.8], 'c_gem')
     for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        m.horn(a, [x0 + dx * 1.3, 1.6, 0.4 + dz * 1.3], [dx, 0.2, dz], 1.8, 0.9, 'c_metal2', parts=2)
+        m.horn(a, [x0 + dx * 0.4, 21.0, 0.2 + dz * 0.4], [dx * 0.8, 1, dz * 0.8], 3.4, 0.6, 'c_trim', bend=(-dx * 0.35, 0, -dz * 0.35), parts=3)
+    m.horn(a, [x0, 23.4, 0.2], [0, 1, 0], 2.4, 0.7, 'c_trim', parts=2)
 
 
 # ====================================================================== Cour d'Albatre
@@ -614,6 +660,12 @@ KITS = {
     'albatre_paladin': kit_albatre_paladin, 'albatre_reine': kit_albatre_reine,
 }
 
+# inclinaison de repos de l'os 'arme' (degres, < 0 = la lame part vers l'avant) : l'arme est tenue en main,
+# lame devant, au lieu de longer l'avant-bras ; elle suit ainsi le bras pendant l'attaque.
+ARME_REPOS = {'onyx_garde': -92, 'onyx_chevalier': -100, 'albatre_paladin': -98, 'onyx_roi': -14}
+# rangs qui rengainent : arme cachee au repos, epee au fourreau visible ; elle sort en combat
+DEGAINE = ('onyx_chevalier',)
+
 VIVES = ('f_eye', 'f_nose', 'c_gem', 'c_whisker', 'c_ear', 'c_mane_tuft', 'c_lace', 'c_feather')
 
 
@@ -635,6 +687,9 @@ def build(rang):
     m = Model('felin_' + rang)
     d = corps(m, esp, larg, voute, cr)
     KITS[rang](m, d)
+    if rang in ARME_REPOS:
+        m.by_name['arme'].rotation = [ARME_REPOS[rang], 0, 0]
+    MF.ETAT['vieux'] = rang == 'onyx_roi'
     agrandir(m, ech)
     return chanfrein(m, sauf=VIVES)
 

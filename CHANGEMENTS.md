@@ -868,3 +868,14 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Verrat monstre** : gueule ouverte, défenses en crochet, cornes d'os sur le groin, plaques d'os sur l'échine. Sauvage, selle de guerre, ou barde lourde avec trophées.
 - **Mammouth de guerre** : double défense (grandes en spirale + paire basse en lances), yeux rouges. Sauvage, ou **structure de guerre** (plateforme, toit de peaux en tente, bannières, échelle, boucliers, 3 places), ou avec tambours, brasero, cors et cargaison.
 - Modèles : `python3 outils/porcins/fabriquer.py v2`.
+
+## Félins : retour de test (Onyx)
+
+- **Lame du Serment** refaite : une **tigresse noire, reine de guerre** (plus de confusion avec le roi). Couronne de lames de bronze,
+  panache de crins rouges, une seule grande épaulière, demi-cape, cuirasse à lamelles, anneaux de bronze à la queue.
+  Son sabre dort au fourreau sur sa hanche : elle le **dégaine** quand elle se bat (et le garde en main tant que le combat dure), puis le rengaine.
+- **Roi-Sombre** vraiment royal : crinière grisonnante, grande couronne d'or noirci à fleurons et gemmes de braise, haut col de cour,
+  manteau de velours rouge à traîne, col de fourrure mouchetée, chaîne d'office et sceptre à orbe de braise.
+- **Armes en main** : le couperet du Garde, l'épée du Paladin et le sabre sont maintenant tenus lame en avant, et suivent le bras pendant
+  l'attaque (avant, la lame longeait l'avant-bras et ils semblaient frapper à mains nues). Nouveau coup de sabre en diagonale.
+- Nouveau **rugissement** quand un félin prend une cible.

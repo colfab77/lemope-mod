@@ -62,7 +62,9 @@ public class FelinRendu extends GeoEntityRenderer<RatTribuEntity> {
 
 		Modele(String nom) {
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
-			this.anim = new ResourceLocation("lemopemodv2", "animations/felin_cour.animation.json");
+			// la Lame du Serment rengaine : son fichier cache l'epee en main au repos et montre celle du fourreau
+			this.anim = new ResourceLocation("lemopemodv2",
+					"animations/" + ("felin_onyx_chevalier".equals(nom) ? "felin_degaine" : "felin_cour") + ".animation.json");
 			for (int i = 0; i < textures.length; i++)
 				textures[i] = new ResourceLocation("lemopemodv2", "textures/entities/felins/" + nom + "_" + i + ".png");
 		}

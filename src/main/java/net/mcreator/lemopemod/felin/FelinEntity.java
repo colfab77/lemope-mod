@@ -161,6 +161,12 @@ public abstract class FelinEntity extends RatTribuEntity {
 			return this.anim;
 		}
 
+		/** Ceux qui rengainent (sabre de la Lame du Serment) gardent l'arme en main tant qu'ils se battent. */
+		@Override
+		protected String animRepos() {
+			return "attack_sabre".equals(this.anim) && enCombat() ? "garde" : super.animRepos();
+		}
+
 		@Override
 		protected void registerGoals() {
 			super.registerGoals();
