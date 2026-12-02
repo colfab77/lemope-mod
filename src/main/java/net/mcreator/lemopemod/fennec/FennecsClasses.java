@@ -88,6 +88,11 @@ public class FennecsClasses {
 		}
 
 		@Override
+		protected String animAttaque() {
+			return "attack_dague";
+		}
+
+		@Override
 		public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
 				@Nullable CompoundNBT tag) {
 			ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
@@ -112,7 +117,6 @@ public class FennecsClasses {
 			for (VerDesSables v : this.world.getEntitiesWithinAABB(VerDesSables.class, this.getBoundingBox().grow(40, 16, 40))) {
 				if (v.getEtat() != VerDesSables.ENFOUI || v.getDistanceSq(this) < 16 * 16) {
 					signal(sw);
-					v.addPotionEffect(new EffectInstance(Effects.GLOWING, 120, 0));
 					FennecEntity.susAuVer(v, 48);
 					return;
 				}
@@ -122,14 +126,15 @@ public class FennecsClasses {
 					e -> e instanceof IMob && e.isAlive() && !(e instanceof net.mcreator.lemopemod.rat.RatTribuEntity) && !(e instanceof VerDesSables));
 			if (!menaces.isEmpty()) {
 				LivingEntity m = menaces.get(0);
-				m.addPotionEffect(new EffectInstance(Effects.GLOWING, 100, 0));
+				// une petite troupe : les 3 plus proches du monstre
+				List<FennecEntity> libres = this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(32, 8, 32),
+						f -> f.sauvage() && f.getAttackTarget() == null && !(f instanceof Marchand) && f.getDistanceSq(m) < 40 * 40);
+				libres.sort((a, b) -> Double.compare(a.getDistanceSq(m), b.getDistanceSq(m)));
 				boolean appel = false;
-				for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(32, 8, 32),
-						f -> f.sauvage() && f.getAttackTarget() == null && !(f instanceof Marchand)))
-					if (f.getDistanceSq(m) < 40 * 40) {
-						f.rejoindreLeCombat(m);
-						appel = true;
-					}
+				for (int i = 0; i < Math.min(3, libres.size()); i++) {
+					libres.get(i).rejoindreLeCombat(m);
+					appel = true;
+				}
 				if (appel)
 					signal(sw);
 				return;
@@ -141,14 +146,13 @@ public class FennecsClasses {
 						signal(sw);
 					break;
 				}
-			// 4. un voyageur charge de richesses : il le marque et le signale
+			// 4. un voyageur charge de richesses : il le signale, et une troupe vient l'encercler
 			PlayerEntity p = this.world.getClosestPlayer(this, 40);
-			if (p != null && !p.isCreative() && !p.isSpectator() && porteRichesses(p) && this.ticksExisted > this.prochainRapport) {
-				this.prochainRapport = this.ticksExisted + 600;
-				p.addPotionEffect(new EffectInstance(Effects.GLOWING, 120, 0));
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Un éclaireur fennec t'observe depuis la crête… " + TextFormatting.GRAY
-						+ "(tes richesses attirent le clan)"), true);
+			if (p != null && !p.isCreative() && !p.isSpectator() && porteRichesses(p) && !enPaix(p) && this.ticksExisted > this.prochainRapport) {
+				this.prochainRapport = this.ticksExisted + 1800;
 				signal(sw);
+				if (this.rand.nextInt(2) == 0)
+					embuscade(p);
 			}
 		}
 
@@ -230,7 +234,6 @@ public class FennecsClasses {
 				break;
 			}
 			if (envoye) {
-				proie.addPotionEffect(new EffectInstance(Effects.GLOWING, 300, 0));
 				((ServerWorld) guide.world).spawnParticle(ParticleTypes.CRIT, proie.getPosX(), proie.getPosY() + proie.getHeight() + 0.3, proie.getPosZ(), 12,
 						0.3, 0.3, 0.3, 0.1);
 				guide.getLookController().setLookPositionWithEntity(proie, 30F, 30F);
@@ -308,10 +311,13 @@ public class FennecsClasses {
 			}
 			c.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 60, 6));
 			c.addPotionEffect(new EffectInstance(Effects.MINING_FATIGUE, 60, 1));
+			if (c == this.proie) {
+				// la bete empetree ne peut plus mordre, et le trappeur relance son filet plus vite
+				c.addPotionEffect(new EffectInstance(Effects.WEAKNESS, 80, 3));
+				this.filet = 70;
+			}
 			sw.spawnParticle(ParticleTypes.ITEM_SNOWBALL, c.getPosX(), c.getPosY() + 1, c.getPosZ(), 20, 0.5, 0.6, 0.5, 0.05);
 			this.world.playSound(null, c.getPosition(), SoundEvents.BLOCK_WOOL_PLACE, SoundCategory.HOSTILE, 1.3F, 0.7F);
-			if (c instanceof PlayerEntity)
-				((PlayerEntity) c).sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Tu es pris dans un filet !"), true);
 		}
 
 		// ------------------------------------------------------------------ chasse et capture des betes du desert
@@ -338,10 +344,17 @@ public class FennecsClasses {
 			if (cible != this.proie || !(cible instanceof LivingEntity))
 				return super.attackEntityAsMob(cible);
 			LivingEntity l = (LivingEntity) cible;
-			float d = Math.min((float) this.getAttributeValue(Attributes.ATTACK_DAMAGE), l.getHealth() - 1F);
-			if (d > 0)
+			this.swingArm(net.minecraft.util.Hand.MAIN_HAND);
+			// des coups qui assomment sans tuer : jamais sous 1 point de vie
+			float d = Math.min((float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 2F, l.getHealth() - 1F);
+			if (d > 0) {
+				l.hurtResistantTime = 0;
 				l.attackEntityFrom(DamageSource.causeMobDamage(this), d);
-			if (l.getHealth() <= l.getMaxHealth() / 3F)
+				l.setHealth(Math.max(1F, l.getHealth()));
+			}
+			// prise dans le filet, la bete se rend bien plus tot
+			boolean prise = l.isPotionActive(Effects.SLOWNESS);
+			if (l.getHealth() <= l.getMaxHealth() * (prise ? 0.6F : 0.34F))
 				capturer(l);
 			return true;
 		}
@@ -361,9 +374,6 @@ public class FennecsClasses {
 			l.remove();
 			this.proie = null;
 			this.setAttackTarget(null);
-			for (PlayerEntity p : this.world.getEntitiesWithinAABB(PlayerEntity.class, this.getBoundingBox().grow(24, 8, 24)))
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Un trappeur fennec a capturé vivant : " + TextFormatting.WHITE + this.nomPrise
-						+ TextFormatting.GRAY + " (il l'apporte au marchand)"), true);
 		}
 
 		/** Livre sa prise au marchand : une monture de plus pour le clan, ou (les lezards) une bete a revendre. */
@@ -385,6 +395,15 @@ public class FennecsClasses {
 				b.poserSelle(b instanceof DesertBetes.ScarabeeBat);
 				b.enablePersistence();
 				((ServerWorld) this.world).spawnParticle(ParticleTypes.HAPPY_VILLAGER, b.getPosX(), b.getPosY() + 1.2, b.getPosZ(), 10, 0.6, 0.5, 0.6, 0);
+				// un fennec a pied du clan vient la prendre
+				FennecEntity cavalier = null;
+				for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, b.getBoundingBox().grow(28, 8, 28),
+						f -> f.sauvage() && !f.isPassenger() && f.monturePromise == null && f.prendMonture() && f.getAttackTarget() == null
+								&& !(f instanceof Marchand) && !(f instanceof Pirate)))
+					if (cavalier == null || f.getDistanceSq(b) < cavalier.getDistanceSq(b))
+						cavalier = f;
+				if (cavalier != null)
+					cavalier.monturePromise = b;
 				this.world.playSound(null, b.getPosition(), SoundEvents.ENTITY_HORSE_SADDLE, SoundCategory.NEUTRAL, 1F, 1F);
 			}
 		}
@@ -472,13 +491,21 @@ public class FennecsClasses {
 		}
 
 		@Override
+		protected String animAttaque() {
+			return "attack_dague";
+		}
+
+		@Override
 		public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
 				@Nullable CompoundNBT tag) {
 			ILivingEntityData r = super.onInitialSpawn(world, difficulty, reason, data, tag);
 			if (apparitionVivante(reason) && reason != SpawnReason.MOB_SUMMONED && this.rand.nextFloat() < 0.75F)
 				caravane(world, difficulty);
-			else if (apparitionVivante(reason) && this.rand.nextFloat() < 0.5F)
+			else if (apparitionVivante(reason) && this.rand.nextFloat() < 0.5F) {
 				monter(world, difficulty, FennecsClan.scarabee, true);
+				if (this.getRidingEntity() instanceof DesertBetes.ScarabeeBat)
+					((DesertBetes.ScarabeeBat) this.getRidingEntity()).devenirMarchande();
+			}
 			return r;
 		}
 
@@ -489,6 +516,8 @@ public class FennecsClasses {
 		private void caravane(IServerWorld world, DifficultyInstance difficulty) {
 			ServerWorld sw = world.getWorld();
 			monter(world, difficulty, FennecsClan.scarabee, true);
+			if (this.getRidingEntity() instanceof DesertBetes.ScarabeeBat)
+				((DesertBetes.ScarabeeBat) this.getRidingEntity()).devenirMarchande();
 			rejoindreCaravane();
 			this.enablePersistence();
 			DesertBetes.ScarabeeBat bat = FennecsClan.scarabee.create(sw);
@@ -574,6 +603,7 @@ public class FennecsClasses {
 		public void writeAdditional(CompoundNBT nbt) {
 			super.writeAdditional(nbt);
 			nbt.put("Stock", this.stock);
+			nbt.put("Cours", this.cours);
 		}
 
 		@Override
@@ -581,6 +611,7 @@ public class FennecsClasses {
 			super.readAdditional(nbt);
 			this.stock.clear();
 			this.stock.addAll(nbt.getList("Stock", 10));
+			this.cours.merge(nbt.getCompound("Cours"));
 		}
 
 		/** Pas a pied : il garde son scarabee de caravane. */
@@ -594,69 +625,76 @@ public class FennecsClasses {
 			return false;
 		}
 
-		private void dire(PlayerEntity p, String s) {
-			p.sendStatusMessage(new StringTextComponent(s), false);
-		}
-
+		/** Clic droit : sa fenetre de commerce (ou la rancon si sa troupe t'encercle). */
 		@Override
 		public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
-			if (!sauvage() || this.getAttackTarget() == joueur)
-				return super.func_230254_b_(joueur, main);
-			ItemStack s = joueur.getHeldItem(main);
-			if (this.world.isRemote)
+			if (payerRancon(joueur, joueur.getHeldItem(main)))
 				return ActionResultType.SUCCESS;
-			// 1. il achete une bete capturee
-			if (s.getItem() == FennecsClan.cagePleine) {
-				int prix = CageDeCapture.valeur(s);
-				s.shrink(1);
-				joueur.inventory.placeItemBackInInventory(this.world, new ItemStack(Items.EMERALD, prix));
-				joueur.inventory.placeItemBackInInventory(this.world, new ItemStack(FennecsClan.cage));
-				dire(joueur, TextFormatting.GOLD + "Le marchand : " + TextFormatting.WHITE + "« Belle prise ! " + prix + " émeraudes, et je te rends la cage. »");
-				this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL, 1F, 1.5F);
-				return ActionResultType.CONSUME;
+			if (!sauvage() || this.getAttackTarget() == joueur || this.estCache())
+				return super.func_230254_b_(joueur, main);
+			if (!this.world.isRemote && joueur instanceof net.minecraft.entity.player.ServerPlayerEntity) {
+				this.getLookController().setLookPositionWithEntity(joueur, 30F, 30F);
+				this.getNavigator().clearPath();
+				MarchandCommerce.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) joueur, this);
 			}
-			// 2. il vend : cage (clic droit), oeuf de scorpion (accroupi)
-			if (s.getItem() == Items.EMERALD) {
-				if (joueur.isSecondaryUseActive() && !this.stock.isEmpty()) {
-					CompoundNBT e = this.stock.getCompound(0);
-					ItemStack cage = new ItemStack(FennecsClan.cagePleine);
-					CompoundNBT b = cage.getOrCreateChildTag("Bete");
-					b.put("Entite", e.getCompound("Entite"));
-					b.putString("Nom", e.getString("Nom"));
-					b.putFloat("VieMax", 30F);
-					int prix = CageDeCapture.valeur(cage) + 4;
-					if (s.getCount() < prix) {
-						dire(joueur, TextFormatting.GOLD + "Le marchand : " + TextFormatting.WHITE + "« Ce " + e.getString("Nom") + " vivant ? " + prix
-								+ " émeraudes, pas une de moins. »");
-						return ActionResultType.CONSUME;
-					}
-					s.shrink(prix);
-					this.stock.remove(0);
-					joueur.inventory.placeItemBackInInventory(this.world, cage);
-					dire(joueur, TextFormatting.GOLD + "Le marchand : " + TextFormatting.WHITE + "« Il est à toi. Il a été pris par nos trappeurs ce matin. »");
-					this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL, 1F, 1.5F);
-					return ActionResultType.CONSUME;
+			return ActionResultType.func_233537_a_(this.world.isRemote);
+		}
+
+		// ------------------------------------------------------------------ cours du jour (prix qui bougent)
+		private final CompoundNBT cours = new CompoundNBT();
+		private long jour = -1;
+		private static final String[] ESPECES = {"lezard_collerette", "gerboise_course", "scarabee_bat", "scorpion_fennec"};
+
+		CompoundNBT cours() {
+			long j = this.world.getDayTime() / 24000L;
+			if (j != this.jour) {
+				// chaque jour, chaque cours bouge un peu (et revient doucement vers la normale)
+				for (String e : ESPECES) {
+					float c = MarchandCommerce.cours(this.cours, e);
+					c = c * (0.85F + this.rand.nextFloat() * 0.3F);
+					c += (1F - c) * 0.2F;
+					this.cours.putFloat(e, Math.max(0.5F, Math.min(1.8F, c)));
 				}
-				int prix = joueur.isSecondaryUseActive() ? PRIX_OEUF : PRIX_CAGE;
-				if (s.getCount() < prix) {
-					dire(joueur, TextFormatting.GOLD + "Le marchand : " + TextFormatting.WHITE + "« Il m'en faut " + prix + ". »");
-					return ActionResultType.CONSUME;
-				}
-				s.shrink(prix);
-				ItemStack vendu = joueur.isSecondaryUseActive() ? new ItemStack(this.rand.nextBoolean() ? FennecsClan.oeufOs : FennecsClan.oeufBraise)
-						: new ItemStack(FennecsClan.cage);
-				joueur.inventory.placeItemBackInInventory(this.world, vendu);
-				dire(joueur, TextFormatting.GOLD + "Le marchand : " + TextFormatting.WHITE + "« Marché conclu. »");
-				this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL, 1F, 1.5F);
-				return ActionResultType.CONSUME;
+				this.jour = j;
 			}
-			String enclos = this.stock.isEmpty() ? "" : " Dans mon enclos : ";
-			for (int i = 0; i < this.stock.size(); i++)
-				enclos += (i > 0 ? ", " : "") + this.stock.getCompound(i).getString("Nom");
-			dire(joueur, TextFormatting.GOLD + "Le marchand fennec : " + TextFormatting.WHITE + "« J'achète les bêtes vivantes en cage. Je vends des cages ("
-					+ PRIX_CAGE + " émeraudes) et, accroupi, " + (this.stock.isEmpty() ? "des œufs de scorpion (" + PRIX_OEUF + " émeraudes)" : "les bêtes capturées par nos trappeurs") + ". »"
-					+ TextFormatting.GRAY + enclos);
-			return ActionResultType.CONSUME;
+			return this.cours;
+		}
+
+		private void bouger(String espece, float d) {
+			float c = MarchandCommerce.cours(cours(), espece) + d;
+			this.cours.putFloat(espece, Math.max(0.5F, Math.min(1.8F, c)));
+		}
+
+		ListNBT stock() {
+			return this.stock;
+		}
+
+		/** Il achete ta bete : elle rejoint son enclos, et l'espece vaut un peu moins. */
+		void acheterAuJoueur(CompoundNBT bete, String espece) {
+			if (this.stock.size() >= 8)
+				this.stock.remove(0);
+			this.stock.add(bete);
+			bouger(espece, -0.08F);
+		}
+
+		/** Il te vend une bete de son enclos : l'espece vaut un peu plus. */
+		void vendreAuJoueur(int i) {
+			if (i < 0 || i >= this.stock.size())
+				return;
+			String e = MarchandCommerce.espece(this.stock.getCompound(i).getCompound("Entite").getString("id"));
+			this.stock.remove(i);
+			bouger(e, 0.1F);
+		}
+
+		/** Ce que la fenetre affiche : l'enclos, les cours, la reputation du joueur. */
+		CompoundNBT donneesCommerce(PlayerEntity p) {
+			CompoundNBT d = new CompoundNBT();
+			d.put("Stock", this.stock.copy());
+			d.put("Cours", cours().copy());
+			d.putBoolean("Ami", reputation(p) >= AMI_DU_CLAN);
+			d.putInt("Rep", reputation(p));
+			d.putString("Titre", titre(p));
+			return d;
 		}
 	}
 
@@ -861,8 +899,6 @@ public class FennecsClasses {
 					Vector3d tire = this.getPositionVec().subtract(c.getPositionVec()).normalize().scale(0.9);
 					c.setMotion(c.getMotion().add(tire.x, 0.25, tire.z));
 					c.velocityChanged = true;
-					if (c instanceof PlayerEntity)
-						((PlayerEntity) c).sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Un harpon de pirate t'accroche et te tire vers le char !"), true);
 				}
 			}
 		}

@@ -64,6 +64,44 @@ public abstract class FennecEntity extends RatTribuEntity {
 	private boolean caravane;
 	/** Le premier coup apres une embuscade arrache toujours un objet (voleurs). */
 	private boolean volAssure;
+	/** Embuscade : il encercle ce voyageur (sans frapper) jusqu'a ce que le temps passe, qu'il paie, ou qu'il frappe. */
+	@Nullable
+	private PlayerEntity encercle;
+	private int encercleFin, volDans;
+	/** Le voleur de l'embuscade ne frappe pas : il arrache et file. */
+	private boolean volSeul;
+	/** Une bete du clan qu'on lui a confiee (le trappeur vient de la ramener) : il va la monter. */
+	@Nullable
+	MontureTribu monturePromise;
+
+	// ------------------------------------------------------------------ reputation aupres du clan (gardee a la mort du joueur)
+	public static final int AMI_DU_CLAN = 8, RANCON = 5;
+
+	private static CompoundNBT donnees(PlayerEntity p) {
+		CompoundNBT pers = p.getPersistentData();
+		if (!pers.contains(PlayerEntity.PERSISTED_NBT_TAG))
+			pers.put(PlayerEntity.PERSISTED_NBT_TAG, new CompoundNBT());
+		return pers.getCompound(PlayerEntity.PERSISTED_NBT_TAG);
+	}
+
+	public static int reputation(PlayerEntity p) {
+		return donnees(p).getInt("FennecsReputation");
+	}
+
+	public static void reputation(PlayerEntity p, int delta) {
+		CompoundNBT d = donnees(p);
+		d.putInt("FennecsReputation", Math.max(-20, Math.min(50, d.getInt("FennecsReputation") + delta)));
+	}
+
+	/** Le clan laisse-t-il ce voyageur tranquille (rancon payee, ou ami du clan) ? */
+	public static boolean enPaix(PlayerEntity p) {
+		return reputation(p) >= AMI_DU_CLAN || donnees(p).getLong("FennecsPaix") > p.world.getGameTime();
+	}
+
+	public static String titre(PlayerEntity p) {
+		int r = reputation(p);
+		return r >= 20 ? "Frère des dunes" : r >= AMI_DU_CLAN ? "Ami du clan" : r >= 3 ? "Bon client" : r >= 0 ? "Étranger" : "Ennemi du clan";
+	}
 
 	/** 6 pelages (sable, cendre, rouille, nuit, albinos, braise) x 3 tissus. */
 	public static final int NB_VARIANTES_FENNEC = 18;
@@ -154,10 +192,8 @@ public abstract class FennecEntity extends RatTribuEntity {
 		sable(40);
 		this.setMotion(this.getMotion().add(0, 0.45, 0));
 		this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_FOX_AGGRO, SoundCategory.HOSTILE, 1.3F, 1.0F);
-		if (cible != null) {
-			this.volAssure = voleur();
+		if (cible != null)
 			this.rejoindreLeCombat(cible);
-		}
 	}
 
 	/** Neutre : n'attaque pas de lui-meme (sauf embuscade, ou si on frappe le clan). */
@@ -197,14 +233,17 @@ public abstract class FennecEntity extends RatTribuEntity {
 			this.ennemi = agresseur;
 			this.colere = 400;
 		}
+		// une petite troupe (les 3 plus proches), plus ceux qui encerclaient deja l'agresseur ; tout le clan, seulement contre le ver
+		if (agresseur instanceof PlayerEntity)
+			for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(24, 8, 24), f -> f.encercle == agresseur))
+				f.rejoindreLeCombat(agresseur);
+		List<FennecEntity> autour = this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(32, 10, 32),
+				f -> f != this && f.sauvage() && !f.memeCamp(agresseur) && f.getAttackTarget() != agresseur
+						&& (f.getAttackTarget() == null || !f.getAttackTarget().isAlive() || !(f.getAttackTarget() instanceof PlayerEntity)));
+		autour.sort((a, b) -> Double.compare(a.getDistanceSq(this), b.getDistanceSq(this)));
 		boolean alerte = false;
-		for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(32, 10, 32))) {
-			if (f == this || !f.sauvage() || f.memeCamp(agresseur))
-				continue;
-			LivingEntity t = f.getAttackTarget();
-			if (t == agresseur || (t != null && t.isAlive() && t instanceof PlayerEntity))
-				continue;
-			f.rejoindreLeCombat(agresseur);
+		for (int i = 0; i < Math.min(3, autour.size()); i++) {
+			autour.get(i).rejoindreLeCombat(agresseur);
 			alerte = true;
 		}
 		if (alerte)
@@ -213,6 +252,10 @@ public abstract class FennecEntity extends RatTribuEntity {
 
 	/** Appele par un frere de clan : il fond sur l'agresseur et le garde en memoire 20 s. */
 	public void rejoindreLeCombat(LivingEntity agresseur) {
+		this.encercle = null;
+		this.volSeul = false;
+		if (this.estCache())
+			jaillir(null);
 		this.ennemi = agresseur;
 		this.colere = 400;
 		this.fuite = 0;
@@ -261,6 +304,24 @@ public abstract class FennecEntity extends RatTribuEntity {
 		return m.sauvage() && m.aSelle() && !m.isBeingRidden();
 	}
 
+	/**
+	 * Une monture sellee du clan sans aucun fennec autour : le joueur peut la prendre (elle a deja sa selle).
+	 * Rend vrai si le clic est traite.
+	 */
+	public static boolean recupererMonture(MontureTribu m, PlayerEntity j, net.minecraft.util.Hand main) {
+		if (!m.sauvage() || !m.aSelle() || m.isBeingRidden() || !j.getHeldItem(main).isEmpty() || j.isSecondaryUseActive())
+			return false;
+		if (!m.world.getEntitiesWithinAABB(FennecEntity.class, m.getBoundingBox().grow(16, 6, 16), f -> f.sauvage() && f.isAlive()).isEmpty())
+			return false;
+		if (!m.world.isRemote) {
+			m.apprivoiser(j);
+			j.rotationYaw = m.rotationYaw;
+			j.startRiding(m);
+			j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Le clan a laissé cette monture : elle est à toi."), true);
+		}
+		return true;
+	}
+
 	/** Ce metier prend volontiers une monture du clan. */
 	protected boolean prendMonture() {
 		return true;
@@ -299,6 +360,12 @@ public abstract class FennecEntity extends RatTribuEntity {
 
 		@Override
 		public boolean shouldExecute() {
+			if (monturePromise != null && (!beteDuClan(monturePromise) || isPassenger()))
+				monturePromise = null;
+			if (monturePromise != null && sauvage() && !estCache()) {
+				this.bete = monturePromise;
+				return true;
+			}
 			if (!sauvage() || isPassenger() || estCache() || !prendMonture() || ticksExisted % 20 != 0 || !besoin())
 				return false;
 			this.bete = null;
@@ -310,7 +377,7 @@ public abstract class FennecEntity extends RatTribuEntity {
 
 		@Override
 		public boolean shouldContinueExecuting() {
-			return this.bete != null && beteDuClan(this.bete) && !isPassenger() && this.duree < 200;
+			return this.bete != null && beteDuClan(this.bete) && !isPassenger() && this.duree < 300;
 		}
 
 		@Override
@@ -322,6 +389,7 @@ public abstract class FennecEntity extends RatTribuEntity {
 		public void tick() {
 			this.duree++;
 			if (getDistanceSq(this.bete) < 3.2 * 3.2) {
+				monturePromise = null;
 				startRiding(this.bete);
 				this.bete.setAttackTarget(null);
 				world.setEntityState(this.bete, ANIM_CRI);
@@ -373,11 +441,8 @@ public abstract class FennecEntity extends RatTribuEntity {
 			f.colere = 900;
 			nouveau = true;
 		}
-		if (nouveau) {
+		if (nouveau)
 			ver.world.playSound(null, ver.getPosition(), SoundEvents.ENTITY_FOX_SCREECH, SoundCategory.HOSTILE, 3F, 0.7F);
-			for (PlayerEntity p : ver.world.getEntitiesWithinAABB(PlayerEntity.class, ver.getBoundingBox().grow(48, 16, 48)))
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Le clan des fennecs se jette sur le ver des sables !"), true);
-		}
 	}
 
 	// ------------------------------------------------------------------ richesses et embuscades
@@ -389,6 +454,8 @@ public abstract class FennecEntity extends RatTribuEntity {
 	}
 
 	public static boolean porteRichesses(PlayerEntity p) {
+		if (p.inventory.hasItemStack(new ItemStack(FennecsClan.sacoche)))
+			return false; // la sacoche du contrebandier cache tout
 		int n = 0;
 		for (ItemStack s : p.inventory.mainInventory)
 			if (!s.isEmpty() && precieux(s))
@@ -436,12 +503,11 @@ public abstract class FennecEntity extends RatTribuEntity {
 					sable(2);
 				PlayerEntity p = this.world.getClosestPlayer(this, 18);
 				if (p != null && !p.isCreative() && !p.isSpectator()) {
-					if (porteRichesses(p) && this.getDistanceSq(p) < 16 * 16)
+					if (porteRichesses(p) && !enPaix(p) && this.getDistanceSq(p) < 16 * 16)
 						embuscade(p);
 					else if (this.getDistanceSq(p) < 3.5 * 3.5) {
 						jaillir(null);
 						this.getLookController().setLookPositionWithEntity(p, 30F, 30F);
-						p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Un fennec jaillit du sable sous tes pieds et te jauge du regard…"), true);
 					}
 				}
 			}
@@ -461,27 +527,95 @@ public abstract class FennecEntity extends RatTribuEntity {
 		if (sauvage() && embusqueur() && this.getAttackTarget() == null && this.fuite == 0 && this.ticksExisted % 40 == 0
 				&& this.ticksExisted > this.prochaineEmbuscade) {
 			PlayerEntity p = this.world.getClosestPlayer(this, 18);
-			if (p != null && !p.isCreative() && !p.isSpectator() && porteRichesses(p) && this.canEntityBeSeen(p) && this.rand.nextInt(2) == 0)
+			if (p != null && !p.isCreative() && !p.isSpectator() && porteRichesses(p) && !enPaix(p) && this.canEntityBeSeen(p) && this.rand.nextInt(3) == 0)
 				embuscade(p);
 		}
+		encercler();
 	}
 
-	/** Embuscade : tous les fennecs tapis autour jaillissent du sable en meme temps et fondent sur le voyageur. */
-	public void embuscade(PlayerEntity p) {
-		this.prochaineEmbuscade = this.ticksExisted + 1200;
-		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Des oreilles pointues jaillissent des dunes… " + TextFormatting.RED
-				+ "Embuscade des fennecs !"), true);
-		this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_FOX_SCREECH, SoundCategory.HOSTILE, 2.0F, 0.8F);
-		for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(24, 8, 24), f -> f.sauvage())) {
-			f.prochaineEmbuscade = f.ticksExisted + 1200;
-			if (f.estCache())
-				f.jaillir(p);
-			else if (f.embusqueur())
-				f.rejoindreLeCombat(p);
+	/** Encerclement : il tourne autour du voyageur sans frapper ; le voleur attend un peu (le temps de payer), puis arrache et file. */
+	private void encercler() {
+		PlayerEntity p = this.encercle;
+		if (p == null)
+			return;
+		if (!p.isAlive() || this.ticksExisted > this.encercleFin || this.getDistanceSq(p) > 40 * 40 || enPaix(p)) {
+			this.encercle = null;
+			this.volSeul = false;
+			if (this.getAttackTarget() == p && this.ennemi != p)
+				this.setAttackTarget(null);
+			return;
 		}
-		jaillir(p);
-		this.volAssure = voleur();
-		this.rejoindreLeCombat(p);
+		if (this.volDans > 0 && --this.volDans == 0 && voleur()) {
+			this.volSeul = true;
+			this.setAttackTarget(p);
+			return;
+		}
+		if (this.volSeul || this.ticksExisted % 10 != 0)
+			return;
+		double a = (this.getEntityId() * 1.7 + this.ticksExisted * 0.01) % (2 * Math.PI);
+		this.getNavigator().tryMoveToXYZ(p.getPosX() + Math.cos(a) * 4.5, p.getPosY(), p.getPosZ() + Math.sin(a) * 4.5, 1.1);
+		this.getLookController().setLookPositionWithEntity(p, 30F, 30F);
+	}
+
+	/** Clic droit avec des emeraudes sur un fennec qui t'encercle : tu paies la rancon, le clan te laisse passer trois jours. */
+	protected boolean payerRancon(PlayerEntity joueur, ItemStack s) {
+		if (this.world.isRemote || this.encercle != joueur || s.getItem() != Items.EMERALD)
+			return false;
+		if (s.getCount() < RANCON) {
+			joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "« " + RANCON + " émeraudes, voyageur. Pas une de moins. »"), true);
+			return true;
+		}
+		if (!joueur.isCreative())
+			s.shrink(RANCON);
+		donnees(joueur).putLong("FennecsPaix", this.world.getGameTime() + 3 * 24000L);
+		reputation(joueur, 2);
+		for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, joueur.getBoundingBox().grow(40, 10, 40), f -> f.encercle == joueur)) {
+			f.encercle = null;
+			f.volSeul = false;
+			f.volDans = 0;
+			if (f.getAttackTarget() == joueur)
+				f.setAttackTarget(null);
+		}
+		joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "« Passe, voyageur. Le désert t'oublie pour trois jours. »"), true);
+		this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL, 1F, 1.4F);
+		return true;
+	}
+
+	@Override
+	public net.minecraft.util.ActionResultType func_230254_b_(PlayerEntity joueur, net.minecraft.util.Hand main) {
+		if (payerRancon(joueur, joueur.getHeldItem(main)))
+			return net.minecraft.util.ActionResultType.SUCCESS;
+		return super.func_230254_b_(joueur, main);
+	}
+
+	/**
+	 * Embuscade : une petite troupe (4 au plus) jaillit du sable et encercle le voyageur sans frapper. Il peut payer
+	 * la rancon ; sinon le voleur arrache une poignee de richesses et file. S'il frappe, la troupe attaque pour de bon.
+	 */
+	public void embuscade(PlayerEntity p) {
+		if (enPaix(p))
+			return;
+		List<FennecEntity> troupe = this.world.getEntitiesWithinAABB(FennecEntity.class, p.getBoundingBox().grow(24, 8, 24),
+				f -> f.sauvage() && f.embusqueur() && f.getAttackTarget() == null && f.encercle == null && f.fuite == 0 && !f.isPassenger());
+		if (!troupe.contains(this) && this.encercle == null)
+			troupe.add(0, this);
+		troupe.sort((a, b) -> Boolean.compare(b.estCache(), a.estCache()) != 0 ? Boolean.compare(b.estCache(), a.estCache())
+				: Double.compare(a.getDistanceSq(p), b.getDistanceSq(p)));
+		this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_FOX_SCREECH, SoundCategory.HOSTILE, 2.0F, 0.8F);
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Des fennecs t'encerclent… " + TextFormatting.WHITE + RANCON
+				+ " émeraudes (clic droit sur l'un d'eux) pour passer en paix."), true);
+		boolean voleur = false;
+		for (int i = 0; i < Math.min(4, troupe.size()); i++) {
+			FennecEntity f = troupe.get(i);
+			f.prochaineEmbuscade = f.ticksExisted + 2400;
+			f.jaillir(null);
+			f.encercle = p;
+			f.encercleFin = f.ticksExisted + 300;
+			if (!voleur && f.voleur()) {
+				voleur = true;
+				f.volDans = 80;
+			}
+		}
 	}
 
 	/** Le voleur arrache une poignee d'objets de valeur a sa victime et file. */
@@ -495,8 +629,6 @@ public abstract class FennecEntity extends RatTribuEntity {
 			if (!s.isEmpty() && precieux(s)) {
 				this.butin = s.split(Math.min(s.getCount(), 1 + this.rand.nextInt(4)));
 				this.fuite = 240;
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Un fennec t'a volé " + this.butin.getCount() + " × "
-						+ this.butin.getDisplayName().getString() + " ! " + TextFormatting.GRAY + "Rattrape-le…"), true);
 				this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_FOX_EAT, net.minecraft.util.SoundCategory.HOSTILE, 1.2F, 1.4F);
 				return true;
 			}
@@ -513,12 +645,29 @@ public abstract class FennecEntity extends RatTribuEntity {
 
 	@Override
 	public boolean attackEntityAsMob(Entity cible) {
+		if (this.volSeul && cible instanceof PlayerEntity) {
+			// le voleur de l'embuscade ne frappe pas : il arrache et file
+			this.volSeul = false;
+			this.encercle = null;
+			this.setAttackTarget(null);
+			this.swingArm(net.minecraft.util.Hand.MAIN_HAND);
+			if (!voler((PlayerEntity) cible))
+				this.fuite = 100;
+			return true;
+		}
 		boolean ok = super.attackEntityAsMob(cible);
-		if (ok && voleur() && sauvage() && cible instanceof PlayerEntity && (this.volAssure || this.rand.nextFloat() < 0.6F)) {
+		if (ok && voleur() && sauvage() && cible instanceof PlayerEntity && !enPaix((PlayerEntity) cible) && (this.volAssure || this.rand.nextFloat() < 0.4F)) {
 			this.volAssure = false;
 			voler((PlayerEntity) cible);
 		}
 		return ok;
+	}
+
+	@Override
+	public void onDeath(DamageSource source) {
+		super.onDeath(source);
+		if (!this.world.isRemote && sauvage() && source.getTrueSource() instanceof PlayerEntity)
+			reputation((PlayerEntity) source.getTrueSource(), -2);
 	}
 
 	@Override

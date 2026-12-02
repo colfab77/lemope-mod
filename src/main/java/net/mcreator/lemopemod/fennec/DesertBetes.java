@@ -62,6 +62,14 @@ public class DesertBetes {
 			this.goalSelector.addGoal(5, new SuivreLeClan());
 		}
 
+		/** Sellee et laissee par le clan (plus aucun fennec autour) : le joueur peut la prendre. */
+		@Override
+		public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
+			if (FennecEntity.recupererMonture(this, joueur, main))
+				return ActionResultType.func_233537_a_(this.world.isRemote);
+			return super.func_230254_b_(joueur, main);
+		}
+
 		/** Bete de bat du clan (sellee, libre) : elle suit la caravane du marchand. */
 		class SuivreLeClan extends net.minecraft.entity.ai.goal.Goal {
 			private Entity chef;
@@ -96,6 +104,38 @@ public class DesertBetes {
 		public ScarabeeBat(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
 			this.stepHeight = 1.1F;
+		}
+
+		/** Le scarabee du marchand porte un pavillon de soie pourpre et or, pas la tente de toile. */
+		private static final net.minecraft.network.datasync.DataParameter<Boolean> MARCHANDE = net.minecraft.network.datasync.EntityDataManager
+				.createKey(ScarabeeBat.class, net.minecraft.network.datasync.DataSerializers.BOOLEAN);
+
+		@Override
+		protected void registerData() {
+			super.registerData();
+			this.dataManager.register(MARCHANDE, false);
+		}
+
+		public void devenirMarchande() {
+			this.dataManager.set(MARCHANDE, true);
+		}
+
+		@Override
+		@Nullable
+		public String modeleSpecial() {
+			return this.dataManager.get(MARCHANDE) && aSelle() && aCoffre() ? "_marchand" : null;
+		}
+
+		@Override
+		public void writeAdditional(CompoundNBT nbt) {
+			super.writeAdditional(nbt);
+			nbt.putBoolean("Marchande", this.dataManager.get(MARCHANDE));
+		}
+
+		@Override
+		public void readAdditional(CompoundNBT nbt) {
+			super.readAdditional(nbt);
+			this.dataManager.set(MARCHANDE, nbt.getBoolean("Marchande"));
 		}
 
 		@Override

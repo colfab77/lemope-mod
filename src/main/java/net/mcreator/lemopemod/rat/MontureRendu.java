@@ -77,6 +77,8 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 
 	static class Modele extends AnimatedGeoModel<MontureTribu> {
 		private final ResourceLocation geo, anim, geoSelle, geoSelleCoffre;
+		private final String nom;
+		private final java.util.Map<String, ResourceLocation> speciaux = new java.util.HashMap<>();
 		final ResourceLocation[] textures, lueurs;
 
 		/**
@@ -84,6 +86,7 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 		 * (nom_selle, nom_selle_coffre). Sans selle ni coffres (bete sauvage), le modele « nom » est nu.
 		 */
 		Modele(String dossier, String nom, int pelages, int equipement) {
+			this.nom = nom;
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
 			this.geoSelle = equipement >= 1 ? new ResourceLocation("lemopemodv2", "geo/" + nom + "_selle.geo.json") : geo;
 			this.geoSelleCoffre = equipement >= 2 ? new ResourceLocation("lemopemodv2", "geo/" + nom + "_selle_coffre.geo.json") : geoSelle;
@@ -102,6 +105,9 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 
 		@Override
 		public ResourceLocation getModelLocation(MontureTribu e) {
+			String special = e.modeleSpecial();
+			if (special != null)
+				return speciaux.computeIfAbsent(special, k -> new ResourceLocation("lemopemodv2", "geo/" + nom + k + ".geo.json"));
 			if (e.aSelle())
 				return e.aCoffre() ? geoSelleCoffre : geoSelle;
 			return geo;

@@ -23,6 +23,8 @@ MATS = {
     'c_sail': (176, 60, 44), 'c_sail_band': (230, 210, 170), 'c_canvas': (214, 196, 160), 'c_lamp': (255, 190, 90), 'c_patch': (150, 120, 84), 'c_rope': (150, 120, 80),
     'p_iron': (70, 64, 66), 'p_blade': (150, 146, 140), 'p_ember': (255, 120, 40), 'p_crane': (220, 210, 190), 'p_flag': (30, 26, 28),
     'p_gem': (60, 200, 110),
+    # pavillon du marchand : soie pourpre rayee d'or, tapis a motifs, dorures
+    'm_silk': (112, 36, 120), 'm_stripe': (226, 180, 76), 'm_carpet': (150, 34, 40), 'm_trim': (214, 168, 62),
 }
 GLOWS = {'k_eye', 'l_eye', 'w_eye', 'c_lamp', 'p_ember'}
 texture.PAL.update(MATS)
@@ -244,6 +246,32 @@ def paint_face(img, glow, c, f, u, v, w, h):
         if mat == 'p_blade':
             fil = (np.minimum(yy, h - 1 - yy) == 0) if side else np.zeros((h, w), bool)
             col = np.where(fil[..., None], np.array([220, 220, 214], float), col)
+    elif mat in ('m_silk', 'm_stripe'):
+        # soie brillante : larges rayures verticales pourpre / or, reflet doux, ourlet dore en bas
+        autre = np.array(P['m_stripe' if mat == 'm_silk' else 'm_silk'], float)
+        rayure = ((xx // 2) % 2 == 1) if side else ((xx // 2 + yy // 2) % 2 == 1)
+        if mat == 'm_silk':
+            col = np.where(rayure[..., None], autre * 0.95, col)
+        else:
+            col = np.where(((xx % 3) == 1)[..., None], autre, col)
+        shade = shade + 0.12 * np.sin(gx * 3.1) - (0.1 * gy if side else 0)
+        if side and h >= 4:
+            col = np.where((yy == h - 1)[..., None], np.array(P['m_trim'], float), col)
+    elif mat == 'm_carpet':
+        # tapis noue : bordure claire, losanges, franges en bas
+        fond = col.copy()
+        clair = np.array(P['m_stripe'], float)
+        bleu = np.array((40, 60, 120), float)
+        e = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+        los = (np.abs(xx - (w - 1) / 2) / max(1, w / 2) + np.abs(yy - (h - 1) / 2) / max(1, h / 2))
+        col = np.where(((los > 0.42) & (los < 0.56))[..., None], clair, fond)
+        col = np.where((los < 0.2)[..., None], bleu, col)
+        col = np.where((e == 1)[..., None], clair, col)
+        col = np.where((e == 0)[..., None], fond * 0.6, col)
+        col = np.where((((xx + yy) % 4 == 0) & (e > 1) & (los > 0.6))[..., None], bleu * 1.2, col)
+    elif mat == 'm_trim':
+        shade = shade + (0.25 - gy * 0.4 if side else 0.15)
+        col = np.where(((xx + yy) % 5 == 0)[..., None], col * 1.2 + 20, col)
     elif mat == 'p_ember':
         lum = True
     elif mat == 'c_lamp':

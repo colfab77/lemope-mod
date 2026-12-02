@@ -5,7 +5,8 @@ grande corne recourbee, mandibules, antennes en massue, six pattes epineuses.
 Trois modeles (GeckoLib ne cache pas les os en jeu) :
  - nu (sauvage) ;
  - selle : selle de monte sur l'avant des elytres ;
- - caravane : selle + tente de nomade sur le dos (armature d'os, toile, tapis roules, jarres, sacs, lanterne).
+ - caravane : selle + grande tente de nomade sur le dos (armature d'os, toile, tapis roules, jarres, sacs, lanterne) ;
+ - marchand : selle + pavillon de soie rayee pourpre et or a toit en bulbe (niveau 3). Niveau 4 = tout (texture commune).
 Unites : pixels, sol a y = 0, l'avant vers -Z.
 """
 import math
@@ -101,7 +102,7 @@ def scarabee(m, niveau=0):
 
 
 def harnais(m, niveau):
-    """1 : selle de monte ; 2 : selle + tente de caravane."""
+    """1 : selle de monte ; 2 : selle + tente de caravane ; 3 : selle + pavillon du marchand ; 4 : les deux (modele complet)."""
     m.bone('selle', 'corps', [0, SIEGE_Y, SIEGE_Z])
     s_ = 'selle'
     z0 = SIEGE_Z
@@ -117,43 +118,124 @@ def harnais(m, niveau):
         lame(m, s_, P(s, 6.2, y0 - 3.6, z0), 5.0, 4.2, 0.4, 's_cloth', rot=(0, 90, s * 18))
     # rennes vers la corne
     m.segment(s_, [0, y0 + 3.0, z0 - 4.0], [0, -0.2, -1], 9.0, 0.4, 0.4, 's_strap')
-    if niveau < 2:
-        return
-    # ---------------------------------------------------------------- tente de caravane
-    zt0, zt1 = z0 + 5.0, z0 + 22.0
+    if niveau >= 2 and niveau != 3:
+        tente(m, z0)
+    if niveau >= 3:
+        pavillon(m, z0)
+
+
+def pignon(m, b, z, ep, x0, y0, H, mat, n=6):
+    """Pignon triangulaire en gradins (largeur 2*x0 en bas, pointe a y0 + H)."""
+    for k in range(n):
+        hx = x0 * (1 - k / n)
+        m.cube(b, [-hx, y0 + H * k / n, z], [2 * hx, H / n + 0.2, ep], mat)
+
+
+def tente(m, z0):
+    """Tente de nomade : grande et haute, toit a deux pans, murs de toile a l'arriere, mat central et fanion."""
+    m.bone('tente', 'selle', [0, SIEGE_Y, SIEGE_Z + 6])
+    t = 'tente'
+    zt0, zt1 = z0 + 4.5, z0 + 24.0
+    L = zt1 - zt0
+    zm = (zt0 + zt1) / 2
     yb = 18.0
-    m.cube(s_, [-7.0, yb, zt0], [14.0, 1.0, zt1 - zt0], 's_wood')                  # plancher
-    for z in (zt0 + 0.4, (zt0 + zt1) / 2, zt1 - 1.0):
+    X, HM, HF = 9.0, 11.0, 21.0                                                   # demi-largeur, murs, faitage
+    m.cube(t, [-X, yb, zt0], [2 * X, 1.0, L], 's_wood')                           # plancher
+    for z in (zt0 + 0.3, zm - 0.4, zt1 - 1.1):
         for s in (1, -1):
-            box(m, s_, s, 6.2, yb + 1.0, z, 0.8, 9.0, 0.8, 's_bone')                # montants en os
-        m.cube(s_, [-0.4, yb + 12.4, z], [0.8, 0.8, 0.8], 's_bone')
-    m.cube(s_, [-0.5, yb + 12.6, zt0], [1.0, 1.0, zt1 - zt0], 's_bone')             # faitiere
+            box(m, t, s, X - 0.9, yb + 1.0, z, 0.8, HM, 0.8, 's_bone')            # montants en os
     for s in (1, -1):
-        # toit a deux pans : toile tendue, un peu bombee (deux plaques)
-        zm = (zt0 + zt1) / 2
-        m.segment(s_, P(s, 8.0, yb + 8.6, zm), [-s * 7.6, 4.8, 0], 9.6, zt1 - zt0 + 1.6, 0.5, 'c_canvas')
-        m.segment(s_, P(s, 8.2, yb + 8.8, zm), [-s * 7.6, 4.8, 0], 2.6, zt1 - zt0 + 1.8, 0.3, 'c_sail')
-        # pan de cote releve (rideau roule)
-        box(m, s_, s, 6.0, yb + 8.4, zt0, 1.6, 1.6, zt1 - zt0, 'c_canvas')
-        # sacs et jarres pendus aux flancs
-        for k, z in enumerate((zt0 + 1.0, zt0 + 7.0, zt0 + 12.0)):
+        box(m, t, s, X - 1.0, yb + HM, zt0, 1.0, 1.0, L, 's_bone')                # sabliere
+        # toit a deux pans, deborde sur les cotes
+        m.segment(t, P(s, X + 1.6, yb + HM - 1.2, zm), [-s * (X + 1.6), HF - HM + 1.2, 0], 15.6, L + 2.0, 0.6, 'c_canvas')
+        m.segment(t, P(s, X + 1.8, yb + HM - 1.0, zm), [-s * (X + 1.6), HF - HM + 1.2, 0], 3.2, L + 2.2, 0.4, 'c_sail')   # bande teinte
+        # mur de toile sur les deux tiers arriere, rideau roule devant
+        box(m, t, s, X - 0.4, yb + 1.0, zt0 + L * 0.36, 0.6, HM - 0.6, L * 0.64, 'c_canvas')
+        box(m, t, s, X - 0.6, yb + HM - 2.0, zt0, 1.8, 1.8, L * 0.36, 'c_sail')
+        # cordes de tension et piquets sur les flancs
+        for z in (zt0 + 2.0, zt1 - 2.0):
+            m.segment(t, P(s, X + 1.4, yb + HM - 1.4, z), [s * 0.5, -1, 0], 8.0, 0.3, 0.3, 'c_rope')
+        # sacs, jarres et ballots pendus aux flancs
+        for k, z in enumerate((zt0 + 1.0, zt0 + 7.4, zt0 + 13.0)):
             if k == 1:
-                box(m, s_, s, 9.0, 9.0, z, 3.2, 6.0, 3.6, 's_bone')                 # jarre
-                box(m, s_, s, 9.6, 15.0, z + 0.6, 2.0, 1.4, 2.4, 's_bone')
+                box(m, t, s, 10.0, 8.8, z, 3.4, 6.4, 3.8, 's_bone')                # jarre
+                box(m, t, s, 10.7, 15.2, z + 0.7, 2.0, 1.4, 2.4, 's_bone')
             else:
-                box(m, s_, s, 9.0, 9.6, z, 3.0, 5.6, 4.6, 's_leather')              # sacoche
-                box(m, s_, s, 8.9, 13.4, z - 0.2, 3.2, 0.8, 5.0, 's_strap')
-        box(m, s_, s, 7.4, yb + 1.0, zt1 - 4.0, 1.8, 1.8, 4.0, 'c_sail')           # ballot
+                box(m, t, s, 10.0, 9.4, z, 3.2, 6.0, 4.8, 's_leather')             # sacoche
+                box(m, t, s, 9.9, 13.6, z - 0.2, 3.4, 0.8, 5.2, 's_strap')
+    m.cube(t, [-0.6, yb + HF - 0.2, zt0 - 0.6], [1.2, 1.2, L + 1.2], 's_bone')     # faitiere
+    pignon(m, t, zt1 - 0.6, 0.6, X - 0.4, yb + HM, HF - HM, 'c_canvas')         # fond ferme
+    pignon(m, t, zt1 - 1.4, 0.4, X - 1.4, yb + 1.0, HM - 1.0, 'c_patch', n=1)   # mur du fond
+    # pans de porte releves devant
+    for s in (1, -1):
+        lame(m, t, P(s, 4.6, yb + HM + 3.0, zt0 - 0.4), 4.4, 6.0, 0.4, 'c_sail', rot=(0, 0, s * 30))
+    # mat central qui depasse, avec son fanion
+    m.segment(t, [0, yb + 1.0, zm], [0, 1, 0], HF + 7.0, 0.9, 0.9, 's_wood')
+    lame(m, t, [0, yb + HF + 5.6, zm + 2.4], 0.3, 3.0, 4.8, 'c_sail', rot=(90, 0, 0))
     # tapis roules sur l'arriere et paniers
-    m.segment(s_, [-7.6, yb + 2.6, zt1 + 1.2], [1, 0, 0], 15.2, 3.0, 3.0, 's_cloth')
-    m.segment(s_, [-6.6, yb + 5.4, zt1 + 1.0], [1, 0, 0], 13.2, 2.4, 2.4, 'c_sail')
+    m.segment(t, [-8.0, yb + 2.6, zt1 + 1.2], [1, 0, 0], 16.0, 3.0, 3.0, 's_cloth')
+    m.segment(t, [-7.0, yb + 5.4, zt1 + 1.0], [1, 0, 0], 14.0, 2.4, 2.4, 'c_sail')
     # lanterne au bout d'une perche, devant la tente
-    m.segment(s_, [5.6, yb + 9.0, zt0], [0.2, 0.6, -1], 7.0, 0.6, 0.6, 's_wood')
-    m.cube(s_, [6.0, yb + 9.6, zt0 - 8.2], [1.8, 2.6, 1.8], 'c_lamp')
-    m.cube(s_, [5.8, yb + 12.2, zt0 - 8.4], [2.2, 0.6, 2.2], 's_brass')
-    # fanion
-    m.segment(s_, [-0.2, yb + 13.4, zt1 - 0.6], [0, 1, 0.1], 6.0, 0.5, 0.5, 's_wood')
-    lame(m, s_, [0, yb + 16.4, zt1 + 0.4], 0.3, 2.6, 4.2, 'c_sail', rot=(90, 0, 0))
+    m.segment(t, [6.4, yb + 10.0, zt0], [0.2, 0.6, -1], 7.0, 0.6, 0.6, 's_wood')
+    m.cube(t, [6.8, yb + 10.6, zt0 - 8.2], [1.8, 2.6, 1.8], 'c_lamp')
+    m.cube(t, [6.6, yb + 13.2, zt0 - 8.4], [2.2, 0.6, 2.2], 's_brass')
+
+
+def pavillon(m, z0):
+    """Pavillon du marchand : soie rayee pourpre et or, toit en bulbe, tapis drapes sur les flancs,
+    lanternes aux coins, banniere a la piece d'or et bulbe dore au sommet. Se reconnait de loin."""
+    m.bone('pavillon', 'selle', [0, SIEGE_Y, SIEGE_Z + 6])
+    t = 'pavillon'
+    zt0, zt1 = z0 + 4.5, z0 + 24.0
+    L = zt1 - zt0
+    zm = (zt0 + zt1) / 2
+    yb = 18.0
+    X, HM = 9.4, 12.0
+    m.cube(t, [-X, yb, zt0], [2 * X, 1.0, L], 's_wood')                           # plancher
+    m.cube(t, [-X - 0.4, yb - 0.6, zt0 - 0.4], [2 * X + 0.8, 0.6, L + 0.8], 'm_trim')
+    for zc in (zt0, zt1 - 1.2):
+        for s in (1, -1):
+            box(m, t, s, X - 1.2, yb + 1.0, zc, 1.2, HM, 1.2, 'm_trim')          # colonnes dorees
+            box(m, t, s, X - 1.6, yb + HM, zc - 0.4, 2.0, 1.0, 2.0, 's_brass')
+    for s in (1, -1):
+        box(m, t, s, X - 0.6, yb + 1.0, zt0 + 1.2, 0.6, HM, L - 2.4, 'm_silk')     # murs de soie rayee
+    m.cube(t, [-X + 1.0, yb + 1.0, zt1 - 0.8], [2 * X - 2.0, HM, 0.6], 'm_silk')  # fond
+    # lambrequin festonne devant + rideaux noues
+    m.cube(t, [-X, yb + HM - 2.4, zt0 - 0.4], [2 * X, 2.4, 0.5], 'm_stripe')
+    for k in range(6):
+        x = -X + 1.6 + k * (2 * X - 3.2) / 5
+        m.cube(t, [x - 0.8, yb + HM - 3.4, zt0 - 0.4], [1.6, 1.0, 0.5], 'm_stripe')
+    for s in (1, -1):
+        lame(m, t, P(s, X - 2.6, yb + 5.0, zt0 + 0.2), 2.6, HM - 4.0, 0.4, 'm_silk', rot=(0, 0, s * 8))
+    # toit en bulbe : corniche, puis gradins qui gonflent et s'effilent
+    m.cube(t, [-X - 1.2, yb + HM + 1.0, zt0 - 1.2], [2 * X + 2.4, 1.2, L + 2.4], 'm_trim')
+    y = yb + HM + 2.2
+    for rx, rz, h, mat in ((X + 0.4, L / 2 + 0.4, 2.0, 'm_silk'), (X + 1.2, L / 2 - 0.4, 2.4, 'm_silk'), (X + 0.6, L / 2 - 1.6, 2.2, 'm_silk'),
+                           (X - 1.0, L / 2 - 3.2, 0.8, 'm_trim'), (X - 2.0, L / 2 - 4.2, 2.0, 'm_silk'), (X - 4.0, L / 2 - 5.8, 2.0, 'm_silk'),
+                           (X - 6.0, L / 2 - 7.4, 1.8, 'm_silk'), (1.4, 1.4, 1.6, 'm_trim'), (0.8, 0.8, 2.0, 'm_trim')):
+        m.cube(t, [-rx, y, zm - rz], [2 * rx, h, 2 * rz], mat)
+        y += h
+    # bulbe dore et croissant au sommet
+    m.cube(t, [-1.1, y, zm - 1.1], [2.2, 2.2, 2.2], 's_brass')
+    m.segment(t, [0, y + 2.2, zm], [0, 1, 0], 2.6, 0.5, 0.5, 's_brass')
+    lame(m, t, [0, y + 5.4, zm], 0.4, 2.4, 2.0, 's_brass', rot=(0, 90, 30))
+    # tapis drapes sur les flancs, franges
+    for s in (1, -1):
+        box(m, t, s, X + 0.2, 6.0, zt0 + 3.0, 0.6, 12.6, 12.0, 'm_carpet')
+        box(m, t, s, X + 0.1, 5.2, zt0 + 3.0, 0.7, 0.8, 12.0, 'm_stripe')
+        # jarres de marchandises et coffre cercle d'or
+        box(m, t, s, 10.4, 8.0, zt0 + 0.2, 3.0, 5.6, 2.6, 's_bone')
+        box(m, t, s, 10.4, 8.4, zt1 - 3.4, 3.4, 4.2, 3.4, 's_wood')
+        box(m, t, s, 10.3, 11.6, zt1 - 3.5, 3.6, 0.6, 3.6, 'm_trim')
+        # lanternes pendues aux coins avant
+        m.segment(t, P(s, X + 0.2, yb + HM + 0.6, zt0 - 0.6), [s * 1, 0, -0.4], 3.0, 0.5, 0.5, 's_brass')
+        box(m, t, s, X + 2.2, yb + HM - 3.4, zt0 - 2.2, 1.8, 2.6, 1.8, 'c_lamp')
+        box(m, t, s, X + 2.0, yb + HM - 0.8, zt0 - 2.4, 2.2, 0.6, 2.2, 's_brass')
+    # banniere a la piece d'or, plantee a l'arriere
+    m.segment(t, [-X + 0.6, yb + 1.0, zt1 + 0.6], [0, 1, 0], HM + 14.0, 0.7, 0.7, 's_wood')
+    m.cube(t, [-X + 0.9, yb + HM + 6.0, zt1 + 0.4], [6.0, 7.0, 0.4], 'm_silk')
+    m.cube(t, [-X + 2.6, yb + HM + 8.4, zt1 + 0.2], [2.6, 2.6, 0.8], 'm_trim')
+    m.cube(t, [-X + 0.9, yb + HM + 5.2, zt1 + 0.4], [6.0, 0.8, 0.4], 'm_stripe')
 
 
 def build(niveau=0):
