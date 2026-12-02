@@ -868,3 +868,8 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Verrat monstre** : gueule ouverte, défenses en crochet, cornes d'os sur le groin, plaques d'os sur l'échine. Sauvage, selle de guerre, ou barde lourde avec trophées.
 - **Mammouth de guerre** : double défense (grandes en spirale + paire basse en lances), yeux rouges. Sauvage, ou **structure de guerre** (plateforme, toit de peaux en tente, bannières, échelle, boucliers, 3 places), ou avec tambours, brasero, cors et cargaison.
 - Modèles : `python3 outils/porcins/fabriquer.py v2`.
+
+
+## Retrait : plus de mini-squelette en marchant
+- Supprimé : marcher sur du sable, de la terre, de la pierre ou de la neige ne fait plus apparaître de mini-squelette agressif au hasard (procédure « Procedureminioncachersousblock »).
+- Les mini-squelettes eux-mêmes restent dans le jeu (invocations, boss, œufs).
