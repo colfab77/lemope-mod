@@ -568,10 +568,26 @@ def agrandir(m, e):
     return m
 
 
+# Prise en main : l'arme part en avant du poing (manche perpendiculaire a l'avant-bras, comme une vraie prise),
+# pour qu'a l'attaque ce soit la lame / la tete qui frappe et pas le poing. (main droite, main gauche) en degres.
+PRISES = {
+    'fendeur': ((80, 0), (80, 0)), 'harponneur': ((0, 0), (0, 0)), 'chaman': ((0, 0), (0, 0)),
+    'sonneur': ((80, 0), (50, 50)), 'general': ((0, 0), (0, 0)), 'chef': ((80, 0), (80, 0)),
+}
+
+
+def tenir(m, prise):
+    """Oriente les os 'arme' et 'arme_g' (les animations s'ajoutent a cette pose de repos)."""
+    for nom, r in zip(('arme', 'arme_g'), prise):
+        if r:
+            m.by_name[nom].rotation[0] += r
+
+
 def build(rang, conf=''):
     ech, k, voute, ventre, defenses, _ = RANGS[rang]
     m = Model('porcin_' + rang + conf)
     d = corps(m, k, voute, ventre, defenses)
     KITS[rang](m, d, conf)
+    tenir(m, PRISES[rang][0 if conf == '' else 1])
     agrandir(m, ech)
     return chanfrein(m, sauf=VIVES)

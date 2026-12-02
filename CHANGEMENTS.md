@@ -873,3 +873,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 ## Retrait : plus de mini-squelette en marchant
 - Supprimé : marcher sur du sable, de la terre, de la pierre ou de la neige ne fait plus apparaître de mini-squelette agressif au hasard (procédure « Procedureminioncachersousblock »).
 - Les mini-squelettes eux-mêmes restent dans le jeu (invocations, boss, œufs).
+
+## Clan porcin : correctifs après les tests
+- Les œufs du clan porcin (v1 et v2) n'avaient pas de texture : modèles d'objet ajoutés.
+- Les troupes tiennent vraiment leur arme : la hache, la masse ou le tranchoir part du poing en avant et c'est la lame qui frappe, plus le poing (poignet qui casse à l'impact).
