@@ -868,3 +868,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Verrat monstre** : gueule ouverte, défenses en crochet, cornes d'os sur le groin, plaques d'os sur l'échine. Sauvage, selle de guerre, ou barde lourde avec trophées.
 - **Mammouth de guerre** : double défense (grandes en spirale + paire basse en lances), yeux rouges. Sauvage, ou **structure de guerre** (plateforme, toit de peaux en tente, bannières, échelle, boucliers, 3 places), ou avec tambours, brasero, cors et cargaison.
 - Modèles : `python3 outils/porcins/fabriquer.py v2`.
+
+## Clan porcin : correctifs après les tests
+- Les œufs du clan porcin (v1 et v2) n'avaient pas de texture : modèles d'objet ajoutés.
+- Les troupes tiennent vraiment leur arme : la hache, la masse ou le tranchoir part du poing en avant et c'est la lame qui frappe, plus le poing (poignet qui casse à l'impact).

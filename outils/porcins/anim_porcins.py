@@ -57,6 +57,18 @@ def troupes():
         'arme': {'rot': {0: (0, 0, 0), 0.6: (-20, 0, 0), 1.0: (70, 0, 0), 1.05: (70, 0, 0), 2.3: (0, 0, 0)}},
         'cuisse': {'rot': {0: (0, 0, 0), 1.0: (20, 0, 0), 2.3: (0, 0, 0)}, 'rot_r': {0: (0, 0, 0), 1.0: (-20, 0, 0), 2.3: (0, 0, 0)}},
     })
+    # l'arme suit le coup : le poignet casse vers l'avant a l'impact (la lame frappe, pas le poing)
+    for nom, t1, t2 in (('attack_marteau', 0.4, 0.6), ('attack', None, None)):
+        an = A[nom]
+        L = an['animation_length']
+        if t1 is None:
+            t1, t2 = L * 0.35, L * 0.55
+        for os_ in ('arme', 'arme_g'):
+            an['bones'][os_] = {'rotation': {
+                '0.00': {'vector': [0, 0, 0], 'easing': 'easeInOutSine'},
+                '%.2f' % t1: {'vector': [35, 0, 0], 'easing': 'easeInOutSine'},
+                '%.2f' % t2: {'vector': [-45, 0, 0], 'easing': 'easeInOutSine'},
+                '%.2f' % L: {'vector': [0, 0, 0], 'easing': 'easeInOutSine'}}}
     return A
 
 
