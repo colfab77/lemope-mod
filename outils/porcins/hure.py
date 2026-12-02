@@ -22,7 +22,7 @@ import outils_porcins  # noqa: F401
 from geo import Model
 from dragon import box, P
 from formes import chanfrein, lame, fuseau, ovoide
-from porcin import agrandir, cote
+from porcin import agrandir, cote, tenir
 
 #   echelle, largeur (k), voute, ventre, defenses, nom affiche
 RANGS = {
@@ -521,10 +521,18 @@ KITS = {'brute': kit_brute, 'traqueur': kit_traqueur, 'sorcier': kit_sorcier, 't
 VIVES = ('f_eye', 'p_eye', 'f_nose', 'c_gem', 'p_ember', 'p_bristle', 'c_feather', 'f_ear_in', 'p_frost', 'f_tip')
 
 
+# prise en main (voir porcin.PRISES) : (droite, gauche) pour la config 1, puis la config 2
+PRISES = {
+    'brute': ((80, 0), (80, 80)), 'traqueur': ((0, 0), (70, 70)), 'sorcier': ((0, 0), (0, 0)),
+    'tambour': ((80, 0), (50, 50)), 'massacreur': ((60, 0), (70, 0)), 'seigneur': ((80, 0), (70, 0)),
+}
+
+
 def build(rang, conf=''):
     ech, k, voute, ventre, defenses, _ = RANGS[rang]
     m = Model('hure_' + rang + conf)
     d = corps(m, k, voute, ventre, defenses)
     KITS[rang](m, d, conf)
+    tenir(m, PRISES[rang][0 if conf == '' else 1])
     agrandir(m, ech)
     return chanfrein(m, sauf=VIVES)

@@ -881,3 +881,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Chasseur des neiges** : vrai lancer de javelot (bras armé derrière l'épaule, le javelot quitte la main) ; le projectile part au moment du geste, plus avant.
 - **Chaman du Givre** : il lève son bâton à deux mains, cristal au ciel, puis l'abat vers sa cible ; l'éclat de glace frappe à ce moment-là.
 - **Hésitations** : un kobold en selle mène maintenant son smilodon vers sa cible (les tireurs s'arrêtent à distance de tir) ; le hurlement d'engagement ne revient plus à chaque reprise de cible. L'armure du roi squelette n'y était pour rien.
+
+## Clan porcin : correctifs après les tests
+- Les œufs du clan porcin (v1 et v2) n'avaient pas de texture : modèles d'objet ajoutés.
+- Les troupes tiennent vraiment leur arme : la hache, la masse ou le tranchoir part du poing en avant et c'est la lame qui frappe, plus le poing (poignet qui casse à l'impact).
