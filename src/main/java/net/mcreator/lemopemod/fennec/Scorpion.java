@@ -107,6 +107,8 @@ public class Scorpion extends MontureTribu {
 
 	@Override
 	public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
+		if (FennecEntity.recupererMonture(this, joueur, main))
+			return ActionResultType.func_233537_a_(this.world.isRemote);
 		if (!sauvage() && aSelle() && this.isBeingRidden() && joueur.getHeldItem(main).isEmpty() && !joueur.isSecondaryUseActive()
 				&& !this.isPassenger(joueur)) {
 			if (!this.world.isRemote) {

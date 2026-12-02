@@ -199,6 +199,11 @@ def kit_eclaireur(m):
     m.horn(g, [4.0, 11.0, -0.1], [0, 1, -0.35], 6.0, 0.9, 'f_bone', bend=(0, 0, 0.28), parts=4)
     m.horn(g, [4.0, 8.6, -0.1], [0, -1, -0.35], 6.0, 0.9, 'f_bone', bend=(0, 0, 0.28), parts=4)
     m.segment(g, [4.0, 15.4, 2.2], [0, -1, 0], 11.6, 0.15, 0.15, 'f_rope')
+    # poignard court (main droite) pour le corps a corps
+    a = 'arme'
+    m.cube(a, [-4.4, 9.1, -1.0], [0.8, 1.3, 2.0], 'f_leather')
+    m.cube(a, [-4.6, 9.4, -1.4], [1.2, 0.7, 0.5], 'f_brass')
+    m.segment(a, [-4.0, 9.8, -1.6], [0, 0.1, -1], 3.8, 0.3, 1.1, 'f_iron')
 
 
 def kit_pisteur(m):
@@ -304,6 +309,12 @@ def kit_marchand(m):
     m.cube(g, [3.0, 12.4, -6.2], [2.0, 3.0, 2.0], 'f_brass')
     m.cube(g, [3.3, 12.8, -5.9], [1.4, 2.2, 1.4], 'f_ember')
     m.segment(g, [4.0, 15.4, -5.2], [0, 1, 0.2], 1.6, 0.2, 0.2, 'f_iron')
+    # khanjar courbe a garde de laiton (main droite)
+    a = 'arme'
+    m.cube(a, [-4.45, 9.1, -1.0], [0.9, 1.4, 2.0], 'f_bone')
+    m.cube(a, [-4.7, 9.4, -1.5], [1.4, 0.8, 0.6], 'f_brass')
+    m.segment(a, [-4.0, 9.8, -1.8], [0, 0.12, -1], 3.2, 0.3, 1.3, 'f_iron')
+    m.segment(a, [-4.0, 10.2, -4.9], [0, 0.7, -1], 2.4, 0.3, 1.0, 'f_iron')
     # bourse lourde
     m.cube('bassin', [-3.8, 8.2, -1.2], [1.8, 2.4, 1.8], 'f_leather')
     m.cube('bassin', [-3.4, 10.6, -0.8], [1.0, 0.6, 1.0], 'f_brass')

@@ -50,7 +50,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<DesertBetes.CharPirate> charPirate = type("char_pirate", DesertBetes.CharPirate::new, 2.0F, 1.2F);
 	public static final EntityType<VerDesSables> ver = type("ver_des_sables", VerDesSables::new, 2.2F, 0.5F);
 
-	public static Item cage, cagePleine, oeufOs, oeufBraise, charObjet;
+	public static Item cage, cagePleine, oeufOs, oeufBraise, charObjet, sacoche;
 
 	private static <T extends MonsterEntity> EntityType<T> type(String nom, EntityType.IFactory<T> f, float l, float h) {
 		EntityType<T> t = EntityType.Builder.create(f, EntityClassification.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
@@ -96,6 +96,7 @@ public class FennecsClan extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> cagePleine = new CageDeCapture("cage_de_capture_pleine", true));
 		elements.items.add(() -> oeufOs = new OeufScorpion("oeuf_scorpion_os", Scorpion.OS));
 		elements.items.add(() -> oeufBraise = new OeufScorpion("oeuf_scorpion_braise", Scorpion.BRAISE));
+		elements.items.add(() -> sacoche = new SacocheContrebandier());
 	}
 
 	private void oeuf(EntityType<?> t, String nom, int c1, int c2) {
