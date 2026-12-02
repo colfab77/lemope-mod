@@ -88,6 +88,12 @@ public class MontureTribu extends RatTribuEntity {
 		return this.dataManager.get(COFFRE);
 	}
 
+	/** Modele special a la place du modele selle + coffres (ex. « _marchand » : le pavillon du scarabee du marchand). null = aucun. */
+	@javax.annotation.Nullable
+	public String modeleSpecial() {
+		return null;
+	}
+
 	/** Equipe la bete (monture d'un chef sauvage, oeuf de la tribu...). */
 	public void poserSelle(boolean coffre) {
 		this.dataManager.set(SELLE, true);

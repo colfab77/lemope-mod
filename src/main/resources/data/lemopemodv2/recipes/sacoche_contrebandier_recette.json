@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "minecraft:leather"},
+    {"item": "minecraft:leather"},
+    {"item": "minecraft:leather"},
+    {"item": "minecraft:string"},
+    {"tag": "minecraft:sand"}
+  ],
+  "result": {"item": "lemopemodv2:sacoche_contrebandier", "count": 1}
+}

@@ -868,3 +868,16 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Verrat monstre** : gueule ouverte, défenses en crochet, cornes d'os sur le groin, plaques d'os sur l'échine. Sauvage, selle de guerre, ou barde lourde avec trophées.
 - **Mammouth de guerre** : double défense (grandes en spirale + paire basse en lances), yeux rouges. Sauvage, ou **structure de guerre** (plateforme, toit de peaux en tente, bannières, échelle, boucliers, 3 places), ou avec tambours, brasero, cors et cargaison.
 - Modèles : `python3 outils/porcins/fabriquer.py v2`.
+
+## Fennecs : retours de test (4e tour)
+- **Version propre pour CurseForge** : plus de surbrillance sur les cibles, plus de messages de chat pour les actions des fennecs (on garde seulement ceux qui demandent une réponse du joueur : rançon, marchand, monture récupérée).
+- **Petits groupes** : quand un éclaireur repère une cible, seuls les 3 fennecs libres les plus proches y vont. Tout le clan ne se lève que contre une vraie menace (le ver des sables).
+- **Trappeur** : il affaiblit la bête sans jamais la tuer (coups non mortels, le filet l'affaiblit et la calme), puis la capture.
+- **Monture relâchée** : c'est un fennec du clan qui vient la prendre et la monter (le scarabée ne reste plus sans conducteur).
+- **Montures sans maître** : une gerboise, un scarabée ou un scorpion sellé dont tous les fennecs sont partis (plus aucun à 16 blocs) se prend à main nue (clic droit) : il devient à toi.
+- **Embuscade plus calme** : les fennecs encerclent d'abord, un voleur tente sa chance sans blesser, et ils n'attaquent que si tu réagis. **Rançon** : 5 émeraudes (clic droit sur l'un d'eux) = trois jours de paix. **Réputation** par joueur (survit à la mort) : commerce +, tuer un fennec −. À partir de « Ami du clan », plus d'embuscade et de meilleurs prix.
+- **Sacoche du contrebandier** (3 cuirs + ficelle + sable) : tant qu'elle est dans l'inventaire, les fennecs ne flairent plus tes richesses.
+- **Marchand** : vraie fenêtre de commerce (thème désert). Son étal : les bêtes capturées par le clan, une cage vide, un oeuf de scorpion. Une case pour lui vendre tes bêtes en cage. **Cours du jour** par espèce qui bougent chaque jour et selon ce que tu achètes ou vends. Prix réduits pour les amis du clan.
+- **Armes** : l'éclaireur (arc à gauche) et le marchand (lanterne à gauche) tapaient à mains nues. Ils ont maintenant une dague / un khanjar dans la main droite et une attaque à la dague.
+- **Scarabée de caravane** : tente plus grande et plus haute (toit à deux pans, murs de toile, mât central et fanion). Le scarabée du **marchand** porte un **pavillon de soie pourpre et or** à toit en bulbe, tapis drapés, lanternes et bannière : on le reconnaît de loin.
+- Modèles : `python3 outils/fennecs/fabriquer.py`.

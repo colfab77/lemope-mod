@@ -107,6 +107,26 @@ CHAR = [
 ]
 
 
+SACOCHE = [
+    "................",
+    "......oooo......",
+    ".....o....o.....",
+    "....o......o....",
+    "..oooooooooooo..",
+    ".obbbbbbbbbbbbo.",
+    ".obdddddddddbbo.",
+    ".obdddddddddbbo.",
+    ".obbbbbggbbbbbo.",
+    ".obbbbbggbbbbbo.",
+    ".obbbbbbbbbbbbo.",
+    ".obsbbbbbbbbsbo.",
+    ".obbbbbbbbbbbbo.",
+    "..oooooooooooo..",
+    "................",
+    "................",
+]
+
+
 def faire(A):
     d = os.path.join(A, 'textures/items')
     os.makedirs(d, exist_ok=True)
@@ -117,3 +137,5 @@ def faire(A):
     dessin(OEUF, os_, os.path.join(d, 'oeuf_scorpion_os.png'))
     dessin(OEUF, braise, os.path.join(d, 'oeuf_scorpion_braise.png'))
     dessin(CHAR, {'w': (226, 216, 190), 'b': (150, 136, 110), 'R': (176, 54, 40), 'Y': (232, 214, 176)}, os.path.join(d, 'char_a_voile.png'))
+    dessin(SACOCHE, {'o': (46, 32, 22), 'b': (128, 84, 48), 'd': (96, 60, 34), 'g': (220, 180, 70), 's': (200, 190, 160)},
+           os.path.join(d, 'sacoche_contrebandier.png'))

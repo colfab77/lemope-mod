@@ -16,7 +16,7 @@ def peint(m, bete, skin, D=2):
 def scarabee(d):
     import scarabee as sc
     E = []
-    for niv, nom in ((0, 'sauvage'), (1, 'selle'), (2, 'caravane')):
+    for niv, nom in ((1, 'selle'), (2, 'caravane'), (3, 'marchand')):
         m = sc.build(niv)
         img, gl = peint(m, 'scarabee', sc.SKINS[niv % 4])
         E.append((quads(m), [img], [gl], 35, -18, 'Scarabee de bat - %s' % nom))

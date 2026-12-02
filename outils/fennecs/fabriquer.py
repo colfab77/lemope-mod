@@ -113,7 +113,8 @@ def desert():
             geo.export_geo(_tailler(full, partiel), W, H, os.path.join(A, 'geo/%s%s.geo.json' % (nom, suffixe)), bounds=bornes)
         print('%s : %d os, %d cubes, texture %dx%d' % (nom, len(full.bones), sum(len(b.cubes) for b in full.bones), W, H))
 
-    ecrire('scarabee_bat', scarabee.build(2), [('', scarabee.build(0)), ('_selle', scarabee.build(1)), ('_selle_coffre', scarabee.build(2))],
+    ecrire('scarabee_bat', scarabee.build(4), [('', scarabee.build(0)), ('_selle', scarabee.build(1)), ('_selle_coffre', scarabee.build(2)),
+                                              ('_marchand', scarabee.build(3))],
            scarabee.SKINS, lambda s: dz.skin('scarabee', s))
     anims.export(anim_desert.scarabee(), os.path.join(A, 'animations/scarabee_bat.animation.json'))
 
