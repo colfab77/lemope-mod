@@ -873,3 +873,11 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 ## Retrait : plus de mini-squelette en marchant
 - Supprimé : marcher sur du sable, de la terre, de la pierre ou de la neige ne fait plus apparaître de mini-squelette agressif au hasard (procédure « Procedureminioncachersousblock »).
 - Les mini-squelettes eux-mêmes restent dans le jeu (invocations, boss, œufs).
+
+## Kobolds : correctifs après les premiers tests
+- Le **smilodon féroce** devient LA monture du clan (sauvage et sous les cavaliers). L'ancien smilodon des glaciers reste en easter egg : environ 1 apparition naturelle sur 10 par rapport à avant, et 1 cavalier sur 25.
+- **Course** refaite : les kobolds courent sur deux pattes, penchés en avant (plus à quatre pattes comme les rats).
+- **Arme en main pendant les coups** : au repos l'arme reste le long du bras, mais pendant l'attaque elle pivote dans la main ; hache, massue, hache double et fouet frappent devant eux (plus de coup de poing).
+- **Chasseur des neiges** : vrai lancer de javelot (bras armé derrière l'épaule, le javelot quitte la main) ; le projectile part au moment du geste, plus avant.
+- **Chaman du Givre** : il lève son bâton à deux mains, cristal au ciel, puis l'abat vers sa cible ; l'éclat de glace frappe à ce moment-là.
+- **Hésitations** : un kobold en selle mène maintenant son smilodon vers sa cible (les tireurs s'arrêtent à distance de tir) ; le hurlement d'engagement ne revient plus à chaque reprise de cible. L'armure du roi squelette n'y était pour rien.

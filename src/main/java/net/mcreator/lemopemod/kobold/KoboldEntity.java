@@ -120,7 +120,9 @@ public abstract class KoboldEntity extends RatTribuEntity {
 			return;
 		boolean nouveau = cible != null && cible != this.getAttackTarget();
 		super.setAttackTarget(cible);
-		if (nouveau && !this.world.isRemote && sauvage() && this.rand.nextInt(3) == 0) {
+		// le hurlement ne sonne qu'a l'engagement (pas a chaque fois qu'il reprend sa cible : il ne s'arrete plus pour hurler)
+		if (nouveau && !this.world.isRemote && sauvage() && this.world.getGameTime() - this.dernierCri > 400 && this.rand.nextInt(3) == 0) {
+			this.dernierCri = this.world.getGameTime();
 			this.world.setEntityState(this, ANIM_CRI);
 			this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_WOLF_HOWL, SoundCategory.HOSTILE, 0.9F, 1.3F);
 		}
@@ -145,11 +147,69 @@ public abstract class KoboldEntity extends RatTribuEntity {
 		}
 	}
 
+	private long dernierCri = -1000;
+
+	// ------------------------------------------------------------------ tirs differes (on voit l'elan, puis le projectile part)
+	@Nullable
+	private LivingEntity cibleTir;
+	private int delaiTir;
+
+	/** Lance l'animation, puis le tir part au bon moment de celle-ci (apres « delai » ticks). */
+	protected void preparerTir(LivingEntity cible, byte anim, int delai) {
+		this.world.setEntityState(this, anim);
+		this.cibleTir = cible;
+		this.delaiTir = delai;
+	}
+
+	/** Le tir lui-meme (projectile, sort), a l'instant du geste. */
+	protected void tirer(LivingEntity cible) {
+	}
+
+	/** Distance a laquelle un tireur en selle arrete sa monture (0 = corps a corps : il fonce). */
+	protected double distanceDeTir() {
+		return 0;
+	}
+
+	@Override
+	protected int dureeSpeciale(byte id) {
+		if (id == ANIM_TIR)
+			return 24;
+		if (id == ANIM_SORT)
+			return 30;
+		return super.dureeSpeciale(id);
+	}
+
+	/** En selle, c'est lui qui mene le smilodon vers sa cible (ou le tient a distance de tir). */
+	private void piloter() {
+		Entity v = this.getRidingEntity();
+		LivingEntity c = this.getAttackTarget();
+		if (!(v instanceof MontureTribu) || ((MontureTribu) v).getControllingPassenger() != this || c == null || !c.isAlive())
+			return;
+		MontureTribu b = (MontureTribu) v;
+		b.getLookController().setLookPositionWithEntity(c, 30F, 30F);
+		if (this.ticksExisted % 8 != 0)
+			return;
+		double garde = distanceDeTir();
+		if (garde > 0 && b.getDistanceSq(c) < garde * garde && this.canEntityBeSeen(c))
+			b.getNavigator().clearPath();
+		else
+			b.getNavigator().tryMoveToEntityLiving(c, 1.35);
+	}
+
 	// ------------------------------------------------------------------ au service du plus fort
 	@Override
 	public void livingTick() {
 		super.livingTick();
-		if (this.world.isRemote || !sauvage() || this.ticksExisted % 20 != 3 || this.getAttackTarget() != null)
+		if (this.world.isRemote)
+			return;
+		if (this.delaiTir > 0 && --this.delaiTir == 0) {
+			LivingEntity c = this.cibleTir;
+			this.cibleTir = null;
+			if (c != null && c.isAlive() && this.isAlive() && c.getDistanceSq(this) < 32 * 32)
+				tirer(c);
+		}
+		piloter();
+		if (!sauvage() || this.ticksExisted % 20 != 3 || this.getAttackTarget() != null)
 			return;
 		// le Grand Yeti se bat tout pres : ils se jettent sur sa cible
 		List<GrandyetiEntity.CustomEntity> yetis = this.world.getEntitiesWithinAABB(GrandyetiEntity.CustomEntity.class,
@@ -201,7 +261,8 @@ public abstract class KoboldEntity extends RatTribuEntity {
 
 	/** Fait apparaitre un smilodon selle sous ce kobold (dresseurs, chefs, quelques chasseurs). */
 	protected void monterSmilodon(IServerWorld world, DifficultyInstance difficulty, boolean guerre) {
-		MontureTribu b = (this.rand.nextBoolean() ? KoboldsClan.smilodonFeroce : KoboldsClan.smilodon).create(world.getWorld());
+		// le smilodon feroce est LA monture du clan ; l'ancien smilodon des glaciers, un oeuf de Paques (1 sur 25)
+		MontureTribu b = (this.rand.nextInt(25) != 0 ? KoboldsClan.smilodonFeroce : KoboldsClan.smilodon).create(world.getWorld());
 		if (b == null)
 			return;
 		b.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
@@ -373,8 +434,18 @@ public abstract class KoboldEntity extends RatTribuEntity {
 		}
 
 		@Override
+		protected double distanceDeTir() {
+			return 13;
+		}
+
+		/** Il arme le bras ; le javelot part a 0,45 s de l'animation. */
+		@Override
 		public void attackEntityWithRangedAttack(LivingEntity cible, float distance) {
-			this.world.setEntityState(this, ANIM_TIR);
+			preparerTir(cible, ANIM_TIR, 9);
+		}
+
+		@Override
+		protected void tirer(LivingEntity cible) {
 			ArrowEntity a = new ArrowEntity(this.world, this);
 			a.addEffect(new EffectInstance(Effects.SLOWNESS, 60, 0));
 			a.setDamage(4.0);
@@ -403,8 +474,21 @@ public abstract class KoboldEntity extends RatTribuEntity {
 		}
 
 		@Override
+		protected double distanceDeTir() {
+			return 11;
+		}
+
+		/** Il leve son baton ; l'eclat de glace frappe quand il l'abat vers la cible (0,65 s). */
+		@Override
 		public void attackEntityWithRangedAttack(LivingEntity cible, float distance) {
-			this.world.setEntityState(this, ANIM_SORT);
+			preparerTir(cible, ANIM_SORT, 13);
+			this.playSound(SoundEvents.BLOCK_GLASS_HIT, 1F, 1.6F);
+		}
+
+		@Override
+		protected void tirer(LivingEntity cible) {
+			if (!this.canEntityBeSeen(cible))
+				return;
 			cible.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 80, 2));
 			cible.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, this), 4.0F);
 			if (this.world instanceof ServerWorld)

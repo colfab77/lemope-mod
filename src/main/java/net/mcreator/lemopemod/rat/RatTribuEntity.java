@@ -534,9 +534,14 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 				: id == ANIM_CRI ? "cri" : null;
 		if (nom != null) {
 			this.speciale = nom;
-			this.specialeFin = this.ticksExisted + (id == ANIM_RECHARGE ? 40 : id == ANIM_TIR ? 46 : id == ANIM_SORT ? 24 : id == ANIM_CRI ? 28 : 14);
+			this.specialeFin = this.ticksExisted + dureeSpeciale(id);
 		} else
 			super.handleStatusUpdate(id);
+	}
+
+	/** Duree (ticks) de l'animation speciale ; une espece peut l'ajuster a ses propres animations. */
+	protected int dureeSpeciale(byte id) {
+		return id == ANIM_RECHARGE ? 40 : id == ANIM_TIR ? 46 : id == ANIM_SORT ? 24 : id == ANIM_CRI ? 28 : 14;
 	}
 
 	/** La mort dure un peu plus pour laisser tomber le rat. */
