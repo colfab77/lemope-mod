@@ -61,3 +61,4 @@ jobs:
         with:
           name: serveur-log
           path: serveur.log
+          retention-days: 3

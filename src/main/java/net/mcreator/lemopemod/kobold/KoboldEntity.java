@@ -113,10 +113,33 @@ public abstract class KoboldEntity extends RatTribuEntity {
 		return p.getHeldItemOffhand().getItem() == CoeurYetiItem.block;
 	}
 
+	/** Le dernier joueur qui a frappe le clan, et jusqu'a quand on lui en veut (meme s'il porte le coeur du yeti). */
+	@Nullable
+	private java.util.UUID offenseur;
+	private long rancuneJusqua;
+
+	/**
+	 * Minecraft oublie l'agresseur au bout de 5 secondes : avant, un joueur qui portait le coeur du yeti n'etait
+	 * attaque que 5 secondes apres chaque coup, puis les kobolds le suivaient sans frapper. Maintenant ils lui en
+	 * veulent une minute entiere.
+	 */
+	@Override
+	public void setRevengeTarget(@Nullable LivingEntity e) {
+		super.setRevengeTarget(e);
+		if (e instanceof PlayerEntity) {
+			this.offenseur = e.getUniqueID();
+			this.rancuneJusqua = this.world.getGameTime() + 1200;
+		}
+	}
+
+	private boolean rancune(LivingEntity e) {
+		return e == this.getRevengeTarget() || e.getUniqueID().equals(this.offenseur) && this.world.getGameTime() < this.rancuneJusqua;
+	}
+
 	/** Ils n'attaquent jamais le premier celui qui porte le coeur du yeti (mais se defendent). */
 	@Override
 	public void setAttackTarget(@Nullable LivingEntity cible) {
-		if (cible != null && sauvage() && porteLeCoeur(cible) && cible != this.getRevengeTarget())
+		if (cible != null && sauvage() && porteLeCoeur(cible) && !rancune(cible))
 			return;
 		boolean nouveau = cible != null && cible != this.getAttackTarget();
 		super.setAttackTarget(cible);

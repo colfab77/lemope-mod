@@ -614,6 +614,20 @@ public class RatsClasses {
 			butsDeVol();
 		}
 
+		/**
+		 * Minecraft coupe les buts de deplacement d'une monture dirigee par un mob : le vautour se laissait alors piloter
+		 * par le rat (qui marche au sol) et restait par terre. Avec un rat sur le dos, c'est le vautour qui vole et combat.
+		 */
+		@Override
+		protected void updateMovementGoalFlags() {
+			super.updateMovementGoalFlags();
+			if (!(this.getControllingPassenger() instanceof PlayerEntity)) {
+				this.goalSelector.setFlag(Goal.Flag.MOVE, true);
+				this.goalSelector.setFlag(Goal.Flag.JUMP, true);
+				this.goalSelector.setFlag(Goal.Flag.LOOK, true);
+			}
+		}
+
 		protected void butsDeVol() {
 			this.goalSelector.addGoal(2, new Piquer(this));
 			this.goalSelector.addGoal(5, new net.minecraft.entity.ai.goal.WaterAvoidingRandomFlyingGoal(this, 1.0) {
@@ -884,6 +898,8 @@ public class RatsClasses {
 			LivingEntity c = this.v.getAttackTarget();
 			if (c == null)
 				return;
+			// le rat sur son dos demande un chemin au sol (son navigateur est celui du vautour) : on l'ignore
+			this.v.getNavigator().clearPath();
 			this.v.getLookController().setLookPositionWithEntity(c, 30F, 30F);
 			if (this.attente > 0) {
 				this.attente--;

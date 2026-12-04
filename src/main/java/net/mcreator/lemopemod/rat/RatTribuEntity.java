@@ -83,7 +83,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	/** Place sur la plateforme du grand vautour (-1 = aucune ; 0 = pilote). */
 	private static final DataParameter<Byte> SIEGE = EntityDataManager.createKey(RatTribuEntity.class, DataSerializers.BYTE);
 
-	public static final byte ANIM_TIR = 70, ANIM_RECHARGE = 71, ANIM_SORT = 72, ANIM_BLOQUE = 73, ANIM_CRI = 74;
+	public static final byte ANIM_TIR = 70, ANIM_RECHARGE = 71, ANIM_SORT = 72, ANIM_BLOQUE = 73, ANIM_CRI = 74, ANIM_TIR_ARC = 75;
 
 	private final AnimationFactory factory = new AnimationFactory(this);
 
@@ -531,9 +531,10 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	@Override
 	public void handleStatusUpdate(byte id) {
 		String nom = id == ANIM_TIR ? "tir" : id == ANIM_RECHARGE ? "recharge" : id == ANIM_SORT ? "sort" : id == ANIM_BLOQUE ? "bloque"
-				: id == ANIM_CRI ? "cri" : null;
+				: id == ANIM_CRI ? "cri" : id == ANIM_TIR_ARC ? "tir_arc" : null;
 		if (nom != null) {
 			this.speciale = nom;
+			this.joue = ""; // relancer l'animation meme si c'est la meme qu'avant (tirs rapproches)
 			this.specialeFin = this.ticksExisted + dureeSpeciale(id);
 		} else
 			super.handleStatusUpdate(id);
@@ -541,7 +542,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 
 	/** Duree (ticks) de l'animation speciale ; une espece peut l'ajuster a ses propres animations. */
 	protected int dureeSpeciale(byte id) {
-		return id == ANIM_RECHARGE ? 40 : id == ANIM_TIR ? 46 : id == ANIM_SORT ? 24 : id == ANIM_CRI ? 28 : 14;
+		return id == ANIM_RECHARGE ? 40 : id == ANIM_TIR ? 46 : id == ANIM_TIR_ARC ? 26 : id == ANIM_SORT ? 24 : id == ANIM_CRI ? 28 : 14;
 	}
 
 	/** La mort dure un peu plus pour laisser tomber le rat. */

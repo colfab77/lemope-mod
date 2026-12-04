@@ -24,3 +24,4 @@ jobs:
         with:
           name: lemope-mod-jar
           path: build/libs/*.jar
+          retention-days: 7

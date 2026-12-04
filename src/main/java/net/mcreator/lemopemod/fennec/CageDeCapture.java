@@ -117,6 +117,9 @@ public class CageDeCapture extends Item {
 			en.setLocationAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, en.rotationYaw, en.rotationPitch);
 			return en;
 		});
+		// une monture achetee au marchand (ou prise soi-meme) est a toi : elle n'est plus une bete du clan
+		if (joueur != null && e instanceof net.mcreator.lemopemod.rat.MontureTribu && ((net.mcreator.lemopemod.rat.MontureTribu) e).sauvage())
+			((net.mcreator.lemopemod.rat.MontureTribu) e).apprivoiser(joueur);
 		if (e == null || !w.addEntity(e))
 			return ActionResultType.FAIL;
 		w.playSound(null, p, SoundEvents.BLOCK_CHAIN_BREAK, SoundCategory.PLAYERS, 1F, 1F);

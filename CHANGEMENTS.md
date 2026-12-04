@@ -907,3 +907,21 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Armes en main** : le couperet du Garde, l'épée du Paladin et le sabre sont maintenant tenus lame en avant, et suivent le bras pendant
   l'attaque (avant, la lame longeait l'avant-bras et ils semblaient frapper à mains nues). Nouveau coup de sabre en diagonale.
 - Nouveau **rugissement** quand un félin prend une cible.
+
+## Retours du test du 2 décembre
+
+- **Crash** du mini-squelette à bombe (près de la Salse macabre) : l'os de la tête s'appelle « Head » dans le modèle, le code cherchait « head ». Corrigé, avec une sécurité (même chose pour la Reine des squelettes).
+- **Porcins v1 et v2** : les armes sont maintenant tenues lame / tête vers l'avant (vers la cible). Le lancer du harpon (Harponneur, Hure-Traqueur) est plus court, rejoué à chaque tir, et le projectile part quand le bras se détend.
+- **Archère de l'Aube** : vraie animation de tir à l'arc (bras gauche tendu, arc vertical, corde tirée jusqu'à la joue) ; l'arc est droit au repos ; la flèche part au lâcher.
+- **Dragon d'Eau** : ne vole plus et ne jaillit plus hors de l'eau (il peut toujours sortir sur la berge).
+- **Dragon d'Acier** : vol bien plus rapide (2,6 au lieu de 1,85 ; charge et piqué aussi plus rapides).
+- **Dragon de Sable** : mis « couché / rester ici », il descend se poser au sol ; il redécolle quand on le monte.
+- **Rats** : un vautour avec un rat sur le dos vole et attaque en l'air (avant, Minecraft laissait le rat le piloter au sol).
+- **Kobolds** : celui qui frappe le clan en porte la rancune une minute, même avec le Cœur du Grand Yéti (avant : 5 secondes, puis ils suivaient sans frapper).
+- **Fennecs** :
+  - le trappeur cherche plus souvent et plus loin, et capture toute bête sans surveillance : bêtes du désert, chevaux, Dromaxe, moutons verdoyants, bétail… Jamais les boss, les dragons, les peuples, une bête montée ou nommée, ni une bête apprivoisée si un joueur est à moins de 24 blocs ;
+  - les montures en trop (plus que de fennecs à pied) sont mises en vente chez le marchand au lieu d'errer ; l'enclos garde 10 bêtes ;
+  - le clan reste dans un rayon de 24 blocs autour du chef (ou du marchand), et le marchand suit le chef ;
+  - les montures du clan ne se montent plus et ne s'apprivoisent plus : essayer, c'est un vol, le clan attaque. On les achète au marchand (une bête achetée est à toi en sortant de la cage) ;
+  - rançon : effet « Paix des fennecs » qui montre les 3 jours de paix ; message plus clair (5 émeraudes en main, clic droit).
+- GitHub : les .jar compilés ne sont plus gardés que 7 jours (l'espace était plein).

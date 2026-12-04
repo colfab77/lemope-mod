@@ -49,6 +49,20 @@ def animations(rang=None):
         'oreille': {'rot': {0: (0, 0, 0), 0.35: (30, 0, -25), 1.0: (30, 0, -25), 1.4: (0, 0, 0)}},
         'queue1': {'rot': {0: (0, 0, 0), 0.35: (-30, 0, 0), 1.0: (-26, 0, 0), 1.4: (0, 0, 0)}},
     })
+    # tir a l'arc (Archere de l'Aube) : bras gauche tendu vers la cible, arc vertical, la main droite tire la corde
+    # jusqu'a la joue, lacher a 0,7 s (la fleche part a ce moment-la, voir FelinEntity.Tireur)
+    BL, AL = (76, 0, 8), (-34, 0, 0)          # bras gauche horizontal et droit (repos : bras 14, avant-bras 34)
+    ARC = (-90 + felin.ARC_REDRESSE, 0, 0)     # l'arc reste vertical quand le bras se leve
+    BR, AR = (85, 45, 0), (95, 0, 0)
+    A['tir_arc'] = a(1.3, False, {
+        'torse': {'rot': {0: (0, 0, 0), 0.3: (4, -30, 0), 0.7: (4, -30, 0), 0.75: (8, -30, 0), 1.3: (0, 0, 0)}},
+        'tete': {'rot': {0: (0, 0, 0), 0.3: (-4, 30, 0), 0.7: (-4, 30, 0), 1.3: (0, 0, 0)}},
+        'bras': {'rot': {0: (0, 0, 0), 0.3: BL, 0.7: BL, 0.75: (BL[0] + 6, 0, BL[2]), 1.0: BL, 1.3: (0, 0, 0)},
+                 'rot_r': {0: (0, 0, 0), 0.3: (60, -10, -20), 0.6: BR, 0.7: BR, 0.75: (BR[0] - 10, BR[1] - 20, BR[2] - 20), 1.3: (0, 0, 0)}},
+        'avbras': {'rot': {0: (0, 0, 0), 0.3: AL, 1.0: AL, 1.3: (0, 0, 0)},
+                   'rot_r': {0: (0, 0, 0), 0.3: (20, 0, 0), 0.6: AR, 0.7: AR, 0.75: (10, 0, 0), 1.3: (0, 0, 0)}},
+        'arme_g': {'rot': {0: (0, 0, 0), 0.3: ARC, 1.0: ARC, 1.3: (0, 0, 0)}},
+    })
     # coup de sabre : degaine haut au-dessus de l'epaule, taille en diagonale, garde basse
     A['attack_sabre'] = a(0.8, False, {
         'torse': {'rot': {0: (0, 0, 0), 0.25: (-8, 30, 0), 0.45: (14, -34, 0), 0.8: (0, 0, 0)}},

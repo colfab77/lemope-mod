@@ -854,5 +854,6 @@
   "entity.lemopemodv2.mammouth_guerre": "Mammouth de guerre (v2)",
   "item.lemopemodv2.mammouth_guerre_spawn_egg": "Oeuf d'apparition : Mammouth de guerre (v2)",
   "entity.lemopemodv2.smilodon_feroce": "Smilodon féroce",
-  "item.lemopemodv2.smilodon_feroce_spawn_egg": "Oeuf d'apparition : Smilodon féroce"
+  "item.lemopemodv2.smilodon_feroce_spawn_egg": "Oeuf d'apparition : Smilodon féroce",
+  "effect.lemopemodv2.paix_fennecs": "Paix des fennecs"
 }

@@ -55,9 +55,10 @@ public class DragonEau extends DragonFeu {
 		return 99;
 	}
 
+	/** Il ne vole plus et ne jaillit plus hors de l'eau (retour de test du 2 decembre) : c'est un nageur. */
 	@Override
 	protected boolean peutVoler() {
-		return this.bond <= BOND_MAX && hauteurEau() <= HAUT_MAX;
+		return false;
 	}
 
 	@Override
@@ -137,8 +138,7 @@ public class DragonEau extends DragonFeu {
 	protected String animSpeciale() {
 		if (this.isInWater())
 			return "swim";
-		// hors de l'eau, en l'air : bond de dauphin (dos en arc, caudale qui bat)
-		return !this.onGround && (vole() || hauteurEau() < 99) ? "bond" : null;
+		return null;
 	}
 
 	// pendant un bond, le corps suit sa trajectoire : nez en l'air en sortant de l'eau, vers l'eau en replongeant
@@ -206,9 +206,9 @@ public class DragonEau extends DragonFeu {
 			double v = 1.4;
 			Vector3d regard = cavalier.getLookVec();
 			double vy = monter ? 0.45 : descendre ? -0.45 : avant > 0 ? regard.y * v * avant : 0;
-			// pres de la surface, la touche de montee le fait jaillir hors de l'eau (puis la garder enfoncee : il vole un instant)
-			if (monter && !this.world.getFluidState(new BlockPos(this.getPosX(), this.getPosY() + this.getHeight() + 0.5, this.getPosZ())).isTagged(FluidTags.WATER))
-				vy = 0.95;
+			// a la surface, la touche de montee ne le fait plus jaillir : il reste a fleur d'eau
+			if (monter && !this.world.getFluidState(new BlockPos(this.getPosX(), this.getPosY() + this.getHeight() * 0.6, this.getPosZ())).isTagged(FluidTags.WATER))
+				vy = this.collidedHorizontally ? 0.45 : Math.min(vy, 0.0); // contre la berge : il peut sortir de l'eau
 			float yaw = this.rotationYaw * ((float) Math.PI / 180F);
 			double fx = -MathHelper.sin(yaw), fz = MathHelper.cos(yaw);
 			double vx = fx * v * avant + fz * v * cote;

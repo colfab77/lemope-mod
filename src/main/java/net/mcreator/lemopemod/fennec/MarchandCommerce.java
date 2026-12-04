@@ -67,6 +67,25 @@ public class MarchandCommerce extends Lemopemodv2ModElements.ModElement {
 				return 22;
 			case "scorpion_fennec" :
 				return 26;
+			case "dromaxe" :
+				return 30;
+			case "horse" :
+			case "mule" :
+				return 18;
+			case "donkey" :
+			case "llama" :
+			case "trader_llama" :
+				return 12;
+			case "mouton_verdoyant" :
+			case "moutonverdoyant_tondu" :
+				return 10;
+			case "sheep" :
+			case "cow" :
+			case "pig" :
+			case "goat" :
+			case "chicken" :
+			case "rabbit" :
+				return 4;
 			default :
 				return 8;
 		}

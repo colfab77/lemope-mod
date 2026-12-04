@@ -539,6 +539,11 @@ def kit_albatre_archere(m, d):
     m.cube(t, [0.2, 12.4, 3.1], [2.2, 7.6, 2.2], 'f_leather', pivot=[1.3, 16, 4], rotation=[0, 0, -20])
     for kk in range(4):
         m.segment(t, [0.6 + kk * 0.5, 19.6, 4.0], [-0.35, 1, 0.05], 2.4, 1.0, 0.15, 'c_feather')
+    # l'avant-bras est plie vers l'avant au repos (bras 14 + avant-bras 34) : on redresse l'arc pour qu'il reste vertical
+    m.by_name[g].rotation[0] -= ARC_REDRESSE
+
+
+ARC_REDRESSE = 48
 
 
 def kit_albatre_oracle(m, d):

@@ -534,6 +534,7 @@ public class GrandVautour extends RatsClasses.Vautour {
 			LivingEntity c = getAttackTarget();
 			if (c == null)
 				return;
+			getNavigator().clearPath(); // l'equipage demande des chemins au sol : le vautour garde son vol
 			Entity proie = getProie();
 			if (proie != null) {
 				// il l'emporte vers le ciel puis la lache
