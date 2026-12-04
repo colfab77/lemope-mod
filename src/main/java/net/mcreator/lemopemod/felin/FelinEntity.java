@@ -186,15 +186,34 @@ public abstract class FelinEntity extends RatTribuEntity {
 			this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, 32, 22F));
 		}
 
+		/** Archere : la fleche part quand la corde est lachee dans l'animation « tir_arc » (0,7 s). */
+		private LivingEntity viseeArc;
+		private int lacherDans;
+
 		@Override
 		public void attackEntityWithRangedAttack(LivingEntity cible, float distance) {
-			this.world.setEntityState(this, ANIM_TIR);
-			if (ONYX.equals(getCour()))
+			if (ONYX.equals(getCour())) {
+				this.world.setEntityState(this, ANIM_TIR);
 				fleche(this, cible, 6.0, 2.2F, new EffectInstance(Effects.WEAKNESS, 100, 0));
-			else
+				this.world.playSound(null, this.getPosition(), SoundEvents.ITEM_CROSSBOW_SHOOT, SoundCategory.HOSTILE, 1F, 0.9F);
+			} else {
+				this.world.setEntityState(this, ANIM_TIR_ARC);
+				this.viseeArc = cible;
+				this.lacherDans = 14;
+			}
+		}
+
+		@Override
+		public void livingTick() {
+			super.livingTick();
+			if (this.world.isRemote || this.lacherDans <= 0 || --this.lacherDans > 0)
+				return;
+			LivingEntity cible = this.viseeArc;
+			this.viseeArc = null;
+			if (cible != null && cible.isAlive() && this.isAlive()) {
 				fleche(this, cible, 3.5, 2.0F, new EffectInstance(Effects.SLOWNESS, 60, 1));
-			this.world.playSound(null, this.getPosition(), ONYX.equals(getCour()) ? SoundEvents.ITEM_CROSSBOW_SHOOT : SoundEvents.ENTITY_SKELETON_SHOOT,
-					SoundCategory.HOSTILE, 1F, 0.9F);
+				this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_SKELETON_SHOOT, SoundCategory.HOSTILE, 1F, 0.9F);
+			}
 		}
 	}
 
