@@ -326,6 +326,8 @@ public class FennecsClasses {
 		@Nullable
 		private CompoundNBT prise;
 		private String nomPrise = "";
+		/** La prise est une monture du desert (elle peut aller a un fennec a pied) ; sinon elle part toujours a l'enclos. */
+		private boolean priseMonture = true;
 		private int livraison;
 
 		boolean libre() {
@@ -365,6 +367,7 @@ public class FennecsClasses {
 				return;
 			d.remove("UUID");
 			this.prise = d;
+			this.priseMonture = l instanceof MontureTribu;
 			this.nomPrise = l.getDisplayName().getString();
 			this.livraison = 0;
 			ServerWorld sw = (ServerWorld) this.world;
@@ -380,7 +383,7 @@ public class FennecsClasses {
 		private void livrer(@Nullable Marchand m) {
 			CompoundNBT d = this.prise;
 			this.prise = null;
-			if (m != null && m.stocker(d, this.nomPrise)) {
+			if (m != null && (this.priseMonture ? m.stocker(d, this.nomPrise) : m.stockerToujours(d, this.nomPrise))) {
 				m.getLookController().setLookPositionWithEntity(this, 30F, 30F);
 				return;
 			}
@@ -389,7 +392,13 @@ public class FennecsClasses {
 				en.setLocationAndAngles(o.x + this.rand.nextInt(5) - 2, o.y, o.z + this.rand.nextInt(5) - 2, en.rotationYaw, 0F);
 				return en;
 			});
-			if (e instanceof MontureTribu && this.world.addEntity(e)) {
+			if (!(e instanceof MontureTribu)) {
+				// pas de marchand pour l'acheter : il relache la bete
+				if (e != null)
+					this.world.addEntity(e);
+				return;
+			}
+			if (this.world.addEntity(e)) {
 				MontureTribu b = (MontureTribu) e;
 				b.setHealth(b.getMaxHealth());
 				b.poserSelle(b instanceof DesertBetes.ScarabeeBat);
@@ -419,6 +428,7 @@ public class FennecsClasses {
 			if (this.prise != null) {
 				nbt.put("Prise", this.prise);
 				nbt.putString("NomPrise", this.nomPrise);
+				nbt.putBoolean("PriseMonture", this.priseMonture);
 			}
 		}
 
@@ -428,6 +438,7 @@ public class FennecsClasses {
 			if (nbt.contains("Prise")) {
 				this.prise = nbt.getCompound("Prise");
 				this.nomPrise = nbt.getString("NomPrise");
+				this.priseMonture = !nbt.contains("PriseMonture") || nbt.getBoolean("PriseMonture");
 			}
 		}
 
@@ -458,11 +469,14 @@ public class FennecsClasses {
 				}
 				return;
 			}
-			if (libre() && this.ticksExisted % 100 == 50 && this.rand.nextInt(3) == 0)
-				for (Entity e : this.world.getEntitiesWithinAABB(MontureTribu.class, this.getBoundingBox().grow(20, 6, 20), FennecEntity::proie)) {
-					chasser((LivingEntity) e);
-					break;
-				}
+			if (libre() && this.ticksExisted % 60 == 30 && this.rand.nextInt(2) == 0) {
+				LivingEntity cible = null;
+				for (LivingEntity e : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(28, 8, 28), FennecEntity::proie))
+					if (this.canEntityBeSeen(e) && (cible == null || e.getDistanceSq(this) < cible.getDistanceSq(this)))
+						cible = e;
+				if (cible != null)
+					chasser(cible);
+			}
 		}
 
 		/** Une chance de laisser sa cage de capture (et la bete qu'il portait). */
@@ -582,13 +596,36 @@ public class FennecsClasses {
 		// ------------------------------------------------------------------ l'enclos : les betes capturees a revendre
 		private final ListNBT stock = new ListNBT();
 
-		/** Le trappeur lui confie une bete : les lezards (et le surplus) vont a l'enclos pour etre revendus. */
+		/** Taille de l'enclos (betes a vendre). */
+		static final int ENCLOS = 10;
+
+		/** Fennecs a pied du clan autour qui attendent une monture. */
+		private int pietons() {
+			return this.world.getEntitiesWithinAABB(FennecEntity.class, this.getBoundingBox().grow(48, 10, 48),
+					f -> f.sauvage() && !f.isPassenger() && f.prendMonture() && f.monturePromise == null && !(f instanceof Marchand)
+							&& !(f instanceof Pirate)).size();
+		}
+
+		/**
+		 * Le trappeur lui confie une bete : elle va a un fennec a pied qui en a besoin ; sinon (et toujours pour les
+		 * lezards) elle part a l'enclos pour etre vendue. Le clan ne relache plus ses prises.
+		 */
 		boolean stocker(CompoundNBT bete, String nom) {
-			int auClan = this.world.getEntitiesWithinAABB(MontureTribu.class, this.getBoundingBox().grow(24, 8, 24), FennecEntity::beteDuClan).size();
 			boolean lezard = "lemopemodv2:lezard_collerette".equals(bete.getString("id"));
-			if (!lezard && auClan < 3)
+			if (!lezard && pietons() > 0)
 				return false;
-			if (this.stock.size() >= 6)
+			mettreEnVente(bete, nom);
+			return true;
+		}
+
+		/** Une bete qui n'est pas une monture du desert (cheval, mouton...) : toujours a vendre. */
+		boolean stockerToujours(CompoundNBT bete, String nom) {
+			mettreEnVente(bete, nom);
+			return true;
+		}
+
+		private void mettreEnVente(CompoundNBT bete, String nom) {
+			if (this.stock.size() >= ENCLOS)
 				this.stock.remove(0);
 			CompoundNBT e = new CompoundNBT();
 			e.put("Entite", bete);
@@ -596,7 +633,36 @@ public class FennecsClasses {
 			this.stock.add(e);
 			((ServerWorld) this.world).spawnParticle(ParticleTypes.HAPPY_VILLAGER, this.getPosX(), this.getPosY() + 2, this.getPosZ(), 8, 0.4, 0.3, 0.4, 0);
 			this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL, 1F, 1.5F);
-			return true;
+		}
+
+		/**
+		 * Toutes les 15 s : les montures du clan sans cavalier en trop (plus que de fennecs a pied autour) sont
+		 * ramenees a l'enclos et mises en vente, au lieu d'errer dans le desert.
+		 */
+		private void rangerLeSurplus() {
+			if (!sauvage() || this.ticksExisted % 300 != 77 || this.getAttackTarget() != null)
+				return;
+			List<MontureTribu> libres = this.world.getEntitiesWithinAABB(MontureTribu.class, this.getBoundingBox().grow(48, 10, 48),
+					m -> FennecEntity.beteDuClan(m) && m != this.getRidingEntity() && !(m instanceof DesertBetes.ScarabeeBat && ((DesertBetes.ScarabeeBat) m).aCoffre()));
+			int surplus = libres.size() - pietons();
+			libres.sort((x, y) -> Double.compare(y.getDistanceSq(this), x.getDistanceSq(this)));
+			for (int i = 0; i < surplus && i < libres.size(); i++) {
+				MontureTribu m = libres.get(i);
+				CompoundNBT d = new CompoundNBT();
+				if (!m.writeUnlessRemoved(d))
+					continue;
+				d.remove("UUID");
+				((ServerWorld) this.world).spawnParticle(ParticleTypes.CLOUD, m.getPosX(), m.getPosY() + 1, m.getPosZ(), 12, 0.5, 0.4, 0.5, 0.02);
+				mettreEnVente(d, m.getDisplayName().getString());
+				m.remove();
+			}
+		}
+
+		@Override
+		public void livingTick() {
+			super.livingTick();
+			if (!this.world.isRemote)
+				rangerLeSurplus();
 		}
 
 		@Override
@@ -671,7 +737,7 @@ public class FennecsClasses {
 
 		/** Il achete ta bete : elle rejoint son enclos, et l'espece vaut un peu moins. */
 		void acheterAuJoueur(CompoundNBT bete, String espece) {
-			if (this.stock.size() >= 8)
+			if (this.stock.size() >= ENCLOS)
 				this.stock.remove(0);
 			this.stock.add(bete);
 			bouger(espece, -0.08F);

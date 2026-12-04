@@ -286,14 +286,98 @@ public abstract class FennecEntity extends RatTribuEntity {
 		super.registerGoals();
 		this.goalSelector.addGoal(3, new PrendreUneMonture());
 		this.goalSelector.addGoal(5, new SuivreLaCaravane());
+		this.goalSelector.addGoal(5, new ResterAuCamp());
 	}
 
-	/** Une bete sauvage du desert que le trappeur peut capturer (pas sellee : sellee, elle est deja au clan). */
+	/** Rayon autour du marchand (ou du chef) dans lequel le clan reste. */
+	public static final double RAYON_CAMP = 24;
+
+	/** Celui autour de qui ce fennec reste : le chef s'il y en a un, sinon le marchand. Le marchand suit le chef. */
+	@Nullable
+	FennecEntity centreDuCamp() {
+		if (this instanceof FennecsClasses.Chef || this instanceof FennecsClasses.Pirate)
+			return null;
+		FennecEntity best = null;
+		for (FennecsClasses.Chef c : this.world.getEntitiesWithinAABB(FennecsClasses.Chef.class, this.getBoundingBox().grow(96, 16, 96), c -> c.sauvage() && c.isAlive()))
+			if (best == null || c.getDistanceSq(this) < best.getDistanceSq(this))
+				best = c;
+		if (best != null || this instanceof FennecsClasses.Marchand)
+			return best;
+		for (FennecsClasses.Marchand m : this.world.getEntitiesWithinAABB(FennecsClasses.Marchand.class, this.getBoundingBox().grow(96, 16, 96),
+				m -> m.sauvage() && m.isAlive()))
+			if (best == null || m.getDistanceSq(this) < best.getDistanceSq(this))
+				best = m;
+		return best;
+	}
+
+	/** Le clan ne s'eparpille plus : chacun reste dans un grand rayon autour du marchand (ou du chef) et suit ses deplacements. */
+	class ResterAuCamp extends Goal {
+		private FennecEntity centre;
+
+		ResterAuCamp() {
+			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE));
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			if (!sauvage() || estCache() || getAttackTarget() != null || fuite > 0 || encercle != null || ticksExisted % 40 != 7)
+				return false;
+			this.centre = centreDuCamp();
+			return this.centre != null && getDistanceSq(this.centre) > RAYON_CAMP * RAYON_CAMP;
+		}
+
+		@Override
+		public boolean shouldContinueExecuting() {
+			return this.centre != null && this.centre.isAlive() && getAttackTarget() == null && getDistanceSq(this.centre) > 10 * 10;
+		}
+
+		@Override
+		public void tick() {
+			if (ticksExisted % 10 == 0)
+				getNavigator().tryMoveToXYZ(this.centre.getPosX(), this.centre.getPosY(), this.centre.getPosZ(), getDistanceSq(this.centre) > 48 * 48 ? 1.3 : 1.05);
+		}
+
+		@Override
+		public void resetTask() {
+			getNavigator().clearPath();
+		}
+	}
+
+	/** Betes du mod (pas des monstres, pas des peuples) que le trappeur emporte aussi. */
+	private static final java.util.Set<String> BETES_DU_MOD = new java.util.HashSet<>(java.util.Arrays.asList("mouton_verdoyant", "moutonverdoyant_tondu",
+			"pinguin", "bebepinguin", "toucan", "polarpuffle", "papillongeantbleuselle", "papillongeantvertselle", "papillongeantnoirselle",
+			"papillongeantvioletselle"));
+
+	/**
+	 * Ce que le trappeur peut capturer pour le vendre (comme un ferrailleur du desert) : toute bete sans surveillance.
+	 * Les betes sauvages du desert, les montures et animaux (chevaux, Dromaxe, moutons verdoyants, betail...).
+	 * Jamais : les boss, les dragons, les peuples et creatures intelligentes, une bete montee ou portant un nom,
+	 * ni une bete apprivoisee quand un joueur est dans les parages (le joueur doit surveiller ses montures).
+	 * Les montures sellees du clan ne sont pas des proies : elles sont deja au clan.
+	 */
 	public static boolean proie(@Nullable Entity e) {
-		if (!(e instanceof MontureTribu) || !e.isAlive() || e instanceof DesertBetes.CharAVoile)
+		if (!(e instanceof net.minecraft.entity.MobEntity) || !e.isAlive() || !((LivingEntity) e).isNonBoss() || e.isBeingRidden() || e.isPassenger()
+				|| e.hasCustomName())
 			return false;
-		MontureTribu m = (MontureTribu) e;
-		return (m instanceof DesertBetes.Bete || m instanceof Scorpion) && m.sauvage() && !m.aSelle() && !m.isBeingRidden() && !m.isPassenger();
+		boolean apprivoisee;
+		if (e instanceof MontureTribu) {
+			MontureTribu m = (MontureTribu) e;
+			if (m instanceof DesertBetes.CharAVoile || m.sauvage() && m.aSelle())
+				return false;
+			apprivoisee = !m.sauvage();
+		} else if (e instanceof RatTribuEntity || e instanceof net.minecraft.entity.monster.IMob) {
+			return false;
+		} else if (e instanceof net.minecraft.entity.passive.AnimalEntity && e.getType().getRegistryName() != null
+				&& "minecraft".equals(e.getType().getRegistryName().getNamespace())) {
+			apprivoisee = e instanceof net.minecraft.entity.passive.TameableEntity && ((net.minecraft.entity.passive.TameableEntity) e).isTamed()
+					|| e instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity && ((net.minecraft.entity.passive.horse.AbstractHorseEntity) e).isTame();
+		} else if (e.getType().getRegistryName() != null && BETES_DU_MOD.contains(e.getType().getRegistryName().getPath())) {
+			apprivoisee = false;
+		} else {
+			return false;
+		}
+		// une bete apprivoisee n'est prise que si personne ne la surveille
+		return !apprivoisee || e.world.getClosestPlayer(e.getPosX(), e.getPosY(), e.getPosZ(), 24, p -> !p.isSpectator()) == null;
 	}
 
 	/** Une bete du clan (sellee, sauvage, libre) : n'importe quel fennec peut la prendre au besoin. Les lezards se vendent. */
@@ -305,19 +389,27 @@ public abstract class FennecEntity extends RatTribuEntity {
 	}
 
 	/**
-	 * Une monture sellee du clan sans aucun fennec autour : le joueur peut la prendre (elle a deja sa selle).
-	 * Rend vrai si le clic est traite.
+	 * Une monture sellee du clan : le joueur ne peut ni la monter ni l'apprivoiser. On ne l'obtient qu'en l'achetant
+	 * au marchand (ou en apprivoisant soi-meme une bete sauvage). Essayer de la prendre, c'est voler le clan :
+	 * les fennecs autour attaquent. Rend vrai si le clic est traite.
 	 */
 	public static boolean recupererMonture(MontureTribu m, PlayerEntity j, net.minecraft.util.Hand main) {
-		if (!m.sauvage() || !m.aSelle() || m.isBeingRidden() || !j.getHeldItem(main).isEmpty() || j.isSecondaryUseActive())
-			return false;
-		if (!m.world.getEntitiesWithinAABB(FennecEntity.class, m.getBoundingBox().grow(16, 6, 16), f -> f.sauvage() && f.isAlive()).isEmpty())
+		if (!m.sauvage() || !m.aSelle() || j.isCreative() && j.isSecondaryUseActive())
 			return false;
 		if (!m.world.isRemote) {
-			m.apprivoiser(j);
-			j.rotationYaw = m.rotationYaw;
-			j.startRiding(m);
-			j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Le clan a laissé cette monture : elle est à toi."), true);
+			List<FennecEntity> clan = m.world.getEntitiesWithinAABB(FennecEntity.class, m.getBoundingBox().grow(32, 8, 32), f -> f.sauvage() && f.isAlive());
+			if (clan.isEmpty() || j.isCreative() || j.isSpectator()) {
+				j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Cette monture porte la marque du clan des fennecs. "
+						+ TextFormatting.WHITE + "Achète-en une à leur marchand."), true);
+			} else {
+				j.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Voleur ! " + TextFormatting.WHITE
+						+ "Le clan des fennecs défend ses montures."), true);
+				reputation(j, -2);
+				clan.sort((a, b) -> Double.compare(a.getDistanceSq(m), b.getDistanceSq(m)));
+				for (int i = 0; i < Math.min(5, clan.size()); i++)
+					clan.get(i).rejoindreLeCombat(j);
+				m.world.playSound(null, m.getPosition(), SoundEvents.ENTITY_FOX_SCREECH, SoundCategory.HOSTILE, 1.6F, 1.0F);
+			}
 		}
 		return true;
 	}
@@ -568,6 +660,7 @@ public abstract class FennecEntity extends RatTribuEntity {
 		if (!joueur.isCreative())
 			s.shrink(RANCON);
 		donnees(joueur).putLong("FennecsPaix", this.world.getGameTime() + 3 * 24000L);
+		PaixFennecs.montrer(joueur, 3 * 24000L); // le temps de paix restant s'affiche comme un effet de potion
 		reputation(joueur, 2);
 		for (FennecEntity f : this.world.getEntitiesWithinAABB(FennecEntity.class, joueur.getBoundingBox().grow(40, 10, 40), f -> f.encercle == joueur)) {
 			f.encercle = null;
@@ -602,8 +695,8 @@ public abstract class FennecEntity extends RatTribuEntity {
 		troupe.sort((a, b) -> Boolean.compare(b.estCache(), a.estCache()) != 0 ? Boolean.compare(b.estCache(), a.estCache())
 				: Double.compare(a.getDistanceSq(p), b.getDistanceSq(p)));
 		this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_FOX_SCREECH, SoundCategory.HOSTILE, 2.0F, 0.8F);
-		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Des fennecs t'encerclent… " + TextFormatting.WHITE + RANCON
-				+ " émeraudes (clic droit sur l'un d'eux) pour passer en paix."), true);
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Des fennecs t'encerclent… " + TextFormatting.WHITE + "Prends " + RANCON
+				+ " émeraudes en main et fais un clic droit sur l'un d'eux pour avoir 3 jours de paix."), true);
 		boolean voleur = false;
 		for (int i = 0; i < Math.min(4, troupe.size()); i++) {
 			FennecEntity f = troupe.get(i);
