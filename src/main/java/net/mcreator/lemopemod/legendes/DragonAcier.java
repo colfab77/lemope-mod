@@ -93,7 +93,7 @@ public class DragonAcier extends DragonLegendaire {
 
 	@Override
 	protected double vitesseVol() {
-		return 1.85;
+		return 2.6; // le plus rapide des dragons en vol (52 blocs/s), bien plus vite qu'a pied
 	}
 
 	@Override
@@ -160,7 +160,7 @@ public class DragonAcier extends DragonLegendaire {
 			this.rotationYawHead = this.rotationYaw;
 		}
 		this.fallDistance = 0;
-		double v = e == 2 ? 2.4 : vole() ? 2.2 : 1.5;
+		double v = e == 2 ? 3.4 : vole() ? 3.1 : 1.5;
 		Vector3d m = d.scale(v);
 		if (e == 1 && !vole())
 			m = new Vector3d(m.x, this.getMotion().y - 0.08, m.z);

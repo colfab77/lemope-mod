@@ -49,10 +49,13 @@ public class DragonDore extends DragonSable {
 		return this.getBoundingBox().grow(16, 4, 16);
 	}
 
-	/** Il ne se pose jamais : ses ailes geantes le portent sur l'air chaud du desert. */
+	/**
+	 * Il ne se pose jamais : ses ailes geantes le portent sur l'air chaud du desert. Sauf quand son maitre lui dit
+	 * de rester ici (couche, baguette ou Baton du Dompteur) : il descend se poser au sol pour qu'on puisse monter dessus.
+	 */
 	@Override
 	protected boolean volPermanent() {
-		return true;
+		return !(isTamed() && getMode() == RESTER && !this.isBeingRidden());
 	}
 
 	@Override
