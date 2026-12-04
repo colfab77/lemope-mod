@@ -580,7 +580,7 @@ def tenir(m, prise):
     """Oriente les os 'arme' et 'arme_g' (les animations s'ajoutent a cette pose de repos)."""
     for nom, r in zip(('arme', 'arme_g'), prise):
         if r:
-            m.by_name[nom].rotation[0] += r
+            m.by_name[nom].rotation[0] -= r  # vers l'avant (la bete regarde vers -Z)
 
 
 def build(rang, conf=''):

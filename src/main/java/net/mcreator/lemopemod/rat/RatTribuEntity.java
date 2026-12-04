@@ -534,6 +534,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 				: id == ANIM_CRI ? "cri" : null;
 		if (nom != null) {
 			this.speciale = nom;
+			this.joue = ""; // relancer l'animation meme si c'est la meme qu'avant (tirs rapproches)
 			this.specialeFin = this.ticksExisted + dureeSpeciale(id);
 		} else
 			super.handleStatusUpdate(id);

@@ -30,7 +30,7 @@ public class ReinedessquelettesModelProcedure extends AnimatedGeoModel<Reinedess
 	@Override
 	public void setCustomAnimations(ReinedessquelettesEntity.CustomEntity animatable, int instanceId, AnimationEvent animationEvent) {
 		super.setCustomAnimations(animatable, instanceId, animationEvent);
-		IBone head = this.getAnimationProcessor().getBone("head");
+		IBone head = this.getAnimationProcessor().getBone("Head"); if (head == null) return;
 		EntityModelData extraData = (EntityModelData) animationEvent.getExtraDataOfType(EntityModelData.class).get(0);
 		AnimationData manager = animatable.getFactory().getOrCreateAnimationData(instanceId);
 		head.setRotationX(head.getRotationX() + extraData.headPitch * ((float) Math.PI / 180F));

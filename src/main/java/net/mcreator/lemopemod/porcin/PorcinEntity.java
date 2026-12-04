@@ -193,9 +193,35 @@ public abstract class PorcinEntity extends RatTribuEntity {
 			this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, 40, 20F));
 		}
 
+		/** Le projectile part quand le bras se detend dans l'animation « tir » (0,5 s apres le debut). */
+		private static final int DETENTE = 10;
+		private LivingEntity viseeLancer;
+		private int lancerDans;
+
 		@Override
 		public void attackEntityWithRangedAttack(LivingEntity cible, float distance) {
 			this.world.setEntityState(this, ANIM_TIR);
+			this.viseeLancer = cible;
+			this.lancerDans = DETENTE;
+		}
+
+		@Override
+		protected int dureeSpeciale(byte id) {
+			return id == ANIM_TIR ? 28 : super.dureeSpeciale(id);
+		}
+
+		@Override
+		public void livingTick() {
+			super.livingTick();
+			if (this.world.isRemote || this.lancerDans <= 0 || --this.lancerDans > 0)
+				return;
+			LivingEntity cible = this.viseeLancer;
+			this.viseeLancer = null;
+			if (cible != null && cible.isAlive() && this.isAlive())
+				lancer(cible);
+		}
+
+		private void lancer(LivingEntity cible) {
 			int n = getConfig() == 0 ? 1 : 3;
 			for (int i = 0; i < n; i++) {
 				ArrowEntity a = new ArrowEntity(this.world, this);
