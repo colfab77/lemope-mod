@@ -364,6 +364,9 @@ public class DesertBetes {
 			return sauvage() && distance > 128 * 128;
 		}
 
+		/** Decalage du poste de pilotage vers la gauche du char (6,5 pixels du modele, voir outils/fennecs/char.py). */
+		static final double SIEGE_DECALE = 6.5 / 16.0;
+
 		@Override
 		protected double siege() {
 			return 0.22D;
@@ -381,8 +384,10 @@ public class DesertBetes {
 			int i = this.getPassengers().indexOf(passager);
 			float r = this.renderYawOffset * ((float) Math.PI / 180F);
 			double avance = i == 0 ? -0.38D : -0.88D;
-			passager.setPosition(this.getPosX() - MathHelper.sin(r) * avance, this.getPosY() + this.getMountedYOffset() + passager.getYOffset(),
-					this.getPosZ() + MathHelper.cos(r) * avance);
+			// le pilote est assis sur le poste decale a gauche (la voile ne lui coupe plus la vue) ; le passager reste au milieu
+			double cote = i == 0 ? SIEGE_DECALE : 0;
+			passager.setPosition(this.getPosX() - MathHelper.sin(r) * avance + MathHelper.cos(r) * cote,
+					this.getPosY() + this.getMountedYOffset() + passager.getYOffset(), this.getPosZ() + MathHelper.cos(r) * avance + MathHelper.sin(r) * cote);
 		}
 
 		/** Vite sur le sable (le vent des dunes), lent ailleurs. */
