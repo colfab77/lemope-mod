@@ -925,3 +925,8 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   - les montures du clan ne se montent plus et ne s'apprivoisent plus : essayer, c'est un vol, le clan attaque. On les achète au marchand (une bête achetée est à toi en sortant de la cage) ;
   - rançon : effet « Paix des fennecs » qui montre les 3 jours de paix ; message plus clair (5 émeraudes en main, clic droit).
 - GitHub : les .jar compilés ne sont plus gardés que 7 jours (l'espace était plein).
+
+## Caméra des montures et poste du char
+
+- **Caméra** : sur une grande monture (dragons, grand vautour, papillons géants, mammouths…), la vue F5 recule selon la taille de la bête (jusqu'à 14 blocs de plus, les murs l'arrêtent toujours). En 1re personne, la caméra monte un peu pour voir par-dessus la tête de la bête, sans bouger le modèle du joueur.
+- **Char des sables** (et chars pirates) : le poste de pilotage est décalé à gauche, sur un plancher en débord ; la voile ne coupe plus la vue du pilote. Le passager reste au milieu.
