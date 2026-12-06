@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:grappe_raisin"
+    },
+    {
+      "item": "lemopemodv2:grappe_raisin"
+    },
+    {
+      "item": "lemopemodv2:grappe_raisin"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:jus_raisin",
+    "count": 1
+  }
+}

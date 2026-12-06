@@ -1,0 +1,7 @@
+{
+  "parent": "block/template_farmland",
+  "textures": {
+    "dirt": "lemopemodv2:blocks/cultures/terreau",
+    "top": "lemopemodv2:blocks/cultures/terreau_laboure"
+  }
+}

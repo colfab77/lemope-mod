@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:fraise"
+    },
+    {
+      "item": "lemopemodv2:fraise"
+    },
+    {
+      "item": "lemopemodv2:fraise"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:confiture_fraise",
+    "count": 1
+  }
+}

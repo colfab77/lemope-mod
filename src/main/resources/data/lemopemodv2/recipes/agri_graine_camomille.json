@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:fleur_camomille"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_camomille",
+    "count": 2
+  }
+}

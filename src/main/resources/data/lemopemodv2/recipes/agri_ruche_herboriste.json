@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "FFF",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "F": {
+      "tag": "minecraft:small_flowers"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:ruche_herboriste",
+    "count": 1
+  }
+}

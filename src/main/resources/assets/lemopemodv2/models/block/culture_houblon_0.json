@@ -1,0 +1,7 @@
+{
+  "parent": "block/crop",
+  "textures": {
+    "crop": "lemopemodv2:blocks/cultures/houblon_0",
+    "particle": "lemopemodv2:blocks/cultures/houblon_0"
+  }
+}

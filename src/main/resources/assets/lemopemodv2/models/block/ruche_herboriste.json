@@ -1,0 +1,8 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "top": "lemopemodv2:blocks/cultures/ruche_haut",
+    "front": "lemopemodv2:blocks/cultures/ruche_face",
+    "side": "lemopemodv2:blocks/cultures/ruche_cote"
+  }
+}

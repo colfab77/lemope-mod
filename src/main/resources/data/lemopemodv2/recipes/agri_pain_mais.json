@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "lemopemodv2:epi_mais"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:pain_mais",
+    "count": 1
+  }
+}

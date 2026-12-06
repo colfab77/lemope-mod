@@ -957,3 +957,20 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
 - Le squelette fermier sait planter et récolter les nouvelles plantes.
 - Nouveau chapitre « Agriculture » dans le guide (croisements, qualités, plats, élixirs).
 - Outils : `outils/agriculture/` (dessins des plantes et objets, `fabriquer.py`, `apercus.py`).
+
+## Agriculture, 2e partie : le potager et l'herboristerie
+- **15 plantes du potager** (4 stades) : fraisier, myrtillier, oignon, ail, chou, maïs, haricot, radis, orge, cotonnier, lin, camomille,
+  et par croisement théier (camomille + menthe), houblon (orge + chèvrefeuille), vigne (myrtille + fraise).
+- **Cuisine** : confiture, tarte aux myrtilles, soupe à l'oignon, pain à l'ail, soupe au chou, pop-corn (four), pain de maïs, cassoulet,
+  salade de radis, galette d'orge, riz sauté, tisane de camomille, thé, jus de raisin. Coton et lin : ficelle, laine, toile.
+  Nouvelles recettes pour la bière (orge + houblon), la tarte aux fraises et le coq au vin (raisin).
+- **Outils** : faucille (récolte 3x3), arrosoir (20 arrosages 3x3), sac de graines (range les graines avec leurs qualités, sème en 3x3),
+  herbier (note les 39 plantes ramassées, par joueur).
+- **Engrais des peuples** (un stade + une qualité, max 6) : fumier (montures, vaches, chevaux), cendre de dragon (dragons légendaires),
+  compost verdoyant (feuilles + poudre d'os), guano de rat (rats).
+- **Terreau fertile** : terre + compost ; à la houe, toujours humide, incassable en sautant, plantes du mod 1,5 fois plus rapides.
+- **Ruche d'herboriste** : avec 3 fleurs/plantes autour, se remplit de miel (fleurs, lavande ou arcanique selon les plantes) et fait pousser les cultures voisines.
+- **Alambic d'herboriste** (sur un feu) : distille les plantes en essences de vie, feu, givre, arcane, ombre (ingrédients de magie).
+- **Chaudron d'herboriste** (sur un feu, rempli d'eau) : 3 ingrédients, 3 doses. Les élixirs (sauge, belladone, givre, arcanique, dragon)
+  se font maintenant ici, plus le nouveau philtre de vie.
+- Graines, engrais et récoltes dans les coffres des villages, donjons, mines, épaves, avant-postes et manoirs.

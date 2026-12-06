@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:fibre_lin"
+    },
+    {
+      "item": "lemopemodv2:fibre_lin"
+    },
+    {
+      "item": "lemopemodv2:fibre_lin"
+    }
+  ],
+  "result": {
+    "item": "minecraft:string",
+    "count": 2
+  }
+}

@@ -20,7 +20,23 @@ public enum Espece {
 	BELLADONE("belladone", "Belladone", "baie_belladone", 2, 0, 1, 3),
 	LYS_GIVRE("lys_givre", "Lys de givre", "petale_givre", 2, 6, 1, 2),
 	ORCHIDEE("orchidee", "Orchidée arcanique", "pollen_arcanique", 3, 9, 1, 2),
-	ROSE_DRAGON("rose_dragon", "Rose-dragon", "petale_ecarlate", 3, 5, 1, 2);
+	ROSE_DRAGON("rose_dragon", "Rose-dragon", "petale_ecarlate", 3, 5, 1, 2),
+	// --- le potager (2e lot) : plantes de tous les jours
+	FRAISE("fraise", "Fraise", "fraise", 1, 0, 2, 4),
+	MYRTILLE("myrtille", "Myrtille", "myrtille", 1, 0, 2, 4),
+	OIGNON("oignon", "Oignon", "oignon", 1, 0, 1, 3),
+	AIL("ail", "Ail", "gousse_ail", 1, 0, 2, 4),
+	CHOU("chou", "Chou", "chou", 1, 0, 1, 1),
+	MAIS("mais", "Maïs", "epi_mais", 1, 0, 1, 3),
+	HARICOT("haricot", "Haricot", "haricots", 1, 0, 2, 4),
+	RADIS("radis", "Radis", "radis", 1, 0, 1, 3),
+	ORGE("orge", "Orge", "orge", 1, 0, 2, 3),
+	COTON("coton", "Coton", "coton", 1, 0, 1, 3),
+	LIN("lin", "Lin", "fibre_lin", 1, 0, 2, 4),
+	CAMOMILLE("camomille", "Camomille", "fleur_camomille", 1, 0, 1, 3),
+	THE("the", "Théier", "feuille_the", 2, 0, 2, 4),
+	HOUBLON("houblon", "Houblon", "cone_houblon", 2, 0, 1, 3),
+	RAISIN("raisin", "Vigne", "grappe_raisin", 2, 0, 1, 3);
 
 	public final String id;
 	public final String nom;

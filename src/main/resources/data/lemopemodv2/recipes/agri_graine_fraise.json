@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:fraise"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_fraise",
+    "count": 2
+  }
+}

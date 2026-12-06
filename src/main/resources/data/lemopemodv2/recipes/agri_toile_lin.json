@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "lemopemodv2:fibre_lin"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:toile_lin",
+    "count": 1
+  }
+}

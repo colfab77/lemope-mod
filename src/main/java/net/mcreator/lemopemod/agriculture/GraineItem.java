@@ -34,34 +34,44 @@ public class GraineItem extends Item {
 	@Override
 	public ActionResultType onItemUse(ItemUseContext ctx) {
 		World w = ctx.getWorld();
-		BlockPos pos = ctx.getPos();
-		BlockState s = w.getBlockState(pos);
-		BlockPos cible;
-		boolean tuteur;
-		if (s.getBlock() instanceof TuteurBlock) {
-			if (s.get(TuteurBlock.CROISE))
-				return ActionResultType.FAIL; // on ne seme pas sur un tuteur croise : il attend un croisement
-			cible = pos;
-			tuteur = true;
-		} else if (s.getBlock() instanceof FarmlandBlock && ctx.getFace() == Direction.UP && w.isAirBlock(pos.up())) {
-			cible = pos.up();
-			tuteur = false;
-		} else
-			return ActionResultType.PASS;
-		if (espece.bloc() == null)
+		BlockState s = w.getBlockState(ctx.getPos());
+		if (s.getBlock() instanceof TuteurBlock && s.get(TuteurBlock.CROISE))
+			return ActionResultType.FAIL; // on ne seme pas sur un tuteur croise : il attend un croisement
+		if (!peutPlanter(w, ctx.getPos(), ctx.getFace()))
 			return ActionResultType.PASS;
 		if (!w.isRemote) {
-			w.setBlockState(cible, espece.bloc().getDefaultState().with(PlanteBlock.TUTEUR, tuteur), 3);
-			TileEntity te = w.getTileEntity(cible);
-			if (te instanceof PlanteTE) {
-				((PlanteTE) te).stats = Stats.de(ctx.getItem());
-				te.markDirty();
-			}
-			w.playSound(null, cible, SoundEvents.ITEM_CROP_PLANT, SoundCategory.BLOCKS, 1f, 1f);
+			planter(w, ctx.getPos(), ctx.getFace(), ctx.getItem());
 			if (ctx.getPlayer() == null || !ctx.getPlayer().abilities.isCreativeMode)
 				ctx.getItem().shrink(1);
 		}
 		return ActionResultType.func_233537_a_(w.isRemote);
+	}
+
+	/** On peut semer en cliquant sur une terre labouree (face du haut, air au-dessus) ou sur un tuteur simple. */
+	public static boolean peutPlanter(World w, BlockPos pos, Direction face) {
+		BlockState s = w.getBlockState(pos);
+		if (s.getBlock() instanceof TuteurBlock)
+			return !s.get(TuteurBlock.CROISE);
+		return s.getBlock() instanceof FarmlandBlock && face == Direction.UP && w.isAirBlock(pos.up());
+	}
+
+	/** Seme la graine (sans la retirer de la pile). Vrai si la plante a ete posee. */
+	public static boolean planter(World w, BlockPos pos, Direction face, ItemStack graine) {
+		if (!(graine.getItem() instanceof GraineItem) || !peutPlanter(w, pos, face))
+			return false;
+		Espece e = ((GraineItem) graine.getItem()).espece;
+		if (e.bloc() == null)
+			return false;
+		boolean tuteur = w.getBlockState(pos).getBlock() instanceof TuteurBlock;
+		BlockPos cible = tuteur ? pos : pos.up();
+		w.setBlockState(cible, e.bloc().getDefaultState().with(PlanteBlock.TUTEUR, tuteur), 3);
+		TileEntity te = w.getTileEntity(cible);
+		if (te instanceof PlanteTE) {
+			((PlanteTE) te).stats = Stats.de(graine);
+			te.markDirty();
+		}
+		w.playSound(null, cible, SoundEvents.ITEM_CROP_PLANT, SoundCategory.BLOCKS, 1f, 1f);
+		return true;
 	}
 
 	@Override

@@ -1,0 +1,7 @@
+{
+  "parent": "block/crop",
+  "textures": {
+    "crop": "lemopemodv2:blocks/cultures/radis_1",
+    "particle": "lemopemodv2:blocks/cultures/radis_1"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:haricots"
+    },
+    {
+      "item": "lemopemodv2:haricots"
+    },
+    {
+      "item": "lemopemodv2:oignon"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:cassoulet",
+    "count": 1
+  }
+}

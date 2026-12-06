@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:gousse_ail"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_ail",
+    "count": 2
+  }
+}

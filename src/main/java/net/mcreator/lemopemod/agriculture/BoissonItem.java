@@ -25,6 +25,13 @@ import java.util.List;
 public class BoissonItem extends Item {
 	private final Supplier<EffectInstance>[] effets;
 	private final String description;
+	private int faim;
+
+	/** La boisson nourrit aussi (miels, jus). */
+	public BoissonItem nourrit(int faim) {
+		this.faim = faim;
+		return this;
+	}
 
 	@SafeVarargs
 	public BoissonItem(String nom, Item.Properties p, String description, Supplier<EffectInstance>... effets) {
@@ -55,6 +62,8 @@ public class BoissonItem extends Item {
 		if (!w.isRemote)
 			for (Supplier<EffectInstance> s : effets)
 				e.addPotionEffect(s.get());
+		if (faim > 0 && e instanceof PlayerEntity)
+			((PlayerEntity) e).getFoodStats().addStats(faim, 0.6f);
 		boolean creatif = e instanceof PlayerEntity && ((PlayerEntity) e).abilities.isCreativeMode;
 		if (creatif)
 			return stack;
