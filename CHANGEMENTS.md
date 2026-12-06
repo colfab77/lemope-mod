@@ -1022,3 +1022,17 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
   Galop macabre (hampe en vertèbres, rondelle de fer runique), Les Jumelles Trancheuses (lames d'obsidienne au fil incandescent, garde en or terni).
 - Nouvelles textures pour 3 armures : squelettique de base, squelettique, guerrier nécromancien (fer noirci, ornements d'os, rune au plastron).
 - Outils : `outils/armes_armures/` (aperçus, peinture 3D des textures, planches avant/après).
+
+## Peuple des elfes de la Sylve (1re étape)
+- 5 rangs (onglet « Elfes de la Sylve ») : Sentinelle des Sylves (archère, arc de bois vivant), Gardien des Ronces (armure et écu d'écorce,
+  lame-feuille, pare souvent, ronces qui empoisonnent), Semeuse (druidesse de la plante : racines qui clouent au sol, soigne les siens),
+  Chevalier-Cerf (heaume à bois de cerf, lance, toujours sur sa biche), la Dame de la Sylve (souveraine, 200 PV, couronne de bois fleuris :
+  à mi-vie, deux Gardiens sortent du sol).
+- 4 pelages = les 4 saisons (printemps, été, automne, hiver) : tout un bois (région de 128 blocs) a la même saison.
+- Neutres : ils n'attaquent jamais le joueur les premiers, mais chassent les monstres. Frapper un elfe met tous les elfes autour contre soi.
+- Lien avec l'agriculture : hors combat, la Semeuse fait pousser les cultures, pousses et plantes du mod autour d'elle ; elle laisse des graines.
+- Biche des Sylves : monture (4 robes, la blanche est rare). Apprivoisement avec des fruits (pomme, baies, carottes, fruits du mod), jamais de viande.
+  Selle, puis coffre : caparaçon et sacoches. Sprint = galop. Une biche sellée appartient aux elfes.
+- Apparition : forêts de fleurs (plus souvent), forêts de bouleaux, forêts et forêts sombres (rarement), de jour comme de nuit.
+- Magie : les elfes donnent parfois un parchemin ancien de la plante ; la Dame donne la page « Éveil de la forêt ».
+- Outils : `outils/elfes/` (modèles, textures, animations, aperçus).

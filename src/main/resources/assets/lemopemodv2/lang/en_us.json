@@ -1054,5 +1054,18 @@
   "item.lemopemodv2.grimoire_glace": "Grimoire de la glace",
   "item.lemopemodv2.parchemin_glace": "Parchemin de la glace",
   "item.lemopemodv2.parchemin_ancien_glace": "Parchemin ancien de la glace",
-  "item.lemopemodv2.cristal_givre": "Cristal de givre"
+  "item.lemopemodv2.cristal_givre": "Cristal de givre",
+  "entity.lemopemodv2.elfe_sentinelle": "Sentinelle des Sylves",
+  "item.lemopemodv2.elfe_sentinelle_spawn_egg": "Oeuf d'apparition : Sentinelle des Sylves",
+  "entity.lemopemodv2.elfe_gardien": "Gardien des Ronces",
+  "item.lemopemodv2.elfe_gardien_spawn_egg": "Oeuf d'apparition : Gardien des Ronces",
+  "entity.lemopemodv2.elfe_semeuse": "Semeuse de la Sylve",
+  "item.lemopemodv2.elfe_semeuse_spawn_egg": "Oeuf d'apparition : Semeuse de la Sylve",
+  "entity.lemopemodv2.elfe_chevalier": "Chevalier-Cerf",
+  "item.lemopemodv2.elfe_chevalier_spawn_egg": "Oeuf d'apparition : Chevalier-Cerf",
+  "entity.lemopemodv2.elfe_dame": "La Dame de la Sylve",
+  "item.lemopemodv2.elfe_dame_spawn_egg": "Oeuf d'apparition : La Dame de la Sylve",
+  "entity.lemopemodv2.biche_sylve": "Biche des Sylves",
+  "item.lemopemodv2.biche_sylve_spawn_egg": "Oeuf d'apparition : Biche des Sylves",
+  "itemGroup.tabelfes_sylve": "Elfes de la Sylve"
 }
