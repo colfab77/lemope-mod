@@ -20,6 +20,8 @@ jobs:
       - name: Compiler
         run: gradle build --no-daemon --stacktrace
       - name: Mettre le .jar a disposition
+        # si l'espace GitHub des .jar est plein, la compilation reste reussie
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: lemope-mod-jar
