@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:petale_givre"
+    },
+    {
+      "item": "lemopemodv2:petale_givre"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:elixir_givre",
+    "count": 1
+  }
+}

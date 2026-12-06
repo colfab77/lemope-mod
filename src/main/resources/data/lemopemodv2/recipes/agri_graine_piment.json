@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:piment_braise"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_piment",
+    "count": 2
+  }
+}

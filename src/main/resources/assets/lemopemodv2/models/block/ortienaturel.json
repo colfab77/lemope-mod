@@ -1,7 +1,7 @@
 {
-  "parent": "block/cross",
+  "parent": "block/crop",
   "textures": {
-    "cross": "lemopemodv2:blocks/ortie_phase2",
-    "particle": "lemopemodv2:blocks/ortie_phase2"
+    "crop": "lemopemodv2:blocks/cultures/ortie_2",
+    "particle": "lemopemodv2:blocks/cultures/ortie_2"
   }
 }

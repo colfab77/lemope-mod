@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:tomate"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_tomate",
+    "count": 2
+  }
+}

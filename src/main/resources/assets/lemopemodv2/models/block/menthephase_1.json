@@ -1,7 +1,7 @@
 {
-  "parent": "block/cross",
+  "parent": "block/crop",
   "textures": {
-    "cross": "lemopemodv2:blocks/menthe_phase1",
-    "particle": "lemopemodv2:blocks/menthe_phase1"
+    "crop": "lemopemodv2:blocks/cultures/menthe_1",
+    "particle": "lemopemodv2:blocks/cultures/menthe_1"
   }
 }

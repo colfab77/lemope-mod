@@ -1,7 +1,7 @@
 {
   "parent": "block/cross",
   "textures": {
-    "cross": "lemopemodv2:blocks/picenli_phase_0",
-    "particle": "lemopemodv2:blocks/picenli_phase_0"
+    "cross": "lemopemodv2:blocks/cultures/picenli_0",
+    "particle": "lemopemodv2:blocks/cultures/picenli_0"
   }
 }

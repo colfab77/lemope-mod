@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "lemopemodv2:items/bolle_de_riz"
+    "layer0": "lemopemodv2:items/cultures/rizbolle"
   }
 }

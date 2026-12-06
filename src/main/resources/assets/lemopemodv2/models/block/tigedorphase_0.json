@@ -1,7 +1,7 @@
 {
   "parent": "block/cross",
   "textures": {
-    "cross": "lemopemodv2:blocks/tige_dor_phase0",
-    "particle": "lemopemodv2:blocks/tige_dor_phase0"
+    "cross": "lemopemodv2:blocks/cultures/tige_or_0",
+    "particle": "lemopemodv2:blocks/cultures/tige_or_0"
   }
 }

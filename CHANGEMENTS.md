@@ -930,3 +930,21 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 
 - **Caméra** : sur une grande monture (dragons, grand vautour, papillons géants, mammouths…), la vue F5 recule selon la taille de la bête (jusqu'à 14 blocs de plus, les murs l'arrêtent toujours). En 1re personne, la caméra monte un peu pour voir par-dessus la tête de la bête, sans bouger le modèle du joueur.
 - **Char des sables** (et chars pirates) : le poste de pilotage est décalé à gauche, sur un plancher en débord ; la voile ne coupe plus la vue du pilote. Le passager reste au milieu.
+
+## Agriculture façon Agricraft
+- **10 nouvelles plantes** (4 stades chacune), onglet créatif « Agriculture » :
+  - de base (graines en arrachant les herbes hautes, selon le biome) : avoine dorée, tomate rubis, lavande, piment de braise ;
+  - hybrides (croisement) : courge lanterne (éclaire quand elle est mûre), sauge d'argent, belladone, lys de givre ;
+  - rares (croisement d'hybrides) : orchidée arcanique, rose-dragon.
+- **Graines à qualités** (Vigueur, Récolte, Résistance, de 1 à 10), visibles dans l'infobulle : pousse plus vite, récolte plus grosse, qualités mieux transmises.
+- **Tuteur** (2 bâtons) : posé sur une terre labourée ; un 2e tuteur dessus le rend « croisé ». Entre deux plantes mûres, une pousse y naît :
+  copie d'un parent (souvent meilleure) ou nouvelle espèce si le duo est une recette. Accroupi main vide : on retire la croix.
+- **Loupe d'herboriste** : clic droit sur une plante (stade, qualités) ou sur un tuteur croisé (ce qu'il peut donner).
+- Clic droit sur une plante mûre : on cueille, elle repart du premier stade. On la casse pour récupérer sa graine.
+- Plats (pain et bouillie d'avoine, soupe de tomate, chili de braise, soupe de courge) et 6 tisanes/élixirs à boire.
+- **Plantes déjà présentes redessinées** (mêmes blocs, rien ne se perd dans les mondes existants) : ortie, mandragore, chèvrefeuille,
+  fleur de lune, fleur d'étoile, gingembre, menthe, pissenlit, plante du dragon, riz, tige d'or, salade, plantain, et leurs ~40 objets.
+  Noms corrigés (« Fleur d'étoile », « Pissenlit »...).
+- Le squelette fermier sait planter et récolter les nouvelles plantes.
+- Nouveau chapitre « Agriculture » dans le guide (croisements, qualités, plats, élixirs).
+- Outils : `outils/agriculture/` (dessins des plantes et objets, `fabriquer.py`, `apercus.py`).

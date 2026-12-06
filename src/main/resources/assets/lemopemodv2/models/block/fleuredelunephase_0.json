@@ -1,7 +1,7 @@
 {
   "parent": "block/cross",
   "textures": {
-    "cross": "lemopemodv2:blocks/fleure_de_lune_phase0",
-    "particle": "lemopemodv2:blocks/fleure_de_lune_phase0"
+    "cross": "lemopemodv2:blocks/cultures/fleur_lune_0",
+    "particle": "lemopemodv2:blocks/cultures/fleur_lune_0"
   }
 }

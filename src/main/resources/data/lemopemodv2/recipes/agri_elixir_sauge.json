@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:feuille_sauge"
+    },
+    {
+      "item": "lemopemodv2:feuille_sauge"
+    },
+    {
+      "item": "lemopemodv2:feuille_sauge"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:elixir_sauge",
+    "count": 1
+  }
+}

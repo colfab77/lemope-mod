@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "lemopemodv2:items/potion_de_fleure_de_lune"
+    "layer0": "lemopemodv2:items/cultures/potiondefleurdelune"
   }
 }
