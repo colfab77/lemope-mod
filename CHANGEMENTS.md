@@ -1022,3 +1022,14 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
   Galop macabre (hampe en vertèbres, rondelle de fer runique), Les Jumelles Trancheuses (lames d'obsidienne au fil incandescent, garde en or terni).
 - Nouvelles textures pour 3 armures : squelettique de base, squelettique, guerrier nécromancien (fer noirci, ornements d'os, rune au plastron).
 - Outils : `outils/armes_armures/` (aperçus, peinture 3D des textures, planches avant/après).
+
+## Le peuple des Grues de lumière (les Gruidés)
+Grands échassiers nobles, maîtres de la magie de lumière. Plumage blanc (rose pour le flamant), robes blanches brodées
+d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs dans l'onglet « Grues de lumière ».
+- **Cuivre (le peuple)** : Lancier de Cuivre (héron à aigrettes, longue lance), Scribe de Cuivre (ibis, trait de lumière, soigne les siens).
+- **Argent (la noblesse)** : Gardien d'Argent (cigogne, écu au soleil et glaive), Oracle d'Argent (flamant, halo, lance solaire, égide dorée sur les siens).
+- **Or (la haute cour)** : Paladin d'Or (grue royale couronnée, grande épée, éclat solaire à chaque coup),
+  le Souverain de l'Aube (grande grue blanche, soleil d'or dans le dos, colonne de jugement, soigne la colonie).
+- Neutres envers le joueur ; ils chassent les morts-vivants à vue (dégâts doublés, feu). Toute la colonie défend celui qu'on frappe.
+- 4 plumages par rang (neige, ivoire, perle, aurore). Butin : essence solaire, et parfois un cristal d'aube pour la haute cour.
+- Modèles, textures et animations : `python3 outils/grues/fabriquer.py` ; aperçus : `outils/grues/voir.py`.

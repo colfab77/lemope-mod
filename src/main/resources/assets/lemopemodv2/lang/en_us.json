@@ -1054,5 +1054,18 @@
   "item.lemopemodv2.grimoire_glace": "Grimoire de la glace",
   "item.lemopemodv2.parchemin_glace": "Parchemin de la glace",
   "item.lemopemodv2.parchemin_ancien_glace": "Parchemin ancien de la glace",
-  "item.lemopemodv2.cristal_givre": "Cristal de givre"
+  "item.lemopemodv2.cristal_givre": "Cristal de givre",
+  "entity.lemopemodv2.grue_heron_lancier": "Lancier de Cuivre",
+  "item.lemopemodv2.grue_heron_lancier_spawn_egg": "Oeuf d'apparition : Lancier de Cuivre",
+  "entity.lemopemodv2.grue_ibis_scribe": "Scribe de Cuivre",
+  "item.lemopemodv2.grue_ibis_scribe_spawn_egg": "Oeuf d'apparition : Scribe de Cuivre",
+  "entity.lemopemodv2.grue_cigogne_gardien": "Gardien d'Argent",
+  "item.lemopemodv2.grue_cigogne_gardien_spawn_egg": "Oeuf d'apparition : Gardien d'Argent",
+  "entity.lemopemodv2.grue_flamant_oracle": "Oracle d'Argent",
+  "item.lemopemodv2.grue_flamant_oracle_spawn_egg": "Oeuf d'apparition : Oracle d'Argent",
+  "entity.lemopemodv2.grue_paladin": "Paladin d'Or",
+  "item.lemopemodv2.grue_paladin_spawn_egg": "Oeuf d'apparition : Paladin d'Or",
+  "entity.lemopemodv2.grue_souverain": "Le Souverain de l'Aube",
+  "item.lemopemodv2.grue_souverain_spawn_egg": "Oeuf d'apparition : Le Souverain de l'Aube",
+  "itemGroup.tabgrues_lumiere": "Grues de lumière"
 }
