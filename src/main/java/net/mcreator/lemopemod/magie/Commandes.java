@@ -88,6 +88,49 @@ public final class Commandes {
 				MagieJoueur.apprendre(p, s);
 			}
 			return MagieJoueur.lancer(p, s) ? 1 : 0;
-		}))));
+		}))).then(Commands.literal("essai").executes(ctx -> essai(ctx.getSource()))));
+	}
+
+	/**
+	 * Essai automatique (aussi depuis la console du serveur) : un faux joueur lance les 90 sorts devant un zombie,
+	 * et on compte les sorts qui plantent. Sert au test du serveur sur GitHub.
+	 */
+	private static int essai(CommandSource src) {
+		ServerWorld w = src.getServer().getWorld(net.minecraft.world.World.OVERWORLD);
+		net.minecraftforge.common.util.FakePlayer fp = net.minecraftforge.common.util.FakePlayerFactory.get(w,
+				new com.mojang.authlib.GameProfile(java.util.UUID.fromString("6c656d6f-7065-6d61-6769-650000000001"), "[MagieEssai]"));
+		if (fp.connection == null)
+			fp.connection = new net.minecraft.network.play.ServerPlayNetHandler(src.getServer(),
+					new net.minecraft.network.NetworkManager(net.minecraft.network.PacketDirection.CLIENTBOUND), fp);
+		int ok = 0, refus = 0, plantes = 0;
+		StringBuilder erreurs = new StringBuilder();
+		for (Sort s : Sort.TOUS) {
+			fp.setPositionAndRotation(0.5, 201, 0.5, 0, 10);
+			fp.setHealth(fp.getMaxHealth());
+			net.minecraft.entity.monster.ZombieEntity z = net.minecraft.entity.EntityType.ZOMBIE.create(w);
+			if (z != null) {
+				z.setPositionAndRotation(0.5, 201, 6.5, 180, 0);
+				w.addEntity(z);
+			}
+			try {
+				if (Sorts.lancer(new Ctx(fp, s, 1F)))
+					ok++;
+				else
+					refus++;
+			} catch (Throwable t) {
+				plantes++;
+				StackTraceElement[] st = t.getStackTrace();
+				erreurs.append(" | ").append(s.name()).append(": ").append(t).append(st.length > 0 ? " @ " + st[0] : "");
+				org.apache.logging.log4j.LogManager.getLogger("lemope-magie").error("Sort " + s.name() + " a plante", t);
+			}
+			if (z != null)
+				z.remove();
+		}
+		fp.abilities.allowFlying = false;
+		fp.abilities.isFlying = false;
+		String r = "MAGIE_ESSAI lances=" + ok + " refuses=" + refus + " plantes=" + plantes + erreurs;
+		org.apache.logging.log4j.LogManager.getLogger("lemope-magie").info(r);
+		src.sendFeedback(new StringTextComponent(r), false);
+		return plantes == 0 ? 1 : 0;
 	}
 }

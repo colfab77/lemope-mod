@@ -69,6 +69,11 @@ jobs:
                     'execute if block 9 201 9 lemopemodv2:pousse_cerisier',
                     'setblock 10 201 10 lemopemodv2:feuilles_oranger[fruit=3,persistent=true]', 'loot spawn 0 203 0 mine 10 201 10']:
               cmd(c)
+          # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
+          cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')
+          cmd('magie essai')
+          time.sleep(30)
+          cmd('kill @e[type=lemopemodv2:sort_elementaire]')
           cmd('stop')
           PY
           sed -i 's/^          //' rcon.py
@@ -76,6 +81,8 @@ jobs:
           sleep 10
           echo "=== LOG DU SERVEUR (extraits) ==="
           grep -n -i "exception\|ERROR\]\|Exception loading" serveur.log | tail -40
+          echo "=== MAGIE ==="
+          grep -n "MAGIE_ESSAI\|lemope-magie" serveur.log | head -20
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true
