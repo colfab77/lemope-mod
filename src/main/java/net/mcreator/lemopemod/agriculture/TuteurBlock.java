@@ -36,7 +36,7 @@ import java.util.ArrayList;
  * Le tuteur (les « crop sticks » d'Agricraft) : pose sur une terre labouree. Un deuxieme tuteur le transforme en tuteur croise :
  * entre deux plantes mures, une nouvelle pousse finit par y apparaitre.
  */
-public class TuteurBlock extends Block {
+public class TuteurBlock extends Block implements net.minecraftforge.common.IPlantable {
 	public static final BooleanProperty CROISE = BooleanProperty.create("croise");
 	private static final VoxelShape FORME = Block.makeCuboidShape(2, 0, 2, 14, 13, 14);
 
@@ -50,6 +50,17 @@ public class TuteurBlock extends Block {
 	@Override
 	protected void fillStateContainer(StateContainer.Builder<Block, BlockState> b) {
 		b.add(CROISE);
+	}
+
+	/** Pour la terre labouree, le tuteur compte comme une culture : elle ne se desseche pas en terre sous lui. */
+	@Override
+	public BlockState getPlant(IBlockReader w, BlockPos pos) {
+		return w.getBlockState(pos);
+	}
+
+	@Override
+	public net.minecraftforge.common.PlantType getPlantType(IBlockReader w, BlockPos pos) {
+		return net.minecraftforge.common.PlantType.CROP;
 	}
 
 	@Override

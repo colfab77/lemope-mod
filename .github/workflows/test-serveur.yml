@@ -49,6 +49,18 @@ jobs:
           time.sleep(20)
           for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
               cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
+          # agriculture : plantes, tuteur croise, pousse et recolte
+          for c in ['forceload add 0 0', 'fill -1 199 -1 3 199 3 minecraft:stone', 'fill -1 200 -1 3 200 3 minecraft:farmland[moisture=7]',
+                    'setblock 0 201 1 lemopemodv2:culture_tomate[age=3]', 'setblock 2 201 1 lemopemodv2:culture_tomate[age=3]',
+                    'setblock 1 201 1 lemopemodv2:tuteur[croise=true]', 'setblock 1 201 3 lemopemodv2:culture_avoine',
+                    'setblock 3 201 3 lemopemodv2:tuteur', 'data get block 0 201 1', 'gamerule randomTickSpeed 3000']:
+              cmd(c)
+          time.sleep(15)
+          for c in ['gamerule randomTickSpeed 3', 'execute if block 1 201 1 lemopemodv2:culture_tomate run say AGRI_CROISEMENT_OK',
+                    'execute if block 1 201 3 lemopemodv2:culture_avoine[age=3] run say AGRI_POUSSE_OK',
+                    'execute if block 3 201 3 lemopemodv2:tuteur run say AGRI_TUTEUR_OK', 'data get block 1 201 1',
+                    'loot spawn 0 203 0 mine 0 201 1', 'loot spawn 0 203 0 mine 1 201 3']:
+              cmd(c)
           cmd('stop')
           PY
           sed -i 's/^          //' rcon.py
