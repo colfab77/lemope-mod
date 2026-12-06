@@ -128,8 +128,8 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 	public static class CustomEntity extends CreatureEntity implements IAnimatable {
 		private static final DataParameter<Boolean> VOL = EntityDataManager.createKey(CustomEntity.class, DataSerializers.BOOLEAN);
 		private static final DataParameter<Byte> ACTION = EntityDataManager.createKey(CustomEntity.class, DataSerializers.BYTE);
-		public static final byte RIEN = 0, MORSURE = 1, QUEUE = 2, SOUFFLE = 3, PIQUE = 4, RUGIT = 5, SAISIT = 6;
-		private static final String[] ANIMS = {"", "attack", "tail", "breath", "dive", "roar", "grab"};
+		public static final byte RIEN = 0, MORSURE = 1, QUEUE = 2, SOUFFLE = 3, PIQUE = 4, RUGIT = 5, SAISIT = 6, CORNES = 7, ECRASE = 8;
+		private static final String[] ANIMS = {"", "attack", "tail", "breath", "dive", "roar", "grab", "horns", "stomp"};
 
 		private final AnimationFactory factory = new AnimationFactory(this);
 		/** Cree dans registerGoals (appele par le constructeur de MobEntity, avant les champs de cette classe). */
@@ -272,6 +272,8 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 					|| source == DamageSource.ANVIL || source == DamageSource.DRAGON_BREATH || source == DamageSource.WITHER
 					|| source == DamageSource.IN_WALL || source == DamageSource.CRAMMING || source.getDamageType().equals("witherSkull"))
 				return false;
+			if (!this.world.isRemote && ia != null)
+				amount *= ia.multiplicateurDegats(); // assomme contre un mur : il prend plus cher
 			boolean r = super.attackEntityFrom(source, amount);
 			if (r && !this.world.isRemote)
 				ia.blesse(amount);
@@ -322,7 +324,7 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 				this.actionJouee = a;
 				event.getController().markNeedsReload();
 			}
-			boolean boucle = a == PIQUE || a == SAISIT;
+			boolean boucle = a == PIQUE || a == SAISIT || a == CORNES;
 			event.getController().setAnimation(new AnimationBuilder().addAnimation(ANIMS[a], boucle ? EDefaultLoopTypes.LOOP : EDefaultLoopTypes.PLAY_ONCE));
 			return PlayState.CONTINUE;
 		}

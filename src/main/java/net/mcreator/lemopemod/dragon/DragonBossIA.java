@@ -32,11 +32,13 @@ import java.util.EnumSet;
  * Il decolle en rugissant, tourne en cercle au-dessus du joueur, crache son souffle d'en haut,
  * plonge en pique (le sol explose a l'impact), attrape parfois le joueur pour le lacher de haut,
  * se cache dans les nuages puis s'abat sans prevenir (une ombre d'ames marque l'endroit), et atterrit
- * en ecrasant le sol. A mi-vie, tout va plus vite et frappe plus fort.
+ * en ecrasant le sol. Au sol, il charge cornes baissees (assomme s'il percute un mur), se cabre pour
+ * fendre le sol jusqu'au joueur, et peut le happer pour l'emporter. En vol, il passe aussi en rase-mottes,
+ * griffes en avant. A mi-vie, tout va plus vite et frappe plus fort.
  */
 public class DragonBossIA {
 	private enum Etat {
-		SOL, DECOLLE, VOL, PIQUE_MONTE, PIQUE_DESCEND, NUAGES, ATTERRIT, SAISIE
+		SOL, DECOLLE, VOL, PIQUE_MONTE, PIQUE_DESCEND, NUAGES, ATTERRIT, SAISIE, CHARGE, ETOURDI, ECRASE, RASE
 	}
 
 	private static final String TITRE = "§5Dragon Squelette";
@@ -51,6 +53,15 @@ public class DragonBossIA {
 	private LivingEntity saisi;
 	private float degatsSaisie;
 	private boolean dejaCache;
+	/** Charge cornes en avant : direction fixee au depart. */
+	private Vector3d chargeDir = Vector3d.ZERO;
+	/** Fissure qui court dans le sol apres l'ecrasement. */
+	private int fissureT;
+	private Vector3d fissureOrig = Vector3d.ZERO, fissureDir = Vector3d.ZERO;
+	private final java.util.Set<Integer> fissureTouches = new java.util.HashSet<>();
+	/** Passage en rase-mottes : deja passe sur le joueur ? deja frappe ? */
+	private boolean rasePasse, raseTouche;
+	private Vector3d raseDir = Vector3d.ZERO;
 
 	public DragonBossIA(CustomEntity d) {
 		this.d = d;
@@ -66,6 +77,11 @@ public class DragonBossIA {
 		};
 		g.setMutexFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
 		return g;
+	}
+
+	/** Assomme apres une charge contre un mur : il prend 50 % de degats en plus. */
+	public float multiplicateurDegats() {
+		return etat == Etat.ETOURDI ? 1.5F : 1.0F;
 	}
 
 	private boolean phase2() {
@@ -120,6 +136,8 @@ public class DragonBossIA {
 			souffle(sw, c);
 		if (coupPrevu > 0 && --coupPrevu == 0)
 			coup(sw);
+		if (fissureT > 0)
+			fissure(sw);
 		t++;
 		if (c == null) {
 			lacher();
@@ -188,6 +206,18 @@ public class DragonBossIA {
 			case SAISIE :
 				saisie(sw, c);
 				break;
+			case CHARGE :
+				charge(sw, c);
+				break;
+			case ETOURDI :
+				etourdi(sw);
+				break;
+			case ECRASE :
+				ecrase(sw, c);
+				break;
+			case RASE :
+				rase(sw, c);
+				break;
 		}
 	}
 
@@ -207,7 +237,16 @@ public class DragonBossIA {
 		}
 		if (recharge <= 0 && actionT <= 0) {
 			boolean derriere = angleVers(c) > 100;
-			if (dist <= portee + 1) {
+			int r = d.getRNG().nextInt(12);
+			if (dist <= portee + 1 && !derriere && c instanceof PlayerEntity && r == 0) {
+				// il happe le joueur dans ses griffes et l'emporte dans les airs
+				attraper(sw, c);
+				return;
+			} else if (dist <= portee + 3 && !derriere && r < 3) {
+				LemopeBossMMO.notifAutour(d, 40, TITRE, "§dIl se cabre... le sol va se fendre !");
+				changer(Etat.ECRASE);
+				return;
+			} else if (dist <= portee + 1) {
 				if (derriere || d.getRNG().nextInt(3) == 0) {
 					action(CustomEntity.QUEUE, 20);
 					coupPrevu = 9;
@@ -219,9 +258,21 @@ public class DragonBossIA {
 					coupType = 1;
 				}
 				recharge = phase2() ? 22 : 32;
-			} else if (dist < 22 && d.getRNG().nextInt(3) == 0) {
-				lancerSouffle(sw, c, 40);
-				recharge = phase2() ? 60 : 80;
+			} else if (dist < 22) {
+				if (r < 4) {
+					lancerSouffle(sw, c, 40);
+					recharge = phase2() ? 60 : 80;
+				} else if (r < 7 && dist > portee + 3) {
+					LemopeBossMMO.notifAutour(d, 40, TITRE, "§dIl baisse ses cornes et gratte le sol... ÉCARTE-TOI !");
+					changer(Etat.CHARGE);
+					return;
+				} else if (r < 9 && dist < 16) {
+					LemopeBossMMO.notifAutour(d, 40, TITRE, "§dIl se cabre... le sol va se fendre !");
+					changer(Etat.ECRASE);
+					return;
+				} else {
+					recharge = 20;
+				}
 			}
 		}
 		if ((t > (phase2() ? 180 : 260) || dist > 28 || c.getPosY() - d.getPosY() > 6 || bloque >= 2) && actionT <= 0 && souffleT <= 0) {
@@ -268,10 +319,20 @@ public class DragonBossIA {
 		}
 		if (recharge <= 0 && souffleT <= 0) {
 			int r = d.getRNG().nextInt(10);
-			if (r < 4) {
+			if (r < 3) {
 				lancerSouffle(sw, c, 45);
 				recharge = phase2() ? 70 : 90;
-			} else if (r < 8 || dejaCache) {
+			} else if (r < 6) {
+				LemopeBossMMO.notifAutour(d, 48, TITRE, "§dIl fond sur toi en rase-mottes !");
+				rasePasse = false;
+				raseTouche = false;
+				point = c.getPositionVec().add(0, 1.5, 0);
+				Vector3d h = point.subtract(d.getPositionVec());
+				raseDir = new Vector3d(h.x, 0, h.z).lengthSquared() < 0.01 ? devant() : new Vector3d(h.x, 0, h.z).normalize();
+				action(CustomEntity.PIQUE, 200);
+				sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_PHANTOM_SWOOP, SoundCategory.HOSTILE, 4F, 0.6F);
+				changer(Etat.RASE);
+			} else if (r < 9 || dejaCache) {
 				LemopeBossMMO.notifAutour(d, 48, TITRE, "§dIl prend de la hauteur pour plonger...");
 				changer(Etat.PIQUE_MONTE);
 			} else {
@@ -329,12 +390,7 @@ public class DragonBossIA {
 		sw.spawnParticle(ParticleTypes.LARGE_SMOKE, d.getPosX(), d.getPosY() + 2, d.getPosZ(), 2, 1, 1, 1, 0.01);
 		// il attrape le joueur au passage
 		if (c instanceof PlayerEntity && saisi == null && d.getDistance(c) < d.getWidth() / 2 + 2.5 && d.getRNG().nextInt(3) == 0) {
-			saisi = c;
-			degatsSaisie = 0;
-			action(CustomEntity.SAISIT, 200);
-			LemopeBossMMO.notifAutour(d, 48, TITRE, "§cIl t'attrape dans ses griffes ! Frappe-le pour qu'il te lâche !");
-			sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.HOSTILE, 4F, 1.2F);
-			changer(Etat.SAISIE);
+			attraper(sw, c);
 			return;
 		}
 		if (d.isOnGround() || d.collidedVertically || d.collidedHorizontally || d.getPosY() <= point.y + 0.5 || t > 80) {
@@ -382,6 +438,226 @@ public class DragonBossIA {
 		}
 		recharge = 30;
 		changer(Etat.SOL);
+	}
+
+	/** Il attrape le joueur dans ses griffes (en pique, en rase-mottes ou au sol) et l'emporte. */
+	private void attraper(ServerWorld sw, LivingEntity c) {
+		saisi = c;
+		degatsSaisie = 0;
+		action(CustomEntity.SAISIT, 200);
+		LemopeBossMMO.notifAutour(d, 48, TITRE, "§cIl t'attrape dans ses griffes ! Frappe-le pour qu'il te lâche !");
+		sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.HOSTILE, 4F, 1.2F);
+		sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_ENDER_DRAGON_FLAP, SoundCategory.HOSTILE, 4F, 0.6F);
+		changer(Etat.SAISIE);
+	}
+
+	// ------------------------------------------------------------------ charge cornes en avant
+	private void charge(ServerWorld sw, LivingEntity c) {
+		int prep = phase2() ? 16 : 22;
+		d.getNavigator().clearPath();
+		if (t <= prep) {
+			// il gratte le sol et souffle des ames par les naseaux
+			regarder(c);
+			d.setMotion(0, d.getMotion().y, 0);
+			if (t == 1) {
+				action(CustomEntity.RUGIT, 20);
+				sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_RAVAGER_ROAR, SoundCategory.HOSTILE, 4F, 0.5F);
+			}
+			if (t % 5 == 0) {
+				sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_RAVAGER_STEP, SoundCategory.HOSTILE, 3F, 0.5F);
+				Vector3d b = bouche();
+				sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, b.x, b.y - 1, b.z, 8, 0.4, 0.2, 0.4, 0.03);
+				sw.spawnParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, d.getPosX(), d.getPosY() + 0.3, d.getPosZ(), 4, 3, 0.1, 3, 0.01);
+			}
+			if (t == prep) {
+				Vector3d v = c.getPositionVec().subtract(d.getPositionVec());
+				chargeDir = new Vector3d(v.x, 0, v.z).lengthSquared() < 0.01 ? devant() : new Vector3d(v.x, 0, v.z).normalize();
+				action(CustomEntity.CORNES, 60);
+				sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.HOSTILE, 4F, 0.8F);
+			}
+			return;
+		}
+		double v = phase2() ? 0.95 : 0.75;
+		d.setMotion(chargeDir.x * v, d.getMotion().y, chargeDir.z * v);
+		tourner(chargeDir);
+		if (t % 4 == 0)
+			sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_RAVAGER_STEP, SoundCategory.HOSTILE, 3F, 0.6F);
+		sw.spawnParticle(ParticleTypes.CLOUD, d.getPosX(), d.getPosY() + 0.2, d.getPosZ(), 3, 3, 0.1, 3, 0.02);
+		// les cornes : tout ce qui est devant est embroche et projete
+		Vector3d cornes = d.getPositionVec().add(chargeDir.scale(d.getWidth() / 2 + 1.5)).add(0, 2, 0);
+		boolean touche = false;
+		for (LivingEntity e : autour(cornes, 3.5)) {
+			if (e.attackEntityFrom(DamageSource.causeMobDamage(d), phase2() ? 24 : 18)) {
+				e.setMotion(chargeDir.x * 2.2, 1.0, chargeDir.z * 2.2);
+				e.velocityChanged = true;
+				sw.spawnParticle(ParticleTypes.CRIT, e.getPosX(), e.getPosYHeight(0.6), e.getPosZ(), 25, 0.5, 0.5, 0.5, 0.3);
+				touche = true;
+			}
+		}
+		if (touche) {
+			sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_PLAYER_ATTACK_KNOCKBACK, SoundCategory.HOSTILE, 4F, 0.5F);
+			finCharge(sw);
+		} else if (d.collidedHorizontally && t > prep + 3) {
+			// il s'ecrase contre un mur : assomme, c'est le moment de frapper
+			sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_GENERIC_EXPLODE, SoundCategory.HOSTILE, 3F, 0.7F);
+			sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_RAVAGER_STUNNED, SoundCategory.HOSTILE, 4F, 0.5F);
+			sw.spawnParticle(ParticleTypes.EXPLOSION, cornes.x, cornes.y, cornes.z, 3, 1, 1, 1, 0);
+			LemopeBossMMO.notifAutour(d, 40, TITRE, "§aIl s'écrase contre la paroi ! Il est assommé, frappe-le !");
+			d.setMotion(-chargeDir.x * 0.4, 0.2, -chargeDir.z * 0.4);
+			d.setAction(CustomEntity.RIEN);
+			actionT = 0;
+			changer(Etat.ETOURDI);
+		} else if (t > prep + 40) {
+			finCharge(sw);
+		}
+	}
+
+	private void finCharge(ServerWorld sw) {
+		d.setMotion(d.getMotion().scale(0.2));
+		action(CustomEntity.RUGIT, 32);
+		recharge = phase2() ? 30 : 45;
+		changer(Etat.SOL);
+	}
+
+	private void etourdi(ServerWorld sw) {
+		d.getNavigator().clearPath();
+		d.setMotion(d.getMotion().x * 0.5, d.getMotion().y, d.getMotion().z * 0.5);
+		Vector3d tete = bouche();
+		double a = t * 0.3;
+		for (int i = 0; i < 3; i++) {
+			double b = a + i * 2.094;
+			sw.spawnParticle(ParticleTypes.ENCHANTED_HIT, tete.x + Math.cos(b) * 1.5, tete.y + 1, tete.z + Math.sin(b) * 1.5, 1, 0, 0, 0, 0);
+		}
+		if (t > (phase2() ? 40 : 60)) {
+			action(CustomEntity.RUGIT, 32);
+			sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.HOSTILE, 4F, 0.6F);
+			recharge = 20;
+			changer(Etat.SOL);
+		}
+	}
+
+	// ------------------------------------------------------------------ ecrasement : le sol se fend jusqu'au joueur
+	private void ecrase(ServerWorld sw, LivingEntity c) {
+		d.getNavigator().clearPath();
+		d.setMotion(0, d.getMotion().y, 0);
+		if (t == 1) {
+			action(CustomEntity.ECRASE, 32);
+			sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.HOSTILE, 4F, 0.5F);
+			sw.playSound(null, d.getPosX(), d.getPosY(), d.getPosZ(), SoundEvents.ENTITY_ENDER_DRAGON_FLAP, SoundCategory.HOSTILE, 3F, 0.7F);
+		}
+		if (t < 14)
+			regarder(c);
+		if (t == 16) {
+			Vector3d pattes = d.getPositionVec().add(devant().scale(d.getWidth() / 2 + 1));
+			impact(sw, pattes, phase2() ? 3 : 2, phase2() ? 16 : 12);
+			Vector3d v = c.getPositionVec().subtract(pattes);
+			fissureDir = new Vector3d(v.x, 0, v.z).lengthSquared() < 0.01 ? devant() : new Vector3d(v.x, 0, v.z).normalize();
+			fissureOrig = pattes;
+			fissureT = phase2() ? 20 : 16;
+			fissureTouches.clear();
+		}
+		if (t > 32) {
+			recharge = phase2() ? 30 : 45;
+			changer(Etat.SOL);
+		}
+	}
+
+	/** Chaque tick, la fissure avance d'un bloc : le sol eclate et projette ce qui se trouve dessus. */
+	private void fissure(ServerWorld sw) {
+		int total = phase2() ? 20 : 16;
+		int i = total - fissureT + 2;
+		fissureT--;
+		Vector3d p = fissureOrig.add(fissureDir.scale(i * 1.2));
+		BlockPos sol = solSous(sw, new BlockPos(p.x, fissureOrig.y - 0.5, p.z));
+		if (sol == null) {
+			fissureT = 0;
+			return;
+		}
+		boolean casser = ForgeEventFactory.getMobGriefingEvent(sw, d);
+		Vector3d cote = new Vector3d(-fissureDir.z, 0, fissureDir.x);
+		for (int k = -1; k <= 1; k++) {
+			BlockPos bp = new BlockPos(p.x + cote.x * k, sol.getY(), p.z + cote.z * k);
+			BlockState bs = sw.getBlockState(bp);
+			if (bs.isAir())
+				continue;
+			sw.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, bs), bp.getX() + 0.5, bp.getY() + 1.2, bp.getZ() + 0.5, 12, 0.3, 0.6, 0.3,
+					0.5);
+			if (casser && cassable(sw, bp, bs, 20))
+				sw.removeBlock(bp, false);
+		}
+		sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, p.x, sol.getY() + 1.2, p.z, 6, 0.4, 0.4, 0.4, 0.05);
+		if (i % 3 == 0)
+			sw.playSound(null, p.x, sol.getY() + 1, p.z, SoundEvents.ENTITY_GENERIC_EXPLODE, SoundCategory.HOSTILE, 1.5F, 0.6F);
+		else
+			sw.playSound(null, p.x, sol.getY() + 1, p.z, SoundEvents.BLOCK_STONE_BREAK, SoundCategory.HOSTILE, 2F, 0.5F);
+		Vector3d centre = new Vector3d(p.x, sol.getY() + 1, p.z);
+		for (LivingEntity e : autour(centre, 2.2)) {
+			if (Math.abs(e.getPosY() - centre.y) > 2.5 || !fissureTouches.add(e.getEntityId()))
+				continue;
+			if (e.attackEntityFrom(DamageSource.causeMobDamage(d), phase2() ? 13 : 10)) {
+				e.setMotion(e.getMotion().x, 1.0, e.getMotion().z);
+				e.velocityChanged = true;
+			}
+		}
+	}
+
+	/** Le bloc de surface sous ce point (cherche un peu au-dessus et en dessous). */
+	private BlockPos solSous(ServerWorld sw, BlockPos b) {
+		for (int k = 0; k < 4 && sw.isAirBlock(b); k++)
+			b = b.down();
+		for (int k = 0; k < 4 && !sw.isAirBlock(b.up()); k++)
+			b = b.up();
+		return sw.isAirBlock(b) || !sw.isAirBlock(b.up()) ? null : b;
+	}
+
+	private static boolean cassable(ServerWorld sw, BlockPos bp, BlockState bs, float durMax) {
+		if (bs.isAir() || !bs.getFluidState().isEmpty() || bs.hasTileEntity())
+			return false;
+		float dur = bs.getBlockHardness(sw, bp);
+		return dur >= 0 && dur <= durMax;
+	}
+
+	// ------------------------------------------------------------------ passage en rase-mottes
+	private void rase(ServerWorld sw, LivingEntity c) {
+		if (!rasePasse) {
+			// il plonge en biais vers le joueur, griffes en avant
+			Vector3d vers = point.subtract(d.getPositionVec());
+			d.setMotion(vers.normalize().scale(phase2() ? 1.7 : 1.4));
+			tourner(vers);
+			d.fallDistance = 0;
+			sw.spawnParticle(ParticleTypes.LARGE_SMOKE, d.getPosX(), d.getPosY() + 2, d.getPosZ(), 2, 1, 1, 1, 0.01);
+			Vector3d griffes = d.getPositionVec().add(0, 0.5, 0);
+			if (!raseTouche) {
+				for (LivingEntity e : autour(griffes, 5)) {
+					if (e == c && c instanceof PlayerEntity && saisi == null && d.getRNG().nextInt(3) == 0) {
+						attraper(sw, c);
+						return;
+					}
+					if (e.attackEntityFrom(DamageSource.causeMobDamage(d), phase2() ? 18 : 14)) {
+						raseTouche = true;
+						e.setMotion(raseDir.x * 1.4, 0.6, raseDir.z * 1.4);
+						e.velocityChanged = true;
+						sw.spawnParticle(ParticleTypes.SWEEP_ATTACK, e.getPosX(), e.getPosYHeight(0.5), e.getPosZ(), 3, 0.4, 0.4, 0.4, 0);
+						sw.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, SoundCategory.HOSTILE, 3F,
+								0.5F);
+					}
+				}
+			}
+			// arrive au point, sous le point, ou touche le sol : il remonte
+			if (vers.lengthSquared() < 4 || vers.dotProduct(raseDir) < 0 || d.collidedVertically || d.collidedHorizontally || t > 60) {
+				rasePasse = true;
+				d.setAction(CustomEntity.RIEN);
+				actionT = 0;
+				t = 0;
+			}
+			return;
+		}
+		// il file droit devant en reprenant de la hauteur
+		voler(point.add(raseDir.scale(24)).add(0, 12, 0), phase2() ? 1.4 : 1.2);
+		if (t > 45) {
+			recharge = phase2() ? 30 : 45;
+			changer(Etat.VOL);
+		}
 	}
 
 	// ------------------------------------------------------------------ souffle
@@ -455,10 +731,7 @@ public class DragonBossIA {
 				for (int dy = 1; dy >= -profondeur && casses < 70; dy--) {
 					BlockPos bp = centre.add(dx, dy, dz);
 					BlockState bs = sw.getBlockState(bp);
-					if (bs.isAir() || !bs.getFluidState().isEmpty() || bs.hasTileEntity())
-						continue;
-					float dur = bs.getBlockHardness(sw, bp);
-					if (dur < 0 || dur > 20)
+					if (!cassable(sw, bp, bs, 20))
 						continue;
 					if (d.getRNG().nextInt(4) == 0)
 						sw.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, bs), bp.getX() + 0.5, bp.getY() + 0.8, bp.getZ() + 0.5, 6, 0.3, 0.6,
