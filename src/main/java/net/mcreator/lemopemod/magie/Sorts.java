@@ -232,13 +232,13 @@ public final class Sorts {
 					e.rotationYaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
 				}
 				// l'eau monte un moment autour (rien n'est abîmé : elle se retire)
-				BlockPos o = c.p.getPosition();
+				BlockPos org = c.p.getPosition();
 				int poses = 0;
 				for (int dx = -14; dx <= 14 && poses < 500; dx += 2)
 					for (int dz = -14; dz <= 14 && poses < 500; dz += 2) {
 						if (dx * dx + dz * dz < 16 || dx * dx + dz * dz > 196)
 							continue;
-						BlockPos b = c.surSol(o.add(dx, 3, dz), 10);
+						BlockPos b = c.surSol(org.add(dx, 3, dz), 10);
 						if (b != null && MagieMonde.poser(c.w, b, Blocks.WATER.getDefaultState(), 300))
 							poses++;
 					}

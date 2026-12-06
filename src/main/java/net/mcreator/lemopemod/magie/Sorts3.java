@@ -79,7 +79,7 @@ public final class Sorts3 {
 				if (n == 0)
 					return c.echec("Aucune culture à faire pousser ici.");
 				c.ajouter(SortEntity.CERCLE, new Vector3d(centre.getX() + 0.5, centre.getY() + 1.02, centre.getZ() + 0.5), rayon + 0.5F, 25);
-				c.son(SoundEvents.ITEM_BONE_MEAL_USE, new Vector3d(centre.getX(), centre.getY(), centre.getZ()), 1F, 0.8F);
+				c.son(SoundEvents.BLOCK_GRASS_PLACE, new Vector3d(centre.getX(), centre.getY(), centre.getZ()), 1F, 0.8F);
 				return true;
 			}
 			case LIANES : {
@@ -213,7 +213,7 @@ public final class Sorts3 {
 				c.ajouter(SortEntity.CERCLE, c.p.getPositionVec().add(0, 0.05, 0), 7.5F, 80);
 				c.particules(ParticleTypes.HAPPY_VILLAGER, c.p.getPositionVec().add(0, 1, 0), 120, 6, 0.5, 6, 0);
 				c.son(SoundEvents.BLOCK_BEACON_POWER_SELECT, c.p.getPositionVec(), 1F, 1.2F);
-				c.son(SoundEvents.ITEM_BONE_MEAL_USE, c.p.getPositionVec(), 1.5F, 0.6F);
+				c.son(SoundEvents.BLOCK_GRASS_PLACE, c.p.getPositionVec(), 1.5F, 0.6F);
 				c.p.sendStatusMessage(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.GREEN
 						+ "Ce champ est béni pour 30 minutes (" + n + " plantes du mod +1 en récolte)."), true);
 				return true;
