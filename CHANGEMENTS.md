@@ -1022,3 +1022,24 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
   Galop macabre (hampe en vertèbres, rondelle de fer runique), Les Jumelles Trancheuses (lames d'obsidienne au fil incandescent, garde en or terni).
 - Nouvelles textures pour 3 armures : squelettique de base, squelettique, guerrier nécromancien (fer noirci, ornements d'os, rune au plastron).
 - Outils : `outils/armes_armures/` (aperçus, peinture 3D des textures, planches avant/après).
+
+## Nouveau peuple : les Flamboyants (premiers modèles)
+
+- **Une troupe de bal nomade d'oiseaux de feu**, à la manière du flamenco et du carnaval italien : grands, fins, cambrés, la poitrine
+  en avant, de très longues rectrices qui traînent et ondulent derrière eux. Couleurs chaudes : rouge, orange, or, noir.
+  - **Danseuse de Braise** (cardinal rouge) : masque noir, haute huppe, robe flamenca à volants à pois et petite traîne, châle à franges,
+    peigne d'or, deux éventails à lames. Elle tourne sur elle-même et touche tout autour.
+  - **Duelliste Coq-de-Roche** : grand disque de plumes orange sur la tête, boléro brodé d'or à épaulettes, ceinture de soie,
+    cape sur le bras, rapière. Il se fend (gros dégâts, repousse).
+  - **Ménestrel aux Six Brins** (paradisier) : velours noir, plastron chatoyant, six fils à médaillons sur la tête, tutu de plumes,
+    mandoline. Sa musique donne force et vitesse à la troupe, et étourdit l'ennemi (nausée, faiblesse).
+  - **Voltigeuse aux Rubans** (astrapie) : deux immenses rectrices blanches à bout de flamme, robe courte qui tourbillonne,
+    bâtons à rubans de feu. Elle tourne et enflamme.
+  - **Charmeuse Masquée** (paradisier superbe) : cape de velours noir dressée en éventail derrière la tête, sourire bleu
+    chatoyant, loup vénitien d'or, robe fourreau, rose de braise. Pétales de feu, et son charme ralentit et aveugle.
+  - **La Diva Écarlate** (paradisier rouge, cheffe) : tête d'or, gorge émeraude, diadème, peigne et mantille, cascade de plumes rouges
+    des flancs, deux longs fils, robe à grande traîne, éventail d'or. Un coup sur trois : cercle de flammes autour d'elle.
+- 4 plumages par caste. Ils dansent au repos (bras en couronne, hanches, demi-tours), marchent en chaloupant, ne craignent pas le feu.
+- Ils n'attaquent jamais les premiers ; frapper l'un d'eux met toute la troupe autour (24 blocs) contre toi.
+- Pour l'instant : œufs d'apparition dans l'onglet « Troupe flamboyante » (pas encore d'apparition naturelle).
+- Modèles : `python3 outils/flamboyants/fabriquer.py` (aperçus : `outils/flamboyants/voir.py`).

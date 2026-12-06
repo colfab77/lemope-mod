@@ -1054,5 +1054,18 @@
   "item.lemopemodv2.grimoire_glace": "Grimoire de la glace",
   "item.lemopemodv2.parchemin_glace": "Parchemin de la glace",
   "item.lemopemodv2.parchemin_ancien_glace": "Parchemin ancien de la glace",
-  "item.lemopemodv2.cristal_givre": "Cristal de givre"
+  "item.lemopemodv2.cristal_givre": "Cristal de givre",
+  "entity.lemopemodv2.flamboyant_danseuse": "Danseuse de Braise (Flamboyants)",
+  "item.lemopemodv2.flamboyant_danseuse_spawn_egg": "Oeuf d'apparition : Danseuse de Braise (Flamboyants)",
+  "entity.lemopemodv2.flamboyant_duelliste": "Duelliste Coq-de-Roche (Flamboyants)",
+  "item.lemopemodv2.flamboyant_duelliste_spawn_egg": "Oeuf d'apparition : Duelliste Coq-de-Roche (Flamboyants)",
+  "entity.lemopemodv2.flamboyant_musicien": "Ménestrel aux Six Brins (Flamboyants)",
+  "item.lemopemodv2.flamboyant_musicien_spawn_egg": "Oeuf d'apparition : Ménestrel aux Six Brins (Flamboyants)",
+  "entity.lemopemodv2.flamboyant_voltigeuse": "Voltigeuse aux Rubans (Flamboyants)",
+  "item.lemopemodv2.flamboyant_voltigeuse_spawn_egg": "Oeuf d'apparition : Voltigeuse aux Rubans (Flamboyants)",
+  "entity.lemopemodv2.flamboyant_charmeuse": "Charmeuse Masquée (Flamboyants)",
+  "item.lemopemodv2.flamboyant_charmeuse_spawn_egg": "Oeuf d'apparition : Charmeuse Masquée (Flamboyants)",
+  "entity.lemopemodv2.flamboyant_diva": "La Diva Écarlate (Flamboyants)",
+  "item.lemopemodv2.flamboyant_diva_spawn_egg": "Oeuf d'apparition : La Diva Écarlate (Flamboyants)",
+  "itemGroup.tabtroupe_flamboyante": "Troupe flamboyante"
 }
