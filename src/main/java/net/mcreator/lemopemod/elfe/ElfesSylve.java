@@ -47,7 +47,7 @@ public class ElfesSylve extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public ElfesSylve(Lemopemodv2ModElements instance) {
-		super(instance, 9380);
+		super(instance, 9390);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new Attributs());
 		MinecraftForge.EVENT_BUS.register(this);
 	}
