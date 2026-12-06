@@ -1004,3 +1004,21 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
 - Agriculture : Croissance, Floraison, Bénédiction (champ béni qui pousse plus vite), Appel de la pluie, Sillons (labour).
 - 9 cristaux à trouver en minant selon le biome, ou sur les élémentaires. 4 nouvelles essences : rosée, brise, argile, solaire.
 - Commande de test (op) : `/magie tout`, `/magie element <id>`, `/magie mana`, `/magie recharge`, `/magie oublier`.
+
+## Tambour des tortues jouable
+- Le clic droit ne lance plus la musique : il ouvre une interface en forme de carapace de tortue.
+  7 écailles = 7 sons de percussion (Cœur, Tonnerre, Écaille, Coquille, Grelot, Souffle, Ressac).
+  On joue à la souris ou avec les touches G S D F H J K (même place en AZERTY et QWERTY), ou 1 à 7, Espace = Cœur.
+  Maj ou clic droit : la note plus aiguë. Les autres joueurs autour entendent ce qu'on joue.
+- Carnet des chants (à droite) : jouer une suite de notes sans pause de plus de 2,5 s déclenche un chant.
+  Carapace (résistance), Pas de la Tribu (vitesse + saut), Battement du Cœur (régénération), Tambour de Guerre
+  (force + monstres qui brillent), Berceuse du Rivage (monstres lents et faibles), Danse de la Pluie (pluie ou soleil).
+  Les effets touchent tous les joueurs à 16 blocs. Chaque chant a un temps de repos (1 à 5 min).
+- Base réutilisable : `musique/Instruments.java` décrit les instruments ; un nouvel instrument = une nouvelle description.
+
+## Armes et armures, lot 1 : squelettes et nécromancie (style dark fantasy)
+- Nouvelles textures (256x256, modèles inchangés) pour 5 armes : Épée Squelettique (os vieilli, poignée en cuir, crâne aux yeux rouges),
+  Charognarde (fer rouillé, fil ébréché, sang séché, garde en os), Hache Mortuaire (fer noirci, rune pourpre, épines d'os, manche en bois sombre),
+  Galop macabre (hampe en vertèbres, rondelle de fer runique), Les Jumelles Trancheuses (lames d'obsidienne au fil incandescent, garde en or terni).
+- Nouvelles textures pour 3 armures : squelettique de base, squelettique, guerrier nécromancien (fer noirci, ornements d'os, rune au plastron).
+- Outils : `outils/armes_armures/` (aperçus, peinture 3D des textures, planches avant/après).
