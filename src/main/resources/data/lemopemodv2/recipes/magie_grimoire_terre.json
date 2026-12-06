@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lemopemodv2:cristal_roche"
+    },
+    {
+      "item": "lemopemodv2:essence_argile"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:grimoire_terre",
+    "count": 1
+  }
+}

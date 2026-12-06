@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "lemopemodv2:essence_argile"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:parchemin_terre",
+    "count": 1
+  }
+}

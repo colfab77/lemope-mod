@@ -984,3 +984,23 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
 - Fruits : cerises, orange, citron, pêche, poire. Recettes : jus d'orange, limonade, tarte aux cerises, compote de poires,
   salade de fruits, pêches au miel, et une 2e recette de tarte au citron (avec un vrai citron).
 - Les arbres entrent dans l'herbier ; leurs feuilles comptent comme des feuilles (compost verdoyant).
+
+## Magie élémentaire : 9 éléments, 90 sorts
+- Nouveau **Grimoire des Arcanes** (livre + essence d'arcane + lingot d'or) : il garde le mana de la magie élémentaire.
+  Il faut l'avoir sur soi pour lancer un sort et pour que le mana remonte. La nécromancie garde son mana sur le bâton.
+- 9 éléments : eau, air, terre, feu, obscur, lumière, plante, foudre, glace. 10 sorts chacun, en 4 rangs (Novice, Adepte, Maître, Ultime).
+- **Apprendre** : le grimoire d'un élément (livre + cristal + essence) ouvre l'école. Le parchemin (papier + encre + essence)
+  apprend le prochain sort Novice. Les parchemins anciens (élémentaires, peuples, coffres) apprennent un sort Adepte ou Maître.
+  Les pages légendaires (boss) apprennent un sort précis, dont les Ultimes. Pour un rang, il faut connaître 2 sorts du rang d'avant.
+- **Lancer** : Z (maintenir) ouvre la roue de 8 sorts, on relâche sur le sort voulu ; C lance. Clic droit sur le Grimoire des Arcanes :
+  tous tes sorts, et tu ranges ceux de la roue (clic sur un sort puis une case, ou touches 1 à 8).
+- **Réductions** : jusqu'à -35 % de mana selon la maîtrise (à force de lancer), le peuple (tortues pour l'eau, coeur des kobolds
+  pour la glace, tenue de nécromancien pour l'obscur) et l'élément de coeur (le premier appris).
+- Les sorts suivent Minecraft : le feu est plus fort dans le Nether, la foudre sous l'orage, la glace dans le froid,
+  l'obscur la nuit, la lumière le jour, la plante sur l'herbe, l'eau sous la pluie ou dans l'eau.
+- Effets visibles : cercles magiques, rayons, bulles, ailes, auras, souffles, tornades, et des créatures faites de blocs
+  (golem, titan, ent, plante carnivore, sentinelle de givre, double d'ombre, esprit du yéti).
+- Aucun sort n'abîme les constructions : murs, piliers, glace, lianes et cratères disparaissent tout seuls.
+- Agriculture : Croissance, Floraison, Bénédiction (champ béni qui pousse plus vite), Appel de la pluie, Sillons (labour).
+- 9 cristaux à trouver en minant selon le biome, ou sur les élémentaires. 4 nouvelles essences : rosée, brise, argile, solaire.
+- Commande de test (op) : `/magie tout`, `/magie element <id>`, `/magie mana`, `/magie recharge`, `/magie oublier`.
