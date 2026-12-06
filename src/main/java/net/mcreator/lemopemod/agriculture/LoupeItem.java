@@ -25,7 +25,7 @@ public class LoupeItem extends Item {
 	public ActionResultType onItemUse(ItemUseContext ctx) {
 		World w = ctx.getWorld();
 		PlayerEntity j = ctx.getPlayer();
-		BlockPos pos = ctx.getPos();
+		BlockPos pos = PlanteBlock.base(w, ctx.getPos());
 		BlockState s = w.getBlockState(pos);
 		if (j == null)
 			return ActionResultType.PASS;

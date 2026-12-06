@@ -1,0 +1,172 @@
+{
+  "variants": {
+    "distance=1,fruit=0,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=1,fruit=0,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=2,fruit=0,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=2,fruit=0,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=3,fruit=0,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=3,fruit=0,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=4,fruit=0,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=4,fruit=0,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=5,fruit=0,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=5,fruit=0,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=6,fruit=0,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=6,fruit=0,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=7,fruit=0,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=7,fruit=0,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_0"
+    },
+    "distance=1,fruit=1,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=1,fruit=1,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=2,fruit=1,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=2,fruit=1,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=3,fruit=1,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=3,fruit=1,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=4,fruit=1,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=4,fruit=1,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=5,fruit=1,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=5,fruit=1,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=6,fruit=1,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=6,fruit=1,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=7,fruit=1,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=7,fruit=1,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_1"
+    },
+    "distance=1,fruit=2,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=1,fruit=2,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=2,fruit=2,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=2,fruit=2,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=3,fruit=2,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=3,fruit=2,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=4,fruit=2,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=4,fruit=2,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=5,fruit=2,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=5,fruit=2,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=6,fruit=2,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=6,fruit=2,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=7,fruit=2,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=7,fruit=2,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_2"
+    },
+    "distance=1,fruit=3,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=1,fruit=3,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=2,fruit=3,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=2,fruit=3,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=3,fruit=3,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=3,fruit=3,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=4,fruit=3,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=4,fruit=3,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=5,fruit=3,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=5,fruit=3,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=6,fruit=3,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=6,fruit=3,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=7,fruit=3,persistent=true": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    },
+    "distance=7,fruit=3,persistent=false": {
+      "model": "lemopemodv2:block/feuilles_poirier_3"
+    }
+  }
+}

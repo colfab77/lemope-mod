@@ -18,6 +18,7 @@ public final class Recolte {
 	}
 
 	public static boolean recolter(ServerWorld w, BlockPos p) {
+		p = PlanteBlock.base(w, p);
 		BlockState s = w.getBlockState(p);
 		Block b = s.getBlock();
 		List<ItemStack> l;

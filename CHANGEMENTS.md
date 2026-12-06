@@ -974,3 +974,13 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
 - **Chaudron d'herboriste** (sur un feu, rempli d'eau) : 3 ingrédients, 3 doses. Les élixirs (sauge, belladone, givre, arcanique, dragon)
   se font maintenant ici, plus le nouveau philtre de vie.
 - Graines, engrais et récoltes dans les coffres des villages, donjons, mines, épaves, avant-postes et manoirs.
+
+## Agriculture, 3e partie : grandes plantes et vergers
+- Maïs, houblon, vigne, haricot et cotonnier montent sur 2 blocs à partir du 3e stade (il faut de l'air au-dessus).
+  Le haut suit le bas : clic droit, faucille, engrais et loupe marchent sur les deux moitiés ; casser le haut casse la plante.
+- 5 arbres fruitiers : cerisier, oranger, citronnier, pêcher, poirier. La pousse grandit (poudre d'os possible) en un petit arbre rond.
+  Les feuilles fleurissent, portent des fruits verts puis mûrs : clic droit pour cueillir. Elles se fanent si on coupe le tronc.
+- Pousses : 1 chance sur 150 en cassant des feuilles vanilla, 1 sur 20 en cassant les feuilles fruitières, et dans les coffres.
+- Fruits : cerises, orange, citron, pêche, poire. Recettes : jus d'orange, limonade, tarte aux cerises, compote de poires,
+  salade de fruits, pêches au miel, et une 2e recette de tarte au citron (avec un vrai citron).
+- Les arbres entrent dans l'herbier ; leurs feuilles comptent comme des feuilles (compost verdoyant).

@@ -27,16 +27,16 @@ public enum Espece {
 	OIGNON("oignon", "Oignon", "oignon", 1, 0, 1, 3),
 	AIL("ail", "Ail", "gousse_ail", 1, 0, 2, 4),
 	CHOU("chou", "Chou", "chou", 1, 0, 1, 1),
-	MAIS("mais", "Maïs", "epi_mais", 1, 0, 1, 3),
-	HARICOT("haricot", "Haricot", "haricots", 1, 0, 2, 4),
+	MAIS("mais", "Maïs", "epi_mais", 1, 0, 1, 3, true),
+	HARICOT("haricot", "Haricot", "haricots", 1, 0, 2, 4, true),
 	RADIS("radis", "Radis", "radis", 1, 0, 1, 3),
 	ORGE("orge", "Orge", "orge", 1, 0, 2, 3),
-	COTON("coton", "Coton", "coton", 1, 0, 1, 3),
+	COTON("coton", "Coton", "coton", 1, 0, 1, 3, true),
 	LIN("lin", "Lin", "fibre_lin", 1, 0, 2, 4),
 	CAMOMILLE("camomille", "Camomille", "fleur_camomille", 1, 0, 1, 3),
 	THE("the", "Théier", "feuille_the", 2, 0, 2, 4),
-	HOUBLON("houblon", "Houblon", "cone_houblon", 2, 0, 1, 3),
-	RAISIN("raisin", "Vigne", "grappe_raisin", 2, 0, 1, 3);
+	HOUBLON("houblon", "Houblon", "cone_houblon", 2, 0, 1, 3, true),
+	RAISIN("raisin", "Vigne", "grappe_raisin", 2, 0, 1, 3, true);
 
 	public final String id;
 	public final String nom;
@@ -45,9 +45,16 @@ public enum Espece {
 	public final int lumiere;
 	public final int recolteMin;
 	public final int recolteMax;
+	/** Grande plante : deux blocs de haut a partir du 3e stade. */
+	public final boolean haute;
 	Block bloc;
 
 	Espece(String id, String nom, String recolte, int palier, int lumiere, int min, int max) {
+		this(id, nom, recolte, palier, lumiere, min, max, false);
+	}
+
+	Espece(String id, String nom, String recolte, int palier, int lumiere, int min, int max, boolean haute) {
+		this.haute = haute;
 		this.id = id;
 		this.nom = nom;
 		this.recolte = recolte;

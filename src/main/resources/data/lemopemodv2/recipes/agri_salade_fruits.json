@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:cerises"
+    },
+    {
+      "item": "lemopemodv2:orange"
+    },
+    {
+      "item": "lemopemodv2:peche"
+    },
+    {
+      "item": "lemopemodv2:poire"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:salade_fruits",
+    "count": 1
+  }
+}

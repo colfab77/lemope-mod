@@ -77,7 +77,7 @@ public class Agriculture extends Lemopemodv2ModElements.ModElement {
 		// --- blocs : les cultures et le tuteur
 		for (Espece e : Espece.values())
 			elements.blocks.add(() -> {
-				PlanteBlock b = new PlanteBlock(e);
+				PlanteBlock b = e.haute ? new PlanteHauteBlock(e) : new PlanteBlock(e);
 				e.bloc = b;
 				plantes.add(b);
 				return b;

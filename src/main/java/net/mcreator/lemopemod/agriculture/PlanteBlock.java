@@ -82,7 +82,19 @@ public class PlanteBlock extends CropsBlock {
 		return new PlanteTE();
 	}
 
+	/** Le bloc qui porte les qualites : pour une grande plante, la moitie du bas. */
+	public static BlockPos base(IBlockReader w, BlockPos p) {
+		BlockState s = w.getBlockState(p);
+		return s.getBlock() instanceof PlanteHauteBlock && PlanteHauteBlock.haut(s) ? p.down() : p;
+	}
+
+	/** La plante peut-elle passer au stade suivant ? (une grande plante a besoin de place au-dessus) */
+	public boolean peutPousser(IBlockReader w, BlockPos pos, BlockState state) {
+		return state.get(AGE) < 3;
+	}
+
 	public static Stats stats(IBlockReader w, BlockPos p) {
+		p = base(w, p);
 		TileEntity te = w.getTileEntity(p);
 		return te instanceof PlanteTE ? ((PlanteTE) te).stats : Stats.SAUVAGE;
 	}
@@ -93,7 +105,7 @@ public class PlanteBlock extends CropsBlock {
 		if (!w.isAreaLoaded(pos, 1) || w.getLightSubtracted(pos, 0) < 9)
 			return;
 		int age = state.get(AGE);
-		if (age >= 3)
+		if (!peutPousser(w, pos, state))
 			return;
 		BlockState sol = w.getBlockState(pos.down());
 		boolean humide = sol.getBlock() instanceof FarmlandBlock && sol.get(FarmlandBlock.MOISTURE) > 0;
@@ -109,6 +121,8 @@ public class PlanteBlock extends CropsBlock {
 	/** Poudre d'os : un stade a la fois, sans perdre le tuteur. */
 	@Override
 	public void grow(World w, BlockPos pos, BlockState state) {
+		if (!peutPousser(w, pos, state))
+			return;
 		int age = Math.min(3, state.get(AGE) + (espece.palier == 3 ? (w.rand.nextInt(2)) : 1));
 		w.setBlockState(pos, state.with(AGE, age), 2);
 	}

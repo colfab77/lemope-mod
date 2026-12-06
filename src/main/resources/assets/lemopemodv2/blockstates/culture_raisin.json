@@ -2,7 +2,8 @@
   "multipart": [
     {
       "when": {
-        "age": "0"
+        "age": "0",
+        "half": "lower"
       },
       "apply": {
         "model": "lemopemodv2:block/culture_raisin_0"
@@ -10,7 +11,17 @@
     },
     {
       "when": {
-        "age": "1"
+        "age": "0",
+        "half": "upper"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/culture_raisin_2_haut"
+      }
+    },
+    {
+      "when": {
+        "age": "1",
+        "half": "lower"
       },
       "apply": {
         "model": "lemopemodv2:block/culture_raisin_1"
@@ -18,7 +29,17 @@
     },
     {
       "when": {
-        "age": "2"
+        "age": "1",
+        "half": "upper"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/culture_raisin_2_haut"
+      }
+    },
+    {
+      "when": {
+        "age": "2",
+        "half": "lower"
       },
       "apply": {
         "model": "lemopemodv2:block/culture_raisin_2"
@@ -26,7 +47,17 @@
     },
     {
       "when": {
-        "age": "3"
+        "age": "2",
+        "half": "upper"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/culture_raisin_2_haut"
+      }
+    },
+    {
+      "when": {
+        "age": "3",
+        "half": "lower"
       },
       "apply": {
         "model": "lemopemodv2:block/culture_raisin_3"
@@ -34,7 +65,17 @@
     },
     {
       "when": {
-        "tuteur": "true"
+        "age": "3",
+        "half": "upper"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/culture_raisin_3_haut"
+      }
+    },
+    {
+      "when": {
+        "tuteur": "true",
+        "half": "lower"
       },
       "apply": {
         "model": "lemopemodv2:block/tuteur"

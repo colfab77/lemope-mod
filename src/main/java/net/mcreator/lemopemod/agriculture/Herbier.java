@@ -47,6 +47,11 @@ public class Herbier extends Item {
 			for (int i = 1; i < a.length; i++)
 				OBJETS.put(a[i], a[0]);
 		}
+		for (Arbre a : Arbre.values()) {
+			PLANTES.add(a.nom);
+			OBJETS.put("pousse_" + a.id, a.nom);
+			OBJETS.put(a.fruit, a.nom);
+		}
 	}
 
 	public Herbier(Item.Properties p) {

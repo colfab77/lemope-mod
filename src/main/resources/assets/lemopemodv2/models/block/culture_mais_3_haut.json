@@ -1,0 +1,7 @@
+{
+  "parent": "block/crop",
+  "textures": {
+    "crop": "lemopemodv2:blocks/cultures/mais_3_haut",
+    "particle": "lemopemodv2:blocks/cultures/mais_3_haut"
+  }
+}

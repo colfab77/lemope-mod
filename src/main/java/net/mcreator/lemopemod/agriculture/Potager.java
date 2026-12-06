@@ -248,6 +248,8 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 				ajout(b, "graine_" + e.id, 10);
 			else
 				ajout(b, "graine_" + e.id, 2);
+		for (Arbre a : Arbre.values())
+			ajout(b, "pousse_" + a.id, 2);
 		for (String s : new String[]{"fumier", "compost_verdoyant", "guano_rat"})
 			ajout(b, s, 6);
 		for (String s : new String[]{"tomate", "oignon", "gousse_ail", "orge", "coton", "miel_fleurs", "essence_vie"})
