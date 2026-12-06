@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:myrtille"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_myrtille",
+    "count": 2
+  }
+}

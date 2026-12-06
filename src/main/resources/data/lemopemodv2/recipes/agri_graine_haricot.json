@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:haricots"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_haricot",
+    "count": 2
+  }
+}

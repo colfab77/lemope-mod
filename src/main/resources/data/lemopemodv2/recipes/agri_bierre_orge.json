@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:orge"
+    },
+    {
+      "item": "lemopemodv2:orge"
+    },
+    {
+      "item": "lemopemodv2:cone_houblon"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:bierre",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "T"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "T": {
+      "item": "lemopemodv2:toile_lin"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:sac_graines",
+    "count": 1
+  }
+}

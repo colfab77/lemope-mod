@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "lemopemodv2:block/terreau_laboure"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:radis"
+    },
+    {
+      "item": "lemopemodv2:radis"
+    },
+    {
+      "item": "lemopemodv2:salade"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:salade_radis",
+    "count": 1
+  }
+}

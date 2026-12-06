@@ -54,7 +54,11 @@ jobs:
           for c in ['forceload add 0 0', 'fill -1 199 -1 3 199 3 minecraft:stone', 'fill -1 200 -1 3 200 3 minecraft:farmland[moisture=7]',
                     'setblock 0 201 1 lemopemodv2:culture_tomate[age=3]', 'setblock 1 201 1 lemopemodv2:tuteur[croise=true]',
                     'setblock 1 201 3 lemopemodv2:culture_orchidee[age=3,tuteur=true]', 'data get block 0 201 1',
-                    'loot spawn 0 203 0 mine 0 201 1', 'loot spawn 0 203 0 mine 1 201 1', 'loot spawn 0 203 0 mine 1 201 3']:
+                    'loot spawn 0 203 0 mine 0 201 1', 'loot spawn 0 203 0 mine 1 201 1', 'loot spawn 0 203 0 mine 1 201 3',
+                    'setblock 3 201 0 lemopemodv2:culture_raisin[age=3]', 'loot spawn 0 203 0 mine 3 201 0', 'setblock 5 200 5 lemopemodv2:terreau_laboure',
+                    'setblock 6 201 6 lemopemodv2:chaudron_herboriste[contenu=1]', 'data get block 6 201 6',
+                    'setblock 7 201 7 lemopemodv2:alambic_herboriste[facing=east]', 'data get block 7 201 7',
+                    'setblock 8 201 8 lemopemodv2:ruche_herboriste[miel=5]', 'loot spawn 0 203 0 mine 8 201 8']:
               cmd(c)
           cmd('stop')
           PY

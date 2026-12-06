@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:fleur_camomille"
+    },
+    {
+      "item": "lemopemodv2:fleur_camomille"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:tisane_camomille",
+    "count": 1
+  }
+}

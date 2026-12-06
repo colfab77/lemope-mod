@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,miel=0": {
+      "model": "lemopemodv2:block/ruche_herboriste"
+    },
+    "facing=north,miel=1": {
+      "model": "lemopemodv2:block/ruche_herboriste"
+    },
+    "facing=north,miel=2": {
+      "model": "lemopemodv2:block/ruche_herboriste"
+    },
+    "facing=north,miel=3": {
+      "model": "lemopemodv2:block/ruche_herboriste"
+    },
+    "facing=north,miel=4": {
+      "model": "lemopemodv2:block/ruche_herboriste"
+    },
+    "facing=north,miel=5": {
+      "model": "lemopemodv2:block/ruche_herboriste_pleine"
+    },
+    "facing=east,miel=0": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 90
+    },
+    "facing=east,miel=1": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 90
+    },
+    "facing=east,miel=2": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 90
+    },
+    "facing=east,miel=3": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 90
+    },
+    "facing=east,miel=4": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 90
+    },
+    "facing=east,miel=5": {
+      "model": "lemopemodv2:block/ruche_herboriste_pleine",
+      "y": 90
+    },
+    "facing=south,miel=0": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 180
+    },
+    "facing=south,miel=1": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 180
+    },
+    "facing=south,miel=2": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 180
+    },
+    "facing=south,miel=3": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 180
+    },
+    "facing=south,miel=4": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 180
+    },
+    "facing=south,miel=5": {
+      "model": "lemopemodv2:block/ruche_herboriste_pleine",
+      "y": 180
+    },
+    "facing=west,miel=0": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 270
+    },
+    "facing=west,miel=1": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 270
+    },
+    "facing=west,miel=2": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 270
+    },
+    "facing=west,miel=3": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 270
+    },
+    "facing=west,miel=4": {
+      "model": "lemopemodv2:block/ruche_herboriste",
+      "y": 270
+    },
+    "facing=west,miel=5": {
+      "model": "lemopemodv2:block/ruche_herboriste_pleine",
+      "y": 270
+    }
+  }
+}

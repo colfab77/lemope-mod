@@ -155,18 +155,26 @@ public class Agriculture extends Lemopemodv2ModElements.ModElement {
 			return;
 		World w = (World) event.getWorld();
 		Random r = w.rand;
-		if (r.nextInt(14) != 0)
+		if (r.nextInt(12) != 0)
 			return;
 		Biome.Category c = w.getBiome(event.getPos()).getCategory();
-		Espece e;
+		Espece[] choix;
 		if (c == Biome.Category.DESERT || c == Biome.Category.SAVANNA || c == Biome.Category.MESA || c == Biome.Category.JUNGLE)
-			e = r.nextInt(3) == 0 ? Espece.TOMATE : Espece.PIMENT;
+			choix = new Espece[]{Espece.PIMENT, Espece.TOMATE, Espece.MAIS, Espece.COTON};
 		else if (c == Biome.Category.PLAINS)
-			e = r.nextBoolean() ? Espece.AVOINE : Espece.LAVANDE;
+			choix = new Espece[]{Espece.AVOINE, Espece.LAVANDE, Espece.ORGE, Espece.LIN, Espece.CAMOMILLE, Espece.RADIS, Espece.OIGNON};
 		else if (c == Biome.Category.FOREST)
-			e = r.nextBoolean() ? Espece.TOMATE : Espece.LAVANDE;
-		else
-			e = new Espece[]{Espece.AVOINE, Espece.TOMATE, Espece.LAVANDE}[r.nextInt(3)];
+			choix = new Espece[]{Espece.TOMATE, Espece.LAVANDE, Espece.FRAISE, Espece.MYRTILLE, Espece.CHOU, Espece.HARICOT, Espece.AIL};
+		else if (c == Biome.Category.TAIGA || c == Biome.Category.EXTREME_HILLS || c == Biome.Category.ICY)
+			choix = new Espece[]{Espece.MYRTILLE, Espece.ORGE, Espece.CHOU, Espece.RADIS, Espece.AIL};
+		else {
+			List<Espece> l = new ArrayList<>();
+			for (Espece x : Espece.values())
+				if (x.palier == 1)
+					l.add(x);
+			choix = l.toArray(new Espece[0]);
+		}
+		Espece e = choix[r.nextInt(choix.length)];
 		if (e.graine() != null)
 			Block.spawnAsEntity(w, event.getPos(), new ItemStack(e.graine()));
 	}

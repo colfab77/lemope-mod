@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:epi_mais"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_mais",
+    "count": 3
+  }
+}

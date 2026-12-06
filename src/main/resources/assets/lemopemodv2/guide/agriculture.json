@@ -14,15 +14,17 @@
     {
       "titre": "Trouver des graines",
       "texte": [
-        "Arrache les herbes hautes : parfois une graine tombe.",
+        "Arrache les herbes hautes : parfois une graine tombe. Elle dépend du biome.",
         "",
-        "Plaine : avoine, lavande. Forêt : tomate, lavande. Désert, savane, jungle : piment."
+        "On en trouve aussi dans les coffres des villages, donjons et épaves."
       ],
       "objets": [
         "graine_avoine",
         "graine_tomate",
         "graine_lavande",
-        "graine_piment"
+        "graine_piment",
+        "graine_fraise",
+        "graine_mais"
       ]
     },
     {
@@ -81,6 +83,14 @@
       ]
     },
     {
+      "titre": "Croisements (3)",
+      "texte": [
+        "Camomille + Menthe : théier",
+        "Orge + Chèvrefeuille : houblon",
+        "Myrtille + Fraise : vigne"
+      ]
+    },
+    {
       "titre": "Plantes de base",
       "objets": [
         "avoine",
@@ -124,20 +134,160 @@
       "craft": "pain_avoine"
     },
     {
-      "titre": "Tisanes et élixirs",
+      "titre": "Le potager",
+      "objets": [
+        "fraise",
+        "myrtille",
+        "oignon",
+        "gousse_ail",
+        "chou",
+        "epi_mais",
+        "haricots",
+        "radis"
+      ],
+      "texte": "Des plantes de tous les jours, pour bien manger."
+    },
+    {
+      "titre": "Le potager (2)",
+      "objets": [
+        "orge",
+        "coton",
+        "fibre_lin",
+        "fleur_camomille",
+        "feuille_the",
+        "cone_houblon",
+        "grappe_raisin"
+      ],
+      "texte": "Coton et lin donnent ficelle, laine et toile. Orge et houblon : la bière !"
+    },
+    {
+      "titre": "Cuisine du potager",
+      "objets": [
+        "confiture_fraise",
+        "tarte_myrtille",
+        "soupe_oignon",
+        "pain_ail",
+        "soupe_chou",
+        "pop_corn",
+        "pain_mais",
+        "cassoulet",
+        "salade_radis",
+        "galette_orge",
+        "riz_saute"
+      ],
+      "texte": "Le pop-corn se fait au four. Le cassoulet rend plus résistant."
+    },
+    {
+      "titre": "Cassoulet",
+      "craft": "cassoulet"
+    },
+    {
+      "titre": "Boissons",
       "objets": [
         "tisane_lavande",
+        "tisane_camomille",
+        "tasse_the",
+        "jus_raisin"
+      ]
+    },
+    {
+      "titre": "La faucille",
+      "texte": "Clic droit : récolte toutes les plantes mûres autour (3x3), elles repoussent.",
+      "craft": "faucille"
+    },
+    {
+      "titre": "L'arrosoir",
+      "texte": "Remplis-le dans l'eau. Arrose 3x3 : terre humide, plantes qui poussent. 20 arrosages.",
+      "craft": "arrosoir"
+    },
+    {
+      "titre": "Le sac de graines",
+      "texte": "Clic droit en l'air : range tes graines. Sur la terre : sème en 3x3. Accroupi : rend tout.",
+      "craft": "sac_graines"
+    },
+    {
+      "titre": "L'herbier",
+      "texte": "Chaque plante ramassée y est notée. Combien en trouveras-tu ?",
+      "craft": "herbier"
+    },
+    {
+      "titre": "Les engrais",
+      "objets": [
+        "fumier",
+        "cendre_dragon",
+        "compost_verdoyant",
+        "guano_rat"
+      ],
+      "texte": [
+        "Un stade de plus et une qualité (max 6).",
+        "Fumier : montures. Cendre : dragons. Guano : rats."
+      ]
+    },
+    {
+      "titre": "Terreau fertile",
+      "texte": "Terre + compost. À la houe : toujours humide, pousse 1,5 fois plus vite.",
+      "craft": "terreau"
+    },
+    {
+      "titre": "Ruche d'herboriste",
+      "texte": "Avec 3 fleurs ou plantes autour, elle fait du miel (fiole vide) et aide les cultures à pousser.",
+      "craft": "ruche_herboriste"
+    },
+    {
+      "titre": "Les miels",
+      "objets": [
+        "miel_fleurs",
+        "miel_lavande",
+        "miel_arcanique"
+      ],
+      "texte": "Beaucoup de lavande : miel de lavande. Orchidées, lys, fleurs de lune : miel arcanique."
+    },
+    {
+      "titre": "L'alambic",
+      "texte": "Sur un feu. Charge-le de plantes, puis récupère les essences avec des fioles vides.",
+      "craft": "alambic_herboriste"
+    },
+    {
+      "titre": "Les essences",
+      "objets": [
+        "essence_vie",
+        "essence_feu",
+        "essence_givre",
+        "essence_arcane",
+        "essence_ombre"
+      ],
+      "texte": "Vie : sauge, lavande... Feu : piment... Arcane : orchidée, fleur de lune..."
+    },
+    {
+      "titre": "Le chaudron",
+      "texte": "Sur un feu, rempli d'eau. Jette 3 ingrédients : une potion de 3 doses.",
+      "craft": "chaudron_herboriste"
+    },
+    {
+      "titre": "Recettes du chaudron",
+      "texte": [
+        "2 sauge + miel : élixir de sauge",
+        "2 belladone + ombre : gouttes",
+        "2 givre + ess. givre : élixir de givre",
+        "2 pollen + arcane : élixir arcanique",
+        "2 écarlate + feu : élixir du dragon"
+      ]
+    },
+    {
+      "titre": "Recettes du chaudron (2)",
+      "texte": [
+        "Vie + miel de lavande + camomille : philtre de vie",
+        "2 lavande + miel : tisane de lavande",
+        "2 thé + miel : tasse de thé"
+      ],
+      "objets": [
+        "philtre_vie",
         "elixir_sauge",
         "gouttes_belladone",
         "elixir_givre",
         "elixir_arcanique",
         "elixir_dragon"
-      ],
-      "texte": "Une fiole + deux ou trois récoltes."
-    },
-    {
-      "titre": "Élixir du dragon",
-      "craft": "elixir_dragon"
+      ]
     }
   ]
 }

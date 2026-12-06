@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "age": "0"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/culture_raisin_0"
+      }
+    },
+    {
+      "when": {
+        "age": "1"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/culture_raisin_1"
+      }
+    },
+    {
+      "when": {
+        "age": "2"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/culture_raisin_2"
+      }
+    },
+    {
+      "when": {
+        "age": "3"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/culture_raisin_3"
+      }
+    },
+    {
+      "when": {
+        "tuteur": "true"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/tuteur"
+      }
+    }
+  ]
+}

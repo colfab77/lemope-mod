@@ -51,6 +51,12 @@ public class PlanteBlock extends CropsBlock {
 		builder.add(AGE, TUTEUR);
 	}
 
+	/** Toute terre labouree convient (celle de Minecraft et le terreau fertile). */
+	@Override
+	protected boolean isValidGround(BlockState state, IBlockReader w, BlockPos pos) {
+		return state.getBlock() instanceof FarmlandBlock;
+	}
+
 	@Override
 	public IntegerProperty getAgeProperty() {
 		return AGE;
@@ -92,6 +98,8 @@ public class PlanteBlock extends CropsBlock {
 		BlockState sol = w.getBlockState(pos.down());
 		boolean humide = sol.getBlock() instanceof FarmlandBlock && sol.get(FarmlandBlock.MOISTURE) > 0;
 		float chance = (0.07f + 0.02f * stats(w, pos).vigueur) * (humide ? 1f : 0.55f) * (espece.palier == 1 ? 1f : espece.palier == 2 ? 0.8f : 0.6f);
+		if (sol.getBlock() instanceof TerreauLaboureBlock)
+			chance *= 1.5f; // le terreau fertile fait pousser plus vite
 		if (net.minecraftforge.common.ForgeHooks.onCropsGrowPre(w, pos, state, r.nextFloat() < chance)) {
 			w.setBlockState(pos, state.with(AGE, age + 1), 2);
 			net.minecraftforge.common.ForgeHooks.onCropsGrowPost(w, pos, state);

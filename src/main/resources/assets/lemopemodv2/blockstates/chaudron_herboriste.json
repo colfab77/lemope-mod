@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "contenu=0": {
+      "model": "lemopemodv2:block/chaudron_herboriste_0"
+    },
+    "contenu=1": {
+      "model": "lemopemodv2:block/chaudron_herboriste_1"
+    },
+    "contenu=2": {
+      "model": "lemopemodv2:block/chaudron_herboriste_2"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:riz"
+    },
+    {
+      "item": "lemopemodv2:oignon"
+    },
+    {
+      "item": "lemopemodv2:gousse_ail"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:riz_saute",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:feuille_the"
+    },
+    {
+      "item": "lemopemodv2:feuille_the"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:tasse_the",
+    "count": 1
+  }
+}

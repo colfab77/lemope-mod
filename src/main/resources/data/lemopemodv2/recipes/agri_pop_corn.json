@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:epi_mais"
+  },
+  "result": "lemopemodv2:pop_corn",
+  "experience": 0.1,
+  "cookingtime": 160
+}
