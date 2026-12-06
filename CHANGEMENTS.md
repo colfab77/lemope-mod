@@ -995,3 +995,10 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
   (force + monstres qui brillent), Berceuse du Rivage (monstres lents et faibles), Danse de la Pluie (pluie ou soleil).
   Les effets touchent tous les joueurs à 16 blocs. Chaque chant a un temps de repos (1 à 5 min).
 - Base réutilisable : `musique/Instruments.java` décrit les instruments ; un nouvel instrument = une nouvelle description.
+
+## Armes et armures, lot 1 : squelettes et nécromancie (style dark fantasy)
+- Nouvelles textures (256x256, modèles inchangés) pour 5 armes : Épée Squelettique (os vieilli, poignée en cuir, crâne aux yeux rouges),
+  Charognarde (fer rouillé, fil ébréché, sang séché, garde en os), Hache Mortuaire (fer noirci, rune pourpre, épines d'os, manche en bois sombre),
+  Galop macabre (hampe en vertèbres, rondelle de fer runique), Les Jumelles Trancheuses (lames d'obsidienne au fil incandescent, garde en or terni).
+- Nouvelles textures pour 3 armures : squelettique de base, squelettique, guerrier nécromancien (fer noirci, ornements d'os, rune au plastron).
+- Outils : `outils/armes_armures/` (aperçus, peinture 3D des textures, planches avant/après).

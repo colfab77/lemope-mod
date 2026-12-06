@@ -151,7 +151,7 @@ def charger_json(ref):
     return d
 
 
-def modele_json(ref_item):
+def modele_json(ref_item, image=None):
     """Renvoie (quads, textures) pour un modele d'item JSON (suit le parent custom)."""
     d = charger_json(ref_item)
     textures = dict(d.get('textures', {}))
@@ -172,7 +172,10 @@ def modele_json(ref_item):
     for k in cles:
         ch = ressource(textures[k].split(':')[-1] + '.png') if ':' in textures[k] else ressource(textures[k] + '.png')
         ch = os.path.join(ASSETS, 'textures', textures[k].split(':')[-1] + '.png')
-        imgs.append(tex(ch) if os.path.exists(ch) else np.full((16, 16, 4), 255, np.uint8))
+        if image is not None:
+            imgs.append(np.array(image.convert('RGBA')))
+        else:
+            imgs.append(tex(ch) if os.path.exists(ch) else np.full((16, 16, 4), 255, np.uint8))
     quads = []
     for e in elements:
         a, b = e['from'], e['to']
@@ -192,8 +195,9 @@ def modele_json(ref_item):
             uv = f.get('uv')
             if uv is None:
                 uv = [0, 0, 16, 16]
-            sw = img.shape[1] / (tsize[0] if tsize else 16)
-            sh = img.shape[0] / (tsize[1] if tsize else 16)
+            # les UV des modeles JSON sont toujours dans l'espace 0-16
+            sw = img.shape[1] / 16.0
+            sh = img.shape[0] / 16.0
             u1, v1, u2, v2 = uv[0] * sw, uv[1] * sh, uv[2] * sw, uv[3] * sh
             UV = [(u1, v1), (u2, v1), (u2, v2), (u1, v2)]
             k = (f.get('rotation', 0) // 90) % 4
@@ -255,9 +259,7 @@ def fond_clair(w, h, ss=2):
     return np.repeat(c, w * ss, 1)
 
 
-def carte_arme(nom, sous_titre, quads, imgs, icone=None):
-    W, H = 640, 420
-    out = Image.new('RGB', (W, H), (18, 16, 24))
+def meilleure_vue(quads):
     P = np.array([v for q in quads for v in q[0]], float)
     best, vue = -1, (0, 0)
     for yaw in range(-90, 91, 15):
@@ -267,6 +269,13 @@ def carte_arme(nom, sous_titre, quads, imgs, icone=None):
             aire = ext[0] * ext[1] / (1e-3 + ext[2])
             if aire > best:
                 best, vue = aire, (yaw, pitch)
+    return vue
+
+
+def carte_arme(nom, sous_titre, quads, imgs, icone=None):
+    W, H = 640, 420
+    out = Image.new('RGB', (W, H), (18, 16, 24))
+    vue = meilleure_vue(quads)
     a, _ = render(quads, imgs, (300, 360), vue[0], vue[1], bg=fond_clair(300, 360))
     b, _ = render(quads, imgs, (200, 360), vue[0] + 40, vue[1] + 15, bg=fond_clair(200, 360))
     out.paste(a, (0, 54))
@@ -354,7 +363,7 @@ ARMURES = [
 ]
 
 
-def armure(fichier):
+def armure(fichier, dossier_tex=None):
     src = open(os.path.join(ITEMS_JAVA, fichier + '.java')).read()
     blocs = re.split(r'getArmorModel\(', src)[1:]
     imgs, quads = [], []
@@ -363,6 +372,8 @@ def armure(fichier):
         slot = re.search(r'setRegistryName|\}', bloc)
         tx = re.search(r'"lemopemodv2:(textures/[^"]+)"', bloc).group(1)
         chem = os.path.join(ASSETS, tx)
+        if dossier_tex and os.path.exists(os.path.join(dossier_tex, os.path.basename(tx))):
+            chem = os.path.join(dossier_tex, os.path.basename(tx))
         img = tex(chem)
         if not any(np.array_equal(img, i) for i in imgs):
             imgs.append(img)
