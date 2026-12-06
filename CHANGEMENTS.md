@@ -984,3 +984,14 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
 - Fruits : cerises, orange, citron, pêche, poire. Recettes : jus d'orange, limonade, tarte aux cerises, compote de poires,
   salade de fruits, pêches au miel, et une 2e recette de tarte au citron (avec un vrai citron).
 - Les arbres entrent dans l'herbier ; leurs feuilles comptent comme des feuilles (compost verdoyant).
+
+## Tambour des tortues jouable
+- Le clic droit ne lance plus la musique : il ouvre une interface en forme de carapace de tortue.
+  7 écailles = 7 sons de percussion (Cœur, Tonnerre, Écaille, Coquille, Grelot, Souffle, Ressac).
+  On joue à la souris ou avec les touches G S D F H J K (même place en AZERTY et QWERTY), ou 1 à 7, Espace = Cœur.
+  Maj ou clic droit : la note plus aiguë. Les autres joueurs autour entendent ce qu'on joue.
+- Carnet des chants (à droite) : jouer une suite de notes sans pause de plus de 2,5 s déclenche un chant.
+  Carapace (résistance), Pas de la Tribu (vitesse + saut), Battement du Cœur (régénération), Tambour de Guerre
+  (force + monstres qui brillent), Berceuse du Rivage (monstres lents et faibles), Danse de la Pluie (pluie ou soleil).
+  Les effets touchent tous les joueurs à 16 blocs. Chaque chant a un temps de repos (1 à 5 min).
+- Base réutilisable : `musique/Instruments.java` décrit les instruments ; un nouvel instrument = une nouvelle description.

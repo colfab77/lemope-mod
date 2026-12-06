@@ -164,7 +164,11 @@
     {
       "titre": "Le tambour",
       "craft": "tambourtortue",
-      "apres": "Clic droit pour jouer."
+      "apres": "Clic droit : la carapace s'ouvre. Joue avec la souris ou les touches G S D F H J K."
+    },
+    {
+      "titre": "Les chants du tambour",
+      "texte": "Certaines suites de notes sont des chants : force, vitesse, soin pour ton groupe, ou même la pluie. Le carnet à droite les montre et s'allume quand tu joues juste."
     },
     {
       "titre": "Les roches de soin",
