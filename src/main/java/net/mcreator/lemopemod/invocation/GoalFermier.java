@@ -198,7 +198,7 @@ public class GoalFermier extends Goal {
 		mob.swingArm(Hand.MAIN_HAND);
 		switch (t) {
 			case RECOLTER : {
-				List<ItemStack> recolte = new ArrayList<>(Block.getDrops(s, w, p, null));
+				List<ItemStack> recolte = new ArrayList<>(Block.getDrops(s, w, p, w.getTileEntity(p)));
 				w.playEvent(2001, p, Block.getStateId(s));
 				// replante aussitôt la même culture, avec une graine prise dans la récolte
 				ItemStack graine = new ItemStack(s.getBlock().getPickBlock(s, null, w, p, null).getItem());

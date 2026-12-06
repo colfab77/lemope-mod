@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "croise=false": {
+      "model": "lemopemodv2:block/tuteur"
+    },
+    "croise=true": {
+      "model": "lemopemodv2:block/tuteur_croise"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "lemopemodv2:items/fibre_ortie"
+    "layer0": "lemopemodv2:items/cultures/fibreortie"
   }
 }

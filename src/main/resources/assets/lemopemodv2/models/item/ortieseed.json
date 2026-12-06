@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "lemopemodv2:items/ortie_seed"
+    "layer0": "lemopemodv2:items/cultures/ortieseed"
   }
 }

@@ -110,6 +110,8 @@ public final class Cultures {
 
 	/** Le bloc qu'on plante avec cette graine, ou null. */
 	public static Block blocDeGraine(Item graine) {
+		if (graine instanceof net.mcreator.lemopemod.agriculture.GraineItem)
+			return ((net.mcreator.lemopemod.agriculture.GraineItem) graine).espece.bloc();
 		ResourceLocation id = graine.getRegistryName();
 		if (id == null || !"lemopemodv2".equals(id.getNamespace()))
 			return null;

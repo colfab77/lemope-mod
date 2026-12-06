@@ -1,0 +1,143 @@
+{
+  "titre": "Agriculture",
+  "couleur": "#6FA83A",
+  "icone": "tomate",
+  "pages": [
+    {
+      "titre": "L'agriculture",
+      "texte": [
+        "Dix nouvelles plantes, des graines qui s'améliorent et des croisements pour créer des espèces rares.",
+        "",
+        "Pour la cuisine, les élixirs... et bientôt la magie et la guilde."
+      ]
+    },
+    {
+      "titre": "Trouver des graines",
+      "texte": [
+        "Arrache les herbes hautes : parfois une graine tombe.",
+        "",
+        "Plaine : avoine, lavande. Forêt : tomate, lavande. Désert, savane, jungle : piment."
+      ],
+      "objets": [
+        "graine_avoine",
+        "graine_tomate",
+        "graine_lavande",
+        "graine_piment"
+      ]
+    },
+    {
+      "titre": "Planter, cueillir",
+      "texte": [
+        "Sème sur une terre labourée. 4 stades.",
+        "",
+        "Mûre : clic droit pour cueillir, elle repousse. Casse-la pour récupérer sa graine."
+      ]
+    },
+    {
+      "titre": "Les qualités",
+      "texte": [
+        "Chaque graine a 3 qualités, de 1 à 10 :",
+        "§2Vigueur§0 : pousse plus vite.",
+        "§6Récolte§0 : donne plus.",
+        "§3Résistance§0 : garde mieux ses qualités en croisant."
+      ]
+    },
+    {
+      "titre": "Le tuteur",
+      "texte": "2 bâtons. Pose-le sur une terre labourée. Ajoute un 2e tuteur dessus : il devient croisé.",
+      "craft": "tuteur"
+    },
+    {
+      "titre": "Le croisement",
+      "texte": [
+        "Mets un tuteur croisé entre deux plantes mûres. Une pousse finit par y naître.",
+        "",
+        "Même espèce : copie, souvent meilleure. Bon duo : nouvelle espèce !"
+      ]
+    },
+    {
+      "titre": "Loupe d'herboriste",
+      "texte": "Clic droit sur une plante : qualités et stade. Sur un tuteur croisé : ce qu'il peut donner.",
+      "craft": "loupe_herboriste"
+    },
+    {
+      "titre": "Croisements (1)",
+      "texte": [
+        "Blé + Riz : avoine",
+        "Carotte + Betterave : tomate",
+        "Menthe + Pissenlit : lavande",
+        "Gingembre + Tomate : piment",
+        "Tomate + Fleur de lune : courge lanterne"
+      ]
+    },
+    {
+      "titre": "Croisements (2)",
+      "texte": [
+        "Lavande + Menthe : sauge d'argent",
+        "Ortie + Mandragore : belladone",
+        "Fleur d'étoile + Lavande : lys de givre",
+        "§5Lys de givre + Sauge : orchidée arcanique",
+        "§5Piment + Plante du dragon : rose-dragon"
+      ]
+    },
+    {
+      "titre": "Plantes de base",
+      "objets": [
+        "avoine",
+        "tomate",
+        "brin_lavande",
+        "piment_braise"
+      ],
+      "texte": "Faciles, trouvées dans les herbes."
+    },
+    {
+      "titre": "Plantes hybrides",
+      "objets": [
+        "courge_lanterne",
+        "feuille_sauge",
+        "baie_belladone",
+        "petale_givre"
+      ],
+      "texte": "La courge lanterne mûre éclaire comme une torche."
+    },
+    {
+      "titre": "Plantes rares",
+      "objets": [
+        "pollen_arcanique",
+        "petale_ecarlate"
+      ],
+      "texte": "Lentes à pousser, elles brillent. Ingrédients des élixirs les plus forts."
+    },
+    {
+      "titre": "Plats",
+      "objets": [
+        "pain_avoine",
+        "bouillie_avoine",
+        "soupe_tomate",
+        "chili_braise",
+        "soupe_courge"
+      ],
+      "texte": "Le chili protège du feu, la soupe de courge fait voir la nuit."
+    },
+    {
+      "titre": "Pain d'avoine",
+      "craft": "pain_avoine"
+    },
+    {
+      "titre": "Tisanes et élixirs",
+      "objets": [
+        "tisane_lavande",
+        "elixir_sauge",
+        "gouttes_belladone",
+        "elixir_givre",
+        "elixir_arcanique",
+        "elixir_dragon"
+      ],
+      "texte": "Une fiole + deux ou trois récoltes."
+    },
+    {
+      "titre": "Élixir du dragon",
+      "craft": "elixir_dragon"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
-  "parent": "block/cross",
+  "parent": "block/crop",
   "textures": {
-    "cross": "lemopemodv2:blocks/gingembre_phase0",
-    "particle": "lemopemodv2:blocks/gingembre_phase0"
+    "crop": "lemopemodv2:blocks/cultures/gingembre_0",
+    "particle": "lemopemodv2:blocks/cultures/gingembre_0"
   }
 }

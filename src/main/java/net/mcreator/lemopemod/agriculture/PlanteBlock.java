@@ -1,0 +1,159 @@
+package net.mcreator.lemopemod.agriculture;
+
+import net.minecraft.world.server.ServerWorld;
+import net.minecraft.world.World;
+import net.minecraft.world.IBlockReader;
+import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.SoundEvents;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.IItemProvider;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraft.state.StateContainer;
+import net.minecraft.state.IntegerProperty;
+import net.minecraft.state.BooleanProperty;
+import net.minecraft.loot.LootParameters;
+import net.minecraft.loot.LootContext;
+import net.minecraft.item.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.FarmlandBlock;
+import net.minecraft.block.CropsBlock;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Block;
+
+import java.util.Random;
+import java.util.List;
+import java.util.ArrayList;
+
+/** Une culture du mod : 4 stades, des qualites gardees par un TileEntity, recolte au clic droit quand elle est mure. */
+public class PlanteBlock extends CropsBlock {
+	public static final IntegerProperty AGE = BlockStateProperties.AGE_0_3;
+	/** La plante pousse sur un tuteur (apres un croisement ou plantee sur un tuteur simple). */
+	public static final BooleanProperty TUTEUR = BooleanProperty.create("tuteur");
+	public final Espece espece;
+
+	public PlanteBlock(Espece e) {
+		super(Block.Properties.create(Material.PLANTS).doesNotBlockMovement().tickRandomly().hardnessAndResistance(0f, 0f).sound(SoundType.CROP)
+				.setLightLevel(s -> s.get(AGE) == 3 ? e.lumiere : 0));
+		this.espece = e;
+		this.setDefaultState(this.stateContainer.getBaseState().with(AGE, 0).with(TUTEUR, false));
+		setRegistryName("culture_" + e.id);
+	}
+
+	@Override
+	protected void fillStateContainer(StateContainer.Builder<Block, BlockState> builder) {
+		builder.add(AGE, TUTEUR);
+	}
+
+	@Override
+	public IntegerProperty getAgeProperty() {
+		return AGE;
+	}
+
+	@Override
+	public int getMaxAge() {
+		return 3;
+	}
+
+	@Override
+	protected IItemProvider getSeedsItem() {
+		return espece.graine();
+	}
+
+	@Override
+	public boolean hasTileEntity(BlockState state) {
+		return true;
+	}
+
+	@Override
+	public TileEntity createTileEntity(BlockState state, IBlockReader world) {
+		return new PlanteTE();
+	}
+
+	public static Stats stats(IBlockReader w, BlockPos p) {
+		TileEntity te = w.getTileEntity(p);
+		return te instanceof PlanteTE ? ((PlanteTE) te).stats : Stats.SAUVAGE;
+	}
+
+	/** Pousse : plus vite sur une terre humide et avec une bonne vigueur ; les plantes rares poussent plus lentement. */
+	@Override
+	public void randomTick(BlockState state, ServerWorld w, BlockPos pos, Random r) {
+		if (!w.isAreaLoaded(pos, 1) || w.getLightSubtracted(pos, 0) < 9)
+			return;
+		int age = state.get(AGE);
+		if (age >= 3)
+			return;
+		BlockState sol = w.getBlockState(pos.down());
+		boolean humide = sol.getBlock() instanceof FarmlandBlock && sol.get(FarmlandBlock.MOISTURE) > 0;
+		float chance = (0.07f + 0.02f * stats(w, pos).vigueur) * (humide ? 1f : 0.55f) * (espece.palier == 1 ? 1f : espece.palier == 2 ? 0.8f : 0.6f);
+		if (net.minecraftforge.common.ForgeHooks.onCropsGrowPre(w, pos, state, r.nextFloat() < chance)) {
+			w.setBlockState(pos, state.with(AGE, age + 1), 2);
+			net.minecraftforge.common.ForgeHooks.onCropsGrowPost(w, pos, state);
+		}
+	}
+
+	/** Poudre d'os : un stade a la fois, sans perdre le tuteur. */
+	@Override
+	public void grow(World w, BlockPos pos, BlockState state) {
+		int age = Math.min(3, state.get(AGE) + (espece.palier == 3 ? (w.rand.nextInt(2)) : 1));
+		w.setBlockState(pos, state.with(AGE, age), 2);
+	}
+
+	@Override
+	public ItemStack getItem(IBlockReader w, BlockPos pos, BlockState state) {
+		return new ItemStack(espece.graine());
+	}
+
+	/** Clic droit sur une plante mure : on cueille la recolte et elle repart du premier stade. */
+	@Override
+	public ActionResultType onBlockActivated(BlockState state, World w, BlockPos pos, PlayerEntity joueur, Hand main, BlockRayTraceResult hit) {
+		if (state.get(AGE) < 3 || joueur.getHeldItem(main).getItem() == Items.BONE_MEAL)
+			return ActionResultType.PASS;
+		if (!w.isRemote) {
+			for (ItemStack it : recolte(stats(w, pos), w.rand, false))
+				spawnAsEntity(w, pos, it);
+			w.setBlockState(pos, state.with(AGE, 0), 2);
+			w.playSound(null, pos, SoundEvents.ITEM_CROP_PLANT, SoundCategory.BLOCKS, 1f, 1.2f);
+		}
+		return ActionResultType.func_233537_a_(w.isRemote);
+	}
+
+	/** Ce que donne la plante mure. avecGraines : quand on la casse (on recupere aussi la graine, avec ses qualites). */
+	public List<ItemStack> recolte(Stats st, Random r, boolean avecGraines) {
+		List<ItemStack> l = new ArrayList<>();
+		int n = espece.recolteMin + r.nextInt(espece.recolteMax - espece.recolteMin + 1);
+		for (int i = 0; i < st.recolte - 1; i++)
+			if (r.nextFloat() < 0.3f)
+				n++;
+		if (espece.produit() != null)
+			l.add(new ItemStack(espece.produit(), n));
+		if (avecGraines) {
+			l.add(st.sur(new ItemStack(espece.graine())));
+			if (r.nextFloat() < 0.25f + st.recolte * 0.04f)
+				l.add(st.sur(new ItemStack(espece.graine())));
+		}
+		return l;
+	}
+
+	@Override
+	public List<ItemStack> getDrops(BlockState state, LootContext.Builder builder) {
+		TileEntity te = builder.get(LootParameters.BLOCK_ENTITY);
+		Stats st = te instanceof PlanteTE ? ((PlanteTE) te).stats : Stats.SAUVAGE;
+		List<ItemStack> l;
+		if (state.get(AGE) >= 3)
+			l = recolte(st, builder.getWorld().rand, true);
+		else {
+			l = new ArrayList<>();
+			l.add(st.sur(new ItemStack(espece.graine())));
+		}
+		if (state.get(TUTEUR) && Agriculture.tuteurItem != null)
+			l.add(new ItemStack(Agriculture.tuteurItem));
+		return l;
+	}
+}

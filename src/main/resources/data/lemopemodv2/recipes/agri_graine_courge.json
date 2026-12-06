@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:courge_lanterne"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_courge",
+    "count": 3
+  }
+}

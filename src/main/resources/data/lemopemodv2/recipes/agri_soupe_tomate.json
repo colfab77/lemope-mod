@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:tomate"
+    },
+    {
+      "item": "lemopemodv2:tomate"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:soupe_tomate",
+    "count": 1
+  }
+}

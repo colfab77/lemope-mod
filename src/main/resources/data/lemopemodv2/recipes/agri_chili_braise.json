@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:piment_braise"
+    },
+    {
+      "item": "lemopemodv2:piment_braise"
+    },
+    {
+      "item": "lemopemodv2:tomate"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:chili_braise",
+    "count": 1
+  }
+}

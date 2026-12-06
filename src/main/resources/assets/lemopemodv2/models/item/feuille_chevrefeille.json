@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "lemopemodv2:items/chevrefeille_feuille"
+    "layer0": "lemopemodv2:items/cultures/feuille_chevrefeille"
   }
 }

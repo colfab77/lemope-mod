@@ -1,7 +1,7 @@
 {
-  "parent": "block/cross",
+  "parent": "block/crop",
   "textures": {
-    "cross": "lemopemodv2:blocks/riz_phase3",
-    "particle": "lemopemodv2:blocks/riz_phase3"
+    "crop": "lemopemodv2:blocks/cultures/riz_3",
+    "particle": "lemopemodv2:blocks/cultures/riz_3"
   }
 }
