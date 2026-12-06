@@ -65,6 +65,7 @@ jobs:
           grep -n -i "exception\|ERROR\]\|Exception loading" serveur.log | tail -40
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: serveur-log
           path: serveur.log

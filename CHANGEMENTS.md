@@ -931,6 +931,15 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Caméra** : sur une grande monture (dragons, grand vautour, papillons géants, mammouths…), la vue F5 recule selon la taille de la bête (jusqu'à 14 blocs de plus, les murs l'arrêtent toujours). En 1re personne, la caméra monte un peu pour voir par-dessus la tête de la bête, sans bouger le modèle du joueur.
 - **Char des sables** (et chars pirates) : le poste de pilotage est décalé à gauche, sur un plancher en débord ; la voile ne coupe plus la vue du pilote. Le passager reste au milieu.
 
+## Dragon Squelette : nouvelles attaques
+
+En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en vol, de la morsure et du coup de queue :
+- **Coup de cornes** : il baisse la tête, gratte le sol (flammes d'âmes aux naseaux), puis charge tout droit. Ce qu'il touche est projeté loin. S'il percute un mur, il est **assommé** quelques secondes et prend 50 % de dégâts en plus : attire-le contre une paroi.
+- **Le sol se fend** : il se cabre, abat ses pattes avant (petit cratère), puis une fissure court dans le sol jusqu'au joueur en cassant les blocs et en projetant en l'air. Écarte-toi de la ligne.
+- **Rase-mottes** : en vol, il fond en biais sur le joueur, griffes en avant, puis remonte de l'autre côté. Il peut t'attraper au passage.
+- **Saisie au sol** : de près, il peut aussi te happer au sol et t'emporter dans les airs (frappe-le pour qu'il lâche).
+- Nouvelles animations « horns » (charge) et « stomp » (cabré) dans `outils/dragon_royal/animations.py`.
+- Tout cela vaut aussi pour l'ancien nom « Dragon Squelette Royal ». La monture apprivoisée ne change pas.
 ## Agriculture façon Agricraft
 - **10 nouvelles plantes** (4 stades chacune), onglet créatif « Agriculture » :
   - de base (graines en arrachant les herbes hautes, selon le biome) : avoine dorée, tomate rubis, lavande, piment de braise ;
