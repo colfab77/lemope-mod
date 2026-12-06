@@ -46,7 +46,7 @@ def troupe(dossier, nom, castes, yaw=30, pitch=-6, larg=560, haut=900):
     fit = (Pp.min(0), Pp.max(0))
     o = Image.new('RGB', (larg * len(castes), haut), FOND)
     for i, r in enumerate(castes):
-        im = render(Q[i], [T[i]], (larg, haut), yaw, pitch, glow_textures=[G[i]], fit=fit, bg=FOND)[0]
+        im = render(Q[i], [T[i]], (larg, haut), yaw, pitch, glow_textures=[G[i]], bg=FOND)[0]
         titre(im, oiseau.CASTES[r][5], 20)
         o.paste(im, (i * larg, 0))
     f = os.path.join(dossier, nom + '.png')
