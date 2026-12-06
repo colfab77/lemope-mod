@@ -47,6 +47,9 @@ jobs:
           for boss in ['dragonsquelette', 'dragonsqueletteroyal', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes', 'raptorsquelettique']:
               cmd('summon lemopemodv2:' + boss + ' 8 120 8')
           time.sleep(20)
+          # elfes de la Sylve : chaque rang (le chevalier arrive sur sa biche)
+          for elfe in ['elfe_sentinelle', 'elfe_gardien', 'elfe_semeuse', 'elfe_chevalier', 'elfe_dame', 'biche_sylve']:
+              cmd('summon lemopemodv2:' + elfe + ' 20 120 20')
           for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
               cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
           # agriculture : les cultures, leur TileEntity (qualites) et leurs recoltes

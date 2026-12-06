@@ -1066,3 +1066,18 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Ils n'attaquent jamais les premiers ; frapper l'un d'eux met toute la troupe autour (24 blocs) contre toi.
 - Pour l'instant : œufs d'apparition dans l'onglet « Troupe flamboyante » (pas encore d'apparition naturelle).
 - Modèles : `python3 outils/flamboyants/fabriquer.py` (aperçus : `outils/flamboyants/voir.py`).
+
+
+## Peuple des elfes de la Sylve (1re étape)
+- 5 rangs (onglet « Elfes de la Sylve ») : Sentinelle des Sylves (archère, arc de bois vivant), Gardien des Ronces (armure et écu d'écorce,
+  lame-feuille, pare souvent, ronces qui empoisonnent), Semeuse (druidesse de la plante : racines qui clouent au sol, soigne les siens),
+  Chevalier-Cerf (heaume à bois de cerf, lance, toujours sur sa biche), la Dame de la Sylve (souveraine, 200 PV, couronne de bois fleuris :
+  à mi-vie, deux Gardiens sortent du sol).
+- 4 pelages = les 4 saisons (printemps, été, automne, hiver) : tout un bois (région de 128 blocs) a la même saison.
+- Neutres : ils n'attaquent jamais le joueur les premiers, mais chassent les monstres. Frapper un elfe met tous les elfes autour contre soi.
+- Lien avec l'agriculture : hors combat, la Semeuse fait pousser les cultures, pousses et plantes du mod autour d'elle ; elle laisse des graines.
+- Biche des Sylves : monture (4 robes, la blanche est rare). Apprivoisement avec des fruits (pomme, baies, carottes, fruits du mod), jamais de viande.
+  Selle, puis coffre : caparaçon et sacoches. Sprint = galop. Une biche sellée appartient aux elfes.
+- Apparition : forêts de fleurs (plus souvent), forêts de bouleaux, forêts et forêts sombres (rarement), de jour comme de nuit.
+- Magie : les elfes donnent parfois un parchemin ancien de la plante ; la Dame donne la page « Éveil de la forêt ».
+- Outils : `outils/elfes/` (modèles, textures, animations, aperçus).

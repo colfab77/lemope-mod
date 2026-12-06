@@ -1093,5 +1093,18 @@
   "item.lemopemodv2.grue_paladin_spawn_egg": "Oeuf d'apparition : Paladin d'Or",
   "entity.lemopemodv2.grue_souverain": "Le Souverain de l'Aube",
   "item.lemopemodv2.grue_souverain_spawn_egg": "Oeuf d'apparition : Le Souverain de l'Aube",
-  "itemGroup.tabgrues_lumiere": "Grues de lumière"
+  "itemGroup.tabgrues_lumiere": "Grues de lumière",
+  "entity.lemopemodv2.elfe_sentinelle": "Sentinelle des Sylves",
+  "item.lemopemodv2.elfe_sentinelle_spawn_egg": "Oeuf d'apparition : Sentinelle des Sylves",
+  "entity.lemopemodv2.elfe_gardien": "Gardien des Ronces",
+  "item.lemopemodv2.elfe_gardien_spawn_egg": "Oeuf d'apparition : Gardien des Ronces",
+  "entity.lemopemodv2.elfe_semeuse": "Semeuse de la Sylve",
+  "item.lemopemodv2.elfe_semeuse_spawn_egg": "Oeuf d'apparition : Semeuse de la Sylve",
+  "entity.lemopemodv2.elfe_chevalier": "Chevalier-Cerf",
+  "item.lemopemodv2.elfe_chevalier_spawn_egg": "Oeuf d'apparition : Chevalier-Cerf",
+  "entity.lemopemodv2.elfe_dame": "La Dame de la Sylve",
+  "item.lemopemodv2.elfe_dame_spawn_egg": "Oeuf d'apparition : La Dame de la Sylve",
+  "entity.lemopemodv2.biche_sylve": "Biche des Sylves",
+  "item.lemopemodv2.biche_sylve_spawn_egg": "Oeuf d'apparition : Biche des Sylves",
+  "itemGroup.tabelfes_sylve": "Elfes de la Sylve"
 }

@@ -495,6 +495,7 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 		PAGES.put("papillongeantboss", Sort.JUGEMENT);
 		PAGES.put("dragon_jungle", Sort.EVEIL_FORET);
 		PAGES.put("dragon_vouivre", Sort.EVEIL_FORET);
+		PAGES.put("elfe_dame", Sort.EVEIL_FORET);
 		PAGES.put("dragon_wyverne", Sort.COLERE_DIEU_DRAGON);
 		PAGES.put("dragon_dore", Sort.COLERE_DIEU_DRAGON);
 		PAGES.put("grandyeti", Sort.ERE_GLACIAIRE);
@@ -520,6 +521,8 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 			return Math.random() < 0.5 ? Element.AIR : Element.TERRE;
 		if (id.startsWith("kobold_") || id.startsWith("porcin_") || id.startsWith("hure_"))
 			return Element.GLACE;
+		if (id.startsWith("elfe_"))
+			return Element.PLANTE;
 		if (id.startsWith("papillongeant"))
 			return Element.LUMIERE;
 		return null;
