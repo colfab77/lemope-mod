@@ -70,6 +70,7 @@ jobs:
                     'setblock 10 201 10 lemopemodv2:feuilles_oranger[fruit=3,persistent=true]', 'loot spawn 0 203 0 mine 10 201 10']:
               cmd(c)
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
+          cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')
           cmd('magie essai')
           time.sleep(30)
