@@ -1023,6 +1023,19 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
 - Nouvelles textures pour 3 armures : squelettique de base, squelettique, guerrier nécromancien (fer noirci, ornements d'os, rune au plastron).
 - Outils : `outils/armes_armures/` (aperçus, peinture 3D des textures, planches avant/après).
 
+
+## Nains : le clan de Forge-Noire (premiers modèles)
+- **Six rangs** de nains dark fantasy : petits (1,4 à 1,8 bloc) mais très larges, grosse tête au nez fort, sourcils broussailleux, grande barbe (tresses à anneaux d'or), fer noirci à filets d'or, bordeaux, et des **runes de braise qui luisent** dans le noir.
+  - **Fouisseur des profondeurs** : calotte à lanterne, tablier de cuir, pioche de guerre, sac de minerai luisant.
+  - **Gardien de pierre** : armure de plaques runique, heaume à masque, grand bouclier rond (runes et umbo de pierre), marteau.
+  - **Arbalétrier des remparts** : chapel de fer, lunettes de forge, brigandine, arbalète lourde (carreaux qui repoussent).
+  - **Runiste de la terre** : robe lourde, couronne d'éclats de pierre, tablettes gravées, bâton au monolithe flottant. Il abat son bâton : des **crocs de pierre** jaillissent sous la cible (lenteur), et le clan autour gagne Résistance.
+  - **Brasseur de guerre** : gros ventre, tonneau dans le dos, chope et maillet. Au combat il boit et fait boire : Force et Résistance au clan, il se soigne, la nausée pour l'ennemi proche.
+  - **Le Thane de Forge-Noire** : couronne d'or et de fer, manteau de fourrure, cape bordeaux, grande hache runique. Un coup sur trois fait jaillir la pierre autour de sa cible.
+- 4 pelages : roux, jais, acier, cendre.
+- Ils n'attaquent jamais les premiers ; frapper l'un d'eux met tout le clan autour (20 blocs) contre toi.
+- Pour l'instant : œufs dans l'onglet « Clan des nains » (pas encore d'apparition naturelle). À venir : forteresses, minerais vivants, bière, runes, maîtrise de la magie de terre.
+- Modèles faits par `outils/nains/fabriquer.py` (aperçus : `outils/nains/voir.py`).
 ## Nouveau peuple : les Flamboyants (premiers modèles)
 
 - **Une troupe de bal nomade d'oiseaux de feu**, à la manière du flamenco et du carnaval italien : grands, fins, cambrés, la poitrine
