@@ -1080,5 +1080,18 @@
   "item.lemopemodv2.nain_brasseur_spawn_egg": "Oeuf d'apparition : Brasseur de guerre (nain)",
   "entity.lemopemodv2.nain_roi": "Le Thane de Forge-Noire (nain)",
   "item.lemopemodv2.nain_roi_spawn_egg": "Oeuf d'apparition : Le Thane de Forge-Noire (nain)",
-  "itemGroup.tabclan_nains": "Clan des nains"
+  "itemGroup.tabclan_nains": "Clan des nains",
+  "entity.lemopemodv2.grue_heron_lancier": "Lancier de Cuivre",
+  "item.lemopemodv2.grue_heron_lancier_spawn_egg": "Oeuf d'apparition : Lancier de Cuivre",
+  "entity.lemopemodv2.grue_ibis_scribe": "Scribe de Cuivre",
+  "item.lemopemodv2.grue_ibis_scribe_spawn_egg": "Oeuf d'apparition : Scribe de Cuivre",
+  "entity.lemopemodv2.grue_cigogne_gardien": "Gardien d'Argent",
+  "item.lemopemodv2.grue_cigogne_gardien_spawn_egg": "Oeuf d'apparition : Gardien d'Argent",
+  "entity.lemopemodv2.grue_flamant_oracle": "Oracle d'Argent",
+  "item.lemopemodv2.grue_flamant_oracle_spawn_egg": "Oeuf d'apparition : Oracle d'Argent",
+  "entity.lemopemodv2.grue_paladin": "Paladin d'Or",
+  "item.lemopemodv2.grue_paladin_spawn_egg": "Oeuf d'apparition : Paladin d'Or",
+  "entity.lemopemodv2.grue_souverain": "Le Souverain de l'Aube",
+  "item.lemopemodv2.grue_souverain_spawn_egg": "Oeuf d'apparition : Le Souverain de l'Aube",
+  "itemGroup.tabgrues_lumiere": "Grues de lumière"
 }
