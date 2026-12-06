@@ -303,7 +303,7 @@ public final class OutilsItems {
 		@Override
 		public ActionResultType onItemUse(ItemUseContext ctx) {
 			World w = ctx.getWorld();
-			BlockPos pos = ctx.getPos();
+			BlockPos pos = PlanteBlock.base(w, ctx.getPos());
 			BlockState s = w.getBlockState(pos);
 			if (s.getBlock() instanceof PlanteBlock) {
 				if (w.isRemote)
@@ -318,7 +318,7 @@ public final class OutilsItems {
 					((PlanteTE) te).stats = new Stats(q == 0 ? v : st.vigueur, q == 1 ? v : st.recolte, q == 2 ? v : st.resistance);
 					te.markDirty();
 				}
-				if (s.get(PlanteBlock.AGE) < 3)
+				if (((PlanteBlock) s.getBlock()).peutPousser(w, pos, s))
 					w.setBlockState(pos, s.with(PlanteBlock.AGE, s.get(PlanteBlock.AGE) + 1), 2);
 				((ServerWorld) w).spawnParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0);
 				if (ctx.getPlayer() == null || !ctx.getPlayer().abilities.isCreativeMode)

@@ -288,6 +288,56 @@
         "elixir_arcanique",
         "elixir_dragon"
       ]
+    },
+    {
+      "titre": "Les grandes plantes",
+      "texte": [
+        "Maïs, houblon, vigne, haricot et cotonnier montent sur 2 blocs à partir du 3e stade.",
+        "",
+        "Il faut de l'air au-dessus. Clic droit en haut ou en bas pour cueillir."
+      ],
+      "objets": [
+        "graine_mais",
+        "graine_houblon",
+        "graine_raisin",
+        "graine_haricot",
+        "graine_coton"
+      ]
+    },
+    {
+      "titre": "Les arbres fruitiers",
+      "texte": [
+        "Cerisier, oranger, citronnier, pêcher, poirier.",
+        "",
+        "Pousses : rares en cassant des feuilles, ou dans les coffres. Poudre d'os pour aider."
+      ],
+      "objets": [
+        "pousse_cerisier",
+        "pousse_oranger",
+        "pousse_citronnier",
+        "pousse_pecher",
+        "pousse_poirier"
+      ]
+    },
+    {
+      "titre": "La cueillette",
+      "texte": [
+        "Les feuilles fleurissent, puis donnent des fruits verts, puis mûrs.",
+        "",
+        "Clic droit sur des feuilles aux fruits mûrs pour cueillir."
+      ],
+      "objets": [
+        "cerises",
+        "orange",
+        "citron",
+        "peche",
+        "poire"
+      ]
+    },
+    {
+      "titre": "Jus et desserts",
+      "texte": "Jus d'orange, limonade, tarte aux cerises, compote de poires, salade de fruits, pêches au miel.",
+      "craft": "jus_orange"
     }
   ]
 }

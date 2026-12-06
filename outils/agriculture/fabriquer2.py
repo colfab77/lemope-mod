@@ -7,6 +7,7 @@ import sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 from plantes2 import POTAGER  # noqa: E402
+from hautes import HAUTES, couper  # noqa: E402
 from objets2 import POTAGER_OBJETS, TEXTURES_BLOCS  # noqa: E402
 from objets import fiole  # noqa: E402
 import fabriquer as F  # noqa: E402
@@ -138,11 +139,21 @@ def recettes():
 def main():
     for nom, f in POTAGER.items():
         parts = []
+        haute = nom in HAUTES
         for s in range(4):
-            f(s).image().save(os.path.join(F.TEX_B, '%s_%d.png' % (nom, s)))
+            if haute and s >= 2:
+                bas, haut = couper(HAUTES[nom](s))
+                bas.image().save(os.path.join(F.TEX_B, '%s_%d.png' % (nom, s)))
+                haut.image().save(os.path.join(F.TEX_B, '%s_%d_haut.png' % (nom, s)))
+                F.modele_plante('culture_%s_%d_haut' % (nom, s), nom, '%s_%d_haut' % (nom, s))
+            else:
+                f(s).image().save(os.path.join(F.TEX_B, '%s_%d.png' % (nom, s)))
             F.modele_plante('culture_%s_%d' % (nom, s), nom, '%s_%d' % (nom, s))
-            parts.append({'when': {'age': str(s)}, 'apply': {'model': 'lemopemodv2:block/culture_%s_%d' % (nom, s)}})
-        parts.append({'when': {'tuteur': 'true'}, 'apply': {'model': 'lemopemodv2:block/tuteur'}})
+            quand = {'age': str(s), 'half': 'lower'} if haute else {'age': str(s)}
+            parts.append({'when': quand, 'apply': {'model': 'lemopemodv2:block/culture_%s_%d' % (nom, s)}})
+            if haute:
+                parts.append({'when': {'age': str(s), 'half': 'upper'}, 'apply': {'model': 'lemopemodv2:block/culture_%s_%d_haut' % (nom, max(2, s))}})
+        parts.append({'when': {'tuteur': 'true', 'half': 'lower'} if haute else {'tuteur': 'true'}, 'apply': {'model': 'lemopemodv2:block/tuteur'}})
         F.ecrire_json(os.path.join(A, 'blockstates/culture_%s.json' % nom), {'multipart': parts})
     objs = dict(POTAGER_OBJETS)
     objs['philtre_vie'] = lambda: fiole('#ff6a8a', bouchon='#f2a820', etoiles=((3, 3), (13, 5)))

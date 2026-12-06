@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "lemopemodv2:block/pousse_cerisier_0"
+    },
+    "stage=1": {
+      "model": "lemopemodv2:block/pousse_cerisier_1"
+    }
+  }
+}

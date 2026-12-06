@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:peche"
+    },
+    {
+      "item": "lemopemodv2:peche"
+    },
+    {
+      "item": "lemopemodv2:miel_fleurs"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:peches_miel",
+    "count": 1
+  }
+}

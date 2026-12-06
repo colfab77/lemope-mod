@@ -58,7 +58,16 @@ jobs:
                     'setblock 3 201 0 lemopemodv2:culture_raisin[age=3]', 'loot spawn 0 203 0 mine 3 201 0', 'setblock 5 200 5 lemopemodv2:terreau_laboure',
                     'setblock 6 201 6 lemopemodv2:chaudron_herboriste[contenu=1]', 'data get block 6 201 6',
                     'setblock 7 201 7 lemopemodv2:alambic_herboriste[facing=east]', 'data get block 7 201 7',
-                    'setblock 8 201 8 lemopemodv2:ruche_herboriste[miel=5]', 'loot spawn 0 203 0 mine 8 201 8']:
+                    'setblock 8 201 8 lemopemodv2:ruche_herboriste[miel=5]', 'loot spawn 0 203 0 mine 8 201 8',
+                    # grandes plantes : le haut apparait au 3e stade et disparait quand on recolte
+                    'setblock 2 201 2 lemopemodv2:culture_mais[age=1]', 'setblock 2 201 2 lemopemodv2:culture_mais[age=3]',
+                    'execute if block 2 202 2 lemopemodv2:culture_mais[half=upper,age=3]', 'loot spawn 0 203 0 mine 2 202 2',
+                    'loot spawn 0 203 0 mine 2 201 2', 'setblock 2 201 2 lemopemodv2:culture_mais[age=0]',
+                    'execute if block 2 202 2 minecraft:air',
+                    # arbres fruitiers : pousse, feuilles mures
+                    'setblock 9 200 9 minecraft:grass_block', 'setblock 9 201 9 lemopemodv2:pousse_cerisier',
+                    'execute if block 9 201 9 lemopemodv2:pousse_cerisier',
+                    'setblock 10 201 10 lemopemodv2:feuilles_oranger[fruit=3,persistent=true]', 'loot spawn 0 203 0 mine 10 201 10']:
               cmd(c)
           cmd('stop')
           PY
