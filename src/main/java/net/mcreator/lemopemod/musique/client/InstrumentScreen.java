@@ -316,6 +316,8 @@ public class InstrumentScreen extends Screen {
 			int ry = panelY + 14 + c * 28;
 			int prog = ch.progression(hist, now - derniere > Musique.PAUSE_MAX * 50L ? 0 : n);
 			font.drawString(ms, ch.nom, panelX + 9, ry + 2, prog > 0 ? 0xFFC4553A : T.text);
+			for (int k = 0; k < ch.suite.length; k++)
+				LemopeUI.smallCentered(ms, font, in.notes.get(ch.suite[k]).touche, panelX + 14 + k * 15, ry + 14, k < prog ? 0xFFFFFFFF : 0xFFE0D6B8);
 			Long fin = REPOS.get(in.id + ":" + c);
 			if (fin != null && fin > now)
 				LemopeUI.textRight(ms, font, "⌛" + (fin - now + 999) / 1000 + "s", panelX + panelW - 9, ry + 13, T.muted);

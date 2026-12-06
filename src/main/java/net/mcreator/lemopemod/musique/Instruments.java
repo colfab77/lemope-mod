@@ -29,11 +29,11 @@ public final class Instruments {
 	public static final double RAYON = 16;
 
 	// notes du tambour
-	private static final int COEUR = 0, GRONDEMENT = 1, ECAILLE = 2, COQUILLE = 3, GRELOT = 4, SOUFFLE = 5, RESSAC = 6;
+	private static final int COEUR = 0, TONNERRE = 1, ECAILLE = 2, COQUILLE = 3, GRELOT = 4, SOUFFLE = 5, RESSAC = 6;
 
 	public static final Instrument TAMBOUR = new Instrument(0, "Tambour des tortues", s -> s.getBlock() == TambourtortueBlock.block)
 			.note("Cœur", "G", GLFW.GLFW_KEY_G, SoundEvents.BLOCK_NOTE_BLOCK_BASEDRUM, 0.6f, 0xFFC4553A)
-			.note("Grondement", "S", GLFW.GLFW_KEY_S, SoundEvents.BLOCK_NOTE_BLOCK_BASEDRUM, 1.0f, 0xFF9A6A3A)
+			.note("Tonnerre", "S", GLFW.GLFW_KEY_S, SoundEvents.BLOCK_NOTE_BLOCK_BASEDRUM, 1.0f, 0xFF9A6A3A)
 			.note("Écaille", "D", GLFW.GLFW_KEY_D, SoundEvents.BLOCK_NOTE_BLOCK_SNARE, 0.9f, 0xFF3F8F5A)
 			.note("Coquille", "F", GLFW.GLFW_KEY_F, SoundEvents.BLOCK_NOTE_BLOCK_HAT, 1.2f, 0xFFD9C38A)
 			.note("Grelot", "H", GLFW.GLFW_KEY_H, SoundEvents.BLOCK_NOTE_BLOCK_COW_BELL, 0.8f, 0xFFE0B040)
@@ -42,13 +42,13 @@ public final class Instruments {
 			.chant("Chant de la Carapace", "Résistance pour le groupe (90 s)", 60, ParticleTypes.TOTEM_OF_UNDYING,
 					SoundEvents.BLOCK_CONDUIT_ACTIVATE, groupe(Effects.RESISTANCE, 90, 0), COEUR, COEUR, ECAILLE, ECAILLE, COEUR)
 			.chant("Pas de la Tribu", "Vitesse et saut pour le groupe (60 s)", 60, ParticleTypes.CLOUD, SoundEvents.BLOCK_BEACON_POWER_SELECT,
-					groupe(Effects.SPEED, 60, 1).andThen(groupe(Effects.JUMP_BOOST, 60, 0)), GRONDEMENT, ECAILLE, COQUILLE, ECAILLE,
-					GRONDEMENT)
+					groupe(Effects.SPEED, 60, 1).andThen(groupe(Effects.JUMP_BOOST, 60, 0)), TONNERRE, ECAILLE, COQUILLE, ECAILLE,
+					TONNERRE)
 			.chant("Battement du Cœur", "Régénération pour le groupe (12 s)", 90, ParticleTypes.HEART, SoundEvents.ENTITY_PLAYER_LEVELUP,
 					groupe(Effects.REGENERATION, 12, 1), COEUR, SOUFFLE, COEUR, SOUFFLE, COEUR, SOUFFLE)
 			.chant("Tambour de Guerre", "Force pour le groupe, les monstres proches brillent (60 s)", 90, ParticleTypes.ANGRY_VILLAGER,
-					SoundEvents.EVENT_RAID_HORN, groupe(Effects.STRENGTH, 60, 0).andThen(monstres(Effects.GLOWING, 30, 0)), GRONDEMENT,
-					GRONDEMENT, RESSAC, GRONDEMENT, GRONDEMENT, RESSAC, COEUR)
+					SoundEvents.EVENT_RAID_HORN, groupe(Effects.STRENGTH, 60, 0).andThen(monstres(Effects.GLOWING, 30, 0)), TONNERRE,
+					TONNERRE, RESSAC, TONNERRE, TONNERRE, RESSAC, COEUR)
 			.chant("Berceuse du Rivage", "Les monstres proches deviennent lents et faibles (20 s)", 90, ParticleTypes.NAUTILUS,
 					SoundEvents.BLOCK_BELL_RESONATE, monstres(Effects.SLOWNESS, 20, 2).andThen(monstres(Effects.WEAKNESS, 20, 0)), RESSAC,
 					SOUFFLE, GRELOT, SOUFFLE, RESSAC)

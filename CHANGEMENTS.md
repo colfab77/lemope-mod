@@ -987,7 +987,7 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
 
 ## Tambour des tortues jouable
 - Le clic droit ne lance plus la musique : il ouvre une interface en forme de carapace de tortue.
-  7 écailles = 7 sons de percussion (Cœur, Grondement, Écaille, Coquille, Grelot, Souffle, Ressac).
+  7 écailles = 7 sons de percussion (Cœur, Tonnerre, Écaille, Coquille, Grelot, Souffle, Ressac).
   On joue à la souris ou avec les touches G S D F H J K (même place en AZERTY et QWERTY), ou 1 à 7, Espace = Cœur.
   Maj ou clic droit : la note plus aiguë. Les autres joueurs autour entendent ce qu'on joue.
 - Carnet des chants (à droite) : jouer une suite de notes sans pause de plus de 2,5 s déclenche un chant.
