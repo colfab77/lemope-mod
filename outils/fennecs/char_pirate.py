@@ -25,8 +25,8 @@ def faux(m, roue, s, cx, cy, cz):
         m.horn(roue, q, [s * 0.1, 0.3 * sens, -1], 3.6, 1.2, 'p_blade', bend=(0, -0.2 * sens, 0.1), parts=2)
 
 
-def pirate(m, niveau=1):
-    base.char(m, 1)
+def pirate(m, niveau=1, x0=0.0):
+    base.char(m, 1, x0)
     c = 'chassis'
     # ---------------------------------------------------------------- faux aux roues
     for s in (1, -1):
@@ -95,8 +95,8 @@ def pirate(m, niveau=1):
         m.cube(c, [0.5, 11.0, 17.95], [0.4, 0.4, 0.1], 'p_ember')
 
 
-def build(niveau=1):
+def build(niveau=1, x0=0.0):
     m = Model('char_pirate')
-    pirate(m, niveau)
+    pirate(m, niveau, x0)
     chanfrein(m, seuil=1.8, frac=0.2, maxi=1.0)
     return m

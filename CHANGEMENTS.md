@@ -1183,3 +1183,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Char des sables** (et chars pirates) : le pilote est maintenant à l'avant, devant le mât ; la voile est derrière lui, la vue est libre. Le passager reste à l'arrière. En F5, la caméra recule et monte pour voir par-dessus la voile.
 - **Chaudron d'herboriste** : clic droit main vide = explication dans le tchat (les 4 étapes, où il en est, et toutes les recettes). La fiole vide du mod marche aussi pour récupérer les potions.
 - **Onglet des kobolds** : nouvelle icône tête de loup. L'ancienne icône lézard est gardée pour les futurs hommes-lézards.
+
+## Char des sables : siège à gauche, au centre ou à droite
+
+- Clic droit sur le char avec un **bâton** : le siège du pilote passe au centre, à gauche puis à droite. Le joueur (et donc sa caméra) est toujours assis sur le siège. Le pont avant est plus large pour porter les trois places. Pareil pour les chars pirates.

@@ -94,6 +94,16 @@ def _tailler(full, partiel):
     return m
 
 
+def postes_char(A, nom, mod):
+    """Siege du pilote a gauche (_g) ou a droite (_d) : memes cubes deplaces, donc meme texture que le char au centre."""
+    import char as ch
+    for lettre, x0 in (('_g', -ch.SIEGE_COTE), ('_d', ch.SIEGE_COTE)):
+        full = mod.build(2, x0)
+        W, H, pl = dense2.pack(full, D=2)
+        for suffixe, niv in (('', 1), ('_selle', 1), ('_selle_coffre', 2)):
+            geo.export_geo(_tailler(full, mod.build(niv, x0)), W, H, os.path.join(A, 'geo/%s%s%s.geo.json' % (nom, suffixe, lettre)), bounds=(8, 8))
+
+
 def desert():
     import desert as dz
     import anim_desert
@@ -135,6 +145,8 @@ def desert():
     ecrire('char_pirate', char_pirate.build(2), [('', char_pirate.build(1)), ('_selle', char_pirate.build(1)), ('_selle_coffre', char_pirate.build(2))],
            char_pirate.SKINS, lambda s: dz.skin('char_pirate', s))
     anims.export(anim_desert.char(), os.path.join(A, 'animations/char_pirate.animation.json'))
+    postes_char(A, 'char_a_voile', char)
+    postes_char(A, 'char_pirate', char_pirate)
 
     dv = os.path.join(A, 'textures/entities/ver')
     os.makedirs(dv, exist_ok=True)
