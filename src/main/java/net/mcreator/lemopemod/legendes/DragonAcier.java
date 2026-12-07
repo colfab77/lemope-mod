@@ -3,6 +3,7 @@ package net.mcreator.lemopemod.legendes;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
 import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.DamageSource;
@@ -203,9 +204,73 @@ public class DragonAcier extends DragonLegendaire {
 		action(0);
 	}
 
+	/** Vitesse reelle (blocs par tick), mesuree d'un tick a l'autre : marche aussi quand c'est le cavalier qui pilote. */
+	private double vitesseReelle;
+	@Nullable
+	private Vector3d dernierePos;
+
+	private void mesurerVitesse() {
+		Vector3d p = this.getPositionVec();
+		double d = this.dernierePos == null ? 0 : p.distanceTo(this.dernierePos);
+		if (d > 8)
+			d = 0; // teleportation
+		this.vitesseReelle = this.vitesseReelle * 0.6 + d * 0.4;
+		this.dernierePos = p;
+	}
+
+	/**
+	 * Ailes-rasoirs : en vol, le bord des ailes deployees (jusqu'a 6 blocs de chaque cote) tranche tout ce qu'il touche.
+	 * Les degats suivent la vitesse : une caresse au ralenti, une decapitation en pleine vitesse (jusqu'a 32).
+	 */
+	private void ailesRasoir(ServerWorld sw) {
+		if (!vole() || this.ticksExisted % 2 != 0)
+			return;
+		double v = this.vitesseReelle;
+		if (v < 0.35)
+			return;
+		float degats = (float) Math.min(32, 3 + (v - 0.35) * 13);
+		float yaw = this.renderYawOffset * ((float) Math.PI / 180F);
+		double fx = -MathHelper.sin(yaw), fz = MathHelper.cos(yaw);
+		double cx = this.getPosX(), cy = this.getPosY() + 2.4, cz = this.getPosZ();
+		// les bouts des ailes sifflent et laissent une trainee d'etincelles
+		if (v > 0.8) {
+			for (int cote = -1; cote <= 1; cote += 2) {
+				double bx = cx + fz * 6 * cote, bz = cz - fx * 6 * cote;
+				sw.spawnParticle(ParticleTypes.CRIT, bx, cy, bz, 2, 0.3, 0.1, 0.3, 0.05);
+				if (v > 1.6)
+					sw.spawnParticle(ParticleTypes.SWEEP_ATTACK, bx, cy, bz, 1, 0.2, 0.1, 0.2, 0);
+			}
+		}
+		for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(7, 4, 7))) {
+			if (c == this || estAmi(c) || this.isPassenger(c) || c.isRidingSameEntity(this))
+				continue;
+			double dx = c.getPosX() - cx, dz = c.getPosZ() - cz;
+			double avant = dx * fx + dz * fz; // le long du corps
+			double cote = Math.abs(dx * fz - dz * fx); // en travers : distance a l'axe du corps
+			double haut = c.getPosY() + c.getHeight() / 2 - cy;
+			double demi = c.getWidth() / 2;
+			if (cote < 0.9 || cote > 6.6 + demi || Math.abs(avant) > 2.6 + demi || Math.abs(haut) > 1.6 + c.getHeight() / 2)
+				continue;
+			if (c.attackEntityFrom(DamageSource.causeMobDamage(this), degats)) {
+				// projete vers l'exterieur de l'aile et dans le sens du vol
+				double sx = dx * fz - dz * fx >= 0 ? 1 : -1;
+				double force = Math.min(1.6, 0.3 + v * 0.4);
+				c.setMotion(c.getMotion().add((fz * sx + fx * 0.6) * force, 0.25, (-fx * sx + fz * 0.6) * force));
+				c.velocityChanged = true;
+				sw.spawnParticle(ParticleTypes.SWEEP_ATTACK, c.getPosX(), c.getPosYHeight(0.6), c.getPosZ(), 2, 0.3, 0.3, 0.3, 0);
+				sw.spawnParticle(ParticleTypes.CRIT, c.getPosX(), c.getPosYHeight(0.5), c.getPosZ(), 18, 0.4, 0.5, 0.4, 0.4);
+				this.world.playSound(null, c.getPosX(), c.getPosY(), c.getPosZ(), SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, this.getSoundCategory(), 2.0F,
+						0.5F + (float) Math.min(0.6, v * 0.2));
+				if (v > 1.6)
+					this.world.playSound(null, c.getPosX(), c.getPosY(), c.getPosZ(), SoundEvents.ITEM_TRIDENT_HIT, this.getSoundCategory(), 1.6F, 0.7F);
+			}
+		}
+	}
+
 	@Override
 	protected void tickPouvoirs() {
 		ServerWorld sw = (ServerWorld) this.world;
+		mesurerVitesse();
 		byte e = elan();
 		if (e != 0) {
 			this.elanReste--;
@@ -229,9 +294,7 @@ public class DragonAcier extends DragonLegendaire {
 			}
 			return;
 		}
-		// ailes-lames : en vol rapide, il tranche ce qui passe pres de lui
-		if (vole() && this.ticksExisted % 5 == 0 && this.getMotion().length() > 0.8)
-			trancher(this.getBoundingBox().grow(5, 1.0, 5), 9, 0.6);
+		ailesRasoir(sw);
 		// seul et au sol : un ennemi colle a lui recoit un coup d'ailes tranchant
 		LivingEntity cible = cibleSeul();
 		if (!this.isBeingRidden() && !vole() && cible != null && this.recharge[2] <= 0 && this.getDistance(cible) < 7) {

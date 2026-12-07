@@ -1082,6 +1082,17 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Magie : les elfes donnent parfois un parchemin ancien de la plante ; la Dame donne la page « Éveil de la forêt ».
 - Outils : `outils/elfes/` (modèles, textures, animations, aperçus).
 
+
+## Dragons : retours de test du 7 décembre, et icônes des onglets
+- **Dragon d'Eau** : la queue ondule maintenant de haut en bas (comme une baleine), à la nage, au repos, en rampant et en planant
+  (avant : de gauche à droite comme un poisson). Généré par `outils/dragons/anim_eau.py`.
+- **Dragon d'Acier, ailes-rasoirs** : en vol, le bord de ses ailes déployées (jusqu'à 6 blocs de chaque côté) tranche ce qu'il touche.
+  Les dégâts suivent sa vitesse réelle (même quand c'est le cavalier qui pilote) : 3 au ralenti, jusqu'à 32 à pleine vitesse.
+  La victime est projetée vers l'extérieur de l'aile ; étincelles au bout des ailes quand il va vite.
+- **Crachats de tous les dragons** (Feu, Glace, Eau, Sable, Doré, Simoun, Vouivre, Wyverne, et le dragon royal monture) :
+  le jet porte 15 blocs plus loin, et il est plus large (la zone touchée grandit plus vite avec la distance).
+- **Onglets du mode créatif** : nouvelles icônes dessinées (têtes) pour Kobolds, Nains, Porcins, Cours félines, Elfes de la Sylve,
+  Grues de lumière et Troupe flamboyante (avant : des objets de Minecraft).
 ## Apiculture, herbier illustré et alambic réparé
 
 - **Alambic d'herboriste** : il a enfin sa fenêtre (plantes, fioles vides, essences), une cuve visible et un voyant de chaleur.

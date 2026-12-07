@@ -33,7 +33,7 @@ def build():
         'nageB1': {'rot': (0, 0, -10)},
         'tete': {'rot': {0: (0, 0, 0), 2: (-3, 5, 0), 4: (-3, -5, 0), 5: (0, 0, 0)}},
         'machoire': {'rot': {0: (0, 0, 0), 3: (-5, 0, 0), 3.6: (0, 0, 0), 5: (0, 0, 0)}},
-        **ondule(2, 5.0),
+        **ondule(1.4, 5.0, axe=0),
     })
     # rampe en ramant avec les nageoires
     def ramper(T, amp):
@@ -44,17 +44,17 @@ def build():
             'nageA2': {'rot': {0: (0, 10, -4), h: (0, -10, -8), T: (0, 10, -4)}},
             'nageB1': {'rot': {0: (0, -amp * 0.5, -10), h: (0, amp * 0.5, -10), T: (0, -amp * 0.5, -10)}},
             'cou1': {'rot': {0: (-2, 0, 0), h: (2, 0, 0), T: (-2, 0, 0)}},
-            **ondule(4, T),
+            **ondule(2.8, T, axe=0),
         })
     A['walk'] = ramper(2.4, 26)
     A['run'] = ramper(1.4, 34)
-    # nage : grandes ondulations laterales de la queue, nageoires en gouvernail
+    # nage : grandes ondulations de haut en bas de la queue (comme une baleine ; retour de test du 7 decembre), nageoires en gouvernail
     A['swim'] = a(1.6, True, {
         'corps': {'rot': {0: (0, -4, 0), 0.8: (0, 4, 0), 1.6: (0, -4, 0)}},
         'nageA1': {'rot': {0: (0, -10, 6), 0.8: (0, -16, -6), 1.6: (0, -10, 6)}}, 'nageA2': {'rot': (0, -6, 0)},
         'nageB1': {'rot': {0: (0, -14, 4), 0.8: (0, -20, -4), 1.6: (0, -14, 4)}},
         'cou1': {'rot': {0: (0, 3, 0), 0.8: (0, -3, 0), 1.6: (0, 3, 0)}},
-        **ondule(9, 1.6),
+        **ondule(9, 1.6, axe=0),
     })
     # vol au ras des vagues : les grandes nageoires battent comme des ailes
     A['fly'] = a(1.6, True, {
@@ -78,7 +78,7 @@ def build():
     A['glide'] = a(3.0, True, {
         'corps': {'rot': {0: (0, 0, -3), 1.5: (0, 0, 3), 3: (0, 0, -3)}},
         'nageA1': {'rot': {0: (0, 0, 6), 1.5: (0, 0, 2), 3: (0, 0, 6)}}, 'nageA2': {'rot': {0: (0, 0, -3), 1.5: (0, 0, 0), 3: (0, 0, -3)}},
-        **ondule(3, 3.0),
+        **ondule(3, 3.0, axe=0),
     })
     A['hover'] = a(1.2, True, {
         'corps': {'rot': (26, 0, 0), 'pos': {0: (0, 0, 0), 0.4: (0, -3, 0), 0.9: (0, 2, 0), 1.2: (0, 0, 0)}},

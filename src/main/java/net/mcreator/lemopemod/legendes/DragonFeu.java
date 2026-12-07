@@ -97,17 +97,17 @@ public class DragonFeu extends DragonLegendaire {
 		ServerWorld sw = (ServerWorld) this.world;
 		Vector3d dir = viser(cibleSeul());
 		Vector3d b = positionBouche(vole());
-		double portee = porteePouvoir();
+		double portee = porteeJet();
 		for (double t = 0; t < portee; t += 0.9) {
 			Vector3d p = b.add(dir.scale(t));
-			double r = 0.15 + t * 0.06;
+			double r = 0.2 + t * 0.075;
 			particulesJet(sw, p, r, t);
 		}
 		if (this.souffleReste % 8 == 0)
 			this.world.playSound(null, b.x, b.y, b.z, SoundEvents.ENTITY_BLAZE_SHOOT, this.getSoundCategory(), 3.0F, 0.5F);
 		if (this.souffleReste % 4 != 0)
 			return;
-		AxisAlignedBB zone = new AxisAlignedBB(b, b.add(dir.scale(portee))).grow(4);
+		AxisAlignedBB zone = new AxisAlignedBB(b, b.add(dir.scale(portee))).grow(6);
 		for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, zone)) {
 			if (c == this || estAmi(c) || this.isPassenger(c))
 				continue;
@@ -115,11 +115,16 @@ public class DragonFeu extends DragonLegendaire {
 			double t = vers.dotProduct(dir);
 			if (t < 0 || t > portee)
 				continue;
-			if (vers.subtract(dir.scale(t)).length() > 1.4 + t * 0.09 + c.getWidth() / 2)
+			if (vers.subtract(dir.scale(t)).length() > 2.0 + t * 0.11 + c.getWidth() / 2)
 				continue;
 			toucheJet(c);
 		}
 		effetBlocsJet(b, dir, portee);
+	}
+
+	/** Longueur du jet : 15 blocs de plus que la portee ou il decide de cracher (retour de test du 7 decembre). */
+	protected double porteeJet() {
+		return porteePouvoir() + 15;
 	}
 
 	/** Particules d'un point du jet (t = distance a la bouche, r = largeur). */
