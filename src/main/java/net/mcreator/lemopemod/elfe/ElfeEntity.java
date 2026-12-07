@@ -277,6 +277,13 @@ public abstract class ElfeEntity extends RatTribuEntity {
 		return n;
 	}
 
+	static void lacherGlyphe(ElfeEntity e) {
+		ArcsSylve.Glyphe[] g = ArcsSylve.Glyphe.values();
+		ArcsSylve.Glyphe x = g[e.rand.nextInt(g.length)];
+		if (x.item != null)
+			e.entityDropItem(new ItemStack(x.item));
+	}
+
 	// ================================================================== combat
 	static class Frapper extends MeleeSur {
 		private final ElfeEntity e;
@@ -387,6 +394,14 @@ public abstract class ElfeEntity extends RatTribuEntity {
 		@Override
 		protected double distanceDeTir() {
 			return 16;
+		}
+
+		/** Une chance sur 6 de laisser un glyphe de la Sylve. */
+		@Override
+		protected void dropSpecialItems(DamageSource source, int looting, boolean recentlyHit) {
+			super.dropSpecialItems(source, looting, recentlyHit);
+			if (recentlyHit && this.rand.nextInt(6) <= looting)
+				lacherGlyphe(this);
 		}
 
 		/** La corde est lachee a 0,7 s de l'animation « tir_arc ». */
@@ -533,6 +548,16 @@ public abstract class ElfeEntity extends RatTribuEntity {
 							.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "La Dame de la Sylve appelle la forêt à son secours !"), true);
 			}
 			return r;
+		}
+
+		/** La Dame laisse son arc de la Sylve et deux glyphes. */
+		@Override
+		protected void dropSpecialItems(DamageSource source, int looting, boolean recentlyHit) {
+			super.dropSpecialItems(source, looting, recentlyHit);
+			if (ArcsSylve.arc != null)
+				this.entityDropItem(new ItemStack(ArcsSylve.arc));
+			lacherGlyphe(this);
+			lacherGlyphe(this);
 		}
 
 		@Override
