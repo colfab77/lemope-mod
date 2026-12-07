@@ -62,9 +62,16 @@ public final class Recettes {
 	}
 
 	/** Les cinq essences, dans l'ordre de l'affichage. */
-	public static final List<String> ESSENCES = Arrays.asList("essence_vie", "essence_feu", "essence_givre", "essence_arcane", "essence_ombre");
-	public static final String[] NOMS_ESSENCES = {"Vie", "Feu", "Givre", "Arcane", "Ombre"};
-	public static final int[] COULEURS_ESSENCES = {0xFF5AD06A, 0xFFFF6A2A, 0xFF8AD8FF, 0xFFB45CFF, 0xFF5A3A7A};
+	public static final List<String> ESSENCES = Arrays.asList("essence_vie", "essence_feu", "essence_givre", "essence_arcane", "essence_ombre",
+			"essence_rosee", "essence_brise", "essence_argile", "essence_solaire");
+	public static final String[] NOMS_ESSENCES = {"Vie", "Feu", "Givre", "Arcane", "Ombre", "Rosée", "Brise", "Argile", "Solaire"};
+	public static final int[] COULEURS_ESSENCES = {0xFF5AD06A, 0xFFFF6A2A, 0xFF8AD8FF, 0xFFB45CFF, 0xFF5A3A7A, 0xFF3A8FE8, 0xFFCFF2EA,
+			0xFFA07A4E, 0xFFFFE070};
+
+	/** Une fiole vide : la bouteille en verre de Minecraft ou la fiole vide du mod. */
+	public static boolean fiole(ItemStack s) {
+		return !s.isEmpty() && (s.getItem() == net.minecraft.item.Items.GLASS_BOTTLE || "fiolevide".equals(id(s.getItem())));
+	}
 
 	/**
 	 * L'essence que donne cet objet dans l'alambic, ou null. En plus de la liste : toutes les fleurs (vanilla et du mod)

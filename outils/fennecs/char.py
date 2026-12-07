@@ -12,9 +12,11 @@ from dragon import box, P
 from formes import chanfrein, lame
 
 SIEGE_Y = 9.5
-SIEGE_Z = 6.0
-# poste de pilotage decale a gauche : la voile (dans l'axe du char) ne coupe plus la vue du pilote
-SIEGE_X = 6.5
+# poste de pilotage a l'avant, devant le mat : la voile et la bome sont derriere le pilote, la vue est libre
+# (decale a gauche, la voile restait collee a sa joue). Garder en accord avec DesertBetes.CharAVoile.SIEGE_AVANT.
+SIEGE_Z = -12.5
+# deuxieme place (cargo, baliste des pirates) : a l'arriere, sous la bome
+PASSAGER_Z = 14.0
 SKINS = ['garance', 'indigo', 'safran', 'os']
 
 
@@ -57,14 +59,12 @@ def char(m, niveau=1):
     for s in (1, -1):
         roue(m, 'roue_' + ('l' if s > 0 else 'r'), c, P(s, 17.0, 6.0, 8.0), 6.0, 2.0)
     # ---------------------------------------------------------------- siege du pilote
-    z0, x0 = SIEGE_Z, SIEGE_X
-    m.cube(c, [x0 - 3.4, 8.6, z0 - 3.0], [6.8, 1.4, 6.0], 's_leather')
-    lame(m, c, [x0, 9.8, z0 + 3.0], 6.4, 4.0, 1.0, 's_leather', rot=(-14, 0, 0))
-    m.segment(c, [x0 - 1.0, 10.0, z0 - 4.0], [-0.45, 0.45, -1], 9.0, 0.6, 0.6, 's_wood')       # barre (vers la fourche)
-    # le plancher deborde sous le poste decale, tenu par deux jambes de force
-    m.cube(c, [4.6, 7.6, z0 - 3.6], [x0 + 3.8 - 4.6, 1.0, 7.4], 's_wood')
-    for dz in (-3.0, 3.0):
-        m.segment(c, [1.0, 6.6, z0 + dz], [1, 0.35, 0], x0 + 2.0, 0.9, 0.9, 's_bone')
+    z0 = SIEGE_Z
+    m.cube(c, [-4.0, 7.6, z0 - 3.8], [8.0, 1.0, 7.6], 's_wood')                                      # pont avant, sur la quille
+    m.cube(c, [-4.3, 7.4, z0 - 0.4], [8.6, 1.4, 0.8], 's_strap')
+    m.cube(c, [-3.4, 8.6, z0 - 3.0], [6.8, 1.4, 6.0], 's_leather')
+    lame(m, c, [0, 9.8, z0 + 3.0], 6.4, 4.0, 1.0, 's_leather', rot=(-14, 0, 0))
+    m.segment(c, [0, 10.0, z0 - 3.4], [0, 0.45, -1], 5.0, 0.6, 0.6, 's_wood')                    # barre (vers la fourche)
     # ---------------------------------------------------------------- mat, bome et voile
     m.bone('mat', c, [0, 8.0, -6.0])
     m.segment('mat', [0, 7.6, -6.0], [0, 1, 0.02], 52.0, 1.6, 1.6, 's_bone')
@@ -99,7 +99,7 @@ def char(m, niveau=1):
 def cargo(m):
     """Deuxieme siege, caisses et jarres sanglees sur l'arriere."""
     c = 'chassis'
-    z1 = SIEGE_Z + 8.0
+    z1 = PASSAGER_Z
     m.cube(c, [-3.4, 8.6, z1 - 2.4], [6.8, 1.4, 5.6], 's_leather')
     lame(m, c, [0, 9.8, z1 + 3.0], 6.4, 3.4, 1.0, 's_leather', rot=(-14, 0, 0))
     for s in (1, -1):

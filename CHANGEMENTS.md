@@ -1175,3 +1175,11 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Souffle du dragon : portée doublée (14 blocs), un peu plus de dégâts.
 - Appel de la pluie : s'il pleut déjà, il chasse les nuages et ramène le beau temps.
 - Nouveau fichier MAGIE.md : audit des sorts (types, effets, anciennes recharges) et idées pour la suite.
+
+## Alambic, arc elfe, char des sables, chaudron, icône kobolds
+
+- **Alambic d'herboriste** : la « Fiole vide » du mod est acceptée (avant, seule la bouteille en verre de Minecraft marchait, donc rien ne se remplissait). Les 4 nouvelles essences (rosée, brise, argile, solaire) s'affichent dans la cuve et dans l'herbier.
+- **Arc de la Sylve** : texture retournée dans le bon sens ; il est tenu comme un arc normal (il ne pointe plus vers le ciel).
+- **Char des sables** (et chars pirates) : le pilote est maintenant à l'avant, devant le mât ; la voile est derrière lui, la vue est libre. Le passager reste à l'arrière. En F5, la caméra recule et monte pour voir par-dessus la voile.
+- **Chaudron d'herboriste** : clic droit main vide = explication dans le tchat (les 4 étapes, où il en est, et toutes les recettes). La fiole vide du mod marche aussi pour récupérer les potions.
+- **Onglet des kobolds** : nouvelle icône tête de loup. L'ancienne icône lézard est gardée pour les futurs hommes-lézards.

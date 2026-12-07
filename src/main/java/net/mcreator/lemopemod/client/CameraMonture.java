@@ -39,6 +39,9 @@ public class CameraMonture {
 
 	/** Recul supplementaire (blocs) en 3e personne pour une monture de cette taille. */
 	static double recul(Entity monture) {
+		// char a voile : petite boite (2 x 1,2) mais un mat de presque 4 blocs ; on recule assez pour voir par-dessus la voile
+		if (monture instanceof net.mcreator.lemopemod.fennec.DesertBetes.CharAVoile)
+			return 4.5;
 		double taille = Math.max(monture.getWidth(), monture.getHeight() * 0.8);
 		if (taille < 1.6)
 			return 0;
@@ -65,6 +68,9 @@ public class CameraMonture {
 					double d = (double) distance.invoke(info, r);
 					deplacer.invoke(info, -d, 0.0, 0.0);
 				}
+				// char a voile : la camera monte aussi, pour regarder la route par-dessus la voile
+				if (monture instanceof net.mcreator.lemopemod.fennec.DesertBetes.CharAVoile)
+					deplacer.invoke(info, 0.0, 1.5, 0.0);
 			} else {
 				double h = hauteur(monture);
 				if (h > 0)
