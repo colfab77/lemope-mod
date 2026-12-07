@@ -38,6 +38,12 @@ public class GrimoireScreen extends Screen {
 		this.element = element;
 	}
 
+	/** Ouvre le livre sur un sort déjà choisi (pour l'essai visuel). */
+	public GrimoireScreen(int element, int choisi) {
+		this(element);
+		this.choisi = choisi;
+	}
+
 	@Override
 	protected void init() {
 		if (element < 0) {

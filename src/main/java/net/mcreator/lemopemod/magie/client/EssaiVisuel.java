@@ -78,6 +78,12 @@ public final class EssaiVisuel {
 		s.execute(() -> s.getCommandManager().handleCommand(s.getCommandSource(), c));
 	}
 
+	private static void capture(Minecraft mc, String nom) {
+		ScreenShotHelper.saveScreenshot(mc.gameDir, nom + ".png", mc.getMainWindow().getFramebufferWidth(), mc.getMainWindow().getFramebufferHeight(),
+				mc.getFramebuffer(), m -> {
+				});
+	}
+
 	@SubscribeEvent
 	public static void onTick(TickEvent.ClientTickEvent e) {
 		if (e.phase != TickEvent.Phase.END)
@@ -113,7 +119,20 @@ public final class EssaiVisuel {
 		if (attente < 140)
 			return;
 		if (etape >= SORTS.size()) {
-			if (tic++ == 40) {
+			// pour finir : le grimoire ouvert, sans puis avec un sort choisi
+			if (tic == 0)
+				mc.displayGuiScreen(new GrimoireScreen(3));
+			if (tic == 15)
+				capture(mc, "98_grimoire_a");
+			if (tic == 20)
+				mc.displayGuiScreen(new GrimoireScreen(3, Sort.METEORE.ordinal()));
+			if (tic == 35)
+				capture(mc, "98_grimoire_b");
+			if (tic == 40)
+				mc.displayGuiScreen(new GrimoireScreen(6, Sort.EVEIL_FORET.ordinal()));
+			if (tic == 55)
+				capture(mc, "98_grimoire_c");
+			if (tic++ == 80) {
 				log("FIN");
 				mc.shutdown();
 			}
@@ -143,9 +162,7 @@ public final class EssaiVisuel {
 			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_BACK);
 		if (tic == 8 + 12 || tic == 8 + 30 || tic == 8 + 44) {
 			String f = String.format("%02d_%s_%s", etape, nom, tic == 20 ? "a" : tic == 38 ? "b" : "c");
-			ScreenShotHelper.saveScreenshot(mc.gameDir, f + ".png", mc.getMainWindow().getFramebufferWidth(), mc.getMainWindow().getFramebufferHeight(),
-					mc.getFramebuffer(), m -> {
-					});
+			capture(mc, f);
 		}
 		if (++tic >= DUREE) {
 			tic = 0;
