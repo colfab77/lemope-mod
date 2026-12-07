@@ -225,7 +225,7 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 		public void addInformation(ItemStack s, @Nullable World w, List<ITextComponent> t, ITooltipFlag f) {
 			t.add(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Il garde ton mana de magie élémentaire."));
 			t.add(new StringTextComponent(TextFormatting.GRAY + "Garde-le sur toi pour lancer tes sorts et recharger ton mana."));
-			t.add(new StringTextComponent(TextFormatting.GRAY + "Clic droit : tes sorts.  Z (maintenir) : la roue.  C : lancer."));
+			t.add(new StringTextComponent(TextFormatting.GRAY + "Clic droit : tes sorts.  Z (maintenir) : la roue.  C : lancer.  X / V : sort précédent / suivant."));
 		}
 	}
 

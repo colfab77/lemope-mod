@@ -282,6 +282,8 @@ public final class Ctx {
 
 	public SortEntity ajouter(int forme, Vector3d v, float taille, int vie) {
 		SortEntity e = SortEntity.creer(w, s, forme, v.x, v.y, v.z, taille, vie).lancePar(p, f);
+		// l'orientation part avec l'entité (sinon le joueur la voit tournée vers le sud : mur, vague...)
+		e.rotationYaw = e.prevRotationYaw = p.rotationYaw;
 		w.addEntity(e);
 		return e;
 	}

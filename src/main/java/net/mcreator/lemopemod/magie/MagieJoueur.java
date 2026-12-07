@@ -34,7 +34,7 @@ import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 /**
  * Ce que le joueur sait de la magie élémentaire, gardé même après la mort :
- * écoles ouvertes, sorts appris, mana du grimoire, roue de 8 sorts, recharges, maîtrise de chaque élément,
+ * écoles ouvertes, sorts appris, mana du grimoire, roue de 10 sorts, recharges, maîtrise de chaque élément,
  * et les effets en cours (ailes, aura, renaissance...).
  *
  * Le mana est lié au Grimoire des Arcanes (séparé du mana du bâton nécromancien) : il faut avoir le grimoire
@@ -44,7 +44,7 @@ import net.mcreator.lemopemod.Lemopemodv2Mod;
 @Mod.EventBusSubscriber
 public final class MagieJoueur {
 	private static final String CLE = "lemope_magie";
-	public static final int ROUE = 8;
+	public static final int ROUE = 10;
 
 	private MagieJoueur() {
 	}
@@ -172,8 +172,11 @@ public final class MagieJoueur {
 	public static int[] roue(PlayerEntity p) {
 		int[] r = donnees(p).getIntArray("roue");
 		if (r.length != ROUE) {
-			r = new int[ROUE];
-			java.util.Arrays.fill(r, -1);
+			// une ancienne roue (8 cases) garde ses sorts, les nouvelles cases sont vides
+			int[] n = new int[ROUE];
+			java.util.Arrays.fill(n, -1);
+			System.arraycopy(r, 0, n, 0, Math.min(r.length, ROUE));
+			r = n;
 		}
 		return r;
 	}
@@ -349,7 +352,8 @@ public final class MagieJoueur {
 	public static int recharge(PlayerEntity p, Sort s) {
 		long fin = donnees(p).getCompound("recharges").getLong(String.valueOf(s.ordinal()));
 		long t = p.world.getGameTime();
-		return fin > t ? (int) (fin - t) : 0;
+		// les anciennes longues recharges (avant le passage au mana seul) ne bloquent plus
+		return fin > t ? (int) Math.min(fin - t, s.recharge) : 0;
 	}
 
 	// ------------------------------------------------------------------ lancer
@@ -372,10 +376,8 @@ public final class MagieJoueur {
 			return false;
 		}
 		int rc = recharge(p, s);
-		if (rc > 0 && !createur) {
-			p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + s.nom + " se recharge : " + (rc + 19) / 20 + " s"), true);
-			return false;
-		}
+		if (rc > 0)
+			return false; // ½ s entre deux lancers du même sort, sans message
 		float f = s.element.puissance(p);
 		if (f <= 0) {
 			p.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "La magie " + de(s.element) + " ne répond pas ici."), true);

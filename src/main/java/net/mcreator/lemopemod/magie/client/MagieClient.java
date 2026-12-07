@@ -39,7 +39,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
  */
 @OnlyIn(Dist.CLIENT)
 public final class MagieClient {
-	public static KeyBinding toucheRoue, toucheLancer;
+	public static KeyBinding toucheRoue, toucheLancer, toucheSuivant, touchePrecedent;
 	public static MagieReseau.Etat etat = new MagieReseau.Etat();
 	private static long[] reperes = new long[0];
 	private static int reperesReste, cielReste;
@@ -55,6 +55,10 @@ public final class MagieClient {
 		toucheLancer = new KeyBinding("key.lemopemodv2.lancer_sort", GLFW.GLFW_KEY_C, "key.categories.lemope");
 		ClientRegistry.registerKeyBinding(toucheRoue);
 		ClientRegistry.registerKeyBinding(toucheLancer);
+		toucheSuivant = new KeyBinding("key.lemopemodv2.sort_suivant", GLFW.GLFW_KEY_V, "key.categories.lemope");
+		touchePrecedent = new KeyBinding("key.lemopemodv2.sort_precedent", GLFW.GLFW_KEY_X, "key.categories.lemope");
+		ClientRegistry.registerKeyBinding(toucheSuivant);
+		ClientRegistry.registerKeyBinding(touchePrecedent);
 		MinecraftForge.EVENT_BUS.register(MagieClient.class);
 		RenderingRegistry.registerEntityRenderingHandler(MagieObjets.sortType, SortRendu::new);
 	}
@@ -120,6 +124,18 @@ public final class MagieClient {
 		e.setRoll(e.getRoll() + (float) Math.sin(temps * 2.9 + 2) * 1.8F * k);
 	}
 
+	private static void changer(int sens) {
+		int n = etat.roue.length;
+		for (int k = 1; k <= n; k++) {
+			int i = Math.floorMod(etat.actif + sens * k, n);
+			if (etat.roue[i] >= 0) {
+				etat.actif = i;
+				MagieReseau.envoyer(MagieReseau.Action.CHOISIR, i, 0);
+				return;
+			}
+		}
+	}
+
 	private static boolean bas(KeyBinding k) {
 		return k != null && !k.isInvalid() && InputMappings.isKeyDown(Minecraft.getInstance().getMainWindow().getHandle(), k.getKey().getKeyCode());
 	}
@@ -158,6 +174,13 @@ public final class MagieClient {
 			else if (lancer && !lancerAvant)
 				MagieReseau.envoyer(MagieReseau.Action.LANCER, 0, 0);
 		}
+		// changer de sort sans ouvrir la roue : la case remplie suivante (ou précédente)
+		while (toucheSuivant != null && toucheSuivant.isPressed())
+			if (mc.currentScreen == null && etat.ecoles != 0)
+				changer(1);
+		while (touchePrecedent != null && touchePrecedent.isPressed())
+			if (mc.currentScreen == null && etat.ecoles != 0)
+				changer(-1);
 		roueAvant = roue;
 		lancerAvant = lancer;
 		// Ailes du vent : vol plané vers où l'on regarde

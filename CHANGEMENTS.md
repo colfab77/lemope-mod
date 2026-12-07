@@ -1164,3 +1164,14 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Les fleurs du mod (iris, hibiscus, plumbago, aval vivant, fleurs du sanctuaire...) comptent comme fleurs pour les ruches
   du mod **et** pour les abeilles de Minecraft.
 - **Herbier** : vrai livre illustré, onglets Plantes et Insectes, fiche de chaque découverte.
+
+## Magie élémentaire, 3e partie : retours en jeu
+
+- Grimoire : il se réduit pour tenir dans l'écran (rubans et roue toujours visibles), marges plus larges sur les pages, et il tourne les pages quand un élément aura plus de 10 sorts (flèches ◀ ▶, haut/bas ou page préc./suiv.).
+- Plus de recharge (seulement ½ s entre deux lancers du même sort) et plus d'essence ni de cristal à consommer : le mana seul limite.
+- Roue de 10 sorts (les anciennes roues gardent leurs sorts). Touches 1 à 9 et 0 dans le grimoire.
+- Nouvelles touches X / V : sort précédent / suivant de la roue, sans l'ouvrir (réglables dans les contrôles).
+- Mur de flammes, vague et les autres sorts orientés partent bien dans la direction du regard.
+- Souffle du dragon : portée doublée (14 blocs), un peu plus de dégâts.
+- Appel de la pluie : s'il pleut déjà, il chasse les nuages et ramène le beau temps.
+- Nouveau fichier MAGIE.md : audit des sorts (types, effets, anciennes recharges) et idées pour la suite.

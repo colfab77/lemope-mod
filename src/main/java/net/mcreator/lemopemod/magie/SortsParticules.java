@@ -192,7 +192,7 @@ public final class SortsParticules {
 				Vector3d o = porteur.getEyePosition(1F), dir = porteur.getLookVec();
 				int n = sort == Sort.SOUFFLE_DRAGON ? 10 : 14;
 				for (int i = 0; i < n; i++) {
-					double v = 0.6 + r.nextDouble() * 0.6;
+					double v = sort == Sort.SOUFFLE_DRAGON ? 1.0 + r.nextDouble() * 0.9 : 0.6 + r.nextDouble() * 0.6;
 					Vector3d d = dir.add((r.nextDouble() - 0.5) * 0.35, (r.nextDouble() - 0.5) * 0.35, (r.nextDouble() - 0.5) * 0.35).normalize().scale(v);
 					IParticleData p = sort == Sort.SOUFFLE_DRAGON ? (r.nextInt(5) == 0 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.FLAME)
 							: (r.nextBoolean() ? ParticleTypes.ITEM_SNOWBALL : ParticleTypes.CLOUD);

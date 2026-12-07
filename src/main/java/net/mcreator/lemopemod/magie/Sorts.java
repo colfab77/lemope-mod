@@ -152,6 +152,15 @@ public final class Sorts {
 			case APPEL_PLUIE : {
 				if (c.w.getDimensionType().isUltrawarm() || !c.w.getDimensionType().hasSkyLight())
 					return c.echec("Aucun nuage ne peut se former ici.");
+				net.minecraft.world.server.ServerWorld monde = c.w.getServer() != null ? c.w.getServer().getWorld(net.minecraft.world.World.OVERWORLD) : null;
+				if (monde != null && monde.isRaining()) {
+					// il pleut déjà : le sort chasse les nuages (pluie et orage, d'où qu'ils viennent)
+					Commandes.meteo(c.w, "weather clear " + (int) (6000 * Math.min(1.5F, c.f)));
+					c.ajouter(SortEntity.CERCLE, c.p.getPositionVec().add(0, 0.05, 0), 4F, 60);
+					c.particules(ParticleTypes.CLOUD, c.p.getPositionVec().add(0, 4, 0), 120, 5, 1, 5, 0.15);
+					c.son(SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL, c.p.getPositionVec(), 1F, 1.4F);
+					return true;
+				}
 				Commandes.meteo(c.w, "weather rain " + (int) (6000 * Math.min(1.5F, c.f)));
 				c.ajouter(SortEntity.CERCLE, c.p.getPositionVec().add(0, 0.05, 0), 4F, 80);
 				c.ajouter(SortEntity.COLONNE, c.p.getPositionVec(), 1.2F, 80).bloc(Blocks.WATER.getDefaultState());

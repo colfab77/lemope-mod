@@ -19,9 +19,10 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 
 /**
  * Le Grimoire des Arcanes, comme un vrai livre ouvert : des rubans pour les 9 éléments en haut,
- * la page de gauche liste les 10 sorts de l'élément, la page de droite détaille le sort choisi
- * (sous un cercle runique), et les 8 cases de la roue sont serties sous le livre.
- * Cliquer un sort appris puis une case de la roue pour l'y ranger (ou survoler un sort et taper 1 à 8).
+ * la page de gauche liste les sorts de l'élément (10 par page, on tourne les pages s'il y en a plus),
+ * la page de droite détaille le sort choisi (sous un cercle runique), et les cases de la roue sont serties sous le livre.
+ * Cliquer un sort appris puis une case de la roue pour l'y ranger (ou survoler un sort et taper 1 à 9, 0 pour la 10e).
+ * Le tout se réduit pour tenir dans l'écran, quelle que soit la taille d'interface choisie.
  * Clic droit sur une case : la vider.
  */
 @OnlyIn(Dist.CLIENT)
@@ -29,8 +30,14 @@ public class GrimoireScreen extends Screen {
 	private static final ResourceLocation LIVRE = new ResourceLocation("lemopemodv2", "textures/screens/magie/livre.png");
 	private static final int W = 360, H = 230;
 	private static final int ENCRE = 0x3A2616, ENCRE_PALE = 0x8A7656, OR = 0x9A6A1A;
+	/** Place prise par le tout (rubans au-dessus, roue en dessous) : sert à réduire le livre s'il ne tient pas. */
+	private static final int TOUT_L = 372, TOUT_H = 290, PAR_PAGE = 10, LIGNE = 13;
 	private int element;
+	private int page;
 	private int choisi = -1;
+	/** Échelle du livre (1 = taille normale) et taille de l'écran vue à cette échelle. */
+	private float k = 1F;
+	private int vw, vh;
 	private float temps;
 
 	public GrimoireScreen(int element) {
@@ -46,10 +53,38 @@ public class GrimoireScreen extends Screen {
 
 	@Override
 	protected void init() {
+		mesurer();
 		if (element < 0) {
 			Sort a = MagieClient.actif();
 			element = a != null ? a.element.ordinal() : Math.max(0, MagieClient.etat.coeur);
 		}
+	}
+
+	private void mesurer() {
+		k = Math.min(1F, Math.min((height - 4) / (float) TOUT_H, (width - 4) / (float) TOUT_L));
+		vw = (int) (width / k);
+		vh = (int) (height / k);
+	}
+
+	private java.util.List<Sort> sorts() {
+		return Sort.de(Element.values()[element]);
+	}
+
+	private int pages() {
+		return Math.max(1, (sorts().size() + PAR_PAGE - 1) / PAR_PAGE);
+	}
+
+	/** Le sort de la ligne l de la page affichée (null si la ligne est vide). */
+	private Sort sortLigne(int l) {
+		java.util.List<Sort> t = sorts();
+		int i = page * PAR_PAGE + l;
+		return l >= 0 && i < t.size() ? t.get(i) : null;
+	}
+
+	private void changerElement(int e) {
+		element = Math.floorMod(e, 9);
+		page = 0;
+		choisi = -1;
 	}
 
 	@Override
@@ -58,19 +93,31 @@ public class GrimoireScreen extends Screen {
 	}
 
 	private int x0() {
-		return (width - W) / 2;
+		return (vw - W) / 2;
 	}
 
 	private int y0() {
-		return (height - H) / 2 - 6;
+		return (vh - TOUT_H) / 2 + 30;
 	}
+
+	private static final int L_HAUT = 47;
 
 	/** La ligne de sort sous la souris (page de gauche). */
 	private int ligne(double mx, double my) {
-		int x0 = x0(), y = (int) my - (y0() + 46);
-		if (mx < x0 + 16 || mx > x0 + 176)
+		int x0 = x0(), y = (int) my - (y0() + L_HAUT - 2);
+		if (mx < x0 + 26 || mx > x0 + 166)
 			return -1;
-		return y >= 0 && y < 10 * 16 ? y / 16 : -1;
+		int l = y >= 0 && y < PAR_PAGE * LIGNE ? y / LIGNE : -1;
+		return sortLigne(l) != null ? l : -1;
+	}
+
+	/** Les flèches pour tourner les pages (-1 / +1), ou 0. */
+	private int fleche(double mx, double my) {
+		int y = y0() + L_HAUT + PAR_PAGE * LIGNE + 1;
+		if (pages() <= 1 || my < y - 2 || my > y + 10)
+			return 0;
+		int g = x0() + 96;
+		return mx >= g - 44 && mx < g - 30 ? -1 : mx > g + 30 && mx <= g + 44 ? 1 : 0;
 	}
 
 	private int caseRoue(double mx, double my) {
@@ -78,11 +125,15 @@ public class GrimoireScreen extends Screen {
 		if (my < y || my > y + 22)
 			return -1;
 		int x = (int) mx - caseX(0);
-		return x >= 0 && x < 8 * 28 && x % 28 < 22 ? x / 28 : -1;
+		return x >= 0 && x < MagieJoueurRoue() * 28 && x % 28 < 22 ? x / 28 : -1;
+	}
+
+	private static int MagieJoueurRoue() {
+		return net.mcreator.lemopemod.magie.MagieJoueur.ROUE;
 	}
 
 	private int caseX(int i) {
-		return x0() + W / 2 - 4 * 28 + 3 + i * 28;
+		return x0() + W / 2 - MagieJoueurRoue() * 14 + 3 + i * 28;
 	}
 
 	private int ruban(double mx, double my) {
@@ -103,10 +154,16 @@ public class GrimoireScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(double mx, double my, int b) {
+		mx /= k;
+		my /= k;
 		int r = ruban(mx, my);
 		if (r >= 0) {
-			element = r;
-			choisi = -1;
+			changerElement(r);
+			return true;
+		}
+		int f = fleche(mx, my);
+		if (f != 0) {
+			page = Math.floorMod(page + f, pages());
 			return true;
 		}
 		int c = caseRoue(mx, my);
@@ -121,7 +178,7 @@ public class GrimoireScreen extends Screen {
 		}
 		int l = ligne(mx, my);
 		if (l >= 0) {
-			Sort s = Sort.de(Element.values()[element], l);
+			Sort s = sortLigne(l);
 			choisi = MagieClient.connait(s) ? s.ordinal() : -1;
 			return true;
 		}
@@ -130,23 +187,26 @@ public class GrimoireScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double d) {
-		element = Math.floorMod(element + (d < 0 ? 1 : -1), 9);
-		choisi = -1;
+		changerElement(element + (d < 0 ? 1 : -1));
 		return true;
 	}
 
 	@Override
 	public boolean keyPressed(int key, int scan, int mod) {
-		if (key >= GLFW.GLFW_KEY_1 && key <= GLFW.GLFW_KEY_8) {
+		if (key >= GLFW.GLFW_KEY_0 && key <= GLFW.GLFW_KEY_9) {
+			int c = key == GLFW.GLFW_KEY_0 ? 9 : key - GLFW.GLFW_KEY_1;
 			int l = ligne(dernierX, dernierY);
-			Sort s = l >= 0 ? Sort.de(Element.values()[element], l) : choisi >= 0 ? Sort.de(choisi) : null;
-			if (s != null && MagieClient.connait(s))
-				MagieReseau.envoyer(MagieReseau.Action.RANGER, key - GLFW.GLFW_KEY_1, s.ordinal());
+			Sort s = l >= 0 ? sortLigne(l) : choisi >= 0 ? Sort.de(choisi) : null;
+			if (c < MagieJoueurRoue() && s != null && MagieClient.connait(s))
+				MagieReseau.envoyer(MagieReseau.Action.RANGER, c, s.ordinal());
 			return true;
 		}
 		if (key == GLFW.GLFW_KEY_LEFT || key == GLFW.GLFW_KEY_RIGHT) {
-			element = Math.floorMod(element + (key == GLFW.GLFW_KEY_RIGHT ? 1 : -1), 9);
-			choisi = -1;
+			changerElement(element + (key == GLFW.GLFW_KEY_RIGHT ? 1 : -1));
+			return true;
+		}
+		if ((key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN || key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_DOWN) && pages() > 1) {
+			page = Math.floorMod(page + (key == GLFW.GLFW_KEY_PAGE_DOWN || key == GLFW.GLFW_KEY_DOWN ? 1 : -1), pages());
 			return true;
 		}
 		return super.keyPressed(key, scan, mod);
@@ -180,10 +240,15 @@ public class GrimoireScreen extends Screen {
 
 	@Override
 	public void render(MatrixStack ms, int mx, int my, float pt) {
-		dernierX = mx;
-		dernierY = my;
 		temps += pt;
 		renderBackground(ms);
+		mesurer();
+		ms.push();
+		ms.scale(k, k, 1F);
+		mx = (int) (mx / k);
+		my = (int) (my / k);
+		dernierX = mx;
+		dernierY = my;
 		int x0 = x0(), y0 = y0();
 		Element el = Element.values()[element];
 		RenderSystem.enableBlend();
@@ -220,40 +285,48 @@ public class GrimoireScreen extends Screen {
 		float red = MagieClient.reduction(el);
 		centre(ms, ouvert ? "Affinité : -" + Math.round(red * 100) + " % de mana" : "École fermée : lis son grimoire", g, y0 + 32, ENCRE_PALE);
 		int survol = ligne(mx, my);
-		for (int i = 0; i < 10; i++) {
-			Sort s = Sort.de(el, i);
-			int ly = y0 + 46 + i * 16;
+		for (int i = 0; i < PAR_PAGE; i++) {
+			Sort s = sortLigne(i);
+			if (s == null)
+				break;
+			int ly = y0 + L_HAUT + i * LIGNE;
 			boolean sait = MagieClient.connait(s);
 			if (s.ordinal() == choisi)
-				fill(ms, x0 + 18, ly - 3, x0 + 175, ly + 12, 0x40C08A20);
+				fill(ms, x0 + 26, ly - 2, x0 + 166, ly + 10, 0x40C08A20);
 			else if (i == survol)
-				fill(ms, x0 + 18, ly - 3, x0 + 175, ly + 12, 0x20603010);
+				fill(ms, x0 + 26, ly - 2, x0 + 166, ly + 10, 0x20603010);
 			// la gemme du rang
-			int gemme = i == 9 ? 0xFFB040E0 : i >= 6 ? 0xFFD0A020 : i >= 3 ? 0xFF8090A8 : 0xFFA06030;
-			int gx = x0 + 22, gy = ly + 1;
+			int rg = s.rang();
+			int gemme = rg == 3 ? 0xFFB040E0 : rg == 2 ? 0xFFD0A020 : rg == 1 ? 0xFF8090A8 : 0xFFA06030;
+			int gx = x0 + 29, gy = ly;
 			fill(ms, gx + 2, gy, gx + 5, gy + 7, gemme);
 			fill(ms, gx, gy + 2, gx + 7, gy + 5, gemme);
 			fill(ms, gx + 2, gy + 2, gx + 4, gy + 4, 0xFFFFFFFF);
 			String nom = sait ? s.nom : "· · · " + Sort.RANGS[s.rang()] + " · · ·";
-			texte(ms, nom, x0 + 33, ly, sait ? (i == 9 ? 0x5A1A70 : encre(el)) : 0xA89878);
+			texte(ms, nom, x0 + 40, ly, sait ? (rg == 3 ? 0x5A1A70 : encre(el)) : 0xA89878);
 			if (sait) {
-				int rc = MagieClient.etat.recharges[s.ordinal()];
-				String droite = rc > 0 ? (rc + 19) / 20 + "s" : "" + MagieClient.cout(s);
-				texte(ms, droite, x0 + 172 - font.getStringWidth(droite), ly, rc > 0 ? 0x8A3020 : 0x1A4A8A);
+				String droite = "" + MagieClient.cout(s);
+				texte(ms, droite, x0 + 162 - font.getStringWidth(droite), ly, 0x1A4A8A);
 			}
 		}
+		if (pages() > 1) {
+			int fy = y0 + L_HAUT + PAR_PAGE * LIGNE + 1, fl = fleche(mx, my);
+			centre(ms, "Page " + (page + 1) + " / " + pages(), g, fy, ENCRE_PALE);
+			texte(ms, "◀", g - 42, fy, fl < 0 ? OR : ENCRE_PALE);
+			texte(ms, "▶", g + 34, fy, fl > 0 ? OR : ENCRE_PALE);
+		}
 		// le mana, en bas de la page de gauche
-		int by = y0 + H - 30;
+		int by = y0 + H - 40;
 		float m = MagieClient.etat.max > 0 ? MagieClient.etat.mana / MagieClient.etat.max : 0;
-		fill(ms, x0 + 24, by, x0 + 168, by + 6, 0xFF4A3420);
-		fill(ms, x0 + 25, by + 1, x0 + 25 + (int) (142 * MathHelper.clamp(m, 0, 1)), by + 5, 0xFF3A8AE0);
-		fill(ms, x0 + 25, by + 1, x0 + 25 + (int) (142 * MathHelper.clamp(m, 0, 1)), by + 2, 0xFF9AD0FF);
+		fill(ms, x0 + 34, by, x0 + 158, by + 6, 0xFF4A3420);
+		fill(ms, x0 + 35, by + 1, x0 + 35 + (int) (122 * MathHelper.clamp(m, 0, 1)), by + 5, 0xFF3A8AE0);
+		fill(ms, x0 + 35, by + 1, x0 + 35 + (int) (122 * MathHelper.clamp(m, 0, 1)), by + 2, 0xFF9AD0FF);
 		centre(ms, (int) MagieClient.etat.mana + " / " + (int) MagieClient.etat.max + " mana  (+" + String.format("%.1f", MagieClient.etat.regen) + "/s)", g,
 				by + 9, MagieClient.etat.grimoire ? 0x1A4A8A : 0x8A3020);
 
 		// ---------------- page de droite : le sort
 		int d = x0 + 266;
-		Sort s = survol >= 0 ? Sort.de(el, survol) : choisi >= 0 ? Sort.de(choisi) : null;
+		Sort s = survol >= 0 ? sortLigne(survol) : choisi >= 0 ? Sort.de(choisi) : null;
 		// un cercle runique qui tourne doucement derrière le texte
 		ResourceLocation cercle = new ResourceLocation("lemopemodv2", "textures/entities/magie/cercle_" + el.id + ".png");
 		minecraft.getTextureManager().bindTexture(cercle);
@@ -261,56 +334,47 @@ public class GrimoireScreen extends Screen {
 		RenderSystem.defaultBlendFunc();
 		RenderSystem.color4f(((encre(el) >> 16) & 255) / 255F, ((encre(el) >> 8) & 255) / 255F, (encre(el) & 255) / 255F, 0.16F);
 		ms.push();
-		ms.translate(d, y0 + 112, 0);
+		ms.translate(d, y0 + 110, 0);
 		ms.rotate(net.minecraft.util.math.vector.Vector3f.ZP.rotationDegrees(temps * 0.3F));
-		blit(ms, -70, -70, 140, 140, 0, 0, 256, 256, 256, 256);
+		blit(ms, -62, -62, 124, 124, 0, 0, 256, 256, 256, 256);
 		ms.pop();
 		RenderSystem.color4f(1F, 1F, 1F, 1F);
 		if (s == null) {
-			grand(ms, "Grimoire", d, y0 + 22, OR, 1.4F);
-			grand(ms, "des Arcanes", d, y0 + 36, OR, 1.1F);
+			grand(ms, "Grimoire", d, y0 + 24, OR, 1.4F);
+			grand(ms, "des Arcanes", d, y0 + 38, OR, 1.1F);
 			int ty = y0 + 66;
-			for (String l : Texte.couper(font, el.bonus(), 150)) {
+			for (String l : Texte.couper(font, el.bonus(), 128)) {
 				centre(ms, l, d, ty, ENCRE);
 				ty += 10;
 			}
 			ty += 8;
-			for (String l : Texte.couper(font, "Clique un sort appris, puis une case de la roue sous le livre. Ou survole-le et tape 1 à 8.", 150)) {
+			for (String l : Texte.couper(font, "Clique un sort appris, puis une case de la roue sous le livre. Ou survole-le et tape 1 à 9 (0 pour la 10e).", 128)) {
 				centre(ms, l, d, ty, ENCRE_PALE);
 				ty += 10;
 			}
-			centre(ms, "Molette ou flèches : changer d'élément", d, y0 + H - 34, ENCRE_PALE);
+			for (String l : Texte.couper(font, "Molette ou ◀ ▶ : changer d'élément", 128)) {
+				centre(ms, l, d, ty + 6, ENCRE_PALE);
+				ty += 10;
+			}
 		} else {
 			boolean sait = MagieClient.connait(s);
-			grand(ms, s.nom, d, y0 + 20, s.rang() == 3 ? 0x5A1A70 : encre(el), s.nom.length() > 18 ? 1.05F : 1.3F);
+			grand(ms, s.nom, d, y0 + 22, s.rang() == 3 ? 0x5A1A70 : encre(el), s.nom.length() > 16 ? 1F : 1.25F);
 			int rangC = s.rang() == 3 ? 0x7A2A90 : s.rang() == 2 ? 0x9A6A10 : s.rang() == 1 ? 0x4A5A70 : 0x7A4A20;
-			centre(ms, "— " + Sort.RANGS[s.rang()] + " —", d, y0 + 34, rangC);
-			int ty = y0 + 50;
-			texte(ms, "Mana", d - 70, ty, ENCRE_PALE);
+			centre(ms, "— " + Sort.RANGS[s.rang()] + " —", d, y0 + 36, rangC);
+			int ty = y0 + 52;
+			texte(ms, "Mana", d - 60, ty, ENCRE_PALE);
 			String c = "" + MagieClient.cout(s);
-			texte(ms, c, d + 70 - font.getStringWidth(c), ty, 0x1A4A8A);
-			ty += 11;
-			texte(ms, "Recharge", d - 70, ty, ENCRE_PALE);
-			float sec = s.recharge / 20F;
-			String rc = sec >= 60 ? Math.round(sec / 60) + " min" : (sec < 10 ? String.format("%.1f", sec) : "" + Math.round(sec)) + " s";
-			texte(ms, rc, d + 70 - font.getStringWidth(rc), ty, ENCRE);
-			ty += 11;
-			if (s.reactif > 0) {
-				texte(ms, "Consomme", d - 70, ty, ENCRE_PALE);
-				String r = s.reactifTexte();
-				texte(ms, r, d + 70 - font.getStringWidth(r), ty, 0x7A4A10);
-				ty += 11;
-			}
-			ty += 4;
-			fill(ms, d - 60, ty, d + 60, ty + 1, 0x60906030);
+			texte(ms, c, d + 60 - font.getStringWidth(c), ty, 0x1A4A8A);
+			ty += 15;
+			fill(ms, d - 50, ty, d + 50, ty + 1, 0x60906030);
 			ty += 7;
-			for (String l : Texte.couper(font, s.description, 148)) {
+			for (String l : Texte.couper(font, s.description, 128)) {
 				centre(ms, l, d, ty, ENCRE);
 				ty += 10;
 			}
 			if (!sait) {
 				ty += 6;
-				for (String l : Texte.couper(font, comment(s), 148)) {
+				for (String l : Texte.couper(font, comment(s), 128)) {
 					centre(ms, l, d, ty, 0x8A3020);
 					ty += 10;
 				}
@@ -320,7 +384,7 @@ public class GrimoireScreen extends Screen {
 		// ---------------- la roue, sertie sous le livre
 		int ry = y0 + H + 2;
 		int vise = caseRoue(mx, my);
-		for (int i = 0; i < 8; i++) {
+		for (int i = 0; i < MagieJoueurRoue(); i++) {
 			int cx = caseX(i);
 			Sort rs = Sort.de(MagieClient.etat.roue[i]);
 			minecraft.getTextureManager().bindTexture(LIVRE);
@@ -337,12 +401,13 @@ public class GrimoireScreen extends Screen {
 				String n = "" + (rs.numero() + 1);
 				font.drawStringWithShadow(ms, n, cx + 20 - font.getStringWidth(n), ry + 13, 0xFFFFFF);
 			}
-			font.drawStringWithShadow(ms, "" + (i + 1), cx + 1, ry + 1, 0xA0A0A0);
+			font.drawStringWithShadow(ms, "" + (i + 1) % 10, cx + 1, ry + 1, 0xA0A0A0);
 			if (i == vise && rs != null)
 				renderTooltip(ms, new StringTextComponent(rs.nom), mx, my);
 		}
 		if (survolRuban >= 0)
 			renderTooltip(ms, new StringTextComponent(Element.values()[survolRuban].nom), mx, my);
+		ms.pop();
 		super.render(ms, mx, my, pt);
 	}
 

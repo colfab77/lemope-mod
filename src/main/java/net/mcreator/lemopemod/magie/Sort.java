@@ -12,7 +12,7 @@ public enum Sort {
 	BULLE_AIR(Element.EAU, "Bulle d'air", 15, 20F, 0, "Respirer et voir clair sous l'eau pendant 1 minute."),
 	VAGUE(Element.EAU, "Vague", 40, 8F, 0, "Une vague roule devant toi, emporte les monstres et éteint les flammes. La lave touchée devient pierre."),
 	MARCHE_FLOTS(Element.EAU, "Marche sur les flots", 35, 10F, 0, "Marcher sur l'eau et nager vite pendant 30 secondes."),
-	APPEL_PLUIE(Element.EAU, "Appel de la pluie", 60, 120F, 1, "Fait pleuvoir 5 minutes : les cultures aiment, la foudre aussi."),
+	APPEL_PLUIE(Element.EAU, "Appel de la pluie", 60, 120F, 1, "Fait pleuvoir 5 minutes (les cultures aiment, la foudre aussi). S'il pleut déjà, chasse les nuages et ramène le beau temps."),
 	GEYSER(Element.EAU, "Geyser", 75, 25F, 0, "Une colonne d'eau projette les monstres en l'air. Accroupi : c'est toi qui t'envoles."),
 	BULLE_PRISON(Element.EAU, "Bulle-prison", 90, 40F, 1, "Enferme le monstre visé dans une bulle qui flotte : il se noie."),
 	MAREE_SOIN(Element.EAU, "Marée de soin", 100, 50F, 1, "Soigne toi et tes alliés autour, retire le feu et le poison."),
@@ -112,15 +112,22 @@ public enum Sort {
 	public final Element element;
 	public final String nom, description;
 	public final int mana, reactif;
-	/** Recharge en ticks. */
-	public final int recharge;
+	/**
+	 * Recharge en ticks. Depuis les retours en jeu, c'est le mana seul qui limite les sorts : il ne reste qu'un court délai (½ s)
+	 * pour ne pas lancer deux fois le même sort d'un coup. La recharge d'origine reste notée dans rechargeOrigine (pour l'équilibrage futur).
+	 */
+	public final int recharge, rechargeOrigine;
+	/** Réactif d'origine (1 essence, 2 cristal) : plus demandé, gardé pour l'équilibrage futur. */
+	public final int reactifOrigine;
 
 	Sort(Element element, String nom, int mana, float recharge, int reactif, String description) {
 		this.element = element;
 		this.nom = nom;
 		this.mana = mana;
-		this.recharge = Math.round(recharge * 20);
-		this.reactif = reactif;
+		this.rechargeOrigine = Math.round(recharge * 20);
+		this.recharge = Math.min(this.rechargeOrigine, 10);
+		this.reactifOrigine = reactif;
+		this.reactif = 0; // plus de réactif à consommer : le mana suffit
 		this.description = description;
 	}
 
@@ -136,6 +143,15 @@ public enum Sort {
 
 	public static Sort de(int id) {
 		return id >= 0 && id < TOUS.length ? TOUS[id] : null;
+	}
+
+	/** Tous les sorts d'un élément, dans l'ordre (10 aujourd'hui, bien plus demain). */
+	public static java.util.List<Sort> de(Element e) {
+		java.util.List<Sort> l = new java.util.ArrayList<>();
+		for (Sort s : TOUS)
+			if (s.element == e)
+				l.add(s);
+		return l;
 	}
 
 	public static Sort de(Element e, int numero) {

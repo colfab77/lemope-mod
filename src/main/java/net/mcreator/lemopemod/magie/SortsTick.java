@@ -591,7 +591,7 @@ public final class SortsTick {
 			if (v.length() > portee || v.normalize().dotProduct(dir) < 0.72)
 				continue;
 			x.setFire(6);
-			c.blesser(x, 3F * e.puissance);
+			c.blesser(x, 4F * e.puissance);
 			x.setMotion(x.getMotion().add(dir.x * 0.15, 0.03, dir.z * 0.15));
 			x.velocityChanged = true;
 		}
