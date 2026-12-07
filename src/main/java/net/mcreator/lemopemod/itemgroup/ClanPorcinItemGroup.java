@@ -22,7 +22,7 @@ public class ClanPorcinItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(Items.PORKCHOP);
+				return new ItemStack(IconesOnglets.porcins != null ? IconesOnglets.porcins : Items.PORKCHOP);
 			}
 		};
 	}

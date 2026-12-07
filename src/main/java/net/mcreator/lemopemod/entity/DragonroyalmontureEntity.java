@@ -808,10 +808,10 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 				if (vers.lengthSquared() > 1.0E-4)
 					dir = vers.normalize();
 			}
-			double portee = porteeFlammes();
+			double portee = porteeFlammes() + 15; // le jet porte 15 blocs plus loin que la distance ou il decide de cracher
 			for (double t = 0; t < portee; t += 1.1) {
 				Vector3d p = bouche.add(dir.scale(t));
-				double r = 0.1 + t * 0.03;
+				double r = 0.15 + t * 0.04;
 				sw.spawnParticle(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y, p.z, 2, r, r, r, 0.01);
 				if (((int) t) % 3 == 0)
 					sw.spawnParticle(ParticleTypes.FLAME, p.x, p.y, p.z, 1, r, r, r, 0.01);
@@ -821,7 +821,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 			if (this.souffleReste % 5 != 0)
 				return;
 			float degats = 3 + 5 * croissance();
-			AxisAlignedBB zone = new AxisAlignedBB(bouche, bouche.add(dir.scale(portee))).grow(3);
+			AxisAlignedBB zone = new AxisAlignedBB(bouche, bouche.add(dir.scale(portee))).grow(5);
 			for (LivingEntity cible : this.world.getEntitiesWithinAABB(LivingEntity.class, zone)) {
 				if (estAmi(cible))
 					continue;
@@ -831,7 +831,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 				if (!contre && (t < 0 || t > portee))
 					continue;
 				double ecart = vers.subtract(dir.scale(t)).length();
-				if (!contre && ecart > 1.2 + t * 0.07 + cible.getWidth() / 2)
+				if (!contre && ecart > 1.8 + t * 0.09 + cible.getWidth() / 2)
 					continue;
 				if (cible.attackEntityFrom(DamageSource.causeMobDamage(this).setFireDamage(), degats))
 					cible.setFire(5);

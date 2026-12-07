@@ -22,7 +22,7 @@ public class ClanKoboldsItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(Items.BONE);
+				return new ItemStack(IconesOnglets.kobolds != null ? IconesOnglets.kobolds : Items.BONE);
 			}
 		};
 	}
