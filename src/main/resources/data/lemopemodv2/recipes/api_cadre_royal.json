@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OCO",
+    "CGC",
+    "OCO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:gold_nugget"
+    },
+    "C": {
+      "item": "lemopemodv2:cire_abeille"
+    },
+    "G": {
+      "item": "lemopemodv2:gelee_royale"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cadre_royal",
+    "count": 1
+  }
+}

@@ -1112,3 +1112,55 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Pousse d'arbre et Courant : plus besoin de viser au pixel près, une pousse ou un levier à moins de 2,5 blocs du regard est pris.
 - Double d'ombre : le double apparaît à côté de toi (il ne bouche plus la vue).
 - Grimoire : le cercle runique est bien transparent derrière le texte, le filet qui barrait la ligne d'affinité est retiré.
+
+
+## Dragons : retours de test du 7 décembre, et icônes des onglets
+- **Dragon d'Eau** : la queue ondule maintenant de haut en bas (comme une baleine), à la nage, au repos, en rampant et en planant
+  (avant : de gauche à droite comme un poisson). Généré par `outils/dragons/anim_eau.py`.
+- **Dragon d'Acier, ailes-rasoirs** : en vol, le bord de ses ailes déployées (jusqu'à 6 blocs de chaque côté) tranche ce qu'il touche.
+  Les dégâts suivent sa vitesse réelle (même quand c'est le cavalier qui pilote) : 3 au ralenti, jusqu'à 32 à pleine vitesse.
+  La victime est projetée vers l'extérieur de l'aile ; étincelles au bout des ailes quand il va vite.
+- **Crachats de tous les dragons** (Feu, Glace, Eau, Sable, Doré, Simoun, Vouivre, Wyverne, et le dragon royal monture) :
+  le jet porte 15 blocs plus loin, et il est plus large (la zone touchée grandit plus vite avec la distance).
+- **Onglets du mode créatif** : nouvelles icônes dessinées (têtes) pour Kobolds, Nains, Porcins, Cours félines, Elfes de la Sylve,
+  Grues de lumière et Troupe flamboyante (avant : des objets de Minecraft).
+
+## Elfes : œufs d'apparition et Arc de la Sylve à glyphes
+- Les œufs d'apparition des elfes et de la biche ont maintenant leur texture (il manquait leurs modèles d'objet).
+- Arc de la Sylve (onglet Elfes de la Sylve) : un arc dans lequel on grave jusqu'à 3 glyphes. Chaque flèche porte leurs effets.
+  Graver : l'arc en main, un glyphe dans l'autre main, Maj + clic droit. Retirer le dernier : Maj + clic droit, autre main vide.
+  Deux fois le même glyphe = effet plus fort.
+- 8 glyphes : Ronce (poison, lenteur), Racines (cloue au sol), Floraison (fait pousser les plantes où la flèche tombe),
+  Éclat (+2 flèches en éventail), Luciole (fait briller les créatures autour), Bourrasque (projette), Sève (te soigne), Spores (nuage empoisonné).
+- Recettes : arc = arc + 2 feuilles + 3 ficelles ; glyphe vierge (x2) = émeraude + 4 feuilles ; chaque glyphe = glyphe vierge + baies sucrées,
+  bûche de chêne, poudre d'os, silex, poudre de glowstone, plume, fiole de miel ou champignon brun.
+- Les Sentinelles laissent parfois un glyphe ; la Dame de la Sylve laisse son arc et deux glyphes.
+
+## Squelette fermier : totem fantôme, retour après la mort, plan du champ
+- Le totem n'est plus un pilier d'os + crâne : c'est un crâne fantôme (hologramme d'âme bleu-vert) qui flotte au centre du champ,
+  avec un cercle runique au sol et un fin rayon d'âme. Les anciens totems en blocs sont remplacés tout seuls.
+- Si le fermier meurt, son âme retourne au totem : il réapparaît 5 secondes plus tard, avec son sac (rien ne tombe par terre).
+- Clic droit sur le totem : le **plan du champ**, une grille 9 × 9 vue du dessus. Chaque case montre ce qui pousse (barre de pousse,
+  point doré quand c'est mûr) et le plan choisi. Sélection : clic, glisser (rectangle), Ctrl ou clic droit (ajouter/retirer), Maj (étendre),
+  Ctrl+A. Puis une graine ou un ordre : Libre (comme avant), Ne pas toucher, Laisser vide, Croisement. « Figer l'existant » garde ce qui pousse.
+  Boutons Invoquer/Rappeler, Réserve, Renvoyer. La grille se met à jour toute seule.
+- Le fermier suit le plan : il arrache ce qui n'est pas la bonne graine, sème la graine choisie (en gardant ses qualités),
+  pose les tuteurs croisés et ne récolte pas les plantes parents tant que le croisement attend sa pousse ; il cueille la pousse quand elle est mûre.
+- Accroupi + clic droit sur le totem : la **réserve** (18 cases) où il se sert : houe (il bêche plus vite selon la houe, à mains nues c'est lent),
+  faucille (récolte en 3 × 3), arrosoir (arrose 3 × 3, la plante pousse bien plus ; il le remplit à l'eau près du champ),
+  engrais du mod (améliore les qualités), poudre d'os, tuteurs, graines. Les outils s'usent.
+- Les tuteurs ne se perdent plus à la récolte (ils restaient, ou tombaient dans le sac).
+- Accroupi + coup sur le totem : le détruire (la réserve tombe, le fermier n'a plus de champ).
+## Apiculture, herbier illustré et alambic réparé
+
+- **Alambic d'herboriste** : il a enfin sa fenêtre (plantes, fioles vides, essences), une cuve visible et un voyant de chaleur.
+  Chauffé par tout feu, feu de camp allumé, lave, magma ou four allumé (aussi à travers une dalle ou une grille).
+  Toutes les fleurs (vanilla et du mod) donnent une essence. Les entonnoirs marchent.
+- **Ruche d'herboriste** façon Forestry : reine + mâle attrapés au **filet à insectes**, 15 espèces selon la région
+  (prés, forêt, neiges, désert, jungle, marais, sanctuaire verdoyant, Nether, bourdon, papillon, ver à soie, luciole...)
+  et 3 croisements (arcanique, impériale, draconique). Climat, humidité, heure, pluie, entrée dégagée, fleurs (quantité et
+  variété) et ruches voisines changent la production. Cadres, rayons, 7 miels, cire, gelée royale, soie, écailles, poussière de luciole.
+  Les insectes pollinisent les cultures et ressèment les fleurs.
+- Les fleurs du mod (iris, hibiscus, plumbago, aval vivant, fleurs du sanctuaire...) comptent comme fleurs pour les ruches
+  du mod **et** pour les abeilles de Minecraft.
+- **Herbier** : vrai livre illustré, onglets Plantes et Insectes, fiche de chaque découverte.

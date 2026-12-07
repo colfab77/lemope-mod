@@ -1,0 +1,105 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "lemopemodv2:irisbleu",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:irisblanche",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:irisjaune",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:irisorange",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:irisrose",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:irisrouge",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:irisverte",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:irisviolette",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:hibiscusbleu",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:hibiscusrouge",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:plumbagobleu",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:plumbagoviollet_1",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:plumbagoviollet_2",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:avalvivantblanche",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:avalvivantbleu",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:avalvivantjaune",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:avalvivantnoir",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:avalvivantrouge",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:avalvivantviolet",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:dentecielrouge",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:fleurerose_1",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:fleurerose_2",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:fleuredelotus",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:fleurdeloublie",
+      "required": false
+    },
+    {
+      "id": "lemopemodv2:fleuredegivre",
+      "required": false
+    }
+  ]
+}

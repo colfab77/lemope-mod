@@ -22,7 +22,7 @@ public class CoursFelinesItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(Items.BLACKSTONE);
+				return new ItemStack(IconesOnglets.felines != null ? IconesOnglets.felines : Items.BLACKSTONE);
 			}
 		};
 	}

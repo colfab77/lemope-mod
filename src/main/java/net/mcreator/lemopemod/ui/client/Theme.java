@@ -20,7 +20,10 @@ public enum Theme {
 			0xFF1C130B, 0xFF7A5530, 0xFFB0602A, 0xFF6E3A18, 0xFFFFF0DC, 0xFF2A1A0C),
 	/** Nuit etoilee violette, bord magenta. */
 	VIDE(0xFF1E1440, 0xFF0C0A1A, 0xFF6B4FD8, 0xFF2B1F63, 0xFFF1ECFF, 0xFFE5DCFF, 0xFFB7A6E8, 0xFFD35CFF,
-			0xFF05040C, 0xFFD35CFF, 0xFF2B1F63, 0xFF160F35, 0xFFE5DCFF, 0xFFD35CFF);
+			0xFF05040C, 0xFFD35CFF, 0xFF2B1F63, 0xFF160F35, 0xFFE5DCFF, 0xFFD35CFF),
+	/** Bois de ruche, feuillage et miel (herbier, ruche). */
+	HERBIER(0xFF3B3220, 0xFF2A2416, 0xFF6F9A3A, 0xFF35501C, 0xFFF6F0D0, 0xFFF3E7C0, 0xFFB9A979, 0xFFF2B22A,
+			0xFF1E1A10, 0xFF6F5A2A, 0xFF6F9A3A, 0xFF35501C, 0xFFF6F0D0, 0xFF000000);
 
 	public final int bgTop, bgBottom, frame, frameDark, plateText, text, muted, accent, slotBg, slotEdge, buttonBg, buttonShade,
 			buttonText, buttonEdge;
