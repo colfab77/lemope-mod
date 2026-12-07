@@ -151,6 +151,22 @@
       ]
     },
     {
+      "titre": "Le totem du fermier",
+      "texte": [
+        "Un crâne fantôme flotte au centre du champ.",
+        "Si le fermier meurt, il revient 5 s après.",
+        "Accroupi + coup : détruire le totem."
+      ],
+      "mob": "minisquelettefermier"
+    },
+    {
+      "titre": "Plan du champ",
+      "texte": [
+        "Clic droit sur le totem : choisis des cases, puis une graine. Il plante et arrache selon le plan.",
+        "Accroupi + clic droit : réserve (houe, faucille, arrosoir, engrais, tuteurs)."
+      ]
+    },
+    {
       "titre": "Char squelettique",
       "texte": "Invoque-le, puis clic droit pour monter. Le char fonce droit devant.",
       "mob": "charsquelettique"

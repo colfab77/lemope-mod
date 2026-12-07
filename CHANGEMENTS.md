@@ -1104,6 +1104,22 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Recettes : arc = arc + 2 feuilles + 3 ficelles ; glyphe vierge (x2) = émeraude + 4 feuilles ; chaque glyphe = glyphe vierge + baies sucrées,
   bûche de chêne, poudre d'os, silex, poudre de glowstone, plume, fiole de miel ou champignon brun.
 - Les Sentinelles laissent parfois un glyphe ; la Dame de la Sylve laisse son arc et deux glyphes.
+
+## Squelette fermier : totem fantôme, retour après la mort, plan du champ
+- Le totem n'est plus un pilier d'os + crâne : c'est un crâne fantôme (hologramme d'âme bleu-vert) qui flotte au centre du champ,
+  avec un cercle runique au sol et un fin rayon d'âme. Les anciens totems en blocs sont remplacés tout seuls.
+- Si le fermier meurt, son âme retourne au totem : il réapparaît 5 secondes plus tard, avec son sac (rien ne tombe par terre).
+- Clic droit sur le totem : le **plan du champ**, une grille 9 × 9 vue du dessus. Chaque case montre ce qui pousse (barre de pousse,
+  point doré quand c'est mûr) et le plan choisi. Sélection : clic, glisser (rectangle), Ctrl ou clic droit (ajouter/retirer), Maj (étendre),
+  Ctrl+A. Puis une graine ou un ordre : Libre (comme avant), Ne pas toucher, Laisser vide, Croisement. « Figer l'existant » garde ce qui pousse.
+  Boutons Invoquer/Rappeler, Réserve, Renvoyer. La grille se met à jour toute seule.
+- Le fermier suit le plan : il arrache ce qui n'est pas la bonne graine, sème la graine choisie (en gardant ses qualités),
+  pose les tuteurs croisés et ne récolte pas les plantes parents tant que le croisement attend sa pousse ; il cueille la pousse quand elle est mûre.
+- Accroupi + clic droit sur le totem : la **réserve** (18 cases) où il se sert : houe (il bêche plus vite selon la houe, à mains nues c'est lent),
+  faucille (récolte en 3 × 3), arrosoir (arrose 3 × 3, la plante pousse bien plus ; il le remplit à l'eau près du champ),
+  engrais du mod (améliore les qualités), poudre d'os, tuteurs, graines. Les outils s'usent.
+- Les tuteurs ne se perdent plus à la récolte (ils restaient, ou tombaient dans le sac).
+- Accroupi + coup sur le totem : le détruire (la réserve tombe, le fermier n'a plus de champ).
 ## Apiculture, herbier illustré et alambic réparé
 
 - **Alambic d'herboriste** : il a enfin sa fenêtre (plantes, fioles vides, essences), une cuve visible et un voyant de chaleur.
