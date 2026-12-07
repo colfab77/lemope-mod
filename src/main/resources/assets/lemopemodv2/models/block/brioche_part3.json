@@ -1,0 +1,108 @@
+{
+ "textures": {
+  "assiette": "lemopemodv2:blocks/aliments/assiette",
+  "assiette_cote": "lemopemodv2:blocks/aliments/assiette_cote",
+  "brioche": "lemopemodv2:blocks/aliments/brioche",
+  "brioche_cote": "lemopemodv2:blocks/aliments/brioche_cote",
+  "mie_brioche": "lemopemodv2:blocks/aliments/mie_brioche",
+  "particle": "lemopemodv2:blocks/aliments/brioche"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    0.5,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assiette_cote"
+    },
+    "south": {
+     "texture": "#assiette_cote"
+    },
+    "east": {
+     "texture": "#assiette_cote"
+    },
+    "west": {
+     "texture": "#assiette_cote"
+    },
+    "up": {
+     "texture": "#assiette"
+    },
+    "down": {
+     "texture": "#assiette"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0.5,
+    10.0
+   ],
+   "to": [
+    12,
+    5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#mie_brioche"
+    },
+    "south": {
+     "texture": "#brioche_cote"
+    },
+    "east": {
+     "texture": "#brioche_cote"
+    },
+    "west": {
+     "texture": "#brioche_cote"
+    },
+    "up": {
+     "texture": "#brioche"
+    },
+    "down": {
+     "texture": "#brioche_cote"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    10.0
+   ],
+   "to": [
+    11,
+    7,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#mie_brioche"
+    },
+    "south": {
+     "texture": "#brioche"
+    },
+    "east": {
+     "texture": "#brioche"
+    },
+    "west": {
+     "texture": "#brioche"
+    },
+    "up": {
+     "texture": "#brioche"
+    },
+    "down": {
+     "texture": "#brioche"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "textures": {
+  "assiette": "lemopemodv2:blocks/aliments/assiette",
+  "assiette_cote": "lemopemodv2:blocks/aliments/assiette_cote",
+  "coupe_fraise": "lemopemodv2:blocks/aliments/coupe_fraise",
+  "pate": "lemopemodv2:blocks/aliments/pate",
+  "pate_cote": "lemopemodv2:blocks/aliments/pate_cote",
+  "tarte_fraise": "lemopemodv2:blocks/aliments/tarte_fraise",
+  "particle": "lemopemodv2:blocks/aliments/tarte_fraise"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    0.5,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assiette_cote"
+    },
+    "south": {
+     "texture": "#assiette_cote"
+    },
+    "east": {
+     "texture": "#assiette_cote"
+    },
+    "west": {
+     "texture": "#assiette_cote"
+    },
+    "up": {
+     "texture": "#assiette"
+    },
+    "down": {
+     "texture": "#assiette"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    0.5,
+    10.75
+   ],
+   "to": [
+    13.5,
+    3,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#coupe_fraise"
+    },
+    "south": {
+     "texture": "#pate_cote"
+    },
+    "east": {
+     "texture": "#pate_cote"
+    },
+    "west": {
+     "texture": "#pate_cote"
+    },
+    "up": {
+     "texture": "#tarte_fraise"
+    },
+    "down": {
+     "texture": "#pate"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    3,
+    12.5
+   ],
+   "to": [
+    13.5,
+    3.6,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pate_cote"
+    },
+    "south": {
+     "texture": "#pate_cote"
+    },
+    "east": {
+     "texture": "#pate_cote"
+    },
+    "west": {
+     "texture": "#pate_cote"
+    },
+    "up": {
+     "texture": "#pate"
+    },
+    "down": {
+     "texture": "#pate"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    3,
+    10.75
+   ],
+   "to": [
+    3.5,
+    3.6,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pate"
+    },
+    "south": {
+     "texture": "#pate_cote"
+    },
+    "east": {
+     "texture": "#pate_cote"
+    },
+    "west": {
+     "texture": "#pate_cote"
+    },
+    "up": {
+     "texture": "#pate"
+    },
+    "down": {
+     "texture": "#pate"
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    3,
+    10.75
+   ],
+   "to": [
+    13.5,
+    3.6,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pate"
+    },
+    "south": {
+     "texture": "#pate_cote"
+    },
+    "east": {
+     "texture": "#pate_cote"
+    },
+    "west": {
+     "texture": "#pate_cote"
+    },
+    "up": {
+     "texture": "#pate"
+    },
+    "down": {
+     "texture": "#pate"
+    }
+   }
+  }
+ ]
+}

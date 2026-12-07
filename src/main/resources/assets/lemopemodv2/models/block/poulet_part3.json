@@ -1,0 +1,140 @@
+{
+ "textures": {
+  "assiette": "lemopemodv2:blocks/aliments/assiette",
+  "assiette_cote": "lemopemodv2:blocks/aliments/assiette_cote",
+  "chair": "lemopemodv2:blocks/aliments/chair",
+  "herbe": "lemopemodv2:blocks/aliments/herbe",
+  "poulet": "lemopemodv2:blocks/aliments/poulet",
+  "particle": "lemopemodv2:blocks/aliments/poulet"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    2
+   ],
+   "to": [
+    15,
+    0.6,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assiette_cote"
+    },
+    "south": {
+     "texture": "#assiette_cote"
+    },
+    "east": {
+     "texture": "#assiette_cote"
+    },
+    "west": {
+     "texture": "#assiette_cote"
+    },
+    "up": {
+     "texture": "#assiette"
+    },
+    "down": {
+     "texture": "#assiette"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    0.6,
+    9.125
+   ],
+   "to": [
+    11.5,
+    5.5,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chair"
+    },
+    "south": {
+     "texture": "#poulet"
+    },
+    "east": {
+     "texture": "#poulet"
+    },
+    "west": {
+     "texture": "#poulet"
+    },
+    "up": {
+     "texture": "#poulet"
+    },
+    "down": {
+     "texture": "#poulet"
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    5.5,
+    9.125
+   ],
+   "to": [
+    10.5,
+    6.8,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chair"
+    },
+    "south": {
+     "texture": "#poulet"
+    },
+    "east": {
+     "texture": "#poulet"
+    },
+    "west": {
+     "texture": "#poulet"
+    },
+    "up": {
+     "texture": "#poulet"
+    },
+    "down": {
+     "texture": "#poulet"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    0.6,
+    12
+   ],
+   "to": [
+    9.5,
+    1.4,
+    13.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#herbe"
+    },
+    "south": {
+     "texture": "#herbe"
+    },
+    "east": {
+     "texture": "#herbe"
+    },
+    "west": {
+     "texture": "#herbe"
+    },
+    "up": {
+     "texture": "#herbe"
+    },
+    "down": {
+     "texture": "#herbe"
+    }
+   }
+  }
+ ]
+}

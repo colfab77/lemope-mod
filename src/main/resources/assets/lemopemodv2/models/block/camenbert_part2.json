@@ -1,0 +1,202 @@
+{
+ "textures": {
+  "boite_bois": "lemopemodv2:blocks/aliments/boite_bois",
+  "camembert": "lemopemodv2:blocks/aliments/camembert",
+  "camembert_coeur": "lemopemodv2:blocks/aliments/camembert_coeur",
+  "particle": "lemopemodv2:blocks/aliments/camembert"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    1,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#boite_bois"
+    },
+    "south": {
+     "texture": "#boite_bois"
+    },
+    "east": {
+     "texture": "#boite_bois"
+    },
+    "west": {
+     "texture": "#boite_bois"
+    },
+    "up": {
+     "texture": "#boite_bois"
+    },
+    "down": {
+     "texture": "#boite_bois"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    1,
+    3
+   ],
+   "to": [
+    13,
+    2,
+    3.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#boite_bois"
+    },
+    "south": {
+     "texture": "#boite_bois"
+    },
+    "east": {
+     "texture": "#boite_bois"
+    },
+    "west": {
+     "texture": "#boite_bois"
+    },
+    "up": {
+     "texture": "#boite_bois"
+    },
+    "down": {
+     "texture": "#boite_bois"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    1,
+    12.5
+   ],
+   "to": [
+    13,
+    2,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#boite_bois"
+    },
+    "south": {
+     "texture": "#boite_bois"
+    },
+    "east": {
+     "texture": "#boite_bois"
+    },
+    "west": {
+     "texture": "#boite_bois"
+    },
+    "up": {
+     "texture": "#boite_bois"
+    },
+    "down": {
+     "texture": "#boite_bois"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    1,
+    3.5
+   ],
+   "to": [
+    3.5,
+    2,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#boite_bois"
+    },
+    "south": {
+     "texture": "#boite_bois"
+    },
+    "east": {
+     "texture": "#boite_bois"
+    },
+    "west": {
+     "texture": "#boite_bois"
+    },
+    "up": {
+     "texture": "#boite_bois"
+    },
+    "down": {
+     "texture": "#boite_bois"
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    1,
+    3.5
+   ],
+   "to": [
+    13,
+    2,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#boite_bois"
+    },
+    "south": {
+     "texture": "#boite_bois"
+    },
+    "east": {
+     "texture": "#boite_bois"
+    },
+    "west": {
+     "texture": "#boite_bois"
+    },
+    "up": {
+     "texture": "#boite_bois"
+    },
+    "down": {
+     "texture": "#boite_bois"
+    }
+   }
+  },
+  {
+   "from": [
+    3.6,
+    1,
+    8.0
+   ],
+   "to": [
+    12.4,
+    3.5,
+    12.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#camembert_coeur"
+    },
+    "south": {
+     "texture": "#camembert"
+    },
+    "east": {
+     "texture": "#camembert"
+    },
+    "west": {
+     "texture": "#camembert"
+    },
+    "up": {
+     "texture": "#camembert"
+    },
+    "down": {
+     "texture": "#camembert"
+    }
+   }
+  }
+ ]
+}

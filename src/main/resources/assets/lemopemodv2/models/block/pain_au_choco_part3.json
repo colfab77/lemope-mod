@@ -1,0 +1,171 @@
+{
+ "textures": {
+  "chocolat": "lemopemodv2:blocks/aliments/chocolat",
+  "croissant": "lemopemodv2:blocks/aliments/croissant",
+  "feuillete": "lemopemodv2:blocks/aliments/feuillete",
+  "plateau_osier": "lemopemodv2:blocks/aliments/plateau_osier",
+  "particle": "lemopemodv2:blocks/aliments/feuillete"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    1,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#plateau_osier"
+    },
+    "south": {
+     "texture": "#plateau_osier"
+    },
+    "east": {
+     "texture": "#plateau_osier"
+    },
+    "west": {
+     "texture": "#plateau_osier"
+    },
+    "up": {
+     "texture": "#plateau_osier"
+    },
+    "down": {
+     "texture": "#plateau_osier"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1,
+    1
+   ],
+   "to": [
+    15,
+    1.5,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#plateau_osier"
+    },
+    "south": {
+     "texture": "#plateau_osier"
+    },
+    "east": {
+     "texture": "#plateau_osier"
+    },
+    "west": {
+     "texture": "#plateau_osier"
+    },
+    "up": {
+     "texture": "#plateau_osier"
+    },
+    "down": {
+     "texture": "#plateau_osier"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1,
+    14
+   ],
+   "to": [
+    15,
+    1.5,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#plateau_osier"
+    },
+    "south": {
+     "texture": "#plateau_osier"
+    },
+    "east": {
+     "texture": "#plateau_osier"
+    },
+    "west": {
+     "texture": "#plateau_osier"
+    },
+    "up": {
+     "texture": "#plateau_osier"
+    },
+    "down": {
+     "texture": "#plateau_osier"
+    }
+   }
+  },
+  {
+   "from": [
+    9.0,
+    1,
+    9.2
+   ],
+   "to": [
+    14.0,
+    3,
+    12.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#feuillete"
+    },
+    "south": {
+     "texture": "#feuillete"
+    },
+    "east": {
+     "texture": "#feuillete"
+    },
+    "west": {
+     "texture": "#feuillete"
+    },
+    "up": {
+     "texture": "#croissant"
+    },
+    "down": {
+     "texture": "#feuillete"
+    }
+   }
+  },
+  {
+   "from": [
+    8.9,
+    1.6,
+    10.4
+   ],
+   "to": [
+    14.1,
+    2.4,
+    11.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chocolat"
+    },
+    "south": {
+     "texture": "#chocolat"
+    },
+    "east": {
+     "texture": "#chocolat"
+    },
+    "west": {
+     "texture": "#chocolat"
+    },
+    "up": {
+     "texture": "#chocolat"
+    },
+    "down": {
+     "texture": "#chocolat"
+    }
+   }
+  }
+ ]
+}
