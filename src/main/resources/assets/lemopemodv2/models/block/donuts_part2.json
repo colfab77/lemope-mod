@@ -1,0 +1,300 @@
+{
+ "textures": {
+  "assiette": "lemopemodv2:blocks/aliments/assiette",
+  "assiette_cote": "lemopemodv2:blocks/aliments/assiette_cote",
+  "donut": "lemopemodv2:blocks/aliments/donut",
+  "glacage": "lemopemodv2:blocks/aliments/glacage",
+  "glacage_rose": "lemopemodv2:blocks/aliments/glacage_rose",
+  "particle": "lemopemodv2:blocks/aliments/glacage_rose"
+ },
+ "elements": [
+  {
+   "from": [
+    1.5,
+    0,
+    1.5
+   ],
+   "to": [
+    14.5,
+    0.5,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assiette_cote"
+    },
+    "south": {
+     "texture": "#assiette_cote"
+    },
+    "east": {
+     "texture": "#assiette_cote"
+    },
+    "west": {
+     "texture": "#assiette_cote"
+    },
+    "up": {
+     "texture": "#assiette"
+    },
+    "down": {
+     "texture": "#assiette"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    0.5,
+    2.5
+   ],
+   "to": [
+    7.5,
+    2.3,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#donut"
+    },
+    "south": {
+     "texture": "#donut"
+    },
+    "east": {
+     "texture": "#donut"
+    },
+    "west": {
+     "texture": "#donut"
+    },
+    "up": {
+     "texture": "#glacage_rose"
+    },
+    "down": {
+     "texture": "#donut"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    0.5,
+    6
+   ],
+   "to": [
+    7.5,
+    2.3,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#donut"
+    },
+    "south": {
+     "texture": "#donut"
+    },
+    "east": {
+     "texture": "#donut"
+    },
+    "west": {
+     "texture": "#donut"
+    },
+    "up": {
+     "texture": "#glacage_rose"
+    },
+    "down": {
+     "texture": "#donut"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    0.5,
+    4
+   ],
+   "to": [
+    4,
+    2.3,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#donut"
+    },
+    "south": {
+     "texture": "#donut"
+    },
+    "east": {
+     "texture": "#donut"
+    },
+    "west": {
+     "texture": "#donut"
+    },
+    "up": {
+     "texture": "#glacage_rose"
+    },
+    "down": {
+     "texture": "#donut"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    0.5,
+    4
+   ],
+   "to": [
+    7.5,
+    2.3,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#donut"
+    },
+    "south": {
+     "texture": "#donut"
+    },
+    "east": {
+     "texture": "#donut"
+    },
+    "west": {
+     "texture": "#donut"
+    },
+    "up": {
+     "texture": "#glacage_rose"
+    },
+    "down": {
+     "texture": "#donut"
+    }
+   }
+  },
+  {
+   "from": [
+    8.5,
+    0.5,
+    2.5
+   ],
+   "to": [
+    13.5,
+    2.3,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#donut"
+    },
+    "south": {
+     "texture": "#donut"
+    },
+    "east": {
+     "texture": "#donut"
+    },
+    "west": {
+     "texture": "#donut"
+    },
+    "up": {
+     "texture": "#glacage"
+    },
+    "down": {
+     "texture": "#donut"
+    }
+   }
+  },
+  {
+   "from": [
+    8.5,
+    0.5,
+    6
+   ],
+   "to": [
+    13.5,
+    2.3,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#donut"
+    },
+    "south": {
+     "texture": "#donut"
+    },
+    "east": {
+     "texture": "#donut"
+    },
+    "west": {
+     "texture": "#donut"
+    },
+    "up": {
+     "texture": "#glacage"
+    },
+    "down": {
+     "texture": "#donut"
+    }
+   }
+  },
+  {
+   "from": [
+    8.5,
+    0.5,
+    4
+   ],
+   "to": [
+    10,
+    2.3,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#donut"
+    },
+    "south": {
+     "texture": "#donut"
+    },
+    "east": {
+     "texture": "#donut"
+    },
+    "west": {
+     "texture": "#donut"
+    },
+    "up": {
+     "texture": "#glacage"
+    },
+    "down": {
+     "texture": "#donut"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    0.5,
+    4
+   ],
+   "to": [
+    13.5,
+    2.3,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#donut"
+    },
+    "south": {
+     "texture": "#donut"
+    },
+    "east": {
+     "texture": "#donut"
+    },
+    "west": {
+     "texture": "#donut"
+    },
+    "up": {
+     "texture": "#glacage"
+    },
+    "down": {
+     "texture": "#donut"
+    }
+   }
+  }
+ ]
+}

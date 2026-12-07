@@ -1,0 +1,171 @@
+{
+ "textures": {
+  "pizza": "lemopemodv2:blocks/aliments/pizza",
+  "pizza_bord": "lemopemodv2:blocks/aliments/pizza_bord",
+  "pizza_coupe": "lemopemodv2:blocks/aliments/pizza_coupe",
+  "planche": "lemopemodv2:blocks/aliments/planche",
+  "particle": "lemopemodv2:blocks/aliments/pizza"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    0,
+    0.5
+   ],
+   "to": [
+    15.5,
+    1,
+    15.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#planche"
+    },
+    "south": {
+     "texture": "#planche"
+    },
+    "east": {
+     "texture": "#planche"
+    },
+    "west": {
+     "texture": "#planche"
+    },
+    "up": {
+     "texture": "#planche"
+    },
+    "down": {
+     "texture": "#planche"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    1,
+    4.75
+   ],
+   "to": [
+    14.5,
+    2,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pizza_coupe"
+    },
+    "south": {
+     "texture": "#pizza_bord"
+    },
+    "east": {
+     "texture": "#pizza_bord"
+    },
+    "west": {
+     "texture": "#pizza_bord"
+    },
+    "up": {
+     "texture": "#pizza"
+    },
+    "down": {
+     "texture": "#pizza_bord"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    2,
+    13.5
+   ],
+   "to": [
+    14.5,
+    2.8,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pizza_bord"
+    },
+    "south": {
+     "texture": "#pizza_bord"
+    },
+    "east": {
+     "texture": "#pizza_bord"
+    },
+    "west": {
+     "texture": "#pizza_bord"
+    },
+    "up": {
+     "texture": "#pizza_bord"
+    },
+    "down": {
+     "texture": "#pizza_bord"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    2,
+    4.75
+   ],
+   "to": [
+    2.5,
+    2.8,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pizza_bord"
+    },
+    "south": {
+     "texture": "#pizza_bord"
+    },
+    "east": {
+     "texture": "#pizza_bord"
+    },
+    "west": {
+     "texture": "#pizza_bord"
+    },
+    "up": {
+     "texture": "#pizza_bord"
+    },
+    "down": {
+     "texture": "#pizza_bord"
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    2,
+    4.75
+   ],
+   "to": [
+    14.5,
+    2.8,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pizza_bord"
+    },
+    "south": {
+     "texture": "#pizza_bord"
+    },
+    "east": {
+     "texture": "#pizza_bord"
+    },
+    "west": {
+     "texture": "#pizza_bord"
+    },
+    "up": {
+     "texture": "#pizza_bord"
+    },
+    "down": {
+     "texture": "#pizza_bord"
+    }
+   }
+  }
+ ]
+}

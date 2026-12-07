@@ -1,19 +1,64 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "lemopemodv2:block/macaron"
-    },
-    "facing=east": {
-      "model": "lemopemodv2:block/macaron",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "lemopemodv2:block/macaron",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "lemopemodv2:block/macaron",
-      "y": 270
-    }
+ "variants": {
+  "facing=north,parts_mangees=0": {
+   "model": "lemopemodv2:block/macaron"
+  },
+  "facing=east,parts_mangees=0": {
+   "model": "lemopemodv2:block/macaron",
+   "y": 90
+  },
+  "facing=south,parts_mangees=0": {
+   "model": "lemopemodv2:block/macaron",
+   "y": 180
+  },
+  "facing=west,parts_mangees=0": {
+   "model": "lemopemodv2:block/macaron",
+   "y": 270
+  },
+  "facing=north,parts_mangees=1": {
+   "model": "lemopemodv2:block/macaron_part1"
+  },
+  "facing=east,parts_mangees=1": {
+   "model": "lemopemodv2:block/macaron_part1",
+   "y": 90
+  },
+  "facing=south,parts_mangees=1": {
+   "model": "lemopemodv2:block/macaron_part1",
+   "y": 180
+  },
+  "facing=west,parts_mangees=1": {
+   "model": "lemopemodv2:block/macaron_part1",
+   "y": 270
+  },
+  "facing=north,parts_mangees=2": {
+   "model": "lemopemodv2:block/macaron_part2"
+  },
+  "facing=east,parts_mangees=2": {
+   "model": "lemopemodv2:block/macaron_part2",
+   "y": 90
+  },
+  "facing=south,parts_mangees=2": {
+   "model": "lemopemodv2:block/macaron_part2",
+   "y": 180
+  },
+  "facing=west,parts_mangees=2": {
+   "model": "lemopemodv2:block/macaron_part2",
+   "y": 270
+  },
+  "facing=north,parts_mangees=3": {
+   "model": "lemopemodv2:block/macaron_part3"
+  },
+  "facing=east,parts_mangees=3": {
+   "model": "lemopemodv2:block/macaron_part3",
+   "y": 90
+  },
+  "facing=south,parts_mangees=3": {
+   "model": "lemopemodv2:block/macaron_part3",
+   "y": 180
+  },
+  "facing=west,parts_mangees=3": {
+   "model": "lemopemodv2:block/macaron_part3",
+   "y": 270
   }
+ }
 }

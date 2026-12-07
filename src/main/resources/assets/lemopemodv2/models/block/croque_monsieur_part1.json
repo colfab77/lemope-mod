@@ -1,0 +1,428 @@
+{
+ "textures": {
+  "assiette": "lemopemodv2:blocks/aliments/assiette",
+  "assiette_cote": "lemopemodv2:blocks/aliments/assiette_cote",
+  "gratin": "lemopemodv2:blocks/aliments/gratin",
+  "jambon": "lemopemodv2:blocks/aliments/jambon",
+  "pain_mie": "lemopemodv2:blocks/aliments/pain_mie",
+  "particle": "lemopemodv2:blocks/aliments/gratin"
+ },
+ "elements": [
+  {
+   "from": [
+    1.5,
+    0,
+    1.5
+   ],
+   "to": [
+    14.5,
+    0.5,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assiette_cote"
+    },
+    "south": {
+     "texture": "#assiette_cote"
+    },
+    "east": {
+     "texture": "#assiette_cote"
+    },
+    "west": {
+     "texture": "#assiette_cote"
+    },
+    "up": {
+     "texture": "#assiette"
+    },
+    "down": {
+     "texture": "#assiette"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0.5,
+    3
+   ],
+   "to": [
+    7.5,
+    1.5,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pain_mie"
+    },
+    "south": {
+     "texture": "#pain_mie"
+    },
+    "east": {
+     "texture": "#pain_mie"
+    },
+    "west": {
+     "texture": "#pain_mie"
+    },
+    "up": {
+     "texture": "#pain_mie"
+    },
+    "down": {
+     "texture": "#pain_mie"
+    }
+   }
+  },
+  {
+   "from": [
+    3.2,
+    1.5,
+    3.2
+   ],
+   "to": [
+    7.3,
+    2.1,
+    7.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#jambon"
+    },
+    "south": {
+     "texture": "#jambon"
+    },
+    "east": {
+     "texture": "#jambon"
+    },
+    "west": {
+     "texture": "#jambon"
+    },
+    "up": {
+     "texture": "#jambon"
+    },
+    "down": {
+     "texture": "#jambon"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2.1,
+    3
+   ],
+   "to": [
+    7.5,
+    3.1,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pain_mie"
+    },
+    "south": {
+     "texture": "#pain_mie"
+    },
+    "east": {
+     "texture": "#pain_mie"
+    },
+    "west": {
+     "texture": "#pain_mie"
+    },
+    "up": {
+     "texture": "#pain_mie"
+    },
+    "down": {
+     "texture": "#pain_mie"
+    }
+   }
+  },
+  {
+   "from": [
+    2.9,
+    3.1,
+    2.9
+   ],
+   "to": [
+    7.6,
+    3.6,
+    7.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gratin"
+    },
+    "south": {
+     "texture": "#gratin"
+    },
+    "east": {
+     "texture": "#gratin"
+    },
+    "west": {
+     "texture": "#gratin"
+    },
+    "up": {
+     "texture": "#gratin"
+    },
+    "down": {
+     "texture": "#gratin"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0.5,
+    8.5
+   ],
+   "to": [
+    7.5,
+    1.5,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pain_mie"
+    },
+    "south": {
+     "texture": "#pain_mie"
+    },
+    "east": {
+     "texture": "#pain_mie"
+    },
+    "west": {
+     "texture": "#pain_mie"
+    },
+    "up": {
+     "texture": "#pain_mie"
+    },
+    "down": {
+     "texture": "#pain_mie"
+    }
+   }
+  },
+  {
+   "from": [
+    3.2,
+    1.5,
+    8.7
+   ],
+   "to": [
+    7.3,
+    2.1,
+    12.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#jambon"
+    },
+    "south": {
+     "texture": "#jambon"
+    },
+    "east": {
+     "texture": "#jambon"
+    },
+    "west": {
+     "texture": "#jambon"
+    },
+    "up": {
+     "texture": "#jambon"
+    },
+    "down": {
+     "texture": "#jambon"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2.1,
+    8.5
+   ],
+   "to": [
+    7.5,
+    3.1,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pain_mie"
+    },
+    "south": {
+     "texture": "#pain_mie"
+    },
+    "east": {
+     "texture": "#pain_mie"
+    },
+    "west": {
+     "texture": "#pain_mie"
+    },
+    "up": {
+     "texture": "#pain_mie"
+    },
+    "down": {
+     "texture": "#pain_mie"
+    }
+   }
+  },
+  {
+   "from": [
+    2.9,
+    3.1,
+    8.4
+   ],
+   "to": [
+    7.6,
+    3.6,
+    13.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gratin"
+    },
+    "south": {
+     "texture": "#gratin"
+    },
+    "east": {
+     "texture": "#gratin"
+    },
+    "west": {
+     "texture": "#gratin"
+    },
+    "up": {
+     "texture": "#gratin"
+    },
+    "down": {
+     "texture": "#gratin"
+    }
+   }
+  },
+  {
+   "from": [
+    8.5,
+    0.5,
+    3
+   ],
+   "to": [
+    13.0,
+    1.5,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pain_mie"
+    },
+    "south": {
+     "texture": "#pain_mie"
+    },
+    "east": {
+     "texture": "#pain_mie"
+    },
+    "west": {
+     "texture": "#pain_mie"
+    },
+    "up": {
+     "texture": "#pain_mie"
+    },
+    "down": {
+     "texture": "#pain_mie"
+    }
+   }
+  },
+  {
+   "from": [
+    8.7,
+    1.5,
+    3.2
+   ],
+   "to": [
+    12.8,
+    2.1,
+    7.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#jambon"
+    },
+    "south": {
+     "texture": "#jambon"
+    },
+    "east": {
+     "texture": "#jambon"
+    },
+    "west": {
+     "texture": "#jambon"
+    },
+    "up": {
+     "texture": "#jambon"
+    },
+    "down": {
+     "texture": "#jambon"
+    }
+   }
+  },
+  {
+   "from": [
+    8.5,
+    2.1,
+    3
+   ],
+   "to": [
+    13.0,
+    3.1,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pain_mie"
+    },
+    "south": {
+     "texture": "#pain_mie"
+    },
+    "east": {
+     "texture": "#pain_mie"
+    },
+    "west": {
+     "texture": "#pain_mie"
+    },
+    "up": {
+     "texture": "#pain_mie"
+    },
+    "down": {
+     "texture": "#pain_mie"
+    }
+   }
+  },
+  {
+   "from": [
+    8.4,
+    3.1,
+    2.9
+   ],
+   "to": [
+    13.1,
+    3.6,
+    7.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gratin"
+    },
+    "south": {
+     "texture": "#gratin"
+    },
+    "east": {
+     "texture": "#gratin"
+    },
+    "west": {
+     "texture": "#gratin"
+    },
+    "up": {
+     "texture": "#gratin"
+    },
+    "down": {
+     "texture": "#gratin"
+    }
+   }
+  }
+ ]
+}
