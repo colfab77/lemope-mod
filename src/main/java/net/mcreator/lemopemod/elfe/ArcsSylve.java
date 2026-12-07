@@ -40,7 +40,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.AreaEffectCloudEntity;
 import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.client.renderer.ItemModelsProperties;
+import net.minecraft.item.ItemModelsProperties;
 
 import net.mcreator.lemopemod.itemgroup.ElfesSylveItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
@@ -354,10 +354,10 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 		@SubscribeEvent
 		public static void proprietes(FMLClientSetupEvent event) {
 			event.enqueueWork(() -> {
-				ItemModelsProperties.registerProperty(arc, new ResourceLocation("pull"), (s, w, e) -> e == null || e.getActiveItemStack() != s
+				ItemModelsProperties.func_239418_a_(arc, new ResourceLocation("pull"), (s, w, e) -> e == null || e.getActiveItemStack() != s
 						? 0F
 						: (s.getUseDuration() - e.getItemInUseCount()) / 20F);
-				ItemModelsProperties.registerProperty(arc, new ResourceLocation("pulling"),
+				ItemModelsProperties.func_239418_a_(arc, new ResourceLocation("pulling"),
 						(s, w, e) -> e != null && e.isHandActive() && e.getActiveItemStack() == s ? 1F : 0F);
 			});
 		}
