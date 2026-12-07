@@ -95,6 +95,30 @@ public final class MagieClient {
 		cielReste = duree;
 	}
 
+	private static int secousseReste, secousseDuree;
+	private static float secousseForce;
+
+	public static void secousse(int duree, float force) {
+		if (secousseReste <= 0 || force >= secousseForce) {
+			secousseReste = duree;
+			secousseDuree = duree;
+			secousseForce = force;
+		}
+	}
+
+	/** La caméra tremble un moment (séisme, météore, titan...). */
+	@SubscribeEvent
+	public static void onCamera(EntityViewRenderEvent.CameraSetup e) {
+		if (secousseReste <= 0)
+			return;
+		float t = (float) (secousseReste - e.getRenderPartialTicks());
+		float k = secousseForce * Math.max(0F, t / secousseDuree);
+		double temps = (Minecraft.getInstance().world != null ? Minecraft.getInstance().world.getGameTime() : 0) + e.getRenderPartialTicks();
+		e.setPitch(e.getPitch() + (float) Math.sin(temps * 2.1) * 2.2F * k);
+		e.setYaw(e.getYaw() + (float) Math.sin(temps * 1.7 + 1) * 1.6F * k);
+		e.setRoll(e.getRoll() + (float) Math.sin(temps * 2.9 + 2) * 1.8F * k);
+	}
+
 	private static boolean bas(KeyBinding k) {
 		return k != null && !k.isInvalid() && InputMappings.isKeyDown(Minecraft.getInstance().getMainWindow().getHandle(), k.getKey().getKeyCode());
 	}
@@ -103,6 +127,8 @@ public final class MagieClient {
 	public static void onTick(TickEvent.ClientTickEvent e) {
 		if (e.phase != TickEvent.Phase.END)
 			return;
+		if (secousseReste > 0)
+			secousseReste--;
 		Minecraft mc = Minecraft.getInstance();
 		ClientPlayerEntity p = mc.player;
 		if (p == null) {

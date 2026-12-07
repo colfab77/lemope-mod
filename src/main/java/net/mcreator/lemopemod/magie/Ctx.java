@@ -66,6 +66,14 @@ public final class Ctx {
 		return r.getType() == RayTraceResult.Type.BLOCK ? r : null;
 	}
 
+	/** Le bloc visé en comptant les petits blocs sans collision (pousses, cultures, leviers, boutons). */
+	@Nullable
+	public BlockRayTraceResult blocVise(double portee) {
+		Vector3d a = oeil(), b = a.add(regard().scale(portee));
+		BlockRayTraceResult r = w.rayTraceBlocks(new RayTraceContext(a, b, RayTraceContext.BlockMode.OUTLINE, RayTraceContext.FluidMode.NONE, p));
+		return r.getType() == RayTraceResult.Type.BLOCK ? r : null;
+	}
+
 	/** Le point visé : le bloc touché, ou le bout de la portée. */
 	public Vector3d point(double portee) {
 		BlockRayTraceResult r = bloc(portee);
@@ -107,11 +115,18 @@ public final class Ctx {
 		return mieux;
 	}
 
-	/** Un ennemi : un monstre, ou une créature qui s'en prend au joueur. Jamais un joueur, ses bêtes ni ses invocations. */
+	/**
+	 * Une cible : toute créature vivante, sauf le joueur et les autres joueurs, ses bêtes apprivoisées, ses invocations, sa monture,
+	 * et les villageois et golems de fer tant qu'ils ne l'attaquent pas.
+	 */
 	public static boolean ennemi(PlayerEntity p, Entity x) {
 		if (!(x instanceof LivingEntity) || !x.isAlive() || x == p || x instanceof PlayerEntity || x instanceof ArmorStandEntity)
 			return false;
+		if (x instanceof SortEntity)
+			return false;
 		if (x instanceof TameableEntity && ((TameableEntity) x).isTamed())
+			return false;
+		if (x instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity && ((net.minecraft.entity.passive.horse.AbstractHorseEntity) x).isTame())
 			return false;
 		if (net.mcreator.lemopemod.invocation.Invocations.estAmi(x))
 			return false;
@@ -125,7 +140,10 @@ public final class Ctx {
 				return false;
 		if (x instanceof IMob)
 			return true;
-		return x instanceof MobEntity && ((MobEntity) x).getAttackTarget() == p;
+		boolean attaque = x instanceof MobEntity && ((MobEntity) x).getAttackTarget() == p;
+		if (x instanceof net.minecraft.entity.merchant.villager.AbstractVillagerEntity || x instanceof net.minecraft.entity.passive.IronGolemEntity)
+			return attaque;
+		return true;
 	}
 
 	/** Un allié à soigner : un joueur, une bête apprivoisée, une invocation. */
@@ -194,11 +212,25 @@ public final class Ctx {
 					return Blocks.RED_SANDSTONE.getDefaultState();
 				if (s.getBlock() == Blocks.GRAVEL || s.getBlock() == Blocks.SOUL_SAND)
 					return s;
-				if (s.isNormalCube(w, pos.down(i)))
+				if (!matiereSure(s))
+					return Blocks.COBBLESTONE.getDefaultState();
+				if (s.isNormalCube(w, pos.down(i)) && matiereSure(s))
 					return s;
 			}
 		}
 		return Blocks.COBBLESTONE.getDefaultState();
+	}
+
+	/** Seuls les blocs communs du sol servent de matière (jamais un minerai ni un bloc précieux). */
+	public static boolean matiereSure(BlockState s) {
+		net.minecraft.block.Block b = s.getBlock();
+		if (Sorts.estMinerai(s) || s.isIn(net.minecraftforge.common.Tags.Blocks.ORES) || s.isIn(net.minecraftforge.common.Tags.Blocks.STORAGE_BLOCKS))
+			return false;
+		return b == Blocks.DIRT || b == Blocks.COARSE_DIRT || b == Blocks.COBBLESTONE || b == Blocks.STONE || b == Blocks.ANDESITE || b == Blocks.DIORITE
+				|| b == Blocks.GRANITE || b == Blocks.SANDSTONE || b == Blocks.RED_SANDSTONE || b == Blocks.NETHERRACK || b == Blocks.END_STONE
+				|| b == Blocks.BLACKSTONE || b == Blocks.BASALT || b == Blocks.TERRACOTTA || b == Blocks.CLAY || b == Blocks.SNOW_BLOCK
+				|| b == Blocks.PACKED_ICE || b == Blocks.MOSSY_COBBLESTONE || b == Blocks.SOUL_SOIL || b == Blocks.GRAVEL || b == Blocks.SOUL_SAND
+				|| b.getRegistryName() != null && b.getRegistryName().getPath().endsWith("_terracotta") && !b.getRegistryName().getPath().contains("glazed");
 	}
 
 	/** Le premier bloc libre au-dessus du sol, en partant d'un point (pour poser des choses par terre). */

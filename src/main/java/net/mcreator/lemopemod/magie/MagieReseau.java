@@ -24,6 +24,7 @@ public final class MagieReseau {
 		el.addNetworkMessage(Action.class, Action::encode, Action::new, Action::handle);
 		el.addNetworkMessage(Reperes.class, Reperes::encode, Reperes::new, Reperes::handle);
 		el.addNetworkMessage(Ciel.class, Ciel::encode, Ciel::new, Ciel::handle);
+		el.addNetworkMessage(Secousse.class, Secousse::encode, Secousse::new, Secousse::handle);
 	}
 
 	/** Serveur -> joueur : tout ce que le joueur sait et a (pour la roue, le HUD et le grimoire). */
@@ -227,5 +228,40 @@ public final class MagieReseau {
 		for (ServerPlayerEntity o : p.getServerWorld().getPlayers())
 			if (o.getDistanceSq(p) < 80 * 80)
 				Lemopemodv2Mod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> o), new Ciel(duree));
+	}
+
+	/** Serveur -> joueurs proches : la caméra tremble (séisme, météore, titan, sorts ultimes). */
+	public static class Secousse {
+		final int duree;
+		final float force;
+
+		public Secousse(int duree, float force) {
+			this.duree = duree;
+			this.force = force;
+		}
+
+		public Secousse(PacketBuffer b) {
+			this.duree = b.readVarInt();
+			this.force = b.readFloat();
+		}
+
+		public static void encode(Secousse m, PacketBuffer b) {
+			b.writeVarInt(m.duree);
+			b.writeFloat(m.force);
+		}
+
+		public static void handle(Secousse m, Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> net.mcreator.lemopemod.magie.client.MagieClient.secousse(m.duree, m.force)));
+			c.setPacketHandled(true);
+		}
+	}
+
+	public static void envoyerSecousse(net.minecraft.world.server.ServerWorld w, net.minecraft.util.math.vector.Vector3d v, double rayon, int duree, float force) {
+		for (ServerPlayerEntity o : w.getPlayers())
+			if (o.connection != null && o.getPositionVec().squareDistanceTo(v) < rayon * rayon) {
+				float k = (float) (1 - o.getPositionVec().distanceTo(v) / rayon);
+				Lemopemodv2Mod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> o), new Secousse(duree, force * (0.4F + 0.6F * k)));
+			}
 	}
 }

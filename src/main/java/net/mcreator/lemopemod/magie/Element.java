@@ -55,7 +55,7 @@ public enum Element {
 	}
 
 	private static boolean nether(World w) {
-		return w.getDimensionKey() == World.THE_NETHER;
+		return w.getDimensionKey() == World.THE_NETHER || w.getDimensionType().isUltrawarm();
 	}
 
 	/**

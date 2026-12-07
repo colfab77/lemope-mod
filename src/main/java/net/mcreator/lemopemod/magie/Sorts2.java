@@ -127,8 +127,13 @@ public final class Sorts2 {
 				int t = (int) (3600 * c.f);
 				MagieJoueur.etat(c.p, "chaleur", t);
 				c.p.extinguish();
-				c.ajouter(SortEntity.AURA, c.p.getPositionVec(), 1F, 60).suivre(c.p);
-				c.particules(ParticleTypes.FLAME, c.p.getPositionVec().add(0, 1, 0), 30, 0.5, 0.8, 0.5, 0.02);
+				c.ajouter(SortEntity.AURA, c.p.getPositionVec(), 1F, t).suivre(c.p);
+				c.particules(ParticleTypes.FLAME, c.p.getPositionVec().add(0, 1, 0), 60, 0.6, 0.9, 0.6, 0.06);
+				c.particules(ParticleTypes.LAVA, c.p.getPositionVec().add(0, 0.5, 0), 12, 0.6, 0.3, 0.6, 0);
+				for (LivingEntity m : c.ennemis(c.p.getPositionVec(), 4)) {
+					m.setFire(4);
+					c.repousser(m, c.p.getPositionVec(), 0.6, 0.2);
+				}
 				c.son(SoundEvents.BLOCK_FIRE_AMBIENT, c.p.getPositionVec(), 1.5F, 1F);
 				if (fondus > 0)
 					c.son(SoundEvents.BLOCK_FIRE_EXTINGUISH, c.p.getPositionVec(), 0.6F, 1.5F);
@@ -381,8 +386,8 @@ public final class Sorts2 {
 			}
 			case APPEL_NUIT :
 			case APPEL_AUBE : {
-				if (c.w.getDimensionKey() != World.OVERWORLD)
-					return c.echec("Le ciel ne répond que dans le monde normal.");
+				if (!c.w.getDimensionType().hasSkyLight())
+					return c.echec("Il n'y a pas de ciel ici pour répondre.");
 				SortEntity e = c.ajouter(SortEntity.CERCLE, c.p.getPositionVec().add(0, 0.05, 0), 3F, 160);
 				e.compteur = 0;
 				c.ajouter(SortEntity.COLONNE, c.p.getPositionVec(), 1F, 160);

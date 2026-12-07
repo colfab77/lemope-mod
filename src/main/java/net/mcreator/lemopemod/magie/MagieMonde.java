@@ -110,6 +110,19 @@ public final class MagieMonde {
 		return TEMP.containsKey(cle(w, p));
 	}
 
+	/** Un bloc de sort qu'on casse ne donne rien : il retourne simplement à son état d'origine (pas de duplication). */
+	@SubscribeEvent
+	public static void onCasse(net.minecraftforge.event.world.BlockEvent.BreakEvent e) {
+		if (!(e.getWorld() instanceof World) || e.getWorld().isRemote())
+			return;
+		World w = (World) e.getWorld();
+		Temp t = TEMP.remove(cle(w, e.getPos()));
+		if (t == null)
+			return;
+		e.setCanceled(true);
+		rendre(t, true);
+	}
+
 	/** Fait une action plus tard (en ticks). */
 	public static void plusTard(int ticks, Runnable r) {
 		TACHES.add(new Object[]{tick + Math.max(1, ticks), r});

@@ -7,6 +7,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.Hand;
+import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.potion.Effects;
 import net.minecraft.particles.ParticleTypes;
@@ -19,7 +20,9 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.enchantment.FrostWalkerEnchantment;
 import net.minecraft.block.SweetBerryBushBlock;
+import net.minecraft.particles.BlockParticleData;
 import net.minecraft.block.SaplingBlock;
+import net.minecraft.world.server.ServerWorld;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.GrassBlock;
 import net.minecraft.block.BlockState;
@@ -58,17 +61,28 @@ public final class Sorts3 {
 	static boolean pousser(World w, BlockPos q) {
 		BlockState st = w.getBlockState(q);
 		Block b = st.getBlock();
-		if (!(b instanceof IGrowable) || b instanceof GrassBlock || b == Blocks.GRASS || b == Blocks.TALL_GRASS || b == Blocks.FERN
+		if (st.isAir() || b instanceof GrassBlock || b == Blocks.GRASS || b == Blocks.TALL_GRASS || b == Blocks.FERN
 				|| b == Blocks.LARGE_FERN || b == Blocks.SEAGRASS || b == Blocks.TALL_SEAGRASS || b == Blocks.NETHERRACK || b == Blocks.CRIMSON_NYLIUM
 				|| b == Blocks.WARPED_NYLIUM)
 			return false;
-		return BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), w, q);
+		// la poudre d'os magique : marche aussi pour les anciennes plantes du mod (elles écoutent la poudre d'os)
+		if (BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), w, q))
+			return true;
+		// les plantes qui ne poussent qu'avec le temps : on avance le temps pour elles
+		if (w instanceof ServerWorld && st.ticksRandomly() && b instanceof net.minecraft.block.BushBlock && !(b instanceof SaplingBlock)) {
+			for (int i = 0; i < 40; i++) {
+				w.getBlockState(q).randomTick((ServerWorld) w, q, w.rand);
+				if (w.getBlockState(q) != st)
+					return true;
+			}
+		}
+		return false;
 	}
 
 	private static boolean plante(Ctx c) {
 		switch (c.s) {
 			case CROISSANCE : {
-				BlockRayTraceResult r = c.bloc(10);
+				BlockRayTraceResult r = c.blocVise(10);
 				BlockPos centre = r != null ? r.getPos() : c.p.getPosition();
 				int rayon = c.f >= 1.2F ? 3 : 2, n = 0;
 				for (BlockPos q : BlockPos.getAllInBoxMutable(centre.add(-rayon, -1, -rayon), centre.add(rayon, 2, rayon)))
@@ -136,7 +150,7 @@ public final class Sorts3 {
 				return true;
 			}
 			case POUSSE_ARBRE : {
-				BlockRayTraceResult r = c.bloc(12);
+				BlockRayTraceResult r = c.blocVise(12);
 				if (r == null)
 					return c.echec("Vise une pousse d'arbre.");
 				BlockPos b = r.getPos();
@@ -144,8 +158,13 @@ public final class Sorts3 {
 				if (!(avant instanceof SaplingBlock) && !(avant instanceof IGrowable && avant.getRegistryName() != null
 						&& avant.getRegistryName().getPath().startsWith("pousse_")))
 					return c.echec("Vise une pousse d'arbre.");
-				for (int i = 0; i < 40 && c.w.getBlockState(b).getBlock() == avant; i++)
-					BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), c.w, b);
+				for (int i = 0; i < 40 && c.w.getBlockState(b).getBlock() == avant; i++) {
+					BlockState pousse = c.w.getBlockState(b);
+					if (pousse.getBlock() instanceof SaplingBlock)
+						((SaplingBlock) pousse.getBlock()).placeTree(c.w, b, pousse, c.w.rand);
+					else
+						BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), c.w, b);
+				}
 				if (c.w.getBlockState(b).getBlock() == avant)
 					return c.echec("L'arbre n'a pas la place de pousser ici.");
 				c.ajouter(SortEntity.CERCLE, new Vector3d(b.getX() + 0.5, b.getY() + 0.05, b.getZ() + 0.5), 2.5F, 30);
@@ -174,22 +193,30 @@ public final class Sorts3 {
 				Vector3d v = r != null && r.getHitVec().distanceTo(c.p.getPositionVec()) > 2 ? r.getHitVec() : c.p.getPositionVec().add(dir.scale(4));
 				Vector3d cote = new Vector3d(-dir.z, 0, dir.x);
 				int n = 0;
-				for (int i = -4; i <= 4; i++) {
-					Vector3d q = v.add(cote.scale(i));
-					BlockPos b = c.surSol(new BlockPos(q.x, v.y + 1, q.z), 6);
-					if (b == null)
-						continue;
-					BlockState sol = c.w.getBlockState(b.down());
-					if (sol.getBlock() == Blocks.GRASS_BLOCK || sol.getBlock() == Blocks.DIRT || sol.getBlock() == Blocks.PODZOL
-							|| sol.getBlock() == Blocks.COARSE_DIRT || sol.getBlock() == Blocks.FARMLAND) {
-						if (MagieMonde.poser(c.w, b, Blocks.SWEET_BERRY_BUSH.getDefaultState().with(SweetBerryBushBlock.AGE, 3), (int) (300 * c.f)))
-							n++;
-					} else if (MagieMonde.poser(c.w, b, Blocks.OAK_LEAVES.getDefaultState()
-							.with(net.minecraft.block.LeavesBlock.PERSISTENT, true), (int) (300 * c.f)))
+				for (int rang = 0; rang < 2; rang++)
+					for (int i = -6; i <= 6; i++) {
+						Vector3d q = v.add(cote.scale(i)).add(dir.scale(rang));
+						BlockPos b = c.surSol(new BlockPos(q.x, v.y + 1, q.z), 6);
+						if (b == null)
+							continue;
+						final BlockPos bb = b;
+						final int retard = Math.abs(i) + rang * 2;
+						MagieMonde.plusTard(1 + retard, () -> {
+							BlockState sol = c.w.getBlockState(bb.down());
+							BlockState ronce = sol.getBlock() == Blocks.GRASS_BLOCK || sol.getBlock() == Blocks.DIRT || sol.getBlock() == Blocks.PODZOL
+									|| sol.getBlock() == Blocks.COARSE_DIRT || sol.getBlock() == Blocks.FARMLAND
+											? Blocks.SWEET_BERRY_BUSH.getDefaultState().with(SweetBerryBushBlock.AGE, 3)
+											: Blocks.OAK_LEAVES.getDefaultState().with(net.minecraft.block.LeavesBlock.PERSISTENT, true);
+							int duree = (int) (300 * c.f) - retard;
+							if (MagieMonde.poser(c.w, bb, ronce, duree)) {
+								MagieMonde.poser(c.w, bb.up(), Blocks.OAK_LEAVES.getDefaultState().with(net.minecraft.block.LeavesBlock.PERSISTENT, true), duree);
+								c.w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, Blocks.OAK_LEAVES.getDefaultState()), bb.getX() + 0.5, bb.getY() + 0.5,
+										bb.getZ() + 0.5, 8, 0.3, 0.4, 0.3, 0.1);
+							}
+						});
 						n++;
-					// des épines partout, même sur la pierre : une nappe de ronces fait les dégâts
-				}
-				SortEntity e = c.ajouter(SortEntity.NAPPE, v, 9F, (int) (300 * c.f));
+					}
+				SortEntity e = c.ajouter(SortEntity.NAPPE, v.add(dir.scale(0.5)), 13F, (int) (300 * c.f));
 				e.rotationYaw = c.p.rotationYaw;
 				e.compteur = 1;
 				if (n == 0)
@@ -277,17 +304,29 @@ public final class Sorts3 {
 		}
 		switch (c.s) {
 			case DECHARGE : {
-				LivingEntity t = c.cible(4.5);
+				LivingEntity t = c.cible(6);
 				if (t == null)
-					return c.echec("La décharge se donne au contact : approche-toi.");
-				choc(c, t, 4);
-				t.addPotionEffect(Sorts.fx(Effects.SLOWNESS, 40, 4));
+					return c.echec("La décharge se donne de près : approche-toi.");
+				choc(c, t, 7);
+				t.addPotionEffect(Sorts.fx(Effects.SLOWNESS, 50, 4));
+				c.repousser(t, c.p.getPositionVec(), 0.9, 0.25);
 				eclairVisuel(c, main, t.getPositionVec().add(0, t.getHeight() / 2, 0));
+				// l'arc saute sur deux créatures proches
+				int sauts = 0;
+				for (LivingEntity x : c.ennemis(t.getPositionVec(), 4)) {
+					if (x == t || sauts >= 2)
+						continue;
+					eclairVisuel(c, t.getPositionVec().add(0, t.getHeight() / 2, 0), x.getPositionVec().add(0, x.getHeight() / 2, 0));
+					choc(c, x, 3);
+					sauts++;
+				}
+				c.particules(ParticleTypes.CRIT, t.getPositionVec().add(0, t.getHeight() / 2, 0), 25, 0.4, 0.5, 0.4, 0.4);
+				c.son(SoundEvents.ENTITY_LIGHTNING_BOLT_IMPACT, t.getPositionVec(), 0.5F, 2F);
 				c.son(SoundEvents.ENTITY_GUARDIAN_ATTACK, t.getPositionVec(), 0.6F, 2F);
 				return true;
 			}
 			case COURANT : {
-				BlockRayTraceResult r = c.bloc(24);
+				BlockRayTraceResult r = c.blocVise(24);
 				if (r == null)
 					return c.echec("Vise un levier, un bouton, une porte ou une trappe.");
 				BlockState st = c.w.getBlockState(r.getPos());
@@ -298,7 +337,16 @@ public final class Sorts3 {
 						|| b instanceof net.minecraft.block.BellBlock;
 				if (!ok)
 					return c.echec("Vise un levier, un bouton, une porte ou une trappe.");
-				st.onBlockActivated(c.w, c.p, Hand.MAIN_HAND, r);
+				net.minecraft.util.ActionResultType res = st.onBlockActivated(c.w, c.p, Hand.MAIN_HAND, r);
+				if (!res.isSuccessOrConsume() && st.hasProperty(BlockStateProperties.OPEN)) {
+					// portes et trappes en fer : le courant les ouvre quand même
+					boolean ouvert = !st.get(BlockStateProperties.OPEN);
+					if (b instanceof net.minecraft.block.DoorBlock)
+						((net.minecraft.block.DoorBlock) b).openDoor(c.w, st, r.getPos(), ouvert);
+					else
+						c.w.setBlockState(r.getPos(), st.with(BlockStateProperties.OPEN, ouvert), 10);
+					c.w.playEvent(null, ouvert ? 1005 : 1011, r.getPos(), 0);
+				}
 				eclairVisuel(c, main, r.getHitVec());
 				c.son(SoundEvents.BLOCK_REDSTONE_TORCH_BURNOUT, r.getHitVec(), 0.5F, 1.8F);
 				return true;
@@ -390,8 +438,8 @@ public final class Sorts3 {
 				return true;
 			}
 			case COLERE_DIEU_DRAGON : {
-				if (c.w.getDimensionKey() == World.OVERWORLD)
-					Commandes.executer(c.w, "weather thunder 2400");
+				if (c.w.getDimensionType().hasSkyLight() && !c.w.getDimensionType().isUltrawarm())
+					Commandes.meteo(c.w, "weather thunder 2400");
 				Vector3d centre = c.p.getPositionVec();
 				c.ajouter(SortEntity.CERCLE, centre.add(0, 0.05, 0), 24F, 120);
 				for (int i = 0; i < 12; i++)

@@ -41,6 +41,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 	private static final ResourceLocation BULLE = new ResourceLocation("lemopemodv2", D + "bulle.png");
 	private static final ResourceLocation BLANC = new ResourceLocation("lemopemodv2", D + "blanc.png");
 	private static final ResourceLocation AILE = new ResourceLocation("lemopemodv2", D + "aile.png");
+	private static final ResourceLocation COEUR = new ResourceLocation("lemopemodv2", D + "coeur.png");
 	private static final ResourceLocation[] CERCLES = new ResourceLocation[9];
 	static {
 		for (Element e : Element.values())
@@ -129,6 +130,10 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 		ms.pop();
 	}
 
+	private static float fin(SortEntity e, float t) {
+		return Math.max(0F, (e.vie() - t) / 12F);
+	}
+
 	private static Vector3d entre(Entity e, float pt) {
 		return new Vector3d(MathHelper.lerp(pt, e.prevPosX, e.getPosX()), MathHelper.lerp(pt, e.prevPosY, e.getPosY()), MathHelper.lerp(pt, e.prevPosZ, e.getPosZ()));
 	}
@@ -211,29 +216,68 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			ms.pop();
 			if (pic) {
 				ms.translate(0, taille / 2, 0);
-				face(ms, buf.getBuffer(RenderType.getEyes(LUEUR)), taille * 1.4F, 0, 0.6F, 0.9F, 1F, 0.6F * a);
+				face(ms, buf.getBuffer(MagieRendus.lueur(LUEUR)), taille * 1.4F, 0, 0.6F, 0.9F, 1F, 0.6F * a);
 			}
 			return;
 		}
-		boolean feu = s == Sort.METEORE || s == Sort.COEUR_VOLCAN;
-		float k = feu ? taille * 1.6F : taille;
+		boolean feu = s == Sort.METEORE || s == Sort.COEUR_VOLCAN || s == Sort.TRAIT_FLAMME;
+		float k = s == Sort.METEORE || s == Sort.COEUR_VOLCAN ? taille * 1.6F : taille;
 		ms.translate(0, k / 2, 0);
+		IVertexBuilder coeur = buf.getBuffer(MagieRendus.voile(COEUR));
 		if (s == Sort.LUEUR) {
+			// le feu follet : un cœur doré bien visible, même en plein jour, et un halo qui palpite
 			float p = 0.85F + 0.15F * MathHelper.sin(t / 5F);
-			face(ms, buf.getBuffer(RenderType.getEyes(LUEUR)), 1.1F * p, 0, 1F, 0.9F, 0.55F, a);
-			face(ms, buf.getBuffer(RenderType.getEyes(LUEUR)), 0.35F, t * 3, 1F, 1F, 1F, a);
+			face(ms, coeur, 0.32F * p, 0, 1F, 0.85F, 0.35F, a);
+			face(ms, coeur, 0.18F, 0, 1F, 1F, 0.9F, a);
+			IVertexBuilder h = buf.getBuffer(MagieRendus.lueur(LUEUR));
+			face(ms, h, 1.3F * p, 0, 1F, 0.8F, 0.4F, a);
+			face(ms, h, 0.6F, t * 3, 1F, 1F, 0.8F, a);
 			return;
 		}
-		IVertexBuilder glow = buf.getBuffer(RenderType.getEyes(LUEUR));
 		if (feu) {
-			face(ms, glow, k * 2.2F, t * 4, 1F, 0.45F, 0.1F, a);
-			face(ms, glow, k * 1.3F, -t * 6, 1F, 0.8F, 0.3F, a);
+			face(ms, coeur, k * 0.75F, t * 4, 1F, 0.55F, 0.1F, a);
+			face(ms, coeur, k * 0.45F, -t * 6, 1F, 0.95F, 0.6F, a);
 		} else {
-			face(ms, glow, k * 1.8F, t * 4, r, g, b, a);
-			face(ms, glow, k * 0.8F, -t * 6, 1F, 1F, 1F, a * 0.9F);
+			face(ms, coeur, k * 0.7F, t * 4, r, g, b, a * 0.9F);
+			face(ms, coeur, k * 0.4F, -t * 6, 1F, 1F, 1F, a);
 		}
+		IVertexBuilder glow = buf.getBuffer(MagieRendus.lueur(LUEUR));
+		if (feu) {
+			face(ms, glow, k * 2.4F, t * 4, 1F, 0.45F, 0.1F, a);
+			face(ms, glow, k * 1.4F, -t * 6, 1F, 0.8F, 0.3F, a);
+		} else {
+			face(ms, glow, k * 2F, t * 4, r, g, b, a);
+			face(ms, glow, k * 0.9F, -t * 6, 1F, 1F, 1F, a * 0.9F);
+		}
+		if (s == Sort.BOULE_FOUDRE)
+			arcs(e, ms, buf, t, k * 1.6F, 7, r, g, b, a);
 		// un anneau runique qui tourne autour du cœur
-		face(ms, buf.getBuffer(RenderType.getEyes(CERCLES[s.element.ordinal()])), k * 1.5F, t * 8, r, g, b, a * 0.8F);
+		face(ms, buf.getBuffer(MagieRendus.lueur(CERCLES[s.element.ordinal()])), k * 1.5F, t * 8, r, g, b, a * 0.8F);
+	}
+
+	/** Des arcs électriques qui crépitent autour d'un point (boule de foudre, champ statique). */
+	private static void arcs(Entity e, MatrixStack ms, IRenderTypeBuffer buf, float t, float rayon, int n, float r, float g, float b, float a) {
+		IVertexBuilder vb = buf.getBuffer(MagieRendus.lueur(BLANC));
+		Matrix4f m = ms.getLast().getMatrix();
+		Random rd = new Random(e.getEntityId() * 977L + (long) (t / 2));
+		for (int i = 0; i < n; i++) {
+			Vector3d dir = new Vector3d(rd.nextGaussian(), rd.nextGaussian(), rd.nextGaussian()).normalize();
+			Vector3d p0 = Vector3d.ZERO;
+			int seg = 4;
+			for (int j = 1; j <= seg; j++) {
+				Vector3d p1 = dir.scale(rayon * j / seg).add((rd.nextDouble() - 0.5) * 0.35 * rayon, (rd.nextDouble() - 0.5) * 0.35 * rayon,
+						(rd.nextDouble() - 0.5) * 0.35 * rayon);
+				float w = 0.06F * (1 - j / (float) (seg + 1));
+				for (int c = 0; c < 2; c++) {
+					float ox = c == 0 ? w : 0, oy = c == 0 ? 0 : w;
+					v(vb, m, (float) p0.x - ox, (float) p0.y - oy, (float) p0.z, 0, 0, r, g, b, a, PLEIN);
+					v(vb, m, (float) p0.x + ox, (float) p0.y + oy, (float) p0.z, 1, 0, 1F, 1F, 1F, a, PLEIN);
+					v(vb, m, (float) p1.x + ox, (float) p1.y + oy, (float) p1.z, 1, 1, 1F, 1F, 1F, a, PLEIN);
+					v(vb, m, (float) p1.x - ox, (float) p1.y - oy, (float) p1.z, 0, 1, r, g, b, a, PLEIN);
+				}
+				p0 = p1;
+			}
+		}
 	}
 
 	private void cercle(SortEntity e, Sort s, MatrixStack ms, IRenderTypeBuffer buf, float t, float taille, float r, float g, float b, float a) {
@@ -242,38 +286,48 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			ouvre = Math.min(1F, t / 22F);
 		float souffle = 1F + 0.03F * MathHelper.sin(t / 6F);
 		ResourceLocation tex = CERCLES[s.element.ordinal()];
-		IVertexBuilder vb = buf.getBuffer(RenderType.getEntityTranslucent(tex));
+		IVertexBuilder vb = buf.getBuffer(MagieRendus.voile(tex));
 		ms.translate(0, 0.03, 0);
 		sol(ms, vb, taille * ouvre * souffle, t * 1.2F, r, g, b, 0.9F * a);
 		ms.translate(0, 0.01, 0);
-		sol(ms, buf.getBuffer(RenderType.getEyes(tex)), taille * 0.62F * ouvre, -t * 2F, r, g, b, 0.75F * a);
+		sol(ms, buf.getBuffer(MagieRendus.lueur(tex)), taille * 0.62F * ouvre, -t * 2F, r, g, b, 0.75F * a);
 		if (s == Sort.SABLES_MOUVANTS) {
 			ms.translate(0, 0.01, 0);
-			sol(ms, buf.getBuffer(RenderType.getEntityTranslucent(FLUX)), taille * 0.9F, t * 6, 0.85F, 0.75F, 0.45F, 0.7F * a);
+			sol(ms, buf.getBuffer(MagieRendus.voile(FLUX)), taille * 0.9F, t * 6, 0.85F, 0.75F, 0.45F, 0.7F * a);
 		}
-		if (s == Sort.MAINS_OMBRE || s == Sort.ECLIPSE) {
-			// des mains d'ombre qui sortent du sol
-			IVertexBuilder nb = buf.getBuffer(RenderType.getEntityTranslucent(BLANC));
+		if (s == Sort.MAINS_OMBRE) {
+			// des bras d'ombre qui sortent du sol, s'ouvrent et se referment
+			BlockState noir = Blocks.BLACK_CONCRETE.getDefaultState(), veine = Blocks.CRYING_OBSIDIAN.getDefaultState();
 			Random rd = new Random(e.getEntityId());
-			int n = s == Sort.ECLIPSE ? 0 : 9;
+			int n = 10;
 			for (int i = 0; i < n; i++) {
-				double ang = rd.nextDouble() * Math.PI * 2, d = rd.nextDouble() * taille * 0.85;
-				float h = (0.8F + rd.nextFloat() * 0.8F) * Math.min(1F, t / 15F);
-				float bal = MathHelper.sin(t / 8F + i) * 0.25F;
+				double ang = rd.nextDouble() * Math.PI * 2, d = 0.6 + rd.nextDouble() * taille * 0.8;
+				float monte = Math.min(1F, Math.max(0F, (t - i * 1.5F) / 12F)) * Math.min(1F, fin(e, t));
+				if (monte <= 0)
+					continue;
+				float h = (1.1F + rd.nextFloat() * 0.9F) * monte;
+				float serre = 0.5F + 0.5F * MathHelper.sin(t / 6F + i);
 				ms.push();
-				ms.translate(Math.cos(ang) * d, 0, Math.sin(ang) * d);
-				ms.rotate(Vector3f.YP.rotationDegrees((float) Math.toDegrees(ang) + t * 2));
-				Matrix4f m = ms.getLast().getMatrix();
-				v(nb, m, -0.12F, 0, 0, 0, 1, 0.05F, 0F, 0.08F, 0.9F * a, PLEIN);
-				v(nb, m, 0.12F, 0, 0, 1, 1, 0.05F, 0F, 0.08F, 0.9F * a, PLEIN);
-				v(nb, m, 0.2F + bal, h, 0, 1, 0, 0.2F, 0.05F, 0.3F, 0.7F * a, PLEIN);
-				v(nb, m, -0.2F + bal, h, 0, 0, 0, 0.2F, 0.05F, 0.3F, 0.7F * a, PLEIN);
+				ms.translate(Math.cos(ang) * d, -0.4F * (1 - monte), Math.sin(ang) * d);
+				ms.rotate(Vector3f.YP.rotationDegrees((float) Math.toDegrees(ang) + 90));
+				ms.rotate(Vector3f.XP.rotationDegrees(MathHelper.sin(t / 9F + i * 1.3F) * 14));
+				bloc(ms, buf, noir, 0, 0, 0, 0.3F, h, 0.3F, PLEIN);
+				bloc(ms, buf, veine, 0, h * 0.3F, 0, 0.32F, 0.06F, 0.32F, PLEIN);
+				ms.translate(0, h, 0);
+				bloc(ms, buf, noir, 0, 0, 0, 0.42F, 0.22F, 0.2F, PLEIN);
+				for (int f = -1; f <= 1; f++) {
+					ms.push();
+					ms.translate(f * 0.13F, 0.2F, 0);
+					ms.rotate(Vector3f.XP.rotationDegrees(25 + serre * 55));
+					bloc(ms, buf, noir, 0, 0, 0, 0.09F, 0.38F, 0.09F, PLEIN);
+					ms.pop();
+				}
 				ms.pop();
 			}
 		}
 		if (s == Sort.APPEL_NUIT || s == Sort.APPEL_AUBE || s == Sort.TITAN || s == Sort.JUGEMENT || s == Sort.GRANDE_MAREE) {
 			ms.translate(0, 1.2 + 0.1 * MathHelper.sin(t / 10F), 0);
-			sol(ms, buf.getBuffer(RenderType.getEyes(tex)), taille * 0.4F * ouvre, t * 3, r, g, b, 0.6F * a);
+			sol(ms, buf.getBuffer(MagieRendus.lueur(tex)), taille * 0.4F * ouvre, t * 3, r, g, b, 0.6F * a);
 		}
 	}
 
@@ -325,8 +379,8 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			g = 0.7F;
 			b = 1F;
 		}
-		IVertexBuilder vb = buf.getBuffer(lumiere || s == Sort.OURAGAN || s == Sort.TOURBILLON ? RenderType.getEyes(FLUX)
-				: RenderType.getEntityTranslucent(FLUX));
+		IVertexBuilder vb = buf.getBuffer(lumiere || s == Sort.OURAGAN || s == Sort.TOURBILLON ? MagieRendus.lueur(FLUX)
+				: MagieRendus.voile(FLUX));
 		float vit = s == Sort.TOURBILLON || s == Sort.OURAGAN ? 0.08F : 0.04F;
 		tube(ms, vb, r0, r1, h, -t * vit, t * (s == Sort.TOURBILLON || s == Sort.OURAGAN ? 14 : 2), r, g, b, a * (s == Sort.APPEL_NUIT ? 0.9F : 0.8F));
 		tube(ms, vb, r0 * 0.7F, r1 * 0.75F, h * 0.9F, -t * vit * 1.5F, -t * 9, r, g, b, a * 0.6F);
@@ -340,7 +394,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 		double l = d.length();
 		if (l < 0.1)
 			return;
-		IVertexBuilder vb = buf.getBuffer(RenderType.getEyes(BLANC));
+		IVertexBuilder vb = buf.getBuffer(MagieRendus.lueur(BLANC));
 		boolean zigzag = s.element == Element.FOUDRE;
 		boolean ondule = s == Sort.FOUET_EAU || s == Sort.DRAIN_OMBRE;
 		if (s == Sort.DRAIN_OMBRE) {
@@ -387,7 +441,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 		// un éclat au bout
 		ms.push();
 		ms.translate(d.x, d.y, d.z);
-		face(ms, buf.getBuffer(RenderType.getEyes(LUEUR)), taille * 2.5F, t * 10, r, g, b, a);
+		face(ms, buf.getBuffer(MagieRendus.lueur(LUEUR)), taille * 2.5F, t * 10, r, g, b, a);
 		ms.pop();
 	}
 
@@ -402,7 +456,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			b = 1F;
 		}
 		ms.rotate(Vector3f.YP.rotationDegrees(-e.rotationYaw));
-		IVertexBuilder vb = buf.getBuffer(feu || s == Sort.BOURRASQUE ? RenderType.getEyes(FLUX) : RenderType.getEntityTranslucent(FLUX));
+		IVertexBuilder vb = buf.getBuffer(feu || s == Sort.BOURRASQUE ? MagieRendus.lueur(FLUX) : MagieRendus.voile(FLUX));
 		Matrix4f m = ms.getLast().getMatrix();
 		float l = taille / 2, def = -t * (feu ? 0.08F : 0.05F);
 		int n = 8;
@@ -455,20 +509,20 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			alpha = a * (1 - p * 0.7F);
 		}
 		if (s == Sort.NUIT_NOIRE) {
-			face(ms, buf.getBuffer(RenderType.getEntityTranslucent(BULLE)), k, t, 0.05F, 0F, 0.1F, alpha * 0.8F);
+			face(ms, buf.getBuffer(MagieRendus.voile(BULLE)), k, t, 0.05F, 0F, 0.1F, alpha * 0.8F);
 			return;
 		}
 		if (s == Sort.ECLAT_AVEUGLANT) {
-			face(ms, buf.getBuffer(RenderType.getEyes(LUEUR)), k * 1.3F, 0, 1F, 1F, 0.9F, alpha);
+			face(ms, buf.getBuffer(MagieRendus.lueur(LUEUR)), k * 1.3F, 0, 1F, 1F, 0.9F, alpha);
 			return;
 		}
 		if (s == Sort.VIDE_AIR) {
-			face(ms, buf.getBuffer(RenderType.getEntityTranslucent(BULLE)), k * (1 + 0.05F * MathHelper.sin(t)), t * 12, 0.85F, 0.9F, 1F, a * 0.7F);
-			face(ms, buf.getBuffer(RenderType.getEyes(FLUX)), k * 0.9F, -t * 20, 0.8F, 0.9F, 1F, a * 0.4F);
+			face(ms, buf.getBuffer(MagieRendus.voile(BULLE)), k * (1 + 0.05F * MathHelper.sin(t)), t * 12, 0.85F, 0.9F, 1F, a * 0.7F);
+			face(ms, buf.getBuffer(MagieRendus.lueur(FLUX)), k * 0.9F, -t * 20, 0.8F, 0.9F, 1F, a * 0.4F);
 			return;
 		}
 		float vague = 1 + 0.04F * MathHelper.sin(t / 3F);
-		face(ms, buf.getBuffer(RenderType.getEntityTranslucent(BULLE)), k * vague, t, 0.55F, 0.8F, 1F, a * 0.85F);
+		face(ms, buf.getBuffer(MagieRendus.voile(BULLE)), k * vague, t, 0.55F, 0.8F, 1F, a * 0.85F);
 	}
 
 	private void aura(SortEntity e, Sort s, MatrixStack ms, IRenderTypeBuffer buf, float t, float taille, float r, float g, float b, float a, int light,
@@ -492,25 +546,25 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 		if (s == Sort.EGIDE) {
 			if (!moi) {
 				ms.translate(0, 1, 0);
-				face(ms, buf.getBuffer(RenderType.getEyes(BULLE)), taille * 1.1F, t, 1F, 0.85F, 0.35F, a * 0.6F);
+				face(ms, buf.getBuffer(MagieRendus.lueur(BULLE)), taille * 1.1F, t, 1F, 0.85F, 0.35F, a * 0.6F);
 				ms.translate(0, -1, 0);
 			}
-			sol(ms, buf.getBuffer(RenderType.getEyes(tex)), 1.2F, t * 2, 1F, 0.85F, 0.35F, a);
+			sol(ms, buf.getBuffer(MagieRendus.lueur(tex)), 1.2F, t * 2, 1F, 0.85F, 0.35F, a);
 			return;
 		}
 		if (s == Sort.MANTEAU_VENT || s == Sort.CHAMP_STATIQUE || s == Sort.COURSE_ZEPHYR) {
 			if (!moi)
-				tube(ms, buf.getBuffer(RenderType.getEyes(FLUX)), taille * 0.8F, taille, 2.2F, -t * 0.1F, t * 20, r, g, b, a * 0.5F);
+				tube(ms, buf.getBuffer(MagieRendus.lueur(FLUX)), taille * 0.8F, taille, 2.2F, -t * 0.1F, t * 20, r, g, b, a * 0.5F);
 			ms.translate(0, 0.05, 0);
-			sol(ms, buf.getBuffer(RenderType.getEyes(tex)), taille, t * 4, r, g, b, a * 0.8F);
+			sol(ms, buf.getBuffer(MagieRendus.lueur(tex)), taille, t * 4, r, g, b, a * 0.8F);
 			return;
 		}
 		// les autres : deux anneaux runiques, aux pieds et à la taille
 		ms.translate(0, 0.05, 0);
-		sol(ms, buf.getBuffer(RenderType.getEyes(tex)), taille, t * 3, r, g, b, a * 0.8F);
+		sol(ms, buf.getBuffer(MagieRendus.lueur(tex)), taille, t * 3, r, g, b, a * 0.8F);
 		if (!moi) {
 			ms.translate(0, 1.0 + 0.15 * MathHelper.sin(t / 8F), 0);
-			sol(ms, buf.getBuffer(RenderType.getEyes(tex)), taille * 0.7F, -t * 4, r, g, b, a * 0.6F);
+			sol(ms, buf.getBuffer(MagieRendus.lueur(tex)), taille * 0.7F, -t * 4, r, g, b, a * 0.6F);
 		}
 	}
 
@@ -530,22 +584,31 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			g = 0.97F;
 			b = 1F;
 		}
-		ms.translate(0, porteur.getHeight() * 0.72, 0);
+		// entre les omoplates, un peu derrière le dos
+		ms.translate(0, porteur.getHeight() * 0.74, 0);
 		ms.rotate(Vector3f.YP.rotationDegrees(-corps));
-		ms.translate(0, 0, -0.25);
-		IVertexBuilder vb = buf.getBuffer(RenderType.getEyes(AILE));
-		float bat = 20 + 25 * MathHelper.sin(t * (s == Sort.AILES_VENT ? 0.25F : 0.4F));
+		ms.translate(0, 0, -0.22);
+		IVertexBuilder vb = buf.getBuffer(MagieRendus.lueur(AILE));
+		float vitesse = s == Sort.AILES_VENT ? 0.22F : 0.35F;
+		// battement : les ailes s'ouvrent (vers les côtés) et se replient (vers l'arrière)
+		float ouvre = 28 + 22 * MathHelper.sin(t * vitesse);
+		float L = taille * 1.7F, Hh = taille * 1.0F;
 		for (int cote = -1; cote <= 1; cote += 2) {
 			ms.push();
-			ms.rotate(Vector3f.YP.rotationDegrees(cote * (180 - bat)));
+			// pivote autour de l'axe vertical : la pointe part sur le côté puis vers l'arrière
+			ms.rotate(Vector3f.YP.rotationDegrees(cote * ouvre));
+			// légèrement relevée
+			ms.rotate(Vector3f.ZP.rotationDegrees(cote * 12));
 			Matrix4f m = ms.getLast().getMatrix();
-			float L = taille * 1.6F, Hh = taille * 0.9F;
-			// l'image de l'aile, la base contre le dos
-			float u0 = cote < 0 ? 1 : 0, u1 = cote < 0 ? 0 : 1;
-			v(vb, m, 0, -Hh * 0.3F, 0, u0, 1, r, g, b, a, PLEIN);
-			v(vb, m, L, -Hh * 0.3F, 0, u1, 1, r, g, b, a, PLEIN);
-			v(vb, m, L, Hh, 0, u1, 0, r, g, b, a, PLEIN);
-			v(vb, m, 0, Hh, 0, u0, 0, r, g, b, a, PLEIN);
+			// l'image : base en bas à gauche ; côté gauche = image retournée
+			float x1 = cote * L;
+			for (int couche = 0; couche < 2; couche++) {
+				float k = couche == 0 ? 1F : 0.7F, al = couche == 0 ? a : a * 0.8F;
+				v(vb, m, 0, -Hh * 0.35F * k, 0, 0, 1, r, g, b, al, PLEIN);
+				v(vb, m, x1 * k, -Hh * 0.35F * k, 0, 1, 1, r, g, b, al, PLEIN);
+				v(vb, m, x1 * k, Hh * k, 0, 1, 0, r, g, b, al, PLEIN);
+				v(vb, m, 0, Hh * k, 0, 0, 0, r, g, b, al, PLEIN);
+			}
 			ms.pop();
 		}
 	}
@@ -565,7 +628,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			g = 0.5F;
 			b = 0.1F;
 		}
-		tube(ms, buf.getBuffer(RenderType.getEyes(FLUX)), 0.15F, taille * 0.4F, taille, -t * 0.15F, t * 12, r, g, b, a * 0.8F);
+		tube(ms, buf.getBuffer(MagieRendus.lueur(FLUX)), 0.15F, taille * 0.4F, taille, -t * 0.15F, t * 12, r, g, b, a * 0.8F);
 	}
 
 	// ------------------------------------------------------------------ créatures de blocs

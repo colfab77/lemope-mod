@@ -149,9 +149,15 @@ public final class SortsTick {
 				break;
 			case POING_ROCHE :
 				if (t != null) {
-					c.blesser(t, 7 * f);
-					c.repousser(t, v.subtract(e.getMotion()), 1.2, 0.3);
+					c.blesser(t, 8 * f);
+					c.repousser(t, v.subtract(e.getMotion()), 1.4, 0.35);
 				}
+				for (LivingEntity x : c.ennemis(v, 2.2))
+					if (x != t) {
+						c.blesser(x, 4 * f);
+						c.repousser(x, v, 0.8, 0.25);
+					}
+				w.spawnParticle(ParticleTypes.EXPLOSION, v.x, v.y, v.z, 1, 0, 0, 0, 0);
 				w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, e.bloc()), v.x, v.y, v.z, 30, 0.4, 0.4, 0.4, 0.15);
 				w.playSound(null, v.x, v.y, v.z, SoundEvents.BLOCK_STONE_BREAK, SoundCategory.PLAYERS, 1.2F, 0.6F);
 				break;
@@ -159,9 +165,15 @@ public final class SortsTick {
 			case SENTINELLE_GIVRE :
 			case STALACTITES :
 				if (t != null) {
-					c.blesser(t, (s == Sort.STALACTITES ? 5 : s == Sort.SENTINELLE_GIVRE ? 4 : 5) * f);
+					c.blesser(t, (s == Sort.STALACTITES ? 6 : s == Sort.SENTINELLE_GIVRE ? 4 : 5) * f);
 					t.addPotionEffect(Sorts.fx(Effects.SLOWNESS, 60, 1));
 				}
+				if (s == Sort.STALACTITES)
+					for (LivingEntity x : c.ennemis(v, 1.8))
+						if (x != t) {
+							c.blesser(x, 3 * f);
+							x.addPotionEffect(Sorts.fx(Effects.SLOWNESS, 60, 1));
+						}
 				w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, Blocks.PACKED_ICE.getDefaultState()), v.x, v.y, v.z, 15, 0.2, 0.2, 0.2, 0.1);
 				w.spawnParticle(ParticleTypes.ITEM_SNOWBALL, v.x, v.y, v.z, 10, 0.2, 0.2, 0.2, 0.05);
 				w.playSound(null, v.x, v.y, v.z, SoundEvents.BLOCK_GLASS_BREAK, SoundCategory.PLAYERS, 0.6F, 1.4F);
@@ -219,16 +231,35 @@ public final class SortsTick {
 			e.setPosition(suivi.getPosX(), suivi.getPosY() + 0.05, suivi.getPosZ());
 		int t = e.ticksExisted;
 		switch (s) {
-			case SABLES_MOUVANTS :
-				if (t % 10 == 0)
-					for (LivingEntity x : c.ennemis(v, r)) {
-						x.addPotionEffect(Sorts.fx(Effects.SLOWNESS, 30, 3));
-						x.setMotion(x.getMotion().x * 0.3, Math.min(x.getMotion().y, -0.15), x.getMotion().z * 0.3);
-						x.velocityChanged = true;
-						if (t % 20 == 0)
-							c.blesser(x, 1.5F * e.puissance);
+			case SABLES_MOUVANTS : {
+				// les créatures s'enfoncent dans le sol, et étouffent si la tête passe dessous
+				double sol = v.y - 0.02;
+				boolean fin = t >= e.vie() - 3;
+				for (LivingEntity x : c.ennemis(v, r)) {
+					if (fin) {
+						if (x.getPosY() < sol)
+							x.setPositionAndUpdate(x.getPosX(), sol + 0.05, x.getPosZ());
+						continue;
 					}
+					double profond = Math.min(x.getHeight() + 0.3, 1.6 + 0.4 * e.puissance);
+					double y = Math.max(sol - profond, x.getPosY() - 0.06);
+					x.setMotion(0, 0, 0);
+					x.setPositionAndUpdate(x.getPosX() + (v.x - x.getPosX()) * 0.01, y, x.getPosZ() + (v.z - x.getPosZ()) * 0.01);
+					x.addPotionEffect(Sorts.fx(Effects.SLOWNESS, 30, 5));
+					x.fallDistance = 0;
+					if (t % 20 == 0) {
+						c.blesser(x, 2F * e.puissance);
+						c.w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, Blocks.SAND.getDefaultState()), x.getPosX(), sol + 0.1, x.getPosZ(), 15,
+								x.getWidth() / 2, 0.05, x.getWidth() / 2, 0.1);
+					}
+				}
+				if (t % 3 == 0)
+					c.w.spawnParticle(new BlockParticleData(ParticleTypes.FALLING_DUST, Blocks.SAND.getDefaultState()), v.x, sol + 0.2, v.z, 6, r * 0.5, 0.05,
+							r * 0.5, 0);
+				if (t % 30 == 0)
+					c.w.playSound(null, v.x, v.y, v.z, SoundEvents.BLOCK_SAND_BREAK, SoundCategory.PLAYERS, 1.2F, 0.5F);
 				break;
+			}
 			case MAINS_OMBRE :
 				if (t % 10 == 0)
 					for (LivingEntity x : c.ennemis(v, r)) {
@@ -533,12 +564,12 @@ public final class SortsTick {
 				}
 				break;
 			case CHAMP_STATIQUE :
-				if (e.ticksExisted % 20 == 0) {
+				if (e.ticksExisted % 15 == 0) {
 					boolean eau = porteur.isInWater();
-					for (LivingEntity x : c.ennemis(v, eau ? 6 : 3.5)) {
+					for (LivingEntity x : c.ennemis(v, eau ? 10 : 6.5)) {
 						Sorts3.eclairVisuel(c, v.add(0, 1, 0), x.getPositionVec().add(0, x.getHeight() / 2, 0));
-						Sorts3.choc(c, x, (x.isInWater() ? 4 : 2));
-						c.repousser(x, v, 0.6, 0.2);
+						Sorts3.choc(c, x, (x.isInWater() ? 5 : 3));
+						c.repousser(x, v, 0.7, 0.2);
 					}
 				}
 				break;
@@ -556,10 +587,12 @@ public final class SortsTick {
 		double portee = e.taille();
 		for (LivingEntity x : c.w.getEntitiesWithinAABB(LivingEntity.class, c.p.getBoundingBox().grow(portee), x -> Ctx.ennemi(c.p, x))) {
 			Vector3d v = x.getPositionVec().add(0, x.getHeight() / 2, 0).subtract(o);
-			if (v.length() > portee || v.normalize().dotProduct(dir) < 0.8)
+			if (v.length() > portee || v.normalize().dotProduct(dir) < 0.72)
 				continue;
-			x.setFire(4);
-			c.blesser(x, 1.8F * e.puissance);
+			x.setFire(6);
+			c.blesser(x, 3F * e.puissance);
+			x.setMotion(x.getMotion().add(dir.x * 0.15, 0.03, dir.z * 0.15));
+			x.velocityChanged = true;
 		}
 		if (e.ticksExisted % 12 == 0)
 			c.son(SoundEvents.BLOCK_FIRE_AMBIENT, o, 1.5F, 0.6F);
@@ -718,6 +751,16 @@ public final class SortsTick {
 
 	public static void joueur(ServerPlayerEntity p) {
 		World w = p.world;
+		// chaleur intérieure : ce qui approche prend feu, la neige fond sous les pas
+		if (MagieJoueur.etat(p, "chaleur") > 0 && p.ticksExisted % 20 == 0) {
+			for (LivingEntity x : w.getEntitiesWithinAABB(LivingEntity.class, p.getBoundingBox().grow(3), x -> Ctx.ennemi(p, x)))
+				if (!x.isImmuneToFire())
+					x.setFire(3);
+			BlockPos pied = p.getPosition();
+			for (BlockPos q : BlockPos.getAllInBoxMutable(pied.add(-2, -1, -2), pied.add(2, 1, 2)))
+				if (w.getBlockState(q).getBlock() == Blocks.SNOW && !MagieMonde.estTemporaire(w, q))
+					w.removeBlock(q, false);
+		}
 		// marche sur l'eau : un sol invisible se pose sous les pieds, sur l'eau seulement
 		if (MagieJoueur.etat(p, "flots") > 0 && !p.isSneaking() && !p.areEyesInFluid(FluidTags.WATER)) {
 			BlockPos sous = new BlockPos(p.getPosX(), p.getPosY() - 0.2, p.getPosZ());
