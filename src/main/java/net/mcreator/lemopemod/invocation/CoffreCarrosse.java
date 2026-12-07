@@ -18,7 +18,7 @@ import net.minecraft.entity.Entity;
  * Si le carrosse meurt, son contenu tombe par terre.
  */
 public class CoffreCarrosse extends Inventory {
-	private static final String CLE = "lemope_coffre";
+	static final String CLE = "lemope_coffre";
 	private final Entity carrosse;
 
 	/** Le sac d'une créature (carrosse, squelette fermier...), ouvert ou non. */
@@ -33,6 +33,8 @@ public class CoffreCarrosse extends Inventory {
 	static int taille(Entity e) {
 		if (e instanceof net.mcreator.lemopemod.rat.MontureTribu)
 			return 9;
+		if (e instanceof TotemEntity)
+			return 18; // la réserve du totem : outils, tuteurs, graines, engrais
 		return Invocations.FERMIER.equals(Invocations.id(e)) ? 5 : 27;
 	}
 
@@ -63,7 +65,7 @@ public class CoffreCarrosse extends Inventory {
 
 	@Override
 	public boolean isUsableByPlayer(PlayerEntity joueur) {
-		return carrosse.isAlive() && joueur.getDistanceSq(carrosse) < 8 * 8;
+		return carrosse.isAlive() && joueur.getDistanceSq(carrosse) < (carrosse instanceof TotemEntity ? 16 * 16 : 8 * 8);
 	}
 
 	public void sauver() {
@@ -84,7 +86,8 @@ public class CoffreCarrosse extends Inventory {
 		joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> coffre.getSizeInventory() == 5
 				? new net.minecraft.inventory.container.HopperContainer(id, inv, coffre)
 				: coffre.getSizeInventory() == 9 ? new net.minecraft.inventory.container.DispenserContainer(id, inv, coffre)
-						: ChestContainer.createGeneric9X3(id, inv, coffre), new StringTextComponent(titre)));
+						: coffre.getSizeInventory() == 18 ? new ChestContainer(net.minecraft.inventory.container.ContainerType.GENERIC_9X2, id, inv, coffre, 2)
+								: ChestContainer.createGeneric9X3(id, inv, coffre), new StringTextComponent(titre)));
 		carrosse.world.playSound(null, carrosse.getPosition(), SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.NEUTRAL, 0.8f, 0.9f);
 	}
 

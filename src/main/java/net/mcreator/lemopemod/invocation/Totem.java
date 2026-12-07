@@ -10,19 +10,23 @@ import net.minecraft.particles.ParticleTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.block.SkullBlock;
 import net.minecraft.block.Blocks;
+
+import javax.annotation.Nullable;
 
 import java.util.UUID;
 
 /**
- * Le totem du squelette fermier : un crâne posé au centre de son champ.
- * Le fermier vit autour de son totem et y travaille. Casser le crâne libère le fermier de son champ.
- * Un joueur peut avoir 3 fermiers au plus.
+ * Le lien entre le squelette fermier et son totem (un crâne fantôme qui flotte au centre du champ, voir TotemEntity).
+ * Le fermier vit autour de son totem et y travaille. Un joueur peut avoir 3 fermiers au plus.
+ * Les anciens totems (pilier d'os + crâne posés en blocs) sont remplacés tout seuls par le nouveau.
  */
 public final class Totem {
 	public static final int MAX_FERMIERS = 3;
+	/** Ancien totem en blocs (position du crâne). */
 	static final String TOTEM = "lemope_totem";
+	/** Le totem fantôme du fermier. */
+	public static final String TOTEM_ID = "lemope_totem_id";
 
 	private Totem() {
 	}
@@ -45,23 +49,32 @@ public final class Totem {
 			return false;
 		}
 		fermier.getPersistentData().putLong(Invocations.ZONE, pos.toLong());
-		if (w.isAirBlock(pos) && w.isAirBlock(pos.up()) && w.getBlockState(pos.down()).isSolid()) {
-			// le totem : un pilier d'os surmonté d'un crâne
-			w.setBlockState(pos, Blocks.BONE_BLOCK.getDefaultState(), 3);
-			pos = pos.up();
-			w.setBlockState(pos, Blocks.SKELETON_SKULL.getDefaultState().with(SkullBlock.ROTATION, fermier.getRNG().nextInt(16)), 3);
-			fermier.getPersistentData().putLong(TOTEM, pos.toLong());
-			fermier.setPosition(pos.getX() + 1.5, pos.getY() - 1, pos.getZ() + 0.5);
-			w.playSound(null, pos, SoundEvents.BLOCK_BONE_BLOCK_PLACE, SoundCategory.BLOCKS, 1F, 0.6F);
-			((ServerWorld) w).spawnParticle(ParticleTypes.SOUL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 15, 0.3, 0.3, 0.3, 0.02);
-		}
+		UUID maitre = joueur != null ? joueur.getUniqueID()
+				: fermier.getPersistentData().hasUniqueId(Invocations.MAITRE) ? fermier.getPersistentData().getUniqueId(Invocations.MAITRE) : null;
+		TotemEntity t = TotemEntity.creer(w, pos, maitre);
+		t.fermier = fermier.getUniqueID();
+		w.addEntity(t);
+		fermier.getPersistentData().putUniqueId(TOTEM_ID, t.getUniqueID());
+		w.playSound(null, pos, SoundEvents.PARTICLE_SOUL_ESCAPE, SoundCategory.NEUTRAL, 1.5F, 0.7F);
+		((ServerWorld) w).spawnParticle(ParticleTypes.SOUL, pos.getX() + 0.5, pos.getY() + TotemEntity.HAUTEUR, pos.getZ() + 0.5, 20, 0.3, 0.3, 0.3,
+				0.02);
 		if (joueur != null)
 			Invocations.dire(joueur, TextFormatting.GOLD + "Squelette fermier : " + TextFormatting.WHITE
-					+ "il cultive autour de son totem. Clic droit = son sac (mets-y des graines et de la poudre d'os).");
+					+ "clic droit sur son totem = plan du champ ; accroupi + clic droit = réserve (outils, tuteurs, graines).");
 		return true;
 	}
 
-	static void retirer(Entity fermier) {
+	/** Le totem fantôme de ce fermier (s'il est chargé). */
+	@Nullable
+	static TotemEntity de(Entity fermier) {
+		if (!(fermier.world instanceof ServerWorld) || !fermier.getPersistentData().hasUniqueId(TOTEM_ID))
+			return null;
+		Entity e = ((ServerWorld) fermier.world).getEntityByUuid(fermier.getPersistentData().getUniqueId(TOTEM_ID));
+		return e instanceof TotemEntity && e.isAlive() ? (TotemEntity) e : null;
+	}
+
+	/** L'ancien totem en blocs disparaît (pilier d'os + crâne). */
+	private static void retirerBlocs(Entity fermier) {
 		if (!fermier.getPersistentData().contains(TOTEM))
 			return;
 		BlockPos p = BlockPos.fromLong(fermier.getPersistentData().getLong(TOTEM));
@@ -73,18 +86,30 @@ public final class Totem {
 		fermier.getPersistentData().remove(TOTEM);
 	}
 
-	static void deplacer(MobEntity fermier, BlockPos pos) {
-		retirer(fermier);
-		poser(fermier, null, pos);
+	/** Le fermier n'a plus de champ : son totem s'en va (sa réserve tombe par terre). */
+	static void retirer(Entity fermier) {
+		retirerBlocs(fermier);
+		TotemEntity t = de(fermier);
+		if (t != null)
+			t.detruire();
+		fermier.getPersistentData().remove(TOTEM_ID);
 	}
 
-	/** Le totem a-t-il été cassé ? Alors le fermier n'a plus de champ. */
-	static boolean intact(Entity fermier) {
-		if (!fermier.getPersistentData().contains(TOTEM))
-			return true; // fermier d'avant les totems : champ sans crâne
-		BlockPos p = BlockPos.fromLong(fermier.getPersistentData().getLong(TOTEM));
-		if (!fermier.world.isBlockLoaded(p))
-			return true;
-		return fermier.world.getBlockState(p).getBlock() == Blocks.SKELETON_SKULL;
+	static void deplacer(MobEntity fermier, BlockPos pos) {
+		retirerBlocs(fermier);
+		TotemEntity t = de(fermier);
+		if (t != null) {
+			fermier.getPersistentData().putLong(Invocations.ZONE, pos.toLong());
+			t.deplacer(pos);
+		} else
+			poser(fermier, null, pos);
+	}
+
+	/** Un fermier d'avant les totems fantômes : son pilier d'os devient un totem fantôme. */
+	static void migrer(MobEntity fermier) {
+		if (fermier.getPersistentData().hasUniqueId(TOTEM_ID) || !fermier.getPersistentData().contains(Invocations.ZONE))
+			return;
+		retirerBlocs(fermier);
+		poser(fermier, null, BlockPos.fromLong(fermier.getPersistentData().getLong(Invocations.ZONE)));
 	}
 }

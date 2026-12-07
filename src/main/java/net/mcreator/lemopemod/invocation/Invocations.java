@@ -50,7 +50,7 @@ public class Invocations {
 	public static final String GARDE_X = "lemope_garde_x", GARDE_Y = "lemope_garde_y", GARDE_Z = "lemope_garde_z";
 	public static final String ZONE = "lemope_zone";
 	public static final String MAITRE = "lemope_maitre";
-	private static final String IA_POSEE = "lemope_ia";
+	static final String IA_POSEE = "lemope_ia";
 
 	public static final Set<String> SOLDATS = new HashSet<>(Arrays.asList("minisquelettephase_1", "minisquelettephase_2", "minisquelettephase_3",
 			"loupssquelettique"));
@@ -163,10 +163,58 @@ public class Invocations {
 		String id = id(event.getEntity());
 		if (event.getEntity().world.isRemote())
 			return;
+		if (FERMIER.equals(id)) {
+			// le fermier a un totem : son âme y retourne et il réapparaît quelques secondes plus tard (avec son sac)
+			TotemEntity t = Totem.de(event.getEntity());
+			if (t != null && t.estSonFermier(event.getEntity())) {
+				t.mortDuFermier(event.getEntity());
+				return;
+			}
+		}
 		if (estCarrosse(id) || FERMIER.equals(id))
 			CoffreCarrosse.vider(event.getEntity());
 		if (FERMIER.equals(id))
 			Totem.retirer(event.getEntity());
+	}
+
+	/** Le totem du fermier : clic droit = plan du champ, accroupi + clic droit = sa réserve. */
+	@SubscribeEvent(priority = EventPriority.HIGH)
+	public static void clicTotem(PlayerInteractEvent.EntityInteract event) {
+		if (!(event.getTarget() instanceof TotemEntity))
+			return;
+		event.setCancellationResult(ActionResultType.SUCCESS);
+		event.setCanceled(true);
+		if (event.getWorld().isRemote() || event.getHand() != Hand.MAIN_HAND)
+			return;
+		TotemEntity t = (TotemEntity) event.getTarget();
+		PlayerEntity joueur = event.getPlayer();
+		if (!t.estMaitre(joueur)) {
+			dire(joueur, TextFormatting.GRAY + "Ce totem ne t'obéit pas.");
+			return;
+		}
+		if (joueur.isSneaking())
+			CoffreCarrosse.ouvrir(joueur, t, "Réserve du totem (outils, tuteurs, graines)");
+		else if (joueur instanceof net.minecraft.entity.player.ServerPlayerEntity)
+			ChampReseau.envoyerChamp((net.minecraft.entity.player.ServerPlayerEntity) joueur, t, true);
+	}
+
+	/** Accroupi + coup sur son totem : il est détruit (le fermier perd son champ, la réserve tombe par terre). */
+	@SubscribeEvent(priority = EventPriority.HIGH)
+	public static void coupTotem(net.minecraftforge.event.entity.player.AttackEntityEvent event) {
+		if (!(event.getTarget() instanceof TotemEntity))
+			return;
+		event.setCanceled(true);
+		PlayerEntity joueur = event.getPlayer();
+		if (joueur.world.isRemote())
+			return;
+		TotemEntity t = (TotemEntity) event.getTarget();
+		if (!t.estMaitre(joueur))
+			return;
+		if (joueur.isSneaking()) {
+			t.detruire();
+			dire(joueur, TextFormatting.YELLOW + "Totem détruit : le fermier n'a plus de champ.");
+		} else
+			dire(joueur, TextFormatting.GRAY + "Accroupi + coup pour détruire le totem.");
 	}
 
 	/**
@@ -385,7 +433,7 @@ public class Invocations {
 		e.setCustomNameVisible(true);
 	}
 
-	static void dire(PlayerEntity joueur, String texte) {
+	public static void dire(PlayerEntity joueur, String texte) {
 		joueur.sendStatusMessage(new StringTextComponent(texte), true);
 	}
 
