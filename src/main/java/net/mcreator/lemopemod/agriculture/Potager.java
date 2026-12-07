@@ -52,6 +52,7 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 	public static Block terreau, terreauLaboure, ruche, chaudron, alambic;
 	public static TileEntityType<ChaudronBlock.TE> chaudronTE;
 	public static TileEntityType<AlambicHerboristeBlock.TE> alambicTE;
+	public static TileEntityType<RucheTE> rucheTE;
 
 	public Potager(Lemopemodv2ModElements instance) {
 		super(instance, 9601);
@@ -150,7 +151,7 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public void addInformation(ItemStack s, World w, List<net.minecraft.util.text.ITextComponent> t, net.minecraft.client.util.ITooltipFlag f) {
-			t.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.LIGHT_PURPLE + "Ingrédient de magie (chaudron d'herboriste)"));
+			t.add(new net.minecraft.util.text.StringTextComponent(net.minecraft.util.text.TextFormatting.LIGHT_PURPLE + "Ingrédient de magie (chaudron d'herboriste, grimoires)"));
 		}
 
 		@Override
@@ -168,6 +169,9 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 			alambicTE = TileEntityType.Builder.create(AlambicHerboristeBlock.TE::new, alambic).build(null);
 			alambicTE.setRegistryName("alambic_herboriste");
 			event.getRegistry().register(alambicTE);
+			rucheTE = TileEntityType.Builder.create(RucheTE::new, ruche).build(null);
+			rucheTE.setRegistryName("ruche_herboriste");
+			event.getRegistry().register(rucheTE);
 		}
 	}
 

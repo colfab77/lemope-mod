@@ -46,6 +46,59 @@ public final class Recettes {
 			ALAMBIC.put(s, "essence_arcane");
 		for (String s : new String[]{"baie_belladone", "mandragoreitem"})
 			ALAMBIC.put(s, "essence_ombre");
+		// apiculture et anciennes plantes du mod
+		for (String s : new String[]{"gelee_royale", "feuilleortie", "fleure_chevrefeille", "feuille_chevrefeille", "latexpicenlie", "salade", "cone_houblon",
+				"minecraft:sweet_berries", "minecraft:kelp", "minecraft:lily_pad", "minecraft:fern"})
+			ALAMBIC.put(s, "essence_vie");
+		for (String s : new String[]{"minecraft:blaze_powder", "minecraft:crimson_fungus"})
+			ALAMBIC.put(s, "essence_feu");
+		for (String s : new String[]{"minecraft:blue_ice", "minecraft:snowball"})
+			ALAMBIC.put(s, "essence_givre");
+		for (String s : new String[]{"ecaille_papillon", "poussiere_luciole", "minecraft:glowstone_dust", "minecraft:chorus_fruit", "minecraft:warped_fungus"})
+			ALAMBIC.put(s, "essence_arcane");
+		for (String s : new String[]{"minecraft:nether_wart", "minecraft:fermented_spider_eye", "minecraft:wither_rose", "minecraft:brown_mushroom",
+				"minecraft:red_mushroom"})
+			ALAMBIC.put(s, "essence_ombre");
+	}
+
+	/** Les cinq essences, dans l'ordre de l'affichage. */
+	public static final List<String> ESSENCES = Arrays.asList("essence_vie", "essence_feu", "essence_givre", "essence_arcane", "essence_ombre");
+	public static final String[] NOMS_ESSENCES = {"Vie", "Feu", "Givre", "Arcane", "Ombre"};
+	public static final int[] COULEURS_ESSENCES = {0xFF5AD06A, 0xFFFF6A2A, 0xFF8AD8FF, 0xFFB45CFF, 0xFF5A3A7A};
+
+	/**
+	 * L'essence que donne cet objet dans l'alambic, ou null. En plus de la liste : toutes les fleurs (vanilla et du mod)
+	 * selon leur famille (fleurs arcaniques : arcane, de givre : givre, du dragon : feu, les autres : vie).
+	 */
+	public static String essence(ItemStack s) {
+		if (s.isEmpty())
+			return null;
+		String e = ALAMBIC.get(id(s.getItem()));
+		if (e != null)
+			return e;
+		if (s.getItem() instanceof net.minecraft.item.BlockItem) {
+			Block b = ((net.minecraft.item.BlockItem) s.getItem()).getBlock();
+			if (b instanceof PlanteBlock)
+				return null;
+			Fleurs.Famille f = Fleurs.famille(b.getDefaultState());
+			if (f == null || f == Fleurs.Famille.DESERT && b != Blocks.CACTUS)
+				return null;
+			switch (f) {
+				case ARCANE :
+					return "essence_arcane";
+				case GIVRE :
+					return "essence_givre";
+				case DRAGON :
+				case NETHER :
+				case DESERT :
+					return "essence_feu";
+				case FEUILLAGE :
+					return null;
+				default :
+					return "essence_vie";
+			}
+		}
+		return null;
 	}
 
 	public static String id(Item it) {
@@ -86,13 +139,24 @@ public final class Recettes {
 		return null;
 	}
 
-	/** Y a-t-il du feu sous ce bloc ? (feu, feu de camp allume, lave, bloc de magma) */
+	/**
+	 * Y a-t-il de la chaleur sous ce bloc ? Feu (de tout genre), feu de camp allume, lave, magma, four / fumoir / haut fourneau allume.
+	 * On regarde le bloc juste dessous, et celui d'en dessous si le premier est un bloc qui laisse passer la chaleur (grille, dalle...).
+	 */
 	public static boolean chaud(IBlockReader w, BlockPos pos) {
-		BlockState s = w.getBlockState(pos.down());
-		Block b = s.getBlock();
-		if (b == Blocks.FIRE || b == Blocks.SOUL_FIRE || b == Blocks.LAVA || b == Blocks.MAGMA_BLOCK)
-			return true;
-		return b instanceof CampfireBlock && s.get(CampfireBlock.LIT);
+		for (int d = 1; d <= 2; d++) {
+			BlockState s = w.getBlockState(pos.down(d));
+			Block b = s.getBlock();
+			if (b instanceof net.minecraft.block.AbstractFireBlock || b == Blocks.LAVA || b == Blocks.MAGMA_BLOCK)
+				return true;
+			if (b instanceof CampfireBlock)
+				return s.get(CampfireBlock.LIT);
+			if (b instanceof net.minecraft.block.AbstractFurnaceBlock)
+				return s.get(net.minecraft.block.AbstractFurnaceBlock.LIT);
+			if (!(b instanceof net.minecraft.block.SlabBlock || b == Blocks.IRON_BARS || b instanceof net.minecraft.block.TrapDoorBlock))
+				return false;
+		}
+		return false;
 	}
 
 	public static ItemStack pile(String id, int n) {

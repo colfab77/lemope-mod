@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lemopemodv2:items/cultures/insecte_reine",
+    "layer1": "lemopemodv2:items/cultures/insecte_reine_details"
+  }
+}

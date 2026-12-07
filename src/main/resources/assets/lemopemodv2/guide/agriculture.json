@@ -229,22 +229,93 @@
       "craft": "terreau"
     },
     {
+      "titre": "L'apiculture",
+      "texte": [
+        "Attrape des insectes au filet : clic droit sur des fleurs, des feuilles ou une abeille.",
+        "",
+        "L'espèce dépend de la région et de l'heure."
+      ],
+      "craft": "filet_insectes"
+    },
+    {
       "titre": "Ruche d'herboriste",
-      "texte": "Avec 3 fleurs ou plantes autour, elle fait du miel (fiole vide) et aide les cultures à pousser.",
+      "texte": "Mets une reine et un mâle : la colonie travaille. La fenêtre dit ce qui va ou pas.",
       "craft": "ruche_herboriste"
+    },
+    {
+      "titre": "Une bonne ruche",
+      "texte": [
+        "Le bon climat, assez de fleurs dans 5 blocs, l'entrée libre.",
+        "",
+        "Fleurs variées : plus de miel. Ruches trop proches : concurrence."
+      ]
+    },
+    {
+      "titre": "Les espèces",
+      "texte": [
+        "Prés, forêt, neiges, désert, jungle, marais, sanctuaire verdoyant, Nether...",
+        "",
+        "Bourdon, papillon, ver à soie, luciole aussi."
+      ]
+    },
+    {
+      "titre": "Croisements",
+      "texte": [
+        "Quand la reine meurt : nouvelle reine et mâles.",
+        "Prés × verdoyante : arcanique.",
+        "Forestière × jungle : impériale.",
+        "Impériale × braisière : draconique."
+      ]
+    },
+    {
+      "titre": "Cadres",
+      "objets": [
+        "cadre_ruche",
+        "cadre_cire",
+        "cadre_royal"
+      ],
+      "texte": "Plus de production. Ils s'usent."
+    },
+    {
+      "titre": "Rayons et miels",
+      "objets": [
+        "rayon_fleurs",
+        "rayon_lavande",
+        "rayon_arcanique",
+        "rayon_sanctuaire",
+        "rayon_givre",
+        "rayon_ambre",
+        "rayon_braise"
+      ],
+      "texte": "Rayon + fiole vide : le miel. Le parfum dépend des fleurs."
+    },
+    {
+      "titre": "Autres produits",
+      "objets": [
+        "cire_abeille",
+        "gelee_royale",
+        "ecaille_papillon",
+        "cocon_soie",
+        "poussiere_luciole"
+      ],
+      "texte": "Cire, gelée royale, écailles (magie), soie (ficelle), lumière."
     },
     {
       "titre": "Les miels",
       "objets": [
         "miel_fleurs",
         "miel_lavande",
-        "miel_arcanique"
+        "miel_arcanique",
+        "miel_sanctuaire",
+        "miel_givre",
+        "miel_ambre",
+        "miel_braise"
       ],
-      "texte": "Beaucoup de lavande : miel de lavande. Orchidées, lys, fleurs de lune : miel arcanique."
+      "texte": "Chaque miel a son effet. Regarde la bulle d'info."
     },
     {
       "titre": "L'alambic",
-      "texte": "Sur un feu. Charge-le de plantes, puis récupère les essences avec des fioles vides.",
+      "texte": "Sur un feu, un feu de camp, du magma ou un four allumé. Plantes et fioles dans sa fenêtre.",
       "craft": "alambic_herboriste"
     },
     {
