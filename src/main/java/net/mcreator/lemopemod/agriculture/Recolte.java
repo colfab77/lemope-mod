@@ -19,12 +19,24 @@ public final class Recolte {
 
 	public static boolean recolter(ServerWorld w, BlockPos p) {
 		p = PlanteBlock.base(w, p);
+		List<ItemStack> l = cueillir(w, p);
+		if (l == null)
+			return false;
+		for (ItemStack it : l)
+			if (!it.isEmpty())
+				Block.spawnAsEntity(w, p, it);
+		return true;
+	}
+
+	/** Cueille la plante mure en p (elle repart du premier stade, tuteur et qualites gardes) et renvoie la recolte, ou null. */
+	public static List<ItemStack> cueillir(ServerWorld w, BlockPos p) {
+		p = PlanteBlock.base(w, p);
 		BlockState s = w.getBlockState(p);
 		Block b = s.getBlock();
 		List<ItemStack> l;
 		if (b instanceof PlanteBlock) {
 			if (s.get(PlanteBlock.AGE) < 3)
-				return false;
+				return null;
 			l = ((PlanteBlock) b).recolte(PlanteBlock.stats(w, p), w.rand, false);
 			w.setBlockState(p, s.with(PlanteBlock.AGE, 0), 2);
 		} else if (b instanceof CropsBlock && ((CropsBlock) b).isMaxAge(s)) {
@@ -40,11 +52,8 @@ public final class Recolte {
 			l = new ArrayList<>(Block.getDrops(s, w, p, w.getTileEntity(p)));
 			w.setBlockState(p, Cultures.premiere(b).getDefaultState(), 2);
 		} else
-			return false;
-		for (ItemStack it : l)
-			if (!it.isEmpty())
-				Block.spawnAsEntity(w, p, it);
+			return null;
 		w.playEvent(2001, p, Block.getStateId(s));
-		return true;
+		return l;
 	}
 }
