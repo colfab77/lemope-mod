@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:orichalque_brut"
+  },
+  "result": "lemopemodv2:lingot_orichalque",
+  "experience": 0.9,
+  "cookingtime": 200
+}

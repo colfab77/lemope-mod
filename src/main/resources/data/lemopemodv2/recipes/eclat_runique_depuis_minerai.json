@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_pierre_runique"
+  },
+  "result": "lemopemodv2:eclat_runique",
+  "experience": 0.7,
+  "cookingtime": 200
+}

@@ -1,7 +1,64 @@
 {
-  "variants": {
-    "": {
-      "model": "lemopemodv2:block/tarte_au_fraise"
-    }
+ "variants": {
+  "facing=north,parts_mangees=0": {
+   "model": "lemopemodv2:block/tarte_au_fraise"
+  },
+  "facing=east,parts_mangees=0": {
+   "model": "lemopemodv2:block/tarte_au_fraise",
+   "y": 90
+  },
+  "facing=south,parts_mangees=0": {
+   "model": "lemopemodv2:block/tarte_au_fraise",
+   "y": 180
+  },
+  "facing=west,parts_mangees=0": {
+   "model": "lemopemodv2:block/tarte_au_fraise",
+   "y": 270
+  },
+  "facing=north,parts_mangees=1": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part1"
+  },
+  "facing=east,parts_mangees=1": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part1",
+   "y": 90
+  },
+  "facing=south,parts_mangees=1": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part1",
+   "y": 180
+  },
+  "facing=west,parts_mangees=1": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part1",
+   "y": 270
+  },
+  "facing=north,parts_mangees=2": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part2"
+  },
+  "facing=east,parts_mangees=2": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part2",
+   "y": 90
+  },
+  "facing=south,parts_mangees=2": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part2",
+   "y": 180
+  },
+  "facing=west,parts_mangees=2": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part2",
+   "y": 270
+  },
+  "facing=north,parts_mangees=3": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part3"
+  },
+  "facing=east,parts_mangees=3": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part3",
+   "y": 90
+  },
+  "facing=south,parts_mangees=3": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part3",
+   "y": 180
+  },
+  "facing=west,parts_mangees=3": {
+   "model": "lemopemodv2:block/tarte_au_fraise_part3",
+   "y": 270
   }
+ }
 }

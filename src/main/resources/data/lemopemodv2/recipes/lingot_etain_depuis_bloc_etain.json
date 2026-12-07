@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:bloc_etain"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:lingot_etain",
+    "count": 9
+  }
+}

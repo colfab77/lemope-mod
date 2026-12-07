@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:etain_brut"
+  },
+  "result": "lemopemodv2:lingot_etain",
+  "experience": 0.5,
+  "cookingtime": 200
+}

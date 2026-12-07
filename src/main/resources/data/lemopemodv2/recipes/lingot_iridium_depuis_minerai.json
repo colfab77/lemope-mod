@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_iridium"
+  },
+  "result": "lemopemodv2:lingot_iridium",
+  "experience": 1.4,
+  "cookingtime": 200
+}

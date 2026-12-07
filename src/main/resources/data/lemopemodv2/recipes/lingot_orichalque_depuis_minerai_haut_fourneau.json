@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_orichalque"
+  },
+  "result": "lemopemodv2:lingot_orichalque",
+  "experience": 0.9,
+  "cookingtime": 100
+}

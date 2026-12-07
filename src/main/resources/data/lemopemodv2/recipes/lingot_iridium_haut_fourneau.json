@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "lemopemodv2:iridium_brut"
+  },
+  "result": "lemopemodv2:lingot_iridium",
+  "experience": 1.4,
+  "cookingtime": 100
+}

@@ -1184,6 +1184,15 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Chaudron d'herboriste** : clic droit main vide = explication dans le tchat (les 4 étapes, où il en est, et toutes les recettes). La fiole vide du mod marche aussi pour récupérer les potions.
 - **Onglet des kobolds** : nouvelle icône tête de loup. L'ancienne icône lézard est gardée pour les futurs hommes-lézards.
 
+## Plats posés : 4 parts, nouveaux modèles, crafts
+
+- **19 plats posables refaits** (pain, brioche, croissants, pains au chocolat, éclairs, pizza, 3 tartes, poulet rôti, coq au vin, coupe de glace, donuts, crêpes, camembert, croque-monsieur, macarons, religieuses, sandwichs).
+- **Ils se mangent en 4 parts** comme le gâteau : chaque clic droit mange une part et le modèle change (tranche coupée côté joueur, croissant ou macaron en moins, sauce qui baisse dans la cocotte…). Avant, un clic mangeait tout le plat pour presque rien (+2).
+- Valeurs par part : de 2 (pâtisseries) à 5 (poulet, coq au vin). La coupe de glace éteint toujours le feu. La cocotte vide rend un bol.
+- Un plat entier se ramasse en le cassant ; entamé, il est perdu. Il doit être posé sur un bloc solide. Empilables par 16.
+- **Nouveaux modèles et textures** (assiettes en faïence, planche à pain avec couteau, pelle à pizza, cocotte en fonte, boîtes…), fabriqués par `outils/aliments/fabriquer.py`.
+- **Crafts** : le pain de campagne n'en avait pas → 3 pains + 1 dalle en bois. Pizza à la tomate du potager (3 blé, 2 tomates, porc cuit, champignon). Les plateaux de croissants et pains au chocolat sont maintenant dans l'onglet créatif.
+- Noms en français propre (Tarte aux fraises, Poulet rôti, Boîte de macarons…).
 ## Char des sables : siège à gauche, au centre ou à droite
 
 - Clic droit sur le char avec un **bâton** : le siège du pilote passe au centre, à gauche puis à droite. Le joueur (et donc sa caméra) est toujours assis sur le siège. Le pont avant est plus large pour porter les trois places. Pareil pour les chars pirates.

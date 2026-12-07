@@ -1,0 +1,204 @@
+{
+ "textures": {
+  "assiette": "lemopemodv2:blocks/aliments/assiette",
+  "assiette_cote": "lemopemodv2:blocks/aliments/assiette_cote",
+  "choux": "lemopemodv2:blocks/aliments/choux",
+  "creme": "lemopemodv2:blocks/aliments/creme",
+  "glacage_cafe": "lemopemodv2:blocks/aliments/glacage_cafe",
+  "particle": "lemopemodv2:blocks/aliments/choux"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    0.5,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#assiette_cote"
+    },
+    "south": {
+     "texture": "#assiette_cote"
+    },
+    "east": {
+     "texture": "#assiette_cote"
+    },
+    "west": {
+     "texture": "#assiette_cote"
+    },
+    "up": {
+     "texture": "#assiette"
+    },
+    "down": {
+     "texture": "#assiette"
+    }
+   }
+  },
+  {
+   "from": [
+    8.3,
+    0.5,
+    5.8
+   ],
+   "to": [
+    12.7,
+    3.5,
+    10.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#choux"
+    },
+    "south": {
+     "texture": "#choux"
+    },
+    "east": {
+     "texture": "#choux"
+    },
+    "west": {
+     "texture": "#choux"
+    },
+    "up": {
+     "texture": "#glacage_cafe"
+    },
+    "down": {
+     "texture": "#choux"
+    }
+   }
+  },
+  {
+   "from": [
+    8.1,
+    3.1,
+    5.6
+   ],
+   "to": [
+    12.9,
+    3.6,
+    10.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#glacage_cafe"
+    },
+    "south": {
+     "texture": "#glacage_cafe"
+    },
+    "east": {
+     "texture": "#glacage_cafe"
+    },
+    "west": {
+     "texture": "#glacage_cafe"
+    },
+    "up": {
+     "texture": "#glacage_cafe"
+    },
+    "down": {
+     "texture": "#glacage_cafe"
+    }
+   }
+  },
+  {
+   "from": [
+    9.1,
+    3.6,
+    6.6
+   ],
+   "to": [
+    11.9,
+    4.4,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#creme"
+    },
+    "south": {
+     "texture": "#creme"
+    },
+    "east": {
+     "texture": "#creme"
+    },
+    "west": {
+     "texture": "#creme"
+    },
+    "up": {
+     "texture": "#creme"
+    },
+    "down": {
+     "texture": "#creme"
+    }
+   }
+  },
+  {
+   "from": [
+    9.2,
+    4.4,
+    6.7
+   ],
+   "to": [
+    11.8,
+    6.4,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#choux"
+    },
+    "south": {
+     "texture": "#choux"
+    },
+    "east": {
+     "texture": "#choux"
+    },
+    "west": {
+     "texture": "#choux"
+    },
+    "up": {
+     "texture": "#glacage_cafe"
+    },
+    "down": {
+     "texture": "#choux"
+    }
+   }
+  },
+  {
+   "from": [
+    10.1,
+    6.4,
+    7.6
+   ],
+   "to": [
+    10.9,
+    7,
+    8.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#creme"
+    },
+    "south": {
+     "texture": "#creme"
+    },
+    "east": {
+     "texture": "#creme"
+    },
+    "west": {
+     "texture": "#creme"
+    },
+    "up": {
+     "texture": "#creme"
+    },
+    "down": {
+     "texture": "#creme"
+    }
+   }
+  }
+ ]
+}

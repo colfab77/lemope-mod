@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_saphir"
+  },
+  "result": "lemopemodv2:saphir",
+  "experience": 1.0,
+  "cookingtime": 200
+}
