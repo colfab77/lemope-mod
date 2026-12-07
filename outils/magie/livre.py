@@ -63,9 +63,9 @@ def coin(cx, cy, sx, sy):
 for (cx, cy, sx, sy) in ((8, 8, 1, 1), (W - 9, 8, -1, 1), (8, H - 9, 1, -1), (W - 9, H - 9, -1, -1)):
     coin(cx, cy, sx, sy)
 
-# enluminures légères sur les pages : filets en haut et en bas
+# enluminures légères sur les pages : un filet en bas (en haut il barrait le texte)
 for (a, b) in ((50, 336), (384, 670)):
-    for y in (70, H - 60):
+    for y in (H - 60,):
         d.line([(a, y), (b, y)], fill=(150, 110, 60, 150), width=1)
         m = (a + b) // 2
         d.polygon([(m - 6, y), (m, y - 4), (m + 6, y), (m, y + 4)], fill=(150, 110, 60, 200))

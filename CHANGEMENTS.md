@@ -1109,3 +1109,6 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   du mod qui ont un ciel.
 - Pour les développeurs : `gradle runClient -Pessai=1` lance un essai visuel (le jeu lance chaque sort et prend des captures),
   utilisé sur GitHub par « Essai visuel des sorts ».
+- Pousse d'arbre et Courant : plus besoin de viser au pixel près, une pousse ou un levier à moins de 2 blocs du regard est pris.
+- Double d'ombre : le double apparaît à côté de toi (il ne bouche plus la vue).
+- Grimoire : le cercle runique est bien transparent derrière le texte, le filet qui barrait la ligne d'affinité est retiré.

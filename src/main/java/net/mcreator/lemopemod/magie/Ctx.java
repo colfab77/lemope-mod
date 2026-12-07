@@ -74,6 +74,38 @@ public final class Ctx {
 		return r.getType() == RayTraceResult.Type.BLOCK ? r : null;
 	}
 
+	/**
+	 * Le bloc visé qui convient (levier, pousse...), avec de la marge : si le regard le frôle à moins de 2 blocs, on le prend quand même.
+	 * C'est plus agréable que de devoir viser un bouton au pixel près.
+	 */
+	@Nullable
+	public BlockRayTraceResult blocVise(double portee, java.util.function.Predicate<BlockState> ok) {
+		BlockRayTraceResult r = blocVise(portee);
+		if (r != null && ok.test(w.getBlockState(r.getPos())))
+			return r;
+		Vector3d a = oeil(), d = regard();
+		double lim = r != null ? Math.min(portee, a.distanceTo(r.getHitVec()) + 1.5) : portee;
+		Vector3d b = a.add(d.scale(lim));
+		BlockPos meilleur = null;
+		double score = 4.0; // 2 blocs d'écart au plus (au carré)
+		for (BlockPos q : BlockPos.getAllInBoxMutable(new BlockPos(Math.min(a.x, b.x) - 2, Math.min(a.y, b.y) - 2, Math.min(a.z, b.z) - 2),
+				new BlockPos(Math.max(a.x, b.x) + 2, Math.max(a.y, b.y) + 2, Math.max(a.z, b.z) + 2))) {
+			Vector3d c = new Vector3d(q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5);
+			double t = c.subtract(a).dotProduct(d);
+			if (t < 0.5 || t > lim)
+				continue;
+			double e = c.squareDistanceTo(a.add(d.scale(t)));
+			if (e < score && ok.test(w.getBlockState(q))) {
+				score = e;
+				meilleur = q.toImmutable();
+			}
+		}
+		if (meilleur == null)
+			return null;
+		Vector3d c = new Vector3d(meilleur.getX() + 0.5, meilleur.getY() + 0.5, meilleur.getZ() + 0.5);
+		return new BlockRayTraceResult(c, net.minecraft.util.Direction.UP, meilleur, false);
+	}
+
 	/** Le point visé : le bloc touché, ou le bout de la portée. */
 	public Vector3d point(double portee) {
 		BlockRayTraceResult r = bloc(portee);

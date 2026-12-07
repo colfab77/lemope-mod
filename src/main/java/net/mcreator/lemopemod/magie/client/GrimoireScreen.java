@@ -257,6 +257,8 @@ public class GrimoireScreen extends Screen {
 		// un cercle runique qui tourne doucement derrière le texte
 		ResourceLocation cercle = new ResourceLocation("lemopemodv2", "textures/entities/magie/cercle_" + el.id + ".png");
 		minecraft.getTextureManager().bindTexture(cercle);
+		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
 		RenderSystem.color4f(((encre(el) >> 16) & 255) / 255F, ((encre(el) >> 8) & 255) / 255F, (encre(el) & 255) / 255F, 0.16F);
 		ms.push();
 		ms.translate(d, y0 + 112, 0);

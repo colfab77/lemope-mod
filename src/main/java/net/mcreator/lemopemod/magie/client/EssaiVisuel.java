@@ -110,7 +110,7 @@ public final class EssaiVisuel {
 		if (attente == 20) {
 			for (String c : new String[]{"gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "gamerule doMobSpawning false",
 					"gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "time set 6000", "weather clear", "gamemode creative @a",
-					"fill -24 99 -24 24 99 24 minecraft:grass_block", "fill -24 100 -24 24 116 24 minecraft:air", "fill 8 99 -6 12 99 -2 minecraft:water",
+					"fill -24 99 -24 24 99 24 minecraft:grass_block", "fill -24 100 -24 24 107 24 minecraft:air", "fill -24 108 -24 24 116 24 minecraft:air", "fill 8 99 -6 12 99 -2 minecraft:water",
 					"fill -12 99 -6 -8 99 -2 minecraft:sand", "setblock 3 100 4 minecraft:oak_sapling", "setblock -3 100 4 minecraft:wheat",
 					"setblock 4 100 3 minecraft:lever[face=floor]", "execute as @a run magie tout", "tp @a 0 100 0 0 15"})
 				cmd(s, c);
@@ -122,6 +122,7 @@ public final class EssaiVisuel {
 			// pour finir : le grimoire ouvert, sans puis avec un sort choisi
 			if (tic == 0) {
 				mc.gameSettings.hideGUI = false;
+				mc.getToastGui().clear();
 				mc.displayGuiScreen(new GrimoireScreen(3));
 			}
 			if (tic == 15)
@@ -147,7 +148,7 @@ public final class EssaiVisuel {
 			mc.gameSettings.hideGUI = true; // pas de main ni de barre : on voit tout le sort
 			String casque = "ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",Count:1b}]";
 			for (String c : new String[]{"kill @e[type=lemopemodv2:sort_elementaire]", "kill @e[type=!minecraft:player]", "magie recharge", "effect clear @a",
-					"time set 6000", "weather clear", "fill -24 99 -24 24 99 24 minecraft:grass_block", "fill -24 100 -24 24 116 24 minecraft:air",
+					"time set 6000", "weather clear", "fill -24 99 -24 24 99 24 minecraft:grass_block", "fill -24 100 -24 24 107 24 minecraft:air", "fill -24 108 -24 24 116 24 minecraft:air",
 					"fill 8 99 -6 12 99 -2 minecraft:water", "fill -12 99 -6 -8 99 -2 minecraft:sand", "tp @a 0 100 0 0 5",
 					"summon minecraft:zombie 0 100 7 {NoAI:1b,PersistenceRequired:1b," + casque + "}",
 					"summon minecraft:cow 2.5 100 6 {NoAI:1b,PersistenceRequired:1b}",

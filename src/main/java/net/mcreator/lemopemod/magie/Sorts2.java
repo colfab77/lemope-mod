@@ -362,7 +362,9 @@ public final class Sorts2 {
 				return true;
 			}
 			case DOUBLE_OMBRE : {
-				Vector3d v = c.p.getPositionVec();
+				// le double apparaît à côté (pas dans la tête du joueur, sinon on ne voit plus rien)
+				double ang = Math.toRadians(c.p.rotationYaw);
+				Vector3d v = c.p.getPositionVec().add(-Math.cos(ang) * 1.3, 0, -Math.sin(ang) * 1.3);
 				int t = (int) (300 * c.f);
 				SortEntity e = c.ajouter(SortEntity.CREATURE, v, 1F, t);
 				e.rotationYaw = c.p.rotationYaw;

@@ -150,7 +150,8 @@ public final class Sorts3 {
 				return true;
 			}
 			case POUSSE_ARBRE : {
-				BlockRayTraceResult r = c.blocVise(12);
+				BlockRayTraceResult r = c.blocVise(12, x -> x.getBlock() instanceof SaplingBlock || x.getBlock() instanceof IGrowable
+						&& x.getBlock().getRegistryName() != null && x.getBlock().getRegistryName().getPath().startsWith("pousse_"));
 				if (r == null)
 					return c.echec("Vise une pousse d'arbre.");
 				BlockPos b = r.getPos();
@@ -326,7 +327,10 @@ public final class Sorts3 {
 				return true;
 			}
 			case COURANT : {
-				BlockRayTraceResult r = c.blocVise(24);
+				BlockRayTraceResult r = c.blocVise(24, x -> x.getBlock() instanceof net.minecraft.block.LeverBlock
+						|| x.getBlock() instanceof net.minecraft.block.AbstractButtonBlock || x.getBlock() instanceof net.minecraft.block.DoorBlock
+						|| x.getBlock() instanceof net.minecraft.block.TrapDoorBlock || x.getBlock() instanceof net.minecraft.block.FenceGateBlock
+						|| x.getBlock() instanceof net.minecraft.block.NoteBlock || x.getBlock() instanceof net.minecraft.block.BellBlock);
 				if (r == null)
 					return c.echec("Vise un levier, un bouton, une porte ou une trappe.");
 				BlockState st = c.w.getBlockState(r.getPos());
