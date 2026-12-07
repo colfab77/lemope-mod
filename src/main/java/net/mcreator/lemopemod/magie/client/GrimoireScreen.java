@@ -303,11 +303,20 @@ public class GrimoireScreen extends Screen {
 			fill(ms, gx, gy + 2, gx + 7, gy + 5, gemme);
 			fill(ms, gx + 2, gy + 2, gx + 4, gy + 4, 0xFFFFFFFF);
 			String nom = sait ? s.nom : "· · · " + Sort.RANGS[s.rang()] + " · · ·";
-			texte(ms, nom, x0 + 40, ly, sait ? (rg == 3 ? 0x5A1A70 : encre(el)) : 0xA89878);
-			if (sait) {
-				String droite = "" + MagieClient.cout(s);
+			String droite = sait ? "" + MagieClient.cout(s) : "";
+			// un nom trop long est resserré pour ne pas toucher le coût
+			int place = 162 - 40 - font.getStringWidth(droite) - 5, lg = font.getStringWidth(nom);
+			int coul = sait ? (rg == 3 ? 0x5A1A70 : encre(el)) : 0xA89878;
+			if (lg > place) {
+				ms.push();
+				ms.translate(x0 + 40, ly + 1, 0);
+				ms.scale(place / (float) lg, 0.9F, 1F);
+				font.drawString(ms, nom, 0, 0, coul);
+				ms.pop();
+			} else
+				texte(ms, nom, x0 + 40, ly, coul);
+			if (sait)
 				texte(ms, droite, x0 + 162 - font.getStringWidth(droite), ly, 0x1A4A8A);
-			}
 		}
 		if (pages() > 1) {
 			int fy = y0 + L_HAUT + PAR_PAGE * LIGNE + 1, fl = fleche(mx, my);
