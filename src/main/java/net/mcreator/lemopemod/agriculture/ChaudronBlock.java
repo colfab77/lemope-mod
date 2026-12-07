@@ -72,6 +72,31 @@ public class ChaudronBlock extends Block {
 		j.sendStatusMessage(new StringTextComponent(t), true);
 	}
 
+	private static String nom(String id) {
+		net.minecraft.item.Item it = Recettes.item(id);
+		if (it == null)
+			it = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.util.ResourceLocation(id));
+		return it == null ? id : new ItemStack(it).getDisplayName().getString();
+	}
+
+	/** Clic droit main vide : explique le chaudron dans le tchat (etape en cours + recettes connues). */
+	private static void expliquer(PlayerEntity j, TE te, int c, boolean chaud) {
+		List<String> l = new ArrayList<>();
+		l.add(TextFormatting.GOLD + "Chaudron d'herboriste" + TextFormatting.GRAY + " : il fait des potions de plantes (3 doses).");
+		l.add(TextFormatting.GRAY + "1. Un feu ou un feu de camp dessous " + (chaud ? TextFormatting.GREEN + "(ok)" : TextFormatting.RED + "(pas de feu)"));
+		l.add(TextFormatting.GRAY + "2. Un seau d'eau dedans " + (c >= 1 ? TextFormatting.GREEN + "(ok)" : TextFormatting.RED + "(vide)"));
+		l.add(TextFormatting.GRAY + "3. Les 3 ingrédients d'une recette, un par un (clic droit) "
+				+ (c == 1 ? TextFormatting.YELLOW + "(" + te.ingredients.size() + "/3)" : ""));
+		l.add(TextFormatting.GRAY + "4. Récupère la potion avec des fioles vides "
+				+ (c == 2 ? TextFormatting.LIGHT_PURPLE + "(prête : " + nom(te.resultat) + ", " + te.doses + " doses)" : ""));
+		l.add(TextFormatting.DARK_GRAY + "Accroupi main vide : vider. Les essences viennent de l'alambic.");
+		l.add(TextFormatting.GOLD + "Recettes :");
+		for (String[] r : Recettes.CHAUDRON)
+			l.add(TextFormatting.AQUA + " " + nom(r[0]) + TextFormatting.GRAY + " = " + nom(r[1]) + " + " + nom(r[2]) + " + " + nom(r[3]));
+		for (String s : l)
+			j.sendMessage(new StringTextComponent(s), j.getUniqueID());
+	}
+
 	@Override
 	public ActionResultType onBlockActivated(BlockState state, World w, BlockPos pos, PlayerEntity j, Hand main, BlockRayTraceResult hit) {
 		TileEntity t = w.getTileEntity(pos);
@@ -80,9 +105,17 @@ public class ChaudronBlock extends Block {
 		TE te = (TE) t;
 		ItemStack tenu = j.getHeldItem(main);
 		int c = state.get(CONTENU);
+		boolean aide = tenu.isEmpty() && !j.isSneaking();
+		if (aide && main != Hand.MAIN_HAND)
+			return ActionResultType.PASS;
 		if (w.isRemote)
-			return tenu.isEmpty() && !j.isSneaking() ? ActionResultType.PASS : ActionResultType.SUCCESS;
+			return ActionResultType.SUCCESS;
 		boolean creatif = j.abilities.isCreativeMode;
+		// main vide : a quoi sert le chaudron, ou il en est, et ses recettes
+		if (aide) {
+			expliquer(j, te, c, Recettes.chaud(w, pos));
+			return ActionResultType.SUCCESS;
+		}
 		// vider
 		if (tenu.isEmpty() && j.isSneaking()) {
 			te.vider();
@@ -99,7 +132,7 @@ public class ChaudronBlock extends Block {
 			return ActionResultType.SUCCESS;
 		}
 		// recuperer une dose
-		if (tenu.getItem() == Items.GLASS_BOTTLE) {
+		if (Recettes.fiole(tenu)) {
 			if (c == 2 && te.doses > 0) {
 				ItemStack p = Recettes.pile(te.resultat, 1);
 				if (!creatif)

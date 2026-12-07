@@ -130,7 +130,7 @@ public class AlambicHerboristeBlock extends Block {
 				if (slot == PLANTE)
 					return Recettes.essence(s) != null;
 				if (slot == FIOLE)
-					return s.getItem() == Items.GLASS_BOTTLE;
+					return Recettes.fiole(s);
 				return false;
 			}
 		};
@@ -207,7 +207,7 @@ public class AlambicHerboristeBlock extends Block {
 			if (world == null || world.isRemote)
 				return;
 			// mise en fiole : une dose toutes les demi-secondes
-			if (++compteur % 10 == 0 && essences > 0 && inv.getStackInSlot(FIOLE).getItem() == Items.GLASS_BOTTLE) {
+			if (++compteur % 10 == 0 && essences > 0 && Recettes.fiole(inv.getStackInSlot(FIOLE))) {
 				ItemStack e = Recettes.pile(essence, 1);
 				if (!e.isEmpty() && inv.insertItem(SORTIE, e, true).isEmpty()) {
 					inv.insertItem(SORTIE, e, false);
