@@ -150,9 +150,9 @@ public final class Sorts {
 				return true;
 			}
 			case APPEL_PLUIE : {
-				if (c.w.getDimensionKey() != net.minecraft.world.World.OVERWORLD)
-					return c.echec("Il ne pleut que dans le monde normal.");
-				Commandes.executer(c.w, "weather rain " + (int) (6000 * Math.min(1.5F, c.f)));
+				if (c.w.getDimensionType().isUltrawarm() || !c.w.getDimensionType().hasSkyLight())
+					return c.echec("Aucun nuage ne peut se former ici.");
+				Commandes.meteo(c.w, "weather rain " + (int) (6000 * Math.min(1.5F, c.f)));
 				c.ajouter(SortEntity.CERCLE, c.p.getPositionVec().add(0, 0.05, 0), 4F, 80);
 				c.ajouter(SortEntity.COLONNE, c.p.getPositionVec(), 1.2F, 80).bloc(Blocks.WATER.getDefaultState());
 				c.particules(ParticleTypes.FALLING_WATER, c.p.getPositionVec().add(0, 6, 0), 200, 5, 1, 5, 0);
@@ -234,8 +234,8 @@ public final class Sorts {
 				// l'eau monte un moment autour (rien n'est abîmé : elle se retire)
 				BlockPos org = c.p.getPosition();
 				int poses = 0;
-				for (int dx = -14; dx <= 14 && poses < 500; dx += 2)
-					for (int dz = -14; dz <= 14 && poses < 500; dz += 2) {
+				for (int dx = -15; dx <= 15 && poses < 500; dx += 3)
+					for (int dz = -15; dz <= 15 && poses < 500; dz += 3) {
 						if (dx * dx + dz * dz < 16 || dx * dx + dz * dz > 196)
 							continue;
 						BlockPos b = c.surSol(org.add(dx, 3, dz), 10);
@@ -519,26 +519,48 @@ public final class Sorts {
 			case SEISME : {
 				Vector3d centre = c.p.getPositionVec();
 				float r = 12 * Math.min(1.3F, c.f);
+				BlockState mat = c.matiere(c.p.getPosition().down());
 				SortEntity e = c.ajouter(SortEntity.CERCLE, centre.add(0, 0.05, 0), r, 30);
-				e.bloc(c.matiere(c.p.getPosition().down()));
+				e.bloc(mat);
 				e.compteur = 1; // onde qui s'agrandit
-				for (LivingEntity m : c.ennemis(centre, r)) {
-					final LivingEntity cible = m;
-					int d = (int) (m.getDistance(c.p) * 1.2);
+				// une onde de terre qui soulève le sol en anneau, de plus en plus loin
+				BlockPos o = c.p.getPosition();
+				for (int d = 2; d <= (int) r; d++) {
+					final int rayon = d;
 					MagieMonde.plusTard(d, () -> {
-						if (!cible.isAlive())
-							return;
-						if (cible.isOnGround())
-							cible.setMotion(cible.getMotion().add(0, 0.8, 0));
-						cible.velocityChanged = true;
-						c.blesser(cible, 8 * c.f);
-						cible.addPotionEffect(fx(Effects.SLOWNESS, 80, 2));
-						cible.addPotionEffect(fx(Effects.NAUSEA, 100, 0));
-						c.w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, c.w.getBlockState(cible.getPosition().down())), cible.getPosX(),
-								cible.getPosY(), cible.getPosZ(), 20, 0.5, 0.1, 0.5, 0.2);
+						int n = Math.max(8, (int) (rayon * 6.3));
+						for (int i = 0; i < n; i++) {
+							double a = i * Math.PI * 2 / n;
+							BlockPos q = c.surSol(o.add(Math.round(Math.cos(a) * rayon), 2, Math.round(Math.sin(a) * rayon)), 6);
+							if (q == null)
+								continue;
+							BlockState sol = c.w.getBlockState(q.down());
+							BlockState bosse = Ctx.matiereSure(sol) ? sol : c.matiere(q.down());
+							if (MagieMonde.poser(c.w, q, bosse, 6 + c.w.rand.nextInt(4)))
+								c.w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, bosse), q.getX() + 0.5, q.getY() + 0.9, q.getZ() + 0.5, 3, 0.3, 0.1,
+										0.3, 0.15);
+						}
+						if (rayon % 3 == 0)
+							c.son(SoundEvents.BLOCK_GRAVEL_BREAK, new Vector3d(o.getX(), o.getY(), o.getZ()), 1.5F, 0.4F);
 					});
 				}
-				c.son(SoundEvents.ENTITY_GENERIC_EXPLODE, centre, 1.2F, 0.4F);
+				for (LivingEntity m : c.ennemis(centre, r)) {
+					final LivingEntity cible = m;
+					int d = (int) m.getDistance(c.p);
+					MagieMonde.plusTard(Math.max(1, d), () -> {
+						if (!cible.isAlive())
+							return;
+						cible.setMotion(cible.getMotion().add(0, 0.9, 0));
+						cible.velocityChanged = true;
+						c.blesser(cible, 9 * c.f);
+						cible.addPotionEffect(fx(Effects.SLOWNESS, 100, 2));
+						cible.addPotionEffect(fx(Effects.NAUSEA, 100, 0));
+						c.w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, c.w.getBlockState(cible.getPosition().down())), cible.getPosX(),
+								cible.getPosY(), cible.getPosZ(), 25, 0.5, 0.1, 0.5, 0.2);
+					});
+				}
+				MagieReseau.envoyerSecousse(c.w, centre, 24, 30, 1F);
+				c.son(SoundEvents.ENTITY_GENERIC_EXPLODE, centre, 1.5F, 0.4F);
 				c.son(SoundEvents.ENTITY_RAVAGER_ROAR, centre, 1F, 0.5F);
 				return true;
 			}

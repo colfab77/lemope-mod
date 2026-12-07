@@ -1082,6 +1082,37 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Magie : les elfes donnent parfois un parchemin ancien de la plante ; la Dame donne la page « Éveil de la forêt ».
 - Outils : `outils/elfes/` (modèles, textures, animations, aperçus).
 
+## Magie élémentaire, 2e partie : corrections après les tests en jeu
+- **Créatures, blocs et eau invisibles** derrière certains sorts (vague, tourbillon, sanctuaire...) : les voiles transparents
+  des sorts cachaient ce qui était derrière. Ils ne cachent plus rien.
+- Les sorts touchent maintenant **toutes les créatures** (animaux et créatures du mod compris), pas seulement les monstres.
+  Restent protégés : les joueurs, les bêtes apprivoisées, les invocations, la monture, et les villageois et golems de fer
+  tant qu'ils ne t'attaquent pas.
+- **Pilier** : ne duplique plus les minerais (la matière vient toujours d'un bloc commun). Casser un bloc posé par un sort ne
+  donne plus rien, pour tous les sorts.
+- **Sables mouvants** : les créatures s'enfoncent vraiment dans le sol et étouffent. **Séisme** : une onde soulève le sol
+  en anneau et la caméra tremble. **Poing de roc** et **Pluie de stalactites** : dégâts de zone à l'impact.
+- **Courant** : vise enfin les leviers et boutons (petits blocs), et ouvre aussi les portes et trappes en fer.
+- **Croissance** : marche sur les anciennes plantes du mod (menthe, riz, gingembre...). **Pousse d'arbre** : marche avec
+  les pousses vanilla et celles du mod (la visée traversait les pousses).
+- **Mur de ronces** : 2 rangs de 13 blocs, 2 de haut. **Décharge** : plus forte, portée 6, l'arc saute sur 2 créatures.
+  **Champ statique** : zone bien plus grande. **Souffle du dragon** : plus de dégâts, et visible aussi en première personne.
+- **Chaleur intérieure** : aura de braises visible ; les créatures qui t'approchent prennent feu.
+- **Grande marée** : ne crée plus d'eau pour toujours (elle inondait le monde).
+- Effets visibles : vague faite de vraie eau animée, mur de flammes et souffle du dragon en vraies flammes, mains d'ombre
+  qui sortent du sol, feu follet et boule de foudre bien visibles en plein jour (avec des arcs électriques), ailes en plumes
+  bien placées dans le dos.
+- Plus épique : un cercle runique s'ouvre aux pieds à chaque sort, la caméra tremble pour les grands sorts, les météores et le titan.
+- **Grimoire** refait comme un vrai livre ouvert : rubans des éléments, sorts sur la page de gauche, détail du sort sur la page de droite
+  sous un cercle runique, roue sertie sous le livre. Molette ou flèches pour changer d'élément.
+- Météo et heure : Appel de la pluie, Colère du dieu dragon, Appel de la nuit et de l'aube marchent aussi dans les dimensions
+  du mod qui ont un ciel.
+- Pour les développeurs : `gradle runClient -Pessai=1` lance un essai visuel (le jeu lance chaque sort et prend des captures),
+  utilisé sur GitHub par « Essai visuel des sorts ».
+- Pousse d'arbre et Courant : plus besoin de viser au pixel près, une pousse ou un levier à moins de 2,5 blocs du regard est pris.
+- Double d'ombre : le double apparaît à côté de toi (il ne bouche plus la vue).
+- Grimoire : le cercle runique est bien transparent derrière le texte, le filet qui barrait la ligne d'affinité est retiré.
+
 
 ## Dragons : retours de test du 7 décembre, et icônes des onglets
 - **Dragon d'Eau** : la queue ondule maintenant de haut en bas (comme une baleine), à la nage, au repos, en rampant et en planant

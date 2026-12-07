@@ -28,6 +28,15 @@ public final class Commandes {
 		w.getServer().getCommandManager().handleCommand(src, commande);
 	}
 
+	/**
+	 * La météo : les autres dimensions (dont celles du mod) suivent la météo du monde normal, on la change donc là-bas.
+	 * Elle se voit partout où il y a un ciel.
+	 */
+	public static void meteo(ServerWorld w, String commande) {
+		ServerWorld monde = w.getServer().getWorld(net.minecraft.world.World.OVERWORLD);
+		executer(monde != null ? monde : w, commande);
+	}
+
 	@SubscribeEvent
 	public static void onCommandes(RegisterCommandsEvent e) {
 		e.getDispatcher().register(Commands.literal("magie").requires(s -> s.hasPermissionLevel(2)).then(Commands.literal("tout").executes(ctx -> {

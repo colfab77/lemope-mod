@@ -1,0 +1,84 @@
+name: Essai visuel des sorts
+
+# Lance un vrai client Minecraft (écran virtuel), ouvre un monde, lance chaque sort et prend des captures.
+# Les captures (réduites) sont écrites dans le journal, entre des repères CAPTURE_DEBUT / CAPTURE_FIN.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'src/main/java/net/mcreator/lemopemod/magie/**'
+      - 'src/main/resources/assets/lemopemodv2/textures/entities/magie/**'
+      - '.github/workflows/essai-visuel.yml'
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '8'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '7.6.4'
+      - name: Outils (écran virtuel, rendu logiciel)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri > /dev/null
+          pip install pillow > /dev/null
+      - name: Créer le monde avec un serveur
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          printf 'online-mode=false\nlevel-seed=1\nlevel-type=flat\nspawn-protection=0\nview-distance=4\n' > run/server.properties
+          (gradle runServer --no-daemon > serveur.log 2>&1 &)
+          for i in $(seq 1 240); do grep -q 'Done (' serveur.log && break; sleep 3; done
+          grep -q 'Done (' serveur.log || { tail -80 serveur.log; exit 1; }
+          pkill -f 'net.minecraftforge.userdev.LaunchTesting' || pkill -f java || true
+          sleep 15
+          mkdir -p run/saves
+          rm -rf run/saves/essai
+          cp -r run/world run/saves/essai
+          printf 'tutorialStep:none\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:6\nguiScale:2\nskipMultiplayerWarning:true\njoinedFirstServer:true\nfullscreen:false\nmaxFps:30\nlang:en_us\n' > run/options.txt
+      - name: Lancer le client et les sorts
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          MESA_GL_VERSION_OVERRIDE: '3.3COMPAT'
+        run: |
+          Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
+          export DISPLAY=:99
+          sleep 2
+          (timeout 2400 gradle runClient --no-daemon -Pessai=1 > client.log 2>&1; echo "client fini $?" >> client.log) &
+          for i in $(seq 1 800); do grep -q 'ESSAI FIN\|client fini' client.log && break; grep -q 'Minecraft Crash Report\|has crashed' client.log && break; sleep 3; done
+          sleep 10
+          grep -A40 "Minecraft Crash Report\|Rendering entity in world" client.log | head -120 || true
+          grep -n "ESSAI\|Exception\|ERROR\]" client.log | grep -v "BiomeGenerationSettings\|recettepoussepalmier\|deleted_mod_element\|JigsawPattern" | head -150
+          ls run/screenshots | head -300
+      - name: Captures dans le journal
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, glob, io, os
+          from PIL import Image
+          fichiers = sorted(glob.glob('run/screenshots/*_a.png'))
+          print('captures :', len(fichiers))
+          for a in fichiers:
+              autres = [a.replace('_a.png', '_b.png'), a.replace('_a.png', '_c.png')]
+              ims = [Image.open(x).convert('RGB') for x in [a] + autres if os.path.exists(x)]
+              w = 400
+              ims = [i.resize((w, int(i.height * w / i.width))) for i in ims]
+              out = Image.new('RGB', (w * len(ims), ims[0].height))
+              for k, i in enumerate(ims):
+                  out.paste(i, (k * w, 0))
+              buf = io.BytesIO()
+              out.save(buf, 'JPEG', quality=62)
+              nom = os.path.basename(a)[:-6]
+              print('CAPTURE_DEBUT', nom)
+              d = base64.b64encode(buf.getvalue()).decode()
+              for k in range(0, len(d), 900):
+                  print(d[k:k + 900])
+              print('CAPTURE_FIN', nom)
+          PY

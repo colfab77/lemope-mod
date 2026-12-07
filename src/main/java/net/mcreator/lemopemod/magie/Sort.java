@@ -42,7 +42,7 @@ public enum Sort {
 	// ---------------------------------------------------------------- FEU
 	ETINCELLE(Element.FEU, "Étincelle", 5, 0.5F, 0, "Allume à distance : feu de camp, TNT, portail du Nether. Brûle un peu le monstre visé."),
 	TRAIT_FLAMME(Element.FEU, "Trait de flamme", 12, 1F, 0, "Une boule de feu."),
-	CHALEUR(Element.FEU, "Chaleur intérieure", 15, 30F, 0, "Fait fondre neige et glace autour de toi, et réchauffe pendant 3 minutes."),
+	CHALEUR(Element.FEU, "Chaleur intérieure", 15, 30F, 0, "Une aura de braises : la neige et la glace fondent, et les créatures qui t'approchent prennent feu (3 minutes)."),
 	MUR_FLAMMES(Element.FEU, "Mur de flammes", 35, 12F, 0, "Une ligne de feu brûle ce qui la traverse (ne brûle pas les blocs)."),
 	FORGE_ARDENTE(Element.FEU, "Forge ardente", 30, 5F, 1, "Cuit d'un coup ce que tu tiens en main (8 aliments ou minerais)."),
 	PEAU_BRAISE(Element.FEU, "Peau de braise", 45, 40F, 0, "30 s : tu ne crains pas le feu et ceux qui te frappent brûlent."),

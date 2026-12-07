@@ -23,6 +23,11 @@ minecraft {
         client {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'info'
+            // essai visuel automatique des sorts (GitHub) : gradle runClient -Pessai=1
+            if (project.hasProperty('essai')) {
+                property 'lemope.essai', '1'
+                property 'lemope.essai.sorts', project.findProperty('sorts') ?: ''
+            }
             mods { lemopemodv2 { source sourceSets.main } }
         }
         server {
