@@ -75,7 +75,7 @@ public final class Ctx {
 	}
 
 	/**
-	 * Le bloc visé qui convient (levier, pousse...), avec de la marge : si le regard le frôle à moins de 2 blocs, on le prend quand même.
+	 * Le bloc visé qui convient (levier, pousse...), avec de la marge : si le regard le frôle à moins de 2,5 blocs, on le prend quand même.
 	 * C'est plus agréable que de devoir viser un bouton au pixel près.
 	 */
 	@Nullable
@@ -87,7 +87,7 @@ public final class Ctx {
 		double lim = r != null ? Math.min(portee, a.distanceTo(r.getHitVec()) + 1.5) : portee;
 		Vector3d b = a.add(d.scale(lim));
 		BlockPos meilleur = null;
-		double score = 4.0; // 2 blocs d'écart au plus (au carré)
+		double score = 6.25; // 2,5 blocs d'écart au plus (au carré)
 		for (BlockPos q : BlockPos.getAllInBoxMutable(new BlockPos(Math.min(a.x, b.x) - 2, Math.min(a.y, b.y) - 2, Math.min(a.z, b.z) - 2),
 				new BlockPos(Math.max(a.x, b.x) + 2, Math.max(a.y, b.y) + 2, Math.max(a.z, b.z) + 2))) {
 			Vector3d c = new Vector3d(q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5);
