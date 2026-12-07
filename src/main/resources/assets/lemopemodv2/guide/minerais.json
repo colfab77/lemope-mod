@@ -1,0 +1,93 @@
+{
+  "titre": "Minerais",
+  "couleur": "#B7D4EE",
+  "icone": "lingot_mithril",
+  "pages": [
+    {
+      "titre": "Minerais et métaux",
+      "texte": [
+        "Sous la pierre dorment des métaux que seuls les nains connaissaient.",
+        "",
+        "Fonds le métal brut au four pour faire des lingots. 9 lingots ou gemmes = 1 bloc."
+      ]
+    },
+    {
+      "titre": "Le mithril",
+      "texte": "Il ne fond pas au four.\n§lClic droit sur un nain§r avec le mithril brut : il garde une taxe (30 %) et te rend des lingots.\nChaque échange gagne la confiance du clan, et la taxe baisse.\n§8Tuer un nain : -10 confiance.",
+      "ancres": [
+        "mithril_brut",
+        "lingot_mithril"
+      ],
+      "objets": [
+        "mithril_brut",
+        "lingot_mithril",
+        "minerai_mithril"
+      ]
+    },
+    {
+      "titre": "Métaux communs",
+      "texte": "§lÉtain§r : partout, peu profond.\n§lArgent§r : sous y 40, contre loups-garous et vampires.\n§lOrichalque§r : sous y 48.\n§lPlatine§r : sous y 24.",
+      "objets": [
+        "lingot_etain",
+        "lingot_argent",
+        "lingot_orichalque",
+        "lingot_platine"
+      ]
+    },
+    {
+      "titre": "Métaux rares",
+      "texte": "§lFerrocendre§r : sous y 16.\n§lIthildin§r : montagnes et taïgas, il brille.\n§lLihrium§r : sous les mers et rivières.\n§lIridium§r : sous y 16, très rare.",
+      "objets": [
+        "lingot_ferrocendre",
+        "lingot_ithildin",
+        "lingot_lihrium",
+        "lingot_iridium"
+      ]
+    },
+    {
+      "titre": "Adamantium",
+      "texte": "Le métal le plus dur du monde, tout au fond (sous y 12).\n§cPioche en netherite obligatoire.",
+      "ancres": [
+        "lingot_adamantium"
+      ],
+      "objets": [
+        "lingot_adamantium",
+        "minerai_adamantium"
+      ]
+    },
+    {
+      "titre": "Gemmes",
+      "texte": "§lSaphir§r : sous y 30.\n§lSombrelite§r : tout au fond, sous y 10.\n§lAmbrefeu§r : dans le Nether.\n§lAetherium§r : dans l'End.",
+      "objets": [
+        "saphir",
+        "sombrelite",
+        "ambrefeu",
+        "aetherium"
+      ]
+    },
+    {
+      "titre": "Pierre-runique",
+      "texte": "Donne des éclats runiques, la base des futures runes des nains.\n§8Sous y 40.",
+      "ancres": [
+        "eclat_runique"
+      ],
+      "objets": [
+        "eclat_runique",
+        "minerai_pierre_runique"
+      ]
+    },
+    {
+      "titre": "Pyrocharbon et soufre",
+      "texte": "§lPyrocharbon§r : brûle 4 fois plus que le charbon.\n§lSoufre§r (Nether) + charbon = 2 poudres à canon.",
+      "ancres": [
+        "pyrocharbon",
+        "soufre"
+      ],
+      "objets": [
+        "pyrocharbon",
+        "soufre",
+        "minecraft:gunpowder"
+      ]
+    }
+  ]
+}

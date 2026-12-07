@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:bloc_iridium"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:lingot_iridium",
+    "count": 9
+  }
+}

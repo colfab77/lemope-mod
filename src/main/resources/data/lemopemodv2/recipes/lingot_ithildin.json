@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:ithildin_brut"
+  },
+  "result": "lemopemodv2:lingot_ithildin",
+  "experience": 1.2,
+  "cookingtime": 200
+}

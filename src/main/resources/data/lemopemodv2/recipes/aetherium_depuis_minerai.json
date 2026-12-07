@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_aetherium"
+  },
+  "result": "lemopemodv2:aetherium",
+  "experience": 1.5,
+  "cookingtime": 200
+}

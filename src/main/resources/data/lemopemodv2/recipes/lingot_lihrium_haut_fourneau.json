@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "lemopemodv2:lihrium_brut"
+  },
+  "result": "lemopemodv2:lingot_lihrium",
+  "experience": 0.9,
+  "cookingtime": 100
+}

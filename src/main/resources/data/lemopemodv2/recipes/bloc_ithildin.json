@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lemopemodv2:lingot_ithildin"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:bloc_ithildin"
+  }
+}
