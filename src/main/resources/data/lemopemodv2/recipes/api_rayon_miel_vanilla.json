@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "tag": "lemopemodv2:rayons"
+    }
+  },
+  "result": {
+    "item": "minecraft:honeycomb_block",
+    "count": 1
+  }
+}

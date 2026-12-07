@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  T",
+    " B ",
+    "B  "
+  ],
+  "key": {
+    "T": {
+      "item": "lemopemodv2:toile_lin"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:filet_insectes",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "lemopemodv2:rayons"
+    },
+    {
+      "tag": "lemopemodv2:rayons"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:cire_abeille",
+    "count": 1
+  }
+}

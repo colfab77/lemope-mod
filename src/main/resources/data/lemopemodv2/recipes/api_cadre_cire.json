@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BCB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "item": "lemopemodv2:cire_abeille"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cadre_cire",
+    "count": 1
+  }
+}

@@ -1120,3 +1120,16 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   engrais du mod (améliore les qualités), poudre d'os, tuteurs, graines. Les outils s'usent.
 - Les tuteurs ne se perdent plus à la récolte (ils restaient, ou tombaient dans le sac).
 - Accroupi + coup sur le totem : le détruire (la réserve tombe, le fermier n'a plus de champ).
+## Apiculture, herbier illustré et alambic réparé
+
+- **Alambic d'herboriste** : il a enfin sa fenêtre (plantes, fioles vides, essences), une cuve visible et un voyant de chaleur.
+  Chauffé par tout feu, feu de camp allumé, lave, magma ou four allumé (aussi à travers une dalle ou une grille).
+  Toutes les fleurs (vanilla et du mod) donnent une essence. Les entonnoirs marchent.
+- **Ruche d'herboriste** façon Forestry : reine + mâle attrapés au **filet à insectes**, 15 espèces selon la région
+  (prés, forêt, neiges, désert, jungle, marais, sanctuaire verdoyant, Nether, bourdon, papillon, ver à soie, luciole...)
+  et 3 croisements (arcanique, impériale, draconique). Climat, humidité, heure, pluie, entrée dégagée, fleurs (quantité et
+  variété) et ruches voisines changent la production. Cadres, rayons, 7 miels, cire, gelée royale, soie, écailles, poussière de luciole.
+  Les insectes pollinisent les cultures et ressèment les fleurs.
+- Les fleurs du mod (iris, hibiscus, plumbago, aval vivant, fleurs du sanctuaire...) comptent comme fleurs pour les ruches
+  du mod **et** pour les abeilles de Minecraft.
+- **Herbier** : vrai livre illustré, onglets Plantes et Insectes, fiche de chaque découverte.

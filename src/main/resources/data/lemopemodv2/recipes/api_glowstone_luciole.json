@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "lemopemodv2:poussiere_luciole"
+    }
+  },
+  "result": {
+    "item": "minecraft:glowstone_dust",
+    "count": 1
+  }
+}
