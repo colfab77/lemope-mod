@@ -49,6 +49,7 @@ public final class MagieClient {
 	}
 
 	public static void init() {
+		EssaiVisuel.init();
 		java.util.Arrays.fill(etat.roue, -1);
 		toucheRoue = new KeyBinding("key.lemopemodv2.roue_magie", GLFW.GLFW_KEY_Z, "key.categories.lemope");
 		toucheLancer = new KeyBinding("key.lemopemodv2.lancer_sort", GLFW.GLFW_KEY_C, "key.categories.lemope");

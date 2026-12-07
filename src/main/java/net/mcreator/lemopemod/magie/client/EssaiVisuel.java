@@ -1,0 +1,149 @@
+package net.mcreator.lemopemod.magie.client;
+
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.client.event.GuiScreenEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.util.ScreenShotHelper;
+import net.minecraft.server.integrated.IntegratedServer;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.client.gui.widget.button.Button;
+import net.minecraft.client.gui.widget.Widget;
+import net.minecraft.client.gui.screen.MainMenuScreen;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.magie.Sort;
+
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ * Essai visuel automatique (seulement si le jeu est lancé avec -Dlemope.essai=1, sur GitHub) :
+ * ouvre le monde « essai », lance chaque sort devant quelques créatures et prend des captures d'écran.
+ * Sert à vérifier les effets des sorts sans joueur. Ne fait rien en jeu normal.
+ */
+@OnlyIn(Dist.CLIENT)
+public final class EssaiVisuel {
+	private EssaiVisuel() {
+	}
+
+	private static boolean lance, pret;
+	private static int attente, etape, tic;
+	private static final List<Sort> SORTS = new ArrayList<>();
+	private static final int DUREE = 60;
+
+	public static void init() {
+		if (!"1".equals(System.getProperty("lemope.essai")))
+			return;
+		String liste = System.getProperty("lemope.essai.sorts", "");
+		for (Sort s : Sort.TOUS)
+			if (liste.isEmpty() || (("," + liste + ",").contains("," + s.name().toLowerCase() + ",")))
+				SORTS.add(s);
+		MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+		log("essai visuel actif : " + SORTS.size() + " sorts");
+	}
+
+	private static void log(String m) {
+		org.apache.logging.log4j.LogManager.getLogger("lemope-essai").info("ESSAI " + m);
+	}
+
+	/** Les écrans d'avertissement (réglages expérimentaux) : on continue sans sauvegarde. */
+	@SubscribeEvent
+	public static void onEcran(GuiScreenEvent.InitGuiEvent.Post e) {
+		if (pret)
+			return;
+		StringBuilder sb = new StringBuilder();
+		Button choisi = null;
+		for (Widget w : e.getWidgetList()) {
+			if (!(w instanceof Button))
+				continue;
+			String t = w.getMessage().getString();
+			sb.append(" [").append(t).append("]");
+			String l = t.toLowerCase();
+			if (choisi == null && (l.contains("know") || l.contains("proceed") || l.equals("load") || l.contains("only load") || l.contains("just load")))
+				choisi = (Button) w;
+		}
+		log("ecran " + e.getGui().getClass().getSimpleName() + sb);
+		if (lance && choisi != null) {
+			log("clic sur " + choisi.getMessage().getString());
+			final Button b = choisi;
+			Minecraft.getInstance().enqueue(b::onPress);
+		}
+	}
+
+	private static void cmd(IntegratedServer s, String c) {
+		s.execute(() -> s.getCommandManager().handleCommand(s.getCommandSource(), c));
+	}
+
+	@SubscribeEvent
+	public static void onTick(TickEvent.ClientTickEvent e) {
+		if (e.phase != TickEvent.Phase.END)
+			return;
+		Minecraft mc = Minecraft.getInstance();
+		if (!lance) {
+			if (mc.currentScreen instanceof MainMenuScreen && ++attente > 40) {
+				lance = true;
+				log("ouverture du monde essai");
+				mc.loadWorld("essai");
+			}
+			return;
+		}
+		IntegratedServer s = mc.getIntegratedServer();
+		if (mc.player == null || mc.world == null || s == null)
+			return;
+		if (!pret) {
+			pret = true;
+			attente = 0;
+			log("monde ouvert");
+			return;
+		}
+		attente++;
+		if (attente == 20) {
+			for (String c : new String[]{"gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "gamerule doMobSpawning false",
+					"gamerule sendCommandFeedback false", "time set 6000", "weather clear", "gamemode creative @a",
+					"fill -24 99 -24 24 99 24 minecraft:grass_block", "fill -24 100 -24 24 116 24 minecraft:air", "fill 8 99 -6 12 99 -2 minecraft:water",
+					"fill -12 99 -6 -8 99 -2 minecraft:sand", "setblock 3 100 4 minecraft:oak_sapling", "setblock -3 100 4 minecraft:wheat",
+					"setblock 4 100 3 minecraft:lever[face=floor]", "execute as @a run magie tout", "tp @a 0 100 0 0 15"})
+				cmd(s, c);
+			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_BACK);
+			return;
+		}
+		if (attente < 140)
+			return;
+		if (etape >= SORTS.size()) {
+			if (tic++ == 40) {
+				log("FIN");
+				mc.shutdown();
+			}
+			return;
+		}
+		Sort sort = SORTS.get(etape);
+		String nom = sort.name().toLowerCase();
+		if (tic == 0) {
+			for (String c : new String[]{"kill @e[type=lemopemodv2:sort_elementaire]", "kill @e[type=!minecraft:player]", "magie recharge", "effect clear @a",
+					"tp @a 0 100 0 0 15", "summon minecraft:zombie 0 100 7 {NoAI:1b,PersistenceRequired:1b}",
+					"summon minecraft:cow 2.5 100 6 {NoAI:1b,PersistenceRequired:1b}", "summon minecraft:skeleton -2.5 100 6 {NoAI:1b,PersistenceRequired:1b}",
+					"setblock 3 100 4 minecraft:oak_sapling", "setblock -3 100 4 minecraft:wheat[age=1]"})
+				cmd(s, c.startsWith("magie") ? "execute as @a run " + c : c);
+			mc.player.rotationYaw = 0;
+			mc.player.rotationPitch = 15;
+		}
+		if (tic == 6) {
+			cmd(s, "execute as @a at @a run magie lancer " + nom);
+			log("lance " + nom);
+		}
+		if (tic == 6 + 12 || tic == 6 + 40) {
+			String f = String.format("%02d_%s_%s", etape, nom, tic < 30 ? "a" : "b");
+			ScreenShotHelper.saveScreenshot(mc.gameDir, f + ".png", mc.getMainWindow().getFramebufferWidth(), mc.getMainWindow().getFramebufferHeight(),
+					mc.getFramebuffer(), m -> {
+					});
+		}
+		if (++tic >= DUREE) {
+			tic = 0;
+			etape++;
+		}
+	}
+}
