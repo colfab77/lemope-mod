@@ -1083,6 +1083,28 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Outils : `outils/elfes/` (modèles, textures, animations, aperçus).
 
 
+## Dragons : retours de test du 7 décembre, et icônes des onglets
+- **Dragon d'Eau** : la queue ondule maintenant de haut en bas (comme une baleine), à la nage, au repos, en rampant et en planant
+  (avant : de gauche à droite comme un poisson). Généré par `outils/dragons/anim_eau.py`.
+- **Dragon d'Acier, ailes-rasoirs** : en vol, le bord de ses ailes déployées (jusqu'à 6 blocs de chaque côté) tranche ce qu'il touche.
+  Les dégâts suivent sa vitesse réelle (même quand c'est le cavalier qui pilote) : 3 au ralenti, jusqu'à 32 à pleine vitesse.
+  La victime est projetée vers l'extérieur de l'aile ; étincelles au bout des ailes quand il va vite.
+- **Crachats de tous les dragons** (Feu, Glace, Eau, Sable, Doré, Simoun, Vouivre, Wyverne, et le dragon royal monture) :
+  le jet porte 15 blocs plus loin, et il est plus large (la zone touchée grandit plus vite avec la distance).
+- **Onglets du mode créatif** : nouvelles icônes dessinées (têtes) pour Kobolds, Nains, Porcins, Cours félines, Elfes de la Sylve,
+  Grues de lumière et Troupe flamboyante (avant : des objets de Minecraft).
+
+## Elfes : œufs d'apparition et Arc de la Sylve à glyphes
+- Les œufs d'apparition des elfes et de la biche ont maintenant leur texture (il manquait leurs modèles d'objet).
+- Arc de la Sylve (onglet Elfes de la Sylve) : un arc dans lequel on grave jusqu'à 3 glyphes. Chaque flèche porte leurs effets.
+  Graver : l'arc en main, un glyphe dans l'autre main, Maj + clic droit. Retirer le dernier : Maj + clic droit, autre main vide.
+  Deux fois le même glyphe = effet plus fort.
+- 8 glyphes : Ronce (poison, lenteur), Racines (cloue au sol), Floraison (fait pousser les plantes où la flèche tombe),
+  Éclat (+2 flèches en éventail), Luciole (fait briller les créatures autour), Bourrasque (projette), Sève (te soigne), Spores (nuage empoisonné).
+- Recettes : arc = arc + 2 feuilles + 3 ficelles ; glyphe vierge (x2) = émeraude + 4 feuilles ; chaque glyphe = glyphe vierge + baies sucrées,
+  bûche de chêne, poudre d'os, silex, poudre de glowstone, plume, fiole de miel ou champignon brun.
+- Les Sentinelles laissent parfois un glyphe ; la Dame de la Sylve laisse son arc et deux glyphes.
+
 ## Squelette fermier : totem fantôme, retour après la mort, plan du champ
 - Le totem n'est plus un pilier d'os + crâne : c'est un crâne fantôme (hologramme d'âme bleu-vert) qui flotte au centre du champ,
   avec un cercle runique au sol et un fin rayon d'âme. Les anciens totems en blocs sont remplacés tout seuls.

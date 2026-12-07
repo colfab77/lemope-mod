@@ -22,7 +22,7 @@ public class ElfesSylveItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(Items.OAK_SAPLING);
+				return new ItemStack(IconesOnglets.elfes != null ? IconesOnglets.elfes : Items.OAK_SAPLING);
 			}
 		};
 	}

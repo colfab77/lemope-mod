@@ -22,7 +22,7 @@ public class ClanNainsItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(Items.NETHERITE_PICKAXE);
+				return new ItemStack(IconesOnglets.nains != null ? IconesOnglets.nains : Items.NETHERITE_PICKAXE);
 			}
 		};
 	}
