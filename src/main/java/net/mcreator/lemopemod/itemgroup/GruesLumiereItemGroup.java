@@ -22,7 +22,7 @@ public class GruesLumiereItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(Items.GOLD_INGOT);
+				return new ItemStack(IconesOnglets.grues != null ? IconesOnglets.grues : Items.GOLD_INGOT);
 			}
 		};
 	}

@@ -22,7 +22,7 @@ public class TroupeFlamboyanteItemGroup extends Lemopemodv2ModElements.ModElemen
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(Items.BLAZE_POWDER);
+				return new ItemStack(IconesOnglets.flamboyants != null ? IconesOnglets.flamboyants : Items.BLAZE_POWDER);
 			}
 		};
 	}
