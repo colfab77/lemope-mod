@@ -423,8 +423,58 @@ public final class MagieJoueur {
 		d.put("recharges", r);
 		ajouterMaitrise(p, s.element);
 		p.swingArm(net.minecraft.util.Hand.MAIN_HAND);
+		flourish(p, s, f);
 		synchroniser(p);
 		return true;
+	}
+
+	/** Le geste du lanceur : un cercle runique s'ouvre à ses pieds, sa main crépite ; les grands sorts font trembler le sol. */
+	private static void flourish(ServerPlayerEntity p, Sort s, float f) {
+		net.minecraft.world.server.ServerWorld w = p.getServerWorld();
+		int rang = s.rang();
+		SortEntity e = SortEntity.creer(w, Sort.de(s.element, 0), SortEntity.CERCLE, p.getPosX(), p.getPosY() + 0.04, p.getPosZ(), 1.1F + rang * 0.6F,
+				14 + rang * 6).lancePar(p, f);
+		w.addEntity(e);
+		net.minecraft.util.math.vector.Vector3d main = p.getEyePosition(1F).add(p.getLookVec().scale(0.7)).add(0, -0.3, 0);
+		net.minecraft.particles.IParticleData part;
+		switch (s.element) {
+			case EAU :
+				part = net.minecraft.particles.ParticleTypes.SPLASH;
+				break;
+			case AIR :
+				part = net.minecraft.particles.ParticleTypes.CLOUD;
+				break;
+			case FEU :
+				part = net.minecraft.particles.ParticleTypes.FLAME;
+				break;
+			case OBSCUR :
+				part = net.minecraft.particles.ParticleTypes.SMOKE;
+				break;
+			case LUMIERE :
+				part = net.minecraft.particles.ParticleTypes.END_ROD;
+				break;
+			case PLANTE :
+				part = net.minecraft.particles.ParticleTypes.HAPPY_VILLAGER;
+				break;
+			case GLACE :
+				part = net.minecraft.particles.ParticleTypes.ITEM_SNOWBALL;
+				break;
+			default :
+				part = net.minecraft.particles.ParticleTypes.ENCHANTED_HIT;
+				break;
+		}
+		w.spawnParticle(part, main.x, main.y, main.z, 6 + rang * 6, 0.15, 0.15, 0.15, 0.04);
+		w.spawnParticle(net.minecraft.particles.ParticleTypes.ENCHANT, p.getPosX(), p.getPosY() + 0.3, p.getPosZ(), 10 + rang * 15, 0.6, 0.2, 0.6, 0.6);
+		if (rang >= 2)
+			MagieReseau.envoyerSecousse(w, p.getPositionVec(), rang == 3 ? 48 : 16, rang == 3 ? 40 : 12, rang == 3 ? 1.2F : 0.35F);
+		if (rang == 3) {
+			w.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), net.minecraft.util.SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL,
+					net.minecraft.util.SoundCategory.PLAYERS, 2F, 0.5F);
+			w.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), net.minecraft.util.SoundEvents.BLOCK_END_PORTAL_SPAWN,
+					net.minecraft.util.SoundCategory.PLAYERS, 0.6F, 1.4F);
+		} else
+			w.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), net.minecraft.util.SoundEvents.ENTITY_EVOKER_CAST_SPELL,
+					net.minecraft.util.SoundCategory.PLAYERS, 0.35F, 1.4F + w.rand.nextFloat() * 0.3F);
 	}
 
 	// ------------------------------------------------------------------ synchro

@@ -187,6 +187,7 @@ public final class SortsTick {
 					c.repousser(x, v, 1.2, 0.5);
 				}
 				w.spawnParticle(ParticleTypes.EXPLOSION_EMITTER, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+				MagieReseau.envoyerSecousse(w, v, 40, 25, e.taille() > 1.2F ? 1.3F : 0.6F);
 				w.spawnParticle(ParticleTypes.FLAME, v.x, v.y + 0.5, v.z, 80, 1.5, 0.6, 1.5, 0.15);
 				w.spawnParticle(ParticleTypes.LAVA, v.x, v.y + 0.5, v.z, 20, 1, 0.5, 1, 0.1);
 				w.playSound(null, v.x, v.y, v.z, SoundEvents.ENTITY_GENERIC_EXPLODE, SoundCategory.PLAYERS, 2F, 0.7F);
@@ -718,6 +719,7 @@ public final class SortsTick {
 					}
 					c.w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, e.bloc()), coup.x, coup.y + 0.2, coup.z, 60, 2, 0.2, 2, 0.3);
 					c.w.spawnParticle(ParticleTypes.EXPLOSION, coup.x, coup.y + 0.5, coup.z, 3, 1, 0.2, 1, 0);
+					MagieReseau.envoyerSecousse(c.w, coup, 24, 12, 0.7F);
 					c.son(SoundEvents.ENTITY_GENERIC_EXPLODE, coup, 1.5F, 0.5F);
 				});
 				c.son(SoundEvents.ENTITY_IRON_GOLEM_ATTACK, v, 2F, 0.4F);
