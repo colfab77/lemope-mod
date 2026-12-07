@@ -41,6 +41,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.AreaEffectCloudEntity;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemModelsProperties;
+import net.minecraft.item.IItemPropertyGetter;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 
 import net.mcreator.lemopemod.itemgroup.ElfesSylveItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
@@ -351,14 +353,22 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 	// ------------------------------------------------------------------ rendu : l'arc se tend comme un arc normal
 	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 	public static class Client {
+		/** ItemModelsProperties.registerProperty n'est pas public avec ces noms : on passe par la reflexion. */
+		private static void propriete(String nom, IItemPropertyGetter g) {
+			try {
+				java.lang.reflect.Method m = ObfuscationReflectionHelper.findMethod(ItemModelsProperties.class, "func_239418_a_", Item.class,
+						ResourceLocation.class, IItemPropertyGetter.class);
+				m.invoke(null, arc, new ResourceLocation(nom), g);
+			} catch (Exception ex) {
+				org.apache.logging.log4j.LogManager.getLogger().warn("Arc de la Sylve : propriete " + nom + " non enregistree", ex);
+			}
+		}
+
 		@SubscribeEvent
 		public static void proprietes(FMLClientSetupEvent event) {
 			event.enqueueWork(() -> {
-				ItemModelsProperties.func_239418_a_(arc, new ResourceLocation("pull"), (s, w, e) -> e == null || e.getActiveItemStack() != s
-						? 0F
-						: (s.getUseDuration() - e.getItemInUseCount()) / 20F);
-				ItemModelsProperties.func_239418_a_(arc, new ResourceLocation("pulling"),
-						(s, w, e) -> e != null && e.isHandActive() && e.getActiveItemStack() == s ? 1F : 0F);
+				propriete("pull", (s, w, e) -> e == null || e.getActiveItemStack() != s ? 0F : (s.getUseDuration() - e.getItemInUseCount()) / 20F);
+				propriete("pulling", (s, w, e) -> e != null && e.isHandActive() && e.getActiveItemStack() == s ? 1F : 0F);
 			});
 		}
 	}
