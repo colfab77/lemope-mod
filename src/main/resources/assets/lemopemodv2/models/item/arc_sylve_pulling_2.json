@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "lemopemodv2:items/arc_sylve_pulling_2"
+  }
+}
