@@ -72,7 +72,7 @@ public class RoueMagieScreen extends Screen {
 
 	@Override
 	public void render(MatrixStack ms, int mx, int my, float pt) {
-		int cx = width / 2, cy = height / 2, r = 72, t = 18;
+		int cx = width / 2, cy = height / 2, r = 82, t = 18;
 		double dx = mx - cx, dy = my - cy;
 		vise = -1;
 		if (dx * dx + dy * dy > 20 * 20) {

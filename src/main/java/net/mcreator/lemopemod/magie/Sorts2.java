@@ -183,7 +183,7 @@ public final class Sorts2 {
 				return true;
 			}
 			case SOUFFLE_DRAGON : {
-				SortEntity e = c.ajouter(SortEntity.SOUFFLE, c.p.getPositionVec(), 7F * Math.min(1.3F, c.f), 60);
+				SortEntity e = c.ajouter(SortEntity.SOUFFLE, c.p.getPositionVec(), 14F * Math.min(1.3F, c.f), 70);
 				e.suivre(c.p);
 				c.son(SoundEvents.ENTITY_ENDER_DRAGON_SHOOT, c.oeil(), 1F, 1.2F);
 				return true;
