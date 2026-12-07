@@ -239,6 +239,13 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 		boolean feu = s == Sort.METEORE || s == Sort.COEUR_VOLCAN || s == Sort.TRAIT_FLAMME;
 		float k = s == Sort.METEORE || s == Sort.COEUR_VOLCAN ? taille * 1.6F : taille;
 		ms.translate(0, k / 2, 0);
+		// une vraie flamme au cœur (avant de prendre les autres tampons : un tampon ne se garde pas d'un dessin à l'autre)
+		if (s == Sort.TRAIT_FLAMME || s == Sort.METEORE) {
+			ms.push();
+			ms.rotate(Vector3f.YP.rotationDegrees(t * 30));
+			bloc(ms, buf, Blocks.FIRE.getDefaultState(), 0, -k, 0, k * 2F, k * 2F, k * 2F, PLEIN);
+			ms.pop();
+		}
 		IVertexBuilder coeur = buf.getBuffer(MagieRendus.voile(COEUR));
 		if (s == Sort.LUEUR) {
 			// le feu follet : un cœur doré bien visible, même en plein jour, et un halo qui palpite
@@ -249,12 +256,6 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			face(ms, h, 1.3F * p, 0, 1F, 0.8F, 0.4F, a);
 			face(ms, h, 0.6F, t * 3, 1F, 1F, 0.8F, a);
 			return;
-		}
-		if (s == Sort.TRAIT_FLAMME || s == Sort.METEORE) {
-			ms.push();
-			ms.rotate(Vector3f.YP.rotationDegrees(t * 30));
-			bloc(ms, buf, Blocks.FIRE.getDefaultState(), 0, -k, 0, k * 2F, k * 2F, k * 2F, PLEIN);
-			ms.pop();
 		}
 		if (feu) {
 			face(ms, coeur, k * 0.75F, t * 4, 1F, 0.55F, 0.1F, a);
@@ -532,7 +533,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			for (int k = 0; k < prof.length - 1; k++) {
 				float ya = prof[k][0] + o0, yb = prof[k + 1][0] + o0, yc = prof[k + 1][0] + o1, yd = prof[k][0] + o1;
 				float za = prof[k][1], zb = prof[k + 1][1];
-				float al = a * (k < 3 ? 0.85F : 0.7F);
+				float al = Math.min(1F, a * (k < 3 ? 1F : 0.92F));
 				quad(vb, m, new float[]{x0, ya, za}, new float[]{x1, yd, za}, new float[]{x1, yc, zb}, new float[]{x0, yb, zb}, k < 2 ? flot : eau, R, G, B,
 						al, al);
 			}
