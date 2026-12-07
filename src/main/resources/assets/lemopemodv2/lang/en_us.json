@@ -1106,5 +1106,15 @@
   "item.lemopemodv2.elfe_dame_spawn_egg": "Oeuf d'apparition : La Dame de la Sylve",
   "entity.lemopemodv2.biche_sylve": "Biche des Sylves",
   "item.lemopemodv2.biche_sylve_spawn_egg": "Oeuf d'apparition : Biche des Sylves",
-  "itemGroup.tabelfes_sylve": "Elfes de la Sylve"
+  "itemGroup.tabelfes_sylve": "Elfes de la Sylve",
+  "item.lemopemodv2.arc_sylve": "Arc de la Sylve",
+  "item.lemopemodv2.glyphe_vierge": "Glyphe vierge",
+  "item.lemopemodv2.glyphe_ronce": "Glyphe de la Ronce",
+  "item.lemopemodv2.glyphe_racines": "Glyphe des Racines",
+  "item.lemopemodv2.glyphe_floraison": "Glyphe de la Floraison",
+  "item.lemopemodv2.glyphe_eclat": "Glyphe de l'Éclat",
+  "item.lemopemodv2.glyphe_luciole": "Glyphe de la Luciole",
+  "item.lemopemodv2.glyphe_bourrasque": "Glyphe de la Bourrasque",
+  "item.lemopemodv2.glyphe_seve": "Glyphe de la Sève",
+  "item.lemopemodv2.glyphe_spores": "Glyphe des Spores"
 }
