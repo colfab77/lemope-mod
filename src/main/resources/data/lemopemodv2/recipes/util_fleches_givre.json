@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:arrow"
+    },
+    "B": {
+      "item": "lemopemodv2:petale_givre"
+    }
+  },
+  "result": {
+    "item": "minecraft:tipped_arrow",
+    "count": 8,
+    "nbt": "{Potion:\"minecraft:slowness\"}"
+  }
+}

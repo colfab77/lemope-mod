@@ -1196,3 +1196,11 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 ## Char des sables : siège à gauche, au centre ou à droite
 
 - Clic droit sur le char avec un **bâton** : le siège du pilote passe au centre, à gauche puis à droite. Le joueur (et donc sa caméra) est toujours assis sur le siège. Le pont avant est plus large pour porter les trois places. Pareil pour les chars pirates.
+
+## Nouvelles utilités pour des objets qui servaient peu (crafts)
+
+- 4 guano de rat + 1 charbon de bois → 2 poudres à canon.
+- Écailles de papillon → 2 colorants bleu clair ; pétale de givre → 2 colorants cyan ; pétale écarlate → 2 colorants rouges.
+- Pollen arcanique → 3 poudres d'os (engrais).
+- 2 cendres de dragon + 1 charbon → 3 boules de feu.
+- 8 flèches autour d'une baie de belladone → 8 flèches de poison ; autour d'un pétale de givre → 8 flèches de lenteur.
