@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_ambrefeu"
+  },
+  "result": "lemopemodv2:ambrefeu",
+  "experience": 1.0,
+  "cookingtime": 100
+}

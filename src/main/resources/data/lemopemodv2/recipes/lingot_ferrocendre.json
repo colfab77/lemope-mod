@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:ferrocendre_brut"
+  },
+  "result": "lemopemodv2:lingot_ferrocendre",
+  "experience": 1.0,
+  "cookingtime": 200
+}

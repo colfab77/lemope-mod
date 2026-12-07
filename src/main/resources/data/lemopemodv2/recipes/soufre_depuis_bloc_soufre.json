@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:bloc_soufre"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:soufre",
+    "count": 9
+  }
+}

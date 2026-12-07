@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_ithildin"
+  },
+  "result": "lemopemodv2:lingot_ithildin",
+  "experience": 1.2,
+  "cookingtime": 100
+}

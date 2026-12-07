@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:bloc_pierre_runique"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:eclat_runique",
+    "count": 9
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_pyrocharbon"
+  },
+  "result": "lemopemodv2:pyrocharbon",
+  "experience": 0.3,
+  "cookingtime": 200
+}

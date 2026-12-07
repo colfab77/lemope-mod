@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "lemopemodv2:minerai_soufre"
+  },
+  "result": "lemopemodv2:soufre",
+  "experience": 0.3,
+  "cookingtime": 100
+}

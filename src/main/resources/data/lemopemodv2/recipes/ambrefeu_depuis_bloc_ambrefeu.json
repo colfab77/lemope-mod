@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:bloc_ambrefeu"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:ambrefeu",
+    "count": 9
+  }
+}

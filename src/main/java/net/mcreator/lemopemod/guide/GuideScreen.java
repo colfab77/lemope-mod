@@ -406,16 +406,25 @@ public class GuideScreen extends Screen {
 	}
 
 	private int sommaire(MatrixStack ms, int x, int y, int mx, int my) {
+		// au-dela de 11 chapitres, lignes plus serrees (icones a 3/4) pour que tout tienne dans la page
+		int pas = data.chapitres.size() > 11 ? 12 : 14;
 		for (int i = 0; i < data.chapitres.size(); i++) {
 			GuideData.Chapitre c = data.chapitres.get(i);
 			if (i == chapitre)
 				continue;
-			objet(ms, GuideData.pile(c.icone), x, y, -1, -1);
-			boolean dessus = mx >= x && my >= y && mx < x + PAGE_W && my < y + 14;
-			font.drawString(ms, c.titre, x + 20, y + 4, dessus ? TITRE : ENCRE);
+			if (pas < 14) {
+				RenderSystem.pushMatrix();
+				RenderSystem.translatef(x + 2, y, 0);
+				RenderSystem.scalef(0.75F, 0.75F, 1F);
+				itemRenderer.renderItemAndEffectIntoGUI(GuideData.pile(c.icone), 0, 0);
+				RenderSystem.popMatrix();
+			} else
+				objet(ms, GuideData.pile(c.icone), x, y, -1, -1);
+			boolean dessus = mx >= x && my >= y && mx < x + PAGE_W && my < y + pas;
+			font.drawString(ms, c.titre, x + 20, y + pas / 2 - 3, dessus ? TITRE : ENCRE);
 			final int ci = i;
-			zones.add(new Zone(x, y, PAGE_W, 14, () -> aller(ci, 0, true)));
-			y += 14;
+			zones.add(new Zone(x, y, PAGE_W, pas, () -> aller(ci, 0, true)));
+			y += pas;
 		}
 		return y + 2;
 	}
