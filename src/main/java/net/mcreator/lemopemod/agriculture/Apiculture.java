@@ -137,7 +137,7 @@ public class Apiculture extends Lemopemodv2ModElements.ModElement {
 			TileEntity t = te(this);
 			data = !world.isRemote && t instanceof AlambicHerboristeBlock.TE ? ((AlambicHerboristeBlock.TE) t).data : new IntArray(5);
 			filtered(AlambicHerboristeBlock.TE.PLANTE, 30, 26, s -> Recettes.essence(s) != null);
-			filtered(AlambicHerboristeBlock.TE.FIOLE, 112, 18, s -> s.getItem() == Items.GLASS_BOTTLE);
+			filtered(AlambicHerboristeBlock.TE.FIOLE, 112, 18, Recettes::fiole);
 			output(AlambicHerboristeBlock.TE.SORTIE, 112, 50);
 			playerInventory(inv, 8, 100);
 			trackIntArray(data);

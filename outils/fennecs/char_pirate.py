@@ -64,7 +64,7 @@ def pirate(m, niveau=1):
     m.cube('mat', [-0.15, 50.0, -5.0], [0.3, 10.0, 12.0], 'p_flag')
     # ---------------------------------------------------------------- baliste et butin (deuxieme siege)
     if niveau >= 2:
-        z1 = SIEGE_Z + 8.0
+        z1 = base.PASSAGER_Z
         m.cube(c, [-3.4, 8.6, z1 - 2.4], [6.8, 1.4, 5.6], 's_leather')
         lame(m, c, [0, 9.8, z1 + 3.0], 6.4, 3.4, 1.0, 's_leather', rot=(-14, 0, 0))
         m.bone('baliste', c, [0, 9.0, z1 + 5.5])

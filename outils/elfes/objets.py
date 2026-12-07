@@ -131,9 +131,10 @@ def glyphe(nom):
 
 def main():
     os.makedirs(TEX, exist_ok=True)
-    arc().save(os.path.join(TEX, 'arc_sylve.png'))
+    # miroir gauche-droite : Minecraft attend l'arc comme celui de base (dos en haut a gauche), sinon il est tenu de travers
+    arc().transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(TEX, 'arc_sylve.png'))
     for i in range(3):
-        arc(i).save(os.path.join(TEX, 'arc_sylve_pulling_%d.png' % i))
+        arc(i).transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(TEX, 'arc_sylve_pulling_%d.png' % i))
     for n in RUNES:
         glyphe(n).save(os.path.join(TEX, 'glyphe_%s.png' % n))
     if len(sys.argv) > 1:
