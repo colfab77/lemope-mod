@@ -33,7 +33,7 @@ public final class EssaiVisuel {
 	private static boolean lance, pret;
 	private static int attente, etape, tic;
 	private static final List<Sort> SORTS = new ArrayList<>();
-	private static final int DUREE = 60;
+	private static final int DUREE = 66;
 
 	public static void init() {
 		if (!"1".equals(System.getProperty("lemope.essai")))
@@ -103,12 +103,11 @@ public final class EssaiVisuel {
 		attente++;
 		if (attente == 20) {
 			for (String c : new String[]{"gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "gamerule doMobSpawning false",
-					"gamerule sendCommandFeedback false", "time set 6000", "weather clear", "gamemode creative @a",
+					"gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "advancement grant @a everything", "recipe give @a *", "time set 6000", "weather clear", "gamemode creative @a",
 					"fill -24 99 -24 24 99 24 minecraft:grass_block", "fill -24 100 -24 24 116 24 minecraft:air", "fill 8 99 -6 12 99 -2 minecraft:water",
 					"fill -12 99 -6 -8 99 -2 minecraft:sand", "setblock 3 100 4 minecraft:oak_sapling", "setblock -3 100 4 minecraft:wheat",
 					"setblock 4 100 3 minecraft:lever[face=floor]", "execute as @a run magie tout", "tp @a 0 100 0 0 15"})
 				cmd(s, c);
-			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_BACK);
 			return;
 		}
 		if (attente < 140)
@@ -123,20 +122,27 @@ public final class EssaiVisuel {
 		Sort sort = SORTS.get(etape);
 		String nom = sort.name().toLowerCase();
 		if (tic == 0) {
+			mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+			String casque = "ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",Count:1b}]";
 			for (String c : new String[]{"kill @e[type=lemopemodv2:sort_elementaire]", "kill @e[type=!minecraft:player]", "magie recharge", "effect clear @a",
-					"tp @a 0 100 0 0 15", "summon minecraft:zombie 0 100 7 {NoAI:1b,PersistenceRequired:1b}",
-					"summon minecraft:cow 2.5 100 6 {NoAI:1b,PersistenceRequired:1b}", "summon minecraft:skeleton -2.5 100 6 {NoAI:1b,PersistenceRequired:1b}",
-					"setblock 3 100 4 minecraft:oak_sapling", "setblock -3 100 4 minecraft:wheat[age=1]"})
+					"time set 6000", "weather clear", "fill -24 99 -24 24 99 24 minecraft:grass_block", "fill -24 100 -24 24 116 24 minecraft:air",
+					"fill 8 99 -6 12 99 -2 minecraft:water", "fill -12 99 -6 -8 99 -2 minecraft:sand", "tp @a 0 100 0 0 5",
+					"summon minecraft:zombie 0 100 7 {NoAI:1b,PersistenceRequired:1b," + casque + "}",
+					"summon minecraft:cow 2.5 100 6 {NoAI:1b,PersistenceRequired:1b}",
+					"summon minecraft:skeleton -2.5 100 6 {NoAI:1b,PersistenceRequired:1b," + casque + "}",
+					"setblock 2 100 3 minecraft:oak_sapling", "setblock -2 100 3 minecraft:wheat[age=1]", "setblock 1 100 2 minecraft:lever[face=floor]"})
 				cmd(s, c.startsWith("magie") ? "execute as @a run " + c : c);
 			mc.player.rotationYaw = 0;
-			mc.player.rotationPitch = 15;
+			mc.player.rotationPitch = 5;
 		}
-		if (tic == 6) {
+		if (tic == 8) {
 			cmd(s, "execute as @a at @a run magie lancer " + nom);
 			log("lance " + nom);
 		}
-		if (tic == 6 + 12 || tic == 6 + 40) {
-			String f = String.format("%02d_%s_%s", etape, nom, tic < 30 ? "a" : "b");
+		if (tic == 8 + 34)
+			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_BACK);
+		if (tic == 8 + 12 || tic == 8 + 30 || tic == 8 + 44) {
+			String f = String.format("%02d_%s_%s", etape, nom, tic == 20 ? "a" : tic == 38 ? "b" : "c");
 			ScreenShotHelper.saveScreenshot(mc.gameDir, f + ".png", mc.getMainWindow().getFramebufferWidth(), mc.getMainWindow().getFramebufferHeight(),
 					mc.getFramebuffer(), m -> {
 					});

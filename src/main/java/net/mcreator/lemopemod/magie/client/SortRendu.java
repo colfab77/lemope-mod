@@ -119,6 +119,22 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 		ms.pop();
 	}
 
+	/** Une image du monde (eau, lave, feu...) prise dans l'atlas des blocs : elle est animée comme en jeu. */
+	private static net.minecraft.client.renderer.texture.TextureAtlasSprite sprite(String nom) {
+		return Minecraft.getInstance().getAtlasSpriteGetter(net.minecraft.inventory.container.PlayerContainer.LOCATION_BLOCKS_TEXTURE)
+				.apply(new ResourceLocation(nom));
+	}
+
+	/** Un quadrilatère quelconque (bas-gauche, bas-droite, haut-droite, haut-gauche) avec une image de l'atlas. */
+	private static void quad(IVertexBuilder b, Matrix4f m, float[] p0, float[] p1, float[] p2, float[] p3,
+			net.minecraft.client.renderer.texture.TextureAtlasSprite sp, float r, float g, float bl, float a0, float a1) {
+		float u0 = sp.getMinU(), u1 = sp.getMaxU(), v0 = sp.getMinV(), v1 = sp.getMaxV();
+		v(b, m, p0[0], p0[1], p0[2], u0, v1, r, g, bl, a0, PLEIN);
+		v(b, m, p1[0], p1[1], p1[2], u1, v1, r, g, bl, a0, PLEIN);
+		v(b, m, p2[0], p2[1], p2[2], u1, v0, r, g, bl, a1, PLEIN);
+		v(b, m, p3[0], p3[1], p3[2], u0, v0, r, g, bl, a1, PLEIN);
+	}
+
 	/** Un bloc à une taille donnée : les créatures et les rochers sont faits de vrais blocs. */
 	private static void bloc(MatrixStack ms, IRenderTypeBuffer buf, BlockState s, float x, float y, float z, float sx, float sy, float sz, int lum) {
 		if (s == null || s.isAir())
@@ -191,7 +207,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 					ailes(s, ms, buf, t, pt, taille, a, suivi);
 				break;
 			case SortEntity.SOUFFLE :
-				souffle(s, ms, buf, t, pt, taille, r, g, b, a, suivi);
+				souffle(e, s, ms, buf, t, pt, taille, r, g, b, a, suivi);
 				break;
 			default :
 				break;
@@ -233,6 +249,12 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			face(ms, h, 1.3F * p, 0, 1F, 0.8F, 0.4F, a);
 			face(ms, h, 0.6F, t * 3, 1F, 1F, 0.8F, a);
 			return;
+		}
+		if (s == Sort.TRAIT_FLAMME || s == Sort.METEORE) {
+			ms.push();
+			ms.rotate(Vector3f.YP.rotationDegrees(t * 30));
+			bloc(ms, buf, Blocks.FIRE.getDefaultState(), 0, -k, 0, k * 2F, k * 2F, k * 2F, PLEIN);
+			ms.pop();
 		}
 		if (feu) {
 			face(ms, coeur, k * 0.75F, t * 4, 1F, 0.55F, 0.1F, a);
@@ -456,6 +478,22 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 			b = 1F;
 		}
 		ms.rotate(Vector3f.YP.rotationDegrees(-e.rotationYaw));
+		if (s == Sort.VAGUE || s == Sort.GRANDE_MAREE) {
+			vagueEau(ms, buf, t, taille, a, s == Sort.GRANDE_MAREE ? 3.4F : 2.6F);
+			return;
+		}
+		if (feu) {
+			// un vrai mur de feu : des flammes de blocs qui ondulent
+			BlockState flamme = Blocks.FIRE.getDefaultState();
+			float monte = Math.min(1F, t / 8F) * Math.min(1F, fin(e, t) * 1.5F);
+			int n = (int) (taille / 0.7F);
+			for (int i = 0; i <= n; i++) {
+				float x = -taille / 2 + i * taille / n;
+				float hh = (1.6F + 0.7F * MathHelper.sin(t * 0.35F + i * 1.7F)) * monte;
+				bloc(ms, buf, flamme, x, 0, 0, 0.9F, hh, 0.9F, PLEIN);
+				bloc(ms, buf, flamme, x + 0.35F, 0, 0.3F, 0.6F, hh * 0.7F, 0.6F, PLEIN);
+			}
+		}
 		IVertexBuilder vb = buf.getBuffer(feu || s == Sort.BOURRASQUE ? MagieRendus.lueur(FLUX) : MagieRendus.voile(FLUX));
 		Matrix4f m = ms.getLast().getMatrix();
 		float l = taille / 2, def = -t * (feu ? 0.08F : 0.05F);
@@ -475,6 +513,39 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 				v(vb, m, x1, hb1 * 0.8F, 1.3F, x1 / 2, def - 0.5F, 1F, 1F, 1F, a * 0.5F, PLEIN);
 				v(vb, m, x0, hb0 * 0.8F, 1.3F, x0 / 2, def - 0.5F, 1F, 1F, 1F, a * 0.5F, PLEIN);
 			}
+		}
+	}
+
+	/** Une vague faite de la vraie eau animée : un mur qui se creuse et une crête qui s'enroule vers l'avant, avec de l'écume. */
+	private void vagueEau(MatrixStack ms, IRenderTypeBuffer buf, float t, float largeur, float a, float H) {
+		net.minecraft.client.renderer.texture.TextureAtlasSprite eau = sprite("block/water_still"), flot = sprite("block/water_flow");
+		IVertexBuilder vb = buf.getBuffer(MagieRendus.voile(net.minecraft.inventory.container.PlayerContainer.LOCATION_BLOCKS_TEXTURE));
+		Matrix4f m = ms.getLast().getMatrix();
+		float R = 0.22F, G = 0.45F, B = 0.95F;
+		int n = Math.max(4, (int) largeur);
+		float l = largeur / 2;
+		// le profil de la vague (y, z) du pied à la crête
+		float[][] prof = {{0, -0.6F}, {H * 0.45F, -0.1F}, {H * 0.8F, 0.35F}, {H, 0.9F}, {H * 0.88F, 1.5F}, {H * 0.6F, 1.7F}};
+		for (int i = 0; i < n; i++) {
+			float x0 = -l + largeur * i / n, x1 = -l + largeur * (i + 1) / n;
+			float o0 = 0.15F * MathHelper.sin(x0 * 1.3F + t * 0.25F), o1 = 0.15F * MathHelper.sin(x1 * 1.3F + t * 0.25F);
+			for (int k = 0; k < prof.length - 1; k++) {
+				float ya = prof[k][0] + o0, yb = prof[k + 1][0] + o0, yc = prof[k + 1][0] + o1, yd = prof[k][0] + o1;
+				float za = prof[k][1], zb = prof[k + 1][1];
+				float al = a * (k < 3 ? 0.85F : 0.7F);
+				quad(vb, m, new float[]{x0, ya, za}, new float[]{x1, yd, za}, new float[]{x1, yc, zb}, new float[]{x0, yb, zb}, k < 2 ? flot : eau, R, G, B,
+						al, al);
+			}
+		}
+		// l'écume blanche sur la crête
+		IVertexBuilder ec = buf.getBuffer(MagieRendus.voile(FLUX));
+		float def = -t * 0.06F;
+		for (int i = 0; i < n; i++) {
+			float x0 = -l + largeur * i / n, x1 = -l + largeur * (i + 1) / n;
+			v(ec, m, x0, H * 0.95F, 0.7F, x0 / 2, def, 1F, 1F, 1F, a * 0.9F, PLEIN);
+			v(ec, m, x1, H * 0.95F, 0.7F, x1 / 2, def, 1F, 1F, 1F, a * 0.9F, PLEIN);
+			v(ec, m, x1, H * 0.9F, 1.6F, x1 / 2, def + 0.5F, 1F, 1F, 1F, a * 0.5F, PLEIN);
+			v(ec, m, x0, H * 0.9F, 1.6F, x0 / 2, def + 0.5F, 1F, 1F, 1F, a * 0.5F, PLEIN);
 		}
 	}
 
@@ -588,45 +659,59 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 		ms.translate(0, porteur.getHeight() * 0.74, 0);
 		ms.rotate(Vector3f.YP.rotationDegrees(-corps));
 		ms.translate(0, 0, -0.22);
-		IVertexBuilder vb = buf.getBuffer(MagieRendus.lueur(AILE));
 		float vitesse = s == Sort.AILES_VENT ? 0.22F : 0.35F;
 		// battement : les ailes s'ouvrent (vers les côtés) et se replient (vers l'arrière)
-		float ouvre = 28 + 22 * MathHelper.sin(t * vitesse);
-		float L = taille * 1.7F, Hh = taille * 1.0F;
-		for (int cote = -1; cote <= 1; cote += 2) {
-			ms.push();
-			// pivote autour de l'axe vertical : la pointe part sur le côté puis vers l'arrière
-			ms.rotate(Vector3f.YP.rotationDegrees(cote * ouvre));
-			// légèrement relevée
-			ms.rotate(Vector3f.ZP.rotationDegrees(cote * 12));
-			Matrix4f m = ms.getLast().getMatrix();
-			// l'image : base en bas à gauche ; côté gauche = image retournée
-			float x1 = cote * L;
-			for (int couche = 0; couche < 2; couche++) {
-				float k = couche == 0 ? 1F : 0.7F, al = couche == 0 ? a : a * 0.8F;
-				v(vb, m, 0, -Hh * 0.35F * k, 0, 0, 1, r, g, b, al, PLEIN);
-				v(vb, m, x1 * k, -Hh * 0.35F * k, 0, 1, 1, r, g, b, al, PLEIN);
-				v(vb, m, x1 * k, Hh * k, 0, 1, 0, r, g, b, al, PLEIN);
+		float ouvre = 30 + 20 * MathHelper.sin(t * vitesse);
+		float L = taille * 1.5F, Hh = taille * 1.2F;
+		for (int couche = 0; couche < 2; couche++) {
+			IVertexBuilder vb = buf.getBuffer(couche == 0 ? MagieRendus.voile(AILE) : MagieRendus.lueur(AILE));
+			float k = couche == 0 ? 1F : 1.08F, al = couche == 0 ? a * 0.95F : a * 0.45F;
+			for (int cote = -1; cote <= 1; cote += 2) {
+				ms.push();
+				// pivote autour de l'axe vertical : la pointe part sur le côté puis vers l'arrière
+				ms.rotate(Vector3f.YP.rotationDegrees(cote * ouvre));
+				// légèrement relevée
+				ms.rotate(Vector3f.ZP.rotationDegrees(cote * 10));
+				Matrix4f m = ms.getLast().getMatrix();
+				float x1 = cote * L * k;
+				v(vb, m, 0, -Hh * 0.25F * k, 0, 0, 1, r, g, b, al, PLEIN);
+				v(vb, m, x1, -Hh * 0.25F * k, 0, 1, 1, r, g, b, al, PLEIN);
+				v(vb, m, x1, Hh * k, 0, 1, 0, r, g, b, al, PLEIN);
 				v(vb, m, 0, Hh * k, 0, 0, 0, r, g, b, al, PLEIN);
+				ms.pop();
 			}
-			ms.pop();
 		}
 	}
 
-	private void souffle(Sort s, MatrixStack ms, IRenderTypeBuffer buf, float t, float pt, float taille, float r, float g, float b, float a,
+	private void souffle(SortEntity e, Sort s, MatrixStack ms, IRenderTypeBuffer buf, float t, float pt, float taille, float r, float g, float b, float a,
 			Entity porteur) {
-		if (porteur == null || premierePersonne(porteur))
+		if (porteur == null)
 			return;
+		boolean moi = premierePersonne(porteur);
 		float yawP = MathHelper.lerp(pt, porteur.prevRotationYaw, porteur.rotationYaw);
 		float pitch = MathHelper.lerp(pt, porteur.prevRotationPitch, porteur.rotationPitch);
-		ms.translate(0, porteur.getEyeHeight() - 0.15, 0);
+		ms.translate(0, porteur.getEyeHeight() - (moi ? 0.35 : 0.15), 0);
 		ms.rotate(Vector3f.YP.rotationDegrees(-yawP));
 		ms.rotate(Vector3f.XP.rotationDegrees(pitch + 90));
-		ms.translate(0, 0.5, 0);
+		ms.translate(0, moi ? 1.1 : 0.5, 0);
 		if (s == Sort.SOUFFLE_DRAGON) {
 			r = 1F;
 			g = 0.5F;
 			b = 0.1F;
+			// un torrent de flammes : des feux qui s'élargissent et filent vers l'avant
+			BlockState flamme = Blocks.FIRE.getDefaultState(), bleue = Blocks.SOUL_FIRE.getDefaultState();
+			Random rd = new Random(e.getEntityId());
+			for (int i = 0; i < 22; i++) {
+				float k = (t * 0.9F + i * taille / 22F) % taille;
+				float largeur = 0.3F + k * 0.32F;
+				float ox = (rd.nextFloat() - 0.5F) * largeur, oz = (rd.nextFloat() - 0.5F) * largeur;
+				float sz = 0.35F + k * 0.18F;
+				ms.push();
+				ms.translate(ox, k, oz);
+				ms.rotate(Vector3f.XP.rotationDegrees(-90));
+				bloc(ms, buf, i % 7 == 0 ? bleue : flamme, 0, -sz / 2, 0, sz, sz, sz, PLEIN);
+				ms.pop();
+			}
 		}
 		tube(ms, buf.getBuffer(MagieRendus.lueur(FLUX)), 0.15F, taille * 0.4F, taille, -t * 0.15F, t * 12, r, g, b, a * 0.8F);
 	}

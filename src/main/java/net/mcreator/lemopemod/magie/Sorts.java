@@ -234,8 +234,8 @@ public final class Sorts {
 				// l'eau monte un moment autour (rien n'est abîmé : elle se retire)
 				BlockPos org = c.p.getPosition();
 				int poses = 0;
-				for (int dx = -14; dx <= 14 && poses < 500; dx += 2)
-					for (int dz = -14; dz <= 14 && poses < 500; dz += 2) {
+				for (int dx = -15; dx <= 15 && poses < 500; dx += 3)
+					for (int dz = -15; dz <= 15 && poses < 500; dz += 3) {
 						if (dx * dx + dz * dz < 16 || dx * dx + dz * dz > 196)
 							continue;
 						BlockPos b = c.surSol(org.add(dx, 3, dz), 10);

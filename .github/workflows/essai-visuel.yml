@@ -51,8 +51,8 @@ jobs:
           Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
           export DISPLAY=:99
           sleep 2
-          (timeout 2100 gradle runClient --no-daemon -Pessai=1 > client.log 2>&1; echo "client fini $?" >> client.log) &
-          for i in $(seq 1 700); do grep -q 'ESSAI FIN\|client fini' client.log && break; sleep 3; done
+          (timeout 2400 gradle runClient --no-daemon -Pessai=1 > client.log 2>&1; echo "client fini $?" >> client.log) &
+          for i in $(seq 1 800); do grep -q 'ESSAI FIN\|client fini' client.log && break; sleep 3; done
           sleep 10
           grep -n "ESSAI\|Exception\|ERROR\]" client.log | grep -v "BiomeGenerationSettings\|recettepoussepalmier\|deleted_mod_element\|JigsawPattern" | head -150
           ls run/screenshots | head -300
@@ -65,9 +65,9 @@ jobs:
           fichiers = sorted(glob.glob('run/screenshots/*_a.png'))
           print('captures :', len(fichiers))
           for a in fichiers:
-              b = a.replace('_a.png', '_b.png')
-              ims = [Image.open(x).convert('RGB') for x in (a, b) if os.path.exists(x)]
-              w = 480
+              autres = [a.replace('_a.png', '_b.png'), a.replace('_a.png', '_c.png')]
+              ims = [Image.open(x).convert('RGB') for x in [a] + autres if os.path.exists(x)]
+              w = 400
               ims = [i.resize((w, int(i.height * w / i.width))) for i in ims]
               out = Image.new('RGB', (w * len(ims), ims[0].height))
               for k, i in enumerate(ims):

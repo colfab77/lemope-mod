@@ -336,7 +336,7 @@ sauver(lueur(), 'lueur')
 sauver(flux(), 'flux')
 sauver(bulle(), 'bulle')
 sauver(Image.new('RGBA', (16, 16), (255, 255, 255, 255)), 'blanc')
-sauver(aile(), 'aile')
+# aile.png (aile de plumes) et coeur.png sont dessinés à part : voir ailes.py
 for el, *_ in EL:
     sauver(cercle(el), 'cercle_' + el)
 print('ok')
