@@ -15,6 +15,9 @@ SIEGE_Y = 9.5
 # poste de pilotage a l'avant, devant le mat : la voile et la bome sont derriere le pilote, la vue est libre
 # (decale a gauche, la voile restait collee a sa joue). Garder en accord avec DesertBetes.CharAVoile.SIEGE_AVANT.
 SIEGE_Z = -12.5
+# siege a gauche ou a droite (choisi en jeu avec un baton) : ecart en pixels. En jeu, x > 0 du modele est a DROITE du char
+# (constate en jeu) : gauche = -SIEGE_COTE. Garder en accord avec DesertBetes.CharAVoile.SIEGE_COTE.
+SIEGE_COTE = 5.0
 # deuxieme place (cargo, baliste des pirates) : a l'arriere, sous la bome
 PASSAGER_Z = 14.0
 SKINS = ['garance', 'indigo', 'safran', 'os']
@@ -36,7 +39,7 @@ def roue(m, nom, parent, centre, R, larg):
     m.cube(nom, [cx - larg / 2 - 0.6, cy - 1.6, cz - 1.6], [larg + 1.2, 3.2, 3.2], 's_brass')
 
 
-def char(m, niveau=1):
+def char(m, niveau=1, x0=0.0):
     m.bone('root', None, [0, 0, 0])
     m.bone('chassis', 'root', [0, 7, 0])
     c = 'chassis'
@@ -60,11 +63,12 @@ def char(m, niveau=1):
         roue(m, 'roue_' + ('l' if s > 0 else 'r'), c, P(s, 17.0, 6.0, 8.0), 6.0, 2.0)
     # ---------------------------------------------------------------- siege du pilote
     z0 = SIEGE_Z
-    m.cube(c, [-4.0, 7.6, z0 - 3.8], [8.0, 1.0, 7.6], 's_wood')                                      # pont avant, sur la quille
-    m.cube(c, [-4.3, 7.4, z0 - 0.4], [8.6, 1.4, 0.8], 's_strap')
-    m.cube(c, [-3.4, 8.6, z0 - 3.0], [6.8, 1.4, 6.0], 's_leather')
-    lame(m, c, [0, 9.8, z0 + 3.0], 6.4, 4.0, 1.0, 's_leather', rot=(-14, 0, 0))
-    m.segment(c, [0, 10.0, z0 - 3.4], [0, 0.45, -1], 5.0, 0.6, 0.6, 's_wood')                    # barre (vers la fourche)
+    m.cube(c, [-9.0, 7.6, z0 - 3.8], [18.0, 1.0, 7.6], 's_wood')                                     # pont avant, large (3 postes)
+    m.cube(c, [-9.3, 7.4, z0 - 0.4], [18.6, 1.4, 0.8], 's_strap')
+    # le siege, a la place choisie (x0) : memes cubes, seule la position change (meme texture)
+    m.cube(c, [x0 - 3.4, 8.6, z0 - 3.0], [6.8, 1.4, 6.0], 's_leather')
+    lame(m, c, [x0, 9.8, z0 + 3.0], 6.4, 4.0, 1.0, 's_leather', rot=(-14, 0, 0))
+    m.segment(c, [x0, 10.0, z0 - 3.4], [0, 0.45, -1], 5.0, 0.6, 0.6, 's_wood')                   # barre (vers la fourche)
     # ---------------------------------------------------------------- mat, bome et voile
     m.bone('mat', c, [0, 8.0, -6.0])
     m.segment('mat', [0, 7.6, -6.0], [0, 1, 0.02], 52.0, 1.6, 1.6, 's_bone')
@@ -111,8 +115,8 @@ def cargo(m):
     m.cube(c, [-2.0, 8.6, 18.0], [4.0, 3.0, 4.0], 's_leather')
 
 
-def build(niveau=1):
+def build(niveau=1, x0=0.0):
     m = Model('char_a_voile')
-    char(m, niveau)
+    char(m, niveau, x0)
     chanfrein(m, seuil=1.8, frac=0.2, maxi=1.0)
     return m

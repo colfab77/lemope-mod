@@ -1193,3 +1193,6 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Nouveaux modèles et textures** (assiettes en faïence, planche à pain avec couteau, pelle à pizza, cocotte en fonte, boîtes…), fabriqués par `outils/aliments/fabriquer.py`.
 - **Crafts** : le pain de campagne n'en avait pas → 3 pains + 1 dalle en bois. Pizza à la tomate du potager (3 blé, 2 tomates, porc cuit, champignon). Les plateaux de croissants et pains au chocolat sont maintenant dans l'onglet créatif.
 - Noms en français propre (Tarte aux fraises, Poulet rôti, Boîte de macarons…).
+## Char des sables : siège à gauche, au centre ou à droite
+
+- Clic droit sur le char avec un **bâton** : le siège du pilote passe au centre, à gauche puis à droite. Le joueur (et donc sa caméra) est toujours assis sur le siège. Le pont avant est plus large pour porter les trois places. Pareil pour les chars pirates.

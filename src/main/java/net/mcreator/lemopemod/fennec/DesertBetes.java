@@ -366,6 +366,46 @@ public class DesertBetes {
 
 		/** Poste de pilotage a l'avant, devant le mat (12,5 pixels du modele, voir outils/fennecs/char.py) : la voile est derriere le pilote. */
 		static final double SIEGE_AVANT = 12.5 / 16.0;
+		/** Ecart du siege quand il est a gauche ou a droite (5 pixels du modele, voir SIEGE_COTE dans outils/fennecs/char.py). */
+		static final double SIEGE_COTE = 5.0 / 16.0;
+		/** Poste du pilote : 0 centre, 1 gauche, 2 droite. Le modele (siege) et le joueur (donc sa camera) suivent ensemble. */
+		private static final net.minecraft.network.datasync.DataParameter<Integer> POSTE = net.minecraft.network.datasync.EntityDataManager
+				.createKey(CharAVoile.class, net.minecraft.network.datasync.DataSerializers.VARINT);
+		private static final String[] NOMS_POSTES = {"au centre", "à gauche", "à droite"};
+
+		@Override
+		protected void registerData() {
+			super.registerData();
+			this.dataManager.register(POSTE, 0);
+		}
+
+		public int getPoste() {
+			int p = this.dataManager.get(POSTE);
+			return p < 0 || p > 2 ? 0 : p;
+		}
+
+		@Override
+		public void writeAdditional(CompoundNBT nbt) {
+			super.writeAdditional(nbt);
+			nbt.putInt("Poste", getPoste());
+		}
+
+		@Override
+		public void readAdditional(CompoundNBT nbt) {
+			super.readAdditional(nbt);
+			this.dataManager.set(POSTE, Math.floorMod(nbt.getInt("Poste"), 3));
+		}
+
+		/** Siege a gauche (_g) ou a droite (_d) : un modele a part pour chaque equipement (GeckoLib ne deplace pas les os a la volee ici). */
+		@Override
+		@Nullable
+		public String modeleSpecial() {
+			int p = getPoste();
+			if (p == 0)
+				return null;
+			String base = aSelle() ? (aCoffre() ? "_selle_coffre" : "_selle") : "";
+			return base + (p == 1 ? "_g" : "_d");
+		}
 
 		@Override
 		protected double siege() {
@@ -383,10 +423,12 @@ public class DesertBetes {
 				return;
 			int i = this.getPassengers().indexOf(passager);
 			float r = this.renderYawOffset * ((float) Math.PI / 180F);
-			// le pilote est a l'avant, devant le mat (vue libre) ; le passager a l'arriere, sous la bome
+			// le pilote est a l'avant, devant le mat (vue libre), sur le siege choisi ; le passager a l'arriere, sous la bome
 			double avance = i == 0 ? SIEGE_AVANT : -0.88D;
-			passager.setPosition(this.getPosX() - MathHelper.sin(r) * avance, this.getPosY() + this.getMountedYOffset() + passager.getYOffset(),
-					this.getPosZ() + MathHelper.cos(r) * avance);
+			int p = i == 0 ? getPoste() : 0;
+			double cote = p == 1 ? SIEGE_COTE : p == 2 ? -SIEGE_COTE : 0; // > 0 : a gauche du char
+			passager.setPosition(this.getPosX() - MathHelper.sin(r) * avance + MathHelper.cos(r) * cote,
+					this.getPosY() + this.getMountedYOffset() + passager.getYOffset(), this.getPosZ() + MathHelper.cos(r) * avance + MathHelper.sin(r) * cote);
 		}
 
 		/** Vite sur le sable (le vent des dunes), lent ailleurs. */
@@ -417,6 +459,16 @@ public class DesertBetes {
 					}
 					return ActionResultType.func_233537_a_(!serveur);
 				}
+			}
+			// un baton : le siege du pilote change de place (centre, gauche, droite)
+			if (s.getItem() == Items.STICK) {
+				if (serveur) {
+					int p = (getPoste() + 1) % 3;
+					this.dataManager.set(POSTE, p);
+					this.playSound(SoundEvents.BLOCK_WOOD_PLACE, 1F, 1.2F);
+					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Siège du pilote " + NOMS_POSTES[p] + " (clic droit avec un bâton pour changer)."), true);
+				}
+				return ActionResultType.func_233537_a_(!serveur);
 			}
 			if (s.getItem() == Items.CHEST && !aCoffre()) {
 				if (serveur) {
