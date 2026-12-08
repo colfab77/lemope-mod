@@ -364,10 +364,10 @@ public class DesertBetes {
 			return sauvage() && distance > 128 * 128;
 		}
 
-		/** Poste de pilotage a l'avant, devant le mat (12,5 pixels du modele, voir outils/fennecs/char.py) : la voile est derriere le pilote. */
-		static final double SIEGE_AVANT = 12.5 / 16.0;
-		/** Ecart du siege quand il est a gauche ou a droite (5 pixels du modele, voir SIEGE_COTE dans outils/fennecs/char.py). */
-		static final double SIEGE_COTE = 5.0 / 16.0;
+		/** Poste de pilotage a l'arriere, pres des roues arriere (6 pixels derriere le centre, voir SIEGE_Z dans outils/fennecs/char.py). */
+		static final double SIEGE_AVANT = -6.0 / 16.0;
+		/** Ecart du siege quand il est a gauche ou a droite (6,5 pixels du modele, voir SIEGE_COTE dans outils/fennecs/char.py). */
+		static final double SIEGE_COTE = 6.5 / 16.0;
 		/** Poste du pilote : 0 centre, 1 gauche, 2 droite. Le modele (siege) et le joueur (donc sa camera) suivent ensemble. */
 		private static final net.minecraft.network.datasync.DataParameter<Integer> POSTE = net.minecraft.network.datasync.EntityDataManager
 				.createKey(CharAVoile.class, net.minecraft.network.datasync.DataSerializers.VARINT);
@@ -423,7 +423,7 @@ public class DesertBetes {
 				return;
 			int i = this.getPassengers().indexOf(passager);
 			float r = this.renderYawOffset * ((float) Math.PI / 180F);
-			// le pilote est a l'avant, devant le mat (vue libre), sur le siege choisi ; le passager a l'arriere, sous la bome
+			// le pilote est a l'arriere, sur le siege choisi (centre, gauche, droite) ; le passager derriere lui
 			double avance = i == 0 ? SIEGE_AVANT : -0.88D;
 			int p = i == 0 ? getPoste() : 0;
 			double cote = p == 1 ? SIEGE_COTE : p == 2 ? -SIEGE_COTE : 0; // > 0 : a gauche du char
