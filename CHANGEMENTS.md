@@ -1204,3 +1204,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Pollen arcanique → 3 poudres d'os (engrais).
 - 2 cendres de dragon + 1 charbon → 3 boules de feu.
 - 8 flèches autour d'une baie de belladone → 8 flèches de poison ; autour d'un pétale de givre → 8 flèches de lenteur.
+
+## Char des sables : siège remis à l'arrière
+
+- Le siège du pilote revient à l'arrière, près des roues arrière, comme dans la première version. Les 3 modes restent (bâton : centre, gauche, droite) ; le plancher déborde des deux côtés pour les sièges latéraux. Le joueur et sa caméra sont toujours sur le siège choisi.
