@@ -340,3 +340,282 @@ def uni(couleur, graine=3):
         for y in range(16):
             t.put(x, y, R[r.choice((1, 2, 2, 3))])
     return t
+
+
+# =============================================================================
+# LOT 2 : FUMOIR ET ALIMENTS FUMES
+# =============================================================================
+
+def fume(t, fonce=0.25):
+    """Assombrit et dore un dessin (aspect fume)."""
+    for k, c in list(t.px.items()):
+        t.px[k] = mix(c, (90, 50, 20), fonce)
+    return t
+
+
+def o_jambon():
+    t = Toile()
+    R = ramp('#b04a3a', ecart=0.18)
+    t.forme(ellipse(7, 9, 5, 4.4), R)
+    t.forme(ellipse(7, 9, 2.2, 1.8), ramp('#f0e0d0'))
+    t.ligne([(11, 6), (14, 3)], ramp('#f2ead8')[3])
+    t.put(14, 2, (240, 236, 220)); t.put(15, 3, (240, 236, 220))
+    return fini(fume(t))
+
+
+def o_saumon():
+    t = Toile()
+    R = ramp('#f08a50', ecart=0.18)
+    pts = [(x, y) for x in range(3, 14) for y in range(6, 11) if not (x > 11 and y in (6, 10))]
+    t.forme(pts, R)
+    for x in range(4, 13, 3):
+        t.ligne([(x, 6), (x + 1, 10)], ramp('#ffd8b8')[3])
+    return fini(fume(t, 0.15))
+
+
+def o_poisson_fume():
+    t = o_poisson_seche()
+    return fume(t, 0.3)
+
+
+def o_saucisse():
+    t = Toile()
+    R = ramp('#8a3a2a', ecart=0.2)
+    pts = []
+    for i in range(10):
+        pts += ellipse(3 + i, 12 - i * 0.8, 1.6, 1.6)
+    t.forme(pts, R)
+    for i in (2, 5, 8):
+        t.put(3 + i, round(12 - i * 0.8) - 1, ramp('#f0d8c0')[2])
+    t.put(2, 14, ramp('#d8c8a0')[2]); t.put(14, 3, ramp('#d8c8a0')[2])
+    return fini(t)
+
+
+def o_poulet():
+    t = Toile()
+    R = ramp('#c8803a', ecart=0.2)
+    t.forme(ellipse(8, 9, 5, 4), R)
+    t.forme(ellipse(4, 12, 2, 1.6) + ellipse(12, 12, 2, 1.6), R)
+    t.put(2, 13, (240, 236, 220)); t.put(14, 13, (240, 236, 220))
+    t.put(6, 7, R[4])
+    return fini(fume(t, 0.2))
+
+
+def o_boeuf():
+    t = Toile()
+    R = ramp('#9a3a2a', ecart=0.2)
+    t.forme(ellipse(8, 8, 6, 4.5), R)
+    for (x, y) in ((5, 7), (9, 9), (10, 6)):
+        t.put(x, y, ramp('#f0d8c8')[2])
+    return fini(fume(t, 0.3))
+
+
+def o_champignons_fumes():
+    t = Toile()
+    champignon(t, 5, 13, 'cepe', 0.8)
+    champignon(t, 11, 13, 'girolle', 0.7)
+    champignon(t, 8, 9, 'pied_mouton', 0.6)
+    return fini(fume(t, 0.35))
+
+
+def o_viande_dragon(cuit=False):
+    t = Toile()
+    R = ramp('#7a1a3a' if not cuit else '#5a2a2a', ecart=0.2)
+    t.forme(ellipse(8, 9, 6, 4.5), R)
+    E = ramp('#2a8a6a' if not cuit else '#3a5a4a')
+    for (x, y) in ((4, 7), (6, 6), (8, 6), (10, 7)):
+        t.forme([(x, y), (x + 1, y)], E)
+    for (x, y) in ((6, 10), (10, 10)):
+        t.put(x, y, ramp('#f0c8a0')[2])
+    if cuit:
+        fume(t, 0.2)
+    return fini(t)
+
+
+def o_ration():
+    t = Toile()
+    T = ramp('#c8a870')
+    t.forme([(x, y) for x in range(2, 14) for y in range(5, 13)], T)
+    F = ramp('#8a5a32')
+    for x in range(2, 14):
+        t.put(x, 8, F[2])
+    for y in range(5, 13):
+        t.put(7, y, F[2])
+    t.put(7, 8, ramp('#d02a2a')[3])
+    return fini(t)
+
+
+def fumoir_face(allume):
+    t = Toile()
+    B = ramp('#9a4a3a', ecart=0.15)
+    for x in range(16):
+        for y in range(16):
+            mortier = y % 4 == 3 or (x + (4 if (y // 4) % 2 else 0)) % 8 == 7
+            t.put(x, y, (170, 160, 150) if mortier else B[1 + (x * 3 + y) % 3])
+    # porte de fer a grille
+    for x in range(3, 13):
+        for y in range(4, 14):
+            bord = x in (3, 12) or y in (4, 13)
+            if bord:
+                t.put(x, y, (60, 58, 62))
+            elif x % 3 == 0:
+                t.put(x, y, (90, 88, 92))
+            else:
+                t.put(x, y, (255, 150, 50) if allume and y > 8 else (255, 200, 90) if allume else (30, 24, 22))
+    return t
+
+
+# =============================================================================
+# LOT 4 : FROMAGES
+# =============================================================================
+
+def o_roue(couleur, croute, veines=None, taches=None, coin=True):
+    """Fromage : roue entiere ou entamee (une part en moins)."""
+    t = Toile()
+    C = ramp(couleur, ecart=0.12)
+    K = ramp(croute, ecart=0.15)
+    t.forme(ellipse(8, 11, 6.5, 3), K)
+    pts = [p for p in ellipse(8, 9, 6.5, 3)]
+    t.forme(pts, C)
+    for x in range(2, 15):
+        t.put(x, 11 + (1 if 4 < x < 12 else 0), K[1])
+    if coin:
+        for (x, y) in [(x, y) for x in range(9, 15) for y in range(6, 10) if y - 6 < (x - 8) * 0.7]:
+            t.efface(x, y)
+        for y in range(8, 12):
+            t.put(9, y, C[3])
+    if veines:
+        for (x, y) in veines:
+            t.put(x, y, hx(veines_c) if False else ramp('#3a6aa8')[2])
+    if taches:
+        for (x, y) in taches:
+            t.put(x, y, ramp(taches[0] if isinstance(taches[0], str) else '#ffffff')[3] if False else (250, 250, 245))
+    return fini(t)
+
+
+def o_part(couleur, croute, veines=(), points=()):
+    """Une part triangulaire de fromage."""
+    t = Toile()
+    C = ramp(couleur, ecart=0.12)
+    K = ramp(croute, ecart=0.15)
+    pts = [(x, y) for y in range(5, 13) for x in range(2, 15) if x - 2 <= (y - 5) * 1.7]
+    t.forme(pts, C)
+    for y in range(5, 13):
+        t.put(2, y, K[2])
+    for x in range(2, 15):
+        if x - 2 <= 7 * 1.7:
+            t.put(x, 12, K[1])
+    for (x, y) in veines:
+        t.put(x, y, ramp('#3a6aa8')[2])
+    for (x, y) in points:
+        t.put(x, y, C[1])
+    return fini(t)
+
+
+def o_disque(couleur, contour='#d8d8d0', points=(), pc=(240, 240, 235)):
+    t = Toile()
+    t.forme(ellipse(8, 9, 5.5, 4.5), ramp(couleur, ecart=0.1))
+    for (x, y) in points:
+        t.put(x, y, pc)
+    return fini(t)
+
+
+def o_grumeaux(couleur):
+    t = Toile()
+    C = ramp(couleur, ecart=0.12)
+    for (cx, cy, r) in ((6, 9, 2.4), (10, 8, 2.2), (8, 11, 2.6), (11, 12, 1.8), (5, 12, 1.6)):
+        t.forme(ellipse(cx, cy, r, r * 0.8), C)
+    return fini(t)
+
+
+def o_moule():
+    t = Toile()
+    B = ramp('#a07848')
+    for (x, y) in ellipse(8, 9, 6, 4.5):
+        d = ((x - 8) / 6) ** 2 + ((y - 9) / 4.5) ** 2
+        if d > 0.55:
+            t.put(x, y, B[2] if (x + y) % 3 else B[1])
+    for (x, y) in ((6, 8), (9, 7), (10, 10), (7, 11)):
+        t.put(x, y, B[0])
+    return fini(t)
+
+
+def o_seau(lait):
+    t = Toile()
+    M = ramp('#b8b8be')
+    for y in range(5, 14):
+        r = 4.5 - (y - 5) * 0.12
+        for x in range(round(8 - r), round(8 + r) + 1):
+            t.put(x, y, M[1] if x <= 8 - r + 0.5 else M[3] if x >= 8 + r - 0.5 else M[2])
+    for x in range(4, 13):
+        t.put(x, 5, ramp(lait)[3])
+    t.ligne([(3, 5), (5, 2), (11, 2), (13, 5)], M[0])
+    return fini(t)
+
+
+def baratte_tex():
+    t = Toile()
+    B = ramp('#9a7040')
+    for x in range(16):
+        for y in range(16):
+            t.put(x, y, (110, 110, 118) if y in (3, 12) else B[1 + (x % 4 == 0) + (y % 5 == 0)])
+    return t
+
+
+# =============================================================================
+# LOT 5 : BOISSONS
+# =============================================================================
+
+def chope(biere, mousse='#f8f4e8'):
+    """Chope de biere en bois cercle de fer, mousse au-dessus."""
+    t = Toile()
+    B = ramp('#9a6a3a')
+    L = ramp(biere, ecart=0.2)
+    for y in range(5, 15):
+        for x in range(3, 11):
+            t.put(x, y, B[1] if x == 3 else B[3] if x == 10 else B[2])
+    for x in range(3, 11):
+        t.put(x, 7, (120, 120, 128)); t.put(x, 12, (120, 120, 128))
+    for x in range(4, 10):
+        t.put(x, 5, L[3])
+    M = ramp(mousse, ecart=0.1)
+    t.forme(ellipse(6.5, 4, 4, 1.6), M)
+    t.ligne([(11, 7), (13, 7), (13, 11), (11, 11)], B[1])
+    return fini(t)
+
+
+def bouteille(liquide, verre='#3a6a3a', etiquette=None, bouchon='#8a5a32'):
+    t = Toile()
+    V = ramp(verre, ecart=0.2)
+    L = ramp(liquide, ecart=0.2)
+    t.forme([(x, y) for x in range(5, 11) for y in range(7, 15)], V)
+    t.forme([(x, y) for x in range(5, 11) for y in range(9, 15)], L)
+    t.forme([(x, y) for x in range(7, 9) for y in range(3, 7)], V)
+    t.put(7, 2, ramp(bouchon)[2]); t.put(8, 2, ramp(bouchon)[3])
+    t.put(6, 8, (230, 240, 240))
+    if etiquette:
+        E = ramp(etiquette)
+        for x in range(5, 11):
+            for y in range(10, 13):
+                t.put(x, y, E[2] if y != 11 else E[3])
+    return fini(t)
+
+
+def tonneau_face():
+    t = Toile()
+    B = ramp('#7a5030')
+    for x in range(16):
+        for y in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            t.put(x, y, (90, 90, 96) if 6.5 < d < 7.6 else B[2] if int(d) % 3 else B[1])
+    t.put(7, 9, (60, 60, 66)); t.put(8, 9, (60, 60, 66)); t.put(7, 10, (40, 40, 44)); t.put(8, 10, (40, 40, 44))
+    return t
+
+
+def cuve_cote():
+    t = Toile()
+    B = ramp('#8a6038')
+    for x in range(16):
+        for y in range(16):
+            t.put(x, y, (100, 100, 108) if y in (2, 13) else B[1] if x % 4 == 0 else B[2 + (y % 3 == 0)])
+    return t

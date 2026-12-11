@@ -1218,3 +1218,42 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **5 plantes-racines** (graines dans les herbes hautes) : panais (lent, aime le froid), betterave sucrière (→ 2 sucres), navet (soigne les montures), topinambour (se répand tout seul), raifort (croisement radis + ail ; sauce au raifort = Force 30 s).
 - **Plats** : poêlée de cèpes, omelette aux champignons, fricassée de girolles des elfes, soupe des nains au pied-de-mouton, morilles à la crème, plat noir du nécromancien (rend 400 de mana), soupe d'hiver, purée de topinambour.
 - Guide : 8 nouvelles pages dans « Cuisine et plantes ». Dessins faits par `outils/cuisine/fabriquer.py`.
+
+## Cuisine (lot 2) : fumoir, aliments fumés, ration de voyage, pourriture douce
+
+- **Fumoir** (6 briques, 1 feu de camp, 3 bûches) : du bois dessous (bûches ou planches), jusqu'à 4 aliments. 2 minutes.
+- **Aliments fumés** : jambon (porc), saumon, poisson (morue), saucisse (mouton, lapin), poulet, bœuf, champignons, viande de dragon (les dragons en laissent maintenant). Ils nourrissent plus et ne pourrissent pas.
+- **Bonus du bois** : cerisier = Régénération courte ; cocotier = Respiration 1 min ; bois noir = Résistance 30 s mais petite nausée ; autres bois = rien.
+- **Ration de voyage** : aliment fumé + pain + fromage (ou 2 fumés + pain). Nourrit à fond, ne pourrit pas.
+- **Pourriture douce** : un aliment frais porté sur soi reçoit une date ; après 6 jours de jeu il devient « rassis » et ne nourrit plus que moitié. Il ne disparaît jamais et n'empoisonne pas. La bulle de l'objet indique « Frais (encore N j) » ou « Rassis ». Fumés, séchés, fromages affinés (tomme, bleu, meule), rations, miels et boissons ne bougent pas.
+
+## Stockage (lot 3) : tiroirs, contrôleur, coffres améliorés, garde-manger
+
+- **Nouvel onglet « Stockage »**.
+- **Tiroirs** simple (8 piles), double (2 × 4 piles), quadruple (4 × 2 piles). Chaque case garde un seul type d'objet. La face avant montre l'objet et le nombre. Un seul bloc par taille : il **prend la couleur du bois** des planches utilisées (tous les bois de Minecraft, cerisier, cocotier, bois noir).
+- Clic droit = ranger ce qu'on tient ; double clic droit = ranger tous les mêmes de l'inventaire ; clic gauche = prendre une pile (accroupi : un seul). Cassé, le tiroir garde son contenu. Pour casser un tiroir plein : frappe un côté, ou accroupi-toi.
+- **Améliorations** (clic droit sur le tiroir) : capacité ×2 fer, ×4 or, ×8 diamant, ×16 mithril ; verrou ; vide-tout. Accroupi main vide : on les reprend.
+- **Contrôleur de tiroirs** : relie tous les tiroirs collés (jusqu'à 64). Clic droit range l'objet tenu ; double clic vide l'inventaire dans les tiroirs qui gardent déjà ces objets. Les entonnoirs peuvent le remplir.
+- **Coffres** de cuivre (36), fer (54), or (81), mithril (108, résiste aux explosions). **Kits** pour transformer un coffre sans le vider (coffre simple → cuivre → fer → or → mithril).
+- **Coffre de guilde** : tous les coffres de guilde du monde partagent le même contenu (en attendant la vraie guilde).
+- **Garde-manger** : la nourriture rangée dedans ne rassit jamais.
+- Bouton **« Trier »** dans tous ces coffres. Dessins faits par `outils/stockage/fabriquer.py`.
+
+## Cuisine (lot 4) : fromages et affinage en cave
+
+- **Baratte** : seau de lait, puis 5 clics main vide → crème (à prendre avec une fiole) ; un clic de plus → beurre.
+- **Lait de brebis** : clic droit sur une brebis adulte avec un seau.
+- **Chaudron à fromage** (cuivre, sur un feu) : lait + **présure** → 2 caillés. Présure : les veaux en laissent, ou 2 feuilles d'ortie + une fiole.
+- **Moule à fromage** : caillé + moule → fromage frais (le moule est rendu). Fromage frais + moisissure blanche (pied-de-mouton + pain) → camembert jeune ; + champignon des profondeurs → bleu jeune ; 4 fromages frais + cire → meule jeune.
+- **Étagère d'affinage** : 4 fromages jeunes. En cave (sous terre, sombre, au frais) : tomme 2 jours, fromage de brebis 2 jours (Vitesse), camembert 3 jours (le camembert posable déjà existant), bleu des cavernes 5 jours (Vision nocturne), meule des nains 7 jours. Hors cave mais à l'ombre : 2 fois plus lent. Trop chaud ou au soleil pendant 1 minute : fromage moisi (→ poudre d'os).
+- **Meule des nains** : grosse meule posable, 8 parts.
+- Le fromage passe aussi au fumoir (fromage fumé), et sert pour la ration de voyage.
+
+## Boissons (lot 5) : cuve, tonneau, alambic de cuivre, ivresse, vente aux nains
+
+- **Cuve de brassage** : un seau d'eau, puis les ingrédients un par un (clic droit). Si le mélange forme une recette, il fermente 5 minutes, puis on remplit 3 fioles vides. Accroupi main vide : vider la cuve.
+- Recettes : bière blonde (2 orge + houblon, Force), bière brune (2 orge grillée au four + houblon, Résistance), bière des profondeurs (2 orge + champignon lumineux, Vision nocturne), 7 hydromels (2 miels : fleurs, lavande, arcanique, givre, ambre, braise, sanctuaire ; l'effet du miel), cidre (3 pommes, Vitesse), cidre maudit (3 pommes macabres : Wither court mais Force), vin (3 raisins, Régénération), saké (3 riz), moût de racine (3 betteraves sucrières ou topinambours), liqueur de morille (2 morilles + sucre).
+- **Tonneau de garde** : jusqu'à 16 bouteilles d'une même boisson. Vieille à 3 jours de jeu, légendaire à 10 : effet 1,5 fois puis 2 fois plus long (et plus fort au légendaire).
+- **Alambic de cuivre** (grand, sur un feu) : vin ou cidre → eau-de-vie ; moût → alcool de racine (Résistance au feu) ; bière des profondeurs → whisky des profondeurs ; eau-de-vie + cendre de dragon → feu de dragon.
+- **Ivresse** (vrai malus) : chaque verre +1, redescend de 1 toutes les 2 minutes. 3 : nausée ; 4 : nausée et lenteur ; 5 : ivre (nausée, lenteur, faiblesse, fatigue, la visée tremble). L'eau et le pain font redescendre. Au réveil après une soirée à 3 ou plus : gueule de bois (faiblesse, lenteur, faim). Le saké et la bière du mod comptent aussi.
+- **Vente aux nains** : clic droit sur un nain avec un alcool, une meule des nains ou des morilles → il paie en or, plus cher si l'alcool est vieux (×1,75) ou légendaire (×3) et si le clan a confiance. Les raretés (liqueur de morille, hydromel du sanctuaire, whisky, feu de dragon, meule) font gagner 1 % de confiance, et les plus chères donnent en plus 1 lingot de mithril.

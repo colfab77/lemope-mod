@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "lemopemodv2:jambon_fume",
+    "lemopemodv2:saumon_fume",
+    "lemopemodv2:poisson_fume",
+    "lemopemodv2:saucisse_fumee",
+    "lemopemodv2:poulet_fume",
+    "lemopemodv2:boeuf_fume",
+    "lemopemodv2:champignons_fumes",
+    "lemopemodv2:viande_dragon_fumee"
+  ]
+}

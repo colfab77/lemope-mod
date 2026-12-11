@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/coffre_fer"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/coffre_fer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/coffre_fer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/coffre_fer",
+      "y": 270
+    }
+  }
+}

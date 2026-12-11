@@ -47,6 +47,15 @@ import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.client.renderer.RenderTypeLookup;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.block.Block;
+import net.minecraft.util.IntArray;
+import net.minecraft.util.IIntArray;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.inventory.container.ContainerType;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.entity.item.ItemEntity;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.mcreator.lemopemod.ui.LemopeMenu;
 
 import net.mcreator.lemopemod.procedures.MananecromancienProcedure;
 import net.mcreator.lemopemod.cuisine.client.CuisineClientOutils;
@@ -68,8 +77,12 @@ import java.util.ArrayList;
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Cuisine extends Lemopemodv2ModElements.ModElement {
-	public static Block buche, sechoir;
+	public static Block buche, sechoir, fumoir;
 	public static TileEntityType<SechoirBlock.TE> sechoirTE;
+	public static TileEntityType<FumoirBlock.TE> fumoirTE;
+	public static TileEntityType<FromageBlocs.EtagereTE> etagereTE;
+	public static Block baratte, chaudronFromage, etagere, meule;
+	public static ContainerType<FumoirMenu> fumoirMenu;
 	private static final List<Block> champignons = new ArrayList<>();
 	private static ConfiguredFeature<?, ?> champignonsSauvages;
 
@@ -77,6 +90,8 @@ public class Cuisine extends Lemopemodv2ModElements.ModElement {
 		super(instance, 9620);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EnregistrementMod());
 		MinecraftForge.EVENT_BUS.register(this);
+		MinecraftForge.EVENT_BUS.register(new Conservation());
+		fumoirMenu = LemopeMenu.register("fumoir_menu", FumoirMenu::new);
 	}
 
 	static Item.Properties p() {
@@ -146,6 +161,54 @@ public class Cuisine extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(9).saturation(0.8f)
 				.effect(() -> fx(Effects.RESISTANCE, 120, 0), 1f).effect(() -> fx(Effects.REGENERATION, 15, 0), 1f).build())), "soupe_hiver"));
 		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(f(7, 0.7f))), "puree_topinambour"));
+		// --- fumoir (lot 2)
+		elements.blocks.add(() -> fumoir = new FumoirBlock());
+		elements.items.add(() -> nom(new BlockItem(fumoir, p()), "fumoir"));
+		elements.items.add(() -> nom(new Item(p().food(new Food.Builder().hunger(4).saturation(0.3f).meat().build())), "viande_dragon"));
+		elements.items.add(() -> new Fumage.FumeItem("jambon_fume", p().food(new Food.Builder().hunger(9).saturation(1.0f).meat().build())));
+		elements.items.add(() -> new Fumage.FumeItem("saumon_fume", p().food(f(7, 1.0f))));
+		elements.items.add(() -> new Fumage.FumeItem("poisson_fume", p().food(f(6, 0.9f))));
+		elements.items.add(() -> new Fumage.FumeItem("saucisse_fumee", p().food(new Food.Builder().hunger(7).saturation(1.0f).meat().build())));
+		elements.items.add(() -> new Fumage.FumeItem("poulet_fume", p().food(new Food.Builder().hunger(7).saturation(0.9f).meat().build())));
+		elements.items.add(() -> new Fumage.FumeItem("boeuf_fume", p().food(new Food.Builder().hunger(9).saturation(1.0f).meat().build())));
+		elements.items.add(() -> new Fumage.FumeItem("champignons_fumes", p().food(f(4, 0.8f))));
+		elements.items.add(() -> new Fumage.FumeItem("viande_dragon_fumee", p().food(new Food.Builder().hunger(12).saturation(1.2f).meat()
+				.effect(() -> fx(Effects.STRENGTH, 60, 0), 1f).build())));
+		elements.items.add(() -> nom(new Info(p().maxStackSize(16).food(new Food.Builder().hunger(14).saturation(1.2f).build()),
+				"Nourrit à fond ; ne pourrit pas. Idéale pour les donjons"), "ration_voyage"));
+		// --- fromages (lot 4)
+		elements.blocks.add(() -> baratte = new FromageBlocs.Baratte());
+		elements.blocks.add(() -> chaudronFromage = new FromageBlocs.Chaudron());
+		elements.blocks.add(() -> etagere = new FromageBlocs.Etagere());
+		elements.blocks.add(() -> meule = new FromageBlocs.Meule());
+		elements.items.add(() -> nom(new BlockItem(baratte, p()), "baratte"));
+		elements.items.add(() -> nom(new BlockItem(chaudronFromage, p()), "chaudron_fromage"));
+		elements.items.add(() -> nom(new BlockItem(etagere, p()), "etagere_affinage"));
+		elements.items.add(() -> nom(new BlockItem(meule, p().maxStackSize(1)) {
+			@Override
+			public void addInformation(ItemStack s, @Nullable World w, List<ITextComponent> t, ITooltipFlag fl) {
+				t.add(new StringTextComponent(TextFormatting.GRAY + "Pose-la : 8 parts. Les nains la rachètent cher."));
+			}
+		}, "meule_naine"));
+		elements.items.add(() -> nom(new Info(p().maxStackSize(1), "Lait de brebis : baratte ou chaudron à fromage"), "lait_brebis"));
+		elements.items.add(() -> nom(new Info(p(), "Fait cailler le lait chaud du chaudron à fromage"), "presure"));
+		elements.items.add(() -> nom(new Item(p().food(f(2, 0.4f))), "creme"));
+		elements.items.add(() -> nom(new Info(p(), "Avec le moule à fromage : fromage frais"), "caille"));
+		elements.items.add(() -> nom(new Info(p(), "Avec le moule à fromage : fromage de brebis frais"), "caille_brebis"));
+		elements.items.add(() -> new Moule(p().maxStackSize(1)));
+		elements.items.add(() -> nom(new Info(p(), "Pour le camembert (sur un fromage frais)"), "moisissure_blanche"));
+		elements.items.add(() -> nom(new Info(p().food(f(3, 0.3f)), "Affine-le en cave sur l'étagère : tomme en 2 jours"), "fromage_frais"));
+		elements.items.add(() -> nom(new Info(p().food(f(3, 0.3f)), "Affine-le en cave : fromage de brebis en 2 jours"), "fromage_brebis_frais"));
+		elements.items.add(() -> nom(new Info(p(), "Affine-le en cave : camembert en 3 jours"), "camembert_jeune"));
+		elements.items.add(() -> nom(new Info(p(), "Affine-le en cave : bleu des cavernes en 5 jours"), "bleu_jeune"));
+		elements.items.add(() -> nom(new Info(p().maxStackSize(16), "Affine-la en cave : meule des nains en 7 jours"), "meule_jeune"));
+		elements.items.add(() -> nom(new Item(p().food(f(6, 0.9f))), "tomme"));
+		elements.items.add(() -> nom(new Item(p().food(new Food.Builder().hunger(5).saturation(0.8f).setAlwaysEdible()
+				.effect(() -> fx(Effects.NIGHT_VISION, 120, 0), 1f).build())), "bleu_cavernes"));
+		elements.items.add(() -> nom(new Item(p().food(new Food.Builder().hunger(5).saturation(0.8f).effect(() -> fx(Effects.SPEED, 60, 0), 1f).build())),
+				"fromage_brebis"));
+		elements.items.add(() -> nom(new Info(p(), "Gâté : appât de pêche, ou compost (poudre d'os)"), "fromage_moisi"));
+		elements.items.add(() -> new Fumage.FumeItem("fromage_fume", p().food(f(7, 1.0f))));
 		elements.items.add(() -> new BoissonItem("sauce_raifort", p(), "Force (30 s) : ça pique !", () -> fx(Effects.STRENGTH, 30, 0)));
 	}
 
@@ -290,6 +353,90 @@ public class Cuisine extends Lemopemodv2ModElements.ModElement {
 		event.setCancellationResult(ActionResultType.func_233537_a_(event.getWorld().isRemote));
 	}
 
+	/** Moule a fromage : il sert dans la recette et revient dans l'etabli. */
+	public static class Moule extends Info {
+		public Moule(Item.Properties p) {
+			super(p, "Caillé + moule = fromage frais (le moule est rendu)");
+			setRegistryName("moule_fromage");
+		}
+
+		@Override
+		public boolean hasContainerItem(ItemStack s) {
+			return true;
+		}
+
+		@Override
+		public ItemStack getContainerItem(ItemStack s) {
+			return new ItemStack(this);
+		}
+	}
+
+	/** Seau vide sur une brebis : lait de brebis. */
+	@SubscribeEvent
+	public void traire(PlayerInteractEvent.EntityInteract event) {
+		ItemStack s = event.getItemStack();
+		if (s.getItem() != Items.BUCKET || !(event.getTarget() instanceof net.minecraft.entity.passive.SheepEntity)
+				|| ((net.minecraft.entity.passive.SheepEntity) event.getTarget()).isChild())
+			return;
+		if (!event.getWorld().isRemote) {
+			PlayerEntity j = event.getPlayer();
+			Item lait = it("lait_brebis");
+			if (lait == null)
+				return;
+			j.playSound(net.minecraft.util.SoundEvents.ENTITY_COW_MILK, 1f, 1.2f);
+			if (!j.abilities.isCreativeMode)
+				s.shrink(1);
+			ItemStack l = new ItemStack(lait);
+			if (!j.inventory.addItemStackToInventory(l))
+				j.dropItem(l, false);
+		}
+		event.setCanceled(true);
+		event.setCancellationResult(ActionResultType.func_233537_a_(event.getWorld().isRemote));
+	}
+
+	/** Les veaux donnent de la presure. */
+	@SubscribeEvent
+	public void presure(LivingDropsEvent event) {
+		LivingEntity e = event.getEntityLiving();
+		if (e.world.isRemote || !e.isChild() || !(e instanceof net.minecraft.entity.passive.CowEntity))
+			return;
+		Item p = it("presure");
+		if (p != null)
+			event.getDrops().add(new ItemEntity(e.world, e.getPosX(), e.getPosY(), e.getPosZ(), new ItemStack(p, 2)));
+	}
+
+	/** Les dragons laissent de la viande de dragon (a fumer). */
+	@SubscribeEvent
+	public void viandeDragon(LivingDropsEvent event) {
+		LivingEntity e = event.getEntityLiving();
+		ResourceLocation id = e.getType().getRegistryName();
+		if (id == null || e.world.isRemote || !id.toString().startsWith("lemopemodv2:dragon"))
+			return;
+		Item v = it("viande_dragon");
+		if (v != null)
+			event.getDrops().add(new ItemEntity(e.world, e.getPosX(), e.getPosY(), e.getPosZ(), new ItemStack(v, 1 + e.world.rand.nextInt(3))));
+	}
+
+	static TileEntity te(LemopeMenu m) {
+		return m.world.getTileEntity(new net.minecraft.util.math.BlockPos(m.x, m.y, m.z));
+	}
+
+	/** Fenetre du fumoir : 4 aliments, 1 bois. */
+	public static class FumoirMenu extends LemopeMenu {
+		public final IIntArray data;
+
+		public FumoirMenu(int id, PlayerInventory inv, PacketBuffer extraData) {
+			super(fumoirMenu, id, inv, extraData, FumoirBlock.TE.TAILLE, true);
+			TileEntity t = te(this);
+			data = !world.isRemote && t instanceof FumoirBlock.TE ? ((FumoirBlock.TE) t).data : new IntArray(7);
+			for (int i = 0; i < 4; i++)
+				filtered(i, 44 + (i % 2) * 22, 20 + (i / 2) * 22, s -> Fumage.fume(s.getItem()) != null || Fumage.estFume(s));
+			filtered(FumoirBlock.TE.BOIS, 116, 52, FumoirBlock::bois);
+			playerInventory(inv, 8, 100);
+			trackIntArray(data);
+		}
+	}
+
 	/** Les champignons sauvages poussent dans tout l'Overworld (le tri par biome se fait a la generation). */
 	@SubscribeEvent
 	public void biomes(BiomeLoadingEvent event) {
@@ -305,6 +452,12 @@ public class Cuisine extends Lemopemodv2ModElements.ModElement {
 			sechoirTE = TileEntityType.Builder.create(SechoirBlock.TE::new, sechoir).build(null);
 			sechoirTE.setRegistryName("sechoir");
 			event.getRegistry().register(sechoirTE);
+			fumoirTE = TileEntityType.Builder.create(FumoirBlock.TE::new, fumoir).build(null);
+			fumoirTE.setRegistryName("fumoir");
+			event.getRegistry().register(fumoirTE);
+			etagereTE = TileEntityType.Builder.create(FromageBlocs.EtagereTE::new, etagere).build(null);
+			etagereTE.setRegistryName("etagere_affinage");
+			event.getRegistry().register(etagereTE);
 		}
 
 		@SubscribeEvent
@@ -324,5 +477,8 @@ public class Cuisine extends Lemopemodv2ModElements.ModElement {
 			RenderTypeLookup.setRenderLayer(b, RenderType.getCutout());
 		RenderTypeLookup.setRenderLayer(buche, RenderType.getCutout());
 		RenderTypeLookup.setRenderLayer(sechoir, RenderType.getCutout());
+		RenderTypeLookup.setRenderLayer(baratte, RenderType.getCutout());
+		RenderTypeLookup.setRenderLayer(chaudronFromage, RenderType.getCutout());
+		RenderTypeLookup.setRenderLayer(etagere, RenderType.getCutout());
 	}
 }
