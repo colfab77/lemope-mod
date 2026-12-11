@@ -1208,3 +1208,13 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 ## Char des sables : siège remis à l'arrière
 
 - Le siège du pilote revient à l'arrière, près des roues arrière, comme dans la première version. Les 3 modes restent (bâton : centre, gauche, droite) ; le plancher déborde des deux côtés pour les sièges latéraux. Le joueur et sa caméra sont toujours sur le siège choisi.
+
+## Cuisine (lot 1) : champignons, bûche de culture, plantes-racines, séchoir
+
+- **7 champignons** qui poussent à l'ombre (lumière 12 ou moins) : cèpe et girolle (forêts, sapins), morille (rare, savanes et terres brûlées ; crue, elle rend malade), trompette de la mort (forêt sombre, terres du nécromancien), pied-de-mouton (grottes près de l'eau), champignon des profondeurs (lumineux, tout en bas des grottes : Vision nocturne).
+- **Faux-cèpe** : il ressemble au cèpe (même nom), mais empoisonne. Avec une loupe d'herboriste sur soi, la bulle de l'objet dit si c'est un vrai ou un faux ; la loupe sur le bloc aussi. Indice : son pied est rosé.
+- **Bûche de culture** (bûche + fumier) : clic droit avec un champignon, il repousse à l'ombre en 2 stades ; clic droit pour cueillir 2 à 4 champignons. Le fumier fait gagner un stade.
+- **Séchoir** (3 bâtons + 2 planches) : 4 places. Champignons, raisin, tomate, viandes, poissons (et chair putréfiée → cuir). 2 minutes, plus vite au soleil ou sur un feu, rien sous la pluie.
+- **5 plantes-racines** (graines dans les herbes hautes) : panais (lent, aime le froid), betterave sucrière (→ 2 sucres), navet (soigne les montures), topinambour (se répand tout seul), raifort (croisement radis + ail ; sauce au raifort = Force 30 s).
+- **Plats** : poêlée de cèpes, omelette aux champignons, fricassée de girolles des elfes, soupe des nains au pied-de-mouton, morilles à la crème, plat noir du nécromancien (rend 400 de mana), soupe d'hiver, purée de topinambour.
+- Guide : 8 nouvelles pages dans « Cuisine et plantes ». Dessins faits par `outils/cuisine/fabriquer.py`.

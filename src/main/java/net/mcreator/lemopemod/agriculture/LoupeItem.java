@@ -68,6 +68,16 @@ public class LoupeItem extends Item {
 			}
 			return ActionResultType.func_233537_a_(w.isRemote);
 		}
+		if (s.getBlock() instanceof net.mcreator.lemopemod.cuisine.ChampignonBlock) {
+			if (!w.isRemote) {
+				net.mcreator.lemopemod.cuisine.Champignon c = ((net.mcreator.lemopemod.cuisine.ChampignonBlock) s.getBlock()).espece;
+				if (c == net.mcreator.lemopemod.cuisine.Champignon.FAUX_CEPE)
+					dire(j, TextFormatting.RED + "Faux-cèpe : vénéneux ! Il ressemble au cèpe, mais son pied est rougeâtre.");
+				else
+					dire(j, TextFormatting.GREEN + c.nom + TextFormatting.GRAY + " : comestible.");
+			}
+			return ActionResultType.func_233537_a_(w.isRemote);
+		}
 		Croisements.Parent p = Croisements.parent(w, pos);
 		if (p != null) {
 			if (!w.isRemote)

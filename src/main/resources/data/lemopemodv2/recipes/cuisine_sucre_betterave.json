@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:betterave_sucriere"
+    }
+  ],
+  "result": {
+    "item": "minecraft:sugar",
+    "count": 2
+  }
+}
