@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "etape=0": {
+      "model": "lemopemodv2:block/baratte"
+    },
+    "etape=1": {
+      "model": "lemopemodv2:block/baratte"
+    },
+    "etape=2": {
+      "model": "lemopemodv2:block/baratte"
+    },
+    "etape=3": {
+      "model": "lemopemodv2:block/baratte"
+    },
+    "etape=4": {
+      "model": "lemopemodv2:block/baratte"
+    },
+    "etape=5": {
+      "model": "lemopemodv2:block/baratte"
+    },
+    "etape=6": {
+      "model": "lemopemodv2:block/baratte"
+    },
+    "etape=7": {
+      "model": "lemopemodv2:block/baratte"
+    }
+  }
+}

@@ -1238,3 +1238,13 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Coffre de guilde** : tous les coffres de guilde du monde partagent le même contenu (en attendant la vraie guilde).
 - **Garde-manger** : la nourriture rangée dedans ne rassit jamais.
 - Bouton **« Trier »** dans tous ces coffres. Dessins faits par `outils/stockage/fabriquer.py`.
+
+## Cuisine (lot 4) : fromages et affinage en cave
+
+- **Baratte** : seau de lait, puis 5 clics main vide → crème (à prendre avec une fiole) ; un clic de plus → beurre.
+- **Lait de brebis** : clic droit sur une brebis adulte avec un seau.
+- **Chaudron à fromage** (cuivre, sur un feu) : lait + **présure** → 2 caillés. Présure : les veaux en laissent, ou 2 feuilles d'ortie + une fiole.
+- **Moule à fromage** : caillé + moule → fromage frais (le moule est rendu). Fromage frais + moisissure blanche (pied-de-mouton + pain) → camembert jeune ; + champignon des profondeurs → bleu jeune ; 4 fromages frais + cire → meule jeune.
+- **Étagère d'affinage** : 4 fromages jeunes. En cave (sous terre, sombre, au frais) : tomme 2 jours, fromage de brebis 2 jours (Vitesse), camembert 3 jours (le camembert posable déjà existant), bleu des cavernes 5 jours (Vision nocturne), meule des nains 7 jours. Hors cave mais à l'ombre : 2 fois plus lent. Trop chaud ou au soleil pendant 1 minute : fromage moisi (→ poudre d'os).
+- **Meule des nains** : grosse meule posable, 8 parts.
+- Le fromage passe aussi au fumoir (fromage fumé), et sert pour la ration de voyage.

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:feuilleortie"
+    },
+    {
+      "item": "lemopemodv2:feuilleortie"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:presure",
+    "count": 1
+  }
+}

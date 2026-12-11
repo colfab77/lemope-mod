@@ -131,7 +131,17 @@ public class SechoirBlock extends Block {
 		return l;
 	}
 
-	public static class TE extends TileEntity implements ITickableTileEntity {
+	public static class TE extends TileEntity implements ITickableTileEntity, Presentoir {
+		@Override
+		public ItemStackHandler objets() {
+			return inv;
+		}
+
+		@Override
+		public double hauteur() {
+			return 0.47;
+		}
+
 		public final ItemStackHandler inv = new ItemStackHandler(4);
 		public final int[] progres = new int[4];
 

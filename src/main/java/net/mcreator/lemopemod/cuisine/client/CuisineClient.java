@@ -22,7 +22,8 @@ public class CuisineClient {
 	public static class Mod_ {
 		@SubscribeEvent
 		public static void setup(FMLClientSetupEvent event) {
-			ClientRegistry.bindTileEntityRenderer(Cuisine.sechoirTE, SechoirRendu::new);
+			ClientRegistry.bindTileEntityRenderer(Cuisine.sechoirTE, d -> new SechoirRendu<>(d));
+			ClientRegistry.bindTileEntityRenderer(Cuisine.etagereTE, d -> new SechoirRendu<>(d));
 			event.enqueueWork(() -> ScreenManager.registerFactory(Cuisine.fumoirMenu, FumoirScreen::new));
 		}
 	}

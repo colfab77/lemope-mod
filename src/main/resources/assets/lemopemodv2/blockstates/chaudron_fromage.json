@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "contenu=0": {
+      "model": "lemopemodv2:block/chaudron_fromage_0"
+    },
+    "contenu=1": {
+      "model": "lemopemodv2:block/chaudron_fromage_1"
+    },
+    "contenu=2": {
+      "model": "lemopemodv2:block/chaudron_fromage_2"
+    },
+    "contenu=3": {
+      "model": "lemopemodv2:block/chaudron_fromage_3"
+    },
+    "contenu=4": {
+      "model": "lemopemodv2:block/chaudron_fromage_4"
+    }
+  }
+}

@@ -472,6 +472,52 @@
       "titre": "Garde-manger",
       "texte": "La nourriture rangée dedans ne devient jamais rassise.",
       "craft": "garde_manger"
+    },
+    {
+      "titre": "La baratte",
+      "texte": "Un seau de lait, puis clic droit main vide 5 fois : crème (prends-la avec une fiole). Encore un tour : beurre.",
+      "craft": "baratte"
+    },
+    {
+      "titre": "Le caillé",
+      "texte": "Chaudron à fromage sur un feu : lait (vache, ou brebis traite au seau) + présure. Main vide : 2 caillés.",
+      "craft": "chaudron_fromage",
+      "ancres": [
+        "presure",
+        "lait_brebis",
+        "caille"
+      ]
+    },
+    {
+      "titre": "Fromage frais",
+      "texte": "Caillé + moule à fromage (le moule est rendu). Ajoute de la moisissure blanche ou un champignon des profondeurs pour d'autres fromages.",
+      "craft": "fromage_frais",
+      "ancres": [
+        "moule_fromage",
+        "camembert_jeune",
+        "bleu_jeune"
+      ]
+    },
+    {
+      "titre": "L'affinage",
+      "texte": [
+        "Pose les fromages jeunes sur l'étagère, dans une cave : sous terre, sombre, au frais.",
+        "",
+        "Trop chaud ou au soleil : ils gâtent (fromage moisi)."
+      ],
+      "craft": "etagere_affinage"
+    },
+    {
+      "titre": "Les fromages",
+      "texte": "Tomme 2 j, brebis 2 j (Vitesse), camembert 3 j, bleu 5 j (Vision nocturne), meule des nains 7 j (8 parts).",
+      "objets": [
+        "tomme",
+        "fromage_brebis",
+        "camenbert",
+        "bleu_cavernes",
+        "meule_naine",
+        "fromage_moisi"
+      ]
     }
   ]
 }

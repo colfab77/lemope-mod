@@ -165,8 +165,83 @@ def fumoir():
     w(os.path.join(A, 'models/item/fumoir.json'), {'parent': 'lemopemodv2:block/fumoir'})
 
 
+LOT4 = {
+    'lait_brebis': (lambda: D.o_seau('#f2ead0'), 'Seau de lait de brebis'), 'presure': (lambda: fiole('#a07a4a'), 'Présure'),
+    'creme': (lambda: fiole('#f8f4e8', bulles=False), 'Crème'), 'caille': (lambda: D.o_grumeaux('#f4f2ea'), 'Caillé'),
+    'caille_brebis': (lambda: D.o_grumeaux('#efe4c4'), 'Caillé de brebis'), 'moule_fromage': (D.o_moule, 'Moule à fromage'),
+    'moisissure_blanche': (lambda: D.o_grumeaux('#e8ece8'), 'Moisissure blanche'),
+    'fromage_frais': (lambda: D.o_disque('#f6f4ec'), 'Fromage frais'),
+    'fromage_brebis_frais': (lambda: D.o_disque('#f0e6c8'), 'Fromage de brebis frais'),
+    'camembert_jeune': (lambda: D.o_disque('#f2efe2', points=((6, 8), (9, 10), (10, 7)), pc=(255, 255, 255)), 'Camembert jeune'),
+    'bleu_jeune': (lambda: D.o_disque('#f2efe2', points=((6, 8), (7, 9), (10, 10), (9, 7)), pc=(80, 110, 170)), 'Bleu jeune'),
+    'meule_jeune': (lambda: D.o_roue('#f2ead0', '#e8dcb0', coin=False), 'Meule jeune'),
+    'tomme': (lambda: D.o_part('#f2d888', '#8a8a80', points=((7, 9), (10, 11))), 'Tomme'),
+    'bleu_cavernes': (lambda: D.o_part('#efeadc', '#c8c0a8', veines=((5, 8), (6, 9), (8, 10), (9, 11), (11, 11), (6, 11))), 'Bleu des cavernes'),
+    'fromage_brebis': (lambda: D.o_part('#f4ecd0', '#c8a870'), 'Fromage de brebis'),
+    'fromage_moisi': (lambda: D.o_part('#a8b878', '#6a7a4a', points=((5, 9), (8, 11), (10, 10))), 'Fromage moisi'),
+    'fromage_fume': (lambda: D.o_part('#e0b060', '#7a4a20'), 'Fromage fumé'),
+}
+
+
+def fromages():
+    ecrire(D.baratte_tex(), os.path.join(TEX_B, 'baratte.png'))
+    t = {'b': 'lemopemodv2:blocks/cuisine/baratte', 'm': 'minecraft:block/stripped_oak_log', 'particle': 'lemopemodv2:blocks/cuisine/baratte'}
+    e = [el((4, 0, 4), (12, 12, 12), 'b'), el((5, 12, 5), (11, 13, 11), 'm'), el((7.5, 13, 7.5), (8.5, 17, 8.5), 'm')]
+    w(os.path.join(A, 'models/block/baratte.json'), {'textures': t, 'elements': e})
+    w(os.path.join(A, 'blockstates/baratte.json'), {'variants': {'etape=%d' % i: {'model': 'lemopemodv2:block/baratte'} for i in range(8)}})
+    w(os.path.join(A, 'models/item/baratte.json'), {'parent': 'lemopemodv2:block/baratte'})
+    # chaudron a fromage (cuivre)
+    liquides = {1: '#f6f4ec', 2: '#efe4c4', 3: '#f2f0e4', 4: '#e8dcb8'}
+    for i, c in liquides.items():
+        tt = D.uni(c, 20 + i)
+        if i >= 3:
+            for (x, y) in ((3, 4), (9, 6), (5, 11), (12, 10), (7, 8)):
+                tt.put(x, y, (255, 255, 255)); tt.put(x + 1, y, (225, 220, 205))
+        ecrire(tt, os.path.join(TEX_B, 'chaudron_fromage_%d.png' % i))
+    corps = [el((2, 0, 2), (4, 2, 4), 'c'), el((12, 0, 2), (14, 2, 4), 'c'), el((2, 0, 12), (4, 2, 14), 'c'), el((12, 0, 12), (14, 2, 14), 'c'),
+             el((2, 2, 2), (14, 3, 14), 'c'), el((1, 2, 1), (15, 12, 3), 'c'), el((1, 2, 13), (15, 12, 15), 'c'), el((1, 2, 3), (3, 12, 13), 'c'),
+             el((13, 2, 3), (15, 12, 13), 'c')]
+    v = {}
+    for i in range(5):
+        tx = {'c': 'lemopemodv2:blocks/cultures/cuivre', 'particle': 'lemopemodv2:blocks/cultures/cuivre'}
+        e = list(corps)
+        if i:
+            tx['l'] = 'lemopemodv2:blocks/cuisine/chaudron_fromage_%d' % i
+            e.append(el((3, 9, 3), (13, 10, 13), 'l', ('up',)))
+        w(os.path.join(A, 'models/block/chaudron_fromage_%d.json' % i), {'textures': tx, 'elements': e})
+        v['contenu=%d' % i] = {'model': 'lemopemodv2:block/chaudron_fromage_%d' % i}
+    w(os.path.join(A, 'blockstates/chaudron_fromage.json'), {'variants': v})
+    w(os.path.join(A, 'models/item/chaudron_fromage.json'), {'parent': 'lemopemodv2:block/chaudron_fromage_1'})
+    # etagere d'affinage
+    t = {'b': 'minecraft:block/spruce_planks', 'particle': 'minecraft:block/spruce_planks'}
+    e = [el((0, 0, 0), (2, 12, 2), 'b'), el((14, 0, 0), (16, 12, 2), 'b'), el((0, 0, 14), (2, 12, 16), 'b'), el((14, 0, 14), (16, 12, 16), 'b'),
+         el((0, 11, 0), (16, 12, 16), 'b'), el((0, 3, 0), (16, 4, 16), 'b')]
+    w(os.path.join(A, 'models/block/etagere_affinage.json'), {'textures': t, 'elements': e})
+    w(os.path.join(A, 'blockstates/etagere_affinage.json'), {'variants': {'': {'model': 'lemopemodv2:block/etagere_affinage'}}})
+    w(os.path.join(A, 'models/item/etagere_affinage.json'), {'parent': 'lemopemodv2:block/etagere_affinage'})
+    # meule des nains : 8 parts
+    ecrire(D.uni('#e8b040', 31), os.path.join(TEX_B, 'meule_croute.png'))
+    ecrire(D.uni('#f6dc8a', 32), os.path.join(TEX_B, 'meule_dedans.png'))
+    t = {'k': 'lemopemodv2:blocks/cuisine/meule_croute', 'd': 'lemopemodv2:blocks/cuisine/meule_dedans', 'particle': 'lemopemodv2:blocks/cuisine/meule_croute'}
+    rot = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    v = {}
+    for k in range(8):
+        x0 = 1 + 1.75 * k
+        faces = {'north': 'k', 'south': 'k', 'east': 'k', 'up': 'k', 'down': 'k', 'west': 'd' if k else 'k'}
+        w(os.path.join(A, 'models/block/meule_naine_%d.json' % k), {'textures': t, 'elements': [el((x0, 0, 1), (15, 9, 15), faces)]})
+        for f, r in rot.items():
+            d = {'model': 'lemopemodv2:block/meule_naine_%d' % k}
+            if r:
+                d['y'] = r
+            v['facing=%s,parts_mangees=%d' % (f, k)] = d
+    w(os.path.join(A, 'blockstates/meule_naine.json'), {'variants': v})
+    ecrire(D.o_roue('#f6dc8a', '#e8b040'), os.path.join(TEX_I, 'meule_naine.png'))
+    objet('meule_naine', 'meule_naine')
+
+
 def autres():
     OBJETS.update(LOT2)
+    OBJETS.update(LOT4)
     for nom, (f, _) in OBJETS.items():
         ecrire(f(), os.path.join(TEX_I, nom + '.png'))
         objet(nom, nom)
@@ -215,7 +290,20 @@ def recettes():
     af('fumoir', ['BBB', 'BCB', 'LLL'], {'B': 'minecraft:brick', 'C': 'minecraft:campfire', 'L': '#minecraft:logs'}, 'fumoir')
     etiquette('fumes', ['jambon_fume', 'saumon_fume', 'poisson_fume', 'saucisse_fumee', 'poulet_fume', 'boeuf_fume', 'champignons_fumes',
                         'viande_dragon_fumee'])
-    etiquette('fromages', ['camenbert'])
+    etiquette('fromages', ['camenbert', 'fromage_frais', 'tomme', 'bleu_cavernes', 'fromage_brebis', 'fromage_fume'])
+    # lot 4 : fromages
+    af('baratte', [' S ', 'P P', 'PPP'], {'S': 'minecraft:stick', 'P': '#minecraft:planks'}, 'baratte')
+    af('chaudron_fromage', ['C C', 'CBC', 'CCC'], {'C': 'coopperingot', 'B': 'minecraft:bucket'}, 'chaudron_fromage')
+    af('etagere_affinage', ['PPP', 'S S', 'PPP'], {'P': '#minecraft:wooden_slabs', 'S': 'minecraft:stick'}, 'etagere_affinage')
+    af('moule_fromage', ['S S', 'SPS'], {'S': 'minecraft:stick', 'P': '#minecraft:planks'}, 'moule_fromage')
+    sf('presure', ['feuilleortie', 'feuilleortie', 'minecraft:glass_bottle'], 'presure')
+    sf('moisissure_blanche', ['pied_mouton', 'minecraft:bread'], 'moisissure_blanche', 2)
+    sf('fromage_frais', ['caille', 'moule_fromage'], 'fromage_frais')
+    sf('fromage_brebis_frais', ['caille_brebis', 'moule_fromage'], 'fromage_brebis_frais')
+    sf('camembert_jeune', ['fromage_frais', 'moisissure_blanche'], 'camembert_jeune')
+    sf('bleu_jeune', ['fromage_frais', 'champignon_profondeurs'], 'bleu_jeune')
+    sf('meule_jeune', ['fromage_frais', 'fromage_frais', 'fromage_frais', 'fromage_frais', 'cire_abeille'], 'meule_jeune')
+    sf('compost_fromage_moisi', ['fromage_moisi'], 'minecraft:bone_meal', 2)
     sf('ration_voyage', ['#fumes', 'minecraft:bread', '#fromages'], 'ration_voyage', 2)
     sf('ration_voyage_sans_fromage', ['#fumes', '#fumes', 'minecraft:bread'], 'ration_voyage')
 
@@ -239,6 +327,10 @@ def langue():
     n['block.lemopemodv2.buche_culture'] = 'Bûche de culture'
     n['block.lemopemodv2.sechoir'] = 'Séchoir'
     n['block.lemopemodv2.fumoir'] = 'Fumoir'
+    n['block.lemopemodv2.baratte'] = 'Baratte'
+    n['block.lemopemodv2.chaudron_fromage'] = 'Chaudron à fromage'
+    n['block.lemopemodv2.etagere_affinage'] = "Étagère d'affinage"
+    n['block.lemopemodv2.meule_naine'] = 'Meule des nains'
     for k, v in n.items():
         d[k] = v
     with open(p, 'w', encoding='utf-8') as f:
@@ -252,6 +344,7 @@ def main():
     buche()
     sechoir()
     fumoir()
+    fromages()
     autres()
     recettes()
     langue()

@@ -463,3 +463,100 @@ def fumoir_face(allume):
             else:
                 t.put(x, y, (255, 150, 50) if allume and y > 8 else (255, 200, 90) if allume else (30, 24, 22))
     return t
+
+
+# =============================================================================
+# LOT 4 : FROMAGES
+# =============================================================================
+
+def o_roue(couleur, croute, veines=None, taches=None, coin=True):
+    """Fromage : roue entiere ou entamee (une part en moins)."""
+    t = Toile()
+    C = ramp(couleur, ecart=0.12)
+    K = ramp(croute, ecart=0.15)
+    t.forme(ellipse(8, 11, 6.5, 3), K)
+    pts = [p for p in ellipse(8, 9, 6.5, 3)]
+    t.forme(pts, C)
+    for x in range(2, 15):
+        t.put(x, 11 + (1 if 4 < x < 12 else 0), K[1])
+    if coin:
+        for (x, y) in [(x, y) for x in range(9, 15) for y in range(6, 10) if y - 6 < (x - 8) * 0.7]:
+            t.efface(x, y)
+        for y in range(8, 12):
+            t.put(9, y, C[3])
+    if veines:
+        for (x, y) in veines:
+            t.put(x, y, hx(veines_c) if False else ramp('#3a6aa8')[2])
+    if taches:
+        for (x, y) in taches:
+            t.put(x, y, ramp(taches[0] if isinstance(taches[0], str) else '#ffffff')[3] if False else (250, 250, 245))
+    return fini(t)
+
+
+def o_part(couleur, croute, veines=(), points=()):
+    """Une part triangulaire de fromage."""
+    t = Toile()
+    C = ramp(couleur, ecart=0.12)
+    K = ramp(croute, ecart=0.15)
+    pts = [(x, y) for y in range(5, 13) for x in range(2, 15) if x - 2 <= (y - 5) * 1.7]
+    t.forme(pts, C)
+    for y in range(5, 13):
+        t.put(2, y, K[2])
+    for x in range(2, 15):
+        if x - 2 <= 7 * 1.7:
+            t.put(x, 12, K[1])
+    for (x, y) in veines:
+        t.put(x, y, ramp('#3a6aa8')[2])
+    for (x, y) in points:
+        t.put(x, y, C[1])
+    return fini(t)
+
+
+def o_disque(couleur, contour='#d8d8d0', points=(), pc=(240, 240, 235)):
+    t = Toile()
+    t.forme(ellipse(8, 9, 5.5, 4.5), ramp(couleur, ecart=0.1))
+    for (x, y) in points:
+        t.put(x, y, pc)
+    return fini(t)
+
+
+def o_grumeaux(couleur):
+    t = Toile()
+    C = ramp(couleur, ecart=0.12)
+    for (cx, cy, r) in ((6, 9, 2.4), (10, 8, 2.2), (8, 11, 2.6), (11, 12, 1.8), (5, 12, 1.6)):
+        t.forme(ellipse(cx, cy, r, r * 0.8), C)
+    return fini(t)
+
+
+def o_moule():
+    t = Toile()
+    B = ramp('#a07848')
+    for (x, y) in ellipse(8, 9, 6, 4.5):
+        d = ((x - 8) / 6) ** 2 + ((y - 9) / 4.5) ** 2
+        if d > 0.55:
+            t.put(x, y, B[2] if (x + y) % 3 else B[1])
+    for (x, y) in ((6, 8), (9, 7), (10, 10), (7, 11)):
+        t.put(x, y, B[0])
+    return fini(t)
+
+
+def o_seau(lait):
+    t = Toile()
+    M = ramp('#b8b8be')
+    for y in range(5, 14):
+        r = 4.5 - (y - 5) * 0.12
+        for x in range(round(8 - r), round(8 + r) + 1):
+            t.put(x, y, M[1] if x <= 8 - r + 0.5 else M[3] if x >= 8 + r - 0.5 else M[2])
+    for x in range(4, 13):
+        t.put(x, 5, ramp(lait)[3])
+    t.ligne([(3, 5), (5, 2), (11, 2), (13, 5)], M[0])
+    return fini(t)
+
+
+def baratte_tex():
+    t = Toile()
+    B = ramp('#9a7040')
+    for x in range(16):
+        for y in range(16):
+            t.put(x, y, (110, 110, 118) if y in (3, 12) else B[1 + (x % 4 == 0) + (y % 5 == 0)])
+    return t

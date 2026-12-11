@@ -54,7 +54,7 @@ public final class Fumage {
 			for (Champignon c : Champignon.values())
 				if (c.cultivable())
 					ajout(m, c.id, "champignons_fumes");
-			for (String f : new String[]{"fromage_frais", "tomme", "fromage_chevre"})
+			for (String f : new String[]{"fromage_frais", "tomme", "fromage_brebis"})
 				ajout(m, f, "fromage_fume");
 			TABLE = m;
 		}
