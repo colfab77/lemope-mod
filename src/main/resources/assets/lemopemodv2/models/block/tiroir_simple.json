@@ -1,0 +1,66 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "b": "lemopemodv2:blocks/stockage/tiroir_bois",
+    "f": "lemopemodv2:blocks/stockage/tiroir_face_1",
+    "h": "lemopemodv2:blocks/stockage/tiroir_poignees_1",
+    "particle": "lemopemodv2:blocks/stockage/tiroir_bois"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#b",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#b",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#b",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#b",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#b",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#f",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        -0.02
+      ],
+      "to": [
+        16,
+        16,
+        -0.01
+      ],
+      "faces": {
+        "north": {
+          "texture": "#h"
+        }
+      }
+    }
+  ]
+}

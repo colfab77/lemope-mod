@@ -376,6 +376,102 @@
         "Sauce au raifort : Force 30 s."
       ],
       "craft": "soupe_hiver"
+    },
+    {
+      "titre": "Le fumoir",
+      "texte": "Du bois dessous, jusqu'à 4 aliments crus. 2 minutes : l'aliment fumé nourrit plus et ne pourrit pas.",
+      "craft": "fumoir"
+    },
+    {
+      "titre": "Aliments fumés",
+      "texte": "Cerisier : Régénération. Cocotier : Respiration. Bois noir : Résistance, mais nausée.",
+      "objets": [
+        "jambon_fume",
+        "saumon_fume",
+        "poisson_fume",
+        "saucisse_fumee",
+        "poulet_fume",
+        "boeuf_fume",
+        "champignons_fumes",
+        "viande_dragon_fumee"
+      ]
+    },
+    {
+      "titre": "Ration de voyage",
+      "texte": "Un aliment fumé, du pain et du fromage : nourrit à fond. Idéale en donjon.",
+      "craft": "ration_voyage"
+    },
+    {
+      "titre": "Frais ou rassis",
+      "texte": [
+        "Un aliment frais porté sur soi devient rassis au bout de 6 jours : il nourrit moitié moins. Il ne disparaît jamais.",
+        "",
+        "Fumé, séché ou au garde-manger : il ne bouge pas."
+      ]
+    },
+    {
+      "titre": "Les tiroirs",
+      "texte": "Une case = un seul objet, mais beaucoup : 8 piles (simple), 4 (double), 2 (quadruple). Le tiroir prend la couleur du bois utilisé.",
+      "craft": "tiroir_simple",
+      "ancres": [
+        "tiroir_double",
+        "tiroir_quadruple"
+      ]
+    },
+    {
+      "titre": "Se servir",
+      "texte": [
+        "Clic droit : ranger ce que tu tiens.",
+        "Double clic droit : tous les mêmes.",
+        "Clic gauche : prendre une pile (accroupi : un seul)."
+      ]
+    },
+    {
+      "titre": "Améliorations",
+      "texte": "Clic droit sur un tiroir. Fer ×2, or ×4, diamant ×8, mithril ×16. Verrou : garde l'objet même vide. Vide-tout : détruit le surplus.",
+      "objets": [
+        "amelioration_fer",
+        "amelioration_or",
+        "amelioration_diamant",
+        "amelioration_mithril",
+        "amelioration_verrou",
+        "amelioration_vide_tout"
+      ]
+    },
+    {
+      "titre": "Contrôleur",
+      "texte": "Colle-le aux tiroirs. Clic droit : range l'objet tenu au bon endroit. Double clic : tout ton inventaire.",
+      "craft": "controleur_tiroirs"
+    },
+    {
+      "titre": "Coffres",
+      "texte": "Cuivre 36, fer 54, or 81, mithril 108 cases (résiste aux explosions). Bouton « Trier » dans chacun.",
+      "objets": [
+        "coffre_cuivre",
+        "coffre_fer",
+        "coffre_or",
+        "coffre_mithril"
+      ]
+    },
+    {
+      "titre": "Kits",
+      "texte": "Clic droit sur un coffre avec un kit : il devient le coffre suivant, sans le vider. Le kit de cuivre va sur un coffre simple.",
+      "craft": "kit_coffre_cuivre",
+      "ancres": [
+        "kit_coffre_fer",
+        "kit_coffre_or",
+        "kit_coffre_mithril"
+      ]
+    },
+    {
+      "titre": "Coffre de guilde",
+      "texte": "Tous les coffres de guilde du monde partagent le même contenu : pratique entre amis.",
+      "craft": "coffre_guilde"
+    },
+    {
+      "titre": "Garde-manger",
+      "texte": "La nourriture rangée dedans ne devient jamais rassise.",
+      "craft": "garde_manger"
     }
   ]
 }

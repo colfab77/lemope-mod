@@ -340,3 +340,126 @@ def uni(couleur, graine=3):
         for y in range(16):
             t.put(x, y, R[r.choice((1, 2, 2, 3))])
     return t
+
+
+# =============================================================================
+# LOT 2 : FUMOIR ET ALIMENTS FUMES
+# =============================================================================
+
+def fume(t, fonce=0.25):
+    """Assombrit et dore un dessin (aspect fume)."""
+    for k, c in list(t.px.items()):
+        t.px[k] = mix(c, (90, 50, 20), fonce)
+    return t
+
+
+def o_jambon():
+    t = Toile()
+    R = ramp('#b04a3a', ecart=0.18)
+    t.forme(ellipse(7, 9, 5, 4.4), R)
+    t.forme(ellipse(7, 9, 2.2, 1.8), ramp('#f0e0d0'))
+    t.ligne([(11, 6), (14, 3)], ramp('#f2ead8')[3])
+    t.put(14, 2, (240, 236, 220)); t.put(15, 3, (240, 236, 220))
+    return fini(fume(t))
+
+
+def o_saumon():
+    t = Toile()
+    R = ramp('#f08a50', ecart=0.18)
+    pts = [(x, y) for x in range(3, 14) for y in range(6, 11) if not (x > 11 and y in (6, 10))]
+    t.forme(pts, R)
+    for x in range(4, 13, 3):
+        t.ligne([(x, 6), (x + 1, 10)], ramp('#ffd8b8')[3])
+    return fini(fume(t, 0.15))
+
+
+def o_poisson_fume():
+    t = o_poisson_seche()
+    return fume(t, 0.3)
+
+
+def o_saucisse():
+    t = Toile()
+    R = ramp('#8a3a2a', ecart=0.2)
+    pts = []
+    for i in range(10):
+        pts += ellipse(3 + i, 12 - i * 0.8, 1.6, 1.6)
+    t.forme(pts, R)
+    for i in (2, 5, 8):
+        t.put(3 + i, round(12 - i * 0.8) - 1, ramp('#f0d8c0')[2])
+    t.put(2, 14, ramp('#d8c8a0')[2]); t.put(14, 3, ramp('#d8c8a0')[2])
+    return fini(t)
+
+
+def o_poulet():
+    t = Toile()
+    R = ramp('#c8803a', ecart=0.2)
+    t.forme(ellipse(8, 9, 5, 4), R)
+    t.forme(ellipse(4, 12, 2, 1.6) + ellipse(12, 12, 2, 1.6), R)
+    t.put(2, 13, (240, 236, 220)); t.put(14, 13, (240, 236, 220))
+    t.put(6, 7, R[4])
+    return fini(fume(t, 0.2))
+
+
+def o_boeuf():
+    t = Toile()
+    R = ramp('#9a3a2a', ecart=0.2)
+    t.forme(ellipse(8, 8, 6, 4.5), R)
+    for (x, y) in ((5, 7), (9, 9), (10, 6)):
+        t.put(x, y, ramp('#f0d8c8')[2])
+    return fini(fume(t, 0.3))
+
+
+def o_champignons_fumes():
+    t = Toile()
+    champignon(t, 5, 13, 'cepe', 0.8)
+    champignon(t, 11, 13, 'girolle', 0.7)
+    champignon(t, 8, 9, 'pied_mouton', 0.6)
+    return fini(fume(t, 0.35))
+
+
+def o_viande_dragon(cuit=False):
+    t = Toile()
+    R = ramp('#7a1a3a' if not cuit else '#5a2a2a', ecart=0.2)
+    t.forme(ellipse(8, 9, 6, 4.5), R)
+    E = ramp('#2a8a6a' if not cuit else '#3a5a4a')
+    for (x, y) in ((4, 7), (6, 6), (8, 6), (10, 7)):
+        t.forme([(x, y), (x + 1, y)], E)
+    for (x, y) in ((6, 10), (10, 10)):
+        t.put(x, y, ramp('#f0c8a0')[2])
+    if cuit:
+        fume(t, 0.2)
+    return fini(t)
+
+
+def o_ration():
+    t = Toile()
+    T = ramp('#c8a870')
+    t.forme([(x, y) for x in range(2, 14) for y in range(5, 13)], T)
+    F = ramp('#8a5a32')
+    for x in range(2, 14):
+        t.put(x, 8, F[2])
+    for y in range(5, 13):
+        t.put(7, y, F[2])
+    t.put(7, 8, ramp('#d02a2a')[3])
+    return fini(t)
+
+
+def fumoir_face(allume):
+    t = Toile()
+    B = ramp('#9a4a3a', ecart=0.15)
+    for x in range(16):
+        for y in range(16):
+            mortier = y % 4 == 3 or (x + (4 if (y // 4) % 2 else 0)) % 8 == 7
+            t.put(x, y, (170, 160, 150) if mortier else B[1 + (x * 3 + y) % 3])
+    # porte de fer a grille
+    for x in range(3, 13):
+        for y in range(4, 14):
+            bord = x in (3, 12) or y in (4, 13)
+            if bord:
+                t.put(x, y, (60, 58, 62))
+            elif x % 3 == 0:
+                t.put(x, y, (90, 88, 92))
+            else:
+                t.put(x, y, (255, 150, 50) if allume and y > 8 else (255, 200, 90) if allume else (30, 24, 22))
+    return t

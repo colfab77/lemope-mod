@@ -139,7 +139,34 @@ def sechoir():
     w(os.path.join(A, 'models/item/sechoir.json'), {'parent': 'lemopemodv2:block/sechoir'})
 
 
+LOT2 = {
+    'jambon_fume': (D.o_jambon, 'Jambon fumé'), 'saumon_fume': (D.o_saumon, 'Saumon fumé'), 'poisson_fume': (D.o_poisson_fume, 'Poisson fumé'),
+    'saucisse_fumee': (D.o_saucisse, 'Saucisse fumée'), 'poulet_fume': (D.o_poulet, 'Poulet fumé'), 'boeuf_fume': (D.o_boeuf, 'Bœuf fumé'),
+    'champignons_fumes': (D.o_champignons_fumes, 'Champignons fumés'), 'viande_dragon': (D.o_viande_dragon, 'Viande de dragon'),
+    'viande_dragon_fumee': (lambda: D.o_viande_dragon(True), 'Viande de dragon fumée'), 'ration_voyage': (D.o_ration, 'Ration de voyage'),
+}
+
+
+def fumoir():
+    for a in (False, True):
+        ecrire(D.fumoir_face(a), os.path.join(TEX_B, 'fumoir_face%s.png' % ('_allume' if a else '')))
+        w(os.path.join(A, 'models/block/fumoir%s.json' % ('_allume' if a else '')), {'parent': 'block/orientable', 'textures': {
+            'top': 'minecraft:block/bricks', 'side': 'minecraft:block/bricks',
+            'front': 'lemopemodv2:blocks/cuisine/fumoir_face' + ('_allume' if a else '')}})
+    rot = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    v = {}
+    for f, r in rot.items():
+        for a in ('false', 'true'):
+            d = {'model': 'lemopemodv2:block/fumoir' + ('_allume' if a == 'true' else '')}
+            if r:
+                d['y'] = r
+            v['facing=%s,lit=%s' % (f, a)] = d
+    w(os.path.join(A, 'blockstates/fumoir.json'), {'variants': v})
+    w(os.path.join(A, 'models/item/fumoir.json'), {'parent': 'lemopemodv2:block/fumoir'})
+
+
 def autres():
+    OBJETS.update(LOT2)
     for nom, (f, _) in OBJETS.items():
         ecrire(f(), os.path.join(TEX_I, nom + '.png'))
         objet(nom, nom)
@@ -184,6 +211,13 @@ def recettes():
     sf('soupe_hiver', ['panais', 'panais', 'navet', 'oignon', 'minecraft:bowl'], 'soupe_hiver')
     sf('puree_topinambour', ['topinambour', 'topinambour', 'topinambour', 'minecraft:bowl'], 'puree_topinambour')
     sf('sauce_raifort', ['racine_raifort', 'minecraft:glass_bottle'], 'sauce_raifort')
+    # lot 2 : fumoir et ration
+    af('fumoir', ['BBB', 'BCB', 'LLL'], {'B': 'minecraft:brick', 'C': 'minecraft:campfire', 'L': '#minecraft:logs'}, 'fumoir')
+    etiquette('fumes', ['jambon_fume', 'saumon_fume', 'poisson_fume', 'saucisse_fumee', 'poulet_fume', 'boeuf_fume', 'champignons_fumes',
+                        'viande_dragon_fumee'])
+    etiquette('fromages', ['camenbert'])
+    sf('ration_voyage', ['#fumes', 'minecraft:bread', '#fromages'], 'ration_voyage', 2)
+    sf('ration_voyage_sans_fromage', ['#fumes', '#fumes', 'minecraft:bread'], 'ration_voyage')
 
 
 # ----------------------------------------------------------------------------- noms
@@ -204,6 +238,7 @@ def langue():
         n['item.lemopemodv2.' + nom] = titre
     n['block.lemopemodv2.buche_culture'] = 'Bûche de culture'
     n['block.lemopemodv2.sechoir'] = 'Séchoir'
+    n['block.lemopemodv2.fumoir'] = 'Fumoir'
     for k, v in n.items():
         d[k] = v
     with open(p, 'w', encoding='utf-8') as f:
@@ -216,6 +251,7 @@ def main():
     champignons()
     buche()
     sechoir()
+    fumoir()
     autres()
     recettes()
     langue()
