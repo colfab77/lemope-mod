@@ -151,7 +151,7 @@ public class TiroirBlock extends Block {
 	public float getPlayerRelativeBlockHardness(BlockState state, PlayerEntity j, IBlockReader w, BlockPos pos) {
 		// on ne casse pas un tiroir plein en voulant prendre des objets : il faut viser un cote
 		RayTraceResult r = j.pick(6, 1f, false);
-		if (r instanceof BlockRayTraceResult && ((BlockRayTraceResult) r).getFace() == state.get(FACING)) {
+		if (!j.isSneaking() && r instanceof BlockRayTraceResult && ((BlockRayTraceResult) r).getFace() == state.get(FACING)) {
 			TileEntity t = w.getTileEntity(pos);
 			if (t instanceof TiroirTE && !((TiroirTE) t).vide())
 				return 0f;

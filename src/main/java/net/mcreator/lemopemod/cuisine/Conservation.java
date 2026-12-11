@@ -24,7 +24,7 @@ public class Conservation {
 	public static final String DATE = "lemope_date";
 	public static final int TRANCHE = 3, RASSIS_APRES = 6;
 	private static final String[] GARDES = {"fume", "seche", "secs", "ration", "miel", "confiture", "gelee", "golden", "enchanted", "rotten", "spider_eye",
-			"poisonous", "honey", "chorus", "suspicious", "pomme_doree", "elixir", "potion", "bouteil"};
+			"poisonous", "honey", "chorus", "suspicious", "pomme_doree", "elixir", "potion", "bouteil", "tomme", "bleu_cavernes", "meule", "sake", "bierre"};
 
 	public static long jour(World w) {
 		return Math.max(0, w.getDayTime() / 24000L);
