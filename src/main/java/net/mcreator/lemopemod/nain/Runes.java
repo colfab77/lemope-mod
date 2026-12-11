@@ -1,7 +1,5 @@
 package net.mcreator.lemopemod.nain;
 
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.common.MinecraftForge;
 
 import net.minecraft.world.World;
@@ -118,7 +116,6 @@ public class Runes extends Lemopemodv2ModElements.ModElement {
 	public Runes(Lemopemodv2ModElements instance) {
 		super(instance, 9391);
 		enclumeMenu = LemopeMenu.register("enclume_runique_menu", EnclumeMenu::new);
-		MinecraftForge.EVENT_BUS.register(this);
 		MinecraftForge.EVENT_BUS.register(new EffetsRunes());
 		MinecraftForge.EVENT_BUS.register(new PierreRuneBlock.Apparitions());
 	}
@@ -273,21 +270,5 @@ public class Runes extends Lemopemodv2ModElements.ModElement {
 
 	public static String romain(int n) {
 		return n >= 3 ? "III" : n == 2 ? "II" : "I";
-	}
-
-	// ------------------------------------------------------------------ bulles d'aide sur les objets graves
-	@SubscribeEvent
-	public void bulle(ItemTooltipEvent event) {
-		ItemStack s = event.getItemStack();
-		CompoundNBT t = s.getTag();
-		if (t == null || (!t.contains(CLE_RUNES) && !t.contains(CLE_METAL)))
-			return;
-		List<ITextComponent> l = event.getToolTip();
-		List<Gravure> g = gravures(s);
-		int pos = Math.min(1, l.size());
-		l.add(pos++, new StringTextComponent(TextFormatting.GOLD + "Runes " + g.size() + "/" + metal(s) + TextFormatting.DARK_GRAY + " (" + nomMetal(metal(s))
-				+ ")"));
-		for (Gravure x : g)
-			l.add(pos++, new StringTextComponent(x.rune.couleur + "  • " + x.rune.nom + " " + romain(x.niveau)));
 	}
 }
