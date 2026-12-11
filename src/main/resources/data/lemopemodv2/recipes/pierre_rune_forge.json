@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "EXE",
+    "PPP"
+  ],
+  "key": {
+    "E": {
+      "item": "lemopemodv2:eclat_runique"
+    },
+    "X": {
+      "item": "lemopemodv2:ambrefeu"
+    },
+    "P": {
+      "item": "minecraft:stone_bricks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:pierre_rune_forge"
+  }
+}

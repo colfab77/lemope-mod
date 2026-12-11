@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FEF",
+    " A "
+  ],
+  "key": {
+    "F": {
+      "item": "lemopemodv2:lingot_ferrocendre"
+    },
+    "E": {
+      "item": "lemopemodv2:eclat_runique"
+    },
+    "A": {
+      "item": "minecraft:anvil"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:enclume_runique"
+  }
+}

@@ -42,7 +42,7 @@ for ch in livre['chapitres']:
         h = 0
         if p.get('titre'): h += 10 * len(couper(p['titre'])) + 6
         if p.get('texte'): h += 10 * len(couper(txt(p['texte']))) + 3
-        if p.get('sommaire'): h += (12 if len(livre['chapitres']) > 11 else 14) * (len(livre['chapitres']) - 1) + 2
+        if p.get('sommaire'): h += (11 if len(livre['chapitres']) > 12 else 12 if len(livre['chapitres']) > 11 else 14) * (len(livre['chapitres']) - 1) + 2
         if p.get('mob'):
             h += 68
             if p['mob'].split(':')[-1] not in mobs: print(ch, n, 'mob inconnu', p['mob']); erreurs += 1

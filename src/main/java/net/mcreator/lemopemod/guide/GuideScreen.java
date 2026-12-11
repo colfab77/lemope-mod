@@ -407,7 +407,7 @@ public class GuideScreen extends Screen {
 
 	private int sommaire(MatrixStack ms, int x, int y, int mx, int my) {
 		// au-dela de 11 chapitres, lignes plus serrees (icones a 3/4) pour que tout tienne dans la page
-		int pas = data.chapitres.size() > 11 ? 12 : 14;
+		int pas = data.chapitres.size() > 12 ? 11 : data.chapitres.size() > 11 ? 12 : 14;
 		for (int i = 0; i < data.chapitres.size(); i++) {
 			GuideData.Chapitre c = data.chapitres.get(i);
 			if (i == chapitre)

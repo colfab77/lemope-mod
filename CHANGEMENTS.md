@@ -1208,3 +1208,15 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 ## Char des sables : siège remis à l'arrière
 
 - Le siège du pilote revient à l'arrière, près des roues arrière, comme dans la première version. Les 3 modes restent (bâton : centre, gauche, droite) ; le plancher déborde des deux côtés pour les sièges latéraux. Le joueur et sa caméra sont toujours sur le siège choisi.
+
+## Nains : enclume runique et runes
+
+- **Enclume runique** (onglet du clan des nains) : enclume + 2 lingots de ferrocendre + 1 éclat runique. Clic droit : on pose une arme, un outil ou une armure et une rune.
+- **Mini-jeu du marteau** : un curseur va et vient, on frappe (bouton « Frapper » ou barre d'espace) quand il passe dans la zone dorée. 3 coups par rune, chaque coup plus rapide. 3 coups parfaits = rune niveau III ; 3 points ou plus = niveau II ; sinon niveau I.
+- **Emplacements** : 1 rune de base. Bouton « Renforcer » avec 2 lingots de ferrocendre = 2 runes, avec 2 lingots de mithril = 3 runes. « Retirer » rend la dernière rune (son niveau est perdu).
+- **11 runes** (2 éclats runiques + 2 ingrédients) :
+  - Arme : Tonnerre (foudre sur coup critique), Fracas (coup chargé = onde de choc sur les monstres autour), Braise (feu + use l'armure de la cible), Brise-bouclier (désarme un bouclier levé, perce l'armure).
+  - Outil : Filon (mine toute la veine), Galerie (3×3, puis 3×3 sur 2 de fond, puis 5×5), Fonte (minerai déjà fondu), Écho (accroupi : nom, distance et direction du minerai le plus proche). Accroupi, Filon et Galerie ne s'activent pas.
+  - Armure (les pièces s'additionnent) : Montagne (moins de dégâts, 45 % max), Racine-de-pierre (moins de recul, plus du tout à 3 niveaux), Ancêtres (sauve de la mort comme un totem, puis se recharge 1 jour, 3/4 ou 1/2 jour selon le niveau).
+- **3 pierres runiques à poser** : garde (aucun monstre n'apparaît à 24 blocs, ceux qui approchent à 10 blocs sont repoussés), forge (fours allumés à 4 blocs 2 fois plus rapides), beau temps (arrête la pluie et l'orage).
+- Nouveau chapitre « Runes des nains » dans le guide. Fichiers générés par `outils/nains/runes.py`.
