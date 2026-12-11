@@ -1,0 +1,50 @@
+# Consignes pour Claude (mod Lemope)
+
+À lire au début de chaque session. Le but : ne pas tout redécouvrir à chaque fois.
+
+## Le projet en bref
+- Mod **Minecraft 1.16.5, Forge 36.2.34**, mod id `lemopemodv2`, paquet Java `net.mcreator.lemopemod`.
+- Créé à l'origine avec MCreator, maintenant écrit directement en code (plus de MCreator).
+- **GeckoLib 3** (obligatoire) pour les mobs animés.
+- **Java 8** : pas de `var`, de `record`, de `switch` en flèche, de `List.of`, de blocs de texte `"""`.
+- Mappings `snapshot 20201028-1.16.3` (noms MCP).
+- Le propriétaire (colfab77) n'est pas développeur : lui répondre en **français simple**. Claude a l'autonomie pour corriger, développer et fusionner. Ne demander que pour la vision du jeu et les tests en jeu.
+
+## Compiler et vérifier
+- **Pas de compilation possible dans le conteneur** : le dépôt Maven de Forge est bloqué par le réseau. Ne pas lancer `gradle build` en local.
+- La vérification passe par GitHub Actions (`.github/workflows/`) :
+  - `build.yml` « Fabriquer le mod » : compile à chaque push et PR. Sur `main`, il publie `lemope-1.1.0.jar` dans la release `dernier`.
+  - `test-serveur.yml` : lance un vrai serveur et fait apparaître les boss (branches `claude/**`).
+  - `essai-visuel.yml` : client en écran virtuel avec captures des sorts (branches `claude/**`).
+- Après un push : attendre ces vérifications, lire les journaux en cas d'échec, corriger, puis fusionner.
+- Le guide en jeu se vérifie avec `python3 outils/verifier_guide.py`, depuis la racine.
+
+## Où trouver quoi
+Code : `src/main/java/net/mcreator/lemopemod/`
+- `entity/` (≈330 fichiers) : mobs hérités de MCreator.
+- `procedures/` (≈330) : logique héritée de MCreator, une classe par action.
+- `block/` (≈220), `item/` (≈160), `world/` (génération, structures, dimensions).
+- Dossiers par thème, écrits à la main : `dragon/`, `elfe/`, `nain/`, `kobold/`, `rat/`, `fennec/`, `felin/`, `grue/`, `porcin/`, `flamboyant/`, `tortue/`, `papillon/`, `magie/`, `sort/`, `quete/`, `agriculture/`, `aliments/`, `invocation/`, `legendes/`, `guide/`, `ui/`, `client/`.
+- À la racine : `Lemopemodv2Mod.java` (point d'entrée), `Lemopemodv2ModElements.java` (enregistrement des éléments, annotation `@Lemopemodv2ModElements.ModElement.Tag`), `Lemopemodv2ModVariables.java` (variables joueur et monde), `LemopeBoss*.java` (boss).
+- Les moteurs de rendu GeckoLib s'appellent `…Rendu.java` (exemple : `rat/RatRendu.java`).
+
+Ressources : `src/main/resources/`
+- `assets/lemopemodv2/` : `geo/` (modèles GeckoLib), `animations/`, `textures/`, `models/`, `blockstates/`, `sounds/`, `guide/` (pages du livre), `lang/en_us.json` (seul fichier de langue, textes en français).
+- `data/lemopemodv2/` : `loot_tables/`, `recipes/`, `worldgen/`, `structures/`, `tags/`, `quetes/` (quêtes en JSON, voir `QUETES.md`).
+
+Outils : `outils/<sujet>/` (scripts Python, avec PIL et numpy)
+- Ils génèrent modèles, textures et animations : `python3 outils/<sujet>/fabriquer.py`, depuis la racine.
+- Des scripts d'aperçu (`voir.py`, `apercus*.py`) produisent des planches PNG à montrer au propriétaire.
+- Toujours modifier le script générateur, puis régénérer. Ne pas retoucher à la main les fichiers `geo/`, `animations/` ou `textures/` qui sortent d'un script.
+
+Documents :
+- `CHANGEMENTS.md` : historique des corrections. Ajouter une entrée à chaque changement visible en jeu.
+- `MAGIE.md` : état et idées de la magie.
+- `QUETES.md` : comment écrire une quête.
+- `LISEZMOI.md` : comment récupérer le mod.
+
+## Économiser du contexte
+- Le dépôt est gros (≈1 400 fichiers Java, ≈2 700 JSON, ≈2 200 PNG). Chercher avec `grep -rl`/`find` avant d'ouvrir, et ne lire que les passages utiles.
+- Ne jamais lister ni lire `assets/lemopemodv2/textures/` en entier.
+- Les noms MCreator sont souvent mal orthographiés (`necomancien`, `recompence`, `squelletique`…). Chercher avec un motif large (`grep -ri "necro\|necom"`).
+- Dossier partagé du projet : `/mnt/project-files/` contient les aperçus déjà montrés et les listes de tâches (`a_faire/`). Le consulter avant de refaire une planche ou de reposer une question.
