@@ -226,7 +226,7 @@ public final class FromageBlocs {
 		public static final DirectionProperty FACING = HorizontalBlock.HORIZONTAL_FACING;
 
 		public Meule() {
-			super(Block.Properties.create(Material.CAKE).hardnessAndResistance(0.6f).sound(SoundType.WOOL).notSolid());
+			super(Block.Properties.create(Material.CAKE).hardnessAndResistance(0.6f).sound(SoundType.CLOTH).notSolid());
 			setDefaultState(stateContainer.getBaseState().with(PARTS, 0).with(FACING, Direction.NORTH));
 			setRegistryName("meule_naine");
 		}
