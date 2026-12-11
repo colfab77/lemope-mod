@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:racine_raifort"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_raifort",
+    "count": 1
+  }
+}

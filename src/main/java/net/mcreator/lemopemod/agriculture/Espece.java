@@ -36,7 +36,13 @@ public enum Espece {
 	CAMOMILLE("camomille", "Camomille", "fleur_camomille", 1, 0, 1, 3),
 	THE("the", "Théier", "feuille_the", 2, 0, 2, 4),
 	HOUBLON("houblon", "Houblon", "cone_houblon", 2, 0, 1, 3, true),
-	RAISIN("raisin", "Vigne", "grappe_raisin", 2, 0, 1, 3, true);
+	RAISIN("raisin", "Vigne", "grappe_raisin", 2, 0, 1, 3, true),
+	// --- les plantes-racines (cuisine)
+	PANAIS("panais", "Panais", "panais", 1, 0, 1, 3),
+	BETTERAVE_SUCRIERE("betterave_sucriere", "Betterave sucrière", "betterave_sucriere", 1, 0, 1, 3),
+	NAVET("navet", "Navet", "navet", 1, 0, 2, 4),
+	TOPINAMBOUR("topinambour", "Topinambour", "topinambour", 1, 0, 2, 4),
+	RAIFORT("raifort", "Raifort", "racine_raifort", 2, 0, 1, 2);
 
 	public final String id;
 	public final String nom;

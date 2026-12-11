@@ -1,0 +1,342 @@
+"""Dessins 16x16 de la cuisine : plantes-racines (4 stades), champignons, aliments seches, plats, buche, sechoir."""
+import os
+import sys
+import random
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'agriculture'))
+from pixel import Toile, ramp, ellipse, hx, mix  # noqa: E402
+from plantes import toile, tige, feuille, tampon, lame, pousse, VERT_JEUNE  # noqa: E402
+from objets import ascii, fini, graines, fiole, bol  # noqa: E402
+
+
+# =============================================================================
+# PLANTES-RACINES : 4 stades. La racine affleure au sol aux stades 2 et 3.
+# =============================================================================
+
+def _collet(t, x, r, rp):
+    """Haut de la racine qui sort de terre (en bas de la texture)."""
+    t.forme(ellipse(x, 15, r, 1.6), rp)
+    t.put(x - 1, 14, rp[4])
+
+
+def panais(s):
+    """Panais : feuillage decoupe vert franc, collet creme."""
+    t = toile()
+    V = ramp('#4f9a3a')
+    if s == 0:
+        pousse(t, 8, VERT_JEUNE, 2)
+        return t
+    h = {1: 5, 2: 8, 3: 10}[s]
+    for x, c in ((5, -2), (8, 0), (11, 2)):
+        p = tige(t, x, h - abs(x - 8) // 2, c, V)
+        for i in range(2, len(p), 2):
+            d = -1 if i % 4 == 0 else 1
+            tampon(t, p[i][0] + d, p[i][1], 'dentelee' if s == 3 else 'petite', d, V)
+    if s >= 2:
+        _collet(t, 8, 2.0 if s == 2 else 2.6, ramp('#e8dcae'))
+    return t
+
+
+def betterave_sucriere(s):
+    """Betterave sucriere : grandes feuilles lisses aux nervures claires, collet blanc-creme."""
+    t = toile()
+    V = ramp('#3f8a34')
+    if s == 0:
+        pousse(t, 8, VERT_JEUNE, 2)
+        return t
+    taille = {1: 'moyenne', 2: 'grande', 3: 'grande'}[s]
+    for x, d, y in ((7, -1, 13), (9, 1, 13), (8, -1, 10 if s == 3 else 12), (8, 1, 9 if s == 3 else 12)):
+        pts = tampon(t, x, y, taille, d, V)
+        if s > 1:
+            t.put(x + d, y - 1, ramp('#cfe0a0')[3])
+    if s >= 2:
+        _collet(t, 8, 2.2 if s == 2 else 3.0, ramp('#efe6cc'))
+    return t
+
+
+def navet(s):
+    """Navet : rosette de feuilles rugueuses, collet violet sur blanc."""
+    t = toile()
+    V = ramp('#5aa040')
+    if s == 0:
+        pousse(t, 8, VERT_JEUNE, 2)
+        return t
+    for x, d in ((7, -1), (9, 1)):
+        tampon(t, x, 13, 'ovale' if s > 1 else 'petite', d, V)
+        if s > 1:
+            tampon(t, x - d, 10, 'moyenne', d, V)
+    t.ligne([(8, 14), (8, 10 if s > 1 else 12)], V[2])
+    if s >= 2:
+        r = 2.2 if s == 2 else 3.0
+        t.forme(ellipse(8, 15, r, 1.8), ramp('#f2eef0'))
+        for x in range(int(8 - r), int(8 + r) + 1):
+            t.put(x, 14, ramp('#9a3a9a')[2 if x % 2 else 3])
+    return t
+
+
+def topinambour(s):
+    """Topinambour : grande tige raide, feuilles rugueuses, et au dernier stade de petits soleils jaunes."""
+    t = toile()
+    V = ramp('#4a8a2a')
+    if s == 0:
+        pousse(t, 8, VERT_JEUNE, 3)
+        return t
+    h = {1: 7, 2: 12, 3: 14}[s]
+    for x, c in ((6, -1), (10, 1)):
+        p = tige(t, x, h - (2 if x == 10 else 0), c, ramp('#5a7a2a'))
+        for i in range(2, len(p) - 1, 3):
+            d = -1 if i % 2 else 1
+            tampon(t, p[i][0] + d, p[i][1], 'ovale' if s > 1 else 'petite', d, V)
+        if s == 3:
+            hx_, hy = p[-1]
+            for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1), (-1, -1), (1, 1), (1, -1), (-1, 1)):
+                t.put(hx_ + dx, hy + dy, ramp('#f2c020')[3 if dy < 0 else 2])
+            t.put(hx_, hy, ramp('#7a4a1a')[2])
+    return t
+
+
+def raifort(s):
+    """Raifort : grandes feuilles ondulees dressees, presque comme une salade sauvage."""
+    t = toile()
+    V = ramp('#3f8f3a')
+    if s == 0:
+        pousse(t, 8, VERT_JEUNE, 2)
+        return t
+    h = {1: 6, 2: 10, 3: 12}[s]
+    for x, c in ((6, -2.5), (8, 0.5), (10, 2.5)):
+        p = lame(t, x, h - abs(x - 8), c, V)
+        for i in range(1, len(p) - 1):
+            if i % 2:
+                t.put(p[i][0] - 1, p[i][1], V[2])
+                t.put(p[i][0] + 1, p[i][1], V[3])
+    if s >= 2:
+        _collet(t, 8, 1.6 if s == 2 else 2.0, ramp('#d8c8a0'))
+    return t
+
+
+RACINES = {'panais': panais, 'betterave_sucriere': betterave_sucriere, 'navet': navet, 'topinambour': topinambour, 'raifort': raifort}
+
+
+def racine_longue(couleur, feuilles='#4f9a3a', larg=2.6, pointe=(13, 14)):
+    """Racine conique en diagonale (panais, raifort, betterave)."""
+    t = Toile()
+    R = ramp(couleur, ecart=0.16)
+    pts = []
+    for i in range(11):
+        f = i / 10
+        r = larg * (1 - f) + 0.4
+        cx, cy = 4 + i * 0.9, 4 + i * 0.9
+        pts += ellipse(cx, cy, r, r)
+    t.forme(pts, R)
+    for i in (3, 6, 8):
+        t.put(4 + i * 0.9 + 1, 4 + i * 0.9 - 1, R[1])
+    V = ramp(feuilles)
+    ascii(t, ["v.v", ".vV", "vV."], {'v': V[2], 'V': V[3]}, dx=1, dy=0)
+    return fini(t)
+
+
+def o_navet():
+    t = Toile()
+    t.forme(ellipse(8, 10, 4.5, 4.2), ramp('#f2eef0'))
+    t.forme(ellipse(8, 8, 4.3, 2.4), ramp('#9a3a9a', ecart=0.2))
+    t.ligne([(8, 14), (8, 15)], ramp('#e8e0d0')[2])
+    V = ramp('#5aa040')
+    ascii(t, ["v...v", ".v.v.", "..V.."], {'v': V[2], 'V': V[3]}, dx=6, dy=1)
+    t.put(6, 7, (230, 170, 230))
+    return fini(t)
+
+
+def o_topinambour():
+    t = Toile()
+    R = ramp('#c89a7a', ecart=0.18)
+    t.forme(ellipse(7, 9, 4, 3.2) + ellipse(11, 7, 2.2, 2) + ellipse(5, 12, 2, 1.6) + ellipse(10, 11, 2, 2), R)
+    for p in ((6, 8), (9, 10), (11, 6), (5, 12)):
+        t.put(p[0], p[1], R[0])
+    t.put(5, 7, R[4])
+    return fini(t)
+
+
+# =============================================================================
+# CHAMPIGNONS
+# =============================================================================
+# id -> (chapeau, pied, forme)
+CHAMPIGNONS = {
+    'cepe': ('#8a5228', '#efe2c0', 'bolet'),
+    'faux_cepe': ('#86502a', '#e4b49a', 'bolet'),  # le pied est rosé-rougeatre : seul indice
+    'girolle': ('#f0a830', '#f0b840', 'entonnoir'),
+    'morille': ('#a88a5a', '#efe6d0', 'morille'),
+    'pied_mouton': ('#e8d2a8', '#f2e6cc', 'pied'),
+    'champignon_profondeurs': ('#40e0d8', '#bff4ee', 'lumineux'),
+    'trompette_mort': ('#2a2628', '#4a4248', 'trompette'),
+}
+
+
+def champignon(t, x, y, cid, echelle=1.0, sec=False):
+    """Dessine un champignon dont le pied touche (x, y)."""
+    chap, pied, forme = CHAMPIGNONS[cid]
+    if sec:
+        chap, pied = mix(chap, '#5a3a20', 0.35), mix(pied, '#8a6a40', 0.4)
+    C = ramp(chap if isinstance(chap, str) else '#%02x%02x%02x' % chap, ecart=0.2)
+    P = ramp(pied if isinstance(pied, str) else '#%02x%02x%02x' % pied, ecart=0.14)
+    e = echelle
+    if forme in ('bolet', 'pied', 'lumineux'):
+        hp = max(2, round(4 * e))
+        lp = 1.2 * e if forme != 'bolet' else 1.6 * e
+        t.forme([(xx, yy) for yy in range(y - hp, y + 1) for xx in range(round(x - lp), round(x + lp) + 1)], P)
+        if cid == 'faux_cepe':
+            for yy in range(y - hp + 1, y + 1, 2):
+                t.put(x, yy, ramp('#c04030')[2])
+        rx, ry = (4.2 * e, 2.6 * e) if forme == 'bolet' else (3.4 * e, 2.0 * e)
+        cy = y - hp - ry * 0.4
+        t.forme([p for p in ellipse(x, cy, rx, ry) if p[1] <= cy + 0.6], C)
+        t.put(round(x - rx * 0.5), round(cy - ry * 0.5), C[4])
+        if forme == 'lumineux':
+            for p in ((x - 2, cy - 1), (x + 1, cy - 1), (x + 2, cy)):
+                t.put(p[0], p[1], (230, 255, 250))
+        if forme == 'pied':
+            t.put(round(x + rx * 0.4), round(cy), C[1])
+    elif forme == 'entonnoir':  # girolle, trompette : evasee vers le haut
+        h = max(4, round(7 * e))
+        for i in range(h):
+            r = 0.6 + (i / (h - 1)) ** 1.5 * 3.2 * e
+            yy = y - i
+            for xx in range(round(x - r), round(x + r) + 1):
+                t.put(xx, yy, C[1] if xx == round(x + r) else C[2] if i < h - 1 else C[3])
+        t.put(round(x - 2 * e), y - h + 1, C[4])
+    elif forme == 'trompette':
+        h = max(4, round(8 * e))
+        for i in range(h):
+            r = 0.6 + (i / (h - 1)) ** 2 * 2.8 * e
+            yy = y - i
+            for xx in range(round(x - r), round(x + r) + 1):
+                t.put(xx, yy, C[1] if abs(xx - x) < r - 1 and i == h - 1 else C[2] if xx < x else C[3])
+        t.put(x, y - h + 1, (20, 16, 18))
+    elif forme == 'morille':
+        hp = max(2, round(3 * e))
+        t.forme([(xx, yy) for yy in range(y - hp, y + 1) for xx in range(x - 1, x + 2)], P)
+        hc = max(4, round(7 * e))
+        pts = []
+        for i in range(hc):
+            r = 2.6 * e * (1 - (i / hc) ** 1.6) + 0.5
+            for xx in range(round(x - r), round(x + r) + 1):
+                pts.append((xx, y - hp - i))
+        t.forme(pts, C)
+        for (xx, yy) in pts:
+            if (xx + yy * 2) % 3 == 0:
+                t.put(xx, yy, C[0])
+    return t
+
+
+def o_champignon(cid, sec=False):
+    t = Toile()
+    if sec:  # tranches sechees en tas
+        champignon(t, 6, 13, cid, 0.8, sec=True)
+        champignon(t, 11, 12, cid, 0.7, sec=True)
+    else:
+        champignon(t, 8, 14, cid, 1.3)
+    return fini(t)
+
+
+def b_champignon(cid):
+    t = Toile()
+    champignon(t, 5, 15, cid, 0.9)
+    champignon(t, 11, 15, cid, 1.1)
+    champignon(t, 8, 15, cid, 0.6)
+    return t
+
+
+# =============================================================================
+# AUTRES OBJETS
+# =============================================================================
+
+def o_raisins_secs():
+    t = Toile()
+    R = ramp('#5a2a4a', ecart=0.2)
+    for (x, y) in ((5, 7), (8, 6), (11, 8), (6, 10), (9, 10), (12, 11), (7, 13), (10, 13)):
+        t.forme([(x, y), (x + 1, y), (x, y + 1)], R)
+        t.put(x, y, R[3])
+    return fini(t)
+
+
+def o_tomate_sechee():
+    t = Toile()
+    R = ramp('#a02a1a', ecart=0.2)
+    for (cx, cy) in ((6, 7), (10, 10), (6, 12)):
+        t.forme(ellipse(cx, cy, 2.8, 1.6), R)
+        t.put(cx - 1, cy, R[1])
+        t.put(cx + 1, cy - 1, R[4])
+    return fini(t)
+
+
+def o_viande_sechee():
+    t = Toile()
+    R = ramp('#7a3420', ecart=0.2)
+    for i, (x, y) in enumerate(((3, 4), (6, 7), (9, 10))):
+        pts = [(x + k, y + k + j) for k in range(6) for j in range(2)]
+        t.forme(pts, R)
+        t.put(x + 1, y + 1, ramp('#e8c8b0')[2])
+    return fini(t)
+
+
+def o_poisson_seche():
+    t = Toile()
+    R = ramp('#b09060', ecart=0.2)
+    t.forme(ellipse(8, 8, 5.5, 2.2), R)
+    t.forme([(13, 6), (14, 5), (14, 6), (14, 7), (14, 10), (14, 11), (13, 10), (14, 8), (14, 9)], R)
+    for x in range(4, 12, 2):
+        t.put(x, 8, R[1])
+    t.put(4, 7, (30, 20, 10))
+    return fini(t)
+
+
+def o_omelette():
+    t = Toile()
+    t.forme(ellipse(8, 11, 6.5, 2.4), ramp('#e8e8e0'))
+    t.forme(ellipse(8, 10, 5, 2.4), ramp('#f2c84a', ecart=0.15))
+    for p in ((6, 9), (9, 10), (11, 9)):
+        t.put(p[0], p[1], ramp('#8a5228')[2])
+    return fini(t)
+
+
+def sechoir_grille():
+    """Dessus du sechoir : cadre de bois et grille de ficelle (les trous sont transparents)."""
+    t = Toile()
+    B = ramp('#9a7040')
+    F = ramp('#d8d0b8')
+    for x in range(16):
+        for y in range(16):
+            if x in (0, 15) or y in (0, 15):
+                t.put(x, y, B[2] if (x + y) % 3 else B[1])
+            elif x % 3 == 0 or y % 3 == 0:
+                t.put(x, y, F[2] if (x * y) % 2 else F[3])
+    return t
+
+
+def bois(base, graine, anneaux=False):
+    r = random.Random(graine)
+    t = Toile()
+    R = ramp(base, ecart=0.14)
+    for x in range(16):
+        for y in range(16):
+            if anneaux:
+                d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+                c = R[1] if d > 7 else R[3] if int(d) % 3 == 0 else R[2]
+            else:
+                c = R[1 + ((x * 7 + r.randint(0, 2)) % 3)] if x % 4 else R[0]
+            t.put(x, y, c)
+    if not anneaux:  # mousse et fumier sur l'ecorce
+        M = ramp('#5a8a2a')
+        for _ in range(14):
+            x, y = r.randint(0, 15), r.randint(0, 15)
+            t.put(x, y, M[r.randint(1, 3)])
+    return t
+
+
+def uni(couleur, graine=3):
+    r = random.Random(graine)
+    t = Toile()
+    R = ramp(couleur, ecart=0.12)
+    for x in range(16):
+        for y in range(16):
+            t.put(x, y, R[r.choice((1, 2, 2, 3))])
+    return t

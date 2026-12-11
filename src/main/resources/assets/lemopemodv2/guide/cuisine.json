@@ -290,6 +290,92 @@
       "ancres": [
         "chapeaudecoco_helmet"
       ]
+    },
+    {
+      "titre": "Les champignons",
+      "texte": [
+        "À l'ombre. Cèpes en forêt, girolles chez les sapins, trompettes en forêt sombre, morilles dans les terres brûlées.",
+        "",
+        "Sous terre : pieds-de-mouton près de l'eau, champignons lumineux tout en bas."
+      ],
+      "objets": [
+        "cepe",
+        "girolle",
+        "morille",
+        "pied_mouton",
+        "champignon_profondeurs",
+        "trompette_mort"
+      ]
+    },
+    {
+      "titre": "Vrai ou faux cèpe ?",
+      "texte": [
+        "Le faux-cèpe ressemble au cèpe, mais il empoisonne.",
+        "",
+        "Garde une loupe d'herboriste sur toi : la bulle de l'objet dit lequel c'est. Indice : le pied du faux est rosé."
+      ],
+      "objets": [
+        "cepe",
+        "faux_cepe",
+        "loupe_herboriste"
+      ]
+    },
+    {
+      "titre": "Bûche de culture",
+      "texte": "Bûche + fumier. Clic droit avec un champignon, à l'ombre : il repousse sans fin. Du fumier accélère.",
+      "craft": "buche_culture"
+    },
+    {
+      "titre": "Le séchoir",
+      "texte": "Pose jusqu'à 4 champignons, raisins, tomates, viandes ou poissons. Séchés, ils se gardent. Plus vite au soleil ou sur un feu.",
+      "craft": "sechoir",
+      "ancres": [
+        "cepe_seche",
+        "raisins_secs",
+        "viande_sechee"
+      ]
+    },
+    {
+      "titre": "Plats",
+      "texte": "Les champignons séchés marchent aussi.",
+      "objets": [
+        "poelee_cepes",
+        "omelette_champignons",
+        "fricassee_girolles",
+        "soupe_pied_mouton",
+        "morilles_creme",
+        "plat_noir"
+      ]
+    },
+    {
+      "titre": "Plat noir",
+      "texte": "Deux trompettes de la mort et de la poudre d'os : rend 400 de mana de nécromancien.",
+      "craft": "plat_noir"
+    },
+    {
+      "titre": "Plantes-racines",
+      "texte": [
+        "Graines dans les herbes hautes. Le panais aime le froid. Le topinambour se répand si on ne le cueille pas.",
+        "",
+        "Raifort : croise radis et ail."
+      ],
+      "objets": [
+        "graine_panais",
+        "panais",
+        "betterave_sucriere",
+        "navet",
+        "topinambour",
+        "racine_raifort"
+      ]
+    },
+    {
+      "titre": "Racines utiles",
+      "texte": [
+        "Betterave sucrière : 2 sucres.",
+        "Navet : clic droit sur une monture pour la soigner.",
+        "Sauce au raifort : Force 30 s."
+      ],
+      "craft": "soupe_hiver"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "lemopemodv2:girolle_tous"
+    },
+    {
+      "tag": "lemopemodv2:girolle_tous"
+    },
+    {
+      "item": "lemopemodv2:gousse_ail"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:fricassee_girolles",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "lemopemodv2:blocks/cuisine/pied_mouton"
+  }
+}

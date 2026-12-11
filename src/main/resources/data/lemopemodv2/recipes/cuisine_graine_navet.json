@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:navet"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_navet",
+    "count": 2
+  }
+}

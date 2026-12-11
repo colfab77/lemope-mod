@@ -162,11 +162,12 @@ public class Agriculture extends Lemopemodv2ModElements.ModElement {
 		if (c == Biome.Category.DESERT || c == Biome.Category.SAVANNA || c == Biome.Category.MESA || c == Biome.Category.JUNGLE)
 			choix = new Espece[]{Espece.PIMENT, Espece.TOMATE, Espece.MAIS, Espece.COTON};
 		else if (c == Biome.Category.PLAINS)
-			choix = new Espece[]{Espece.AVOINE, Espece.LAVANDE, Espece.ORGE, Espece.LIN, Espece.CAMOMILLE, Espece.RADIS, Espece.OIGNON};
+			choix = new Espece[]{Espece.AVOINE, Espece.LAVANDE, Espece.ORGE, Espece.LIN, Espece.CAMOMILLE, Espece.RADIS, Espece.OIGNON,
+					Espece.BETTERAVE_SUCRIERE, Espece.NAVET, Espece.TOPINAMBOUR};
 		else if (c == Biome.Category.FOREST)
-			choix = new Espece[]{Espece.TOMATE, Espece.LAVANDE, Espece.FRAISE, Espece.MYRTILLE, Espece.CHOU, Espece.HARICOT, Espece.AIL};
+			choix = new Espece[]{Espece.TOMATE, Espece.LAVANDE, Espece.FRAISE, Espece.MYRTILLE, Espece.CHOU, Espece.HARICOT, Espece.AIL, Espece.TOPINAMBOUR};
 		else if (c == Biome.Category.TAIGA || c == Biome.Category.EXTREME_HILLS || c == Biome.Category.ICY)
-			choix = new Espece[]{Espece.MYRTILLE, Espece.ORGE, Espece.CHOU, Espece.RADIS, Espece.AIL};
+			choix = new Espece[]{Espece.MYRTILLE, Espece.ORGE, Espece.CHOU, Espece.RADIS, Espece.AIL, Espece.PANAIS, Espece.PANAIS, Espece.NAVET};
 		else {
 			List<Espece> l = new ArrayList<>();
 			for (Espece x : Espece.values())
