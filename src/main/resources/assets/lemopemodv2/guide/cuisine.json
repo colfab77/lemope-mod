@@ -500,11 +500,7 @@
     },
     {
       "titre": "L'affinage",
-      "texte": [
-        "Pose les fromages jeunes sur l'étagère, dans une cave : sous terre, sombre, au frais.",
-        "",
-        "Trop chaud ou au soleil : ils gâtent (fromage moisi)."
-      ],
+      "texte": "En cave (sous terre, sombre, au frais) sur l'étagère. Au chaud ou au soleil : moisi !",
       "craft": "etagere_affinage"
     },
     {
