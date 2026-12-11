@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "age=0,type=0": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=1,type=0": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=2,type=0": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=0,type=1": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=1,type=1": {
+      "model": "lemopemodv2:block/buche_culture_cepe_1"
+    },
+    "age=2,type=1": {
+      "model": "lemopemodv2:block/buche_culture_cepe_2"
+    },
+    "age=0,type=2": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=1,type=2": {
+      "model": "lemopemodv2:block/buche_culture_girolle_1"
+    },
+    "age=2,type=2": {
+      "model": "lemopemodv2:block/buche_culture_girolle_2"
+    },
+    "age=0,type=3": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=1,type=3": {
+      "model": "lemopemodv2:block/buche_culture_morille_1"
+    },
+    "age=2,type=3": {
+      "model": "lemopemodv2:block/buche_culture_morille_2"
+    },
+    "age=0,type=4": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=1,type=4": {
+      "model": "lemopemodv2:block/buche_culture_pied_mouton_1"
+    },
+    "age=2,type=4": {
+      "model": "lemopemodv2:block/buche_culture_pied_mouton_2"
+    },
+    "age=0,type=5": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=1,type=5": {
+      "model": "lemopemodv2:block/buche_culture_champignon_profondeurs_1"
+    },
+    "age=2,type=5": {
+      "model": "lemopemodv2:block/buche_culture_champignon_profondeurs_2"
+    },
+    "age=0,type=6": {
+      "model": "lemopemodv2:block/buche_culture"
+    },
+    "age=1,type=6": {
+      "model": "lemopemodv2:block/buche_culture_trompette_mort_1"
+    },
+    "age=2,type=6": {
+      "model": "lemopemodv2:block/buche_culture_trompette_mort_2"
+    }
+  }
+}

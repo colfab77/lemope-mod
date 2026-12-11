@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:topinambour"
+    },
+    {
+      "item": "lemopemodv2:topinambour"
+    },
+    {
+      "item": "lemopemodv2:topinambour"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:puree_topinambour",
+    "count": 1
+  }
+}

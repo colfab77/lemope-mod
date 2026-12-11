@@ -290,6 +290,276 @@
       "ancres": [
         "chapeaudecoco_helmet"
       ]
+    },
+    {
+      "titre": "Les champignons",
+      "texte": [
+        "À l'ombre. Cèpes en forêt, girolles chez les sapins, trompettes en forêt sombre, morilles dans les terres brûlées.",
+        "",
+        "Sous terre : pieds-de-mouton près de l'eau, champignons lumineux tout en bas."
+      ],
+      "objets": [
+        "cepe",
+        "girolle",
+        "morille",
+        "pied_mouton",
+        "champignon_profondeurs",
+        "trompette_mort"
+      ]
+    },
+    {
+      "titre": "Vrai ou faux cèpe ?",
+      "texte": [
+        "Le faux-cèpe ressemble au cèpe, mais il empoisonne.",
+        "",
+        "Garde une loupe d'herboriste sur toi : la bulle de l'objet dit lequel c'est. Indice : le pied du faux est rosé."
+      ],
+      "objets": [
+        "cepe",
+        "faux_cepe",
+        "loupe_herboriste"
+      ]
+    },
+    {
+      "titre": "Bûche de culture",
+      "texte": "Bûche + fumier. Clic droit avec un champignon, à l'ombre : il repousse sans fin. Du fumier accélère.",
+      "craft": "buche_culture"
+    },
+    {
+      "titre": "Le séchoir",
+      "texte": "Pose jusqu'à 4 champignons, raisins, tomates, viandes ou poissons. Séchés, ils se gardent. Plus vite au soleil ou sur un feu.",
+      "craft": "sechoir",
+      "ancres": [
+        "cepe_seche",
+        "raisins_secs",
+        "viande_sechee"
+      ]
+    },
+    {
+      "titre": "Plats",
+      "texte": "Les champignons séchés marchent aussi.",
+      "objets": [
+        "poelee_cepes",
+        "omelette_champignons",
+        "fricassee_girolles",
+        "soupe_pied_mouton",
+        "morilles_creme",
+        "plat_noir"
+      ]
+    },
+    {
+      "titre": "Plat noir",
+      "texte": "Deux trompettes de la mort et de la poudre d'os : rend 400 de mana de nécromancien.",
+      "craft": "plat_noir"
+    },
+    {
+      "titre": "Plantes-racines",
+      "texte": [
+        "Graines dans les herbes hautes. Le panais aime le froid. Le topinambour se répand si on ne le cueille pas.",
+        "",
+        "Raifort : croise radis et ail."
+      ],
+      "objets": [
+        "graine_panais",
+        "panais",
+        "betterave_sucriere",
+        "navet",
+        "topinambour",
+        "racine_raifort"
+      ]
+    },
+    {
+      "titre": "Racines utiles",
+      "texte": [
+        "Betterave sucrière : 2 sucres.",
+        "Navet : clic droit sur une monture pour la soigner.",
+        "Sauce au raifort : Force 30 s."
+      ],
+      "craft": "soupe_hiver"
+    },
+    {
+      "titre": "Le fumoir",
+      "texte": "Du bois dessous, jusqu'à 4 aliments crus. 2 minutes : l'aliment fumé nourrit plus et ne pourrit pas.",
+      "craft": "fumoir"
+    },
+    {
+      "titre": "Aliments fumés",
+      "texte": "Cerisier : Régénération. Cocotier : Respiration. Bois noir : Résistance, mais nausée.",
+      "objets": [
+        "jambon_fume",
+        "saumon_fume",
+        "poisson_fume",
+        "saucisse_fumee",
+        "poulet_fume",
+        "boeuf_fume",
+        "champignons_fumes",
+        "viande_dragon_fumee"
+      ]
+    },
+    {
+      "titre": "Ration de voyage",
+      "texte": "Un aliment fumé, du pain et du fromage : nourrit à fond. Idéale en donjon.",
+      "craft": "ration_voyage"
+    },
+    {
+      "titre": "Frais ou rassis",
+      "texte": [
+        "Un aliment frais porté sur soi devient rassis au bout de 6 jours : il nourrit moitié moins. Il ne disparaît jamais.",
+        "",
+        "Fumé, séché ou au garde-manger : il ne bouge pas."
+      ]
+    },
+    {
+      "titre": "Les tiroirs",
+      "texte": "Une case = un seul objet, mais beaucoup : 8 piles (simple), 4 (double), 2 (quadruple). Le tiroir prend la couleur du bois utilisé.",
+      "craft": "tiroir_simple",
+      "ancres": [
+        "tiroir_double",
+        "tiroir_quadruple"
+      ]
+    },
+    {
+      "titre": "Se servir",
+      "texte": [
+        "Clic droit : ranger ce que tu tiens.",
+        "Double clic droit : tous les mêmes.",
+        "Clic gauche : prendre une pile (accroupi : un seul)."
+      ]
+    },
+    {
+      "titre": "Améliorations",
+      "texte": "Clic droit sur un tiroir. Fer ×2, or ×4, diamant ×8, mithril ×16. Verrou : garde l'objet même vide. Vide-tout : détruit le surplus.",
+      "objets": [
+        "amelioration_fer",
+        "amelioration_or",
+        "amelioration_diamant",
+        "amelioration_mithril",
+        "amelioration_verrou",
+        "amelioration_vide_tout"
+      ]
+    },
+    {
+      "titre": "Contrôleur",
+      "texte": "Colle-le aux tiroirs. Clic droit : range l'objet tenu au bon endroit. Double clic : tout ton inventaire.",
+      "craft": "controleur_tiroirs"
+    },
+    {
+      "titre": "Coffres",
+      "texte": "Cuivre 36, fer 54, or 81, mithril 108 cases (résiste aux explosions). Bouton « Trier » dans chacun.",
+      "objets": [
+        "coffre_cuivre",
+        "coffre_fer",
+        "coffre_or",
+        "coffre_mithril"
+      ]
+    },
+    {
+      "titre": "Kits",
+      "texte": "Clic droit sur un coffre avec un kit : il devient le coffre suivant, sans le vider. Le kit de cuivre va sur un coffre simple.",
+      "craft": "kit_coffre_cuivre",
+      "ancres": [
+        "kit_coffre_fer",
+        "kit_coffre_or",
+        "kit_coffre_mithril"
+      ]
+    },
+    {
+      "titre": "Coffre de guilde",
+      "texte": "Tous les coffres de guilde du monde partagent le même contenu : pratique entre amis.",
+      "craft": "coffre_guilde"
+    },
+    {
+      "titre": "Garde-manger",
+      "texte": "La nourriture rangée dedans ne devient jamais rassise.",
+      "craft": "garde_manger"
+    },
+    {
+      "titre": "La baratte",
+      "texte": "Un seau de lait, puis clic droit main vide 5 fois : crème (prends-la avec une fiole). Encore un tour : beurre.",
+      "craft": "baratte"
+    },
+    {
+      "titre": "Le caillé",
+      "texte": "Chaudron à fromage sur un feu : lait (vache, ou brebis traite au seau) + présure. Main vide : 2 caillés.",
+      "craft": "chaudron_fromage",
+      "ancres": [
+        "presure",
+        "lait_brebis",
+        "caille"
+      ]
+    },
+    {
+      "titre": "Fromage frais",
+      "texte": "Caillé + moule à fromage (le moule est rendu). Ajoute de la moisissure blanche ou un champignon des profondeurs pour d'autres fromages.",
+      "craft": "fromage_frais",
+      "ancres": [
+        "moule_fromage",
+        "camembert_jeune",
+        "bleu_jeune"
+      ]
+    },
+    {
+      "titre": "L'affinage",
+      "texte": "En cave (sous terre, sombre, au frais) sur l'étagère. Au chaud ou au soleil : moisi !",
+      "craft": "etagere_affinage"
+    },
+    {
+      "titre": "Les fromages",
+      "texte": "Tomme 2 j, brebis 2 j (Vitesse), camembert 3 j, bleu 5 j (Vision nocturne), meule des nains 7 j (8 parts).",
+      "objets": [
+        "tomme",
+        "fromage_brebis",
+        "camenbert",
+        "bleu_cavernes",
+        "meule_naine",
+        "fromage_moisi"
+      ]
+    },
+    {
+      "titre": "Cuve de brassage",
+      "texte": "Un seau d'eau, puis les ingrédients un par un. Ça fermente 5 min, puis 3 fioles vides à remplir.",
+      "craft": "cuve_brassage"
+    },
+    {
+      "titre": "Recettes de la cuve",
+      "texte": [
+        "Bière blonde : 2 orge + houblon.",
+        "Brune : 2 orge grillée + houblon.",
+        "Profondeurs : 2 orge + champignon lumineux.",
+        "Hydromel : 2 miels.",
+        "Cidre : 3 pommes. Vin : 3 raisins.",
+        "Saké : 3 riz. Liqueur : 2 morilles + sucre."
+      ]
+    },
+    {
+      "titre": "Tonneau de garde",
+      "texte": "Jusqu'à 16 bouteilles d'une boisson. Vieux à 3 jours, légendaire à 10 : bonus plus long et plus fort.",
+      "craft": "tonneau_garde"
+    },
+    {
+      "titre": "Alambic de cuivre",
+      "texte": "Sur un feu. Vin ou cidre : eau-de-vie. Moût de racine : alcool de racine. Bière des profondeurs : whisky. Eau-de-vie + cendre de dragon : feu de dragon.",
+      "craft": "alambic_cuivre"
+    },
+    {
+      "titre": "L'ivresse",
+      "texte": [
+        "1 ou 2 verres : juste le petit bonus.",
+        "3 : nausée. 4 : lenteur. 5 : ivre (faiblesse, la visée tremble).",
+        "",
+        "Eau et pain font redescendre. Au réveil : gueule de bois."
+      ]
+    },
+    {
+      "titre": "Vendre aux nains",
+      "texte": "Clic droit sur un nain avec un alcool, une meule ou des morilles : il paie en or. Les raretés vieillies valent bien plus, et le clan t'apprécie.",
+      "objets": [
+        "liqueur_morille",
+        "hydromel_sanctuaire",
+        "whisky_profondeurs",
+        "feu_dragon",
+        "meule_naine"
+      ]
     }
   ]
 }

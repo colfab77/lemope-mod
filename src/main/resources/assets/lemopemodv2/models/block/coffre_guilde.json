@@ -1,0 +1,8 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "top": "lemopemodv2:blocks/stockage/coffre_guilde_haut",
+    "side": "lemopemodv2:blocks/stockage/coffre_guilde_cote",
+    "front": "lemopemodv2:blocks/stockage/coffre_guilde_face"
+  }
+}

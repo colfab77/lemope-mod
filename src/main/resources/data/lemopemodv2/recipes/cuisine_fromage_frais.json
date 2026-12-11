@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:caille"
+    },
+    {
+      "item": "lemopemodv2:moule_fromage"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:fromage_frais",
+    "count": 1
+  }
+}

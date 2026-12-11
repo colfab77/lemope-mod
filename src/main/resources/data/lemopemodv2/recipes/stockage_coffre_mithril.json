@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "MCM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "lemopemodv2:lingot_mithril"
+    },
+    "C": {
+      "item": "lemopemodv2:coffre_or"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:coffre_mithril",
+    "count": 1
+  }
+}

@@ -48,7 +48,8 @@ public final class Croisements {
 			{"menthe", "picenli", "lavande", 0.30f}, {"gingembre", "tomate", "piment", 0.25f}, {"tomate", "fleur_lune", "courge", 0.20f},
 			{"lavande", "menthe", "sauge", 0.25f}, {"ortie", "mandragore", "belladone", 0.20f}, {"fleur_etoile", "lavande", "lys_givre", 0.20f},
 			{"lys_givre", "sauge", "orchidee", 0.10f}, {"piment", "plante_dragon", "rose_dragon", 0.10f},
-			{"camomille", "menthe", "the", 0.25f}, {"orge", "chevrefeuille", "houblon", 0.25f}, {"myrtille", "fraise", "raisin", 0.25f}};
+			{"camomille", "menthe", "the", 0.25f}, {"orge", "chevrefeuille", "houblon", 0.25f}, {"myrtille", "fraise", "raisin", 0.25f},
+			{"radis", "ail", "raifort", 0.25f}};
 
 	public static class Parent {
 		public final String id;

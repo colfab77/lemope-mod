@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "item": "lemopemodv2:fumier"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:buche_culture",
+    "count": 1
+  }
+}

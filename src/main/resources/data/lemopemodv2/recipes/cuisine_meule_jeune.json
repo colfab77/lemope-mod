@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:fromage_frais"
+    },
+    {
+      "item": "lemopemodv2:fromage_frais"
+    },
+    {
+      "item": "lemopemodv2:fromage_frais"
+    },
+    {
+      "item": "lemopemodv2:fromage_frais"
+    },
+    {
+      "item": "lemopemodv2:cire_abeille"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:meule_jeune",
+    "count": 1
+  }
+}
