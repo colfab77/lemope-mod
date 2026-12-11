@@ -1,0 +1,139 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "lemopemodv2:blocks/enclume_runique_corps",
+    "corps": "lemopemodv2:blocks/enclume_runique_corps",
+    "dessus": "lemopemodv2:blocks/enclume_runique_dessus"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corps"
+        },
+        "south": {
+          "texture": "#corps"
+        },
+        "east": {
+          "texture": "#corps"
+        },
+        "west": {
+          "texture": "#corps"
+        },
+        "up": {
+          "texture": "#corps"
+        },
+        "down": {
+          "texture": "#corps",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        4,
+        4
+      ],
+      "to": [
+        13,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corps"
+        },
+        "south": {
+          "texture": "#corps"
+        },
+        "east": {
+          "texture": "#corps"
+        },
+        "west": {
+          "texture": "#corps"
+        },
+        "up": {
+          "texture": "#corps"
+        },
+        "down": {
+          "texture": "#corps"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        6
+      ],
+      "to": [
+        12,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corps"
+        },
+        "south": {
+          "texture": "#corps"
+        },
+        "east": {
+          "texture": "#corps"
+        },
+        "west": {
+          "texture": "#corps"
+        },
+        "up": {
+          "texture": "#corps"
+        },
+        "down": {
+          "texture": "#corps"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        10,
+        3
+      ],
+      "to": [
+        16,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corps"
+        },
+        "south": {
+          "texture": "#corps"
+        },
+        "east": {
+          "texture": "#corps"
+        },
+        "west": {
+          "texture": "#corps"
+        },
+        "up": {
+          "texture": "#dessus"
+        },
+        "down": {
+          "texture": "#corps"
+        }
+      }
+    }
+  ]
+}

@@ -1257,3 +1257,14 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Alambic de cuivre** (grand, sur un feu) : vin ou cidre → eau-de-vie ; moût → alcool de racine (Résistance au feu) ; bière des profondeurs → whisky des profondeurs ; eau-de-vie + cendre de dragon → feu de dragon.
 - **Ivresse** (vrai malus) : chaque verre +1, redescend de 1 toutes les 2 minutes. 3 : nausée ; 4 : nausée et lenteur ; 5 : ivre (nausée, lenteur, faiblesse, fatigue, la visée tremble). L'eau et le pain font redescendre. Au réveil après une soirée à 3 ou plus : gueule de bois (faiblesse, lenteur, faim). Le saké et la bière du mod comptent aussi.
 - **Vente aux nains** : clic droit sur un nain avec un alcool, une meule des nains ou des morilles → il paie en or, plus cher si l'alcool est vieux (×1,75) ou légendaire (×3) et si le clan a confiance. Les raretés (liqueur de morille, hydromel du sanctuaire, whisky, feu de dragon, meule) font gagner 1 % de confiance, et les plus chères donnent en plus 1 lingot de mithril.
+## Nains : enclume runique et runes
+
+- **Enclume runique** (onglet du clan des nains) : enclume + 2 lingots de ferrocendre + 1 éclat runique. Clic droit : on pose une arme, un outil ou une armure et une rune.
+- **Mini-jeu du marteau** : un curseur va et vient, on frappe (bouton « Frapper » ou barre d'espace) quand il passe dans la zone dorée. 3 coups par rune, chaque coup plus rapide. 3 coups parfaits = rune niveau III ; 3 points ou plus = niveau II ; sinon niveau I.
+- **Emplacements** : 1 rune de base. Bouton « Renforcer » avec 2 lingots de ferrocendre = 2 runes, avec 2 lingots de mithril = 3 runes. « Retirer » rend la dernière rune (son niveau est perdu).
+- **11 runes** (2 éclats runiques + 2 ingrédients) :
+  - Arme : Tonnerre (foudre sur coup critique), Fracas (coup chargé = onde de choc sur les monstres autour), Braise (feu + use l'armure de la cible), Brise-bouclier (désarme un bouclier levé, perce l'armure).
+  - Outil : Filon (mine toute la veine), Galerie (3×3, puis 3×3 sur 2 de fond, puis 5×5), Fonte (minerai déjà fondu), Écho (accroupi : nom, distance et direction du minerai le plus proche). Accroupi, Filon et Galerie ne s'activent pas.
+  - Armure (les pièces s'additionnent) : Montagne (moins de dégâts, 45 % max), Racine-de-pierre (moins de recul, plus du tout à 3 niveaux), Ancêtres (sauve de la mort comme un totem, puis se recharge 1 jour, 3/4 ou 1/2 jour selon le niveau).
+- **3 pierres runiques à poser** : garde (aucun monstre n'apparaît à 24 blocs, ceux qui approchent à 10 blocs sont repoussés), forge (fours allumés à 4 blocs 2 fois plus rapides), beau temps (arrête la pluie et l'orage).
+- Nouveau chapitre « Runes des nains » dans le guide. Fichiers générés par `outils/nains/runes.py`.

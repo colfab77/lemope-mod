@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:eclat_runique"
+    },
+    {
+      "item": "lemopemodv2:eclat_runique"
+    },
+    {
+      "item": "lemopemodv2:soufre"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:rune_galerie"
+  }
+}

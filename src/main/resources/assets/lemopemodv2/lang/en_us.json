@@ -1337,5 +1337,20 @@
   "item.lemopemodv2.feu_dragon": "Feu de dragon",
   "block.lemopemodv2.cuve_brassage": "Cuve de brassage",
   "block.lemopemodv2.tonneau_garde": "Tonneau de garde",
-  "block.lemopemodv2.alambic_cuivre": "Alambic de cuivre"
+  "block.lemopemodv2.alambic_cuivre": "Alambic de cuivre",
+  "block.lemopemodv2.enclume_runique": "Enclume runique",
+  "item.lemopemodv2.rune_tonnerre": "Rune de tonnerre",
+  "item.lemopemodv2.rune_fracas": "Rune de fracas",
+  "item.lemopemodv2.rune_braise": "Rune de braise",
+  "item.lemopemodv2.rune_brise_bouclier": "Rune brise-bouclier",
+  "item.lemopemodv2.rune_filon": "Rune du filon",
+  "item.lemopemodv2.rune_galerie": "Rune de galerie",
+  "item.lemopemodv2.rune_fonte": "Rune de fonte",
+  "item.lemopemodv2.rune_echo": "Rune d'écho",
+  "item.lemopemodv2.rune_montagne": "Rune de la montagne",
+  "item.lemopemodv2.rune_racine": "Rune racine-de-pierre",
+  "item.lemopemodv2.rune_ancetres": "Rune des ancêtres",
+  "block.lemopemodv2.pierre_rune_garde": "Pierre runique de garde",
+  "block.lemopemodv2.pierre_rune_forge": "Pierre runique de forge",
+  "block.lemopemodv2.pierre_rune_beau_temps": "Pierre runique de beau temps"
 }
