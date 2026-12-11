@@ -10,7 +10,7 @@ sys.path.insert(0, ICI)
 sys.path.insert(0, os.path.join(ICI, '..', 'agriculture'))
 import fabriquer as F  # noqa: E402  (outils/agriculture/fabriquer.py)
 from pixel import ramp, hx  # noqa: E402
-from objets import graines, fiole, bol  # noqa: E402
+from objets import graines, fiole, bol  # noqa: F401  # noqa: E402
 import dessins as D  # noqa: E402
 
 A = F.A
@@ -239,7 +239,68 @@ def fromages():
     objet('meule_naine', 'meule_naine')
 
 
+LOT5 = {
+    'orge_grillee': (lambda: graines(ramp('#8a5a2a'), 'long', 5), 'Orge grillée'),
+    'mout_racine': (lambda: fiole('#c8a060'), 'Moût de racine'),
+    'biere_blonde': (lambda: D.chope('#f0b830'), 'Bière blonde'), 'biere_brune': (lambda: D.chope('#6a3a1a', '#e8d8b8'), 'Bière brune'),
+    'biere_profondeurs': (lambda: D.chope('#30b8b0'), 'Bière des profondeurs'),
+    'hydromel': (lambda: D.bouteille('#f0b840', '#c89a40'), 'Hydromel'),
+    'hydromel_lavande': (lambda: D.bouteille('#b890e0', '#c89a40'), 'Hydromel de lavande'),
+    'hydromel_arcanique': (lambda: D.bouteille('#d070e8', '#c89a40'), 'Hydromel arcanique'),
+    'hydromel_givre': (lambda: D.bouteille('#a8e0f8', '#c89a40'), 'Hydromel de givre'),
+    'hydromel_ambre': (lambda: D.bouteille('#e88a20', '#c89a40'), "Hydromel d'ambre"),
+    'hydromel_braise': (lambda: D.bouteille('#e04020', '#c89a40'), 'Hydromel de braise'),
+    'hydromel_sanctuaire': (lambda: D.bouteille('#90f0a0', '#e8c040', '#f8f0d0', '#e8c040'), 'Hydromel du sanctuaire'),
+    'cidre': (lambda: D.bouteille('#f0c060', '#5a8a3a', '#e84040'), 'Cidre'),
+    'cidre_maudit': (lambda: D.bouteille('#5a3a5a', '#2a2a2a', '#7a2a8a'), 'Cidre maudit'),
+    'vin': (lambda: D.bouteille('#8a1a3a', '#2a4a2a', '#f0e8d0'), 'Vin'),
+    'eau_de_vie': (lambda: D.bouteille('#f0f0f0', '#b8d8e8'), 'Eau-de-vie'),
+    'alcool_racine': (lambda: D.bouteille('#c88a40', '#8a6a4a'), 'Alcool de racine'),
+    'liqueur_morille': (lambda: D.bouteille('#7a5a3a', '#3a2a1a', '#a88a5a', '#e8c040'), 'Liqueur de morille'),
+    'whisky_profondeurs': (lambda: D.bouteille('#c87a20', '#3a5a6a', '#30b8b0', '#e8c040'), 'Whisky des profondeurs'),
+    'feu_dragon': (lambda: D.bouteille('#ff6020', '#5a1a1a', '#e8c040', '#3a1a1a'), 'Feu de dragon'),
+}
+
+
+def boissons():
+    ecrire(D.tonneau_face(), os.path.join(TEX_B, 'tonneau_garde_face.png'))
+    w(os.path.join(A, 'models/block/tonneau_garde.json'), {'parent': 'block/orientable', 'textures': {
+        'top': 'minecraft:block/barrel_bottom', 'side': 'minecraft:block/barrel_side', 'front': 'lemopemodv2:blocks/cuisine/tonneau_garde_face'}})
+    rot = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    w(os.path.join(A, 'blockstates/tonneau_garde.json'), {'variants': {'facing=' + f: ({'model': 'lemopemodv2:block/tonneau_garde', 'y': r} if r else
+                                                                                        {'model': 'lemopemodv2:block/tonneau_garde'}) for f, r in rot.items()}})
+    w(os.path.join(A, 'models/item/tonneau_garde.json'), {'parent': 'lemopemodv2:block/tonneau_garde'})
+    # cuve de brassage
+    ecrire(D.cuve_cote(), os.path.join(TEX_B, 'cuve_cote.png'))
+    for i, c in ((1, '#4060c0'), (2, '#b08a40'), (3, '#e0a030')):
+        ecrire(D.uni(c, 40 + i), os.path.join(TEX_B, 'cuve_liquide_%d.png' % i))
+    corps = [el((1, 0, 1), (15, 1, 15), 'b'), el((1, 1, 1), (15, 14, 2), 'b'), el((1, 1, 14), (15, 14, 15), 'b'), el((1, 1, 2), (2, 14, 14), 'b'),
+             el((14, 1, 2), (15, 14, 14), 'b')]
+    v = {}
+    for i in range(4):
+        tx = {'b': 'lemopemodv2:blocks/cuisine/cuve_cote', 'particle': 'lemopemodv2:blocks/cuisine/cuve_cote'}
+        e = list(corps)
+        if i:
+            tx['l'] = 'lemopemodv2:blocks/cuisine/cuve_liquide_%d' % i
+            e.append(el((2, 11, 2), (14, 12, 14), 'l', ('up',)))
+        w(os.path.join(A, 'models/block/cuve_brassage_%d.json' % i), {'textures': tx, 'elements': e})
+        v['etat=%d' % i] = {'model': 'lemopemodv2:block/cuve_brassage_%d' % i}
+    w(os.path.join(A, 'blockstates/cuve_brassage.json'), {'variants': v})
+    w(os.path.join(A, 'models/item/cuve_brassage.json'), {'parent': 'lemopemodv2:block/cuve_brassage_1'})
+    # alambic de cuivre : grand (2 blocs de haut)
+    t = {'c': 'lemopemodv2:blocks/cultures/cuivre', 'f': 'lemopemodv2:blocks/cultures/fonte', 'particle': 'lemopemodv2:blocks/cultures/cuivre'}
+    e = [el((1, 0, 1), (15, 2, 15), 'f'), el((2, 2, 2), (14, 12, 14), 'c'), el((4, 12, 4), (12, 16, 12), 'c'), el((6, 16, 6), (10, 22, 10), 'c'),
+         el((7, 22, 7), (9, 27, 9), 'c'), el((9, 25, 7.5), (16, 26, 8.5), 'c'), el((15, 10, 7.5), (16, 25, 8.5), 'c'),
+         el((13, 2, 12), (16, 10, 15), 'c')]
+    w(os.path.join(A, 'models/block/alambic_cuivre.json'), {'textures': t, 'elements': e})
+    w(os.path.join(A, 'blockstates/alambic_cuivre.json'), {'variants': {'facing=' + f: ({'model': 'lemopemodv2:block/alambic_cuivre', 'y': r} if r else
+                                                                                         {'model': 'lemopemodv2:block/alambic_cuivre'}) for f, r in rot.items()}})
+    w(os.path.join(A, 'models/item/alambic_cuivre.json'), {'parent': 'lemopemodv2:block/alambic_cuivre',
+                                                           'display': {'gui': {'rotation': [30, 225, 0], 'scale': [0.4, 0.4, 0.4], 'translation': [0, -2, 0]}}})
+
+
 def autres():
+    OBJETS.update(LOT5)
     OBJETS.update(LOT2)
     OBJETS.update(LOT4)
     for nom, (f, _) in OBJETS.items():
@@ -303,6 +364,12 @@ def recettes():
     sf('camembert_jeune', ['fromage_frais', 'moisissure_blanche'], 'camembert_jeune')
     sf('bleu_jeune', ['fromage_frais', 'champignon_profondeurs'], 'bleu_jeune')
     sf('meule_jeune', ['fromage_frais', 'fromage_frais', 'fromage_frais', 'fromage_frais', 'cire_abeille'], 'meule_jeune')
+    # lot 5 : boissons
+    af('cuve_brassage', ['P P', 'I I', 'PPP'], {'P': '#minecraft:planks', 'I': 'minecraft:iron_ingot'}, 'cuve_brassage')
+    af('tonneau_garde', ['PIP', 'P P', 'PIP'], {'P': '#minecraft:planks', 'I': 'minecraft:iron_ingot'}, 'tonneau_garde')
+    af('alambic_cuivre', [' C ', 'CBC', 'CCC'], {'C': 'coopperingot', 'B': 'minecraft:glass_bottle'}, 'alambic_cuivre')
+    w(os.path.join(R, 'recipes/cuisine_orge_grillee.json'), {'type': 'minecraft:smelting', 'ingredient': I('orge'), 'result': 'lemopemodv2:orge_grillee',
+                                                            'experience': 0.1, 'cookingtime': 160})
     sf('compost_fromage_moisi', ['fromage_moisi'], 'minecraft:bone_meal', 2)
     sf('ration_voyage', ['#fumes', 'minecraft:bread', '#fromages'], 'ration_voyage', 2)
     sf('ration_voyage_sans_fromage', ['#fumes', '#fumes', 'minecraft:bread'], 'ration_voyage')
@@ -331,6 +398,9 @@ def langue():
     n['block.lemopemodv2.chaudron_fromage'] = 'Chaudron à fromage'
     n['block.lemopemodv2.etagere_affinage'] = "Étagère d'affinage"
     n['block.lemopemodv2.meule_naine'] = 'Meule des nains'
+    n['block.lemopemodv2.cuve_brassage'] = 'Cuve de brassage'
+    n['block.lemopemodv2.tonneau_garde'] = 'Tonneau de garde'
+    n['block.lemopemodv2.alambic_cuivre'] = 'Alambic de cuivre'
     for k, v in n.items():
         d[k] = v
     with open(p, 'w', encoding='utf-8') as f:
@@ -345,6 +415,7 @@ def main():
     sechoir()
     fumoir()
     fromages()
+    boissons()
     autres()
     recettes()
     langue()

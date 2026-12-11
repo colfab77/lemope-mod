@@ -560,3 +560,62 @@ def baratte_tex():
         for y in range(16):
             t.put(x, y, (110, 110, 118) if y in (3, 12) else B[1 + (x % 4 == 0) + (y % 5 == 0)])
     return t
+
+
+# =============================================================================
+# LOT 5 : BOISSONS
+# =============================================================================
+
+def chope(biere, mousse='#f8f4e8'):
+    """Chope de biere en bois cercle de fer, mousse au-dessus."""
+    t = Toile()
+    B = ramp('#9a6a3a')
+    L = ramp(biere, ecart=0.2)
+    for y in range(5, 15):
+        for x in range(3, 11):
+            t.put(x, y, B[1] if x == 3 else B[3] if x == 10 else B[2])
+    for x in range(3, 11):
+        t.put(x, 7, (120, 120, 128)); t.put(x, 12, (120, 120, 128))
+    for x in range(4, 10):
+        t.put(x, 5, L[3])
+    M = ramp(mousse, ecart=0.1)
+    t.forme(ellipse(6.5, 4, 4, 1.6), M)
+    t.ligne([(11, 7), (13, 7), (13, 11), (11, 11)], B[1])
+    return fini(t)
+
+
+def bouteille(liquide, verre='#3a6a3a', etiquette=None, bouchon='#8a5a32'):
+    t = Toile()
+    V = ramp(verre, ecart=0.2)
+    L = ramp(liquide, ecart=0.2)
+    t.forme([(x, y) for x in range(5, 11) for y in range(7, 15)], V)
+    t.forme([(x, y) for x in range(5, 11) for y in range(9, 15)], L)
+    t.forme([(x, y) for x in range(7, 9) for y in range(3, 7)], V)
+    t.put(7, 2, ramp(bouchon)[2]); t.put(8, 2, ramp(bouchon)[3])
+    t.put(6, 8, (230, 240, 240))
+    if etiquette:
+        E = ramp(etiquette)
+        for x in range(5, 11):
+            for y in range(10, 13):
+                t.put(x, y, E[2] if y != 11 else E[3])
+    return fini(t)
+
+
+def tonneau_face():
+    t = Toile()
+    B = ramp('#7a5030')
+    for x in range(16):
+        for y in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            t.put(x, y, (90, 90, 96) if 6.5 < d < 7.6 else B[2] if int(d) % 3 else B[1])
+    t.put(7, 9, (60, 60, 66)); t.put(8, 9, (60, 60, 66)); t.put(7, 10, (40, 40, 44)); t.put(8, 10, (40, 40, 44))
+    return t
+
+
+def cuve_cote():
+    t = Toile()
+    B = ramp('#8a6038')
+    for x in range(16):
+        for y in range(16):
+            t.put(x, y, (100, 100, 108) if y in (2, 13) else B[1] if x % 4 == 0 else B[2 + (y % 3 == 0)])
+    return t

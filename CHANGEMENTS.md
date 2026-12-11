@@ -1248,3 +1248,12 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Étagère d'affinage** : 4 fromages jeunes. En cave (sous terre, sombre, au frais) : tomme 2 jours, fromage de brebis 2 jours (Vitesse), camembert 3 jours (le camembert posable déjà existant), bleu des cavernes 5 jours (Vision nocturne), meule des nains 7 jours. Hors cave mais à l'ombre : 2 fois plus lent. Trop chaud ou au soleil pendant 1 minute : fromage moisi (→ poudre d'os).
 - **Meule des nains** : grosse meule posable, 8 parts.
 - Le fromage passe aussi au fumoir (fromage fumé), et sert pour la ration de voyage.
+
+## Boissons (lot 5) : cuve, tonneau, alambic de cuivre, ivresse, vente aux nains
+
+- **Cuve de brassage** : un seau d'eau, puis les ingrédients un par un (clic droit). Si le mélange forme une recette, il fermente 5 minutes, puis on remplit 3 fioles vides. Accroupi main vide : vider la cuve.
+- Recettes : bière blonde (2 orge + houblon, Force), bière brune (2 orge grillée au four + houblon, Résistance), bière des profondeurs (2 orge + champignon lumineux, Vision nocturne), 7 hydromels (2 miels : fleurs, lavande, arcanique, givre, ambre, braise, sanctuaire ; l'effet du miel), cidre (3 pommes, Vitesse), cidre maudit (3 pommes macabres : Wither court mais Force), vin (3 raisins, Régénération), saké (3 riz), moût de racine (3 betteraves sucrières ou topinambours), liqueur de morille (2 morilles + sucre).
+- **Tonneau de garde** : jusqu'à 16 bouteilles d'une même boisson. Vieille à 3 jours de jeu, légendaire à 10 : effet 1,5 fois puis 2 fois plus long (et plus fort au légendaire).
+- **Alambic de cuivre** (grand, sur un feu) : vin ou cidre → eau-de-vie ; moût → alcool de racine (Résistance au feu) ; bière des profondeurs → whisky des profondeurs ; eau-de-vie + cendre de dragon → feu de dragon.
+- **Ivresse** (vrai malus) : chaque verre +1, redescend de 1 toutes les 2 minutes. 3 : nausée ; 4 : nausée et lenteur ; 5 : ivre (nausée, lenteur, faiblesse, fatigue, la visée tremble). L'eau et le pain font redescendre. Au réveil après une soirée à 3 ou plus : gueule de bois (faiblesse, lenteur, faim). Le saké et la bière du mod comptent aussi.
+- **Vente aux nains** : clic droit sur un nain avec un alcool, une meule des nains ou des morilles → il paie en or, plus cher si l'alcool est vieux (×1,75) ou légendaire (×3) et si le clan a confiance. Les raretés (liqueur de morille, hydromel du sanctuaire, whisky, feu de dragon, meule) font gagner 1 % de confiance, et les plus chères donnent en plus 1 lingot de mithril.

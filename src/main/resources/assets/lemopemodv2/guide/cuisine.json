@@ -514,6 +514,52 @@
         "meule_naine",
         "fromage_moisi"
       ]
+    },
+    {
+      "titre": "Cuve de brassage",
+      "texte": "Un seau d'eau, puis les ingrédients un par un. Ça fermente 5 min, puis 3 fioles vides à remplir.",
+      "craft": "cuve_brassage"
+    },
+    {
+      "titre": "Recettes de la cuve",
+      "texte": [
+        "Bière blonde : 2 orge + houblon.",
+        "Brune : 2 orge grillée + houblon.",
+        "Profondeurs : 2 orge + champignon lumineux.",
+        "Hydromel : 2 miels.",
+        "Cidre : 3 pommes. Vin : 3 raisins.",
+        "Saké : 3 riz. Liqueur : 2 morilles + sucre."
+      ]
+    },
+    {
+      "titre": "Tonneau de garde",
+      "texte": "Jusqu'à 16 bouteilles d'une boisson. Vieux à 3 jours, légendaire à 10 : bonus plus long et plus fort.",
+      "craft": "tonneau_garde"
+    },
+    {
+      "titre": "Alambic de cuivre",
+      "texte": "Sur un feu. Vin ou cidre : eau-de-vie. Moût de racine : alcool de racine. Bière des profondeurs : whisky. Eau-de-vie + cendre de dragon : feu de dragon.",
+      "craft": "alambic_cuivre"
+    },
+    {
+      "titre": "L'ivresse",
+      "texte": [
+        "1 ou 2 verres : juste le petit bonus.",
+        "3 : nausée. 4 : lenteur. 5 : ivre (faiblesse, la visée tremble).",
+        "",
+        "Eau et pain font redescendre. Au réveil : gueule de bois."
+      ]
+    },
+    {
+      "titre": "Vendre aux nains",
+      "texte": "Clic droit sur un nain avec un alcool, une meule ou des morilles : il paie en or. Les raretés vieillies valent bien plus, et le clan t'apprécie.",
+      "objets": [
+        "liqueur_morille",
+        "hydromel_sanctuaire",
+        "whisky_profondeurs",
+        "feu_dragon",
+        "meule_naine"
+      ]
     }
   ]
 }
