@@ -25,7 +25,7 @@ jobs:
           printf 'online-mode=false\nlevel-seed=1\ndifficulty=normal\nspawn-protection=0\nview-distance=4\nenable-rcon=true\nrcon.port=25575\nrcon.password=test\n' > run/server.properties
           (gradle runServer --no-daemon > serveur.log 2>&1 &)
           for i in $(seq 1 240); do grep -q 'Done (' serveur.log && break; sleep 3; done
-          grep -q 'Done (' serveur.log || { echo "Le serveur n'a pas demarre"; grep -n -B2 -A25 "ERROR\]\|invalid dist\|Caused by" serveur.log | head -250; exit 1; }
+          grep -q 'Done (' serveur.log || { echo "Le serveur n'a pas demarre"; grep -n -B2 -A25 "ERROR\]\|invalid dist\|Caused by" serveur.log | head -250; echo '=== FIN DU JOURNAL ==='; tail -80 serveur.log; exit 1; }
           sleep 5
           cat > rcon.py <<'PY'
           import socket, struct, sys, time
