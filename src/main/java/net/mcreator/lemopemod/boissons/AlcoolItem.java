@@ -4,7 +4,7 @@ import net.minecraft.world.World;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.UseAction;
+import net.minecraft.item.UseAction;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ActionResult;
 import net.minecraft.potion.EffectInstance;
