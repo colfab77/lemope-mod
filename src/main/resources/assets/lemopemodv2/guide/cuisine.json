@@ -12,6 +12,11 @@
       ]
     },
     {
+      "titre": "Le livre de cuisine",
+      "texte": "Tout sur la cuisine, les machines, les fromages et les boissons, expliqué en détail.",
+      "craft": "livre_cuisine"
+    },
+    {
       "titre": "Pâtisseries",
       "texte": "Pose-les, puis clic droit : chaque plat se mange en 4 parts.",
       "objets": [

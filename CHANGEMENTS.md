@@ -1268,3 +1268,10 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   - Armure (les pièces s'additionnent) : Montagne (moins de dégâts, 45 % max), Racine-de-pierre (moins de recul, plus du tout à 3 niveaux), Ancêtres (sauve de la mort comme un totem, puis se recharge 1 jour, 3/4 ou 1/2 jour selon le niveau).
 - **3 pierres runiques à poser** : garde (aucun monstre n'apparaît à 24 blocs, ceux qui approchent à 10 blocs sont repoussés), forge (fours allumés à 4 blocs 2 fois plus rapides), beau temps (arrête la pluie et l'orage).
 - Nouveau chapitre « Runes des nains » dans le guide. Fichiers générés par `outils/nains/runes.py`.
+
+## Livre de cuisine
+
+- **Nouveau livre en jeu : le Livre de cuisine** (onglet Agriculture). Craft sans forme : livre + pain + bol. Clic droit pour le lire, comme le Guide de Lemope (Maj + clic droit relit les pages).
+- 7 chapitres : Ingrédients (où trouver champignons, racines, lait, céréales, fruits, miels), Machines (séchoir, fumoir, baratte, chaudron à fromage, moule, étagère d'affinage, cuve, tonneau, alambic de cuivre, alambic et chaudron d'herboriste, ancien alambic, garde-manger : le craft et le fonctionnement de chacune), Plats, Fromages (les 5 étapes), Boissons (toutes les recettes de la cuve et de l'alambic en images, ivresse, vente aux nains), Conserver.
+- Le Guide de Lemope montre la recette du livre dans son chapitre « Cuisine et plantes ».
+- Pages dans `guide/livre_cuisine.json` et `guide/cuisine_livre/`. L'écran du guide sait maintenant ouvrir plusieurs livres. Icône faite par `outils/cuisine/livre_cuisine.py`. `outils/verifier_guide.py` vérifie les deux livres.
