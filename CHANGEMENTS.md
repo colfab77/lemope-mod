@@ -1268,3 +1268,14 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   - Armure (les pièces s'additionnent) : Montagne (moins de dégâts, 45 % max), Racine-de-pierre (moins de recul, plus du tout à 3 niveaux), Ancêtres (sauve de la mort comme un totem, puis se recharge 1 jour, 3/4 ou 1/2 jour selon le niveau).
 - **3 pierres runiques à poser** : garde (aucun monstre n'apparaît à 24 blocs, ceux qui approchent à 10 blocs sont repoussés), forge (fours allumés à 4 blocs 2 fois plus rapides), beau temps (arrête la pluie et l'orage).
 - Nouveau chapitre « Runes des nains » dans le guide. Fichiers générés par `outils/nains/runes.py`.
+
+## Armure papillon, poteries des tortues et pousse de palmier refaites
+
+- **Armure du papillon** refaite de zéro (modèle et texture) : carapace violette aux reflets bleu-vert, filets d'or, casque à yeux à facettes et antennes, papillon doré sur le plastron, ailes bleues à bord noir et points blancs (4 ailes au lieu de 2 géantes), petites ailes aux tempes, aux hanches et aux chevilles. Les ailes respirent doucement au repos, battent quand on saute et battent vite en vol. Une seule texture pour les 4 pièces, nouvelles icônes. Noms : Casque, Plastron, Jambières et Bottes du papillon. Les statistiques et le vol ne changent pas. Fichiers générés par `outils/armure_papillon/fabriquer.py`.
+- **Lanterne de tortue** : lanterne en bois au papier lumineux, toit en carapace de tortue (tête, queue, pattes aux coins).
+- **Petite lanterne de tortue** (ancienne « lanternbois », qui avait le même nom) : lanterne de papier avec une tortue peinte, toit de tuiles turquoise.
+- **Petit vase des tortues** : terre cuite peinte de 4 tortues, col émaillé turquoise.
+- **Jarre des tortues** (l'ancien vase « sans tortue ») : jarre émaillée bleue à vagues, bord et anses dorés.
+- **Poterie de la reine des tortues** : grande amphore turquoise et or, tortues couronnées, frise de carapaces, couvercle à couronne, anses à tête de tortue.
+- Ces blocs s'affichent maintenant en 3D dans l'inventaire et en main. Fichiers générés par `outils/poteries/fabriquer.py`.
+- **Pousse de palmier** : nouvelle texture (noix de coco, petit tronc annelé, palmes), `outils/poteries/pousse_palmier.py`.
