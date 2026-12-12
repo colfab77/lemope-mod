@@ -1269,6 +1269,20 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **3 pierres runiques à poser** : garde (aucun monstre n'apparaît à 24 blocs, ceux qui approchent à 10 blocs sont repoussés), forge (fours allumés à 4 blocs 2 fois plus rapides), beau temps (arrête la pluie et l'orage).
 - Nouveau chapitre « Runes des nains » dans le guide. Fichiers générés par `outils/nains/runes.py`.
 
+## Cuivre : bronze, cuivre qui verdit, objets en cuivre, nouvel Alambic
+
+- **Nouvelles textures** du minerai, du lingot et du bloc de cuivre (« Block de cuivre » devient « Bloc de cuivre »), et du cuivre martelé des alambics et du chaudron à fromage. Les trois passent dans l'onglet « Minerais et métaux ».
+- **Bronze** : 3 lingots de cuivre + 1 lingot d'étain = 4 lingots de bronze (et bloc de bronze). Épée, pioche, hache, pelle, houe et armure complète : entre la pierre et le fer (extrait le fer, pas le diamant ; armure comme la cotte de mailles), s'enchante bien.
+- **Cuivre taillé** (4 lingots) : verdit tout seul en 4 étapes (taillé, terni, oxydé, vert-de-gris), environ une demi-heure par étape, deux fois plus vite sous la pluie ou contre de l'eau. Cire d'abeille ou rayon de miel : il garde sa couleur. Hache : enlève la cire ou gratte une étape.
+- **Lanterne de cuivre** : lumière 15, se pose ou se suspend.
+- **Cloche de cuivre** : clic droit ou redstone, les monstres à 32 blocs brillent 15 secondes.
+- **Paratonnerre** : la foudre à 48 blocs tombe dessus (pas celle des sorts). Il donne un signal de redstone d'une seconde et gratte une étape de vert sur le cuivre taillé à 3 blocs.
+- **Gouttière de cuivre** : posée au-dessus d'un chaudron (normal ou d'herboriste) ou d'une cuve de brassage, elle les remplit d'eau quand il pleut.
+- **Plaque de cuisson en cuivre** : entre le feu et l'alambic de cuivre, l'alambic d'herboriste ou le séchoir, la chaleur passe et la machine va deux fois plus vite.
+- **Alambic (le premier, sakés/soupes/potions) refait** : fourneau de briques avec bouche de feu, grosse chaudière ronde, chapiteau en oignon, col de cygne qui descend dans un tonneau de refroidissement, bouteille au bec. Plus haut (1,6 bloc) et très différent des deux autres alambics.
+- Correction : la recette du chaudron à fromage était mal écrite (ligne de 2 cases) et ne marchait pas.
+- Nouvelles pages dans le chapitre « Minerais » du guide. Fichiers générés par `outils/cuivre/fabriquer.py`.
+
 ## Livre de cuisine
 
 - **Nouveau livre en jeu : le Livre de cuisine** (onglet Agriculture). Craft sans forme : livre + pain + bol. Clic droit pour le lire, comme le Guide de Lemope (Maj + clic droit relit les pages).

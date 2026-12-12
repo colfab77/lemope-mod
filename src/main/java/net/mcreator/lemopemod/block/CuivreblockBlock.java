@@ -35,7 +35,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
-import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
+import net.mcreator.lemopemod.itemgroup.MineraisItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.Random;
@@ -57,7 +57,7 @@ public class CuivreblockBlock extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.blocks.add(() -> new CustomBlock());
 		elements.items.add(
-				() -> new BlockItem(block, new Item.Properties().group(TributdestortuetabsItemGroup.tab)).setRegistryName(block.getRegistryName()));
+				() -> new BlockItem(block, new Item.Properties().group(MineraisItemGroup.tab)).setRegistryName(block.getRegistryName()));
 	}
 
 	public static class CustomBlock extends Block {

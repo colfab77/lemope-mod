@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:coopperingot"
+    },
+    {
+      "item": "lemopemodv2:coopperingot"
+    },
+    {
+      "item": "lemopemodv2:coopperingot"
+    },
+    {
+      "item": "lemopemodv2:lingot_etain"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:lingot_bronze",
+    "count": 4
+  }
+}

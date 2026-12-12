@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "B B"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:lingot_bronze"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:casque_bronze",
+    "count": 1
+  }
+}
