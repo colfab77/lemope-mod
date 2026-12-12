@@ -46,8 +46,9 @@ public class GuideScreen extends Screen {
 	private static final int PAPIER = 0xFFECDEBA, COUVERTURE = 0xFF4A261E, CASE = 0xFF8B8B8B, CASE_BORD = 0xFF373737;
 
 	// On garde la position du lecteur quand il referme le livre
-	private static int dernierChapitre = 0, dernierePage = 0;
-	private static GuideData cache;
+	// (une position et un cache par livre : le guide de Lemope, le livre de cuisine...)
+	private static final Map<String, int[]> positions = new HashMap<>();
+	private static final Map<String, GuideData> caches = new HashMap<>();
 
 	private final GuideData data;
 	private int chapitre, page; // page = premiere page (gauche) de la double page
@@ -81,18 +82,31 @@ public class GuideScreen extends Screen {
 		}
 	}
 
+	/** Le Guide de Lemope (guide/livre.json). */
 	public static void ouvrir() {
-		// Les fichiers sont lus une fois ; Maj + clic droit avec le livre les relit (pratique pour ecrire le guide)
-		if (cache == null || Screen.hasShiftDown())
-			cache = GuideData.charger();
-		Minecraft.getInstance().displayGuiScreen(new GuideScreen(cache));
+		ouvrir("livre", "Guide de Lemope");
 	}
 
-	public GuideScreen(GuideData data) {
-		super(new StringTextComponent("Guide de Lemope"));
+	/** Ouvre le livre decrit par guide/<livre>.json (liste de ses chapitres). */
+	public static void ouvrir(String livre, String titre) {
+		// Les fichiers sont lus une fois ; Maj + clic droit avec le livre les relit (pratique pour ecrire le guide)
+		GuideData d = caches.get(livre);
+		if (d == null || Screen.hasShiftDown()) {
+			d = GuideData.charger(livre);
+			caches.put(livre, d);
+		}
+		Minecraft.getInstance().displayGuiScreen(new GuideScreen(d, livre, titre));
+	}
+
+	private final String livre;
+
+	public GuideScreen(GuideData data, String livre, String titre) {
+		super(new StringTextComponent(titre));
 		this.data = data;
-		this.chapitre = Math.min(dernierChapitre, Math.max(0, data.chapitres.size() - 1));
-		this.page = dernierePage;
+		this.livre = livre;
+		int[] pos = positions.get(livre);
+		this.chapitre = pos == null ? 0 : Math.min(pos[0], Math.max(0, data.chapitres.size() - 1));
+		this.page = pos == null ? 0 : pos[1];
 		corrigerPage();
 	}
 
@@ -119,8 +133,7 @@ public class GuideScreen extends Screen {
 		if (page < 0)
 			page = 0;
 		page = page / 2 * 2;
-		dernierChapitre = chapitre;
-		dernierePage = page;
+		positions.put(livre, new int[]{chapitre, page});
 	}
 
 	private void aller(int c, int p, boolean memoriser) {
@@ -157,7 +170,7 @@ public class GuideScreen extends Screen {
 		AbstractGui.fill(ms, left + W / 2 - 1, top + 5, left + W / 2 + 1, top + H - 5, 0xFF9A7850);
 
 		if (data.chapitres.isEmpty()) {
-			font.drawString(ms, "Guide vide : guide/livre.json introuvable.", left + 14, top + 14, TITRE);
+			font.drawString(ms, "Livre vide : guide/" + livre + ".json introuvable.", left + 14, top + 14, TITRE);
 			super.render(ms, mx, my, pt);
 			return;
 		}

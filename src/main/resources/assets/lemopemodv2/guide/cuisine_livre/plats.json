@@ -1,0 +1,243 @@
+{
+  "titre": "Plats",
+  "couleur": "#D9A23C",
+  "icone": "item_croissant",
+  "pages": [
+    {
+      "titre": "Les plats",
+      "sousmenu": [
+        {
+          "titre": "Pâtisseries",
+          "vers": 1
+        },
+        {
+          "titre": "Plats posables",
+          "vers": 6
+        },
+        {
+          "titre": "Aux champignons",
+          "vers": 8
+        },
+        {
+          "titre": "Aux racines",
+          "vers": 15
+        },
+        {
+          "titre": "Du potager",
+          "vers": 19
+        },
+        {
+          "titre": "Herbes sauvages",
+          "vers": 22
+        },
+        {
+          "titre": "Fruits et desserts",
+          "vers": 24
+        },
+        {
+          "titre": "Ration de voyage",
+          "vers": 25
+        }
+      ]
+    },
+    {
+      "titre": "Pâtisseries",
+      "texte": "Pose-les, puis clic droit : chaque plat se mange en 4 parts.",
+      "objets": [
+        "item_croissant",
+        "item_pain_au_choco",
+        "eclaire_au_choco",
+        "religieuse",
+        "macaron",
+        "tarte_au_citron",
+        "tarte_au_fraise",
+        "tarte_au_choco",
+        "crepe",
+        "brioche",
+        "donuts",
+        "coupe_de_glace"
+      ]
+    },
+    {
+      "titre": "Croissant",
+      "texte": "Du beurre et du blé. 4 croissants font un plateau à poser.",
+      "craft": "item_croissant",
+      "ancres": [
+        "croissant"
+      ]
+    },
+    {
+      "titre": "Pain au chocolat",
+      "texte": "Beurre, blé et fèves de cacao.",
+      "craft": "item_pain_au_choco",
+      "ancres": [
+        "pain_au_choco"
+      ]
+    },
+    {
+      "titre": "Tartes",
+      "craft": "tarte_au_fraise",
+      "ancres": [
+        "tarte_au_citron",
+        "tarte_au_choco"
+      ]
+    },
+    {
+      "titre": "Autres douceurs",
+      "texte": "Clique sur une icône pour sa recette... ou fouille l'établi !",
+      "craft": "macaron",
+      "ancres": [
+        "religieuse",
+        "eclaire_au_choco",
+        "crepe",
+        "brioche",
+        "donuts",
+        "coupe_de_glace"
+      ]
+    },
+    {
+      "titre": "Plats posables",
+      "texte": "Eux aussi se posent et se partagent.",
+      "objets": [
+        "pizza",
+        "croque_monsieur",
+        "coq_au_vin",
+        "camenbert",
+        "sandwitch",
+        "poulet",
+        "brochettedesaumon"
+      ]
+    },
+    {
+      "titre": "Pizza",
+      "craft": "pizza",
+      "ancres": [
+        "croque_monsieur",
+        "coq_au_vin",
+        "sandwitch",
+        "poulet"
+      ]
+    },
+    {
+      "titre": "Aux champignons",
+      "texte": "Les champignons séchés marchent aussi.",
+      "objets": [
+        "poelee_cepes",
+        "omelette_champignons",
+        "fricassee_girolles",
+        "soupe_pied_mouton",
+        "morilles_creme",
+        "plat_noir"
+      ]
+    },
+    {
+      "titre": "Poêlée de cèpes",
+      "texte": "2 cèpes, un oignon et un bol.",
+      "craft": "poelee_cepes"
+    },
+    {
+      "titre": "Omelette",
+      "texte": "2 œufs et un champignon.",
+      "craft": "omelette_champignons"
+    },
+    {
+      "titre": "Fricassée de girolles",
+      "texte": "La recette des elfes.",
+      "craft": "fricassee_girolles"
+    },
+    {
+      "titre": "Soupe des nains",
+      "texte": "Pieds-de-mouton et panais : elle tient chaud sous la montagne.",
+      "craft": "soupe_pied_mouton"
+    },
+    {
+      "titre": "Morilles à la crème",
+      "texte": "Le plat des grandes occasions.",
+      "craft": "morilles_creme"
+    },
+    {
+      "titre": "Plat noir",
+      "texte": "Rend 400 de mana de nécromancien.",
+      "craft": "plat_noir"
+    },
+    {
+      "titre": "Aux racines",
+      "texte": "Sauce au raifort : Force 30 s.",
+      "objets": [
+        "soupe_hiver",
+        "puree_topinambour",
+        "sauce_raifort"
+      ]
+    },
+    {
+      "titre": "Soupe d'hiver",
+      "craft": "soupe_hiver"
+    },
+    {
+      "titre": "Purée de topinambour",
+      "craft": "puree_topinambour"
+    },
+    {
+      "titre": "Sauce au raifort",
+      "craft": "sauce_raifort"
+    },
+    {
+      "titre": "Du potager",
+      "texte": "Le cassoulet rend plus résistant. Le pop-corn se fait au four.",
+      "objets": [
+        "confiture_fraise",
+        "tarte_myrtille",
+        "soupe_oignon",
+        "pain_ail",
+        "soupe_chou",
+        "pop_corn",
+        "pain_mais",
+        "cassoulet",
+        "salade_radis",
+        "galette_orge",
+        "riz_saute",
+        "soupe_tomate"
+      ]
+    },
+    {
+      "titre": "Cassoulet",
+      "craft": "cassoulet"
+    },
+    {
+      "titre": "Pain d'avoine",
+      "craft": "pain_avoine",
+      "ancres": [
+        "bouillie_avoine",
+        "chili_braise",
+        "soupe_courge"
+      ]
+    },
+    {
+      "titre": "Herbes sauvages",
+      "texte": "Ortie, pissenlit, plantain : des soupes et des salades.",
+      "objets": [
+        "soupeortie",
+        "saladesalade",
+        "saladepicenlie",
+        "soupedepicenlie",
+        "saladedeplantain",
+        "rizbolle"
+      ]
+    },
+    {
+      "titre": "Salade de pissenlit",
+      "texte": "Le plat préféré des APZ !",
+      "craft": "saladepicenlie"
+    },
+    {
+      "titre": "Fruits et desserts",
+      "texte": "Jus d'orange, limonade, tarte aux cerises, compote, salade de fruits, pêches au miel.",
+      "craft": "jus_orange"
+    },
+    {
+      "titre": "Ration de voyage",
+      "texte": "Un aliment fumé, du pain et du fromage (ou 2 fumés et du pain) : nourrit à fond. Idéale en donjon.",
+      "craft": "ration_voyage"
+    }
+  ]
+}

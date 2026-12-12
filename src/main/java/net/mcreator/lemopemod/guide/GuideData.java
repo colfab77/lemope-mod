@@ -89,9 +89,14 @@ public class GuideData {
 	public final Map<String, Lien> liens = new HashMap<>();
 
 	public static GuideData charger() {
+		return charger("livre");
+	}
+
+	/** livre : le fichier guide/<livre>.json qui liste les chapitres (ex. "livre", "livre_cuisine"). */
+	public static GuideData charger(String nomLivre) {
 		GuideData data = new GuideData();
 		try {
-			JsonObject livre = lireJson("guide/livre.json");
+			JsonObject livre = lireJson("guide/" + nomLivre + ".json");
 			for (JsonElement e : livre.getAsJsonArray("chapitres")) {
 				String id = e.getAsString();
 				try {
@@ -101,7 +106,7 @@ public class GuideData {
 				}
 			}
 		} catch (Exception ex) {
-			Lemopemodv2Mod.LOGGER.error("Guide : impossible de lire guide/livre.json", ex);
+			Lemopemodv2Mod.LOGGER.error("Guide : impossible de lire guide/" + nomLivre + ".json", ex);
 		}
 		for (int c = 0; c < data.chapitres.size(); c++) {
 			List<Page> pages = data.chapitres.get(c).pages;

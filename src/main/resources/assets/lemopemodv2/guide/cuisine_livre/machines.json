@@ -1,0 +1,426 @@
+{
+  "titre": "Machines",
+  "couleur": "#B0703A",
+  "icone": "fumoir",
+  "pages": [
+    {
+      "titre": "Les machines",
+      "sousmenu": [
+        {
+          "titre": "Le séchoir",
+          "vers": 2
+        },
+        {
+          "titre": "Le fumoir",
+          "vers": 5
+        },
+        {
+          "titre": "La baratte",
+          "vers": 10
+        },
+        {
+          "titre": "Chaudron à fromage",
+          "vers": 12
+        },
+        {
+          "titre": "Moule à fromage",
+          "vers": 14
+        },
+        {
+          "titre": "Étagère d'affinage",
+          "vers": 16
+        },
+        {
+          "titre": "Cuve de brassage",
+          "vers": 18
+        },
+        {
+          "titre": "Tonneau de garde",
+          "vers": 20
+        }
+      ]
+    },
+    {
+      "titre": "Les machines (2)",
+      "sousmenu": [
+        {
+          "titre": "Alambic de cuivre",
+          "vers": 22
+        },
+        {
+          "titre": "Alambic d'herboriste",
+          "vers": 24
+        },
+        {
+          "titre": "Chaudron d'herboriste",
+          "vers": 25
+        },
+        {
+          "titre": "L'ancien alambic",
+          "vers": 27
+        },
+        {
+          "titre": "Garde-manger",
+          "vers": 30
+        }
+      ]
+    },
+    {
+      "titre": "Le séchoir",
+      "texte": "Petite grille sur pieds, pour garder ses vivres.",
+      "craft": "sechoir"
+    },
+    {
+      "titre": "Utiliser le séchoir",
+      "texte": [
+        "Clic droit : pose jusqu'à 4 aliments.",
+        "",
+        "2 minutes. Plus vite au soleil ou au-dessus d'un feu. Rien sous la pluie.",
+        "",
+        "Séchés, ils ne rassissent plus."
+      ]
+    },
+    {
+      "titre": "Le séchoir donne",
+      "recettes": [
+        [
+          "cepe",
+          "->",
+          "cepe_seche"
+        ],
+        [
+          "grappe_raisin",
+          "->",
+          "raisins_secs"
+        ],
+        [
+          "tomate",
+          "->",
+          "tomate_sechee"
+        ],
+        [
+          "minecraft:beef",
+          "->",
+          "viande_sechee"
+        ],
+        [
+          "minecraft:cod",
+          "->",
+          "poisson_seche"
+        ],
+        [
+          "minecraft:rotten_flesh",
+          "->",
+          "minecraft:leather"
+        ]
+      ]
+    },
+    {
+      "titre": "Le fumoir",
+      "texte": "Des briques, un feu de camp et des bûches.",
+      "craft": "fumoir"
+    },
+    {
+      "titre": "Utiliser le fumoir",
+      "texte": [
+        "Mets du bois dessous (bûches ou planches) et jusqu'à 4 aliments crus.",
+        "",
+        "2 minutes : l'aliment fumé nourrit plus et ne rassit jamais."
+      ]
+    },
+    {
+      "titre": "Le bois compte",
+      "texte": [
+        "Le bois brûlé donne un bonus à l'aliment :",
+        "",
+        "Cerisier : Régénération.",
+        "Cocotier : Respiration.",
+        "Bois noir : Résistance, mais nausée."
+      ]
+    },
+    {
+      "titre": "Le fumoir donne",
+      "recettes": [
+        [
+          "minecraft:porkchop",
+          "->",
+          "jambon_fume"
+        ],
+        [
+          "minecraft:salmon",
+          "->",
+          "saumon_fume"
+        ],
+        [
+          "minecraft:cod",
+          "->",
+          "poisson_fume"
+        ],
+        [
+          "minecraft:mutton",
+          "->",
+          "saucisse_fumee"
+        ],
+        [
+          "minecraft:chicken",
+          "->",
+          "poulet_fume"
+        ],
+        [
+          "minecraft:beef",
+          "->",
+          "boeuf_fume"
+        ]
+      ]
+    },
+    {
+      "titre": "Le fumoir donne (2)",
+      "texte": "Les dragons laissent de la viande à fumer.",
+      "recettes": [
+        [
+          "minecraft:rabbit",
+          "->",
+          "saucisse_fumee"
+        ],
+        [
+          "viande_dragon",
+          "->",
+          "viande_dragon_fumee"
+        ],
+        [
+          "cepe",
+          "->",
+          "champignons_fumes"
+        ],
+        [
+          "fromage_frais",
+          "->",
+          "fromage_fume"
+        ]
+      ]
+    },
+    {
+      "titre": "La baratte",
+      "texte": "Un bâton et des planches.",
+      "craft": "baratte"
+    },
+    {
+      "titre": "Utiliser la baratte",
+      "texte": [
+        "Clic droit avec un seau de lait.",
+        "",
+        "Puis 5 clics droits main vide : de la crème. Prends-la avec une bouteille en verre.",
+        "",
+        "Un tour de plus : du beurre."
+      ],
+      "objets": [
+        "creme",
+        "beurre"
+      ]
+    },
+    {
+      "titre": "Chaudron à fromage",
+      "texte": "Du cuivre et un seau.",
+      "craft": "chaudron_fromage"
+    },
+    {
+      "titre": "Faire le caillé",
+      "texte": [
+        "Pose-le sur un feu (feu de camp, lave, magma...).",
+        "Verse le lait, ajoute la présure. Main vide : 2 caillés."
+      ],
+      "recettes": [
+        [
+          "minecraft:milk_bucket",
+          "presure",
+          "->",
+          "caille"
+        ],
+        [
+          "lait_brebis",
+          "presure",
+          "->",
+          "caille_brebis"
+        ]
+      ]
+    },
+    {
+      "titre": "Moule à fromage",
+      "texte": "Le moule est rendu après chaque fromage.",
+      "craft": "moule_fromage"
+    },
+    {
+      "titre": "Mouler",
+      "recettes": [
+        [
+          "caille",
+          "moule_fromage",
+          "->",
+          "fromage_frais"
+        ],
+        [
+          "caille_brebis",
+          "moule_fromage",
+          "->",
+          "fromage_brebis_frais"
+        ]
+      ],
+      "apres": "Recettes de fromages : chapitre Fromages."
+    },
+    {
+      "titre": "Étagère d'affinage",
+      "texte": "Six dalles de bois et deux bâtons.",
+      "craft": "etagere_affinage"
+    },
+    {
+      "titre": "Affiner",
+      "texte": [
+        "Pose 4 fromages jeunes.",
+        "En cave : sous terre, sombre et frais.",
+        "Dehors à l'ombre : 2 fois plus lent.",
+        "Au chaud ou au soleil : moisi !"
+      ],
+      "objets": [
+        "fromage_moisi"
+      ]
+    },
+    {
+      "titre": "Cuve de brassage",
+      "texte": "Des planches et du fer.",
+      "craft": "cuve_brassage"
+    },
+    {
+      "titre": "Brasser",
+      "texte": [
+        "1. Clic droit avec un seau d'eau.",
+        "2. Les ingrédients un par un.",
+        "3. Ça fermente 5 minutes.",
+        "4. Remplis 3 bouteilles en verre.",
+        "",
+        "Accroupi main vide : vider la cuve."
+      ]
+    },
+    {
+      "titre": "Tonneau de garde",
+      "texte": "Des planches et du fer.",
+      "craft": "tonneau_garde"
+    },
+    {
+      "titre": "Vieillir",
+      "texte": [
+        "Jusqu'à 16 bouteilles d'une même boisson.",
+        "",
+        "Vieille à 3 jours, légendaire à 10 : l'effet dure plus longtemps et frappe plus fort."
+      ]
+    },
+    {
+      "titre": "Alambic de cuivre",
+      "texte": "Du cuivre et une bouteille.",
+      "craft": "alambic_cuivre"
+    },
+    {
+      "titre": "Distiller",
+      "texte": [
+        "Pose-le sur une source de chaleur : feu, feu de camp, lave, magma ou four allumé (même sous une dalle).",
+        "",
+        "30 secondes par bouteille. Recettes : chapitre Boissons."
+      ]
+    },
+    {
+      "titre": "Alambic d'herboriste",
+      "texte": "Plantes + fioles vides : des essences pour les élixirs. Sur un feu aussi.",
+      "craft": "alambic_herboriste"
+    },
+    {
+      "titre": "Chaudron d'herboriste",
+      "texte": "Sur un feu, rempli d'eau. Jette 3 ingrédients : une potion de 3 doses.",
+      "craft": "chaudron_herboriste"
+    },
+    {
+      "titre": "Tisanes au chaudron",
+      "texte": [
+        "2 lavande + miel : tisane de lavande.",
+        "2 camomille + miel : tisane de camomille.",
+        "2 thé + miel : tasse de thé.",
+        "",
+        "Sans ivresse !"
+      ],
+      "objets": [
+        "tisane_lavande",
+        "tisane_camomille",
+        "tasse_the"
+      ]
+    },
+    {
+      "titre": "L'ancien alambic",
+      "texte": [
+        "Le premier alambic. Pose l'ingrédient et le récipient, puis allume."
+      ],
+      "craft": "alambic"
+    },
+    {
+      "titre": "Ancien alambic (1)",
+      "texte": "Ingrédient + récipient → résultat.",
+      "recettes": [
+        [
+          "noixdecocoouverte",
+          "minecraft:bamboo",
+          "->",
+          "noixdecocoboisson"
+        ],
+        [
+          "rizseed",
+          "bouteillevide",
+          "->",
+          "sake"
+        ],
+        [
+          "grainepicenlie",
+          "minecraft:glass",
+          "->",
+          "caffetdepicenlie"
+        ],
+        [
+          "feuilleortie",
+          "minecraft:bowl",
+          "->",
+          "soupeortie"
+        ],
+        [
+          "riz",
+          "minecraft:bowl",
+          "->",
+          "rizbolle"
+        ]
+      ]
+    },
+    {
+      "titre": "Ancien alambic (2)",
+      "recettes": [
+        [
+          "fleuredelunefruit",
+          "minecraft:glass",
+          "->",
+          "potiondefleurdelune"
+        ],
+        [
+          "fleurdeloublie",
+          "minecraft:glass",
+          "->",
+          "potiondefleursdeloublie"
+        ],
+        [
+          "feuilleplantain",
+          "fiolevide",
+          "->",
+          "essencedeplantain"
+        ]
+      ]
+    },
+    {
+      "titre": "Garde-manger",
+      "texte": "La nourriture rangée dedans ne rassit jamais.",
+      "craft": "garde_manger"
+    }
+  ]
+}
