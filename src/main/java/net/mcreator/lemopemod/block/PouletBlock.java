@@ -29,7 +29,7 @@ public class PouletBlock extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.blocks.add(() -> new CustomBlock());
-		elements.items.add(() -> new BlockItem(block, new Item.Properties().group(MajbiomeItemGroup.tab).maxStackSize(16))
+		elements.items.add(() -> new BlockItem(block, new Item.Properties().group(net.mcreator.lemopemod.agriculture.Agriculture.tab).maxStackSize(16))
 				.setRegistryName(block.getRegistryName()));
 	}
 

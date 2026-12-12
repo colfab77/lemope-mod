@@ -1,0 +1,11 @@
+{
+  "chapitres": [
+    "cuisine_livre/accueil",
+    "cuisine_livre/ingredients",
+    "cuisine_livre/machines",
+    "cuisine_livre/plats",
+    "cuisine_livre/fromages",
+    "cuisine_livre/boissons",
+    "cuisine_livre/conserver"
+  ]
+}

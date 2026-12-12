@@ -1269,6 +1269,29 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **3 pierres runiques à poser** : garde (aucun monstre n'apparaît à 24 blocs, ceux qui approchent à 10 blocs sont repoussés), forge (fours allumés à 4 blocs 2 fois plus rapides), beau temps (arrête la pluie et l'orage).
 - Nouveau chapitre « Runes des nains » dans le guide. Fichiers générés par `outils/nains/runes.py`.
 
+## Livre de cuisine
+
+- **Nouveau livre en jeu : le Livre de cuisine** (onglet Agriculture). Craft sans forme : livre + pain + bol. Clic droit pour le lire, comme le Guide de Lemope (Maj + clic droit relit les pages).
+- 7 chapitres : Ingrédients (où trouver champignons, racines, lait, céréales, fruits, miels), Machines (séchoir, fumoir, baratte, chaudron à fromage, moule, étagère d'affinage, cuve, tonneau, alambic de cuivre, alambic et chaudron d'herboriste, ancien alambic, garde-manger : le craft et le fonctionnement de chacune), Plats, Fromages (les 5 étapes), Boissons (toutes les recettes de la cuve et de l'alambic en images, ivresse, vente aux nains), Conserver.
+- Le Guide de Lemope montre la recette du livre dans son chapitre « Cuisine et plantes ».
+- Pages dans `guide/livre_cuisine.json` et `guide/cuisine_livre/`. L'écran du guide sait maintenant ouvrir plusieurs livres. Icône faite par `outils/cuisine/livre_cuisine.py`. `outils/verifier_guide.py` vérifie les deux livres.
+
+## Retours du 12 décembre 2026
+
+- **Champignons** : cassés en survie, ils tombent enfin (il leur manquait leur table de butin). Pareil pour les pousses d'arbres fruitiers et le contrôleur de tiroirs, qui avaient le même oubli.
+- **Mini yéti** : n'apparaît plus tout seul dans le monde (il apparaissait dans tous les biomes). Il ne vient plus qu'avec le Grand Yéti.
+- **Élémentaire de terre** : n'apparaît plus dans le Sanctuaire verdoyant. Aucun élémentaire n'apparaît plus naturellement.
+- **Autel de la Sylve** (onglet des elfes, l'oubli du plan du 7 décembre) : glyphe vierge + 2 fleurs + os en poudre + 5 bûches. Clic droit : on pose l'arc de la Sylve au centre et les glyphes dans les 3 encoches. Reprendre un glyphe le retire de l'arc. Le Maj + clic droit sur l'arc est retiré. Nouveau chapitre « Elfes de la Sylve » dans le guide. Fichiers générés par `outils/elfes/autel.py`.
+- **Onglets créatifs rangés** :
+  - « Elementairetabs » est supprimé.
+  - « Majbiome » devient « Blocs et décoration » (bois de cerisier, glace, neige, laines, zabutons, tables japonaises…).
+  - Nouvel onglet « Créatures » : tous les œufs d'apparition qui étaient dans Majbiome et Elementairetabs, plus les nids et les œufs posables.
+  - Nouvel onglet « Armes et armures » : oricron, givrelithe, papillon, épée d'argent éternel, Sombre Destinée, cœur de yéti…
+  - Les plats posables (brioche, pizza, tartes…), le beurre, la bière et la tasse de café vont dans « Agriculture et cuisine » (nouveau nom de l'onglet Agriculture).
+  - La givrelithe (bloc et objet) va dans « Minerais et métaux ».
+- **Icônes d'inventaire** des machines : chaudron et alambic d'herboriste, bûche de culture, séchoir, étagère d'affinage, chaudron à fromage, baratte, cuve de brassage, alambic de cuivre. Avant, leur modèle 3D s'affichait de face et on ne les reconnaissait pas. Icônes générées par `outils/cuisine/icones_machines.py`.
+- Le sommaire du guide se resserre tout seul quand il y a beaucoup de chapitres.
+
 ## Armure papillon, poteries des tortues et pousse de palmier refaites
 
 - **Armure du papillon** refaite de zéro (modèle et texture) : carapace violette aux reflets bleu-vert, filets d'or, casque à yeux à facettes et antennes, papillon doré sur le plastron, ailes bleues à bord noir et points blancs (4 ailes au lieu de 2 géantes), petites ailes aux tempes, aux hanches et aux chevilles. Les ailes respirent doucement au repos, battent quand on saute et battent vite en vol. Une seule texture pour les 4 pièces, nouvelles icônes. Noms : Casque, Plastron, Jambières et Bottes du papillon. Les statistiques et le vol ne changent pas. Fichiers générés par `outils/armure_papillon/fabriquer.py`.

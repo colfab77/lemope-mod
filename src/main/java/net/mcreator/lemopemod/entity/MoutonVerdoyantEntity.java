@@ -54,6 +54,7 @@ import net.minecraft.block.BlockState;
 import net.mcreator.lemopemod.procedures.MoutonVerdoyantQuandLentiteMeurtProcedure;
 import net.mcreator.lemopemod.procedures.MoutonVerdoyantQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.entity.renderer.MoutonVerdoyantRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -78,7 +79,7 @@ public class MoutonVerdoyantEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -1, -3342337, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -1, -3342337, new Item.Properties().group(CreaturesItemGroup.tab))
 				.setRegistryName("mouton_verdoyant_spawn_egg"));
 	}
 

@@ -67,6 +67,7 @@ import net.mcreator.lemopemod.procedures.VautourQuandLeJoueurFaitUnClicDroitSurL
 import net.mcreator.lemopemod.procedures.ProceduretickapprivoisersneakProcedure;
 import net.mcreator.lemopemod.procedures.ProcedureentiteapprivoisebougepasProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
@@ -91,7 +92,7 @@ public class VautourEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -10079488, -3381760, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -10079488, -3381760, new Item.Properties().group(CreaturesItemGroup.tab))
 				.setRegistryName("vautour_spawn_egg"));
 	}
 

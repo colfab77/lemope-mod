@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.entity.model.EntityModel;
 import net.minecraft.client.renderer.entity.model.BipedModel;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import com.mojang.blaze3d.vertex.IVertexBuilder;
@@ -84,7 +85,7 @@ public class ArmureOricronItem extends Lemopemodv2ModElements.ModElement {
 				return 0f;
 			}
 		};
-		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.HEAD, new Item.Properties().group(MajbiomeItemGroup.tab)) {
+		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.HEAD, new Item.Properties().group(EquipementItemGroup.tab)) {
 			@Override
 			@OnlyIn(Dist.CLIENT)
 			public BipedModel getArmorModel(LivingEntity living, ItemStack stack, EquipmentSlotType slot, BipedModel defaultModel) {
@@ -101,7 +102,7 @@ public class ArmureOricronItem extends Lemopemodv2ModElements.ModElement {
 				return "lemopemodv2:textures/entities/texture_c_1_armure_oricron.png";
 			}
 		}.setRegistryName("armure_oricron_helmet"));
-		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.CHEST, new Item.Properties().group(MajbiomeItemGroup.tab)) {
+		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.CHEST, new Item.Properties().group(EquipementItemGroup.tab)) {
 			@Override
 			@OnlyIn(Dist.CLIENT)
 			public BipedModel getArmorModel(LivingEntity living, ItemStack stack, EquipmentSlotType slot, BipedModel defaultModel) {
@@ -120,7 +121,7 @@ public class ArmureOricronItem extends Lemopemodv2ModElements.ModElement {
 				return "lemopemodv2:textures/entities/texture_pl_1_armure_oricron_1.png";
 			}
 		}.setRegistryName("armure_oricron_chestplate"));
-		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.LEGS, new Item.Properties().group(MajbiomeItemGroup.tab)) {
+		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.LEGS, new Item.Properties().group(EquipementItemGroup.tab)) {
 			@Override
 			@OnlyIn(Dist.CLIENT)
 			public BipedModel getArmorModel(LivingEntity living, ItemStack stack, EquipmentSlotType slot, BipedModel defaultModel) {
@@ -138,7 +139,7 @@ public class ArmureOricronItem extends Lemopemodv2ModElements.ModElement {
 				return "lemopemodv2:textures/entities/texture_pa_1_armure_oricron.png";
 			}
 		}.setRegistryName("armure_oricron_leggings"));
-		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.FEET, new Item.Properties().group(MajbiomeItemGroup.tab)) {
+		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.FEET, new Item.Properties().group(EquipementItemGroup.tab)) {
 			@Override
 			@OnlyIn(Dist.CLIENT)
 			public BipedModel getArmorModel(LivingEntity living, ItemStack stack, EquipmentSlotType slot, BipedModel defaultModel) {

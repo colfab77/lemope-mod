@@ -1,0 +1,240 @@
+{
+  "titre": "Ingrédients",
+  "couleur": "#8A6A3A",
+  "icone": "cepe",
+  "pages": [
+    {
+      "titre": "Les ingrédients",
+      "sousmenu": [
+        {
+          "titre": "Champignons",
+          "vers": 1
+        },
+        {
+          "titre": "Bûche de culture",
+          "vers": 4
+        },
+        {
+          "titre": "Plantes-racines",
+          "vers": 6
+        },
+        {
+          "titre": "Le lait",
+          "vers": 9
+        },
+        {
+          "titre": "Céréales",
+          "vers": 12
+        },
+        {
+          "titre": "Fruits",
+          "vers": 13
+        },
+        {
+          "titre": "Les miels",
+          "vers": 14
+        },
+        {
+          "titre": "Le potager",
+          "vers": 15
+        }
+      ]
+    },
+    {
+      "titre": "Champignons",
+      "texte": [
+        "Ils poussent seuls, à l'ombre.",
+        "Cèpe et girolle : forêts et sapinières. Trompette : forêt sombre. Morille, rare : savane."
+      ],
+      "objets": [
+        "cepe",
+        "girolle",
+        "trompette_mort",
+        "morille"
+      ]
+    },
+    {
+      "titre": "Sous terre",
+      "texte": [
+        "Pied-de-mouton : dans les grottes, près de l'eau.",
+        "",
+        "Champignon des profondeurs : tout en bas des grottes. Il brille."
+      ],
+      "objets": [
+        "pied_mouton",
+        "champignon_profondeurs"
+      ]
+    },
+    {
+      "titre": "Vrai ou faux cèpe ?",
+      "texte": [
+        "Le faux-cèpe ressemble au cèpe, mais il empoisonne. Indice : son pied est rosé.",
+        "",
+        "Garde une loupe d'herboriste sur toi : la bulle de l'objet dit lequel c'est."
+      ],
+      "objets": [
+        "cepe",
+        "faux_cepe",
+        "loupe_herboriste"
+      ]
+    },
+    {
+      "titre": "Bûche de culture",
+      "texte": "Clic droit avec un champignon, à l'ombre : il repousse sans fin. Le fumier accélère.",
+      "craft": "buche_culture",
+      "ancres": [
+        "buche_culture"
+      ]
+    },
+    {
+      "titre": "Le fumier",
+      "texte": [
+        "Les montures (belbe, dromaxe, wylkroms...) en laissent environ toutes les 5 minutes.",
+        "",
+        "Il sert aussi d'engrais."
+      ],
+      "objets": [
+        "fumier"
+      ]
+    },
+    {
+      "titre": "Plantes-racines",
+      "texte": [
+        "Arrache les herbes hautes : graines de panais, betterave sucrière, navet, topinambour.",
+        "",
+        "Le panais aime le froid."
+      ],
+      "objets": [
+        "graine_panais",
+        "graine_betterave_sucriere",
+        "graine_navet",
+        "graine_topinambour"
+      ]
+    },
+    {
+      "titre": "Le raifort",
+      "texte": [
+        "Croise radis et ail : un tuteur croisé entre deux plantes mûres.",
+        "",
+        "Chaque racine redonne sa graine à l'établi."
+      ],
+      "objets": [
+        "graine_raifort",
+        "racine_raifort"
+      ]
+    },
+    {
+      "titre": "Racines utiles",
+      "texte": [
+        "Betterave sucrière : 2 sucres à l'établi.",
+        "Navet : clic droit sur une monture pour la soigner.",
+        "Topinambour : il envahit tout si on ne le cueille pas."
+      ],
+      "objets": [
+        "panais",
+        "betterave_sucriere",
+        "navet",
+        "topinambour"
+      ]
+    },
+    {
+      "titre": "Le lait",
+      "texte": [
+        "Un seau sur une vache.",
+        "",
+        "Sur une brebis adulte : du lait de brebis, pour le fromage de brebis."
+      ],
+      "objets": [
+        "minecraft:milk_bucket",
+        "lait_brebis"
+      ]
+    },
+    {
+      "titre": "La présure",
+      "texte": "Elle fait cailler le lait. Les veaux en laissent aussi.",
+      "craft": "presure"
+    },
+    {
+      "titre": "Crème et beurre",
+      "texte": [
+        "À la baratte (chapitre Machines).",
+        "",
+        "Le beurre sert aux croissants et aux pâtisseries."
+      ],
+      "objets": [
+        "creme",
+        "beurre"
+      ]
+    },
+    {
+      "titre": "Céréales",
+      "texte": [
+        "Orge : herbes hautes. Grillée au four pour la bière brune.",
+        "Houblon : croise orge et chèvrefeuille.",
+        "Riz : graines chez la tortue marchande."
+      ],
+      "objets": [
+        "orge",
+        "orge_grillee",
+        "cone_houblon",
+        "rizseed",
+        "riz"
+      ]
+    },
+    {
+      "titre": "Fruits",
+      "texte": [
+        "Raisin : croise myrtille et fraise.",
+        "Pommes : les chênes.",
+        "Cerises, oranges, citrons, pêches, poires : arbres fruitiers."
+      ],
+      "objets": [
+        "grappe_raisin",
+        "minecraft:apple",
+        "cerises",
+        "orange",
+        "citron",
+        "peche",
+        "poire"
+      ]
+    },
+    {
+      "titre": "Les miels",
+      "texte": [
+        "Ruches d'herboriste. Rayon + fiole vide : le miel.",
+        "",
+        "Chaque miel a son effet. La cire sert pour la meule des nains."
+      ],
+      "objets": [
+        "miel_fleurs",
+        "miel_lavande",
+        "miel_arcanique",
+        "miel_sanctuaire",
+        "miel_givre",
+        "miel_ambre",
+        "miel_braise",
+        "cire_abeille"
+      ]
+    },
+    {
+      "titre": "Le potager",
+      "texte": [
+        "Dans les herbes hautes, ou par croisement.",
+        "",
+        "Tout est expliqué au chapitre Agriculture du Guide de Lemope."
+      ],
+      "objets": [
+        "tomate",
+        "oignon",
+        "gousse_ail",
+        "chou",
+        "epi_mais",
+        "haricots",
+        "radis",
+        "fraise",
+        "myrtille",
+        "avoine"
+      ]
+    }
+  ]
+}

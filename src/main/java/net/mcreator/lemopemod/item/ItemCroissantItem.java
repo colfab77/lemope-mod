@@ -40,7 +40,7 @@ public class ItemCroissantItem extends Lemopemodv2ModElements.ModElement {
 
 	public static class ItemCustom extends Item {
 		public ItemCustom() {
-			super(new Item.Properties().group(MajbiomeItemGroup.tab).maxStackSize(64).rarity(Rarity.COMMON)
+			super(new Item.Properties().group(net.mcreator.lemopemod.agriculture.Agriculture.tab).maxStackSize(64).rarity(Rarity.COMMON)
 					.food((new Food.Builder()).hunger(2).saturation(2f)
 
 							.build()));
