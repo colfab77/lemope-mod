@@ -405,9 +405,20 @@ public class GuideScreen extends Screen {
 		return y + 2;
 	}
 
+	/** Hauteur d'une ligne du sommaire : 14 jusqu'a 11 chapitres, puis 12, 11, et au-dela de 13 de quoi tenir dans la page (9 au moins). */
+	static int pasSommaire(int n) {
+		if (n <= 11)
+			return 14;
+		if (n == 12)
+			return 12;
+		if (n == 13)
+			return 11;
+		return Math.max(9, Math.min(11, 138 / (n - 1)));
+	}
+
 	private int sommaire(MatrixStack ms, int x, int y, int mx, int my) {
-		// au-dela de 11 chapitres, lignes plus serrees (icones a 3/4) pour que tout tienne dans la page
-		int pas = data.chapitres.size() > 12 ? 11 : data.chapitres.size() > 11 ? 12 : 14;
+		// plus il y a de chapitres, plus les lignes sont serrees (icones reduites) pour que tout tienne dans la page
+		int pas = pasSommaire(data.chapitres.size());
 		for (int i = 0; i < data.chapitres.size(); i++) {
 			GuideData.Chapitre c = data.chapitres.get(i);
 			if (i == chapitre)
@@ -415,7 +426,8 @@ public class GuideScreen extends Screen {
 			if (pas < 14) {
 				RenderSystem.pushMatrix();
 				RenderSystem.translatef(x + 2, y, 0);
-				RenderSystem.scalef(0.75F, 0.75F, 1F);
+				float e = pas >= 11 ? 0.75F : 0.6F;
+				RenderSystem.scalef(e, e, 1F);
 				itemRenderer.renderItemAndEffectIntoGUI(GuideData.pile(c.icone), 0, 0);
 				RenderSystem.popMatrix();
 			} else

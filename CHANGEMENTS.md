@@ -1268,3 +1268,19 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   - Armure (les pièces s'additionnent) : Montagne (moins de dégâts, 45 % max), Racine-de-pierre (moins de recul, plus du tout à 3 niveaux), Ancêtres (sauve de la mort comme un totem, puis se recharge 1 jour, 3/4 ou 1/2 jour selon le niveau).
 - **3 pierres runiques à poser** : garde (aucun monstre n'apparaît à 24 blocs, ceux qui approchent à 10 blocs sont repoussés), forge (fours allumés à 4 blocs 2 fois plus rapides), beau temps (arrête la pluie et l'orage).
 - Nouveau chapitre « Runes des nains » dans le guide. Fichiers générés par `outils/nains/runes.py`.
+
+## Retours du 12 décembre 2026
+
+- **Champignons** : cassés en survie, ils tombent enfin (il leur manquait leur table de butin). Pareil pour les pousses d'arbres fruitiers et le contrôleur de tiroirs, qui avaient le même oubli.
+- **Mini yéti** : n'apparaît plus tout seul dans le monde (il apparaissait dans tous les biomes). Il ne vient plus qu'avec le Grand Yéti.
+- **Élémentaire de terre** : n'apparaît plus dans le Sanctuaire verdoyant. Aucun élémentaire n'apparaît plus naturellement.
+- **Autel de la Sylve** (onglet des elfes, l'oubli du plan du 7 décembre) : glyphe vierge + 2 fleurs + os en poudre + 5 bûches. Clic droit : on pose l'arc de la Sylve au centre et les glyphes dans les 3 encoches. Reprendre un glyphe le retire de l'arc. Le Maj + clic droit sur l'arc est retiré. Nouveau chapitre « Elfes de la Sylve » dans le guide. Fichiers générés par `outils/elfes/autel.py`.
+- **Onglets créatifs rangés** :
+  - « Elementairetabs » est supprimé.
+  - « Majbiome » devient « Blocs et décoration » (bois de cerisier, glace, neige, laines, zabutons, tables japonaises…).
+  - Nouvel onglet « Créatures » : tous les œufs d'apparition qui étaient dans Majbiome et Elementairetabs, plus les nids et les œufs posables.
+  - Nouvel onglet « Armes et armures » : oricron, givrelithe, papillon, épée d'argent éternel, Sombre Destinée, cœur de yéti…
+  - Les plats posables (brioche, pizza, tartes…), le beurre, la bière et la tasse de café vont dans « Agriculture et cuisine » (nouveau nom de l'onglet Agriculture).
+  - La givrelithe (bloc et objet) va dans « Minerais et métaux ».
+- **Icônes d'inventaire** des machines : chaudron et alambic d'herboriste, bûche de culture, séchoir, étagère d'affinage, chaudron à fromage, baratte, cuve de brassage, alambic de cuivre. Avant, leur modèle 3D s'affichait de face et on ne les reconnaissait pas. Icônes générées par `outils/cuisine/icones_machines.py`.
+- Le sommaire du guide se resserre tout seul quand il y a beaucoup de chapitres.

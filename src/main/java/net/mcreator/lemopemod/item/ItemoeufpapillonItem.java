@@ -16,6 +16,7 @@ import net.minecraft.block.BlockState;
 
 import net.mcreator.lemopemod.procedures.ItemoeufpapillonLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBlocProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
@@ -39,7 +40,7 @@ public class ItemoeufpapillonItem extends Lemopemodv2ModElements.ModElement {
 
 	public static class ItemCustom extends Item {
 		public ItemCustom() {
-			super(new Item.Properties().group(MajbiomeItemGroup.tab).maxStackSize(64).rarity(Rarity.RARE));
+			super(new Item.Properties().group(CreaturesItemGroup.tab).maxStackSize(64).rarity(Rarity.RARE));
 			setRegistryName("itemoeufpapillon");
 		}
 

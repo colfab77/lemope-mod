@@ -419,6 +419,8 @@ def main():
     autres()
     recettes()
     langue()
+    import icones_machines  # icones a plat de l'inventaire (remplacent les modeles d'objet ecrits plus haut)
+    icones_machines.ecrire_tout()
     print('cuisine (lot 1) ecrite')
 
 
