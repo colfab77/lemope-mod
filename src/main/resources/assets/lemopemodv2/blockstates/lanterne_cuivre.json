@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "lemopemodv2:block/lanterne_cuivre"
+    },
+    "hanging=true": {
+      "model": "lemopemodv2:block/lanterne_cuivre_pendue"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SCS",
+    "C C"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cloche_cuivre",
+    "count": 1
+  }
+}

@@ -12,6 +12,69 @@
       ]
     },
     {
+      "titre": "Le cuivre",
+      "texte": "Minerai commun, peu profond. Fonds-le au four.\nSert aux alambics, au chaudron à fromage, aux coffres, aux pièces des tortues... et à tout ce qui suit.",
+      "ancres": [
+        "coopperingot"
+      ],
+      "objets": [
+        "cuivreblock",
+        "coopperingot",
+        "blockdecuivre"
+      ]
+    },
+    {
+      "titre": "Le bronze",
+      "texte": "§l3 cuivre + 1 étain§r à l'établi = 4 lingots de bronze.\nOutils et armure entre la pierre et le fer : ils extraient le fer, durent plus et s'enchantent bien.",
+      "ancres": [
+        "lingot_bronze"
+      ],
+      "objets": [
+        "lingot_bronze",
+        "pioche_bronze",
+        "epee_bronze",
+        "plastron_bronze"
+      ]
+    },
+    {
+      "titre": "Cuivre qui verdit",
+      "texte": "Le §lcuivre taillé§r (4 lingots) verdit avec le temps, plus vite sous la pluie.\n§lCire d'abeille§r : il garde sa couleur.\n§lHache§r : enlève la cire ou gratte le vert.",
+      "ancres": [
+        "cuivre_taille"
+      ],
+      "objets": [
+        "cuivre_taille",
+        "cuivre_taille_terni",
+        "cuivre_taille_oxyde",
+        "cuivre_taille_vert"
+      ]
+    },
+    {
+      "titre": "Foudre et alerte",
+      "texte": "§lParatonnerre§r : la foudre à 48 blocs tombe dessus. Il envoie un signal de redstone et nettoie le cuivre proche.\n§lCloche§r : les monstres à 32 blocs brillent.",
+      "ancres": [
+        "paratonnerre",
+        "cloche_cuivre"
+      ],
+      "objets": [
+        "paratonnerre",
+        "cloche_cuivre",
+        "lanterne_cuivre"
+      ]
+    },
+    {
+      "titre": "Eau et cuisine",
+      "texte": "§lGouttière§r au-dessus d'un chaudron ou d'une cuve : la pluie les remplit.\n§lPlaque de cuisson§r entre le feu et un alambic ou un séchoir : deux fois plus vite.",
+      "ancres": [
+        "gouttiere_cuivre",
+        "plaque_cuivre"
+      ],
+      "objets": [
+        "gouttiere_cuivre",
+        "plaque_cuivre"
+      ]
+    },
+    {
       "titre": "Le mithril",
       "texte": "Il ne fond pas au four.\n§lClic droit sur un nain§r avec le mithril brut : il garde une taxe (30 %) et te rend des lingots.\nChaque échange gagne la confiance du clan, et la taxe baisse.\n§8Tuer un nain : -10 confiance.",
       "ancres": [

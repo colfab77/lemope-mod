@@ -1,4 +1,4 @@
-"""Peint les textures 16x16 des nouveaux modeles (alambic, tablette tortue)."""
+"""Peint les textures 16x16 des nouveaux modeles (tablette tortue)."""
 import random, sys, os
 from PIL import Image
 
@@ -27,65 +27,8 @@ def noise(img, rnd, amp=0.08, mask=None):
 def save(img, name):
     img.save(os.path.join(OUT, name + '.png'))
 
-# ---------------------------------------------------------------- ALAMBIC
+# L'alambic est maintenant fabrique par outils/cuivre/fabriquer.py (decembre 2026).
 r = random.Random(1)
-cu, cu_l, cu_d, cu_dd = hexc('b8743a'), hexc('e0a060'), hexc('7a4420'), hexc('4a2812')
-img = new(cu); px = img.load()
-for y in range(16):
-    for x in range(16):
-        # martelage : petites facettes
-        if (x * 7 + y * 3) % 11 == 0: px[x, y] = shade(cu, 1.12)
-        if (x * 3 + y * 5) % 13 == 0: px[x, y] = shade(cu, .88)
-for x in range(16):  # bandes cerclees haut/bas avec rivets
-    px[x, 0] = cu_dd; px[x, 1] = cu_d; px[x, 14] = cu_d; px[x, 15] = cu_dd
-    if x % 4 == 1: px[x, 1] = cu_l; px[x, 14] = cu_l
-for y in range(2, 14):  # reflet vertical
-    px[3, y] = shade(cu_l, 1.05) if y % 3 else cu_l
-    px[4, y] = shade(cu, 1.15)
-noise(img, r, .03); save(img, 'alambic_cuivre')
-
-img = new(cu_d); px = img.load()
-for y in range(16):
-    for x in range(16):
-        px[x, y] = cu_d if (x + y) % 4 else cu
-        if x % 8 == 0: px[x, y] = cu_dd
-for x in range(16): px[x, 7] = cu_l if x % 2 else cu
-noise(img, r, .05); save(img, 'alambic_tuyau')
-
-glass, glass_l, liq, liq_l = hexc('3c2a1c'), hexc('8a6a48'), hexc('d9801e'), hexc('ffc35a')
-img = new(glass); px = img.load()
-for y in range(16):
-    for x in range(16):
-        if y >= 7: px[x, y] = liq if (x + y) % 5 else liq_l
-        if y == 7: px[x, y] = liq_l
-for y in range(1, 13): px[2, y] = glass_l if y < 7 else shade(liq_l, 1.1)
-for x in range(16): px[x, 0] = hexc('2a1c10'); px[x, 15] = hexc('6a3a10')
-noise(img, r, .05); save(img, 'alambic_verre')
-
-wd, wd_l, wd_d = hexc('3a2a1e'), hexc('5a4230'), hexc('22170f')
-img = new(wd); px = img.load()
-for y in range(16):
-    for x in range(16):
-        if y % 4 == 0: px[x, y] = wd_d
-        elif (x + (y // 4) * 5) % 9 == 0: px[x, y] = wd_l
-        elif r.random() < .15: px[x, y] = shade(wd, .85)
-for x in range(16):
-    if x % 5 == 2: px[x, 1] = hexc('9a9a9a'); px[x, 13] = hexc('9a9a9a')
-save(img, 'alambic_bois')
-
-# facade du foyer : grille + braises
-img = new(wd_d); px = img.load()
-ember = [hexc('ff5a1a'), hexc('ffb84d'), hexc('ffe08a'), hexc('c0300a')]
-for y in range(4, 13):
-    for x in range(3, 13):
-        px[x, y] = r.choice(ember) if y > 8 else (hexc('3a1206') if r.random() < .6 else ember[0])
-for x in range(2, 14):
-    px[x, 3] = hexc('6a6a6a'); px[x, 13] = hexc('6a6a6a')
-for y in range(3, 14):
-    px[2, y] = hexc('6a6a6a'); px[13, y] = hexc('6a6a6a')
-    if y % 2: px[5, y] = px[8, y] = px[11, y] = hexc('4a4a4a')
-for x in range(16): px[x, 0] = wd; px[x, 15] = wd
-save(img, 'alambic_foyer')
 
 # ---------------------------------------------------------------- TABLETTE DES TORTUES
 r = random.Random(3)

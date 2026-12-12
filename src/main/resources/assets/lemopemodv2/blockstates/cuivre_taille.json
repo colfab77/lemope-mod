@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "cire=false": {
+      "model": "lemopemodv2:block/cuivre_taille"
+    },
+    "cire=true": {
+      "model": "lemopemodv2:block/cuivre_taille"
+    }
+  }
+}

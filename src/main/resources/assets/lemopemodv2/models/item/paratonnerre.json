@@ -1,0 +1,22 @@
+{
+  "parent": "lemopemodv2:block/paratonnerre",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/cloche_cuivre"
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/cloche_cuivre"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/cloche_cuivre",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/cloche_cuivre",
+      "y": 90
+    }
+  }
+}

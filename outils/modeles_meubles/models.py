@@ -1,4 +1,4 @@
-"""Ecrit les modeles de bloc (alambic, tablette tortue) en JSON Minecraft 1.16."""
+"""Ecrit les modeles de bloc (tablette tortue) en JSON Minecraft 1.16."""
 import json, sys, os
 OUT = sys.argv[1]
 T = 'lemopemodv2:blocks/lemope_meubles/'
@@ -40,19 +40,7 @@ def write(name, textures, elements, particle):
     with open(os.path.join(OUT, name + '.json'), 'w') as fh:
         json.dump(model, fh, indent=1)
 
-# ------------------------------------------------ ALAMBIC (face avant = nord, tourne par l'etat "facing")
-write('alambic', {'cuivre': 'alambic_cuivre', 'tuyau': 'alambic_tuyau', 'verre': 'alambic_verre', 'bois': 'alambic_bois',
-                  'foyer': 'alambic_foyer'}, [
-    box([1, 0, 1], [15, 3, 15], 'bois', faces={'north': 'foyer'}, uvs={'north': [1, 3, 15, 13]}, name='foyer'),
-    box([2, 3, 2], [10, 10, 10], 'cuivre', name='chaudiere'),
-    box([3, 10, 3], [9, 11, 9], 'tuyau', name='collet'),
-    box([4, 11, 4], [8, 13, 8], 'cuivre', name='dome'),
-    box([5, 13, 5], [7, 16, 7], 'tuyau', name='col'),
-    box([5, 16, 5], [13.5, 17, 7], 'tuyau', name='col de cygne'),
-    box([12, 9, 5], [13.5, 16, 7], 'tuyau', name='descente'),
-    box([10.5, 3, 3.5], [14.5, 9, 8.5], 'verre', faces={'up': 'tuyau', 'down': 'tuyau'}, name='recipient'),
-    box([1.5, 3, 11.5], [4.5, 7, 14.5], 'verre', faces={'up': 'tuyau', 'down': 'tuyau'}, name='fiole'),
-], 'alambic_cuivre')
+# L'alambic est maintenant fabrique par outils/cuivre/fabriquer.py (decembre 2026).
 
 # ------------------------------------------------ TABLETTE ANCIENNE DES TORTUES (face gravee vers le joueur = nord)
 # Le meme socle et la meme tablette servent aux trois modeles : support seul, tablette seule (objet) et assemblage.

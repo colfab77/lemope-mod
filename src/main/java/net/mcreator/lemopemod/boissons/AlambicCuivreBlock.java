@@ -159,7 +159,8 @@ public class AlambicCuivreBlock extends Block {
 				}
 				return;
 			}
-			if (++progres % 40 == 0)
+			progres += Recettes.rapide(world, pos) ? 2 : 1;
+			if (progres % 40 < 2)
 				((ServerWorld) world).spawnParticle(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.8, pos.getZ() + 0.5, 1, 0.05, 0.05, 0.05, 0.01);
 			if (progres >= DUREE) {
 				progres = 0;

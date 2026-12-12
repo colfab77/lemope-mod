@@ -162,7 +162,7 @@ public class SechoirBlock extends Block {
 			boolean ciel = world.canSeeSky(pos.up());
 			if (ciel && world.isRaining())
 				return;
-			int vitesse = 20 * (1 + (ciel && world.isDaytime() ? 1 : 0) + (Recettes.chaud(world, pos) ? 2 : 0));
+			int vitesse = 20 * (1 + (ciel && world.isDaytime() ? 1 : 0) + (Recettes.chaud(world, pos) ? 2 : 0) + (Recettes.rapide(world, pos) ? 2 : 0));
 			boolean fini = false;
 			for (int i = 0; i < 4; i++) {
 				ItemStack s = inv.getStackInSlot(i);
