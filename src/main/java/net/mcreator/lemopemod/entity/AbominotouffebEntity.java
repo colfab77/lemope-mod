@@ -53,6 +53,7 @@ import net.minecraft.block.material.Material;
 
 import net.mcreator.lemopemod.procedures.AbominotouffebQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.block.FleuredegivreBlock;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -77,7 +78,7 @@ public class AbominotouffebEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -1, -10079488, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -1, -10079488, new Item.Properties().group(CreaturesItemGroup.tab))
 				.setRegistryName("abominotouffeb_spawn_egg"));
 	}
 

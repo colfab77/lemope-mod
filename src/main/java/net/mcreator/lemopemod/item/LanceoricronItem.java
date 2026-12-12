@@ -9,6 +9,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.IItemTier;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 @Lemopemodv2ModElements.ModElement.Tag
@@ -46,7 +47,7 @@ public class LanceoricronItem extends Lemopemodv2ModElements.ModElement {
 			public Ingredient getRepairMaterial() {
 				return Ingredient.EMPTY;
 			}
-		}, 3, -2.4f, new Item.Properties().group(MajbiomeItemGroup.tab)) {
+		}, 3, -2.4f, new Item.Properties().group(EquipementItemGroup.tab)) {
 		}.setRegistryName("lanceoricron"));
 	}
 }

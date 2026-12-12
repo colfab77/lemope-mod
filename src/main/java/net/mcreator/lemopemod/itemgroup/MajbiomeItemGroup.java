@@ -22,7 +22,7 @@ public class MajbiomeItemGroup extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			@Override
 			public ItemStack createIcon() {
-				return new ItemStack(GivrelitheitemItem.block);
+				return new ItemStack(net.mcreator.lemopemod.block.CerisierPlanksBlock.block);
 			}
 
 			@OnlyIn(Dist.CLIENT)

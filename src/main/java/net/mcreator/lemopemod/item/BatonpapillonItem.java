@@ -18,6 +18,7 @@ import net.minecraft.block.BlockState;
 
 import net.mcreator.lemopemod.procedures.ProcedurebatonpapillonclicProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
@@ -41,7 +42,7 @@ public class BatonpapillonItem extends Lemopemodv2ModElements.ModElement {
 
 	public static class ItemCustom extends Item {
 		public ItemCustom() {
-			super(new Item.Properties().group(MajbiomeItemGroup.tab).maxDamage(100).rarity(Rarity.COMMON));
+			super(new Item.Properties().group(EquipementItemGroup.tab).maxDamage(100).rarity(Rarity.COMMON));
 			setRegistryName("batonpapillon");
 		}
 

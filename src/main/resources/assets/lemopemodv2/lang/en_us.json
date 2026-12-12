@@ -36,7 +36,6 @@
   "item.lemopemodv2.armuresquelettiquedebase_boots": "Bottes Squelettique Basic",
   "block.lemopemodv2.ortiephase_1": "Ortie",
   "block.lemopemodv2.ortiephase_0": "Ortie",
-  "itemGroup.tabelementairetabs": "Elementairetabs",
   "item.lemopemodv2.coffreentitesquelettique_spawn_egg": "Coffre Squelettique Spawn Egg",
   "item.lemopemodv2.livresortnecromancienarmuresquelettique": "Livresortnecromancienarmuresquelettique",
   "entity.lemopemodv2.minisquelettefermier": "Mini Squelette Fermier",
@@ -285,7 +284,9 @@
   "entity.lemopemodv2.papillongeantvert": "Papillon geant",
   "block.lemopemodv2.blackdeathwood_fence": "Blackdeathwood Fence",
   "item.lemopemodv2.zoneemprisonementnecromancien_spawn_egg": "Zoneemprisonementnecromancien Spawn Egg",
-  "itemGroup.tabmajbiome": "Majbiome",
+  "itemGroup.tabmajbiome": "Blocs et décoration",
+  "itemGroup.tabcreatures": "Créatures",
+  "itemGroup.tabequipement": "Armes et armures",
   "itemGroup.tabdragons": "Dragons",
   "itemGroup.tabtriburats": "Tribu des rats",
   "block.lemopemodv2.eclaire_au_choco": "Éclairs au chocolat",
@@ -867,7 +868,7 @@
   "entity.lemopemodv2.smilodon_feroce": "Smilodon féroce",
   "item.lemopemodv2.smilodon_feroce_spawn_egg": "Oeuf d'apparition : Smilodon féroce",
   "effect.lemopemodv2.paix_fennecs": "Paix des fennecs",
-  "itemGroup.tabagriculture": "Agriculture",
+  "itemGroup.tabagriculture": "Agriculture et cuisine",
   "block.lemopemodv2.tuteur": "Tuteur",
   "item.lemopemodv2.tuteur": "Tuteur",
   "item.lemopemodv2.loupe_herboriste": "Loupe d'herboriste",
@@ -1354,5 +1355,6 @@
   "item.lemopemodv2.rune_ancetres": "Rune des ancêtres",
   "block.lemopemodv2.pierre_rune_garde": "Pierre runique de garde",
   "block.lemopemodv2.pierre_rune_forge": "Pierre runique de forge",
-  "block.lemopemodv2.pierre_rune_beau_temps": "Pierre runique de beau temps"
+  "block.lemopemodv2.pierre_rune_beau_temps": "Pierre runique de beau temps",
+  "block.lemopemodv2.autel_sylve": "Autel de la Sylve"
 }

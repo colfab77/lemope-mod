@@ -54,8 +54,7 @@ import java.util.ArrayList;
 
 /**
  * Arc de la Sylve : un arc elfique dans lequel on grave jusqu'a 3 glyphes. Chaque fleche tiree porte leurs effets.
- * Graver : l'arc en main principale, un glyphe dans l'autre main, Maj + clic droit.
- * Retirer le dernier glyphe : Maj + clic droit avec l'autre main vide (le glyphe revient).
+ * Graver et retirer : sur l'autel de la Sylve (AutelSylve), l'arc au centre et les glyphes dans les 3 encoches.
  * Deux fois le meme glyphe = effet plus fort. Les glyphes se fabriquent (glyphe vierge + ingredient) ou tombent des elfes.
  */
 @Lemopemodv2ModElements.ModElement.Tag
@@ -151,7 +150,7 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 		@OnlyIn(Dist.CLIENT)
 		public void addInformation(ItemStack s, @Nullable World w, List<ITextComponent> t, ITooltipFlag f) {
 			t.add(new StringTextComponent(glyphe.couleur + glyphe.effet));
-			t.add(new StringTextComponent(TextFormatting.GRAY + "Arc de la Sylve en main, ce glyphe dans l'autre main : Maj + clic droit pour le graver."));
+			t.add(new StringTextComponent(TextFormatting.GRAY + "Se grave dans l'arc de la Sylve, sur l'autel de la Sylve."));
 		}
 
 		@Override
@@ -166,44 +165,6 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 
 		ArcSylveItem() {
 			super(new Item.Properties().group(ElfesSylveItemGroup.tab).maxDamage(600));
-		}
-
-		@Override
-		public ActionResult<ItemStack> onItemRightClick(World w, PlayerEntity p, Hand main) {
-			ItemStack arc = p.getHeldItem(main);
-			if (main == Hand.MAIN_HAND && p.isSecondaryUseActive()) {
-				ItemStack autre = p.getHeldItemOffhand();
-				List<Glyphe> l = glyphes(arc);
-				if (autre.getItem() instanceof GlypheItem) {
-					if (!w.isRemote) {
-						if (l.size() >= MAX_GLYPHES)
-							p.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "L'arc porte déjà " + MAX_GLYPHES + " glyphes. Maj + clic droit, autre main vide : retirer le dernier."), true);
-						else {
-							Glyphe g = ((GlypheItem) autre.getItem()).glyphe;
-							l.add(g);
-							ecrire(arc, l);
-							if (!p.abilities.isCreativeMode)
-								autre.shrink(1);
-							w.playSound(null, p.getPosition(), SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.PLAYERS, 1F, 1.4F);
-							((ServerWorld) w).spawnParticle(ParticleTypes.HAPPY_VILLAGER, p.getPosX(), p.getPosYHeight(0.7), p.getPosZ(), 12, 0.4, 0.4, 0.4, 0);
-							p.sendStatusMessage(new StringTextComponent(g.couleur + "Glyphe " + g.nom + " gravé (" + l.size() + "/" + MAX_GLYPHES + ")."), true);
-						}
-					}
-					return ActionResult.func_233538_a_(arc, w.isRemote);
-				}
-				if (autre.isEmpty() && !l.isEmpty()) {
-					if (!w.isRemote) {
-						Glyphe g = l.remove(l.size() - 1);
-						ecrire(arc, l);
-						if (!p.inventory.addItemStackToInventory(new ItemStack(g.item)))
-							p.dropItem(new ItemStack(g.item), false);
-						w.playSound(null, p.getPosition(), SoundEvents.BLOCK_GRINDSTONE_USE, SoundCategory.PLAYERS, 0.6F, 1.6F);
-						p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Glyphe " + g.nom + " retiré."), true);
-					}
-					return ActionResult.func_233538_a_(arc, w.isRemote);
-				}
-			}
-			return super.onItemRightClick(w, p, main);
 		}
 
 		@Override
@@ -260,8 +221,7 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 			t.add(new StringTextComponent(TextFormatting.GRAY + "Glyphes : " + l.size() + "/" + MAX_GLYPHES));
 			for (Glyphe g : l)
 				t.add(new StringTextComponent(g.couleur + " • " + g.nom + TextFormatting.GRAY + " : " + g.effet));
-			t.add(new StringTextComponent(TextFormatting.DARK_GRAY + "Glyphe dans l'autre main + Maj + clic droit : graver."));
-			t.add(new StringTextComponent(TextFormatting.DARK_GRAY + "Autre main vide + Maj + clic droit : retirer le dernier."));
+			t.add(new StringTextComponent(TextFormatting.DARK_GRAY + "Graver ou retirer les glyphes : sur l'autel de la Sylve."));
 		}
 
 		@Override
