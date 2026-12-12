@@ -15,6 +15,8 @@ import net.minecraft.item.ArmorItem;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.client.renderer.model.ModelRenderer;
 import net.minecraft.client.renderer.entity.model.EntityModel;
 import net.minecraft.client.renderer.entity.model.BipedModel;
@@ -90,7 +92,9 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			public BipedModel getArmorModel(LivingEntity living, ItemStack stack, EquipmentSlotType slot, BipedModel defaultModel) {
 				BipedModel armorModel = new BipedModel(1);
-				armorModel.bipedHead = new Modelarmure_papillon_tete().armorHead;
+				ModeleArmurePapillon m = new ModeleArmurePapillon();
+				armorModel.bipedHead = m.armorHead;
+				armorModel.bipedHeadwear = m.vide;
 				armorModel.isSneak = living.isSneaking();
 				armorModel.isSitting = defaultModel.isSitting;
 				armorModel.isChild = living.isChild();
@@ -99,7 +103,7 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 
 			@Override
 			public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlotType slot, String type) {
-				return "lemopemodv2:textures/entities/texture_armure_papillon_tete.png";
+				return "lemopemodv2:textures/entities/texture_armure_papillon.png";
 			}
 		}.setRegistryName("armurepapillon_helmet"));
 		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.CHEST, new Item.Properties().group(EquipementItemGroup.tab)) {
@@ -107,9 +111,11 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			public BipedModel getArmorModel(LivingEntity living, ItemStack stack, EquipmentSlotType slot, BipedModel defaultModel) {
 				BipedModel armorModel = new BipedModel(1);
-				armorModel.bipedBody = new Modelarmure_papillon().armorBody;
-				armorModel.bipedLeftArm = new Modelarmure_papillon().armorLeftArm;
-				armorModel.bipedRightArm = new Modelarmure_papillon().armorRightArm;
+				ModeleArmurePapillon m = new ModeleArmurePapillon();
+				m.animer(living);
+				armorModel.bipedBody = m.armorBody;
+				armorModel.bipedRightArm = m.armorRightArm;
+				armorModel.bipedLeftArm = m.armorLeftArm;
 				armorModel.isSneak = living.isSneaking();
 				armorModel.isSitting = defaultModel.isSitting;
 				armorModel.isChild = living.isChild();
@@ -126,8 +132,10 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			public BipedModel getArmorModel(LivingEntity living, ItemStack stack, EquipmentSlotType slot, BipedModel defaultModel) {
 				BipedModel armorModel = new BipedModel(1);
-				armorModel.bipedLeftLeg = new Modelarmure_papillon_jambes().armorLeftLeg;
-				armorModel.bipedRightLeg = new Modelarmure_papillon_jambes().armorRightLeg;
+				ModeleArmurePapillon m = new ModeleArmurePapillon();
+				armorModel.bipedBody = m.armorBelt;
+				armorModel.bipedRightLeg = m.armorRightLeg;
+				armorModel.bipedLeftLeg = m.armorLeftLeg;
 				armorModel.isSneak = living.isSneaking();
 				armorModel.isSitting = defaultModel.isSitting;
 				armorModel.isChild = living.isChild();
@@ -136,7 +144,7 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 
 			@Override
 			public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlotType slot, String type) {
-				return "lemopemodv2:textures/entities/texture_armure_papillon_jambes.png";
+				return "lemopemodv2:textures/entities/texture_armure_papillon.png";
 			}
 		}.setRegistryName("armurepapillon_leggings"));
 		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.FEET, new Item.Properties().group(EquipementItemGroup.tab)) {
@@ -144,8 +152,9 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 			@OnlyIn(Dist.CLIENT)
 			public BipedModel getArmorModel(LivingEntity living, ItemStack stack, EquipmentSlotType slot, BipedModel defaultModel) {
 				BipedModel armorModel = new BipedModel(1);
-				armorModel.bipedLeftLeg = new Modelarmure_papillon().armorLeftBoot;
-				armorModel.bipedRightLeg = new Modelarmure_papillon().armorRightBoot;
+				ModeleArmurePapillon m = new ModeleArmurePapillon();
+				armorModel.bipedRightLeg = m.armorRightBoot;
+				armorModel.bipedLeftLeg = m.armorLeftBoot;
 				armorModel.isSneak = living.isSneaking();
 				armorModel.isSitting = defaultModel.isSitting;
 				armorModel.isChild = living.isChild();
@@ -159,169 +168,174 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 		}.setRegistryName("armurepapillon_boots"));
 	}
 
-	// Made with Blockbench 4.7.4
-	// Exported for Minecraft version 1.15 - 1.16 with MCP mappings
-	// Paste this class into your mod and generate all required imports
-	public static class Modelarmure_papillon_jambes extends EntityModel<Entity> {
-		private final ModelRenderer armorLeftLeg;
-		private final ModelRenderer armorRightLeg;
-
-		public Modelarmure_papillon_jambes() {
-			textureWidth = 128;
-			textureHeight = 128;
-			armorLeftLeg = new ModelRenderer(this);
-			armorLeftLeg.setRotationPoint(1.9F, 12.0F, 0.0F);
-			armorLeftLeg.setTextureOffset(0, 0).addBox(-2.0F, 1.0F, -3.0F, 4.0F, 7.0F, 1.0F, 0.0F, false);
-			armorLeftLeg.setTextureOffset(11, 0).addBox(-1.5F, 3.0F, -4.0F, 3.0F, 3.0F, 1.0F, 0.0F, false);
-			armorRightLeg = new ModelRenderer(this);
-			armorRightLeg.setRotationPoint(-1.9F, 12.0F, 0.0F);
-			armorRightLeg.setTextureOffset(0, 9).addBox(-2.0F, 1.0F, -3.0F, 4.0F, 7.0F, 1.0F, 0.0F, false);
-			armorRightLeg.setTextureOffset(11, 10).addBox(-1.5F, 3.0F, -4.0F, 3.0F, 3.0F, 1.0F, 0.0F, false);
-		}
-
-		@Override
-		public void render(MatrixStack matrixStack, IVertexBuilder buffer, int packedLight, int packedOverlay, float red, float green, float blue,
-				float alpha) {
-			armorLeftLeg.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-			armorRightLeg.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-		}
-
-		public void setRotationAngle(ModelRenderer modelRenderer, float x, float y, float z) {
-			modelRenderer.rotateAngleX = x;
-			modelRenderer.rotateAngleY = y;
-			modelRenderer.rotateAngleZ = z;
-		}
-
-		public void setRotationAngles(Entity e, float f, float f1, float f2, float f3, float f4) {
-		}
-	}
-
-	// Made with Blockbench 4.7.4
-	// Exported for Minecraft version 1.15 - 1.16 with MCP mappings
-	// Paste this class into your mod and generate all required imports
-	public static class Modelarmure_papillon_tete extends EntityModel<Entity> {
+	/**
+	 * Modele de l'armure papillon (genere par outils/armure_papillon/fabriquer.py : ne pas retoucher a la main).
+	 */
+	public static class ModeleArmurePapillon extends EntityModel<Entity> {
 		private final ModelRenderer armorHead;
-
-		public Modelarmure_papillon_tete() {
-			textureWidth = 128;
-			textureHeight = 128;
-			armorHead = new ModelRenderer(this);
-			armorHead.setRotationPoint(0.0F, 0.0F, 0.0F);
-			armorHead.setTextureOffset(12, 0).addBox(-1.0F, -8.0F, -5.0F, 2.0F, 3.0F, 1.0F, 0.0F, false);
-			armorHead.setTextureOffset(0, 0).addBox(-4.0F, -6.5F, -5.0F, 3.0F, 1.0F, 1.0F, 0.0F, false);
-			armorHead.setTextureOffset(0, 3).addBox(1.0F, -6.5F, -5.0F, 3.0F, 1.0F, 1.0F, 0.0F, false);
-			armorHead.setTextureOffset(0, 0).addBox(4.0F, -6.5F, -5.0F, 1.0F, 1.0F, 9.0F, 0.0F, false);
-			armorHead.setTextureOffset(0, 13).addBox(-5.0F, -6.5F, -5.0F, 1.0F, 1.0F, 9.0F, 0.0F, false);
-			armorHead.setTextureOffset(0, 10).addBox(-5.0F, -6.5F, 4.0F, 10.0F, 1.0F, 1.0F, 0.0F, false);
-		}
-
-		@Override
-		public void render(MatrixStack matrixStack, IVertexBuilder buffer, int packedLight, int packedOverlay, float red, float green, float blue,
-				float alpha) {
-			armorHead.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-		}
-
-		public void setRotationAngle(ModelRenderer modelRenderer, float x, float y, float z) {
-			modelRenderer.rotateAngleX = x;
-			modelRenderer.rotateAngleY = y;
-			modelRenderer.rotateAngleZ = z;
-		}
-
-		public void setRotationAngles(Entity e, float f, float f1, float f2, float f3, float f4) {
-		}
-	}
-
-	// Made with Blockbench 4.7.4
-	// Exported for Minecraft version 1.15 - 1.16 with MCP mappings
-	// Paste this class into your mod and generate all required imports
-	public static class Modelarmure_papillon extends EntityModel<Entity> {
+		private final ModelRenderer antenneD;
+		private final ModelRenderer antenneG;
+		private final ModelRenderer tempeD;
+		private final ModelRenderer tempeG;
 		private final ModelRenderer armorBody;
-		private final ModelRenderer Body_r1;
-		private final ModelRenderer rwing;
-		private final ModelRenderer lwing;
-		private final ModelRenderer armorHead;
+		private final ModelRenderer aileHautD;
+		private final ModelRenderer aileHautG;
+		private final ModelRenderer aileBasD;
+		private final ModelRenderer aileBasG;
 		private final ModelRenderer armorRightArm;
 		private final ModelRenderer armorLeftArm;
-		private final ModelRenderer armorLeftLeg;
-		private final ModelRenderer armorLeftBoot;
+		private final ModelRenderer armorBelt;
 		private final ModelRenderer armorRightLeg;
+		private final ModelRenderer hancheD;
+		private final ModelRenderer armorLeftLeg;
+		private final ModelRenderer hancheG;
 		private final ModelRenderer armorRightBoot;
+		private final ModelRenderer chevilleD;
+		private final ModelRenderer armorLeftBoot;
+		private final ModelRenderer chevilleG;
+		final ModelRenderer vide;
 
-		public Modelarmure_papillon() {
+		public ModeleArmurePapillon() {
 			textureWidth = 128;
-			textureHeight = 128;
-			armorBody = new ModelRenderer(this);
-			armorBody.setRotationPoint(0.0F, 0.0F, 0.0F);
-			armorBody.setTextureOffset(60, 35).addBox(-2.0F, 3.0F, 3.0F, 4.0F, 5.0F, 1.0F, 0.0F, false);
-			Body_r1 = new ModelRenderer(this);
-			Body_r1.setRotationPoint(0.0F, 6.0F, -2.5F);
-			armorBody.addChild(Body_r1);
-			setRotationAngle(Body_r1, 0.0F, 0.0F, -0.5672F);
-			Body_r1.setTextureOffset(54, 24).addBox(-1.0F, 7.0F, -0.5F, 2.0F, 1.0F, 6.0F, 0.0F, false);
-			Body_r1.setTextureOffset(54, 17).addBox(-1.0F, -8.0F, -0.5F, 2.0F, 1.0F, 6.0F, 0.0F, false);
-			Body_r1.setTextureOffset(54, 31).addBox(-1.0F, -7.0F, 4.5F, 2.0F, 14.0F, 1.0F, 0.0F, false);
-			Body_r1.setTextureOffset(0, 58).addBox(-1.0F, -7.0F, -0.5F, 2.0F, 14.0F, 1.0F, 0.0F, false);
-			rwing = new ModelRenderer(this);
-			rwing.setRotationPoint(-2.5F, 5.5F, 3.75F);
-			armorBody.addChild(rwing);
-			rwing.setTextureOffset(0, 0).addBox(-26.5F, -10.5F, 0.0F, 27.0F, 29.0F, 0.0F, 0.0F, false);
-			lwing = new ModelRenderer(this);
-			lwing.setRotationPoint(2.5F, 5.5F, 3.75F);
-			armorBody.addChild(lwing);
-			lwing.setTextureOffset(0, 0).addBox(-0.5F, -10.5F, 0.0F, 27.0F, 29.0F, 0.0F, 0.0F, true);
+			textureHeight = 64;
 			armorHead = new ModelRenderer(this);
 			armorHead.setRotationPoint(0.0F, 0.0F, 0.0F);
-			armorHead.setTextureOffset(54, 17).addBox(-1.0F, -8.0F, -5.0F, 2.0F, 3.0F, 1.0F, 0.0F, false);
-			armorHead.setTextureOffset(64, 24).addBox(-4.0F, -6.5F, -5.0F, 3.0F, 1.0F, 1.0F, 0.0F, false);
-			armorHead.setTextureOffset(63, 55).addBox(1.0F, -6.5F, -5.0F, 3.0F, 1.0F, 1.0F, 0.0F, false);
-			armorHead.setTextureOffset(54, 0).addBox(4.0F, -6.5F, -5.0F, 1.0F, 1.0F, 9.0F, 0.0F, false);
-			armorHead.setTextureOffset(45, 49).addBox(-5.0F, -6.5F, -5.0F, 1.0F, 1.0F, 9.0F, 0.0F, false);
-			armorHead.setTextureOffset(54, 10).addBox(-5.0F, -6.5F, 4.0F, 10.0F, 1.0F, 1.0F, 0.0F, false);
+			armorHead.setTextureOffset(0, 0).addBox(-4.5F, -8.6F, -4.5F, 9.0F, 3.2F, 9.0F, 0.0F, false);
+			armorHead.setTextureOffset(21, 25).addBox(-4.5F, -5.4F, 1.4F, 9.0F, 4.6F, 3.1F, 0.0F, false);
+			armorHead.setTextureOffset(35, 14).addBox(-4.6F, -5.4F, -3.4F, 1.4F, 4.0F, 4.8F, 0.0F, false);
+			armorHead.setTextureOffset(49, 14).addBox(3.2F, -5.4F, -3.4F, 1.4F, 4.0F, 4.8F, 0.0F, false);
+			armorHead.setTextureOffset(9, 43).addBox(-4.7F, -6.3F, -4.75F, 9.4F, 1.1F, 1.2F, 0.0F, false);
+			armorHead.setTextureOffset(63, 14).addBox(-0.6F, -9.4F, -4.0F, 1.2F, 0.8F, 8.0F, 0.0F, false);
+			armorHead.setTextureOffset(32, 43).addBox(-0.8F, -6.8F, -5.05F, 1.6F, 1.6F, 0.6F, 0.0F, false);
+			armorHead.setTextureOffset(38, 43).addBox(-4.3F, -8.0F, -4.9F, 2.8F, 1.7F, 0.5F, 0.0F, false);
+			armorHead.setTextureOffset(46, 43).addBox(1.5F, -8.0F, -4.9F, 2.8F, 1.7F, 0.5F, 0.0F, false);
+			antenneD = new ModelRenderer(this);
+			antenneD.setRotationPoint(-1.4F, -8.6F, -3.2F);
+			armorHead.addChild(antenneD);
+			setRotationAngle(antenneD, 0.32F, 0.0F, -0.38F);
+			antenneD.setTextureOffset(100, 25).addBox(-0.3F, -6.0F, -0.3F, 0.6F, 6.0F, 0.6F, 0.0F, false);
+			antenneD.setTextureOffset(54, 43).addBox(-0.6F, -7.2F, -0.6F, 1.2F, 1.2F, 1.2F, 0.0F, false);
+			antenneG = new ModelRenderer(this);
+			antenneG.setRotationPoint(1.4F, -8.6F, -3.2F);
+			armorHead.addChild(antenneG);
+			setRotationAngle(antenneG, 0.32F, 0.0F, 0.38F);
+			antenneG.setTextureOffset(100, 25).addBox(-0.3F, -6.0F, -0.3F, 0.6F, 6.0F, 0.6F, 0.0F, true);
+			antenneG.setTextureOffset(54, 43).addBox(-0.6F, -7.2F, -0.6F, 1.2F, 1.2F, 1.2F, 0.0F, true);
+			tempeD = new ModelRenderer(this);
+			tempeD.setRotationPoint(-4.6F, -6.0F, -0.5F);
+			armorHead.addChild(tempeD);
+			setRotationAngle(tempeD, -0.45F, -0.25F, 0.0F);
+			tempeD.setTextureOffset(116, 0).addBox(0.0F, -5.0F, 0.0F, 0.0F, 5.0F, 4.5F, 0.0F, false);
+			tempeG = new ModelRenderer(this);
+			tempeG.setRotationPoint(4.6F, -6.0F, -0.5F);
+			armorHead.addChild(tempeG);
+			setRotationAngle(tempeG, -0.45F, 0.25F, 0.0F);
+			tempeG.setTextureOffset(116, 0).addBox(0.0F, -5.0F, 0.0F, 0.0F, 5.0F, 4.5F, 0.0F, true);
+			armorBody = new ModelRenderer(this);
+			armorBody.setRotationPoint(0.0F, 0.0F, 0.0F);
+			armorBody.setTextureOffset(37, 0).addBox(-4.6F, -0.4F, -2.7F, 9.2F, 7.6F, 5.4F, 0.0F, false);
+			armorBody.setTextureOffset(0, 35).addBox(-4.3F, 7.2F, -2.5F, 8.6F, 1.3F, 5.0F, 0.0F, false);
+			armorBody.setTextureOffset(80, 35).addBox(-4.0F, 8.5F, -2.4F, 8.0F, 1.2F, 4.8F, 0.0F, false);
+			armorBody.setTextureOffset(107, 35).addBox(-2.6F, 0.8F, 2.6F, 5.2F, 5.0F, 0.8F, 0.0F, false);
+			aileHautD = new ModelRenderer(this);
+			aileHautD.setRotationPoint(-1.0F, 2.4F, 3.3F);
+			armorBody.addChild(aileHautD);
+			setRotationAngle(aileHautD, 0.0F, 0.42F, 0.08F);
+			aileHautD.setTextureOffset(68, 0).addBox(-13.0F, -9.0F, 0.0F, 13.0F, 12.0F, 0.0F, 0.0F, false);
+			aileHautG = new ModelRenderer(this);
+			aileHautG.setRotationPoint(1.0F, 2.4F, 3.3F);
+			armorBody.addChild(aileHautG);
+			setRotationAngle(aileHautG, 0.0F, -0.42F, -0.08F);
+			aileHautG.setTextureOffset(68, 0).addBox(0.0F, -9.0F, 0.0F, 13.0F, 12.0F, 0.0F, 0.0F, true);
+			aileBasD = new ModelRenderer(this);
+			aileBasD.setRotationPoint(-1.0F, 4.9F, 3.2F);
+			armorBody.addChild(aileBasD);
+			setRotationAngle(aileBasD, 0.0F, 0.36F, -0.12F);
+			aileBasD.setTextureOffset(83, 14).addBox(-9.0F, -1.0F, 0.0F, 9.0F, 9.0F, 0.0F, 0.0F, false);
+			aileBasG = new ModelRenderer(this);
+			aileBasG.setRotationPoint(1.0F, 4.9F, 3.2F);
+			armorBody.addChild(aileBasG);
+			setRotationAngle(aileBasG, 0.0F, -0.36F, 0.12F);
+			aileBasG.setTextureOffset(83, 14).addBox(0.0F, -1.0F, 0.0F, 9.0F, 9.0F, 0.0F, 0.0F, true);
 			armorRightArm = new ModelRenderer(this);
 			armorRightArm.setRotationPoint(-5.0F, 2.0F, 0.0F);
-			armorRightArm.setTextureOffset(6, 58).addBox(-4.0F, -2.0F, -2.0F, 1.0F, 6.0F, 4.0F, 0.0F, false);
-			armorRightArm.setTextureOffset(62, 59).addBox(-3.0F, -2.0F, -3.0F, 4.0F, 3.0F, 1.0F, 0.0F, false);
-			armorRightArm.setTextureOffset(62, 41).addBox(-3.0F, -2.0F, 2.0F, 4.0F, 3.0F, 1.0F, 0.0F, false);
+			armorRightArm.setTextureOffset(102, 14).addBox(-4.0F, -2.9F, -2.9F, 5.0F, 3.2F, 5.8F, 0.0F, false);
+			armorRightArm.setTextureOffset(0, 14).addBox(-4.6F, -2.0F, -2.5F, 1.0F, 4.2F, 5.0F, 0.0F, false);
+			armorRightArm.setTextureOffset(0, 25).addBox(-3.5F, 5.6F, -2.5F, 4.9F, 3.8F, 5.0F, 0.0F, false);
+			armorRightArm.setTextureOffset(47, 25).addBox(-3.7F, 6.6F, -2.7F, 0.4F, 1.8F, 5.4F, 0.0F, false);
 			armorLeftArm = new ModelRenderer(this);
 			armorLeftArm.setRotationPoint(5.0F, 2.0F, 0.0F);
-			armorLeftArm.setTextureOffset(56, 42).addBox(3.0F, -2.0F, -2.0F, 1.0F, 6.0F, 4.0F, 0.0F, false);
-			armorLeftArm.setTextureOffset(62, 12).addBox(-1.0F, -2.0F, -3.0F, 4.0F, 3.0F, 1.0F, 0.0F, false);
-			armorLeftArm.setTextureOffset(50, 59).addBox(-1.0F, -2.0F, 2.0F, 4.0F, 3.0F, 1.0F, 0.0F, false);
-			armorLeftLeg = new ModelRenderer(this);
-			armorLeftLeg.setRotationPoint(1.9F, 12.0F, 0.0F);
-			armorLeftLeg.setTextureOffset(26, 58).addBox(-2.0F, 1.0F, -3.0F, 4.0F, 7.0F, 1.0F, 0.0F, false);
-			armorLeftLeg.setTextureOffset(54, 5).addBox(-1.5F, 3.0F, -4.0F, 3.0F, 3.0F, 1.0F, 0.0F, false);
-			armorLeftBoot = new ModelRenderer(this);
-			armorLeftBoot.setRotationPoint(1.9F, 12.0F, 0.0F);
-			armorLeftBoot.setTextureOffset(64, 16).addBox(-2.0F, 10.0F, -3.0F, 4.0F, 2.0F, 1.0F, 0.0F, false);
-			armorLeftBoot.setTextureOffset(49, 0).addBox(-2.0F, 12.0F, -2.0F, 4.0F, 0.0F, 5.0F, 0.0F, false);
-			armorLeftBoot.setTextureOffset(55, 59).addBox(2.0F, 10.0F, -3.0F, 1.0F, 1.0F, 5.0F, 0.0F, false);
-			armorLeftBoot.setTextureOffset(43, 59).addBox(-3.0F, 10.0F, -3.0F, 1.0F, 1.0F, 5.0F, 0.0F, false);
-			armorLeftBoot.setTextureOffset(60, 33).addBox(-3.0F, 10.0F, 2.0F, 6.0F, 1.0F, 1.0F, 0.0F, false);
+			armorLeftArm.setTextureOffset(102, 14).addBox(-1.0F, -2.9F, -2.9F, 5.0F, 3.2F, 5.8F, 0.0F, true);
+			armorLeftArm.setTextureOffset(0, 14).addBox(3.6F, -2.0F, -2.5F, 1.0F, 4.2F, 5.0F, 0.0F, true);
+			armorLeftArm.setTextureOffset(0, 25).addBox(-1.4F, 5.6F, -2.5F, 4.9F, 3.8F, 5.0F, 0.0F, true);
+			armorLeftArm.setTextureOffset(47, 25).addBox(3.3F, 6.6F, -2.7F, 0.4F, 1.8F, 5.4F, 0.0F, true);
+			armorBelt = new ModelRenderer(this);
+			armorBelt.setRotationPoint(0.0F, 0.0F, 0.0F);
+			armorBelt.setTextureOffset(60, 25).addBox(-4.7F, 9.6F, -2.8F, 9.4F, 1.8F, 5.6F, 0.0F, false);
+			armorBelt.setTextureOffset(60, 43).addBox(-1.1F, 9.3F, -3.35F, 2.2F, 2.4F, 0.6F, 0.0F, false);
+			armorBelt.setTextureOffset(67, 43).addBox(-4.3F, 11.4F, -2.95F, 3.4F, 2.4F, 0.5F, 0.0F, false);
+			armorBelt.setTextureOffset(76, 43).addBox(0.9F, 11.4F, -2.95F, 3.4F, 2.4F, 0.5F, 0.0F, false);
 			armorRightLeg = new ModelRenderer(this);
 			armorRightLeg.setRotationPoint(-1.9F, 12.0F, 0.0F);
-			armorRightLeg.setTextureOffset(16, 58).addBox(-2.0F, 1.0F, -3.0F, 4.0F, 7.0F, 1.0F, 0.0F, false);
-			armorRightLeg.setTextureOffset(64, 19).addBox(-1.5F, 3.0F, -4.0F, 3.0F, 3.0F, 1.0F, 0.0F, false);
+			armorRightLeg.setTextureOffset(95, 0).addBox(-2.45F, -0.2F, -2.45F, 4.9F, 5.6F, 4.9F, 0.0F, false);
+			armorRightLeg.setTextureOffset(0, 43).addBox(-1.6F, 4.5F, -2.95F, 3.2F, 2.4F, 0.7F, 0.0F, false);
+			armorRightLeg.setTextureOffset(29, 35).addBox(-2.35F, 6.2F, -2.35F, 4.7F, 2.2F, 4.7F, 0.0F, false);
+			hancheD = new ModelRenderer(this);
+			hancheD.setRotationPoint(-2.45F, 0.6F, -1.4F);
+			armorRightLeg.addChild(hancheD);
+			setRotationAngle(hancheD, 0.0F, 0.0F, 0.12F);
+			hancheD.setTextureOffset(91, 25).addBox(0.0F, 0.0F, 0.0F, 0.0F, 4.2F, 3.8F, 0.0F, false);
+			armorLeftLeg = new ModelRenderer(this);
+			armorLeftLeg.setRotationPoint(1.9F, 12.0F, 0.0F);
+			armorLeftLeg.setTextureOffset(95, 0).addBox(-2.45F, -0.2F, -2.45F, 4.9F, 5.6F, 4.9F, 0.0F, true);
+			armorLeftLeg.setTextureOffset(0, 43).addBox(-1.6F, 4.5F, -2.95F, 3.2F, 2.4F, 0.7F, 0.0F, true);
+			armorLeftLeg.setTextureOffset(29, 35).addBox(-2.35F, 6.2F, -2.35F, 4.7F, 2.2F, 4.7F, 0.0F, true);
+			hancheG = new ModelRenderer(this);
+			hancheG.setRotationPoint(2.45F, 0.6F, -1.4F);
+			armorLeftLeg.addChild(hancheG);
+			setRotationAngle(hancheG, 0.0F, 0.0F, -0.12F);
+			hancheG.setTextureOffset(91, 25).addBox(0.0F, 0.0F, 0.0F, 0.0F, 4.2F, 3.8F, 0.0F, true);
 			armorRightBoot = new ModelRenderer(this);
 			armorRightBoot.setRotationPoint(-1.9F, 12.0F, 0.0F);
-			armorRightBoot.setTextureOffset(63, 52).addBox(-2.0F, 10.0F, -3.0F, 4.0F, 2.0F, 1.0F, 0.0F, false);
-			armorRightBoot.setTextureOffset(49, 12).addBox(-2.0F, 12.0F, -2.0F, 4.0F, 0.0F, 5.0F, 0.0F, false);
-			armorRightBoot.setTextureOffset(36, 58).addBox(2.0F, 10.0F, -3.0F, 1.0F, 1.0F, 5.0F, 0.0F, false);
-			armorRightBoot.setTextureOffset(56, 52).addBox(-3.0F, 10.0F, -3.0F, 1.0F, 1.0F, 5.0F, 0.0F, false);
-			armorRightBoot.setTextureOffset(60, 31).addBox(-3.0F, 10.0F, 2.0F, 6.0F, 1.0F, 1.0F, 0.0F, false);
+			armorRightBoot.setTextureOffset(13, 14).addBox(-2.55F, 8.0F, -2.55F, 5.1F, 4.1F, 5.1F, 0.0F, false);
+			armorRightBoot.setTextureOffset(49, 35).addBox(-2.75F, 7.6F, -2.75F, 5.5F, 1.0F, 5.5F, 0.0F, false);
+			armorRightBoot.setTextureOffset(85, 43).addBox(-2.3F, 10.2F, -3.45F, 4.6F, 1.9F, 0.9F, 0.0F, false);
+			chevilleD = new ModelRenderer(this);
+			chevilleD.setRotationPoint(-2.75F, 8.8F, 0.6F);
+			armorRightBoot.addChild(chevilleD);
+			setRotationAngle(chevilleD, 0.55F, -0.35F, 0.0F);
+			chevilleD.setTextureOffset(72, 35).addBox(0.0F, -3.6F, 0.0F, 0.0F, 3.6F, 3.4F, 0.0F, false);
+			armorLeftBoot = new ModelRenderer(this);
+			armorLeftBoot.setRotationPoint(1.9F, 12.0F, 0.0F);
+			armorLeftBoot.setTextureOffset(13, 14).addBox(-2.55F, 8.0F, -2.55F, 5.1F, 4.1F, 5.1F, 0.0F, true);
+			armorLeftBoot.setTextureOffset(49, 35).addBox(-2.75F, 7.6F, -2.75F, 5.5F, 1.0F, 5.5F, 0.0F, true);
+			armorLeftBoot.setTextureOffset(85, 43).addBox(-2.3F, 10.2F, -3.45F, 4.6F, 1.9F, 0.9F, 0.0F, true);
+			chevilleG = new ModelRenderer(this);
+			chevilleG.setRotationPoint(2.75F, 8.8F, 0.6F);
+			armorLeftBoot.addChild(chevilleG);
+			setRotationAngle(chevilleG, 0.55F, 0.35F, 0.0F);
+			chevilleG.setTextureOffset(72, 35).addBox(0.0F, -3.6F, 0.0F, 0.0F, 3.6F, 3.4F, 0.0F, true);
+			vide = new ModelRenderer(this);
+		}
+
+		/** Les ailes respirent doucement au repos et battent vite en vol. */
+		void animer(LivingEntity entity) {
+			float t = (System.currentTimeMillis() % 1000000L) / 1000.0F + entity.getEntityId() * 0.37F;
+			boolean vole = entity instanceof PlayerEntity && ((PlayerEntity) entity).abilities.isFlying;
+			boolean enLAir = !entity.isOnGround();
+			float amplitude = vole ? 0.55F : (enLAir ? 0.32F : 0.07F);
+			float vitesse = vole ? 11.0F : (enLAir ? 7.0F : 1.8F);
+			float a = MathHelper.sin(t * vitesse) * amplitude;
+			float b = MathHelper.sin(t * vitesse - 0.5F) * amplitude * 0.85F;
+			aileHautD.rotateAngleY = 0.42F + a;
+			aileHautG.rotateAngleY = -0.42F - a;
+			aileBasD.rotateAngleY = 0.36F + b;
+			aileBasG.rotateAngleY = -0.36F - b;
 		}
 
 		@Override
-		public void render(MatrixStack matrixStack, IVertexBuilder buffer, int packedLight, int packedOverlay, float red, float green, float blue,
-				float alpha) {
-			armorBody.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-			armorHead.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-			armorRightArm.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-			armorLeftArm.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-			armorLeftLeg.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-			armorLeftBoot.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-			armorRightLeg.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
-			armorRightBoot.render(matrixStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+		public void render(MatrixStack matrixStack, IVertexBuilder buffer, int packedLight, int packedOverlay, float red, float green,
+				float blue, float alpha) {
 		}
 
 		public void setRotationAngle(ModelRenderer modelRenderer, float x, float y, float z) {
@@ -333,5 +347,4 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 		public void setRotationAngles(Entity e, float f, float f1, float f2, float f3, float f4) {
 		}
 	}
-
 }
