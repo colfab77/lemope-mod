@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/autel_sylve"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/autel_sylve",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/autel_sylve",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/autel_sylve",
+      "y": 270
+    }
+  }
+}

@@ -19,6 +19,7 @@ import net.minecraft.item.Item;
 import net.minecraft.entity.player.PlayerEntity;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
@@ -41,7 +42,7 @@ public class CoeurYetiItem extends Lemopemodv2ModElements.ModElement {
 
 	public static class ItemCustom extends Item {
 		public ItemCustom() {
-			super(new Item.Properties().group(MajbiomeItemGroup.tab).maxStackSize(1).rarity(Rarity.EPIC));
+			super(new Item.Properties().group(EquipementItemGroup.tab).maxStackSize(1).rarity(Rarity.EPIC));
 			setRegistryName("coeur_yeti");
 		}
 

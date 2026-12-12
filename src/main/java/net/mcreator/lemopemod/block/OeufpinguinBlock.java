@@ -27,6 +27,7 @@ import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.procedures.OeufpinguinMiseAJourDuTickProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
@@ -49,7 +50,7 @@ public class OeufpinguinBlock extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.blocks.add(() -> new CustomBlock());
-		elements.items.add(() -> new BlockItem(block, new Item.Properties().group(MajbiomeItemGroup.tab)).setRegistryName(block.getRegistryName()));
+		elements.items.add(() -> new BlockItem(block, new Item.Properties().group(CreaturesItemGroup.tab)).setRegistryName(block.getRegistryName()));
 	}
 
 	@Override

@@ -47,6 +47,7 @@ import net.minecraft.entity.CreatureEntity;
 import net.minecraft.entity.CreatureAttribute;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 @Lemopemodv2ModElements.ModElement.Tag
@@ -65,7 +66,7 @@ public class ArachnobulbeEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -13408768, -16738048, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -13408768, -16738048, new Item.Properties().group(CreaturesItemGroup.tab))
 				.setRegistryName("arachnobulbe_spawn_egg"));
 	}
 

@@ -69,9 +69,12 @@ def modeles_blocs():
     w(os.path.join(A, 'blockstates/alambic_herboriste.json'), {'variants': {
         'facing=%s' % f: ({'model': 'lemopemodv2:block/alambic_herboriste', 'y': r} if r else {'model': 'lemopemodv2:block/alambic_herboriste'})
         for f, r in rot.items()}})
-    for b, m in (('terreau', 'terreau'), ('ruche_herboriste', 'ruche_herboriste'), ('chaudron_herboriste', 'chaudron_herboriste_1'),
-                 ('alambic_herboriste', 'alambic_herboriste')):
+    for b, m in (('terreau', 'terreau'), ('ruche_herboriste', 'ruche_herboriste')):
         w(os.path.join(A, 'models/item', b + '.json'), {'parent': 'lemopemodv2:block/' + m})
+    # chaudron et alambic : icones a plat (outils/cuisine/icones_machines.py)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cuisine'))
+    import icones_machines
+    icones_machines.ecrire_tout(['chaudron_herboriste', 'alambic_herboriste'])
 
 
 def I(x):

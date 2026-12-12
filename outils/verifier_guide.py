@@ -33,6 +33,16 @@ def txt(v):
     return '\n'.join(v) if isinstance(v, list) else v
 def ok_item(i):
     return i.startswith('minecraft:') or i.split(':')[-1] in items
+
+
+def pas_sommaire(n):
+    # comme GuideScreen.pasSommaire
+    if n <= 11: return 14
+    if n == 12: return 12
+    if n == 13: return 11
+    return max(9, min(11, 138 // (n - 1)))
+
+
 erreurs = 0
 for nom_livre in ('livre', 'livre_cuisine'):  # le Guide de Lemope et le livre de cuisine
     livre = json.load(open(R + '/guide/%s.json' % nom_livre, encoding='utf-8'))
@@ -43,7 +53,7 @@ for nom_livre in ('livre', 'livre_cuisine'):  # le Guide de Lemope et le livre d
             h = 0
             if p.get('titre'): h += 10 * len(couper(p['titre'])) + 6
             if p.get('texte'): h += 10 * len(couper(txt(p['texte']))) + 3
-            if p.get('sommaire'): h += (11 if len(livre['chapitres']) > 12 else 12 if len(livre['chapitres']) > 11 else 14) * (len(livre['chapitres']) - 1) + 2
+            if p.get('sommaire'): h += pas_sommaire(len(livre['chapitres'])) * (len(livre['chapitres']) - 1) + 2
             if p.get('sousmenu'): h += 4 + 15 * len(p['sousmenu'])
             if p.get('mob'):
                 h += 68

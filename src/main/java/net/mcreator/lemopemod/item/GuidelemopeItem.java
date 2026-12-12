@@ -59,7 +59,8 @@ public class GuidelemopeItem extends Lemopemodv2ModElements.ModElement {
 			tabs.add(net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup.tab);
 			tabs.add(net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup.tab);
 			tabs.add(net.mcreator.lemopemod.itemgroup.PierresMagiquesItemGroup.tab);
-			tabs.add(net.mcreator.lemopemod.itemgroup.ElementairetabsItemGroup.tab);
+			tabs.add(net.mcreator.lemopemod.itemgroup.CreaturesItemGroup.tab);
+			tabs.add(net.mcreator.lemopemod.itemgroup.EquipementItemGroup.tab);
 			return tabs;
 		}
 

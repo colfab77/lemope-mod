@@ -1,22 +1,6 @@
 {
-  "parent": "lemopemodv2:block/alambic_cuivre",
-  "display": {
-    "gui": {
-      "rotation": [
-        30,
-        225,
-        0
-      ],
-      "scale": [
-        0.4,
-        0.4,
-        0.4
-      ],
-      "translation": [
-        0,
-        -2,
-        0
-      ]
-    }
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lemopemodv2:items/machines/alambic_cuivre"
   }
 }

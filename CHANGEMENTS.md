@@ -1289,3 +1289,19 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - 7 chapitres : Ingrédients (où trouver champignons, racines, lait, céréales, fruits, miels), Machines (séchoir, fumoir, baratte, chaudron à fromage, moule, étagère d'affinage, cuve, tonneau, alambic de cuivre, alambic et chaudron d'herboriste, ancien alambic, garde-manger : le craft et le fonctionnement de chacune), Plats, Fromages (les 5 étapes), Boissons (toutes les recettes de la cuve et de l'alambic en images, ivresse, vente aux nains), Conserver.
 - Le Guide de Lemope montre la recette du livre dans son chapitre « Cuisine et plantes ».
 - Pages dans `guide/livre_cuisine.json` et `guide/cuisine_livre/`. L'écran du guide sait maintenant ouvrir plusieurs livres. Icône faite par `outils/cuisine/livre_cuisine.py`. `outils/verifier_guide.py` vérifie les deux livres.
+
+## Retours du 12 décembre 2026
+
+- **Champignons** : cassés en survie, ils tombent enfin (il leur manquait leur table de butin). Pareil pour les pousses d'arbres fruitiers et le contrôleur de tiroirs, qui avaient le même oubli.
+- **Mini yéti** : n'apparaît plus tout seul dans le monde (il apparaissait dans tous les biomes). Il ne vient plus qu'avec le Grand Yéti.
+- **Élémentaire de terre** : n'apparaît plus dans le Sanctuaire verdoyant. Aucun élémentaire n'apparaît plus naturellement.
+- **Autel de la Sylve** (onglet des elfes, l'oubli du plan du 7 décembre) : glyphe vierge + 2 fleurs + os en poudre + 5 bûches. Clic droit : on pose l'arc de la Sylve au centre et les glyphes dans les 3 encoches. Reprendre un glyphe le retire de l'arc. Le Maj + clic droit sur l'arc est retiré. Nouveau chapitre « Elfes de la Sylve » dans le guide. Fichiers générés par `outils/elfes/autel.py`.
+- **Onglets créatifs rangés** :
+  - « Elementairetabs » est supprimé.
+  - « Majbiome » devient « Blocs et décoration » (bois de cerisier, glace, neige, laines, zabutons, tables japonaises…).
+  - Nouvel onglet « Créatures » : tous les œufs d'apparition qui étaient dans Majbiome et Elementairetabs, plus les nids et les œufs posables.
+  - Nouvel onglet « Armes et armures » : oricron, givrelithe, papillon, épée d'argent éternel, Sombre Destinée, cœur de yéti…
+  - Les plats posables (brioche, pizza, tartes…), le beurre, la bière et la tasse de café vont dans « Agriculture et cuisine » (nouveau nom de l'onglet Agriculture).
+  - La givrelithe (bloc et objet) va dans « Minerais et métaux ».
+- **Icônes d'inventaire** des machines : chaudron et alambic d'herboriste, bûche de culture, séchoir, étagère d'affinage, chaudron à fromage, baratte, cuve de brassage, alambic de cuivre. Avant, leur modèle 3D s'affichait de face et on ne les reconnaissait pas. Icônes générées par `outils/cuisine/icones_machines.py`.
+- Le sommaire du guide se resserre tout seul quand il y a beaucoup de chapitres.

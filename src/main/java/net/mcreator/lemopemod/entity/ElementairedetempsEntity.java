@@ -43,7 +43,7 @@ import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.block.BlockState;
 
-import net.mcreator.lemopemod.itemgroup.ElementairetabsItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.entity.renderer.ElementairedetempsRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -64,7 +64,7 @@ public class ElementairedetempsEntity extends Lemopemodv2ModElements.ModElement 
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -1, -1, new Item.Properties().group(ElementairetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -1, -1, new Item.Properties().group(CreaturesItemGroup.tab))
 				.setRegistryName("elementairedetemps_spawn_egg"));
 	}
 

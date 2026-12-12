@@ -10,6 +10,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.IItemTier;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 @Lemopemodv2ModElements.ModElement.Tag
@@ -47,7 +48,7 @@ public class GivrelithethinksPickaxeItem extends Lemopemodv2ModElements.ModEleme
 			public Ingredient getRepairMaterial() {
 				return Ingredient.fromStacks(new ItemStack(GivrelitheitemItem.block));
 			}
-		}, 1, -3f, new Item.Properties().group(MajbiomeItemGroup.tab)) {
+		}, 1, -3f, new Item.Properties().group(EquipementItemGroup.tab)) {
 		}.setRegistryName("givrelithethinks_pickaxe"));
 	}
 }

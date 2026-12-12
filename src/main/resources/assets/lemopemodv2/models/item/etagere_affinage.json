@@ -1,3 +1,6 @@
 {
-  "parent": "lemopemodv2:block/etagere_affinage"
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lemopemodv2:items/machines/etagere_affinage"
+  }
 }

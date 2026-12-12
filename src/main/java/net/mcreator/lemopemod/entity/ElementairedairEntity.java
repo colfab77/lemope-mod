@@ -38,7 +38,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.CreatureAttribute;
 
-import net.mcreator.lemopemod.itemgroup.ElementairetabsItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.entity.renderer.ElementairedairRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -57,7 +57,7 @@ public class ElementairedairEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -1, -1, new Item.Properties().group(ElementairetabsItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -1, -1, new Item.Properties().group(CreaturesItemGroup.tab))
 				.setRegistryName("elementairedair_spawn_egg"));
 	}
 
