@@ -1282,3 +1282,10 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Alambic (le premier, sakés/soupes/potions) refait** : fourneau de briques avec bouche de feu, grosse chaudière ronde, chapiteau en oignon, col de cygne qui descend dans un tonneau de refroidissement, bouteille au bec. Plus haut (1,6 bloc) et très différent des deux autres alambics.
 - Correction : la recette du chaudron à fromage était mal écrite (ligne de 2 cases) et ne marchait pas.
 - Nouvelles pages dans le chapitre « Minerais » du guide. Fichiers générés par `outils/cuivre/fabriquer.py`.
+
+## Livre de cuisine
+
+- **Nouveau livre en jeu : le Livre de cuisine** (onglet Agriculture). Craft sans forme : livre + pain + bol. Clic droit pour le lire, comme le Guide de Lemope (Maj + clic droit relit les pages).
+- 7 chapitres : Ingrédients (où trouver champignons, racines, lait, céréales, fruits, miels), Machines (séchoir, fumoir, baratte, chaudron à fromage, moule, étagère d'affinage, cuve, tonneau, alambic de cuivre, alambic et chaudron d'herboriste, ancien alambic, garde-manger : le craft et le fonctionnement de chacune), Plats, Fromages (les 5 étapes), Boissons (toutes les recettes de la cuve et de l'alambic en images, ivresse, vente aux nains), Conserver.
+- Le Guide de Lemope montre la recette du livre dans son chapitre « Cuisine et plantes ».
+- Pages dans `guide/livre_cuisine.json` et `guide/cuisine_livre/`. L'écran du guide sait maintenant ouvrir plusieurs livres. Icône faite par `outils/cuisine/livre_cuisine.py`. `outils/verifier_guide.py` vérifie les deux livres.

@@ -1,0 +1,242 @@
+{
+  "titre": "Boissons",
+  "couleur": "#A8443A",
+  "icone": "biere_blonde",
+  "pages": [
+    {
+      "titre": "Les boissons",
+      "texte": [
+        "Brasse à la cuve, vieillis au tonneau, distille à l'alambic de cuivre.",
+        "",
+        "Mais attention à l'ivresse !"
+      ],
+      "objets": [
+        "cuve_brassage",
+        "tonneau_garde",
+        "alambic_cuivre"
+      ]
+    },
+    {
+      "titre": "Les bières",
+      "texte": "Blonde : Force. Brune : Résistance. Profondeurs : Vision nocturne.",
+      "recettes": [
+        [
+          "orge",
+          "orge",
+          "cone_houblon",
+          "->",
+          "biere_blonde"
+        ],
+        [
+          "orge_grillee",
+          "orge_grillee",
+          "cone_houblon",
+          "->",
+          "biere_brune"
+        ],
+        [
+          "orge",
+          "orge",
+          "champignon_profondeurs",
+          "->",
+          "biere_profondeurs"
+        ]
+      ]
+    },
+    {
+      "titre": "Les hydromels",
+      "texte": "2 miels du même type. L'effet du miel.",
+      "recettes": [
+        [
+          "miel_fleurs",
+          "miel_fleurs",
+          "->",
+          "hydromel"
+        ],
+        [
+          "miel_lavande",
+          "miel_lavande",
+          "->",
+          "hydromel_lavande"
+        ],
+        [
+          "miel_arcanique",
+          "miel_arcanique",
+          "->",
+          "hydromel_arcanique"
+        ],
+        [
+          "miel_sanctuaire",
+          "miel_sanctuaire",
+          "->",
+          "hydromel_sanctuaire"
+        ]
+      ]
+    },
+    {
+      "titre": "Les hydromels (2)",
+      "recettes": [
+        [
+          "miel_givre",
+          "miel_givre",
+          "->",
+          "hydromel_givre"
+        ],
+        [
+          "miel_ambre",
+          "miel_ambre",
+          "->",
+          "hydromel_ambre"
+        ],
+        [
+          "miel_braise",
+          "miel_braise",
+          "->",
+          "hydromel_braise"
+        ]
+      ]
+    },
+    {
+      "titre": "Cidres et vin",
+      "texte": "Cidre : Vitesse. Vin : Régénération. Cidre maudit : Wither court, mais Force.",
+      "recettes": [
+        [
+          "minecraft:apple",
+          "minecraft:apple",
+          "minecraft:apple",
+          "->",
+          "cidre"
+        ],
+        [
+          "pomme_macabre",
+          "pomme_macabre",
+          "pomme_macabre",
+          "->",
+          "cidre_maudit"
+        ],
+        [
+          "grappe_raisin",
+          "grappe_raisin",
+          "grappe_raisin",
+          "->",
+          "vin"
+        ]
+      ]
+    },
+    {
+      "titre": "Saké, moût, liqueur",
+      "recettes": [
+        [
+          "riz",
+          "riz",
+          "riz",
+          "->",
+          "sake"
+        ],
+        [
+          "betterave_sucriere",
+          "betterave_sucriere",
+          "betterave_sucriere",
+          "->",
+          "mout_racine"
+        ],
+        [
+          "topinambour",
+          "topinambour",
+          "topinambour",
+          "->",
+          "mout_racine"
+        ],
+        [
+          "morille",
+          "morille",
+          "minecraft:sugar",
+          "->",
+          "liqueur_morille"
+        ]
+      ]
+    },
+    {
+      "titre": "Au tonneau",
+      "texte": [
+        "Jusqu'à 16 bouteilles d'une même boisson.",
+        "",
+        "Vieille à 3 jours de jeu, légendaire à 10 : effet plus long, puis plus fort."
+      ],
+      "objets": [
+        "tonneau_garde"
+      ]
+    },
+    {
+      "titre": "À l'alambic de cuivre",
+      "texte": "Alcool de racine : résiste au feu.",
+      "recettes": [
+        [
+          "vin",
+          "->",
+          "eau_de_vie"
+        ],
+        [
+          "cidre",
+          "->",
+          "eau_de_vie"
+        ],
+        [
+          "mout_racine",
+          "->",
+          "alcool_racine"
+        ],
+        [
+          "biere_profondeurs",
+          "->",
+          "whisky_profondeurs"
+        ],
+        [
+          "eau_de_vie",
+          "cendre_dragon",
+          "->",
+          "feu_dragon"
+        ]
+      ]
+    },
+    {
+      "titre": "Boissons douces",
+      "texte": "Sans ivresse ! Tisanes et thé se font au chaudron d'herboriste.",
+      "objets": [
+        "tisane_lavande",
+        "tisane_camomille",
+        "tasse_the",
+        "jus_raisin",
+        "jus_orange",
+        "limonade",
+        "noixdecocoboisson",
+        "caffetdepicenlie"
+      ]
+    },
+    {
+      "titre": "L'ivresse",
+      "texte": [
+        "Chaque verre compte 1. Ça redescend de 1 toutes les 2 minutes.",
+        "1 ou 2 : juste le bonus.",
+        "3 : nausée. 4 : lenteur.",
+        "5 : ivre, la visée tremble."
+      ]
+    },
+    {
+      "titre": "Gueule de bois",
+      "texte": [
+        "L'eau et le pain font redescendre.",
+        "",
+        "Se coucher après une soirée à 3 ou plus : gueule de bois au réveil (faiblesse, lenteur, faim)."
+      ]
+    },
+    {
+      "titre": "Vendre aux nains",
+      "texte": [
+        "Clic droit sur un nain avec un alcool, une meule ou des morilles : il paie en or.",
+        "",
+        "Vieux ou légendaire : bien plus cher, et le clan t'apprécie."
+      ]
+    }
+  ]
+}
