@@ -1,0 +1,37 @@
+{
+  "titre": "Conserver",
+  "couleur": "#5A8AA0",
+  "icone": "garde_manger",
+  "pages": [
+    {
+      "titre": "Garder ses vivres",
+      "texte": [
+        "Un aliment frais porté sur soi devient rassis au bout de 6 jours : il nourrit moitié moins.",
+        "",
+        "Il ne disparaît jamais. Regarde la bulle de l'objet."
+      ]
+    },
+    {
+      "titre": "Ce qui ne rassit pas",
+      "texte": "Séché, fumé, fromage affiné, boisson... et tout ce qui dort au garde-manger.",
+      "objets": [
+        "cepe_seche",
+        "raisins_secs",
+        "jambon_fume",
+        "tomme",
+        "biere_blonde",
+        "garde_manger"
+      ]
+    },
+    {
+      "titre": "Le garde-manger",
+      "texte": "Un coffre froid : de la glace autour.",
+      "craft": "garde_manger"
+    },
+    {
+      "titre": "En voyage",
+      "texte": "La ration de voyage nourrit à fond et ne rassit pas.",
+      "craft": "ration_voyage"
+    }
+  ]
+}
