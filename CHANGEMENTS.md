@@ -1392,3 +1392,9 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Nouveau bouton **« Sur tuteur »** dans le plan du champ : sur les cases qui ont une graine de plante nouvelle (tomate, lavande, piment…), le fermier pose d'abord un **tuteur simple**, puis sème dessus. Il récolte sans enlever le tuteur. Re-cliquer enlève le tuteur du plan. Bord vert d'eau dans la grille.
 - Nouveau bouton **« Croisement auto »** : le fermier pose le tuteur croisé et **choisit lui-même les parents** à planter sur les cases **libres** autour (nord/sud : parent A, est/ouest : parent B), d'après les graines qu'il a en réserve. Il vise d'abord les plantes que tu n'as pas encore, garde la même recette jusqu'à obtenir la nouvelle plante, puis passe à la suivante. Bord rose dans la grille.
 - Rappel : pour que le fermier prenne graines et tuteurs dans un tiroir, ce tiroir doit avoir l'amélioration **« Accès du fermier »** et être à 12 blocs du totem.
+
+## Atelier de cuisine : grand meuble et liste des plats (retour du 13 décembre)
+
+- L'atelier devient un **grand meuble de cuisine de 2 x 2 blocs** : en bas le meuble et le plan de travail (planche à découper à gauche, réchaud de fonte et marmite de cuivre à droite), en haut une étagère à épices et une barre d'ustensiles (louche, spatule, poêle). Il faut 2 x 2 blocs libres pour le poser ; casser un morceau casse tout et rend l'atelier.
+- **Nouvelle fenêtre, comme sur la capture** : à gauche tous les plats (ceux qu'on peut faire d'abord, les autres grisés), à droite le plat choisi avec ses ingrédients (« en stock / il faut », vert ou rouge) et les boutons **Cuisiner**, **x10** et **Tout**. Plus besoin de poser les ingrédients dans une grille.
+- Les ingrédients sont pris dans **l'inventaire, puis dans les coffres, tonneaux et tiroirs à 5 blocs** de l'atelier. Les restes (bols, seaux…) reviennent dans l'inventaire.

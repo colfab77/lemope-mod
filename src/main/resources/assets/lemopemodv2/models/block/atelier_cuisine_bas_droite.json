@@ -1,0 +1,81 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "face": "lemopemodv2:blocks/atelier_cuisine/face",
+    "cote": "lemopemodv2:blocks/atelier_cuisine/cote",
+    "dessous": "lemopemodv2:blocks/atelier_cuisine/dessous",
+    "planche": "lemopemodv2:blocks/atelier_cuisine/dessus",
+    "plan": "minecraft:block/stripped_oak_log",
+    "sapin": "minecraft:block/spruce_planks",
+    "fer": "lemopemodv2:blocks/machines/fer",
+    "fonte": "lemopemodv2:blocks/machines/fonte",
+    "foyer": "lemopemodv2:blocks/machines/foyer_fonte",
+    "cuivre": "lemopemodv2:blocks/machines/cuivre_lisse",
+    "cuivre2": "lemopemodv2:blocks/machines/cuivre",
+    "verre": "lemopemodv2:blocks/machines/verre",
+    "rouge": "minecraft:block/red_terracotta",
+    "jaune": "minecraft:block/yellow_terracotta",
+    "chene": "minecraft:block/oak_planks",
+    "particle": "lemopemodv2:blocks/atelier_cuisine/cote"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face"
+        },
+        "south": {
+          "texture": "#cote"
+        },
+        "east": {
+          "texture": "#cote"
+        },
+        "up": {
+          "texture": "#plan"
+        },
+        "down": {
+          "texture": "#dessous"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plan"
+        },
+        "south": {
+          "texture": "#plan"
+        },
+        "east": {
+          "texture": "#plan"
+        },
+        "up": {
+          "texture": "#plan"
+        },
+        "down": {
+          "texture": "#plan"
+        }
+      }
+    }
+  ]
+}

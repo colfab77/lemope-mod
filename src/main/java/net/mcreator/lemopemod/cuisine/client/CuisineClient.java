@@ -26,7 +26,6 @@ public class CuisineClient {
 			ClientRegistry.bindTileEntityRenderer(Cuisine.etagereTE, d -> new SechoirRendu<>(d));
 			event.enqueueWork(() -> {
 				ScreenManager.registerFactory(Cuisine.fumoirMenu, FumoirScreen::new);
-				ScreenManager.registerFactory(net.mcreator.lemopemod.cuisine.AtelierCuisine.menu, AtelierScreen::new);
 			});
 		}
 	}

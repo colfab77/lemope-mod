@@ -352,7 +352,8 @@ AIDE = {
                       '4. Remplis 3 bouteilles.'],
     'tonneau_garde': ['Fait vieillir 16 bouteilles d\'une même boisson.', 'Vieille à 3 jours, légendaire à 10.'],
     'etagere_affinage': ['Affine 4 fromages jeunes.', 'Au mieux en cave : sous terre, sombre et frais.', 'Au chaud ou au soleil : ils moisissent !'],
-    'atelier_cuisine': ['Tous les plats du mod se préparent ici.', 'Même grille que l\'établi.'],
+    'atelier_cuisine': ['Tous les plats du mod se préparent ici.', 'Clique sur un plat, puis sur Cuisiner.', 'Il prend les ingrédients dans ton sac',
+                        'et dans les coffres et tiroirs à 5 blocs.', 'Il faut 2 x 2 blocs libres.'],
 }
 
 
