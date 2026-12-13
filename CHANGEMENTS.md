@@ -1378,3 +1378,8 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Textures propres (fini le cuivre « cra-cra »). L'ancien alambic (briques) ne change pas.
 - **Bulle d'aide** : en passant la souris sur un alambic, un chaudron, la baratte, la cuve, le tonneau de garde ou l'étagère d'affinage, appuie sur **Maj** : quelques lignes expliquent comment s'en servir.
 - Fichiers générés par `outils/cuisine/machines.py` (planche : `machines_apres.png`).
+
+## Saké refait (retour du 13 décembre)
+
+- Le **saké** (ancien objet de la tribu des tortues) devient un **alcool comme les autres** : nouvelle bouteille blanche à étiquette rouge, se brasse à la cuve (3 riz), vieillit au tonneau de garde (vieux, légendaire), fait monter l'ivresse et rend une bouteille en verre. Effet : Respiration aquatique (2 min) et Célérité (1 min). Les tortues le vendent toujours, les nains le rachètent 3 pépites.
+- La **cuve de brassage** remplit aussi la **Bouteille vide** du mod (en plus des bouteilles en verre et des fioles vides).
