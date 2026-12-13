@@ -1472,3 +1472,18 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Suppression de code mort, sans effet en jeu : 42 anciennes procédures jamais appelées, 48 fichiers vides, 2 écrans de commerce jamais ouverts (empereur squelette 2 et 3), 3 variables MoveX/Y/Z jamais lues.
 - Nouvel outil `outils/Differe.java` pour lancer une action « dans N ticks » proprement (remplace l'astuce MCreator d'un écouteur par attente).
 - Le rapport complet et les choix à faire sont dans `a_faire/audit_mcreator.md` (dossier du projet).
+
+## Aetheria, deuxième passe : armure de cuivre et vrai compagnon (retour du 13 décembre, soir)
+
+- **Nouvelle tenue par défaut : l'armure de « dame de cuivre »** (d'après le dessin) : épaulières ciselées à pointes et médaillons roses, cuirasse et gorgerin avec les tubes roses, canons d'avant-bras, tassettes sur la jupe, solerets. Les deux tenues d'avant restent en bonus.
+- **La teinture marche** (n'importe quelle teinture, même celles des autres mods), avec un message qui dit la tenue choisie.
+- **Désactivée** (avant d'être réveillée) ou **hors service** : à genoux, recroquevillée, les lueurs éteintes ; elle ne bouge plus, on ne peut plus la pousser, et un coup ne fait qu'un bruit de métal creux.
+- **Tenir la position** : elle sort ses deux rapières et monte la garde.
+- **Plus solide** : 200 PV (+10 par niveau), armure 14, et un seul coup ne lui prend jamais plus de 15 % de sa vie (fini les dragons qui la couchent en 2 secondes) ; le feu lui fait moitié moins mal.
+- **Combat plus fiable** : toutes les demi-secondes elle cherche ce qui attaque son maître ou elle-même (boss compris, même sans le voir), puis les monstres autour. Elle ne s'en prend plus aux peuples amis (félins, grues, kobolds, elfes, nains, fennecs…) sauf s'ils t'attaquent. Elle abat les creepers de loin et touche ce qu'elle ne peut pas atteindre (en vol, perché) avec un **trait de mana**.
+- **Collier Ligavox** (elle te le donne en se réveillant ; recette : 2 lingots de cuivre, 2 lingots d'or, 1 perle de l'Ender) : clic droit = menu avec 8 ordres (suivre, tenir, libre, bûcheronner, miner, chasser, récolter, initiative), « Viens ici ! », son sac, sa tenue. Clic droit sur une créature = elle l'attaque. Accroupi sur un bloc = elle y va et tient la place.
+- **Métiers** : bûcheron (seulement les vrais arbres, elle replante), mineur (filons visibles), chasseur (laisse toujours 2 bêtes de chaque espèce), fermier (récolte ce qui est mûr et replante). Le butin va dans son sac ; plein aux deux tiers, elle va le vider dans le coffre ou le tonneau le plus proche.
+- **Initiative : elle apprend de toi.** Elle regarde ce que tu fais (bois, mine, chasse, champs, combat, arc, prises de risque) et fait d'elle-même ton activité favorite. Si tu joues à l'arc, elle devient garde du corps ; si tu prends souvent des risques, elle te soigne plus tôt. Le menu affiche ce qu'elle a observé.
+- **Niveaux** (jusqu'à 30) : elle gagne de l'expérience en combattant et en travaillant : plus de vie et de dégâts.
+- **Voyage** : quand tu montes sur un dragon ou une monture, elle se replie dans le Ligavox et réapparaît quand tu poses le pied à terre.
+- Tout le code est un socle commun (`compagnon/`) prévu pour les futurs compagnons de la guilde : voir `COMPAGNONS.md`.
