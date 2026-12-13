@@ -1316,6 +1316,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Poterie de la reine des tortues** : grande amphore turquoise et or, tortues couronnées, frise de carapaces, couvercle à couronne, anses à tête de tortue.
 - Ces blocs s'affichent maintenant en 3D dans l'inventaire et en main. Fichiers générés par `outils/poteries/fabriquer.py`.
 - **Pousse de palmier** : nouvelle texture (noix de coco, petit tronc annelé, palmes), `outils/poteries/pousse_palmier.py`.
+
 ## Armure papillon : le vol s'arrête quand on l'enlève
 
 - Avant, on gardait le vol même après avoir retiré l'armure papillon ou mis une autre armure. Maintenant, le vol disparaît dès que les 4 pièces ne sont plus portées (sauf en créatif). Les sorts de vol du grimoire ne sont pas touchés.
