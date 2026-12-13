@@ -98,7 +98,7 @@ public class ChampScreen extends Screen {
 		addButton(new LemopeButton(rx, y0 + 52, 78, 14, "Laisser vide", LemopeButton.Style.SECONDAIRE, T, b -> appliquer(TotemEntity.LAISSER_VIDE)));
 		addButton(new LemopeButton(rx + 82, y0 + 52, 78, 14, "Croisement", LemopeButton.Style.SECONDAIRE, T, b -> appliquer(TotemEntity.CROISEMENT)));
 		addButton(new LemopeButton(rx, y0 + 68, 78, 14, "Croisement auto", LemopeButton.Style.SECONDAIRE, T,
-				b -> appliquer(TotemEntity.CROISEMENT_AUTO)));
+				b -> damier()));
 		addButton(new LemopeButton(rx + 82, y0 + 68, 78, 14, "Sur tuteur", LemopeButton.Style.SECONDAIRE, T, b -> surTuteur()));
 		invoquer = addButton(new LemopeButton(rx, y0 + 196, 78, 16, "Invoquer", LemopeButton.Style.PRINCIPAL, T,
 				b -> ChampReseau.envoyerAction(champ.totem, ChampReseau.INVOQUER)));
@@ -195,7 +195,7 @@ public class ChampScreen extends Screen {
 		}
 		Map<String, List<Integer>> parPlan = new HashMap<>();
 		for (int i : ok) {
-			String g = champ.plans[i].startsWith(TotemEntity.SUR_TUTEUR) ? champ.plans[i].substring(TotemEntity.SUR_TUTEUR.length()) : champ.plans[i];
+			String g = sansPrefixe(champ.plans[i]);
 			String p = mettre ? TotemEntity.SUR_TUTEUR + g : g;
 			champ.plans[i] = p;
 			parPlan.computeIfAbsent(p, k -> new ArrayList<>()).add(i);
@@ -203,6 +203,55 @@ public class ChampScreen extends Screen {
 		for (Map.Entry<String, List<Integer>> e : parPlan.entrySet())
 			ChampReseau.envoyerPlan(champ.totem, e.getValue().stream().mapToInt(Integer::intValue).toArray(), e.getKey());
 		dire(mettre ? "§a" + ok.size() + " case(s) : la plante poussera sur un tuteur." : "§a" + ok.size() + " case(s) : sans tuteur.");
+	}
+
+	/**
+	 * Croisement auto en damier (retour du 13 decembre au soir) : sur les cases choisies qui ont une graine,
+	 * une case sur deux devient un tuteur croise (O) et les autres des parents (X) :
+	 * |O|X|O| / |X|O|X| / |O|X|O|. Les O donnent des pousses, les X sont remplaces par la meilleure graine obtenue.
+	 * Un second clic remet la graine simple.
+	 */
+	private void damier() {
+		int[] s = selection();
+		if (s.length == 0) {
+			dire("§cSélectionne d'abord des cases dans la grille.");
+			return;
+		}
+		String graine = null;
+		boolean deja = true;
+		int minC = N, minL = N;
+		for (int i : s) {
+			String p = champ.plans[i] == null ? "" : champ.plans[i];
+			if (graine == null && item(p) != null)
+				graine = sansPrefixe(p);
+			if (!p.startsWith(TotemEntity.DAMIER_O) && !p.startsWith(TotemEntity.DAMIER_X))
+				deja = false;
+			minC = Math.min(minC, i % N);
+			minL = Math.min(minL, i / N);
+		}
+		if (graine == null) {
+			dire("§cChoisis d'abord sur ces cases la graine à améliorer, puis clique sur Croisement auto.");
+			return;
+		}
+		Map<String, List<Integer>> parPlan = new HashMap<>();
+		for (int i : s) {
+			String p = deja ? graine : ((i % N - minC) + (i / N - minL)) % 2 == 0 ? TotemEntity.DAMIER_O + graine : TotemEntity.DAMIER_X + graine;
+			champ.plans[i] = p;
+			parPlan.computeIfAbsent(p, k -> new ArrayList<>()).add(i);
+		}
+		for (Map.Entry<String, List<Integer>> e : parPlan.entrySet())
+			ChampReseau.envoyerPlan(champ.totem, e.getValue().stream().mapToInt(Integer::intValue).toArray(), e.getKey());
+		dire(deja ? "§aDamier retiré : les cases gardent la graine." : "§aDamier : tuteurs croisés (O) et parents (X) en alternance.");
+	}
+
+	/** La graine d'un plan, sans « t: », « xo: » ni « xp: ». */
+	private static String sansPrefixe(String id) {
+		if (id == null)
+			return null;
+		for (String pre : new String[]{TotemEntity.SUR_TUTEUR, TotemEntity.DAMIER_O, TotemEntity.DAMIER_X})
+			if (id.startsWith(pre))
+				return id.substring(pre.length());
+		return id;
 	}
 
 	/** Le plan des cases sélectionnées devient ce qui y pousse déjà. */
@@ -226,8 +275,7 @@ public class ChampScreen extends Screen {
 	}
 
 	private static Item item(String id) {
-		if (id != null && id.startsWith(TotemEntity.SUR_TUTEUR))
-			id = id.substring(TotemEntity.SUR_TUTEUR.length());
+		id = sansPrefixe(id);
 		if (id == null || id.isEmpty() || id.indexOf(':') < 0)
 			return null;
 		Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
@@ -245,10 +293,14 @@ public class ChampScreen extends Screen {
 			case TotemEntity.CROISEMENT :
 				return "tuteur croisé";
 			case TotemEntity.CROISEMENT_AUTO :
-				return "croisement auto (il plante lui-même les parents sur les cases libres autour)";
+				return "tuteur croisé";
 		}
 		Item it = item(plan);
 		String nom = it == null ? plan : new ItemStack(it).getDisplayName().getString();
+		if (plan.startsWith(TotemEntity.DAMIER_O))
+			return "damier O : tuteur croisé pour améliorer " + nom;
+		if (plan.startsWith(TotemEntity.DAMIER_X))
+			return "damier X : " + nom + " (remplacé par la meilleure graine)";
 		return plan.startsWith(TotemEntity.SUR_TUTEUR) ? nom + " (sur tuteur)" : nom;
 	}
 
@@ -474,7 +526,8 @@ public class ChampScreen extends Screen {
 		int bord = plan.isEmpty() ? 0xFF1A1410
 				: plan.equals(TotemEntity.NE_PAS_TOUCHER) ? 0xFF8A8A8A
 						: plan.equals(TotemEntity.LAISSER_VIDE) ? 0xFFE04848 : plan.equals(TotemEntity.CROISEMENT) ? 0xFFB060F0
-								: plan.equals(TotemEntity.CROISEMENT_AUTO) ? 0xFFF060C0 : plan.startsWith(TotemEntity.SUR_TUTEUR) ? 0xFF4AE0A0 : 0xFF4AA8FF;
+								: plan.equals(TotemEntity.CROISEMENT_AUTO) || plan.startsWith(TotemEntity.DAMIER_O) ? 0xFFF060C0
+										: plan.startsWith(TotemEntity.DAMIER_X) ? 0xFFF0A040 : plan.startsWith(TotemEntity.SUR_TUTEUR) ? 0xFF4AE0A0 : 0xFF4AA8FF;
 		LemopeUI.rect(ms, x, y, C, C, bord);
 		LemopeUI.rect(ms, x + 1, y + 1, C - 2, C - 2, fond);
 		if (e == ChampReseau.TERRE || e == ChampReseau.POUSSE || e == ChampReseau.MURE) // sillons
@@ -493,7 +546,8 @@ public class ChampScreen extends Screen {
 			font.drawString(ms, "∅", x + C - 7, y + C - 9, 0xFFFF6060);
 		// la graine voulue, en petit dans le coin (si ce n'est pas déjà elle qui pousse)
 		Item voulue = item(plan);
-		if ((plan.equals(TotemEntity.CROISEMENT) || plan.equals(TotemEntity.CROISEMENT_AUTO)) && e != ChampReseau.TUTEUR_CROISE)
+		if ((plan.equals(TotemEntity.CROISEMENT) || plan.equals(TotemEntity.CROISEMENT_AUTO) || plan.startsWith(TotemEntity.DAMIER_O))
+				&& e != ChampReseau.TUTEUR_CROISE)
 			voulue = item("lemopemodv2:tuteur");
 		if (voulue != null && voulue != it) {
 			RenderSystem.pushMatrix();

@@ -1487,3 +1487,23 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Niveaux** (jusqu'à 30) : elle gagne de l'expérience en combattant et en travaillant : plus de vie et de dégâts.
 - **Voyage** : quand tu montes sur un dragon ou une monture, elle se replie dans le Ligavox et réapparaît quand tu poses le pied à terre.
 - Tout le code est un socle commun (`compagnon/`) prévu pour les futurs compagnons de la guilde : voir `COMPAGNONS.md`.
+## Arc de la Sylve : jauge en petit anneau (retour du 13 décembre au soir)
+
+- La barre sous le viseur est remplacée par un **petit anneau** (11 pixels) placé **à droite de la barre d'objets**, loin de la visée. Il se remplit dans le sens des aiguilles d'une montre, pâlit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer.
+## Fermier squelette : croisement auto en damier (retour du 13 décembre au soir)
+
+- **Croisement auto** fonctionne maintenant en damier : on choisit des cases et une graine, puis le bouton. Une case sur deux devient un **tuteur croisé (O, bord rose)**, les autres des **parents (X, bord orange)** : |O|X|O| / |X|O|X| / |O|X|O|.
+- Les O donnent des pousses : le fermier les cueille entières (graines et qualités). Dès qu'il a une graine **meilleure** (vigueur + récolte + résistance) que la plante d'un X, il arrache ce X et le resème avec la meilleure graine. Le champ s'améliore tout seul.
+- Quand il sème une graine choisie, le fermier prend toujours celle qui a les meilleures qualités. Un second clic sur Croisement auto remet la graine simple.
+- Page « Croisement auto » ajoutée au guide (Compagnons).
+## Elfes : le cercle des offrandes (retour du 13 décembre au soir)
+
+- L'autel n'est plus un bassin au sol : c'est une **vasque sur une colonne** de pierre moussue, au centre d'une **structure à motif** (comme le portail de l'End). Vu de dessus : 8 fleurs autour de l'autel, une couronne de briques moussues avec une brique sculptée au milieu de chaque côté, et une colonne de 2 bûches dans chaque coin. Le guide montre le plan en image.
+- Tant que le cercle n'est pas entier, l'autel fume et dit ce qui manque. Entier, des lueurs montent de la vasque.
+- On peut toujours jeter les offrandes (touche Q) dans la vasque ou les poser au clic droit (Maj = toute la pile).
+- Correction : le collecteur de sève avait perdu son clic droit (la fiole ne se remplissait plus). Il remarche.
+## Textures refaites : laine verdoyante, portail d'ortie, bois de cerisier (retour du 13 décembre au soir)
+
+- **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
+- **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
+- **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.

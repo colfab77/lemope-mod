@@ -167,6 +167,13 @@
       ]
     },
     {
+      "titre": "Croisement auto",
+      "texte": [
+        "Choisis des cases et une graine, puis Croisement auto : un damier de tuteurs croisés (O) et de parents (X).",
+        "Les O donnent de meilleures pousses. Le fermier remplace chaque X par la meilleure graine obtenue."
+      ]
+    },
+    {
       "titre": "Char squelettique",
       "texte": "Invoque-le, puis clic droit pour monter. Le char fonce droit devant.",
       "mob": "charsquelettique"

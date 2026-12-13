@@ -41,7 +41,7 @@
     },
     {
       "titre": "La sève de l'arc",
-      "texte": "L'arc tire des flèches de lumière : plus besoin de flèches.\nChaque tir coûte de la sève (4, +2 par glyphe) : la jauge sous le viseur montre ce qui reste. Elle remonte seule, plus vite au soleil et en forêt.",
+      "texte": "L'arc tire des flèches de lumière : plus besoin de flèches.\nChaque tir coûte de la sève (4, +2 par glyphe) : le petit anneau à droite de la barre d'objets montre ce qui reste. Elle remonte seule, plus vite au soleil et en forêt.",
       "objets": [
         "arc_sylve"
       ]
@@ -55,8 +55,13 @@
       ]
     },
     {
-      "titre": "Le portail des offrandes",
-      "texte": "Pose l'autel au sol. Entoure-le de 4 briques de pierre moussues (côtés) et de 4 bûches (coins).\nEntier, il s'éveille.",
+      "titre": "Le cercle des offrandes",
+      "texte": "L'autel au centre, au sol. Autour : 8 fleurs, puis une couronne de briques moussues et sculptées, et 4 colonnes de 2 bûches.",
+      "image": "lemopemodv2:textures/guide/cercle_offrandes.png"
+    },
+    {
+      "titre": "Fabriquer l'autel",
+      "texte": "Entier, le cercle s'éveille : des lueurs montent de la vasque.",
       "craft": "autel_offrandes",
       "ancres": [
         "autel_offrandes"
@@ -64,7 +69,7 @@
     },
     {
       "titre": "Offrir aux elfes",
-      "texte": "Jette (touche Q) ou pose tes offrandes dans le bassin.\nSève : 4. Miel : 3. Fruit doré : 6.\nFleur, plante, graine, fruit, récolte : 1.\nÀ 32 de faveur, un trésor jaillit.",
+      "texte": "Jette (touche Q) ou pose tes offrandes dans la vasque.\nSève : 4. Miel : 3. Fruit doré : 6.\nFleur, plante, graine, fruit, récolte : 1.\nÀ 32 de faveur, un trésor jaillit.",
       "objets": [
         "autel_offrandes",
         "seve_chene"
