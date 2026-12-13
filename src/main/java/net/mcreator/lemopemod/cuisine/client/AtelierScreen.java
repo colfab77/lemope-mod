@@ -226,7 +226,7 @@ public class AtelierScreen extends Screen {
 			LemopeUI.rect(ms, rx + 1, ry + 1, 20, 20, T.slotBg);
 			itemRenderer.renderItemAndEffectIntoGUI(out, rx + 3, ry + 3);
 			itemRenderer.renderItemOverlayIntoGUI(font, out, rx + 3, ry + 3, null);
-			LemopeUI.text(ms, font, font.trimStringToWidth(out.getDisplayName(), W - 200).getString(), rx + 28, ry + 2, T.text);
+			LemopeUI.text(ms, font, couper(out.getDisplayName().getString(), W - 200), rx + 28, ry + 2, T.text);
 			int n = possibles(choisi);
 			LemopeUI.small(ms, font, n > 0 ? "Tu peux en faire " + n : "Il manque des ingrédients", rx + 28, ry + 13, n > 0 ? 0xFF7CE060 : 0xFFE07060);
 			int y = ry + 30;
@@ -238,7 +238,7 @@ public class AtelierScreen extends Screen {
 				boolean ok = b.a >= b.faut;
 				LemopeUI.rect(ms, rx, y, 18, 18, ok ? 0xFF2E5A2A : 0xFF5A2A2A);
 				itemRenderer.renderItemAndEffectIntoGUI(ic, rx + 1, y + 1);
-				LemopeUI.text(ms, font, font.trimStringToWidth(ic.getDisplayName(), 100).getString(), rx + 22, y + 1, T.text);
+				LemopeUI.text(ms, font, couper(ic.getDisplayName().getString(), 100), rx + 22, y + 1, T.text);
 				LemopeUI.small(ms, font, b.a + " / " + b.faut, rx + 22, y + 10, ok ? 0xFF7CE060 : 0xFFE07060);
 				y += 20;
 			}
@@ -247,6 +247,14 @@ public class AtelierScreen extends Screen {
 		int i = platSous(mx, my);
 		if (i >= 0)
 			renderTooltip(ms, plats.get(i).getRecipeOutput(), mx, my);
+	}
+
+	private String couper(String t, int largeur) {
+		if (font.getStringWidth(t) <= largeur)
+			return t;
+		while (t.length() > 1 && font.getStringWidth(t + "…") > largeur)
+			t = t.substring(0, t.length() - 1);
+		return t + "…";
 	}
 
 	@Override
