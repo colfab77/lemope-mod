@@ -1488,3 +1488,8 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Tant que le cercle n'est pas entier, l'autel fume et dit ce qui manque. Entier, des lueurs montent de la vasque.
 - On peut toujours jeter les offrandes (touche Q) dans la vasque ou les poser au clic droit (Maj = toute la pile).
 - Correction : le collecteur de sève avait perdu son clic droit (la fiole ne se remplissait plus). Il remarche.
+## Textures refaites : laine verdoyante, portail d'ortie, bois de cerisier (retour du 13 décembre au soir)
+
+- **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
+- **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
+- **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.
