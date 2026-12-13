@@ -20,18 +20,26 @@ import anim_aetheria
 FOND = (52, 56, 66)
 TXT = (240, 214, 150)
 dense2.FIN.update({'a_gear': 4, 'a_lace': 4, 'a_eye': 6, 'a_hair': 3})
+ARMURE = ('armure_torse', 'armure_bras_l', 'armure_bras_r', 'armure_avbras_l', 'armure_avbras_r', 'armure_bassin',
+          'armure_tibia_l', 'armure_tibia_r', 'armure_pied_l', 'armure_pied_r')
 ARMEE = ('poignees',)
 PAISIBLE = ('arme', 'arme_g')
+TENUE = {'v': 'cuivre'}
 
 
-def peint(m, tenue='atelier'):
+def _cache(c):
+    return tuple(c) + (() if TENUE['v'] == 'cuivre' else ARMURE)
+
+
+def peint(m, tenue='cuivre'):
+    TENUE['v'] = tenue
     W, H, pl = dense2.pack(m)
     MA.variante(tenue)
     return texture.paint(m, W, H, pl)
 
 
 def quads(m, pose=None, cacher=PAISIBLE):
-    ids = {id(c) for b in cacher for c in m.by_name[b].cubes}
+    ids = {id(c) for b in _cache(cacher) for c in m.by_name[b].cubes}
     return [(v, uv, 0) for v, uv, c in geo.world_quads(m, pose) if id(c) not in ids]
 
 
@@ -45,7 +53,7 @@ def sauver(o, dossier, nom):
     print('->', f)
 
 
-def vues(dossier, tenue='atelier'):
+def vues(dossier, tenue='cuivre'):
     m = aetheria.build()
     img, gl = peint(m, tenue)
     q = quads(m)
@@ -57,7 +65,8 @@ def vues(dossier, tenue='atelier'):
     sauver(o, dossier, 'aetheria_vues_%s' % tenue)
 
 
-def portrait(dossier, tenue='atelier'):
+
+def portrait(dossier, tenue='cuivre'):
     m = aetheria.build()
     img, gl = peint(m, tenue)
     q = quads(m)
@@ -76,16 +85,16 @@ def portrait(dossier, tenue='atelier'):
 
 def tenues(dossier):
     m = aetheria.build()
-    o = Image.new('RGB', (520 * 2, 820), FOND)
+    o = Image.new('RGB', (520 * 3, 820), FOND)
     for i, t in enumerate(MA.ORDRE):
         img, gl = peint(m, t)
         im = render(quads(m), [img], (520, 820), 30, -7, glow_textures=[gl], bg=FOND)[0]
-        titre(im, 'Tenue : %s' % ("d'atelier (dessin)" if t == 'atelier' else 'de generale (combat)'))
+        titre(im, 'Tenue : %s' % {'atelier': "d'atelier", 'generale': 'de generale', 'cuivre': 'dame de cuivre'}[t])
         o.paste(im, (i * 520, 0))
     sauver(o, dossier, 'aetheria_tenues')
 
 
-def poses(dossier, liste, nom, tenue='atelier', yaw=35):
+def poses(dossier, liste, nom, tenue='cuivre', yaw=35):
     m = aetheria.build()
     img, gl = peint(m, tenue)
     A = anim_aetheria.build()
@@ -105,9 +114,9 @@ def poses(dossier, liste, nom, tenue='atelier', yaw=35):
 
 
 VIE = [('idle', 1.5, False, 'Repos (main sur la hanche)'), ('walk', 0.25, False, 'Marche'), ('analyse', 1.2, False, 'Analyse (scan des iris)'),
-       ('attente', 1.0, False, 'Attend tes ordres'), ('salut', 1.0, True, 'Salut a la rapiere')]
+       ('faction', 1.0, True, 'Tient la position'), ('veille', 0.5, False, 'Desactivee (a genoux)'), ('salut', 1.0, True, 'Salut a la rapiere')]
 COMBAT = [('garde', 0.5, True, 'En garde (deux rapieres)'), ('attack', 0.22, True, 'Estocade droite'), ('attack', 0.5, True, 'Revers gauche'),
-          ('fente', 0.35, True, 'Fente (botte rapide)'), ('death', 1.4, False, 'Hors service')]
+          ('fente', 0.35, True, 'Fente (botte rapide)'), ('death', 1.0, False, 'Hors service')]
 
 if __name__ == '__main__':
     d = sys.argv[1]
