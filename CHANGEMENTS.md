@@ -1387,3 +1387,10 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - Le **saké** (ancien objet de la tribu des tortues) devient un **alcool comme les autres** : nouvelle bouteille blanche à étiquette rouge, se brasse à la cuve (3 riz), vieillit au tonneau de garde (vieux, légendaire), fait monter l'ivresse et rend une bouteille en verre. Effet : Respiration aquatique (2 min) et Célérité (1 min). Les tortues le vendent toujours, les nains le rachètent 3 pépites.
 - La **cuve de brassage** remplit aussi la **Bouteille vide** du mod (en plus des bouteilles en verre et des fioles vides).
+
+## Autel des offrandes : portail au sol (retour du 13 décembre)
+
+- L'autel devient un **portail au sol** : un bassin plat de pierre moussue, à entourer de **4 briques de pierre moussues** (côtés, la pierre taillée ou la pierre moussue marchent aussi) et de **4 bûches** (coins). Tant qu'il n'est pas entier, il fume et dit ce qui manque ; entier, des lueurs montent.
+- On peut maintenant **jeter les offrandes** dedans (touche Q) : la faveur va à celui qui les a jetées. Le clic droit marche toujours.
+- **Toutes les plantes sont acceptées** (1 point) : lavande, sauge, ortie, mandragore, menthe… toutes les plantes et graines du mod et de Minecraft, les feuilles, les nénuphars, etc.
+- 2 pages dans le chapitre « Elfes de la Sylve » du guide.

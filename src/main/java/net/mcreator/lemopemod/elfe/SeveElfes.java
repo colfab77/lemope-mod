@@ -32,6 +32,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.item.BlockItem;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.SoundType;
@@ -186,25 +188,43 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public ActionResultType onBlockActivated(BlockState s, World w, BlockPos pos, PlayerEntity j, Hand main, BlockRayTraceResult hit) {
 			ItemStack tenu = j.getHeldItem(main);
-			if (s.get(NIVEAU) < 3) {
-				if (!w.isRemote)
-					j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "La sève coule... (" + s.get(NIVEAU) + " / 3)"), true);
-				return ActionResultType.func_233537_a_(w.isRemote);
+			int v = valeur(tenu);
+			if (w.isRemote)
+				return ActionResultType.SUCCESS;
+			String manque = manque(w, pos);
+			if (manque != null) {
+				j.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Le portail des offrandes n'est pas fini : il manque " + manque + "."),
+						true);
+				return ActionResultType.SUCCESS;
 			}
-			if (tenu.getItem() != Items.GLASS_BOTTLE) {
-				if (!w.isRemote)
-					j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Plein ! Prends une fiole vide pour recueillir la sève."), true);
-				return ActionResultType.func_233537_a_(w.isRemote);
+			if (v == 0) {
+				j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Faveur des elfes : " + j.getPersistentData().getInt(CLE) + " / "
+						+ SEUIL + TextFormatting.GRAY + " (jette ou pose sèves, fleurs, plantes, fruits, récoltes)"), true);
+				return ActionResultType.SUCCESS;
 			}
-			if (!w.isRemote) {
-				Item seve = seveDe(w.getBlockState(buche(s, pos)));
-				if (!j.abilities.isCreativeMode)
-					tenu.shrink(1);
-				donner(j, new ItemStack(seve));
-				w.setBlockState(pos, s.with(NIVEAU, 0), 3);
-				w.playSound(null, pos, SoundEvents.ITEM_BOTTLE_FILL, SoundCategory.BLOCKS, 1F, 1F);
-			}
-			return ActionResultType.func_233537_a_(w.isRemote);
+			int n = j.isSneaking() ? tenu.getCount() : 1;
+			if (!j.abilities.isCreativeMode)
+				tenu.shrink(n);
+			offrir((ServerWorld) w, pos, j, v * n);
+			return ActionResultType.SUCCESS;
+		}
+
+		/** Les offrandes jetees (touche Q) dans le bassin : la faveur va a celui qui les a jetees. */
+		@Override
+		public void onEntityCollision(BlockState s, World w, BlockPos pos, Entity e) {
+			if (w.isRemote || !(e instanceof ItemEntity) || !e.isAlive() || e.ticksExisted < 10)
+				return;
+			ItemEntity it = (ItemEntity) e;
+			if (it.getPersistentData().getBoolean("lemope_tresor") || it.getThrowerId() == null)
+				return;
+			ItemStack st = it.getItem();
+			int v = valeur(st);
+			PlayerEntity j = w.getPlayerByUuid(it.getThrowerId());
+			if (v == 0 || j == null || manque(w, pos) != null)
+				return;
+			int points = v * st.getCount();
+			it.remove();
+			offrir((ServerWorld) w, pos, j, points);
 		}
 
 		@Override
@@ -247,7 +267,71 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		if (i.isFood() && i.getFood() != null && !i.getFood().isMeat() && i != Items.ROTTEN_FLESH && i != Items.SPIDER_EYE
 				&& i != Items.POISONOUS_POTATO)
 			return 1;
-		return 0;
+		return plante(i) ? 1 : 0;
+	}
+
+	/** Toutes les plantes et graines : celles du mod (lavande, sauge, ortie...) et celles de Minecraft (retour du 13 decembre). */
+	static boolean plante(Item i) {
+		if (net.mcreator.lemopemod.invocation.GoalFermier.estGraine(i))
+			return true;
+		for (net.mcreator.lemopemod.agriculture.Espece e : net.mcreator.lemopemod.agriculture.Espece.values())
+			if (e.produit() == i || e.graine() == i)
+				return true;
+		net.minecraft.util.ResourceLocation id = i.getRegistryName();
+		if (id == null)
+			return false;
+		for (String[] a : net.mcreator.lemopemod.agriculture.Croisements.ANCIENNES)
+			if (id.getPath().equals(a[0]))
+				return true;
+		return i == Items.NETHER_WART || i == Items.KELP || i == Items.SEAGRASS || i == Items.VINE || i == Items.LILY_PAD || i == Items.CACTUS
+				|| i.isIn(ItemTags.LEAVES);
+	}
+
+	/**
+	 * Le portail des offrandes : l'autel au centre, 4 briques de pierre moussues sur les cotes et 4 buches dans les coins,
+	 * au meme niveau. Renvoie ce qui manque, ou null si tout y est.
+	 */
+	static String manque(World w, BlockPos pos) {
+		int cotes = 0, coins = 0;
+		for (int dx = -1; dx <= 1; dx++)
+			for (int dz = -1; dz <= 1; dz++) {
+				if (dx == 0 && dz == 0)
+					continue;
+				BlockState b = w.getBlockState(pos.add(dx, 0, dz));
+				if (dx != 0 && dz != 0) {
+					if (b.isIn(BlockTags.LOGS))
+						coins++;
+				} else if (b.getBlock() == Blocks.MOSSY_STONE_BRICKS || b.getBlock() == Blocks.CHISELED_STONE_BRICKS
+						|| b.getBlock() == Blocks.MOSSY_COBBLESTONE)
+					cotes++;
+			}
+		if (cotes == 4 && coins == 4)
+			return null;
+		return (4 - cotes) + " brique(s) de pierre moussue sur les côtés, " + (4 - coins) + " bûche(s) dans les coins";
+	}
+
+	/** Une offrande arrive (main ou jetee) : la faveur monte, et les tresors tombent. */
+	static void offrir(ServerWorld sw, BlockPos pos, PlayerEntity j, int points) {
+		int faveur = j.getPersistentData().getInt(CLE) + points;
+		sw.spawnParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 6 + Math.min(20, points), 0.4, 0.2, 0.4, 0);
+		sw.playSound(null, pos, SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.BLOCKS, 1F, 1.2F);
+		int tresors = 0;
+		while (faveur >= SEUIL && tresors < 8) {
+			faveur -= SEUIL;
+			tresors++;
+			ItemEntity e = new ItemEntity(sw, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, tirer(sw.rand));
+			e.setMotion(0, 0.35, 0);
+			e.setPickupDelay(30);
+			e.getPersistentData().putBoolean("lemope_tresor", true); // ne retombe pas dans l'autel
+			sw.addEntity(e);
+		}
+		if (tresors > 0) {
+			sw.spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 40, 0.4, 0.5, 0.4, 0.3);
+			sw.playSound(null, pos, SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.BLOCKS, 1F, 1.3F);
+			j.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Les elfes te remercient : un trésor apparaît !"), true);
+		} else
+			j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Faveur des elfes : " + faveur + " / " + SEUIL), true);
+		j.getPersistentData().putInt(CLE, faveur);
 	}
 
 	private static ItemStack tirer(Random r) {
@@ -270,8 +354,7 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 
 	/** Bassin de pierre moussue aux racines lumineuses. Clic droit avec une offrande ; Maj + clic = toute la pile. */
 	public static class AutelOffrandes extends Block {
-		private static final VoxelShape FORME = VoxelShapes.or(Block.makeCuboidShape(2, 0, 2, 14, 4, 14), Block.makeCuboidShape(4, 4, 4, 12, 9, 12),
-				Block.makeCuboidShape(1, 9, 1, 15, 13, 15));
+		private static final VoxelShape FORME = Block.makeCuboidShape(0, 0, 0, 16, 3, 16);
 
 		public AutelOffrandes() {
 			super(Block.Properties.create(Material.ROCK).hardnessAndResistance(3F, 8F).sound(SoundType.STONE).setLightLevel(s -> 9).notSolid()
@@ -323,9 +406,13 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public void animateTick(BlockState s, World w, BlockPos pos, Random r) {
-			if (r.nextInt(2) == 0)
-				w.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.3 + r.nextDouble() * 0.4, pos.getY() + 0.9, pos.getZ() + 0.3 + r.nextDouble() * 0.4,
-						0, 0.03, 0);
+			// le portail ne s'eveille que quand il est entier
+			if (manque(w, pos) == null)
+				for (int k = 0; k < 2; k++)
+					w.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.15 + r.nextDouble() * 0.7, pos.getY() + 0.2, pos.getZ() + 0.15 + r.nextDouble() * 0.7,
+							0, 0.04, 0);
+			else if (r.nextInt(4) == 0)
+				w.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 0, 0.02, 0);
 		}
 
 		@Override
