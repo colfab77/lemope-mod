@@ -1376,5 +1376,15 @@
   "block.lemopemodv2.paratonnerre": "Paratonnerre",
   "block.lemopemodv2.gouttiere_cuivre": "Gouttière de cuivre",
   "block.lemopemodv2.plaque_cuivre": "Plaque de cuisson en cuivre",
-  "block.lemopemodv2.autel_sylve": "Autel de la Sylve"
+  "block.lemopemodv2.autel_sylve": "Autel de la Sylve",
+  "item.lemopemodv2.seve_chene": "Sève de chêne",
+  "item.lemopemodv2.seve_bouleau": "Sirop de bouleau",
+  "item.lemopemodv2.resine_sapin": "Résine de sapin",
+  "item.lemopemodv2.latex_acajou": "Latex d'acajou",
+  "item.lemopemodv2.gomme_acacia": "Gomme d'acacia",
+  "item.lemopemodv2.seve_chene_noir": "Sève de chêne noir",
+  "item.lemopemodv2.seve_carmin": "Sève carmin",
+  "item.lemopemodv2.seve_biscornue": "Sève biscornue",
+  "block.lemopemodv2.collecteur_seve": "Collecteur de sève",
+  "block.lemopemodv2.autel_offrandes": "Autel des offrandes"
 }

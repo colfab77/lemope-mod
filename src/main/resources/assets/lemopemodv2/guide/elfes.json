@@ -36,6 +36,32 @@
       "ancres": [
         "glyphe_vierge"
       ]
+    },
+    {
+      "titre": "Le collecteur de sève",
+      "texte": "Pose-le sur le flanc d'une bûche : il se remplit seul (7 min).\nPlein : clic droit avec une fiole vide.\nChaque bois donne sa sève.",
+      "craft": "collecteur_seve",
+      "ancres": [
+        "collecteur_seve"
+      ]
+    },
+    {
+      "titre": "Les sèves",
+      "texte": "Chêne : régénération.\nBouleau : sirop, nourrit + célérité.\nSapin : résistance.\nAcajou : saut.\nAcacia : vitesse.\nChêne noir : vision nocturne.\nCarmin : résistance au feu.\nBiscornu : chute lente.",
+      "objets": [
+        "seve_chene",
+        "seve_bouleau",
+        "resine_sapin",
+        "latex_acajou"
+      ]
+    },
+    {
+      "titre": "L'autel des offrandes",
+      "texte": "Clic droit avec une offrande (Maj : toute la pile).\nSève 4, miel 3, fruit doré 6, fleur ou récolte 1.\nÀ 32 de faveur : un trésor des elfes !",
+      "craft": "autel_offrandes",
+      "ancres": [
+        "autel_offrandes"
+      ]
     }
   ]
 }
