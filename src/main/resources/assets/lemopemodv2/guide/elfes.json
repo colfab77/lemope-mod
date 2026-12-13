@@ -41,7 +41,7 @@
     },
     {
       "titre": "La sève de l'arc",
-      "texte": "L'arc tire des flèches de lumière : plus besoin de flèches.\nChaque tir coûte de la sève (4, +2 par glyphe) : la jauge sous le viseur montre ce qui reste. Elle remonte seule, plus vite au soleil et en forêt.",
+      "texte": "L'arc tire des flèches de lumière : plus besoin de flèches.\nChaque tir coûte de la sève (4, +2 par glyphe) : le petit anneau à droite de la barre d'objets montre ce qui reste. Elle remonte seule, plus vite au soleil et en forêt.",
       "objets": [
         "arc_sylve"
       ]

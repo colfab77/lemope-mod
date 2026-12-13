@@ -1472,3 +1472,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Suppression de code mort, sans effet en jeu : 42 anciennes procédures jamais appelées, 48 fichiers vides, 2 écrans de commerce jamais ouverts (empereur squelette 2 et 3), 3 variables MoveX/Y/Z jamais lues.
 - Nouvel outil `outils/Differe.java` pour lancer une action « dans N ticks » proprement (remplace l'astuce MCreator d'un écouteur par attente).
 - Le rapport complet et les choix à faire sont dans `a_faire/audit_mcreator.md` (dossier du projet).
+
+## Arc de la Sylve : jauge en petit anneau (retour du 13 décembre au soir)
+
+- La barre sous le viseur est remplacée par un **petit anneau** (11 pixels) placé **à droite de la barre d'objets**, loin de la visée. Il se remplit dans le sens des aiguilles d'une montre, pâlit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer.

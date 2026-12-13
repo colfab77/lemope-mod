@@ -15,20 +15,22 @@ import net.mcreator.lemopemod.elfe.ArcsSylve;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 /**
- * Jauge de seve de l'Arc de la Sylve (retour du 13 decembre : « un HUD discret et propre » a la place du gros message).
- * Une fine barre verte sous le viseur, seulement quand on tient l'arc : la seve restante, un trait par tir possible.
- * Elle palit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer.
+ * Jauge de seve de l'Arc de la Sylve, en petit anneau (retour du 13 decembre au soir : « un rond, beaucoup plus petit,
+ * a un endroit plus discret »). Elle se place a droite de la barre d'objets, loin du viseur, seulement quand on tient l'arc.
+ * L'anneau se remplit dans le sens des aiguilles d'une montre depuis le haut, palit quand l'arc est plein
+ * et devient rouge quand il ne reste plus de quoi tirer.
  */
 @Mod.EventBusSubscriber(modid = "lemopemodv2", value = Dist.CLIENT)
 public final class JaugeSeve {
-	private static final int L = 41, H = 3;
+	private static final float R_EXT = 4.6f, R_INT = 2.6f;
+	private static final int D = 11;
 
 	private JaugeSeve() {
 	}
 
 	@SubscribeEvent
 	public static void dessiner(RenderGameOverlayEvent.Post e) {
-		if (e.getType() != RenderGameOverlayEvent.ElementType.CROSSHAIRS)
+		if (e.getType() != RenderGameOverlayEvent.ElementType.ALL)
 			return;
 		Minecraft mc = Minecraft.getInstance();
 		PlayerEntity p = mc.player;
@@ -40,18 +42,25 @@ public final class JaugeSeve {
 			return;
 		int seve = ArcsSylve.ArcSylveItem.seve(arc), max = ArcsSylve.ArcSylveItem.SEVE_MAX, cout = ArcsSylve.ArcSylveItem.cout(arc);
 		MatrixStack ms = e.getMatrixStack();
-		int x = e.getWindow().getScaledWidth() / 2 - L / 2, y = e.getWindow().getScaledHeight() / 2 + 10;
+		// a droite de la barre d'objets, apres la place de l'indicateur d'attaque
+		int x0 = e.getWindow().getScaledWidth() / 2 + 91 + 28, y0 = e.getWindow().getScaledHeight() - 16;
 		boolean plein = seve >= max, vide = seve < cout;
-		int a = plein ? 0x60 : 0xC0; // pale quand l'arc est plein
-		AbstractGui.fill(ms, x - 1, y - 1, x + L + 1, y + H + 1, (a << 24) | 0x101810);
-		int rempli = Math.round(L * seve / (float) max);
+		int a = plein ? 0x50 : 0xB0;
 		int couleur = vide ? 0xD04A3A : 0x6FE04A;
-		AbstractGui.fill(ms, x, y, x + rempli, y + H, (a << 24) | couleur);
-		AbstractGui.fill(ms, x, y, x + rempli, y + 1, (a << 24) | (vide ? 0xF08070 : 0xB8F8A0)); // reflet
-		// un petit trait sombre a chaque tir possible
-		for (int s = cout; s < seve && cout > 0; s += cout) {
-			int tx = x + Math.round(L * s / (float) max);
-			AbstractGui.fill(ms, tx, y, tx + 1, y + H, (a << 24) | 0x2A5A20);
-		}
+		float part = seve / (float) max;
+		float c = (D - 1) / 2f;
+		for (int i = 0; i < D; i++)
+			for (int j = 0; j < D; j++) {
+				float dx = i - c, dy = j - c;
+				float r = (float) Math.sqrt(dx * dx + dy * dy);
+				if (r > R_EXT || r < R_INT)
+					continue;
+				// angle depuis le haut, dans le sens des aiguilles d'une montre, de 0 a 1
+				double ang = Math.atan2(dx, -dy) / (2 * Math.PI);
+				if (ang < 0)
+					ang += 1;
+				int col = ang < part ? couleur : 0x1A261A;
+				AbstractGui.fill(ms, x0 + i, y0 + j, x0 + i + 1, y0 + j + 1, (a << 24) | col);
+			}
 	}
 }
