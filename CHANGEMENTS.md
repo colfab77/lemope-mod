@@ -1393,6 +1393,9 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Nouveau bouton **« Croisement auto »** : le fermier pose le tuteur croisé et **choisit lui-même les parents** à planter sur les cases **libres** autour (nord/sud : parent A, est/ouest : parent B), d'après les graines qu'il a en réserve. Il vise d'abord les plantes que tu n'as pas encore, garde la même recette jusqu'à obtenir la nouvelle plante, puis passe à la suivante. Bord rose dans la grille.
 - Rappel : pour que le fermier prenne graines et tuteurs dans un tiroir, ce tiroir doit avoir l'amélioration **« Accès du fermier »** et être à 12 blocs du totem.
 
+## Alambic de cuivre à serpentin (retour du 13 décembre)
+
+- L'alambic de cuivre (celui des alcools forts) change encore pour ne plus ressembler au premier alambic : à gauche le foyer de fonte et la cuve de cuivre, à droite un **grand serpentin en spirale** qui descend autour d'une tige de fer jusqu'au robinet. Toujours 2 blocs de haut.
 ## Atelier de cuisine : grand meuble et liste des plats (retour du 13 décembre)
 
 - L'atelier devient un **grand meuble de cuisine de 2 x 2 blocs** : en bas le meuble et le plan de travail (planche à découper à gauche, réchaud de fonte et marmite de cuivre à droite), en haut une étagère à épices et une barre d'ustensiles (louche, spatule, poêle). Il faut 2 x 2 blocs libres pour le poser ; casser un morceau casse tout et rend l'atelier.
