@@ -1335,3 +1335,6 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Rune d'Écho** : accroupi avec l'outil, les **minerais proches brillent à travers la roche** pendant 4 secondes (4, 6 ou 8 blocs selon la rune), comme une petite version du sort « Sens de la pierre ».
 - **Cuve de brassage** : elle remplit aussi la **Fiole vide** du mod (avant : seulement les bouteilles en verre de Minecraft).
 - **Viande de dragon** (crue et fumée) : nouvelle icône, un cuissot avec son os et sa peau à écailles (l'ancienne ressemblait à un émoji à l'envers).
+- **Orties** : elles piquent enfin correctement : en les traversant, le joueur prend 1 point de dégât et l'effet « Ortie » (5 s), puis plus rien tant que l'effet dure. Avant, ça ne marchait presque jamais (le test visait le coin du bloc), et quand ça marchait, un dégât tombait à chaque tick. Les bêtes ne sont plus touchées.
+- **Fleur de l'oubli** : marcher dessus fait perdre ses repères : une seule téléportation à 6-15 blocs, **toujours sur un sol sûr**, avec une petite nausée. Avant, on était téléporté à la même hauteur (dans un mur ou au-dessus du vide), plusieurs fois de suite, et les mobs aussi.
+- **Potion de la fleur de lune** : au soleil, elle affaiblit au lieu de remettre la vie à 10 à chaque instant (ce qui soignait ou bloquait la vie).

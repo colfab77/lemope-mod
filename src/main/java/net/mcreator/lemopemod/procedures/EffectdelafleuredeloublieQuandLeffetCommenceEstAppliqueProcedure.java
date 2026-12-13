@@ -1,93 +1,35 @@
 package net.mcreator.lemopemod.procedures;
 
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.common.MinecraftForge;
-
-import net.minecraft.world.IWorld;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.world.gen.Heightmap;
+import net.minecraft.world.World;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.entity.Entity;
-
-import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.Random;
 import java.util.Map;
-import java.util.Collections;
 
+/**
+ * Debut de l'effet « Oubli » : une seule teleportation, a 6-15 blocs, sur le sol a l'air libre (jamais dans un mur ni dans le vide).
+ * Avant : teleportation a la meme hauteur (dans les murs ou au-dessus du vide), deux fois de suite, et a chaque tick de l'effet.
+ */
 public class EffectdelafleuredeloublieQuandLeffetCommenceEstAppliqueProcedure {
-
 	public static void executeProcedure(Map<String, Object> dependencies) {
-		if (dependencies.get("world") == null) {
-			if (!dependencies.containsKey("world"))
-				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency world for procedure EffectdelafleuredeloublieQuandLeffetCommenceEstApplique!");
-			return;
-		}
-		if (dependencies.get("x") == null) {
-			if (!dependencies.containsKey("x"))
-				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency x for procedure EffectdelafleuredeloublieQuandLeffetCommenceEstApplique!");
-			return;
-		}
-		if (dependencies.get("y") == null) {
-			if (!dependencies.containsKey("y"))
-				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency y for procedure EffectdelafleuredeloublieQuandLeffetCommenceEstApplique!");
-			return;
-		}
-		if (dependencies.get("z") == null) {
-			if (!dependencies.containsKey("z"))
-				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency z for procedure EffectdelafleuredeloublieQuandLeffetCommenceEstApplique!");
-			return;
-		}
-		if (dependencies.get("entity") == null) {
-			if (!dependencies.containsKey("entity"))
-				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency entity for procedure EffectdelafleuredeloublieQuandLeffetCommenceEstApplique!");
-			return;
-		}
-		IWorld world = (IWorld) dependencies.get("world");
-		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
-		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
-		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		{
-			Entity _ent = entity;
-			_ent.setPositionAndUpdate((x + MathHelper.nextDouble(new Random(), -15, 15)), y, (z + MathHelper.nextDouble(new Random(), -15, 15)));
-			if (_ent instanceof ServerPlayerEntity) {
-				((ServerPlayerEntity) _ent).connection.setPlayerLocation((x + MathHelper.nextDouble(new Random(), -15, 15)), y,
-						(z + MathHelper.nextDouble(new Random(), -15, 15)), _ent.rotationYaw, _ent.rotationPitch, Collections.emptySet());
-			}
+		if (entity == null || entity.world.isRemote)
+			return;
+		World w = entity.world;
+		Random r = new Random();
+		for (int essai = 0; essai < 12; essai++) {
+			double a = r.nextDouble() * Math.PI * 2, d = 6 + r.nextDouble() * 9;
+			int x = (int) Math.floor(entity.getPosX() + Math.cos(a) * d), z = (int) Math.floor(entity.getPosZ() + Math.sin(a) * d);
+			BlockPos sol = w.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+			if (sol.getY() <= 1 || Math.abs(sol.getY() - entity.getPosY()) > 12)
+				continue;
+			if (!w.getBlockState(sol.down()).getMaterial().isSolid() || !w.isAirBlock(sol) || !w.isAirBlock(sol.up()))
+				continue;
+			entity.setPositionAndUpdate(x + 0.5, sol.getY(), z + 0.5);
+			entity.fallDistance = 0;
+			return;
 		}
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
-
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
-			}
-
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
-				}
-			}
-
-			private void run() {
-				{
-					Entity _ent = entity;
-					_ent.setPositionAndUpdate((x + MathHelper.nextDouble(new Random(), -15, 15)), y,
-							(z + MathHelper.nextDouble(new Random(), -15, 15)));
-					if (_ent instanceof ServerPlayerEntity) {
-						((ServerPlayerEntity) _ent).connection.setPlayerLocation((x + MathHelper.nextDouble(new Random(), -15, 15)), y,
-								(z + MathHelper.nextDouble(new Random(), -15, 15)), _ent.rotationYaw, _ent.rotationPitch, Collections.emptySet());
-					}
-				}
-				MinecraftForge.EVENT_BUS.unregister(this);
-			}
-		}.start(world, (int) 5);
 	}
 }
