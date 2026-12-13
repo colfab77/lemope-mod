@@ -71,7 +71,12 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 		LUCIOLE("luciole", "Luciole", TextFormatting.YELLOW, "fait briller les créatures autour de l'impact"),
 		BOURRASQUE("bourrasque", "Bourrasque", TextFormatting.AQUA, "projette la cible en arrière et en l'air"),
 		SEVE("seve", "Sève", TextFormatting.RED, "te soigne à chaque touche"),
-		SPORES("spores", "Spores", TextFormatting.DARK_PURPLE, "nuage de spores empoisonnées");
+		SPORES("spores", "Spores", TextFormatting.DARK_PURPLE, "nuage de spores empoisonnées"),
+		GRAPPIN("grappin", "Grappin", TextFormatting.GRAY, "la flèche s'accroche : tu es tiré jusqu'à elle"),
+		PASSAGE("passage", "Passage", TextFormatting.DARK_AQUA, "tu es téléporté là où la flèche tombe"),
+		ECHANGE("echange", "Échange", TextFormatting.GREEN, "tu échanges ta place avec la créature touchée"),
+		PUISSANCE("puissance", "Puissance", TextFormatting.GOLD, "+40 % de dégâts et plus de recul"),
+		CHERCHEUSE("chercheuse", "Chercheuse", TextFormatting.RED, "la flèche suit la créature la plus proche");
 
 		public final String id, nom, effet;
 		public final TextFormatting couleur;
@@ -160,13 +165,116 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public static class ArcSylveItem extends BowItem {
-		/** La derniere fleche tiree (pour l'eventail de l'Eclat). */
-		private static final ThreadLocal<AbstractArrowEntity> DERNIERE = new ThreadLocal<>();
+		/** La seve (mana de l'arc) : chaque tir en coute, elle remonte toute seule. Plus de fleches. */
+		public static final int SEVE_MAX = 100;
+		static final String CLE_SEVE = "SeveArc";
 
 		ArcSylveItem() {
-			super(new Item.Properties().group(ElfesSylveItemGroup.tab).maxDamage(600));
+			super(new Item.Properties().group(ElfesSylveItemGroup.tab).maxStackSize(1));
 		}
 
+		public static int seve(ItemStack arc) {
+			CompoundNBT t = arc.getTag();
+			return t == null || !t.contains(CLE_SEVE) ? SEVE_MAX : t.getInt(CLE_SEVE);
+		}
+
+		static void seve(ItemStack arc, int v) {
+			arc.getOrCreateTag().putInt(CLE_SEVE, Math.max(0, Math.min(SEVE_MAX, v)));
+		}
+
+		/** Un tir coute 6 de seve, plus 3 par glyphe grave. */
+		public static int cout(ItemStack arc) {
+			return 6 + 3 * glyphes(arc).size();
+		}
+
+		@Override
+		public void inventoryTick(ItemStack arc, World w, Entity e, int slot, boolean enMain) {
+			if (w.isRemote || e.ticksExisted % 20 != 0 || seve(arc) >= SEVE_MAX)
+				return;
+			int gain = 2;
+			if (w.isDaytime() && w.canSeeSky(e.getPosition()))
+				gain++; // la seve monte plus vite au soleil
+			net.minecraft.world.biome.Biome.Category c = w.getBiome(e.getPosition()).getCategory();
+			if (c == net.minecraft.world.biome.Biome.Category.FOREST || c == net.minecraft.world.biome.Biome.Category.JUNGLE)
+				gain += 2; // et encore plus en foret
+			seve(arc, seve(arc) + gain);
+		}
+
+		@Override
+		public ActionResult<ItemStack> onItemRightClick(World w, PlayerEntity j, Hand main) {
+			ItemStack arc = j.getHeldItem(main);
+			if (!j.abilities.isCreativeMode && seve(arc) < cout(arc)) {
+				if (!w.isRemote)
+					j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "L'arc n'a plus assez de sève (" + seve(arc) + "/" + cout(arc)
+							+ "). Elle remonte toute seule, plus vite au soleil et en forêt."), true);
+				return ActionResult.resultFail(arc);
+			}
+			j.setActiveHand(main);
+			return ActionResult.resultConsume(arc);
+		}
+
+		/** Tir : une flèche de lumière, sans flèche dans le sac, payée en sève. */
+		@Override
+		public void onPlayerStoppedUsing(ItemStack arc, World w, LivingEntity tireur, int reste) {
+			if (!(tireur instanceof PlayerEntity))
+				return;
+			PlayerEntity j = (PlayerEntity) tireur;
+			float force = getArrowVelocity(getUseDuration(arc) - reste);
+			if (force < 0.1F)
+				return;
+			if (!j.abilities.isCreativeMode && seve(arc) < cout(arc))
+				return;
+			if (!w.isRemote) {
+				List<Glyphe> l = glyphes(arc);
+				AbstractArrowEntity f = fleche(w, j, l);
+				f.func_234612_a_(j, j.rotationPitch, j.rotationYaw, 0.0F, force * 3.0F, 1.0F);
+				if (force >= 1.0F)
+					f.setIsCritical(true);
+				int p = net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.enchantment.Enchantments.POWER, arc);
+				if (p > 0)
+					f.setDamage(f.getDamage() + p * 0.5 + 0.5);
+				int k = net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.enchantment.Enchantments.PUNCH, arc);
+				if (k > 0) // la Puissance a deja mis son recul : on l'ajoute au Frappe
+					f.setKnockbackStrength(k + (int) l.stream().filter(g -> g == Glyphe.PUISSANCE).count());
+				if (net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.enchantment.Enchantments.FLAME, arc) > 0)
+					f.setFire(100);
+				w.addEntity(f);
+				// Eclat : 2 fleches de plus par Eclat, sans l'Eclat (pas de reaction en chaine)
+				int eclat = (int) l.stream().filter(g -> g == Glyphe.ECLAT).count();
+				List<Glyphe> autres = new ArrayList<>(l);
+				autres.removeIf(g -> g == Glyphe.ECLAT || g == Glyphe.PASSAGE || g == Glyphe.GRAPPIN || g == Glyphe.ECHANGE);
+				Vector3d v = f.getMotion();
+				for (int i = 1; i <= eclat; i++)
+					for (int s = -1; s <= 1; s += 2) {
+						double a = Math.toRadians(8 * i * s);
+						AbstractArrowEntity c = fleche(w, j, autres);
+						c.setPosition(f.getPosX(), f.getPosY(), f.getPosZ());
+						c.setMotion(new Vector3d(v.x * Math.cos(a) - v.z * Math.sin(a), v.y, v.x * Math.sin(a) + v.z * Math.cos(a)));
+						c.setDamage(f.getDamage() * 0.6);
+						c.setIsCritical(f.getIsCritical());
+						w.addEntity(c);
+					}
+				if (!j.abilities.isCreativeMode)
+					seve(arc, seve(arc) - cout(arc));
+				arc.damageItem(1, j, x -> x.sendBreakAnimation(j.getActiveHand()));
+			}
+			w.playSound(null, j.getPosX(), j.getPosY(), j.getPosZ(), SoundEvents.ENTITY_ARROW_SHOOT, SoundCategory.PLAYERS, 1.0F,
+					1.0F / (random.nextFloat() * 0.4F + 1.2F) + force * 0.5F);
+			w.playSound(null, j.getPosX(), j.getPosY(), j.getPosZ(), SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.PLAYERS, 0.5F, 1.6F);
+			j.addStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+		}
+
+		/** Une fleche de lumiere : on ne la ramasse pas, elle laisse une traine. */
+		private static AbstractArrowEntity fleche(World w, PlayerEntity j, List<Glyphe> l) {
+			net.minecraft.entity.projectile.ArrowEntity f = new net.minecraft.entity.projectile.ArrowEntity(w, j);
+			f.pickupStatus = AbstractArrowEntity.PickupStatus.DISALLOWED;
+			f.getPersistentData().putBoolean("lumiere_sylve", true);
+			marquer(f, l);
+			TRAINEES.add(f);
+			return f;
+		}
+
+		/** Pour les elfes (qui tirent avec cet arc) : les glyphes de l'arc passent dans la fleche. */
 		@Override
 		public AbstractArrowEntity customArrow(AbstractArrowEntity fleche) {
 			Entity tireur = fleche.func_234616_v_();
@@ -176,48 +284,31 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 					arc = ((LivingEntity) tireur).getHeldItemMainhand();
 				marquer(fleche, glyphes(arc));
 			}
-			DERNIERE.set(fleche);
 			return fleche;
 		}
 
+		// la barre sous l'icone montre la seve
 		@Override
-		public void onPlayerStoppedUsing(ItemStack arc, World w, LivingEntity tireur, int reste) {
-			DERNIERE.remove();
-			super.onPlayerStoppedUsing(arc, w, tireur, reste);
-			AbstractArrowEntity f = DERNIERE.get();
-			DERNIERE.remove();
-			if (w.isRemote || f == null || !f.isAlive())
-				return;
-			int eclat = (int) glyphes(arc).stream().filter(g -> g == Glyphe.ECLAT).count();
-			if (eclat <= 0)
-				return;
-			// eventail : 2 fleches de plus par Eclat, sans l'Eclat (pas de reaction en chaine), qu'on ne ramasse pas
-			List<Glyphe> autres = glyphes(arc);
-			autres.removeIf(g -> g == Glyphe.ECLAT);
-			Vector3d v = f.getMotion();
-			for (int i = 1; i <= eclat; i++) {
-				for (int s = -1; s <= 1; s += 2) {
-					double a = Math.toRadians(8 * i * s);
-					Vector3d d = new Vector3d(v.x * Math.cos(a) - v.z * Math.sin(a), v.y, v.x * Math.sin(a) + v.z * Math.cos(a));
-					AbstractArrowEntity c = (AbstractArrowEntity) f.getType().create(w);
-					if (c == null)
-						continue;
-					c.setShooter(tireur);
-					c.setPosition(f.getPosX(), f.getPosY(), f.getPosZ());
-					c.setMotion(d);
-					c.setDamage(f.getDamage() * 0.6);
-					c.setIsCritical(f.getIsCritical());
-					c.pickupStatus = AbstractArrowEntity.PickupStatus.CREATIVE_ONLY;
-					marquer(c, autres);
-					w.addEntity(c);
-				}
-			}
+		public boolean showDurabilityBar(ItemStack s) {
+			return seve(s) < SEVE_MAX || super.showDurabilityBar(s);
+		}
+
+		@Override
+		public double getDurabilityForDisplay(ItemStack s) {
+			return 1.0 - seve(s) / (double) SEVE_MAX;
+		}
+
+		@Override
+		public int getRGBDurabilityForDisplay(ItemStack s) {
+			return 0x6FE04A;
 		}
 
 		@Override
 		@OnlyIn(Dist.CLIENT)
 		public void addInformation(ItemStack s, @Nullable World w, List<ITextComponent> t, ITooltipFlag f) {
 			List<Glyphe> l = glyphes(s);
+			t.add(new StringTextComponent(TextFormatting.GREEN + "Sève : " + seve(s) + "/" + SEVE_MAX + TextFormatting.GRAY + " (un tir : " + cout(s) + ")"));
+			t.add(new StringTextComponent(TextFormatting.DARK_GREEN + "Tire des flèches de lumière : pas besoin de flèches."));
 			t.add(new StringTextComponent(TextFormatting.GRAY + "Glyphes : " + l.size() + "/" + MAX_GLYPHES));
 			for (Glyphe g : l)
 				t.add(new StringTextComponent(g.couleur + " • " + g.nom + TextFormatting.GRAY + " : " + g.effet));
@@ -233,6 +324,16 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 	static void marquer(AbstractArrowEntity f, List<Glyphe> l) {
 		if (l.isEmpty())
 			return;
+		int puissance = (int) l.stream().filter(g -> g == Glyphe.PUISSANCE).count();
+		if (puissance > 0) {
+			f.setDamage(f.getDamage() * (1.0 + 0.4 * puissance));
+			f.setKnockbackStrength(puissance);
+		}
+		int chercheuse = (int) l.stream().filter(g -> g == Glyphe.CHERCHEUSE).count();
+		if (chercheuse > 0) {
+			f.getPersistentData().putInt("chercheuse", chercheuse);
+			TRAINEES.add(f);
+		}
 		ListNBT ln = new ListNBT();
 		for (Glyphe g : l)
 			ln.add(StringNBT.valueOf(g.id));
@@ -291,6 +392,40 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 			lanceur.heal(1.5F * n);
 			w.spawnParticle(ParticleTypes.HEART, lanceur.getPosX(), lanceur.getPosYHeight(0.9), lanceur.getPosZ(), n, 0.3, 0.2, 0.3, 0);
 		}
+		if (niveau(l, Glyphe.GRAPPIN) > 0 && lanceur != null && lanceur.isAlive() && lanceur.getDistanceSq(p) < 48 * 48) {
+			n = niveau(l, Glyphe.GRAPPIN);
+			Vector3d d = p.subtract(lanceur.getPositionVec());
+			double dist = d.length();
+			Vector3d v = d.normalize().scale(Math.min(3.2, 0.9 + dist * (0.11 + 0.03 * n)));
+			lanceur.setMotion(v.x, Math.max(v.y + 0.35, 0.45), v.z);
+			lanceur.velocityChanged = true;
+			lanceur.fallDistance = 0;
+			lanceur.addPotionEffect(new EffectInstance(Effects.SLOW_FALLING, 40, 0, false, false));
+			w.spawnParticle(ParticleTypes.CRIT, p.x, p.y, p.z, 10, 0.2, 0.2, 0.2, 0.1);
+			w.playSound(null, lanceur.getPosition(), SoundEvents.ENTITY_FISHING_BOBBER_RETRIEVE, SoundCategory.PLAYERS, 1F, 0.8F);
+		}
+		if (niveau(l, Glyphe.PASSAGE) > 0 && lanceur != null && lanceur.isAlive() && lanceur.world == w && lanceur.getDistanceSq(p) < 64 * 64) {
+			BlockPos arrivee = cible != null ? cible.getPosition() : bp;
+			if (w.isAirBlock(arrivee) && w.isAirBlock(arrivee.up()) || !w.getBlockState(arrivee).getMaterial().blocksMovement()
+					&& !w.getBlockState(arrivee.up()).getMaterial().blocksMovement()) {
+				nuage(w, ParticleTypes.PORTAL, lanceur.getPositionVec().add(0, 1, 0), 30);
+				lanceur.setPositionAndUpdate(arrivee.getX() + 0.5, arrivee.getY(), arrivee.getZ() + 0.5);
+				lanceur.fallDistance = 0;
+				nuage(w, ParticleTypes.PORTAL, lanceur.getPositionVec().add(0, 1, 0), 30);
+				w.playSound(null, arrivee, SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.8F, 1.3F);
+			}
+		}
+		if (niveau(l, Glyphe.ECHANGE) > 0 && cible != null && lanceur != null && lanceur.isAlive() && cible.isNonBoss() && lanceur.world == w
+				&& lanceur.getDistanceSq(cible) < 64 * 64) {
+			Vector3d a = lanceur.getPositionVec(), b = cible.getPositionVec();
+			lanceur.setPositionAndUpdate(b.x, b.y, b.z);
+			cible.setPositionAndUpdate(a.x, a.y, a.z);
+			lanceur.fallDistance = 0;
+			cible.fallDistance = 0;
+			nuage(w, ParticleTypes.HAPPY_VILLAGER, a.add(0, 1, 0), 15);
+			nuage(w, ParticleTypes.HAPPY_VILLAGER, b.add(0, 1, 0), 15);
+			w.playSound(null, lanceur.getPosition(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.8F, 1.6F);
+		}
 		if ((n = niveau(l, Glyphe.SPORES)) > 0) {
 			AreaEffectCloudEntity c = new AreaEffectCloudEntity(w, p.x, p.y, p.z);
 			if (lanceur != null)
@@ -303,6 +438,55 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 			c.setColor(0x7A9A3C);
 			c.addEffect(new EffectInstance(Effects.POISON, 60, n - 1));
 			w.addEntity(c);
+		}
+	}
+
+	// ------------------------------------------------------------------ fleches de lumiere : traine et fleche chercheuse
+	static final java.util.Set<AbstractArrowEntity> TRAINEES = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+	@SubscribeEvent
+	public void guider(net.minecraftforge.event.TickEvent.ServerTickEvent e) {
+		if (e.phase != net.minecraftforge.event.TickEvent.Phase.END || TRAINEES.isEmpty())
+			return;
+		java.util.Iterator<AbstractArrowEntity> it = TRAINEES.iterator();
+		while (it.hasNext()) {
+			AbstractArrowEntity f = it.next();
+			Vector3d v = f.getMotion();
+			if (!f.isAlive() || f.world.isRemote || v.lengthSquared() < 0.01 || f.ticksExisted > 200) {
+				it.remove();
+				continue;
+			}
+			ServerWorld w = (ServerWorld) f.world;
+			if (f.getPersistentData().getBoolean("lumiere_sylve") && f.ticksExisted % 2 == 0)
+				w.spawnParticle(ParticleTypes.HAPPY_VILLAGER, f.getPosX(), f.getPosY(), f.getPosZ(), 1, 0.02, 0.02, 0.02, 0);
+			int n = f.getPersistentData().getInt("chercheuse");
+			if (n <= 0 || f.ticksExisted < 3)
+				continue;
+			Entity tireur = f.func_234616_v_();
+			LivingEntity cible = null;
+			double meilleur = Double.MAX_VALUE;
+			Vector3d dir = v.normalize();
+			for (LivingEntity c : w.getEntitiesWithinAABB(LivingEntity.class, f.getBoundingBox().grow(10 + 4 * n),
+					c -> c.isAlive() && c != tireur && !(c instanceof PlayerEntity) && !(tireur != null && c.isOnSameTeam(tireur))
+							&& !(c instanceof net.minecraft.entity.passive.TameableEntity && ((net.minecraft.entity.passive.TameableEntity) c).isTamed()))) {
+				Vector3d vers = c.getPositionVec().add(0, c.getHeight() * 0.5, 0).subtract(f.getPositionVec());
+				double d = vers.lengthSquared();
+				if (d < 0.01 || vers.normalize().dotProduct(dir) < 0.3)
+					continue; // seulement devant elle
+				if (!(c instanceof net.minecraft.entity.monster.IMob))
+					d *= 4; // elle prefere les monstres
+				if (d < meilleur) {
+					meilleur = d;
+					cible = c;
+				}
+			}
+			if (cible == null)
+				continue;
+			Vector3d vers = cible.getPositionVec().add(0, cible.getHeight() * 0.5, 0).subtract(f.getPositionVec()).normalize();
+			double force = Math.min(0.6, 0.18 * n);
+			Vector3d nv = dir.scale(1 - force).add(vers.scale(force)).normalize().scale(v.length());
+			f.setMotion(nv);
+			f.velocityChanged = true;
 		}
 	}
 

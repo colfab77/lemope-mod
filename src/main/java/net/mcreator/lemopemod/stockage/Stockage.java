@@ -104,6 +104,8 @@ public class Stockage extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new AmeliorationItem("amelioration_mithril", 16, false, "Capacité ×16", p()));
 		elements.items.add(() -> new AmeliorationItem("amelioration_verrou", 0, true, "Verrou : les cases gardent leur objet, même vides", p()));
 		elements.items.add(() -> new AmeliorationItem("amelioration_vide_tout", 0, false, "Vide-tout : le surplus est détruit (pratique pour la pierre)", p()));
+		elements.items.add(() -> new AmeliorationItem("amelioration_fermier", 0, false,
+				"Accès du fermier : le squelette fermier (totem à 12 blocs) prend ses graines dans ce tiroir. Pas d'amélioration de capacité avec.", p()));
 		for (Coffre c : Coffre.values()) {
 			elements.blocks.add(() -> {
 				CoffreBlock b = new CoffreBlock(c);

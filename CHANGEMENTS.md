@@ -1339,6 +1339,26 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Fleur de l'oubli** : marcher dessus fait perdre ses repères : une seule téléportation à 6-15 blocs, **toujours sur un sol sûr**, avec une petite nausée. Avant, on était téléporté à la même hauteur (dans un mur ou au-dessus du vide), plusieurs fois de suite, et les mobs aussi.
 - **Potion de la fleur de lune** : au soleil, elle affaiblit au lieu de remettre la vie à 10 à chaque instant (ce qui soignait ou bloquait la vie).
 
+## Tiroirs : amélioration « Accès du fermier »
+
+- Nouvelle amélioration de tiroir **Accès du fermier** (os + graines de blé + entonnoir). Posée sur un tiroir, elle laisse le **squelette fermier** y prendre ses graines, tuteurs et outils, comme dans la réserve de son totem, si le totem est à **12 blocs** ou moins. Les tiroirs restent remplissables par entonnoirs et contrôleur : l'automatisation continue.
+- En échange, un tiroir avec l'accès du fermier ne peut pas avoir d'amélioration de capacité.
+- Le plan du champ (totem) compte aussi les graines de ces tiroirs.
+## Arc de la Sylve : flèches de lumière et 5 nouveaux glyphes
+
+- **Plus besoin de flèches** : l'arc de la Sylve tire des **flèches de lumière** (traînée verte, on ne les ramasse pas). Chaque tir coûte de la **sève** (6, plus 3 par glyphe gravé). La sève (100 au plus) remonte toute seule, plus vite au soleil et en forêt ; la barre verte sous l'icône la montre. Les enchantements d'arc (puissance, frappe, flamme) marchent toujours. L'arc ne s'use plus.
+- 5 nouveaux glyphes (les 8 anciens restent) :
+  - **Grappin** (glyphe vierge + crochet + ficelle) : la flèche s'accroche, tu es tiré jusqu'à elle (chute ralentie à l'arrivée).
+  - **Passage** (glyphe vierge + perle de l'Ender) : tu es téléporté là où la flèche tombe.
+  - **Échange** (glyphe vierge + perle de l'Ender + pépite d'or) : tu échanges ta place avec la créature touchée (pas avec les boss).
+  - **Puissance** (glyphe vierge + poudre de blaze) : +40 % de dégâts et plus de recul (deux fois = +80 %).
+  - **Flèche chercheuse** (glyphe vierge + boussole) : la flèche tourne vers la créature la plus proche devant elle, de préférence un monstre.
+- Le guide (chapitre « Elfes de la Sylve ») explique la sève et les nouveaux glyphes.
+## Atelier de cuisine (retour du 12 décembre)
+
+- **Atelier de cuisine** (onglet Agriculture) : lingot de cuivre + bol + lingot de cuivre / planche + établi + planche / 3 planches. Plan de travail avec planche à découper, ustensiles suspendus sur la face avant.
+- **Tous les plats se préparent maintenant à l'atelier**, plus à l'établi (même grille 3 x 3) : pâtisseries, sushis, salades, soupes, tartes, pizzas, jus, tisanes, plats aux champignons, ration de voyage… Les ingrédients (beurre, fromages, farine, sucre, graines) restent à l'établi.
+- Le guide « Cuisine et plantes » a une page pour l'atelier. Fichiers générés par `outils/cuisine/atelier.py` (la liste des plats est dans `outils/cuisine/plats.py`).
 ## Alambics et chaudrons refaits (retour du 12 décembre)
 
 - **Alambic de cuivre** : nouveau modèle, grand (2 blocs de haut) : foyer en fonte avec son feu, grosse cuve de cuivre lisse, chapiteau, col de cygne qui descend dans un tonneau refroidisseur avec son robinet. Il faut 1 bloc libre au-dessus pour le poser.

@@ -30,37 +30,28 @@
       ]
     },
     {
+      "titre": "Les nouveaux glyphes",
+      "texte": "§7Grappin§r : tiré jusqu'à la flèche.\n§3Passage§r : téléporté où elle tombe.\n§aÉchange§r : tu prends la place de la cible.\n§6Puissance§r : +40 % de dégâts.\n§cChercheuse§r : suit la créature la plus proche.",
+      "objets": [
+        "glyphe_grappin",
+        "glyphe_passage",
+        "glyphe_echange",
+        "glyphe_chercheuse"
+      ]
+    },
+    {
+      "titre": "La sève de l'arc",
+      "texte": "L'arc tire des flèches de lumière : plus besoin de flèches.\nChaque tir coûte de la sève (6, +3 par glyphe). Elle remonte seule, plus vite au soleil et en forêt.",
+      "objets": [
+        "arc_sylve"
+      ]
+    },
+    {
       "titre": "Fabriquer les glyphes",
       "texte": "Un glyphe vierge (feuilles + émeraude) et un ingrédient, sur l'établi.\nLes elfes en laissent parfois tomber.",
       "craft": "glyphe_vierge",
       "ancres": [
         "glyphe_vierge"
-      ]
-    },
-    {
-      "titre": "Le collecteur de sève",
-      "texte": "Pose-le sur le flanc d'une bûche : il se remplit seul (7 min).\nPlein : clic droit avec une fiole vide.\nChaque bois donne sa sève.",
-      "craft": "collecteur_seve",
-      "ancres": [
-        "collecteur_seve"
-      ]
-    },
-    {
-      "titre": "Les sèves",
-      "texte": "Chêne : régénération.\nBouleau : sirop, nourrit + célérité.\nSapin : résistance.\nAcajou : saut.\nAcacia : vitesse.\nChêne noir : vision nocturne.\nCarmin : résistance au feu.\nBiscornu : chute lente.",
-      "objets": [
-        "seve_chene",
-        "seve_bouleau",
-        "resine_sapin",
-        "latex_acajou"
-      ]
-    },
-    {
-      "titre": "L'autel des offrandes",
-      "texte": "Clic droit avec une offrande (Maj : la pile).\nSève 4, miel 3, fruit doré 6, fleur ou récolte 1.\nÀ 32 de faveur : un trésor des elfes !",
-      "craft": "autel_offrandes",
-      "ancres": [
-        "autel_offrandes"
       ]
     }
   ]

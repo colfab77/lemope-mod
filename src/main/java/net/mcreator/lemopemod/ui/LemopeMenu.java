@@ -148,6 +148,14 @@ public abstract class LemopeMenu extends Container implements Supplier<Map<Integ
 		return s;
 	}
 
+	/** Case speciale fabriquee par la fenetre (ex. resultat d'atelier) : comptee comme case de la machine. */
+	protected Slot custom(int index, Slot s) {
+		this.addSlot(s);
+		customSlots.put(index, s);
+		customCount++;
+		return s;
+	}
+
 	/** Les cases donnees ne sont pas rendues au joueur a la fermeture (affichage, contenu detruit...). */
 	protected void keepOnClose(int... indexes) {
 		for (int i : indexes)

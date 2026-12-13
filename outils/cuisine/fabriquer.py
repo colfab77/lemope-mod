@@ -12,6 +12,7 @@ import fabriquer as F  # noqa: E402  (outils/agriculture/fabriquer.py)
 from pixel import ramp, hx  # noqa: E402
 from objets import graines, fiole, bol  # noqa: F401  # noqa: E402
 import dessins as D  # noqa: E402
+from plats import type_recette  # noqa: E402
 
 A = F.A
 R = os.path.join(F.RACINE, 'src/main/resources/data/lemopemodv2')
@@ -306,12 +307,12 @@ def I(x):
 
 def sf(nom, ingr, res, n=1):
     w(os.path.join(R, 'recipes/cuisine_' + nom + '.json'),
-      {'type': 'minecraft:crafting_shapeless', 'ingredients': [I(i) for i in ingr], 'result': {'item': I(res)['item'], 'count': n}})
+      {'type': type_recette(res, False), 'ingredients': [I(i) for i in ingr], 'result': {'item': I(res)['item'], 'count': n}})
 
 
 def af(nom, motif, cles, res, n=1):
     w(os.path.join(R, 'recipes/cuisine_' + nom + '.json'),
-      {'type': 'minecraft:crafting_shaped', 'pattern': motif, 'key': {k: I(v) for k, v in cles.items()}, 'result': {'item': I(res)['item'], 'count': n}})
+      {'type': type_recette(res, True), 'pattern': motif, 'key': {k: I(v) for k, v in cles.items()}, 'result': {'item': I(res)['item'], 'count': n}})
 
 
 def etiquette(nom, valeurs):
