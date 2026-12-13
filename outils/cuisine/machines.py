@@ -241,24 +241,34 @@ def alambic_herboriste():
 
 
 def alambic_cuivre():
-    t = tex_de('cuivre', 'cuivre_lisse', 'fonte', 'foyer_fonte', 'tonneau', 'tonneau_dessus', 'fer')
-    e = [el((1, 0, 2), (11, 6, 14), {'north': 'foyer_fonte', 'south': 'fonte', 'east': 'fonte', 'west': 'fonte', 'up': 'fonte', 'down': 'fonte'})]
-    # grande cuve en oignon
-    c, y = ventre(6, [(1, 4), (2, 5), (4, 5.5), (2, 5), (1, 4), (1, 3)], 'cuivre_lisse', 6, 8)
+    """Alambic a serpentin (retour du 13 decembre : « trop ressemblant au premier, je verrais un alambic en spirale ») :
+    a gauche le foyer de fonte et la cuve, a droite un grand serpentin de cuivre qui descend en spirale autour d'une tige de fer."""
+    t = tex_de('cuivre', 'cuivre_lisse', 'fonte', 'foyer_fonte', 'fer')
+    e = [el((0.5, 0, 3), (9.5, 5, 13), {'north': 'foyer_fonte', 'south': 'fonte', 'east': 'fonte', 'west': 'fonte', 'up': 'fonte', 'down': 'fonte'})]
+    c, y = ventre(5, [(1, 3.5), (2, 4.25), (3, 4.5), (2, 4.25), (1, 3.5), (1, 2.5)], 'cuivre_lisse', 5, 8)
     e += c
-    # chapiteau (casque) et col
-    h, y = ventre(y, [(1, 2), (2, 3), (2, 3.5), (2, 3), (1, 2)], 'cuivre', 6, 8)
+    h, y = ventre(y, [(1.5, 2), (1.5, 2.5), (1, 2), (1, 1)], 'cuivre', 5, 8)
     e += h
-    e.append(couche(y, y + 3, 1, 'cuivre_lisse', 6, 8))
-    y += 3
-    # col de cygne vers le refroidisseur
-    e.append(el((6, y - 1, 7.5), (14, y, 8.5), 'cuivre_lisse'))
-    e.append(el((13, 13, 7.5), (14, y - 1, 8.5), 'cuivre_lisse'))
-    # tonneau refroidisseur et robinet
-    e.append(el((11, 0, 4), (16, 13, 12), {'north': 'tonneau', 'south': 'tonneau', 'east': 'tonneau', 'west': 'tonneau', 'up': 'tonneau_dessus',
-                                           'down': 'tonneau_dessus'}))
-    e.append(el((12.5, 3, 2.5), (14.5, 4, 4), 'fer'))
-    e.append(el((13, 1.5, 2.5), (14, 3, 3.5), 'fer'))
+    haut = 26
+    e.append(couche(y, haut, 0.75, 'cuivre_lisse', 5, 8))  # col
+    e.append(el((4.25, haut - 1, 7.25), (13.75, haut, 8.75), 'cuivre_lisse'))  # bras vers le serpentin
+    # tige de fer et socle du serpentin
+    e.append(el((12.5, 0, 7.5), (13.5, haut, 8.5), 'fer'))
+    e.append(el((10, 0, 5), (16, 1, 11), 'fonte'))
+    e.append(el((12.5, haut - 1.5, 7.25), (13.75, haut, 8.75), 'cuivre_lisse'))
+    # le serpentin : une helice de petits tubes (16 par tour) qui descend autour de la tige
+    import math
+    cx, cz, r = 13, 8, 2.4
+    yy, k = haut - 1.5, 0
+    while yy > 2.5:
+        a = k * 2 * math.pi / 16
+        x, z = cx + r * math.cos(a), cz + r * math.sin(a)
+        e.append(el((round(x - 0.75, 2), round(yy - 0.75, 2), round(z - 0.75, 2)), (round(x + 0.75, 2), round(yy + 0.75, 2), round(z + 0.75, 2)), 'cuivre'))
+        yy -= 0.33
+        k += 1
+    # robinet de sortie
+    e.append(el((12.5, 2, 3), (13.5, 3, 5), 'fer'))
+    e.append(el((12.5, 1, 3), (13.5, 2, 4), 'fer'))
     return t, e
 
 
