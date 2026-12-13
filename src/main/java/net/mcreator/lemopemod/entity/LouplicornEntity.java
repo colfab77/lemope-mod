@@ -61,12 +61,11 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.entity.AgeableEntity;
 
+import net.mcreator.lemopemod.itemgroup.ClanKoboldsItemGroup;
 import net.mcreator.lemopemod.procedures.ProceduretickapprivoisersneakProcedure;
 import net.mcreator.lemopemod.procedures.ProcedureentiteapprivoisebougepasProcedure;
 import net.mcreator.lemopemod.procedures.ProcedureattackplayerlouplicornProcedure;
 import net.mcreator.lemopemod.procedures.LouplicornQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
-import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
-import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
@@ -90,7 +89,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -12107720, -9739164, new Item.Properties().group(CreaturesItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -12107720, -9739164, new Item.Properties().group(ClanKoboldsItemGroup.tab))
 				.setRegistryName("louplicorn_spawn_egg"));
 	}
 

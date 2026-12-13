@@ -1364,3 +1364,8 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - Les 10 anciennes icônes d'effets (MCreator) sont remplacées par des icônes 18 x 18 sur fond transparent, comme celles de Minecraft : bouclier aux os (armure de squelette), cage thoracique (armure squelettique), crâne couronné (armure du roi squelette), crâne violet aux yeux verts (nécromancien), épée violette (guerrier nécromancien), feuille d'ortie, fleur de l'oubli, croissant de lune, noix de coco à la paille (playa), pomme macabre.
 - Fichiers générés par `outils/effets/fabriquer.py` (planche : `effets_avant_apres.png`).
+
+## Onglet créatif « Grand Nord » (retour du 12 décembre)
+
+- L'onglet « Clan des kobolds » devient **« Grand Nord »** : il garde les kobolds et réunit maintenant les œufs du grand yéti, du mini yéti, du loup licorne, du Volf, des abominotouffes, de l'escargot polaire, du Polar Puffle et du Glacies, le cœur de yéti, la laine d'abominotouffe et les blocs de neige et de glace (briques, dalles et escaliers de glace, neige gelée, neige poudreuse, pic de glace).
+- Les porcins gardent leur onglet à part. Les Flakes restent dans les créatures (ce sont des créatures de plaine).
