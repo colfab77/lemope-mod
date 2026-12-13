@@ -89,6 +89,8 @@ public class ChampReseau extends Lemopemodv2ModElements.ModElement {
 				lireCase(w, z.add(dx, 0, dz), m, i);
 			}
 		compter(CoffreCarrosse.de(t), m.stock);
+		for (IInventory tiroir : TiroirsFermier.vues(w, t.getPosition()))
+			compter(tiroir, m.stock);
 		if (f != null)
 			compter(CoffreCarrosse.de(f), m.stock);
 		Lemopemodv2Mod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> p), m);

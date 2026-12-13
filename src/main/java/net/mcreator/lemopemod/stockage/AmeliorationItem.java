@@ -29,6 +29,11 @@ public class AmeliorationItem extends Item {
 		setRegistryName(nom);
 	}
 
+	/** L'amelioration « Acces du fermier » (le squelette fermier peut prendre dans le tiroir). */
+	public boolean fermier() {
+		return getRegistryName() != null && "amelioration_fermier".equals(getRegistryName().getPath());
+	}
+
 	public static ItemStack objet(String id) {
 		Item i = ForgeRegistries.ITEMS.getValue(new ResourceLocation("lemopemodv2", id));
 		return i == null ? ItemStack.EMPTY : new ItemStack(i);
