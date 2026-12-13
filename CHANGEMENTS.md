@@ -1402,3 +1402,8 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - On peut maintenant **jeter les offrandes** dedans (touche Q) : la faveur va à celui qui les a jetées. Le clic droit marche toujours.
 - **Toutes les plantes sont acceptées** (1 point) : lavande, sauge, ortie, mandragore, menthe… toutes les plantes et graines du mod et de Minecraft, les feuilles, les nénuphars, etc.
 - 2 pages dans le chapitre « Elfes de la Sylve » du guide.
+## Atelier de cuisine : grand meuble et liste des plats (retour du 13 décembre)
+
+- L'atelier devient un **grand meuble de cuisine de 2 x 2 blocs** : en bas le meuble et le plan de travail (planche à découper à gauche, réchaud de fonte et marmite de cuivre à droite), en haut une étagère à épices et une barre d'ustensiles (louche, spatule, poêle). Il faut 2 x 2 blocs libres pour le poser ; casser un morceau casse tout et rend l'atelier.
+- **Nouvelle fenêtre, comme sur la capture** : à gauche tous les plats (ceux qu'on peut faire d'abord, les autres grisés), à droite le plat choisi avec ses ingrédients (« en stock / il faut », vert ou rouge) et les boutons **Cuisiner**, **x10** et **Tout**. Plus besoin de poser les ingrédients dans une grille.
+- Les ingrédients sont pris dans **l'inventaire, puis dans les coffres, tonneaux et tiroirs à 5 blocs** de l'atelier. Les restes (bols, seaux…) reviennent dans l'inventaire.
