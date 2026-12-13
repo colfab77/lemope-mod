@@ -57,7 +57,7 @@
     },
     {
       "titre": "L'autel des offrandes",
-      "texte": "Clic droit avec une offrande (Maj : toute la pile).\nSève 4, miel 3, fruit doré 6, fleur ou récolte 1.\nÀ 32 de faveur : un trésor des elfes !",
+      "texte": "Clic droit avec une offrande (Maj : la pile).\nSève 4, miel 3, fruit doré 6, fleur ou récolte 1.\nÀ 32 de faveur : un trésor des elfes !",
       "craft": "autel_offrandes",
       "ancres": [
         "autel_offrandes"
