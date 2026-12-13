@@ -46,8 +46,7 @@ import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.block.material.Material;
 
-import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
-import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
+import net.mcreator.lemopemod.itemgroup.ClanKoboldsItemGroup;
 import net.mcreator.lemopemod.entity.renderer.GlaciesRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -67,7 +66,7 @@ public class GlaciesEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -16737895, -16724788, new Item.Properties().group(CreaturesItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -16737895, -16724788, new Item.Properties().group(ClanKoboldsItemGroup.tab))
 				.setRegistryName("glacies_spawn_egg"));
 	}
 

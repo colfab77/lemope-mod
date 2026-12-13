@@ -1359,6 +1359,16 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Atelier de cuisine** (onglet Agriculture) : lingot de cuivre + bol + lingot de cuivre / planche + établi + planche / 3 planches. Plan de travail avec planche à découper, ustensiles suspendus sur la face avant.
 - **Tous les plats se préparent maintenant à l'atelier**, plus à l'établi (même grille 3 x 3) : pâtisseries, sushis, salades, soupes, tartes, pizzas, jus, tisanes, plats aux champignons, ration de voyage… Les ingrédients (beurre, fromages, farine, sucre, graines) restent à l'établi.
 - Le guide « Cuisine et plantes » a une page pour l'atelier. Fichiers générés par `outils/cuisine/atelier.py` (la liste des plats est dans `outils/cuisine/plats.py`).
+
+## Icônes des effets refaites (retour du 12 décembre)
+
+- Les 10 anciennes icônes d'effets (MCreator) sont remplacées par des icônes 18 x 18 sur fond transparent, comme celles de Minecraft : bouclier aux os (armure de squelette), cage thoracique (armure squelettique), crâne couronné (armure du roi squelette), crâne violet aux yeux verts (nécromancien), épée violette (guerrier nécromancien), feuille d'ortie, fleur de l'oubli, croissant de lune, noix de coco à la paille (playa), pomme macabre.
+- Fichiers générés par `outils/effets/fabriquer.py` (planche : `effets_avant_apres.png`).
+
+## Onglet créatif « Grand Nord » (retour du 12 décembre)
+
+- L'onglet « Clan des kobolds » devient **« Grand Nord »** : il garde les kobolds et réunit maintenant les œufs du grand yéti, du mini yéti, du loup licorne, du Volf, des abominotouffes, de l'escargot polaire, du Polar Puffle et du Glacies, le cœur de yéti, la laine d'abominotouffe et les blocs de neige et de glace (briques, dalles et escaliers de glace, neige gelée, neige poudreuse, pic de glace).
+- Les porcins gardent leur onglet à part. Les Flakes restent dans les créatures (ce sont des créatures de plaine).
 ## Alambics et chaudrons refaits (retour du 12 décembre)
 
 - **Alambic de cuivre** : nouveau modèle, grand (2 blocs de haut) : foyer en fonte avec son feu, grosse cuve de cuivre lisse, chapiteau, col de cygne qui descend dans un tonneau refroidisseur avec son robinet. Il faut 1 bloc libre au-dessus pour le poser.
