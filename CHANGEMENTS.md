@@ -1391,3 +1391,20 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   - Elle ne meurt pas : à zéro vie elle tombe **hors service** (lueurs éteintes) et se relève seule au bout de 45 s, ou tout de suite avec un lingot de cuivre (ou d'or). Le cuivre la soigne aussi.
   - Elle parle (répliques pince-sans-rire dans la barre d'action).
 - Fichiers générés par `outils/aetheria/fabriquer.py` (planches : `outils/aetheria/voir.py`).
+## Arc de la Sylve : jauge de sève (retour du 13 décembre)
+
+- Plus de gros message quand l'arc n'a plus de sève : une **fine jauge verte sous le viseur** apparaît quand on tient l'arc, avec un petit trait par tir possible. Elle pâlit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer (petit bruit sec si on essaie).
+- L'arc se décharge moins vite : 120 de sève (au lieu de 100), un tir coûte 4 + 2 par glyphe (au lieu de 6 + 3), un tir à moitié tendu coûte moins, et la sève remonte un peu plus vite.
+## Saké refait (retour du 13 décembre)
+
+- Le **saké** (ancien objet de la tribu des tortues) devient un **alcool comme les autres** : nouvelle bouteille blanche à étiquette rouge, se brasse à la cuve (3 riz), vieillit au tonneau de garde (vieux, légendaire), fait monter l'ivresse et rend une bouteille en verre. Effet : Respiration aquatique (2 min) et Célérité (1 min). Les tortues le vendent toujours, les nains le rachètent 3 pépites.
+- La **cuve de brassage** remplit aussi la **Bouteille vide** du mod (en plus des bouteilles en verre et des fioles vides).
+## Squelette fermier : tuteurs et croisement automatique (retour du 13 décembre)
+
+- Nouveau bouton **« Sur tuteur »** dans le plan du champ : sur les cases qui ont une graine de plante nouvelle (tomate, lavande, piment…), le fermier pose d'abord un **tuteur simple**, puis sème dessus. Il récolte sans enlever le tuteur. Re-cliquer enlève le tuteur du plan. Bord vert d'eau dans la grille.
+- Nouveau bouton **« Croisement auto »** : le fermier pose le tuteur croisé et **choisit lui-même les parents** à planter sur les cases **libres** autour (nord/sud : parent A, est/ouest : parent B), d'après les graines qu'il a en réserve. Il vise d'abord les plantes que tu n'as pas encore, garde la même recette jusqu'à obtenir la nouvelle plante, puis passe à la suivante. Bord rose dans la grille.
+- Rappel : pour que le fermier prenne graines et tuteurs dans un tiroir, ce tiroir doit avoir l'amélioration **« Accès du fermier »** et être à 12 blocs du totem.
+
+## Alambic de cuivre à serpentin (retour du 13 décembre)
+
+- L'alambic de cuivre (celui des alcools forts) change encore pour ne plus ressembler au premier alambic : à gauche le foyer de fonte et la cuve de cuivre, à droite un **grand serpentin en spirale** qui descend autour d'une tige de fer jusqu'au robinet. Toujours 2 blocs de haut.
