@@ -1344,3 +1344,8 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Nouvelle amélioration de tiroir **Accès du fermier** (os + graines de blé + entonnoir). Posée sur un tiroir, elle laisse le **squelette fermier** y prendre ses graines, tuteurs et outils, comme dans la réserve de son totem, si le totem est à **12 blocs** ou moins. Les tiroirs restent remplissables par entonnoirs et contrôleur : l'automatisation continue.
 - En échange, un tiroir avec l'accès du fermier ne peut pas avoir d'amélioration de capacité.
 - Le plan du champ (totem) compte aussi les graines de ces tiroirs.
+
+## Onglet créatif « Grand Nord » (retour du 12 décembre)
+
+- L'onglet « Clan des kobolds » devient **« Grand Nord »** : il garde les kobolds et réunit maintenant les œufs du grand yéti, du mini yéti, du loup licorne, du Volf, des abominotouffes, de l'escargot polaire, du Polar Puffle et du Glacies, le cœur de yéti, la laine d'abominotouffe et les blocs de neige et de glace (briques, dalles et escaliers de glace, neige gelée, neige poudreuse, pic de glace).
+- Les porcins gardent leur onglet à part. Les Flakes restent dans les créatures (ce sont des créatures de plaine).
