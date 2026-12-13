@@ -58,7 +58,7 @@ public class TassecafeBlock extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.blocks.add(() -> new CustomBlock());
-		elements.items.add(() -> new BlockItem(block, new Item.Properties().group(MajbiomeItemGroup.tab)).setRegistryName(block.getRegistryName()));
+		elements.items.add(() -> new BlockItem(block, new Item.Properties().group(net.mcreator.lemopemod.agriculture.Agriculture.tab)).setRegistryName(block.getRegistryName()));
 	}
 
 	@Override

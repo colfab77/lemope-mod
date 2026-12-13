@@ -105,17 +105,33 @@ public class PlanteBlock extends CropsBlock {
 		if (!w.isAreaLoaded(pos, 1) || w.getLightSubtracted(pos, 0) < 9)
 			return;
 		int age = state.get(AGE);
-		if (!peutPousser(w, pos, state))
+		if (!peutPousser(w, pos, state) && !(espece == Espece.TOPINAMBOUR && age >= 3))
 			return;
 		BlockState sol = w.getBlockState(pos.down());
 		boolean humide = sol.getBlock() instanceof FarmlandBlock && sol.get(FarmlandBlock.MOISTURE) > 0;
 		float chance = (0.07f + 0.02f * stats(w, pos).vigueur) * (humide ? 1f : 0.55f) * (espece.palier == 1 ? 1f : espece.palier == 2 ? 0.8f : 0.6f);
 		if (sol.getBlock() instanceof TerreauLaboureBlock)
 			chance *= 1.5f; // le terreau fertile fait pousser plus vite
+		if (espece == Espece.PANAIS) // le panais pousse lentement, mais aime le froid
+			chance *= w.getBiome(pos).getTemperature(pos) < 0.35f ? 1.1f : 0.5f;
+		if (espece == Espece.TOPINAMBOUR && age >= 3) {
+			etaler(w, pos, r);
+			return;
+		}
 		if (net.minecraftforge.common.ForgeHooks.onCropsGrowPre(w, pos, state, r.nextFloat() < chance)) {
 			w.setBlockState(pos, state.with(AGE, age + 1), 2);
 			net.minecraftforge.common.ForgeHooks.onCropsGrowPost(w, pos, state);
 		}
+	}
+
+	/** Le topinambour mur qu'on ne recolte pas se repand tout seul sur la terre labouree voisine. */
+	private void etaler(ServerWorld w, BlockPos pos, Random r) {
+		if (r.nextInt(6) != 0)
+			return;
+		BlockPos c = pos.add(r.nextInt(3) - 1, 0, r.nextInt(3) - 1);
+		if (c.equals(pos) || !w.isAirBlock(c) || !(w.getBlockState(c.down()).getBlock() instanceof FarmlandBlock))
+			return;
+		w.setBlockState(c, getDefaultState(), 3);
 	}
 
 	/** Poudre d'os : un stade a la fois, sans perdre le tuteur. */

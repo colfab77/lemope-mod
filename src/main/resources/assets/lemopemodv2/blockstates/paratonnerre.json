@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "lemopemodv2:block/paratonnerre"
+    },
+    "powered=true": {
+      "model": "lemopemodv2:block/paratonnerre_actif"
+    }
+  }
+}

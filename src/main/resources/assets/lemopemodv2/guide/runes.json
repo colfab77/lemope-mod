@@ -1,0 +1,73 @@
+{
+  "titre": "Runes des nains",
+  "couleur": "#FFA032",
+  "icone": "enclume_runique",
+  "pages": [
+    {
+      "titre": "L'enclume runique",
+      "texte": "Les nains gravent des runes dans les armes, les outils et les armures.\nPose l'objet et une rune, puis frappe.",
+      "craft": "enclume_runique",
+      "ancres": [
+        "enclume_runique"
+      ]
+    },
+    {
+      "titre": "Le marteau",
+      "texte": "Un curseur va et vient. Frappe (bouton ou espace) quand il passe dans la zone dorée.\n3 coups par rune.\n§l3 parfaits§r : niveau III.\n§l3 points et plus§r : niveau II.\nSinon : niveau I."
+    },
+    {
+      "titre": "Emplacements",
+      "texte": "Un objet porte 1 rune.\nRenforce-le sur l'enclume avec 2 lingots :\n§lferrocendre§r = 2 runes,\n§lmithril§r = 3 runes.\n§8« Retirer » rend la dernière rune (son niveau est perdu).",
+      "objets": [
+        "lingot_ferrocendre",
+        "lingot_mithril"
+      ]
+    },
+    {
+      "titre": "Runes d'arme",
+      "texte": "§bTonnerre§r : foudre sur les coups critiques.\n§6Fracas§r : coup chargé, onde de choc.\n§cBraise§r : feu, ronge l'armure.\n§7Brise-bouclier§r : perce l'armure.",
+      "objets": [
+        "rune_tonnerre",
+        "rune_fracas",
+        "rune_braise",
+        "rune_brise_bouclier"
+      ]
+    },
+    {
+      "titre": "Runes d'outil",
+      "texte": "§eFilon§r : mine toute la veine.\n§3Galerie§r : creuse en 3×3.\n§6Fonte§r : le minerai sort fondu.\n§dÉcho§r : accroupi, montre le minerai proche.\n§8Accroupi : Filon et Galerie se reposent.",
+      "objets": [
+        "rune_filon",
+        "rune_galerie",
+        "rune_fonte",
+        "rune_echo"
+      ]
+    },
+    {
+      "titre": "Runes d'armure",
+      "texte": "§8Montagne§r : moins de dégâts.\n§2Racine-de-pierre§r : moins de recul.\n§eAncêtres§r : te sauve de la mort, puis se recharge (un jour).\n§8Les pièces s'additionnent.",
+      "objets": [
+        "rune_montagne",
+        "rune_racine",
+        "rune_ancetres"
+      ]
+    },
+    {
+      "titre": "Fabriquer les runes",
+      "texte": "2 éclats runiques et deux ingrédients, sur l'établi.\nLes éclats viennent de la pierre-runique (sous y 40).",
+      "craft": "rune_tonnerre",
+      "ancres": [
+        "rune_tonnerre"
+      ]
+    },
+    {
+      "titre": "Pierres runiques",
+      "texte": "À poser.\n§bGarde§r : pas de monstre à 24 blocs.\n§6Forge§r : fours 2 fois plus rapides.\n§eBeau temps§r : arrête la pluie.",
+      "objets": [
+        "pierre_rune_garde",
+        "pierre_rune_forge",
+        "pierre_rune_beau_temps"
+      ]
+    }
+  ]
+}

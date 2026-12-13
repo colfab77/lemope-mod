@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "lemopemodv2:fumes"
+    },
+    {
+      "tag": "lemopemodv2:fumes"
+    },
+    {
+      "item": "minecraft:bread"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:ration_voyage",
+    "count": 1
+  }
+}

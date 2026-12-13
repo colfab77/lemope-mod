@@ -1,0 +1,8 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "top": "minecraft:block/bricks",
+    "side": "minecraft:block/bricks",
+    "front": "lemopemodv2:blocks/cuisine/fumoir_face_allume"
+  }
+}

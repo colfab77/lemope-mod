@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:panais"
+    },
+    {
+      "item": "lemopemodv2:panais"
+    },
+    {
+      "item": "lemopemodv2:navet"
+    },
+    {
+      "item": "lemopemodv2:oignon"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:soupe_hiver",
+    "count": 1
+  }
+}

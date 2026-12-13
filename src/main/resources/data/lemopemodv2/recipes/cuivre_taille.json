@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cuivre_taille",
+    "count": 1
+  }
+}

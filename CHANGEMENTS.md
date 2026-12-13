@@ -1209,6 +1209,113 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - Le siège du pilote revient à l'arrière, près des roues arrière, comme dans la première version. Les 3 modes restent (bâton : centre, gauche, droite) ; le plancher déborde des deux côtés pour les sièges latéraux. Le joueur et sa caméra sont toujours sur le siège choisi.
 
+## Cuisine (lot 1) : champignons, bûche de culture, plantes-racines, séchoir
+
+- **7 champignons** qui poussent à l'ombre (lumière 12 ou moins) : cèpe et girolle (forêts, sapins), morille (rare, savanes et terres brûlées ; crue, elle rend malade), trompette de la mort (forêt sombre, terres du nécromancien), pied-de-mouton (grottes près de l'eau), champignon des profondeurs (lumineux, tout en bas des grottes : Vision nocturne).
+- **Faux-cèpe** : il ressemble au cèpe (même nom), mais empoisonne. Avec une loupe d'herboriste sur soi, la bulle de l'objet dit si c'est un vrai ou un faux ; la loupe sur le bloc aussi. Indice : son pied est rosé.
+- **Bûche de culture** (bûche + fumier) : clic droit avec un champignon, il repousse à l'ombre en 2 stades ; clic droit pour cueillir 2 à 4 champignons. Le fumier fait gagner un stade.
+- **Séchoir** (3 bâtons + 2 planches) : 4 places. Champignons, raisin, tomate, viandes, poissons (et chair putréfiée → cuir). 2 minutes, plus vite au soleil ou sur un feu, rien sous la pluie.
+- **5 plantes-racines** (graines dans les herbes hautes) : panais (lent, aime le froid), betterave sucrière (→ 2 sucres), navet (soigne les montures), topinambour (se répand tout seul), raifort (croisement radis + ail ; sauce au raifort = Force 30 s).
+- **Plats** : poêlée de cèpes, omelette aux champignons, fricassée de girolles des elfes, soupe des nains au pied-de-mouton, morilles à la crème, plat noir du nécromancien (rend 400 de mana), soupe d'hiver, purée de topinambour.
+- Guide : 8 nouvelles pages dans « Cuisine et plantes ». Dessins faits par `outils/cuisine/fabriquer.py`.
+
+## Cuisine (lot 2) : fumoir, aliments fumés, ration de voyage, pourriture douce
+
+- **Fumoir** (6 briques, 1 feu de camp, 3 bûches) : du bois dessous (bûches ou planches), jusqu'à 4 aliments. 2 minutes.
+- **Aliments fumés** : jambon (porc), saumon, poisson (morue), saucisse (mouton, lapin), poulet, bœuf, champignons, viande de dragon (les dragons en laissent maintenant). Ils nourrissent plus et ne pourrissent pas.
+- **Bonus du bois** : cerisier = Régénération courte ; cocotier = Respiration 1 min ; bois noir = Résistance 30 s mais petite nausée ; autres bois = rien.
+- **Ration de voyage** : aliment fumé + pain + fromage (ou 2 fumés + pain). Nourrit à fond, ne pourrit pas.
+- **Pourriture douce** : un aliment frais porté sur soi reçoit une date ; après 6 jours de jeu il devient « rassis » et ne nourrit plus que moitié. Il ne disparaît jamais et n'empoisonne pas. La bulle de l'objet indique « Frais (encore N j) » ou « Rassis ». Fumés, séchés, fromages affinés (tomme, bleu, meule), rations, miels et boissons ne bougent pas.
+
+## Stockage (lot 3) : tiroirs, contrôleur, coffres améliorés, garde-manger
+
+- **Nouvel onglet « Stockage »**.
+- **Tiroirs** simple (8 piles), double (2 × 4 piles), quadruple (4 × 2 piles). Chaque case garde un seul type d'objet. La face avant montre l'objet et le nombre. Un seul bloc par taille : il **prend la couleur du bois** des planches utilisées (tous les bois de Minecraft, cerisier, cocotier, bois noir).
+- Clic droit = ranger ce qu'on tient ; double clic droit = ranger tous les mêmes de l'inventaire ; clic gauche = prendre une pile (accroupi : un seul). Cassé, le tiroir garde son contenu. Pour casser un tiroir plein : frappe un côté, ou accroupi-toi.
+- **Améliorations** (clic droit sur le tiroir) : capacité ×2 fer, ×4 or, ×8 diamant, ×16 mithril ; verrou ; vide-tout. Accroupi main vide : on les reprend.
+- **Contrôleur de tiroirs** : relie tous les tiroirs collés (jusqu'à 64). Clic droit range l'objet tenu ; double clic vide l'inventaire dans les tiroirs qui gardent déjà ces objets. Les entonnoirs peuvent le remplir.
+- **Coffres** de cuivre (36), fer (54), or (81), mithril (108, résiste aux explosions). **Kits** pour transformer un coffre sans le vider (coffre simple → cuivre → fer → or → mithril).
+- **Coffre de guilde** : tous les coffres de guilde du monde partagent le même contenu (en attendant la vraie guilde).
+- **Garde-manger** : la nourriture rangée dedans ne rassit jamais.
+- Bouton **« Trier »** dans tous ces coffres. Dessins faits par `outils/stockage/fabriquer.py`.
+
+## Cuisine (lot 4) : fromages et affinage en cave
+
+- **Baratte** : seau de lait, puis 5 clics main vide → crème (à prendre avec une fiole) ; un clic de plus → beurre.
+- **Lait de brebis** : clic droit sur une brebis adulte avec un seau.
+- **Chaudron à fromage** (cuivre, sur un feu) : lait + **présure** → 2 caillés. Présure : les veaux en laissent, ou 2 feuilles d'ortie + une fiole.
+- **Moule à fromage** : caillé + moule → fromage frais (le moule est rendu). Fromage frais + moisissure blanche (pied-de-mouton + pain) → camembert jeune ; + champignon des profondeurs → bleu jeune ; 4 fromages frais + cire → meule jeune.
+- **Étagère d'affinage** : 4 fromages jeunes. En cave (sous terre, sombre, au frais) : tomme 2 jours, fromage de brebis 2 jours (Vitesse), camembert 3 jours (le camembert posable déjà existant), bleu des cavernes 5 jours (Vision nocturne), meule des nains 7 jours. Hors cave mais à l'ombre : 2 fois plus lent. Trop chaud ou au soleil pendant 1 minute : fromage moisi (→ poudre d'os).
+- **Meule des nains** : grosse meule posable, 8 parts.
+- Le fromage passe aussi au fumoir (fromage fumé), et sert pour la ration de voyage.
+
+## Boissons (lot 5) : cuve, tonneau, alambic de cuivre, ivresse, vente aux nains
+
+- **Cuve de brassage** : un seau d'eau, puis les ingrédients un par un (clic droit). Si le mélange forme une recette, il fermente 5 minutes, puis on remplit 3 fioles vides. Accroupi main vide : vider la cuve.
+- Recettes : bière blonde (2 orge + houblon, Force), bière brune (2 orge grillée au four + houblon, Résistance), bière des profondeurs (2 orge + champignon lumineux, Vision nocturne), 7 hydromels (2 miels : fleurs, lavande, arcanique, givre, ambre, braise, sanctuaire ; l'effet du miel), cidre (3 pommes, Vitesse), cidre maudit (3 pommes macabres : Wither court mais Force), vin (3 raisins, Régénération), saké (3 riz), moût de racine (3 betteraves sucrières ou topinambours), liqueur de morille (2 morilles + sucre).
+- **Tonneau de garde** : jusqu'à 16 bouteilles d'une même boisson. Vieille à 3 jours de jeu, légendaire à 10 : effet 1,5 fois puis 2 fois plus long (et plus fort au légendaire).
+- **Alambic de cuivre** (grand, sur un feu) : vin ou cidre → eau-de-vie ; moût → alcool de racine (Résistance au feu) ; bière des profondeurs → whisky des profondeurs ; eau-de-vie + cendre de dragon → feu de dragon.
+- **Ivresse** (vrai malus) : chaque verre +1, redescend de 1 toutes les 2 minutes. 3 : nausée ; 4 : nausée et lenteur ; 5 : ivre (nausée, lenteur, faiblesse, fatigue, la visée tremble). L'eau et le pain font redescendre. Au réveil après une soirée à 3 ou plus : gueule de bois (faiblesse, lenteur, faim). Le saké et la bière du mod comptent aussi.
+- **Vente aux nains** : clic droit sur un nain avec un alcool, une meule des nains ou des morilles → il paie en or, plus cher si l'alcool est vieux (×1,75) ou légendaire (×3) et si le clan a confiance. Les raretés (liqueur de morille, hydromel du sanctuaire, whisky, feu de dragon, meule) font gagner 1 % de confiance, et les plus chères donnent en plus 1 lingot de mithril.
+## Nains : enclume runique et runes
+
+- **Enclume runique** (onglet du clan des nains) : enclume + 2 lingots de ferrocendre + 1 éclat runique. Clic droit : on pose une arme, un outil ou une armure et une rune.
+- **Mini-jeu du marteau** : un curseur va et vient, on frappe (bouton « Frapper » ou barre d'espace) quand il passe dans la zone dorée. 3 coups par rune, chaque coup plus rapide. 3 coups parfaits = rune niveau III ; 3 points ou plus = niveau II ; sinon niveau I.
+- **Emplacements** : 1 rune de base. Bouton « Renforcer » avec 2 lingots de ferrocendre = 2 runes, avec 2 lingots de mithril = 3 runes. « Retirer » rend la dernière rune (son niveau est perdu).
+- **11 runes** (2 éclats runiques + 2 ingrédients) :
+  - Arme : Tonnerre (foudre sur coup critique), Fracas (coup chargé = onde de choc sur les monstres autour), Braise (feu + use l'armure de la cible), Brise-bouclier (désarme un bouclier levé, perce l'armure).
+  - Outil : Filon (mine toute la veine), Galerie (3×3, puis 3×3 sur 2 de fond, puis 5×5), Fonte (minerai déjà fondu), Écho (accroupi : nom, distance et direction du minerai le plus proche). Accroupi, Filon et Galerie ne s'activent pas.
+  - Armure (les pièces s'additionnent) : Montagne (moins de dégâts, 45 % max), Racine-de-pierre (moins de recul, plus du tout à 3 niveaux), Ancêtres (sauve de la mort comme un totem, puis se recharge 1 jour, 3/4 ou 1/2 jour selon le niveau).
+- **3 pierres runiques à poser** : garde (aucun monstre n'apparaît à 24 blocs, ceux qui approchent à 10 blocs sont repoussés), forge (fours allumés à 4 blocs 2 fois plus rapides), beau temps (arrête la pluie et l'orage).
+- Nouveau chapitre « Runes des nains » dans le guide. Fichiers générés par `outils/nains/runes.py`.
+
+## Cuivre : bronze, cuivre qui verdit, objets en cuivre, nouvel Alambic
+
+- **Nouvelles textures** du minerai, du lingot et du bloc de cuivre (« Block de cuivre » devient « Bloc de cuivre »), et du cuivre martelé des alambics et du chaudron à fromage. Les trois passent dans l'onglet « Minerais et métaux ».
+- **Bronze** : 3 lingots de cuivre + 1 lingot d'étain = 4 lingots de bronze (et bloc de bronze). Épée, pioche, hache, pelle, houe et armure complète : entre la pierre et le fer (extrait le fer, pas le diamant ; armure comme la cotte de mailles), s'enchante bien.
+- **Cuivre taillé** (4 lingots) : verdit tout seul en 4 étapes (taillé, terni, oxydé, vert-de-gris), environ une demi-heure par étape, deux fois plus vite sous la pluie ou contre de l'eau. Cire d'abeille ou rayon de miel : il garde sa couleur. Hache : enlève la cire ou gratte une étape.
+- **Lanterne de cuivre** : lumière 15, se pose ou se suspend.
+- **Cloche de cuivre** : clic droit ou redstone, les monstres à 32 blocs brillent 15 secondes.
+- **Paratonnerre** : la foudre à 48 blocs tombe dessus (pas celle des sorts). Il donne un signal de redstone d'une seconde et gratte une étape de vert sur le cuivre taillé à 3 blocs.
+- **Gouttière de cuivre** : posée au-dessus d'un chaudron (normal ou d'herboriste) ou d'une cuve de brassage, elle les remplit d'eau quand il pleut.
+- **Plaque de cuisson en cuivre** : entre le feu et l'alambic de cuivre, l'alambic d'herboriste ou le séchoir, la chaleur passe et la machine va deux fois plus vite.
+- **Alambic (le premier, sakés/soupes/potions) refait** : fourneau de briques avec bouche de feu, grosse chaudière ronde, chapiteau en oignon, col de cygne qui descend dans un tonneau de refroidissement, bouteille au bec. Plus haut (1,6 bloc) et très différent des deux autres alambics.
+- Correction : la recette du chaudron à fromage était mal écrite (ligne de 2 cases) et ne marchait pas.
+- Nouvelles pages dans le chapitre « Minerais » du guide. Fichiers générés par `outils/cuivre/fabriquer.py`.
+
+## Livre de cuisine
+
+- **Nouveau livre en jeu : le Livre de cuisine** (onglet Agriculture). Craft sans forme : livre + pain + bol. Clic droit pour le lire, comme le Guide de Lemope (Maj + clic droit relit les pages).
+- 7 chapitres : Ingrédients (où trouver champignons, racines, lait, céréales, fruits, miels), Machines (séchoir, fumoir, baratte, chaudron à fromage, moule, étagère d'affinage, cuve, tonneau, alambic de cuivre, alambic et chaudron d'herboriste, ancien alambic, garde-manger : le craft et le fonctionnement de chacune), Plats, Fromages (les 5 étapes), Boissons (toutes les recettes de la cuve et de l'alambic en images, ivresse, vente aux nains), Conserver.
+- Le Guide de Lemope montre la recette du livre dans son chapitre « Cuisine et plantes ».
+- Pages dans `guide/livre_cuisine.json` et `guide/cuisine_livre/`. L'écran du guide sait maintenant ouvrir plusieurs livres. Icône faite par `outils/cuisine/livre_cuisine.py`. `outils/verifier_guide.py` vérifie les deux livres.
+
+## Retours du 12 décembre 2026
+
+- **Champignons** : cassés en survie, ils tombent enfin (il leur manquait leur table de butin). Pareil pour les pousses d'arbres fruitiers et le contrôleur de tiroirs, qui avaient le même oubli.
+- **Mini yéti** : n'apparaît plus tout seul dans le monde (il apparaissait dans tous les biomes). Il ne vient plus qu'avec le Grand Yéti.
+- **Élémentaire de terre** : n'apparaît plus dans le Sanctuaire verdoyant. Aucun élémentaire n'apparaît plus naturellement.
+- **Autel de la Sylve** (onglet des elfes, l'oubli du plan du 7 décembre) : glyphe vierge + 2 fleurs + os en poudre + 5 bûches. Clic droit : on pose l'arc de la Sylve au centre et les glyphes dans les 3 encoches. Reprendre un glyphe le retire de l'arc. Le Maj + clic droit sur l'arc est retiré. Nouveau chapitre « Elfes de la Sylve » dans le guide. Fichiers générés par `outils/elfes/autel.py`.
+- **Onglets créatifs rangés** :
+  - « Elementairetabs » est supprimé.
+  - « Majbiome » devient « Blocs et décoration » (bois de cerisier, glace, neige, laines, zabutons, tables japonaises…).
+  - Nouvel onglet « Créatures » : tous les œufs d'apparition qui étaient dans Majbiome et Elementairetabs, plus les nids et les œufs posables.
+  - Nouvel onglet « Armes et armures » : oricron, givrelithe, papillon, épée d'argent éternel, Sombre Destinée, cœur de yéti…
+  - Les plats posables (brioche, pizza, tartes…), le beurre, la bière et la tasse de café vont dans « Agriculture et cuisine » (nouveau nom de l'onglet Agriculture).
+  - La givrelithe (bloc et objet) va dans « Minerais et métaux ».
+- **Icônes d'inventaire** des machines : chaudron et alambic d'herboriste, bûche de culture, séchoir, étagère d'affinage, chaudron à fromage, baratte, cuve de brassage, alambic de cuivre. Avant, leur modèle 3D s'affichait de face et on ne les reconnaissait pas. Icônes générées par `outils/cuisine/icones_machines.py`.
+- Le sommaire du guide se resserre tout seul quand il y a beaucoup de chapitres.
+
+## Armure papillon, poteries des tortues et pousse de palmier refaites
+
+- **Armure du papillon** refaite de zéro (modèle et texture) : carapace violette aux reflets bleu-vert, filets d'or, casque à yeux à facettes et antennes, papillon doré sur le plastron, ailes bleues à bord noir et points blancs (4 ailes au lieu de 2 géantes), petites ailes aux tempes, aux hanches et aux chevilles. Les ailes respirent doucement au repos, battent quand on saute et battent vite en vol. Une seule texture pour les 4 pièces, nouvelles icônes. Noms : Casque, Plastron, Jambières et Bottes du papillon. Les statistiques et le vol ne changent pas. Fichiers générés par `outils/armure_papillon/fabriquer.py`.
+- **Lanterne de tortue** : lanterne en bois au papier lumineux, toit en carapace de tortue (tête, queue, pattes aux coins).
+- **Petite lanterne de tortue** (ancienne « lanternbois », qui avait le même nom) : lanterne de papier avec une tortue peinte, toit de tuiles turquoise.
+- **Petit vase des tortues** : terre cuite peinte de 4 tortues, col émaillé turquoise.
+- **Jarre des tortues** (l'ancien vase « sans tortue ») : jarre émaillée bleue à vagues, bord et anses dorés.
+- **Poterie de la reine des tortues** : grande amphore turquoise et or, tortues couronnées, frise de carapaces, couvercle à couronne, anses à tête de tortue.
+- Ces blocs s'affichent maintenant en 3D dans l'inventaire et en main. Fichiers générés par `outils/poteries/fabriquer.py`.
+- **Pousse de palmier** : nouvelle texture (noix de coco, petit tronc annelé, palmes), `outils/poteries/pousse_palmier.py`.
 ## Armure papillon : le vol s'arrête quand on l'enlève
 
 - Avant, on gardait le vol même après avoir retiré l'armure papillon ou mis une autre armure. Maintenant, le vol disparaît dès que les 4 pièces ne sont plus portées (sauf en créatif). Les sorts de vol du grimoire ne sont pas touchés.

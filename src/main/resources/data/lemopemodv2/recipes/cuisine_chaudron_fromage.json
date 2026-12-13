@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C C",
+    "CBC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:chaudron_fromage",
+    "count": 1
+  }
+}

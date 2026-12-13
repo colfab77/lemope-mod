@@ -66,6 +66,7 @@ import net.mcreator.lemopemod.procedures.PinguinQuandLeJoueurFaitUnClicDroitSurL
 import net.mcreator.lemopemod.procedures.PinguinLorsDeLapparitionInitialeDeLentiteProcedure;
 import net.mcreator.lemopemod.procedures.PinguinChaqueMiseAJourDeTickDeLentiteProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
+import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import javax.annotation.Nullable;
@@ -91,7 +92,7 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -13421773, -1, new Item.Properties().group(MajbiomeItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -13421773, -1, new Item.Properties().group(CreaturesItemGroup.tab))
 				.setRegistryName("pinguin_spawn_egg"));
 	}
 

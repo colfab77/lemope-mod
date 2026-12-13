@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "C",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:paratonnerre",
+    "count": 1
+  }
+}

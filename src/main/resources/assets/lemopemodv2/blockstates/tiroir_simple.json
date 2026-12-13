@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/tiroir_simple"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/tiroir_simple",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/tiroir_simple",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/tiroir_simple",
+      "y": 270
+    }
+  }
+}

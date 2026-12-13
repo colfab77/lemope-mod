@@ -1,0 +1,36 @@
+{
+  "titre": "Livre de cuisine",
+  "couleur": "#C8782A",
+  "icone": "livre_cuisine",
+  "pages": [
+    {
+      "titre": "Livre de cuisine",
+      "texte": [
+        "Un héros doit bien manger !",
+        "",
+        "Ce livre dit où trouver les ingrédients, comment marchent les machines, et toutes les recettes : plats, fromages, boissons."
+      ]
+    },
+    {
+      "titre": "Sommaire",
+      "sommaire": true
+    },
+    {
+      "titre": "Lire ce livre",
+      "texte": [
+        "Les onglets à droite changent de chapitre.",
+        "",
+        "Survole une icône pour son nom. Soulignée en bleu : clique, elle mène à sa page. « Retour » revient en arrière."
+      ]
+    },
+    {
+      "titre": "Bien commencer",
+      "texte": [
+        "1. Mine du cuivre et fonds-le : il sert au chaudron à fromage et à l'alambic.",
+        "2. Séchoir et fumoir : des vivres qui se gardent.",
+        "3. Baratte : crème et beurre.",
+        "4. Cuve et tonneau : la bière !"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "MCM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "lemopemodv2:coffre_fer"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:coffre_or",
+    "count": 1
+  }
+}

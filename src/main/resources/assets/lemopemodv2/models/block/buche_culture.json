@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "e": "lemopemodv2:blocks/cuisine/buche_ecorce",
+    "b": "lemopemodv2:blocks/cuisine/buche_bout",
+    "particle": "lemopemodv2:blocks/cuisine/buche_ecorce"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        12,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#e"
+        },
+        "south": {
+          "texture": "#e"
+        },
+        "east": {
+          "texture": "#b"
+        },
+        "west": {
+          "texture": "#b"
+        },
+        "up": {
+          "texture": "#e"
+        },
+        "down": {
+          "texture": "#e"
+        }
+      }
+    }
+  ]
+}

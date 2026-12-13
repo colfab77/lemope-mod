@@ -85,7 +85,7 @@ public class MineraisNains extends Lemopemodv2ModElements.ModElement {
 		ADAMANTIUM("adamantium", "Adamantium", Sorte.METAL, 4, 8F, 0, Ou.SURFACE, 12, 3, 1, null, "Le métal le plus dur du monde. Pioche en netherite requise."),
 		SAPHIR("saphir", "Saphir", Sorte.GEMME, 2, 3F, 0, Ou.SURFACE, 30, 3, 2, null, "Gemme bleue. Magie de l'eau et de la glace, joaillerie."),
 		SOMBRELITE("sombrelite", "Sombrelite", Sorte.GEMME, 3, 5F, 0, Ou.SURFACE, 10, 4, 2, null, "Cristal noir du fond du monde. Magie de l'ombre."),
-		PIERRE_RUNIQUE("pierre_runique", "Pierre-runique", Sorte.GEMME, 2, 3.5F, 3, Ou.SURFACE, 40, 8, 3, null, "Base de toutes les runes des nains."),
+		PIERRE_RUNIQUE("pierre_runique", "Pierre-runique", Sorte.GEMME, 2, 3.5F, 3, Ou.SURFACE, 40, 8, 3, null, "Base de toutes les runes des nains (enclume runique)."),
 		PYROCHARBON("pyrocharbon", "Pyrocharbon", Sorte.GEMME, 1, 3F, 0, Ou.SURFACE, 32, 10, 5, null, "Combustible : brûle 4 fois plus longtemps que le charbon."),
 		AMBREFEU("ambrefeu", "Ambrefeu", Sorte.GEMME, 2, 3F, 6, Ou.NETHER, 120, 5, 6, null, "Gemme de feu du Nether. Cœur des runes de feu, carburant de forge."),
 		SOUFRE("soufre", "Soufre", Sorte.GEMME, 0, 2F, 0, Ou.NETHER, 120, 10, 8, null, "Avec du charbon : poudre à canon. Plus tard : dynamite des nains."),

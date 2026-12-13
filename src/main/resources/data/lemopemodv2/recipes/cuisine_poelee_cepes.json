@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "lemopemodv2:cepe_tous"
+    },
+    {
+      "tag": "lemopemodv2:cepe_tous"
+    },
+    {
+      "item": "lemopemodv2:oignon"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:poelee_cepes",
+    "count": 1
+  }
+}

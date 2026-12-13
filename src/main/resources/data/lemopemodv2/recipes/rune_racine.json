@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:eclat_runique"
+    },
+    {
+      "item": "lemopemodv2:eclat_runique"
+    },
+    {
+      "item": "lemopemodv2:lingot_platine"
+    },
+    {
+      "tag": "minecraft:logs"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:rune_racine"
+  }
+}

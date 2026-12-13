@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "lemopemodv2:orge"
+  },
+  "result": "lemopemodv2:orge_grillee",
+  "experience": 0.1,
+  "cookingtime": 160
+}

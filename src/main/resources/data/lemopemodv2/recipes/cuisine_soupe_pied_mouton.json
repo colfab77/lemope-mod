@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "lemopemodv2:pied_mouton_tous"
+    },
+    {
+      "tag": "lemopemodv2:pied_mouton_tous"
+    },
+    {
+      "item": "lemopemodv2:panais"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:soupe_pied_mouton",
+    "count": 1
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "titre": "Elfes de la Sylve",
+  "couleur": "#6FC24A",
+  "icone": "arc_sylve",
+  "pages": [
+    {
+      "titre": "L'autel de la Sylve",
+      "texte": "On y grave les glyphes dans l'arc de la Sylve.\nPose l'arc au centre, puis un glyphe dans chaque encoche (3 au plus).",
+      "craft": "autel_sylve",
+      "ancres": [
+        "autel_sylve"
+      ]
+    },
+    {
+      "titre": "Retirer un glyphe",
+      "texte": "Reprends le glyphe dans son encoche : il sort de l'arc et revient dans ton sac.\nDeux fois le même glyphe = effet plus fort.",
+      "objets": [
+        "arc_sylve",
+        "glyphe_vierge"
+      ]
+    },
+    {
+      "titre": "Les glyphes",
+      "texte": "§2Ronce§r : poison et lenteur.\n§6Racines§r : cloue au sol.\n§dFloraison§r : fait pousser.\n§fÉclat§r : +2 flèches.\n§eLuciole§r : fait briller.\n§bBourrasque§r : projette.\n§cSève§r : te soigne.\n§5Spores§r : nuage de poison.",
+      "objets": [
+        "glyphe_ronce",
+        "glyphe_racines",
+        "glyphe_floraison",
+        "glyphe_eclat"
+      ]
+    },
+    {
+      "titre": "Fabriquer les glyphes",
+      "texte": "Un glyphe vierge (feuilles + émeraude) et un ingrédient, sur l'établi.\nLes elfes en laissent parfois tomber.",
+      "craft": "glyphe_vierge",
+      "ancres": [
+        "glyphe_vierge"
+      ]
+    }
+  ]
+}

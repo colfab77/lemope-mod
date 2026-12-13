@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "etat=0": {
+      "model": "lemopemodv2:block/cuve_brassage_0"
+    },
+    "etat=1": {
+      "model": "lemopemodv2:block/cuve_brassage_1"
+    },
+    "etat=2": {
+      "model": "lemopemodv2:block/cuve_brassage_2"
+    },
+    "etat=3": {
+      "model": "lemopemodv2:block/cuve_brassage_3"
+    }
+  }
+}

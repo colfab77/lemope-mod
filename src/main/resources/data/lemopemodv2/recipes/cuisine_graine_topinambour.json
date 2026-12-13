@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:topinambour"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_topinambour",
+    "count": 2
+  }
+}

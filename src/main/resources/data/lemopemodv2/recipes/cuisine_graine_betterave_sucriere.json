@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:betterave_sucriere"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:graine_betterave_sucriere",
+    "count": 2
+  }
+}

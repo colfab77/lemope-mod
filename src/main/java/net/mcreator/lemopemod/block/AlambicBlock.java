@@ -131,19 +131,19 @@ public class AlambicBlock extends Lemopemodv2ModElements.ModElement {
 			switch ((Direction) state.get(FACING)) {
 				case SOUTH :
 				default :
-					return VoxelShapes.or(makeCuboidShape(16, 0, 16, 0, 20, 0))
+					return VoxelShapes.or(makeCuboidShape(16, 0, 16, 0, 24, 0))
 
 							.withOffset(offset.x, offset.y, offset.z);
 				case NORTH :
-					return VoxelShapes.or(makeCuboidShape(0, 0, 0, 16, 20, 16))
+					return VoxelShapes.or(makeCuboidShape(0, 0, 0, 16, 24, 16))
 
 							.withOffset(offset.x, offset.y, offset.z);
 				case EAST :
-					return VoxelShapes.or(makeCuboidShape(16, 0, 0, 0, 20, 16))
+					return VoxelShapes.or(makeCuboidShape(16, 0, 0, 0, 24, 16))
 
 							.withOffset(offset.x, offset.y, offset.z);
 				case WEST :
-					return VoxelShapes.or(makeCuboidShape(0, 0, 16, 16, 20, 0))
+					return VoxelShapes.or(makeCuboidShape(0, 0, 16, 16, 24, 0))
 
 							.withOffset(offset.x, offset.y, offset.z);
 			}
