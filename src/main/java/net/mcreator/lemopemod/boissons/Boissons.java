@@ -159,7 +159,7 @@ public class Boissons extends Lemopemodv2ModElements.ModElement {
 			return 30;
 		if ("morille".equals(id) || "morille_seche".equals(id))
 			return 3;
-		if ("sake".equals(id) || "bierre".equals(id))
+		if ("bierre".equals(id))
 			return 2;
 		return 0;
 	}
