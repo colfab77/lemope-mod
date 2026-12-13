@@ -53,6 +53,22 @@
       "ancres": [
         "glyphe_vierge"
       ]
+    },
+    {
+      "titre": "Le portail des offrandes",
+      "texte": "Pose l'autel au sol. Entoure-le de 4 briques de pierre moussues (côtés) et de 4 bûches (coins).\nEntier, il s'éveille.",
+      "craft": "autel_offrandes",
+      "ancres": [
+        "autel_offrandes"
+      ]
+    },
+    {
+      "titre": "Offrir aux elfes",
+      "texte": "Jette (touche Q) ou pose tes offrandes dans le bassin.\nSève : 4. Miel : 3. Fruit doré : 6.\nFleur, plante, graine, fruit, récolte : 1.\nÀ 32 de faveur, un trésor jaillit.",
+      "objets": [
+        "autel_offrandes",
+        "seve_chene"
+      ]
     }
   ]
 }

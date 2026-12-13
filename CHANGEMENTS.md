@@ -1417,6 +1417,19 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Bulle d'aide** : en passant la souris sur un alambic, un chaudron, la baratte, la cuve, le tonneau de garde ou l'étagère d'affinage, appuie sur **Maj** : quelques lignes expliquent comment s'en servir.
 - Fichiers générés par `outils/cuisine/machines.py` (planche : `machines_apres.png`).
 
+## Aetheria refaite : premier compagnon (retour du 13 décembre)
+
+- **Nouveau modèle** d'après le dessin du roman : automate aux cheveux d'argent en deux chignons cerclés de cuivre, iris d'or qui s'allument, haut col Ligavox, blouse blanche à manches bouffantes, plastron d'engrenages avec le **cœur de mana bleu sous verre**, corset et tablier de cuir, longue jupe blanche bordée de dentelle noire, mains à jointures de cuivre, deux rapières (lame blanche d'iridium et lame sombre) et un **sac lévitant** qui flotte derrière son épaule.
+- **Deux tenues** : d'atelier (le dessin) et de générale (bleu nuit et or). Clic droit avec une teinture pour changer.
+- Rapières au fourreau hors combat, en main en combat. Nouvelles animations : repos main sur la hanche, analyse, attente des ordres, salut à la rapière, garde à deux lames, attaque en deux temps, fente, mise en veille.
+- **Compagnon** (base commune pour les futurs compagnons de la guilde) : on la réveille avec une pièce de l'Empereur des squelettes. Clic droit main vide : ordres (me suivre / tenir cette position / libre). Accroupi + clic droit : son sac (27 cases).
+  - Combat : défend son maître, attaque ce qu'il frappe, nettoie les monstres autour, évite les creepers, ne touche jamais aux joueurs ni aux animaux apprivoisés, recule quand elle est blessée.
+  - Chaque coup frappe deux fois (la seconde lame ignore l'armure). Elle analyse sa cible (la cible brille et prend plus de dégâts). Fente : bond sur une cible à 3-7 blocs.
+  - Aide : ramasse le butin qui traîne et te le rend ; si tu tombes sous 35 % de vie, transfert de mana (Régénération II + Absorption), une fois par minute.
+  - Elle ne meurt pas : à zéro vie elle tombe **hors service** (lueurs éteintes) et se relève seule au bout de 45 s, ou tout de suite avec un lingot de cuivre (ou d'or). Le cuivre la soigne aussi.
+  - Elle parle (répliques pince-sans-rire dans la barre d'action).
+- Fichiers générés par `outils/aetheria/fabriquer.py` (planches : `outils/aetheria/voir.py`).
+
 ## Arc de la Sylve : jauge de sève (retour du 13 décembre)
 
 - Plus de gros message quand l'arc n'a plus de sève : une **fine jauge verte sous le viseur** apparaît quand on tient l'arc, avec un petit trait par tir possible. Elle pâlit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer (petit bruit sec si on essaie).
@@ -1436,6 +1449,20 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 ## Alambic de cuivre à serpentin (retour du 13 décembre)
 
 - L'alambic de cuivre (celui des alcools forts) change encore pour ne plus ressembler au premier alambic : à gauche le foyer de fonte et la cuve de cuivre, à droite un **grand serpentin en spirale** qui descend autour d'une tige de fer jusqu'au robinet. Toujours 2 blocs de haut.
+
+## Autel des offrandes : portail au sol (retour du 13 décembre)
+
+- L'autel devient un **portail au sol** : un bassin plat de pierre moussue, à entourer de **4 briques de pierre moussues** (côtés, la pierre taillée ou la pierre moussue marchent aussi) et de **4 bûches** (coins). Tant qu'il n'est pas entier, il fume et dit ce qui manque ; entier, des lueurs montent.
+- On peut maintenant **jeter les offrandes** dedans (touche Q) : la faveur va à celui qui les a jetées. Le clic droit marche toujours.
+- **Toutes les plantes sont acceptées** (1 point) : lavande, sauge, ortie, mandragore, menthe… toutes les plantes et graines du mod et de Minecraft, les feuilles, les nénuphars, etc.
+- 2 pages dans le chapitre « Elfes de la Sylve » du guide.
+
+## Atelier de cuisine : grand meuble et liste des plats (retour du 13 décembre)
+
+- L'atelier devient un **grand meuble de cuisine de 2 x 2 blocs** : en bas le meuble et le plan de travail (planche à découper à gauche, réchaud de fonte et marmite de cuivre à droite), en haut une étagère à épices et une barre d'ustensiles (louche, spatule, poêle). Il faut 2 x 2 blocs libres pour le poser ; casser un morceau casse tout et rend l'atelier.
+- **Nouvelle fenêtre, comme sur la capture** : à gauche tous les plats (ceux qu'on peut faire d'abord, les autres grisés), à droite le plat choisi avec ses ingrédients (« en stock / il faut », vert ou rouge) et les boutons **Cuisiner**, **x10** et **Tout**. Plus besoin de poser les ingrédients dans une grille.
+- Les ingrédients sont pris dans **l'inventaire, puis dans les coffres, tonneaux et tiroirs à 5 blocs** de l'atelier. Les restes (bols, seaux…) reviennent dans l'inventaire.
+
 
 ## Nettoyage du vieux code MCreator (audit du 13 décembre)
 

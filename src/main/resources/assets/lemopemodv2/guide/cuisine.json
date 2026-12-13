@@ -18,7 +18,7 @@
     },
     {
       "titre": "L'atelier de cuisine",
-      "texte": "Les plats se préparent ici, plus à l'établi : même grille 3 x 3. Clique sur un plat du guide pour voir sa recette.",
+      "texte": "Grand meuble de 2 x 2 blocs. Choisis un plat dans la liste : il prend les ingrédients dans ton sac et les coffres ou tiroirs à 5 blocs.",
       "craft": "atelier_cuisine"
     },
     {

@@ -1431,5 +1431,8 @@
   "aide.lemopemodv2.etagere_affinage.2": "Au mieux en cave : sous terre, sombre et frais.",
   "aide.lemopemodv2.etagere_affinage.3": "Au chaud ou au soleil : ils moisissent !",
   "aide.lemopemodv2.atelier_cuisine.1": "Tous les plats du mod se préparent ici.",
-  "aide.lemopemodv2.atelier_cuisine.2": "Même grille que l'établi."
+  "aide.lemopemodv2.atelier_cuisine.2": "Clique sur un plat, puis sur Cuisiner.",
+  "aide.lemopemodv2.atelier_cuisine.3": "Il prend les ingrédients dans ton sac",
+  "aide.lemopemodv2.atelier_cuisine.4": "et dans les coffres et tiroirs à 5 blocs.",
+  "aide.lemopemodv2.atelier_cuisine.5": "Il faut 2 x 2 blocs libres."
 }

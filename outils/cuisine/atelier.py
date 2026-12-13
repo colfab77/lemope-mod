@@ -117,6 +117,96 @@ def dessous():
     return t
 
 
+# ---------------------------------------------------------------- le grand modele (2 x 2 blocs)
+# Coordonnees du dessin complet : x 0..32 (gauche -> droite vu de dos), y 0..32, z 0..16 ; la face avant est au nord.
+# Chaque boite est coupee en 4 morceaux de 16 x 16 (bas/haut, gauche/droite) : un modele par morceau.
+PA = 'lemopemodv2:blocks/atelier_cuisine/'
+PM = 'lemopemodv2:blocks/machines/'
+TEXTURES = {'face': PA + 'face', 'cote': PA + 'cote', 'dessous': PA + 'dessous', 'planche': PA + 'dessus',
+            'plan': 'minecraft:block/stripped_oak_log', 'sapin': 'minecraft:block/spruce_planks', 'fer': PM + 'fer',
+            'fonte': PM + 'fonte', 'foyer': PM + 'foyer_fonte', 'cuivre': PM + 'cuivre_lisse', 'cuivre2': PM + 'cuivre',
+            'verre': PM + 'verre', 'rouge': 'minecraft:block/red_terracotta', 'jaune': 'minecraft:block/yellow_terracotta',
+            'chene': 'minecraft:block/oak_planks', 'particle': PA + 'cote'}
+FACES = ('north', 'south', 'east', 'west', 'up', 'down')
+
+
+def B(a, b, tex):
+    """Une boite du dessin complet ; tex = nom ou dict face -> nom."""
+    return (a, b, tex if isinstance(tex, dict) else {f: tex for f in FACES})
+
+
+DESSIN = [
+    # meuble bas et plan de travail
+    B((0, 0, 1), (32, 14, 16), {'north': 'face', 'south': 'cote', 'east': 'cote', 'west': 'cote', 'up': 'plan', 'down': 'dessous'}),
+    B((0, 14, 0), (32, 16, 16), {'north': 'plan', 'south': 'plan', 'east': 'plan', 'west': 'plan', 'up': 'plan', 'down': 'plan'}),
+    # a gauche : planche a decouper et couteau
+    B((3, 16, 3), (13, 17, 12), {'north': 'chene', 'south': 'chene', 'east': 'chene', 'west': 'chene', 'up': 'planche', 'down': 'chene'}),
+    B((14, 16, 4), (15, 16.5, 10), 'fer'),
+    # a droite : rechaud de fonte et marmite de cuivre
+    B((18, 16, 3), (30, 19, 13), {'north': 'foyer', 'south': 'fonte', 'east': 'fonte', 'west': 'fonte', 'up': 'fonte', 'down': 'fonte'}),
+    B((20, 19, 5), (28, 23, 11), 'cuivre'),
+    B((19.5, 23, 4.5), (28.5, 24, 11.5), 'cuivre2'),
+    B((28.5, 22, 7.5), (31, 23, 8.5), 'fer'),
+    # dosseret, etagere et ses supports
+    B((0, 16, 14), (32, 32, 16), 'sapin'),
+    B((1, 25, 9), (31, 26, 14), 'sapin'),
+    B((2, 22, 12), (3, 25, 14), 'sapin'), B((29, 22, 12), (30, 25, 14), 'sapin'),
+    # bocaux et pots a epices
+    B((3, 26, 10), (6, 30, 13), 'verre'), B((3, 30, 10), (6, 30.5, 13), 'cuivre2'),
+    B((7, 26, 10), (10, 29, 13), 'rouge'), B((11, 26, 10), (14, 30, 13), 'verre'), B((11, 30, 10), (14, 30.5, 13), 'cuivre2'),
+    B((22, 26, 10), (25, 29, 13), 'jaune'), B((26, 26, 10), (29, 30, 13), 'verre'), B((26, 30, 10), (29, 30.5, 13), 'cuivre2'),
+    # barre d'ustensiles : louche, spatule, poele
+    B((2, 21, 13), (30, 21.5, 14), 'fer'),
+    B((6, 18, 13), (7, 21, 14), 'fer'), B((5, 17, 12.5), (8, 18, 14), 'fer'),
+    B((10, 18, 13), (11, 21, 14), 'chene'), B((9.5, 17, 13), (11.5, 18, 14), 'chene'),
+    B((15.5, 19, 13), (16.5, 21, 14), 'fonte'), B((14, 17, 13), (18, 19, 14), 'fonte'),
+]
+
+
+def morceau(px, py):
+    els = []
+    for (a, b, tex) in DESSIN:
+        lo = (max(a[0], 16 * px), max(a[1], 16 * py), a[2])
+        hi = (min(b[0], 16 * px + 16), min(b[1], 16 * py + 16), b[2])
+        if lo[0] >= hi[0] or lo[1] >= hi[1]:
+            continue
+        coupe = {'west': lo[0] > a[0], 'east': hi[0] < b[0], 'down': lo[1] > a[1], 'up': hi[1] < b[1]}
+        faces = {f: {'texture': '#' + t} for f, t in tex.items() if not coupe.get(f)}
+        els.append({'from': [lo[0] - 16 * px, lo[1] - 16 * py, lo[2]], 'to': [hi[0] - 16 * px, hi[1] - 16 * py, hi[2]], 'faces': faces})
+    return {'parent': 'block/block', 'textures': TEXTURES, 'elements': els}
+
+
+def modele_objet():
+    els = []
+    for (a, b, tex) in DESSIN:
+        els.append({'from': [a[0] / 2, a[1] / 2, a[2] / 2 + 4], 'to': [b[0] / 2, b[1] / 2, b[2] / 2 + 4],
+                    'faces': {f: {'texture': '#' + t} for f, t in tex.items()}})
+    return {'parent': 'block/block', 'textures': TEXTURES, 'elements': els}
+
+
+def nom_morceau(px, py):
+    return 'atelier_cuisine_%s_%s' % ('haut' if py else 'bas', 'droite' if px else 'gauche')
+
+
+def modeles():
+    for px in (0, 1):
+        for py in (0, 1):
+            ecrire(os.path.join(A, 'models/block', nom_morceau(px, py) + '.json'), morceau(px, py))
+    ecrire(os.path.join(A, 'models/item/atelier_cuisine.json'), modele_objet())
+    v = {}
+    for f, r in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+        for px in (0, 1):
+            for py in (0, 1):
+                d = {'model': 'lemopemodv2:block/' + nom_morceau(px, py)}
+                if r:
+                    d['y'] = r
+                v['droite=%s,facing=%s,haut=%s' % ('true' if px else 'false', f, 'true' if py else 'false')] = d
+    ecrire(os.path.join(A, 'blockstates/atelier_cuisine.json'), {'variants': v})
+    ancien = os.path.join(A, 'models/block/atelier_cuisine.json')
+    if os.path.exists(ancien):
+        os.remove(ancien)
+
+
 def ecrire(chemin, data):
     with open(chemin, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -128,17 +218,7 @@ def main():
     images = {'dessus': dessus(), 'face': cote(True), 'cote': cote(False), 'dessous': dessous()}
     for nom, t in images.items():
         t.image().save(os.path.join(TEX, nom + '.png'))
-    p = 'lemopemodv2:blocks/atelier_cuisine/'
-    ecrire(os.path.join(A, 'models/block/atelier_cuisine.json'), {
-        'parent': 'minecraft:block/cube',
-        'textures': {'particle': p + 'cote', 'up': p + 'dessus', 'down': p + 'dessous', 'north': p + 'face',
-                     'south': p + 'cote', 'east': p + 'cote', 'west': p + 'cote'}})
-    ecrire(os.path.join(A, 'models/item/atelier_cuisine.json'), {'parent': 'lemopemodv2:block/atelier_cuisine'})
-    ecrire(os.path.join(A, 'blockstates/atelier_cuisine.json'), {'variants': {
-        'facing=north': {'model': 'lemopemodv2:block/atelier_cuisine'},
-        'facing=east': {'model': 'lemopemodv2:block/atelier_cuisine', 'y': 90},
-        'facing=south': {'model': 'lemopemodv2:block/atelier_cuisine', 'y': 180},
-        'facing=west': {'model': 'lemopemodv2:block/atelier_cuisine', 'y': 270}}})
+    modeles()
     ecrire(os.path.join(D, 'atelier_cuisine.json'), {
         'type': 'minecraft:crafting_shaped', 'pattern': ['CBC', 'PTP', 'PPP'],
         'key': {'C': {'item': 'lemopemodv2:coopperingot'}, 'B': {'item': 'minecraft:bowl'},

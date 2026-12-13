@@ -1,18 +1,63 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "lemopemodv2:block/atelier_cuisine"
+    "droite=false,facing=north,haut=false": {
+      "model": "lemopemodv2:block/atelier_cuisine_bas_gauche"
     },
-    "facing=east": {
-      "model": "lemopemodv2:block/atelier_cuisine",
+    "droite=false,facing=north,haut=true": {
+      "model": "lemopemodv2:block/atelier_cuisine_haut_gauche"
+    },
+    "droite=true,facing=north,haut=false": {
+      "model": "lemopemodv2:block/atelier_cuisine_bas_droite"
+    },
+    "droite=true,facing=north,haut=true": {
+      "model": "lemopemodv2:block/atelier_cuisine_haut_droite"
+    },
+    "droite=false,facing=east,haut=false": {
+      "model": "lemopemodv2:block/atelier_cuisine_bas_gauche",
       "y": 90
     },
-    "facing=south": {
-      "model": "lemopemodv2:block/atelier_cuisine",
+    "droite=false,facing=east,haut=true": {
+      "model": "lemopemodv2:block/atelier_cuisine_haut_gauche",
+      "y": 90
+    },
+    "droite=true,facing=east,haut=false": {
+      "model": "lemopemodv2:block/atelier_cuisine_bas_droite",
+      "y": 90
+    },
+    "droite=true,facing=east,haut=true": {
+      "model": "lemopemodv2:block/atelier_cuisine_haut_droite",
+      "y": 90
+    },
+    "droite=false,facing=south,haut=false": {
+      "model": "lemopemodv2:block/atelier_cuisine_bas_gauche",
       "y": 180
     },
-    "facing=west": {
-      "model": "lemopemodv2:block/atelier_cuisine",
+    "droite=false,facing=south,haut=true": {
+      "model": "lemopemodv2:block/atelier_cuisine_haut_gauche",
+      "y": 180
+    },
+    "droite=true,facing=south,haut=false": {
+      "model": "lemopemodv2:block/atelier_cuisine_bas_droite",
+      "y": 180
+    },
+    "droite=true,facing=south,haut=true": {
+      "model": "lemopemodv2:block/atelier_cuisine_haut_droite",
+      "y": 180
+    },
+    "droite=false,facing=west,haut=false": {
+      "model": "lemopemodv2:block/atelier_cuisine_bas_gauche",
+      "y": 270
+    },
+    "droite=false,facing=west,haut=true": {
+      "model": "lemopemodv2:block/atelier_cuisine_haut_gauche",
+      "y": 270
+    },
+    "droite=true,facing=west,haut=false": {
+      "model": "lemopemodv2:block/atelier_cuisine_bas_droite",
+      "y": 270
+    },
+    "droite=true,facing=west,haut=true": {
+      "model": "lemopemodv2:block/atelier_cuisine_haut_droite",
       "y": 270
     }
   }
