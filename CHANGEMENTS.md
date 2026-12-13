@@ -1344,3 +1344,13 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Nouvelle amélioration de tiroir **Accès du fermier** (os + graines de blé + entonnoir). Posée sur un tiroir, elle laisse le **squelette fermier** y prendre ses graines, tuteurs et outils, comme dans la réserve de son totem, si le totem est à **12 blocs** ou moins. Les tiroirs restent remplissables par entonnoirs et contrôleur : l'automatisation continue.
 - En échange, un tiroir avec l'accès du fermier ne peut pas avoir d'amélioration de capacité.
 - Le plan du champ (totem) compte aussi les graines de ces tiroirs.
+## Arc de la Sylve : flèches de lumière et 5 nouveaux glyphes
+
+- **Plus besoin de flèches** : l'arc de la Sylve tire des **flèches de lumière** (traînée verte, on ne les ramasse pas). Chaque tir coûte de la **sève** (6, plus 3 par glyphe gravé). La sève (100 au plus) remonte toute seule, plus vite au soleil et en forêt ; la barre verte sous l'icône la montre. Les enchantements d'arc (puissance, frappe, flamme) marchent toujours. L'arc ne s'use plus.
+- 5 nouveaux glyphes (les 8 anciens restent) :
+  - **Grappin** (glyphe vierge + crochet + ficelle) : la flèche s'accroche, tu es tiré jusqu'à elle (chute ralentie à l'arrivée).
+  - **Passage** (glyphe vierge + perle de l'Ender) : tu es téléporté là où la flèche tombe.
+  - **Échange** (glyphe vierge + perle de l'Ender + pépite d'or) : tu échanges ta place avec la créature touchée (pas avec les boss).
+  - **Puissance** (glyphe vierge + poudre de blaze) : +40 % de dégâts et plus de recul (deux fois = +80 %).
+  - **Flèche chercheuse** (glyphe vierge + boussole) : la flèche tourne vers la créature la plus proche devant elle, de préférence un monstre.
+- Le guide (chapitre « Elfes de la Sylve ») explique la sève et les nouveaux glyphes.
