@@ -1145,6 +1145,11 @@
   "item.lemopemodv2.miel_braise": "Miel de braise",
   "item.lemopemodv2.arc_sylve": "Arc de la Sylve",
   "item.lemopemodv2.glyphe_vierge": "Glyphe vierge",
+  "item.lemopemodv2.glyphe_grappin": "Glyphe du Grappin",
+  "item.lemopemodv2.glyphe_passage": "Glyphe du Passage",
+  "item.lemopemodv2.glyphe_echange": "Glyphe de l'Échange",
+  "item.lemopemodv2.glyphe_puissance": "Glyphe de la Puissance",
+  "item.lemopemodv2.glyphe_chercheuse": "Glyphe de la Flèche chercheuse",
   "item.lemopemodv2.glyphe_ronce": "Glyphe de la Ronce",
   "item.lemopemodv2.glyphe_racines": "Glyphe des Racines",
   "item.lemopemodv2.glyphe_floraison": "Glyphe de la Floraison",
@@ -1387,5 +1392,6 @@
   "item.lemopemodv2.seve_biscornue": "Sève biscornue",
   "block.lemopemodv2.collecteur_seve": "Collecteur de sève",
   "block.lemopemodv2.autel_offrandes": "Autel des offrandes",
-  "item.lemopemodv2.amelioration_fermier": "Amélioration : accès du fermier"
+  "item.lemopemodv2.amelioration_fermier": "Amélioration : accès du fermier",
+  "block.lemopemodv2.atelier_cuisine": "Atelier de cuisine"
 }
