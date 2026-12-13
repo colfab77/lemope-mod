@@ -169,7 +169,7 @@ public class TiroirBlock extends Block {
 			TiroirTE te = (TiroirTE) t;
 			if (!te.bois.isEmpty())
 				s.getOrCreateTag().putString("bois", te.bois);
-			if (!te.vide() || te.multiplicateur > 1 || te.verrou || te.videTout)
+			if (!te.vide() || te.multiplicateur > 1 || te.verrou || te.videTout || te.fermier)
 				s.getOrCreateTag().put("contenu", te.ecrireContenu(new net.minecraft.nbt.CompoundNBT()));
 		}
 		l.add(s);

@@ -29,6 +29,8 @@ public class TiroirTE extends TileEntity {
 	public final int[] nombre = new int[4];
 	public int multiplicateur = 1;
 	public boolean verrou, videTout;
+	/** Amelioration « Acces du fermier » : le squelette fermier peut y prendre ses graines (pas d'amelioration de capacite avec). */
+	public boolean fermier;
 	public String bois = "";
 	private long dernierClic;
 	private UUID dernierJoueur;
@@ -150,7 +152,21 @@ public class TiroirTE extends TileEntity {
 
 	public void installer(PlayerEntity j, ItemStack s) {
 		AmeliorationItem a = (AmeliorationItem) s.getItem();
-		if (a.multiplicateur > 0) {
+		if (a.fermier()) {
+			if (fermier)
+				return;
+			if (multiplicateur > 1) {
+				TiroirBlock.dire(j, TextFormatting.RED + "Retire d'abord l'amélioration de capacité : l'accès du fermier ne marche qu'avec un tiroir de base.");
+				return;
+			}
+			fermier = true;
+			TiroirBlock.dire(j, TextFormatting.GREEN + "Accès du fermier : le squelette fermier (totem à " + net.mcreator.lemopemod.invocation.TiroirsFermier.PORTEE
+					+ " blocs) peut prendre ses graines ici.");
+		} else if (a.multiplicateur > 0) {
+			if (fermier) {
+				TiroirBlock.dire(j, TextFormatting.RED + "Ce tiroir a l'accès du fermier : pas d'amélioration de capacité avec.");
+				return;
+			}
 			if (a.multiplicateur <= multiplicateur) {
 				TiroirBlock.dire(j, TextFormatting.GRAY + "Ce tiroir a déjà une amélioration aussi bonne (×" + multiplicateur + ").");
 				return;
@@ -191,7 +207,9 @@ public class TiroirTE extends TileEntity {
 			rendu.add(AmeliorationItem.objet("amelioration_verrou"));
 		if (videTout)
 			rendu.add(AmeliorationItem.objet("amelioration_vide_tout"));
-		verrou = videTout = false;
+		if (fermier)
+			rendu.add(AmeliorationItem.objet("amelioration_fermier"));
+		verrou = videTout = fermier = false;
 		for (int c = 0; c < cases; c++)
 			if (nombre[c] <= 0)
 				type[c] = ItemStack.EMPTY;
@@ -223,6 +241,7 @@ public class TiroirTE extends TileEntity {
 		n.putInt("mult", multiplicateur);
 		n.putBoolean("verrou", verrou);
 		n.putBoolean("videTout", videTout);
+		n.putBoolean("fermier", fermier);
 		return n;
 	}
 
@@ -238,6 +257,7 @@ public class TiroirTE extends TileEntity {
 		multiplicateur = Math.max(1, n.getInt("mult"));
 		verrou = n.getBoolean("verrou");
 		videTout = n.getBoolean("videTout");
+		fermier = n.getBoolean("fermier");
 	}
 
 	@Override
