@@ -1393,6 +1393,9 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Nouveau bouton **« Croisement auto »** : le fermier pose le tuteur croisé et **choisit lui-même les parents** à planter sur les cases **libres** autour (nord/sud : parent A, est/ouest : parent B), d'après les graines qu'il a en réserve. Il vise d'abord les plantes que tu n'as pas encore, garde la même recette jusqu'à obtenir la nouvelle plante, puis passe à la suivante. Bord rose dans la grille.
 - Rappel : pour que le fermier prenne graines et tuteurs dans un tiroir, ce tiroir doit avoir l'amélioration **« Accès du fermier »** et être à 12 blocs du totem.
 
+## Alambic de cuivre à serpentin (retour du 13 décembre)
+
+- L'alambic de cuivre (celui des alcools forts) change encore pour ne plus ressembler au premier alambic : à gauche le foyer de fonte et la cuve de cuivre, à droite un **grand serpentin en spirale** qui descend autour d'une tige de fer jusqu'au robinet. Toujours 2 blocs de haut.
 ## Autel des offrandes : portail au sol (retour du 13 décembre)
 
 - L'autel devient un **portail au sol** : un bassin plat de pierre moussue, à entourer de **4 briques de pierre moussues** (côtés, la pierre taillée ou la pierre moussue marchent aussi) et de **4 bûches** (coins). Tant qu'il n'est pas entier, il fume et dit ce qui manque ; entier, des lueurs montent.
