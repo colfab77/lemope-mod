@@ -418,17 +418,51 @@ def o_champignons_fumes():
     return fini(fume(t, 0.35))
 
 
+def _ellipse_penchee(cx, cy, rx, ry, angle):
+    """Ellipse tournee (angle en degres, sens des aiguilles d'une montre a l'ecran)."""
+    import math
+    ca, sa = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    pts = []
+    for y in range(16):
+        for x in range(16):
+            u = (x - cx) * ca + (y - cy) * sa
+            v = -(x - cx) * sa + (y - cy) * ca
+            if (u / rx) ** 2 + (v / ry) ** 2 <= 1.0:
+                pts.append((x, y))
+    return pts
+
+
 def o_viande_dragon(cuit=False):
+    """Cuissot de dragon : gros morceau en biais, os qui depasse en haut a droite,
+    peau a ecailles sur le dessus, chair marbree. (L'ancien dessin rond ressemblait a un emoji.)"""
     t = Toile()
-    R = ramp('#7a1a3a' if not cuit else '#5a2a2a', ecart=0.2)
-    t.forme(ellipse(8, 9, 6, 4.5), R)
-    E = ramp('#2a8a6a' if not cuit else '#3a5a4a')
-    for (x, y) in ((4, 7), (6, 6), (8, 6), (10, 7)):
-        t.forme([(x, y), (x + 1, y)], E)
-    for (x, y) in ((6, 10), (10, 10)):
-        t.put(x, y, ramp('#f0c8a0')[2])
+    # os : tige blanche + deux noeuds au bout
+    O = ramp('#efe6cf' if not cuit else '#d8c49a')
+    t.ligne([(9, 6), (12, 3)], O[3])
+    t.ligne([(10, 6), (13, 3)], O[2])
+    for (x, y) in ((12, 1), (13, 2), (14, 2), (14, 3), (13, 1)):
+        t.put(x, y, O[3] if y < 2 else O[2])
+    # chair
+    R = ramp('#a8283e' if not cuit else '#7a3a26', ecart=0.22)
+    chair = t.forme(_ellipse_penchee(6.8, 9.6, 6.2, 3.9, -45), R)
+    # peau a ecailles sur le bord haut-gauche (rangees en quinconce)
+    E = ramp('#2e8a72' if not cuit else '#4a5a3e', ecart=0.25)
+    for (x, y) in sorted(chair):
+        if (x - 1, y) not in chair or (x, y - 1) not in chair:
+            if x + y <= 15:
+                t.put(x, y, E[3] if (x + y) % 2 == 0 else E[1])
+    # gras marbre en traits fins
+    G = ramp('#f2c8b8' if not cuit else '#c89a6a')
+    for pts in (((4, 11), (6, 9)), ((7, 12), (9, 10)), ((5, 8), (6, 7))):
+        t.ligne(list(pts), G[2])
+    # face coupee en bas a gauche : anneau clair + coeur de l'os
+    t.put(3, 13, G[3])
+    t.put(2, 12, G[3])
+    t.put(3, 12, O[3])
     if cuit:
         fume(t, 0.2)
+        for (x, y) in ((6, 11), (8, 9), (4, 10)):
+            t.put(x, y, (70, 30, 15))
     return fini(t)
 
 

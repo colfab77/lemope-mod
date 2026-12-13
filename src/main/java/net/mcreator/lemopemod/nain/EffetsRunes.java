@@ -394,46 +394,34 @@ public class EffetsRunes {
 			p.sendBreakAnimation(Hand.MAIN_HAND);
 	}
 
-	/** Echo : accroupi avec l'outil en main, indique le minerai le plus proche (toutes les 2 secondes). */
+	/**
+	 * Echo : accroupi avec l'outil en main, les minerais autour brillent a travers la roche pendant 4 secondes
+	 * (une petite vision des minerais, moins forte que le sort « Sens de la pierre »). Portee 4 / 6 / 8 blocs selon la rune.
+	 */
 	@SubscribeEvent
 	public void echo(TickEvent.PlayerTickEvent e) {
-		if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayerEntity) || !e.player.isSneaking() || e.player.ticksExisted % 40 != 0)
+		if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayerEntity) || !e.player.isSneaking() || e.player.ticksExisted % 60 != 0)
 			return;
 		ServerPlayerEntity p = (ServerPlayerEntity) e.player;
 		int n = niv(p.getHeldItemMainhand(), Rune.ECHO);
 		if (n == 0)
 			return;
 		ServerWorld w = p.getServerWorld();
-		int r = 4 + 4 * n;
+		int r = 2 + 2 * n;
 		BlockPos centre = p.getPosition();
-		BlockPos meilleur = null;
-		double best = Double.MAX_VALUE;
-		int compte = 0;
+		java.util.List<BlockPos> trouves = new java.util.ArrayList<>();
 		BlockPos.Mutable q = new BlockPos.Mutable();
-		for (int dx = -r; dx <= r; dx++)
-			for (int dy = -r; dy <= r; dy++)
-				for (int dz = -r; dz <= r; dz++) {
+		for (int dx = -r; dx <= r && trouves.size() < 120; dx++)
+			for (int dy = -r; dy <= r && trouves.size() < 120; dy++)
+				for (int dz = -r; dz <= r && trouves.size() < 120; dz++) {
 					q.setPos(centre.getX() + dx, centre.getY() + dy, centre.getZ() + dz);
-					if (!estMinerai(w.getBlockState(q)))
-						continue;
-					compte++;
-					double d = dx * dx + dy * dy + dz * dz;
-					if (d < best) {
-						best = d;
-						meilleur = q.toImmutable();
-					}
+					if (estMinerai(w.getBlockState(q)))
+						trouves.add(q.toImmutable());
 				}
-		if (meilleur == null) {
-			p.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Écho : aucun minerai à " + r + " blocs."), true);
-			return;
-		}
-		int dx = meilleur.getX() - centre.getX(), dy = meilleur.getY() - centre.getY(), dz = meilleur.getZ() - centre.getZ();
-		String ns = dz < -1 ? "nord" : dz > 1 ? "sud" : "", eo = dx > 1 ? "est" : dx < -1 ? "ouest" : "";
-		String horiz = ns.isEmpty() ? eo : eo.isEmpty() ? ns : ns + "-" + eo;
-		String dir = (dy < -1 ? "en bas" : dy > 1 ? "en haut" : "à ta hauteur") + (horiz.isEmpty() ? "" : ", " + horiz);
-		p.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Écho : ").append(w.getBlockState(meilleur).getBlock().getTranslatedName())
-				.appendString(TextFormatting.LIGHT_PURPLE + " à " + (int) Math.round(Math.sqrt(best)) + " blocs (" + dir + "). " + compte + " minerai"
-						+ (compte > 1 ? "s" : "") + " autour."), true);
-		w.spawnParticle(p, ParticleTypes.END_ROD, true, meilleur.getX() + 0.5, meilleur.getY() + 0.5, meilleur.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.01);
+		net.mcreator.lemopemod.magie.MagieReseau.envoyerReperes(p, trouves, 80);
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Écho : " + (trouves.isEmpty() ? "aucun minerai" : trouves.size() + " minerai"
+				+ (trouves.size() > 1 ? "s" : "")) + " à " + r + " blocs."), true);
+		if (!trouves.isEmpty())
+			w.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), net.minecraft.util.SoundEvents.BLOCK_NOTE_BLOCK_CHIME, net.minecraft.util.SoundCategory.PLAYERS, 0.4F, 1.4F);
 	}
 }

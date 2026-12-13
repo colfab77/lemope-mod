@@ -1320,3 +1320,11 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 ## Armure papillon : le vol s'arrête quand on l'enlève
 
 - Avant, on gardait le vol même après avoir retiré l'armure papillon ou mis une autre armure. Maintenant, le vol disparaît dès que les 4 pièces ne sont plus portées (sauf en créatif). Les sorts de vol du grimoire ne sont pas touchés.
+
+## Retours du test du 12 décembre (bugs et petits correctifs)
+
+- **Rats : entraide du clan** : quand un rat est attaqué (mousquetaire, chaman, n'importe quel rôle), tous les rats de la tribu à 32 blocs viennent l'aider (avant : 16 blocs, et seulement ceux qui n'avaient rien à faire). Ceux qui chassaient une bête lâchent tout si c'est un joueur qui attaque. Les autres peuples sauvages ne se mêlent plus des combats des rats.
+- **Lances plus longues** : la Lance Oricron, la Reine des Os, le Galop macabre et le Fauchard touchent maintenant à **5 blocs** au lieu de 3.
+- **Rune d'Écho** : accroupi avec l'outil, les **minerais proches brillent à travers la roche** pendant 4 secondes (4, 6 ou 8 blocs selon la rune), comme une petite version du sort « Sens de la pierre ».
+- **Cuve de brassage** : elle remplit aussi la **Fiole vide** du mod (avant : seulement les bouteilles en verre de Minecraft).
+- **Viande de dragon** (crue et fumée) : nouvelle icône, un cuissot avec son os et sa peau à écailles (l'ancienne ressemblait à un émoji à l'envers).
