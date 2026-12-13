@@ -1354,3 +1354,8 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   - **Puissance** (glyphe vierge + poudre de blaze) : +40 % de dégâts et plus de recul (deux fois = +80 %).
   - **Flèche chercheuse** (glyphe vierge + boussole) : la flèche tourne vers la créature la plus proche devant elle, de préférence un monstre.
 - Le guide (chapitre « Elfes de la Sylve ») explique la sève et les nouveaux glyphes.
+## Atelier de cuisine (retour du 12 décembre)
+
+- **Atelier de cuisine** (onglet Agriculture) : lingot de cuivre + bol + lingot de cuivre / planche + établi + planche / 3 planches. Plan de travail avec planche à découper, ustensiles suspendus sur la face avant.
+- **Tous les plats se préparent maintenant à l'atelier**, plus à l'établi (même grille 3 x 3) : pâtisseries, sushis, salades, soupes, tartes, pizzas, jus, tisanes, plats aux champignons, ration de voyage… Les ingrédients (beurre, fromages, farine, sucre, graines) restent à l'établi.
+- Le guide « Cuisine et plantes » a une page pour l'atelier. Fichiers générés par `outils/cuisine/atelier.py` (la liste des plats est dans `outils/cuisine/plats.py`).

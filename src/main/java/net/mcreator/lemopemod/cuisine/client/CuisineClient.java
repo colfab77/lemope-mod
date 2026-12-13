@@ -24,7 +24,10 @@ public class CuisineClient {
 		public static void setup(FMLClientSetupEvent event) {
 			ClientRegistry.bindTileEntityRenderer(Cuisine.sechoirTE, d -> new SechoirRendu<>(d));
 			ClientRegistry.bindTileEntityRenderer(Cuisine.etagereTE, d -> new SechoirRendu<>(d));
-			event.enqueueWork(() -> ScreenManager.registerFactory(Cuisine.fumoirMenu, FumoirScreen::new));
+			event.enqueueWork(() -> {
+				ScreenManager.registerFactory(Cuisine.fumoirMenu, FumoirScreen::new);
+				ScreenManager.registerFactory(net.mcreator.lemopemod.cuisine.AtelierCuisine.menu, AtelierScreen::new);
+			});
 		}
 	}
 

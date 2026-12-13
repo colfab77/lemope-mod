@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/atelier_cuisine"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/atelier_cuisine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/atelier_cuisine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/atelier_cuisine",
+      "y": 270
+    }
+  }
+}

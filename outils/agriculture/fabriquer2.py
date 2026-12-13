@@ -6,6 +6,8 @@ import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
+sys.path.insert(1, os.path.join(ICI, '..', 'cuisine'))
+from plats import type_recette  # noqa: E402
 from plantes2 import POTAGER  # noqa: E402
 from hautes import HAUTES, couper  # noqa: E402
 from objets2 import POTAGER_OBJETS, TEXTURES_BLOCS  # noqa: E402
@@ -85,12 +87,12 @@ def I(x):
 
 def sf(nom, ingr, res, n=1):
     F.ecrire_json(os.path.join(D, 'agri_' + nom + '.json'),
-                  {'type': 'minecraft:crafting_shapeless', 'ingredients': [I(i) for i in ingr], 'result': {'item': I(res)['item'], 'count': n}})
+                  {'type': type_recette(res, False), 'ingredients': [I(i) for i in ingr], 'result': {'item': I(res)['item'], 'count': n}})
 
 
 def af(nom, motif, cles, res, n=1):
     F.ecrire_json(os.path.join(D, 'agri_' + nom + '.json'),
-                  {'type': 'minecraft:crafting_shaped', 'pattern': motif, 'key': {k: I(v) for k, v in cles.items()},
+                  {'type': type_recette(res, True), 'pattern': motif, 'key': {k: I(v) for k, v in cles.items()},
                    'result': {'item': I(res)['item'], 'count': n}})
 
 

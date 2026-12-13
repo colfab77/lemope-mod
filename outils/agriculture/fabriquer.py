@@ -6,6 +6,8 @@ import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
+sys.path.insert(1, os.path.join(ICI, '..', 'cuisine'))
+from plats import type_recette  # noqa: E402
 from pixel import Toile, ramp  # noqa: E402
 from plantes import NOUVELLES, ANCIENNES  # noqa: E402
 from objets import NOUVEAUX_OBJETS, ANCIENS_OBJETS  # noqa: E402
@@ -128,12 +130,12 @@ def I(x):
 
 def sans_forme(nom, ingr, res, n=1):
     ecrire_json(os.path.join(RACINE, 'src/main/resources/data/lemopemodv2/recipes', 'agri_' + nom + '.json'),
-                {'type': 'minecraft:crafting_shapeless', 'ingredients': [I(i) for i in ingr], 'result': {'item': 'lemopemodv2:' + res, 'count': n}})
+                {'type': type_recette(res, False), 'ingredients': [I(i) for i in ingr], 'result': {'item': 'lemopemodv2:' + res, 'count': n}})
 
 
 def avec_forme(nom, motif, cles, res, n=1):
     ecrire_json(os.path.join(RACINE, 'src/main/resources/data/lemopemodv2/recipes', 'agri_' + nom + '.json'),
-                {'type': 'minecraft:crafting_shaped', 'pattern': motif, 'key': {k: I(v) for k, v in cles.items()},
+                {'type': type_recette(res, True), 'pattern': motif, 'key': {k: I(v) for k, v in cles.items()},
                  'result': {'item': 'lemopemodv2:' + res, 'count': n}})
 
 
