@@ -234,8 +234,8 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 				if (p > 0)
 					f.setDamage(f.getDamage() + p * 0.5 + 0.5);
 				int k = net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.enchantment.Enchantments.PUNCH, arc);
-				if (k > 0)
-					f.setKnockbackStrength(f.getKnockbackStrength() + k);
+				if (k > 0) // la Puissance a deja mis son recul : on l'ajoute au Frappe
+					f.setKnockbackStrength(k + (int) l.stream().filter(g -> g == Glyphe.PUISSANCE).count());
 				if (net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.enchantment.Enchantments.FLAME, arc) > 0)
 					f.setFire(100);
 				w.addEntity(f);
@@ -327,7 +327,7 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 		int puissance = (int) l.stream().filter(g -> g == Glyphe.PUISSANCE).count();
 		if (puissance > 0) {
 			f.setDamage(f.getDamage() * (1.0 + 0.4 * puissance));
-			f.setKnockbackStrength(f.getKnockbackStrength() + puissance);
+			f.setKnockbackStrength(puissance);
 		}
 		int chercheuse = (int) l.stream().filter(g -> g == Glyphe.CHERCHEUSE).count();
 		if (chercheuse > 0) {
