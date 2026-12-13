@@ -247,6 +247,7 @@ LOT5 = {
     'cidre': (lambda: D.bouteille('#f0c060', '#5a8a3a', '#e84040'), 'Cidre'),
     'cidre_maudit': (lambda: D.bouteille('#5a3a5a', '#2a2a2a', '#7a2a8a'), 'Cidre maudit'),
     'vin': (lambda: D.bouteille('#8a1a3a', '#2a4a2a', '#f0e8d0'), 'Vin'),
+    'sake': (lambda: D.bouteille('#f0ecdc', '#dcd8cc', '#c83a3a', '#2a2a30'), 'Saké'),  # ancien objet MCreator, devenu un alcool
     'eau_de_vie': (lambda: D.bouteille('#f0f0f0', '#b8d8e8'), 'Eau-de-vie'),
     'alcool_racine': (lambda: D.bouteille('#c88a40', '#8a6a4a'), 'Alcool de racine'),
     'liqueur_morille': (lambda: D.bouteille('#7a5a3a', '#3a2a1a', '#a88a5a', '#e8c040'), 'Liqueur de morille'),

@@ -43,6 +43,10 @@ public class TotemEntity extends Entity {
 	public static final int DELAI_RETOUR = 100;
 	/** Plan d'une case : vide = libre (le fermier fait comme il veut), sinon une graine (id d'objet) ou un ordre. */
 	public static final String LIBRE = "", NE_PAS_TOUCHER = "-", LAISSER_VIDE = "0", CROISEMENT = "x";
+	/** Croisement intelligent : le fermier choisit lui-meme les parents a planter autour (cases libres voisines). */
+	public static final String CROISEMENT_AUTO = "xa";
+	/** Devant l'id d'une graine : la plante pousse sur un tuteur simple (« t:lemopemodv2:graine_tomate »). */
+	public static final String SUR_TUTEUR = "t:";
 
 	private static final DataParameter<Integer> RETOUR = EntityDataManager.createKey(TotemEntity.class, DataSerializers.VARINT);
 

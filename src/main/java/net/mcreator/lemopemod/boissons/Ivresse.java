@@ -25,7 +25,7 @@ import net.minecraft.entity.LivingEntity;
  */
 public class Ivresse {
 	private static final String CLE = "lemope_ivresse", VEILLE = "lemope_ivresse_max";
-	private static final String[] AUTRES = {"lemopemodv2:sake", "lemopemodv2:bierre"};
+	private static final String[] AUTRES = {"lemopemodv2:bierre"}; // le sake est un AlcoolItem depuis le 13 decembre
 
 	private static CompoundNBT d(PlayerEntity j) {
 		return j.getPersistentData();
@@ -80,7 +80,7 @@ public class Ivresse {
 		}
 	}
 
-	/** L'eau et le pain font redescendre ; le sake et la biere du mod comptent aussi comme alcool. */
+	/** L'eau et le pain font redescendre ; la vieille biere du mod compte aussi comme alcool. */
 	@SubscribeEvent
 	public void manger(LivingEntityUseItemEvent.Finish e) {
 		LivingEntity l = e.getEntityLiving();

@@ -163,7 +163,7 @@ def chapitre():
              'texte': "§7Grappin§r : tiré jusqu'à la flèche.\n§3Passage§r : téléporté où elle tombe.\n§aÉchange§r : tu prends la place de la cible.\n§6Puissance§r : +40 % de dégâts.\n§cChercheuse§r : suit la créature la plus proche.",
              'objets': ['glyphe_grappin', 'glyphe_passage', 'glyphe_echange', 'glyphe_chercheuse']},
             {'titre': "La sève de l'arc",
-             'texte': "L'arc tire des flèches de lumière : plus besoin de flèches.\nChaque tir coûte de la sève (6, +3 par glyphe). Elle remonte seule, plus vite au soleil et en forêt.",
+             'texte': "L'arc tire des flèches de lumière : plus besoin de flèches.\nChaque tir coûte de la sève (4, +2 par glyphe) : la jauge sous le viseur montre ce qui reste. Elle remonte seule, plus vite au soleil et en forêt.",
              'objets': ['arc_sylve']},
             {'titre': 'Fabriquer les glyphes',
              'texte': "Un glyphe vierge (feuilles + émeraude) et un ingrédient, sur l'établi.\nLes elfes en laissent parfois tomber.",

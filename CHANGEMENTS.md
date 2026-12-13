@@ -93,10 +93,12 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Objectifs : tuer des mobs, apporter des objets, parler à un PNJ. Récompenses : objets, XP, réputation tortue.
 - Quêtes en fichiers JSON (`data/lemopemodv2/quetes/`), et on peut ajouter les siennes dans `config/lemope_quetes/` sans recompiler. Mode d'emploi : `QUETES.md`.
 - Premières chaînes : « La Tribu de Jade » (4 quêtes jusqu'à la Reine et les Glacies), la tortue marchande (répétable), et « L'Empereur des Squelettes » (3 quêtes jusqu'à l'amulette de mana).
+
 ## Lot 6 : l'Empereur des Squelettes marchand
 - Il commerce avec tout le monde tant qu'on ne l'attaque pas.
 - Avant, n'importe quel dégât (chute, flèche d'un squelette, zombie...) le transformait en boss. Maintenant, seul un joueur qui le frappe le met en colère.
 - Le joueur qui l'a frappé : l'Empereur devient le boss et le vise, avec un cri, des flammes d'âmes et de la fumée. Ensuite, il refuse de commercer avec ce joueur pendant 3 jours de jeu.
+
 ## Nouveaux modèles de blocs
 - **Alambic** : foyer en bois cerclé avec braises à l'avant, chaudière en cuivre martelé, dôme, col de cygne qui descend dans un récipient d'ambre, petite fiole à l'arrière.
 - **Autel du nécromancien** : socle et table en pierre violette, frise de runes vertes, colonne de vertèbres, crâne aux yeux verts, 4 bougies à flamme verte.
@@ -162,6 +164,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 
 ### Autel et sorts lancés
 - Les sorts lancés à distance ne montrent plus un livre volant : c'est un orbe d'âme rouge sang et or, avec deux runes qui tournent autour.
+
 ## Tribu des Tortues : comportement revu
 - Les gardes hostiles et la tortue géante n'attaquent plus d'eux-mêmes les **membres de la tribu**. Ils visent d'abord les Tribulons.
 - Une tortue paisible ne devient hostile que si un être vivant (joueur, monstre) la frappe. Une chute, un cactus ou un Tribulon ne la change plus : elle se défend normalement.
@@ -181,12 +184,14 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Marque dorée au-dessus des PNJ : « ! » quête à prendre, « ? » quête à rendre ou PNJ à qui parler.
 - Une quête répétable ne revient plus tout de suite : il faut attendre un jour de jeu. Le PNJ ne repropose plus la même quête juste après qu'on l'a rendue.
 - Chaque PNJ a ses quêtes : le Guerrier Tortue (la Tribu de Jade), le Guerrier vétéran (épreuve, puis ronde quotidienne contre les Tribulons), la Tortue Géante (l'histoire du monde), le Squelette pacifié (retrouver son nom auprès de l'Empereur).
+
 ## Monde : retours de test
 - Arcanum Mortem : la carte des biomes est refaite. Chaque biome a sa propre place (froid, chaud, humide, sec, montagne, étrange), au lieu de grandes bandes alignées.
 - Le Géant squelette n'apparaît plus au hasard (seulement dans son arène). Le T-Rex est 4 fois plus rare.
 - Les arènes de boss (Géant, Empereur, Reine squelette, Dragon) sont 3 fois plus fréquentes.
 - **Pierre de passage** refaite : elle ouvre un passage de 1 x 2 sur 9 blocs (devant, en haut ou en bas selon le regard) et remet **exactement les mêmes blocs** après 10 secondes. Elle ne touche plus à l'air, l'eau, la bedrock ni aux coffres. Avant : l'air et la bedrock étaient aussi remplacés, et tout redevenait de la pierre.
 - **Pierre de téléportation** corrigée : Maj + clic droit retient la position, clic droit y ramène. Avant : un passage éclair en (0, 1, 0), et on pouvait changer de dimension. Elle refuse maintenant de traverser les dimensions.
+
 ## Tortues : retours du test
 - **Récompenses de rang** : si un rang a été atteint sans recevoir sa récompense (ex. 20K à 64K points), elle est donnée
   automatiquement dans les 5 secondes, et aussi en appuyant sur « Mon rang ».
@@ -195,6 +200,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   calme et appelle un garde contre lui.
 - **Coup de poing** : frapper une tortue à mains nues (coup léger) ne la fâche plus, elle proteste seulement.
   Avec une arme, elle se fâche et le membre de la tribu perd 25 points de réputation.
+
 ## Retours du test (2)
 
 - **Couleurs nécromancie** : reprises pixel pour pixel de l'amulette de mana, des livres et du sang de terre :
@@ -213,6 +219,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Boussole de quête au-dessus de la barre d'objets : flèche, nom du PNJ et distance. On choisit la quête suivie en cliquant dessus dans le journal (J).
 - Si le PNJ qui a donné la quête meurt, la quête est retirée (message dans le chat).
 - 15 quêtes tortues au lieu de 7, adaptées au Sanctuaire verdoyant : plus de noyés ni de zombies, mais Chompchomps, Arachnobulbes, Igrogne, Beezdardar, laine de mouton verdoyant, menthe, mandragore, salade, fleurs avalvivantes, hibiscus.
+
 ## Ton propre Dragon Royal (monture)
 - Le Dragon Squelette (ancien et royal) laisse un « Œuf de Dragon Squelette Royal ». Posé au sol, il éclot : le dragon est à toi et ne disparaît jamais.
 - Il grandit en 1 h de jeu, plus vite si on le nourrit (os, chair putride, bloc d'os).
@@ -241,6 +248,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 
 ### Sorts de zone
 - Zone de dégâts, emprisonnement et armée d'os : l'ancien modèle au sol est remplacé par un **cercle runique lumineux** qui s'ouvre, tourne en deux couches et respire (rouge et or, violet, turquoise). Une seule image : aucun lag.
+
 ## Tortues : colère « façon étoiles » et commerce
 - **Plus de transformation** : une tortue frappée n'est plus remplacée par une autre créature hostile (c'est ce qui
   la faisait poursuivre le joueur sans fin et empêchait la réputation et le calme de marcher).
@@ -265,6 +273,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Reine (3 blocs de haut, collerette d'or, glaive) : Danse des lames (ligne rouge puis elle fonce), Valse macabre
   (cercle rouge autour d'elle), Sentence de la Reine (cercles sous les joueurs), Crocs royaux, Garde d'honneur en phase 2 (2 au maximum).
 - La Reine n'invoque plus un squelette à chaque coup reçu et ne fuit plus à 10 PV.
+
 ## Dragon : nouveau modèle partout, vrai combat de boss, monture améliorée
 - L'ancien modèle de dragon est remplacé partout (boss et petit dragon invoqué). Easter egg : nommez le boss « Ancien » avec une étiquette pour revoir l'ancien.
 - Le boss Dragon Squelette a son propre combat : il vole, tourne au-dessus du joueur, crache son souffle, plonge en piqué (le sol explose), se cache dans les nuages puis s'abat (une ombre d'âmes prévient), attrape le joueur pour le lâcher de haut, atterrit en écrasant le sol, mord et fouette de la queue. Il n'appelle plus de petits dragons.
@@ -274,6 +283,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 
 ## Quêtes : les compagnons comptent
 - Dans les quêtes « vaincre », les mobs tués par tes compagnons, tes montures (ou un mob tué pendant que tu chevauches), tes invocations de nécromancie et leurs projectiles comptent pour toi.
+
 ## Pierres et dimension : 3e retours de test
 - **Biomes d'Arcanum Mortem** environ 4 fois plus grands. Attention : Minecraft enregistre la génération d'une dimension dans le monde lors de sa création. Il faut **un nouveau monde** pour voir la nouvelle carte des biomes.
 - **Pierre de passage** : clic droit pour l'activer 15 s (ou la couper). Tant qu'elle est en main, les blocs devant ton regard deviennent traversables : on avance, monte ou descend en continu, sans cliquer en boucle. Le sol sous tes pieds n'est pas creusé quand tu regardes devant toi. Les blocs reviennent à l'identique 6 s après ton passage.
@@ -294,18 +304,21 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   - sac de **5 cases** (comme un entonnoir) ;
   - s'il est renvoyé ou disparaît, il lâche son sac et son totem s'éteint ;
   - il trouve le coffre dans son champ ou juste au bord (1 bloc de plus).
+
 ## Pierres et dimension : 3e retours de test
 - **Biomes d'Arcanum Mortem** environ 4 fois plus grands. Attention : Minecraft enregistre la génération d'une dimension dans le monde lors de sa création. Il faut **un nouveau monde** pour voir la nouvelle carte des biomes.
 - **Pierre de passage** : clic droit pour l'activer 15 s (ou la couper). Tant qu'elle est en main, les blocs devant ton regard deviennent traversables : on avance, monte ou descend en continu, sans cliquer en boucle. Le sol sous tes pieds n'est pas creusé quand tu regardes devant toi. Les blocs reviennent à l'identique 6 s après ton passage.
 - **Pierre de protection** refaite : une coque (sol, murs, plafond) se forme autour de toi pendant 12 s, se fissure, puis disparaît, plus Résistance II. Elle ne remplace que l'air et les herbes, jamais le terrain. Avant, le terrain était écrasé et le sol devenait de la pierre. Recharge : 1 minute.
 - **Pierre du temps** : ouvre un cadran avec l'heure exacte et le jour, 8 moments de la journée, ± 1 h et ± 10 min. Elle marche aussi dans Arcanum Mortem (avant, rien ne s'y passait). Avant, cliquer sur un bloc avançait le temps 2 fois, et le compteur de jours repartait à zéro.
 - **Pierre de téléportation** : elle voyage maintenant **d'un monde à l'autre**. Maj + clic droit retient l'endroit, clic droit t'y ramène. Maj + clic droit en regardant le ciel te ramène au **lieu de ta dernière mort**. La Reine tortue l'offre une fois aux membres de rang Gardien (5 000 points) ou plus.
+
 ## Dragon : nouveau modèle partout, vrai combat de boss, monture améliorée
 - L'ancien modèle de dragon est remplacé partout (boss et petit dragon invoqué). Easter egg : nommez le boss « Ancien » avec une étiquette pour revoir l'ancien.
 - Le boss Dragon Squelette a son propre combat : il vole, tourne au-dessus du joueur, crache son souffle, plonge en piqué (le sol explose), se cache dans les nuages puis s'abat (une ombre d'âmes prévient), attrape le joueur pour le lâcher de haut, atterrit en écrasant le sol, mord et fouette de la queue. Il n'appelle plus de petits dragons.
 - Monture : taille du boss une fois adulte, croissance en 4 h, Espace pour sauter puis voler, clic gauche morsure, clic droit souffle.
 - Ordres : accroupi + clic droit (au sol, en vol, immobile, libre) ; bâton (passif, défense, monstres, agressif).
 - Le dragon reste à son maître ; s'il meurt, son âme tombe dans un œuf qui le fait renaître.
+
 ## Biomes peuplés
 - Forêt de bambous : pandas et lapins. Forêt de cerisiers : renards, lapins et abeilles. Royaume du Dieu-Dragon : perroquets, pandas et renards. Lacs volcaniques : cubes de magma. Dunes sans fin : zombies du désert et lapins.
 
@@ -318,6 +331,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - Il ne se téléporte vers toi qu'à plus de 48 blocs, et s'arrête plus loin de toi.
 - En mode « rester ici », il se couche.
 - **Friandises** : Biscuit d'os (5 min de croissance), Bonbon d'âme (20 min), Festin royal (1 h).
+
 ## Fermier et soldats : 4e retour de test
 ### Squelette fermier refait
 - Le vrai problème : il ne bêchait que près de l'eau, donc sans eau il n'y avait jamais de terre où semer. Maintenant il bêche tout son champ.
@@ -337,6 +351,7 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
   - **Attaque** : chasse tous les monstres dans un rayon de 18 blocs autour de toi.
   - **Reste ici** : ne bouge plus du tout, frappe seulement ce qui arrive à son contact.
   - **Passif** : te suit sans jamais attaquer.
+
 ## Gardes tortues et boussole des arènes
 - **Gardes tortues** : une tortue (garde à lance compris) ne frappe plus jamais un membre de la tribu qui ne l'a pas provoquée. Si tu la frappes, la colère marche comme avant.
 - **Boussole des arènes** : la Reine la vend dans « Trésors de la Reine » pour 3 pièces de la Reine. Clic droit : la plus proche arène connue de chaque boss (Empereur, Reine squelette, Géant, Dragon), avec la distance, la direction et une traînée de flammes vers celle suivie. Maj + clic droit change l'arène suivie. Les arènes sont retenues au moment où le monde les crée : il faut explorer des zones nouvelles (ou un nouveau monde) pour qu'elles apparaissent.
@@ -429,6 +444,7 @@ et ajoute du vrai volume. Outils : `outils/modeles_v3/v3_empereur.py`, `v3_tortu
 - **Cultures du mod** : poussent lentement (plus vite sur terre humide), la poudre d'os les fait avancer (`outils/Cultures`). Apparence non modifiée (à discuter).
 - **Casque de laine verdoyante** : protège du hurlement de la mandragore et coupe tous les sons du jeu.
 - **Livre** : sous-menu des variantes dans le chapitre Papillons (nouvelle option `sousmenu` dans les pages du guide).
+
 ## Familiers comme le dragon : invocations et papillons
 ### Invocations des livres de nécromancie (Nécro-Initié, Combattant, Maître)
 - **Le vrai bug** : le menu d'ordres cherchait les noms `minisquelettephase1/2/3`, mais les vraies créatures s'appellent `minisquelettephase_1/2/3`. Les invocations des livres n'avaient donc jamais de menu, et seuls les loups squelettiques (ceux du T-Rex) l'avaient.
@@ -441,6 +457,7 @@ et ajoute du vrai volume. Outils : `outils/modeles_v3/v3_empereur.py`, `v3_tortu
 - **Monture plus claire** : selle en main sur ton papillon, puis clic droit à main vide pour monter. Seul le propriétaire peut monter. Les touches s'affichent à la montée.
 - **Déplacement** : lâcher Espace fait flotter sur place (avant, il retombait sans fin) ; en avançant, regarder vers le haut ou le bas fait monter ou descendre.
 - **Taille** : les papillons apprivoisés sont 30 % plus grands, la hitbox est plus haute (elle était trop basse), et le cavalier est assis sur la selle.
+
 ## Nouvelle tribu : les rats des Terres de Sécheresse
 Modèles faits entièrement par Claude (`outils/rats/fabriquer.py`, aperçus avec `--apercus DOSSIER`).
 Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) ; il marche debout et **court à quatre pattes** quand il attaque.
@@ -465,6 +482,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 ### Papillons
 - **Cavalier moins haut** : il est assis dans la selle (sa position suit la taille du papillon et le modèle de chaque espèce).
 - **Sacoches de papillon** (cuir + coffre) : clic droit sur ton papillon sellé pour les poser (elles se voient sur le papillon), Maj + clic droit à main vide pour les ouvrir (27 cases), ou bouton « Ouvrir les sacoches » du Bâton du Papillonnier. Le contenu tombe si le papillon meurt.
+
 ## Rats : vautour de guerre, montures du joueur, livre
 - **Vautour de guerre** (nouveau, sans zone d'apparition : œuf de créatif) : rapace géant au cou nu, casque et plaque de fer, selle et bannière de la tribu.
   Il vole, plane, monte au-dessus de sa proie puis **pique serres en avant**. Son œuf d'apparition le fait venir avec un rat tireur sur le dos (mousquetaire ou chaman).
@@ -489,6 +507,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Wylkroms** : le petit dragon quadrupède, gardé et renommé : Wylkroms, Wylkroms squelettique, Chevalier sur Wylkroms, **Char de Wylkroms** (œufs de créatif).
 - Les tortues lancières à dos de Belbe et de Wylkroms sont supprimées.
 - Modèles fabriqués par `outils/belbe/original.py` (Belbe d'origine) et `outils/belbe/fabriquer.py` ; fiches Java par `outils/belbe/generer_java.py`.
+
 ## Retour de test 3 : dragon, bâton, papillons
 - Dragon : verrouillage automatique des ennemis (demi-sphère devant lui, sur les côtés et en dessous, jamais derrière) pour le souffle, en vol comme au sol quand la cible est loin.
 - Dragon : en mode « Me suivre au sol » il se bat au corps à corps et ne s'envole plus ; le piqué ne se fait qu'en mode « Me suivre en volant ».
@@ -497,6 +516,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Papillons : les sacoches (maintenant en bois) n'apparaissent sur le modèle que si le papillon en porte (deux modèles : `_selle` et `_selle_sac`).
 - Œufs de papillons du menu créatif renommés.
 - Livre d'invocation du dragon : retiré du menu créatif et de la boutique de l'Empereur (les exemplaires déjà possédés fonctionnent encore).
+
 ## Rats : grand vautour de guerre, général, vautour messager
 - L'ancien vautour devient le **vautour messager** : il garde son modèle, et a maintenant un **vrai coffre** (9 cases) :
   accroupi + clic droit (son maître). Le coffre tombe à sa mort.
@@ -549,6 +569,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Conduite du Dromaxe** : en sprint, il monte en vitesse pendant 2 s jusqu'à environ 2,4 fois sa vitesse de course et **tient la pointe 30 s**
   (jauge « Élan » au-dessus de la barre d'objets), puis se repose. Pas de côté plus vifs, bond allongé avec Espace, peu de dégâts de chute.
   Même conduite pour le Dromaxe squelettique. Le chevalier sur Dromaxe suit le nouveau modèle.
+
 ## Dragons légendaires : le Dragon de Feu
 - Nouveau **Dragon de Feu** (œuf d'apparition, onglet des créatures), créé de zéro : un géant d'environ 6 blocs au garrot,
   ailes de près de 28 blocs d'envergure qui lui servent aussi de pattes avant (il marche sur ses poignets griffus),
@@ -604,6 +625,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Au sol il rampe comme un serpent, ailes repliées le long du dos comme une libellule ; il vole très bien.
 - Pouvoirs : souffle de sable qui aveugle, ralentit et repousse ; onde de sable autour de lui ; en vol, une tornade qui soulève et aveugle tout ce qui est sous lui.
 - Apprivoisement : lapin, pépites, lingots, blocs d'or, pomme d'or.
+
 ## Wylkroms moins cubique
 - Le Wylkroms (et son chevalier, son squelettique et le Char de Wylkroms) reçoit la même retouche que les dragons légendaires :
   arêtes chanfreinées sur tout le corps, queue qui s'affine en pièces successives, peau sans quadrillage noir avec une ombre continue
@@ -742,6 +764,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   Invulnérable sous le sable. Trois tailles (jeune, adulte, ancien), 4 peaux, barre de boss.
 - **Char à voile des dunes** (recette : laine et os) : rapide sur le sable, lent ailleurs ; colorant pour la voile (4 couleurs),
   coffre pour la cargaison et une 2e place ; un coup à pied pour le replier.
+
 ## Dragons : apprivoisement et finitions des modèles
 
 - **Apprivoisement** : un dragon sauvage à qui l'on tend un objet qu'il ne mange pas affiche maintenant dans le chat
@@ -759,6 +782,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
   puis il la **garde tant qu'on sprinte** : plus de pointe limitée, plus de temps de repos, plus de jauge affichée.
 - **Saut ou trou** : il ne perd plus sa vitesse en l'air, il garde son élan (en suivant le regard du cavalier), et sa montée en vitesse
   n'est pas remise à zéro.
+
 ## Dragons : retour de test (vitesses, Jungle grimpeur, onglets)
 
 - **Pour les tests** : tous les dragons s'apprivoisent aussi avec du poulet (cru ou cuit), comme leur meilleur aliment.
@@ -799,11 +823,13 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Nouvelle animation « bond » hors de l'eau : dos en arc, nageoires plaquées en arrière, caudale qui bat de haut en bas.
 - Pendant le bond, le corps suit sa trajectoire : nez vers le ciel en jaillissant, puis vers l'eau en replongeant
   (et sous l'eau, monté, il pique ou remonte avec son élan).
+
 ## Fennecs : le char à voile des pirates
 
 - Nouveau **char pirate** : faux recourbées aux roues (elles tournent avec et blessent ceux qu'il frôle), éperon en côtes d'os et crâne de bête aux orbites qui luisent, pointes sur les flancs, grelots et petits crânes pendus à la bôme, totem d'os et pavillon à crâne en haut du mât, grand crâne peint en travers de la voile.
 - Deux configurations : **pillard** (un pilote) et **baliste** (deuxième pirate, baliste à harpon géant, coffres de butin, sacs d'émeraudes et une cage avec un prisonnier). Quatre voiles : noire, sang, rouille, os sale.
 - Pirates plus **déglingués** : lunettes de laiton relevées (un verre qui luit), collier de dents, épaulière de carapace hérissée, couteaux plantés dans la ceinture, gourde. La folie du désert : ils ricanent, sautent sur place, et lancent des jarres de braises depuis le char.
+
 ## Félins : les deux cours rivales (premiers modèles)
 
 - **Deux cours ennemies**, ni gentilles ni méchantes, en guerre froide :
@@ -817,6 +843,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Ils n'attaquent jamais les premiers. Frapper l'un d'eux met toute sa cour autour (20 blocs) contre toi, pas la cour rivale.
 - Pour l'instant : œufs d'apparition dans l'onglet « Cours félines » (pas encore d'apparition naturelle). À venir : réputation par cour, grades, cités.
 - Modèles faits par `outils/felins/fabriquer.py` (aperçus : `outils/felins/voir.py`).
+
 ## Kobolds : le clan des terres gelées et leurs smilodons (premiers modèles)
 
 - **Six rangs** de petits canins voûtés au long museau de loup, collerette de fourrure, queue de chien de traîneau :
@@ -851,6 +878,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Traîneau de guerre** : patins en côtes de mammouth, peaux cousues, quartiers de chair ficelés, proue en crâne de mammouth, tiré par deux sangliers de guerre. Tout le monde peut le conduire ; rapide sur la neige et la glace, lent ailleurs ; lancé, les sangliers embrochent. Traîneau seul (1 place), de raid (2 places, pointes, brasero) ou de butin (3 places, coffre).
 - Comportement : territoriaux (ils chargent quand on approche à ~20 blocs). Frapper l'un d'eux met tout le clan autour contre toi, bêtes comprises.
 - Pour l'instant : œufs d'apparition dans l'onglet « Clan porcin » (pas encore d'apparition naturelle ni de biome froid). Modèles : `outils/porcins/fabriquer.py`.
+
 ## Kobolds : le smilodon féroce (deuxième version, plus bestiale)
 
 - Nouveau **smilodon féroce**, à côté du premier (gardé pour comparer) : silhouette d'ours-fauve, énorme avant-train bossu, pattes courtes et très épaisses,
@@ -885,6 +913,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 ## Clan porcin : correctifs après les tests
 - Les œufs du clan porcin (v1 et v2) n'avaient pas de texture : modèles d'objet ajoutés.
 - Les troupes tiennent vraiment leur arme : la hache, la masse ou le tranchoir part du poing en avant et c'est la lame qui frappe, plus le poing (poignet qui casse à l'impact).
+
 ## Fennecs : retours de test (4e tour)
 - **Version propre pour CurseForge** : plus de surbrillance sur les cibles, plus de messages de chat pour les actions des fennecs (on garde seulement ceux qui demandent une réponse du joueur : rançon, marchand, monture récupérée).
 - **Petits groupes** : quand un éclaireur repère une cible, seuls les 3 fennecs libres les plus proches y vont. Tout le clan ne se lève que contre une vraie menace (le ver des sables).
@@ -897,6 +926,7 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Armes** : l'éclaireur (arc à gauche) et le marchand (lanterne à gauche) tapaient à mains nues. Ils ont maintenant une dague / un khanjar dans la main droite et une attaque à la dague.
 - **Scarabée de caravane** : tente plus grande et plus haute (toit à deux pans, murs de toile, mât central et fanion). Le scarabée du **marchand** porte un **pavillon de soie pourpre et or** à toit en bulbe, tapis drapés, lanternes et bannière : on le reconnaît de loin.
 - Modèles : `python3 outils/fennecs/fabriquer.py`.
+
 ## Félins : retour de test (Onyx)
 
 - **Lame du Serment** refaite : une **tigresse noire, reine de guerre** (plus de confusion avec le roi). Couronne de lames de bronze,
@@ -940,6 +970,7 @@ En plus du souffle, du piqué, de la cachette dans les nuages, de la saisie en v
 - **Saisie au sol** : de près, il peut aussi te happer au sol et t'emporter dans les airs (frappe-le pour qu'il lâche).
 - Nouvelles animations « horns » (charge) et « stomp » (cabré) dans `outils/dragon_royal/animations.py`.
 - Tout cela vaut aussi pour l'ancien nom « Dragon Squelette Royal ». La monture apprivoisée ne change pas.
+
 ## Agriculture façon Agricraft
 - **10 nouvelles plantes** (4 stades chacune), onglet créatif « Agriculture » :
   - de base (graines en arrachant les herbes hautes, selon le biome) : avoine dorée, tomate rubis, lavande, piment de braise ;
@@ -1046,6 +1077,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Ils n'attaquent jamais les premiers ; frapper l'un d'eux met tout le clan autour (20 blocs) contre toi.
 - Pour l'instant : œufs dans l'onglet « Clan des nains » (pas encore d'apparition naturelle). À venir : forteresses, minerais vivants, bière, runes, maîtrise de la magie de terre.
 - Modèles faits par `outils/nains/fabriquer.py` (aperçus : `outils/nains/voir.py`).
+
 ## Nouveau peuple : les Flamboyants (premiers modèles)
 
 - **Une troupe de bal nomade d'oiseaux de feu**, à la manière du flamenco et du carnaval italien : grands, fins, cambrés, la poitrine
@@ -1151,6 +1183,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   engrais du mod (améliore les qualités), poudre d'os, tuteurs, graines. Les outils s'usent.
 - Les tuteurs ne se perdent plus à la récolte (ils restaient, ou tombaient dans le sac).
 - Accroupi + coup sur le totem : le détruire (la réserve tombe, le fermier n'a plus de champ).
+
 ## Apiculture, herbier illustré et alambic réparé
 
 - **Alambic d'herboriste** : il a enfin sa fenêtre (plantes, fioles vides, essences), une cuve visible et un voyant de chaleur.
@@ -1193,6 +1226,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Nouveaux modèles et textures** (assiettes en faïence, planche à pain avec couteau, pelle à pizza, cocotte en fonte, boîtes…), fabriqués par `outils/aliments/fabriquer.py`.
 - **Crafts** : le pain de campagne n'en avait pas → 3 pains + 1 dalle en bois. Pizza à la tomate du potager (3 blé, 2 tomates, porc cuit, champignon). Les plateaux de croissants et pains au chocolat sont maintenant dans l'onglet créatif.
 - Noms en français propre (Tarte aux fraises, Poulet rôti, Boîte de macarons…).
+
 ## Char des sables : siège à gauche, au centre ou à droite
 
 - Clic droit sur le char avec un **bâton** : le siège du pilote passe au centre, à gauche puis à droite. Le joueur (et donc sa caméra) est toujours assis sur le siège. Le pont avant est plus large pour porter les trois places. Pareil pour les chars pirates.
@@ -1257,6 +1291,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Alambic de cuivre** (grand, sur un feu) : vin ou cidre → eau-de-vie ; moût → alcool de racine (Résistance au feu) ; bière des profondeurs → whisky des profondeurs ; eau-de-vie + cendre de dragon → feu de dragon.
 - **Ivresse** (vrai malus) : chaque verre +1, redescend de 1 toutes les 2 minutes. 3 : nausée ; 4 : nausée et lenteur ; 5 : ivre (nausée, lenteur, faiblesse, fatigue, la visée tremble). L'eau et le pain font redescendre. Au réveil après une soirée à 3 ou plus : gueule de bois (faiblesse, lenteur, faim). Le saké et la bière du mod comptent aussi.
 - **Vente aux nains** : clic droit sur un nain avec un alcool, une meule des nains ou des morilles → il paie en or, plus cher si l'alcool est vieux (×1,75) ou légendaire (×3) et si le clan a confiance. Les raretés (liqueur de morille, hydromel du sanctuaire, whisky, feu de dragon, meule) font gagner 1 % de confiance, et les plus chères donnent en plus 1 lingot de mithril.
+
 ## Nains : enclume runique et runes
 
 - **Enclume runique** (onglet du clan des nains) : enclume + 2 lingots de ferrocendre + 1 éclat runique. Clic droit : on pose une arme, un outil ou une armure et une rune.
@@ -1344,6 +1379,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Nouvelle amélioration de tiroir **Accès du fermier** (os + graines de blé + entonnoir). Posée sur un tiroir, elle laisse le **squelette fermier** y prendre ses graines, tuteurs et outils, comme dans la réserve de son totem, si le totem est à **12 blocs** ou moins. Les tiroirs restent remplissables par entonnoirs et contrôleur : l'automatisation continue.
 - En échange, un tiroir avec l'accès du fermier ne peut pas avoir d'amélioration de capacité.
 - Le plan du champ (totem) compte aussi les graines de ces tiroirs.
+
 ## Arc de la Sylve : flèches de lumière et 5 nouveaux glyphes
 
 - **Plus besoin de flèches** : l'arc de la Sylve tire des **flèches de lumière** (traînée verte, on ne les ramasse pas). Chaque tir coûte de la **sève** (6, plus 3 par glyphe gravé). La sève (100 au plus) remonte toute seule, plus vite au soleil et en forêt ; la barre verte sous l'icône la montre. Les enchantements d'arc (puissance, frappe, flamme) marchent toujours. L'arc ne s'use plus.
@@ -1354,6 +1390,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   - **Puissance** (glyphe vierge + poudre de blaze) : +40 % de dégâts et plus de recul (deux fois = +80 %).
   - **Flèche chercheuse** (glyphe vierge + boussole) : la flèche tourne vers la créature la plus proche devant elle, de préférence un monstre.
 - Le guide (chapitre « Elfes de la Sylve ») explique la sève et les nouveaux glyphes.
+
 ## Atelier de cuisine (retour du 12 décembre)
 
 - **Atelier de cuisine** (onglet Agriculture) : lingot de cuivre + bol + lingot de cuivre / planche + établi + planche / 3 planches. Plan de travail avec planche à découper, ustensiles suspendus sur la face avant.
@@ -1369,6 +1406,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - L'onglet « Clan des kobolds » devient **« Grand Nord »** : il garde les kobolds et réunit maintenant les œufs du grand yéti, du mini yéti, du loup licorne, du Volf, des abominotouffes, de l'escargot polaire, du Polar Puffle et du Glacies, le cœur de yéti, la laine d'abominotouffe et les blocs de neige et de glace (briques, dalles et escaliers de glace, neige gelée, neige poudreuse, pic de glace).
 - Les porcins gardent leur onglet à part. Les Flakes restent dans les créatures (ce sont des créatures de plaine).
+
 ## Alambics et chaudrons refaits (retour du 12 décembre)
 
 - **Alambic de cuivre** : nouveau modèle, grand (2 blocs de haut) : foyer en fonte avec son feu, grosse cuve de cuivre lisse, chapiteau, col de cygne qui descend dans un tonneau refroidisseur avec son robinet. Il faut 1 bloc libre au-dessus pour le poser.
@@ -1378,6 +1416,22 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Textures propres (fini le cuivre « cra-cra »). L'ancien alambic (briques) ne change pas.
 - **Bulle d'aide** : en passant la souris sur un alambic, un chaudron, la baratte, la cuve, le tonneau de garde ou l'étagère d'affinage, appuie sur **Maj** : quelques lignes expliquent comment s'en servir.
 - Fichiers générés par `outils/cuisine/machines.py` (planche : `machines_apres.png`).
+
+## Arc de la Sylve : jauge de sève (retour du 13 décembre)
+
+- Plus de gros message quand l'arc n'a plus de sève : une **fine jauge verte sous le viseur** apparaît quand on tient l'arc, avec un petit trait par tir possible. Elle pâlit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer (petit bruit sec si on essaie).
+- L'arc se décharge moins vite : 120 de sève (au lieu de 100), un tir coûte 4 + 2 par glyphe (au lieu de 6 + 3), un tir à moitié tendu coûte moins, et la sève remonte un peu plus vite.
+
+## Saké refait (retour du 13 décembre)
+
+- Le **saké** (ancien objet de la tribu des tortues) devient un **alcool comme les autres** : nouvelle bouteille blanche à étiquette rouge, se brasse à la cuve (3 riz), vieillit au tonneau de garde (vieux, légendaire), fait monter l'ivresse et rend une bouteille en verre. Effet : Respiration aquatique (2 min) et Célérité (1 min). Les tortues le vendent toujours, les nains le rachètent 3 pépites.
+- La **cuve de brassage** remplit aussi la **Bouteille vide** du mod (en plus des bouteilles en verre et des fioles vides).
+
+## Squelette fermier : tuteurs et croisement automatique (retour du 13 décembre)
+
+- Nouveau bouton **« Sur tuteur »** dans le plan du champ : sur les cases qui ont une graine de plante nouvelle (tomate, lavande, piment…), le fermier pose d'abord un **tuteur simple**, puis sème dessus. Il récolte sans enlever le tuteur. Re-cliquer enlève le tuteur du plan. Bord vert d'eau dans la grille.
+- Nouveau bouton **« Croisement auto »** : le fermier pose le tuteur croisé et **choisit lui-même les parents** à planter sur les cases **libres** autour (nord/sud : parent A, est/ouest : parent B), d'après les graines qu'il a en réserve. Il vise d'abord les plantes que tu n'as pas encore, garde la même recette jusqu'à obtenir la nouvelle plante, puis passe à la suivante. Bord rose dans la grille.
+- Rappel : pour que le fermier prenne graines et tuteurs dans un tiroir, ce tiroir doit avoir l'amélioration **« Accès du fermier »** et être à 12 blocs du totem.
 
 ## Nettoyage du vieux code MCreator (audit du 13 décembre)
 
