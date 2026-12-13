@@ -45,6 +45,7 @@ import net.mcreator.lemopemod.agriculture.Croisements;
 import net.mcreator.lemopemod.agriculture.Recolte;
 import net.mcreator.lemopemod.agriculture.PlanteHauteBlock;
 import net.mcreator.lemopemod.agriculture.PlanteBlock;
+import net.mcreator.lemopemod.agriculture.Stats;
 import net.mcreator.lemopemod.agriculture.OutilsItems;
 import net.mcreator.lemopemod.agriculture.GraineItem;
 import net.mcreator.lemopemod.agriculture.Agriculture;
@@ -187,16 +188,13 @@ public class GoalFermier extends Goal {
 		if (totem == null)
 			return TotemEntity.LIBRE;
 		String b = totem.plan(p.getX() - z.getX(), p.getZ() - z.getZ());
-		if (TotemEntity.LIBRE.equals(b)) {
-			String a = parentAuto(z, p);
-			if (a != null)
-				return a;
-		}
-		return b;
+		return b == null ? TotemEntity.LIBRE : b;
 	}
 
+	/** Une case de croisement : tuteur croise simple, ancien croisement auto, ou case O du damier. */
 	static boolean estCroisement(String plan) {
-		return TotemEntity.CROISEMENT.equals(plan) || TotemEntity.CROISEMENT_AUTO.equals(plan);
+		return TotemEntity.CROISEMENT.equals(plan) || TotemEntity.CROISEMENT_AUTO.equals(plan)
+				|| plan != null && plan.startsWith(TotemEntity.DAMIER_O);
 	}
 
 	/** « t:graine » : la graine doit pousser sur un tuteur simple. */
@@ -204,87 +202,52 @@ public class GoalFermier extends Goal {
 		return plan != null && plan.startsWith(TotemEntity.SUR_TUTEUR);
 	}
 
-	/** L'id de la graine voulue, sans le « t: ». */
+	/** « xp:graine » : case X du damier, un parent qu'on remplace des qu'une meilleure graine est obtenue. */
+	static boolean estParentDamier(String plan) {
+		return plan != null && plan.startsWith(TotemEntity.DAMIER_X);
+	}
+
+	/** L'id de la graine voulue, sans le « t: » ni le « xp: ». */
 	static String base(String plan) {
-		return surTuteurVoulu(plan) ? plan.substring(TotemEntity.SUR_TUTEUR.length()) : plan;
+		if (surTuteurVoulu(plan))
+			return plan.substring(TotemEntity.SUR_TUTEUR.length());
+		if (estParentDamier(plan))
+			return plan.substring(TotemEntity.DAMIER_X.length());
+		return plan;
 	}
 
-	// ---------- croisement intelligent ----------
-	private final Map<Long, String[]> recettesAuto = new HashMap<>();
-	private final Map<Long, String[]> dernieres = new HashMap<>();
-	private long majAuto = Long.MIN_VALUE;
-
+	// ---------- croisement en damier ----------
 	/**
-	 * Case libre a cote d'un croisement intelligent : la graine du parent a planter. Les voisins nord et sud
-	 * recoivent le parent A, ceux de l'est et de l'ouest le parent B.
+	 * Case X du damier : la plante en place est moins bonne (vigueur + recolte + resistance) que la meilleure graine
+	 * de la meme espece en reserve. Il l'arrache, puis la case est resemee avec la meilleure graine.
 	 */
-	@Nullable
-	private String parentAuto(BlockPos z, BlockPos p) {
-		int dx = p.getX() - z.getX(), dz = p.getZ() - z.getZ();
-		for (Direction d : Direction.Plane.HORIZONTAL) {
-			int qx = dx + d.getXOffset(), qz = dz + d.getZOffset();
-			if (!TotemEntity.CROISEMENT_AUTO.equals(totem.plan(qx, qz)))
-				continue;
-			String[] r = recetteAuto(qx, qz);
-			if (r == null)
-				return null;
-			return d.getAxis() == Direction.Axis.Z ? r[0] : r[1];
-		}
-		return null;
+	private boolean ameliorable(World w, BlockPos p, BlockState s, String plan) {
+		if (!estParentDamier(plan) || !(s.getBlock() instanceof PlanteBlock) || hautDePlante(s))
+			return false;
+		String id = base(plan);
+		if (!id.equals(graineDe(w, p, s)))
+			return false;
+		ItemStack mieux = meilleure(CoffreCarrosse.de(mob), id);
+		return mieux != null && Stats.de(mieux).total() > PlanteBlock.stats(w, p).total();
 	}
 
-	/** La recette visee par le croisement intelligent en (qx, qz) : {graine A, graine B, graine enfant}, ou null. */
+	/** La graine de cet id qui a les meilleures qualites, dans le sac, le totem ou les tiroirs. */
 	@Nullable
-	private String[] recetteAuto(int qx, int qz) {
-		long t = mob.world.getGameTime();
-		if (t - majAuto > 200 || t < majAuto) {
-			recettesAuto.clear();
-			majAuto = t;
-		}
-		long cle = ((long) qx << 32) ^ (qz & 0xffffffffL);
-		if (recettesAuto.containsKey(cle))
-			return recettesAuto.get(cle);
-		CoffreCarrosse sac = CoffreCarrosse.de(mob);
-		String[] avant = dernieres.get(cle), choix = null;
-		// on garde la recette en cours tant que la nouvelle plante n'est pas obtenue
-		if (avant != null && nombre(sac, avant[2]) == 0)
-			choix = avant;
-		else {
-			int mieux = Integer.MAX_VALUE;
-			for (Object[] r : Croisements.RECETTES) {
-				String a = graineId((String) r[0]), b = graineId((String) r[1]), e = graineId((String) r[2]);
-				if (a == null || b == null || e == null || nombre(sac, a) == 0 || nombre(sac, b) == 0)
+	private ItemStack meilleure(CoffreCarrosse sac, String id) {
+		ItemStack best = null;
+		int t = -1;
+		for (IInventory inv : fournitures(sac))
+			for (int i = 0; i < inv.getSizeInventory(); i++) {
+				ItemStack it = inv.getStackInSlot(i);
+				if (it.isEmpty() || !id.equals(idDe(it)))
 					continue;
-				int n = nombre(sac, e); // d'abord les plantes qu'on n'a pas encore
-				if (n < mieux) {
-					mieux = n;
-					choix = new String[]{a, b, e};
+				int v = Stats.de(it).total();
+				if (v > t) {
+					t = v;
+					best = it;
 				}
 			}
-		}
-		if (choix != null)
-			dernieres.put(cle, choix);
-		recettesAuto.put(cle, choix);
-		return choix;
-	}
-
-	private int nombre(CoffreCarrosse sac, String id) {
-		return combien(sac, it -> id.equals(idDe(it)));
-	}
-
-	/** L'id de la graine d'une espece (nouvelle plante, ancienne plante du mod ou culture de Minecraft). */
-	@Nullable
-	static String graineId(String espece) {
-		Espece e = Espece.parId(espece);
-		if (e != null && e.graine() != null)
-			return String.valueOf(e.graine().getRegistryName());
-		for (String[] a : Croisements.ANCIENNES)
-			if (a[0].equals(espece)) {
-				Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(a[2]));
-				Item it = b == null ? null : b.asItem();
-				return it == null || it == Items.AIR ? null : String.valueOf(it.getRegistryName());
-			}
-		return null;
+		return best;
 	}
 
 	private static boolean estGraineVoulue(String plan) {
@@ -353,7 +316,7 @@ public class GoalFermier extends Goal {
 		}
 		if (s.getBlock() instanceof TuteurBlock)
 			return true;
-		return !plan.equals(graineDe(w, p, s));
+		return !base(plan).equals(graineDe(w, p, s));
 	}
 
 	/**
@@ -393,11 +356,12 @@ public class GoalFermier extends Goal {
 			case RECOLTER :
 				if (hautDePlante(s) || !estMure(s))
 					return false;
-				if (contrePlan(w, p, s, plan) && !surTuteur(s))
+				if (contrePlan(w, p, s, plan) && !surTuteur(s) || ameliorable(w, p, s, plan))
 					return false; // elle sera arrachée (avec sa récolte)
 				return surTuteur(s) && estCroisement(plan) || !parentEnAttente(w, z, p);
 			case ARRACHER :
-				return !hautDePlante(s) && estPlante(s) && contrePlan(w, p, s, plan) && !(surTuteur(s) && estMure(s) && estCroisement(plan));
+				return !hautDePlante(s) && estPlante(s) && contrePlan(w, p, s, plan) && !(surTuteur(s) && estMure(s) && estCroisement(plan))
+						|| ameliorable(w, p, s, plan);
 			case BECHER :
 				return (b == Blocks.GRASS_BLOCK || b == Blocks.DIRT || b == Blocks.GRASS_PATH || b == Blocks.COARSE_DIRT) && libreAuDessus(w, p.up());
 			case TUTEUR :
@@ -413,7 +377,7 @@ public class GoalFermier extends Goal {
 					return b instanceof TuteurBlock && !s.get(TuteurBlock.CROISE) && trouver(CoffreCarrosse.de(mob), it -> base(plan).equals(idDe(it))) != null;
 				if (!(b instanceof FarmlandBlock) || !w.isAirBlock(p.up()) || plan.equals(TotemEntity.LAISSER_VIDE) || estCroisement(plan))
 					return false;
-				return plan.isEmpty() || trouver(CoffreCarrosse.de(mob), it -> plan.equals(idDe(it))) != null;
+				return plan.isEmpty() || trouver(CoffreCarrosse.de(mob), it -> base(plan).equals(idDe(it))) != null;
 			case POUSSER :
 				// la pousse : une fois sur 3 par passage, pour ne pas vider la poudre d'os d'un coup
 				return !hautDePlante(s) && (b instanceof CropsBlock && !((CropsBlock) b).isMaxAge(s) || Cultures.prochaine(b) != null)
@@ -497,7 +461,8 @@ public class GoalFermier extends Goal {
 			case SEMER : {
 				String plan = plan(z, p);
 				String voulue = base(plan);
-				ItemStack graine = trouver(sac, plan.isEmpty() ? GoalFermier::estGraine : it -> voulue.equals(idDe(it)));
+				// la meilleure graine de l'espece voulue (qualites), pour que le champ s'ameliore tout seul
+				ItemStack graine = plan.isEmpty() ? trouver(sac, GoalFermier::estGraine) : meilleure(sac, voulue);
 				if (graine == null || surTuteurVoulu(plan) && !(graine.getItem() instanceof GraineItem))
 					break;
 				if (graine.getItem() instanceof GraineItem) {
