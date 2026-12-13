@@ -1378,3 +1378,9 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Textures propres (fini le cuivre « cra-cra »). L'ancien alambic (briques) ne change pas.
 - **Bulle d'aide** : en passant la souris sur un alambic, un chaudron, la baratte, la cuve, le tonneau de garde ou l'étagère d'affinage, appuie sur **Maj** : quelques lignes expliquent comment s'en servir.
 - Fichiers générés par `outils/cuisine/machines.py` (planche : `machines_apres.png`).
+
+## Squelette fermier : tuteurs et croisement automatique (retour du 13 décembre)
+
+- Nouveau bouton **« Sur tuteur »** dans le plan du champ : sur les cases qui ont une graine de plante nouvelle (tomate, lavande, piment…), le fermier pose d'abord un **tuteur simple**, puis sème dessus. Il récolte sans enlever le tuteur. Re-cliquer enlève le tuteur du plan. Bord vert d'eau dans la grille.
+- Nouveau bouton **« Croisement auto »** : le fermier pose le tuteur croisé et **choisit lui-même les parents** à planter sur les cases **libres** autour (nord/sud : parent A, est/ouest : parent B), d'après les graines qu'il a en réserve. Il vise d'abord les plantes que tu n'as pas encore, garde la même recette jusqu'à obtenir la nouvelle plante, puis passe à la suivante. Bord rose dans la grille.
+- Rappel : pour que le fermier prenne graines et tuteurs dans un tiroir, ce tiroir doit avoir l'amélioration **« Accès du fermier »** et être à 12 blocs du totem.

@@ -27,7 +27,7 @@ public final class Croisements {
 	}
 
 	/** Plantes « anciennes » (blocs a phases du mod, et cultures de Minecraft) : id -> {bloc mur, premier bloc, nom}. */
-	static final String[][] ANCIENNES = {{"ortie", "lemopemodv2:ortiephase_2", "lemopemodv2:ortiephase_0", "Ortie"},
+	public static final String[][] ANCIENNES = {{"ortie", "lemopemodv2:ortiephase_2", "lemopemodv2:ortiephase_0", "Ortie"},
 			{"mandragore", "lemopemodv2:mandragorephase_2", "lemopemodv2:mandragorephase_0", "Mandragore"},
 			{"menthe", "lemopemodv2:menthephase_1", "lemopemodv2:menthephase_0", "Menthe"},
 			{"fleur_lune", "lemopemodv2:fleuredelunephase_2", "lemopemodv2:fleuredelunephase_0", "Fleur de lune"},

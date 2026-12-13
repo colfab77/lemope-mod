@@ -1,5 +1,6 @@
 package net.mcreator.lemopemod.invocation;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
@@ -39,6 +40,8 @@ import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.outils.Cultures;
 import net.mcreator.lemopemod.agriculture.TuteurBlock;
+import net.mcreator.lemopemod.agriculture.Espece;
+import net.mcreator.lemopemod.agriculture.Croisements;
 import net.mcreator.lemopemod.agriculture.Recolte;
 import net.mcreator.lemopemod.agriculture.PlanteHauteBlock;
 import net.mcreator.lemopemod.agriculture.PlanteBlock;
@@ -46,7 +49,11 @@ import net.mcreator.lemopemod.agriculture.OutilsItems;
 import net.mcreator.lemopemod.agriculture.GraineItem;
 import net.mcreator.lemopemod.agriculture.Agriculture;
 
+import javax.annotation.Nullable;
+
 import java.util.function.Predicate;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.List;
 import java.util.EnumSet;
 import java.util.ArrayList;
@@ -177,12 +184,112 @@ public class GoalFermier extends Goal {
 
 	// ---------- le plan du champ ----------
 	private String plan(BlockPos z, BlockPos p) {
-		return totem == null ? TotemEntity.LIBRE : totem.plan(p.getX() - z.getX(), p.getZ() - z.getZ());
+		if (totem == null)
+			return TotemEntity.LIBRE;
+		String b = totem.plan(p.getX() - z.getX(), p.getZ() - z.getZ());
+		if (TotemEntity.LIBRE.equals(b)) {
+			String a = parentAuto(z, p);
+			if (a != null)
+				return a;
+		}
+		return b;
+	}
+
+	static boolean estCroisement(String plan) {
+		return TotemEntity.CROISEMENT.equals(plan) || TotemEntity.CROISEMENT_AUTO.equals(plan);
+	}
+
+	/** « t:graine » : la graine doit pousser sur un tuteur simple. */
+	static boolean surTuteurVoulu(String plan) {
+		return plan != null && plan.startsWith(TotemEntity.SUR_TUTEUR);
+	}
+
+	/** L'id de la graine voulue, sans le « t: ». */
+	static String base(String plan) {
+		return surTuteurVoulu(plan) ? plan.substring(TotemEntity.SUR_TUTEUR.length()) : plan;
+	}
+
+	// ---------- croisement intelligent ----------
+	private final Map<Long, String[]> recettesAuto = new HashMap<>();
+	private final Map<Long, String[]> dernieres = new HashMap<>();
+	private long majAuto = Long.MIN_VALUE;
+
+	/**
+	 * Case libre a cote d'un croisement intelligent : la graine du parent a planter. Les voisins nord et sud
+	 * recoivent le parent A, ceux de l'est et de l'ouest le parent B.
+	 */
+	@Nullable
+	private String parentAuto(BlockPos z, BlockPos p) {
+		int dx = p.getX() - z.getX(), dz = p.getZ() - z.getZ();
+		for (Direction d : Direction.Plane.HORIZONTAL) {
+			int qx = dx + d.getXOffset(), qz = dz + d.getZOffset();
+			if (!TotemEntity.CROISEMENT_AUTO.equals(totem.plan(qx, qz)))
+				continue;
+			String[] r = recetteAuto(qx, qz);
+			if (r == null)
+				return null;
+			return d.getAxis() == Direction.Axis.Z ? r[0] : r[1];
+		}
+		return null;
+	}
+
+	/** La recette visee par le croisement intelligent en (qx, qz) : {graine A, graine B, graine enfant}, ou null. */
+	@Nullable
+	private String[] recetteAuto(int qx, int qz) {
+		long t = mob.world.getGameTime();
+		if (t - majAuto > 200 || t < majAuto) {
+			recettesAuto.clear();
+			majAuto = t;
+		}
+		long cle = ((long) qx << 32) ^ (qz & 0xffffffffL);
+		if (recettesAuto.containsKey(cle))
+			return recettesAuto.get(cle);
+		CoffreCarrosse sac = CoffreCarrosse.de(mob);
+		String[] avant = dernieres.get(cle), choix = null;
+		// on garde la recette en cours tant que la nouvelle plante n'est pas obtenue
+		if (avant != null && nombre(sac, avant[2]) == 0)
+			choix = avant;
+		else {
+			int mieux = Integer.MAX_VALUE;
+			for (Object[] r : Croisements.RECETTES) {
+				String a = graineId((String) r[0]), b = graineId((String) r[1]), e = graineId((String) r[2]);
+				if (a == null || b == null || e == null || nombre(sac, a) == 0 || nombre(sac, b) == 0)
+					continue;
+				int n = nombre(sac, e); // d'abord les plantes qu'on n'a pas encore
+				if (n < mieux) {
+					mieux = n;
+					choix = new String[]{a, b, e};
+				}
+			}
+		}
+		if (choix != null)
+			dernieres.put(cle, choix);
+		recettesAuto.put(cle, choix);
+		return choix;
+	}
+
+	private int nombre(CoffreCarrosse sac, String id) {
+		return combien(sac, it -> id.equals(idDe(it)));
+	}
+
+	/** L'id de la graine d'une espece (nouvelle plante, ancienne plante du mod ou culture de Minecraft). */
+	@Nullable
+	static String graineId(String espece) {
+		Espece e = Espece.parId(espece);
+		if (e != null && e.graine() != null)
+			return String.valueOf(e.graine().getRegistryName());
+		for (String[] a : Croisements.ANCIENNES)
+			if (a[0].equals(espece)) {
+				Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(a[2]));
+				Item it = b == null ? null : b.asItem();
+				return it == null || it == Items.AIR ? null : String.valueOf(it.getRegistryName());
+			}
+		return null;
 	}
 
 	private static boolean estGraineVoulue(String plan) {
 		return !plan.isEmpty() && !plan.equals(TotemEntity.NE_PAS_TOUCHER) && !plan.equals(TotemEntity.LAISSER_VIDE)
-				&& !plan.equals(TotemEntity.CROISEMENT);
+				&& !estCroisement(plan);
 	}
 
 	/** L'id de la graine qui a donné cette plante (« minecraft:wheat_seeds », « lemopemodv2:graine_tomate »...). */
@@ -225,7 +332,7 @@ public class GoalFermier extends Goal {
 	private boolean parentEnAttente(World w, BlockPos z, BlockPos p) {
 		for (Direction d : Direction.Plane.HORIZONTAL) {
 			BlockPos q = p.offset(d);
-			if (tuteurCroise(w.getBlockState(q)) && (totem == null || TotemEntity.CROISEMENT.equals(plan(z, q))))
+			if (tuteurCroise(w.getBlockState(q)) && (totem == null || estCroisement(plan(z, q))))
 				return true;
 		}
 		return false;
@@ -237,8 +344,13 @@ public class GoalFermier extends Goal {
 			return false;
 		if (plan.equals(TotemEntity.LAISSER_VIDE))
 			return true;
-		if (plan.equals(TotemEntity.CROISEMENT))
+		if (estCroisement(plan))
 			return !(s.getBlock() instanceof TuteurBlock) && !surTuteur(s); // seule la pousse du croisement a sa place ici
+		if (surTuteurVoulu(plan)) {
+			if (s.getBlock() instanceof TuteurBlock)
+				return s.get(TuteurBlock.CROISE); // le tuteur simple attend sa graine
+			return !surTuteur(s) || !base(plan).equals(graineDe(w, p, s));
+		}
 		if (s.getBlock() instanceof TuteurBlock)
 			return true;
 		return !plan.equals(graineDe(w, p, s));
@@ -283,18 +395,23 @@ public class GoalFermier extends Goal {
 					return false;
 				if (contrePlan(w, p, s, plan) && !surTuteur(s))
 					return false; // elle sera arrachée (avec sa récolte)
-				return surTuteur(s) && TotemEntity.CROISEMENT.equals(plan) || !parentEnAttente(w, z, p);
+				return surTuteur(s) && estCroisement(plan) || !parentEnAttente(w, z, p);
 			case ARRACHER :
-				return !hautDePlante(s) && estPlante(s) && contrePlan(w, p, s, plan) && !(surTuteur(s) && estMure(s) && TotemEntity.CROISEMENT.equals(plan));
+				return !hautDePlante(s) && estPlante(s) && contrePlan(w, p, s, plan) && !(surTuteur(s) && estMure(s) && estCroisement(plan));
 			case BECHER :
 				return (b == Blocks.GRASS_BLOCK || b == Blocks.DIRT || b == Blocks.GRASS_PATH || b == Blocks.COARSE_DIRT) && libreAuDessus(w, p.up());
 			case TUTEUR :
-				if (!TotemEntity.CROISEMENT.equals(plan))
+				if (surTuteurVoulu(plan)) // un tuteur simple, seulement s'il a la graine a poser dessus
+					return b instanceof FarmlandBlock && w.isAirBlock(p.up()) && trouver(CoffreCarrosse.de(mob), GoalFermier::estTuteur) != null
+							&& trouver(CoffreCarrosse.de(mob), it -> base(plan).equals(idDe(it))) != null;
+				if (!estCroisement(plan))
 					return false;
 				return b instanceof FarmlandBlock && w.isAirBlock(p.up()) && combien(CoffreCarrosse.de(mob), GoalFermier::estTuteur) >= 2
 						|| b instanceof TuteurBlock && !s.get(TuteurBlock.CROISE);
 			case SEMER :
-				if (!(b instanceof FarmlandBlock) || !w.isAirBlock(p.up()) || plan.equals(TotemEntity.LAISSER_VIDE) || plan.equals(TotemEntity.CROISEMENT))
+				if (surTuteurVoulu(plan))
+					return b instanceof TuteurBlock && !s.get(TuteurBlock.CROISE) && trouver(CoffreCarrosse.de(mob), it -> base(plan).equals(idDe(it))) != null;
+				if (!(b instanceof FarmlandBlock) || !w.isAirBlock(p.up()) || plan.equals(TotemEntity.LAISSER_VIDE) || estCroisement(plan))
 					return false;
 				return plan.isEmpty() || trouver(CoffreCarrosse.de(mob), it -> plan.equals(idDe(it))) != null;
 			case POUSSER :
@@ -322,7 +439,7 @@ public class GoalFermier extends Goal {
 		switch (t) {
 			case RECOLTER : {
 				String plan = plan(z, p);
-				if (surTuteur(s) && TotemEntity.CROISEMENT.equals(plan)) {
+				if (surTuteur(s) && estCroisement(plan)) {
 					// la pousse du croisement est mûre : on la cueille entière (graines comprises, avec leurs qualités),
 					// le tuteur croisé sera reposé pour le prochain croisement
 					arracher(w, p, s);
@@ -334,7 +451,7 @@ public class GoalFermier extends Goal {
 					for (BlockPos q : BlockPos.getAllInBoxMutable(p.add(-1, -1, -1), p.add(1, 1, 1))) {
 						BlockPos qq = q.toImmutable();
 						if (!qq.equals(p) && Math.abs(qq.getX() - z.getX()) <= RAYON && Math.abs(qq.getZ() - z.getZ()) <= RAYON && aFaire(w, z, qq, RECOLTER)
-								&& !(surTuteur(w.getBlockState(qq)) && TotemEntity.CROISEMENT.equals(plan(z, qq))) && recolterUne(w, qq))
+								&& !(surTuteur(w.getBlockState(qq)) && estCroisement(plan(z, qq))) && recolterUne(w, qq))
 							n++;
 					}
 					user(faucille, n);
@@ -362,6 +479,12 @@ public class GoalFermier extends Goal {
 				break;
 			}
 			case TUTEUR : {
+				if (surTuteurVoulu(plan(z, p))) { // tuteur simple : la graine sera semee dessus
+					prendre(sac, GoalFermier::estTuteur, 1);
+					w.setBlockState(p.up(), Agriculture.tuteurBlock.getDefaultState().with(TuteurBlock.CROISE, false), 3);
+					w.playSound(null, p.up(), SoundEvents.BLOCK_WOOD_PLACE, SoundCategory.BLOCKS, 1f, 1.2f);
+					break;
+				}
 				int n = s.getBlock() instanceof TuteurBlock ? 1 : 2;
 				if (combien(sac, GoalFermier::estTuteur) < n)
 					break;
@@ -373,8 +496,9 @@ public class GoalFermier extends Goal {
 			}
 			case SEMER : {
 				String plan = plan(z, p);
-				ItemStack graine = trouver(sac, plan.isEmpty() ? GoalFermier::estGraine : it -> plan.equals(idDe(it)));
-				if (graine == null)
+				String voulue = base(plan);
+				ItemStack graine = trouver(sac, plan.isEmpty() ? GoalFermier::estGraine : it -> voulue.equals(idDe(it)));
+				if (graine == null || surTuteurVoulu(plan) && !(graine.getItem() instanceof GraineItem))
 					break;
 				if (graine.getItem() instanceof GraineItem) {
 					if (!GraineItem.planter(w, p, Direction.UP, graine)) // garde les qualités de la graine

@@ -17,6 +17,7 @@ import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.LemopeUI;
 import net.mcreator.lemopemod.ui.client.LemopeButton;
 import net.mcreator.lemopemod.invocation.TotemEntity;
+import net.mcreator.lemopemod.agriculture.GraineItem;
 import net.mcreator.lemopemod.invocation.GoalFermier;
 import net.mcreator.lemopemod.invocation.ChampReseau;
 
@@ -38,7 +39,7 @@ import java.util.ArrayList;
 @OnlyIn(Dist.CLIENT)
 public class ChampScreen extends Screen {
 	private static final Theme T = Theme.NECROMANCIE;
-	private static final int W = 372, H = 250, C = 20, N = TotemEntity.COTE, COLS = 8, LIGNES = 6;
+	private static final int W = 372, H = 250, C = 20, N = TotemEntity.COTE, COLS = 8, LIGNES = 5;
 	private static final int FOND_RIEN = 0xFF26221E, FOND_TERRE = 0xFF5A3A1E, FOND_HERBE = 0xFF3E6E2C, FOND_BLOQUE = 0xFF4A4A52;
 
 	private ChampReseau.Champ champ;
@@ -96,6 +97,9 @@ public class ChampScreen extends Screen {
 				b -> appliquer(TotemEntity.NE_PAS_TOUCHER)));
 		addButton(new LemopeButton(rx, y0 + 52, 78, 14, "Laisser vide", LemopeButton.Style.SECONDAIRE, T, b -> appliquer(TotemEntity.LAISSER_VIDE)));
 		addButton(new LemopeButton(rx + 82, y0 + 52, 78, 14, "Croisement", LemopeButton.Style.SECONDAIRE, T, b -> appliquer(TotemEntity.CROISEMENT)));
+		addButton(new LemopeButton(rx, y0 + 68, 78, 14, "Croisement auto", LemopeButton.Style.SECONDAIRE, T,
+				b -> appliquer(TotemEntity.CROISEMENT_AUTO)));
+		addButton(new LemopeButton(rx + 82, y0 + 68, 78, 14, "Sur tuteur", LemopeButton.Style.SECONDAIRE, T, b -> surTuteur()));
 		invoquer = addButton(new LemopeButton(rx, y0 + 196, 78, 16, "Invoquer", LemopeButton.Style.PRINCIPAL, T,
 				b -> ChampReseau.envoyerAction(champ.totem, ChampReseau.INVOQUER)));
 		addButton(new LemopeButton(rx + 82, y0 + 196, 78, 16, "Réserve", LemopeButton.Style.OR, T,
@@ -168,6 +172,39 @@ public class ChampScreen extends Screen {
 		dire("§a" + s.length + (s.length > 1 ? " cases : " : " case : ") + nomPlan(plan));
 	}
 
+	/**
+	 * Met (ou enlève) le tuteur simple sur les cases choisies qui ont une graine de plante nouvelle :
+	 * le fermier pose un tuteur puis sème dessus.
+	 */
+	private void surTuteur() {
+		int[] s = selection();
+		List<Integer> ok = new ArrayList<>();
+		boolean mettre = false;
+		for (int i : s) {
+			String p = champ.plans[i] == null ? "" : champ.plans[i];
+			Item it = item(p);
+			if (it instanceof GraineItem) {
+				ok.add(i);
+				if (!p.startsWith(TotemEntity.SUR_TUTEUR))
+					mettre = true;
+			}
+		}
+		if (ok.isEmpty()) {
+			dire("§cChoisis d'abord une graine de plante nouvelle (tomate, lavande...) sur ces cases.");
+			return;
+		}
+		Map<String, List<Integer>> parPlan = new HashMap<>();
+		for (int i : ok) {
+			String g = champ.plans[i].startsWith(TotemEntity.SUR_TUTEUR) ? champ.plans[i].substring(TotemEntity.SUR_TUTEUR.length()) : champ.plans[i];
+			String p = mettre ? TotemEntity.SUR_TUTEUR + g : g;
+			champ.plans[i] = p;
+			parPlan.computeIfAbsent(p, k -> new ArrayList<>()).add(i);
+		}
+		for (Map.Entry<String, List<Integer>> e : parPlan.entrySet())
+			ChampReseau.envoyerPlan(champ.totem, e.getValue().stream().mapToInt(Integer::intValue).toArray(), e.getKey());
+		dire(mettre ? "§a" + ok.size() + " case(s) : la plante poussera sur un tuteur." : "§a" + ok.size() + " case(s) : sans tuteur.");
+	}
+
 	/** Le plan des cases sélectionnées devient ce qui y pousse déjà. */
 	private void figer() {
 		int[] s = selection();
@@ -189,6 +226,8 @@ public class ChampScreen extends Screen {
 	}
 
 	private static Item item(String id) {
+		if (id != null && id.startsWith(TotemEntity.SUR_TUTEUR))
+			id = id.substring(TotemEntity.SUR_TUTEUR.length());
 		if (id == null || id.isEmpty() || id.indexOf(':') < 0)
 			return null;
 		Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
@@ -205,9 +244,12 @@ public class ChampScreen extends Screen {
 				return "laisser vide";
 			case TotemEntity.CROISEMENT :
 				return "tuteur croisé";
+			case TotemEntity.CROISEMENT_AUTO :
+				return "croisement auto (il plante lui-même les parents sur les cases libres autour)";
 		}
 		Item it = item(plan);
-		return it == null ? plan : new ItemStack(it).getDisplayName().getString();
+		String nom = it == null ? plan : new ItemStack(it).getDisplayName().getString();
+		return plan.startsWith(TotemEntity.SUR_TUTEUR) ? nom + " (sur tuteur)" : nom;
 	}
 
 	// ---------- souris ----------
@@ -219,7 +261,7 @@ public class ChampScreen extends Screen {
 	}
 
 	private int graineSous(double mx, double my) {
-		int px = x0 + 200, py = y0 + 82;
+		int px = x0 + 200, py = y0 + 98;
 		if (mx < px || my < py || mx >= px + COLS * 18 || my >= py + LIGNES * 18)
 			return -1;
 		int i = (defile + (int) ((my - py) / 18)) * COLS + (int) ((mx - px) / 18);
@@ -316,8 +358,8 @@ public class ChampScreen extends Screen {
 		int rx = x0 + 200;
 		String statut = champ.statut > 0 ? "§bRetour du fermier dans " + champ.statut + " s" : champ.statut == 0 ? "§aLe fermier est au travail" : "§cPas de fermier : invoque-le";
 		LemopeUI.text(ms, font, statut, rx, y0 + 22, T.text);
-		LemopeUI.small(ms, font, "Graines (clic = sur les cases choisies)", rx, y0 + 72, T.muted);
-		int px = rx, py = y0 + 82;
+		LemopeUI.small(ms, font, "Graines (clic = sur les cases choisies)", rx, y0 + 88, T.muted);
+		int px = rx, py = y0 + 98;
 		LemopeUI.rect(ms, px - 1, py - 1, COLS * 18 + 2, LIGNES * 18 + 2, 0xFF000000);
 		for (int l = 0; l < LIGNES; l++)
 			for (int k = 0; k < COLS; k++) {
@@ -346,7 +388,7 @@ public class ChampScreen extends Screen {
 		Integer nt = champ.stock.get("lemopemodv2:tuteur");
 		if (nt != null)
 			tuteurs = nt;
-		LemopeUI.small(ms, font, "Tuteurs en réserve : " + tuteurs + "  (2 par croisement)", rx, py + LIGNES * 18 + 4, T.muted);
+		LemopeUI.small(ms, font, "Tuteurs en réserve : " + tuteurs + "  (2 par croisement, 1 sur tuteur)", rx, py + LIGNES * 18 + 4, T.muted);
 		int nb = selection().length;
 		LemopeUI.small(ms, font, nb + (nb > 1 ? " cases choisies" : " case choisie"), rx, y0 + 186, T.accent);
 		if (messageTemps > 0)
@@ -431,7 +473,8 @@ public class ChampScreen extends Screen {
 		// le bord dit le plan : bleu = graine choisie, violet = croisement, rouge = laisser vide, gris = ne pas toucher
 		int bord = plan.isEmpty() ? 0xFF1A1410
 				: plan.equals(TotemEntity.NE_PAS_TOUCHER) ? 0xFF8A8A8A
-						: plan.equals(TotemEntity.LAISSER_VIDE) ? 0xFFE04848 : plan.equals(TotemEntity.CROISEMENT) ? 0xFFB060F0 : 0xFF4AA8FF;
+						: plan.equals(TotemEntity.LAISSER_VIDE) ? 0xFFE04848 : plan.equals(TotemEntity.CROISEMENT) ? 0xFFB060F0
+								: plan.equals(TotemEntity.CROISEMENT_AUTO) ? 0xFFF060C0 : plan.startsWith(TotemEntity.SUR_TUTEUR) ? 0xFF4AE0A0 : 0xFF4AA8FF;
 		LemopeUI.rect(ms, x, y, C, C, bord);
 		LemopeUI.rect(ms, x + 1, y + 1, C - 2, C - 2, fond);
 		if (e == ChampReseau.TERRE || e == ChampReseau.POUSSE || e == ChampReseau.MURE) // sillons
@@ -450,7 +493,7 @@ public class ChampScreen extends Screen {
 			font.drawString(ms, "∅", x + C - 7, y + C - 9, 0xFFFF6060);
 		// la graine voulue, en petit dans le coin (si ce n'est pas déjà elle qui pousse)
 		Item voulue = item(plan);
-		if (plan.equals(TotemEntity.CROISEMENT) && e != ChampReseau.TUTEUR_CROISE)
+		if ((plan.equals(TotemEntity.CROISEMENT) || plan.equals(TotemEntity.CROISEMENT_AUTO)) && e != ChampReseau.TUTEUR_CROISE)
 			voulue = item("lemopemodv2:tuteur");
 		if (voulue != null && voulue != it) {
 			RenderSystem.pushMatrix();
