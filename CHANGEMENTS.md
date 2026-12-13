@@ -1344,3 +1344,8 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Nouvelle amélioration de tiroir **Accès du fermier** (os + graines de blé + entonnoir). Posée sur un tiroir, elle laisse le **squelette fermier** y prendre ses graines, tuteurs et outils, comme dans la réserve de son totem, si le totem est à **12 blocs** ou moins. Les tiroirs restent remplissables par entonnoirs et contrôleur : l'automatisation continue.
 - En échange, un tiroir avec l'accès du fermier ne peut pas avoir d'amélioration de capacité.
 - Le plan du champ (totem) compte aussi les graines de ces tiroirs.
+
+## Icônes des effets refaites (retour du 12 décembre)
+
+- Les 10 anciennes icônes d'effets (MCreator) sont remplacées par des icônes 18 x 18 sur fond transparent, comme celles de Minecraft : bouclier aux os (armure de squelette), cage thoracique (armure squelettique), crâne couronné (armure du roi squelette), crâne violet aux yeux verts (nécromancien), épée violette (guerrier nécromancien), feuille d'ortie, fleur de l'oubli, croissant de lune, noix de coco à la paille (playa), pomme macabre.
+- Fichiers générés par `outils/effets/fabriquer.py` (planche : `effets_avant_apres.png`).
