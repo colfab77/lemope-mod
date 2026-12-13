@@ -1338,3 +1338,14 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Orties** : elles piquent enfin correctement : en les traversant, le joueur prend 1 point de dégât et l'effet « Ortie » (5 s), puis plus rien tant que l'effet dure. Avant, ça ne marchait presque jamais (le test visait le coin du bloc), et quand ça marchait, un dégât tombait à chaque tick. Les bêtes ne sont plus touchées.
 - **Fleur de l'oubli** : marcher dessus fait perdre ses repères : une seule téléportation à 6-15 blocs, **toujours sur un sol sûr**, avec une petite nausée. Avant, on était téléporté à la même hauteur (dans un mur ou au-dessus du vide), plusieurs fois de suite, et les mobs aussi.
 - **Potion de la fleur de lune** : au soleil, elle affaiblit au lieu de remettre la vie à 10 à chaque instant (ce qui soignait ou bloquait la vie).
+
+## Arc de la Sylve : flèches de lumière et 5 nouveaux glyphes
+
+- **Plus besoin de flèches** : l'arc de la Sylve tire des **flèches de lumière** (traînée verte, on ne les ramasse pas). Chaque tir coûte de la **sève** (6, plus 3 par glyphe gravé). La sève (100 au plus) remonte toute seule, plus vite au soleil et en forêt ; la barre verte sous l'icône la montre. Les enchantements d'arc (puissance, frappe, flamme) marchent toujours. L'arc ne s'use plus.
+- 5 nouveaux glyphes (les 8 anciens restent) :
+  - **Grappin** (glyphe vierge + crochet + ficelle) : la flèche s'accroche, tu es tiré jusqu'à elle (chute ralentie à l'arrivée).
+  - **Passage** (glyphe vierge + perle de l'Ender) : tu es téléporté là où la flèche tombe.
+  - **Échange** (glyphe vierge + perle de l'Ender + pépite d'or) : tu échanges ta place avec la créature touchée (pas avec les boss).
+  - **Puissance** (glyphe vierge + poudre de blaze) : +40 % de dégâts et plus de recul (deux fois = +80 %).
+  - **Flèche chercheuse** (glyphe vierge + boussole) : la flèche tourne vers la créature la plus proche devant elle, de préférence un monstre.
+- Le guide (chapitre « Elfes de la Sylve ») explique la sève et les nouveaux glyphes.
