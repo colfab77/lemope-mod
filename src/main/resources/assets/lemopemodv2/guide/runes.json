@@ -35,7 +35,7 @@
     },
     {
       "titre": "Runes d'outil",
-      "texte": "§eFilon§r : mine toute la veine.\n§3Galerie§r : creuse en 3×3.\n§6Fonte§r : le minerai sort fondu.\n§dÉcho§r : accroupi, montre le minerai proche.\n§8Accroupi : Filon et Galerie se reposent.",
+      "texte": "§eFilon§r : mine toute la veine.\n§3Galerie§r : creuse en 3×3.\n§6Fonte§r : le minerai sort fondu.\n§dÉcho§r : accroupi, les minerais proches brillent à travers la roche.\n§8Accroupi : Filon et Galerie se reposent.",
       "objets": [
         "rune_filon",
         "rune_galerie",

@@ -457,10 +457,22 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
-		List<RatTribuEntity> autour = this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(16, 6, 16));
-		for (RatTribuEntity r : autour)
-			if (r != this && r.sauvage() && r.getAttackTarget() == null)
+		// Tous les rats du clan autour (soldats, mousquets, chamans, montures...) viennent aider, quel que soit le role de la victime.
+		// Ceux qui n'ont pas de cible, une cible morte, ou une simple bete alors qu'un joueur attaque, changent de cible.
+		List<RatTribuEntity> autour = this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(32, 10, 32),
+				r -> r != this && r.sauvage() && estUnRat(r) && !r.memeCamp(agresseur) && r.getAttackTarget() != agresseur);
+		for (RatTribuEntity r : autour) {
+			LivingEntity c = r.getAttackTarget();
+			if (c == null || !c.isAlive() || (agresseur instanceof PlayerEntity && !(c instanceof PlayerEntity))) {
+				r.setRevengeTarget(agresseur);
 				r.setAttackTarget(agresseur);
+			}
+		}
+	}
+
+	/** Les rats de la tribu (et leurs vautours) : pas les autres peuples, qui ont leur propre appel. */
+	private static boolean estUnRat(RatTribuEntity r) {
+		return r.getClass().getName().startsWith("net.mcreator.lemopemod.rat.");
 	}
 
 	/** Les rats de la peste ne craignent pas le poison (les potions du chaman eclaboussent sans danger). */

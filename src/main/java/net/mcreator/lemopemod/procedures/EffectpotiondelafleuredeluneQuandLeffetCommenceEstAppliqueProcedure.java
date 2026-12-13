@@ -49,8 +49,8 @@ public class EffectpotiondelafleuredeluneQuandLeffetCommenceEstAppliqueProcedure
 		if (world.getWorldInfo().getDayTime() < 12000 && world.canBlockSeeSky(new BlockPos(x, y, z))) {
 			if (entity instanceof LivingEntity)
 				((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.SLOWNESS, (int) 60, (int) 2, (false), (false)));
-			if (entity instanceof LivingEntity)
-				((LivingEntity) entity).setHealth((float) 10);
+			if (entity instanceof LivingEntity) // au soleil, la potion de lune affaiblit (avant : la vie etait remise a 10 a chaque tick)
+				((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.WEAKNESS, (int) 60, (int) 0, (false), (false)));
 		} else {
 			if (world.getWorldInfo().getDayTime() < 12000 && !world.canBlockSeeSky(new BlockPos(x, y, z))) {
 				if (entity instanceof LivingEntity)

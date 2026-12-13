@@ -1327,3 +1327,14 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **8 sèves**, une par bois, à boire (la fiole revient) : chêne (régénération), sirop de bouleau (nourrit, célérité), résine de sapin (résistance), latex d'acajou (saut), gomme d'acacia (vitesse), chêne noir (vision nocturne), carmin (résistance au feu), biscornue (chute lente). Les bois du mod donnent de la sève de chêne.
 - **Autel des offrandes** : 2 fleurs + émeraude + sève de chêne + 5 pierres taillées moussues. Clic droit avec une offrande (Maj + clic : toute la pile) : sève 4 points, miel 3, fruit doré 6, fleur, pousse, fruit ou récolte 1. À 32 points de faveur, les elfes donnent un trésor : émeraudes, diamants, lapis, fioles d'expérience, pommes dorées, glyphes de l'arc, rarement l'arc de la Sylve, une pomme enchantée ou un totem. Clic droit avec autre chose : affiche la faveur.
 - 3 nouvelles pages dans le chapitre « Elfes de la Sylve » du guide. Fichiers générés par `outils/elfes/seves.py`.
+
+## Retours du test du 12 décembre (bugs et petits correctifs)
+
+- **Rats : entraide du clan** : quand un rat est attaqué (mousquetaire, chaman, n'importe quel rôle), tous les rats de la tribu à 32 blocs viennent l'aider (avant : 16 blocs, et seulement ceux qui n'avaient rien à faire). Ceux qui chassaient une bête lâchent tout si c'est un joueur qui attaque. Les autres peuples sauvages ne se mêlent plus des combats des rats.
+- **Lances plus longues** : la Lance Oricron, la Reine des Os, le Galop macabre et le Fauchard touchent maintenant à **5 blocs** au lieu de 3.
+- **Rune d'Écho** : accroupi avec l'outil, les **minerais proches brillent à travers la roche** pendant 4 secondes (4, 6 ou 8 blocs selon la rune), comme une petite version du sort « Sens de la pierre ».
+- **Cuve de brassage** : elle remplit aussi la **Fiole vide** du mod (avant : seulement les bouteilles en verre de Minecraft).
+- **Viande de dragon** (crue et fumée) : nouvelle icône, un cuissot avec son os et sa peau à écailles (l'ancienne ressemblait à un émoji à l'envers).
+- **Orties** : elles piquent enfin correctement : en les traversant, le joueur prend 1 point de dégât et l'effet « Ortie » (5 s), puis plus rien tant que l'effet dure. Avant, ça ne marchait presque jamais (le test visait le coin du bloc), et quand ça marchait, un dégât tombait à chaque tick. Les bêtes ne sont plus touchées.
+- **Fleur de l'oubli** : marcher dessus fait perdre ses repères : une seule téléportation à 6-15 blocs, **toujours sur un sol sûr**, avec une petite nausée. Avant, on était téléporté à la même hauteur (dans un mur ou au-dessus du vide), plusieurs fois de suite, et les mobs aussi.
+- **Potion de la fleur de lune** : au soleil, elle affaiblit au lieu de remettre la vie à 10 à chaque instant (ce qui soignait ou bloquait la vie).
