@@ -1472,3 +1472,9 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Suppression de code mort, sans effet en jeu : 42 anciennes procédures jamais appelées, 48 fichiers vides, 2 écrans de commerce jamais ouverts (empereur squelette 2 et 3), 3 variables MoveX/Y/Z jamais lues.
 - Nouvel outil `outils/Differe.java` pour lancer une action « dans N ticks » proprement (remplace l'astuce MCreator d'un écouteur par attente).
 - Le rapport complet et les choix à faire sont dans `a_faire/audit_mcreator.md` (dossier du projet).
+
+## Textures refaites : laine verdoyante, portail d'ortie, bois de cerisier (retour du 13 décembre au soir)
+
+- **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
+- **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
+- **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.
