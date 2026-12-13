@@ -1369,3 +1369,12 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - L'onglet « Clan des kobolds » devient **« Grand Nord »** : il garde les kobolds et réunit maintenant les œufs du grand yéti, du mini yéti, du loup licorne, du Volf, des abominotouffes, de l'escargot polaire, du Polar Puffle et du Glacies, le cœur de yéti, la laine d'abominotouffe et les blocs de neige et de glace (briques, dalles et escaliers de glace, neige gelée, neige poudreuse, pic de glace).
 - Les porcins gardent leur onglet à part. Les Flakes restent dans les créatures (ce sont des créatures de plaine).
+## Alambics et chaudrons refaits (retour du 12 décembre)
+
+- **Alambic de cuivre** : nouveau modèle, grand (2 blocs de haut) : foyer en fonte avec son feu, grosse cuve de cuivre lisse, chapiteau, col de cygne qui descend dans un tonneau refroidisseur avec son robinet. Il faut 1 bloc libre au-dessus pour le poser.
+- **Alambic d'herboriste** : complètement différent, façon laboratoire : ballon de verre vert sur un trépied de laiton, petit réchaud à flamme, ballon receveur, sur une planchette.
+- **Chaudron d'herboriste** : fonte noire lisse, ventru, sur 3 pieds, avec un rebord riveté.
+- **Chaudron à fromage** : cuivre lisse cerclé de laiton, avec 2 anses, sur un support de fer.
+- Textures propres (fini le cuivre « cra-cra »). L'ancien alambic (briques) ne change pas.
+- **Bulle d'aide** : en passant la souris sur un alambic, un chaudron, la baratte, la cuve, le tonneau de garde ou l'étagère d'affinage, appuie sur **Maj** : quelques lignes expliquent comment s'en servir.
+- Fichiers générés par `outils/cuisine/machines.py` (planche : `machines_apres.png`).

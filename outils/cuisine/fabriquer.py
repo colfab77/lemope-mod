@@ -199,18 +199,10 @@ def fromages():
             for (x, y) in ((3, 4), (9, 6), (5, 11), (12, 10), (7, 8)):
                 tt.put(x, y, (255, 255, 255)); tt.put(x + 1, y, (225, 220, 205))
         ecrire(tt, os.path.join(TEX_B, 'chaudron_fromage_%d.png' % i))
-    corps = [el((2, 0, 2), (4, 2, 4), 'c'), el((12, 0, 2), (14, 2, 4), 'c'), el((2, 0, 12), (4, 2, 14), 'c'), el((12, 0, 12), (14, 2, 14), 'c'),
-             el((2, 2, 2), (14, 3, 14), 'c'), el((1, 2, 1), (15, 12, 3), 'c'), el((1, 2, 13), (15, 12, 15), 'c'), el((1, 2, 3), (3, 12, 13), 'c'),
-             el((13, 2, 3), (15, 12, 13), 'c')]
-    v = {}
-    for i in range(5):
-        tx = {'c': 'lemopemodv2:blocks/cultures/cuivre', 'particle': 'lemopemodv2:blocks/cultures/cuivre'}
-        e = list(corps)
-        if i:
-            tx['l'] = 'lemopemodv2:blocks/cuisine/chaudron_fromage_%d' % i
-            e.append(el((3, 9, 3), (13, 10, 13), 'l', ('up',)))
-        w(os.path.join(A, 'models/block/chaudron_fromage_%d.json' % i), {'textures': tx, 'elements': e})
-        v['contenu=%d' % i] = {'model': 'lemopemodv2:block/chaudron_fromage_%d' % i}
+    import machines  # modeles et textures : outils/cuisine/machines.py
+    machines.textures()
+    machines.ecrire_chaudron_fromage()
+    v = {'contenu=%d' % i: {'model': 'lemopemodv2:block/chaudron_fromage_%d' % i} for i in range(5)}
     w(os.path.join(A, 'blockstates/chaudron_fromage.json'), {'variants': v})
     w(os.path.join(A, 'models/item/chaudron_fromage.json'), {'parent': 'lemopemodv2:block/chaudron_fromage_1'})
     # etagere d'affinage
@@ -288,12 +280,9 @@ def boissons():
         v['etat=%d' % i] = {'model': 'lemopemodv2:block/cuve_brassage_%d' % i}
     w(os.path.join(A, 'blockstates/cuve_brassage.json'), {'variants': v})
     w(os.path.join(A, 'models/item/cuve_brassage.json'), {'parent': 'lemopemodv2:block/cuve_brassage_1'})
-    # alambic de cuivre : grand (2 blocs de haut)
-    t = {'c': 'lemopemodv2:blocks/cultures/cuivre', 'f': 'lemopemodv2:blocks/cultures/fonte', 'particle': 'lemopemodv2:blocks/cultures/cuivre'}
-    e = [el((1, 0, 1), (15, 2, 15), 'f'), el((2, 2, 2), (14, 12, 14), 'c'), el((4, 12, 4), (12, 16, 12), 'c'), el((6, 16, 6), (10, 22, 10), 'c'),
-         el((7, 22, 7), (9, 27, 9), 'c'), el((9, 25, 7.5), (16, 26, 8.5), 'c'), el((15, 10, 7.5), (16, 25, 8.5), 'c'),
-         el((13, 2, 12), (16, 10, 15), 'c')]
-    w(os.path.join(A, 'models/block/alambic_cuivre.json'), {'textures': t, 'elements': e})
+    # alambic de cuivre : grand (2 blocs de haut), modele dans outils/cuisine/machines.py
+    import machines
+    machines.ecrire_alambic_cuivre()
     w(os.path.join(A, 'blockstates/alambic_cuivre.json'), {'variants': {'facing=' + f: ({'model': 'lemopemodv2:block/alambic_cuivre', 'y': r} if r else
                                                                                          {'model': 'lemopemodv2:block/alambic_cuivre'}) for f, r in rot.items()}})
     w(os.path.join(A, 'models/item/alambic_cuivre.json'), {'parent': 'lemopemodv2:block/alambic_cuivre',
