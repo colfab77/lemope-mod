@@ -33,10 +33,12 @@ import com.mojang.blaze3d.matrix.MatrixStack;
  */
 @OnlyIn(Dist.CLIENT)
 public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
-	private static final ResourceLocation[] TEXTURES = new ResourceLocation[2];
-	private static final ResourceLocation[] LUEURS = new ResourceLocation[2];
+	private static final ResourceLocation[] TEXTURES = new ResourceLocation[3];
+	private static final ResourceLocation[] LUEURS = new ResourceLocation[3];
+	private static final String[] ARMURE = {"armure_torse", "armure_bras_l", "armure_bras_r", "armure_avbras_l", "armure_avbras_r",
+			"armure_bassin", "armure_tibia_l", "armure_tibia_r", "armure_pied_l", "armure_pied_r"};
 	static {
-		for (int i = 0; i < 2; i++) {
+		for (int i = 0; i < 3; i++) {
 			TEXTURES[i] = new ResourceLocation("lemopemodv2", "textures/entities/aetheria/aetheria_" + i + ".png");
 			LUEURS[i] = new ResourceLocation("lemopemodv2", "textures/entities/aetheria/aetheria_" + i + "_glow.png");
 		}
@@ -46,6 +48,14 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 		super(manager, new Modele());
 		this.shadowSize = 0.5F;
 		this.addLayer(new Lueur(this));
+	}
+
+	/** En voyage (repliee dans le Ligavox), elle n'est pas dessinee. */
+	@Override
+	public void render(Aetheria e, float yaw, float pt, MatrixStack stack, IRenderTypeBuffer buffer, int light) {
+		if (e.enVoyage())
+			return;
+		super.render(e, yaw, pt, stack, buffer, light);
 	}
 
 	@Override
@@ -88,11 +98,14 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public void setCustomAnimations(Aetheria e, int id, AnimationEvent event) {
 			super.setCustomAnimations(e, id, event);
-			boolean armee = e.armee() && !e.horsService();
+			boolean armee = e.armesSorties();
 			cacher("arme", !armee);
 			cacher("arme_g", !armee);
 			cacher("poignees", armee);
-			if (e.horsService() || e.getHealth() <= 0)
+			boolean armure = e.tenue() == 2;
+			for (String os : ARMURE)
+				cacher(os, !armure);
+			if (e.inerte() || e.getHealth() <= 0)
 				return;
 			List<EntityModelData> extra = event.getExtraDataOfType(EntityModelData.class);
 			IBone tete = this.getAnimationProcessor().getBone("tete");
@@ -114,7 +127,7 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, Aetheria e, float limbSwing, float limbSwingAmount, float partialTicks,
 				float ageInTicks, float netHeadYaw, float headPitch) {
-			if (e.horsService())
+			if (e.inerte() || e.enVoyage())
 				return;
 			RenderType type = RenderType.getEyes(LUEURS[e.tenue()]);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,

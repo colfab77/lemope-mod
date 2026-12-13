@@ -237,12 +237,70 @@ def sac(m):
     m.cube('sac', [x + 1.6, y - 1.9, z - 0.55], [0.3, 1.1, 1.1], 'a_glass')
 
 
+def armure(m, d):
+    """Tenue 'dame de cuivre' (dessin « Aetheria armure ») : armure de laiton ciselee par-dessus la tenue.
+    Tout est sur des os 'armure_*' que le jeu cache pour les deux autres tenues."""
+    k, ax, hx = d['k'], d['ax'], d['hx']
+    m.bone('armure_torse', 'torse', [0, 16, 0])
+    t = 'armure_torse'
+    # cuirasse : plaques laterales de poitrine (le plastron d'engrenages et le coeur restent visibles au milieu)
+    for s in (1, -1):
+        box(m, t, s, 1.75, 18.2, -2.45, 1.2, 5.2, 0.5, 'a_plate')
+        box(m, t, s, 2.6, 18.6, -1.9, 0.45, 4.6, 3.4, 'a_plate')
+    m.cube(t, [-2.45 * k, 15.4, -2.25], [4.9 * k, 2.6, 0.5], 'a_plate')            # ventriere
+    m.cube(t, [-0.5, 14.9, -2.35], [1.0, 0.9, 0.5], 'a_plate', pivot=[0, 15.3, -2.1], rotation=[0, 0, 45])
+    m.cube(t, [-2.8 * k, 16.0, 1.45], [5.6 * k, 7.6, 0.5], 'a_plate')               # dossiere
+    # gorgerin haut et tubes roses (comme le dessin)
+    m.cube(t, [-1.9, 23.4, -1.95], [3.8, 1.3, 3.8], 'a_plate')
+    for s in (1, -1):
+        m.polyline(t, [P(s, 0.9, 23.9, -2.0), P(s, 1.5, 22.8, -2.6), P(s, 1.2, 21.6, -2.9), P(s, 0.6, 21.1, -2.9)], 0.35, 0.35, 'a_tube')
+    # epaulieres en trois etages, deux pointes, medaillon rose
+    for s in (1, -1):
+        a = 'armure_bras_' + cote(s)
+        m.bone(a, 'bras_' + cote(s), P(s, ax, 23.4, 0), [0, 0, 0])
+        piv = P(s, ax, 23.4, 0)
+        box(m, a, s, ax - 1.7, 22.6, -2.0, 3.6, 1.9, 4.0, 'a_plate', pivot=piv, rotation=[0, 0, s * -12])
+        box(m, a, s, ax - 1.2, 21.1, -1.85, 3.4, 1.5, 3.7, 'a_plate', pivot=piv, rotation=[0, 0, s * -20])
+        box(m, a, s, ax - 0.8, 19.8, -1.7, 3.0, 1.3, 3.4, 'a_plate', pivot=piv, rotation=[0, 0, s * -26])
+        box(m, a, s, ax + 1.75, 22.1, -0.6, 0.35, 1.2, 1.2, 'a_gem', pivot=piv, rotation=[0, 0, s * -12])
+        for z in (-1.0, 0.9):
+            m.horn(a, P(s, ax + 0.2, 24.3, z), [s * 0.35, 1, 0.05], 1.8, 0.55, 'a_plate', parts=2)
+        f = 'armure_avbras_' + cote(s)
+        m.bone(f, 'avbras_' + cote(s), P(s, ax + 0.3, 19.0, 0))
+        box(m, f, s, ax - 0.85, 14.7, -1.2, 2.3, 3.4, 2.4, 'a_plate')               # canon d'avant-bras
+        box(m, f, s, ax - 0.75, 17.8, -1.25, 2.1, 1.5, 2.2, 'a_plate')              # coudiere
+        box(m, f, s, ax + 1.4, 18.1, -0.5, 0.3, 0.9, 0.9, 'a_gem')
+    # tassettes : trois lames de chaque cote, puis grands panneaux pres de l'ourlet
+    m.bone('armure_bassin', 'bassin', [0, 15, 0])
+    b = 'armure_bassin'
+    for s in (1, -1):
+        for i in range(3):
+            y = 12.2 - i * 2.3
+            x0 = 1.2 + i * 0.25
+            larg = 2.3 + i * 0.35
+            box(m, b, s, x0, y, -2.6 - i * 0.3, larg, 2.9, 0.45, 'a_plate')
+            box(m, b, s, x0 + larg - 0.45, y, -2.6 - i * 0.3, 0.45, 2.9, 3.0 + i * 0.4, 'a_plate')
+        box(m, b, s, 2.5, 0.5, -3.2, 1.7, 3.6, 0.45, 'a_plate')
+        box(m, b, s, 3.95, 0.5, -3.2, 0.45, 3.6, 2.2, 'a_plate')
+    # jambieres et solerets (sous la jupe, on voit surtout les pieds)
+    for s in (1, -1):
+        tb = 'armure_tibia_' + cote(s)
+        m.bone(tb, 'tibia_' + cote(s), P(s, hx, 8.4, 0))
+        box(m, tb, s, hx - 1.3, 2.2, -1.55, 2.6, 4.6, 0.5, 'a_plate')
+        box(m, tb, s, hx - 1.0, 6.4, -1.7, 2.0, 1.6, 0.5, 'a_plate')
+        pd = 'armure_pied_' + cote(s)
+        m.bone(pd, 'pied_' + cote(s), P(s, hx, 1.2, -0.2))
+        box(m, pd, s, hx - 1.05, 0.9, -3.05, 2.1, 0.8, 2.6, 'a_plate')
+        box(m, pd, s, hx - 1.2, 1.3, -1.4, 2.4, 1.4, 2.6, 'a_plate')
+
+
 def build():
     m = Model('aetheria')
     d = corps(m)
     tenue(m, d)
     armes(m, d)
     sac(m)
+    armure(m, d)
     if ECHELLE != 1.0:
         for bn in m.bones:
             bn.pivot = [x * ECHELLE for x in bn.pivot]

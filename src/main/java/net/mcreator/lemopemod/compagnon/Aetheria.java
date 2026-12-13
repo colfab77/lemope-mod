@@ -10,6 +10,8 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.SoundCategory;
+import net.minecraft.util.Hand;
+import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.DamageSource;
 import net.minecraft.potion.Effects;
 import net.minecraft.potion.EffectInstance;
@@ -18,6 +20,7 @@ import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.entity.monster.CreeperEntity;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.MobEntity;
@@ -29,21 +32,21 @@ import net.minecraft.entity.CreatureAttribute;
 import net.mcreator.lemopemod.item.Pieceempereurdessquelettes2Item;
 
 /**
- * Aetheria, l'Automate Royale : premier compagnon de la guilde.
+ * Aetheria, l'Automate Royale : premier compagnon de la guilde (tout le socle est dans {@link Compagnon}).
  *
- * En plus de ce que sait faire tout compagnon :
- * - deux rapieres : chaque coup porte deux frappes (Grace de l'Aesthenar, puis la lame sombre de l'Ilrhun qui trouve
- *   les jointures et ignore l'armure) ;
- * - analyse : quand elle prend une nouvelle cible, ses iris la scannent ; la cible brille 10 s et prend 30 % de degats
- *   en plus de sa part ;
- * - fente : si la cible est a 3-7 blocs, elle bondit sur elle (toutes les 8 s) ;
- * - transfert de mana : si son maitre tombe sous 35 % de vie, elle lui donne Regeneration II et Absorption (toutes les 60 s) ;
- * - se repare avec un lingot de cuivre ; deux tenues (atelier, generale) : clic droit avec une teinture.
- * On la recrute (on la « reactive ») avec une piece de l'Empereur des squelettes.
+ * Ce qui lui est propre :
+ * - deux rapieres : chaque coup porte deux frappes, la seconde (lame sombre) trouve les jointures et ignore l'armure ;
+ * - analyse : une nouvelle cible est scannee par ses iris ; elle brille 10 s et prend 30 % de degats en plus ;
+ * - fente : bond sur une cible a 3-7 blocs (toutes les 8 s) ;
+ * - trait de mana : contre ce qu'elle ne peut pas atteindre (cible en vol, perchee, hors de portee de chemin)
+ *   et contre les creepers, qu'elle abat de loin ;
+ * - transfert de mana : soigne son maitre en danger (Regeneration II + Absorption) ;
+ * - se repare avec un lingot de cuivre (ou d'or) ; trois tenues (dame de cuivre, atelier, generale).
+ * On la reactive avec une piece de l'Empereur des squelettes.
  */
 public class Aetheria extends Compagnon {
 	private LivingEntity derniereCible;
-	private int prochaineFente, fente;
+	private int prochaineFente, fente, prochainTrait, bloquee;
 
 	public Aetheria(EntityType<? extends TameableEntity> type, World world) {
 		super(type, world);
@@ -54,9 +57,10 @@ public class Aetheria extends Compagnon {
 	}
 
 	public static AttributeModifierMap.MutableAttribute attributs() {
-		return MobEntity.func_233666_p_().createMutableAttribute(Attributes.MAX_HEALTH, 80).createMutableAttribute(Attributes.ARMOR, 8)
-				.createMutableAttribute(Attributes.ATTACK_DAMAGE, 6).createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32)
-				.createMutableAttribute(Attributes.FOLLOW_RANGE, 24).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.4);
+		return MobEntity.func_233666_p_().createMutableAttribute(Attributes.MAX_HEALTH, 200).createMutableAttribute(Attributes.ARMOR, 14)
+				.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 8).createMutableAttribute(Attributes.ATTACK_DAMAGE, 7)
+				.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32).createMutableAttribute(Attributes.FOLLOW_RANGE, 32)
+				.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6);
 	}
 
 	@Override
@@ -65,8 +69,29 @@ public class Aetheria extends Compagnon {
 	}
 
 	@Override
+	protected double vieDeBase() {
+		return 200;
+	}
+
+	@Override
+	protected double degatsDeBase() {
+		return 7;
+	}
+
+	// tenue 0 et 1 : celles de la premiere version (gardees pour les mondes deja joues) ; 2 : dame de cuivre (par defaut)
+	@Override
 	public int nbTenues() {
+		return 3;
+	}
+
+	@Override
+	protected int tenueParDefaut() {
 		return 2;
+	}
+
+	@Override
+	public String nomTenue(int i) {
+		return i == 0 ? "tenue d'atelier" : i == 1 ? "tenue de générale" : "armure de dame de cuivre";
 	}
 
 	@Override
@@ -91,17 +116,32 @@ public class Aetheria extends Compagnon {
 	}
 
 	private static final String[][] REPLIQUES = {
-			{"recrue", "Réactivation terminée. Je suis Aetheria. Vous me semblez... perfectible. Je vous suivrai.",
-					"Transfert de mana reçu. Systèmes en ligne. Vous serez donc mon nouveau maître."},
+			{"recrue", "Réactivation terminée. Je suis Aetheria. Vous me semblez... perfectible. Je vous suivrai. Prenez ce Ligavox : il me transmet vos ordres.",
+					"Transfert de mana reçu. Systèmes en ligne. Vous serez donc mon nouveau maître. Gardez ce Ligavox sur vous."},
+			{"inerte", "Elle ne bouge pas. Son cœur de mana est éteint... une pièce de l'Empereur des squelettes pourrait le ranimer."},
 			{"suivre", "Je vous suis. Tâchez de ne pas tomber dans un trou.", "Bien. Je reste à deux pas derrière vous."},
-			{"tenir", "Je tiens cette position. Rien ne passe.", "Zone analysée. Je la garde."},
+			{"tenir", "Je tiens cette position. Rien ne passe.", "Zone analysée. Je la garde, lames au clair."},
 			{"libre", "Bien. Je vais inspecter les environs.", "Temps libre accordé. J'en ferai un usage rationnel."},
+			{"bois", "Abattage. Je replanterai, la forêt n'est pas inépuisable.", "Des arbres. Quelle tâche passionnante."},
+			{"mine", "Je cherche les filons visibles. Mes iris voient le minerai.", "Extraction en cours. Je range tout dans mon sac."},
+			{"chasse", "Chasse. J'en laisse toujours deux de chaque espèce : c'est de la gestion.", "Ravitaillement en viande, entendu."},
+			{"champs", "Je récolte ce qui est mûr et je replante.", "Agriculture. Au moins, les carottes ne discutent pas."},
+			{"initiative", "Je vous observe et je m'adapte. Faites comme d'habitude.", "Mode initiative. Je ferai ce que vous faites le plus."},
+			{"apprend", "J'ai compris votre façon de jouer. Je m'y mets.", "Analyse comportementale terminée. J'adapte ma tâche."},
 			{"combat", "Cible analysée. Jointures exposées.", "Menace détectée. Je m'en charge.", "Structure fragile. Ce sera bref."},
+			{"cible", "Cible désignée. Elle ne le restera pas longtemps.", "Compris. J'élimine."},
+			{"viens", "J'arrive.", "En chemin."},
+			{"aller", "J'y vais et je tiens la place.", "Position reçue."},
 			{"soin", "Transfert de mana. Cessez de saigner, c'est inefficace.", "Je stabilise vos fonctions vitales. Prudence, désormais."},
 			{"panne", "Noyau... instable... mise en veille.", "Dommages critiques. Je dois... me réparer."},
 			{"repare", "Systèmes rétablis. Reprenons.", "Noyau stable. Merci pour le métal."},
 			{"sac", "Mon sac n'est pas une poubelle. Mais soit.", "Voici mon sac. Rangez-le avec méthode."},
-			{"plein", "Mon sac est plein. Je ne ramasse plus rien."},
+			{"plein", "Mon sac est plein. Videz-le, ou donnez-moi un coffre."},
+			{"depot", "Butin rangé dans le coffre.", "Inventaire déposé."},
+			{"niveau", "Mes calculs s'affinent. Je deviens plus efficace.", "Amélioration intégrée. Niveau supérieur."},
+			{"voyage", "Je me replie dans le Ligavox. Appelez-moi quand vous poserez le pied à terre.",
+					"Mode transport. Je vous rejoins à l'atterrissage."},
+			{"retour", "Reprise de forme. Où en étions-nous ?", "Me revoilà."},
 			{"flane", "Ce terrain manque cruellement d'ingénierie.", "Votre équipement est... perfectible. Comme vous.",
 					"J'ai calculé quatorze façons de mieux faire ce que vous faites.", "Le cuivre est un métal noble. On l'oublie trop souvent.",
 					"Je ne m'ennuie pas. Je calcule."}};
@@ -125,7 +165,7 @@ public class Aetheria extends Compagnon {
 			float d = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F;
 			if (l.isPotionActive(Effects.GLOWING))
 				d *= 1.3F;
-			l.attackEntityFrom(new net.minecraft.util.EntityDamageSource("mob", this) {
+			l.attackEntityFrom(new EntityDamageSource("mob", this) {
 				{
 					setDamageBypassesArmor();
 				}
@@ -136,24 +176,37 @@ public class Aetheria extends Compagnon {
 	}
 
 	@Override
-	public void livingTick() {
-		super.livingTick();
-		if (this.world.isRemote || horsService())
-			return;
-		LivingEntity cible = getAttackTarget();
-		if (cible == null || !cible.isAlive()) {
-			this.fente = 0;
-			return;
-		}
+	protected void combat(LivingEntity cible) {
 		// analyse d'une nouvelle cible
 		if (cible != this.derniereCible) {
 			this.derniereCible = cible;
+			this.bloquee = 0;
 			cible.addPotionEffect(new EffectInstance(Effects.GLOWING, 200, 0));
 			this.world.playSound(null, getPosition(), SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.NEUTRAL, 0.5F, 1.8F);
 		}
 		double d = getDistanceSq(cible);
+		boolean voit = getEntitySenses().canSee(cible);
+		// hors d'atteinte : en vol, perchee, ou chemin impossible depuis 2 s
+		if (getNavigator().noPath() && d > 4 * 4)
+			this.bloquee++;
+		else
+			this.bloquee = 0;
+		boolean loin = cible instanceof CreeperEntity || cible.getPosY() - getPosY() > 2.5 || !cible.isOnGround() && !cible.isInWater() && d > 9
+				|| this.bloquee > 40;
+		if (loin && voit && this.ticksExisted >= this.prochainTrait && d < 24 * 24) {
+			trait(cible);
+			this.prochainTrait = this.ticksExisted + (cible instanceof CreeperEntity ? 20 : 30);
+		}
+		if (cible instanceof CreeperEntity) {
+			// on ne s'approche pas d'un creeper : on recule s'il vient
+			if (d < 5 * 5) {
+				Vector3d v = getPositionVec().subtract(cible.getPositionVec()).normalize();
+				getNavigator().tryMoveToXYZ(getPosX() + v.x * 4, getPosY(), getPosZ() + v.z * 4, 1.3);
+			}
+			return;
+		}
 		// fente : bond vers la cible
-		if (this.fente == 0 && this.ticksExisted >= this.prochaineFente && this.onGround && d > 3.5 * 3.5 && d < 7 * 7 && canEntityBeSeen(cible)) {
+		if (this.fente == 0 && this.ticksExisted >= this.prochaineFente && this.onGround && d > 3.5 * 3.5 && d < 7 * 7 && voit) {
 			Vector3d v = new Vector3d(cible.getPosX() - getPosX(), 0, cible.getPosZ() - getPosZ()).normalize();
 			setMotion(v.x * 1.15, 0.32, v.z * 1.15);
 			this.velocityChanged = true;
@@ -165,11 +218,37 @@ public class Aetheria extends Compagnon {
 		if (this.fente > 0) {
 			this.fente--;
 			if (d < 2.4 * 2.4) {
-				swingArm(net.minecraft.util.Hand.MAIN_HAND);
+				swingArm(Hand.MAIN_HAND);
 				attackEntityAsMob(cible);
 				this.fente = 0;
 			}
 		}
+	}
+
+	/** Trait de mana : touche a coup sur ce qu'elle voit, degats magiques. */
+	private void trait(LivingEntity cible) {
+		jouer(ANIM_SORT);
+		getLookController().setLookPositionWithEntity(cible, 30F, 30F);
+		Vector3d a = new Vector3d(getPosX(), getPosY() + 1.3, getPosZ());
+		Vector3d b = new Vector3d(cible.getPosX(), cible.getPosY() + cible.getHeight() * 0.5, cible.getPosZ());
+		Vector3d pas = b.subtract(a);
+		int n = (int) Math.min(48, pas.length() * 2);
+		ServerWorld sw = (ServerWorld) this.world;
+		for (int i = 0; i <= n; i++) {
+			Vector3d p = a.add(pas.scale(i / (double) Math.max(1, n)));
+			sw.spawnParticle(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0, 0, 0, 0);
+		}
+		sw.spawnParticle(ParticleTypes.ENCHANTED_HIT, b.x, b.y, b.z, 12, 0.3, 0.3, 0.3, 0.2);
+		float deg = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.9F;
+		cible.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, this), deg);
+		this.world.playSound(null, getPosition(), SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL, SoundCategory.NEUTRAL, 0.6F, 1.6F);
+	}
+
+	@Override
+	public void livingTick() {
+		super.livingTick();
+		if (!this.world.isRemote && getAttackTarget() == null)
+			this.fente = 0;
 	}
 
 	@Override
@@ -195,7 +274,7 @@ public class Aetheria extends Compagnon {
 
 	@Override
 	public boolean onLivingFall(float distance, float mult) {
-		return super.onLivingFall(Math.max(0, distance - 4), mult);
+		return super.onLivingFall(Math.max(0, distance - 6), mult);
 	}
 
 	@Override

@@ -26,10 +26,12 @@ SIDE = ('north', 'south', 'east', 'west')
 TENUES = {
     'atelier': dict(blouse=(244, 242, 238), jupe=(240, 238, 234), cuir=(104, 62, 38), tablier=(96, 56, 34),
                     dentelle=(34, 30, 34), col=(70, 44, 30)),
+    'cuivre': dict(blouse=(40, 46, 66), jupe=(242, 240, 236), cuir=(92, 56, 36), tablier=(88, 50, 32),
+                   dentelle=(34, 30, 34), col=(34, 34, 44)),
     'generale': dict(blouse=(232, 234, 240), jupe=(44, 52, 82), cuir=(38, 34, 40), tablier=(58, 32, 44),
                      dentelle=(214, 186, 104), col=(30, 28, 34)),
 }
-ORDRE = ['atelier', 'generale']
+ORDRE = ['atelier', 'generale', 'cuivre']
 
 NOUVEAU = {
     'a_skin': (240, 224, 214), 'a_hand': (240, 224, 214), 'a_hair': (212, 216, 226), 'a_eye': (250, 250, 246),
@@ -39,6 +41,7 @@ NOUVEAU = {
     'a_gear': (196, 150, 74), 'a_copper': (190, 112, 62), 'a_gold': (240, 200, 92),
     'a_core': (120, 200, 255), 'a_glass': (196, 236, 255), 'a_rune': (255, 214, 110),
     'a_iridium': (232, 236, 244), 'a_dark': (48, 46, 60), 'a_silver': (200, 206, 216),
+    'a_plate': (176, 128, 56), 'a_tube': (204, 112, 124), 'a_gem': (236, 140, 180),
 }
 LUMINEUX = {'a_core', 'a_glass', 'a_rune'}
 texture.PAL.update(NOUVEAU)
@@ -194,6 +197,22 @@ def paint_face(img, glow, c, f, u, v, w, h):
         shade = np.ones((h, w)) + (0.06 - gy * 0.1 if side else 0)
         if min(w, h) >= 4:
             col = np.where((e == 0)[..., None], cuivre * 0.8, col)
+    elif mat == 'a_plate':
+        # laiton cisele : volutes gravees continues, liseré dore, reflet en haut, ombre en bas
+        if min(w, h) >= 4:
+            vr = np.abs(np.sin(xx * 0.85 + np.sin(yy * 0.55 + c.seed * 0.7) * 2.4)) < 0.14
+            vr &= (e >= 1)
+            col = np.where(vr[..., None], col * 0.7, col)
+            col = np.where((e == 0)[..., None], np.minimum(gold * 0.95 + 8, 255), col)
+        shade = 1.0 + (n1 - 0.5) * 0.04 + (0.06 - gy * 0.2 if side else 0.06)
+    elif mat == 'a_tube':
+        shade = shade + (0.1 - gy * 0.12 if side else 0.05)
+        col = np.where(((xx + yy) % 3 == 0)[..., None], col * 0.8, col)
+    elif mat == 'a_gem':
+        shade = np.ones((h, w))
+        col = np.where(((xx == 0) & (yy == 0))[..., None], np.minimum(col + 60, 255), col)
+        if min(w, h) >= 3:
+            col = np.where((e == 0)[..., None], gold, col)
     elif mat == 'a_copper':
         shade = shade + (0.14 - gy * 0.22 if side else 0.08) + np.sin(xx * 0.7 + n1 * 3) * 0.05
         if min(w, h) >= 3:

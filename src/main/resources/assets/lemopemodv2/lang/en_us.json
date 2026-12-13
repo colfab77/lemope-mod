@@ -40,7 +40,7 @@
   "item.lemopemodv2.livresortnecromancienarmuresquelettique": "Livresortnecromancienarmuresquelettique",
   "entity.lemopemodv2.minisquelettefermier": "Mini Squelette Fermier",
   "entity.lemopemodv2.totem_fermier": "Totem du fermier",
-  "entity.lemopemodv2.aetheria": "Aetheria",
+  "entity.lemopemodv2.aetheria": "Aetheria, Automate Royale",
   "item.lemopemodv2.chapeaudeortie_leggings": "Jambières de Chapeaudepaille",
   "biome.lemopemodv2.sanctuaire_verdoyant": "Sanctuaire Verdoyant",
   "block.lemopemodv2.icebrick": "Icebrick",
@@ -227,7 +227,7 @@
   "entity.lemopemodv2.tortuewarrior_2passif": "Guerrier Tortue",
   "block.lemopemodv2.zabutonnoir": "Zabuton",
   "entity.lemopemodv2.chompchomp": "ChompChomp",
-  "item.lemopemodv2.aetheria_spawn_egg": "Aetheria Spawn Egg",
+  "item.lemopemodv2.aetheria_spawn_egg": "Oeuf d'apparition : Aetheria",
   "entity.lemopemodv2.elementairedeterre": "Elementaire de terre",
   "item.lemopemodv2.minisquelettephase_1_spawn_egg": "Mini Squelette Spawn Egg",
   "block.lemopemodv2.poussepalmier": "Pousse Palmier",
@@ -1434,5 +1434,6 @@
   "aide.lemopemodv2.atelier_cuisine.2": "Clique sur un plat, puis sur Cuisiner.",
   "aide.lemopemodv2.atelier_cuisine.3": "Il prend les ingrédients dans ton sac",
   "aide.lemopemodv2.atelier_cuisine.4": "et dans les coffres et tiroirs à 5 blocs.",
-  "aide.lemopemodv2.atelier_cuisine.5": "Il faut 2 x 2 blocs libres."
+  "aide.lemopemodv2.atelier_cuisine.5": "Il faut 2 x 2 blocs libres.",
+  "item.lemopemodv2.ligavox": "Collier Ligavox"
 }

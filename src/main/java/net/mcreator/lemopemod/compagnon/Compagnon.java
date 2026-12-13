@@ -10,13 +10,14 @@ import software.bernie.geckolib3.core.PlayState;
 import software.bernie.geckolib3.core.IAnimatable;
 
 import net.minecraftforge.fml.network.NetworkHooks;
+import net.minecraftforge.common.Tags;
 
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.Hand;
@@ -32,28 +33,29 @@ import net.minecraft.network.IPacket;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.DyeItem;
 import net.minecraft.inventory.InventoryHelper;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.container.SimpleNamedContainerProvider;
 import net.minecraft.inventory.container.ContainerType;
 import net.minecraft.inventory.container.ChestContainer;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.passive.TameableEntity;
-import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.monster.CreeperEntity;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.goal.OwnerHurtTargetGoal;
 import net.minecraft.entity.ai.goal.OwnerHurtByTargetGoal;
 import net.minecraft.entity.ai.goal.OpenDoorGoal;
-import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
-import net.minecraft.entity.ai.goal.LookAtGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
+import net.minecraft.entity.ai.goal.LookAtGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.entity.ai.goal.WaterAvoidingRandomWalkingGoal;
-import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
@@ -61,79 +63,131 @@ import net.minecraft.entity.AgeableEntity;
 
 import net.mcreator.lemopemod.outils.MeleeSur;
 
-import java.util.List;
-import java.util.EnumSet;
+import java.util.function.Predicate;
 
 /**
- * Base des compagnons de la guilde : des PNJ plus malins que les autres, qui se comportent un peu comme un joueur.
+ * Socle de tous les compagnons de la guilde : des PNJ qui se comportent presque comme un second joueur.
  *
- * Ce que sait faire tout compagnon :
- * - trois ordres (clic droit du maitre, main vide) : SUIVRE, TENIR la position (garde une zone), LIBRE (se promene) ;
- * - combat intelligent : defend son maitre, attaque ce que son maitre frappe, nettoie les monstres autour de lui,
- *   evite les creepers, ne touche jamais aux joueurs ni aux animaux apprivoises, recule pour se reparer si elle faiblit ;
- * - aide : ramasse le butin qui traine et le rend au maitre, le soigne quand il est en danger (pouvoir propre a chacun) ;
- * - sac (accroupi + clic droit) : 27 cases ;
- * - ne meurt pas : a zero vie, elle tombe « hors service » ; elle se releve seule au bout de 45 s,
- *   ou tout de suite si on la repare (objet de reparation propre a chacun) ;
- * - elle parle : petites repliques dans la barre d'action du maitre.
+ * ETATS
+ * - desactive (pas encore de maitre) : a genoux, immobile, ne reagit a rien (bruit metallique si on le frappe) ;
+ * - actif : obeit a son ordre ;
+ * - hors service (vie a zero) : a genoux, se releve seul au bout de 45 s ou tout de suite si on le repare ;
+ * - en voyage : quand le maitre part sur une monture (dragon...), il se « replie » et le suit, puis reapparait
+ *   quand le maitre met pied a terre.
  *
- * Les animations attendues : idle, walk, run, attack, garde, attente, death, et celles passees a {@link #jouer}.
+ * ORDRES (menu du collier Ligavox, ou clic droit main vide pour passer au suivant)
+ * suivre, tenir une position, promenade libre, bucheronner, miner, chasser, recolter, initiative.
+ * En initiative, il fait de lui-meme ce que son maitre fait le plus (voir {@link Memoire}).
+ *
+ * CERVEAU : voir {@link IA} (cibles, metiers, butin, depot dans les coffres) et {@link Metier}.
+ * PROGRESSION : il gagne de l'experience (combats, travail) et des niveaux : plus de vie et de degats.
+ *
+ * Une sous-classe donne : son nom, ses repliques, ses objets (recrutement, reparation), ses attributs de base,
+ * son pouvoir d'aide, ses tenues, et peut ajouter des attaques ({@link #combat}).
  */
 public abstract class Compagnon extends TameableEntity implements IAnimatable {
-	public static final byte SUIVRE = 0, TENIR = 1, LIBRE = 2;
+	// ------------------------------------------------------------------ ordres
+	public static final byte SUIVRE = 0, TENIR = 1, LIBRE = 2, BOIS = 3, MINE = 4, CHASSE = 5, CHAMPS = 6, INITIATIVE = 7;
+	public static final String[] ORDRES = {"Me suivre", "Tenir cette position", "Promenade libre", "Bûcheronner", "Miner les filons",
+			"Chasser (viande)", "Récolter les champs", "Initiative (apprend de toi)"};
+	/** Actions du menu (en plus des ordres 0-7). */
+	public static final int VIENS = 20, SAC = 21, TENUE_SUIVANTE = 22, ATTAQUER = 23, ALLER = 24;
+	public static final int NIVEAU_MAX = 30;
+
 	private static final DataParameter<Byte> ORDRE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BYTE);
 	private static final DataParameter<Boolean> ARMEE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BOOLEAN);
 	private static final DataParameter<Boolean> HORS_SERVICE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BOOLEAN);
+	private static final DataParameter<Boolean> VOYAGE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BOOLEAN);
 	private static final DataParameter<Byte> TENUE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BYTE);
+	private static final DataParameter<Integer> NIVEAU = EntityDataManager.createKey(Compagnon.class, DataSerializers.VARINT);
 
 	/** Identifiants d'animation speciale envoyes au client (setEntityState). */
 	protected static final byte ANIM_ANALYSE = 70, ANIM_SALUT = 71, ANIM_FENTE = 72, ANIM_SORT = 73;
 
 	public final Inventory sac = new Inventory(27);
+	public final Memoire memoire = new Memoire();
 	private final AnimationFactory factory = new AnimationFactory(this);
 	private BlockPos poste = null;
-	private int finCombat, repos, prochainSoin, prochaineReplique, prochainRamassage;
+	private int xp, finCombat, repos, prochainSoin, prochaineReplique, prochainOubli;
+	private boolean iaActive = true, butinNeuf;
 
 	protected Compagnon(EntityType<? extends TameableEntity> type, World world) {
 		super(type, world);
 		this.experienceValue = 0;
 		this.enablePersistence();
 		this.ignoreFrustumCheck = true;
+		this.stepHeight = 1.0F;
 	}
 
-	// ------------------------------------------------------------------ a definir par chaque compagnon
-	/** Nom affiche devant ses repliques. */
+	// ====================================================================== a definir par chaque compagnon
 	protected abstract String nom();
 
-	/** Une replique pour la situation donnee (null = se taire). Cles : recrue, suivre, tenir, libre, combat, soin, panne, repare, sac, flane, plein. */
+	/** Une replique pour la situation (null = se taire). Cles : recrue, suivre, tenir, libre, bois, mine, chasse, champs, initiative,
+	 * combat, soin, panne, repare, sac, plein, depot, flane, viens, cible, aller, niveau, voyage, retour, inerte, apprend. */
 	protected abstract String replique(String cle);
 
-	/** L'objet qui la recrute quand elle n'a pas encore de maitre. */
 	protected abstract boolean objetRecrutement(ItemStack st);
 
-	/** L'objet qui la repare (rend de la vie, la releve si elle est hors service). */
 	protected abstract boolean objetReparation(ItemStack st);
 
-	/** Pouvoir d'aide au maitre en danger (soin, bouclier...). Appele au plus toutes les 60 s. */
+	/** Vie et degats au niveau 0 (le niveau ajoute 10 PV et 0,4 degat par niveau). */
+	protected abstract double vieDeBase();
+
+	protected abstract double degatsDeBase();
+
+	/** Pouvoir d'aide au maitre en danger. Appele au plus une fois par minute. */
 	protected void aiderMaitre(LivingEntity maitre) {
 		maitre.addPotionEffect(new EffectInstance(Effects.REGENERATION, 100, 1));
 		jouer(ANIM_SORT);
 		dire("soin");
 	}
 
-	/** Nombre de tenues (textures) ; un clic droit avec une teinture passe a la suivante. */
+	/** Attaques en plus (a distance, speciales) : appele a chaque tick serveur quand il a une cible. */
+	protected void combat(LivingEntity cible) {
+	}
+
+	/** Objet donne au maitre au recrutement (le collier de commandement). */
+	protected ItemStack cadeauDeRecrutement() {
+		return new ItemStack(Ligavox.objet());
+	}
+
 	public int nbTenues() {
 		return 1;
 	}
 
-	// ------------------------------------------------------------------ donnees synchronisees
+	protected int tenueParDefaut() {
+		return 0;
+	}
+
+	public String nomTenue(int i) {
+		return "tenue " + (i + 1);
+	}
+
+	/** Portee (blocs) dans laquelle il cherche des ennemis. */
+	public double porteeDeGarde() {
+		return 14;
+	}
+
+	/** Portee en plus (carre, blocs^2) pour les longues lames. */
+	protected double porteeBonus() {
+		return 0;
+	}
+
+	/** Animation en boucle sur un controleur a part (ex. sac lévitant) ; null = aucune. */
+	protected String animationFond() {
+		return null;
+	}
+
+	// ====================================================================== etat synchronise
 	@Override
 	protected void registerData() {
 		super.registerData();
 		this.dataManager.register(ORDRE, SUIVRE);
 		this.dataManager.register(ARMEE, false);
 		this.dataManager.register(HORS_SERVICE, false);
-		this.dataManager.register(TENUE, (byte) 0);
+		this.dataManager.register(VOYAGE, false);
+		this.dataManager.register(TENUE, (byte) tenueParDefaut());
+		this.dataManager.register(NIVEAU, 0);
 	}
 
 	public byte ordre() {
@@ -148,8 +202,75 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return this.dataManager.get(HORS_SERVICE);
 	}
 
+	public boolean enVoyage() {
+		return this.dataManager.get(VOYAGE);
+	}
+
+	public int niveau() {
+		return this.dataManager.get(NIVEAU);
+	}
+
 	public int tenue() {
 		return Math.max(0, Math.min(nbTenues() - 1, this.dataManager.get(TENUE)));
+	}
+
+	/** Eveillee, en etat de marche, presente : son IA tourne. */
+	public boolean actif() {
+		return isTamed() && !horsService() && !enVoyage();
+	}
+
+	/** A genoux, eteinte (pas de maitre ou hors service). */
+	public boolean inerte() {
+		return !isTamed() || horsService();
+	}
+
+	public BlockPos poste() {
+		return this.poste;
+	}
+
+	public int xp() {
+		return this.xp;
+	}
+
+	public int xpPourNiveau() {
+		return 40 + 25 * niveau();
+	}
+
+	/** Le metier (habitude de la Memoire) en cours : ordre de metier, ou activite favorite en initiative. -1 = aucun. */
+	public int travailEnCours() {
+		switch (ordre()) {
+			case BOIS :
+				return Memoire.BOIS;
+			case MINE :
+				return Memoire.MINE;
+			case CHASSE :
+				return Memoire.CHASSE;
+			case CHAMPS :
+				return Memoire.CHAMPS;
+			case INITIATIVE : {
+				LivingEntity m = getOwner();
+				int f = this.memoire.favori();
+				// en initiative elle travaille autour du maitre, seulement s'il ne s'eloigne pas
+				return m != null && getDistanceSq(m) < 16 * 16 && f != Memoire.COMBAT ? f : -1;
+			}
+			default :
+				return -1;
+		}
+	}
+
+	/** Centre de la zone de travail : le poste pour un ordre de metier, le maitre en initiative. */
+	public BlockPos centreDeTravail() {
+		LivingEntity m = getOwner();
+		if (ordre() == INITIATIVE && m != null)
+			return m.getPosition();
+		return this.poste != null ? this.poste : getPosition();
+	}
+
+	/** En ordre Tenir, elle ne poursuit pas au-dela de 12 blocs de son poste. */
+	public boolean dansSaZone(Entity e) {
+		if (ordre() == TENIR && this.poste != null)
+			return e.getPosition().distanceSq(this.poste) < 12 * 12;
+		return true;
 	}
 
 	@Override
@@ -172,56 +293,67 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return false;
 	}
 
-	// ------------------------------------------------------------------ IA
+	// ====================================================================== cerveau
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new SwimGoal(this));
-		this.goalSelector.addGoal(1, new Reculer(this));
+		this.goalSelector.addGoal(1, new IA.Reculer(this));
 		this.goalSelector.addGoal(2, new MeleeSur(this, 1.25, true) {
+			@Override
+			public boolean shouldExecute() {
+				return !(getAttackTarget() instanceof CreeperEntity) && super.shouldExecute();
+			}
+
+			@Override
+			public boolean shouldContinueExecuting() {
+				return !(getAttackTarget() instanceof CreeperEntity) && super.shouldContinueExecuting();
+			}
+
 			@Override
 			protected double getAttackReachSqr(LivingEntity t) {
 				return 4.0 + t.getWidth() * t.getWidth() + porteeBonus();
 			}
 		});
-		this.goalSelector.addGoal(3, new Ramasser(this));
-		this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.15, 6.0F, 2.5F, false) {
+		this.goalSelector.addGoal(3, new IA.Deposer(this));
+		this.goalSelector.addGoal(4, new IA.Ramasser(this));
+		this.goalSelector.addGoal(5, new IA.Travail(this));
+		this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.15, 6.0F, 2.5F, false) {
 			@Override
 			public boolean shouldExecute() {
-				return ordre() == SUIVRE && super.shouldExecute();
+				return suitLeMaitre() && super.shouldExecute();
 			}
 
 			@Override
 			public boolean shouldContinueExecuting() {
-				return ordre() == SUIVRE && super.shouldContinueExecuting();
+				return suitLeMaitre() && super.shouldContinueExecuting();
 			}
 		});
-		this.goalSelector.addGoal(5, new Poste(this));
-		this.goalSelector.addGoal(6, new OpenDoorGoal(this, true));
-		this.goalSelector.addGoal(7, new WaterAvoidingRandomWalkingGoal(this, 0.8) {
+		this.goalSelector.addGoal(7, new IA.Poste(this));
+		this.goalSelector.addGoal(8, new OpenDoorGoal(this, true));
+		this.goalSelector.addGoal(9, new WaterAvoidingRandomWalkingGoal(this, 0.8) {
 			@Override
 			public boolean shouldExecute() {
-				return ordre() == LIBRE && super.shouldExecute();
+				return actif() && ordre() == LIBRE && super.shouldExecute();
 			}
 		});
-		this.goalSelector.addGoal(8, new LookAtGoal(this, PlayerEntity.class, 8.0F));
-		this.goalSelector.addGoal(9, new LookRandomlyGoal(this));
+		this.goalSelector.addGoal(10, new LookAtGoal(this, PlayerEntity.class, 8.0F));
+		this.goalSelector.addGoal(11, new LookRandomlyGoal(this));
 
 		this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this, PlayerEntity.class));
-		// nettoie les monstres autour d'elle, mais jamais les creepers (ils exploseraient sur son maitre)
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<MobEntity>(this, MobEntity.class, 5, true, false,
-				e -> e instanceof IMob && !(e instanceof CreeperEntity) && isTamed() && !horsService()));
+		this.targetSelector.addGoal(4, new IA.Menace(this));
+		this.targetSelector.addGoal(5, new IA.Chasse(this));
 	}
 
-	/** Portee en plus (carre, en blocs^2) pour les compagnons a longue lame. */
-	protected double porteeBonus() {
-		return 0;
+	private boolean suitLeMaitre() {
+		byte o = ordre();
+		return actif() && (o == SUIVRE || o == INITIATIVE && travailEnCours() < 0);
 	}
 
 	@Override
 	public boolean shouldAttackEntity(LivingEntity cible, LivingEntity maitre) {
-		if (cible instanceof PlayerEntity || cible instanceof CreeperEntity)
+		if (cible instanceof PlayerEntity || cible == this)
 			return false;
 		if (cible instanceof TameableEntity && ((TameableEntity) cible).isTamed())
 			return false;
@@ -230,52 +362,72 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 
 	@Override
 	public boolean canAttack(LivingEntity cible) {
-		if (cible == getOwner() || cible instanceof Compagnon && isTamed() && ((Compagnon) cible).getOwner() == getOwner())
+		LivingEntity m = getOwner();
+		if (cible == m || cible instanceof Compagnon && m != null && ((Compagnon) cible).getOwner() == m)
 			return false;
 		return super.canAttack(cible);
 	}
 
-	// ------------------------------------------------------------------ vie de tous les jours
+	// ====================================================================== vie de tous les jours
 	@Override
 	public void livingTick() {
 		super.livingTick();
 		this.updateArmSwingProgress();
 		if (this.world.isRemote)
 			return;
-		if (horsService()) {
+		boolean doitPenser = actif();
+		if (doitPenser != this.iaActive)
+			reglerIA(doitPenser);
+		if (inerte()) {
+			// a genoux, immobile, impossible a pousser
+			setMotion(0, Math.min(0, getMotion().y), 0);
 			setAttackTarget(null);
 			getNavigator().clearPath();
-			if (++this.repos >= 900)
-				relever(getMaxHealth() * 0.3F);
-			else if (this.repos % 20 == 0)
-				((ServerWorld) this.world).spawnParticle(ParticleTypes.SMOKE, getPosX(), getPosY() + 1.0, getPosZ(), 2, 0.2, 0.2, 0.2, 0.01);
+			if (horsService()) {
+				if (++this.repos >= 900)
+					relever(getMaxHealth() * 0.3F);
+				else if (this.repos % 20 == 0)
+					((ServerWorld) this.world).spawnParticle(ParticleTypes.SMOKE, getPosX(), getPosY() + 0.8, getPosZ(), 2, 0.2, 0.2, 0.2, 0.01);
+			}
 			return;
 		}
+		LivingEntity maitre = getOwner();
+		voyage(maitre);
+		if (enVoyage())
+			return;
 		LivingEntity cible = getAttackTarget();
-		if (cible != null && cible.isAlive()) {
-			if (!armee())
+		if (cible != null && (!cible.isAlive() || getDistanceSq(cible) > 40 * 40 || !dansSaZone(cible))) {
+			setAttackTarget(null);
+			cible = null;
+		}
+		if (cible != null) {
+			if (!armee() && !(cible instanceof AnimalEntity))
 				dire("combat");
 			this.finCombat = this.ticksExisted + 80;
+			combat(cible);
 		}
 		boolean enCombat = this.ticksExisted < this.finCombat;
 		if (armee() != enCombat)
 			this.dataManager.set(ARMEE, enCombat);
-		// se repare doucement hors combat
 		if (!enCombat && this.ticksExisted % 40 == 0 && getHealth() < getMaxHealth())
-			heal(1.0F);
-		LivingEntity maitre = getOwner();
-		if (!isTamed() || maitre == null)
+			heal(1.0F + niveau() * 0.1F);
+		if (this.ticksExisted >= this.prochainOubli) {
+			this.memoire.oublier();
+			this.prochainOubli = this.ticksExisted + 1200;
+		}
+		if (maitre == null)
 			return;
-		// maitre en danger : pouvoir d'aide
+		// maitre en danger : pouvoir d'aide (plus tot si elle a appris qu'il prend des risques)
 		if (this.ticksExisted >= this.prochainSoin && maitre.isAlive() && getDistanceSq(maitre) < 16 * 16
-				&& maitre.getHealth() < maitre.getMaxHealth() * 0.35F) {
+				&& maitre.getHealth() < maitre.getMaxHealth() * this.memoire.seuilSoin()) {
 			aiderMaitre(maitre);
+			this.memoire.observer(Memoire.DANGER, 2F);
 			this.prochainSoin = this.ticksExisted + 1200;
 		}
-		// rend le butin ramasse quand il est tout pres
-		if (this.ticksExisted % 20 == 0 && maitre instanceof PlayerEntity && getDistanceSq(maitre) < 3.5 * 3.5 && !this.sac.isEmpty())
+		// rend le butin quand le maitre est tout pres (sauf pendant un metier : elle le garde pour le coffre)
+		if (this.butinNeuf && this.ticksExisted % 20 == 0 && maitre instanceof PlayerEntity && travailEnCours() < 0
+				&& getDistanceSq(maitre) < 3.5 * 3.5)
 			rendreButin((PlayerEntity) maitre);
-		// petite replique de temps en temps
 		if (this.ticksExisted >= this.prochaineReplique) {
 			if (this.prochaineReplique > 0 && !enCombat && getDistanceSq(maitre) < 10 * 10)
 				dire("flane");
@@ -283,36 +435,165 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		}
 	}
 
-	/** Le butin est rendu des qu'il est pres ; ce que le maitre met lui-meme dans le sac (accroupi) y reste. */
-	private boolean butinRamasse;
+	/** Coupe ou relance tout le cerveau (buts de mouvement, de regard et de cible). */
+	private void reglerIA(boolean on) {
+		this.iaActive = on;
+		for (Goal.Flag f : Goal.Flag.values()) {
+			if (on) {
+				this.goalSelector.enableFlag(f);
+				this.targetSelector.enableFlag(f);
+			} else {
+				this.goalSelector.disableFlag(f);
+				this.targetSelector.disableFlag(f);
+			}
+		}
+	}
+
+	/** Le maitre part sur une monture : elle se replie (invisible, intouchable) et le suit ; elle revient quand il descend. */
+	private void voyage(LivingEntity maitre) {
+		boolean doit = maitre != null && maitre.isPassenger() && (enVoyage() || getDistanceSq(maitre) > 8 * 8);
+		if (doit && !enVoyage()) {
+			this.dataManager.set(VOYAGE, true);
+			setAttackTarget(null);
+			getNavigator().clearPath();
+			setNoGravity(true);
+			this.noClip = true;
+			dire("voyage");
+			((ServerWorld) this.world).spawnParticle(ParticleTypes.END_ROD, getPosX(), getPosY() + 1, getPosZ(), 20, 0.3, 0.6, 0.3, 0.05);
+		}
+		if (enVoyage()) {
+			if (maitre == null || !maitre.isAlive()) {
+				finVoyage(getPosX(), getPosY(), getPosZ());
+				return;
+			}
+			setPosition(maitre.getPosX(), maitre.getPosY(), maitre.getPosZ());
+			setMotion(Vector3d.ZERO);
+			if (!maitre.isPassenger() && maitre.isOnGround()) {
+				Vector3d v = maitre.getLookVec();
+				finVoyage(maitre.getPosX() - v.x * 1.5, maitre.getPosY(), maitre.getPosZ() - v.z * 1.5);
+			}
+		}
+	}
+
+	private void finVoyage(double x, double y, double z) {
+		this.dataManager.set(VOYAGE, false);
+		setNoGravity(false);
+		this.noClip = false;
+		setPosition(x, y, z);
+		dire("retour");
+		((ServerWorld) this.world).spawnParticle(ParticleTypes.END_ROD, x, y + 1, z, 20, 0.3, 0.6, 0.3, 0.05);
+	}
+
+	// ====================================================================== sac et butin
+	/** Range un objet dans le sac ; ce qui ne rentre pas tombe par terre (si jeter) ou est rendu. */
+	public ItemStack ranger(ItemStack st, boolean jeter) {
+		int avant = st.getCount();
+		ItemStack reste = this.sac.addItem(st);
+		if (reste.getCount() != avant)
+			this.butinNeuf = true;
+		if (jeter && !reste.isEmpty()) {
+			this.world.addEntity(new ItemEntity(this.world, getPosX(), getPosY() + 0.5, getPosZ(), reste));
+			return ItemStack.EMPTY;
+		}
+		return reste;
+	}
+
+	/** Prend un objet du sac (1 exemplaire) qui verifie le test ; vide si rien. */
+	public ItemStack prendreDuSac(Predicate<ItemStack> test) {
+		for (int i = 0; i < this.sac.getSizeInventory(); i++) {
+			ItemStack st = this.sac.getStackInSlot(i);
+			if (!st.isEmpty() && test.test(st))
+				return this.sac.decrStackSize(i, 1);
+		}
+		return ItemStack.EMPTY;
+	}
+
+	public float remplissage() {
+		int n = 0;
+		for (int i = 0; i < this.sac.getSizeInventory(); i++)
+			if (!this.sac.getStackInSlot(i).isEmpty())
+				n++;
+		return n / (float) this.sac.getSizeInventory();
+	}
+
+	public boolean sacPlein() {
+		return remplissage() >= 1F;
+	}
 
 	private void rendreButin(PlayerEntity p) {
-		if (!this.butinRamasse)
-			return;
 		for (int i = 0; i < this.sac.getSizeInventory(); i++) {
 			ItemStack st = this.sac.getStackInSlot(i);
 			if (!st.isEmpty() && p.inventory.addItemStackToInventory(st))
 				this.sac.setInventorySlotContents(i, ItemStack.EMPTY);
 		}
-		this.butinRamasse = false;
+		this.butinNeuf = false;
 		this.world.playSound(null, getPosition(), SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.NEUTRAL, 0.4F, 1.4F);
 	}
 
-	// ------------------------------------------------------------------ hors service au lieu de mourir
+	// ====================================================================== progression
+	public void gagnerXp(int n) {
+		if (niveau() >= NIVEAU_MAX || n <= 0)
+			return;
+		this.xp += n;
+		while (this.xp >= xpPourNiveau() && niveau() < NIVEAU_MAX) {
+			this.xp -= xpPourNiveau();
+			this.dataManager.set(NIVEAU, niveau() + 1);
+			appliquerNiveau();
+			heal(getMaxHealth());
+			dire("niveau");
+			this.world.playSound(null, getPosition(), SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.NEUTRAL, 0.7F, 1.3F);
+			((ServerWorld) this.world).spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, getPosX(), getPosY() + 1, getPosZ(), 30, 0.4, 0.8, 0.4, 0.2);
+		}
+	}
+
+	protected void appliquerNiveau() {
+		getAttribute(Attributes.MAX_HEALTH).setBaseValue(vieDeBase() + 10 * niveau());
+		getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(degatsDeBase() + 0.4 * niveau());
+	}
+
+	// ====================================================================== degats : hors service au lieu de mourir
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
 		if (source == DamageSource.OUT_OF_WORLD)
 			return super.attackEntityFrom(source, amount);
-		if (horsService() || isInvulnerableTo(source))
+		if (this.world.isRemote)
+			return false;
+		if (inerte() || enVoyage()) {
+			// rien ne se passe : un bruit de metal creux
+			if (source.getTrueSource() instanceof PlayerEntity)
+				this.world.playSound(null, getPosition(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.NEUTRAL, 0.25F, 1.9F);
+			return false;
+		}
+		if (isInvulnerableTo(source))
 			return false;
 		Entity auteur = source.getTrueSource();
 		if (auteur != null && auteur == getOwner())
 			return false;
-		if (!this.world.isRemote && isTamed() && amount >= getHealth()) {
+		// carcasse solide : un seul coup ne lui prend jamais plus de 15 % de sa vie (souffles de dragon, boss)
+		amount = Math.min(amount, getMaxHealth() * 0.15F);
+		if (source.isFireDamage())
+			amount *= 0.5F;
+		if (amount >= getHealth()) {
 			tomber(true);
 			return false;
 		}
 		return super.attackEntityFrom(source, amount);
+	}
+
+	@Override
+	public boolean canBePushed() {
+		return !inerte() && !enVoyage() && super.canBePushed();
+	}
+
+	@Override
+	public void applyEntityCollision(Entity e) {
+		if (!inerte() && !enVoyage())
+			super.applyEntityCollision(e);
+	}
+
+	@Override
+	public boolean canBeCollidedWith() {
+		return !enVoyage() && super.canBeCollidedWith();
 	}
 
 	private void tomber(boolean bruit) {
@@ -322,45 +603,40 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.repos = 0;
 		setAttackTarget(null);
 		getNavigator().clearPath();
-		for (Goal.Flag f : Goal.Flag.values())
-			this.goalSelector.disableFlag(f);
-		this.targetSelector.disableFlag(Goal.Flag.TARGET);
+		reglerIA(false);
 		if (!bruit)
 			return;
 		dire("panne");
 		this.world.playSound(null, getPosition(), SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.NEUTRAL, 0.8F, 1.3F);
+		this.world.playSound(null, getPosition(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.NEUTRAL, 0.5F, 0.8F);
 	}
 
 	private void relever(float vie) {
 		this.dataManager.set(HORS_SERVICE, false);
 		setHealth(Math.max(vie, 1.0F));
-		for (Goal.Flag f : Goal.Flag.values())
-			this.goalSelector.enableFlag(f);
-		this.targetSelector.enableFlag(Goal.Flag.TARGET);
 		dire("repare");
 		jouer(ANIM_SALUT);
 		this.world.playSound(null, getPosition(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.NEUTRAL, 0.8F, 1.4F);
 	}
 
-	// ------------------------------------------------------------------ interactions
+	// ====================================================================== interactions directes
 	@Override
 	public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
 		ItemStack st = joueur.getHeldItem(main);
 		boolean client = this.world.isRemote;
 		if (!isTamed()) {
 			if (objetRecrutement(st)) {
-				if (!client) {
-					if (!joueur.abilities.isCreativeMode)
-						st.shrink(1);
-					setTamedBy(joueur);
-					this.dataManager.set(ORDRE, SUIVRE);
-					this.world.setEntityState(this, (byte) 7);
-					jouer(ANIM_SALUT);
-					dire("recrue");
-				}
+				if (!client)
+					recruter(joueur, st);
 				return ActionResultType.func_233537_a_(client);
 			}
-			return ActionResultType.PASS;
+			if (!client) {
+				this.world.playSound(null, getPosition(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.NEUTRAL, 0.25F, 1.9F);
+				String r = replique("inerte");
+				if (r != null)
+					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + r), true);
+			}
+			return ActionResultType.func_233537_a_(client);
 		}
 		if (!isOwner(joueur))
 			return ActionResultType.PASS;
@@ -376,37 +652,140 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			}
 			return ActionResultType.func_233537_a_(client);
 		}
-		if (horsService())
-			return ActionResultType.PASS;
-		if (st.getItem() instanceof net.minecraft.item.DyeItem && nbTenues() > 1) {
+		if (horsService()) {
 			if (!client)
-				this.dataManager.set(TENUE, (byte) ((tenue() + 1) % nbTenues()));
+				this.world.playSound(null, getPosition(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.NEUTRAL, 0.25F, 1.9F);
 			return ActionResultType.func_233537_a_(client);
 		}
+		if (st.getItem() instanceof DyeItem || Tags.Items.DYES.contains(st.getItem())) {
+			if (!client)
+				commander((ServerPlayerEntity) joueur, TENUE_SUIVANTE, 0, null);
+			return ActionResultType.func_233537_a_(client);
+		}
+		if (st.getItem() instanceof Ligavox)
+			return ActionResultType.PASS; // le collier ouvre son menu
 		if (joueur.isSecondaryUseActive()) {
-			if (!client) {
-				this.butinRamasse = false;
+			if (!client)
+				commander((ServerPlayerEntity) joueur, SAC, 0, null);
+			return ActionResultType.func_233537_a_(client);
+		}
+		if (st.isEmpty()) {
+			if (!client)
+				commander((ServerPlayerEntity) joueur, (ordre() + 1) % 3, 0, null);
+			return ActionResultType.func_233537_a_(client);
+		}
+		return ActionResultType.PASS;
+	}
+
+	private void recruter(PlayerEntity joueur, ItemStack st) {
+		if (!joueur.abilities.isCreativeMode)
+			st.shrink(1);
+		setTamedBy(joueur);
+		this.dataManager.set(ORDRE, SUIVRE);
+		appliquerNiveau();
+		setHealth(getMaxHealth());
+		this.world.setEntityState(this, (byte) 7);
+		this.world.playSound(null, getPosition(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.NEUTRAL, 1.0F, 1.2F);
+		jouer(ANIM_SALUT);
+		dire("recrue");
+		ItemStack cadeau = cadeauDeRecrutement();
+		if (!cadeau.isEmpty() && !joueur.inventory.addItemStackToInventory(cadeau))
+			joueur.dropItem(cadeau, false);
+	}
+
+	/**
+	 * Point d'entree de tous les ordres (clic, menu du Ligavox, reseau). Verifie que le joueur est bien son maitre.
+	 *
+	 * @param action un ordre (0-7) ou une action (VIENS, SAC, TENUE_SUIVANTE, ATTAQUER, ALLER)
+	 * @param cible  pour ATTAQUER : id de l'entite visee
+	 * @param lieu   pour ALLER : le bloc vise
+	 */
+	public void commander(ServerPlayerEntity joueur, int action, int cible, BlockPos lieu) {
+		if (!isTamed() || !isOwner(joueur) || horsService())
+			return;
+		if (action >= 0 && action < ORDRES.length) {
+			byte o = (byte) action;
+			this.dataManager.set(ORDRE, o);
+			setAttackTarget(null);
+			getNavigator().clearPath();
+			this.poste = o == SUIVRE || o == INITIATIVE || o == LIBRE ? null : getPosition();
+			dire(new String[]{"suivre", "tenir", "libre", "bois", "mine", "chasse", "champs", "initiative"}[o]);
+			if (o == TENIR || o == INITIATIVE)
+				jouer(ANIM_ANALYSE);
+			return;
+		}
+		switch (action) {
+			case VIENS :
+				this.dataManager.set(ORDRE, SUIVRE);
+				this.poste = null;
+				setAttackTarget(null);
+				if (getDistanceSq(joueur) > 20 * 20 && !enVoyage()) {
+					Vector3d v = joueur.getLookVec();
+					setPositionAndUpdate(joueur.getPosX() - v.x * 2, joueur.getPosY(), joueur.getPosZ() - v.z * 2);
+				} else
+					getNavigator().tryMoveToEntityLiving(joueur, 1.3);
+				dire("viens");
+				break;
+			case SAC :
+				this.butinNeuf = false;
 				joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> new ChestContainer(ContainerType.GENERIC_9X3, id, inv, this.sac, 3),
 						new StringTextComponent("Sac de " + nom())));
 				this.world.playSound(null, getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, SoundCategory.NEUTRAL, 0.8F, 1.2F);
 				dire("sac");
+				break;
+			case TENUE_SUIVANTE :
+				if (nbTenues() > 1) {
+					int t = (tenue() + 1) % nbTenues();
+					this.dataManager.set(TENUE, (byte) t);
+					this.world.playSound(null, getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_IRON, SoundCategory.NEUTRAL, 0.8F, 1.1F);
+					((ServerWorld) this.world).spawnParticle(ParticleTypes.ENCHANT, getPosX(), getPosY() + 1, getPosZ(), 30, 0.3, 0.8, 0.3, 0.5);
+					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom() + " : " + TextFormatting.WHITE + nomTenue(t)), true);
+				}
+				break;
+			case ATTAQUER : {
+				Entity e = this.world.getEntityByID(cible);
+				if (e instanceof LivingEntity && e != joueur && e != this && e.isAlive() && canAttack((LivingEntity) e)) {
+					setAttackTarget((LivingEntity) e);
+					dire("cible");
+				}
+				break;
 			}
-			return ActionResultType.func_233537_a_(client);
+			case ALLER :
+				if (lieu != null) {
+					this.dataManager.set(ORDRE, TENIR);
+					this.poste = lieu;
+					setAttackTarget(null);
+					getNavigator().tryMoveToXYZ(lieu.getX() + 0.5, lieu.getY(), lieu.getZ() + 0.5, 1.15);
+					dire("aller");
+				}
+				break;
+			default :
+				break;
 		}
-		if (st.isEmpty()) {
-			if (!client) {
-				byte o = (byte) ((ordre() + 1) % 3);
-				this.dataManager.set(ORDRE, o);
-				setAttackTarget(null);
-				getNavigator().clearPath();
-				this.poste = o == TENIR ? getPosition() : null;
-				dire(o == SUIVRE ? "suivre" : o == TENIR ? "tenir" : "libre");
-				if (o == TENIR)
-					jouer(ANIM_ANALYSE);
-			}
-			return ActionResultType.func_233537_a_(client);
-		}
-		return ActionResultType.PASS;
+	}
+
+	/** Ce que le menu affiche (une ligne par element, separees par \n). */
+	public String infos() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("Vie ").append((int) getHealth()).append(" / ").append((int) getMaxHealth());
+		sb.append("   Niveau ").append(niveau());
+		if (niveau() < NIVEAU_MAX)
+			sb.append(" (").append(this.xp).append(" / ").append(xpPourNiveau()).append(" xp)");
+		sb.append('\n').append("Ordre : ").append(ORDRES[ordre()]);
+		int t = travailEnCours();
+		if (ordre() == INITIATIVE)
+			sb.append(t >= 0 ? " -> " + Memoire.NOMS[t] : " -> vous suit et vous protège");
+		sb.append('\n').append("Sac : ").append(Math.round(remplissage() * 100)).append(" %   Tenue : ").append(nomTenue(tenue()));
+		sb.append('\n').append("J'ai observé : ").append(this.memoire.resume());
+		return sb.toString();
+	}
+
+	/** Le maitre vient de faire quelque chose (appele par {@link CompagnonEvenements}). */
+	public void observer(int habitude, float n) {
+		int avant = this.memoire.favori();
+		this.memoire.observer(habitude, n);
+		if (ordre() == INITIATIVE && this.memoire.favori() != avant && this.memoire.favori() >= 0)
+			dire("apprend");
 	}
 
 	/** Envoie une replique au maitre (barre d'action). */
@@ -419,13 +798,16 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			((PlayerEntity) m).sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom() + " : " + TextFormatting.WHITE + r), true);
 	}
 
-	// ------------------------------------------------------------------ sauvegarde
+	// ====================================================================== sauvegarde
 	@Override
 	public void writeAdditional(CompoundNBT nbt) {
 		super.writeAdditional(nbt);
 		nbt.putByte("Ordre", ordre());
 		nbt.putBoolean("HorsService", horsService());
 		nbt.putByte("Tenue", (byte) tenue());
+		nbt.putInt("Niveau", niveau());
+		nbt.putInt("Xp", this.xp);
+		nbt.put("Memoire", this.memoire.ecrire());
 		if (this.poste != null) {
 			nbt.putInt("PosteX", this.poste.getX());
 			nbt.putInt("PosteY", this.poste.getY());
@@ -447,8 +829,12 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
-		this.dataManager.set(ORDRE, nbt.getByte("Ordre"));
-		this.dataManager.set(TENUE, nbt.getByte("Tenue"));
+		this.dataManager.set(ORDRE, (byte) Math.max(0, Math.min(ORDRES.length - 1, nbt.getByte("Ordre"))));
+		if (nbt.contains("Tenue"))
+			this.dataManager.set(TENUE, nbt.getByte("Tenue"));
+		this.dataManager.set(NIVEAU, Math.min(NIVEAU_MAX, nbt.getInt("Niveau")));
+		this.xp = nbt.getInt("Xp");
+		this.memoire.lire(nbt.getCompound("Memoire"));
 		if (nbt.contains("PosteX"))
 			this.poste = new BlockPos(nbt.getInt("PosteX"), nbt.getInt("PosteY"), nbt.getInt("PosteZ"));
 		ListNBT l = nbt.getList("Sac", 10);
@@ -458,6 +844,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			if (k < this.sac.getSizeInventory())
 				this.sac.setInventorySlotContents(k, ItemStack.read(t));
 		}
+		appliquerNiveau();
 		if (nbt.getBoolean("HorsService"))
 			tomber(false);
 	}
@@ -468,7 +855,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		InventoryHelper.dropInventoryItems(this.world, this, this.sac);
 	}
 
-	// ------------------------------------------------------------------ animations
+	// ====================================================================== animations
 	private String speciale = "";
 	private String joue = "";
 	private int specialeFin;
@@ -500,23 +887,28 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			super.handleStatusUpdate(id);
 	}
 
+	/** Armes en main : en combat, ou de faction a son poste. */
+	public boolean armesSorties() {
+		return !inerte() && (armee() || isTamed() && ordre() == TENIR);
+	}
+
 	private <E extends IAnimatable> PlayState mouvement(AnimationEvent<E> event) {
 		AnimationController<?> c = event.getController();
-		if (horsService() || this.dead) {
-			c.setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.HOLD_ON_LAST_FRAME));
+		if (inerte() || this.dead) {
+			c.setAnimation(new AnimationBuilder().addAnimation("veille", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 		if (event.isMoving()) {
 			c.setAnimation(new AnimationBuilder().addAnimation(armee() ? "run" : "walk", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
-		String repos = armee() ? "garde" : isTamed() && ordre() == TENIR ? "attente" : "idle";
+		String repos = armee() ? "garde" : ordre() == TENIR ? "faction" : "idle";
 		c.setAnimation(new AnimationBuilder().addAnimation(repos, EDefaultLoopTypes.LOOP));
 		return PlayState.CONTINUE;
 	}
 
 	private <E extends IAnimatable> PlayState attaque(AnimationEvent<E> event) {
-		if (horsService() || this.ticksExisted < this.specialeFin)
+		if (inerte() || this.ticksExisted < this.specialeFin)
 			return PlayState.STOP;
 		if (getSwingProgress(event.getPartialTick()) > 0f && !this.frappe) {
 			this.frappe = true;
@@ -530,7 +922,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	}
 
 	private <E extends IAnimatable> PlayState special(AnimationEvent<E> event) {
-		if (horsService() || this.ticksExisted >= this.specialeFin) {
+		if (inerte() || this.ticksExisted >= this.specialeFin) {
 			this.joue = "";
 			event.getController().markNeedsReload();
 			return PlayState.STOP;
@@ -543,14 +935,9 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return PlayState.CONTINUE;
 	}
 
-	/** Animation en boucle sur un controleur a part (ex. le sac lévitant d'Aetheria) ; null = aucune. */
-	protected String animationFond() {
-		return null;
-	}
-
 	private <E extends IAnimatable> PlayState fond(AnimationEvent<E> event) {
 		String n = animationFond();
-		if (n == null || horsService())
+		if (n == null || inerte())
 			return PlayState.STOP;
 		event.getController().setAnimation(new AnimationBuilder().addAnimation(n, EDefaultLoopTypes.LOOP));
 		return PlayState.CONTINUE;
@@ -558,7 +945,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 
 	@Override
 	public void registerControllers(AnimationData data) {
-		data.addAnimationController(new AnimationController<>(this, "mouvement", 4, this::mouvement));
+		data.addAnimationController(new AnimationController<>(this, "mouvement", 6, this::mouvement));
 		data.addAnimationController(new AnimationController<>(this, "attaque", 2, this::attaque));
 		data.addAnimationController(new AnimationController<>(this, "special", 2, this::special));
 		data.addAnimationController(new AnimationController<>(this, "fond", 0, this::fond));
@@ -567,138 +954,5 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	@Override
 	public AnimationFactory getFactory() {
 		return this.factory;
-	}
-
-	// ------------------------------------------------------------------ buts propres aux compagnons
-	/** Blessee (moins d'un quart de vie) : rompt le combat et revient pres du maitre le temps de se reparer. */
-	static class Reculer extends Goal {
-		private final Compagnon c;
-
-		Reculer(Compagnon c) {
-			this.c = c;
-			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE));
-		}
-
-		@Override
-		public boolean shouldExecute() {
-			LivingEntity m = c.getOwner();
-			return c.isTamed() && m != null && c.getAttackTarget() != null && c.getHealth() < c.getMaxHealth() * 0.25F && c.getDistanceSq(m) > 9;
-		}
-
-		@Override
-		public void startExecuting() {
-			c.setAttackTarget(null);
-			LivingEntity m = c.getOwner();
-			if (m != null)
-				c.getNavigator().tryMoveToEntityLiving(m, 1.3);
-		}
-
-		@Override
-		public boolean shouldContinueExecuting() {
-			LivingEntity m = c.getOwner();
-			return m != null && !c.getNavigator().noPath() && c.getDistanceSq(m) > 9;
-		}
-	}
-
-	/** Ordre TENIR : reste a son poste et y revient apres chaque combat. */
-	static class Poste extends Goal {
-		private final Compagnon c;
-
-		Poste(Compagnon c) {
-			this.c = c;
-			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE));
-		}
-
-		@Override
-		public boolean shouldExecute() {
-			return c.ordre() == TENIR && c.poste != null && c.getAttackTarget() == null
-					&& c.getPosition().distanceSq(c.poste) > 2.5 * 2.5;
-		}
-
-		@Override
-		public void startExecuting() {
-			c.getNavigator().tryMoveToXYZ(c.poste.getX() + 0.5, c.poste.getY(), c.poste.getZ() + 0.5, 1.0);
-		}
-
-		@Override
-		public boolean shouldContinueExecuting() {
-			return c.getAttackTarget() == null && !c.getNavigator().noPath();
-		}
-	}
-
-	/** Ramasse le butin qui traine (hors combat, pres du maitre) et le range dans son sac. */
-	static class Ramasser extends Goal {
-		private final Compagnon c;
-		private ItemEntity vise;
-
-		Ramasser(Compagnon c) {
-			this.c = c;
-			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE));
-		}
-
-		private boolean bon(ItemEntity ie) {
-			LivingEntity m = c.getOwner();
-			return ie.isAlive() && ie.ticksExisted > 40 && !ie.getItem().isEmpty()
-					&& (m == null || ie.getThrowerId() == null || !ie.getThrowerId().equals(m.getUniqueID()));
-		}
-
-		@Override
-		public boolean shouldExecute() {
-			if (!c.isTamed() || c.ordre() == TENIR || c.armee() || c.getAttackTarget() != null || c.ticksExisted < c.prochainRamassage)
-				return false;
-			c.prochainRamassage = c.ticksExisted + 20;
-			LivingEntity m = c.getOwner();
-			if (m != null && c.getDistanceSq(m) > 12 * 12)
-				return false;
-			List<ItemEntity> l = c.world.getEntitiesWithinAABB(ItemEntity.class, c.getBoundingBox().grow(7, 3, 7), this::bon);
-			this.vise = null;
-			double best = Double.MAX_VALUE;
-			for (ItemEntity ie : l) {
-				double d = c.getDistanceSq(ie);
-				if (d < best) {
-					best = d;
-					this.vise = ie;
-				}
-			}
-			return this.vise != null;
-		}
-
-		@Override
-		public void startExecuting() {
-			c.getNavigator().tryMoveToEntityLiving(this.vise, 1.1);
-		}
-
-		@Override
-		public boolean shouldContinueExecuting() {
-			return this.vise != null && this.vise.isAlive() && c.getAttackTarget() == null && c.getDistanceSq(this.vise) < 10 * 10;
-		}
-
-		@Override
-		public void tick() {
-			if (this.vise == null)
-				return;
-			if (c.getDistanceSq(this.vise) < 2.0 * 2.0) {
-				AxisAlignedBB zone = c.getBoundingBox().grow(2.0, 1.0, 2.0);
-				for (ItemEntity ie : c.world.getEntitiesWithinAABB(ItemEntity.class, zone, this::bon)) {
-					ItemStack reste = c.sac.addItem(ie.getItem().copy());
-					if (reste.isEmpty())
-						ie.remove();
-					else
-						ie.setItem(reste);
-					c.butinRamasse = true;
-				}
-				if (isPlein())
-					c.dire("plein");
-				this.vise = null;
-			} else if (c.getNavigator().noPath())
-				c.getNavigator().tryMoveToEntityLiving(this.vise, 1.1);
-		}
-
-		private boolean isPlein() {
-			for (int i = 0; i < c.sac.getSizeInventory(); i++)
-				if (c.sac.getStackInSlot(i).isEmpty())
-					return false;
-			return true;
-		}
 	}
 }
