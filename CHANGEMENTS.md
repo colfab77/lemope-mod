@@ -1338,3 +1338,13 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Orties** : elles piquent enfin correctement : en les traversant, le joueur prend 1 point de dégât et l'effet « Ortie » (5 s), puis plus rien tant que l'effet dure. Avant, ça ne marchait presque jamais (le test visait le coin du bloc), et quand ça marchait, un dégât tombait à chaque tick. Les bêtes ne sont plus touchées.
 - **Fleur de l'oubli** : marcher dessus fait perdre ses repères : une seule téléportation à 6-15 blocs, **toujours sur un sol sûr**, avec une petite nausée. Avant, on était téléporté à la même hauteur (dans un mur ou au-dessus du vide), plusieurs fois de suite, et les mobs aussi.
 - **Potion de la fleur de lune** : au soleil, elle affaiblit au lieu de remettre la vie à 10 à chaque instant (ce qui soignait ou bloquait la vie).
+
+## Alambics et chaudrons refaits (retour du 12 décembre)
+
+- **Alambic de cuivre** : nouveau modèle, grand (2 blocs de haut) : foyer en fonte avec son feu, grosse cuve de cuivre lisse, chapiteau, col de cygne qui descend dans un tonneau refroidisseur avec son robinet. Il faut 1 bloc libre au-dessus pour le poser.
+- **Alambic d'herboriste** : complètement différent, façon laboratoire : ballon de verre vert sur un trépied de laiton, petit réchaud à flamme, ballon receveur, sur une planchette.
+- **Chaudron d'herboriste** : fonte noire lisse, ventru, sur 3 pieds, avec un rebord riveté.
+- **Chaudron à fromage** : cuivre lisse cerclé de laiton, avec 2 anses, sur un support de fer.
+- Textures propres (fini le cuivre « cra-cra »). L'ancien alambic (briques) ne change pas.
+- **Bulle d'aide** : en passant la souris sur un alambic, un chaudron, la baratte, la cuve, le tonneau de garde ou l'étagère d'affinage, appuie sur **Maj** : quelques lignes expliquent comment s'en servir.
+- Fichiers générés par `outils/cuisine/machines.py` (planche : `machines_apres.png`).

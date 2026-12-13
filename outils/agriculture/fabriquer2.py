@@ -46,26 +46,14 @@ def modeles_blocs():
                 d['y'] = r
             v['facing=%s,miel=%d' % (f, m)] = d
     w(os.path.join(A, 'blockstates/ruche_herboriste.json'), {'variants': v})
-    # chaudron
-    tex = {'f': 'lemopemodv2:blocks/cultures/fonte', 'particle': 'lemopemodv2:blocks/cultures/fonte'}
-    corps = [el((2, 0, 2), (4, 3, 4), 'f'), el((12, 0, 2), (14, 3, 4), 'f'), el((2, 0, 12), (4, 3, 14), 'f'), el((12, 0, 12), (14, 3, 14), 'f'),
-             el((2, 3, 2), (14, 4, 14), 'f'), el((1, 3, 1), (15, 14, 3), 'f'), el((1, 3, 13), (15, 14, 15), 'f'), el((1, 3, 3), (3, 14, 13), 'f'),
-             el((13, 3, 3), (15, 14, 13), 'f')]
-    for i, liq in enumerate((None, 'eau_chaudron', 'potion_chaudron')):
-        t = dict(tex)
-        e = list(corps)
-        if liq:
-            t['l'] = 'lemopemodv2:blocks/cultures/' + liq
-            e.append(el((3, 11, 3), (13, 12, 13), 'l', ('up',)))
-        w(os.path.join(A, 'models/block/chaudron_herboriste_%d.json' % i), {'textures': t, 'elements': e})
+    # chaudron et alambic : modeles et textures dans outils/cuisine/machines.py
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cuisine'))
+    import machines
+    machines.textures()
+    machines.ecrire_chaudron_herboriste()
     w(os.path.join(A, 'blockstates/chaudron_herboriste.json'), {'variants': {'contenu=%d' % i: {'model': 'lemopemodv2:block/chaudron_herboriste_%d' % i}
                                                                            for i in range(3)}})
-    # alambic
-    t = {'c': 'lemopemodv2:blocks/cultures/cuivre', 'f': 'lemopemodv2:blocks/cultures/fonte', 'v': 'minecraft:block/glass',
-         'particle': 'lemopemodv2:blocks/cultures/cuivre'}
-    e = [el((2, 0, 2), (14, 2, 14), 'f'), el((4, 2, 4), (12, 9, 12), 'c'), el((5, 9, 5), (11, 11, 11), 'c'), el((7, 11, 7), (9, 14, 9), 'c'),
-         el((9, 12, 7.5), (15, 13, 8.5), 'c'), el((14, 6, 7.5), (15, 12, 8.5), 'c'), el((12.5, 2, 6.5), (15.5, 6, 9.5), 'v')]
-    w(os.path.join(A, 'models/block/alambic_herboriste.json'), {'textures': t, 'elements': e})
+    machines.ecrire_alambic_herboriste()
     w(os.path.join(A, 'blockstates/alambic_herboriste.json'), {'variants': {
         'facing=%s' % f: ({'model': 'lemopemodv2:block/alambic_herboriste', 'y': r} if r else {'model': 'lemopemodv2:block/alambic_herboriste'})
         for f, r in rot.items()}})
