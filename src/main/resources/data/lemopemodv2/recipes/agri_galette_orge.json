@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "lemopemodv2:cuisine_shaped",
   "pattern": [
     "OOO"
   ],

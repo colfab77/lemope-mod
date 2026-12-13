@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CBC",
+    "PTP",
+    "PPP"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:atelier_cuisine"
+  }
+}

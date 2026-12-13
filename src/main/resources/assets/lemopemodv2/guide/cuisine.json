@@ -17,6 +17,11 @@
       "craft": "livre_cuisine"
     },
     {
+      "titre": "L'atelier de cuisine",
+      "texte": "Les plats se préparent ici, plus à l'établi : même grille 3 x 3. Clique sur un plat du guide pour voir sa recette.",
+      "craft": "atelier_cuisine"
+    },
+    {
       "titre": "Pâtisseries",
       "texte": "Pose-les, puis clic droit : chaque plat se mange en 4 parts.",
       "objets": [
@@ -71,7 +76,7 @@
     },
     {
       "titre": "Pizza",
-      "texte": "Chaque plat posable a sa recette. Clique sur un plat pour la voir... ou fouille l'établi !",
+      "texte": "Chaque plat posable a sa recette. Clique sur un plat pour la voir... à préparer à l'atelier de cuisine !",
       "craft": "pizza",
       "ancres": [
         "pizza",

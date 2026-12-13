@@ -1338,3 +1338,9 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Orties** : elles piquent enfin correctement : en les traversant, le joueur prend 1 point de dégât et l'effet « Ortie » (5 s), puis plus rien tant que l'effet dure. Avant, ça ne marchait presque jamais (le test visait le coin du bloc), et quand ça marchait, un dégât tombait à chaque tick. Les bêtes ne sont plus touchées.
 - **Fleur de l'oubli** : marcher dessus fait perdre ses repères : une seule téléportation à 6-15 blocs, **toujours sur un sol sûr**, avec une petite nausée. Avant, on était téléporté à la même hauteur (dans un mur ou au-dessus du vide), plusieurs fois de suite, et les mobs aussi.
 - **Potion de la fleur de lune** : au soleil, elle affaiblit au lieu de remettre la vie à 10 à chaque instant (ce qui soignait ou bloquait la vie).
+
+## Atelier de cuisine (retour du 12 décembre)
+
+- **Atelier de cuisine** (onglet Agriculture) : lingot de cuivre + bol + lingot de cuivre / planche + établi + planche / 3 planches. Plan de travail avec planche à découper, ustensiles suspendus sur la face avant.
+- **Tous les plats se préparent maintenant à l'atelier**, plus à l'établi (même grille 3 x 3) : pâtisseries, sushis, salades, soupes, tartes, pizzas, jus, tisanes, plats aux champignons, ration de voyage… Les ingrédients (beurre, fromages, farine, sucre, graines) restent à l'établi.
+- Le guide « Cuisine et plantes » a une page pour l'atelier. Fichiers générés par `outils/cuisine/atelier.py` (la liste des plats est dans `outils/cuisine/plats.py`).
