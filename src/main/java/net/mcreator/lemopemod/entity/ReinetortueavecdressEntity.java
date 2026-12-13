@@ -45,7 +45,6 @@ import net.minecraft.entity.CreatureEntity;
 import net.minecraft.entity.CreatureAttribute;
 
 import net.mcreator.lemopemod.procedures.ReinetortueavecdressLorsDeLapparitionInitialeDeLentiteProcedure;
-import net.mcreator.lemopemod.procedures.ReinetortueavecdressChaqueMiseAJourDeTickDeLentiteProcedure;
 import net.mcreator.lemopemod.entity.renderer.ReinetortueavecdressRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 

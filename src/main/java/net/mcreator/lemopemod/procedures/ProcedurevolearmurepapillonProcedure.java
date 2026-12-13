@@ -22,7 +22,7 @@ public class ProcedurevolearmurepapillonProcedure {
 	private static class GlobalTrigger {
 		@SubscribeEvent
 		public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-			if (event.phase == TickEvent.Phase.END) {
+			if (event.phase == TickEvent.Phase.END && !event.player.world.isRemote()) {
 				Entity entity = event.player;
 				World world = entity.world;
 				double i = entity.getPosX();

@@ -51,9 +51,6 @@ public class Lemopemodv2ModVariables {
 		return entity.getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables());
 	}
 
-	public static double MoveX = 0;
-	public static double MoveZ = 0;
-	public static double MoveY = 0;
 
 	@SubscribeEvent
 	public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {

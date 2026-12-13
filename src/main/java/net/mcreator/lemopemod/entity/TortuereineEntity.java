@@ -46,8 +46,6 @@ import net.minecraft.entity.CreatureEntity;
 import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.block.material.Material;
 
-import net.mcreator.lemopemod.procedures.TortuereinequandattaqueProcedure;
-import net.mcreator.lemopemod.procedures.TortuereineChaqueMiseAJourDeTickDeLentiteProcedure;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
 import net.mcreator.lemopemod.entity.renderer.TortuereineRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
