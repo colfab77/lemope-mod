@@ -1482,3 +1482,9 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Les O donnent des pousses : le fermier les cueille entières (graines et qualités). Dès qu'il a une graine **meilleure** (vigueur + récolte + résistance) que la plante d'un X, il arrache ce X et le resème avec la meilleure graine. Le champ s'améliore tout seul.
 - Quand il sème une graine choisie, le fermier prend toujours celle qui a les meilleures qualités. Un second clic sur Croisement auto remet la graine simple.
 - Page « Croisement auto » ajoutée au guide (Compagnons).
+## Elfes : le cercle des offrandes (retour du 13 décembre au soir)
+
+- L'autel n'est plus un bassin au sol : c'est une **vasque sur une colonne** de pierre moussue, au centre d'une **structure à motif** (comme le portail de l'End). Vu de dessus : 8 fleurs autour de l'autel, une couronne de briques moussues avec une brique sculptée au milieu de chaque côté, et une colonne de 2 bûches dans chaque coin. Le guide montre le plan en image.
+- Tant que le cercle n'est pas entier, l'autel fume et dit ce qui manque. Entier, des lueurs montent de la vasque.
+- On peut toujours jeter les offrandes (touche Q) dans la vasque ou les poser au clic droit (Maj = toute la pile).
+- Correction : le collecteur de sève avait perdu son clic droit (la fiole ne se remplissait plus). Il remarche.
