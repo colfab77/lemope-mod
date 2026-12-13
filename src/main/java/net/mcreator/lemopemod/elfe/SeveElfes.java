@@ -188,43 +188,25 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public ActionResultType onBlockActivated(BlockState s, World w, BlockPos pos, PlayerEntity j, Hand main, BlockRayTraceResult hit) {
 			ItemStack tenu = j.getHeldItem(main);
-			int v = valeur(tenu);
-			if (w.isRemote)
-				return ActionResultType.SUCCESS;
-			String manque = manque(w, pos);
-			if (manque != null) {
-				j.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Le portail des offrandes n'est pas fini : il manque " + manque + "."),
-						true);
-				return ActionResultType.SUCCESS;
+			if (s.get(NIVEAU) < 3) {
+				if (!w.isRemote)
+					j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "La sève coule... (" + s.get(NIVEAU) + " / 3)"), true);
+				return ActionResultType.func_233537_a_(w.isRemote);
 			}
-			if (v == 0) {
-				j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Faveur des elfes : " + j.getPersistentData().getInt(CLE) + " / "
-						+ SEUIL + TextFormatting.GRAY + " (jette ou pose sèves, fleurs, plantes, fruits, récoltes)"), true);
-				return ActionResultType.SUCCESS;
+			if (tenu.getItem() != Items.GLASS_BOTTLE) {
+				if (!w.isRemote)
+					j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Plein ! Prends une fiole vide pour recueillir la sève."), true);
+				return ActionResultType.func_233537_a_(w.isRemote);
 			}
-			int n = j.isSneaking() ? tenu.getCount() : 1;
-			if (!j.abilities.isCreativeMode)
-				tenu.shrink(n);
-			offrir((ServerWorld) w, pos, j, v * n);
-			return ActionResultType.SUCCESS;
-		}
-
-		/** Les offrandes jetees (touche Q) dans le bassin : la faveur va a celui qui les a jetees. */
-		@Override
-		public void onEntityCollision(BlockState s, World w, BlockPos pos, Entity e) {
-			if (w.isRemote || !(e instanceof ItemEntity) || !e.isAlive() || e.ticksExisted < 10)
-				return;
-			ItemEntity it = (ItemEntity) e;
-			if (it.getPersistentData().getBoolean("lemope_tresor") || it.getThrowerId() == null)
-				return;
-			ItemStack st = it.getItem();
-			int v = valeur(st);
-			PlayerEntity j = w.getPlayerByUuid(it.getThrowerId());
-			if (v == 0 || j == null || manque(w, pos) != null)
-				return;
-			int points = v * st.getCount();
-			it.remove();
-			offrir((ServerWorld) w, pos, j, points);
+			if (!w.isRemote) {
+				Item seve = seveDe(w.getBlockState(buche(s, pos)));
+				if (!j.abilities.isCreativeMode)
+					tenu.shrink(1);
+				donner(j, new ItemStack(seve));
+				w.setBlockState(pos, s.with(NIVEAU, 0), 3);
+				w.playSound(null, pos, SoundEvents.ITEM_BOTTLE_FILL, SoundCategory.BLOCKS, 1F, 1F);
+			}
+			return ActionResultType.func_233537_a_(w.isRemote);
 		}
 
 		@Override
@@ -288,45 +270,73 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 	}
 
 	/**
-	 * Le portail des offrandes : l'autel au centre, 4 briques de pierre moussues sur les cotes et 4 buches dans les coins,
-	 * au meme niveau. Renvoie ce qui manque, ou null si tout y est.
+	 * Le cercle des offrandes (retour du 13 decembre au soir : « un portail type structure, comme celui de l'End,
+	 * avec plusieurs blocs differents qui font un motif »). Vu de dessus, au niveau de l'autel :
+	 *
+	 * <pre>
+	 *  B M C M B     B = buche (colonne de 2 de haut)
+	 *  M f f f M     M = briques de pierre moussues
+	 *  C f A f C     C = briques de pierre sculptees
+	 *  M f f f M     f = fleur (sur herbe ou terre)
+	 *  B M C M B     A = l'autel des offrandes
+	 * </pre>
+	 *
+	 * Renvoie ce qui manque, ou null si tout y est.
 	 */
-	static String manque(World w, BlockPos pos) {
-		int cotes = 0, coins = 0;
-		for (int dx = -1; dx <= 1; dx++)
-			for (int dz = -1; dz <= 1; dz++) {
+	static String manque(IBlockReader w, BlockPos pos) {
+		int buches = 0, moussues = 0, sculptees = 0, fleurs = 0;
+		for (int dx = -2; dx <= 2; dx++)
+			for (int dz = -2; dz <= 2; dz++) {
 				if (dx == 0 && dz == 0)
 					continue;
-				BlockState b = w.getBlockState(pos.add(dx, 0, dz));
-				if (dx != 0 && dz != 0) {
-					if (b.isIn(BlockTags.LOGS))
-						coins++;
-				} else if (b.getBlock() == Blocks.MOSSY_STONE_BRICKS || b.getBlock() == Blocks.CHISELED_STONE_BRICKS
-						|| b.getBlock() == Blocks.MOSSY_COBBLESTONE)
-					cotes++;
+				BlockPos q = pos.add(dx, 0, dz);
+				BlockState b = w.getBlockState(q);
+				int ax = Math.abs(dx), az = Math.abs(dz);
+				if (ax <= 1 && az <= 1) {
+					if (b.isIn(BlockTags.FLOWERS))
+						fleurs++;
+				} else if (ax == 2 && az == 2) {
+					if (b.isIn(BlockTags.LOGS) && w.getBlockState(q.up()).isIn(BlockTags.LOGS))
+						buches++;
+				} else if (ax == 0 || az == 0) {
+					if (b.getBlock() == Blocks.CHISELED_STONE_BRICKS)
+						sculptees++;
+				} else if (b.getBlock() == Blocks.MOSSY_STONE_BRICKS)
+					moussues++;
 			}
-		if (cotes == 4 && coins == 4)
-			return null;
-		return (4 - cotes) + " brique(s) de pierre moussue sur les côtés, " + (4 - coins) + " bûche(s) dans les coins";
+		StringBuilder m = new StringBuilder();
+		ajouter(m, 8 - fleurs, "fleur(s) autour de l'autel");
+		ajouter(m, 4 - sculptees, "brique(s) sculptée(s) au milieu des côtés");
+		ajouter(m, 8 - moussues, "brique(s) moussue(s)");
+		ajouter(m, 4 - buches, "colonne(s) de 2 bûches dans les coins");
+		return m.length() == 0 ? null : m.toString();
+	}
+
+	private static void ajouter(StringBuilder m, int n, String quoi) {
+		if (n <= 0)
+			return;
+		if (m.length() > 0)
+			m.append(", ");
+		m.append(n).append(' ').append(quoi);
 	}
 
 	/** Une offrande arrive (main ou jetee) : la faveur monte, et les tresors tombent. */
 	static void offrir(ServerWorld sw, BlockPos pos, PlayerEntity j, int points) {
 		int faveur = j.getPersistentData().getInt(CLE) + points;
-		sw.spawnParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 6 + Math.min(20, points), 0.4, 0.2, 0.4, 0);
+		sw.spawnParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6 + Math.min(20, points), 0.4, 0.2, 0.4, 0);
 		sw.playSound(null, pos, SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.BLOCKS, 1F, 1.2F);
 		int tresors = 0;
 		while (faveur >= SEUIL && tresors < 8) {
 			faveur -= SEUIL;
 			tresors++;
-			ItemEntity e = new ItemEntity(sw, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, tirer(sw.rand));
+			ItemEntity e = new ItemEntity(sw, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, tirer(sw.rand));
 			e.setMotion(0, 0.35, 0);
 			e.setPickupDelay(30);
 			e.getPersistentData().putBoolean("lemope_tresor", true); // ne retombe pas dans l'autel
 			sw.addEntity(e);
 		}
 		if (tresors > 0) {
-			sw.spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 40, 0.4, 0.5, 0.4, 0.3);
+			sw.spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 1.3, pos.getZ() + 0.5, 40, 0.4, 0.5, 0.4, 0.3);
 			sw.playSound(null, pos, SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.BLOCKS, 1F, 1.3F);
 			j.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Les elfes te remercient : un trésor apparaît !"), true);
 		} else
@@ -352,9 +362,11 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		return new ItemStack(Items.EMERALD, 3);
 	}
 
-	/** Bassin de pierre moussue aux racines lumineuses. Clic droit avec une offrande ; Maj + clic = toute la pile. */
+	/** Vasque de pierre moussue sur une colonne, au centre du cercle des offrandes. Clic droit avec une offrande ; Maj + clic = toute la pile. */
 	public static class AutelOffrandes extends Block {
-		private static final VoxelShape FORME = Block.makeCuboidShape(0, 0, 0, 16, 3, 16);
+		// un socle, une colonne et une vasque ou l'on jette les offrandes
+		private static final VoxelShape FORME = VoxelShapes.or(Block.makeCuboidShape(1, 0, 1, 15, 2, 15), Block.makeCuboidShape(4, 2, 4, 12, 9, 12),
+				Block.makeCuboidShape(1, 9, 1, 15, 14, 15));
 
 		public AutelOffrandes() {
 			super(Block.Properties.create(Material.ROCK).hardnessAndResistance(3F, 8F).sound(SoundType.STONE).setLightLevel(s -> 9).notSolid()
@@ -373,35 +385,40 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 			int v = valeur(tenu);
 			if (w.isRemote)
 				return ActionResultType.SUCCESS;
-			int faveur = j.getPersistentData().getInt(CLE);
+			String manque = manque(w, pos);
+			if (manque != null) {
+				j.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Le cercle des offrandes n'est pas fini : il manque " + manque + "."),
+						true);
+				return ActionResultType.SUCCESS;
+			}
 			if (v == 0) {
-				j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Faveur des elfes : " + faveur + " / " + SEUIL
-						+ TextFormatting.GRAY + " (sèves, fleurs, fruits, récoltes)"), true);
+				j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Faveur des elfes : " + j.getPersistentData().getInt(CLE) + " / "
+						+ SEUIL + TextFormatting.GRAY + " (jette ou pose sèves, fleurs, plantes, fruits, récoltes)"), true);
 				return ActionResultType.SUCCESS;
 			}
 			int n = j.isSneaking() ? tenu.getCount() : 1;
-			faveur += v * n;
 			if (!j.abilities.isCreativeMode)
 				tenu.shrink(n);
-			ServerWorld sw = (ServerWorld) w;
-			sw.spawnParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6 + 2 * n, 0.3, 0.2, 0.3, 0);
-			w.playSound(null, pos, SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.BLOCKS, 1F, 1.2F);
-			int tresors = 0;
-			while (faveur >= SEUIL && tresors < 8) {
-				faveur -= SEUIL;
-				tresors++;
-				ItemEntity e = new ItemEntity(w, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, tirer(w.rand));
-				e.setMotion(0, 0.25, 0);
-				w.addEntity(e);
-			}
-			if (tresors > 0) {
-				sw.spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 40, 0.4, 0.5, 0.4, 0.3);
-				w.playSound(null, pos, SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.BLOCKS, 1F, 1.3F);
-				j.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Les elfes te remercient : un trésor apparaît !"), true);
-			} else
-				j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Faveur des elfes : " + faveur + " / " + SEUIL), true);
-			j.getPersistentData().putInt(CLE, faveur);
+			offrir((ServerWorld) w, pos, j, v * n);
 			return ActionResultType.SUCCESS;
+		}
+
+		/** Les offrandes jetees (touche Q) dans la vasque : la faveur va a celui qui les a jetees. */
+		@Override
+		public void onEntityCollision(BlockState s, World w, BlockPos pos, Entity e) {
+			if (w.isRemote || !(e instanceof ItemEntity) || !e.isAlive() || e.ticksExisted < 10)
+				return;
+			ItemEntity it = (ItemEntity) e;
+			if (it.getPersistentData().getBoolean("lemope_tresor") || it.getThrowerId() == null)
+				return;
+			ItemStack st = it.getItem();
+			int v = valeur(st);
+			PlayerEntity j = w.getPlayerByUuid(it.getThrowerId());
+			if (v == 0 || j == null || manque(w, pos) != null)
+				return;
+			int points = v * st.getCount();
+			it.remove();
+			offrir((ServerWorld) w, pos, j, points);
 		}
 
 		@Override
@@ -409,10 +426,10 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 			// le portail ne s'eveille que quand il est entier
 			if (manque(w, pos) == null)
 				for (int k = 0; k < 2; k++)
-					w.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.15 + r.nextDouble() * 0.7, pos.getY() + 0.2, pos.getZ() + 0.15 + r.nextDouble() * 0.7,
+					w.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.15 + r.nextDouble() * 0.7, pos.getY() + 0.9, pos.getZ() + 0.15 + r.nextDouble() * 0.7,
 							0, 0.04, 0);
 			else if (r.nextInt(4) == 0)
-				w.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 0, 0.02, 0);
+				w.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.95, pos.getZ() + 0.5, 0, 0.02, 0);
 		}
 
 		@Override

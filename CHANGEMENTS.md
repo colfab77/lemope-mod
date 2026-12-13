@@ -1472,3 +1472,10 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Suppression de code mort, sans effet en jeu : 42 anciennes procédures jamais appelées, 48 fichiers vides, 2 écrans de commerce jamais ouverts (empereur squelette 2 et 3), 3 variables MoveX/Y/Z jamais lues.
 - Nouvel outil `outils/Differe.java` pour lancer une action « dans N ticks » proprement (remplace l'astuce MCreator d'un écouteur par attente).
 - Le rapport complet et les choix à faire sont dans `a_faire/audit_mcreator.md` (dossier du projet).
+
+## Elfes : le cercle des offrandes (retour du 13 décembre au soir)
+
+- L'autel n'est plus un bassin au sol : c'est une **vasque sur une colonne** de pierre moussue, au centre d'une **structure à motif** (comme le portail de l'End). Vu de dessus : 8 fleurs autour de l'autel, une couronne de briques moussues avec une brique sculptée au milieu de chaque côté, et une colonne de 2 bûches dans chaque coin. Le guide montre le plan en image.
+- Tant que le cercle n'est pas entier, l'autel fume et dit ce qui manque. Entier, des lueurs montent de la vasque.
+- On peut toujours jeter les offrandes (touche Q) dans la vasque ou les poser au clic droit (Maj = toute la pile).
+- Correction : le collecteur de sève avait perdu son clic droit (la fiole ne se remplissait plus). Il remarche.
