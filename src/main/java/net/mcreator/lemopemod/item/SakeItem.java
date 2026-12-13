@@ -1,21 +1,20 @@
-
 package net.mcreator.lemopemod.item;
 
 import net.minecraftforge.registries.ObjectHolder;
 
-import net.minecraft.world.World;
-import net.minecraft.item.UseAction;
-import net.minecraft.item.Rarity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.potion.Effects;
+import net.minecraft.potion.EffectInstance;
 import net.minecraft.item.Item;
-import net.minecraft.item.Food;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.block.BlockState;
 
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
+import net.mcreator.lemopemod.boissons.AlcoolItem;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
+/**
+ * Sake de la tribu des tortues (retour du 13 decembre : « le conformer aux alcools deja ajoutes »).
+ * C'est maintenant un alcool comme les autres : se brasse a la cuve (3 riz), vieillit au tonneau de garde,
+ * fait monter l'ivresse et rend une bouteille en verre. Meme nom d'objet qu'avant : les mondes gardent leur sake.
+ */
 @Lemopemodv2ModElements.ModElement.Tag
 public class SakeItem extends Lemopemodv2ModElements.ModElement {
 	@ObjectHolder("lemopemodv2:sake")
@@ -27,52 +26,8 @@ public class SakeItem extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		elements.items.add(() -> new ItemCustom());
-	}
-
-	public static class ItemCustom extends Item {
-		public ItemCustom() {
-			super(new Item.Properties().group(TributdestortuetabsItemGroup.tab).maxStackSize(5).rarity(Rarity.COMMON)
-					.food((new Food.Builder()).hunger(0).saturation(0f)
-
-							.build()));
-			setRegistryName("sake");
-		}
-
-		@Override
-		public UseAction getUseAction(ItemStack itemstack) {
-			return UseAction.DRINK;
-		}
-
-		@Override
-		public net.minecraft.util.SoundEvent getEatSound() {
-			return net.minecraft.util.SoundEvents.ENTITY_GENERIC_DRINK;
-		}
-
-		@Override
-		public int getItemEnchantability() {
-			return 0;
-		}
-
-		@Override
-		public float getDestroySpeed(ItemStack par1ItemStack, BlockState par2Block) {
-			return 1F;
-		}
-
-		@Override
-		public ItemStack onItemUseFinish(ItemStack itemstack, World world, LivingEntity entity) {
-			ItemStack retval = new ItemStack(BouteillevideItem.block);
-			super.onItemUseFinish(itemstack, world, entity);
-			if (itemstack.isEmpty()) {
-				return retval;
-			} else {
-				if (entity instanceof PlayerEntity) {
-					PlayerEntity player = (PlayerEntity) entity;
-					if (!player.isCreative() && !player.inventory.addItemStackToInventory(retval))
-						player.dropItem(retval, false);
-				}
-				return itemstack;
-			}
-		}
+		elements.items.add(() -> new AlcoolItem("sake", new Item.Properties().group(TributdestortuetabsItemGroup.tab), 3, false,
+				"Respiration aquatique (2 min), Célérité (1 min)", () -> new EffectInstance(Effects.WATER_BREATHING, 120 * 20, 0),
+				() -> new EffectInstance(Effects.HASTE, 60 * 20, 0)));
 	}
 }
