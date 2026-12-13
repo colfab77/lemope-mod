@@ -1320,3 +1320,10 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 ## Armure papillon : le vol s'arrête quand on l'enlève
 
 - Avant, on gardait le vol même après avoir retiré l'armure papillon ou mis une autre armure. Maintenant, le vol disparaît dès que les 4 pièces ne sont plus portées (sauf en créatif). Les sorts de vol du grimoire ne sont pas touchés.
+
+## Sèves des arbres et autel des offrandes des elfes
+
+- **Collecteur de sève** (onglet des elfes) : pépite de fer + planche + bol. Se pose sur le flanc d'une bûche et se remplit tout seul (environ 7 minutes, 3 niveaux). Plein, il goutte : clic droit avec une fiole vide pour recueillir la sève.
+- **8 sèves**, une par bois, à boire (la fiole revient) : chêne (régénération), sirop de bouleau (nourrit, célérité), résine de sapin (résistance), latex d'acajou (saut), gomme d'acacia (vitesse), chêne noir (vision nocturne), carmin (résistance au feu), biscornue (chute lente). Les bois du mod donnent de la sève de chêne.
+- **Autel des offrandes** : 2 fleurs + émeraude + sève de chêne + 5 pierres taillées moussues. Clic droit avec une offrande (Maj + clic : toute la pile) : sève 4 points, miel 3, fruit doré 6, fleur, pousse, fruit ou récolte 1. À 32 points de faveur, les elfes donnent un trésor : émeraudes, diamants, lapis, fioles d'expérience, pommes dorées, glyphes de l'arc, rarement l'arc de la Sylve, une pomme enchantée ou un totem. Clic droit avec autre chose : affiche la faveur.
+- 3 nouvelles pages dans le chapitre « Elfes de la Sylve » du guide. Fichiers générés par `outils/elfes/seves.py`.
