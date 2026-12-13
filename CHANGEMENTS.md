@@ -1396,6 +1396,12 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 ## Alambic de cuivre à serpentin (retour du 13 décembre)
 
 - L'alambic de cuivre (celui des alcools forts) change encore pour ne plus ressembler au premier alambic : à gauche le foyer de fonte et la cuve de cuivre, à droite un **grand serpentin en spirale** qui descend autour d'une tige de fer jusqu'au robinet. Toujours 2 blocs de haut.
+## Autel des offrandes : portail au sol (retour du 13 décembre)
+
+- L'autel devient un **portail au sol** : un bassin plat de pierre moussue, à entourer de **4 briques de pierre moussues** (côtés, la pierre taillée ou la pierre moussue marchent aussi) et de **4 bûches** (coins). Tant qu'il n'est pas entier, il fume et dit ce qui manque ; entier, des lueurs montent.
+- On peut maintenant **jeter les offrandes** dedans (touche Q) : la faveur va à celui qui les a jetées. Le clic droit marche toujours.
+- **Toutes les plantes sont acceptées** (1 point) : lavande, sauge, ortie, mandragore, menthe… toutes les plantes et graines du mod et de Minecraft, les feuilles, les nénuphars, etc.
+- 2 pages dans le chapitre « Elfes de la Sylve » du guide.
 ## Atelier de cuisine : grand meuble et liste des plats (retour du 13 décembre)
 
 - L'atelier devient un **grand meuble de cuisine de 2 x 2 blocs** : en bas le meuble et le plan de travail (planche à découper à gauche, réchaud de fonte et marmite de cuivre à droite), en haut une étagère à épices et une barre d'ustensiles (louche, spatule, poêle). Il faut 2 x 2 blocs libres pour le poser ; casser un morceau casse tout et rend l'atelier.

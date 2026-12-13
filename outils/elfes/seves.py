@@ -94,22 +94,21 @@ for n in range(4):
 ecrire(R + 'blockstates/collecteur_seve.json', {"variants": var})
 ecrire(R + 'models/item/collecteur_seve.json', {"parent": "lemopemodv2:block/collecteur_seve_3"})
 
-# autel des offrandes : socle et vasque de pierre moussue, racines de la Sylve, cristal au centre
+# autel des offrandes (retour du 13 decembre) : un « portail au sol », bassin plat de pierre moussue ou l'on jette les offrandes.
+# Il doit etre entoure de 4 briques de pierre moussues (cotes) et de 4 buches (coins) : voir SeveElfes.structure().
 def boite(a, b, t):
     return {"from": a, "to": b, "faces": {f: {"texture": t} for f in ("north", "south", "east", "west", "up", "down")}}
 
 autel = {"parent": "block/block", "textures": {"particle": "minecraft:block/mossy_stone_bricks", "pierre": "minecraft:block/mossy_stone_bricks",
          "racine": "lemopemodv2:blocks/autel_sylve_ecorce", "cristal": "lemopemodv2:blocks/autel_sylve_cristal", "eau": "lemopemodv2:blocks/autel_sylve_dessus"},
-         "elements": [boite([2, 0, 2], [14, 4, 14], "#pierre"), boite([4, 4, 4], [12, 9, 12], "#racine"),
-                      boite([1, 9, 1], [15, 13, 15], "#pierre"),
-                      {"from": [2, 13, 2], "to": [14, 13.01, 14], "faces": {"up": {"texture": "#eau"}}},
-                      boite([7, 13, 7], [9, 16, 9], "#cristal")]}
-# vasque creuse : on remplace le haut plein par 4 bords
-autel["elements"][2] = boite([1, 9, 1], [15, 11, 15], "#pierre")
-autel["elements"][3] = {"from": [2, 11, 2], "to": [14, 11.5, 14], "faces": {"up": {"texture": "#eau"}}}
-for a, b in (([1, 11, 1], [15, 13, 2]), ([1, 11, 14], [15, 13, 15]), ([1, 11, 2], [2, 13, 14]), ([14, 11, 2], [15, 13, 14])):
-    autel["elements"].append(boite(a, b, "#pierre"))
-autel["elements"][4] = boite([7, 11, 7], [9, 15, 9], "#cristal")
+         "elements": [boite([0, 0, 0], [16, 1, 16], "#pierre"),
+                      boite([0, 1, 0], [16, 3, 2], "#pierre"), boite([0, 1, 14], [16, 3, 16], "#pierre"),
+                      boite([0, 1, 2], [2, 3, 14], "#pierre"), boite([14, 1, 2], [16, 3, 14], "#pierre"),
+                      {"from": [2, 2, 2], "to": [14, 2, 14], "faces": {"up": {"texture": "#eau"}}},
+                      # racines de la Sylve qui courent sur le bord, et un eclat de cristal au milieu
+                      boite([1, 3, 1], [5, 4, 2], "#racine"), boite([1, 3, 2], [2, 4, 5], "#racine"),
+                      boite([11, 3, 14], [15, 4, 15], "#racine"), boite([14, 3, 11], [15, 4, 14], "#racine"),
+                      boite([7, 2, 7], [9, 4, 9], "#cristal")]}
 ecrire(R + 'models/block/autel_offrandes.json', autel)
 ecrire(R + 'blockstates/autel_offrandes.json', {"variants": {"": {"model": "lemopemodv2:block/autel_offrandes"}}})
 ecrire(R + 'models/item/autel_offrandes.json', {"parent": "lemopemodv2:block/autel_offrandes"})
