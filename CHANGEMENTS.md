@@ -1208,3 +1208,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 ## Char des sables : siège remis à l'arrière
 
 - Le siège du pilote revient à l'arrière, près des roues arrière, comme dans la première version. Les 3 modes restent (bâton : centre, gauche, droite) ; le plancher déborde des deux côtés pour les sièges latéraux. Le joueur et sa caméra sont toujours sur le siège choisi.
+
+## Armure papillon : le vol s'arrête quand on l'enlève
+
+- Avant, on gardait le vol même après avoir retiré l'armure papillon ou mis une autre armure. Maintenant, le vol disparaît dès que les 4 pièces ne sont plus portées (sauf en créatif). Les sorts de vol du grimoire ne sont pas touchés.
