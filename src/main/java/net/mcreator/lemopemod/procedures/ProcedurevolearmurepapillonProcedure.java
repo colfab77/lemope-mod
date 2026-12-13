@@ -56,8 +56,21 @@ public class ProcedurevolearmurepapillonProcedure {
 				&& ((entity instanceof LivingEntity) ? ((LivingEntity) entity).getItemStackFromSlot(EquipmentSlotType.HEAD) : ItemStack.EMPTY)
 						.getItem() == ArmurepapillonItem.helmet) {
 			if (entity instanceof PlayerEntity) {
-				((PlayerEntity) entity).abilities.allowFlying = (true);
-				((PlayerEntity) entity).sendPlayerAbilities();
+				PlayerEntity joueur = (PlayerEntity) entity;
+				joueur.getPersistentData().putBoolean("lemope_vol_papillon", true);
+				if (!joueur.abilities.allowFlying) {
+					joueur.abilities.allowFlying = true;
+					joueur.sendPlayerAbilities();
+				}
+			}
+		} else if (entity instanceof PlayerEntity && entity.getPersistentData().getBoolean("lemope_vol_papillon")) {
+			// L'armure n'est plus complete : on retire le vol qu'elle avait donne (pas en creatif ni en spectateur).
+			PlayerEntity joueur = (PlayerEntity) entity;
+			joueur.getPersistentData().remove("lemope_vol_papillon");
+			if (!joueur.isCreative() && !joueur.isSpectator()) {
+				joueur.abilities.allowFlying = false;
+				joueur.abilities.isFlying = false;
+				joueur.sendPlayerAbilities();
 			}
 		}
 	}
