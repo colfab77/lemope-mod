@@ -28,7 +28,7 @@ public class TigedorproceduregraineProcedure {
 		@SubscribeEvent
 		public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
 			PlayerEntity entity = event.getPlayer();
-			if (event.getHand() != entity.getActiveHand()) {
+			if (event.getHand() != entity.getActiveHand() || event.getWorld().isRemote()) {
 				return;
 			}
 			double i = event.getPos().getX();

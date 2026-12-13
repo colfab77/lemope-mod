@@ -56,9 +56,6 @@ import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.entity.AreaEffectCloudEntity;
 
 import net.mcreator.lemopemod.procedures.ReinedessquelettesLorsDeLapparitionInitialeDeLentiteProcedure;
-import net.mcreator.lemopemod.procedures.ReinedessquelettesChaqueMiseAJourDeTickDeLentiteProcedure;
-import net.mcreator.lemopemod.procedures.ProcedurefuitereinedessquelettesProcedure;
-import net.mcreator.lemopemod.procedures.ConditrionattaquereinedessquelettesProcedure;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -280,11 +277,7 @@ public class ReinedessquelettesEntity extends Lemopemodv2ModElements.ModElement 
 			double z = this.getPosZ();
 			Entity entity = this;
 
-			// ancien comportement remplace par LemopeBossMMO (invocations sans limite, gros lag)
-			if (false) ReinedessquelettesChaqueMiseAJourDeTickDeLentiteProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z), new AbstractMap.SimpleEntry<>("entity", entity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+
 		}
 
 		/** Attaque speciale en cours (cote client), choisie par LemopeBossMMO avec un setEntityState. */

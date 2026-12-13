@@ -58,7 +58,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.enchantment.EnchantmentHelper;
 
-import net.mcreator.lemopemod.procedures.EmpereurdessquelettespassifQuandLentiteEstBlesseeProcedure;
 import net.mcreator.lemopemod.procedures.EmpereurdessquelettespassifQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.gui.Guitradeempereursquelette1Gui;

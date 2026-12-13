@@ -1378,3 +1378,12 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Textures propres (fini le cuivre « cra-cra »). L'ancien alambic (briques) ne change pas.
 - **Bulle d'aide** : en passant la souris sur un alambic, un chaudron, la baratte, la cuve, le tonneau de garde ou l'étagère d'affinage, appuie sur **Maj** : quelques lignes expliquent comment s'en servir.
 - Fichiers générés par `outils/cuisine/machines.py` (planche : `machines_apres.png`).
+
+## Nettoyage du vieux code MCreator (audit du 13 décembre)
+
+- **Fleurs de la mort** : réécrites (1 800 lignes → 80). Corrige un bug : si on cassait un bloc voisin pendant les 6 secondes d'attente, sa version noire réapparaissait quand même (bloc gratuit). Les minuteurs ne s'empilent plus.
+- **Tige d'or** (pomme d'or sur bloc d'or) : il pouvait apparaître une fausse pousse, visible seulement par le joueur. Corrigé.
+- **Effets d'armure complète** (squelettes, nécromancien), **armure de givrelithe**, **armure papillon**, **bonus près de l'abominotouffe** : calculés seulement par le serveur et moins souvent (même résultat en jeu, moins de calcul, plus d'effet « fantôme » côté joueur).
+- Suppression de code mort, sans effet en jeu : 42 anciennes procédures jamais appelées, 48 fichiers vides, 2 écrans de commerce jamais ouverts (empereur squelette 2 et 3), 3 variables MoveX/Y/Z jamais lues.
+- Nouvel outil `outils/Differe.java` pour lancer une action « dans N ticks » proprement (remplace l'astuce MCreator d'un écouteur par attente).
+- Le rapport complet et les choix à faire sont dans `a_faire/audit_mcreator.md` (dossier du projet).

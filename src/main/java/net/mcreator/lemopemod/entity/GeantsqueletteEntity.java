@@ -49,7 +49,6 @@ import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.CreatureAttribute;
 
-import net.mcreator.lemopemod.procedures.ProcedureexplosiongeantsqueletteProcedure;
 import net.mcreator.lemopemod.procedures.Bombes1LorsqueLeProjectileToucheUnBlocProcedure;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
@@ -216,11 +215,7 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 			double z = this.getPosZ();
 			Entity entity = this;
 
-			// ancien comportement remplace par LemopeBossMMO (invocations sans limite, gros lag)
-			if (false) ProcedureexplosiongeantsqueletteProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+
 		}
 
 		@Override
