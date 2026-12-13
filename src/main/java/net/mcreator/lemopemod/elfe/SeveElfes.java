@@ -180,7 +180,6 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 			int n = s.get(NIVEAU);
 			if (n < 3 && r.nextInt(2) == 0 && isValidPosition(s, w, pos)) {
 				w.setBlockState(pos, s.with(NIVEAU, n + 1), 2);
-				w.playSound(null, pos, SoundEvents.BLOCK_BEEHIVE_DRIP, SoundCategory.BLOCKS, 0.4F, 1.2F);
 			}
 		}
 
