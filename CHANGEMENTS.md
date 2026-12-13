@@ -1387,3 +1387,8 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - Le **saké** (ancien objet de la tribu des tortues) devient un **alcool comme les autres** : nouvelle bouteille blanche à étiquette rouge, se brasse à la cuve (3 riz), vieillit au tonneau de garde (vieux, légendaire), fait monter l'ivresse et rend une bouteille en verre. Effet : Respiration aquatique (2 min) et Célérité (1 min). Les tortues le vendent toujours, les nains le rachètent 3 pépites.
 - La **cuve de brassage** remplit aussi la **Bouteille vide** du mod (en plus des bouteilles en verre et des fioles vides).
+## Squelette fermier : tuteurs et croisement automatique (retour du 13 décembre)
+
+- Nouveau bouton **« Sur tuteur »** dans le plan du champ : sur les cases qui ont une graine de plante nouvelle (tomate, lavande, piment…), le fermier pose d'abord un **tuteur simple**, puis sème dessus. Il récolte sans enlever le tuteur. Re-cliquer enlève le tuteur du plan. Bord vert d'eau dans la grille.
+- Nouveau bouton **« Croisement auto »** : le fermier pose le tuteur croisé et **choisit lui-même les parents** à planter sur les cases **libres** autour (nord/sud : parent A, est/ouest : parent B), d'après les graines qu'il a en réserve. Il vise d'abord les plantes que tu n'as pas encore, garde la même recette jusqu'à obtenir la nouvelle plante, puis passe à la suivante. Bord rose dans la grille.
+- Rappel : pour que le fermier prenne graines et tuteurs dans un tiroir, ce tiroir doit avoir l'amélioration **« Accès du fermier »** et être à 12 blocs du totem.
