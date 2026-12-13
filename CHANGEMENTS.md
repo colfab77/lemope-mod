@@ -1379,6 +1379,10 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Bulle d'aide** : en passant la souris sur un alambic, un chaudron, la baratte, la cuve, le tonneau de garde ou l'étagère d'affinage, appuie sur **Maj** : quelques lignes expliquent comment s'en servir.
 - Fichiers générés par `outils/cuisine/machines.py` (planche : `machines_apres.png`).
 
+## Arc de la Sylve : jauge de sève (retour du 13 décembre)
+
+- Plus de gros message quand l'arc n'a plus de sève : une **fine jauge verte sous le viseur** apparaît quand on tient l'arc, avec un petit trait par tir possible. Elle pâlit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer (petit bruit sec si on essaie).
+- L'arc se décharge moins vite : 120 de sève (au lieu de 100), un tir coûte 4 + 2 par glyphe (au lieu de 6 + 3), un tir à moitié tendu coûte moins, et la sève remonte un peu plus vite.
 ## Saké refait (retour du 13 décembre)
 
 - Le **saké** (ancien objet de la tribu des tortues) devient un **alcool comme les autres** : nouvelle bouteille blanche à étiquette rouge, se brasse à la cuve (3 riz), vieillit au tonneau de garde (vieux, légendaire), fait monter l'ivresse et rend une bouteille en verre. Effet : Respiration aquatique (2 min) et Célérité (1 min). Les tortues le vendent toujours, les nains le rachètent 3 pépites.

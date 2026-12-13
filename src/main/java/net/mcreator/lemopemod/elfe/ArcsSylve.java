@@ -166,7 +166,7 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 
 	public static class ArcSylveItem extends BowItem {
 		/** La seve (mana de l'arc) : chaque tir en coute, elle remonte toute seule. Plus de fleches. */
-		public static final int SEVE_MAX = 100;
+		public static final int SEVE_MAX = 120;
 		static final String CLE_SEVE = "SeveArc";
 
 		ArcSylveItem() {
@@ -182,16 +182,21 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 			arc.getOrCreateTag().putInt(CLE_SEVE, Math.max(0, Math.min(SEVE_MAX, v)));
 		}
 
-		/** Un tir coute 6 de seve, plus 3 par glyphe grave. */
+		/** Un tir bien tendu coute 4 de seve, plus 2 par glyphe grave (retour du 13 decembre : l'arc se dechargeait trop vite). */
 		public static int cout(ItemStack arc) {
-			return 6 + 3 * glyphes(arc).size();
+			return 4 + 2 * glyphes(arc).size();
+		}
+
+		/** Un tir a moitie tendu coute moins (au moins 40 %). */
+		static int cout(ItemStack arc, float force) {
+			return Math.max(1, Math.round(cout(arc) * Math.max(0.4F, Math.min(1F, force))));
 		}
 
 		@Override
 		public void inventoryTick(ItemStack arc, World w, Entity e, int slot, boolean enMain) {
 			if (w.isRemote || e.ticksExisted % 20 != 0 || seve(arc) >= SEVE_MAX)
 				return;
-			int gain = 2;
+			int gain = 3;
 			if (w.isDaytime() && w.canSeeSky(e.getPosition()))
 				gain++; // la seve monte plus vite au soleil
 			net.minecraft.world.biome.Biome.Category c = w.getBiome(e.getPosition()).getCategory();
@@ -203,10 +208,10 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public ActionResult<ItemStack> onItemRightClick(World w, PlayerEntity j, Hand main) {
 			ItemStack arc = j.getHeldItem(main);
-			if (!j.abilities.isCreativeMode && seve(arc) < cout(arc)) {
-				if (!w.isRemote)
-					j.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "L'arc n'a plus assez de sève (" + seve(arc) + "/" + cout(arc)
-							+ "). Elle remonte toute seule, plus vite au soleil et en forêt."), true);
+			if (!j.abilities.isCreativeMode && seve(arc) < cout(arc, 0.4F)) {
+				// plus de gros message : la jauge sous le viseur suffit (client/JaugeSeve), juste un petit bruit sec
+				if (w.isRemote)
+					j.playSound(SoundEvents.BLOCK_WOOD_STEP, 0.6F, 1.6F);
 				return ActionResult.resultFail(arc);
 			}
 			j.setActiveHand(main);
@@ -222,7 +227,7 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 			float force = getArrowVelocity(getUseDuration(arc) - reste);
 			if (force < 0.1F)
 				return;
-			if (!j.abilities.isCreativeMode && seve(arc) < cout(arc))
+			if (!j.abilities.isCreativeMode && seve(arc) < cout(arc, force))
 				return;
 			if (!w.isRemote) {
 				List<Glyphe> l = glyphes(arc);
@@ -255,7 +260,7 @@ public class ArcsSylve extends Lemopemodv2ModElements.ModElement {
 						w.addEntity(c);
 					}
 				if (!j.abilities.isCreativeMode)
-					seve(arc, seve(arc) - cout(arc));
+					seve(arc, seve(arc) - cout(arc, force));
 				arc.damageItem(1, j, x -> x.sendBreakAnimation(j.getActiveHand()));
 			}
 			w.playSound(null, j.getPosX(), j.getPosY(), j.getPosZ(), SoundEvents.ENTITY_ARROW_SHOOT, SoundCategory.PLAYERS, 1.0F,
