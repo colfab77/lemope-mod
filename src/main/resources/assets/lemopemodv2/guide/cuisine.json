@@ -438,7 +438,7 @@
     },
     {
       "titre": "Améliorations",
-      "texte": "Clic droit sur un tiroir. Fer ×2, or ×4, diamant ×8, mithril ×16. Verrou : garde l'objet même vide. Vide-tout : détruit le surplus.",
+      "texte": "Clic droit sur un tiroir. Fer ×2, or ×4, diamant ×8, mithril ×16. Verrou : garde l'objet même vide. Vide-tout : détruit le surplus. Fermier : le squelette fermier y prend ses graines (totem à 12 blocs).",
       "objets": [
         "amelioration_fer",
         "amelioration_or",

@@ -499,9 +499,27 @@ public class GoalFermier extends Goal {
 	private List<IInventory> fournitures(CoffreCarrosse sac) {
 		List<IInventory> l = new ArrayList<>();
 		l.add(sac);
-		if (totem != null && totem.isAlive())
+		if (totem != null && totem.isAlive()) {
 			l.add(CoffreCarrosse.de(totem));
+			l.addAll(tiroirs());
+		}
 		return l;
+	}
+
+	// ---------- les tiroirs « Accès du fermier » près du totem ----------
+	private List<IInventory> vuesTiroirs = new ArrayList<>();
+	private long vuesTick = -1;
+
+	/** Les mêmes vues pendant tout un tick (un retrait puis sauver() se suivent), puis on les relit. */
+	private List<IInventory> tiroirs() {
+		long t = mob.world.getGameTime();
+		if (t != vuesTick) {
+			for (IInventory v : vuesTiroirs)
+				v.markDirty();
+			vuesTiroirs = TiroirsFermier.vues(mob.world, totem.getPosition());
+			vuesTick = t;
+		}
+		return vuesTiroirs;
 	}
 
 	private ItemStack trouver(CoffreCarrosse sac, Predicate<ItemStack> f) {

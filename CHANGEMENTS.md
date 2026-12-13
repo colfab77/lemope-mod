@@ -1339,6 +1339,11 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Fleur de l'oubli** : marcher dessus fait perdre ses repères : une seule téléportation à 6-15 blocs, **toujours sur un sol sûr**, avec une petite nausée. Avant, on était téléporté à la même hauteur (dans un mur ou au-dessus du vide), plusieurs fois de suite, et les mobs aussi.
 - **Potion de la fleur de lune** : au soleil, elle affaiblit au lieu de remettre la vie à 10 à chaque instant (ce qui soignait ou bloquait la vie).
 
+## Tiroirs : amélioration « Accès du fermier »
+
+- Nouvelle amélioration de tiroir **Accès du fermier** (os + graines de blé + entonnoir). Posée sur un tiroir, elle laisse le **squelette fermier** y prendre ses graines, tuteurs et outils, comme dans la réserve de son totem, si le totem est à **12 blocs** ou moins. Les tiroirs restent remplissables par entonnoirs et contrôleur : l'automatisation continue.
+- En échange, un tiroir avec l'accès du fermier ne peut pas avoir d'amélioration de capacité.
+- Le plan du champ (totem) compte aussi les graines de ces tiroirs.
 ## Atelier de cuisine (retour du 12 décembre)
 
 - **Atelier de cuisine** (onglet Agriculture) : lingot de cuivre + bol + lingot de cuivre / planche + établi + planche / 3 planches. Plan de travail avec planche à découper, ustensiles suspendus sur la face avant.

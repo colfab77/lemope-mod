@@ -192,6 +192,22 @@ def vide_tout():
     return fini(t)
 
 
+def fermier():
+    """Amelioration « Acces du fermier » : plaque d'os avec un epi de ble."""
+    t = Toile()
+    O = ramp('#e8e0c8', ecart=0.18)
+    t.forme([(x, y) for x in range(3, 13) for y in range(3, 13)], O)
+    for (x, y) in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        t.efface(x, y)
+    V = ramp('#5a9a3a')
+    t.ligne([(8, 12), (8, 6)], V[2])
+    B = ramp('#e0b040')
+    for y in (5, 7, 9):
+        t.put(7, y, B[3]); t.put(9, y, B[2]); t.put(8, y - 1, B[3])
+    t.put(8, 4, B[4])
+    return fini(t)
+
+
 def kit(couleur):
     t = Toile()
     M = ramp(couleur, ecart=0.22)
@@ -210,6 +226,7 @@ def objets():
         objet(nom, plaque(c, X))
     objet('amelioration_verrou', verrou())
     objet('amelioration_vide_tout', vide_tout())
+    objet('amelioration_fermier', fermier())
 
 
 def I(x):
@@ -240,6 +257,7 @@ def recettes():
         af(nom, ['SMS', 'MPM', 'SMS'], {'S': 'minecraft:stick', 'M': m, 'P': P}, nom)
     sf('amelioration_verrou', ['minecraft:iron_ingot', 'minecraft:tripwire_hook', 'minecraft:stick'], 'amelioration_verrou')
     sf('amelioration_vide_tout', ['minecraft:obsidian', 'minecraft:stick', 'minecraft:stick'], 'amelioration_vide_tout')
+    sf('amelioration_fermier', ['minecraft:bone', 'minecraft:wheat_seeds', 'minecraft:hopper'], 'amelioration_fermier')
     metaux = {'cuivre': 'coopperingot', 'fer': 'minecraft:iron_ingot', 'or': 'minecraft:gold_ingot', 'mithril': 'lingot_mithril'}
     avant = {'cuivre': C, 'fer': 'coffre_cuivre', 'or': 'coffre_fer', 'mithril': 'coffre_or'}
     for m, lingot in metaux.items():
@@ -258,6 +276,7 @@ def langue():
          'item.lemopemodv2.amelioration_fer': 'Amélioration de fer (×2)', 'item.lemopemodv2.amelioration_or': "Amélioration d'or (×4)",
          'item.lemopemodv2.amelioration_diamant': 'Amélioration de diamant (×8)', 'item.lemopemodv2.amelioration_mithril': 'Amélioration de mithril (×16)',
          'item.lemopemodv2.amelioration_verrou': 'Amélioration : verrou', 'item.lemopemodv2.amelioration_vide_tout': 'Amélioration : vide-tout',
+         'item.lemopemodv2.amelioration_fermier': 'Amélioration : accès du fermier',
          'block.lemopemodv2.coffre_cuivre': 'Coffre de cuivre', 'block.lemopemodv2.coffre_fer': 'Coffre de fer', 'block.lemopemodv2.coffre_or': "Coffre d'or",
          'block.lemopemodv2.coffre_mithril': 'Coffre de mithril', 'block.lemopemodv2.coffre_guilde': 'Coffre de guilde',
          'block.lemopemodv2.garde_manger': 'Garde-manger', 'item.lemopemodv2.kit_coffre_cuivre': 'Kit coffre de cuivre',
