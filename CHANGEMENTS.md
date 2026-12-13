@@ -1473,6 +1473,15 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Nouvel outil `outils/Differe.java` pour lancer une action « dans N ticks » proprement (remplace l'astuce MCreator d'un écouteur par attente).
 - Le rapport complet et les choix à faire sont dans `a_faire/audit_mcreator.md` (dossier du projet).
 
+## Arc de la Sylve : jauge en petit anneau (retour du 13 décembre au soir)
+
+- La barre sous le viseur est remplacée par un **petit anneau** (11 pixels) placé **à droite de la barre d'objets**, loin de la visée. Il se remplit dans le sens des aiguilles d'une montre, pâlit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer.
+## Fermier squelette : croisement auto en damier (retour du 13 décembre au soir)
+
+- **Croisement auto** fonctionne maintenant en damier : on choisit des cases et une graine, puis le bouton. Une case sur deux devient un **tuteur croisé (O, bord rose)**, les autres des **parents (X, bord orange)** : |O|X|O| / |X|O|X| / |O|X|O|.
+- Les O donnent des pousses : le fermier les cueille entières (graines et qualités). Dès qu'il a une graine **meilleure** (vigueur + récolte + résistance) que la plante d'un X, il arrache ce X et le resème avec la meilleure graine. Le champ s'améliore tout seul.
+- Quand il sème une graine choisie, le fermier prend toujours celle qui a les meilleures qualités. Un second clic sur Croisement auto remet la graine simple.
+- Page « Croisement auto » ajoutée au guide (Compagnons).
 ## Textures refaites : laine verdoyante, portail d'ortie, bois de cerisier (retour du 13 décembre au soir)
 
 - **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.

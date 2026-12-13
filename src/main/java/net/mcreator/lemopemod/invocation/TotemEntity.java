@@ -45,6 +45,11 @@ public class TotemEntity extends Entity {
 	public static final String LIBRE = "", NE_PAS_TOUCHER = "-", LAISSER_VIDE = "0", CROISEMENT = "x";
 	/** Croisement intelligent : le fermier choisit lui-meme les parents a planter autour (cases libres voisines). */
 	public static final String CROISEMENT_AUTO = "xa";
+	/**
+	 * Croisement en damier (retour du 13 decembre au soir) : « xo:graine » = case O, un tuteur croise ;
+	 * « xp:graine » = case X, un parent remplace des que le fermier a une meilleure graine de la meme espece.
+	 */
+	public static final String DAMIER_O = "xo:", DAMIER_X = "xp:";
 	/** Devant l'id d'une graine : la plante pousse sur un tuteur simple (« t:lemopemodv2:graine_tomate »). */
 	public static final String SUR_TUTEUR = "t:";
 
