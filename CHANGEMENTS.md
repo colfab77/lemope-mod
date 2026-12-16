@@ -1507,6 +1507,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
 - **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
 - **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.
+
 ## Les arbres tombent quand on coupe le tronc (retour du 16 décembre)
 
 - Quand on coupe une bûche et que le reste de l'arbre ne touche plus le sol, l'arbre se défait tout seul : les bûches cassent **de bas en haut**, puis les feuilles, avec un craquement et un bruit de chute. Tout ce qu'il donne (bûches, pousses, pommes, fruits) tombe **au pied de l'arbre**.
