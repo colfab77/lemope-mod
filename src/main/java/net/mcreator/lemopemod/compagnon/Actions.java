@@ -222,7 +222,7 @@ public final class Actions {
 			if (d <= portee && this.recharge <= 0 && c.getEntitySenses().canSee(t)) {
 				c.swingArm(Hand.MAIN_HAND);
 				c.attackEntityAsMob(t);
-				this.recharge = c.cadence();
+				this.recharge = c.cadenceEffective();
 			}
 			return true;
 		}
@@ -556,8 +556,13 @@ public final class Actions {
 			if (c.getDistanceSq(k.getX() + 0.5, k.getY() + 0.5, k.getZ() + 0.5) < 2.6 * 2.6) {
 				TileEntity te = c.world.getTileEntity(k);
 				if (te instanceof IInventory) {
+					boolean pontGarde = false;
 					for (int i = 0; i < c.sac.getSizeInventory(); i++) {
 						ItemStack st = c.sac.getStackInSlot(i);
+						if (!pontGarde && Terrain.blocDePont(st)) {
+							pontGarde = true; // elle garde un stack de blocs pour ses ponts
+							continue;
+						}
 						if (!st.isEmpty() && !Compagnon.outilDeTravail(st))
 							c.sac.setInventorySlotContents(i, HopperTileEntity.putStackInInventoryAllSlots(null, (IInventory) te, st, null));
 					}
@@ -697,8 +702,17 @@ public final class Actions {
 			this.temps = 0;
 			if (this.bloc == null)
 				return;
-			this.duree = this.metier.duree(c.world, this.bloc, c.world.getBlockState(this.bloc));
+			this.duree = duree(this.bloc, c.world.getBlockState(this.bloc));
 			aller(c, this.bloc.getX() + 0.5, this.bloc.getY(), this.bloc.getZ() + 0.5, 1.05);
+		}
+
+		/** Comme un joueur : durete x 30 / vitesse de l'outil. Sans outil, ses mains d'automate valent un outil en bois. */
+		private int duree(BlockPos p, BlockState s) {
+			if (this.metier == Metier.FERMIER)
+				return 10;
+			ItemStack outil = c.outilPour(s);
+			float v = outil.isEmpty() ? 2.5F : Math.max(2.5F, outil.getDestroySpeed(s));
+			return Math.max(4, (int) Math.ceil(Math.max(0F, s.getBlockHardness(c.world, p)) * 30F / v));
 		}
 
 		@Override
@@ -734,9 +748,16 @@ public final class Actions {
 			if (this.progres < this.duree)
 				return true;
 			BlockState s = c.world.getBlockState(b);
+			ItemStack outil = c.outilPour(s);
 			if (c.world instanceof ServerWorld)
-				for (ItemStack st : Block.getDrops(s, (ServerWorld) c.world, b, c.world.getTileEntity(b), c, this.metier.outil()))
+				for (ItemStack st : Block.getDrops(s, (ServerWorld) c.world, b, c.world.getTileEntity(b), c, outil.isEmpty() ? this.metier.outil() : outil))
 					c.ranger(st, true);
+			// l'outil de son sac s'use (comme pour un joueur)
+			if (!outil.isEmpty() && outil.isDamageable() && outil.attemptDamageItem(1, c.getRNG(), null)) {
+				outil.shrink(1);
+				c.world.playSound(null, c.getPosition(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.NEUTRAL, 0.8F, 1.0F);
+				c.dire("outil");
+			}
 			c.world.sendBlockBreakProgress(c.getEntityId(), b, -1);
 			c.world.destroyBlock(b, false, c);
 			this.metier.apres(c, b, s);

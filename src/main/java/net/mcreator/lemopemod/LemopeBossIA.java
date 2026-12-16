@@ -37,6 +37,11 @@ public class LemopeBossIA {
 	private static final String MAISON = "lemope_ia_maison", MENACE = "lemope_ia_menace", FUREUR = "lemope_ia_fureur";
 	private static final String DERNIER_X = "lemope_ia_x", DERNIER_Z = "lemope_ia_z", COINCE = "lemope_ia_coince";
 
+	/** Ce monstre est-il un boss du mod ? */
+	public static boolean estBoss(Entity e) {
+		return BOSS.contains(nom(e));
+	}
+
 	private static String nom(Entity e) {
 		ResourceLocation id = e.getType().getRegistryName();
 		if (id == null || !"lemopemodv2".equals(id.getNamespace()))
@@ -48,6 +53,9 @@ public class LemopeBossIA {
 	/** Un serviteur du boss (creature du mod, ni joueur ni invocation du joueur). */
 	private static boolean serviteur(Entity e) {
 		if (!(e instanceof MobEntity) || nom(e).isEmpty() || BOSS.contains(nom(e)))
+			return false;
+		// un compagnon apprivoise (Aetheria...) est du cote du joueur
+		if (e instanceof net.minecraft.entity.passive.TameableEntity && ((net.minecraft.entity.passive.TameableEntity) e).isTamed())
 			return false;
 		return !net.mcreator.lemopemod.invocation.Invocations.estAmi(e);
 	}

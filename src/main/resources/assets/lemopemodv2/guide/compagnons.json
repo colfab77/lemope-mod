@@ -39,6 +39,23 @@
       ]
     },
     {
+      "titre": "Sac des liens",
+      "objets": [
+        "sac_des_liens",
+        "orbe_des_liens",
+        "minecraft:leather",
+        "minecraft:string"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": [
+        "Un sac qui ne prend que les orbes des liens : §l9 familiers§r dans une seule case.",
+        "§lOuvrir§r : clic droit.",
+        "Sors une orbe du sac pour libérer son familier."
+      ]
+    },
+    {
       "titre": "APZ",
       "mob": "apz",
       "objets": [

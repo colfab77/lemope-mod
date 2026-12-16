@@ -2668,53 +2668,21 @@
   "monte": {
    "animation_length": 2.0,
    "bones": {
-    "bassin": {
-     "position": {
+    "cuisse_l": {
+     "rotation": {
       "0.00": {
        "vector": [
+        -78,
         0,
-        0,
-        0
-       ],
-       "easing": "easeInOutSine"
-      },
-      "1.00": {
-       "vector": [
-        0,
-        -0.4,
-        0
+        22
        ],
        "easing": "easeInOutSine"
       },
       "2.00": {
        "vector": [
+        -78,
         0,
-        0,
-        0
-       ],
-       "easing": "easeInOutSine"
-      }
-     }
-    },
-    "torse": {
-     "rotation": {
-      "0.00": {
-       "vector": [
-        -12,
-        0,
-        0
-       ],
-       "easing": "easeInOutSine"
-      }
-     }
-    },
-    "cuisse_l": {
-     "rotation": {
-      "0.00": {
-       "vector": [
-        -70,
-        0,
-        -30
+        22
        ],
        "easing": "easeInOutSine"
       }
@@ -2724,9 +2692,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        -70,
+        -78,
         0,
-        30
+        -22
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.00": {
+       "vector": [
+        -78,
+        0,
+        -22
        ],
        "easing": "easeInOutSine"
       }
@@ -2736,9 +2712,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        60,
+        70,
         0,
-        0
+        -8
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.00": {
+       "vector": [
+        70,
+        0,
+        -8
        ],
        "easing": "easeInOutSine"
       }
@@ -2748,9 +2732,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        60,
+        70,
         0,
-        0
+        8
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.00": {
+       "vector": [
+        70,
+        0,
+        8
        ],
        "easing": "easeInOutSine"
       }
@@ -2760,7 +2752,15 @@
      "rotation": {
       "0.00": {
        "vector": [
-        -20,
+        8,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.00": {
+       "vector": [
+        8,
         0,
         0
        ],
@@ -2772,7 +2772,43 @@
      "rotation": {
       "0.00": {
        "vector": [
-        -20,
+        8,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.00": {
+       "vector": [
+        8,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "torse": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        -4,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.00": {
+       "vector": [
+        -5.5,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.00": {
+       "vector": [
+        -4,
         0,
         0
        ],
@@ -2784,9 +2820,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        -20,
+        -24,
         0,
-        0
+        8
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.00": {
+       "vector": [
+        -24,
+        0,
+        8
        ],
        "easing": "easeInOutSine"
       }
@@ -2796,53 +2840,57 @@
      "rotation": {
       "0.00": {
        "vector": [
-        -30,
+        -24,
         0,
-        0
-       ],
-       "easing": "easeInOutSine"
-      },
-      "1.00": {
-       "vector": [
-        -34,
-        0,
-        0
+        -8
        ],
        "easing": "easeInOutSine"
       },
       "2.00": {
        "vector": [
-        -30,
+        -24,
         0,
-        0
+        -8
        ],
        "easing": "easeInOutSine"
       }
      }
     },
-    "tete": {
+    "avbras_l": {
      "rotation": {
       "0.00": {
        "vector": [
-        6,
+        -40,
         0,
-        0
-       ],
-       "easing": "easeInOutSine"
-      },
-      "1.00": {
-       "vector": [
-        6,
-        -10,
-        0
+        -10
        ],
        "easing": "easeInOutSine"
       },
       "2.00": {
        "vector": [
-        6,
+        -40,
         0,
-        0
+        -10
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "avbras_r": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        -40,
+        0,
+        10
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.00": {
+       "vector": [
+        -40,
+        0,
+        10
        ],
        "easing": "easeInOutSine"
       }

@@ -122,42 +122,76 @@ autel = {"parent": "block/block", "textures": {"particle": "minecraft:block/moss
                       boite([7, 12, 7], [9, 15, 9], "#cristal")]}
 ecrire(R + 'models/block/autel_offrandes.json', autel)
 
-# --- le cercle eveille (retour du 16 decembre : « une fois la structure posee a 100 %, que les blocs changent pour
-# devenir plus elfiques ») : SeveElfes.verifier() remplace les briques moussues, les briques sculptees et les buches
-# par ces trois blocs, et la vasque de l'autel prend la meme pierre.
+# --- le cercle eveille (retour du 16 decembre). SeveElfes.verifier() remplace, quand le cercle est entier :
+# briques moussues -> pierre de la Sylve, briques sculptees -> pierre sculptee (noeud celte), buches -> bois blanchi
+# aux glyphes, fleurs -> portail de lumiere. Second retour du 16 : « trop flashy, plat, unicolore » -> couleurs douces,
+# ombres, relief, plus de neon. (Plus tard : le vrai bois du biome elfe blanchi par un rituel, et une pierre elfe ou naine.)
+import math
 import random as _rnd
-
-PIERRE = (206, 210, 194)   # pierre claire de la Sylve, un peu verte
-JOINT = (120, 132, 110)
-MOUSSE = (96, 150, 70)
-OR = (226, 196, 110)
-LUEUR = (150, 250, 170)
 
 
 def _b(r, c, e):
-    return tuple(max(0, min(255, v + r.randint(-e, e))) for v in c) + (255,)
+    return tuple(max(0, min(255, int(v + r.randint(-e, e)))) for v in c) + (255,)
+
+
+def _m(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+PIERRE = (176, 178, 164)    # pierre claire, un peu chaude
+OMBRE = (118, 120, 108)
+CLAIR = (204, 204, 190)
+MOUSSE = (104, 128, 84)
+MOUSSE2 = (132, 152, 98)
+GRAVURE = (92, 100, 86)     # creux d'une gravure
+ARGENT = (196, 206, 184)    # filet d'argent dans la gravure (doux, pas lumineux)
+OR = (184, 162, 112)        # or vieilli
+BOIS = (214, 208, 192)      # bois blanchi
+BOIS_OMBRE = (168, 160, 142)
 
 
 def pierre_sylve():
+    """Briques claires a biseaux (arete haute eclairee, arete basse ombree), mousse par plaques, un noeud grave."""
     r = _rnd.Random(16)
     im = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
             rang = y // 4
-            joint = y % 4 == 3 or (x + (0 if rang % 2 else 4)) % 8 == 7
-            c = _b(r, JOINT if joint else PIERRE, 7)
-            if not joint and y % 4 == 0:
-                c = _b(r, (222, 226, 212), 5)   # arete eclairee
-            if not joint and r.random() < 0.10 + 0.18 * (y > 10):
-                c = _b(r, MOUSSE, 12)
+            dec = 0 if rang % 2 else 4
+            joint = y % 4 == 3 or (x + dec) % 8 == 7
+            if joint:
+                c = _b(r, OMBRE, 4)
+            elif y % 4 == 0 or (x + dec) % 8 == 0:
+                c = _b(r, CLAIR, 4)
+            elif y % 4 == 2 or (x + dec) % 8 == 6:
+                c = _b(r, _m(PIERRE, OMBRE, 0.3), 4)
+            else:
+                c = _b(r, PIERRE, 5)
+            # mousse : plaques douces qui coulent dans les joints du bas
+            n = math.sin(x * 0.9 + y * 0.4) + math.cos(x * 0.3 - y * 0.8) + (y - 8) * 0.12
+            if n > 1.25:
+                c = _b(r, MOUSSE if joint else MOUSSE2, 6)
             im.putpixel((x, y), c)
-    # une liane lumineuse qui serpente dans les joints
-    for x in range(16):
-        y = 7 + int(round(2.4 * __import__('math').sin(x * 0.75)))
-        im.putpixel((x, y), LUEUR + (255,))
-        if x % 4 == 1:
-            im.putpixel((x, max(0, y - 1)), (110, 200, 110, 255))  # petite feuille
+    # un petit noeud celte grave sur une brique (une boucle et deux lacets)
+    for x, y in ((10, 5), (11, 4), (12, 5), (11, 6), (10, 6), (12, 6), (9, 5), (13, 5)):
+        im.putpixel((x, y), GRAVURE + (255,))
+    for x, y in ((11, 5), (10, 4), (12, 4)):
+        im.putpixel((x, y), ARGENT + (255,))
     return im
+
+
+def _noeud(im, r, x0, y0, n, creux, filet):
+    """Un noeud celte (deux boucles entrelacees) grave dans un carre de n pixels."""
+    c = (n - 1) / 2.0
+    for y in range(n):
+        for x in range(n):
+            u, v = (x - c) / c, (y - c) / c
+            # trois anneaux entrelaces (triquetra) : un creux sombre bordé d'un filet clair en haut a gauche
+            da = [abs(math.hypot(u - cx, v - cy) - 0.5) for cx, cy in ((0, -0.3), (-0.3, 0.25), (0.3, 0.25))]
+            if min(da) < 0.13:
+                im.putpixel((x0 + x, y0 + y), creux + (255,))
+            elif min(da) < 0.26 and (u + v) < 0.3:
+                im.putpixel((x0 + x, y0 + y), filet + (255,))
 
 
 def pierre_sylve_sculptee():
@@ -165,58 +199,82 @@ def pierre_sylve_sculptee():
     im = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
-            bord = x in (0, 15) or y in (0, 15)
-            cadre = x in (1, 14) or y in (1, 14)
-            c = _b(r, JOINT, 5) if bord else _b(r, OR, 8) if cadre else _b(r, PIERRE, 6)
+            if x in (0, 15) or y in (0, 15):
+                c = _b(r, OMBRE, 4)
+            elif x == 1 or y == 1:
+                c = _b(r, CLAIR, 4)          # biseau eclaire en haut a gauche
+            elif x == 14 or y == 14:
+                c = _b(r, _m(PIERRE, OMBRE, 0.5), 4)
+            elif x in (2, 13) or y in (2, 13):
+                c = _b(r, OR, 6)              # filet d'or vieilli
+            else:
+                c = _b(r, _m(PIERRE, CLAIR, 0.3), 5)
             im.putpixel((x, y), c)
-    # une feuille de la Sylve gravee au centre, nervure lumineuse
-    for y in range(3, 13):
-        t = (y - 3) / 9.0
-        demi = int(round(3.6 * __import__('math').sin(3.1416 * t)))
-        for x in range(8 - demi, 8 + demi):
-            im.putpixel((x, y), _b(r, (88, 160, 92), 8))
-        im.putpixel((7, y), LUEUR + (255,))
-        im.putpixel((8, y), LUEUR + (255,))
-    for y in (6, 9):  # nervures secondaires
-        for k in (1, 2):
-            im.putpixel((7 - k, y + k - 1), (190, 255, 200, 255))
-            im.putpixel((8 + k, y + k - 1), (190, 255, 200, 255))
-    for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
-        im.putpixel((x, y), LUEUR + (255,))
+    _noeud(im, r, 3, 3, 10, GRAVURE, ARGENT)
+    for x, y in ((1, 13), (2, 14), (1, 14), (14, 2), (13, 1)):   # un peu de mousse aux coins
+        im.putpixel((x, y), _b(r, MOUSSE, 6))
     return im
 
 
 def bois_sylve():
-    """Bois d'argent (comme un bouleau des elfes) entoure d'une liane lumineuse et de cercles d'or."""
+    """Bois blanchi : fibres verticales ombrees, une bande de glyphes graves et deux cercles d'or vieilli."""
     r = _rnd.Random(18)
     cote = Image.new('RGBA', (16, 16))
+    fibres = [r.uniform(-1, 1) for _ in range(16)]
     for y in range(16):
         for x in range(16):
-            c = _b(r, (214, 216, 204), 6)
-            if (x * 5 + y * 2) % 11 == 0 or r.random() < 0.06:
-                c = _b(r, (150, 150, 140), 8)  # stries de l'ecorce
+            k = 0.5 + 0.5 * math.sin(x * 1.3 + fibres[x] * 2)
+            c = _b(r, _m(BOIS, BOIS_OMBRE, 0.15 + 0.35 * k), 3)
+            if r.random() < 0.05:
+                c = _b(r, BOIS_OMBRE, 4)   # noeuds de l'ecorce
             cote.putpixel((x, y), c)
     for x in range(16):
-        cote.putpixel((x, 1), _b(r, OR, 6))
-        cote.putpixel((x, 14), _b(r, OR, 6))
-    for y in range(2, 14):  # liane en spirale
-        x = (y * 2 + 3) % 16
-        cote.putpixel((x, y), LUEUR + (255,))
-        cote.putpixel(((x + 1) % 16, y), (80, 160, 80, 255))
+        cote.putpixel((x, 2), _b(r, OR, 5))
+        cote.putpixel((x, 3), _b(r, _m(OR, BOIS_OMBRE, 0.5), 4))
+        cote.putpixel((x, 12), _b(r, _m(OR, BOIS, 0.3), 4))
+        cote.putpixel((x, 13), _b(r, OR, 5))
+    # glyphes : une frise d'entrelacs entre les deux cercles
+    for x in range(16):
+        for y in range(5, 11):
+            t = (y - 5) / 5.0
+            v1 = abs((x % 8) / 7.0 - t) < 0.16
+            v2 = abs((x % 8) / 7.0 - (1 - t)) < 0.16
+            if v1 or v2:
+                dessus = v1 if (x // 8) % 2 == 0 else v2
+                cote.putpixel((x, y), (ARGENT if dessus else GRAVURE) + (255,))
     dessus = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
-            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
-            if d > 6.8:
-                c = _b(r, (214, 216, 204), 6)
-            elif d < 1.6:
-                c = LUEUR + (255,)
-            elif int(d) % 2 == 0:
-                c = _b(r, (232, 222, 190), 5)
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d > 6.9:
+                c = _b(r, BOIS_OMBRE, 4)
+            elif d > 6.0:
+                c = _b(r, OR, 4)
             else:
-                c = _b(r, OR, 6)
+                c = _b(r, _m(BOIS, (226, 220, 204), 0.5 + 0.5 * math.sin(d * 2.2)), 3)
             dessus.putpixel((x, y), c)
+    _noeud(dessus, r, 4, 4, 8, BOIS_OMBRE, OR)
     return cote, dessus
+
+
+def portail_sylve(images=16):
+    """Bande d'images animees : une eau de lumiere vert d'eau qui tourne doucement, avec des points d'etoile."""
+    r = _rnd.Random(19)
+    bande = Image.new('RGBA', (16, 16 * images))
+    etoiles = [(r.randint(0, 15), r.randint(0, 15), r.uniform(0, 6.28)) for _ in range(7)]
+    for f in range(images):
+        ph = f * 2 * math.pi / images
+        for y in range(16):
+            for x in range(16):
+                # ondes qui se raccordent d'un bloc a l'autre (motif periodique sur 16 pixels)
+                k = 2 * math.pi / 16
+                t = 0.5 + 0.25 * math.sin(k * (x + y) - ph) + 0.25 * math.sin(k * (x - 2 * y) + ph * 2 + math.sin(k * x * 2))
+                c = _m((44, 92, 88), (128, 196, 170), t * 0.8)
+                bande.putpixel((x, f * 16 + y), _b(r, c, 3))
+        for x, y, p in etoiles:
+            if math.sin(ph * 2 + p) > 0.4:
+                bande.putpixel((x, f * 16 + y), (222, 244, 226, 255))
+    return bande
 
 
 pierre_sylve().save(R + 'textures/blocks/pierre_sylve.png')
@@ -224,14 +282,22 @@ pierre_sylve_sculptee().save(R + 'textures/blocks/pierre_sylve_sculptee.png')
 _c, _d = bois_sylve()
 _c.save(R + 'textures/blocks/bois_sylve.png')
 _d.save(R + 'textures/blocks/bois_sylve_dessus.png')
+portail_sylve().save(R + 'textures/blocks/portail_sylve.png')
+with open(R + 'textures/blocks/portail_sylve.png.mcmeta', 'w') as f:
+    json.dump({"animation": {"frametime": 3, "interpolate": True}}, f)
 for nom in ('pierre_sylve', 'pierre_sylve_sculptee'):
     ecrire(R + 'models/block/%s.json' % nom, {"parent": "block/cube_all", "textures": {"all": "lemopemodv2:blocks/" + nom}})
 ecrire(R + 'models/block/bois_sylve.json', {"parent": "block/cube_column", "textures": {"side": "lemopemodv2:blocks/bois_sylve",
        "end": "lemopemodv2:blocks/bois_sylve_dessus"}})
-for nom in ('pierre_sylve', 'pierre_sylve_sculptee', 'bois_sylve'):
+ecrire(R + 'models/block/portail_sylve.json', {"parent": "block/block", "textures": {"particle": "lemopemodv2:blocks/portail_sylve",
+       "p": "lemopemodv2:blocks/portail_sylve"}, "elements": [{"from": [0, 0, 0], "to": [16, 2, 16], "faces": {
+           "up": {"texture": "#p"}, "down": {"texture": "#p", "cullface": "down"},
+           "north": {"texture": "#p", "uv": [0, 14, 16, 16]}, "south": {"texture": "#p", "uv": [0, 14, 16, 16]},
+           "east": {"texture": "#p", "uv": [0, 14, 16, 16]}, "west": {"texture": "#p", "uv": [0, 14, 16, 16]}}}]})
+for nom in ('pierre_sylve', 'pierre_sylve_sculptee', 'bois_sylve', 'portail_sylve'):
     ecrire(R + 'blockstates/%s.json' % nom, {"variants": {"": {"model": "lemopemodv2:block/" + nom}}})
-    ecrire(R + 'models/item/%s.json' % nom, {"parent": "lemopemodv2:block/" + nom})
-
+    if os.path.exists(R + 'models/item/%s.json' % nom):
+        os.remove(R + 'models/item/%s.json' % nom)   # plus d'objet : ces blocs n'existent que dans un cercle eveille
 eveille = json.loads(json.dumps(autel))
 eveille["textures"].update({"particle": "lemopemodv2:blocks/pierre_sylve", "pierre": "lemopemodv2:blocks/pierre_sylve",
                             "sculpte": "lemopemodv2:blocks/pierre_sylve_sculptee"})

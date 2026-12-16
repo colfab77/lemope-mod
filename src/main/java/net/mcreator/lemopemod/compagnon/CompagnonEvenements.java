@@ -65,6 +65,17 @@ public class CompagnonEvenements {
 			c.maitrePose(i);
 	}
 
+	/** Les boss laissent un ou deux noyaux d'aptitude. */
+	@SubscribeEvent
+	public static void butinBoss(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+		LivingEntity v = e.getEntityLiving();
+		if (v.world.isRemote || !net.mcreator.lemopemod.LemopeBossIA.estBoss(v) || NoyauAptitude.objet() == null)
+			return;
+		int n = 1 + (v.getRNG().nextFloat() < 0.5F ? 1 : 0);
+		e.getDrops().add(new net.minecraft.entity.item.ItemEntity(v.world, v.getPosX(), v.getPosY() + 0.5, v.getPosZ(),
+				new net.minecraft.item.ItemStack(NoyauAptitude.objet(), n)));
+	}
+
 	@SubscribeEvent
 	public static void mort(LivingDeathEvent e) {
 		LivingEntity v = e.getEntityLiving();

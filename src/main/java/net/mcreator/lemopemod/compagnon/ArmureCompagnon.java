@@ -33,7 +33,7 @@ public class ArmureCompagnon extends Item {
 	}
 
 	static ArmureCompagnon creerDameDeCuivre() {
-		dameDeCuivre = new ArmureCompagnon("Aetheria", "+80 vie, +8 défense, +3 attaque");
+		dameDeCuivre = new ArmureCompagnon("Aetheria", "+80 vie, +8 défense, +2 attaque");
 		dameDeCuivre.setRegistryName("armure_dame_cuivre");
 		return dameDeCuivre;
 	}

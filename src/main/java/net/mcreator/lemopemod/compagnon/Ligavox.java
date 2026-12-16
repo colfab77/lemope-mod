@@ -99,14 +99,13 @@ public class Ligavox extends Item {
 			CompagnonModule.ouvrirMenu(p, vise.getEntityId());
 			return;
 		}
+		if (vise != null) {
+			viserCreature(p, vise);
+			return;
+		}
 		List<Compagnon> l = mesCompagnons(p);
 		if (l.isEmpty()) {
 			p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Le Ligavox grésille : aucun compagnon ne répond."), true);
-			return;
-		}
-		if (vise != null) {
-			for (Compagnon c : l)
-				c.commander(p, Compagnon.ATTAQUER, vise.getEntityId(), null);
 			return;
 		}
 		if (bloc.getType() != RayTraceResult.Type.BLOCK) {
@@ -147,10 +146,38 @@ public class Ligavox extends Item {
 			CompagnonModule.ouvrirMenu((ServerPlayerEntity) p, cible.getEntityId());
 			return ActionResultType.SUCCESS;
 		}
-		List<Compagnon> l = mesCompagnons(p);
-		for (Compagnon c : l)
-			c.commander((ServerPlayerEntity) p, Compagnon.ATTAQUER, cible.getEntityId(), null);
+		viserCreature((ServerPlayerEntity) p, cible);
 		return ActionResultType.SUCCESS;
+	}
+
+	/** Une creature apprivoisee du joueur (cheval, dragon...) : elle devient la monture du compagnon le plus proche. */
+	static boolean saMonture(PlayerEntity p, LivingEntity e) {
+		if (e instanceof Compagnon)
+			return false;
+		if (e instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity) {
+			net.minecraft.entity.passive.horse.AbstractHorseEntity h = (net.minecraft.entity.passive.horse.AbstractHorseEntity) e;
+			return h.isTame() && p.getUniqueID().equals(h.getOwnerUniqueId());
+		}
+		return e instanceof net.minecraft.entity.passive.TameableEntity && ((net.minecraft.entity.passive.TameableEntity) e).isTamed()
+				&& ((net.minecraft.entity.passive.TameableEntity) e).isOwner(p);
+	}
+
+	private static void viserCreature(ServerPlayerEntity p, LivingEntity vise) {
+		List<Compagnon> l = mesCompagnons(p);
+		if (l.isEmpty()) {
+			p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Le Ligavox grésille : aucun compagnon ne répond."), true);
+			return;
+		}
+		if (saMonture(p, vise)) {
+			Compagnon proche = null;
+			for (Compagnon c : l)
+				if (proche == null || c.getDistanceSq(vise) < proche.getDistanceSq(vise))
+					proche = c;
+			proche.commander(p, Compagnon.MONTURE, vise.getEntityId(), null);
+			return;
+		}
+		for (Compagnon c : l)
+			c.commander(p, Compagnon.ATTAQUER, vise.getEntityId(), null);
 	}
 
 	@Override
@@ -159,6 +186,7 @@ public class Ligavox extends Item {
 		l.add(new StringTextComponent(TextFormatting.GRAY + " arbre, filon, champ : elle s'en occupe"));
 		l.add(new StringTextComponent(TextFormatting.GRAY + " coffre : elle y vide son sac"));
 		l.add(new StringTextComponent(TextFormatting.GRAY + " créature : elle l'attaque ; sol : elle y va et tient"));
+		l.add(new StringTextComponent(TextFormatting.GRAY + " ta monture (cheval...) : elle devient la sienne"));
 		l.add(new StringTextComponent(TextFormatting.GRAY + "Accroupi, ou vers le ciel : son menu"));
 	}
 }

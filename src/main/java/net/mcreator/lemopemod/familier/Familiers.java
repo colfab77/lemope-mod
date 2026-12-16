@@ -17,6 +17,7 @@ import net.minecraft.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
+import net.minecraft.inventory.container.ContainerType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.passive.horse.AbstractHorseEntity;
 import net.minecraft.entity.passive.TameableEntity;
@@ -24,6 +25,7 @@ import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 
+import net.mcreator.lemopemod.ui.LemopeMenu;
 import net.mcreator.lemopemod.invocation.Invocations;
 import net.mcreator.lemopemod.dragon.FamilierGerable;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
@@ -37,10 +39,12 @@ import java.util.UUID;
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Familiers extends Lemopemodv2ModElements.ModElement {
-	public static Item orbe, orbePleine;
+	public static Item orbe, orbePleine, sac;
+	public static ContainerType<SacDesLiens.Menu> menuSac;
 
 	public Familiers(Lemopemodv2ModElements instance) {
 		super(instance, 9440);
+		menuSac = LemopeMenu.register("sac_des_liens_menu", SacDesLiens.Menu::new);
 		MinecraftForge.EVENT_BUS.register(this);
 	}
 
@@ -48,6 +52,7 @@ public class Familiers extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> orbe = new OrbeDesLiens("orbe_des_liens", false));
 		elements.items.add(() -> orbePleine = new OrbeDesLiens("orbe_des_liens_pleine", true));
+		elements.items.add(() -> sac = new SacDesLiens());
 	}
 
 	/** Ce familier (apprivoise, monture, invocation, dragon...) est-il a ce joueur ? */

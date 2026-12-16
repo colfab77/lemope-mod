@@ -1,4 +1,5 @@
 """Icones 16x16 de l'orbe des liens (vide et habitee) : une sphere de verre sur un socle d'or, avec une laisse enroulee.
+Et le sac des liens : une bourse de cuir fermee par un cordon, une orbe en fermoir.
 Usage : python3 outils/familiers/fabriquer.py  (depuis la racine du depot)"""
 import math, os
 from PIL import Image
@@ -53,8 +54,40 @@ def orbe(pleine):
     return im
 
 
+SAC = [
+    "................",
+    "......c..c......",
+    ".......cc.......",
+    ".....oaoaoao....",
+    "......oaaao.....",
+    ".....obbbbbo....",
+    "....obbbbbbbo...",
+    "...obbbhbbbbbo..",
+    "...obbhbbGGbbo..",
+    "..obbbbbGQQGbbo.",
+    "..obbbbbGQQGbbo.",
+    "..obbbbbbGGbbbo.",
+    "..obdbbbbbbbbdo.",
+    "...oddbbbbbddo..",
+    "....oodddddoo...",
+    "................",
+]
+COUL_SAC = {'o': (52, 30, 18), 'b': (140, 88, 50), 'h': (178, 122, 74), 'd': (100, 60, 32), 'a': (230, 196, 120),
+            'c': (210, 180, 110), 'G': (250, 214, 92), 'Q': (130, 210, 240)}
+
+
+def sac():
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y, ligne in enumerate(SAC):
+        for x, ch in enumerate(ligne):
+            if ch in COUL_SAC:
+                im.putpixel((x, y), COUL_SAC[ch] + (255,))
+    return im
+
+
 if __name__ == '__main__':
     os.makedirs(SORTIE, exist_ok=True)
     orbe(False).save(os.path.join(SORTIE, 'orbe_des_liens.png'))
     orbe(True).save(os.path.join(SORTIE, 'orbe_des_liens_pleine.png'))
+    sac().save(os.path.join(SORTIE, 'sac_des_liens.png'))
     print('ok')
