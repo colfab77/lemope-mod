@@ -1552,7 +1552,6 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Fin des effets** : à la fin d'un effet d'armure ou de la potion de lune, on ne retire plus que les bonus donnés par le mod (une vraie potion de vitesse, de résistance ou de vie bue à côté reste).
 - **Robe du nécromancien** : ne donne plus **Mauvais présage** (il lançait un raid dans chaque village). Celui des anciennes versions est retiré.
 - **Pomme macabre** : avant, vie instantanée IV à chaque tick et bonus renouvelés sans fin (presque immortel ~3 minutes). Maintenant : 4 cœurs soignés, puis 100 secondes de régénération II, force II, absorption III, résistance II, vie supplémentaire II, et protection contre faiblesse, wither, lenteur, poison et faim.
-- **Fleur de l'oubli** : une seule téléportation (6 à 15 blocs). Avant, jusqu'à 12 sauts d'affilée, on se retrouvait très loin.
 - **Lait de coco (effet Playa)** : la musique ne coupe plus les sons de **tous** les joueurs du serveur, seulement de celui qui boit.
 - **Elfes de la Sylve** : ils n'apparaissent plus dans les forêts du monde normal (les créatures du mod vivent dans la dimension du mod). Les œufs d'apparition restent.
 - **Âmes supprimées** : les 5 créatures « âmes » qui sortaient à la mort des mobs, leur capture à la fiole et la potion d'âmes. Celles déjà présentes disparaissent au chargement du monde.
