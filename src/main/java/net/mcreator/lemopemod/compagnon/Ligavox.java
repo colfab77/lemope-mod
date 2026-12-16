@@ -16,6 +16,16 @@ import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.util.math.RayTraceContext;
+import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.block.CropsBlock;
+import net.minecraft.block.BlockState;
+import net.minecraftforge.common.Tags;
+import java.util.Optional;
 
 import net.mcreator.lemopemod.itemgroup.PierresMagiquesItemGroup;
 
@@ -23,10 +33,9 @@ import java.util.List;
 
 /**
  * Collier Ligavox : le systeme de communication invente par Aetheria. Il donne des ordres a tous tes compagnons.
- * - clic droit : menu des ordres (metiers, initiative, sac, tenue...) du compagnon le plus proche ;
- * - clic droit sur un de tes compagnons : son menu ;
- * - clic droit sur une creature : tes compagnons l'attaquent ;
- * - accroupi + clic droit sur un bloc : ils y vont et tiennent la position.
+ * - vise et clic droit (jusqu'a 48 blocs) : un arbre, un filon, un champ, un coffre deviennent une tache ;
+ *   une creature : ils l'attaquent ; un autre bloc : ils y vont et tiennent la position ;
+ * - clic droit sur un de tes compagnons, accroupi, ou vers le ciel : le menu (attitudes, sac, tenue...).
  */
 public class Ligavox extends Item {
 	private static Ligavox instance;
@@ -44,27 +53,90 @@ public class Ligavox extends Item {
 		return p.world.getEntitiesWithinAABB(Compagnon.class, p.getBoundingBox().grow(128, 64, 128), c -> c.isAlive() && c.isTamed() && c.isOwner(p));
 	}
 
+	/**
+	 * Clic droit : ce que le joueur vise (jusqu'a 48 blocs) devient un ordre pour ses compagnons.
+	 * Accroupi, ou en visant le vide : le menu.
+	 */
 	@Override
 	public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity p, Hand main) {
 		if (!world.isRemote)
-			CompagnonModule.ouvrirMenu((ServerPlayerEntity) p, -1);
+			viser((ServerPlayerEntity) p);
 		return ActionResult.resultSuccess(p.getHeldItem(main));
 	}
 
+	/** Sur un bloc tout proche : meme chose qu'a distance, avant que le bloc ne s'ouvre (un coffre vise reste ferme). */
 	@Override
-	public ActionResultType onItemUse(ItemUseContext ctx) {
+	public ActionResultType onItemUseFirst(ItemStack st, ItemUseContext ctx) {
 		PlayerEntity p = ctx.getPlayer();
-		if (p == null || !p.isSecondaryUseActive())
+		if (p == null)
 			return ActionResultType.PASS;
-		if (!ctx.getWorld().isRemote) {
-			BlockPos lieu = ctx.getPos().offset(ctx.getFace());
-			List<Compagnon> l = mesCompagnons(p);
-			for (Compagnon c : l)
-				c.commander((ServerPlayerEntity) p, Compagnon.ALLER, 0, lieu);
-			if (l.isEmpty())
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Le Ligavox grésille : aucun compagnon ne répond."), true);
+		if (!ctx.getWorld().isRemote)
+			viser((ServerPlayerEntity) p);
+		return ActionResultType.SUCCESS;
+	}
+
+	private static void viser(ServerPlayerEntity p) {
+		if (p.isSecondaryUseActive()) {
+			CompagnonModule.ouvrirMenu(p, -1);
+			return;
 		}
-		return ActionResultType.func_233537_a_(ctx.getWorld().isRemote);
+		Vector3d oeil = p.getEyePosition(1F);
+		Vector3d fin = oeil.add(p.getLookVec().scale(48));
+		BlockRayTraceResult bloc = p.world.rayTraceBlocks(new RayTraceContext(oeil, fin, RayTraceContext.BlockMode.OUTLINE, RayTraceContext.FluidMode.NONE, p));
+		double portee = bloc.getType() == RayTraceResult.Type.BLOCK ? bloc.getHitVec().distanceTo(oeil) : 48;
+		// une creature sur la ligne de visee, avant le bloc
+		LivingEntity vise = null;
+		double best = portee;
+		AxisAlignedBB zone = p.getBoundingBox().expand(p.getLookVec().scale(portee)).grow(1);
+		for (LivingEntity e : p.world.getEntitiesWithinAABB(LivingEntity.class, zone, e -> e != p && e.isAlive() && !e.isSpectator())) {
+			Optional<Vector3d> t = e.getBoundingBox().grow(0.3).rayTrace(oeil, fin);
+			if (t.isPresent() && t.get().distanceTo(oeil) < best) {
+				best = t.get().distanceTo(oeil);
+				vise = e;
+			}
+		}
+		if (vise instanceof Compagnon && ((Compagnon) vise).isOwner(p)) {
+			CompagnonModule.ouvrirMenu(p, vise.getEntityId());
+			return;
+		}
+		List<Compagnon> l = mesCompagnons(p);
+		if (l.isEmpty()) {
+			p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Le Ligavox grésille : aucun compagnon ne répond."), true);
+			return;
+		}
+		if (vise != null) {
+			for (Compagnon c : l)
+				c.commander(p, Compagnon.ATTAQUER, vise.getEntityId(), null);
+			return;
+		}
+		if (bloc.getType() != RayTraceResult.Type.BLOCK) {
+			CompagnonModule.ouvrirMenu(p, -1);
+			return;
+		}
+		BlockPos pos = bloc.getPos();
+		BlockState s = p.world.getBlockState(pos);
+		int tache = -1;
+		if (BlockTags.LOGS.contains(s.getBlock()))
+			tache = Memoire.BOIS;
+		else if (Tags.Blocks.ORES.contains(s.getBlock()))
+			tache = Memoire.MINE;
+		else if (s.getBlock() instanceof CropsBlock)
+			tache = Memoire.CHAMPS;
+		else if (Actions.rangement(p.world.getTileEntity(pos)))
+			tache = Compagnon.TACHE_COFFRE;
+		for (Compagnon c : l) {
+			if (tache >= 0)
+				c.commander(p, Compagnon.TACHE, tache, pos);
+			else
+				c.commander(p, Compagnon.ALLER, 0, pos.offset(bloc.getFace()));
+		}
+		marquer(p, pos);
+	}
+
+	/** Petit eclat de mana sur ce qui a ete montre. */
+	private static void marquer(ServerPlayerEntity p, BlockPos pos) {
+		((net.minecraft.world.server.ServerWorld) p.world).spawnParticle(p, net.minecraft.particles.ParticleTypes.END_ROD, true, pos.getX() + 0.5,
+				pos.getY() + 1.1, pos.getZ() + 0.5, 12, 0.25, 0.25, 0.25, 0.02);
 	}
 
 	@Override
@@ -83,8 +155,10 @@ public class Ligavox extends Item {
 
 	@Override
 	public void addInformation(ItemStack st, World w, List<ITextComponent> l, ITooltipFlag f) {
-		l.add(new StringTextComponent(TextFormatting.GRAY + "Clic droit : ordres de tes compagnons"));
-		l.add(new StringTextComponent(TextFormatting.GRAY + "Sur une créature : l'attaquer"));
-		l.add(new StringTextComponent(TextFormatting.GRAY + "Accroupi sur un bloc : y aller et tenir"));
+		l.add(new StringTextComponent(TextFormatting.GRAY + "Vise et clic droit, jusqu'à 48 blocs :"));
+		l.add(new StringTextComponent(TextFormatting.GRAY + " arbre, filon, champ : elle s'en occupe"));
+		l.add(new StringTextComponent(TextFormatting.GRAY + " coffre : elle y vide son sac"));
+		l.add(new StringTextComponent(TextFormatting.GRAY + " créature : elle l'attaque ; sol : elle y va et tient"));
+		l.add(new StringTextComponent(TextFormatting.GRAY + "Accroupi, ou vers le ciel : son menu"));
 	}
 }

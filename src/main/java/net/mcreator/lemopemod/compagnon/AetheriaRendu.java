@@ -56,6 +56,7 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 		if (e.enVoyage())
 			return;
 		super.render(e, yaw, pt, stack, buffer, light);
+		net.mcreator.lemopemod.compagnon.client.IntentionRendu.dessiner(e, stack, buffer, this.renderManager);
 	}
 
 	/** 0 et 1 : tenues de tissu ; 2 : avec l'armure de dame de cuivre. */

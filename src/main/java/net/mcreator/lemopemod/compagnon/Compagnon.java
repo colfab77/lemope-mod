@@ -32,6 +32,8 @@ import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.IPacket;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.item.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.DyeItem;
 import net.minecraft.inventory.InventoryHelper;
@@ -46,22 +48,14 @@ import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.monster.CreeperEntity;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.ai.goal.SwimGoal;
-import net.minecraft.entity.ai.goal.OwnerHurtTargetGoal;
-import net.minecraft.entity.ai.goal.OwnerHurtByTargetGoal;
 import net.minecraft.entity.ai.goal.OpenDoorGoal;
-import net.minecraft.entity.ai.goal.LookRandomlyGoal;
-import net.minecraft.entity.ai.goal.LookAtGoal;
-import net.minecraft.entity.ai.goal.HurtByTargetGoal;
 import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.entity.ai.goal.FollowOwnerGoal;
-import net.minecraft.entity.ai.goal.WaterAvoidingRandomWalkingGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.AgeableEntity;
 
-import net.mcreator.lemopemod.outils.MeleeSur;
 
 import java.util.function.Predicate;
 
@@ -75,11 +69,14 @@ import java.util.function.Predicate;
  * - en voyage : quand le maitre part sur une monture (dragon...), il se « replie » et le suit, puis reapparait
  *   quand le maitre met pied a terre.
  *
- * ORDRES (menu du collier Ligavox, ou clic droit main vide pour passer au suivant)
- * suivre, tenir une position, promenade libre, bucheronner, miner, chasser, recolter, initiative.
- * En initiative, il fait de lui-meme ce que son maitre fait le plus (voir {@link Memoire}).
+ * ATTITUDES (menu du collier Ligavox, ou clic droit main vide pour passer a la suivante)
+ * - prudente : reste collee au maitre, ne frappe que ce qui le menace (ou ce qu'il frappe) ;
+ * - equilibree (par defaut) : s'adapte a ce que fait le maitre (combat a ses cotes, coupe du bois s'il en coupe...) ;
+ * - autonome : travaille seule autour de lui (son activite favorite, apprise en le regardant), chasse les monstres ;
+ * - tenir la position : garde un point (12 blocs autour).
+ * TACHES : on lui montre quelque chose au Ligavox (arbre, filon, champ, coffre) et elle s'en occupe, puis revient.
  *
- * CERVEAU : voir {@link IA} (cibles, metiers, butin, depot dans les coffres) et {@link Metier}.
+ * CERVEAU : voir {@link Cerveau} (IA a notes, cibles, anti-coincement), {@link Actions} et {@link Metier}.
  * PROGRESSION : il gagne de l'experience (combats, travail) et des niveaux : plus de vie et de degats.
  *
  * Une sous-classe donne : son nom, ses repliques, ses objets (recrutement, reparation), ses attributs de base,
@@ -87,11 +84,14 @@ import java.util.function.Predicate;
  */
 public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	// ------------------------------------------------------------------ ordres
-	public static final byte SUIVRE = 0, TENIR = 1, LIBRE = 2, BOIS = 3, MINE = 4, CHASSE = 5, CHAMPS = 6, INITIATIVE = 7;
-	public static final String[] ORDRES = {"Me suivre", "Tenir cette position", "Promenade libre", "Bûcheronner", "Miner les filons",
-			"Chasser (viande)", "Récolter les champs", "Initiative (apprend de toi)"};
-	/** Actions du menu (en plus des ordres 0-7). */
-	public static final int VIENS = 20, SAC = 21, TENUE_SUIVANTE = 22, ATTAQUER = 23, ALLER = 24, RETIRER_ARMURE = 25;
+	public static final byte PRUDENTE = 0, EQUILIBREE = 1, AUTONOME = 2, TENIR = 3;
+	public static final String[] ORDRES = {"Prudente", "Équilibrée", "Autonome", "Tenir la position"};
+	public static final String[] AIDE_ORDRES = {"Reste collée à toi, ne frappe que ce qui te menace", "S'adapte à ce que tu fais, combat à tes côtés",
+			"Travaille seule autour de toi, chasse les monstres", "Garde ce point, lames au clair"};
+	/** Actions du menu (en plus des attitudes 0-3). */
+	public static final int VIENS = 20, SAC = 21, TENUE_SUIVANTE = 22, ATTAQUER = 23, ALLER = 24, RETIRER_ARMURE = 25, ANNULER_TACHE = 26, TACHE = 27;
+	/** Taches (montrees au Ligavox) : les metiers de la Memoire (BOIS, MINE, CHAMPS) ou un coffre a remplir. */
+	public static final int TACHE_COFFRE = 10;
 	public static final int NIVEAU_MAX = 30;
 
 	private static final DataParameter<Byte> ORDRE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BYTE);
@@ -101,6 +101,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	private static final DataParameter<Byte> TENUE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BYTE);
 	private static final DataParameter<Boolean> ARMURE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BOOLEAN);
 	private static final DataParameter<Integer> NIVEAU = EntityDataManager.createKey(Compagnon.class, DataSerializers.VARINT);
+	private static final DataParameter<Byte> INTENTION = EntityDataManager.createKey(Compagnon.class, DataSerializers.BYTE);
 
 	/** Identifiants d'animation speciale envoyes au client (setEntityState). */
 	protected static final byte ANIM_ANALYSE = 70, ANIM_SALUT = 71, ANIM_FENTE = 72, ANIM_SORT = 73;
@@ -110,7 +111,15 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	private final AnimationFactory factory = new AnimationFactory(this);
 	private BlockPos poste = null;
 	private int xp, finCombat, repos, prochainSoin, prochaineReplique, prochainOubli;
-	private boolean iaActive = true, butinNeuf;
+	private boolean iaActive = true, butinNeuf, repli;
+	/** Ce que le maitre a designe au Ligavox (attaquee en priorite). */
+	LivingEntity cibleOrdonnee;
+	private int tacheType = -1;
+	private BlockPos tacheLieu, coffre;
+	/** Ce que le maitre fait en ce moment (vu par les evenements) : habitude de la Memoire et bloc pose. */
+	private int activite = -1;
+	private long tActivite, tPose, tTache;
+	private Item blocPose;
 
 	protected Compagnon(EntityType<? extends TameableEntity> type, World world) {
 		super(type, world);
@@ -202,6 +211,25 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return 0;
 	}
 
+	/** Profil de combat : 0 (prudent) a 1 (DPS : fonce, finit les cibles, assiste le maitre en priorite). */
+	protected float agressivite() {
+		return 0.6F;
+	}
+
+	/** Ticks entre deux coups au corps a corps. */
+	protected int cadence() {
+		return 16;
+	}
+
+	/** A-t-il une attaque a distance (dans {@link #combat}) ? Alors il peut viser un creeper pres du maitre. */
+	protected boolean attaqueADistance() {
+		return false;
+	}
+
+	/** Actions en plus de celles du socle (voir {@link Actions}). */
+	protected void ajouterActions(java.util.List<Cerveau.Action> l) {
+	}
+
 	/** Animation en boucle sur un controleur a part (ex. sac lévitant) ; null = aucune. */
 	protected String animationFond() {
 		return null;
@@ -211,13 +239,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	@Override
 	protected void registerData() {
 		super.registerData();
-		this.dataManager.register(ORDRE, SUIVRE);
+		this.dataManager.register(ORDRE, EQUILIBREE);
 		this.dataManager.register(ARMEE, false);
 		this.dataManager.register(HORS_SERVICE, false);
 		this.dataManager.register(VOYAGE, false);
 		this.dataManager.register(TENUE, (byte) tenueParDefaut());
 		this.dataManager.register(ARMURE, false);
 		this.dataManager.register(NIVEAU, 0);
+		this.dataManager.register(INTENTION, (byte) 0);
 	}
 
 	public byte ordre() {
@@ -270,34 +299,117 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return 40 + 25 * niveau();
 	}
 
-	/** Le metier (habitude de la Memoire) en cours : ordre de metier, ou activite favorite en initiative. -1 = aucun. */
-	public int travailEnCours() {
-		switch (ordre()) {
-			case BOIS :
-				return Memoire.BOIS;
-			case MINE :
-				return Memoire.MINE;
-			case CHASSE :
-				return Memoire.CHASSE;
-			case CHAMPS :
-				return Memoire.CHAMPS;
-			case INITIATIVE : {
-				LivingEntity m = getOwner();
-				int f = this.memoire.favori();
-				// en initiative elle travaille autour du maitre, seulement s'il ne s'eloigne pas
-				return m != null && getDistanceSq(m) < 16 * 16 && f != Memoire.COMBAT ? f : -1;
-			}
+	// ====================================================================== intention, taches, ce que fait le maitre
+	public int intention() {
+		return Math.max(0, Math.min(Cerveau.ICONES.length - 1, this.dataManager.get(INTENTION)));
+	}
+
+	void intention(byte i) {
+		if (this.dataManager.get(INTENTION) != i)
+			this.dataManager.set(INTENTION, i);
+	}
+
+	public boolean aUneTache() {
+		return this.tacheType >= 0 && this.tacheLieu != null;
+	}
+
+	public int tache() {
+		return aUneTache() ? this.tacheType : -1;
+	}
+
+	public BlockPos lieuTache() {
+		return this.tacheLieu;
+	}
+
+	public String nomTache() {
+		switch (tache()) {
+			case Memoire.BOIS :
+				return "couper cet arbre et ceux d'à côté";
+			case Memoire.MINE :
+				return "miner ce filon";
+			case Memoire.CHAMPS :
+				return "récolter ce champ";
+			case TACHE_COFFRE :
+				return "vider son sac dans ce coffre";
 			default :
-				return -1;
+				return "aucune";
 		}
 	}
 
-	/** Centre de la zone de travail : le poste pour un ordre de metier, le maitre en initiative. */
-	public BlockPos centreDeTravail() {
-		LivingEntity m = getOwner();
-		if (ordre() == INITIATIVE && m != null)
-			return m.getPosition();
-		return this.poste != null ? this.poste : getPosition();
+	void finirTache(String cle) {
+		this.tacheType = -1;
+		this.tacheLieu = null;
+		if (cle != null)
+			dire(cle);
+	}
+
+	BlockPos coffre() {
+		return this.coffre;
+	}
+
+	void memoriserCoffre(BlockPos p) {
+		this.coffre = p.toImmutable();
+	}
+
+	boolean enRepli() {
+		return this.repli;
+	}
+
+	void repli(boolean r) {
+		this.repli = r;
+	}
+
+	/** Le maitre vient de casser un bloc d'un metier (appele par {@link CompagnonEvenements}). */
+	void maitreTravaille(int habitude) {
+		this.activite = habitude;
+		this.tActivite = this.world.getGameTime();
+	}
+
+	void maitrePose(Item i) {
+		this.blocPose = i;
+		this.tPose = this.world.getGameTime();
+	}
+
+	/** Le metier que le maitre pratique en ce moment (dans les 15 dernieres secondes), -1 sinon. */
+	int activiteRecente() {
+		return this.world.getGameTime() - this.tActivite < 300 ? this.activite : -1;
+	}
+
+	Item blocPoseRecemment() {
+		return this.world.getGameTime() - this.tPose < 200 ? this.blocPose : null;
+	}
+
+	/** Ce qu'elle garde dans son sac au lieu de le deposer (torches pour eclairer). */
+	static boolean outilDeTravail(ItemStack st) {
+		return st.getItem() == Items.TORCH;
+	}
+
+	public boolean sacVide() {
+		for (int i = 0; i < this.sac.getSizeInventory(); i++) {
+			ItemStack st = this.sac.getStackInSlot(i);
+			if (!st.isEmpty() && !outilDeTravail(st))
+				return false;
+		}
+		return true;
+	}
+
+	/** Teleportation discrete (eclair de mana) a 2-4 blocs d'un point, sur un sol sur. */
+	public boolean teleporterPres(BlockPos b) {
+		for (int i = 0; i < 16; i++) {
+			int dx = this.rand.nextInt(7) - 3, dz = this.rand.nextInt(7) - 3, dy = this.rand.nextInt(3) - 1;
+			if (Math.abs(dx) < 2 && Math.abs(dz) < 2)
+				continue;
+			BlockPos p = b.add(dx, dy, dz);
+			if (!Cerveau.posable(this, p))
+				continue;
+			Cerveau.lueur(this, getPosX(), getPosY(), getPosZ());
+			setLocationAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, this.rotationYaw, this.rotationPitch);
+			getNavigator().clearPath();
+			Cerveau.lueur(this, getPosX(), getPosY(), getPosZ());
+			this.world.playSound(null, p, SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.NEUTRAL, 0.4F, 1.6F);
+			return true;
+		}
+		return false;
 	}
 
 	/** En ordre Tenir, elle ne poursuit pas au-dela de 12 blocs de son poste. */
@@ -331,58 +443,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new SwimGoal(this));
-		this.goalSelector.addGoal(1, new IA.Reculer(this));
-		this.goalSelector.addGoal(2, new MeleeSur(this, 1.25, true) {
-			@Override
-			public boolean shouldExecute() {
-				return !(getAttackTarget() instanceof CreeperEntity) && super.shouldExecute();
-			}
-
-			@Override
-			public boolean shouldContinueExecuting() {
-				return !(getAttackTarget() instanceof CreeperEntity) && super.shouldContinueExecuting();
-			}
-
-			@Override
-			protected double getAttackReachSqr(LivingEntity t) {
-				return 4.0 + t.getWidth() * t.getWidth() + porteeBonus();
-			}
-		});
-		this.goalSelector.addGoal(3, new IA.Deposer(this));
-		this.goalSelector.addGoal(4, new IA.Ramasser(this));
-		this.goalSelector.addGoal(5, new IA.Travail(this));
-		this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.15, 6.0F, 2.5F, false) {
-			@Override
-			public boolean shouldExecute() {
-				return suitLeMaitre() && super.shouldExecute();
-			}
-
-			@Override
-			public boolean shouldContinueExecuting() {
-				return suitLeMaitre() && super.shouldContinueExecuting();
-			}
-		});
-		this.goalSelector.addGoal(7, new IA.Poste(this));
-		this.goalSelector.addGoal(8, new OpenDoorGoal(this, true));
-		this.goalSelector.addGoal(9, new WaterAvoidingRandomWalkingGoal(this, 0.8) {
-			@Override
-			public boolean shouldExecute() {
-				return actif() && ordre() == LIBRE && super.shouldExecute();
-			}
-		});
-		this.goalSelector.addGoal(10, new LookAtGoal(this, PlayerEntity.class, 8.0F));
-		this.goalSelector.addGoal(11, new LookRandomlyGoal(this));
-
-		this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
-		this.targetSelector.addGoal(3, new HurtByTargetGoal(this, PlayerEntity.class));
-		this.targetSelector.addGoal(4, new IA.Menace(this));
-		this.targetSelector.addGoal(5, new IA.Chasse(this));
-	}
-
-	private boolean suitLeMaitre() {
-		byte o = ordre();
-		return actif() && (o == SUIVRE || o == INITIATIVE && travailEnCours() < 0);
+		this.goalSelector.addGoal(1, new Cerveau(this));
+		this.goalSelector.addGoal(2, new OpenDoorGoal(this, true));
 	}
 
 	@Override
@@ -430,7 +492,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		if (enVoyage())
 			return;
 		LivingEntity cible = getAttackTarget();
-		if (cible != null && (!cible.isAlive() || getDistanceSq(cible) > 40 * 40 || !dansSaZone(cible))) {
+		if (cible != null && (!cible.isAlive() || getDistanceSq(cible) > 40 * 40 || !dansSaZone(cible) && cible != this.cibleOrdonnee)) {
 			setAttackTarget(null);
 			cible = null;
 		}
@@ -449,6 +511,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			this.memoire.oublier();
 			this.prochainOubli = this.ticksExisted + 1200;
 		}
+		// une tache qui ne peut plus avancer (sac plein sans coffre) ou qui dure trop (5 min) s'arrete
+		if (aUneTache() && this.ticksExisted % 100 == 0) {
+			boolean coffreOk = this.coffre != null && Actions.rangement(this.world.getTileEntity(this.coffre));
+			if (sacPlein() && !coffreOk)
+				finirTache("plein");
+			else if (this.world.getGameTime() - this.tTache > 6000)
+				finirTache("fini");
+		}
 		if (maitre == null)
 			return;
 		// maitre en danger : pouvoir d'aide (plus tot si elle a appris qu'il prend des risques)
@@ -459,7 +529,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			this.prochainSoin = this.ticksExisted + 1200;
 		}
 		// rend le butin quand le maitre est tout pres (sauf pendant un metier : elle le garde pour le coffre)
-		if (this.butinNeuf && this.ticksExisted % 20 == 0 && maitre instanceof PlayerEntity && travailEnCours() < 0
+		if (this.butinNeuf && this.ticksExisted % 20 == 0 && maitre instanceof PlayerEntity && !aUneTache() && ordre() != AUTONOME
 				&& getDistanceSq(maitre) < 3.5 * 3.5)
 			rendreButin((PlayerEntity) maitre);
 		if (this.ticksExisted >= this.prochaineReplique) {
@@ -731,7 +801,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		}
 		if (st.isEmpty()) {
 			if (!client)
-				commander((ServerPlayerEntity) joueur, (ordre() + 1) % 3, 0, null);
+				commander((ServerPlayerEntity) joueur, (ordre() + 1) % 3, 0, null); // les trois attitudes
 			return ActionResultType.func_233537_a_(client);
 		}
 		return ActionResultType.PASS;
@@ -741,7 +811,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		if (!joueur.abilities.isCreativeMode)
 			st.shrink(1);
 		setTamedBy(joueur);
-		this.dataManager.set(ORDRE, SUIVRE);
+		this.dataManager.set(ORDRE, EQUILIBREE);
 		appliquerNiveau();
 		setHealth(getMaxHealth());
 		this.world.setEntityState(this, (byte) 7);
@@ -756,9 +826,9 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	/**
 	 * Point d'entree de tous les ordres (clic, menu du Ligavox, reseau). Verifie que le joueur est bien son maitre.
 	 *
-	 * @param action un ordre (0-7) ou une action (VIENS, SAC, TENUE_SUIVANTE, ATTAQUER, ALLER)
-	 * @param cible  pour ATTAQUER : id de l'entite visee
-	 * @param lieu   pour ALLER : le bloc vise
+	 * @param action une attitude (0-3) ou une action (VIENS, SAC, TENUE_SUIVANTE, ATTAQUER, ALLER, TACHE...)
+	 * @param cible  pour ATTAQUER : id de l'entite visee ; pour TACHE : le type de tache
+	 * @param lieu   pour ALLER et TACHE : le bloc vise
 	 */
 	public void commander(ServerPlayerEntity joueur, int action, int cible, BlockPos lieu) {
 		if (!isTamed() || !isOwner(joueur) || horsService())
@@ -767,18 +837,23 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			byte o = (byte) action;
 			this.dataManager.set(ORDRE, o);
 			setAttackTarget(null);
+			this.cibleOrdonnee = null;
 			getNavigator().clearPath();
-			this.poste = o == SUIVRE || o == INITIATIVE || o == LIBRE ? null : getPosition();
-			dire(new String[]{"suivre", "tenir", "libre", "bois", "mine", "chasse", "champs", "initiative"}[o]);
-			if (o == TENIR || o == INITIATIVE)
+			finirTache(null);
+			this.poste = o == TENIR ? getPosition() : null;
+			dire(new String[]{"prudente", "equilibree", "autonome", "tenir"}[o]);
+			if (o == TENIR || o == AUTONOME)
 				jouer(ANIM_ANALYSE);
 			return;
 		}
 		switch (action) {
 			case VIENS :
-				this.dataManager.set(ORDRE, SUIVRE);
+				if (ordre() == TENIR)
+					this.dataManager.set(ORDRE, EQUILIBREE);
 				this.poste = null;
+				finirTache(null);
 				setAttackTarget(null);
+				this.cibleOrdonnee = null;
 				if (getDistanceSq(joueur) > 20 * 20 && !enVoyage()) {
 					Vector3d v = joueur.getLookVec();
 					setPositionAndUpdate(joueur.getPosX() - v.x * 2, joueur.getPosY(), joueur.getPosZ() - v.z * 2);
@@ -815,6 +890,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			case ATTAQUER : {
 				Entity e = this.world.getEntityByID(cible);
 				if (e instanceof LivingEntity && e != joueur && e != this && e.isAlive() && canAttack((LivingEntity) e)) {
+					this.cibleOrdonnee = (LivingEntity) e;
 					setAttackTarget((LivingEntity) e);
 					dire("cible");
 				}
@@ -824,9 +900,40 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				if (lieu != null) {
 					this.dataManager.set(ORDRE, TENIR);
 					this.poste = lieu;
+					finirTache(null);
 					setAttackTarget(null);
 					getNavigator().tryMoveToXYZ(lieu.getX() + 0.5, lieu.getY(), lieu.getZ() + 0.5, 1.15);
 					dire("aller");
+				}
+				break;
+			case ANNULER_TACHE :
+				if (aUneTache()) {
+					finirTache(null);
+					getNavigator().clearPath();
+					dire("viens");
+				}
+				break;
+			case TACHE :
+				if (lieu != null && (cible == Memoire.BOIS || cible == Memoire.MINE || cible == Memoire.CHAMPS || cible == TACHE_COFFRE)) {
+					if (cible == TACHE_COFFRE && sacVide()) {
+						// sac vide : elle retient juste ce coffre pour plus tard
+						this.coffre = lieu.toImmutable();
+						dire("coffre");
+						break;
+					}
+					this.tacheType = cible;
+					this.tacheLieu = lieu.toImmutable();
+					this.tTache = this.world.getGameTime();
+					if (ordre() == TENIR) {
+						this.dataManager.set(ORDRE, EQUILIBREE);
+						this.poste = null;
+					}
+					if (cible == TACHE_COFFRE)
+						this.coffre = this.tacheLieu;
+					setAttackTarget(null);
+					getNavigator().clearPath();
+					jouer(ANIM_ANALYSE);
+					dire(cible == Memoire.BOIS ? "bois" : cible == Memoire.MINE ? "mine" : cible == Memoire.CHAMPS ? "champs" : "coffre");
 				}
 				break;
 			default :
@@ -841,11 +948,11 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		sb.append("   Niveau ").append(niveau());
 		if (niveau() < NIVEAU_MAX)
 			sb.append(" (").append(this.xp).append(" / ").append(xpPourNiveau()).append(" xp)");
-		sb.append('\n').append("Ordre : ").append(ORDRES[ordre()]);
-		int t = travailEnCours();
-		if (ordre() == INITIATIVE)
-			sb.append(t >= 0 ? " -> " + Memoire.NOMS[t] : " -> vous suit et vous protège");
-		sb.append('\n').append("Sac : ").append(Math.round(remplissage() * 100)).append(" %   Tenue : ").append(armure() ? "armure" : nomTenue(tenue()));
+		sb.append('\n').append("Attitude : ").append(ORDRES[ordre()]).append("   En ce moment : ").append(Cerveau.NOMS_INTENTION[intention()]);
+		if (aUneTache())
+			sb.append('\n').append("Tâche : ").append(nomTache());
+		else
+			sb.append('\n').append("Sac : ").append(Math.round(remplissage() * 100)).append(" %   Tenue : ").append(armure() ? "armure" : nomTenue(tenue()));
 		sb.append('\n').append("J'ai observé : ").append(this.memoire.resume());
 		return sb.toString();
 	}
@@ -854,7 +961,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public void observer(int habitude, float n) {
 		int avant = this.memoire.favori();
 		this.memoire.observer(habitude, n);
-		if (ordre() == INITIATIVE && this.memoire.favori() != avant && this.memoire.favori() >= 0)
+		if (ordre() == AUTONOME && this.memoire.favori() != avant && this.memoire.favori() >= 0)
 			dire("apprend");
 	}
 
@@ -876,6 +983,13 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		nbt.putBoolean("HorsService", horsService());
 		nbt.putByte("Tenue", (byte) tenue());
 		nbt.putBoolean("Armure", armure());
+		nbt.putInt("Cerveau", 2);
+		if (aUneTache()) {
+			nbt.putInt("TacheType", this.tacheType);
+			nbt.putLong("TacheLieu", this.tacheLieu.toLong());
+		}
+		if (this.coffre != null)
+			nbt.putLong("Coffre", this.coffre.toLong());
 		nbt.putInt("Niveau", niveau());
 		nbt.putInt("Xp", this.xp);
 		nbt.put("Memoire", this.memoire.ecrire());
@@ -900,7 +1014,20 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
-		this.dataManager.set(ORDRE, (byte) Math.max(0, Math.min(ORDRES.length - 1, nbt.getByte("Ordre"))));
+		byte o = nbt.getByte("Ordre");
+		if (nbt.getInt("Cerveau") < 2) {
+			// ancien cerveau (8 ordres) : suivre, tenir, libre, 4 metiers, initiative
+			byte[] conv = {EQUILIBREE, TENIR, AUTONOME, AUTONOME, AUTONOME, AUTONOME, AUTONOME, EQUILIBREE};
+			o = o >= 0 && o < conv.length ? conv[o] : EQUILIBREE;
+		}
+		this.dataManager.set(ORDRE, (byte) Math.max(0, Math.min(ORDRES.length - 1, o)));
+		if (nbt.contains("TacheType")) {
+			this.tacheType = nbt.getInt("TacheType");
+			this.tacheLieu = BlockPos.fromLong(nbt.getLong("TacheLieu"));
+			this.tTache = this.world.getGameTime();
+		}
+		if (nbt.contains("Coffre"))
+			this.coffre = BlockPos.fromLong(nbt.getLong("Coffre"));
 		if (nbt.contains("Tenue"))
 			this.dataManager.set(TENUE, nbt.getByte("Tenue"));
 		if (nbt.contains("Armure"))

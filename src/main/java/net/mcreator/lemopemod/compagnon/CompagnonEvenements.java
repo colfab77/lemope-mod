@@ -22,6 +22,12 @@ import net.minecraft.block.BlockState;
  */
 @Mod.EventBusSubscriber
 public class CompagnonEvenements {
+	private static java.util.List<Compagnon> siens(PlayerEntity p) {
+		if (p == null || p instanceof FakePlayer || p.world.isRemote)
+			return java.util.Collections.emptyList();
+		return p.world.getEntitiesWithinAABB(Compagnon.class, p.getBoundingBox().grow(48, 24, 48), c -> c.isAlive() && c.isTamed() && c.isOwner(p));
+	}
+
 	private static void observer(PlayerEntity p, int habitude, float n) {
 		if (p == null || p instanceof FakePlayer || p.world.isRemote)
 			return;
@@ -40,8 +46,23 @@ public class CompagnonEvenements {
 			h = Memoire.MINE;
 		else if (s.getBlock() instanceof CropsBlock)
 			h = Memoire.CHAMPS;
-		if (h >= 0)
+		if (h >= 0) {
 			observer(e.getPlayer(), h, 1F);
+			for (Compagnon c : siens(e.getPlayer()))
+				c.maitreTravaille(h);
+		}
+	}
+
+	/** Le maitre construit : ses compagnons (attitude equilibree) lui apportent ce bloc s'ils en ont. */
+	@SubscribeEvent
+	public static void blocPose(BlockEvent.EntityPlaceEvent e) {
+		if (!(e.getEntity() instanceof PlayerEntity))
+			return;
+		net.minecraft.item.Item i = e.getPlacedBlock().getBlock().asItem();
+		if (i == net.minecraft.item.Items.AIR)
+			return;
+		for (Compagnon c : siens((PlayerEntity) e.getEntity()))
+			c.maitrePose(i);
 	}
 
 	@SubscribeEvent
