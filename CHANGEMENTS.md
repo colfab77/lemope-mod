@@ -1507,3 +1507,12 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
 - **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
 - **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.
+
+## Orbe des liens : emmener familiers et montures dans les autres dimensions (retour du 16 décembre)
+
+- Nouvel objet **Orbe des liens** (onglet Créatures). Recette : une laisse en haut, verre + perle de l'Ender + verre au milieu, un lingot d'or en bas (donne 2 orbes).
+- **Clic droit avec l'orbe vide sur un de tes familiers ou une de tes montures** (bête apprivoisée, cheval, dragon, monture de rat, papillon, invocation de nécromancie, Aetheria…) : il entre dans l'orbe. Il garde sa vie, son nom, sa selle, ses sacoches et son équipement.
+- **Clic droit avec l'orbe habitée** sur un bloc : il ressort là, dans n'importe quelle dimension. En l'air, il sort à deux pas devant toi. L'orbe vide revient dans ta main.
+- Une orbe habitée posée au sol ne disparaît jamais et ne brûle pas (lave, feu, cactus).
+- Impossible de prendre le familier d'un autre joueur, ni une monture sur laquelle quelqu'un est assis.
+- Livre : deux pages dans « Compagnons et montures ».
