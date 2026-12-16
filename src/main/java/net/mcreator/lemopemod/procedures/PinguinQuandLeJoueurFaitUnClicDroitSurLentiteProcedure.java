@@ -72,7 +72,7 @@ public class PinguinQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 			if (entity instanceof PinguinEntity.CustomEntity) {
 				((PinguinEntity.CustomEntity) entity).animationprocedure = "mange";
 			}
-			if (MathHelper.nextInt(new Random(), 1, 5) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5) == 1) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(OeufpinguinBlock.block));
 					entityToSpawn.setPickupDelay((int) 10);

@@ -51,7 +51,7 @@ public class ZonedemaledictionmecromancieQuandUneEntiteMarcheSurLeBlocProcedure 
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity sourceentity = (Entity) dependencies.get("sourceentity");
-		if (MathHelper.nextInt(new Random(), 1, 2) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 2) == 1) {
 			if (((Entity) world
 					.getEntitiesWithinAABB(MobEntity.class,
 							new AxisAlignedBB(x - (3 / 2d), y - (3 / 2d), z - (3 / 2d), x + (3 / 2d), y + (3 / 2d), z + (3 / 2d)), null)

@@ -1546,6 +1546,10 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Un cadre **rouge** en chevauche un autre. La barre d'objets et le viseur sont tracés en pointillé pour se repérer.
 - Les places sont gardées dans `config/lemopemodv2-hud.properties` et suivent la taille de la fenêtre.
 
+## Papillons géants : pose de selle corrigée (audit du 16 décembre)
+
+- Quand on met une selle, le papillon sellé revient toujours au bon joueur (avant, le jeu prenait « le papillon sellé le plus proche », qui pouvait être celui d'un autre).
+- Il garde maintenant son nom et ses points de vie (la couleur était déjà gardée).
 ## Œufs et croissance des dragons légendaires (retour du 16 décembre)
 
 - **10 vrais œufs** (feu, glace, acier, jungle, dunes, eau, vouivre, wyverne, sable, simoun), dans l'onglet Dragons. Un dragon légendaire **sauvage adulte** vaincu laisse son œuf (les nids viendront avec les biomes).

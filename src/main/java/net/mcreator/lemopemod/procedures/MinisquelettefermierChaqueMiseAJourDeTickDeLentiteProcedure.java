@@ -44,7 +44,7 @@ public class MinisquelettefermierChaqueMiseAJourDeTickDeLentiteProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if (MathHelper.nextInt(new Random(), 1, 40) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 40) == 1) {
 			if ((world.getBlockState(new BlockPos(x, y - 0.8, z))).getBlock() == Blocks.GRASS_BLOCK
 					|| (world.getBlockState(new BlockPos(x, y - 0.8, z))).getBlock() == Blocks.DIRT) {
 				{

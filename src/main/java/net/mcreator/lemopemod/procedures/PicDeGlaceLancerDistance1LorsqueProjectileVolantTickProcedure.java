@@ -38,11 +38,11 @@ public class PicDeGlaceLancerDistance1LorsqueProjectileVolantTickProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		if (world.getBlockState(new BlockPos(x, y - 0.8, z)).isSolid() == true) {
-			if (MathHelper.nextDouble(new Random(), 1, 10) < 2) {
+			if (MathHelper.nextDouble(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) < 2) {
 				world.setBlockState(new BlockPos(x, y, z), PicdeglaceBlock.block.getDefaultState(), 3);
 			}
 		} else if (world.getBlockState(new BlockPos(x, y - 1.8, z)).isSolid() == true) {
-			if (MathHelper.nextDouble(new Random(), 1, 10) < 2) {
+			if (MathHelper.nextDouble(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) < 2) {
 				world.setBlockState(new BlockPos(x, y - 0.8, z), PicdeglaceBlock.block.getDefaultState(), 3);
 			}
 		}

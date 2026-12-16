@@ -19,7 +19,7 @@ public class ApzChaqueMiseAJourDeTickDeLentiteProcedure {
 		Entity entity = (Entity) dependencies.get("entity");
 		double azerty = 0;
 		if (!entity.getPersistentData().getBoolean("Logique")) {
-			azerty = (MathHelper.nextInt(new Random(), 1, 4));
+			azerty = (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 4));
 			if (azerty == 1) {
 				entity.getPersistentData().putString("Papillon", "texture_apz");
 				entity.getPersistentData().putBoolean("Logique", (true));

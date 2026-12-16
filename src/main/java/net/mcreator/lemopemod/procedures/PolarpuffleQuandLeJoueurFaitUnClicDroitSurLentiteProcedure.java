@@ -79,27 +79,27 @@ public class PolarpuffleQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 					((PolarpuffleEntity.CustomEntity) entity).animationprocedure = "mange_air";
 				}
 			}
-			if (MathHelper.nextInt(new Random(), 1, 10) == 1) {
-				for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 1, 3)); index0++) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 1) {
+				for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 3)); index0++) {
 					if (world instanceof World && !world.isRemote()) {
 						ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Items.IRON_INGOT));
 						entityToSpawn.setPickupDelay((int) 10);
 						world.addEntity(entityToSpawn);
 					}
 				}
-			} else if (MathHelper.nextInt(new Random(), 1, 10) == 2) {
+			} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 2) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Blocks.AIR));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
-			} else if (MathHelper.nextInt(new Random(), 1, 10) == 3) {
+			} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 3) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Blocks.AIR));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
-			} else if (MathHelper.nextInt(new Random(), 1, 10) == 4) {
+			} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 4) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(ElexirederesurectionItem.block));
 					entityToSpawn.setPickupDelay((int) 10);

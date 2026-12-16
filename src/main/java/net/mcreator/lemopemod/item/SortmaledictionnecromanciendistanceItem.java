@@ -221,7 +221,7 @@ public class SortmaledictionnecromanciendistanceItem extends Lemopemodv2ModEleme
 		double z = entity.getPosZ();
 		entity.world.playSound((PlayerEntity) null, (double) x, (double) y, (double) z,
 				(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.arrow.shoot")),
-				SoundCategory.PLAYERS, 1, 1f / (new Random().nextFloat() * 0.5f + 1));
+				SoundCategory.PLAYERS, 1, 1f / (java.util.concurrent.ThreadLocalRandom.current().nextFloat() * 0.5f + 1));
 		return entityarrow;
 	}
 }

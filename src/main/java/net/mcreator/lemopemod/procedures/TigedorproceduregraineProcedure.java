@@ -90,7 +90,7 @@ public class TigedorproceduregraineProcedure {
 				((PlayerEntity) entity).inventory.func_234564_a_(p -> _stktoremove.getItem() == p.getItem(), (int) 1,
 						((PlayerEntity) entity).container.func_234641_j_());
 			}
-			if (MathHelper.nextInt(new Random(), 1, 100) <= 2) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 100) <= 2) {
 				world.setBlockState(new BlockPos(x, y + 1, z), Tigedorphase0Block.block.getDefaultState(), 3);
 			}
 		}

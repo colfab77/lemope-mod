@@ -243,7 +243,7 @@ public class ProcedurealambicProcedure {
 						}
 					}
 				}
-				if (1 == MathHelper.nextInt(new Random(), 1, 2)) {
+				if (1 == MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 2)) {
 					if (entity instanceof PlayerEntity) {
 						Container _current = ((PlayerEntity) entity).openContainer;
 						if (_current instanceof Supplier) {
@@ -711,7 +711,7 @@ public class ProcedurealambicProcedure {
 									}
 									return 0;
 								}
-							}.getAmount((int) (3)) + MathHelper.nextInt(new Random(), 0, 2)));
+							}.getAmount((int) (3)) + MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 0, 2)));
 							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (3)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}
@@ -906,7 +906,7 @@ public class ProcedurealambicProcedure {
 									}
 									return 0;
 								}
-							}.getAmount((int) (3)) + MathHelper.nextInt(new Random(), 0, 1)));
+							}.getAmount((int) (3)) + MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 0, 1)));
 							net.mcreator.lemopemod.SlotSur.get((Map) invobj, (int) (3)).putStack(_setstack);
 							_current.detectAndSendChanges();
 						}

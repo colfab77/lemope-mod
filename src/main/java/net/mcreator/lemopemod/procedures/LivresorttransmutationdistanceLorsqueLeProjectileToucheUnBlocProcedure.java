@@ -74,7 +74,7 @@ public class LivresorttransmutationdistanceLorsqueLeProjectileToucheUnBlocProced
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-			if (MathHelper.nextInt(new Random(), 1, 10) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 1) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(SangtereitemItem.block));
 					entityToSpawn.setPickupDelay((int) 10);
@@ -93,7 +93,7 @@ public class LivresorttransmutationdistanceLorsqueLeProjectileToucheUnBlocProced
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-			if (MathHelper.nextInt(new Random(), 1, 10) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 1) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(SangtereitemItem.block));
 					entityToSpawn.setPickupDelay((int) 10);
@@ -112,7 +112,7 @@ public class LivresorttransmutationdistanceLorsqueLeProjectileToucheUnBlocProced
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-			if (MathHelper.nextInt(new Random(), 1, 10) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 1) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(SangtereitemItem.block));
 					entityToSpawn.setPickupDelay((int) 10);

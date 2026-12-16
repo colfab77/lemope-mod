@@ -40,14 +40,14 @@ public class MoutonVerdoyantQuandLentiteMeurtProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 1, 3)); index0++) {
+		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 3)); index0++) {
 			if (world instanceof World && !world.isRemote()) {
 				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Items.MUTTON));
 				entityToSpawn.setPickupDelay((int) 10);
 				world.addEntity(entityToSpawn);
 			}
 		}
-		for (int index1 = 0; index1 < (int) (MathHelper.nextInt(new Random(), 1, 3)); index1++) {
+		for (int index1 = 0; index1 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 3)); index1++) {
 			if (world instanceof World && !world.isRemote()) {
 				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LaineverdoyanteBlock.block));
 				entityToSpawn.setPickupDelay((int) 10);
