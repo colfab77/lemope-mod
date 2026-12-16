@@ -370,13 +370,13 @@
         ],
         [
           "rizseed",
-          "bouteillevide",
+          "minecraft:glass_bottle",
           "->",
           "sake"
         ],
         [
           "grainepicenlie",
-          "minecraft:glass",
+          "minecraft:glass_bottle",
           "->",
           "caffetdepicenlie"
         ],
@@ -399,19 +399,19 @@
       "recettes": [
         [
           "fleuredelunefruit",
-          "minecraft:glass",
+          "minecraft:glass_bottle",
           "->",
           "potiondefleurdelune"
         ],
         [
           "fleurdeloublie",
-          "minecraft:glass",
+          "minecraft:glass_bottle",
           "->",
           "potiondefleursdeloublie"
         ],
         [
           "feuilleplantain",
-          "fiolevide",
+          "minecraft:glass_bottle",
           "->",
           "essencedeplantain"
         ]
