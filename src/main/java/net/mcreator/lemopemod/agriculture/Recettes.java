@@ -68,9 +68,9 @@ public final class Recettes {
 	public static final int[] COULEURS_ESSENCES = {0xFF5AD06A, 0xFFFF6A2A, 0xFF8AD8FF, 0xFFB45CFF, 0xFF5A3A7A, 0xFF3A8FE8, 0xFFCFF2EA,
 			0xFFA07A4E, 0xFFFFE070};
 
-	/** Une fiole vide : la bouteille en verre de Minecraft ou la fiole vide du mod. */
+	/** Une fiole vide : la bouteille en verre de Minecraft (la fiole et la bouteille vides du mod sont retirees). */
 	public static boolean fiole(ItemStack s) {
-		return !s.isEmpty() && (s.getItem() == net.minecraft.item.Items.GLASS_BOTTLE || "fiolevide".equals(id(s.getItem())));
+		return !s.isEmpty() && s.getItem() == net.minecraft.item.Items.GLASS_BOTTLE;
 	}
 
 	/**
