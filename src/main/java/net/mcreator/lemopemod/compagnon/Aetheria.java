@@ -125,6 +125,22 @@ public class Aetheria extends Compagnon {
 		return 8;
 	}
 
+	// profil : DPS (elle fonce, assiste son maitre, achève les cibles), frappe vite, a un trait de mana
+	@Override
+	protected float agressivite() {
+		return 1.0F;
+	}
+
+	@Override
+	protected int cadence() {
+		return 11;
+	}
+
+	@Override
+	protected boolean attaqueADistance() {
+		return true;
+	}
+
 	@Override
 	protected String animationFond() {
 		return "sac_flotte";
@@ -150,14 +166,21 @@ public class Aetheria extends Compagnon {
 			{"recrue", "Réactivation terminée. Je suis Aetheria. Vous me semblez... perfectible. Je vous suivrai. Prenez ce Ligavox : il me transmet vos ordres.",
 					"Transfert de mana reçu. Systèmes en ligne. Vous serez donc mon nouveau maître. Gardez ce Ligavox sur vous."},
 			{"inerte", "Elle ne bouge pas. Son cœur de mana est éteint... une pièce de l'Empereur des squelettes pourrait le ranimer."},
-			{"suivre", "Je vous suis. Tâchez de ne pas tomber dans un trou.", "Bien. Je reste à deux pas derrière vous."},
+			{"prudente", "Je reste à vos côtés. Rien ne vous touchera.", "Mode escorte. Je ne frappe que ce qui vous menace."},
+			{"equilibree", "Je m'adapte à vous. Battez-vous, je frappe ; travaillez, je travaille.",
+					"Mode équilibré. Je vous suis et je complète ce que vous faites."},
+			{"autonome", "Autonomie accordée. Je travaille autour de vous et j'élimine les nuisibles.",
+					"Enfin. Je sais parfaitement quoi faire sans instructions."},
 			{"tenir", "Je tiens cette position. Rien ne passe.", "Zone analysée. Je la garde, lames au clair."},
-			{"libre", "Bien. Je vais inspecter les environs.", "Temps libre accordé. J'en ferai un usage rationnel."},
-			{"bois", "Abattage. Je replanterai, la forêt n'est pas inépuisable.", "Des arbres. Quelle tâche passionnante."},
-			{"mine", "Je cherche les filons visibles. Mes iris voient le minerai.", "Extraction en cours. Je range tout dans mon sac."},
+			{"bois", "Cet arbre ? Abattage. Je replanterai, la forêt n'est pas inépuisable.", "Des arbres. Quelle tâche passionnante."},
+			{"mine", "Filon repéré. Je l'extrais jusqu'au dernier fragment.", "Extraction en cours. Je range tout dans mon sac."},
+			{"coffre", "Ce coffre ? J'y range mon sac. Et je m'en souviendrai.", "Coffre enregistré. Dépôt en cours."},
+			{"fini", "Tâche terminée. Je reviens.", "Plus rien à faire ici. Je vous rejoins."},
+			{"eclaire", "Il fait noir. Je pose une torche, vous trébuchiez.", "Éclairage installé. Les monstres apprécieront moins."},
+			{"donne", "Tenez, vos blocs. J'en avais dans mon sac.", "Vous en manquiez. Je l'avais calculé."},
+			{"repli", "Dommages lourds. Je me replie pour me réparer.", "Intégrité basse. Couvrez-moi dix secondes."},
 			{"chasse", "Chasse. J'en laisse toujours deux de chaque espèce : c'est de la gestion.", "Ravitaillement en viande, entendu."},
-			{"champs", "Je récolte ce qui est mûr et je replante.", "Agriculture. Au moins, les carottes ne discutent pas."},
-			{"initiative", "Je vous observe et je m'adapte. Faites comme d'habitude.", "Mode initiative. Je ferai ce que vous faites le plus."},
+			{"champs", "Ce champ ? Je récolte ce qui est mûr et je replante.", "Agriculture. Au moins, les carottes ne discutent pas."},
 			{"apprend", "J'ai compris votre façon de jouer. Je m'y mets.", "Analyse comportementale terminée. J'adapte ma tâche."},
 			{"combat", "Cible analysée. Jointures exposées.", "Menace détectée. Je m'en charge.", "Structure fragile. Ce sera bref."},
 			{"cible", "Cible désignée. Elle ne le restera pas longtemps.", "Compris. J'élimine."},

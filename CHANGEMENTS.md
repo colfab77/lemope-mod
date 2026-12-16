@@ -1538,3 +1538,29 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - Elles doublaient la **fiole en verre** de Minecraft. Partout où elles servaient, c'est maintenant la fiole en verre : essence de plantain (recette et ancien alambic), saké de l'ancien alambic, cuve de brassage. L'essence de plantain bue rend une fiole en verre.
 - Celles qui restaient dans un coffre disparaissent au chargement du monde.
+
+## Compagnons : nouveau cerveau « second joueur » (réponse du 16 décembre)
+
+Aetheria (et tous les futurs compagnons) a un nouveau cerveau, comme les coéquipiers des grands jeux :
+une **IA à notes**. Quatre fois par seconde elle note chaque action possible et fait la meilleure.
+
+- **3 attitudes au lieu de 8 modes** (+ Tenir la position) :
+  **Prudente** (reste collée à toi, ne frappe que ce qui te menace), **Équilibrée** (par défaut : elle fait comme toi),
+  **Autonome** (travaille seule autour de toi, chasse les monstres). Clic droit main vide : attitude suivante.
+- **Rôle DPS** : elle frappe d'abord ce que **tu** frappes, puis ce qui t'attaque. Si tu es déjà au contact, elle prend
+  l'ennemi **à revers**. Elle achève les cibles presque mortes et frappe plus vite.
+- **Elle lit ce que tu fais** (attitude Équilibrée) : tu coupes du bois, elle aussi ; tu mines, elle mine les filons
+  à côté et **pose des torches** quand il fait noir (elle en fabrique avec charbon + bâton) ; tu construis, elle
+  **t'apporte les blocs** qu'elle a dans son sac.
+- **Réflexes** : elle s'écarte d'un creeper allumé ; cassée (moins d'un quart de vie), elle se replie derrière toi
+  et s'auto-répare 10 secondes.
+- **Ne se perd plus** : coincée, elle saute, puis se téléporte discrètement (éclair de mana). Trop loin de toi, pareil.
+  Elle te suit sur le côté, un peu en retrait (pas dans ton dos ni dans ton passage).
+- **Icône au-dessus de sa tête** : ce qu'elle fait (épée, pioche, trèfle pour le bois, torche…). Collier en main :
+  l'icône et le mot.
+- **Ordres pointés au Ligavox** (jusqu'à 48 blocs) : vise un **arbre** (elle l'abat et ceux d'à côté), un **filon**
+  (elle le mine en entier), un **champ** (elle récolte et replante), un **coffre** (elle y vide son sac et s'en
+  souviendra), une **créature** (elle l'attaque), le **sol** (elle y va et tient). Accroupi ou vers le ciel : le menu.
+  Quand la tâche est finie, elle revient.
+- Le menu montre ce qu'elle fait en ce moment, sa tâche, et explique chaque attitude. Bouton « Annuler la tâche ».
+- Les anciens mondes sont convertis : suivre → Équilibrée, métiers et libre → Autonome, initiative → Équilibrée.

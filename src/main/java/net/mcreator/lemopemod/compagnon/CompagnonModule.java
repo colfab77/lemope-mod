@@ -53,7 +53,7 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 			return;
 		}
 		Lemopemodv2Mod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> p),
-				new Etat(c.getEntityId(), c.ordre(), c.getDisplayName().getString(), c.infos(), c.nbTenues(), c.armure()));
+				new Etat(c.getEntityId(), c.ordre(), c.getDisplayName().getString(), c.infos(), c.nbTenues(), c.armure(), c.aUneTache()));
 	}
 
 	public static void demander(int id) {
@@ -122,7 +122,7 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 				Compagnon k = (Compagnon) e;
 				// seuls les ordres et actions sans parametre passent par le menu
 				if (m.action >= 0 && m.action < Compagnon.ORDRES.length || m.action == Compagnon.VIENS || m.action == Compagnon.SAC
-						|| m.action == Compagnon.TENUE_SUIVANTE || m.action == Compagnon.RETIRER_ARMURE) {
+						|| m.action == Compagnon.TENUE_SUIVANTE || m.action == Compagnon.RETIRER_ARMURE || m.action == Compagnon.ANNULER_TACHE) {
 					k.commander(p, m.action, 0, null);
 					if (m.action != Compagnon.SAC)
 						ouvrirMenu(p, k.getEntityId());
@@ -136,10 +136,11 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 	public static class Etat {
 		final int entite, ordre, tenues;
 		final String nom, infos;
-		final boolean armure;
+		final boolean armure, tache;
 
-		public Etat(int entite, int ordre, String nom, String infos, int tenues, boolean armure) {
+		public Etat(int entite, int ordre, String nom, String infos, int tenues, boolean armure, boolean tache) {
 			this.armure = armure;
+			this.tache = tache;
 			this.entite = entite;
 			this.ordre = ordre;
 			this.nom = nom;
@@ -154,6 +155,7 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 			this.infos = b.readString(1024);
 			this.tenues = b.readVarInt();
 			this.armure = b.readBoolean();
+			this.tache = b.readBoolean();
 		}
 
 		public static void encode(Etat m, PacketBuffer b) {
@@ -163,12 +165,13 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 			b.writeString(m.infos, 1024);
 			b.writeVarInt(m.tenues);
 			b.writeBoolean(m.armure);
+			b.writeBoolean(m.tache);
 		}
 
 		public static void handle(Etat m, Supplier<NetworkEvent.Context> ctx) {
 			NetworkEvent.Context c = ctx.get();
 			c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-					() -> () -> net.mcreator.lemopemod.compagnon.client.CompagnonMenu.recevoir(m.entite, m.ordre, m.nom, m.infos, m.tenues, m.armure)));
+					() -> () -> net.mcreator.lemopemod.compagnon.client.CompagnonMenu.recevoir(m.entite, m.ordre, m.nom, m.infos, m.tenues, m.armure, m.tache)));
 			c.setPacketHandled(true);
 		}
 	}
