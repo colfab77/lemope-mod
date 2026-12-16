@@ -1507,3 +1507,12 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
 - **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
 - **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.
+## Elfes : le cercle des offrandes s'éveille (retour du 16 décembre)
+
+- Quand le cercle est posé **à 100 %**, il s'éveille : les briques moussues deviennent de la **pierre de la Sylve** (pierre claire veinée d'une liane lumineuse), les briques sculptées de la **pierre sculptée de la Sylve** (feuille gravée qui luit, cadre d'or), et les bûches du **bois d'argent** (écorce claire, liane en spirale, cercles d'or). La vasque de l'autel prend la même pierre. Son de balise, gerbe de lueurs et message « Le cercle des offrandes s'éveille ».
+- Ces blocs luisent un peu, se récupèrent tels quels et comptent toujours dans le cercle. Si on casse un bloc, l'autel se rendort (il refume) ; il se réveille dès que le cercle est de nouveau entier.
+
+## Fiole vide et bouteille vide du mod retirées (retour du 16 décembre)
+
+- Elles doublaient la **fiole en verre** de Minecraft. Partout où elles servaient, c'est maintenant la fiole en verre : essence de plantain (recette et ancien alambic), saké de l'ancien alambic, cuve de brassage. L'essence de plantain bue rend une fiole en verre.
+- Celles qui restaient dans un coffre disparaissent au chargement du monde.

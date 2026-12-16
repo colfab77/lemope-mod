@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "eveille=false": {
       "model": "lemopemodv2:block/autel_offrandes"
+    },
+    "eveille=true": {
+      "model": "lemopemodv2:block/autel_offrandes_eveille"
     }
   }
 }

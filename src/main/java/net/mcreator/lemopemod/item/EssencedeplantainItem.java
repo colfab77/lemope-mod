@@ -67,7 +67,7 @@ public class EssencedeplantainItem extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public ItemStack onItemUseFinish(ItemStack itemstack, World world, LivingEntity entity) {
-			ItemStack retval = new ItemStack(FiolevideItem.block);
+			ItemStack retval = new ItemStack(net.minecraft.item.Items.GLASS_BOTTLE);
 			super.onItemUseFinish(itemstack, world, entity);
 			double x = entity.getPosX();
 			double y = entity.getPosY();
