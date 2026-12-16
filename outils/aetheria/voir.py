@@ -89,7 +89,7 @@ def tenues(dossier):
     for i, t in enumerate(MA.ORDRE):
         img, gl = peint(m, t)
         im = render(quads(m), [img], (520, 820), 30, -7, glow_textures=[gl], bg=FOND)[0]
-        titre(im, 'Tenue : %s' % {'atelier': "d'atelier", 'generale': 'de generale', 'cuivre': 'dame de cuivre'}[t])
+        titre(im, {'atelier': "Tenue d'atelier", 'generale': 'Tenue de generale', 'cuivre': 'Avec son armure (objet)'}[t])
         o.paste(im, (i * 520, 0))
     sauver(o, dossier, 'aetheria_tenues')
 
@@ -130,5 +130,9 @@ if __name__ == '__main__':
             portrait(d)
         elif w == 'poses':
             poses(d, VIE, 'aetheria_poses_vie')
+        elif w == 'faction':
+            poses(d, [('faction', 1.0, True, 'Tient la position (armure)'), ('faction', 2.5, True, 'Tient la position (scan)')],
+                  'aetheria_faction', yaw=30)
+            poses(d, [('faction', 1.0, True, 'Tient la position (atelier)')], 'aetheria_faction_atelier', tenue='atelier', yaw=30)
         elif w == 'combat':
             poses(d, COMBAT, 'aetheria_poses_combat', yaw=50)

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CGC",
+    "CDC",
+    "CCC"
+  ],
+  "key": {
+    "C": {"item": "lemopemodv2:coopperingot"},
+    "G": {"item": "minecraft:gold_ingot"},
+    "D": {"item": "minecraft:diamond"}
+  },
+  "result": {"item": "lemopemodv2:armure_dame_cuivre"}
+}

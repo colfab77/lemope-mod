@@ -20,7 +20,9 @@ import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.monster.CreeperEntity;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.ai.goal.Goal;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.IAngerable;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
@@ -44,11 +46,39 @@ final class IA {
 		return e instanceof RatTribuEntity;
 	}
 
+	/** Un allie du maitre : lui-meme, un compagnon ou un animal apprivoise a lui. */
+	static boolean allie(Compagnon c, LivingEntity e) {
+		LivingEntity maitre = c.getOwner();
+		if (e == null || maitre == null)
+			return false;
+		if (e == maitre || e == c)
+			return true;
+		return e instanceof TameableEntity && ((TameableEntity) e).isTamed() && ((TameableEntity) e).getOwner() == maitre;
+	}
+
+	/**
+	 * Faut-il attaquer ce monstre de soi-meme (sans qu'il nous menace) ?
+	 * - les monstres de Minecraft (zombies, squelettes...) : oui, sauf les neutres calmes (endermen, piglins zombifies) ;
+	 * - les creatures du mod (tortues, felins, kobolds, peuples...) : seulement s'ils sont deja en train d'attaquer
+	 *   un joueur ou un allie. Une tortue qui se promene n'est pas une ennemie.
+	 */
+	static boolean hostile(MobEntity m) {
+		if (!(m instanceof IMob) || peuple(m))
+			return false;
+		LivingEntity sa = m.getAttackTarget();
+		boolean vanilla = m.getClass().getName().startsWith("net.minecraft.");
+		if (vanilla)
+			return !(m instanceof IAngerable) || sa instanceof PlayerEntity;
+		return sa instanceof PlayerEntity || sa instanceof TameableEntity && ((TameableEntity) sa).isTamed();
+	}
+
 	// ====================================================================== cibles
 	/**
 	 * Choix de cible, toutes les demi-secondes :
 	 * 1) tout ce qui attaque son maitre ou elle-meme (boss, peuples hostiles compris), sans besoin de le voir ;
-	 * 2) sinon les monstres visibles autour (jamais les peuples du mod, jamais un creeper pres du maitre).
+	 * 1 bis) tout ce qui attaque un de ses allies (animaux apprivoises du maitre, autres compagnons) ;
+ * 2) sinon les monstres visibles autour (voir {@link #hostile}) : jamais une creature calme du mod
+ *    (tortues, felins...), jamais un neutre calme, jamais un creeper pres du maitre.
 	 * Si le maitre est archer (appris), elle reste garde du corps : seulement ce qui approche du maitre.
 	 */
 	static class Menace extends Goal {
@@ -78,7 +108,7 @@ final class IA {
 				if (m instanceof TameableEntity && ((TameableEntity) m).isTamed() && ((TameableEntity) m).getOwner() == maitre)
 					continue;
 				LivingEntity sa = m.getAttackTarget();
-				boolean menace = sa != null && (sa == maitre || sa == c);
+				boolean menace = allie(c, sa);
 				double d = c.getDistanceSq(m);
 				if (menace) {
 					if (!urgent || d < best) {
@@ -88,7 +118,7 @@ final class IA {
 					}
 					continue;
 				}
-				if (urgent || !(m instanceof IMob) || peuple(m) || d > rayon * rayon || !c.getEntitySenses().canSee(m))
+				if (urgent || !hostile(m) || d > rayon * rayon || !c.getEntitySenses().canSee(m))
 					continue;
 				if (m instanceof CreeperEntity && maitre != null && m.getDistanceSq(maitre) < 7 * 7)
 					continue;

@@ -129,14 +129,14 @@ def build():
         'bras': {'rot': {0: (0, 0, 0), 1.0: (6, 0, 4)}},
         'avbras': {'rot': {0: (0, 0, 0), 1.0: (-20, 0, 0)}},
     })
-    # faction (ordre « tenir la position ») : rapiere d'iridium plantee devant elle, mains sur le pommeau, lame sombre a la hanche
+    # faction (ordre « tenir la position ») : les deux rapieres levees devant elle, lames vers le ciel
     A['faction'] = a(5.0, True, {
         'torse': {'rot': {0: (0, 0, 0), 2.5: (-1.5, 0, 0), 5.0: (0, 0, 0)}},
         'tete': {'rot': {0: (2, 0, 0), 1.6: (2, 20, 0), 2.4: (2, 20, 0), 3.4: (2, -20, 0), 4.2: (2, -20, 0), 5.0: (2, 0, 0)}},
-        'bras': {'rot': {0: (10, 0, 0), 5.0: (10, 0, 0)}, 'rot_r': {0: (16, 10, -12), 5.0: (16, 10, -12)}},
-        'avbras': {'rot': {0: (-30, 0, 0), 5.0: (-30, 0, 0)}, 'rot_r': {0: (6, -30, 0), 5.0: (6, -30, 0)}},
-        'arme': {'rot': {0: (-125, 0, 0), 5.0: (-125, 0, 0)}},
-        'arme_g': {'rot': {0: (-115, 0, 0), 5.0: (-115, 0, 0)}},
+        'bras': {'rot': {0: (14, 0, 6), 5.0: (14, 0, 6)}, 'rot_r': {0: (22, 0, -4), 5.0: (22, 0, -4)}},
+        'avbras': {'rot': {0: (34, 0, -6), 5.0: (34, 0, -6)}, 'rot_r': {0: (40, 0, 6), 5.0: (40, 0, 6)}},
+        'arme': {'rot': {0: (6, 0, 0), 5.0: (6, 0, 0)}},
+        'arme_g': {'rot': {0: (2, 0, 6), 5.0: (2, 0, 6)}},
     })
     # le sac lévitant : flotte doucement (second controleur, ne touche que l'os 'sac')
     A['sac_flotte'] = a(3.0, True, {

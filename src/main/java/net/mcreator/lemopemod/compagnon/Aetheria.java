@@ -41,7 +41,8 @@ import net.mcreator.lemopemod.item.Pieceempereurdessquelettes2Item;
  * - trait de mana : contre ce qu'elle ne peut pas atteindre (cible en vol, perchee, hors de portee de chemin)
  *   et contre les creepers, qu'elle abat de loin ;
  * - transfert de mana : soigne son maitre en danger (Regeneration II + Absorption) ;
- * - se repare avec un lingot de cuivre (ou d'or) ; trois tenues (dame de cuivre, atelier, generale).
+ * - se repare avec un lingot de cuivre (ou d'or) ; deux tenues (atelier, generale) et une armure de dame de cuivre
+ *   qu'on fabrique et qu'on lui donne (plus de vie, de defense et d'attaque).
  * On la reactive avec une piece de l'Empereur des squelettes.
  */
 public class Aetheria extends Compagnon {
@@ -78,20 +79,50 @@ public class Aetheria extends Compagnon {
 		return 7;
 	}
 
-	// tenue 0 et 1 : celles de la premiere version (gardees pour les mondes deja joues) ; 2 : dame de cuivre (par defaut)
+	// deux tenues de tissu ; l'armure de dame de cuivre est un objet a fabriquer et a lui donner
 	@Override
 	public int nbTenues() {
-		return 3;
-	}
-
-	@Override
-	protected int tenueParDefaut() {
 		return 2;
 	}
 
 	@Override
+	protected int tenueParDefaut() {
+		return 0;
+	}
+
+	@Override
 	public String nomTenue(int i) {
-		return i == 0 ? "tenue d'atelier" : i == 1 ? "tenue de générale" : "armure de dame de cuivre";
+		return i == 0 ? "tenue d'atelier" : "tenue de générale";
+	}
+
+	@Override
+	protected Item objetArmure() {
+		return ArmureCompagnon.dameDeCuivre();
+	}
+
+	@Override
+	protected double armureVie() {
+		return 80;
+	}
+
+	@Override
+	protected double armureDefense() {
+		return 8;
+	}
+
+	@Override
+	protected double armureDegats() {
+		return 3;
+	}
+
+	@Override
+	protected double defenseDeBase() {
+		return 14;
+	}
+
+	@Override
+	protected double robustesseDeBase() {
+		return 8;
 	}
 
 	@Override
@@ -135,6 +166,8 @@ public class Aetheria extends Compagnon {
 			{"soin", "Transfert de mana. Cessez de saigner, c'est inefficace.", "Je stabilise vos fonctions vitales. Prudence, désormais."},
 			{"panne", "Noyau... instable... mise en veille.", "Dommages critiques. Je dois... me réparer."},
 			{"repare", "Systèmes rétablis. Reprenons.", "Noyau stable. Merci pour le métal."},
+			{"armure", "Mon armure de dame de cuivre. Ajustement parfait. Vous avez du goût, finalement.",
+					"Plaques de cuivre fixées. Défense renforcée. Ne me regardez pas comme ça."},
 			{"sac", "Mon sac n'est pas une poubelle. Mais soit.", "Voici mon sac. Rangez-le avec méthode."},
 			{"plein", "Mon sac est plein. Videz-le, ou donnez-moi un coffre."},
 			{"depot", "Butin rangé dans le coffre.", "Inventaire déposé."},

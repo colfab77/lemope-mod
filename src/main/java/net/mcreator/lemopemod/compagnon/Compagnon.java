@@ -91,7 +91,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public static final String[] ORDRES = {"Me suivre", "Tenir cette position", "Promenade libre", "Bûcheronner", "Miner les filons",
 			"Chasser (viande)", "Récolter les champs", "Initiative (apprend de toi)"};
 	/** Actions du menu (en plus des ordres 0-7). */
-	public static final int VIENS = 20, SAC = 21, TENUE_SUIVANTE = 22, ATTAQUER = 23, ALLER = 24;
+	public static final int VIENS = 20, SAC = 21, TENUE_SUIVANTE = 22, ATTAQUER = 23, ALLER = 24, RETIRER_ARMURE = 25;
 	public static final int NIVEAU_MAX = 30;
 
 	private static final DataParameter<Byte> ORDRE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BYTE);
@@ -99,6 +99,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	private static final DataParameter<Boolean> HORS_SERVICE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BOOLEAN);
 	private static final DataParameter<Boolean> VOYAGE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BOOLEAN);
 	private static final DataParameter<Byte> TENUE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BYTE);
+	private static final DataParameter<Boolean> ARMURE = EntityDataManager.createKey(Compagnon.class, DataSerializers.BOOLEAN);
 	private static final DataParameter<Integer> NIVEAU = EntityDataManager.createKey(Compagnon.class, DataSerializers.VARINT);
 
 	/** Identifiants d'animation speciale envoyes au client (setEntityState). */
@@ -155,6 +156,34 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return 1;
 	}
 
+	// ------------------------------------------------------------------ armure (objet qu'on fabrique et qu'on lui donne)
+	/** L'objet armure de ce compagnon (null : il n'en porte pas). */
+	protected net.minecraft.item.Item objetArmure() {
+		return null;
+	}
+
+	/** Bonus quand il porte son armure. */
+	protected double armureVie() {
+		return 0;
+	}
+
+	protected double armureDefense() {
+		return 0;
+	}
+
+	protected double armureDegats() {
+		return 0;
+	}
+
+	/** Defense (armure, robustesse) sans armure. */
+	protected double defenseDeBase() {
+		return 0;
+	}
+
+	protected double robustesseDeBase() {
+		return 0;
+	}
+
 	protected int tenueParDefaut() {
 		return 0;
 	}
@@ -187,6 +216,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.dataManager.register(HORS_SERVICE, false);
 		this.dataManager.register(VOYAGE, false);
 		this.dataManager.register(TENUE, (byte) tenueParDefaut());
+		this.dataManager.register(ARMURE, false);
 		this.dataManager.register(NIVEAU, 0);
 	}
 
@@ -208,6 +238,10 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 
 	public int niveau() {
 		return this.dataManager.get(NIVEAU);
+	}
+
+	public boolean armure() {
+		return this.dataManager.get(ARMURE);
 	}
 
 	public int tenue() {
@@ -547,8 +581,29 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	}
 
 	protected void appliquerNiveau() {
-		getAttribute(Attributes.MAX_HEALTH).setBaseValue(vieDeBase() + 10 * niveau());
-		getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(degatsDeBase() + 0.4 * niveau());
+		boolean a = armure();
+		getAttribute(Attributes.MAX_HEALTH).setBaseValue(vieDeBase() + 10 * niveau() + (a ? armureVie() : 0));
+		getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(degatsDeBase() + 0.4 * niveau() + (a ? armureDegats() : 0));
+		getAttribute(Attributes.ARMOR).setBaseValue(defenseDeBase() + (a ? armureDefense() : 0));
+		getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(robustesseDeBase() + (a ? armureDefense() * 0.5 : 0));
+		if (getHealth() > getMaxHealth())
+			setHealth(getMaxHealth());
+	}
+
+	private void equiper(PlayerEntity joueur, ItemStack st) {
+		if (armure()) {
+			joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom() + " : " + TextFormatting.WHITE + "Je la porte déjà."), true);
+			return;
+		}
+		if (!joueur.abilities.isCreativeMode)
+			st.shrink(1);
+		this.dataManager.set(ARMURE, true);
+		appliquerNiveau();
+		heal((float) armureVie());
+		this.world.playSound(null, getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_NETHERITE, SoundCategory.NEUTRAL, 1.0F, 1.1F);
+		((ServerWorld) this.world).spawnParticle(ParticleTypes.ENCHANT, getPosX(), getPosY() + 1, getPosZ(), 40, 0.3, 0.8, 0.3, 0.5);
+		jouer(ANIM_SALUT);
+		dire("armure");
 	}
 
 	// ====================================================================== degats : hors service au lieu de mourir
@@ -657,6 +712,11 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				this.world.playSound(null, getPosition(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.NEUTRAL, 0.25F, 1.9F);
 			return ActionResultType.func_233537_a_(client);
 		}
+		if (objetArmure() != null && st.getItem() == objetArmure()) {
+			if (!client)
+				equiper(joueur, st);
+			return ActionResultType.func_233537_a_(client);
+		}
 		if (st.getItem() instanceof DyeItem || Tags.Items.DYES.contains(st.getItem())) {
 			if (!client)
 				commander((ServerPlayerEntity) joueur, TENUE_SUIVANTE, 0, null);
@@ -742,6 +802,16 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 					joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom() + " : " + TextFormatting.WHITE + nomTenue(t)), true);
 				}
 				break;
+			case RETIRER_ARMURE :
+				if (armure() && objetArmure() != null) {
+					this.dataManager.set(ARMURE, false);
+					appliquerNiveau();
+					ItemStack a = new ItemStack(objetArmure());
+					if (!joueur.inventory.addItemStackToInventory(a))
+						joueur.dropItem(a, false);
+					this.world.playSound(null, getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_GENERIC, SoundCategory.NEUTRAL, 1.0F, 0.9F);
+				}
+				break;
 			case ATTAQUER : {
 				Entity e = this.world.getEntityByID(cible);
 				if (e instanceof LivingEntity && e != joueur && e != this && e.isAlive() && canAttack((LivingEntity) e)) {
@@ -775,7 +845,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		int t = travailEnCours();
 		if (ordre() == INITIATIVE)
 			sb.append(t >= 0 ? " -> " + Memoire.NOMS[t] : " -> vous suit et vous protège");
-		sb.append('\n').append("Sac : ").append(Math.round(remplissage() * 100)).append(" %   Tenue : ").append(nomTenue(tenue()));
+		sb.append('\n').append("Sac : ").append(Math.round(remplissage() * 100)).append(" %   Tenue : ").append(armure() ? "armure" : nomTenue(tenue()));
 		sb.append('\n').append("J'ai observé : ").append(this.memoire.resume());
 		return sb.toString();
 	}
@@ -805,6 +875,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		nbt.putByte("Ordre", ordre());
 		nbt.putBoolean("HorsService", horsService());
 		nbt.putByte("Tenue", (byte) tenue());
+		nbt.putBoolean("Armure", armure());
 		nbt.putInt("Niveau", niveau());
 		nbt.putInt("Xp", this.xp);
 		nbt.put("Memoire", this.memoire.ecrire());
@@ -832,6 +903,13 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.dataManager.set(ORDRE, (byte) Math.max(0, Math.min(ORDRES.length - 1, nbt.getByte("Ordre"))));
 		if (nbt.contains("Tenue"))
 			this.dataManager.set(TENUE, nbt.getByte("Tenue"));
+		if (nbt.contains("Armure"))
+			this.dataManager.set(ARMURE, nbt.getBoolean("Armure"));
+		else if (nbt.getByte("Tenue") >= nbTenues() && objetArmure() != null) {
+			// mondes de la version precedente : l'armure etait une « tenue » ; elle la garde
+			this.dataManager.set(ARMURE, true);
+			this.dataManager.set(TENUE, (byte) 0);
+		}
 		this.dataManager.set(NIVEAU, Math.min(NIVEAU_MAX, nbt.getInt("Niveau")));
 		this.xp = nbt.getInt("Xp");
 		this.memoire.lire(nbt.getCompound("Memoire"));
@@ -852,6 +930,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	@Override
 	protected void dropInventory() {
 		super.dropInventory();
+		if (armure() && objetArmure() != null)
+			entityDropItem(new ItemStack(objetArmure()));
 		InventoryHelper.dropInventoryItems(this.world, this, this.sac);
 	}
 

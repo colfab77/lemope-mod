@@ -19,36 +19,38 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 public class CompagnonMenu extends Screen {
 	private final int entite;
 	private int ordre, tenues;
+	private boolean armure;
 	private String nom, infos;
 	private final Button[] boutons = new Button[Compagnon.ORDRES.length];
-	private Button tenue;
+	private Button tenue, retirer;
 	private int rafraichir;
 
-	private CompagnonMenu(int entite, int ordre, String nom, String infos, int tenues) {
+	private CompagnonMenu(int entite, int ordre, String nom, String infos, int tenues, boolean armure) {
 		super(new StringTextComponent(nom));
 		this.entite = entite;
-		maj(ordre, nom, infos, tenues);
+		maj(ordre, nom, infos, tenues, armure);
 	}
 
-	private void maj(int ordre, String nom, String infos, int tenues) {
+	private void maj(int ordre, String nom, String infos, int tenues, boolean armure) {
+		this.armure = armure;
 		this.ordre = ordre;
 		this.nom = nom;
 		this.infos = infos;
 		this.tenues = tenues;
 	}
 
-	public static void recevoir(int entite, int ordre, String nom, String infos, int tenues) {
+	public static void recevoir(int entite, int ordre, String nom, String infos, int tenues, boolean armure) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.currentScreen instanceof CompagnonMenu && ((CompagnonMenu) mc.currentScreen).entite == entite) {
 			CompagnonMenu m = (CompagnonMenu) mc.currentScreen;
-			m.maj(ordre, nom, infos, tenues);
+			m.maj(ordre, nom, infos, tenues, armure);
 			m.textes();
 		} else
-			mc.displayGuiScreen(new CompagnonMenu(entite, ordre, nom, infos, tenues));
+			mc.displayGuiScreen(new CompagnonMenu(entite, ordre, nom, infos, tenues, armure));
 	}
 
 	private int haut() {
-		return this.height / 2 - 112;
+		return this.height / 2 - 122;
 	}
 
 	@Override
@@ -68,7 +70,9 @@ public class CompagnonMenu extends Screen {
 		}));
 		this.tenue = this.addButton(new Button(x - 154, bas + 22, 152, 20, new StringTextComponent("Changer de tenue"),
 				b -> CompagnonModule.ordonner(this.entite, Compagnon.TENUE_SUIVANTE)));
-		this.addButton(new Button(x + 2, bas + 22, 152, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+		this.retirer = this.addButton(new Button(x + 2, bas + 22, 152, 20, new StringTextComponent("Retirer son armure"),
+				b -> CompagnonModule.ordonner(this.entite, Compagnon.RETIRER_ARMURE)));
+		this.addButton(new Button(x - 76, bas + 44, 152, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
 		textes();
 	}
 
@@ -78,6 +82,8 @@ public class CompagnonMenu extends Screen {
 				boutons[i].setMessage(new StringTextComponent((i == this.ordre ? TextFormatting.GOLD + "> " : "") + Compagnon.ORDRES[i]));
 		if (this.tenue != null)
 			this.tenue.active = this.tenues > 1;
+		if (this.retirer != null)
+			this.retirer.active = this.armure;
 	}
 
 	@Override
@@ -91,7 +97,7 @@ public class CompagnonMenu extends Screen {
 			drawCenteredString(ms, this.font, l[i], x, y + 14 + i * 11, 0xD8D8D8);
 		super.render(ms, mx, my, pt);
 		drawCenteredString(ms, this.font, TextFormatting.DARK_GRAY + "Sur une créature : attaquer.  Accroupi sur un bloc : y aller et tenir.", x,
-				haut() + 66 + 4 * 22 + 52, 0xFFFFFF);
+				haut() + 66 + 4 * 22 + 74, 0xFFFFFF);
 	}
 
 	@Override

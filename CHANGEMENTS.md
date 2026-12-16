@@ -1508,6 +1508,20 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
 - **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.
 
+## Aetheria, troisième passe : armure à fabriquer, lames au ciel, fin des attaques gratuites (retour du 16 décembre)
+
+- **Tenir la position** : ses deux rapières pointent maintenant vers le ciel (avant : vers le sol).
+- **Armure de dame de cuivre** : ce n'est plus une simple tenue. C'est un objet à fabriquer :
+  `cuivre, or, cuivre / cuivre, diamant, cuivre / cuivre, cuivre, cuivre` (lingots de cuivre du mod).
+  Clic droit sur Aetheria avec l'armure : elle l'enfile et gagne **+80 vie, +8 défense, +4 robustesse, +3 attaque**.
+  Le bouton « Retirer son armure » du menu du Ligavox la rend au joueur. Sans armure, le colorant change sa tenue
+  de tissu (atelier ou générale).
+  Les Aetheria déjà réveillées qui portaient la tenue « dame de cuivre » gardent leur armure.
+- **Elle n'attaque plus les créatures calmes du mod** (tortues, félins, kobolds, peuples…) : seulement si elles attaquent
+  un joueur, elle ou un animal apprivoisé. Les monstres de Minecraft (zombies, squelettes…) restent des cibles ;
+  les neutres (endermen, piglins zombifiés) seulement s'ils sont en colère.
+- Elle défend aussi les animaux apprivoisés de son maître.
+
 ## Les arbres tombent quand on coupe le tronc (retour du 16 décembre)
 
 - Quand on coupe une bûche et que le reste de l'arbre ne touche plus le sol, l'arbre se défait tout seul : les bûches cassent **de bas en haut**, puis les feuilles, avec un craquement et un bruit de chute. Tout ce qu'il donne (bûches, pousses, pommes, fruits) tombe **au pied de l'arbre**.
@@ -1525,6 +1539,13 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - Elles doublaient la **fiole en verre** de Minecraft. Partout où elles servaient, c'est maintenant la fiole en verre : essence de plantain (recette et ancien alambic), saké de l'ancien alambic, cuve de brassage. L'essence de plantain bue rend une fiole en verre.
 - Celles qui restaient dans un coffre disparaissent au chargement du monde.
+## Disposition du HUD : chaque HUD du mod se déplace (retour du 16 décembre)
+
+- Nouvelle touche **H** (réglable dans Options > Commandes) ou bouton **« HUD Lemope »** en haut à gauche du menu pause : ouvre l'écran « Disposition du HUD ».
+- Chaque HUD du mod y apparaît en cadre : magie élémentaire, nécromancie (mana), compteur de sacrifices, anneau de sève de l'arc, boussole de quête.
+- **Glisser** pour déplacer (il s'aimante aux bords et au milieu, Maj pour l'en empêcher), **molette** pour la taille (50 % à 200 %), **clic droit** pour le cacher, **Suppr** pour le remettre à sa place d'origine. Bouton « Tout remettre ».
+- Un cadre **rouge** en chevauche un autre. La barre d'objets et le viseur sont tracés en pointillé pour se repérer.
+- Les places sont gardées dans `config/lemopemodv2-hud.properties` et suivent la taille de la fenêtre.
 
 ## Orbe des liens : emmener familiers et montures dans les autres dimensions (retour du 16 décembre)
 

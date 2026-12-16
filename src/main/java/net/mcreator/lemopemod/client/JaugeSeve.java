@@ -10,6 +10,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.client.gui.AbstractGui;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.ui.client.HudPlace;
 import net.mcreator.lemopemod.elfe.ArcsSylve;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
@@ -42,8 +43,10 @@ public final class JaugeSeve {
 			return;
 		int seve = ArcsSylve.ArcSylveItem.seve(arc), max = ArcsSylve.ArcSylveItem.SEVE_MAX, cout = ArcsSylve.ArcSylveItem.cout(arc);
 		MatrixStack ms = e.getMatrixStack();
-		// a droite de la barre d'objets, apres la place de l'indicateur d'attaque
-		int x0 = e.getWindow().getScaledWidth() / 2 + 91 + 28, y0 = e.getWindow().getScaledHeight() - 16;
+		// a droite de la barre d'objets par defaut, apres la place de l'indicateur d'attaque (deplacable : HudPlace)
+		if (!HudPlace.debut(ms, HudPlace.SEVE, e.getWindow().getScaledWidth(), e.getWindow().getScaledHeight()))
+			return;
+		final int x0 = 0, y0 = 0;
 		boolean plein = seve >= max, vide = seve < cout;
 		int a = plein ? 0x50 : 0xB0;
 		int couleur = vide ? 0xD04A3A : 0x6FE04A;
@@ -62,5 +65,6 @@ public final class JaugeSeve {
 				int col = ang < part ? couleur : 0x1A261A;
 				AbstractGui.fill(ms, x0 + i, y0 + j, x0 + i + 1, y0 + j + 1, (a << 24) | col);
 			}
+		HudPlace.fin(ms);
 	}
 }
