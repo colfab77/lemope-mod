@@ -1632,3 +1632,8 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - **Pissenlit (2e stade)** : il ne poussait que quand on marchait dedans, presque à chaque pas, avec 150 aigrettes projetées partout. Il pousse maintenant tout seul comme les autres plantes, avec un petit nuage d'aigrettes.
 - **Pic de glace** : ne détruit plus les objets posés dessus ; il ne blesse que les créatures.
 - **Bâton papillon** : nouvelle icône (bois de chitine violet, bague d'or, papillon bleu aux ailes claires et gemme), aux couleurs de l'armure papillon.
+## Cercle des offrandes : plus de farm, un portail, des textures plus douces (second retour du 16 décembre)
+
+- **Plus de farm** : dès qu'il manque un bloc (ou qu'on casse l'autel), **tous** les blocs éveillés redeviennent ceux d'origine (même essence de bois, même fleur). Un bloc éveillé cassé rend le bloc d'origine, jamais lui-même. Ces blocs ne sont plus dans l'onglet des elfes.
+- **Portail** : à l'éveil, les 8 fleurs deviennent un **portail de lumière** vert d'eau, animé, qu'on peut traverser. Pour l'instant il est décoratif.
+- **Textures plus douces** : pierre claire avec biseaux et plaques de mousse, pierre sculptée d'un nœud celte cerclé d'or vieilli, bois blanchi avec une frise d'entrelacs. Fini le vert fluo.
