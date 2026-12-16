@@ -118,7 +118,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	private BlockPos tacheLieu, coffre;
 	/** Ce que le maitre fait en ce moment (vu par les evenements) : habitude de la Memoire et bloc pose. */
 	private int activite = -1;
-	private long tActivite, tPose;
+	private long tActivite, tPose, tTache;
 	private Item blocPose;
 
 	protected Compagnon(EntityType<? extends TameableEntity> type, World world) {
@@ -510,6 +510,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		if (this.ticksExisted >= this.prochainOubli) {
 			this.memoire.oublier();
 			this.prochainOubli = this.ticksExisted + 1200;
+		}
+		// une tache qui ne peut plus avancer (sac plein sans coffre) ou qui dure trop (5 min) s'arrete
+		if (aUneTache() && this.ticksExisted % 100 == 0) {
+			boolean coffreOk = this.coffre != null && Actions.rangement(this.world.getTileEntity(this.coffre));
+			if (sacPlein() && !coffreOk)
+				finirTache("plein");
+			else if (this.world.getGameTime() - this.tTache > 6000)
+				finirTache("fini");
 		}
 		if (maitre == null)
 			return;
@@ -907,8 +915,15 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				break;
 			case TACHE :
 				if (lieu != null && (cible == Memoire.BOIS || cible == Memoire.MINE || cible == Memoire.CHAMPS || cible == TACHE_COFFRE)) {
+					if (cible == TACHE_COFFRE && sacVide()) {
+						// sac vide : elle retient juste ce coffre pour plus tard
+						this.coffre = lieu.toImmutable();
+						dire("coffre");
+						break;
+					}
 					this.tacheType = cible;
 					this.tacheLieu = lieu.toImmutable();
+					this.tTache = this.world.getGameTime();
 					if (ordre() == TENIR) {
 						this.dataManager.set(ORDRE, EQUILIBREE);
 						this.poste = null;
@@ -1009,6 +1024,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		if (nbt.contains("TacheType")) {
 			this.tacheType = nbt.getInt("TacheType");
 			this.tacheLieu = BlockPos.fromLong(nbt.getLong("TacheLieu"));
+			this.tTache = this.world.getGameTime();
 		}
 		if (nbt.contains("Coffre"))
 			this.coffre = BlockPos.fromLong(nbt.getLong("Coffre"));

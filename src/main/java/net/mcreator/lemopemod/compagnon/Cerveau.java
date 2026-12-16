@@ -241,6 +241,8 @@ public class Cerveau extends Goal {
 			s = Math.max(s, 4.5);
 		if (sa != null && sa != c && sa != maitre && allie(c, sa))
 			s = Math.max(s, 3);
+		if (s == 0 && e == c.getAttackTarget() && gibier(e) && att == Compagnon.AUTONOME)
+			s = 1; // la proie en cours de chasse
 		boolean calme = s == 0;
 		if (calme && (e instanceof AbstractVillagerEntity || e instanceof IronGolemEntity))
 			return 0;
@@ -318,9 +320,12 @@ public class Cerveau extends Goal {
 	}
 
 	/** Chasse : une bete adulte, jamais la derniere de son espece (il en laisse toujours deux). */
+	private int prochaineChasse;
+
 	private LivingEntity proie(BlockPos centre) {
-		if (c.ticksExisted % 30 != 0)
+		if (c.ticksExisted < this.prochaineChasse)
 			return null;
+		this.prochaineChasse = c.ticksExisted + 30;
 		List<AnimalEntity> l = c.world.getEntitiesWithinAABB(AnimalEntity.class, new AxisAlignedBB(centre).grow(14, 6, 14),
 				a -> a.isAlive() && gibier(a) && !a.isChild() && !a.hasCustomName() && !(a instanceof TameableEntity));
 		AnimalEntity best = null;
