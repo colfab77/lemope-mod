@@ -1645,3 +1645,8 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - Un coup sur l'œuf le ramasse. Nouvelle icône d'œuf simple, une couleur par dragon.
 - Croissance plus rapide en nourrissant : chaque repas compte 3 fois plus (4 repas de sa nourriture préférée suffisent pour passer « jeune » et le monter).
 - Les anciens œufs posés en bloc disparaissent.
+
+## Char à voile des dunes : il ne roule plus tout seul (retour du 16 décembre)
+
+- Le char n'a aucune intelligence : il bougeait parce que **chaque mob ou joueur qui le touchait le faisait glisser** (le jeu pousse les deux corps qui se frôlent). Garé, il ne recule plus : il écarte seulement celui qui le touche.
+- Le courant de l'eau ne l'emporte plus non plus. Piloté, rien ne change.
