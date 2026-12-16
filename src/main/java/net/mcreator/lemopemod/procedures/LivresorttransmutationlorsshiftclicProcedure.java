@@ -333,7 +333,7 @@ public class LivresorttransmutationlorsshiftclicProcedure {
 														entity.getLook(1f).z * 4),
 												RayTraceContext.BlockMode.VISUAL, RayTraceContext.FluidMode.NONE, entity)).getPos().getZ())))
 						.getBlock() == Blocks.SKELETON_WALL_SKULL) {
-			if (MathHelper.nextInt(new Random(), 1, 25) < 2) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 25) < 2) {
 				{
 					BlockPos _bp = new BlockPos(
 							entity.world.rayTraceBlocks(new RayTraceContext(entity.getEyePosition(1f),
@@ -357,7 +357,7 @@ public class LivresorttransmutationlorsshiftclicProcedure {
 					}
 					world.setBlockState(_bp, _bs, 3);
 				}
-			} else if (MathHelper.nextInt(new Random(), 1, 10) > 9) {
+			} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) > 9) {
 				{
 					BlockPos _bp = new BlockPos(
 							entity.world.rayTraceBlocks(new RayTraceContext(entity.getEyePosition(1f),

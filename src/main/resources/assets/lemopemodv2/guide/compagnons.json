@@ -22,6 +22,23 @@
       ]
     },
     {
+      "titre": "Orbe des liens",
+      "objets": [
+        "orbe_des_liens",
+        "minecraft:lead",
+        "minecraft:ender_pearl",
+        "minecraft:gold_ingot"
+      ]
+    },
+    {
+      "titre": "Mode d'emploi",
+      "texte": [
+        "Tes familiers ne passent pas les portails : emporte-les dans une §lorbe des liens§r.",
+        "§lEntrer§r : clic droit sur ton familier ou ta monture.",
+        "§lSortir§r : clic droit sur un bloc, dans n'importe quel monde."
+      ]
+    },
+    {
       "titre": "APZ",
       "mob": "apz",
       "objets": [

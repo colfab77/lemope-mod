@@ -56,7 +56,7 @@ public class PalmierplantMiseAJourDuTickProcedure {
 				&& (Blocks.CAVE_AIR == (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock()
 						|| Blocks.VOID_AIR == (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock()
 						|| Blocks.AIR == (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock())) {
-			if (1 == MathHelper.nextInt(new Random(), 1, 4)) {
+			if (1 == MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 4)) {
 				if (world instanceof ServerWorld) {
 					Template template = ((ServerWorld) world).getStructureTemplateManager()
 							.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "palmier1"));
@@ -66,7 +66,7 @@ public class PalmierplantMiseAJourDuTickProcedure {
 								((World) world).rand);
 					}
 				}
-			} else if (2 == MathHelper.nextInt(new Random(), 1, 4)) {
+			} else if (2 == MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 4)) {
 				if (world instanceof ServerWorld) {
 					Template template = ((ServerWorld) world).getStructureTemplateManager()
 							.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "palmier2"));
@@ -76,7 +76,7 @@ public class PalmierplantMiseAJourDuTickProcedure {
 								((World) world).rand);
 					}
 				}
-			} else if (3 == MathHelper.nextInt(new Random(), 1, 4)) {
+			} else if (3 == MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 4)) {
 				if (world instanceof ServerWorld) {
 					Template template = ((ServerWorld) world).getStructureTemplateManager()
 							.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "palmier3"));

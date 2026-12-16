@@ -19,7 +19,7 @@ public class PapilloniChaqueMiseAJourDeTickDeLentiteProcedure {
 		Entity entity = (Entity) dependencies.get("entity");
 		double azerty = 0;
 		if (!entity.getPersistentData().getBoolean("Logique")) {
-			azerty = (MathHelper.nextInt(new Random(), 1, 15));
+			azerty = (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 15));
 			if (azerty == 1) {
 				entity.getPersistentData().putString("Papillon", "texture_papillon_1");
 				entity.getPersistentData().putBoolean("Logique", (true));

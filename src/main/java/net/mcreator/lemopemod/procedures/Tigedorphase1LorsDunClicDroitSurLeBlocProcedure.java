@@ -63,7 +63,7 @@ public class Tigedorphase1LorsDunClicDroitSurLeBlocProcedure {
 			entityToSpawn.setPickupDelay((int) 10);
 			world.addEntity(entityToSpawn);
 		}
-		if (MathHelper.nextInt(new Random(), 1, 50) <= 3) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 50) <= 3) {
 			if (world instanceof World && !world.isRemote()) {
 				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(TigedorfruitItem.block));
 				entityToSpawn.setPickupDelay((int) 10);

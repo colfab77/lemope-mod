@@ -51,7 +51,7 @@ public class Pierretombale1LorsDunClicDroitSurLeBlocProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if (MathHelper.nextInt(new Random(), 1, 6) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 6) == 1) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new MinisquelettesortilegeultraagressifEntity.CustomEntity(MinisquelettesortilegeultraagressifEntity.entity,
 						(World) world);
@@ -62,7 +62,7 @@ public class Pierretombale1LorsDunClicDroitSurLeBlocProcedure {
 				world.addEntity(entityToSpawn);
 			}
 		}
-		if (MathHelper.nextInt(new Random(), 2, 6) == 2) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 2, 6) == 2) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new SqueletterampantEntity.CustomEntity(SqueletterampantEntity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
@@ -72,7 +72,7 @@ public class Pierretombale1LorsDunClicDroitSurLeBlocProcedure {
 				world.addEntity(entityToSpawn);
 			}
 		}
-		if (MathHelper.nextInt(new Random(), 3, 6) == 3) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 3, 6) == 3) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new ChevaliersquelettiqueEntity.CustomEntity(ChevaliersquelettiqueEntity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
@@ -82,14 +82,14 @@ public class Pierretombale1LorsDunClicDroitSurLeBlocProcedure {
 				world.addEntity(entityToSpawn);
 			}
 		}
-		if (MathHelper.nextInt(new Random(), 4, 32) == 4) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 4, 32) == 4) {
 			if (world instanceof World && !world.isRemote()) {
 				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LivresortmaledictionnecromancienItem.block));
 				entityToSpawn.setPickupDelay((int) 10);
 				world.addEntity(entityToSpawn);
 			}
 		}
-		if (MathHelper.nextInt(new Random(), 5, 32) == 5) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 5, 32) == 5) {
 			if (world instanceof World && !world.isRemote()) {
 				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z,
 						new ItemStack(LivresortgenerateurdesqueletteultraagressifItem.block));
@@ -97,14 +97,14 @@ public class Pierretombale1LorsDunClicDroitSurLeBlocProcedure {
 				world.addEntity(entityToSpawn);
 			}
 		}
-		if (MathHelper.nextInt(new Random(), 5, 32) == 5) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 5, 32) == 5) {
 			if (world instanceof World && !world.isRemote()) {
 				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LivreminionsqueletteT1Item.block));
 				entityToSpawn.setPickupDelay((int) 10);
 				world.addEntity(entityToSpawn);
 			}
 		} else {
-			for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 3, 15)); index0++) {
+			for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 3, 15)); index0++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(OssanctifierItem.block));
 					entityToSpawn.setPickupDelay((int) 10);

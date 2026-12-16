@@ -86,7 +86,7 @@ public class AbominotouffebQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-			for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 1, 2)); index0++) {
+			for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 2)); index0++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LaineabominotouffeBlock.block));
 					entityToSpawn.setPickupDelay((int) 10);
@@ -95,7 +95,7 @@ public class AbominotouffebQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 			}
 			{
 				ItemStack _ist = itemstack;
-				if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+				if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 					_ist.shrink(1);
 					_ist.setDamage(0);
 				}
@@ -108,7 +108,7 @@ public class AbominotouffebQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 				((PlayerEntity) sourceentity).inventory.func_234564_a_(p -> _stktoremove.getItem() == p.getItem(), (int) 1,
 						((PlayerEntity) sourceentity).container.func_234641_j_());
 			}
-			if (MathHelper.nextInt(new Random(), 1, 15) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 15) == 1) {
 				if (world instanceof ServerWorld) {
 					Entity entityToSpawn = new AbominotouffepetEntity.CustomEntity(AbominotouffepetEntity.entity, (World) world);
 					entityToSpawn.setLocationAndAngles(x, y, z, (float) (entity.rotationYaw), (float) (entity.rotationPitch));

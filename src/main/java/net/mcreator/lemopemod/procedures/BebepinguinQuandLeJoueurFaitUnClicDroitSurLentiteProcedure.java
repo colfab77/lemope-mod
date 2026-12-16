@@ -71,7 +71,7 @@ public class BebepinguinQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 				((PlayerEntity) sourceentity).inventory.func_234564_a_(p -> _stktoremove.getItem() == p.getItem(), (int) 1,
 						((PlayerEntity) sourceentity).container.func_234641_j_());
 			}
-			if (MathHelper.nextInt(new Random(), 1, 5) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5) == 1) {
 				if (!entity.world.isRemote())
 					entity.remove();
 				if (world instanceof ServerWorld) {
