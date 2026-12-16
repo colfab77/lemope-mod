@@ -58,9 +58,14 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 		super.render(e, yaw, pt, stack, buffer, light);
 	}
 
+	/** 0 et 1 : tenues de tissu ; 2 : avec l'armure de dame de cuivre. */
+	static int texture(Aetheria e) {
+		return e.armure() ? 2 : e.tenue();
+	}
+
 	@Override
 	public ResourceLocation getEntityTexture(Aetheria e) {
-		return TEXTURES[e.tenue()];
+		return TEXTURES[texture(e)];
 	}
 
 	@Override
@@ -80,7 +85,7 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 
 		@Override
 		public ResourceLocation getTextureLocation(Aetheria e) {
-			return TEXTURES[e.tenue()];
+			return TEXTURES[texture(e)];
 		}
 
 		@Override
@@ -102,7 +107,7 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 			cacher("arme", !armee);
 			cacher("arme_g", !armee);
 			cacher("poignees", armee);
-			boolean armure = e.tenue() == 2;
+			boolean armure = e.armure();
 			for (String os : ARMURE)
 				cacher(os, !armure);
 			if (e.inerte() || e.getHealth() <= 0)
@@ -129,7 +134,7 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 				float ageInTicks, float netHeadYaw, float headPitch) {
 			if (e.inerte() || e.enVoyage())
 				return;
-			RenderType type = RenderType.getEyes(LUEURS[e.tenue()]);
+			RenderType type = RenderType.getEyes(LUEURS[texture(e)]);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,
 					buffer.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}
