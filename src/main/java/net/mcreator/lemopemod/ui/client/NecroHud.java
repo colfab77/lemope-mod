@@ -29,7 +29,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 /**
  * HUD du necromancien (remplace les 2 anciens overlays et leurs 56 petites procedures).
  *
- * Un petit cadre (78 x 44) a droite de la barre d'objets, visible quand on tient le baton ou la fiole de mana :
+ * Un petit cadre (78 x 44) a droite de la barre d'objets par defaut (deplacable, voir HudPlace), visible quand on tient le baton ou la fiole de mana :
  * mana exact et barre continue, le sort actif de la roue (R pour changer), les pieces d'armure
  * squelettique portees et l'amulette de mana. Le compteur de la dague de sacrifice s'affiche sous le viseur.
  */
@@ -74,18 +74,15 @@ public final class NecroHud {
 		Lemopemodv2ModVariables.PlayerVariables v = Lemopemodv2ModVariables.pv(p);
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
-		if (tient(p, Batonnecromancien1Item.block) || tient(p, BouteildemananecromancienItem.block)) {
-			int x = w / 2 + 98, y = h - H - 2;
-			if (x + W > w - 2) { // fenetre etroite : au-dessus de la barre de faim
-				x = w - W - 2;
-				y = h - 52 - H;
-			}
-			dessinerMana(ms, mc, p, v, x, y);
+		if ((tient(p, Batonnecromancien1Item.block) || tient(p, BouteildemananecromancienItem.block)) && HudPlace.debut(ms, HudPlace.NECRO, w, h)) {
+			dessinerMana(ms, mc, p, v, 0, 0);
+			HudPlace.fin(ms);
 		}
-		if (p.getHeldItemMainhand().getItem() == DaguetortueItem.block) {
+		if (p.getHeldItemMainhand().getItem() == DaguetortueItem.block && HudPlace.debut(ms, HudPlace.SACRIFICES, w, h)) {
 			String t = "Sacrifices : " + (int) v.sacrifice_lance;
 			FontRenderer f = mc.fontRenderer;
-			f.drawStringWithShadow(ms, t, w / 2f - f.getStringWidth(t) / 2f, h / 2f + 9, 0xFFE07070);
+			f.drawStringWithShadow(ms, t, HudPlace.SACRIFICES.w / 2f - f.getStringWidth(t) / 2f, 0, 0xFFE07070);
+			HudPlace.fin(ms);
 		}
 		RenderSystem.color4f(1, 1, 1, 1);
 	}

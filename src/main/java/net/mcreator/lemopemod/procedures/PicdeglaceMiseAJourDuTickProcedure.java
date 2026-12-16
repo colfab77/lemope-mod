@@ -50,7 +50,7 @@ public class PicdeglaceMiseAJourDuTickProcedure {
 				|| Blocks.FROSTED_ICE == (world.getBlockState(new BlockPos(x, y - 1, z))).getBlock()
 				|| Blocks.FROSTED_ICE == (world.getBlockState(new BlockPos(x, y - 2, z))).getBlock()
 				|| Blocks.FROSTED_ICE == (world.getBlockState(new BlockPos(x, y - 3, z))).getBlock()) {
-			if (MathHelper.nextInt(new Random(), 1, 600) == 1 && Blocks.AIR == (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock()
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 600) == 1 && Blocks.AIR == (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock()
 					&& !(Picdeglace2Block.block == (world.getBlockState(new BlockPos(x, y - 3, z))).getBlock())) {
 				{
 					BlockPos _bp = new BlockPos(x, y + 1, z);

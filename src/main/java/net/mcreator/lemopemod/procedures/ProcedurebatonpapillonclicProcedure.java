@@ -50,7 +50,7 @@ public class ProcedurebatonpapillonclicProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		ItemStack itemstack = (ItemStack) dependencies.get("itemstack");
-		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 2, 10)); index0++) {
+		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 2, 10)); index0++) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new PapilloniEntity.CustomEntity(PapilloniEntity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
@@ -62,7 +62,7 @@ public class ProcedurebatonpapillonclicProcedure {
 		}
 		{
 			ItemStack _ist = itemstack;
-			if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+			if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 				_ist.shrink(1);
 				_ist.setDamage(0);
 			}

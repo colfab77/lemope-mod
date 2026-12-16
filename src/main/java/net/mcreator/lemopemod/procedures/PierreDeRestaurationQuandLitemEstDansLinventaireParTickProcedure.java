@@ -31,7 +31,7 @@ public class PierreDeRestaurationQuandLitemEstDansLinventaireParTickProcedure {
 					(int) ((((entity instanceof LivingEntity) ? ((LivingEntity) entity).getHeldItemOffhand() : ItemStack.EMPTY)).getDamage() - 1));
 			{
 				ItemStack _ist = itemstack;
-				if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+				if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 					_ist.shrink(1);
 					_ist.setDamage(0);
 				}
@@ -42,7 +42,7 @@ public class PierreDeRestaurationQuandLitemEstDansLinventaireParTickProcedure {
 					(int) ((((entity instanceof LivingEntity) ? ((LivingEntity) entity).getHeldItemMainhand() : ItemStack.EMPTY)).getDamage() - 1));
 			{
 				ItemStack _ist = itemstack;
-				if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+				if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 					_ist.shrink(1);
 					_ist.setDamage(0);
 				}
@@ -56,7 +56,7 @@ public class PierreDeRestaurationQuandLitemEstDansLinventaireParTickProcedure {
 							: ItemStack.EMPTY)).getDamage() - 1));
 			{
 				ItemStack _ist = itemstack;
-				if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+				if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 					_ist.shrink(1);
 					_ist.setDamage(0);
 				}
@@ -70,7 +70,7 @@ public class PierreDeRestaurationQuandLitemEstDansLinventaireParTickProcedure {
 							: ItemStack.EMPTY)).getDamage() - 1));
 			{
 				ItemStack _ist = itemstack;
-				if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+				if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 					_ist.shrink(1);
 					_ist.setDamage(0);
 				}
@@ -84,7 +84,7 @@ public class PierreDeRestaurationQuandLitemEstDansLinventaireParTickProcedure {
 							: ItemStack.EMPTY)).getDamage() - 1));
 			{
 				ItemStack _ist = itemstack;
-				if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+				if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 					_ist.shrink(1);
 					_ist.setDamage(0);
 				}
@@ -98,7 +98,7 @@ public class PierreDeRestaurationQuandLitemEstDansLinventaireParTickProcedure {
 							: ItemStack.EMPTY)).getDamage() - 1));
 			{
 				ItemStack _ist = itemstack;
-				if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+				if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 					_ist.shrink(1);
 					_ist.setDamage(0);
 				}

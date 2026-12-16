@@ -60,7 +60,7 @@ public class ReinetortueavecdressLorsDeLapparitionInitialeDeLentiteProcedure {
 						SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 			world.addEntity(entityToSpawn);
 		}
-		if (MathHelper.nextInt(new Random(), 1, 10) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 1) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new Tortuewarrior2Entity.CustomEntity(Tortuewarrior2Entity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, y, (z + 1), world.getRandom().nextFloat() * 360F, 0);
@@ -69,7 +69,7 @@ public class ReinetortueavecdressLorsDeLapparitionInitialeDeLentiteProcedure {
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-		} else if (MathHelper.nextInt(new Random(), 2, 10) == 2) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 2, 10) == 2) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new Tortuewarrior1Entity.CustomEntity(Tortuewarrior1Entity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, y, (z - 1), world.getRandom().nextFloat() * 360F, 0);

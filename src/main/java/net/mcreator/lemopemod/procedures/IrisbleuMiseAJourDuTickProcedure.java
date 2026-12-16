@@ -44,8 +44,8 @@ public class IrisbleuMiseAJourDuTickProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if (MathHelper.nextInt(new Random(), 1, 2000) == 1) {
-			if (MathHelper.nextInt(new Random(), 2, 60) == 2) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 2000) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 2, 60) == 2) {
 				if (world instanceof ServerWorld) {
 					Entity entityToSpawn = new PapilloniEntity.CustomEntity(PapilloniEntity.entity, (World) world);
 					entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
@@ -55,7 +55,7 @@ public class IrisbleuMiseAJourDuTickProcedure {
 					world.addEntity(entityToSpawn);
 				}
 			}
-			if (MathHelper.nextInt(new Random(), 16, 400) == 400) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 16, 400) == 400) {
 				if (world instanceof ServerWorld) {
 					Entity entityToSpawn = new PapillongeantbossEntity.CustomEntity(PapillongeantbossEntity.entity, (World) world);
 					entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);

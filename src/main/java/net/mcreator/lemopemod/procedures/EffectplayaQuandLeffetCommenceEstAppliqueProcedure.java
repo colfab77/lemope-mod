@@ -64,7 +64,7 @@ public class EffectplayaQuandLeffetCommenceEstAppliqueProcedure {
 					(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("lemopemodv2:musiqueplayaeffect")),
 					SoundCategory.MUSIC, (float) 0.7, (float) 1, false);
 		}
-		if (MathHelper.nextInt(new Random(), 1, 3) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 3) == 1) {
 			if (world instanceof World && !world.isRemote()) {
 				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(PoussepalmierBlock.block));
 				entityToSpawn.setPickupDelay((int) 10);

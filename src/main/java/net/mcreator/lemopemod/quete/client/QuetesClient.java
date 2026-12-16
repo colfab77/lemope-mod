@@ -25,6 +25,7 @@ import net.minecraft.util.math.MathHelper;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 import net.mcreator.lemopemod.ui.client.Theme;
+import net.mcreator.lemopemod.ui.client.HudPlace;
 import net.mcreator.lemopemod.quete.QuetesReseau;
 
 import java.util.HashSet;
@@ -121,11 +122,14 @@ public final class QuetesClient {
 		String txt = fleche + "  " + (nom.isEmpty() ? q.getString("titre") : nom) + "  " + (int) dist + " m";
 		MatrixStack ms = e.getMatrixStack();
 		FontRenderer font = mc.fontRenderer;
+		if (!HudPlace.debut(ms, HudPlace.BOUSSOLE, e.getWindow().getScaledWidth(), e.getWindow().getScaledHeight()))
+			return;
 		int w = font.getStringWidth(txt) + 12;
-		int x = (e.getWindow().getScaledWidth() - w) / 2, y = e.getWindow().getScaledHeight() - 74;
+		int x = (HudPlace.BOUSSOLE.w - w) / 2, y = 0;
 		net.minecraft.client.gui.AbstractGui.fill(ms, x, y, x + w, y + 13, 0x90000000);
 		net.minecraft.client.gui.AbstractGui.fill(ms, x, y + 12, x + w, y + 13, Theme.OR);
 		font.drawStringWithShadow(ms, txt, x + 6, y + 3, 0xFFFFE08A);
+		HudPlace.fin(ms);
 	}
 
 	/** La marque doree qui flotte au-dessus des PNJ : "!" quete a prendre, "?" quete a rendre. */

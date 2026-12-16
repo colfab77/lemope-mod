@@ -1564,3 +1564,15 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
   Quand la tâche est finie, elle revient.
 - Le menu montre ce qu'elle fait en ce moment, sa tâche, et explique chaque attitude. Bouton « Annuler la tâche ».
 - Les anciens mondes sont convertis : suivre → Équilibrée, métiers et libre → Autonome, initiative → Équilibrée.
+## Disposition du HUD : chaque HUD du mod se déplace (retour du 16 décembre)
+
+- Nouvelle touche **H** (réglable dans Options > Commandes) ou bouton **« HUD Lemope »** en haut à gauche du menu pause : ouvre l'écran « Disposition du HUD ».
+- Chaque HUD du mod y apparaît en cadre : magie élémentaire, nécromancie (mana), compteur de sacrifices, anneau de sève de l'arc, boussole de quête.
+- **Glisser** pour déplacer (il s'aimante aux bords et au milieu, Maj pour l'en empêcher), **molette** pour la taille (50 % à 200 %), **clic droit** pour le cacher, **Suppr** pour le remettre à sa place d'origine. Bouton « Tout remettre ».
+- Un cadre **rouge** en chevauche un autre. La barre d'objets et le viseur sont tracés en pointillé pour se repérer.
+- Les places sont gardées dans `config/lemopemodv2-hud.properties` et suivent la taille de la fenêtre.
+
+## Papillons géants : pose de selle corrigée (audit du 16 décembre)
+
+- Quand on met une selle, le papillon sellé revient toujours au bon joueur (avant, le jeu prenait « le papillon sellé le plus proche », qui pouvait être celui d'un autre).
+- Il garde maintenant son nom et ses points de vie (la couleur était déjà gardée).

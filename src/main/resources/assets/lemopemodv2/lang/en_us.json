@@ -1029,6 +1029,7 @@
   "key.lemopemodv2.lancer_sort": "Lancer le sort",
   "key.lemopemodv2.sort_suivant": "Sort suivant de la roue",
   "key.lemopemodv2.sort_precedent": "Sort précédent de la roue",
+  "key.lemopemodv2.disposition_hud": "Disposition du HUD (déplacer les HUD du mod)",
   "entity.lemopemodv2.sort_elementaire": "Sort",
   "block.lemopemodv2.lueur_magique": "Lueur magique",
   "item.lemopemodv2.grimoire_eau": "Grimoire de l'eau",
