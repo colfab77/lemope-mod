@@ -1604,3 +1604,8 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - À l'éclosion, le bébé est au joueur le plus proche (16 blocs). Il grandit comme le dragon squelette royal : **bébé** (petit, pas de grand pouvoir), **jeune** à 40 % (selle et monture), **adulte** en 4 h de jeu. Sa nourriture préférée le fait grandir bien plus vite. Vie et force suivent sa taille.
 - Les œufs du créatif s'appellent maintenant « Œuf d'apparition : … » pour ne pas les confondre. Les dragons déjà dans le monde restent adultes.
 - Deux pages dans le guide (Compagnons et montures).
+## Cercle des offrandes : plus de farm, un portail, des textures plus douces (second retour du 16 décembre)
+
+- **Plus de farm** : dès qu'il manque un bloc (ou qu'on casse l'autel), **tous** les blocs éveillés redeviennent ceux d'origine (même essence de bois, même fleur). Un bloc éveillé cassé rend le bloc d'origine, jamais lui-même. Ces blocs ne sont plus dans l'onglet des elfes.
+- **Portail** : à l'éveil, les 8 fleurs deviennent un **portail de lumière** vert d'eau, animé, qu'on peut traverser. Pour l'instant il est décoratif.
+- **Textures plus douces** : pierre claire avec biseaux et plaques de mousse, pierre sculptée d'un nœud celte cerclé d'or vieilli, bois blanchi avec une frise d'entrelacs. Fini le vert fluo.

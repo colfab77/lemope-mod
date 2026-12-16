@@ -63,7 +63,7 @@ import java.util.ArrayList;
 public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 	public static Block collecteur, autel;
 	/** Les blocs du cercle une fois eveille (retour du 16 decembre : « que les blocs changent pour devenir plus elfiques »). */
-	public static Block pierreSylve, pierreSylveSculptee, boisSylve;
+	public static Block pierreSylve, pierreSylveSculptee, boisSylve, portailSylve;
 	/** bois (morceau du nom de la buche) -> seve. L'ordre compte : « dark_oak » avant « oak ». */
 	static final String[][] BOIS = {{"dark_oak", "seve_chene_noir"}, {"spruce", "resine_sapin"}, {"birch", "seve_bouleau"}, {"jungle", "latex_acajou"},
 			{"acacia", "gomme_acacia"}, {"crimson", "seve_carmin"}, {"warped", "seve_biscornue"}};
@@ -103,12 +103,11 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new BlockItem(collecteur, p()).setRegistryName("collecteur_seve"));
 		elements.blocks.add(() -> autel = new AutelOffrandes());
 		elements.items.add(() -> new BlockItem(autel, p()).setRegistryName("autel_offrandes"));
-		elements.blocks.add(() -> pierreSylve = new BlocSylve("pierre_sylve", Material.ROCK, SoundType.STONE, 1.5F));
-		elements.items.add(() -> new BlockItem(pierreSylve, p()).setRegistryName("pierre_sylve"));
-		elements.blocks.add(() -> pierreSylveSculptee = new BlocSylve("pierre_sylve_sculptee", Material.ROCK, SoundType.STONE, 1.5F));
-		elements.items.add(() -> new BlockItem(pierreSylveSculptee, p()).setRegistryName("pierre_sylve_sculptee"));
-		elements.blocks.add(() -> boisSylve = new BlocSylve("bois_sylve", Material.WOOD, SoundType.WOOD, 2F));
-		elements.items.add(() -> new BlockItem(boisSylve, p()).setRegistryName("bois_sylve"));
+		// pas d'objet : ces blocs n'existent que dans un cercle eveille, et rendent le bloc d'origine quand on les casse
+		elements.blocks.add(() -> pierreSylve = new BlocSylve("pierre_sylve", Material.ROCK, SoundType.STONE, 1.5F, null));
+		elements.blocks.add(() -> pierreSylveSculptee = new BlocSylve("pierre_sylve_sculptee", Material.ROCK, SoundType.STONE, 1.5F, null));
+		elements.blocks.add(() -> boisSylve = new BlocSylve("bois_sylve", Material.WOOD, SoundType.WOOD, 2F, BlockTags.LOGS));
+		elements.blocks.add(() -> portailSylve = new PortailSylve());
 	}
 
 	/** La seve que donne la buche (chene par defaut, aussi pour les bois du mod). */
@@ -302,7 +301,7 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 				BlockState b = w.getBlockState(q);
 				int ax = Math.abs(dx), az = Math.abs(dz);
 				if (ax <= 1 && az <= 1) {
-					if (b.isIn(BlockTags.FLOWERS))
+					if (b.isIn(BlockTags.FLOWERS) || b.getBlock() == portailSylve)
 						fleurs++;
 				} else if (ax == 2 && az == 2) {
 					if (estBuche(b) && estBuche(w.getBlockState(q.up())))
@@ -326,9 +325,10 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 	}
 
 	/**
-	 * Le cercle entier s'eveille : ses pierres et ses buches deviennent elfiques (pierre de la Sylve veinee de lueurs,
-	 * pierre sculptee d'une feuille, bois d'argent aux lianes lumineuses), et la vasque de l'autel aussi. Si on le casse,
-	 * l'autel se rendort ; les blocs deja elfiques restent et comptent toujours.
+	 * Le cercle entier s'eveille (retour du 16 decembre) : ses pierres et ses buches deviennent elfiques, les fleurs
+	 * deviennent un portail de lumiere, et la vasque de l'autel prend la pierre de la Sylve. Des qu'il manque un bloc
+	 * (ou si l'on casse l'autel), TOUT redevient comme avant : chaque bloc elfique garde en memoire le bloc qu'il
+	 * remplace et ne rend que lui quand on le casse. On ne peut donc pas « farmer » les blocs eveilles.
 	 */
 	static void verifier(ServerWorld w, BlockPos pos, BlockState s) {
 		boolean entier = manque(w, pos) == null;
@@ -339,14 +339,14 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		}
 		w.setBlockState(pos, s.with(AutelOffrandes.EVEILLE, entier), 3);
 		if (!entier) {
+			retablir(w, pos);
 			w.playSound(null, pos, SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.BLOCKS, 0.8F, 1.4F);
 			return;
 		}
 		transformer(w, pos);
 		w.playSound(null, pos, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.BLOCKS, 1F, 1.3F);
 		w.playSound(null, pos, SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.BLOCKS, 1F, 0.8F);
-		w.spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 60, 2.0, 0.6, 2.0, 0.2);
-		w.spawnParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 40, 2.2, 0.4, 2.2, 0);
+		w.spawnParticle(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 40, 2.0, 0.6, 2.0, 0.05);
 		for (PlayerEntity j : w.getPlayers())
 			if (j.getDistanceSq(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5) < 32 * 32)
 				j.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Le cercle des offrandes s'éveille : la Sylve l'a reconnu !"), true);
@@ -355,39 +355,155 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 	private static void transformer(ServerWorld w, BlockPos pos) {
 		for (int dx = -2; dx <= 2; dx++)
 			for (int dz = -2; dz <= 2; dz++) {
-				int ax = Math.abs(dx), az = Math.abs(dz);
-				if (ax < 2 && az < 2)
+				if (dx == 0 && dz == 0)
 					continue;
+				int ax = Math.abs(dx), az = Math.abs(dz);
 				BlockPos q = pos.add(dx, 0, dz);
-				Block b = w.getBlockState(q).getBlock();
-				if (ax == 2 && az == 2) {
+				BlockState b = w.getBlockState(q);
+				if (ax < 2 && az < 2) {
+					if (b.isIn(BlockTags.FLOWERS))
+						changer(w, q, portailSylve, b);
+				} else if (ax == 2 && az == 2) {
 					for (int h = 0; h < 2; h++)
 						if (w.getBlockState(q.up(h)).isIn(BlockTags.LOGS))
-							changer(w, q.up(h), boisSylve);
-				} else if (b == Blocks.CHISELED_STONE_BRICKS)
-					changer(w, q, pierreSylveSculptee);
-				else if (b == Blocks.MOSSY_STONE_BRICKS)
-					changer(w, q, pierreSylve);
+							changer(w, q.up(h), boisSylve, w.getBlockState(q.up(h)));
+				} else if (b.getBlock() == Blocks.CHISELED_STONE_BRICKS)
+					changer(w, q, pierreSylveSculptee, b);
+				else if (b.getBlock() == Blocks.MOSSY_STONE_BRICKS)
+					changer(w, q, pierreSylve, b);
 			}
 	}
 
-	private static void changer(ServerWorld w, BlockPos q, Block nouveau) {
-		w.setBlockState(q, nouveau.getDefaultState(), 3);
-		w.spawnParticle(ParticleTypes.HAPPY_VILLAGER, q.getX() + 0.5, q.getY() + 1.0, q.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0);
+	/** Tout bloc elfique du cercle redevient le bloc qu'il remplacait. */
+	static void retablir(ServerWorld w, BlockPos pos) {
+		for (int dx = -2; dx <= 2; dx++)
+			for (int dz = -2; dz <= 2; dz++)
+				for (int h = 0; h < 2; h++) {
+					BlockPos q = pos.add(dx, h, dz);
+					BlockState b = w.getBlockState(q);
+					if (b.getBlock() instanceof BlocSylve)
+						w.setBlockState(q, ((BlocSylve) b.getBlock()).origine(b), 3);
+					else if (b.getBlock() instanceof PortailSylve)
+						w.setBlockState(q, PortailSylve.origine(b), 3);
+				}
 	}
 
-	/** Pierre et bois du cercle eveille. Ils luisent un peu et se recuperent tels quels. */
+	private static void changer(ServerWorld w, BlockPos q, Block nouveau, BlockState ancien) {
+		BlockState n = nouveau instanceof BlocSylve
+				? ((BlocSylve) nouveau).avecOrigine(ancien)
+				: PortailSylve.avecOrigine(nouveau.getDefaultState(), ancien);
+		w.setBlockState(q, n, 3);
+		w.spawnParticle(ParticleTypes.END_ROD, q.getX() + 0.5, q.getY() + 1.0, q.getZ() + 0.5, 3, 0.3, 0.2, 0.3, 0.01);
+	}
+
+	/** Le n-ieme bloc (par nom) d'un tag : c'est ainsi qu'un bloc elfique se souvient du bois ou de la fleur d'origine. */
+	static int indexDans(net.minecraft.tags.ITag<Block> tag, Block b) {
+		List<Block> l = trier(tag);
+		int i = l.indexOf(b);
+		return i < 0 || i > 63 ? 0 : i;
+	}
+
+	static Block depuis(net.minecraft.tags.ITag<Block> tag, int i, Block defaut) {
+		List<Block> l = trier(tag);
+		return i < l.size() ? l.get(i) : defaut;
+	}
+
+	private static List<Block> trier(net.minecraft.tags.ITag<Block> tag) {
+		List<Block> l = new ArrayList<>(tag.getAllElements());
+		l.sort(java.util.Comparator.comparing(b -> String.valueOf(b.getRegistryName())));
+		return l;
+	}
+
+	/** Pierre et bois du cercle eveille. Ils luisent doucement ; casses, ils rendent le bloc d'origine. */
 	public static class BlocSylve extends Block {
-		public BlocSylve(String nom, Material m, SoundType son, float durete) {
-			super(Block.Properties.create(m).hardnessAndResistance(durete, 6F).sound(son).setLightLevel(s -> 6));
+		public static final IntegerProperty ORIGINE = IntegerProperty.create("origine", 0, 63);
+		private final net.minecraft.tags.ITag<Block> tag;
+
+		public BlocSylve(String nom, Material m, SoundType son, float durete, net.minecraft.tags.ITag<Block> tag) {
+			super(Block.Properties.create(m).hardnessAndResistance(durete, 6F).sound(son).setLightLevel(s -> 4));
+			this.tag = tag;
+			setDefaultState(stateContainer.getBaseState().with(ORIGINE, 0));
 			setRegistryName(nom);
+		}
+
+		@Override
+		protected void fillStateContainer(StateContainer.Builder<Block, BlockState> b) {
+			b.add(ORIGINE);
+		}
+
+		BlockState avecOrigine(BlockState ancien) {
+			return tag == null ? getDefaultState() : getDefaultState().with(ORIGINE, indexDans(tag, ancien.getBlock()));
+		}
+
+		BlockState origine(BlockState s) {
+			if (this == pierreSylve)
+				return Blocks.MOSSY_STONE_BRICKS.getDefaultState();
+			if (this == pierreSylveSculptee)
+				return Blocks.CHISELED_STONE_BRICKS.getDefaultState();
+			return depuis(tag, s.get(ORIGINE), Blocks.OAK_LOG).getDefaultState();
 		}
 
 		@Override
 		public List<ItemStack> getDrops(BlockState s, LootContext.Builder b) {
 			List<ItemStack> l = new ArrayList<>();
-			l.add(new ItemStack(this));
+			l.add(new ItemStack(origine(s).getBlock()));
 			return l;
+		}
+
+		@Override
+		public ItemStack getItem(IBlockReader w, BlockPos pos, BlockState s) {
+			return new ItemStack(origine(s).getBlock());
+		}
+	}
+
+	/** Le portail de lumiere qui remplace les 8 fleurs d'un cercle eveille. On le traverse ; casse, il rend la fleur. */
+	public static class PortailSylve extends Block {
+		private static final VoxelShape FORME = Block.makeCuboidShape(0, 0, 0, 16, 2, 16);
+
+		public PortailSylve() {
+			super(Block.Properties.create(Material.PLANTS).hardnessAndResistance(0.3F).sound(SoundType.GLASS).setLightLevel(s -> 10).notSolid()
+					.doesNotBlockMovement());
+			setDefaultState(stateContainer.getBaseState().with(BlocSylve.ORIGINE, 0));
+			setRegistryName("portail_sylve");
+		}
+
+		@Override
+		protected void fillStateContainer(StateContainer.Builder<Block, BlockState> b) {
+			b.add(BlocSylve.ORIGINE);
+		}
+
+		static BlockState avecOrigine(BlockState s, BlockState fleur) {
+			return s.with(BlocSylve.ORIGINE, indexDans(BlockTags.FLOWERS, fleur.getBlock()));
+		}
+
+		static BlockState origine(BlockState s) {
+			Block f = depuis(BlockTags.FLOWERS, s.get(BlocSylve.ORIGINE), Blocks.POPPY);
+			if (f instanceof net.minecraft.block.DoublePlantBlock)
+				f = Blocks.POPPY; // une grande fleur ne se repose pas a moitie
+			return f.getDefaultState();
+		}
+
+		@Override
+		public VoxelShape getShape(BlockState s, IBlockReader w, BlockPos pos, ISelectionContext ctx) {
+			return FORME;
+		}
+
+		@Override
+		public List<ItemStack> getDrops(BlockState s, LootContext.Builder b) {
+			List<ItemStack> l = new ArrayList<>();
+			l.add(new ItemStack(origine(s).getBlock()));
+			return l;
+		}
+
+		@Override
+		public ItemStack getItem(IBlockReader w, BlockPos pos, BlockState s) {
+			return new ItemStack(origine(s).getBlock());
+		}
+
+		@Override
+		public void animateTick(BlockState s, World w, BlockPos pos, Random r) {
+			if (r.nextInt(3) == 0)
+				w.addParticle(ParticleTypes.END_ROD, pos.getX() + r.nextDouble(), pos.getY() + 0.15, pos.getZ() + r.nextDouble(), 0, 0.03, 0);
 		}
 	}
 
@@ -466,6 +582,13 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		public void onBlockAdded(BlockState s, World w, BlockPos pos, BlockState ancien, boolean deplace) {
 			if (!w.isRemote && ancien.getBlock() != this)
 				w.getPendingBlockTicks().scheduleTick(pos, this, 20);
+		}
+
+		@Override
+		public void onReplaced(BlockState s, World w, BlockPos pos, BlockState nouveau, boolean deplace) {
+			if (!w.isRemote && nouveau.getBlock() != this)
+				retablir((ServerWorld) w, pos);
+			super.onReplaced(s, w, pos, nouveau, deplace);
 		}
 
 		@Override
