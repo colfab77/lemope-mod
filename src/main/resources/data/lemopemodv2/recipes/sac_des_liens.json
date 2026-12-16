@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["F F", "COC", "CCC"],
+  "key": {
+    "F": {"item": "minecraft:string"},
+    "C": {"item": "minecraft:leather"},
+    "O": {"item": "lemopemodv2:orbe_des_liens"}
+  },
+  "result": {"item": "lemopemodv2:sac_des_liens"}
+}

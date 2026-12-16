@@ -118,6 +118,15 @@ def build():
         'bras': {'rot': {0: (6, 0, 4), 1.0: (6, 0, 4)}},
         'avbras': {'rot': {0: (-20, 0, 0), 1.0: (-20, 0, 0)}},
     })
+    # a cheval : assise, jambes ecartees de part et d'autre de la monture, buste droit
+    A['monte'] = a(2.0, True, {
+        'cuisse': {'rot': {0: (78, 0, 22), 2.0: (78, 0, 22)}},
+        'tibia': {'rot': {0: (-70, 0, -8), 2.0: (-70, 0, -8)}},
+        'pied': {'rot': {0: (-8, 0, 0), 2.0: (-8, 0, 0)}},
+        'torse': {'rot': {0: (4, 0, 0), 1.0: (5.5, 0, 0), 2.0: (4, 0, 0)}},
+        'bras': {'rot': {0: (24, 0, 8), 2.0: (24, 0, 8)}},
+        'avbras': {'rot': {0: (40, 0, -10), 2.0: (40, 0, -10)}},
+    })
     # mise en veille : elle tombe a genoux (joue une fois, puis 'veille')
     A['death'] = a(1.0, 'hold', {
         'bassin': {'pos': {0: (0, 0, 0), 0.5: (0, -6.6, 1.2), 1.0: (0, -6.6, 1.2)}},
