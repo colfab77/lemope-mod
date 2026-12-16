@@ -1,9 +1,10 @@
 name: Test serveur (apparition des boss)
 
+# Lourd : seulement apres fusion sur main, ou a la main (onglet Actions, « Run workflow »).
 on:
   workflow_dispatch:
   push:
-    branches: ['claude/**']
+    branches: [main]
 
 jobs:
   serveur:

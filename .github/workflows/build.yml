@@ -1,14 +1,18 @@
 name: Fabriquer le mod
 
+# Sur les PR : simple compilation. Sur main : compilation + publication du .jar.
+# (pas de compilation sur les autres branches, pour ne pas compter deux fois avec la PR)
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 # un seul passage a la fois par branche (evite deux publications en meme temps)
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: false
+  # sur une PR, un nouveau push annule la compilation precedente (economise des minutes)
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write
