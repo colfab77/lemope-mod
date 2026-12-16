@@ -30,7 +30,7 @@ public class EssencedeplantainLeJoueurTermineDutiliserLitemProcedure {
 		}
 		IWorld world = (IWorld) dependencies.get("world");
 		Entity entity = (Entity) dependencies.get("entity");
-		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 5, 15)); index0++) {
+		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 5, 15)); index0++) {
 			new Object() {
 				private int ticks = 0;
 				private float waitTicks;

@@ -106,7 +106,7 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					((PlayerEntity) sourceentity).inventory.func_234564_a_(p -> _stktoremove.getItem() == p.getItem(), (int) 1,
 							((PlayerEntity) sourceentity).container.func_234641_j_());
 				}
-				if (MathHelper.nextInt(new Random(), 1, 10) == 1) {
+				if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 1) {
 					if ((entity instanceof TameableEntity) && (sourceentity instanceof PlayerEntity)) {
 						((TameableEntity) entity).setTamed(true);
 						((TameableEntity) entity).setTamedBy((PlayerEntity) sourceentity);

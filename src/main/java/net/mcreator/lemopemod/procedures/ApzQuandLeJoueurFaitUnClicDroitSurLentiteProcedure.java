@@ -88,7 +88,7 @@ public class ApzQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 					((PlayerEntity) sourceentity).inventory.func_234564_a_(p -> _stktoremove.getItem() == p.getItem(), (int) 1,
 							((PlayerEntity) sourceentity).container.func_234641_j_());
 				}
-				if (MathHelper.nextInt(new Random(), 1, 3) == 1) {
+				if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 3) == 1) {
 					if ((entity instanceof TameableEntity) && (sourceentity instanceof PlayerEntity)) {
 						((TameableEntity) entity).setTamed(true);
 						((TameableEntity) entity).setTamedBy((PlayerEntity) sourceentity);
@@ -129,7 +129,7 @@ public class ApzQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 					((PlayerEntity) sourceentity).inventory.func_234564_a_(p -> _stktoremove.getItem() == p.getItem(), (int) 1,
 							((PlayerEntity) sourceentity).container.func_234641_j_());
 				}
-				if (MathHelper.nextInt(new Random(), 1, 5) == 1) {
+				if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5) == 1) {
 					if (world instanceof World && !world.isRemote()) {
 						ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(OeufapzBlock.block));
 						entityToSpawn.setPickupDelay((int) 10);

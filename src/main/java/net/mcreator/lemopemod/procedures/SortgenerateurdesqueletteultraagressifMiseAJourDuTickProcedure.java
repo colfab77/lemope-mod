@@ -53,7 +53,7 @@ public class SortgenerateurdesqueletteultraagressifMiseAJourDuTickProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		if (1 == MathHelper.nextInt(new Random(), 1, 10)) {
+		if (1 == MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10)) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new MinisquelettesortilegeultraagressifEntity.CustomEntity(MinisquelettesortilegeultraagressifEntity.entity,
 						(World) world);

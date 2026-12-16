@@ -75,7 +75,7 @@ public class AmesApparitionProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if (MathHelper.nextInt(new Random(), 1, 1000) == 999) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 1000) == 999) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new AmesCreature1Entity.CustomEntity(AmesCreature1Entity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, (y + 1), z, world.getRandom().nextFloat() * 360F, 0);
@@ -84,7 +84,7 @@ public class AmesApparitionProcedure {
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 1000) == 998) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 1000) == 998) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new AmesCreature2Entity.CustomEntity(AmesCreature2Entity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, (y + 1), z, world.getRandom().nextFloat() * 360F, 0);
@@ -93,7 +93,7 @@ public class AmesApparitionProcedure {
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 1000) == 997) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 1000) == 997) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new AmesCreature3Entity.CustomEntity(AmesCreature3Entity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, (y + 1), z, world.getRandom().nextFloat() * 360F, 0);
@@ -102,7 +102,7 @@ public class AmesApparitionProcedure {
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 1000) == 996) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 1000) == 996) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new AmesCreature4Entity.CustomEntity(AmesCreature4Entity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, (y + 1), z, world.getRandom().nextFloat() * 360F, 0);
@@ -111,7 +111,7 @@ public class AmesApparitionProcedure {
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 1000) == 995) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 1000) == 995) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new AmesCreature5Entity.CustomEntity(AmesCreature5Entity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles(x, (y + 1), z, world.getRandom().nextFloat() * 360F, 0);

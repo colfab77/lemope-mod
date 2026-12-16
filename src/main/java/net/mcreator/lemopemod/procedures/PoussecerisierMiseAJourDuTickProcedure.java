@@ -45,7 +45,7 @@ public class PoussecerisierMiseAJourDuTickProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		world.setBlockState(new BlockPos(x, y, z), Blocks.AIR.getDefaultState(), 3);
-		if (MathHelper.nextInt(new Random(), 1, 5) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5) == 1) {
 			if (world instanceof ServerWorld) {
 				Template template = ((ServerWorld) world).getStructureTemplateManager()
 						.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "cerisier1"));
@@ -55,7 +55,7 @@ public class PoussecerisierMiseAJourDuTickProcedure {
 							((World) world).rand);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 2, 5) == 2) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 2, 5) == 2) {
 			if (world instanceof ServerWorld) {
 				Template template = ((ServerWorld) world).getStructureTemplateManager()
 						.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "cerisier2"));
@@ -65,7 +65,7 @@ public class PoussecerisierMiseAJourDuTickProcedure {
 							((World) world).rand);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 3, 5) == 3) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 3, 5) == 3) {
 			if (world instanceof ServerWorld) {
 				Template template = ((ServerWorld) world).getStructureTemplateManager()
 						.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "cerisier4"));
@@ -75,7 +75,7 @@ public class PoussecerisierMiseAJourDuTickProcedure {
 							((World) world).rand);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 4, 5) == 4) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 4, 5) == 4) {
 			if (world instanceof ServerWorld) {
 				Template template = ((ServerWorld) world).getStructureTemplateManager()
 						.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "cerisier3"));
