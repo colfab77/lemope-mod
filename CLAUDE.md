@@ -13,9 +13,10 @@
 ## Compiler et vérifier
 - **Pas de compilation possible dans le conteneur** : le dépôt Maven de Forge est bloqué par le réseau. Ne pas lancer `gradle build` en local.
 - La vérification passe par GitHub Actions (`.github/workflows/`) :
-  - `build.yml` « Fabriquer le mod » : compile à chaque push et PR. Sur `main`, il publie `lemope-1.1.0.jar` dans la release `dernier`.
-  - `test-serveur.yml` : lance un vrai serveur et fait apparaître les boss (branches `claude/**`).
-  - `essai-visuel.yml` : client en écran virtuel avec captures des sorts (branches `claude/**`).
+  - `build.yml` « Fabriquer le mod » : compile sur chaque PR (pas sur un simple push de branche) et sur `main`, où il publie `lemope-1.1.0.jar` dans la release `dernier`.
+  - `test-serveur.yml` : lance un vrai serveur et fait apparaître les boss (après fusion sur `main`, ou à la main).
+  - `essai-visuel.yml` : client en écran virtuel avec captures des sorts (seulement à la main : `gh api -X POST repos/colfab77/lemope-mod/actions/workflows/essai-visuel.yml/dispatches -f ref=<branche>`).
+- Économiser les minutes : ouvrir la PR seulement quand la série est prête (chaque push sur une PR relance la compilation). Lancer `test-serveur.yml` à la main sur la branche (même commande `dispatches`) seulement si le changement touche les boss, les entités ou le démarrage du serveur.
 - Après un push : attendre ces vérifications, lire les journaux en cas d'échec, corriger, puis fusionner.
 - Le guide en jeu se vérifie avec `python3 outils/verifier_guide.py`, depuis la racine.
 

@@ -2,14 +2,9 @@ name: Essai visuel des sorts
 
 # Lance un vrai client Minecraft (écran virtuel), ouvre un monde, lance chaque sort et prend des captures.
 # Les captures (réduites) sont écrites dans le journal, entre des repères CAPTURE_DEBUT / CAPTURE_FIN.
+# Tres lourd : seulement a la main (onglet Actions, « Run workflow », choisir la branche).
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/**']
-    paths:
-      - 'src/main/java/net/mcreator/lemopemod/magie/**'
-      - 'src/main/resources/assets/lemopemodv2/textures/entities/magie/**'
-      - '.github/workflows/essai-visuel.yml'
 
 jobs:
   essai:
