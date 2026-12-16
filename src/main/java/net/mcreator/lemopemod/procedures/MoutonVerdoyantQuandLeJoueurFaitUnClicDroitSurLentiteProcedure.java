@@ -83,7 +83,7 @@ public class MoutonVerdoyantQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-			for (int index0 = 0; index0 < (int) (MathHelper.nextDouble(new Random(), 1, 4)); index0++) {
+			for (int index0 = 0; index0 < (int) (MathHelper.nextDouble(java.util.concurrent.ThreadLocalRandom.current(), 1, 4)); index0++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(LaineverdoyanteBlock.block));
 					entityToSpawn.setPickupDelay((int) 10);
@@ -92,7 +92,7 @@ public class MoutonVerdoyantQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 			}
 			{
 				ItemStack _ist = itemstack;
-				if (_ist.attemptDamageItem((int) 1, new Random(), null)) {
+				if (_ist.attemptDamageItem((int) 1, java.util.concurrent.ThreadLocalRandom.current(), null)) {
 					_ist.shrink(1);
 					_ist.setDamage(0);
 				}

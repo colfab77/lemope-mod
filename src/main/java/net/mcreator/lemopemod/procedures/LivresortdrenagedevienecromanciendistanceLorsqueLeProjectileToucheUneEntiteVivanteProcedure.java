@@ -28,7 +28,7 @@ public class LivresortdrenagedevienecromanciendistanceLorsqueLeProjectileToucheU
 		Entity entity = (Entity) dependencies.get("entity");
 		Entity sourceentity = (Entity) dependencies.get("sourceentity");
 		entity.attackEntityFrom(DamageSource.GENERIC, (float) 3);
-		if (MathHelper.nextInt(new Random(), 1, 3) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 3) == 1) {
 			if (sourceentity instanceof LivingEntity)
 				((LivingEntity) sourceentity)
 						.setHealth((float) (((sourceentity instanceof LivingEntity) ? ((LivingEntity) sourceentity).getHealth() : -1) + 2));
