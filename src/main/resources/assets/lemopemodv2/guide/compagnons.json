@@ -182,6 +182,32 @@
       "titre": "Dragon des Os",
       "texte": "Le sommet de la nécromancie : un dragon d'os à toi. Son livre tombe du Dragon Squelette.",
       "mob": "dragonsquelettiqueinvocation"
+    },
+    {
+      "titre": "Œufs de dragons",
+      "mob": "dragon_feu",
+      "objets": [
+        "oeuf_dragon_feu",
+        "oeuf_dragon_glace",
+        "oeuf_dragon_acier",
+        "oeuf_dragon_eau"
+      ]
+    },
+    {
+      "titre": "Couver un œuf",
+      "texte": [
+        "Un dragon légendaire sauvage vaincu laisse son §6œuf§r.",
+        "Pose-le et couve-le comme il aime (lave, neige, fer, eau...) : lis l'œuf.",
+        "Reste près de lui à l'éclosion."
+      ]
+    },
+    {
+      "titre": "Faire grandir",
+      "texte": [
+        "§lBébé§r : nourris-le avec ce qu'il aime, il grandit plus vite.",
+        "§lJeune§r (40 %) : selle et monture.",
+        "§lAdulte§r : toute sa force, 4 h de jeu sans aide."
+      ]
     }
   ]
 }

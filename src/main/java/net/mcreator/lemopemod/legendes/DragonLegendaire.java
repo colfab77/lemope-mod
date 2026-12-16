@@ -83,6 +83,13 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	private static final DataParameter<Byte> MODE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BYTE);
 	private static final DataParameter<Byte> COMBAT = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BYTE);
 	private static final DataParameter<Boolean> VOLE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BOOLEAN);
+	/** Age en ticks (comme le dragon squelette royal) : 0 = sort de l'oeuf, ADULTE = adulte. Les dragons d'apparition sont adultes. */
+	private static final DataParameter<Integer> AGE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.VARINT);
+	public static final int ADULTE = 288000; // 4 heures de jeu (bien moins en le nourrissant)
+	/** Bebe jusqu'a 40 % : ensuite « jeune », on peut le seller et le monter. */
+	public static final int MONTABLE = ADULTE * 2 / 5;
+	private static final java.util.UUID CROISSANCE_PV = java.util.UUID.fromString("6c1d2f0e-5a4b-4f7e-9d3a-0b1e2c3d4e51");
+	private static final java.util.UUID CROISSANCE_FORCE = java.util.UUID.fromString("6c1d2f0e-5a4b-4f7e-9d3a-0b1e2c3d4e52");
 	public static final byte SUIVRE = 0, SUIVRE_VOL = 1, RESTER = 2, LIBRE = 3;
 	public static final byte PASSIF = 0, DEFENSE = 1, MONSTRES = 2, AGRESSIF = 3;
 	private static final String[] NOMS_MODE = {"te suit au sol", "te suit en volant", "reste ici", "se promène librement"};
@@ -247,6 +254,69 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		this.dataManager.register(MODE, SUIVRE);
 		this.dataManager.register(COMBAT, DEFENSE);
 		this.dataManager.register(VOLE, false);
+		this.dataManager.register(AGE, ADULTE);
+	}
+
+	// ------------------------------------------------------------ age et croissance (oeufs)
+	public int getAge() {
+		return this.dataManager.get(AGE);
+	}
+
+	public void setAge(int age) {
+		this.dataManager.set(AGE, Math.max(0, Math.min(ADULTE, age)));
+		if (!this.world.isRemote)
+			appliquerCroissance();
+	}
+
+	/** 0 a l'eclosion, 1 adulte. */
+	public float croissance() {
+		return getAge() / (float) ADULTE;
+	}
+
+	/** Echelle du modele et de la boite : un bebe fait 15 % de l'adulte. */
+	public float taille() {
+		return 0.15F + 0.85F * croissance();
+	}
+
+	public boolean estMontable() {
+		return getAge() >= MONTABLE;
+	}
+
+	public String stade() {
+		return getAge() >= ADULTE ? "adulte" : estMontable() ? "jeune" : "bébé";
+	}
+
+	/** Vie et force suivent la croissance (20 % a la naissance). */
+	private void appliquerCroissance() {
+		double f = 0.2 + 0.8 * croissance();
+		net.minecraft.entity.ai.attributes.ModifiableAttributeInstance pv = this.getAttribute(Attributes.MAX_HEALTH);
+		net.minecraft.entity.ai.attributes.ModifiableAttributeInstance force = this.getAttribute(Attributes.ATTACK_DAMAGE);
+		if (pv != null) {
+			pv.removeModifier(CROISSANCE_PV);
+			if (f < 1)
+				pv.applyNonPersistentModifier(new net.minecraft.entity.ai.attributes.AttributeModifier(CROISSANCE_PV, "croissance", f - 1,
+						net.minecraft.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL));
+		}
+		if (force != null) {
+			force.removeModifier(CROISSANCE_FORCE);
+			if (f < 1)
+				force.applyNonPersistentModifier(new net.minecraft.entity.ai.attributes.AttributeModifier(CROISSANCE_FORCE, "croissance", f - 1,
+						net.minecraft.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL));
+		}
+		if (this.getHealth() > this.getMaxHealth())
+			this.setHealth(this.getMaxHealth());
+	}
+
+	@Override
+	public void notifyDataManagerChange(DataParameter<?> key) {
+		super.notifyDataManagerChange(key);
+		if (AGE.equals(key))
+			this.recalculateSize();
+	}
+
+	@Override
+	public net.minecraft.entity.EntitySize getSize(net.minecraft.entity.Pose pose) {
+		return super.getSize(pose).scale(taille());
 	}
 
 	public boolean estSelle() {
@@ -300,6 +370,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		nbt.putByte("Combat", (byte) getCombat());
 		nbt.putBoolean("Vole", vole());
 		nbt.putInt("Confiance", this.confiance);
+		nbt.putInt("DragonAge", getAge());
 	}
 
 	@Override
@@ -312,6 +383,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 			this.dataManager.set(COMBAT, nbt.getByte("Combat"));
 		setVole(nbt.getBoolean("Vole"));
 		this.confiance = nbt.getInt("Confiance");
+		setAge(nbt.contains("DragonAge") ? nbt.getInt("DragonAge") : ADULTE);
 	}
 
 	// ------------------------------------------------------------ ordres du Baton du Dompteur
@@ -588,6 +660,17 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}
 
+	/** Un dragon sauvage adulte vaincu laisse son oeuf (en attendant les nids dans les biomes). */
+	@Override
+	protected void dropSpecialItems(DamageSource source, int looting, boolean recentlyHit) {
+		super.dropSpecialItems(source, looting, recentlyHit);
+		if (!isTamed() && getAge() >= ADULTE && recentlyHit) {
+			net.minecraft.item.Item oeuf = OeufsDragons.oeufDe(this.getType());
+			if (oeuf != null)
+				this.entityDropItem(oeuf);
+		}
+	}
+
 	@Override
 	protected void dropInventory() {
 		super.dropInventory();
@@ -637,6 +720,20 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		}
 		if (this.world.isRemote)
 			return ActionResultType.SUCCESS;
+		if (gain > 0 && getAge() < ADULTE) {
+			if (!joueur.abilities.isCreativeMode)
+				stack.shrink(1);
+			boolean etaitMontable = estMontable();
+			setAge(getAge() + gain * ADULTE / 100);
+			this.heal(4 * gain);
+			this.world.setEntityState(this, (byte) 7);
+			this.playSound(SoundEvents.ENTITY_GENERIC_EAT, 1.0F, 1.4F);
+			if (!etaitMontable && estMontable())
+				dire(joueur, TextFormatting.GOLD + nomFamilier() + " est maintenant jeune : tu peux le seller et le monter !");
+			else
+				dire(joueur, nomFamilier() + " (" + stade() + ") grandit : " + (int) (croissance() * 100) + " %");
+			return ActionResultType.CONSUME;
+		}
 		if (gain > 0) {
 			if (this.getHealth() >= this.getMaxHealth()) {
 				dire(joueur, nomFamilier() + " n'a plus faim.");
@@ -647,6 +744,10 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 			this.heal(10 * gain);
 			this.world.setEntityState(this, (byte) 7);
 			this.playSound(SoundEvents.ENTITY_GENERIC_EAT, 1.5F, 0.5F);
+			return ActionResultType.CONSUME;
+		}
+		if (stack.getItem() == Items.SADDLE && !estSelle() && !estMontable()) {
+			dire(joueur, "Trop petit pour une selle (croissance " + (int) (croissance() * 100) + " %, il faut 40 %).");
 			return ActionResultType.CONSUME;
 		}
 		if (stack.getItem() == Items.SADDLE && !estSelle()) {
@@ -675,7 +776,8 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 			return ActionResultType.CONSUME;
 		}
 		if (stack.isEmpty() && !estSelle())
-			dire(joueur, "Il lui faut une selle pour le monter.");
+			dire(joueur, estMontable() ? "Il lui faut une selle pour le monter."
+					: nomFamilier() + " (" + stade() + ") : croissance " + (int) (croissance() * 100) + " %. Nourris-le pour qu'il grandisse.");
 		return ActionResultType.PASS;
 	}
 
@@ -695,7 +797,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 
 	@Override
 	public double getMountedYOffset() {
-		return hauteurSelle();
+		return hauteurSelle() * taille();
 	}
 
 	@Override
@@ -703,8 +805,8 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		if (!this.isPassenger(passager))
 			return;
 		float a = this.renderYawOffset * ((float) Math.PI / 180F);
-		passager.setPosition(this.getPosX() - MathHelper.sin(a) * avantSelle(), this.getPosY() + getMountedYOffset() + passager.getYOffset(),
-				this.getPosZ() + MathHelper.cos(a) * avantSelle());
+		passager.setPosition(this.getPosX() - MathHelper.sin(a) * avantSelle() * taille(), this.getPosY() + getMountedYOffset() + passager.getYOffset(),
+				this.getPosZ() + MathHelper.cos(a) * avantSelle() * taille());
 	}
 
 	@Override
@@ -815,7 +917,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	}
 
 	public Vector3d positionBouche(boolean enVol) {
-		Vector3d b = bouche(enVol);
+		Vector3d b = bouche(enVol).scale(taille());
 		return this.getPositionVec().add(avant().scale(b.x)).add(0, b.y, 0);
 	}
 
@@ -886,11 +988,13 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 			setVole(true);
 		if (this.ticksExisted % 40 == 0 && this.getHealth() < this.getMaxHealth() && this.hurtTime == 0 && this.getAttackTarget() == null)
 			this.heal(4);
+		if (getAge() < ADULTE && this.ticksExisted % 20 == 0)
+			setAge(getAge() + 20);
 		if (this.isBeingRidden())
 			return;
 		LivingEntity cible = cibleSeul();
 		// seul : grand pouvoir sur sa cible quand elle est a portee (et pas collee a lui), pouvoir de vol en l'air
-		if (cible != null && getMode() != RESTER && (!isTamed() || getCombat() != PASSIF)) {
+		if (cible != null && estMontable() && getMode() != RESTER && (!isTamed() || getCombat() != PASSIF)) {
 			double d = this.getDistance(cible);
 			if (this.recharge[1] <= 0 && d < porteePouvoir() && (vole() || d > 6) && this.canEntityBeSeen(cible))
 				grandPouvoir(cible);

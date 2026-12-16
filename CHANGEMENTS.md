@@ -1545,3 +1545,11 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Glisser** pour déplacer (il s'aimante aux bords et au milieu, Maj pour l'en empêcher), **molette** pour la taille (50 % à 200 %), **clic droit** pour le cacher, **Suppr** pour le remettre à sa place d'origine. Bouton « Tout remettre ».
 - Un cadre **rouge** en chevauche un autre. La barre d'objets et le viseur sont tracés en pointillé pour se repérer.
 - Les places sont gardées dans `config/lemopemodv2-hud.properties` et suivent la taille de la fenêtre.
+
+## Œufs et croissance des dragons légendaires (retour du 16 décembre)
+
+- **10 vrais œufs** (feu, glace, acier, jungle, dunes, eau, vouivre, wyverne, sable, simoun), dans l'onglet Dragons. Un dragon légendaire **sauvage adulte** vaincu laisse son œuf (les nids viendront avec les biomes).
+- On **pose** l'œuf et on le **couve** : feu près de la lave ou du feu, glace dans la neige ou la glace, acier contre du fer ou une enclume, jungle sous des feuilles d'acajou ou des lianes, dunes sur du sable au soleil, eau au bord de l'eau, vouivre dans le noir, wyverne très haut ou sous l'orage, sable contre un bloc d'or, simoun dans un pays chaud et sec. Clic droit main vide sur l'œuf : il dit s'il est bien couvé et où il en est. Environ 10 minutes s'il est bien couvé.
+- À l'éclosion, le bébé est au joueur le plus proche (16 blocs). Il grandit comme le dragon squelette royal : **bébé** (petit, pas de grand pouvoir), **jeune** à 40 % (selle et monture), **adulte** en 4 h de jeu. Sa nourriture préférée le fait grandir bien plus vite. Vie et force suivent sa taille.
+- Les œufs du créatif s'appellent maintenant « Œuf d'apparition : … » pour ne pas les confondre. Les dragons déjà dans le monde restent adultes.
+- Deux pages dans le guide (Compagnons et montures).
