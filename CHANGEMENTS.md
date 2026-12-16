@@ -1604,3 +1604,25 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - À l'éclosion, le bébé est au joueur le plus proche (16 blocs). Il grandit comme le dragon squelette royal : **bébé** (petit, pas de grand pouvoir), **jeune** à 40 % (selle et monture), **adulte** en 4 h de jeu. Sa nourriture préférée le fait grandir bien plus vite. Vie et force suivent sa taille.
 - Les œufs du créatif s'appellent maintenant « Œuf d'apparition : … » pour ne pas les confondre. Les dragons déjà dans le monde restent adultes.
 - Deux pages dans le guide (Compagnons et montures).
+
+## Aetheria : boss, aptitudes, monture, portes, ponts, outils (retours du 16 décembre, après-midi)
+
+- **Boss** : elle les attaque enfin (Reine des ailes, squelettes...). Le jeu la prenait pour un serviteur du boss
+  et annulait sa cible ; un compagnon apprivoisé est maintenant toujours du côté du joueur.
+- **Moins de dégâts au départ** : attaque de base 4 (avant 7), seconde lame 35 % (avant 50 %), trait de mana 70 %.
+- **Aptitudes** : 1 point par niveau (le niveau donne aussi +5 vie). Les boss lâchent 1 ou 2 **noyaux d'aptitude** :
+  clic droit près d'elle = +1 point. On place les points dans le Ligavox, bouton « Aptitudes » :
+  Vigueur (+15 vie), Force (+0,5 dégât), Carapace (+1,5 défense), Vivacité (frappe et court plus vite), 10 rangs chacune.
+  Les Aetheria déjà montées de niveau reçoivent leurs points.
+- **Monture** : quand tu montes à cheval, elle monte sa propre monture et te suit en la dirigeant. Sa monture : celle que
+  tu vises au Ligavox (ton cheval, ou une autre créature apprivoisée), sinon un de tes chevaux sellés libres à côté.
+  Sans monture (ou si la monture ne se laisse pas diriger), elle se replie dans le Ligavox comme avant.
+- **Portes et portillons** : elle ouvre les portes en bois et les portillons (et referme les portillons derrière elle).
+- **Ponts et tunnels** : si le chemin est coupé, elle creuse la terre et la pierre du monde (jamais les blocs de
+  construction : planches, briques, pierre taillée...) et pose des blocs pour traverser l'eau, la lave ou un trou.
+  Elle prend la terre, la pierre ou les planches de son sac (elle garde un stack quand elle vide son sac au coffre).
+- **Outils** : mets une pioche, une hache ou une pelle dans son sac : elle s'en sert (plus vite, enchantements compris)
+  et l'use. Sans outil elle travaille comme avec un outil en bois (avant : plus lent). Elle garde outils et torches.
+- **Elle continue de travailler 45 s** après que tu t'es arrêté (avant 15 s) en attitude Équilibrée.
+- **Plus de clic sur elle** : tout passe par le collier. Le clic sert seulement à lui donner un objet
+  (pièce pour la réveiller, cuivre pour la réparer, son armure).

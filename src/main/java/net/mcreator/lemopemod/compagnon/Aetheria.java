@@ -59,7 +59,7 @@ public class Aetheria extends Compagnon {
 
 	public static AttributeModifierMap.MutableAttribute attributs() {
 		return MobEntity.func_233666_p_().createMutableAttribute(Attributes.MAX_HEALTH, 200).createMutableAttribute(Attributes.ARMOR, 14)
-				.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 8).createMutableAttribute(Attributes.ATTACK_DAMAGE, 7)
+				.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 8).createMutableAttribute(Attributes.ATTACK_DAMAGE, 4)
 				.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32).createMutableAttribute(Attributes.FOLLOW_RANGE, 32)
 				.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6);
 	}
@@ -76,7 +76,12 @@ public class Aetheria extends Compagnon {
 
 	@Override
 	protected double degatsDeBase() {
-		return 7;
+		return 4;
+	}
+
+	@Override
+	protected double vitesseDeBase() {
+		return 0.32;
 	}
 
 	// deux tenues de tissu ; l'armure de dame de cuivre est un objet a fabriquer et a lui donner
@@ -112,7 +117,7 @@ public class Aetheria extends Compagnon {
 
 	@Override
 	protected double armureDegats() {
-		return 3;
+		return 2;
 	}
 
 	@Override
@@ -178,6 +183,12 @@ public class Aetheria extends Compagnon {
 			{"fini", "Tâche terminée. Je reviens.", "Plus rien à faire ici. Je vous rejoins."},
 			{"eclaire", "Il fait noir. Je pose une torche, vous trébuchiez.", "Éclairage installé. Les monstres apprécieront moins."},
 			{"donne", "Tenez, vos blocs. J'en avais dans mon sac.", "Vous en manquiez. Je l'avais calculé."},
+			{"point", "Noyau absorbé. Un point d'aptitude à répartir dans le Ligavox.", "Énergie intégrée. Choisissez ce que j'améliore."},
+			{"outil", "Mon outil vient de casser. Glissez-en un autre dans mon sac.", "Outil hors d'usage. J'en voudrais un meilleur."},
+			{"monture", "Cette monture sera la mienne. Je la traiterai mieux que vous.", "Monture enregistrée."},
+			{"monte", "En selle.", "Je vous suis, à cheval."},
+			{"descend", "Pied à terre.", "Je descends."},
+			{"pasdebloc", "Plus de blocs pour faire un pont. Donnez-moi de la terre ou de la pierre.", "Je ne peux pas traverser sans blocs."},
 			{"repli", "Dommages lourds. Je me replie pour me réparer.", "Intégrité basse. Couvrez-moi dix secondes."},
 			{"chasse", "Chasse. J'en laisse toujours deux de chaque espèce : c'est de la gestion.", "Ravitaillement en viande, entendu."},
 			{"champs", "Ce champ ? Je récolte ce qui est mûr et je replante.", "Agriculture. Au moins, les carottes ne discutent pas."},
@@ -218,7 +229,7 @@ public class Aetheria extends Compagnon {
 			LivingEntity l = (LivingEntity) cible;
 			// seconde lame : frappe aussitot, trouve les jointures (ignore l'armure)
 			l.hurtResistantTime = 0;
-			float d = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F;
+			float d = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.35F;
 			if (l.isPotionActive(Effects.GLOWING))
 				d *= 1.3F;
 			l.attackEntityFrom(new EntityDamageSource("mob", this) {
@@ -295,7 +306,7 @@ public class Aetheria extends Compagnon {
 			sw.spawnParticle(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0, 0, 0, 0);
 		}
 		sw.spawnParticle(ParticleTypes.ENCHANTED_HIT, b.x, b.y, b.z, 12, 0.3, 0.3, 0.3, 0.2);
-		float deg = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.9F;
+		float deg = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.7F;
 		cible.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, this), deg);
 		this.world.playSound(null, getPosition(), SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL, SoundCategory.NEUTRAL, 0.6F, 1.6F);
 	}

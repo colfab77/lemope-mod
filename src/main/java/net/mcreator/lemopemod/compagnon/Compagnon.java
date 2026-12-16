@@ -32,6 +32,7 @@ import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.IPacket;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.block.BlockState;
 import net.minecraft.item.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -89,7 +90,13 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public static final String[] AIDE_ORDRES = {"Reste collée à toi, ne frappe que ce qui te menace", "S'adapte à ce que tu fais, combat à tes côtés",
 			"Travaille seule autour de toi, chasse les monstres", "Garde ce point, lames au clair"};
 	/** Actions du menu (en plus des attitudes 0-3). */
-	public static final int VIENS = 20, SAC = 21, TENUE_SUIVANTE = 22, ATTAQUER = 23, ALLER = 24, RETIRER_ARMURE = 25, ANNULER_TACHE = 26, TACHE = 27;
+	public static final int VIENS = 20, SAC = 21, TENUE_SUIVANTE = 22, ATTAQUER = 23, ALLER = 24, RETIRER_ARMURE = 25, ANNULER_TACHE = 26, TACHE = 27,
+			MONTURE = 28, OUBLIER_MONTURE = 29, APTITUDE = 40;
+	/** Aptitudes : un point par niveau, plus les noyaux d'aptitude (butin des boss). 10 rangs chacune. */
+	public static final String[] APTITUDES = {"Vigueur", "Force", "Carapace", "Vivacité"};
+	public static final String[] AIDE_APTITUDES = {"+15 points de vie par rang", "+0,5 dégât par rang", "+1,5 défense par rang",
+			"frappe et court plus vite"};
+	public static final int RANG_MAX = 10;
 	/** Taches (montrees au Ligavox) : les metiers de la Memoire (BOIS, MINE, CHAMPS) ou un coffre a remplir. */
 	public static final int TACHE_COFFRE = 10;
 	public static final int NIVEAU_MAX = 30;
@@ -120,6 +127,12 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	private int activite = -1;
 	private long tActivite, tPose, tTache;
 	private Item blocPose;
+	/** Aptitudes (rangs) et points a placer. */
+	private final int[] aptitudes = new int[APTITUDES.length];
+	private int points;
+	/** Sa monture (choisie au Ligavox), et les portillons qu'elle a ouverts. */
+	private java.util.UUID monture;
+	final Terrain.Portillons portillons = new Terrain.Portillons();
 
 	protected Compagnon(EntityType<? extends TameableEntity> type, World world) {
 		super(type, world);
@@ -127,6 +140,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.enablePersistence();
 		this.ignoreFrustumCheck = true;
 		this.stepHeight = 1.0F;
+	}
+
+	@Override
+	protected net.minecraft.pathfinding.PathNavigator createNavigator(World w) {
+		net.minecraft.pathfinding.GroundPathNavigator n = new net.minecraft.pathfinding.GroundPathNavigator(this, w);
+		n.setBreakDoors(true); // ouvre les portes en bois (avec OpenDoorGoal)
+		n.setCanSwim(false);
+		return n;
 	}
 
 	// ====================================================================== a definir par chaque compagnon
@@ -216,9 +237,48 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return 0.6F;
 	}
 
-	/** Ticks entre deux coups au corps a corps. */
+	/** Ticks entre deux coups au corps a corps (de base ; la Vivacite l'accelere). */
 	protected int cadence() {
 		return 16;
+	}
+
+	/** Vitesse de marche de base (la Vivacite l'augmente). */
+	protected double vitesseDeBase() {
+		return 0.3;
+	}
+
+	int cadenceEffective() {
+		return Math.max(6, cadence() - this.aptitudes[3] / 2);
+	}
+
+	public int aptitude(int i) {
+		return this.aptitudes[i];
+	}
+
+	public int points() {
+		return this.points;
+	}
+
+	/** Un noyau d'aptitude : un point de plus a placer. */
+	public void gagnerPoint() {
+		this.points++;
+		this.world.playSound(null, getPosition(), SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.NEUTRAL, 0.8F, 1.4F);
+		((ServerWorld) this.world).spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, getPosX(), getPosY() + 1, getPosZ(), 20, 0.3, 0.6, 0.3, 0.2);
+		dire("point");
+	}
+
+	/** Le meilleur outil de son sac pour ce bloc (vide si aucun ne va plus vite que ses mains). */
+	ItemStack outilPour(BlockState s) {
+		ItemStack best = ItemStack.EMPTY;
+		float v = 1.0F;
+		for (int i = 0; i < this.sac.getSizeInventory(); i++) {
+			ItemStack st = this.sac.getStackInSlot(i);
+			if (!st.isEmpty() && st.getDestroySpeed(s) > v) {
+				v = st.getDestroySpeed(s);
+				best = st;
+			}
+		}
+		return best;
 	}
 
 	/** A-t-il une attaque a distance (dans {@link #combat}) ? Alors il peut viser un creeper pres du maitre. */
@@ -370,18 +430,18 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.tPose = this.world.getGameTime();
 	}
 
-	/** Le metier que le maitre pratique en ce moment (dans les 15 dernieres secondes), -1 sinon. */
+	/** Le metier que le maitre pratique en ce moment (dans les 45 dernieres secondes), -1 sinon. */
 	int activiteRecente() {
-		return this.world.getGameTime() - this.tActivite < 300 ? this.activite : -1;
+		return this.world.getGameTime() - this.tActivite < 900 ? this.activite : -1;
 	}
 
 	Item blocPoseRecemment() {
 		return this.world.getGameTime() - this.tPose < 200 ? this.blocPose : null;
 	}
 
-	/** Ce qu'elle garde dans son sac au lieu de le deposer (torches pour eclairer). */
+	/** Ce qu'elle garde dans son sac au lieu de le deposer : torches, outils et armes. */
 	static boolean outilDeTravail(ItemStack st) {
-		return st.getItem() == Items.TORCH;
+		return st.getItem() == Items.TORCH || st.getItem() instanceof net.minecraft.item.TieredItem;
 	}
 
 	public boolean sacVide() {
@@ -471,7 +531,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.updateArmSwingProgress();
 		if (this.world.isRemote)
 			return;
-		boolean doitPenser = actif();
+		boolean doitPenser = actif() && !isPassenger();
 		if (doitPenser != this.iaActive)
 			reglerIA(doitPenser);
 		if (inerte()) {
@@ -488,6 +548,10 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			return;
 		}
 		LivingEntity maitre = getOwner();
+		if (this.ticksExisted % 20 == 0)
+			Terrain.refermer(this);
+		if (chevaucher(maitre))
+			return;
 		voyage(maitre);
 		if (enVoyage())
 			return;
@@ -553,9 +617,94 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		}
 	}
 
+	// ====================================================================== monture
+	/** Sa monture : celle montree au Ligavox, sinon un cheval selle du maitre, libre, a moins de 24 blocs. */
+	private Entity trouverMonture(LivingEntity maitre) {
+		if (!(this.world instanceof ServerWorld))
+			return null;
+		Entity vehicule = maitre.getRidingEntity();
+		if (this.monture != null) {
+			Entity m = ((ServerWorld) this.world).getEntityByUuid(this.monture);
+			if (m != null && m.isAlive() && m != vehicule && m.getPassengers().isEmpty() && getDistanceSq(m) < 48 * 48)
+				return m;
+		}
+		for (net.minecraft.entity.passive.horse.AbstractHorseEntity h : this.world.getEntitiesWithinAABB(
+				net.minecraft.entity.passive.horse.AbstractHorseEntity.class, getBoundingBox().grow(24, 8, 24),
+				x -> x.isAlive() && x.isTame() && x.isHorseSaddled() && x != vehicule && x.getPassengers().isEmpty()
+						&& maitre.getUniqueID().equals(x.getOwnerUniqueId())))
+			return h;
+		return null;
+	}
+
+	/**
+	 * Le maitre est en selle : elle monte sa propre monture et le suit en la dirigeant (comme un joueur). Elle descend
+	 * quand il descend. Sans monture, ou si la monture n'avance pas, elle se replie dans le Ligavox (voyage).
+	 * @return vrai si elle est en selle (le reste de sa vie est en pause)
+	 */
+	private boolean chevaucher(LivingEntity maitre) {
+		Entity v = getRidingEntity();
+		if (maitre == null || !maitre.isPassenger()) {
+			if (v != null) {
+				stopRiding();
+				dire("descend");
+			}
+			return false;
+		}
+		if (enVoyage())
+			return false;
+		if (v == null) {
+			Entity m = trouverMonture(maitre);
+			if (m == null)
+				return false;
+			if (getDistanceSq(m) > 3 * 3) {
+				teleporterPres(m.getPosition());
+				return true;
+			}
+			if (startRiding(m, true)) {
+				dire("monte");
+				this.immobileEnSelle = 0;
+			}
+			return true;
+		}
+		// diriger la monture vers une place a cote du maitre
+		double dx = maitre.getPosX() - getPosX(), dz = maitre.getPosZ() - getPosZ();
+		double d = Math.sqrt(dx * dx + dz * dz);
+		if (d > 48) {
+			stopRiding();
+			return false; // trop loin : repli dans le Ligavox
+		}
+		float yaw = (float) (net.minecraft.util.math.MathHelper.atan2(dz, dx) * (180D / Math.PI)) - 90F;
+		this.rotationYaw = yaw;
+		this.rotationYawHead = yaw;
+		this.renderYawOffset = yaw;
+		this.moveForward = d > 5 ? 1.0F : 0F;
+		this.moveStrafing = 0F;
+		// la monture n'avance pas (dragon qui ne se laisse pas diriger...) : on abandonne
+		if (d > 12 && this.ticksExisted % 20 == 0) {
+			if (v.getPositionVec().squareDistanceTo(this.ancienneSelle) < 0.5)
+				this.immobileEnSelle++;
+			else
+				this.immobileEnSelle = 0;
+			this.ancienneSelle = v.getPositionVec();
+			if (this.immobileEnSelle >= 4) {
+				stopRiding();
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private int immobileEnSelle;
+	private Vector3d ancienneSelle = Vector3d.ZERO;
+
+	@Override
+	public double getYOffset() {
+		return isPassenger() ? -0.45 : super.getYOffset();
+	}
+
 	/** Le maitre part sur une monture : elle se replie (invisible, intouchable) et le suit ; elle revient quand il descend. */
 	private void voyage(LivingEntity maitre) {
-		boolean doit = maitre != null && maitre.isPassenger() && (enVoyage() || getDistanceSq(maitre) > 8 * 8);
+		boolean doit = maitre != null && maitre.isPassenger() && !isPassenger() && (enVoyage() || getDistanceSq(maitre) > 8 * 8);
 		if (doit && !enVoyage()) {
 			this.dataManager.set(VOYAGE, true);
 			setAttackTarget(null);
@@ -642,6 +791,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		while (this.xp >= xpPourNiveau() && niveau() < NIVEAU_MAX) {
 			this.xp -= xpPourNiveau();
 			this.dataManager.set(NIVEAU, niveau() + 1);
+			this.points++;
 			appliquerNiveau();
 			heal(getMaxHealth());
 			dire("niveau");
@@ -652,9 +802,10 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 
 	protected void appliquerNiveau() {
 		boolean a = armure();
-		getAttribute(Attributes.MAX_HEALTH).setBaseValue(vieDeBase() + 10 * niveau() + (a ? armureVie() : 0));
-		getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(degatsDeBase() + 0.4 * niveau() + (a ? armureDegats() : 0));
-		getAttribute(Attributes.ARMOR).setBaseValue(defenseDeBase() + (a ? armureDefense() : 0));
+		getAttribute(Attributes.MAX_HEALTH).setBaseValue(vieDeBase() + 5 * niveau() + 15 * this.aptitudes[0] + (a ? armureVie() : 0));
+		getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(degatsDeBase() + 0.5 * this.aptitudes[1] + (a ? armureDegats() : 0));
+		getAttribute(Attributes.ARMOR).setBaseValue(defenseDeBase() + 1.5 * this.aptitudes[2] + (a ? armureDefense() : 0));
+		getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(vitesseDeBase() * (1 + 0.03 * this.aptitudes[3]));
 		getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(robustesseDeBase() + (a ? armureDefense() * 0.5 : 0));
 		if (getHealth() > getMaxHealth())
 			setHealth(getMaxHealth());
@@ -787,23 +938,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				equiper(joueur, st);
 			return ActionResultType.func_233537_a_(client);
 		}
-		if (st.getItem() instanceof DyeItem || Tags.Items.DYES.contains(st.getItem())) {
-			if (!client)
-				commander((ServerPlayerEntity) joueur, TENUE_SUIVANTE, 0, null);
-			return ActionResultType.func_233537_a_(client);
-		}
-		if (st.getItem() instanceof Ligavox)
-			return ActionResultType.PASS; // le collier ouvre son menu
-		if (joueur.isSecondaryUseActive()) {
-			if (!client)
-				commander((ServerPlayerEntity) joueur, SAC, 0, null);
-			return ActionResultType.func_233537_a_(client);
-		}
-		if (st.isEmpty()) {
-			if (!client)
-				commander((ServerPlayerEntity) joueur, (ordre() + 1) % 3, 0, null); // les trois attitudes
-			return ActionResultType.func_233537_a_(client);
-		}
+		// tout le reste passe par le collier Ligavox (menu, ordres) : un clic sur elle ne fait plus rien
 		return ActionResultType.PASS;
 	}
 
@@ -833,6 +968,17 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public void commander(ServerPlayerEntity joueur, int action, int cible, BlockPos lieu) {
 		if (!isTamed() || !isOwner(joueur) || horsService())
 			return;
+		if (action >= APTITUDE && action < APTITUDE + APTITUDES.length) {
+			int i = action - APTITUDE;
+			if (this.points > 0 && this.aptitudes[i] < RANG_MAX) {
+				this.points--;
+				this.aptitudes[i]++;
+				appliquerNiveau();
+				this.world.playSound(null, getPosition(), SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.NEUTRAL, 0.7F, 1.3F);
+				((ServerWorld) this.world).spawnParticle(ParticleTypes.ENCHANT, getPosX(), getPosY() + 1, getPosZ(), 30, 0.3, 0.8, 0.3, 0.5);
+			}
+			return;
+		}
 		if (action >= 0 && action < ORDRES.length) {
 			byte o = (byte) action;
 			this.dataManager.set(ORDRE, o);
@@ -906,6 +1052,18 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 					dire("aller");
 				}
 				break;
+			case MONTURE : {
+				Entity e = this.world.getEntityByID(cible);
+				if (e != null && e.isAlive()) {
+					this.monture = e.getUniqueID();
+					jouer(ANIM_ANALYSE);
+					dire("monture");
+				}
+				break;
+			}
+			case OUBLIER_MONTURE :
+				this.monture = null;
+				break;
 			case ANNULER_TACHE :
 				if (aUneTache()) {
 					finirTache(null);
@@ -946,6 +1104,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		StringBuilder sb = new StringBuilder();
 		sb.append("Vie ").append((int) getHealth()).append(" / ").append((int) getMaxHealth());
 		sb.append("   Niveau ").append(niveau());
+		if (this.points > 0)
+			sb.append("   ").append(this.points).append(" point(s) à placer !");
 		if (niveau() < NIVEAU_MAX)
 			sb.append(" (").append(this.xp).append(" / ").append(xpPourNiveau()).append(" xp)");
 		sb.append('\n').append("Attitude : ").append(ORDRES[ordre()]).append("   En ce moment : ").append(Cerveau.NOMS_INTENTION[intention()]);
@@ -983,7 +1143,11 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		nbt.putBoolean("HorsService", horsService());
 		nbt.putByte("Tenue", (byte) tenue());
 		nbt.putBoolean("Armure", armure());
-		nbt.putInt("Cerveau", 2);
+		nbt.putInt("Cerveau", 3);
+		nbt.putIntArray("Aptitudes", this.aptitudes);
+		nbt.putInt("Points", this.points);
+		if (this.monture != null)
+			nbt.putUniqueId("Monture", this.monture);
 		if (aUneTache()) {
 			nbt.putInt("TacheType", this.tacheType);
 			nbt.putLong("TacheLieu", this.tacheLieu.toLong());
@@ -1038,6 +1202,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			this.dataManager.set(TENUE, (byte) 0);
 		}
 		this.dataManager.set(NIVEAU, Math.min(NIVEAU_MAX, nbt.getInt("Niveau")));
+		int[] apt = nbt.getIntArray("Aptitudes");
+		for (int i = 0; i < apt.length && i < this.aptitudes.length; i++)
+			this.aptitudes[i] = Math.max(0, Math.min(RANG_MAX, apt[i]));
+		this.points = nbt.getInt("Points");
+		if (nbt.getInt("Cerveau") < 3)
+			this.points += niveau(); // anciens mondes : un point par niveau deja gagne
+		if (nbt.hasUniqueId("Monture"))
+			this.monture = nbt.getUniqueId("Monture");
 		this.xp = nbt.getInt("Xp");
 		this.memoire.lire(nbt.getCompound("Memoire"));
 		if (nbt.contains("PosteX"))
@@ -1103,6 +1275,10 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		AnimationController<?> c = event.getController();
 		if (inerte() || this.dead) {
 			c.setAnimation(new AnimationBuilder().addAnimation("veille", EDefaultLoopTypes.LOOP));
+			return PlayState.CONTINUE;
+		}
+		if (isPassenger()) {
+			c.setAnimation(new AnimationBuilder().addAnimation("monte", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 		if (event.isMoving()) {

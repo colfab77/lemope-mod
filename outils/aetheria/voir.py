@@ -134,5 +134,8 @@ if __name__ == '__main__':
             poses(d, [('faction', 1.0, True, 'Tient la position (armure)'), ('faction', 2.5, True, 'Tient la position (scan)')],
                   'aetheria_faction', yaw=30)
             poses(d, [('faction', 1.0, True, 'Tient la position (atelier)')], 'aetheria_faction_atelier', tenue='atelier', yaw=30)
+        elif w == 'monte':
+            poses(d, [('monte', 0.5, False, 'A cheval (face)'), ('monte', 0.5, False, 'A cheval (profil)')], 'aetheria_monte', yaw=20)
+            poses(d, [('monte', 0.5, False, 'A cheval (profil)')], 'aetheria_monte_profil', yaw=90)
         elif w == 'combat':
             poses(d, COMBAT, 'aetheria_poses_combat', yaw=50)
