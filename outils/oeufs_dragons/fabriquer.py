@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Oeufs des dragons legendaires : textures 16x16, modeles de bloc et d'objet, etats, butin, noms.
+"""Oeufs des dragons legendaires (entite animee comme les oeufs de papillon) : modele, animations, textures, icones, noms.
 Usage : python3 outils/oeufs_dragons/fabriquer.py  (depuis la racine du depot)"""
 import json, os, random
 from PIL import Image
@@ -32,32 +32,42 @@ def mix(a, b, t):
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def texture(nom, base, tache):
-    rnd = random.Random(nom)
+def texture(nom, base, tache, taille):
+    """Coquille lisse, ombree de haut en bas, quelques taches de la couleur du dragon."""
+    rnd = random.Random(nom + str(taille))
     base, tache = rgb(base), rgb(tache)
-    im = Image.new('RGBA', (16, 16))
+    im = Image.new('RGBA', (taille, taille))
     px = im.load()
-    for y in range(16):
-        for x in range(16):
-            # ecailles en quinconce : bord sombre en bas de chaque ecaille, lumiere en haut a gauche
-            dec = 2 if (y // 3) % 2 else 0
-            ex, ey = (x + dec) % 4, y % 3
-            c = base
-            if ey == 2:
-                c = mix(c, (0, 0, 0), 0.28)
-            elif ey == 0 and ex in (1, 2):
-                c = mix(c, (255, 255, 255), 0.18)
-            # ombre douce vers le bas et la droite
-            c = mix(c, (0, 0, 0), 0.02 * (y / 3 + x / 6))
-            c = mix(c, (0, 0, 0), rnd.random() * 0.08)
+    for y in range(taille):
+        for x in range(taille):
+            c = mix(base, (255, 255, 255), 0.18 * (1 - y / taille))
+            c = mix(c, (0, 0, 0), 0.22 * (y / taille))
+            c = mix(c, (0, 0, 0), rnd.random() * 0.05)
             px[x, y] = c + (255,)
-    # taches de la couleur du dragon
-    for _ in range(9):
-        x, y = rnd.randrange(16), rnd.randrange(16)
-        for dx, dy in ((0, 0), (1, 0), (0, 1)):
-            if rnd.random() < 0.8 or (dx, dy) == (0, 0):
-                xx, yy = (x + dx) % 16, (y + dy) % 16
-                px[xx, yy] = mix(tache, px[xx, yy][:3], 0.2) + (255,)
+    for _ in range(taille // 2):
+        x, y = rnd.randrange(taille), rnd.randrange(taille)
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            if (dx, dy) == (0, 0) or rnd.random() < 0.5:
+                xx, yy = (x + dx) % taille, (y + dy) % taille
+                px[xx, yy] = mix(tache, px[xx, yy][:3], 0.25) + (255,)
+    return im
+
+
+def icone(nom, base, tache):
+    """Icone 16x16 de l'objet : un oeuf vu de face."""
+    plein = texture(nom, base, tache, 16)
+    im = Image.new('RGBA', (16, 16))
+    # demi-largeur de l'oeuf par ligne (haut -> bas)
+    larg = [2, 3, 4, 4, 5, 5, 5, 6, 6, 6, 6, 5, 5, 4, 3, 0]
+    for y in range(16):
+        w = larg[y]
+        for x in range(8 - w, 8 + w):
+            c = plein.getpixel((x, y))[:3]
+            if x == 8 - w or y == 14:
+                c = mix(c, (0, 0, 0), 0.35)
+            elif x == 9 - w and y < 8:
+                c = mix(c, (255, 255, 255), 0.3)
+            im.putpixel((x, y), c + (255,))
     return im
 
 
@@ -68,40 +78,56 @@ def ecrire(chemin, donnees):
         f.write('\n')
 
 
-def cube(a, b):
-    faces = {f: {'texture': '#oeuf'} for f in ('north', 'south', 'east', 'west', 'up', 'down')}
-    return {'from': a, 'to': b, 'faces': faces}
+def cube(x, y, z, w, h, u, v):
+    """Cube centre (taille w x h x w) ; chaque face prend un morceau de la texture 32x32."""
+    faces = {}
+    for i, f in enumerate(('north', 'east', 'south', 'west')):
+        faces[f] = {'uv': [(u + i * w) % (32 - w), v], 'uv_size': [w, h]}
+    faces['up'] = {'uv': [u, (v + h) % (32 - w)], 'uv_size': [w, w]}
+    faces['down'] = {'uv': [u, (v + h) % (32 - w)], 'uv_size': [w, w]}
+    return {'origin': [x - w / 2, y, z - w / 2], 'size': [w, h, w], 'uv': faces}
 
 
-# forme d'oeuf en 5 tranches (comme l'oeuf du dragon de l'End, en plus petit)
-MODELE = {
-    'parent': 'block/block',
-    'textures': {'particle': '#oeuf'},
-    'display': {'gui': {'rotation': [30, 45, 0], 'translation': [0, 2, 0], 'scale': [0.9, 0.9, 0.9]},
-                'ground': {'translation': [0, 3, 0], 'scale': [0.5, 0.5, 0.5]},
-                'fixed': {'scale': [0.8, 0.8, 0.8]},
-                'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.5, 0.5, 0.5]},
-                'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 3, 0], 'scale': [0.6, 0.6, 0.6]}},
-    'elements': [cube([5, 0, 5], [11, 1, 11]), cube([4, 1, 4], [12, 6, 12]), cube([5, 6, 5], [11, 9, 11]),
-                 cube([6, 9, 6], [10, 11, 10]), cube([7, 11, 7], [9, 12, 9])],
-}
+# oeuf en 5 tranches, plus gros qu'un oeuf de papillon
+GEO = {'format_version': '1.12.0', 'minecraft:geometry': [{
+    'description': {'identifier': 'geometry.oeuf_dragon', 'texture_width': 32, 'texture_height': 32,
+                    'visible_bounds_width': 2, 'visible_bounds_height': 2, 'visible_bounds_offset': [0, 0.75, 0]},
+    'bones': [{'name': 'oeuf', 'pivot': [0, 0, 0], 'cubes': [
+        cube(0, 0, 0, 6, 1, 0, 0), cube(0, 1, 0, 9, 5, 2, 2), cube(0, 6, 0, 8, 3, 4, 9),
+        cube(0, 9, 0, 6, 2, 1, 14), cube(0, 11, 0, 4, 1, 6, 20)]}]}]}
+
+
+def rot(t, z, x=0):
+    return {str(round(t, 2)): {'vector': [x, 0, z]}}
+
+
+def anim():
+    balance = {}
+    for t, z in ((0, 0), (0.75, 4), (1.5, 0), (2.25, -4), (3.0, 0)):
+        balance.update(rot(t, z))
+    tremble = {}
+    for t, z in ((0, -9), (0.15, 9), (0.3, -9), (0.45, 9), (0.6, -9)):
+        tremble.update(rot(t, z, 3 if z > 0 else -3))
+    saut = {'0.0': {'vector': [0, 0, 0]}, '0.3': {'vector': [0, 0.6, 0]}, '0.6': {'vector': [0, 0, 0]}}
+    return {'format_version': '1.8.0', 'geckolib_format_version': 2, 'animations': {
+        'balance': {'loop': True, 'animation_length': 3.0, 'bones': {'oeuf': {'rotation': balance}}},
+        'tremble': {'loop': True, 'animation_length': 0.6, 'bones': {'oeuf': {'rotation': tremble, 'position': saut}}}}}
 
 
 def main():
-    ecrire(f'{A}/models/block/oeuf_dragon.json', MODELE)
+    ecrire(f'{A}/geo/oeuf_dragon.geo.json', GEO)
+    ecrire(f'{A}/animations/oeuf_dragon.animation.json', anim())
     lang_f = f'{A}/lang/en_us.json'
     lang = json.load(open(lang_f, encoding='utf-8'))
+    lang['entity.lemopemodv2.oeuf_dragon'] = 'Œuf de dragon'
     for nom, affiche, base, tache in OEUFS:
         rid = f'oeuf_dragon_{nom}'
-        tex = f'{A}/textures/blocks/{rid}.png'
-        os.makedirs(os.path.dirname(tex), exist_ok=True)
-        texture(nom, base, tache).save(tex)
-        ecrire(f'{A}/models/block/{rid}.json', {'parent': 'lemopemodv2:block/oeuf_dragon', 'textures': {'oeuf': f'lemopemodv2:blocks/{rid}'}})
-        ecrire(f'{A}/models/item/{rid}.json', {'parent': f'lemopemodv2:block/{rid}'})
-        ecrire(f'{A}/blockstates/{rid}.json', {'variants': {f'couvee={i}': {'model': f'lemopemodv2:block/{rid}'} for i in range(8)}})
-        ecrire(f'{D}/loot_tables/blocks/{rid}.json', {'type': 'minecraft:block', 'pools': [
-            {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'lemopemodv2:{rid}'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
-        lang[f'block.lemopemodv2.{rid}'] = affiche
+        os.makedirs(f'{A}/textures/entities/dragons', exist_ok=True)
+        texture(nom, base, tache, 32).save(f'{A}/textures/entities/dragons/{rid}.png')
+        icone(nom, base, tache).save(f'{A}/textures/items/{rid}.png')
+        ecrire(f'{A}/models/item/{rid}.json', {'parent': 'item/generated', 'textures': {'layer0': f'lemopemodv2:items/{rid}'}})
+        lang.pop(f'block.lemopemodv2.{rid}', None)
+        lang[f'item.lemopemodv2.{rid}'] = affiche
         # les oeufs d'apparition du creatif ne doivent pas se confondre avec les vrais oeufs
         cle = f'item.lemopemodv2.dragon_{nom}_spawn_egg'
         if cle in lang:

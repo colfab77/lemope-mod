@@ -1,3 +1,6 @@
 {
-  "parent": "lemopemodv2:block/oeuf_dragon_sable"
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lemopemodv2:items/oeuf_dragon_sable"
+  }
 }

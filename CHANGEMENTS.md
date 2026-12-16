@@ -1604,3 +1604,11 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - À l'éclosion, le bébé est au joueur le plus proche (16 blocs). Il grandit comme le dragon squelette royal : **bébé** (petit, pas de grand pouvoir), **jeune** à 40 % (selle et monture), **adulte** en 4 h de jeu. Sa nourriture préférée le fait grandir bien plus vite. Vie et force suivent sa taille.
 - Les œufs du créatif s'appellent maintenant « Œuf d'apparition : … » pour ne pas les confondre. Les dragons déjà dans le monde restent adultes.
 - Deux pages dans le guide (Compagnons et montures).
+
+## Œufs de dragons, deuxième version : œufs animés sans condition (retour du 16 décembre)
+
+- Les œufs ne sont plus des blocs à couver. Comme les œufs de papillon, l'œuf posé se **balance doucement**, puis **tremble et sautille** dans sa dernière minute, et **éclot tout seul en 3 minutes**, sans condition.
+- Le bébé appartient **toujours au joueur qui a posé l'œuf**, même s'il est loin ou déconnecté.
+- Un coup sur l'œuf le ramasse. Nouvelle icône d'œuf simple, une couleur par dragon.
+- Croissance plus rapide en nourrissant : chaque repas compte 3 fois plus (4 repas de sa nourriture préférée suffisent pour passer « jeune » et le monter).
+- Les anciens œufs posés en bloc disparaissent.
