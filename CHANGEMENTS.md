@@ -1538,3 +1538,10 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - Elles doublaient la **fiole en verre** de Minecraft. Partout où elles servaient, c'est maintenant la fiole en verre : essence de plantain (recette et ancien alambic), saké de l'ancien alambic, cuve de brassage. L'essence de plantain bue rend une fiole en verre.
 - Celles qui restaient dans un coffre disparaissent au chargement du monde.
+## Disposition du HUD : chaque HUD du mod se déplace (retour du 16 décembre)
+
+- Nouvelle touche **H** (réglable dans Options > Commandes) ou bouton **« HUD Lemope »** en haut à gauche du menu pause : ouvre l'écran « Disposition du HUD ».
+- Chaque HUD du mod y apparaît en cadre : magie élémentaire, nécromancie (mana), compteur de sacrifices, anneau de sève de l'arc, boussole de quête.
+- **Glisser** pour déplacer (il s'aimante aux bords et au milieu, Maj pour l'en empêcher), **molette** pour la taille (50 % à 200 %), **clic droit** pour le cacher, **Suppr** pour le remettre à sa place d'origine. Bouton « Tout remettre ».
+- Un cadre **rouge** en chevauche un autre. La barre d'objets et le viseur sont tracés en pointillé pour se repérer.
+- Les places sont gardées dans `config/lemopemodv2-hud.properties` et suivent la taille de la fenêtre.
