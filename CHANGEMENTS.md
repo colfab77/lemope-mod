@@ -1507,6 +1507,14 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
 - **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
 - **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.
+## Les arbres tombent quand on coupe le tronc (retour du 16 décembre)
+
+- Quand on coupe une bûche et que le reste de l'arbre ne touche plus le sol, l'arbre se défait tout seul : les bûches cassent **de bas en haut**, puis les feuilles, avec un craquement et un bruit de chute. Tout ce qu'il donne (bûches, pousses, pommes, fruits) tombe **au pied de l'arbre**.
+- La hache s'use d'un point par bûche, comme si on les coupait une à une. En créatif, rien ne tombe au sol.
+- **Accroupi (Maj)**, on coupe une seule bûche comme avant (pratique pour sculpter un arbre).
+- Les constructions ne sont pas touchées : il faut des feuilles poussées naturellement autour (pas posées à la main), donc les maisons en rondins et les colonnes de l'autel elfique restent debout.
+- Les grands arbres 2×2 (chêne noir, sapin géant) tombent quand les 4 bûches de la base sont coupées. Couper une branche fait tomber seulement la branche.
+- Les feuilles d'un arbre voisin qui se touchent restent en place. Marche aussi avec le cerisier, le cocotier, le bois de mort noire et les arbres fruitiers.
 ## Elfes : le cercle des offrandes s'éveille (retour du 16 décembre)
 
 - Quand le cercle est posé **à 100 %**, il s'éveille : les briques moussues deviennent de la **pierre de la Sylve** (pierre claire veinée d'une liane lumineuse), les briques sculptées de la **pierre sculptée de la Sylve** (feuille gravée qui luit, cadre d'or), et les bûches du **bois d'argent** (écorce claire, liane en spirale, cercles d'or). La vasque de l'autel prend la même pierre. Son de balise, gerbe de lueurs et message « Le cercle des offrandes s'éveille ».
