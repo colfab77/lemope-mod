@@ -29,6 +29,7 @@ public class EffectdelafleuredeloublieQuandLeffetCommenceEstAppliqueProcedure {
 				continue;
 			entity.setPositionAndUpdate(x + 0.5, sol.getY(), z + 0.5);
 			entity.fallDistance = 0;
+			return; // une seule téléportation (avant : jusqu'à 12 sauts d'affilée, on se retrouvait très loin)
 			return;
 		}
 	}
