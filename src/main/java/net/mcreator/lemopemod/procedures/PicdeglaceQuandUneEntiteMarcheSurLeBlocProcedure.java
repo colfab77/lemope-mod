@@ -16,6 +16,7 @@ public class PicdeglaceQuandUneEntiteMarcheSurLeBlocProcedure {
 			return;
 		}
 		Entity entity = (Entity) dependencies.get("entity");
-		entity.attackEntityFrom(DamageSource.GENERIC, (float) 1);
+		if (entity instanceof net.minecraft.entity.LivingEntity && !entity.world.isRemote()) // seulement les creatures (avant : detruisait les objets au sol)
+			entity.attackEntityFrom(DamageSource.CACTUS, (float) 1);
 	}
 }

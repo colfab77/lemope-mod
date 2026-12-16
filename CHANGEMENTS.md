@@ -1604,3 +1604,10 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - À l'éclosion, le bébé est au joueur le plus proche (16 blocs). Il grandit comme le dragon squelette royal : **bébé** (petit, pas de grand pouvoir), **jeune** à 40 % (selle et monture), **adulte** en 4 h de jeu. Sa nourriture préférée le fait grandir bien plus vite. Vie et force suivent sa taille.
 - Les œufs du créatif s'appellent maintenant « Œuf d'apparition : … » pour ne pas les confondre. Les dragons déjà dans le monde restent adultes.
 - Deux pages dans le guide (Compagnons et montures).
+
+## Plantes au contact vérifiées, nouvelle icône du bâton papillon (retour du 16 décembre)
+
+- Plantes vérifiées : ortie (pique 1 fois toutes les 5 s, joueurs seulement), fleur de l'oubli (une téléportation + nausée), fleurs de la mort (déjà refaites) : elles marchent.
+- **Pissenlit (2e stade)** : il ne poussait que quand on marchait dedans, presque à chaque pas, avec 150 aigrettes projetées partout. Il pousse maintenant tout seul comme les autres plantes, avec un petit nuage d'aigrettes.
+- **Pic de glace** : ne détruit plus les objets posés dessus ; il ne blesse que les créatures.
+- **Bâton papillon** : nouvelle icône (bois de chitine violet, bague d'or, papillon bleu aux ailes claires et gemme), aux couleurs de l'armure papillon.
