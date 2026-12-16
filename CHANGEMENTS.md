@@ -1626,3 +1626,9 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - **Elle continue de travailler 45 s** après que tu t'es arrêté (avant 15 s) en attitude Équilibrée.
 - **Plus de clic sur elle** : tout passe par le collier. Le clic sert seulement à lui donner un objet
   (pièce pour la réveiller, cuivre pour la réparer, son armure).
+## Plantes au contact vérifiées, nouvelle icône du bâton papillon (retour du 16 décembre)
+
+- Plantes vérifiées : ortie (pique 1 fois toutes les 5 s, joueurs seulement), fleur de l'oubli (une téléportation + nausée), fleurs de la mort (déjà refaites) : elles marchent.
+- **Pissenlit (2e stade)** : il ne poussait que quand on marchait dedans, presque à chaque pas, avec 150 aigrettes projetées partout. Il pousse maintenant tout seul comme les autres plantes, avec un petit nuage d'aigrettes.
+- **Pic de glace** : ne détruit plus les objets posés dessus ; il ne blesse que les créatures.
+- **Bâton papillon** : nouvelle icône (bois de chitine violet, bague d'or, papillon bleu aux ailes claires et gemme), aux couleurs de l'armure papillon.

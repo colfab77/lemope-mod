@@ -6,6 +6,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
+import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.util.math.BlockPos;
@@ -119,8 +120,8 @@ public class Piceliphase1Block extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
-		public void onEntityCollision(BlockState blockstate, World world, BlockPos pos, Entity entity) {
-			super.onEntityCollision(blockstate, world, pos, entity);
+		public void tick(BlockState blockstate, ServerWorld world, BlockPos pos, java.util.Random random) {
+			// pousse au tick aleatoire (avant : seulement quand on marchait dedans, presque a chaque pas)
 			int x = pos.getX();
 			int y = pos.getY();
 			int z = pos.getZ();

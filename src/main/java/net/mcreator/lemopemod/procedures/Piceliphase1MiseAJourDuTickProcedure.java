@@ -59,11 +59,8 @@ public class Piceliphase1MiseAJourDuTickProcedure {
 			}
 			world.setBlockState(_bp, _bs, 3);
 		}
-		for (int index0 = 0; index0 < (int) (5); index0++) {
-			if (world instanceof ServerWorld) {
-				((ServerWorld) world).spawnParticle(ParticulepicenlieParticle.particle, x, y, z, (int) 30, 3, 3, 3, 3);
-			}
-		}
+		if (world instanceof ServerWorld) // un petit nuage d'aigrettes (avant : 150 particules projetees a 3 blocs)
+			((ServerWorld) world).spawnParticle(ParticulepicenlieParticle.particle, x + 0.5, y + 0.6, z + 0.5, 12, 0.4, 0.3, 0.4, 0.02);
 		if (world instanceof World && !world.isRemote()) {
 			ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(GrainepicenlieItem.block));
 			entityToSpawn.setPickupDelay((int) 10);
