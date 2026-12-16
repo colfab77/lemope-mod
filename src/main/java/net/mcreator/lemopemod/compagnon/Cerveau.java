@@ -132,6 +132,8 @@ public class Cerveau extends Goal {
 		}
 		if (c.ticksExisted % 20 == 0)
 			coincement();
+		if (this.courante != null && c.ticksExisted % 5 == 0)
+			Terrain.aider(c, this.courante.but(), c.getNavigator().noPath() || this.immobile > 0);
 	}
 
 	private void choisir() {

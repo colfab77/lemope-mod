@@ -22,18 +22,22 @@ public class CompagnonMenu extends Screen {
 	private final int entite;
 	private int ordre, tenues;
 	private boolean armure, tache;
-	private String nom, infos;
+	private String nom, infos, aptitudes = "0";
+	/** false : attitudes et actions ; true : page des aptitudes. */
+	private boolean page;
+	private final Button[] plus = new Button[Compagnon.APTITUDES.length];
 	private final Button[] boutons = new Button[Compagnon.ORDRES.length];
 	private Button tenue, retirer, annuler;
 	private int rafraichir;
 
-	private CompagnonMenu(int entite, int ordre, String nom, String infos, int tenues, boolean armure, boolean tache) {
+	private CompagnonMenu(int entite, int ordre, String nom, String infos, int tenues, boolean armure, boolean tache, String aptitudes) {
 		super(new StringTextComponent(nom));
 		this.entite = entite;
-		maj(ordre, nom, infos, tenues, armure, tache);
+		maj(ordre, nom, infos, tenues, armure, tache, aptitudes);
 	}
 
-	private void maj(int ordre, String nom, String infos, int tenues, boolean armure, boolean tache) {
+	private void maj(int ordre, String nom, String infos, int tenues, boolean armure, boolean tache, String aptitudes) {
+		this.aptitudes = aptitudes;
 		this.ordre = ordre;
 		this.nom = nom;
 		this.infos = infos;
@@ -42,24 +46,50 @@ public class CompagnonMenu extends Screen {
 		this.tache = tache;
 	}
 
-	public static void recevoir(int entite, int ordre, String nom, String infos, int tenues, boolean armure, boolean tache) {
+	public static void recevoir(int entite, int ordre, String nom, String infos, int tenues, boolean armure, boolean tache, String aptitudes) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.currentScreen instanceof CompagnonMenu && ((CompagnonMenu) mc.currentScreen).entite == entite) {
 			CompagnonMenu m = (CompagnonMenu) mc.currentScreen;
-			m.maj(ordre, nom, infos, tenues, armure, tache);
+			m.maj(ordre, nom, infos, tenues, armure, tache, aptitudes);
 			m.textes();
 		} else
-			mc.displayGuiScreen(new CompagnonMenu(entite, ordre, nom, infos, tenues, armure, tache));
+			mc.displayGuiScreen(new CompagnonMenu(entite, ordre, nom, infos, tenues, armure, tache, aptitudes));
 	}
 
 	private int haut() {
 		return this.height / 2 - 120;
 	}
 
+	/** Valeur n de « points;rang0;rang1;... » (0 = points). */
+	private int apt(int n) {
+		String[] t = this.aptitudes.split(";");
+		try {
+			return n < t.length ? Integer.parseInt(t[n]) : 0;
+		} catch (NumberFormatException e) {
+			return 0;
+		}
+	}
+
+	private void changerPage() {
+		this.page = !this.page;
+		this.init(this.minecraft, this.width, this.height);
+	}
+
 	@Override
 	protected void init() {
 		int x = this.width / 2;
 		int y = haut() + 60;
+		if (this.page) {
+			for (int i = 0; i < plus.length; i++) {
+				final int n = i;
+				plus[i] = this.addButton(new Button(x + 104, y + i * 24, 50, 20, new StringTextComponent("+1"),
+						b -> CompagnonModule.ordonner(this.entite, Compagnon.APTITUDE + n)));
+			}
+			this.addButton(new Button(x - 154, y + 4 * 24 + 10, 152, 20, new StringTextComponent("< Retour"), b -> changerPage()));
+			this.addButton(new Button(x + 2, y + 4 * 24 + 10, 152, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+			textes();
+			return;
+		}
 		for (int i = 0; i < boutons.length; i++) {
 			final int n = i;
 			int col = i % 2, lig = i / 2;
@@ -75,11 +105,15 @@ public class CompagnonMenu extends Screen {
 				b -> CompagnonModule.ordonner(this.entite, Compagnon.RETIRER_ARMURE)));
 		this.annuler = this.addButton(new Button(x - 154, bas + 44, 152, 20, new StringTextComponent("Annuler la tâche"),
 				b -> CompagnonModule.ordonner(this.entite, Compagnon.ANNULER_TACHE)));
-		this.addButton(new Button(x + 2, bas + 44, 152, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+		this.addButton(new Button(x + 2, bas + 44, 74, 20, new StringTextComponent("Aptitudes"), b -> changerPage()));
+		this.addButton(new Button(x + 80, bas + 44, 74, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
 		textes();
 	}
 
 	private void textes() {
+		for (int i = 0; i < plus.length; i++)
+			if (plus[i] != null)
+				plus[i].active = apt(0) > 0 && apt(i + 1) < Compagnon.RANG_MAX;
 		for (int i = 0; i < boutons.length; i++)
 			if (boutons[i] != null)
 				boutons[i].setMessage(new StringTextComponent((i == this.ordre ? TextFormatting.GOLD + "> " : "") + Compagnon.ORDRES[i]));
@@ -98,8 +132,25 @@ public class CompagnonMenu extends Screen {
 		int y = haut();
 		drawCenteredString(ms, this.font, TextFormatting.GOLD + this.nom + TextFormatting.GRAY + " - Ligavox", x, y, 0xFFFFFF);
 		String[] l = this.infos.split("\n");
-		for (int i = 0; i < l.length && i < 4; i++)
+		for (int i = 0; i < l.length && i < 4 && !this.page; i++)
 			drawCenteredString(ms, this.font, l[i], x, y + 12 + i * 10, 0xD8D8D8);
+		if (this.page) {
+			super.render(ms, mx, my, pt);
+			int py = haut() + 60;
+			drawCenteredString(ms, this.font, TextFormatting.GOLD + "Points à placer : " + apt(0) + TextFormatting.DARK_GRAY
+					+ "  (1 par niveau, + noyaux d'aptitude des boss)", x, py - 14, 0xFFFFFF);
+			for (int i = 0; i < Compagnon.APTITUDES.length; i++) {
+				int r = apt(i + 1);
+				StringBuilder barre = new StringBuilder();
+				for (int k = 0; k < Compagnon.RANG_MAX; k++)
+					barre.append(k < r ? TextFormatting.AQUA + "\u25A0" : TextFormatting.DARK_GRAY + "\u25A1");
+				this.font.drawStringWithShadow(ms, TextFormatting.WHITE + Compagnon.APTITUDES[i] + " " + r + "/" + Compagnon.RANG_MAX, x - 154, py + i * 24 + 1,
+						0xFFFFFF);
+				this.font.drawStringWithShadow(ms, barre.toString(), x - 40, py + i * 24 + 1, 0xFFFFFF);
+				this.font.drawStringWithShadow(ms, TextFormatting.GRAY + Compagnon.AIDE_APTITUDES[i], x - 154, py + i * 24 + 11, 0xFFFFFF);
+			}
+			return;
+		}
 		super.render(ms, mx, my, pt);
 		// explication de l'attitude survolee (sinon de l'attitude en cours)
 		int a = this.ordre;
