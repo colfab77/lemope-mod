@@ -3,7 +3,6 @@ package net.mcreator.lemopemod.elfe;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -49,7 +48,6 @@ public class ElfesSylve extends Lemopemodv2ModElements.ModElement {
 	public ElfesSylve(Lemopemodv2ModElements instance) {
 		super(instance, 9420);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new Attributs());
-		MinecraftForge.EVENT_BUS.register(this);
 	}
 
 	@Override
@@ -67,30 +65,8 @@ public class ElfesSylve extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new SpawnEggItem(t, c1, c2, new Item.Properties().group(ElfesSylveItemGroup.tab)).setRegistryName(nom + "_spawn_egg"));
 	}
 
-	@SubscribeEvent
-	public void apparitions(BiomeLoadingEvent event) {
-		ResourceLocation n = event.getName();
-		if (n == null || !"minecraft".equals(n.getNamespace()))
-			return;
-		String b = n.getPath();
-		int force;
-		if (b.equals("flower_forest"))
-			force = 3;
-		else if (b.contains("birch_forest") || b.equals("tall_birch_hills"))
-			force = 2;
-		else if (b.equals("forest") || b.contains("dark_forest"))
-			force = 1;
-		else
-			return;
-		net.minecraftforge.common.world.MobSpawnInfoBuilder s = event.getSpawns();
-		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(sentinelle, 3 * force, 2, 3));
-		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(gardien, 2 * force, 1, 2));
-		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(semeuse, force, 1, 1));
-		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(chevalier, force, 1, 1));
-		s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(biche, 2 * force, 1, 3));
-		if (force == 3)
-			s.getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(dame, 1, 1, 1));
-	}
+	// Plus d'apparition naturelle dans le monde normal : les créatures du mod
+	// ne vivent que dans la dimension du mod (future Forêt d'Argentfeuille).
 
 	@Override
 	public void init(FMLCommonSetupEvent event) {

@@ -9,12 +9,12 @@ import net.minecraftforge.event.RegistryEvent;
 import net.minecraft.world.World;
 import net.minecraft.potion.EffectType;
 import net.minecraft.potion.EffectInstance;
+import net.minecraft.potion.Effects;
 import net.minecraft.potion.Effect;
 import net.minecraft.entity.ai.attributes.AttributeModifierManager;
 import net.minecraft.entity.LivingEntity;
 
 import net.mcreator.lemopemod.procedures.EffectArmureSqueletteDeBaseTickActifSurEffetProcedure;
-import net.mcreator.lemopemod.procedures.EffectArmureSqueletteDeBaseQuandLeffetExpireProcedure;
 
 import java.util.stream.Stream;
 import java.util.Map;
@@ -86,8 +86,8 @@ public class EffectArmureSqueletteDeBasePotionEffect {
 			double y = entity.getPosY();
 			double z = entity.getPosZ();
 
-			EffectArmureSqueletteDeBaseQuandLeffetExpireProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+			// retrait au tick suivant (sinon le lait faisait planter le jeu)
+			RetraitDiffere.effetsLongs(entity, this, Effects.ABSORPTION);
 		}
 
 		@Override

@@ -53,7 +53,7 @@ public class EffectplayaQuandLeffetCommenceEstAppliqueProcedure {
 		if (world instanceof ServerWorld) {
 			((World) world).getServer().getCommandManager().handleCommand(new CommandSource(ICommandSource.DUMMY, new Vector3d(x, y, z),
 					Vector2f.ZERO, (ServerWorld) world, 4, "", new StringTextComponent(""), ((World) world).getServer(), null).withFeedbackDisabled(),
-					"/stopsound @a");
+					"/stopsound @p music");
 		}
 		if (world instanceof World && !world.isRemote()) {
 			((World) world).playSound(null, new BlockPos(x, y, z),

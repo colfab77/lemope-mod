@@ -18,8 +18,13 @@ public class EffectNecromancienTickActifSurEffetProcedure {
 			return;
 		}
 		Entity entity = (Entity) dependencies.get("entity");
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.BAD_OMEN, (int) 666666, (int) 1, (false), (false)));
+		// plus de Mauvais présage : il déclenchait des raids dans chaque village visité.
+		// On retire celui donné par les anciennes versions (durée 666 666).
+		if (entity instanceof LivingEntity) {
+			EffectInstance presage = ((LivingEntity) entity).getActivePotionEffect(Effects.BAD_OMEN);
+			if (presage != null && presage.getDuration() > 200000)
+				((LivingEntity) entity).removePotionEffect(Effects.BAD_OMEN);
+		}
 		if (entity instanceof LivingEntity)
 			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.ABSORPTION, (int) 666666, (int) 1, (false), (false)));
 		if (entity instanceof LivingEntity)
