@@ -159,9 +159,8 @@ public class CuveBlock extends Block {
 				dire(j, TextFormatting.GRAY + nom(te.resultat) + " : fermentation " + (100 * te.progres / DUREE) + " %");
 				break;
 			default :
-				if (tenu.getItem() != Items.GLASS_BOTTLE && tenu.getItem() != net.mcreator.lemopemod.item.FiolevideItem.block
-						&& tenu.getItem() != net.mcreator.lemopemod.item.BouteillevideItem.block) {
-					dire(j, TextFormatting.GREEN + nom(te.resultat) + " prêt : remplis " + te.bouteilles + " bouteilles ou fioles vides.");
+				if (tenu.getItem() != Items.GLASS_BOTTLE) {
+					dire(j, TextFormatting.GREEN + nom(te.resultat) + " prêt : remplis " + te.bouteilles + " fioles vides.");
 					break;
 				}
 				Item b = Brassage.item(te.resultat);

@@ -21,6 +21,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.IntegerProperty;
+import net.minecraft.state.BooleanProperty;
 import net.minecraft.state.DirectionProperty;
 import net.minecraft.potion.Effects;
 import net.minecraft.potion.EffectInstance;
@@ -61,6 +62,8 @@ import java.util.ArrayList;
 @Lemopemodv2ModElements.ModElement.Tag
 public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 	public static Block collecteur, autel;
+	/** Les blocs du cercle une fois eveille (retour du 16 decembre : « que les blocs changent pour devenir plus elfiques »). */
+	public static Block pierreSylve, pierreSylveSculptee, boisSylve;
 	/** bois (morceau du nom de la buche) -> seve. L'ordre compte : « dark_oak » avant « oak ». */
 	static final String[][] BOIS = {{"dark_oak", "seve_chene_noir"}, {"spruce", "resine_sapin"}, {"birch", "seve_bouleau"}, {"jungle", "latex_acajou"},
 			{"acacia", "gomme_acacia"}, {"crimson", "seve_carmin"}, {"warped", "seve_biscornue"}};
@@ -100,6 +103,12 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new BlockItem(collecteur, p()).setRegistryName("collecteur_seve"));
 		elements.blocks.add(() -> autel = new AutelOffrandes());
 		elements.items.add(() -> new BlockItem(autel, p()).setRegistryName("autel_offrandes"));
+		elements.blocks.add(() -> pierreSylve = new BlocSylve("pierre_sylve", Material.ROCK, SoundType.STONE, 1.5F));
+		elements.items.add(() -> new BlockItem(pierreSylve, p()).setRegistryName("pierre_sylve"));
+		elements.blocks.add(() -> pierreSylveSculptee = new BlocSylve("pierre_sylve_sculptee", Material.ROCK, SoundType.STONE, 1.5F));
+		elements.items.add(() -> new BlockItem(pierreSylveSculptee, p()).setRegistryName("pierre_sylve_sculptee"));
+		elements.blocks.add(() -> boisSylve = new BlocSylve("bois_sylve", Material.WOOD, SoundType.WOOD, 2F));
+		elements.items.add(() -> new BlockItem(boisSylve, p()).setRegistryName("bois_sylve"));
 	}
 
 	/** La seve que donne la buche (chene par defaut, aussi pour les bois du mod). */
@@ -157,7 +166,7 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public boolean isValidPosition(BlockState s, IWorldReader w, BlockPos pos) {
-			return w.getBlockState(buche(s, pos)).isIn(BlockTags.LOGS);
+			return estBuche(w.getBlockState(buche(s, pos)));
 		}
 
 		@Override
@@ -296,12 +305,12 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 					if (b.isIn(BlockTags.FLOWERS))
 						fleurs++;
 				} else if (ax == 2 && az == 2) {
-					if (b.isIn(BlockTags.LOGS) && w.getBlockState(q.up()).isIn(BlockTags.LOGS))
+					if (estBuche(b) && estBuche(w.getBlockState(q.up())))
 						buches++;
 				} else if (ax == 0 || az == 0) {
-					if (b.getBlock() == Blocks.CHISELED_STONE_BRICKS)
+					if (b.getBlock() == Blocks.CHISELED_STONE_BRICKS || b.getBlock() == pierreSylveSculptee)
 						sculptees++;
-				} else if (b.getBlock() == Blocks.MOSSY_STONE_BRICKS)
+				} else if (b.getBlock() == Blocks.MOSSY_STONE_BRICKS || b.getBlock() == pierreSylve)
 					moussues++;
 			}
 		StringBuilder m = new StringBuilder();
@@ -310,6 +319,76 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		ajouter(m, 8 - moussues, "brique(s) moussue(s)");
 		ajouter(m, 4 - buches, "colonne(s) de 2 bûches dans les coins");
 		return m.length() == 0 ? null : m.toString();
+	}
+
+	private static boolean estBuche(BlockState b) {
+		return b.isIn(BlockTags.LOGS) || b.getBlock() == boisSylve;
+	}
+
+	/**
+	 * Le cercle entier s'eveille : ses pierres et ses buches deviennent elfiques (pierre de la Sylve veinee de lueurs,
+	 * pierre sculptee d'une feuille, bois d'argent aux lianes lumineuses), et la vasque de l'autel aussi. Si on le casse,
+	 * l'autel se rendort ; les blocs deja elfiques restent et comptent toujours.
+	 */
+	static void verifier(ServerWorld w, BlockPos pos, BlockState s) {
+		boolean entier = manque(w, pos) == null;
+		if (entier == s.get(AutelOffrandes.EVEILLE)) {
+			if (entier)
+				transformer(w, pos); // un bloc remplace pendant que le cercle restait entier
+			return;
+		}
+		w.setBlockState(pos, s.with(AutelOffrandes.EVEILLE, entier), 3);
+		if (!entier) {
+			w.playSound(null, pos, SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.BLOCKS, 0.8F, 1.4F);
+			return;
+		}
+		transformer(w, pos);
+		w.playSound(null, pos, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.BLOCKS, 1F, 1.3F);
+		w.playSound(null, pos, SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.BLOCKS, 1F, 0.8F);
+		w.spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 60, 2.0, 0.6, 2.0, 0.2);
+		w.spawnParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 40, 2.2, 0.4, 2.2, 0);
+		for (PlayerEntity j : w.getPlayers())
+			if (j.getDistanceSq(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5) < 32 * 32)
+				j.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Le cercle des offrandes s'éveille : la Sylve l'a reconnu !"), true);
+	}
+
+	private static void transformer(ServerWorld w, BlockPos pos) {
+		for (int dx = -2; dx <= 2; dx++)
+			for (int dz = -2; dz <= 2; dz++) {
+				int ax = Math.abs(dx), az = Math.abs(dz);
+				if (ax < 2 && az < 2)
+					continue;
+				BlockPos q = pos.add(dx, 0, dz);
+				Block b = w.getBlockState(q).getBlock();
+				if (ax == 2 && az == 2) {
+					for (int h = 0; h < 2; h++)
+						if (w.getBlockState(q.up(h)).isIn(BlockTags.LOGS))
+							changer(w, q.up(h), boisSylve);
+				} else if (b == Blocks.CHISELED_STONE_BRICKS)
+					changer(w, q, pierreSylveSculptee);
+				else if (b == Blocks.MOSSY_STONE_BRICKS)
+					changer(w, q, pierreSylve);
+			}
+	}
+
+	private static void changer(ServerWorld w, BlockPos q, Block nouveau) {
+		w.setBlockState(q, nouveau.getDefaultState(), 3);
+		w.spawnParticle(ParticleTypes.HAPPY_VILLAGER, q.getX() + 0.5, q.getY() + 1.0, q.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0);
+	}
+
+	/** Pierre et bois du cercle eveille. Ils luisent un peu et se recuperent tels quels. */
+	public static class BlocSylve extends Block {
+		public BlocSylve(String nom, Material m, SoundType son, float durete) {
+			super(Block.Properties.create(m).hardnessAndResistance(durete, 6F).sound(son).setLightLevel(s -> 6));
+			setRegistryName(nom);
+		}
+
+		@Override
+		public List<ItemStack> getDrops(BlockState s, LootContext.Builder b) {
+			List<ItemStack> l = new ArrayList<>();
+			l.add(new ItemStack(this));
+			return l;
+		}
 	}
 
 	private static void ajouter(StringBuilder m, int n, String quoi) {
@@ -364,14 +443,41 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 
 	/** Vasque de pierre moussue sur une colonne, au centre du cercle des offrandes. Clic droit avec une offrande ; Maj + clic = toute la pile. */
 	public static class AutelOffrandes extends Block {
+		/** Vrai quand le cercle est entier : la vasque prend la pierre de la Sylve. */
+		public static final BooleanProperty EVEILLE = BooleanProperty.create("eveille");
 		// un socle, une colonne et une vasque ou l'on jette les offrandes
 		private static final VoxelShape FORME = VoxelShapes.or(Block.makeCuboidShape(1, 0, 1, 15, 2, 15), Block.makeCuboidShape(4, 2, 4, 12, 9, 12),
 				Block.makeCuboidShape(1, 9, 1, 15, 14, 15));
 
 		public AutelOffrandes() {
 			super(Block.Properties.create(Material.ROCK).hardnessAndResistance(3F, 8F).sound(SoundType.STONE).setLightLevel(s -> 9).notSolid()
-					.setRequiresTool());
+					.setRequiresTool().tickRandomly());
+			setDefaultState(stateContainer.getBaseState().with(EVEILLE, false));
 			setRegistryName("autel_offrandes");
+		}
+
+		@Override
+		protected void fillStateContainer(StateContainer.Builder<Block, BlockState> b) {
+			b.add(EVEILLE);
+		}
+
+		/** Le cercle est verifie chaque seconde (et au hasard pour les autels poses avant cette version). */
+		@Override
+		public void onBlockAdded(BlockState s, World w, BlockPos pos, BlockState ancien, boolean deplace) {
+			if (!w.isRemote && ancien.getBlock() != this)
+				w.getPendingBlockTicks().scheduleTick(pos, this, 20);
+		}
+
+		@Override
+		public void tick(BlockState s, ServerWorld w, BlockPos pos, Random r) {
+			verifier(w, pos, s);
+			w.getPendingBlockTicks().scheduleTick(pos, this, 20);
+		}
+
+		@Override
+		public void randomTick(BlockState s, ServerWorld w, BlockPos pos, Random r) {
+			if (!w.getPendingBlockTicks().isTickScheduled(pos, this))
+				w.getPendingBlockTicks().scheduleTick(pos, this, 20);
 		}
 
 		@Override
@@ -386,6 +492,7 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 			if (w.isRemote)
 				return ActionResultType.SUCCESS;
 			String manque = manque(w, pos);
+			verifier((ServerWorld) w, pos, s);
 			if (manque != null) {
 				j.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Le cercle des offrandes n'est pas fini : il manque " + manque + "."),
 						true);
@@ -424,7 +531,7 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public void animateTick(BlockState s, World w, BlockPos pos, Random r) {
 			// le portail ne s'eveille que quand il est entier
-			if (manque(w, pos) == null)
+			if (s.get(EVEILLE))
 				for (int k = 0; k < 2; k++)
 					w.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.15 + r.nextDouble() * 0.7, pos.getY() + 0.9, pos.getZ() + 0.15 + r.nextDouble() * 0.7,
 							0, 0.04, 0);

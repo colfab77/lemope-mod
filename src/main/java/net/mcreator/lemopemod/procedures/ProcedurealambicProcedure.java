@@ -25,14 +25,12 @@ import net.mcreator.lemopemod.item.NoixdecocoboissonItem;
 import net.mcreator.lemopemod.item.LatexpicenlieItem;
 import net.mcreator.lemopemod.item.GrainepicenlieItem;
 import net.mcreator.lemopemod.item.FleuredelunefruitItem;
-import net.mcreator.lemopemod.item.FiolevideItem;
 import net.mcreator.lemopemod.item.FibreortieItem;
 import net.mcreator.lemopemod.item.FibredecocoItem;
 import net.mcreator.lemopemod.item.FeuilleplantainItem;
 import net.mcreator.lemopemod.item.FeuilleortieItem;
 import net.mcreator.lemopemod.item.EssencedeplantainItem;
 import net.mcreator.lemopemod.item.CaffetdepicenlieItem;
-import net.mcreator.lemopemod.item.BouteillevideItem;
 import net.mcreator.lemopemod.block.Picenliphase0Block;
 import net.mcreator.lemopemod.block.Piceliphase2Block;
 import net.mcreator.lemopemod.block.FleurdeloublieBlock;
@@ -1024,7 +1022,7 @@ public class ProcedurealambicProcedure {
 					}
 					return ItemStack.EMPTY;
 				}
-			}.getItemStack((int) (1))).getItem() == BouteillevideItem.block && new Object() {
+			}.getItemStack((int) (1))).getItem() == Items.GLASS_BOTTLE && new Object() {
 				public int getAmount(int sltid) {
 					if (entity instanceof ServerPlayerEntity) {
 						Container _current = ((ServerPlayerEntity) entity).openContainer;
@@ -1149,7 +1147,7 @@ public class ProcedurealambicProcedure {
 					}
 					return ItemStack.EMPTY;
 				}
-			}.getItemStack((int) (1))).getItem() == FiolevideItem.block && true) {
+			}.getItemStack((int) (1))).getItem() == Items.GLASS_BOTTLE && true) {
 				{
 					Entity _ent = entity;
 					if (_ent instanceof ServerPlayerEntity) {

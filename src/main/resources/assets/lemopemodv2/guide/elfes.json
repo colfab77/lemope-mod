@@ -61,7 +61,7 @@
     },
     {
       "titre": "Fabriquer l'autel",
-      "texte": "Entier, le cercle s'éveille : des lueurs montent de la vasque.",
+      "texte": "Entier, le cercle s'éveille : ses briques et ses bûches deviennent de la pierre et du bois d'argent de la Sylve, et des lueurs montent de la vasque.",
       "craft": "autel_offrandes",
       "ancres": [
         "autel_offrandes"
