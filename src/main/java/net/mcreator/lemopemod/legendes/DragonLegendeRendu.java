@@ -111,12 +111,25 @@ public class DragonLegendeRendu {
 	@OnlyIn(Dist.CLIENT)
 	public static class Rendu<T extends DragonLegendaire> extends GeoEntityRenderer<T> {
 		private final ResourceLocation[] textures;
+		private final float ombre;
 
 		public Rendu(EntityRendererManager m, String nom, float ombre) {
 			super(m, new Modele<T>(nom));
 			this.textures = textures(nom, "");
+			this.ombre = ombre;
 			this.shadowSize = ombre;
 			this.addLayer(new Lueur<T>(this, textures(nom, "_glow")));
+		}
+
+		/** Bebe et jeune dragons (sortis d'un oeuf) : tout le modele a leur taille. */
+		@Override
+		public void render(T e, float yaw, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffers, int light) {
+			float s = e.taille();
+			this.shadowSize = this.ombre * s;
+			stack.push();
+			stack.scale(s, s, s);
+			super.render(e, yaw, partialTicks, stack, buffers, light);
+			stack.pop();
 		}
 
 		@Override

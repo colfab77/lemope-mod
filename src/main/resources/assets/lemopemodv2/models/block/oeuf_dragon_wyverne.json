@@ -1,0 +1,6 @@
+{
+  "parent": "lemopemodv2:block/oeuf_dragon",
+  "textures": {
+    "oeuf": "lemopemodv2:blocks/oeuf_dragon_wyverne"
+  }
+}
