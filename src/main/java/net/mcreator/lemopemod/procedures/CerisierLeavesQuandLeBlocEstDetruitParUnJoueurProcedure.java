@@ -55,7 +55,7 @@ public class CerisierLeavesQuandLeBlocEstDetruitParUnJoueurProcedure {
 				entityToSpawn.setPickupDelay((int) 10);
 				world.addEntity(entityToSpawn);
 			}
-			if (1 == MathHelper.nextInt(new Random(), 1, 2)) {
+			if (1 == MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 2)) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(ParticuledecerisierBlock.block));
 					entityToSpawn.setPickupDelay((int) 10);

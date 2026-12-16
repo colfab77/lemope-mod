@@ -76,7 +76,7 @@ public class EscargotpolaireChaqueMiseAJourDeTickDeLentiteProcedure {
 			if (entity instanceof EscargotpolaireEntity.CustomEntity) {
 				((EscargotpolaireEntity.CustomEntity) entity).animationprocedure = "chaud";
 			}
-			if (MathHelper.nextInt(new Random(), 1, 700) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 700) == 1) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(GivrelitheitemItem.block));
 					entityToSpawn.setPickupDelay((int) 10);

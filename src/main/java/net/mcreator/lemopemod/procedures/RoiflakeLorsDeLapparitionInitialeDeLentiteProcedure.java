@@ -43,11 +43,11 @@ public class RoiflakeLorsDeLapparitionInitialeDeLentiteProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 6, 10)); index0++) {
+		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 6, 10)); index0++) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new VillageoisflakeEntity.CustomEntity(VillageoisflakeEntity.entity, (World) world);
-				entityToSpawn.setLocationAndAngles((x + MathHelper.nextInt(new Random(), -10, 10)), y,
-						(z + MathHelper.nextInt(new Random(), -10, 10)), world.getRandom().nextFloat() * 360F, 0);
+				entityToSpawn.setLocationAndAngles((x + MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), -10, 10)), y,
+						(z + MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), -10, 10)), world.getRandom().nextFloat() * 360F, 0);
 				if (entityToSpawn instanceof MobEntity)
 					((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);

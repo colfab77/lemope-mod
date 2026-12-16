@@ -21,7 +21,7 @@ public class GivrelithethinksSwordQuandUneEntiteVivanteEstFrappeeAvecLoutilProce
 			return;
 		}
 		Entity entity = (Entity) dependencies.get("entity");
-		if (1 == MathHelper.nextInt(new Random(), 1, 10)) {
+		if (1 == MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10)) {
 			if (entity instanceof LivingEntity)
 				((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.SLOWNESS, (int) 60, (int) 5));
 		}

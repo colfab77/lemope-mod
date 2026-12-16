@@ -67,8 +67,8 @@ public class ItemoeufpapillonLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnB
 			}
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new OeufpapillonEntity.CustomEntity(OeufpapillonEntity.entity, (World) world);
-				entityToSpawn.setLocationAndAngles((x + MathHelper.nextDouble(new Random(), -0.5, 0.5)), (y + 1),
-						(z + MathHelper.nextDouble(new Random(), -0.5, 0.5)), world.getRandom().nextFloat() * 360F, 0);
+				entityToSpawn.setLocationAndAngles((x + MathHelper.nextDouble(java.util.concurrent.ThreadLocalRandom.current(), -0.5, 0.5)), (y + 1),
+						(z + MathHelper.nextDouble(java.util.concurrent.ThreadLocalRandom.current(), -0.5, 0.5)), world.getRandom().nextFloat() * 360F, 0);
 				if (entityToSpawn instanceof MobEntity)
 					((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);

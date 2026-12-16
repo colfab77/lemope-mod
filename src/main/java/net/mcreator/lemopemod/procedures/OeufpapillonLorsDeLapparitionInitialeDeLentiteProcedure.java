@@ -84,6 +84,6 @@ public class OeufpapillonLorsDeLapparitionInitialeDeLentiteProcedure {
 				PapillonEclosion.eclore(world, x, y, z, entity);
 				MinecraftForge.EVENT_BUS.unregister(this);
 			}
-		}.start(world, (int) (MathHelper.nextInt(new Random(), 800, 1200)));
+		}.start(world, (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 800, 1200)));
 	}
 }

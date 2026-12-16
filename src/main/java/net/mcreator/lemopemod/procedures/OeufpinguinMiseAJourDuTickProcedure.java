@@ -45,8 +45,8 @@ public class OeufpinguinMiseAJourDuTickProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if (MathHelper.nextInt(new Random(), 1, 5) == 1) {
-			if (MathHelper.nextInt(new Random(), 1, 5) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5) == 1) {
+			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5) == 1) {
 				world.setBlockState(new BlockPos(x, y, z), Blocks.AIR.getDefaultState(), 3);
 				if (world instanceof ServerWorld) {
 					Entity entityToSpawn = new BebepinguinEntity.CustomEntity(BebepinguinEntity.entity, (World) world);

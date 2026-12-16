@@ -49,7 +49,7 @@ public class AbominotouffeaChaqueMiseAJourDeTickDeLentiteProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		if (MathHelper.nextInt(new Random(), 1, 9000) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 9000) == 1) {
 			if (!entity.world.isRemote())
 				entity.remove();
 			if (world instanceof ServerWorld) {

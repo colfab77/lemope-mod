@@ -57,7 +57,7 @@ public class Gogiphase1LorsDunClicDroitSurLeBlocProcedure {
 			}
 			world.setBlockState(_bp, _bs, 3);
 		}
-		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 1, 5)); index0++) {
+		for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5)); index0++) {
 			if (world instanceof World && !world.isRemote()) {
 				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(GogifruitItem.block));
 				entityToSpawn.setPickupDelay((int) 10);

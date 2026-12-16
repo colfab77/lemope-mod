@@ -53,80 +53,80 @@ public class TigedorfruitEvenementAuClicDroitDansLairProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		if (MathHelper.nextInt(new Random(), 1, 10) == 1) {
-			for (int index0 = 0; index0 < (int) (MathHelper.nextInt(new Random(), 5, 7)); index0++) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 1) {
+			for (int index0 = 0; index0 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 5, 7)); index0++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Blocks.DIAMOND_BLOCK));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 2) {
-			for (int index1 = 0; index1 < (int) (MathHelper.nextInt(new Random(), 5, 20)); index1++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 2) {
+			for (int index1 = 0; index1 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 5, 20)); index1++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Blocks.GOLD_BLOCK));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 3) {
-			for (int index2 = 0; index2 < (int) (MathHelper.nextInt(new Random(), 5, 7)); index2++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 3) {
+			for (int index2 = 0; index2 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 5, 7)); index2++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(PiecedelareinetortueItem.block));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 4) {
-			for (int index3 = 0; index3 < (int) (MathHelper.nextInt(new Random(), 5, 7)); index3++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 4) {
+			for (int index3 = 0; index3 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 5, 7)); index3++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Blocks.NETHERITE_BLOCK));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 5) {
-			for (int index4 = 0; index4 < (int) (MathHelper.nextInt(new Random(), 10, 30)); index4++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 5) {
+			for (int index4 = 0; index4 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 10, 30)); index4++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Blocks.IRON_BLOCK));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 6) {
-			for (int index5 = 0; index5 < (int) (MathHelper.nextInt(new Random(), 1, 10)); index5++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 6) {
+			for (int index5 = 0; index5 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10)); index5++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(FleuredegivreBlock.block));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 7) {
-			for (int index6 = 0; index6 < (int) (MathHelper.nextInt(new Random(), 1, 1)); index6++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 7) {
+			for (int index6 = 0; index6 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 1)); index6++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(VoidestoneItem.block));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 8) {
-			for (int index7 = 0; index7 < (int) (MathHelper.nextInt(new Random(), 1, 1)); index7++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 8) {
+			for (int index7 = 0; index7 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 1)); index7++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Voidestonet2Item.block));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 9) {
-			for (int index8 = 0; index8 < (int) (MathHelper.nextInt(new Random(), 1, 6)); index8++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 9) {
+			for (int index8 = 0; index8 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 6)); index8++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Items.TOTEM_OF_UNDYING));
 					entityToSpawn.setPickupDelay((int) 10);
 					world.addEntity(entityToSpawn);
 				}
 			}
-		} else if (MathHelper.nextInt(new Random(), 1, 10) == 10) {
-			for (int index9 = 0; index9 < (int) (MathHelper.nextInt(new Random(), 5, 15)); index9++) {
+		} else if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 10) == 10) {
+			for (int index9 = 0; index9 < (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 5, 15)); index9++) {
 				if (world instanceof World && !world.isRemote()) {
 					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
 					entityToSpawn.setPickupDelay((int) 10);

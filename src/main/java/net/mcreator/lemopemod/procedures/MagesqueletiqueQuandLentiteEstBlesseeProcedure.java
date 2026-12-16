@@ -43,7 +43,7 @@ public class MagesqueletiqueQuandLentiteEstBlesseeProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if (MathHelper.nextInt(new Random(), 1, 20) == 1) {
+		if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 20) == 1) {
 			if (world instanceof ServerWorld) {
 				Entity entityToSpawn = new MinisqueletteagressifEntity.CustomEntity(MinisqueletteagressifEntity.entity, (World) world);
 				entityToSpawn.setLocationAndAngles((x - 1), y, z, world.getRandom().nextFloat() * 360F, 0);
