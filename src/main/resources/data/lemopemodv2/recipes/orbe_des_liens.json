@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" L ", "VPV", " O "],
+  "key": {
+    "L": {"item": "minecraft:lead"},
+    "V": {"item": "minecraft:glass"},
+    "P": {"item": "minecraft:ender_pearl"},
+    "O": {"item": "minecraft:gold_ingot"}
+  },
+  "result": {"item": "lemopemodv2:orbe_des_liens", "count": 2}
+}

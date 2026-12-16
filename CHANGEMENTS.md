@@ -1521,6 +1521,7 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
   un joueur, elle ou un animal apprivoisé. Les monstres de Minecraft (zombies, squelettes…) restent des cibles ;
   les neutres (endermen, piglins zombifiés) seulement s'ils sont en colère.
 - Elle défend aussi les animaux apprivoisés de son maître.
+
 ## Les arbres tombent quand on coupe le tronc (retour du 16 décembre)
 
 - Quand on coupe une bûche et que le reste de l'arbre ne touche plus le sol, l'arbre se défait tout seul : les bûches cassent **de bas en haut**, puis les feuilles, avec un craquement et un bruit de chute. Tout ce qu'il donne (bûches, pousses, pommes, fruits) tombe **au pied de l'arbre**.
@@ -1550,3 +1551,12 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 
 - Quand on met une selle, le papillon sellé revient toujours au bon joueur (avant, le jeu prenait « le papillon sellé le plus proche », qui pouvait être celui d'un autre).
 - Il garde maintenant son nom et ses points de vie (la couleur était déjà gardée).
+
+## Orbe des liens : emmener familiers et montures dans les autres dimensions (retour du 16 décembre)
+
+- Nouvel objet **Orbe des liens** (onglet Créatures). Recette : une laisse en haut, verre + perle de l'Ender + verre au milieu, un lingot d'or en bas (donne 2 orbes).
+- **Clic droit avec l'orbe vide sur un de tes familiers ou une de tes montures** (bête apprivoisée, cheval, dragon, monture de rat, papillon, invocation de nécromancie, Aetheria…) : il entre dans l'orbe. Il garde sa vie, son nom, sa selle, ses sacoches et son équipement.
+- **Clic droit avec l'orbe habitée** sur un bloc : il ressort là, dans n'importe quelle dimension. En l'air, il sort à deux pas devant toi. L'orbe vide revient dans ta main.
+- Une orbe habitée posée au sol ne disparaît jamais et ne brûle pas (lave, feu, cactus).
+- Impossible de prendre le familier d'un autre joueur, ni une monture sur laquelle quelqu'un est assis.
+- Livre : deux pages dans « Compagnons et montures ».
