@@ -1507,3 +1507,17 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
 - **Portail d'Arcanum Mortem** : un tourbillon vert animé, un peu transparent, qui éclaire autour de lui.
 - **Bois de cerisier** : écorce brun-rouge avec ses traits clairs, cœur et planches rose clair (avant : violet presque noir et rose terne). Les escaliers, dalles, barrières et boutons suivent.
+
+## Aetheria, troisième passe : armure à fabriquer, lames au ciel, fin des attaques gratuites (retour du 16 décembre)
+
+- **Tenir la position** : ses deux rapières pointent maintenant vers le ciel (avant : vers le sol).
+- **Armure de dame de cuivre** : ce n'est plus une simple tenue. C'est un objet à fabriquer :
+  `cuivre, or, cuivre / cuivre, diamant, cuivre / cuivre, cuivre, cuivre` (lingots de cuivre du mod).
+  Clic droit sur Aetheria avec l'armure : elle l'enfile et gagne **+80 vie, +8 défense, +4 robustesse, +3 attaque**.
+  Le bouton « Retirer son armure » du menu du Ligavox la rend au joueur. Sans armure, le colorant change sa tenue
+  de tissu (atelier ou générale).
+  Les Aetheria déjà réveillées qui portaient la tenue « dame de cuivre » gardent leur armure.
+- **Elle n'attaque plus les créatures calmes du mod** (tortues, félins, kobolds, peuples…) : seulement si elles attaquent
+  un joueur, elle ou un animal apprivoisé. Les monstres de Minecraft (zombies, squelettes…) restent des cibles ;
+  les neutres (endermen, piglins zombifiés) seulement s'ils sont en colère.
+- Elle défend aussi les animaux apprivoisés de son maître.

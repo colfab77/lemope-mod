@@ -6607,17 +6607,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        -10,
+        -14,
         0,
-        0
+        6
        ],
        "easing": "easeInOutSine"
       },
       "5.00": {
        "vector": [
-        -10,
+        -14,
         0,
-        0
+        6
        ],
        "easing": "easeInOutSine"
       }
@@ -6627,17 +6627,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        -16,
-        10,
-        12
+        -22,
+        0,
+        4
        ],
        "easing": "easeInOutSine"
       },
       "5.00": {
        "vector": [
-        -16,
-        10,
-        12
+        -22,
+        0,
+        4
        ],
        "easing": "easeInOutSine"
       }
@@ -6647,17 +6647,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        30,
+        -34,
         0,
-        0
+        -6
        ],
        "easing": "easeInOutSine"
       },
       "5.00": {
        "vector": [
-        30,
+        -34,
         0,
-        0
+        -6
        ],
        "easing": "easeInOutSine"
       }
@@ -6667,17 +6667,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        -6,
-        -30,
-        0
+        -40,
+        0,
+        -6
        ],
        "easing": "easeInOutSine"
       },
       "5.00": {
        "vector": [
-        -6,
-        -30,
-        0
+        -40,
+        0,
+        -6
        ],
        "easing": "easeInOutSine"
       }
@@ -6687,7 +6687,7 @@
      "rotation": {
       "0.00": {
        "vector": [
-        125,
+        -6,
         0,
         0
        ],
@@ -6695,7 +6695,7 @@
       },
       "5.00": {
        "vector": [
-        125,
+        -6,
         0,
         0
        ],
@@ -6707,17 +6707,17 @@
      "rotation": {
       "0.00": {
        "vector": [
-        115,
+        -2,
         0,
-        0
+        6
        ],
        "easing": "easeInOutSine"
       },
       "5.00": {
        "vector": [
-        115,
+        -2,
         0,
-        0
+        6
        ],
        "easing": "easeInOutSine"
       }
