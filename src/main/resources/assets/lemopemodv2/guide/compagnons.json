@@ -228,17 +228,17 @@
       ]
     },
     {
-      "titre": "Couver un œuf",
+      "titre": "Faire éclore un œuf",
       "texte": [
         "Un dragon légendaire sauvage vaincu laisse son §6œuf§r.",
-        "Pose-le et couve-le comme il aime (lave, neige, fer, eau...) : lis l'œuf.",
-        "Reste près de lui à l'éclosion."
+        "Pose-le : il se balance, tremble, puis éclot tout seul en 3 minutes.",
+        "Le bébé est à celui qui l'a posé."
       ]
     },
     {
       "titre": "Faire grandir",
       "texte": [
-        "§lBébé§r : nourris-le avec ce qu'il aime, il grandit plus vite.",
+        "§lBébé§r : nourris-le avec ce qu'il aime, il grandit bien plus vite.",
         "§lJeune§r (40 %) : selle et monture.",
         "§lAdulte§r : toute sa force, 4 h de jeu sans aide."
       ]

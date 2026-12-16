@@ -724,7 +724,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 			if (!joueur.abilities.isCreativeMode)
 				stack.shrink(1);
 			boolean etaitMontable = estMontable();
-			setAge(getAge() + gain * ADULTE / 100);
+			setAge(getAge() + gain * 3 * ADULTE / 100); // 3 % par point : 4 bons repas = jeune
 			this.heal(4 * gain);
 			this.world.setEntityState(this, (byte) 7);
 			this.playSound(SoundEvents.ENTITY_GENERIC_EAT, 1.0F, 1.4F);

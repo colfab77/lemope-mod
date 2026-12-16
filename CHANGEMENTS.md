@@ -1637,3 +1637,11 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - **Plus de farm** : dès qu'il manque un bloc (ou qu'on casse l'autel), **tous** les blocs éveillés redeviennent ceux d'origine (même essence de bois, même fleur). Un bloc éveillé cassé rend le bloc d'origine, jamais lui-même. Ces blocs ne sont plus dans l'onglet des elfes.
 - **Portail** : à l'éveil, les 8 fleurs deviennent un **portail de lumière** vert d'eau, animé, qu'on peut traverser. Pour l'instant il est décoratif.
 - **Textures plus douces** : pierre claire avec biseaux et plaques de mousse, pierre sculptée d'un nœud celte cerclé d'or vieilli, bois blanchi avec une frise d'entrelacs. Fini le vert fluo.
+
+## Œufs de dragons, deuxième version : œufs animés sans condition (retour du 16 décembre)
+
+- Les œufs ne sont plus des blocs à couver. Comme les œufs de papillon, l'œuf posé se **balance doucement**, puis **tremble et sautille** dans sa dernière minute, et **éclot tout seul en 3 minutes**, sans condition.
+- Le bébé appartient **toujours au joueur qui a posé l'œuf**, même s'il est loin ou déconnecté.
+- Un coup sur l'œuf le ramasse. Nouvelle icône d'œuf simple, une couleur par dragon.
+- Croissance plus rapide en nourrissant : chaque repas compte 3 fois plus (4 repas de sa nourriture préférée suffisent pour passer « jeune » et le monter).
+- Les anciens œufs posés en bloc disparaissent.
