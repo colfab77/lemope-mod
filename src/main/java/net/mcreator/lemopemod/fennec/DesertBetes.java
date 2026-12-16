@@ -522,6 +522,33 @@ public class DesertBetes {
 			return false;
 		}
 
+		/**
+		 * Gare (personne dessus), il ne recule jamais : avant, chaque mob ou joueur qui le frolait le faisait glisser
+		 * (le jeu pousse les deux corps qui se touchent), et on aurait dit qu'il roulait tout seul. Il ecarte seulement l'autre.
+		 */
+		@Override
+		protected void collideWithEntity(Entity autre) {
+			if (this.isBeingRidden()) {
+				super.collideWithEntity(autre);
+				return;
+			}
+			if (autre.noClip || this.noClip || autre.isRidingSameEntity(this) || autre.isBeingRidden())
+				return;
+			double dx = autre.getPosX() - this.getPosX(), dz = autre.getPosZ() - this.getPosZ();
+			double d = MathHelper.absMax(dx, dz);
+			if (d < 0.01)
+				return;
+			d = MathHelper.sqrt(d);
+			double f = Math.min(1.0D, 1.0D / d) * 0.05D / d;
+			autre.addVelocity(dx * f, 0.0D, dz * f);
+		}
+
+		/** Le courant de l'eau ne l'emporte pas non plus. */
+		@Override
+		public boolean isPushedByWater() {
+			return false;
+		}
+
 		@Override
 		public boolean onLivingFall(float distance, float multiplier) {
 			return false;
