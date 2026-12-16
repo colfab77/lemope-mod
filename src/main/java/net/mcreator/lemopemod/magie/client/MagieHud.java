@@ -10,6 +10,7 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.AbstractGui;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.ui.client.HudPlace;
 import net.mcreator.lemopemod.magie.Sort;
 import net.mcreator.lemopemod.magie.MagieJoueur;
 
@@ -17,7 +18,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 /**
- * Le petit cadre de la magie élémentaire, à gauche de la barre d'objets (le cadre du nécromancien est à droite) :
+ * Le petit cadre de la magie élémentaire, à gauche de la barre d'objets par défaut (déplaçable, voir HudPlace) :
  * le sort choisi, son coût, sa recharge, et le mana du grimoire.
  */
 @OnlyIn(Dist.CLIENT)
@@ -37,12 +38,9 @@ public final class MagieHud {
 			return;
 		MatrixStack ms = e.getMatrixStack();
 		FontRenderer f = mc.fontRenderer;
-		int w = e.getWindow().getScaledWidth(), h = e.getWindow().getScaledHeight();
-		int x = w / 2 - 91 - 6 - W, y = h - H - 2;
-		if (x < 2) {
-			x = 2;
-			y = h - H - 40;
-		}
+		if (!HudPlace.debut(ms, HudPlace.MAGIE, e.getWindow().getScaledWidth(), e.getWindow().getScaledHeight()))
+			return;
+		final int x = 0, y = 0;
 		RenderSystem.enableBlend();
 		Sort s = MagieClient.actif();
 		int bord = s != null ? RoueMagieScreen.couleur(s.element, 0xFF) : 0xFF404050;
@@ -75,5 +73,6 @@ public final class MagieHud {
 			int px = x + W - 4 - (MagieJoueur.ROUE - i) * 5;
 			AbstractGui.fill(ms, px, y + 19, px + 4, y + 20, i == MagieClient.etat.actif ? 0xFFFFD040 : r != null ? RoueMagieScreen.couleur(r.element, 0xC0) : 0x60FFFFFF);
 		}
+		HudPlace.fin(ms);
 	}
 }
