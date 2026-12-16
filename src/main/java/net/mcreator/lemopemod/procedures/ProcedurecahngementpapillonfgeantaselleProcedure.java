@@ -134,32 +134,8 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					if (entityToSpawn instanceof net.mcreator.lemopemod.papillon.PapillonColore && entity instanceof net.mcreator.lemopemod.papillon.PapillonColore)
 						((net.mcreator.lemopemod.papillon.PapillonColore) entityToSpawn)
 								.setCouleur(((net.mcreator.lemopemod.papillon.PapillonColore) entity).getCouleur());
+					transferer(entity, entityToSpawn, sourceentity);
 					world.addEntity(entityToSpawn);
-				}
-				if ((((Entity) world
-						.getEntitiesWithinAABB(PapillongeantbleuselleEntity.CustomEntity.class,
-								new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-						.stream().sorted(new Object() {
-							Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-								return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-							}
-						}.compareDistOf(x, y, z)).findFirst().orElse(null)) instanceof TameableEntity) && (sourceentity instanceof PlayerEntity)) {
-					((TameableEntity) ((Entity) world
-							.getEntitiesWithinAABB(PapillongeantbleuselleEntity.CustomEntity.class,
-									new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf(x, y, z)).findFirst().orElse(null))).setTamed(true);
-					((TameableEntity) ((Entity) world
-							.getEntitiesWithinAABB(PapillongeantbleuselleEntity.CustomEntity.class,
-									new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf(x, y, z)).findFirst().orElse(null))).setTamedBy((PlayerEntity) sourceentity);
 				}
 				world.addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0, 1, 0);
 				if (world instanceof ServerWorld) {
@@ -180,32 +156,8 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					if (entityToSpawn instanceof net.mcreator.lemopemod.papillon.PapillonColore && entity instanceof net.mcreator.lemopemod.papillon.PapillonColore)
 						((net.mcreator.lemopemod.papillon.PapillonColore) entityToSpawn)
 								.setCouleur(((net.mcreator.lemopemod.papillon.PapillonColore) entity).getCouleur());
+					transferer(entity, entityToSpawn, sourceentity);
 					world.addEntity(entityToSpawn);
-				}
-				if ((((Entity) world
-						.getEntitiesWithinAABB(PapillongeantvertselleEntity.CustomEntity.class,
-								new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-						.stream().sorted(new Object() {
-							Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-								return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-							}
-						}.compareDistOf(x, y, z)).findFirst().orElse(null)) instanceof TameableEntity) && (sourceentity instanceof PlayerEntity)) {
-					((TameableEntity) ((Entity) world
-							.getEntitiesWithinAABB(PapillongeantvertselleEntity.CustomEntity.class,
-									new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf(x, y, z)).findFirst().orElse(null))).setTamed(true);
-					((TameableEntity) ((Entity) world
-							.getEntitiesWithinAABB(PapillongeantvertselleEntity.CustomEntity.class,
-									new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf(x, y, z)).findFirst().orElse(null))).setTamedBy((PlayerEntity) sourceentity);
 				}
 				world.addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0, 1, 0);
 				if (world instanceof ServerWorld) {
@@ -226,32 +178,8 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					if (entityToSpawn instanceof net.mcreator.lemopemod.papillon.PapillonColore && entity instanceof net.mcreator.lemopemod.papillon.PapillonColore)
 						((net.mcreator.lemopemod.papillon.PapillonColore) entityToSpawn)
 								.setCouleur(((net.mcreator.lemopemod.papillon.PapillonColore) entity).getCouleur());
+					transferer(entity, entityToSpawn, sourceentity);
 					world.addEntity(entityToSpawn);
-				}
-				if ((((Entity) world
-						.getEntitiesWithinAABB(PapillongeantnoirselleEntity.CustomEntity.class,
-								new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-						.stream().sorted(new Object() {
-							Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-								return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-							}
-						}.compareDistOf(x, y, z)).findFirst().orElse(null)) instanceof TameableEntity) && (sourceentity instanceof PlayerEntity)) {
-					((TameableEntity) ((Entity) world
-							.getEntitiesWithinAABB(PapillongeantnoirselleEntity.CustomEntity.class,
-									new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf(x, y, z)).findFirst().orElse(null))).setTamed(true);
-					((TameableEntity) ((Entity) world
-							.getEntitiesWithinAABB(PapillongeantnoirselleEntity.CustomEntity.class,
-									new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf(x, y, z)).findFirst().orElse(null))).setTamedBy((PlayerEntity) sourceentity);
 				}
 				world.addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0, 1, 0);
 				if (world instanceof ServerWorld) {
@@ -272,32 +200,8 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 					if (entityToSpawn instanceof net.mcreator.lemopemod.papillon.PapillonColore && entity instanceof net.mcreator.lemopemod.papillon.PapillonColore)
 						((net.mcreator.lemopemod.papillon.PapillonColore) entityToSpawn)
 								.setCouleur(((net.mcreator.lemopemod.papillon.PapillonColore) entity).getCouleur());
+					transferer(entity, entityToSpawn, sourceentity);
 					world.addEntity(entityToSpawn);
-				}
-				if ((((Entity) world
-						.getEntitiesWithinAABB(PapillongeantvioletselleEntity.CustomEntity.class,
-								new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-						.stream().sorted(new Object() {
-							Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-								return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-							}
-						}.compareDistOf(x, y, z)).findFirst().orElse(null)) instanceof TameableEntity) && (sourceentity instanceof PlayerEntity)) {
-					((TameableEntity) ((Entity) world
-							.getEntitiesWithinAABB(PapillongeantvioletselleEntity.CustomEntity.class,
-									new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf(x, y, z)).findFirst().orElse(null))).setTamed(true);
-					((TameableEntity) ((Entity) world
-							.getEntitiesWithinAABB(PapillongeantvioletselleEntity.CustomEntity.class,
-									new AxisAlignedBB(x - (4 / 2d), y - (4 / 2d), z - (4 / 2d), x + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf(x, y, z)).findFirst().orElse(null))).setTamedBy((PlayerEntity) sourceentity);
 				}
 				world.addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0, 1, 0);
 				if (world instanceof ServerWorld) {
@@ -327,5 +231,17 @@ public class ProcedurecahngementpapillonfgeantaselleProcedure {
 		if (sourceentity.isSneaking() && (world.getBlockState(new BlockPos(x, y - 0.5, z))).getBlock() == Blocks.AIR) {
 			entity.setMotion(0, (-0.3), 0);
 		}
+	}
+
+	/** Le papillon selle reprend le maitre, le nom et les points de vie de l'ancien (avant : on cherchait le papillon selle le plus proche). */
+	private static void transferer(Entity ancien, Entity nouveau, Entity joueur) {
+		if (nouveau instanceof TameableEntity && joueur instanceof PlayerEntity) {
+			((TameableEntity) nouveau).setTamed(true);
+			((TameableEntity) nouveau).setTamedBy((PlayerEntity) joueur);
+		}
+		if (ancien.hasCustomName())
+			nouveau.setCustomName(ancien.getCustomName());
+		if (ancien instanceof LivingEntity && nouveau instanceof LivingEntity)
+			((LivingEntity) nouveau).setHealth(Math.min(((LivingEntity) ancien).getHealth(), ((LivingEntity) nouveau).getMaxHealth()));
 	}
 }
