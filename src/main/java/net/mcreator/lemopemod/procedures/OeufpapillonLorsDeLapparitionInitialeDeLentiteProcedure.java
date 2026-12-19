@@ -57,33 +57,11 @@ public class OeufpapillonLorsDeLapparitionInitialeDeLentiteProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
-
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
-			}
-
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
-				}
-			}
-
-			private void run() {
-				if (!entity.world.isRemote())
-					entity.remove();
-				// espece choisie avec un iris, ou au hasard ; couleur toujours au hasard
-				PapillonEclosion.eclore(world, x, y, z, entity);
-				MinecraftForge.EVENT_BUS.unregister(this);
-			}
-		}.start(world, (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 800, 1200)));
+		net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 800, 1200)), () -> {
+			if (!entity.world.isRemote())
+				entity.remove();
+			// espece choisie avec un iris, ou au hasard ; couleur toujours au hasard
+			PapillonEclosion.eclore(world, x, y, z, entity);
+		});
 	}
 }

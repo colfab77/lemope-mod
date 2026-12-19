@@ -54,43 +54,21 @@ public class DragonsquelettiqueinvocationLorsDeLapparitionInitialeDeLentiteProce
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
-
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
+		net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (30 * 20), () -> {
+			if (!entity.world.isRemote())
+				entity.remove();
+			if (world instanceof World && !world.isRemote()) {
+				((World) world).playSound(null, new BlockPos(x, y, z),
+						(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
+								.getValue(new ResourceLocation("lemopemodv2:destruction_invocation")),
+						SoundCategory.NEUTRAL, (float) 1, (float) 1);
+			} else {
+				((World) world).playSound(x, y, z,
+						(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
+								.getValue(new ResourceLocation("lemopemodv2:destruction_invocation")),
+						SoundCategory.NEUTRAL, (float) 1, (float) 1, false);
 			}
-
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
-				}
-			}
-
-			private void run() {
-				if (!entity.world.isRemote())
-					entity.remove();
-				if (world instanceof World && !world.isRemote()) {
-					((World) world).playSound(null, new BlockPos(x, y, z),
-							(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
-									.getValue(new ResourceLocation("lemopemodv2:destruction_invocation")),
-							SoundCategory.NEUTRAL, (float) 1, (float) 1);
-				} else {
-					((World) world).playSound(x, y, z,
-							(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
-									.getValue(new ResourceLocation("lemopemodv2:destruction_invocation")),
-							SoundCategory.NEUTRAL, (float) 1, (float) 1, false);
-				}
-				net.mcreator.lemopemod.LemopeEffets.destruction(world, x, y, z);
-				MinecraftForge.EVENT_BUS.unregister(this);
-			}
-		}.start(world, (int) (30 * 20));
+			net.mcreator.lemopemod.LemopeEffets.destruction(world, x, y, z);
+		});
 	}
 }

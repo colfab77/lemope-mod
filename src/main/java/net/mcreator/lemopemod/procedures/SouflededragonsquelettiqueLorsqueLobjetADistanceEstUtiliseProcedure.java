@@ -53,96 +53,52 @@ public class SouflededragonsquelettiqueLorsqueLobjetADistanceEstUtiliseProcedure
 				projectileLevel.addEntity(_entityToSpawn);
 			}
 		}
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
+		net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (5), () -> {
+			{
+				Entity _shootFrom = entity;
+				World projectileLevel = _shootFrom.world;
+				if (!projectileLevel.isRemote()) {
+					ProjectileEntity _entityToSpawn = new Object() {
+						public ProjectileEntity getArrow(World world, float damage, int knockback, byte piercing) {
+							AbstractArrowEntity entityToSpawn = new SouflededragonsquelettiqueItem.ArrowCustomEntity(
+									SouflededragonsquelettiqueItem.arrow, world);
 
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
-			}
+							entityToSpawn.setDamage(damage);
+							entityToSpawn.setKnockbackStrength(knockback);
+							entityToSpawn.setSilent(true);
+							entityToSpawn.setPierceLevel(piercing);
 
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
+							return entityToSpawn;
+						}
+					}.getArrow(projectileLevel, 5, 1, (byte) 1);
+					_entityToSpawn.setPosition(_shootFrom.getPosX(), _shootFrom.getPosYEye() - 0.1, _shootFrom.getPosZ());
+					_entityToSpawn.shoot(_shootFrom.getLookVec().x, _shootFrom.getLookVec().y, _shootFrom.getLookVec().z, 1, 0);
+					projectileLevel.addEntity(_entityToSpawn);
 				}
 			}
+		});
+		net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (5), () -> {
+			{
+				Entity _shootFrom = entity;
+				World projectileLevel = _shootFrom.world;
+				if (!projectileLevel.isRemote()) {
+					ProjectileEntity _entityToSpawn = new Object() {
+						public ProjectileEntity getArrow(World world, float damage, int knockback) {
+							AbstractArrowEntity entityToSpawn = new SouflededragonsquelettiqueItem.ArrowCustomEntity(
+									SouflededragonsquelettiqueItem.arrow, world);
 
-			private void run() {
-				{
-					Entity _shootFrom = entity;
-					World projectileLevel = _shootFrom.world;
-					if (!projectileLevel.isRemote()) {
-						ProjectileEntity _entityToSpawn = new Object() {
-							public ProjectileEntity getArrow(World world, float damage, int knockback, byte piercing) {
-								AbstractArrowEntity entityToSpawn = new SouflededragonsquelettiqueItem.ArrowCustomEntity(
-										SouflededragonsquelettiqueItem.arrow, world);
+							entityToSpawn.setDamage(damage);
+							entityToSpawn.setKnockbackStrength(knockback);
+							entityToSpawn.setSilent(true);
 
-								entityToSpawn.setDamage(damage);
-								entityToSpawn.setKnockbackStrength(knockback);
-								entityToSpawn.setSilent(true);
-								entityToSpawn.setPierceLevel(piercing);
-
-								return entityToSpawn;
-							}
-						}.getArrow(projectileLevel, 5, 1, (byte) 1);
-						_entityToSpawn.setPosition(_shootFrom.getPosX(), _shootFrom.getPosYEye() - 0.1, _shootFrom.getPosZ());
-						_entityToSpawn.shoot(_shootFrom.getLookVec().x, _shootFrom.getLookVec().y, _shootFrom.getLookVec().z, 1, 0);
-						projectileLevel.addEntity(_entityToSpawn);
-					}
-				}
-				MinecraftForge.EVENT_BUS.unregister(this);
-			}
-		}.start(world, (int) 5);
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
-
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
-			}
-
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
+							return entityToSpawn;
+						}
+					}.getArrow(projectileLevel, 5, 1);
+					_entityToSpawn.setPosition(_shootFrom.getPosX(), _shootFrom.getPosYEye() - 0.1, _shootFrom.getPosZ());
+					_entityToSpawn.shoot(_shootFrom.getLookVec().x, _shootFrom.getLookVec().y, _shootFrom.getLookVec().z, 1, 0);
+					projectileLevel.addEntity(_entityToSpawn);
 				}
 			}
-
-			private void run() {
-				{
-					Entity _shootFrom = entity;
-					World projectileLevel = _shootFrom.world;
-					if (!projectileLevel.isRemote()) {
-						ProjectileEntity _entityToSpawn = new Object() {
-							public ProjectileEntity getArrow(World world, float damage, int knockback) {
-								AbstractArrowEntity entityToSpawn = new SouflededragonsquelettiqueItem.ArrowCustomEntity(
-										SouflededragonsquelettiqueItem.arrow, world);
-
-								entityToSpawn.setDamage(damage);
-								entityToSpawn.setKnockbackStrength(knockback);
-								entityToSpawn.setSilent(true);
-
-								return entityToSpawn;
-							}
-						}.getArrow(projectileLevel, 5, 1);
-						_entityToSpawn.setPosition(_shootFrom.getPosX(), _shootFrom.getPosYEye() - 0.1, _shootFrom.getPosZ());
-						_entityToSpawn.shoot(_shootFrom.getLookVec().x, _shootFrom.getLookVec().y, _shootFrom.getLookVec().z, 1, 0);
-						projectileLevel.addEntity(_entityToSpawn);
-					}
-				}
-				MinecraftForge.EVENT_BUS.unregister(this);
-			}
-		}.start(world, (int) 5);
+		});
 	}
 }

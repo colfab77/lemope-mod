@@ -1668,3 +1668,9 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - **Protéger ton dos** : un monstre qui t'attaque par-derrière (ou qui arrive dans ton dos) passe en priorité.
 - **Couvrir ta fuite** : sous 35 % de vie, tout ce qui te poursuit se retourne contre elle (toutes les 2 secondes), et elle s'en charge.
 - **Tâches en chaîne** : montre-lui plusieurs tâches au Ligavox (ce filon, cet arbre, ce coffre...). Si elle travaille déjà, la nouvelle attend son tour (5 au plus) et elle enchaîne. Le menu affiche « +N en attente ». « Annuler la tâche » vide aussi la liste.
+
+## Nettoyage du vieux code MCreator : alambic, minuteurs, butin des chevaliers (audit, lancé le 19 décembre)
+
+- **Alambic (l'ancien, saké, soupes, potions)** : ses 1 470 lignes générées sont remplacées par un fichier de recettes (`data/lemopemodv2/alambic/recettes.json`). Mêmes 10 recettes, mêmes bonus. On peut en ajouter sans recompiler dans `config/lemope_alambic/`. L'écran de l'alambic **affiche maintenant ce que donne l'ingrédient posé** (avec quel contenant). Deux vieux bugs corrigés : le café et l'essence de plantain écrasaient ce qui était déjà dans la case de sortie, et les sorties étaient bloquées à 5 objets.
+- **Minuteurs** : les 22 « attendre N ticks » de MCreator (17 fichiers : sorts nécromanciens, œufs de papillon, dragon squelette, bombe du mini-squelette...) passent par l'outil propre `Differe`. Plus d'écouteur laissé en mémoire quand on quitte le monde. Rien ne change en jeu.
+- **Butin des chevaliers** : les chevaliers à fauchard, à marteau et à épée lâchent parfois leur arme (8 %, plus avec Butin), un peu abîmée, et des pépites de fer. Le chevalier boss lâche toujours une des trois armes, du fer et des émeraudes.

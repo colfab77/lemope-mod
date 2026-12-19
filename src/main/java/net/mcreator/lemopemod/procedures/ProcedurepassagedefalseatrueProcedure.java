@@ -66,68 +66,46 @@ public class ProcedurepassagedefalseatrueProcedure {
 		Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 		if (entity instanceof PlayerEntity)
 			((PlayerEntity) entity).closeScreen();
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
+		net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (5), () -> {
+			if (Lemopemodv2ModVariables.pv(entity).afiliation_tortue == false && false) {
+				{
+					Entity _ent = entity;
+					if (_ent instanceof ServerPlayerEntity) {
+						BlockPos _bpos = new BlockPos(x, y, z);
+						NetworkHooks.openGui((ServerPlayerEntity) _ent, new INamedContainerProvider() {
+							@Override
+							public ITextComponent getDisplayName() {
+								return new StringTextComponent("GUItribuetortuetablediplomatique3");
+							}
 
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
-			}
-
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
-				}
-			}
-
-			private void run() {
-				if (Lemopemodv2ModVariables.pv(entity).afiliation_tortue == false && false) {
-					{
-						Entity _ent = entity;
-						if (_ent instanceof ServerPlayerEntity) {
-							BlockPos _bpos = new BlockPos(x, y, z);
-							NetworkHooks.openGui((ServerPlayerEntity) _ent, new INamedContainerProvider() {
-								@Override
-								public ITextComponent getDisplayName() {
-									return new StringTextComponent("GUItribuetortuetablediplomatique3");
-								}
-
-								@Override
-								public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
-									return new GUItribuetortuetablediplomatique3Gui.GuiContainerMod(id, inventory,
-											new PacketBuffer(Unpooled.buffer()).writeBlockPos(_bpos));
-								}
-							}, _bpos);
-						}
-					}
-				} else {
-					{
-						Entity _ent = entity;
-						if (_ent instanceof ServerPlayerEntity) {
-							BlockPos _bpos = new BlockPos(x, y, z);
-							NetworkHooks.openGui((ServerPlayerEntity) _ent, new INamedContainerProvider() {
-								@Override
-								public ITextComponent getDisplayName() {
-									return new StringTextComponent("Guitributdetortuetablediplomatiquetrue");
-								}
-
-								@Override
-								public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
-									return new GuitributdetortuetablediplomatiquetrueGui.GuiContainerMod(id, inventory,
-											new PacketBuffer(Unpooled.buffer()).writeBlockPos(_bpos));
-								}
-							}, _bpos);
-						}
+							@Override
+							public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
+								return new GUItribuetortuetablediplomatique3Gui.GuiContainerMod(id, inventory,
+										new PacketBuffer(Unpooled.buffer()).writeBlockPos(_bpos));
+							}
+						}, _bpos);
 					}
 				}
-				MinecraftForge.EVENT_BUS.unregister(this);
+			} else {
+				{
+					Entity _ent = entity;
+					if (_ent instanceof ServerPlayerEntity) {
+						BlockPos _bpos = new BlockPos(x, y, z);
+						NetworkHooks.openGui((ServerPlayerEntity) _ent, new INamedContainerProvider() {
+							@Override
+							public ITextComponent getDisplayName() {
+								return new StringTextComponent("Guitributdetortuetablediplomatiquetrue");
+							}
+
+							@Override
+							public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
+								return new GuitributdetortuetablediplomatiquetrueGui.GuiContainerMod(id, inventory,
+										new PacketBuffer(Unpooled.buffer()).writeBlockPos(_bpos));
+							}
+						}, _bpos);
+					}
+				}
 			}
-		}.start(world, (int) 5);
+		});
 	}
 }

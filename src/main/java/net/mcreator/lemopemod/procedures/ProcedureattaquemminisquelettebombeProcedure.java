@@ -65,40 +65,18 @@ public class ProcedureattaquemminisquelettebombeProcedure {
 			if (entity instanceof MinisquelettebombeEntity.CustomEntity) {
 				((MinisquelettebombeEntity.CustomEntity) entity).animationprocedure = "attack";
 			}
-			new Object() {
-				private int ticks = 0;
-				private float waitTicks;
-				private IWorld world;
-
-				public void start(IWorld world, int waitTicks) {
-					this.waitTicks = waitTicks;
-					MinecraftForge.EVENT_BUS.register(this);
-					this.world = world;
-				}
-
-				@SubscribeEvent
-				public void tick(TickEvent.ServerTickEvent event) {
-					if (event.phase == TickEvent.Phase.END) {
-						this.ticks += 1;
-						if (this.ticks >= this.waitTicks)
-							run();
+			net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (10), () -> {
+				// La bombe explose meme si le squelette a ete tue pendant le compte a rebours (comme a l'origine)
+				if (!entity.world.isRemote()) {
+					double ex = entity.getPosX(), ey = entity.getPosY(), ez = entity.getPosZ();
+					if (entity.isAlive())
+						entity.remove();
+					if (world instanceof World && !((World) world).isRemote) {
+						((World) world).createExplosion(null, ex, ey, ez, (float) 0.7, Explosion.Mode.BREAK);
+						net.mcreator.lemopemod.LemopeEffets.bombe(world, ex, ey, ez);
 					}
 				}
-
-				private void run() {
-					// La bombe explose meme si le squelette a ete tue pendant le compte a rebours (comme a l'origine)
-					if (!entity.world.isRemote()) {
-						double ex = entity.getPosX(), ey = entity.getPosY(), ez = entity.getPosZ();
-						if (entity.isAlive())
-							entity.remove();
-						if (world instanceof World && !((World) world).isRemote) {
-							((World) world).createExplosion(null, ex, ey, ez, (float) 0.7, Explosion.Mode.BREAK);
-							net.mcreator.lemopemod.LemopeEffets.bombe(world, ex, ey, ez);
-						}
-					}
-					MinecraftForge.EVENT_BUS.unregister(this);
-				}
-			}.start(world, (int) 10);
+			});
 		}
 	}
 }
