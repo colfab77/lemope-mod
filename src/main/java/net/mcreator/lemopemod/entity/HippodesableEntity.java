@@ -53,7 +53,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 public class HippodesableEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(1.3f, 1.4000000000000001f)).build("hippodesable").setRegistryName("hippodesable");
+			.size(1.4f, 1.4f)).build("hippodesable").setRegistryName("hippodesable");
 
 	public HippodesableEntity(Lemopemodv2ModElements instance) {
 		super(instance, 1056);
@@ -185,6 +185,11 @@ public class HippodesableEntity extends Lemopemodv2ModElements.ModElement {
 				}
 				if (this.isSneaking()) {
 					event.getController().setAnimation(new AnimationBuilder().addAnimation("sneak", EDefaultLoopTypes.LOOP));
+					return PlayState.CONTINUE;
+				}
+				// a l'affut : enfoui dans le sable, seuls les yeux et les narines depassent
+				if (!this.isAggressive() && this.world.getBlockState(this.getPosition().down()).isIn(net.minecraft.tags.BlockTags.SAND)) {
+					event.getController().setAnimation(new AnimationBuilder().addAnimation("sleep", EDefaultLoopTypes.LOOP));
 					return PlayState.CONTINUE;
 				}
 				event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));

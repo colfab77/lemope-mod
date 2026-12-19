@@ -20,7 +20,7 @@ public class VolfModelProcedure extends AnimatedGeoModel<VolfEntity.CustomEntity
 
 	@Override
 	public ResourceLocation getTextureLocation(VolfEntity.CustomEntity entity) {
-		return new ResourceLocation("lemopemodv2", "textures/entities/texture_loup_licorn.png");
+		return new ResourceLocation("lemopemodv2", "textures/entities/texture_volf.png");
 	}
 	/**
 	@Override

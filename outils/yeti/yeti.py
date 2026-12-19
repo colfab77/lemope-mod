@@ -25,8 +25,9 @@ def frange(m, bone, x, y, z, sx, sy, face, mat='fur_torn'):
     return m.cube(bone, [x, y, z], [0, sy, sx], mat, faces=[face])
 
 
-def build():
-    m = Model('grand_yeti')
+def build(jeune=False):
+    """jeune=True : le mini yeti (sans trophees ni brassards, petites cornes, gros cristaux en moins)."""
+    m = Model('mini_yeti' if jeune else 'grand_yeti')
     m.bone('root', None, [0, 0, 0])
     m.bone('bassin', 'root', [0, 32, 2])
     b = 'bassin'
@@ -36,9 +37,10 @@ def build():
     frange(m, b, -12, 16, -8.2, 24, 11, 'north')
     frange(m, b, -12, 15, 10.2, 24, 12, 'south')
     # ceinture de cuir et crocs de trophee
-    m.cube(b, [-13.5, 33, -8.5], [27, 3, 19], 'leather')
-    for k, x in enumerate((-7, -3, 1, 5)):
-        m.horn(b, [x + 1, 33, -9], [0, -1, -0.15], 5, 1.8, 'tusk', parts=2)
+    if not jeune:
+        m.cube(b, [-13.5, 33, -8.5], [27, 3, 19], 'leather')
+        for k, x in enumerate((-7, -3, 1, 5)):
+            m.horn(b, [x + 1, 33, -9], [0, -1, -0.15], 5, 1.8, 'tusk', parts=2)
     # queue courte et touffue
     touffe(m, b, [0, 30, 10], [0, -0.3, 1], 7, 6, 'fur', parts=3)
 
@@ -92,13 +94,16 @@ def build():
     cristaux = [((0, 64, 6), (0, 1, 0.5), 22, 7), ((7, 62, 8), (0.5, 1, 0.6), 16, 5.5), ((-7, 62, 8), (-0.5, 1, 0.6), 16, 5.5),
                 ((12, 56, 10), (0.9, 0.8, 0.6), 12, 4.5), ((-12, 56, 10), (-0.9, 0.8, 0.6), 12, 4.5),
                 ((4, 52, 15), (0.3, 0.6, 1), 10, 4), ((-4, 52, 15), (-0.3, 0.6, 1), 10, 4)]
+    if jeune:
+        cristaux = cristaux[:3]
     for (x, y, z), d, L, base in cristaux:
         m.horn(t, [x, y, z], list(d), L, base, 'ice_glow', parts=3)
         m.horn(t, [x, y - 1, z], list(d), L * 0.45, base * 1.3, 'ice', parts=1)
     # collier d'os et de crocs
-    m.cube(t, [-13, 58, -12], [26, 2.5, 3], 'leather')
-    for k, x in enumerate((-10, -6, -2, 2, 6, 10)):
-        m.horn(t, [x, 58.5, -12.5], [0, -1, -0.25], 6 if k in (2, 3) else 4.5, 2.2, 'tusk', parts=2)
+    if not jeune:
+        m.cube(t, [-13, 58, -12], [26, 2.5, 3], 'leather')
+        for k, x in enumerate((-10, -6, -2, 2, 6, 10)):
+            m.horn(t, [x, 58.5, -12.5], [0, -1, -0.25], 6 if k in (2, 3) else 4.5, 2.2, 'tusk', parts=2)
 
     # ------------------------------------------------------------------ cou et tete
     m.bone('cou', t, [0, 62, -6], [16, 0, 0])
@@ -118,7 +123,10 @@ def build():
         touffe(m, h, P(s, 10, 61, -23), [s, -0.6, -0.3], 8, 6)
         touffe(m, h, P(s, 9, 67, -18), [s, 0.1, 0.2], 6, 4.5)
         # cornes de glace recourbees vers l'avant
-        m.horn(h, P(s, 8, 71, -17), [s * 1, 0.9, 0.6], 30, 6.5, 'ice', bend=(s * -0.3, -0.42, -0.36), parts=7)
+        if jeune:   # petites cornes qui commencent a pousser
+            m.horn(h, P(s, 8, 71, -17), [s * 1, 0.9, 0.2], 11, 6.5, 'ice', bend=(s * -0.3, -0.3, -0.3), parts=3)
+        else:
+            m.horn(h, P(s, 8, 71, -17), [s * 1, 0.9, 0.6], 30, 6.5, 'ice', bend=(s * -0.3, -0.42, -0.36), parts=7)
         m.horn(h, P(s, 8, 71, -17), [s * 1, 0.9, 0.6], 7, 7.2, 'ice_dark', parts=1)
         m.mirror_group(None)
     # crete de poils sur le crane
@@ -156,9 +164,10 @@ def build():
         frange(m, f, s * 26.7 if s > 0 else -26.7, 12, -6, 11, 12, 'east' if s > 0 else 'west')
         touffe(m, f, P(s, 21, 24, 5), [0, -0.5, 1], 6, 5)
         # brassard de glace a runes
-        box(m, f, s, 15, 16, -6.5, 12, 6, 12, 'ice')
-        box(m, f, s, 14.6, 18, -6.9, 12.8, 1.2, 12.8, 'rune_ice')
-        m.horn(f, P(s, 27, 19, -1), [s, 0.3, 0], 6, 3, 'ice_glow', parts=2)
+        if not jeune:
+            box(m, f, s, 15, 16, -6.5, 12, 6, 12, 'ice')
+            box(m, f, s, 14.6, 18, -6.9, 12.8, 1.2, 12.8, 'rune_ice')
+            m.horn(f, P(s, 27, 19, -1), [s, 0.3, 0], 6, 3, 'ice_glow', parts=2)
         # poing enorme
         box(m, mn, s, 14.5, 2, -8, 13, 12, 14, 'skin')
         box(m, mn, s, 14, 9, -8.5, 14, 6, 15, 'fur_dark')

@@ -22,7 +22,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 public class AbominotouffebRenderer extends GeoEntityRenderer<AbominotouffebEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(AbominotouffebEntity.CustomEntity entity) {
-		return new ResourceLocation("lemopemodv2:textures/entities/texture_abominotouffea.png");
+		return new ResourceLocation("lemopemodv2:textures/entities/texture_abominotouffeb.png");
 	}
 
 	public AbominotouffebRenderer(EntityRendererManager renderManager) {

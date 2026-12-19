@@ -15,7 +15,7 @@ public class AbominotouffebModelProcedure extends AnimatedGeoModel<Abominotouffe
 
 	@Override
 	public ResourceLocation getModelLocation(AbominotouffebEntity.CustomEntity entity) {
-		return new ResourceLocation("lemopemodv2", "geo/abominotouffe.geo.json");
+		return new ResourceLocation("lemopemodv2", "geo/abominotouffe_tondu.geo.json");
 	}
 
 	@Override

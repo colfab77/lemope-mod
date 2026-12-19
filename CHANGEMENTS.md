@@ -1674,3 +1674,21 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - **Alambic (l'ancien, saké, soupes, potions)** : ses 1 470 lignes générées sont remplacées par un fichier de recettes (`data/lemopemodv2/alambic/recettes.json`). Mêmes 10 recettes, mêmes bonus. On peut en ajouter sans recompiler dans `config/lemope_alambic/`. L'écran de l'alambic **affiche maintenant ce que donne l'ingrédient posé** (avec quel contenant). Deux vieux bugs corrigés : le café et l'essence de plantain écrasaient ce qui était déjà dans la case de sortie, et les sorties étaient bloquées à 5 objets.
 - **Minuteurs** : les 22 « attendre N ticks » de MCreator (17 fichiers : sorts nécromanciens, œufs de papillon, dragon squelette, bombe du mini-squelette...) passent par l'outil propre `Differe`. Plus d'écouteur laissé en mémoire quand on quitte le monde. Rien ne change en jeu.
 - **Butin des chevaliers** : les chevaliers à fauchard, à marteau et à épée lâchent parfois leur arme (8 %, plus avec Butin), un peu abîmée, et des pépites de fer. Le chevalier boss lâche toujours une des trois armes, du fer et des émeraudes.
+
+## Les bêtes du Grand Nord refaites (liste du 16 décembre, lancée le 19)
+Nouveaux modèles, textures et animations (générés par `outils/grand_nord/fabriquer.py` et `outils/yeti/mini_yeti.py`) :
+- **Pingouin** : prédateur des mers, noir et blanc, plastron taché de sang, yeux rouges, bec jaune qui s'ouvre en **quatre**
+  (dents sur chaque morceau, gueule rouge au fond). Se dandine, glisse sur le ventre quand il court, nage avec ses nageoires.
+  Toujours passif envers le joueur. Taille 0,8 × 1,6.
+- **Bébé pingouin** : boule de duvet gris, gros yeux, bec qui s'ouvre en deux ; maladroit (il trébuche et bat des ailes). 0,6 × 0,9.
+- **Loup licorne** : grand loup blanc type Amarok, collerette épaisse, corne de glace torsadée qui luit. 1,3 × 1,6.
+- **Volf** : même loup en plus grand et sombre, sans corne, yeux rouges, grandes ailes de plumes qui battent tout le temps.
+  Il a sa propre texture (`texture_volf.png`). Devient un **boss de zone** : 80 PV, armure 6, 8 dégâts, 30 XP,
+  apparaît seul et rarement (avant : par 4, 10 PV).
+- **Abominotouffe** : grosse vache des neiges (1,6 × 1,9), toison qui pend jusqu'aux genoux, cornes recourbées.
+  La version **tondue** a son propre modèle (on voit le corps) et sa texture (avant elle gardait la laine).
+  Le **petit** : veau rond à grosse tête et bourgeons de cornes. Animation « eat » (broute).
+- **Hippo des sables** : corps de tonneau couleur sable, énorme gueule à défenses, **yeux sur tiges**.
+  Quand il attend sur du sable sans cible, il s'enfouit : seuls les yeux et les narines dépassent.
+- **Mini yéti** : refait comme un petit du Grand Yéti (même fourrure, peau bleu nuit, petites cornes de glace, trois cristaux). 0,9 × 1,6.
+Aperçus : `apercus/grand_nord/` dans les fichiers du projet.
