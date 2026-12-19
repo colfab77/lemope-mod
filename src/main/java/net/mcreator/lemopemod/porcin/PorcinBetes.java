@@ -103,10 +103,10 @@ public class PorcinBetes {
 		protected void appelerLaTribu(LivingEntity agresseur) {
 			if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 				return;
-			List<RatTribuEntity> autour = this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(18, 8, 18),
-					f -> f != this && campDuClan(this, f) && f.getAttackTarget() == null);
+			List<RatTribuEntity> autour = this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(32, 10, 32),
+					f -> f != this && campDuClan(this, f) && peutAider(f, agresseur));
 			for (RatTribuEntity f : autour)
-				f.setAttackTarget(agresseur);
+				aider(f, agresseur);
 		}
 
 		/** Monte et lance a pleine vitesse, il embroche ce qui se trouve devant lui. */

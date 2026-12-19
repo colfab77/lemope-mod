@@ -119,7 +119,7 @@ public abstract class ElfeEntity extends RatTribuEntity {
 
 	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
-		appelerLePeuple(this, agresseur, 24);
+		appelerLePeuple(this, agresseur, 32);
 	}
 
 	static void appelerLePeuple(RatTribuEntity source, LivingEntity agresseur, double rayon) {
@@ -127,10 +127,10 @@ public abstract class ElfeEntity extends RatTribuEntity {
 			return;
 		if (duPeuple(agresseur))
 			return;
-		List<RatTribuEntity> autour = source.world.getEntitiesWithinAABB(RatTribuEntity.class, source.getBoundingBox().grow(rayon, 8, rayon),
-				r -> r != source && duPeuple(r) && r.sauvage() && r.getAttackTarget() == null);
+		List<RatTribuEntity> autour = source.world.getEntitiesWithinAABB(RatTribuEntity.class, source.getBoundingBox().grow(rayon, 10, rayon),
+				r -> r != source && duPeuple(r) && peutAider(r, agresseur));
 		for (RatTribuEntity r : autour)
-			r.setAttackTarget(agresseur);
+			aider(r, agresseur);
 	}
 
 	/** Gardiens de la foret : ils chassent les monstres (pas les creepers, pas les autres peuples). */

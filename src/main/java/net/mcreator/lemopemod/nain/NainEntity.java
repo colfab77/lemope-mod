@@ -66,10 +66,10 @@ public abstract class NainEntity extends RatTribuEntity {
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
-		List<NainEntity> autour = this.world.getEntitiesWithinAABB(NainEntity.class, this.getBoundingBox().grow(20, 8, 20),
-				n -> n != this && n.sauvage() && n.getAttackTarget() == null);
+		List<NainEntity> autour = this.world.getEntitiesWithinAABB(NainEntity.class, this.getBoundingBox().grow(32, 10, 32),
+				n -> n != this && peutAider(n, agresseur));
 		for (NainEntity n : autour)
-			n.setAttackTarget(agresseur);
+			aider(n, agresseur);
 	}
 
 	@Override

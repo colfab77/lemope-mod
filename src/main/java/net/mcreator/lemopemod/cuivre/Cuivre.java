@@ -64,13 +64,13 @@ import java.util.Collections;
  * - bronze (3 cuivre + 1 etain) : outils et armure entre la pierre et le fer ;
  * - cuivre taille qui verdit avec le temps (cire d'abeille pour le garder, hache pour le gratter) ;
  * - lanterne, cloche (fait briller les monstres proches), paratonnerre (attire la foudre, donne un signal de redstone),
- * gouttiere (remplit chaudrons et cuves sous la pluie), plaque de cuisson (machines deux fois plus rapides sur le feu).
+ * gouttiere fine (remplit chaudrons et cuves sous la pluie). La plaque de cuisson a ete retiree (retour du 16 decembre).
  * Textures, modeles et recettes : python3 outils/cuivre/fabriquer.py
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Cuivre extends Lemopemodv2ModElements.ModElement {
 	public static final Block[] tailles = new Block[4];
-	public static Block blocBronze, lanterne, cloche, paratonnerre, gouttiere, plaque;
+	public static Block blocBronze, lanterne, cloche, paratonnerre, gouttiere;
 	public static TileEntityType<ParatonnerreBlock.TE> paratonnerreTE;
 
 	public Cuivre(Lemopemodv2ModElements instance) {
@@ -122,15 +122,12 @@ public class Cuivre extends Lemopemodv2ModElements.ModElement {
 		elements.blocks.add(() -> gouttiere = new GouttiereBlock().setRegistryName("gouttiere_cuivre"));
 		elements.items.add(() -> new InfoItem(gouttiere, p(), "Pose-la au-dessus d'un chaudron ou d'une cuve.",
 				"Sous la pluie, elle les remplit d'eau.").setRegistryName("gouttiere_cuivre"));
-		elements.blocks.add(() -> plaque = new Simple(metal(2f).notSolid(), Block.makeCuboidShape(0, 0, 0, 16, 2, 16)).setRegistryName("plaque_cuivre"));
-		elements.items.add(() -> new InfoItem(plaque, p(), "Entre le feu et une machine (alambics, séchoir) :",
-				"la chaleur passe et la machine va deux fois plus vite.").setRegistryName("plaque_cuivre"));
 	}
 
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void clientLoad(FMLClientSetupEvent event) {
-		for (Block b : new Block[]{lanterne, cloche, paratonnerre, gouttiere, plaque})
+		for (Block b : new Block[]{lanterne, cloche, paratonnerre, gouttiere})
 			RenderTypeLookup.setRenderLayer(b, RenderType.getCutout());
 	}
 

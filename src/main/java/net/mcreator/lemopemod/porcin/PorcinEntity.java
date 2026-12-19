@@ -76,10 +76,10 @@ public abstract class PorcinEntity extends RatTribuEntity {
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
-		List<RatTribuEntity> autour = this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(20, 8, 20),
-				f -> f != this && f.sauvage() && (f instanceof PorcinEntity || PorcinBetes.estDuClan(f)) && f.getAttackTarget() == null);
+		List<RatTribuEntity> autour = this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(32, 10, 32),
+				f -> f != this && (f instanceof PorcinEntity || PorcinBetes.estDuClan(f)) && peutAider(f, agresseur));
 		for (RatTribuEntity f : autour)
-			f.setAttackTarget(agresseur);
+			aider(f, agresseur);
 	}
 
 	// ------------------------------------------------------------------ sons de sanglier

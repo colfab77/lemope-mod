@@ -470,6 +470,22 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		}
 	}
 
+	/**
+	 * Entraide commune a tous les peuples (retour du 12 decembre, verifiee le 19 pour tous les clans) : un membre vient aider s'il
+	 * n'a pas de cible, si sa cible est morte, ou s'il se bat contre une simple bete alors qu'un joueur attaque les siens.
+	 */
+	public static boolean peutAider(RatTribuEntity r, LivingEntity agresseur) {
+		if (!r.sauvage() || r.memeCamp(agresseur) || r.getAttackTarget() == agresseur)
+			return false;
+		LivingEntity c = r.getAttackTarget();
+		return c == null || !c.isAlive() || (agresseur instanceof PlayerEntity && !(c instanceof PlayerEntity));
+	}
+
+	public static void aider(RatTribuEntity r, LivingEntity agresseur) {
+		r.setRevengeTarget(agresseur);
+		r.setAttackTarget(agresseur);
+	}
+
 	/** Les rats de la tribu (et leurs vautours) : pas les autres peuples, qui ont leur propre appel. */
 	private static boolean estUnRat(RatTribuEntity r) {
 		return r.getClass().getName().startsWith("net.mcreator.lemopemod.rat.");

@@ -1650,3 +1650,12 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 
 - Le char n'a aucune intelligence : il bougeait parce que **chaque mob ou joueur qui le touchait le faisait glisser** (le jeu pousse les deux corps qui se frôlent). Garé, il ne recule plus : il écarte seulement celui qui le touche.
 - Le courant de l'eau ne l'emporte plus non plus. Piloté, rien ne change.
+
+## Cercle des offrandes, cuivre et entraide des clans (liste du 16 décembre, lancée le 19)
+
+- **Portail du cercle** : il reçoit les offrandes comme la vasque. Une fleur ou une récolte qui tombe dessus compte (pratique en multi et avec un distributeur ou une trémie). Un objet sans lanceur compte pour le joueur le plus proche (24 blocs).
+- **Bonnes fleurs rendues** : le cercle garde maintenant en mémoire le bloc exact que chaque bloc éveillé remplace (fleur, grande fleur, essence de bois). Quand le cercle redevient normal, ou quand on casse un bloc éveillé, c'est ce bloc-là qui revient.
+- **Plaque de cuisson en cuivre retirée** (objet, recette, page du guide).
+- **Gouttière** : un fin demi-tuyau le long du haut du bloc, avec un petit bec. Elle se pose dans l'axe du mur qu'on regarde. Même usage : sous la pluie, elle remplit le chaudron ou la cuve en dessous.
+- **Cloche de cuivre** plus simple, à la façon de la cloche du jeu : deux poteaux de chêne noir, une poutre, une cloche de cuivre.
+- **Entraide des clans** : la règle des rats s'applique maintenant aux elfes (et biches), kobolds (et smilodons), nains, porcins (et leurs bêtes), félins, grues et flamboyants. Tout membre du clan à 32 blocs vient aider, même s'il se battait contre une bête alors qu'un joueur attaque l'un des siens. Les fennecs gardent leur petite troupe de 3.

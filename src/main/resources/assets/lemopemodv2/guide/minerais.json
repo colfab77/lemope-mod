@@ -63,15 +63,13 @@
       ]
     },
     {
-      "titre": "Eau et cuisine",
-      "texte": "§lGouttière§r au-dessus d'un chaudron ou d'une cuve : la pluie les remplit.\n§lPlaque de cuisson§r entre le feu et un alambic ou un séchoir : deux fois plus vite.",
+      "titre": "L'eau de pluie",
+      "texte": "§lGouttière§r : un fin demi-tuyau qui se pose le long d'un mur. Au-dessus d'un chaudron ou d'une cuve, la pluie les remplit.",
       "ancres": [
-        "gouttiere_cuivre",
-        "plaque_cuivre"
+        "gouttiere_cuivre"
       ],
       "objets": [
-        "gouttiere_cuivre",
-        "plaque_cuivre"
+        "gouttiere_cuivre"
       ]
     },
     {

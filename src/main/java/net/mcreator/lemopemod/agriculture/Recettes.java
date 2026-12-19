@@ -150,9 +150,9 @@ public final class Recettes {
 	 * Y a-t-il de la chaleur sous ce bloc ? Feu (de tout genre), feu de camp allume, lave, magma, four / fumoir / haut fourneau allume.
 	 * On regarde le bloc juste dessous, et celui d'en dessous si le premier est un bloc qui laisse passer la chaleur (grille, dalle...).
 	 */
-	/** Pose sur une plaque de cuisson en cuivre elle-meme sur le feu : la machine va deux fois plus vite. */
+	/** L'ancienne plaque de cuisson en cuivre a ete retiree (retour du 16 decembre) : plus d'acceleration. */
 	public static boolean rapide(IBlockReader w, BlockPos pos) {
-		return w.getBlockState(pos.down()).getBlock() == net.mcreator.lemopemod.cuivre.Cuivre.plaque && chaud(w, pos);
+		return false;
 	}
 
 	public static boolean chaud(IBlockReader w, BlockPos pos) {
@@ -165,8 +165,7 @@ public final class Recettes {
 				return s.get(CampfireBlock.LIT);
 			if (b instanceof net.minecraft.block.AbstractFurnaceBlock)
 				return s.get(net.minecraft.block.AbstractFurnaceBlock.LIT);
-			if (!(b instanceof net.minecraft.block.SlabBlock || b == Blocks.IRON_BARS || b instanceof net.minecraft.block.TrapDoorBlock
-					|| b == net.mcreator.lemopemod.cuivre.Cuivre.plaque))
+			if (!(b instanceof net.minecraft.block.SlabBlock || b == Blocks.IRON_BARS || b instanceof net.minecraft.block.TrapDoorBlock))
 				return false;
 		}
 		return false;

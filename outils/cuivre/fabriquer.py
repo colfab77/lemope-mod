@@ -6,7 +6,7 @@ Fabrique :
 - les nouvelles textures du minerai, du lingot et du bloc de cuivre, et du cuivre martele des alambics et chaudrons ;
 - le cuivre taille qui verdit avec le temps (4 etapes) ;
 - le bronze (cuivre + etain) : lingot, bloc, outils, armure ;
-- la lanterne, la cloche, le paratonnerre, la gouttiere et la plaque de cuisson en cuivre ;
+- la lanterne, la cloche, le paratonnerre et la gouttiere en cuivre (plaque de cuisson retiree le 19 dec.) ;
 - le nouveau modele de l'Alambic (le premier, celui des sakes, soupes et potions).
 Le code Java est dans src/main/java/net/mcreator/lemopemod/cuivre/.
 """
@@ -338,25 +338,6 @@ def cloche_bois():
     return im
 
 
-def plaque_cuisson():
-    """Dessus de la plaque de cuisson : grille de fonte cerclee de cuivre."""
-    im = nouv()
-    for y in range(16):
-        for x in range(16):
-            bord = x in (0, 1, 14, 15) or y in (0, 1, 14, 15)
-            if bord:
-                k = 4 if (x in (0, 1) or y in (0, 1)) else 2
-                px(im, x, y, CU[k])
-            else:
-                grille = x % 3 == 0 or y % 3 == 0
-                px(im, x, y, FER[2] if grille else FER[0])
-    for x, y in [(0, 0), (15, 0), (0, 15), (15, 15)]:
-        px(im, x, y, CU[5])
-    return im
-
-
-# --------------------------------------------------------------------------- l'Alambic (le premier)
-
 def brique():
     im = nouv()
     rnd = random.Random(7)
@@ -478,7 +459,6 @@ def fabriquer_textures():
     sauver(couche_armure(T + '/models/armor/diamond__layer_2.png'), 'models/armor/bronze_layer_2')
     sauver(lanterne(), 'blocks/cuivre/lanterne')
     sauver(cloche_bois(), 'blocks/cuivre/cloche_bois')
-    sauver(plaque_cuisson(), 'blocks/cuivre/plaque')
     sauver(martele(CU, seed=8, rivets=False), 'blocks/cuivre/cuivre_lisse')
     # l'Alambic
     sauver(martele(CU, seed=12, rivets=False, joint=False), 'blocks/lemope_meubles/alambic_cuivre')
@@ -595,18 +575,16 @@ def modele_lanterne(pendue):
 
 
 def modele_cloche():
+    """Retour du 16 dec. : plus simple, a la facon de la cloche du jeu de base (deux poteaux, une poutre, une cloche)."""
     c = M + ':blocks/cuivre/cuivre_lisse'
-    bo = M + ':blocks/cuivre/cloche_bois'
+    bo = 'minecraft:block/stripped_dark_oak_log'
     e = [
-        boite((1, 0, 6), (3, 15, 10), 'b'), boite((13, 0, 6), (15, 15, 10), 'b'),
-        boite((0, 0, 5), (4, 1, 11), 'b'), boite((12, 0, 5), (16, 1, 11), 'b'),
-        boite((1, 13, 7), (15, 15, 9), 'b'),
-        boite((7.5, 11, 7.5), (8.5, 13, 8.5), 'c'),
-        boite((6, 10, 6), (10, 11, 10), 'c'),
-        boite((5, 7, 5), (11, 10, 11), 'c'),
-        boite((4, 4, 4), (12, 7, 12), 'c'),
-        boite((3.5, 3, 3.5), (12.5, 4, 12.5), 'c'),
-        boite((7.5, 2, 7.5), (8.5, 3, 8.5), 'b'),
+        boite((2, 0, 6), (4, 16, 10), 'b'), boite((12, 0, 6), (14, 16, 10), 'b'),
+        boite((4, 13, 7), (12, 15, 9), 'b'),
+        boite((7.5, 12, 7.5), (8.5, 13, 8.5), 'c'),
+        boite((6, 11, 6), (10, 12, 10), 'c'),
+        boite((5, 6, 5), (11, 11, 11), 'c'),
+        boite((4, 4, 4), (12, 6, 12), 'c'),
     ]
     return {'textures': {'particle': c, 'c': c, 'b': bo}, 'elements': e}
 
@@ -619,20 +597,12 @@ def modele_paratonnerre(actif):
 
 
 def modele_gouttiere():
+    """Retour du 16 dec. : une gouttiere fine et discrete, un demi-tuyau le long du haut du bloc, avec un bec au milieu."""
     c = M + ':blocks/cuivre/cuivre_lisse'
-    e = [boite((1, 12, 1), (15, 13, 15), 'c'),
-         boite((0, 12, 0), (16, 16, 1), 'c'), boite((0, 12, 15), (16, 16, 16), 'c'),
-         boite((0, 12, 1), (1, 16, 15), 'c'), boite((15, 12, 1), (16, 16, 15), 'c'),
-         boite((6.5, 6, 6.5), (9.5, 12, 9.5), 'c')]
+    e = [boite((0, 13, 6), (16, 14, 10), 'c'),
+         boite((0, 14, 6), (16, 16, 7), 'c'), boite((0, 14, 9), (16, 16, 10), 'c'),
+         boite((7.5, 11, 7.5), (8.5, 13, 8.5), 'c')]
     return {'textures': {'particle': c, 'c': c}, 'elements': e}
-
-
-def modele_plaque():
-    p = M + ':blocks/cuivre/plaque'
-    c = M + ':blocks/cultures/cuivre'
-    e = [boite((0, 0, 0), (16, 2, 16), 'c', faces={'up': 'p'}),
-         boite((1, 2, 1), (3, 2.5, 3), 'c'), boite((13, 2, 13), (15, 2.5, 15), 'c')]
-    return {'textures': {'particle': c, 'c': c, 'p': p}, 'elements': e}
 
 
 def gui(scale=0.625, y=0):
@@ -678,12 +648,11 @@ def fabriquer_modeles():
     ecrire(mi + 'paratonnerre.json', {'parent': M + ':block/paratonnerre', 'display': gui(0.8, 0)})
     # gouttiere
     ecrire(mb + 'gouttiere_cuivre.json', modele_gouttiere())
-    ecrire(bs + 'gouttiere_cuivre.json', {'variants': {'': {'model': M + ':block/gouttiere_cuivre'}}})
-    ecrire(mi + 'gouttiere_cuivre.json', {'parent': M + ':block/gouttiere_cuivre', 'display': gui(0.625, -4)})
-    # plaque
-    ecrire(mb + 'plaque_cuivre.json', modele_plaque())
-    ecrire(bs + 'plaque_cuivre.json', {'variants': {'': {'model': M + ':block/plaque_cuivre'}}})
-    ecrire(mi + 'plaque_cuivre.json', {'parent': M + ':block/plaque_cuivre'})
+    ecrire(bs + 'gouttiere_cuivre.json', {'variants': {'facing=north': {'model': M + ':block/gouttiere_cuivre'},
+                                                       'facing=south': {'model': M + ':block/gouttiere_cuivre'},
+                                                       'facing=east': {'model': M + ':block/gouttiere_cuivre', 'y': 90},
+                                                       'facing=west': {'model': M + ':block/gouttiere_cuivre', 'y': 90}}})
+    ecrire(mi + 'gouttiere_cuivre.json', {'parent': M + ':block/gouttiere_cuivre', 'display': gui(0.8, -6)})
 
 
 NOMS_TAILLE = ['cuivre_taille', 'cuivre_taille_terni', 'cuivre_taille_oxyde', 'cuivre_taille_vert']
@@ -724,7 +693,6 @@ def fabriquer_recettes():
     forme('cloche', ['SSS', 'SCS', 'C C'], {'C': C, 'S': S}, 'cloche_cuivre')
     forme('paratonnerre', ['C', 'C', 'C'], {'C': C}, 'paratonnerre')
     forme('gouttiere', ['C C', 'CCC'], {'C': C}, 'gouttiere_cuivre', 4)
-    forme('plaque', ['CCC'], {'C': C}, 'plaque_cuivre', 2)
     # cuisson du minerai d'etain avec du cuivre : rien. Le bronze se fait a l'etabli.
 
 
@@ -750,7 +718,6 @@ NOMS = {
     'block.lemopemodv2.cloche_cuivre': 'Cloche de cuivre',
     'block.lemopemodv2.paratonnerre': 'Paratonnerre',
     'block.lemopemodv2.gouttiere_cuivre': 'Gouttière de cuivre',
-    'block.lemopemodv2.plaque_cuivre': 'Plaque de cuisson en cuivre',
     'block.lemopemodv2.blockdecuivre': 'Bloc de cuivre',
     'block.lemopemodv2.cuivreblock': 'Minerai de cuivre',
 }

@@ -72,7 +72,7 @@ public class BicheSylve extends MontureTribu {
 
 	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
-		ElfeEntity.appelerLePeuple(this, agresseur, 20);
+		ElfeEntity.appelerLePeuple(this, agresseur, 32);
 	}
 
 	@Override

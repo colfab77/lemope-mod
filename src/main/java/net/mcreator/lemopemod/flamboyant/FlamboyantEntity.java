@@ -62,10 +62,10 @@ public abstract class FlamboyantEntity extends RatTribuEntity {
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
-		List<FlamboyantEntity> autour = this.world.getEntitiesWithinAABB(FlamboyantEntity.class, this.getBoundingBox().grow(24, 8, 24),
-				f -> f != this && f.sauvage() && f.getAttackTarget() == null);
+		List<FlamboyantEntity> autour = this.world.getEntitiesWithinAABB(FlamboyantEntity.class, this.getBoundingBox().grow(32, 10, 32),
+				f -> f != this && peutAider(f, agresseur));
 		for (FlamboyantEntity f : autour)
-			f.setAttackTarget(agresseur);
+			aider(f, agresseur);
 	}
 
 	/** Au repos, ils dansent un moment sur trois (chacun a son rythme). */
