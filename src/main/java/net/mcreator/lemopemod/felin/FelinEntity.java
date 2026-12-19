@@ -73,10 +73,10 @@ public abstract class FelinEntity extends RatTribuEntity {
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
-		List<FelinEntity> autour = this.world.getEntitiesWithinAABB(FelinEntity.class, this.getBoundingBox().grow(20, 8, 20),
-				f -> f != this && f.sauvage() && f.cour.equals(this.cour) && f.getAttackTarget() == null);
+		List<FelinEntity> autour = this.world.getEntitiesWithinAABB(FelinEntity.class, this.getBoundingBox().grow(32, 10, 32),
+				f -> f != this && f.cour.equals(this.cour) && peutAider(f, agresseur));
 		for (FelinEntity f : autour)
-			f.setAttackTarget(agresseur);
+			aider(f, agresseur);
 	}
 
 	@Override

@@ -73,7 +73,7 @@ public class Smilodon extends MontureTribu {
 
 	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
-		KoboldEntity.appelerLeClan(this, agresseur, 20);
+		KoboldEntity.appelerLeClan(this, agresseur, 32);
 	}
 
 	@Override

@@ -100,7 +100,7 @@ def main():
         ('cuivre_taille', 'Cuivre taillé'), ('cuivre_taille_terni', '... terni'), ('cuivre_taille_oxyde', '... oxydé'),
         ('cuivre_taille_vert', '... vert-de-gris'), ('lanterne_cuivre', 'Lanterne de cuivre'), ('lanterne_cuivre_pendue', 'Lanterne (pendue)'),
         ('cloche_cuivre', 'Cloche de cuivre'), ('paratonnerre', 'Paratonnerre'), ('gouttiere_cuivre', 'Gouttière de cuivre'),
-        ('plaque_cuivre', 'Plaque de cuisson'), ('bloc_bronze', 'Bloc de bronze')]]
+        ('bloc_bronze', 'Bloc de bronze')]]
     planche(cases, os.path.join(sortie, 'cuivre_nouveaux_blocs.png'), 4, 220, 'Nouveaux blocs de cuivre')
     objets = ['lingot_bronze', 'epee_bronze', 'pioche_bronze', 'hache_bronze', 'pelle_bronze', 'houe_bronze', 'casque_bronze',
               'plastron_bronze', 'jambieres_bronze', 'bottes_bronze']

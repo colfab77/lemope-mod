@@ -20,6 +20,11 @@ import net.minecraft.block.SoundType;
 import net.minecraft.block.CauldronBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
+import net.minecraft.block.HorizontalBlock;
+import net.minecraft.item.BlockItemUseContext;
+import net.minecraft.state.DirectionProperty;
+import net.minecraft.state.StateContainer;
+import net.minecraft.util.Direction;
 
 import net.mcreator.lemopemod.boissons.CuveBlock;
 import net.mcreator.lemopemod.agriculture.ChaudronBlock;
@@ -33,15 +38,29 @@ import java.util.Collections;
  * quand il pleut sur elle.
  */
 public class GouttiereBlock extends Block {
-	private static final VoxelShape FORME = VoxelShapes.or(Block.makeCuboidShape(0, 12, 0, 16, 16, 16), Block.makeCuboidShape(6.5, 6, 6.5, 9.5, 12, 9.5));
+	public static final DirectionProperty FACING = HorizontalBlock.HORIZONTAL_FACING;
+	// retour du 16 decembre : une gouttiere fine et discrete (demi-tuyau en haut du bloc, petit bec au milieu)
+	private static final VoxelShape FORME = VoxelShapes.or(Block.makeCuboidShape(0, 13, 6, 16, 16, 10), Block.makeCuboidShape(7.5, 11, 7.5, 8.5, 13, 8.5));
+	private static final VoxelShape FORME_X = VoxelShapes.or(Block.makeCuboidShape(6, 13, 0, 10, 16, 16), Block.makeCuboidShape(7.5, 11, 7.5, 8.5, 13, 8.5));
 
 	public GouttiereBlock() {
 		super(Block.Properties.create(Material.IRON).hardnessAndResistance(2f, 6f).sound(SoundType.METAL).notSolid().tickRandomly());
+		setDefaultState(stateContainer.getBaseState().with(FACING, Direction.NORTH));
+	}
+
+	@Override
+	protected void fillStateContainer(StateContainer.Builder<Block, BlockState> b) {
+		b.add(FACING);
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockItemUseContext c) {
+		return getDefaultState().with(FACING, c.getPlacementHorizontalFacing());
 	}
 
 	@Override
 	public VoxelShape getShape(BlockState s, IBlockReader w, BlockPos pos, ISelectionContext c) {
-		return FORME;
+		return s.get(FACING).getAxis() == Direction.Axis.X ? FORME_X : FORME;
 	}
 
 	@Override
@@ -70,7 +89,7 @@ public class GouttiereBlock extends Block {
 	@OnlyIn(Dist.CLIENT)
 	public void animateTick(BlockState s, World w, BlockPos pos, Random r) {
 		if (w.isRainingAt(pos.up()) && r.nextInt(3) == 0)
-			w.addParticle(ParticleTypes.DRIPPING_WATER, pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5, 0, 0, 0);
+			w.addParticle(ParticleTypes.DRIPPING_WATER, pos.getX() + 0.5, pos.getY() + 0.65, pos.getZ() + 0.5, 0, 0, 0);
 	}
 
 	@Override

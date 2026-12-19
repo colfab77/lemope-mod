@@ -154,7 +154,7 @@ public abstract class KoboldEntity extends RatTribuEntity {
 	/** Les kobolds et les smilodons du clan autour accourent. */
 	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
-		appelerLeClan(this, agresseur, 20);
+		appelerLeClan(this, agresseur, 32);
 	}
 
 	static void appelerLeClan(RatTribuEntity source, LivingEntity agresseur, double rayon) {
@@ -162,12 +162,10 @@ public abstract class KoboldEntity extends RatTribuEntity {
 			return;
 		if (duClan(agresseur) || leYeti(agresseur))
 			return;
-		List<RatTribuEntity> autour = source.world.getEntitiesWithinAABB(RatTribuEntity.class, source.getBoundingBox().grow(rayon, 8, rayon),
-				r -> r != source && duClan(r) && r.sauvage() && r.getAttackTarget() == null);
-		for (RatTribuEntity r : autour) {
-			r.setRevengeTarget(agresseur); // meme s'il porte le coeur : on a frappe l'un des leurs
-			r.setAttackTarget(agresseur);
-		}
+		List<RatTribuEntity> autour = source.world.getEntitiesWithinAABB(RatTribuEntity.class, source.getBoundingBox().grow(rayon, 10, rayon),
+				r -> r != source && duClan(r) && peutAider(r, agresseur));
+		for (RatTribuEntity r : autour)
+			aider(r, agresseur); // meme s'il porte le coeur : on a frappe l'un des leurs
 	}
 
 	private long dernierCri = -1000;

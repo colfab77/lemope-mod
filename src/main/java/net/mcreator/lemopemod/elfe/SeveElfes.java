@@ -382,16 +382,46 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 					BlockPos q = pos.add(dx, h, dz);
 					BlockState b = w.getBlockState(q);
 					if (b.getBlock() instanceof BlocSylve)
-						w.setBlockState(q, ((BlocSylve) b.getBlock()).origine(b), 3);
+						remettre(w, q, ((BlocSylve) b.getBlock()).origine(b));
 					else if (b.getBlock() instanceof PortailSylve)
-						w.setBlockState(q, PortailSylve.origine(b), 3);
+						remettre(w, q, PortailSylve.origine(b));
 				}
+	}
+
+	/** Remet le bloc exact d'origine (memoire du cercle), sinon celui que le bloc elfique a garde en numero. */
+	private static void remettre(ServerWorld w, BlockPos q, BlockState secours) {
+		BlockState o = MemoireCercle.lire(w, q);
+		MemoireCercle.oublier(w, q);
+		if (o == null)
+			o = secours;
+		if (o.getBlock() instanceof net.minecraft.block.DoublePlantBlock) {
+			// une grande fleur : on repose ses deux moities si la place du haut est libre
+			if (w.isAirBlock(q.up())) {
+				((net.minecraft.block.DoublePlantBlock) o.getBlock()).placeAt(w, q, 3);
+				return;
+			}
+			o = Blocks.POPPY.getDefaultState();
+		}
+		w.setBlockState(q, o, 3);
+	}
+
+	/** Ce qu'un bloc elfique du cercle rend quand on le casse : le bloc exact qu'il remplace. */
+	static void rendreOrigine(World w, BlockPos pos, BlockState s, BlockState nouveau) {
+		if (w.isRemote || !nouveau.isAir() || !(w instanceof ServerWorld))
+			return;
+		ServerWorld sw = (ServerWorld) w;
+		BlockState o = MemoireCercle.lire(sw, pos);
+		MemoireCercle.oublier(sw, pos);
+		if (o == null)
+			o = s.getBlock() instanceof BlocSylve ? ((BlocSylve) s.getBlock()).origine(s) : PortailSylve.origine(s);
+		Block.spawnAsEntity(w, pos, new ItemStack(o.getBlock()));
 	}
 
 	private static void changer(ServerWorld w, BlockPos q, Block nouveau, BlockState ancien) {
 		BlockState n = nouveau instanceof BlocSylve
 				? ((BlocSylve) nouveau).avecOrigine(ancien)
 				: PortailSylve.avecOrigine(nouveau.getDefaultState(), ancien);
+		MemoireCercle.noter(w, q, ancien);
 		w.setBlockState(q, n, 3);
 		w.spawnParticle(ParticleTypes.END_ROD, q.getX() + 0.5, q.getY() + 1.0, q.getZ() + 0.5, 3, 0.3, 0.2, 0.3, 0.01);
 	}
@@ -445,9 +475,13 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public List<ItemStack> getDrops(BlockState s, LootContext.Builder b) {
-			List<ItemStack> l = new ArrayList<>();
-			l.add(new ItemStack(origine(s).getBlock()));
-			return l;
+			return new ArrayList<>(); // rendu dans onReplaced, avec le bloc exact garde en memoire
+		}
+
+		@Override
+		public void onReplaced(BlockState s, World w, BlockPos pos, BlockState nouveau, boolean deplace) {
+			rendreOrigine(w, pos, s, nouveau);
+			super.onReplaced(s, w, pos, nouveau, deplace);
 		}
 
 		@Override
@@ -490,14 +524,34 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public List<ItemStack> getDrops(BlockState s, LootContext.Builder b) {
-			List<ItemStack> l = new ArrayList<>();
-			l.add(new ItemStack(origine(s).getBlock()));
-			return l;
+			return new ArrayList<>(); // rendu dans onReplaced, avec le bloc exact garde en memoire
+		}
+
+		@Override
+		public void onReplaced(BlockState s, World w, BlockPos pos, BlockState nouveau, boolean deplace) {
+			rendreOrigine(w, pos, s, nouveau);
+			super.onReplaced(s, w, pos, nouveau, deplace);
 		}
 
 		@Override
 		public ItemStack getItem(IBlockReader w, BlockPos pos, BlockState s) {
 			return new ItemStack(origine(s).getBlock());
+		}
+
+		/** Retour du 16 decembre : le portail recoit les offrandes comme l'autel (fleurs qui tombent, multi, redstone). */
+		@Override
+		public void onEntityCollision(BlockState s, World w, BlockPos pos, Entity e) {
+			if (w.isRemote || !(e instanceof ItemEntity))
+				return;
+			for (int dx = -1; dx <= 1; dx++)
+				for (int dz = -1; dz <= 1; dz++) {
+					BlockPos a = pos.add(dx, 0, dz);
+					BlockState b = w.getBlockState(a);
+					if (b.getBlock() instanceof AutelOffrandes && b.get(AutelOffrandes.EVEILLE)) {
+						recevoir((ServerWorld) w, a, (ItemEntity) e);
+						return;
+					}
+				}
 		}
 
 		@Override
@@ -513,6 +567,27 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		if (m.length() > 0)
 			m.append(", ");
 		m.append(n).append(' ').append(quoi);
+	}
+
+	/**
+	 * Un objet tombe dans la vasque ou sur le portail. La faveur va a celui qui l'a jete ; un objet sans lanceur
+	 * (distributeur, trémie, fleur qui tombe toute seule) compte pour le joueur le plus proche, a 24 blocs au plus.
+	 */
+	static void recevoir(ServerWorld w, BlockPos autel, ItemEntity it) {
+		if (!it.isAlive() || it.ticksExisted < 10 || it.getPersistentData().getBoolean("lemope_tresor"))
+			return;
+		ItemStack st = it.getItem();
+		int v = valeur(st);
+		if (v == 0)
+			return;
+		PlayerEntity j = it.getThrowerId() == null ? null : w.getPlayerByUuid(it.getThrowerId());
+		if (j == null)
+			j = w.getClosestPlayer(autel.getX() + 0.5, autel.getY(), autel.getZ() + 0.5, 24, false);
+		if (j == null)
+			return;
+		int points = v * st.getCount();
+		it.remove();
+		offrir(w, autel, j, points);
 	}
 
 	/** Une offrande arrive (main ou jetee) : la faveur monte, et les tresors tombent. */
@@ -636,19 +711,9 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 		/** Les offrandes jetees (touche Q) dans la vasque : la faveur va a celui qui les a jetees. */
 		@Override
 		public void onEntityCollision(BlockState s, World w, BlockPos pos, Entity e) {
-			if (w.isRemote || !(e instanceof ItemEntity) || !e.isAlive() || e.ticksExisted < 10)
+			if (w.isRemote || !(e instanceof ItemEntity) || manque(w, pos) != null)
 				return;
-			ItemEntity it = (ItemEntity) e;
-			if (it.getPersistentData().getBoolean("lemope_tresor") || it.getThrowerId() == null)
-				return;
-			ItemStack st = it.getItem();
-			int v = valeur(st);
-			PlayerEntity j = w.getPlayerByUuid(it.getThrowerId());
-			if (v == 0 || j == null || manque(w, pos) != null)
-				return;
-			int points = v * st.getCount();
-			it.remove();
-			offrir((ServerWorld) w, pos, j, points);
+			recevoir((ServerWorld) w, pos, (ItemEntity) e);
 		}
 
 		@Override

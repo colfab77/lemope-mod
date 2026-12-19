@@ -96,10 +96,10 @@ public abstract class GrueEntity extends RatTribuEntity {
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
-		List<GrueEntity> autour = this.world.getEntitiesWithinAABB(GrueEntity.class, this.getBoundingBox().grow(20, 8, 20),
-				g -> g != this && g.sauvage() && g.getAttackTarget() == null);
+		List<GrueEntity> autour = this.world.getEntitiesWithinAABB(GrueEntity.class, this.getBoundingBox().grow(32, 10, 32),
+				g -> g != this && peutAider(g, agresseur));
 		for (GrueEntity g : autour)
-			g.setAttackTarget(agresseur);
+			aider(g, agresseur);
 	}
 
 	@Override

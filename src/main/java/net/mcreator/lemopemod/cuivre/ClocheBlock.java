@@ -36,8 +36,8 @@ import java.util.Collections;
 public class ClocheBlock extends Block {
 	public static final DirectionProperty FACING = HorizontalBlock.HORIZONTAL_FACING;
 	public static final BooleanProperty POWERED = BooleanProperty.create("powered");
-	private static final VoxelShape FORME = Block.makeCuboidShape(0, 0, 3, 16, 15, 13);
-	private static final VoxelShape FORME_X = Block.makeCuboidShape(3, 0, 0, 13, 15, 16);
+	private static final VoxelShape FORME = Block.makeCuboidShape(2, 0, 4, 14, 16, 12);
+	private static final VoxelShape FORME_X = Block.makeCuboidShape(4, 0, 2, 12, 16, 14);
 
 	public ClocheBlock() {
 		super(Block.Properties.create(Material.IRON).hardnessAndResistance(3f, 6f).sound(SoundType.ANVIL).notSolid());
