@@ -80,7 +80,7 @@ import java.util.AbstractMap;
 public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(0.6f, 1.2000000000000002f)).build("pinguin").setRegistryName("pinguin");
+			.size(0.8f, 1.6f)).build("pinguin").setRegistryName("pinguin");
 
 	public PinguinEntity(Lemopemodv2ModElements instance) {
 		super(instance, 168);

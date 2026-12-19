@@ -69,7 +69,7 @@ import java.util.AbstractMap;
 public class BebepinguinEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(0.6f, 0.6f)).build("bebepinguin").setRegistryName("bebepinguin");
+			.size(0.6f, 0.9f)).build("bebepinguin").setRegistryName("bebepinguin");
 
 	public BebepinguinEntity(Lemopemodv2ModElements instance) {
 		super(instance, 169);
