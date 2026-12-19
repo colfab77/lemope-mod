@@ -1659,3 +1659,12 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - **Gouttière** : un fin demi-tuyau le long du haut du bloc, avec un petit bec. Elle se pose dans l'axe du mur qu'on regarde. Même usage : sous la pluie, elle remplit le chaudron ou la cuve en dessous.
 - **Cloche de cuivre** plus simple, à la façon de la cloche du jeu : deux poteaux de chêne noir, une poutre, une cloche de cuivre.
 - **Entraide des clans** : la règle des rats s'applique maintenant aux elfes (et biches), kobolds (et smilodons), nains, porcins (et leurs bêtes), félins, grues et flamboyants. Tout membre du clan à 32 blocs vient aider, même s'il se battait contre une bête alors qu'un joueur attaque l'un des siens. Les fennecs gardent leur petite troupe de 3.
+
+## Aetheria : montures volantes, minage organisé, tactique et tâches en chaîne (liste du 16 décembre, lancée le 19)
+
+- **Montures** : elle monte toute monture que tu lui désignes au Ligavox (dragons, papillons, montures du mod), pas seulement les chevaux. Quand tu t'envoles, elle **mène sa monture en vol** à côté de toi, à ta hauteur, au lieu de disparaître. Si sa monture ne sait pas voler (cheval, sanglier...), elle en descend et se range dans le Ligavox comme avant. Trop loin (64 blocs), elle et sa monture reviennent près de toi.
+- **Minage au barème** : chaque minerai a des points (débris antiques 120, adamantium 110, diamant 100, émeraude 90, mithril 95, or 50, fer 45, lapis 40, redstone 30, charbon 15...). Elle retire 3 points par bloc de distance et 5 par bloc de hauteur, et ajoute 40 au minerai qui touche le dernier cassé : elle finit la veine avant d'aller ailleurs.
+- **Galeries propres** : sur un filon montré au Ligavox (ou en Autonome sous terre), quand il n'y a plus de minerai visible, elle creuse des couloirs de 2 de haut et 20 de long, dans la direction où tu regardes, puis des couloirs parallèles tous les 3 blocs. Elle prend les minerais des murs au passage et ne creuse jamais à côté de l'eau ou de la lave. Elle ne garde que 64 pierres (pour ses ponts).
+- **Protéger ton dos** : un monstre qui t'attaque par-derrière (ou qui arrive dans ton dos) passe en priorité.
+- **Couvrir ta fuite** : sous 35 % de vie, tout ce qui te poursuit se retourne contre elle (toutes les 2 secondes), et elle s'en charge.
+- **Tâches en chaîne** : montre-lui plusieurs tâches au Ligavox (ce filon, cet arbre, ce coffre...). Si elle travaille déjà, la nouvelle attend son tour (5 au plus) et elle enchaîne. Le menu affiche « +N en attente ». « Annuler la tâche » vide aussi la liste.

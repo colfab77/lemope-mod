@@ -128,4 +128,44 @@ public abstract class Metier {
 	};
 
 	public static final Metier[] TOUS = {BUCHERON, MINEUR, FERMIER};
+
+	/**
+	 * Le bareme du mineur (retour du 16 decembre : « attribuer des points aux minerais, comme aux echecs »).
+	 * Plus un minerai est precieux, plus il vaut de points ; la distance et les detours en retirent (voir Actions.Travailler).
+	 */
+	public static int valeurMinerai(BlockState s) {
+		Block b = s.getBlock();
+		if (b == Blocks.ANCIENT_DEBRIS)
+			return 120;
+		if (Tags.Blocks.ORES_DIAMOND.contains(b))
+			return 100;
+		if (Tags.Blocks.ORES_EMERALD.contains(b))
+			return 90;
+		if (Tags.Blocks.ORES_GOLD.contains(b))
+			return 50;
+		if (Tags.Blocks.ORES_IRON.contains(b))
+			return 45;
+		if (Tags.Blocks.ORES_LAPIS.contains(b))
+			return 40;
+		if (Tags.Blocks.ORES_REDSTONE.contains(b))
+			return 30;
+		if (Tags.Blocks.ORES_QUARTZ.contains(b))
+			return 20;
+		if (Tags.Blocks.ORES_COAL.contains(b))
+			return 15;
+		String n = b.getRegistryName() == null ? "" : b.getRegistryName().getPath();
+		if (n.contains("adamantium"))
+			return 110;
+		if (n.contains("mithril") || n.contains("aetherium"))
+			return 95;
+		if (n.contains("iridium") || n.contains("platine") || n.contains("orichalque") || n.contains("ithildin"))
+			return 70;
+		if (n.contains("saphir") || n.contains("ambrefeu") || n.contains("sombrelite") || n.contains("lihrium") || n.contains("ferrocendre"))
+			return 60;
+		if (n.contains("argent") || n.contains("rune"))
+			return 40;
+		if (n.contains("cuivre") || n.contains("etain") || n.contains("soufre") || n.contains("charbon"))
+			return 20;
+		return 25;
+	}
 }

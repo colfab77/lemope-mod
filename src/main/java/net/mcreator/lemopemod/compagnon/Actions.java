@@ -604,6 +604,11 @@ public final class Actions {
 		private int progres, duree, temps, attente, rien;
 		private float noteTrouvee;
 		private final ArrayDeque<BlockPos> rates = new ArrayDeque<>();
+		/** Le dernier minerai casse : on finit la veine avant d'aller ailleurs (moins d'eparpillement). */
+		private BlockPos dernier;
+		/** La galerie en cours (voir {@link #prochainDeGalerie}). */
+		private BlockPos galerieOrigine, galerieBloc;
+		private net.minecraft.util.Direction galerieDir;
 
 		Travailler(Compagnon c) {
 			super(c);
@@ -645,6 +650,8 @@ public final class Actions {
 		private boolean cible(BlockPos p, BlockState s) {
 			if (this.metier.cible(c.world, p, s))
 				return true;
+			if (p.equals(this.galerieBloc) && Terrain.naturel(c.world, p, s))
+				return true;
 			// tache de bucheron : tout le tronc de l'arbre montre, meme loin des feuilles
 			BlockPos t = c.lieuTache();
 			return c.tache() == Memoire.BOIS && t != null && Math.abs(p.getX() - t.getX()) <= 1 && Math.abs(p.getZ() - t.getZ()) <= 1
@@ -669,8 +676,17 @@ public final class Actions {
 			BlockPos centre = centre();
 			int r = c.aUneTache() ? 10 : c.ordre() == Compagnon.AUTONOME ? 14 : 7;
 			int y0 = c.aUneTache() ? centre.getY() : (int) Math.floor(c.getPosY());
+			if (this.metier == Metier.MINEUR && this.galerieOrigine != null && galerieVoulue()
+					&& c.getDistanceSq(this.galerieOrigine.getX(), this.galerieOrigine.getY(), this.galerieOrigine.getZ()) < 40 * 40) {
+				// dans sa galerie : elle regarde les murs autour d'elle, a la hauteur de la galerie
+				centre = c.getPosition();
+				r = 7;
+				y0 = this.galerieOrigine.getY();
+			}
 			BlockPos trouve = null;
 			double best = Double.MAX_VALUE;
+			boolean mineur = this.metier == Metier.MINEUR;
+			this.galerieBloc = null;
 			for (BlockPos p : BlockPos.getAllInBoxMutable(new BlockPos(centre.getX() - r, y0 - 3, centre.getZ() - r),
 					new BlockPos(centre.getX() + r, y0 + 8, centre.getZ() + r))) {
 				if (this.rates.contains(p))
@@ -679,10 +695,16 @@ public final class Actions {
 				if (s.isAir(c.world, p) || !cible(p, s))
 					continue;
 				double d = c.getDistanceSq(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5) + Math.abs(p.getY() - y0) * 4.0;
+				if (mineur)
+					d = -bareme(p, s, y0); // le meilleur score gagne (on garde « plus petit = mieux »)
 				if (d < best) {
 					best = d;
 					trouve = p.toImmutable();
 				}
+			}
+			if (trouve == null && mineur && galerieVoulue()) {
+				trouve = prochainDeGalerie(y0);
+				this.galerieBloc = trouve;
 			}
 			if (trouve == null) {
 				// tache terminee : plus rien a faire depuis 20 s
@@ -704,6 +726,75 @@ public final class Actions {
 				return;
 			this.duree = duree(this.bloc, c.world.getBlockState(this.bloc));
 			aller(c, this.bloc.getX() + 0.5, this.bloc.getY(), this.bloc.getZ() + 0.5, 1.05);
+		}
+
+		/**
+		 * Le score d'un minerai : sa valeur (Metier.valeurMinerai), moins 3 points par bloc de distance et 5 par bloc de
+		 * hauteur a monter ou descendre, plus 40 s'il touche le dernier minerai casse (on finit la veine), plus 10 s'il
+		 * est devant elle dans l'axe de la galerie.
+		 */
+		private double bareme(BlockPos p, BlockState s, int y0) {
+			double v = Metier.valeurMinerai(s);
+			v -= Math.sqrt(c.getDistanceSq(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5)) * 3.0;
+			v -= Math.abs(p.getY() - y0) * 5.0;
+			if (this.dernier != null && Math.abs(this.dernier.getX() - p.getX()) + Math.abs(this.dernier.getY() - p.getY()) + Math.abs(this.dernier.getZ() - p.getZ()) <= 2)
+				v += 40;
+			if (this.galerieDir != null && this.galerieOrigine != null) {
+				int ax = p.getX() - this.galerieOrigine.getX(), az = p.getZ() - this.galerieOrigine.getZ();
+				if (ax * this.galerieDir.getXOffset() + az * this.galerieDir.getZOffset() > 0)
+					v += 10;
+			}
+			return v;
+		}
+
+		/** Une galerie seulement pour un filon montre au Ligavox, ou en autonome sous terre ; jamais a la surface. */
+		private boolean galerieVoulue() {
+			if (c.tache() == Memoire.MINE)
+				return true;
+			return c.ordre() == Compagnon.AUTONOME && !c.world.canSeeSky(c.getPosition().up());
+		}
+
+		/**
+		 * Minage en galerie propre (retour du 16 decembre : « elle s'eparpille »). Depuis l'endroit ou elle commence,
+		 * elle creuse un couloir de 2 de haut et 20 de long dans la direction du maitre, puis 3 blocs plus loin sur le
+		 * cote un couloir parallele, et ainsi de suite (4 couloirs relies par un passage). Les minerais qui
+		 * apparaissent dans les murs sont pris au passage grace au bareme. Jamais pres de l'eau ou de la lave.
+		 */
+		private BlockPos prochainDeGalerie(int y0) {
+			if (this.galerieOrigine == null || c.getDistanceSq(this.galerieOrigine.getX(), this.galerieOrigine.getY(), this.galerieOrigine.getZ()) > 40 * 40) {
+				LivingEntity m = c.getOwner();
+				this.galerieDir = m != null ? m.getHorizontalFacing() : c.getHorizontalFacing();
+				this.galerieOrigine = new BlockPos(c.getPosX(), y0, c.getPosZ());
+				c.dire("galerie");
+			}
+			net.minecraft.util.Direction cote = this.galerieDir.rotateY();
+			for (int k = 0; k < 4; k++) {
+				java.util.List<BlockPos> couloir = new java.util.ArrayList<>();
+				if (k > 0)
+					for (int j = 1; j <= 3; j++)
+						couloir.add(this.galerieOrigine.offset(cote, 3 * (k - 1) + j));
+				for (int i = 1; i <= 20; i++)
+					couloir.add(this.galerieOrigine.offset(cote, 3 * k).offset(this.galerieDir, i));
+				for (BlockPos p : couloir)
+					for (int h = 0; h < 2; h++) {
+						BlockPos q = p.up(h);
+						BlockState s = c.world.getBlockState(q);
+						if (s.isAir(c.world, q) || this.rates.contains(q))
+							continue;
+						if (!Terrain.naturel(c.world, q, s) && !this.metier.cible(c.world, q, s) || pasSur(q))
+							return null; // une construction ou un danger : la galerie s'arrete la
+						return q;
+					}
+			}
+			return null;
+		}
+
+		/** De l'eau ou de la lave juste a cote : on ne creuse pas. */
+		private boolean pasSur(BlockPos q) {
+			for (net.minecraft.util.Direction d : net.minecraft.util.Direction.values())
+				if (!c.world.getFluidState(q.offset(d)).isEmpty())
+					return true;
+			return false;
 		}
 
 		/** Comme un joueur : durete x 30 / vitesse de l'outil. Sans outil, ses mains d'automate valent un outil en bois. */
@@ -749,9 +840,13 @@ public final class Actions {
 				return true;
 			BlockState s = c.world.getBlockState(b);
 			ItemStack outil = c.outilPour(s);
+			boolean galerie = b.equals(this.galerieBloc) && !this.metier.cible(c.world, b, s);
 			if (c.world instanceof ServerWorld)
 				for (ItemStack st : Block.getDrops(s, (ServerWorld) c.world, b, c.world.getTileEntity(b), c, outil.isEmpty() ? this.metier.outil() : outil))
-					c.ranger(st, true);
+					if (!galerie || compter(st.getItem()) < 64)
+						c.ranger(st, !galerie); // la pierre des galeries : 64 au plus (pour ses ponts), le reste disparait
+			if (this.metier == Metier.MINEUR && !galerie)
+				this.dernier = b.toImmutable();
 			// l'outil de son sac s'use (comme pour un joueur)
 			if (!outil.isEmpty() && outil.isDamageable() && outil.attemptDamageItem(1, c.getRNG(), null)) {
 				outil.shrink(1);
@@ -764,6 +859,14 @@ public final class Actions {
 			c.gagnerXp(1);
 			this.bloc = null;
 			return false;
+		}
+
+		private int compter(Item i) {
+			int n = 0;
+			for (int k = 0; k < c.sac.getSizeInventory(); k++)
+				if (c.sac.getStackInSlot(k).getItem() == i)
+					n += c.sac.getStackInSlot(k).getCount();
+			return n;
 		}
 
 		@Override
