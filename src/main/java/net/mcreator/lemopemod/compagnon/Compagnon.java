@@ -122,6 +122,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	/** Ce que le maitre a designe au Ligavox (attaquee en priorite). */
 	LivingEntity cibleOrdonnee;
 	private int tacheType = -1;
+	/** Etape 4, taches en chaine : les taches montrees au Ligavox pendant qu'elle travaille attendent ici (5 au plus). */
+	private final java.util.ArrayDeque<long[]> fileTaches = new java.util.ArrayDeque<>();
 	private BlockPos tacheLieu, coffre;
 	/** Ce que le maitre fait en ce moment (vu par les evenements) : habitude de la Memoire et bloc pose. */
 	private int activite = -1;
@@ -399,8 +401,27 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	void finirTache(String cle) {
 		this.tacheType = -1;
 		this.tacheLieu = null;
+		// etape 4 : la tache suivante de la file, s'il y en a une
+		long[] suivante = this.fileTaches.pollFirst();
+		if (suivante != null) {
+			demarrerTache((int) suivante[0], BlockPos.fromLong(suivante[1]));
+			dire("suivante");
+			return;
+		}
 		if (cle != null)
 			dire(cle);
+	}
+
+	private void demarrerTache(int type, BlockPos lieu) {
+		this.tacheType = type;
+		this.tacheLieu = lieu.toImmutable();
+		this.tTache = this.world.getGameTime();
+		if (type == TACHE_COFFRE)
+			this.coffre = this.tacheLieu;
+	}
+
+	public int tachesEnAttente() {
+		return this.fileTaches.size();
 	}
 
 	BlockPos coffre() {
@@ -645,6 +666,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		Entity v = getRidingEntity();
 		if (maitre == null || !maitre.isPassenger()) {
 			if (v != null) {
+				poserMonture(v);
 				stopRiding();
 				dire("descend");
 			}
@@ -666,32 +688,109 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			}
 			return true;
 		}
-		// diriger la monture vers une place a cote du maitre
-		double dx = maitre.getPosX() - getPosX(), dz = maitre.getPosZ() - getPosZ();
+		// une place a cote du maitre (a sa gauche, un peu en retrait), a sa hauteur s'il vole
+		Vector3d regard = maitre.getLookVec();
+		Vector3d cote = new Vector3d(-regard.z, 0, regard.x).normalize();
+		Vector3d place = maitre.getPositionVec().add(cote.scale(-3.0)).add(regard.x * -1.5, 0, regard.z * -1.5);
+		double dx = place.x - v.getPosX(), dz = place.z - v.getPosZ();
 		double d = Math.sqrt(dx * dx + dz * dz);
-		if (d > 48) {
-			stopRiding();
-			return false; // trop loin : repli dans le Ligavox
+		if (d > 64) {
+			// trop loin : la monture et elle reviennent pres du maitre (plus de disparition)
+			v.setPositionAndUpdate(place.x, maitre.getPosY() + 0.5, place.z);
+			return true;
 		}
 		float yaw = (float) (net.minecraft.util.math.MathHelper.atan2(dz, dx) * (180D / Math.PI)) - 90F;
+		Entity vm = maitre.getRidingEntity();
+		boolean maitreVole = vm != null && !vm.isOnGround() && !vm.isInWater()
+				&& this.world.isAirBlock(vm.getPosition().down()) && this.world.isAirBlock(vm.getPosition().down(2));
+		if (maitreVole && !volante(v)) {
+			// une monture qui ne vole pas ne suit pas un dragon : elle en descend et se replie dans le Ligavox
+			poserMonture(v);
+			stopRiding();
+			return false;
+		}
+		if (v instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity && !maitreVole) {
+			// un cheval se dirige comme un joueur
+			this.rotationYaw = yaw;
+			this.rotationYawHead = yaw;
+			this.renderYawOffset = yaw;
+			this.moveForward = d > 5 ? 1.0F : 0F;
+			this.moveStrafing = 0F;
+			return true;
+		}
+		// toute autre monture (dragons, papillons, montures du mod) : elle la mene directement, au sol comme en vol
+		menerMonture(v, vm, place, d, yaw, maitreVole);
+		return true;
+	}
+
+	/**
+	 * Retour du 16 decembre : « elle s'assoit sur le dragon, mais des que je m'envole elle disparait ». Les montures du mod
+	 * ne savent pas suivre les ordres d'une passagere qui n'est pas un joueur : on deplace donc la monture nous-memes,
+	 * a la vitesse du maitre (un peu plus pour rattraper), en volant a sa hauteur s'il vole.
+	 */
+	private void menerMonture(Entity v, Entity vm, Vector3d place, double d, float yaw, boolean vole) {
+		if (v instanceof net.minecraft.entity.MobEntity) {
+			((net.minecraft.entity.MobEntity) v).getNavigator().clearPath();
+			((net.minecraft.entity.MobEntity) v).setMoveForward(0F);
+		}
+		double vitesseMaitre = vm == null ? 0.3 : Math.sqrt(Math.pow(vm.getPosX() - vm.prevPosX, 2) + Math.pow(vm.getPosZ() - vm.prevPosZ, 2));
+		double vitesse = d < 1.5 ? 0 : Math.min(2.5, Math.max(0.25, vitesseMaitre) + Math.min(1.2, (d - 1.5) * 0.08));
+		double vx = d < 0.01 ? 0 : (place.x - v.getPosX()) / d * vitesse;
+		double vz = d < 0.01 ? 0 : (place.z - v.getPosZ()) / d * vitesse;
+		double vy;
+		boolean volait = v.hasNoGravity() && v.getPersistentData().getBoolean("lemope_menee_vol");
+		if (vole) {
+			if (!volait) {
+				v.getPersistentData().putBoolean("lemope_menee_vol", true);
+				v.getPersistentData().putBoolean("lemope_gravite_avant", !v.hasNoGravity());
+				v.setNoGravity(true);
+			}
+			double cibleY = (vm != null ? vm.getPosY() : place.y);
+			vy = net.minecraft.util.math.MathHelper.clamp((cibleY - v.getPosY()) * 0.25, -0.8, 0.8);
+		} else {
+			if (volait)
+				poserMonture(v);
+			vy = v.getMotion().y;
+			if (v.collidedHorizontally && v.isOnGround())
+				vy = 0.5; // une marche
+		}
+		v.rotationYaw = yaw;
+		v.prevRotationYaw = yaw;
+		if (v instanceof LivingEntity) {
+			((LivingEntity) v).rotationYawHead = yaw;
+			((LivingEntity) v).renderYawOffset = yaw;
+		}
+		if (v.stepHeight < 1.0F)
+			v.stepHeight = 1.0F;
+		v.setMotion(vx, vy, vz);
+		v.velocityChanged = true;
+		v.fallDistance = 0;
 		this.rotationYaw = yaw;
 		this.rotationYawHead = yaw;
 		this.renderYawOffset = yaw;
-		this.moveForward = d > 5 ? 1.0F : 0F;
-		this.moveStrafing = 0F;
-		// la monture n'avance pas (dragon qui ne se laisse pas diriger...) : on abandonne
-		if (d > 12 && this.ticksExisted % 20 == 0) {
-			if (v.getPositionVec().squareDistanceTo(this.ancienneSelle) < 0.5)
-				this.immobileEnSelle++;
-			else
-				this.immobileEnSelle = 0;
-			this.ancienneSelle = v.getPositionVec();
-			if (this.immobileEnSelle >= 4) {
-				stopRiding();
-				return false;
-			}
-		}
-		return true;
+	}
+
+	/** Une monture qui sait voler : dragons, papillons, vautours, grues, griffons... */
+	static boolean volante(Entity v) {
+		if (v instanceof net.minecraft.entity.passive.IFlyingAnimal || v instanceof net.minecraft.entity.FlyingEntity)
+			return true;
+		String n = (v.getType().getRegistryName() == null ? "" : v.getType().getRegistryName().getPath()) + " "
+				+ v.getClass().getSimpleName().toLowerCase(java.util.Locale.ROOT);
+		for (String mot : new String[]{"dragon", "papillon", "vautour", "grue", "griffon", "phenix", "wyvern", "volant", "cigogne", "chouette",
+				"aigle", "volf", "toucan", "polarpuffle", "apz", "beezdardar", "vouivre"})
+			if (n.contains(mot))
+				return true;
+		return false;
+	}
+
+	/** La monture qu'elle menait en vol retrouve sa gravite (a l'atterrissage, ou quand elle en descend). */
+	private static void poserMonture(Entity v) {
+		if (v == null || !v.getPersistentData().getBoolean("lemope_menee_vol"))
+			return;
+		v.getPersistentData().remove("lemope_menee_vol");
+		if (v.getPersistentData().getBoolean("lemope_gravite_avant"))
+			v.setNoGravity(false);
+		v.getPersistentData().remove("lemope_gravite_avant");
 	}
 
 	private int immobileEnSelle;
@@ -1065,6 +1164,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				this.monture = null;
 				break;
 			case ANNULER_TACHE :
+				this.fileTaches.clear();
 				if (aUneTache()) {
 					finirTache(null);
 					getNavigator().clearPath();
@@ -1079,15 +1179,21 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 						dire("coffre");
 						break;
 					}
-					this.tacheType = cible;
-					this.tacheLieu = lieu.toImmutable();
-					this.tTache = this.world.getGameTime();
+					if (aUneTache() && !lieu.equals(this.tacheLieu)) {
+						// elle travaille deja : la nouvelle tache attend son tour (taches en chaine)
+						if (this.fileTaches.size() < 5) {
+							this.fileTaches.addLast(new long[]{cible, lieu.toLong()});
+							jouer(ANIM_ANALYSE);
+							dire("file");
+						} else
+							dire("filepleine");
+						break;
+					}
+					demarrerTache(cible, lieu);
 					if (ordre() == TENIR) {
 						this.dataManager.set(ORDRE, EQUILIBREE);
 						this.poste = null;
 					}
-					if (cible == TACHE_COFFRE)
-						this.coffre = this.tacheLieu;
 					setAttackTarget(null);
 					getNavigator().clearPath();
 					jouer(ANIM_ANALYSE);
@@ -1110,7 +1216,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			sb.append(" (").append(this.xp).append(" / ").append(xpPourNiveau()).append(" xp)");
 		sb.append('\n').append("Attitude : ").append(ORDRES[ordre()]).append("   En ce moment : ").append(Cerveau.NOMS_INTENTION[intention()]);
 		if (aUneTache())
-			sb.append('\n').append("Tâche : ").append(nomTache());
+			sb.append('\n').append("Tâche : ").append(nomTache()).append(this.fileTaches.isEmpty() ? "" : " (+" + this.fileTaches.size() + " en attente)");
 		else
 			sb.append('\n').append("Sac : ").append(Math.round(remplissage() * 100)).append(" %   Tenue : ").append(armure() ? "armure" : nomTenue(tenue()));
 		sb.append('\n').append("J'ai observé : ").append(this.memoire.resume());
@@ -1152,6 +1258,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			nbt.putInt("TacheType", this.tacheType);
 			nbt.putLong("TacheLieu", this.tacheLieu.toLong());
 		}
+		ListNBT file = new ListNBT();
+		for (long[] t : this.fileTaches) {
+			CompoundNBT e = new CompoundNBT();
+			e.putInt("Type", (int) t[0]);
+			e.putLong("Lieu", t[1]);
+			file.add(e);
+		}
+		nbt.put("FileTaches", file);
 		if (this.coffre != null)
 			nbt.putLong("Coffre", this.coffre.toLong());
 		nbt.putInt("Niveau", niveau());
@@ -1192,6 +1306,10 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		}
 		if (nbt.contains("Coffre"))
 			this.coffre = BlockPos.fromLong(nbt.getLong("Coffre"));
+		this.fileTaches.clear();
+		ListNBT file = nbt.getList("FileTaches", 10);
+		for (int i = 0; i < file.size(); i++)
+			this.fileTaches.addLast(new long[]{file.getCompound(i).getInt("Type"), file.getCompound(i).getLong("Lieu")});
 		if (nbt.contains("Tenue"))
 			this.dataManager.set(TENUE, nbt.getByte("Tenue"));
 		if (nbt.contains("Armure"))

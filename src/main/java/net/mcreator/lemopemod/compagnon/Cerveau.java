@@ -237,6 +237,12 @@ public class Cerveau extends Goal {
 			s = 9;
 		if (menaceMaitre)
 			s = Math.max(s, 6);
+		// etape 3, proteger son dos : ce qui menace le maitre par derriere passe en premier
+		if (maitre != null && (menaceMaitre || e instanceof MobEntity && hostile((MobEntity) e) && e.getDistanceSq(maitre) < 6 * 6) && derriere(maitre, e))
+			s = Math.max(s, 7.5);
+		// etape 3, couvrir sa fuite : maitre bien blesse, elle prend ce qui le poursuit
+		if (maitre != null && sa == maitre && maitreEnDanger(maitre))
+			s = Math.max(s, 8);
 		if (e == assist)
 			s = Math.max(s, 5 + c.agressivite());
 		if (menaceMoi)
@@ -269,6 +275,42 @@ public class Cerveau extends Goal {
 		if (e == c.getAttackTarget())
 			s += 1.2; // constance
 		return Math.max(0.01, s);
+	}
+
+	/** L'ennemi arrive dans le dos du maitre (hors de son champ de vision). */
+	static boolean derriere(LivingEntity maitre, LivingEntity e) {
+		Vector3d regard = maitre.getLookVec();
+		Vector3d vers = e.getPositionVec().subtract(maitre.getPositionVec());
+		vers = new Vector3d(vers.x, 0, vers.z);
+		if (vers.lengthSquared() < 0.01)
+			return false;
+		return new Vector3d(regard.x, 0, regard.z).normalize().dotProduct(vers.normalize()) < -0.3;
+	}
+
+	/** Le maitre est bien blesse (moins de 35 % de vie) : c'est le moment de couvrir sa retraite. */
+	static boolean maitreEnDanger(LivingEntity maitre) {
+		return maitre.getHealth() < maitre.getMaxHealth() * 0.35F;
+	}
+
+	private int prochaineProvocation, prochainDos;
+
+	/**
+	 * Etape 3 (tactique) : quand le maitre est en danger, elle provoque tout ce qui le poursuit pour qu'ils se
+	 * retournent contre elle (triche assumee, voir la reponse du 16 decembre), au plus toutes les 2 secondes.
+	 */
+	private void couvrirLaFuite(LivingEntity maitre) {
+		if (maitre == null || !maitreEnDanger(maitre) || c.ticksExisted < this.prochaineProvocation || c.horsService())
+			return;
+		boolean fait = false;
+		for (MobEntity m : c.world.getEntitiesWithinAABB(MobEntity.class, maitre.getBoundingBox().grow(16, 6, 16),
+				x -> x.isAlive() && x.getAttackTarget() == maitre && !(x instanceof CreeperEntity) && c.getDistanceSq(x) < 20 * 20)) {
+			m.setAttackTarget(c);
+			fait = true;
+		}
+		if (fait) {
+			this.prochaineProvocation = c.ticksExisted + 40;
+			c.dire("couvre");
+		}
 	}
 
 	/** Choisit (ou lache) la cible. Pendant un repli, aucune. */
@@ -311,8 +353,14 @@ public class Cerveau extends Goal {
 		}
 		if (best == null && c.ordre() == Compagnon.AUTONOME && c.memoire.favori() == Memoire.CHASSE && !c.sacPlein())
 			best = proie(maitre != null ? maitre.getPosition() : c.getPosition());
-		if (best != c.getAttackTarget())
+		if (best != c.getAttackTarget()) {
+			if (best != null && maitre != null && derriere(maitre, best) && c.ticksExisted >= this.prochainDos) {
+				this.prochainDos = c.ticksExisted + 200;
+				c.dire("dos");
+			}
 			c.setAttackTarget(best);
+		}
+		couvrirLaFuite(maitre);
 	}
 
 	static boolean gibier(LivingEntity e) {
