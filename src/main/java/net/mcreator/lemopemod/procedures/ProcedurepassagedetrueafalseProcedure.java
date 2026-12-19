@@ -72,47 +72,25 @@ public class ProcedurepassagedetrueafalseProcedure {
 		Lemopemodv2ModVariables.pv(entity).nv_tortue = 0;
 		Lemopemodv2ModVariables.pv(entity).syncPlayerVariables(entity);
 		entity.getPersistentData().putDouble("nv_tortue", Lemopemodv2ModVariables.pv(entity).nv_tortue);
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
+		net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (5), () -> {
+			{
+				Entity _ent = entity;
+				if (_ent instanceof ServerPlayerEntity) {
+					BlockPos _bpos = new BlockPos(x, y, z);
+					NetworkHooks.openGui((ServerPlayerEntity) _ent, new INamedContainerProvider() {
+						@Override
+						public ITextComponent getDisplayName() {
+							return new StringTextComponent("Guitributdetortuetablediplomatiquefalse");
+						}
 
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
-			}
-
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
+						@Override
+						public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
+							return new GuitributdetortuetablediplomatiquefalseGui.GuiContainerMod(id, inventory,
+									new PacketBuffer(Unpooled.buffer()).writeBlockPos(_bpos));
+						}
+					}, _bpos);
 				}
 			}
-
-			private void run() {
-				{
-					Entity _ent = entity;
-					if (_ent instanceof ServerPlayerEntity) {
-						BlockPos _bpos = new BlockPos(x, y, z);
-						NetworkHooks.openGui((ServerPlayerEntity) _ent, new INamedContainerProvider() {
-							@Override
-							public ITextComponent getDisplayName() {
-								return new StringTextComponent("Guitributdetortuetablediplomatiquefalse");
-							}
-
-							@Override
-							public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
-								return new GuitributdetortuetablediplomatiquefalseGui.GuiContainerMod(id, inventory,
-										new PacketBuffer(Unpooled.buffer()).writeBlockPos(_bpos));
-							}
-						}, _bpos);
-					}
-				}
-				MinecraftForge.EVENT_BUS.unregister(this);
-			}
-		}.start(world, (int) 5);
+		});
 	}
 }

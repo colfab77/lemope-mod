@@ -45,6 +45,17 @@ public final class Differe {
 		TACHES.computeIfAbsent(sw, k -> new ArrayList<>()).add(new Tache(sw.getGameTime() + Math.max(1, ticks), null, action));
 	}
 
+	/**
+	 * Pour les vieilles procedures MCreator (audit, section 5) : le monde arrive en IWorld. Cote client, ou sans
+	 * monde serveur, l'attente est ignoree (avant, elle laissait un ecouteur en memoire).
+	 */
+	public static void plusTard(net.minecraft.world.IWorld w, int ticks, Runnable action) {
+		ServerWorld sw = w instanceof ServerWorld ? (ServerWorld) w
+				: w instanceof net.minecraft.world.IServerWorld ? ((net.minecraft.world.IServerWorld) w).getWorld() : null;
+		if (sw != null)
+			plusTard(sw, ticks, action);
+	}
+
 	/** Comme plusTard, mais ne fait rien si une action avec la meme cle attend deja. Renvoie true si l'action est ajoutee. */
 	public static boolean plusTardUnique(ServerWorld sw, Object cle, int ticks, Runnable action) {
 		if (!CLES.computeIfAbsent(sw, k -> new HashSet<>()).add(cle))

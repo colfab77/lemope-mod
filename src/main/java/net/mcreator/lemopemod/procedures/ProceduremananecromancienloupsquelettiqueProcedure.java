@@ -109,71 +109,49 @@ public class ProceduremananecromancienloupsquelettiqueProcedure {
 					SoundCategory.NEUTRAL, (float) 1, (float) 1, false);
 		}
 		net.mcreator.lemopemod.LemopeEffets.invocation(world, x, y, z);
-		new Object() {
-			private int ticks = 0;
-			private float waitTicks;
-			private IWorld world;
-
-			public void start(IWorld world, int waitTicks) {
-				this.waitTicks = waitTicks;
-				MinecraftForge.EVENT_BUS.register(this);
-				this.world = world;
+		net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (30), () -> {
+			if (world instanceof ServerWorld) {
+				Entity entityToSpawn = new LoupssquelettiqueEntity.CustomEntity(LoupssquelettiqueEntity.entity, (World) world);
+				entityToSpawn.setLocationAndAngles((x + 1), y, z, world.getRandom().nextFloat() * 360F, 0);
+				if (entityToSpawn instanceof MobEntity)
+					((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
+							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
+				world.addEntity(entityToSpawn);
 			}
-
-			@SubscribeEvent
-			public void tick(TickEvent.ServerTickEvent event) {
-				if (event.phase == TickEvent.Phase.END) {
-					this.ticks += 1;
-					if (this.ticks >= this.waitTicks)
-						run();
-				}
-			}
-
-			private void run() {
-				if (world instanceof ServerWorld) {
-					Entity entityToSpawn = new LoupssquelettiqueEntity.CustomEntity(LoupssquelettiqueEntity.entity, (World) world);
-					entityToSpawn.setLocationAndAngles((x + 1), y, z, world.getRandom().nextFloat() * 360F, 0);
-					if (entityToSpawn instanceof MobEntity)
-						((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
-								SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
-					world.addEntity(entityToSpawn);
-				}
-				if ((((Entity) world.getEntitiesWithinAABB(LoupssquelettiqueEntity.CustomEntity.class,
+			if ((((Entity) world.getEntitiesWithinAABB(LoupssquelettiqueEntity.CustomEntity.class,
+					new AxisAlignedBB((x + 1) - (4 / 2d), y - (4 / 2d), z - (4 / 2d), (x + 1) + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
+					.stream().sorted(new Object() {
+						Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+							return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
+						}
+					}.compareDistOf((x + 1), y, z)).findFirst().orElse(null)) instanceof TameableEntity) && (entity instanceof PlayerEntity)) {
+				((TameableEntity) ((Entity) world.getEntitiesWithinAABB(LoupssquelettiqueEntity.CustomEntity.class,
 						new AxisAlignedBB((x + 1) - (4 / 2d), y - (4 / 2d), z - (4 / 2d), (x + 1) + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
 						.stream().sorted(new Object() {
 							Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 								return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
 							}
-						}.compareDistOf((x + 1), y, z)).findFirst().orElse(null)) instanceof TameableEntity) && (entity instanceof PlayerEntity)) {
-					((TameableEntity) ((Entity) world.getEntitiesWithinAABB(LoupssquelettiqueEntity.CustomEntity.class,
-							new AxisAlignedBB((x + 1) - (4 / 2d), y - (4 / 2d), z - (4 / 2d), (x + 1) + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf((x + 1), y, z)).findFirst().orElse(null))).setTamed(true);
-					((TameableEntity) ((Entity) world.getEntitiesWithinAABB(LoupssquelettiqueEntity.CustomEntity.class,
-							new AxisAlignedBB((x + 1) - (4 / 2d), y - (4 / 2d), z - (4 / 2d), (x + 1) + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
-							.stream().sorted(new Object() {
-								Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-									return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
-								}
-							}.compareDistOf((x + 1), y, z)).findFirst().orElse(null))).setTamedBy((PlayerEntity) entity);
-				}
-				if (world instanceof World && !world.isRemote()) {
-					((World) world).playSound(null, new BlockPos(x, y, z),
-							(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
-									.getValue(new ResourceLocation("lemopemodv2:apparition_invocation")),
-							SoundCategory.NEUTRAL, (float) 1, (float) 1);
-				} else {
-					((World) world).playSound(x, y, z,
-							(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
-									.getValue(new ResourceLocation("lemopemodv2:apparition_invocation")),
-							SoundCategory.NEUTRAL, (float) 1, (float) 1, false);
-				}
-				net.mcreator.lemopemod.LemopeEffets.invocation(world, x, y, z);
-				MinecraftForge.EVENT_BUS.unregister(this);
+						}.compareDistOf((x + 1), y, z)).findFirst().orElse(null))).setTamed(true);
+				((TameableEntity) ((Entity) world.getEntitiesWithinAABB(LoupssquelettiqueEntity.CustomEntity.class,
+						new AxisAlignedBB((x + 1) - (4 / 2d), y - (4 / 2d), z - (4 / 2d), (x + 1) + (4 / 2d), y + (4 / 2d), z + (4 / 2d)), null)
+						.stream().sorted(new Object() {
+							Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+								return Comparator.comparing((Function<Entity, Double>) (_entcnd -> _entcnd.getDistanceSq(_x, _y, _z)));
+							}
+						}.compareDistOf((x + 1), y, z)).findFirst().orElse(null))).setTamedBy((PlayerEntity) entity);
 			}
-		}.start(world, (int) 30);
+			if (world instanceof World && !world.isRemote()) {
+				((World) world).playSound(null, new BlockPos(x, y, z),
+						(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
+								.getValue(new ResourceLocation("lemopemodv2:apparition_invocation")),
+						SoundCategory.NEUTRAL, (float) 1, (float) 1);
+			} else {
+				((World) world).playSound(x, y, z,
+						(net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS
+								.getValue(new ResourceLocation("lemopemodv2:apparition_invocation")),
+						SoundCategory.NEUTRAL, (float) 1, (float) 1, false);
+			}
+			net.mcreator.lemopemod.LemopeEffets.invocation(world, x, y, z);
+		});
 	}
 }

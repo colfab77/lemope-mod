@@ -1,0 +1,15 @@
+{
+  "_aide": "Recettes de l'ancien alambic (saké, soupes, potions). Case 1 = ingrédient, case 2 = contenant (ou rien si \"contenant\" est absent ; \"pas_contenant\" = tout sauf cet objet). Le résultat va dans la 1re case de sortie, le bonus (au hasard) dans la 2e. Il faut un feu ou un feu de camp sous l'alambic. On peut ajouter des recettes dans config/lemope_alambic/*.json (même format).",
+  "recettes": [
+    {"ingredient": ["minecraft:bamboo"], "contenant": "lemopemodv2:noixdecocoouverte", "resultat": "lemopemodv2:noixdecocoboisson", "bonus": "lemopemodv2:fibredecoco", "bonus_min": 0, "bonus_max": 1},
+    {"ingredient": ["lemopemodv2:fleuredelunefruit"], "contenant": "minecraft:glass_bottle", "resultat": "lemopemodv2:potiondefleurdelune"},
+    {"ingredient": ["lemopemodv2:fleurdeloublie"], "contenant": "minecraft:glass_bottle", "resultat": "lemopemodv2:potiondefleursdeloublie"},
+    {"ingredient": ["lemopemodv2:feuilleortie"], "contenant": "minecraft:bowl", "resultat": "lemopemodv2:soupeortie", "bonus": "lemopemodv2:fibreortie", "bonus_min": 0, "bonus_max": 2},
+    {"ingredient": ["lemopemodv2:riz"], "contenant": "minecraft:bowl", "resultat": "lemopemodv2:rizbolle", "bonus": "lemopemodv2:rizseed", "bonus_min": 0, "bonus_max": 1},
+    {"ingredient": ["lemopemodv2:grainepicenlie"], "contenant": "minecraft:glass_bottle", "resultat": "lemopemodv2:caffetdepicenlie"},
+    {"ingredient": ["lemopemodv2:riz"], "contenant": "minecraft:glass_bottle", "resultat": "lemopemodv2:sake"},
+    {"ingredient": ["lemopemodv2:feuilleplantain"], "contenant": "minecraft:glass_bottle", "resultat": "lemopemodv2:essencedeplantain"},
+    {"ingredient": ["lemopemodv2:picenliphase_0", "lemopemodv2:piceliphase_2"], "contenant": "minecraft:bowl", "resultat": "lemopemodv2:soupedepicenlie"},
+    {"ingredient": ["lemopemodv2:picenliphase_0", "lemopemodv2:piceliphase_2"], "pas_contenant": "minecraft:bowl", "resultat": "lemopemodv2:latexpicenlie"}
+  ]
+}

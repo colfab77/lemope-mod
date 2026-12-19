@@ -68,5 +68,26 @@ public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainer
 		LemopeUI.smallCentered(ms, font, "ingrédients", 33, 72, theme.muted);
 		LemopeUI.smallCentered(ms, font, "résultats", 122, 55, theme.muted);
 		LemopeUI.smallCentered(ms, font, container.hasFire() ? "feu allumé" : "pas de feu", 62, 54, container.hasFire() ? theme.accent : theme.muted);
+		// audit du 13 decembre : les recettes (JSON) se lisent maintenant dans l'alambic
+		LemopeUI.smallCentered(ms, font, recetteVisible(), 91, 86, theme.muted);
+	}
+
+	/** Ce que donne l'ingredient pose (avec quel contenant), ou ce qu'on peut y mettre. */
+	private String recetteVisible() {
+		net.minecraft.item.ItemStack ing = container.getSlot(0).getStack();
+		if (ing.isEmpty())
+			return "Pose un ingrédient pour voir ce qu'il donne";
+		StringBuilder sb = new StringBuilder();
+		for (net.mcreator.lemopemod.procedures.ProcedurealambicProcedure.Recette r : net.mcreator.lemopemod.procedures.ProcedurealambicProcedure
+				.recettes()) {
+			if (!r.ingredients.contains(ing.getItem()))
+				continue;
+			if (sb.length() > 0)
+				sb.append(" · ");
+			sb.append(r.contenant == null ? "seul" : new net.minecraft.item.ItemStack(r.contenant).getDisplayName().getString()).append(" → ")
+					.append(new net.minecraft.item.ItemStack(r.resultat).getDisplayName().getString());
+		}
+		String t = sb.length() == 0 ? "Rien ne se distille avec ça" : sb.toString();
+		return t.length() > 60 ? t.substring(0, 59) + "…" : t;
 	}
 }

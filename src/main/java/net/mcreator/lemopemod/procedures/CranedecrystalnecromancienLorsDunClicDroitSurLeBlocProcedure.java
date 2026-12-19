@@ -94,39 +94,17 @@ public class CranedecrystalnecromancienLorsDunClicDroitSurLeBlocProcedure {
 			world.setBlockState(new BlockPos(x + 2, y - 1, z - 2), Blocks.AIR.getDefaultState(), 3);
 			world.setBlockState(new BlockPos(x - 2, y - 1, z - 2), Blocks.AIR.getDefaultState(), 3);
 			world.setBlockState(new BlockPos(x + 2, y - 1, z + 2), Blocks.AIR.getDefaultState(), 3);
-			new Object() {
-				private int ticks = 0;
-				private float waitTicks;
-				private IWorld world;
-
-				public void start(IWorld world, int waitTicks) {
-					this.waitTicks = waitTicks;
-					MinecraftForge.EVENT_BUS.register(this);
-					this.world = world;
+			net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (100), () -> {
+				if (world instanceof ServerWorld) {
+					Entity entityToSpawn = new GeantsqueletteEntity.CustomEntity(GeantsqueletteEntity.entity, (World) world);
+					entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
+					if (entityToSpawn instanceof MobEntity)
+						((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world,
+								world.getDifficultyForLocation(entityToSpawn.getPosition()), SpawnReason.MOB_SUMMONED, (ILivingEntityData) null,
+								(CompoundNBT) null);
+					world.addEntity(entityToSpawn);
 				}
-
-				@SubscribeEvent
-				public void tick(TickEvent.ServerTickEvent event) {
-					if (event.phase == TickEvent.Phase.END) {
-						this.ticks += 1;
-						if (this.ticks >= this.waitTicks)
-							run();
-					}
-				}
-
-				private void run() {
-					if (world instanceof ServerWorld) {
-						Entity entityToSpawn = new GeantsqueletteEntity.CustomEntity(GeantsqueletteEntity.entity, (World) world);
-						entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
-						if (entityToSpawn instanceof MobEntity)
-							((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world,
-									world.getDifficultyForLocation(entityToSpawn.getPosition()), SpawnReason.MOB_SUMMONED, (ILivingEntityData) null,
-									(CompoundNBT) null);
-						world.addEntity(entityToSpawn);
-					}
-					MinecraftForge.EVENT_BUS.unregister(this);
-				}
-			}.start(world, (int) 100);
+			});
 		}
 	}
 }

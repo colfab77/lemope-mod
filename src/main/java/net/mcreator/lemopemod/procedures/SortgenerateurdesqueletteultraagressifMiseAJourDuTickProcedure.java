@@ -63,32 +63,10 @@ public class SortgenerateurdesqueletteultraagressifMiseAJourDuTickProcedure {
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
 				world.addEntity(entityToSpawn);
 			}
-			new Object() {
-				private int ticks = 0;
-				private float waitTicks;
-				private IWorld world;
-
-				public void start(IWorld world, int waitTicks) {
-					this.waitTicks = waitTicks;
-					MinecraftForge.EVENT_BUS.register(this);
-					this.world = world;
-				}
-
-				@SubscribeEvent
-				public void tick(TickEvent.ServerTickEvent event) {
-					if (event.phase == TickEvent.Phase.END) {
-						this.ticks += 1;
-						if (this.ticks >= this.waitTicks)
-							run();
-					}
-				}
-
-				private void run() {
-					if (!entity.world.isRemote())
-						entity.remove();
-					MinecraftForge.EVENT_BUS.unregister(this);
-				}
-			}.start(world, (int) 150);
+			net.mcreator.lemopemod.outils.Differe.plusTard(world, (int) (150), () -> {
+				if (!entity.world.isRemote())
+					entity.remove();
+				});
 		}
 	}
 }
