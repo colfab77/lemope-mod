@@ -18,6 +18,8 @@ _suivant = texture.paint_face
 NOUVEAU = {
     'g_bec': (236, 186, 40), 'g_gueule': (170, 26, 34), 'g_sang': (150, 20, 26), 'g_plume': (40, 40, 48),
     'g_aile': (70, 74, 86), 'g_laine': (236, 232, 222), 'g_peau': (186, 150, 104), 'g_sable': (220, 196, 140),
+    'g_or': (246, 170, 40), 'g_turq': (40, 190, 200), 'g_crete': (214, 36, 40), 'g_crete2': (255, 120, 40),
+    'g_bleu': (40, 80, 170), 'g_corne': (200, 186, 150), 'g_epine': (60, 70, 96),
 }
 texture.PAL.update(NOUVEAU)
 
@@ -84,6 +86,21 @@ def paint_face(img, glow, c, f, u, v, w, h):
         coule = side & (noise2(w, 1, c.seed * 5, 1.5)[0][xx] > 0.55) & (gy < 0.4 + rng.rand() * 0.5)
         m = (t > 0.62) | coule
         col = np.where(m[..., None], base * (0.8 + 0.4 * t[..., None]), col)
+    elif mat in ('g_or', 'g_turq', 'g_bleu', 'g_crete', 'g_crete2'):
+        rang = (yy + (xx // 2) % 2) % 3 == 0
+        col = np.where(rang[..., None], col * 0.84, col * 1.05)
+        if side:
+            shade = shade + (0.08 - gy * 0.16)
+        if mat in ('g_crete', 'g_crete2') and side and h >= 4:
+            barbe = (xx % 2 == 0) & (gy > 0.5)
+            col = np.where(barbe[..., None], col * 0.85, col)
+    elif mat == 'g_corne':
+        stries = (yy % 2 == 0) if side else (xx % 2 == 0)
+        col = np.where(stries[..., None], col * 0.84, col)
+        col = np.where((e == 0)[..., None], col * 0.9, col)
+    elif mat == 'g_epine':
+        if side:
+            shade = shade + (gy * 0.0 + (1 - gy) * 0.35)
     elif mat == 'g_plume':
         rang = (yy + (xx // 2) % 2) % 3 == 0
         col = np.where(rang[..., None], col * 0.78, col * 1.08)
