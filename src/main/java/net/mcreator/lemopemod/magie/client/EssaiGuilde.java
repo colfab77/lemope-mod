@@ -25,7 +25,7 @@ public final class EssaiGuilde {
 			{20, new String[]{"gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamemode survival @a", "effect give @a minecraft:resistance 9999 10 true",
 					"execute as @a run guilde aller"}, null},
 			{120, new String[]{"execute as @a at @s run tp @s 0.5 65 8.5 180 8"}, "g01_salle_entree"},
-			{160, new String[]{"execute as @a at @s run tp @s -2.5 66 5.5 140 12"}, "g02_comptoir"},
+			{160, new String[]{"execute as @a at @s run tp @s 0.5 65 -2.5 180 8"}, "g02_comptoir"},
 			{200, new String[]{"execute as @a at @s run tp @s -6.5 65.5 0.5 90 5"}, "g03_tableau_mur"},
 			{240, new String[]{"execute as @a at @s run tp @s 7.5 66.5 8.5 135 10"}, "g04_tables"},
 			{280, new String[]{"gamemode spectator @a", "execute as @a at @s run tp @s 0.5 82 40.5 180 18"}, "g05_exterieur"},
@@ -36,7 +36,7 @@ public final class EssaiGuilde {
 			{500, new String[]{"gamemode creative @a", "fill -3 99 -3 3 99 3 minecraft:grass_block", "setblock 0 100 0 lemopemodv2:hotel_de_ville",
 					"execute as @a at @s run tp @s 0.5 100 3.5 180 20", "give @a lemopemodv2:piece_or 3", "execute as @a run guilde cite 0 100 0"}, "g09_cite_ecran"},
 			{560, new String[]{"execute as @a at @s run tp @s 0.5 100 3.5 180 25"}, "g10_hotel_de_ville"},
-			{600, new String[]{"gamemode spectator @a", "execute as @a at @s run tp @s 20.5 104 20.5 135 15", "execute as @a run guilde frontieres"}, "g11_frontieres"},
+			{600, new String[]{"gamemode spectator @a", "execute as @a at @s run tp @s 30.5 101 30.5 135 10", "execute as @a run guilde frontieres"}, "g11_frontieres"},
 	};
 
 	@SubscribeEvent

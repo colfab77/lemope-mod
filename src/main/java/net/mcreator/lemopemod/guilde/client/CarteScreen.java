@@ -85,7 +85,7 @@ public class CarteScreen extends Screen {
 			font.drawString(ms, d.getString("cite") + " (" + d.getString("age") + ")", ix, iy, Theme.OR_CLAIR);
 		else
 			LemopeUI.small(ms, font, "Pas encore de cité", ix, iy, t.muted);
-		LemopeUI.small(ms, font, "Accroupi + clic droit avec la carte : aller à la guilde / revenir", x + 12, y + H - 16, t.muted);
+		LemopeUI.small(ms, font, "Accroupi + clic droit : aller à la guilde, revenir", x + 12, y + H - 16, t.muted);
 		super.render(ms, mx, my, pt);
 	}
 }

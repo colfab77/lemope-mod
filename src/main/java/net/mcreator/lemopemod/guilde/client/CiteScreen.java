@@ -19,7 +19,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 /** La fenetre de l'hotel de ville : age de la cite, taille du territoire, agrandir, montrer les frontieres. */
 @OnlyIn(Dist.CLIENT)
 public class CiteScreen extends Screen {
-	private static final int W = 250, H = 170;
+	private static final int W = 270, H = 170;
 	private final CompoundNBT d;
 	private int x, y;
 
@@ -39,13 +39,13 @@ public class CiteScreen extends Screen {
 		y = (height - H) / 2;
 		BlockPos pos = BlockPos.fromLong(d.getLong("pos"));
 		Theme t = Theme.GUILDE;
-		addButton(new LemopeButton(x + 12, y + H - 28, 110, 16, "Montrer les frontières", LemopeButton.Style.SECONDAIRE, t, b -> {
+		addButton(new LemopeButton(x + 12, y + H - 28, 120, 16, "Voir les frontières", LemopeButton.Style.SECONDAIRE, t, b -> {
 			GuildeReseau.action(GuildeReseau.LIMITES, pos);
 			onClose();
 		}));
 		if (d.getBoolean("moi") && d.contains("cout")) {
 			boolean assez = d.getInt("bourse") >= d.getInt("cout");
-			LemopeButton a = new LemopeButton(x + W - 122, y + H - 28, 110, 16, "Passer à l'âge suivant", assez ? LemopeButton.Style.OR
+			LemopeButton a = new LemopeButton(x + W - 132, y + H - 28, 120, 16, "Âge suivant", assez ? LemopeButton.Style.OR
 					: LemopeButton.Style.SECONDAIRE, t, b -> GuildeReseau.action(GuildeReseau.AGRANDIR, pos));
 			a.active = assez;
 			addButton(a);
