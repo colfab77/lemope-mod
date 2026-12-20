@@ -25,7 +25,7 @@ public class ToucannuitProcedure {
 		}
 		IWorld world = (IWorld) dependencies.get("world");
 		Entity entity = (Entity) dependencies.get("entity");
-		if (world.getWorldInfo().getDayTime() > 13000) {
+		if (world.getWorldInfo().getDayTime() % 24000L > 13000 && world.getWorldInfo().getDayTime() % 24000L < 23000) { // nuit du jour en cours (avant : toujours vrai apres le 1er jour)
 			entity.setMotion(0, (-1), 0);
 			entity.setSneaking((true));
 			if (entity instanceof LivingEntity)

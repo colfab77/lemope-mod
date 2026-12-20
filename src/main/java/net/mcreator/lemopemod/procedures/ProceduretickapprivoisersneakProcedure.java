@@ -53,7 +53,7 @@ public class ProceduretickapprivoisersneakProcedure {
 			entity.setMotion(0, (-0.3), 0);
 		}
 		if (!((entity instanceof TameableEntity) ? ((TameableEntity) entity).isTamed() : false)) {
-			if (world.getWorldInfo().getDayTime() > 13000) {
+			if (world.getWorldInfo().getDayTime() % 24000L > 13000 && world.getWorldInfo().getDayTime() % 24000L < 23000) { // nuit du jour en cours (avant : toujours vrai apres le 1er jour)
 				entity.setMotion(0, (-1), 0);
 				entity.setSneaking((true));
 				if (entity instanceof LivingEntity)

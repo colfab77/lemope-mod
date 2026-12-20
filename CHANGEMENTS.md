@@ -1705,3 +1705,18 @@ Après trois essais, versions validées (générées par `outils/grand_nord/fabr
 - **Mini yéti** : une autre espèce que le Grand Yéti. Petit cyclope à l'œil rouge, gueule presque toujours ouverte,
   très grandes oreilles de lapin, pas de bras, petites pattes, piquants de hérisson, longue queue-main à trois griffes
   qui frappe par-dessus sa tête (0,7 × 1,2).
+
+## Audit des effets et des fleurs, minuteurs (liste du 12, points 1.3 et 1.6 ; 20 décembre)
+- **Heure du jour** : plusieurs vieux codes lisaient l'heure « totale » du monde au lieu de l'heure de la journée.
+  Après le premier jour, ils se croyaient toujours la nuit. Corrigé pour :
+  - **Toucan, Polar Puffle** (et l'apprivoisement accroupi) : ils restaient endormis, collés au sol, jour et nuit.
+    Ils ne dorment plus que la nuit.
+  - **Potion de fleur de lune** : elle donnait toujours les bonus de nuit (vitesse, vision). Maintenant, au soleil
+    le jour, elle ralentit et affaiblit comme prévu ; à l'ombre ou la nuit, elle donne vitesse et vision nocturne.
+  - **Fleur étoile** : elle s'ouvre la nuit, les nuits de lune 1, 3 et 5 seulement (avant : n'importe quand).
+- **Rocher médical de santé** : il donnait un « soin instantané » de 50 secondes, qui soigne à chaque tick
+  (presque invincible). Maintenant : régénération II et 4 cœurs de soin, remis au plus toutes les 40 secondes.
+- Vérifiés, rien à changer : ortie (1 dégât, puis 5 s de répit), fleur de l'oubli, fleurs de la mort, pic de glace,
+  effets d'armures et de robe, pomme macabre, potion playa, autres rochers médicaux.
+- **Elfes** : confirmé, ils n'apparaissent plus dans le monde normal depuis la PR #164.
+- **Minuteurs MCreator** : vérifié, il n'en reste plus (les 22 derniers sont passés sur `Differe` le 19 décembre).

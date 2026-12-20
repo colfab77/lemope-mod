@@ -18,9 +18,16 @@ public class RochemedicalsanterQuandUneEntiteMarcheSurLeBlocProcedure {
 			return;
 		}
 		Entity entity = (Entity) dependencies.get("entity");
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.REGENERATION, (int) 1000, (int) 1));
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.INSTANT_HEALTH, (int) 1000, (int) 1));
+		// Avant : « Soin instantane » de 1000 ticks remis a chaque pas. Un soin instantane agit a CHAQUE tick tant qu'il dure :
+		// marcher une fois sur le rocher rendait presque invincible pendant 50 secondes. Maintenant : regeneration II
+		// (remise seulement quand elle s'essouffle) et un soin de 4 coeurs quand elle est remise (au plus toutes les 40 secondes).
+		if (!(entity instanceof LivingEntity) || entity.world.isRemote())
+			return;
+		LivingEntity v = (LivingEntity) entity;
+		EffectInstance regen = v.getActivePotionEffect(Effects.REGENERATION);
+		if (regen == null || regen.getDuration() < 200) {
+			v.addPotionEffect(new EffectInstance(Effects.REGENERATION, 1000, 1));
+			v.heal(8F);
+		}
 	}
 }
