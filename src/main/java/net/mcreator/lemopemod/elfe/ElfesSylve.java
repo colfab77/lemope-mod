@@ -27,7 +27,8 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
  * Les elfes de la Sylve et leurs biches.
  * Sentinelle des Sylves (archere), Gardien des Ronces, Semeuse (druidesse de la plante), Chevalier-Cerf (sur sa biche),
  * la Dame de la Sylve (souveraine). Oeufs dans l'onglet « Elfes de la Sylve ».
- * Ils vivent (rarement) dans les forets de fleurs, de bouleaux et les forets claires, de jour comme de nuit.
+ * Ils n'apparaissent plus seuls dans le monde normal (les créatures du mod vivent dans la dimension du mod) :
+ * En attendant la Forêt d'Argentfeuille (biomes.md), on ne les obtient que par les oeufs.
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class ElfesSylve extends Lemopemodv2ModElements.ModElement {
