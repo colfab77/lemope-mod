@@ -1,0 +1,6 @@
+{
+  "parent": "block/carpet",
+  "textures": {
+    "wool": "lemopemodv2:blocks/fourrure_yeti"
+  }
+}

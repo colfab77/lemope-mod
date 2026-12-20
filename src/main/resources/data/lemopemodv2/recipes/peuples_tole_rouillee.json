@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TCT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:iron_nugget"
+    },
+    "C": {
+      "item": "minecraft:brown_dye"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:tole_rouillee",
+    "count": 2
+  }
+}

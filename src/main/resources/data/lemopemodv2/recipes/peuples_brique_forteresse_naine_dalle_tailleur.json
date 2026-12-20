@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:brique_forteresse_naine"
+  },
+  "result": "lemopemodv2:brique_forteresse_naine_dalle",
+  "count": 2
+}

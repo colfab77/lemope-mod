@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lemopemodv2:block/bambou_geant"
+    },
+    "axis=z": {
+      "model": "lemopemodv2:block/bambou_geant",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "lemopemodv2:block/bambou_geant",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

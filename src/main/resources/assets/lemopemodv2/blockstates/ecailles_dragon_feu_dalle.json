@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/ecailles_dragon_feu_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/ecailles_dragon_feu_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/ecailles_dragon_feu"
+    }
+  }
+}

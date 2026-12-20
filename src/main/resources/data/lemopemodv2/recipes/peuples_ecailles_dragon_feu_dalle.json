@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:ecailles_dragon_feu"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:ecailles_dragon_feu_dalle",
+    "count": 6
+  }
+}

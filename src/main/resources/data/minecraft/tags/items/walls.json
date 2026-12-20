@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lemopemodv2:brique_forteresse_naine_muret",
+    "lemopemodv2:roche_de_nid_muret",
+    "lemopemodv2:brique_de_neige_muret",
+    "lemopemodv2:gres_dunes_taille_muret"
+  ]
+}

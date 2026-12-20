@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/planches_argentfeuille",
+    "top": "lemopemodv2:blocks/planches_argentfeuille",
+    "side": "lemopemodv2:blocks/planches_argentfeuille"
+  }
+}

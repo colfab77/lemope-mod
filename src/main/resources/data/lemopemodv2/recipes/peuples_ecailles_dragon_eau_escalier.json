@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:ecailles_dragon_eau"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:ecailles_dragon_eau_escalier",
+    "count": 4
+  }
+}

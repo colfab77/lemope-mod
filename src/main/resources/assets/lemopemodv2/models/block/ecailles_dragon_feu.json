@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "lemopemodv2:blocks/ecailles_dragon_feu"
+  }
+}

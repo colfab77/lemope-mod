@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "lemopemodv2:blocks/os_geant",
+    "end": "lemopemodv2:blocks/os_geant_dessus"
+  }
+}

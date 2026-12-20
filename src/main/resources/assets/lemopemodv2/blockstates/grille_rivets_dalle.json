@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/grille_rivets_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/grille_rivets_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/grille_rivets"
+    }
+  }
+}

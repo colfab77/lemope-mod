@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "lemopemodv2:brique_forteresse_naine_escalier",
+    "lemopemodv2:dalle_de_forge_escalier",
+    "lemopemodv2:tole_rouillee_escalier",
+    "lemopemodv2:ecailles_dragon_escalier",
+    "lemopemodv2:ecailles_dragon_feu_escalier",
+    "lemopemodv2:ecailles_dragon_glace_escalier",
+    "lemopemodv2:ecailles_dragon_eau_escalier",
+    "lemopemodv2:ecailles_dragon_acier_escalier",
+    "lemopemodv2:roche_de_nid_escalier",
+    "lemopemodv2:tuile_toit_escalier",
+    "lemopemodv2:glace_ancienne_escalier",
+    "lemopemodv2:brique_de_neige_escalier",
+    "lemopemodv2:gres_dunes_taille_escalier",
+    "lemopemodv2:toile_tente_fennec_escalier"
+  ]
+}

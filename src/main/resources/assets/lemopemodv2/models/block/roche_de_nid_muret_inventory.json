@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_inventory",
+  "textures": {
+    "wall": "lemopemodv2:blocks/roche_de_nid"
+  }
+}

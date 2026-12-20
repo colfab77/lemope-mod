@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:buche_sapin_neige"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:bois_sapin_neige",
+    "count": 3
+  }
+}

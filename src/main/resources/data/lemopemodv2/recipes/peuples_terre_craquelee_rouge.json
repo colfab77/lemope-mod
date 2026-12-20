@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TCT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:coarse_dirt"
+    },
+    "C": {
+      "item": "minecraft:red_dye"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:terre_craquelee_rouge",
+    "count": 8
+  }
+}

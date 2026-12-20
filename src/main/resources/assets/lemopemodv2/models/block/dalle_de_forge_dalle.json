@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/dalle_de_forge",
+    "top": "lemopemodv2:blocks/dalle_de_forge",
+    "side": "lemopemodv2:blocks/dalle_de_forge"
+  }
+}

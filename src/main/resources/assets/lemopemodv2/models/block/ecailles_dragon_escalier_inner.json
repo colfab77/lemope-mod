@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/ecailles_dragon",
+    "top": "lemopemodv2:blocks/ecailles_dragon",
+    "side": "lemopemodv2:blocks/ecailles_dragon"
+  }
+}

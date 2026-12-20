@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/grille_rivets",
+    "top": "lemopemodv2:blocks/grille_rivets",
+    "side": "lemopemodv2:blocks/grille_rivets"
+  }
+}

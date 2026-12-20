@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:brique_de_neige"
+  },
+  "result": "lemopemodv2:brique_de_neige_muret",
+  "count": 1
+}

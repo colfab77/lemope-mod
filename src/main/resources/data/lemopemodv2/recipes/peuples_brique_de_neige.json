@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NN",
+    "NN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:snow_block"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:brique_de_neige",
+    "count": 4
+  }
+}

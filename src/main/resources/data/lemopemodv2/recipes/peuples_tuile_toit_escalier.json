@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:tuile_toit"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:tuile_toit_escalier",
+    "count": 4
+  }
+}

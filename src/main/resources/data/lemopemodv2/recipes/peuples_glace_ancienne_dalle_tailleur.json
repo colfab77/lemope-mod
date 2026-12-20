@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:glace_ancienne"
+  },
+  "result": "lemopemodv2:glace_ancienne_dalle",
+  "count": 2
+}
