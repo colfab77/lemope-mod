@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:toile_tente_fennec"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:toile_tente_fennec_escalier",
+    "count": 4
+  }
+}

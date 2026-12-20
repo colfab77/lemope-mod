@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/gres_dunes_taille_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/gres_dunes_taille_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/gres_dunes_taille"
+    }
+  }
+}

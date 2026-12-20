@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:roche_de_nid"
+  },
+  "result": "lemopemodv2:roche_de_nid_muret",
+  "count": 1
+}

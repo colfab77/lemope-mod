@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/gravier_ratisse_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/gravier_ratisse_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/gravier_ratisse"
+    }
+  }
+}

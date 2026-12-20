@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lemopemodv2:block/bois_pin_de_fer"
+    },
+    "axis=z": {
+      "model": "lemopemodv2:block/bois_pin_de_fer",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "lemopemodv2:block/bois_pin_de_fer",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:ecailles_dragon_acier"
+  },
+  "result": "lemopemodv2:ecailles_dragon_acier_dalle",
+  "count": 2
+}

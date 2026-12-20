@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:grille_rivets"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:grille_rivets_dalle",
+    "count": 6
+  }
+}

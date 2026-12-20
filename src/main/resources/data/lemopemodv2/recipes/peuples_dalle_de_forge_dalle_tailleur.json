@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:dalle_de_forge"
+  },
+  "result": "lemopemodv2:dalle_de_forge_dalle",
+  "count": 2
+}

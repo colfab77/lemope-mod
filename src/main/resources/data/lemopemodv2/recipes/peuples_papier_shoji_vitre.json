@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:papier_shoji"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:papier_shoji_vitre",
+    "count": 16
+  }
+}

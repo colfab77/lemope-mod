@@ -1,0 +1,90 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_post"
+      }
+    },
+    {
+      "when": {
+        "north_wall": "low"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "north_wall": "tall"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_side_tall",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east_wall": "low"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east_wall": "tall"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_side_tall",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south_wall": "low"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south_wall": "tall"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_side_tall",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west_wall": "low"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_side",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west_wall": "tall"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/gres_dunes_taille_muret_side_tall",
+        "uvlock": true,
+        "y": 270
+      }
+    }
+  ]
+}

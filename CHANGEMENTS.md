@@ -1720,3 +1720,21 @@ Après trois essais, versions validées (générées par `outils/grand_nord/fabr
   effets d'armures et de robe, pomme macabre, potion playa, autres rochers médicaux.
 - **Elfes** : confirmé, ils n'apparaissent plus dans le monde normal depuis la PR #164.
 - **Minuteurs MCreator** : vérifié, il n'en reste plus (les 22 derniers sont passés sur `Differe` le 19 décembre).
+
+## Blocs des peuples, d'après les textures dessinées par le propriétaire (20 décembre)
+91 nouveaux blocs (36 blocs de base et 55 variantes), générés par `outils/blocs_peuples/fabriquer.py` à partir de la
+planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des matériaux du jeu de base.
+- **Elfes** (onglet Elfes) : bûche, bois, planches et feuilles d'argentfeuille ; planches en escalier, dalle, barrière, portillon.
+- **Nains** (onglet Nains) : briques de forteresse naine (escalier, dalle, muret), pierre runique gravée (lumineuse),
+  bûche, bois et planches de pin de fer, dalle de forge (un peu lumineuse), plaque de fer rivetée.
+- **Rats** (onglet Rats) : terre craquelée rouge, planches de récup, tôle rouillée, caisse de poudre.
+- **Dragons** (onglet Dragons) : écailles de dragon en 5 couleurs (normale, feu, glace, eau, acier), roche de nid,
+  os géant, paille de nid (amortit les chutes comme le foin).
+- **Orient** (onglet Biomes) : bambou géant, planches de bambou, tuiles de temple, paroi et panneau shoji, gravier ratissé.
+- **Grand Nord** (onglet Kobolds) : glace ancienne (glisse, ne fond pas), briques de neige, bûche et bois de sapin enneigé,
+  fourrure de yéti (et son tapis).
+- **Fennecs** (onglet Fennecs) : grès des dunes taillé, toile de tente fennec, tapis fennec.
+- Le **cercle éveillé** des elfes reprend trois dessins : pierre de sylve, bois blanchi au glyphe, surface du portail
+  (animée). Le **minerai de givrelithe** prend la nouvelle texture.
+- Redessinés avec les couleurs du dessin, car ils perdaient leur forme en 16×16 : tuiles de temple, écailles,
+  papier shoji, gravier ratissé.

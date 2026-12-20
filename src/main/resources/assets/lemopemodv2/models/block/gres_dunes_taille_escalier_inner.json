@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/gres_dunes_taille",
+    "top": "lemopemodv2:blocks/gres_dunes_taille",
+    "side": "lemopemodv2:blocks/gres_dunes_taille"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/tole_rouillee",
+    "top": "lemopemodv2:blocks/tole_rouillee",
+    "side": "lemopemodv2:blocks/tole_rouillee"
+  }
+}

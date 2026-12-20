@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/brique_forteresse_naine_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/brique_forteresse_naine_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/brique_forteresse_naine"
+    }
+  }
+}

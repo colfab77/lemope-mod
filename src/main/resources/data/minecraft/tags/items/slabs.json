@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "lemopemodv2:brique_forteresse_naine_dalle",
+    "lemopemodv2:dalle_de_forge_dalle",
+    "lemopemodv2:grille_rivets_dalle",
+    "lemopemodv2:terre_craquelee_rouge_dalle",
+    "lemopemodv2:tole_rouillee_dalle",
+    "lemopemodv2:ecailles_dragon_dalle",
+    "lemopemodv2:ecailles_dragon_feu_dalle",
+    "lemopemodv2:ecailles_dragon_glace_dalle",
+    "lemopemodv2:ecailles_dragon_eau_dalle",
+    "lemopemodv2:ecailles_dragon_acier_dalle",
+    "lemopemodv2:roche_de_nid_dalle",
+    "lemopemodv2:tuile_toit_dalle",
+    "lemopemodv2:gravier_ratisse_dalle",
+    "lemopemodv2:glace_ancienne_dalle",
+    "lemopemodv2:brique_de_neige_dalle",
+    "lemopemodv2:gres_dunes_taille_dalle",
+    "lemopemodv2:toile_tente_fennec_dalle"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lemopemodv2:block/buche_sapin_neige"
+    },
+    "axis=z": {
+      "model": "lemopemodv2:block/buche_sapin_neige",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "lemopemodv2:block/buche_sapin_neige",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

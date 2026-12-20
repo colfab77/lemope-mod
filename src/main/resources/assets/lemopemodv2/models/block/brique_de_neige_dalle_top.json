@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/brique_de_neige",
+    "top": "lemopemodv2:blocks/brique_de_neige",
+    "side": "lemopemodv2:blocks/brique_de_neige"
+  }
+}

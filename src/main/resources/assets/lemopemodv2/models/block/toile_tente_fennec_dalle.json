@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/toile_tente_fennec",
+    "top": "lemopemodv2:blocks/toile_tente_fennec",
+    "side": "lemopemodv2:blocks/toile_tente_fennec"
+  }
+}

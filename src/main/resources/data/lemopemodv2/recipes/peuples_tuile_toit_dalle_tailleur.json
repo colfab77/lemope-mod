@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:tuile_toit"
+  },
+  "result": "lemopemodv2:tuile_toit_dalle",
+  "count": 2
+}
