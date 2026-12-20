@@ -52,7 +52,7 @@ MATS = ('v_skin', 'v_lip', 'v_brow', 'v_eye', 'v_fang', 'v_hair', 'v_robe', 'v_r
         'v_cape', 'v_cape_in', 'v_lace', 'v_metal', 'v_gem', 'v_rose', 'v_leaf', 'v_shoe', 'v_bas', 'v_ombrelle',
         'v_claw', 'v_perle')
 LUMINEUX = {'v_gem'}
-VIVES = ('v_eye', 'v_lip', 'v_brow', 'v_fang', 'v_gem', 'v_claw', 'v_perle', 'v_rose', 'v_leaf')
+VIVES = ('v_skin', 'v_eye', 'v_lip', 'v_brow', 'v_fang', 'v_gem', 'v_claw', 'v_perle', 'v_rose', 'v_leaf')
 ETAT = {'qui': 'lilispera'}
 
 

@@ -70,18 +70,17 @@ def corps(m, homme, peau_jambes):
     h = 'tete'
     lt = 4.8 if homme else 4.6
     m.cube(h, [-lt / 2, 26.6, -2.45], [lt, 4.8, 4.5], 'v_skin')
-    m.cube(h, [-1.6, 25.7, -2.35], [3.2, 1.1, 3.3], 'v_skin')                     # menton
     m.cube(h, [-0.3, 27.4, -2.85], [0.6, 1.3, 0.45], 'v_skin')                    # nez
     for s in (1, -1):
         m.mirror_group('oeil')
         # yeux en amande un peu brides : regard de vampire, l'iris s'allume
-        box(m, h, s, 0.45, 28.4, -2.55, 1.35, 0.7, 0.2, 'v_eye', pivot=P(s, 1.1, 28.8, -2.55), rotation=[0, 0, s * 9])
-        box(m, h, s, 0.35, 29.4, -2.57, 1.6, 0.3, 0.2, 'v_brow', pivot=P(s, 1.2, 29.6, -2.55), rotation=[0, 0, s * -10])
+        box(m, h, s, 0.5, 28.45, -2.52, 1.2, 0.6, 0.12, 'v_eye', pivot=P(s, 1.1, 28.75, -2.52), rotation=[0, 0, s * 6])
+        box(m, h, s, 0.45, 29.45, -2.53, 1.4, 0.22, 0.12, 'v_brow', pivot=P(s, 1.2, 29.55, -2.53), rotation=[0, 0, s * -5])
         m.mirror_group(None)
     m.bone('machoire', h, [0, 26.6, -1.6])
-    m.cube('machoire', [-0.55, 26.75, -2.55], [1.1, 0.32, 0.2], 'v_lip')
+    m.cube('machoire', [-0.55, 27.1, -2.52], [1.1, 0.3, 0.12], 'v_lip')
     for s in (1, -1):
-        box(m, 'machoire', s, 0.3, 26.35, -2.5, 0.22, 0.45, 0.15, 'v_fang')          # crocs
+        box(m, 'machoire', s, 0.28, 26.82, -2.51, 0.2, 0.3, 0.1, 'v_fang')          # crocs
 
     ax = 3.0 * k + 0.2
     for s in (1, -1):
@@ -342,7 +341,6 @@ def sanguina(m, d):
     k, ax = d['k'], d['ax']
     t, h = 'torse', 'tete'
     cheveux_dessus(m, raie=False)
-    m.cube(h, [-1.4, 30.0, -2.85], [2.8, 0.9, 0.45], 'v_hair')                     # raie au milieu
     cheveux_longs(m, 12.0, 6.4, ondule=True)
     # couronne noire a pointes et rubis
     m.cube(h, [-2.7, 31.2, -2.8], [5.4, 0.9, 5.2], 'v_metal')
@@ -371,7 +369,7 @@ def mordred(m, d):
     t, h, b = 'torse', 'tete', 'bassin'
     cheveux_dessus(m, raie=True)
     m.cube(h, [-2.6, 29.4, -2.85], [1.6, 1.4, 0.45], 'v_hair')
-    m.segment(h, [-0.8, 29.4, -2.9], [-0.1, -1, -0.1], 3.0, 0.7, 0.5, 'v_hair')     # meche sur le front
+    m.segment(h, [-1.6, 30.0, -2.75], [-0.35, -1, -0.05], 1.8, 0.5, 0.3, 'v_hair')   # meche sur le front
     m.segment(h, [0, 28.0, 2.2], [0, -1, 0.35], 5.0, 1.0, 1.0, 'v_hair')            # queue de cheval
     # gilet noir a brandebourgs d'argent, jabot blanc a gemme bleue
     m.cube(t, [-1.4, 15.6, -1.95], [2.8, 7.6, 0.4], 'v_bas')
