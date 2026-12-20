@@ -53,7 +53,7 @@ jobs:
               cmd('summon lemopemodv2:' + elfe + ' 20 120 20')
           # la cour d'Arkhangrad : les 7 nobles vampires
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera']:
-              cmd('summon lemopemodv2:vampire_' + v + ' -20 120 -20')
+              cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
           for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
               cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
           time.sleep(5)
