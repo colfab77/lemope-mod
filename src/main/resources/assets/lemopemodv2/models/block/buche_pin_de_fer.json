@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "lemopemodv2:blocks/tronc_pin_de_fer",
+    "end": "lemopemodv2:blocks/pin_de_fer_dessus"
+  }
+}

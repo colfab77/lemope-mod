@@ -1,0 +1,6 @@
+{
+  "parent": "block/fence_post",
+  "textures": {
+    "texture": "lemopemodv2:blocks/planches_recup"
+  }
+}

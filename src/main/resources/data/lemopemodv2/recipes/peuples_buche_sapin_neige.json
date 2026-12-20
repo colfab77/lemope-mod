@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TCT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:spruce_log"
+    },
+    "C": {
+      "item": "minecraft:snowball"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:buche_sapin_neige",
+    "count": 8
+  }
+}

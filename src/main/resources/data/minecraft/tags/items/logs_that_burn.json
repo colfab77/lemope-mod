@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "lemopemodv2:buche_argentfeuille",
+    "lemopemodv2:bois_argentfeuille",
+    "lemopemodv2:buche_pin_de_fer",
+    "lemopemodv2:bois_pin_de_fer",
+    "lemopemodv2:buche_sapin_neige",
+    "lemopemodv2:bois_sapin_neige"
+  ]
+}

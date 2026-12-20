@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_inventory",
+  "textures": {
+    "wall": "lemopemodv2:blocks/gres_dunes_taille"
+  }
+}

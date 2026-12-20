@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:ecailles_dragon_eau"
+  },
+  "result": "lemopemodv2:ecailles_dragon_eau_escalier",
+  "count": 1
+}

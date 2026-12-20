@@ -1,6 +1,6 @@
 """Seves des arbres, collecteur de seve et autel des offrandes (13 decembre 2026).
 Genere textures, modeles, etats de bloc et recettes. Lancer depuis la racine : python3 outils/elfes/seves.py"""
-import json, os
+import json, os, sys
 from PIL import Image
 
 R = 'src/main/resources/assets/lemopemodv2/'
@@ -277,12 +277,32 @@ def portail_sylve(images=16):
     return bande
 
 
-pierre_sylve().save(R + 'textures/blocks/pierre_sylve.png')
+# Dessins du proprietaire (20 decembre) : pierre de sylve, bois blanchi au glyphe et surface du portail
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocs_peuples'))
+from tuiles import tuile  # noqa: E402
+
+
+def portail_anime(images=16):
+    """Le portail dessine, anime : une vague de lumiere tourne doucement le long de sa spirale."""
+    base = tuile('portail_autel')
+    bande = Image.new('RGBA', (16, 16 * images))
+    for f in range(images):
+        ph = f * 2 * math.pi / images
+        for y in range(16):
+            for x in range(16):
+                c = base.getpixel((x, y))
+                l = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255.0
+                k = 0.88 + 0.16 * math.sin(l * 9.0 - ph)
+                bande.putpixel((x, f * 16 + y), tuple(max(0, min(255, int(v * k))) for v in c[:3]) + (255,))
+    return bande
+
+
+tuile('pierre_sylve').save(R + 'textures/blocks/pierre_sylve.png')
 pierre_sylve_sculptee().save(R + 'textures/blocks/pierre_sylve_sculptee.png')
 _c, _d = bois_sylve()
-_c.save(R + 'textures/blocks/bois_sylve.png')
+tuile('bois_blanchi_glyphe').save(R + 'textures/blocks/bois_sylve.png')
 _d.save(R + 'textures/blocks/bois_sylve_dessus.png')
-portail_sylve().save(R + 'textures/blocks/portail_sylve.png')
+portail_anime().save(R + 'textures/blocks/portail_sylve.png')
 with open(R + 'textures/blocks/portail_sylve.png.mcmeta', 'w') as f:
     json.dump({"animation": {"frametime": 3, "interpolate": True}}, f)
 for nom in ('pierre_sylve', 'pierre_sylve_sculptee'):

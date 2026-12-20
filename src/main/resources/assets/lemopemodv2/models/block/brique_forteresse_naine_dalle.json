@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/brique_forteresse_naine",
+    "top": "lemopemodv2:blocks/brique_forteresse_naine",
+    "side": "lemopemodv2:blocks/brique_forteresse_naine"
+  }
+}

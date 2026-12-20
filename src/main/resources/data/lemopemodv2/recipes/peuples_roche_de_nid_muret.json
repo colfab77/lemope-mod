@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:roche_de_nid"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:roche_de_nid_muret",
+    "count": 6
+  }
+}

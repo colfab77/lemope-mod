@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/dalle_de_forge_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/dalle_de_forge_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/dalle_de_forge"
+    }
+  }
+}

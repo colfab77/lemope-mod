@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "lemopemodv2:blocks/gres_dunes_taille"
+  }
+}

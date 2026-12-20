@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/planches_recup",
+    "top": "lemopemodv2:blocks/planches_recup",
+    "side": "lemopemodv2:blocks/planches_recup"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/roche_de_nid",
+    "top": "lemopemodv2:blocks/roche_de_nid",
+    "side": "lemopemodv2:blocks/roche_de_nid"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:buche_pin_de_fer"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:planches_pin_de_fer",
+    "count": 4
+  }
+}

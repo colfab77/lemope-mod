@@ -1,0 +1,6 @@
+{
+  "parent": "block/template_wall_side",
+  "textures": {
+    "wall": "lemopemodv2:blocks/gres_dunes_taille"
+  }
+}

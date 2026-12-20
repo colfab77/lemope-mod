@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TCT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "lemopemodv2:ecailles_dragon"
+    },
+    "C": {
+      "item": "minecraft:light_blue_dye"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:ecailles_dragon_glace",
+    "count": 8
+  }
+}

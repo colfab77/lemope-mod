@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/gravier_ratisse",
+    "top": "lemopemodv2:blocks/gravier_ratisse",
+    "side": "lemopemodv2:blocks/gravier_ratisse"
+  }
+}

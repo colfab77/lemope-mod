@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:tole_rouillee"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:tole_rouillee_dalle",
+    "count": 6
+  }
+}

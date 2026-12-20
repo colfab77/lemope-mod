@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:brique_de_neige"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:brique_de_neige_escalier",
+    "count": 4
+  }
+}

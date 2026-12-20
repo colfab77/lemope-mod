@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lemopemodv2:block/buche_argentfeuille"
+    },
+    "axis=z": {
+      "model": "lemopemodv2:block/buche_argentfeuille",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "lemopemodv2:block/buche_argentfeuille",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

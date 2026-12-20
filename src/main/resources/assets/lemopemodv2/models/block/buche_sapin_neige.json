@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "lemopemodv2:blocks/tronc_sapin_neige",
+    "end": "lemopemodv2:blocks/sapin_neige_dessus"
+  }
+}

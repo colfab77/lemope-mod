@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/planches_pin_de_fer",
+    "top": "lemopemodv2:blocks/planches_pin_de_fer",
+    "side": "lemopemodv2:blocks/planches_pin_de_fer"
+  }
+}
