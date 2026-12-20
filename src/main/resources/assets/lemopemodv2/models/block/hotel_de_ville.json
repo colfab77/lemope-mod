@@ -1,0 +1,216 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "lemopemodv2:blocks/hotel_de_ville_socle",
+    "socle": "lemopemodv2:blocks/hotel_de_ville_socle",
+    "colonne": "lemopemodv2:blocks/hotel_de_ville_colonne",
+    "dessus": "lemopemodv2:blocks/hotel_de_ville_dessus",
+    "plateau": "lemopemodv2:blocks/hotel_de_ville_plateau"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#socle"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#socle"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#socle"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#socle"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#socle"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#socle"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        4,
+        2
+      ],
+      "to": [
+        14,
+        12,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#colonne"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#colonne"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#colonne"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#colonne"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#plateau"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#plateau"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        12,
+        1
+      ],
+      "to": [
+        15,
+        15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#plateau"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#plateau"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#plateau"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#plateau"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#dessus"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#plateau"
+        }
+      }
+    }
+  ]
+}

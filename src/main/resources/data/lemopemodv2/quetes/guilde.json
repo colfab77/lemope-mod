@@ -1,0 +1,800 @@
+{
+  "quetes": [
+    {
+      "id": "guilde_bienvenue",
+      "titre": "Bienvenue à la Grande Guilde",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "resume": "La maîtresse de guilde t'a inscrit comme aventurier de rang F. Les affiches du tableau des quêtes t'attendent.",
+      "pnj": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "repetable": false,
+      "dialogue_debut": [
+        "Bienvenue à la Grande Guilde, voyageur. Ici, le temps ne s'écoule pas : prends le tien.",
+        "Je t'inscris comme aventurier. Tu commences au rang F, comme tout le monde.",
+        "Les affiches sont au tableau des quêtes, sur le mur de gauche. Tu peux prendre celles de ton rang et du rang juste au-dessus.",
+        "Rapporte-moi ce qu'elles demandent : tu gagneras des pièces et des points de guilde. Avec assez de points, ta carte change de rang.",
+        "Et quand tu seras de rang E, il y a une affiche un peu spéciale : fonder ta propre cité."
+      ],
+      "dialogue_fin": [
+        "Voilà ta première bourse. Bonne chance, aventurier."
+      ],
+      "objectifs": [],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_cuivre",
+            "nombre": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "guilde_orties",
+      "titre": "Cueillette d'orties",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "F",
+      "tableau": true,
+      "resume": "L'apothicaire de la guilde manque d'orties pour ses onguents. Attention aux piqûres.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des feuilles d'ortie",
+          "objet": "lemopemodv2:feuilleortie",
+          "nombre": 12
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_cuivre",
+            "nombre": 6
+          }
+        ],
+        "points_guilde": 12
+      }
+    },
+    {
+      "id": "guilde_bois",
+      "titre": "Du bois pour la guilde",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "F",
+      "tableau": true,
+      "resume": "La cheminée de la grande salle ne s'éteint jamais. Il faut du bois, n'importe lequel.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des bûches",
+          "objets": [
+            "minecraft:oak_log",
+            "minecraft:spruce_log",
+            "minecraft:birch_log",
+            "minecraft:jungle_log",
+            "minecraft:acacia_log",
+            "minecraft:dark_oak_log"
+          ],
+          "nombre": 32
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_cuivre",
+            "nombre": 5
+          }
+        ],
+        "points_guilde": 10
+      }
+    },
+    {
+      "id": "guilde_nuisibles",
+      "titre": "Nuisibles de la nuit",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "F",
+      "tableau": true,
+      "resume": "Des morts-vivants rôdent près des villages. Débarrasse-t'en.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des zombies",
+          "cibles": [
+            "minecraft:zombie",
+            "minecraft:husk",
+            "minecraft:drowned"
+          ],
+          "nombre": 8
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_cuivre",
+            "nombre": 8
+          }
+        ],
+        "points_guilde": 15,
+        "xp": 20
+      }
+    },
+    {
+      "id": "guilde_araignees",
+      "titre": "Toiles et crochets",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "F",
+      "tableau": true,
+      "resume": "Les araignées infestent les routes des caravanes.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des araignées",
+          "cibles": [
+            "minecraft:spider",
+            "minecraft:cave_spider"
+          ],
+          "nombre": 6
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_cuivre",
+            "nombre": 8
+          }
+        ],
+        "points_guilde": 15,
+        "xp": 20
+      }
+    },
+    {
+      "id": "guilde_os",
+      "titre": "Os pour l'apothicaire",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "E",
+      "tableau": true,
+      "resume": "On broie les os pour en faire de la poudre de soin. Il en faut beaucoup.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des os",
+          "objet": "minecraft:bone",
+          "nombre": 24
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_argent",
+            "nombre": 2
+          }
+        ],
+        "points_guilde": 20
+      }
+    },
+    {
+      "id": "guilde_patrouille",
+      "titre": "Patrouille des tombes",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "E",
+      "tableau": true,
+      "resume": "Des squelettes armés sortent des tombes la nuit. Fais une patrouille.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des squelettes du mod",
+          "cibles": [
+            "lemopemodv2:vagabonsquelette",
+            "lemopemodv2:squeletteavecepee",
+            "lemopemodv2:squeletteavecepeealpha",
+            "lemopemodv2:squeletterampant"
+          ],
+          "nombre": 10
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_argent",
+            "nombre": 3
+          }
+        ],
+        "points_guilde": 25,
+        "xp": 40
+      }
+    },
+    {
+      "id": "guilde_fer",
+      "titre": "Commande de la forge",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "E",
+      "tableau": true,
+      "resume": "La forge de la guilde a besoin de fer pour réparer les armes des aventuriers.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des lingots de fer",
+          "objet": "minecraft:iron_ingot",
+          "nombre": 16
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_argent",
+            "nombre": 3
+          }
+        ],
+        "points_guilde": 20
+      }
+    },
+    {
+      "id": "guilde_fonder_cite",
+      "titre": "Fonder sa cité",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "E",
+      "tableau": true,
+      "resume": "Achète le plan de l'hôtel de ville. Pose-le dans Arcanum Mortem : il fonde ta cité et son territoire.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": false,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Voici le plan et le cœur de ton hôtel de ville.",
+        "Pose-le dans Arcanum Mortem, là où tu veux bâtir. Personne ne pourra toucher à ton territoire.",
+        "Une seule cité par aventurier : choisis bien l'endroit !"
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Payer le plan (pièces d'argent)",
+          "objet": "lemopemodv2:piece_argent",
+          "nombre": 5
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter de la pierre taillée",
+          "objet": "minecraft:stone_bricks",
+          "nombre": 32
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter des bûches",
+          "objets": [
+            "minecraft:oak_log",
+            "minecraft:spruce_log",
+            "minecraft:birch_log",
+            "minecraft:jungle_log",
+            "minecraft:acacia_log",
+            "minecraft:dark_oak_log"
+          ],
+          "nombre": 32
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:hotel_de_ville",
+            "nombre": 1
+          }
+        ],
+        "points_guilde": 30
+      }
+    },
+    {
+      "id": "guilde_rats",
+      "titre": "La menace des rats",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "D",
+      "tableau": true,
+      "resume": "Les rats de la nacelle pillent les caravanes. Repousse leurs soldats.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des rats soldats",
+          "cibles": [
+            "lemopemodv2:rat_soldat",
+            "lemopemodv2:rat_mousquetaire",
+            "lemopemodv2:rat_assassin"
+          ],
+          "nombre": 6
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_or",
+            "nombre": 1
+          }
+        ],
+        "points_guilde": 35,
+        "xp": 60
+      }
+    },
+    {
+      "id": "guilde_chevaliers",
+      "titre": "Chevaliers sans repos",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "D",
+      "tableau": true,
+      "resume": "Des chevaliers squelettiques gardent encore d'anciens champs de bataille.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des chevaliers squelettiques",
+          "cible": "lemopemodv2:chevaliersquelettique",
+          "nombre": 2
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_or",
+            "nombre": 1
+          },
+          {
+            "id": "lemopemodv2:piece_argent",
+            "nombre": 5
+          }
+        ],
+        "points_guilde": 40,
+        "xp": 80
+      }
+    },
+    {
+      "id": "guilde_kobolds",
+      "titre": "Les kobolds du froid",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "D",
+      "tableau": true,
+      "resume": "Une bande de kobolds attaque les voyageurs du Grand Nord.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des kobolds",
+          "cibles": [
+            "lemopemodv2:kobold_chasseur",
+            "lemopemodv2:kobold_guerrier",
+            "lemopemodv2:kobold_chaman",
+            "lemopemodv2:kobold_dresseur",
+            "lemopemodv2:kobold_ecraseur"
+          ],
+          "nombre": 8
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_or",
+            "nombre": 1
+          },
+          {
+            "id": "lemopemodv2:piece_argent",
+            "nombre": 5
+          }
+        ],
+        "points_guilde": 40,
+        "xp": 80
+      }
+    },
+    {
+      "id": "guilde_mages",
+      "titre": "Les mages squelettiques",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "C",
+      "tableau": true,
+      "resume": "Des mages squelettiques lancent des malédictions sur les villages.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des mages squelettiques",
+          "cible": "lemopemodv2:magesqueletique",
+          "nombre": 3
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_or",
+            "nombre": 3
+          }
+        ],
+        "points_guilde": 60,
+        "xp": 150
+      }
+    },
+    {
+      "id": "guilde_geant",
+      "titre": "Le Géant d'os",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "B",
+      "tableau": true,
+      "resume": "Un géant squelette a été aperçu. Il écrase tout sur son passage.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre le Géant squelette",
+          "cible": "lemopemodv2:geantsquelette",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_or",
+            "nombre": 8
+          }
+        ],
+        "points_guilde": 100,
+        "xp": 300
+      }
+    },
+    {
+      "id": "guilde_reine",
+      "titre": "La Reine des squelettes",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "A",
+      "tableau": true,
+      "resume": "La Reine des squelettes lève une armée. La guilde offre une prime énorme.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre la Reine des squelettes",
+          "cible": "lemopemodv2:reinedessquelettes",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_mithril",
+            "nombre": 1
+          }
+        ],
+        "points_guilde": 150,
+        "xp": 500
+      }
+    },
+    {
+      "id": "guilde_yeti",
+      "titre": "Le Grand Yéti",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "A",
+      "tableau": true,
+      "resume": "Le Grand Yéti règne sur les glaces. Les kobolds ne servent que le plus fort.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre le Grand Yéti",
+          "cible": "lemopemodv2:grandyeti",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_mithril",
+            "nombre": 1
+          }
+        ],
+        "points_guilde": 150,
+        "xp": 500
+      }
+    },
+    {
+      "id": "guilde_empereur",
+      "titre": "L'Empereur des Squelettes",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "S",
+      "tableau": true,
+      "resume": "Un contrat que personne n'ose prendre : abattre l'Empereur lui-même.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre l'Empereur des Squelettes",
+          "cible": "lemopemodv2:empereurdessquelettes",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_mithril",
+            "nombre": 3
+          }
+        ],
+        "points_guilde": 300,
+        "xp": 1000
+      }
+    },
+    {
+      "id": "guilde_dragon",
+      "titre": "Le Dragon squelette royal",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "SS+",
+      "tableau": true,
+      "resume": "Le contrat le plus dangereux de la guilde. Seuls les plus grands aventuriers reviennent.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre le Dragon squelette royal",
+          "cible": "lemopemodv2:dragonsqueletteroyal",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_mithril",
+            "nombre": 5
+          }
+        ],
+        "points_guilde": 500,
+        "xp": 2000
+      }
+    }
+  ]
+}

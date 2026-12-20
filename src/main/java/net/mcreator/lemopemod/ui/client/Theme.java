@@ -26,7 +26,10 @@ public enum Theme {
 			0xFF100D0C, 0xFF5A4A40, 0xFF8A4A1E, 0xFF4A2810, 0xFFFFF0DC, 0xFF1A1010),
 	/** Bois de ruche, feuillage et miel (herbier, ruche). */
 	HERBIER(0xFF3B3220, 0xFF2A2416, 0xFF6F9A3A, 0xFF35501C, 0xFFF6F0D0, 0xFFF3E7C0, 0xFFB9A979, 0xFFF2B22A,
-			0xFF1E1A10, 0xFF6F5A2A, 0xFF6F9A3A, 0xFF35501C, 0xFFF6F0D0, 0xFF000000);
+			0xFF1E1A10, 0xFF6F5A2A, 0xFF6F9A3A, 0xFF35501C, 0xFFF6F0D0, 0xFF000000),
+	/** Bleu nuit et or de la Grande Guilde (carte d'aventurier, tableau des quetes, cite). */
+	GUILDE(0xFF1E2A44, 0xFF0F1626, 0xFFD9A93A, 0xFF7A5A1A, 0xFF1A1206, 0xFFEDE6D2, 0xFF9AA4BC, 0xFFFFC94A,
+			0xFF0B111E, 0xFF3A4A70, 0xFF2C4A86, 0xFF1A2C54, 0xFFFFF4D6, 0xFFD9A93A);
 
 	public final int bgTop, bgBottom, frame, frameDark, plateText, text, muted, accent, slotBg, slotEdge, buttonBg, buttonShade,
 			buttonText, buttonEdge;
