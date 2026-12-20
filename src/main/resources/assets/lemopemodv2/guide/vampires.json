@@ -1,0 +1,46 @@
+{
+  "titre": "Cour d'Arkhangrad",
+  "couleur": "#B0182A",
+  "icone": "vampire_sanguina_spawn_egg",
+  "pages": [
+    {
+      "titre": "La cour d'Arkhangrad",
+      "texte": "Les vampires de la Légion des Ombres Nocturnes, autour de leur reine.\nClic droit : ils te parlent.\nFrappe-en un : toute la cour t'attaque.\nAu soleil, ils faiblissent."
+    },
+    {
+      "titre": "Sanguina",
+      "texte": "Reine et Régente.\nMarée de sang : saigne tout autour d'elle et soigne la cour.",
+      "mob": "vampire_sanguina"
+    },
+    {
+      "titre": "Maximilien",
+      "texte": "Le chambellan.\nOrdre de la cour : force et résistance aux nobles.",
+      "mob": "vampire_maximilien"
+    },
+    {
+      "titre": "Vermilia",
+      "texte": "Ministre des Arts obscurs.\nRelève deux squelettes et aveugle.",
+      "mob": "vampire_vermilia"
+    },
+    {
+      "titre": "Lyssandra",
+      "texte": "Rituels et Sacrifices.\nSaignée : flétrit et boit ton sang.",
+      "mob": "vampire_lyssandra"
+    },
+    {
+      "titre": "Mordred",
+      "texte": "Finances sombres.\nDette de sang : faim et faiblesse.",
+      "mob": "vampire_mordred"
+    },
+    {
+      "titre": "Ravena",
+      "texte": "La comtesse.\nNuée de chauves-souris : surgit dans ton dos.",
+      "mob": "vampire_ravena"
+    },
+    {
+      "titre": "Lilispera",
+      "texte": "La diplomate. Le soleil ne la gêne pas.\nCharme : la cible titube.",
+      "mob": "vampire_lilispera"
+    }
+  ]
+}
