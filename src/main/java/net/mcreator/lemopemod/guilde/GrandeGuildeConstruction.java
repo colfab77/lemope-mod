@@ -22,7 +22,7 @@ import net.minecraft.block.FourWayBlock;
  */
 public final class GrandeGuildeConstruction {
 	/** Changer ce numero reconstruit la salle au prochain passage (apres une mise a jour de la salle). */
-	private static final int VERSION = 2;
+	private static final int VERSION = 3;
 	public static final BlockPos MAITRESSE = new BlockPos(0, 65, -7);
 	public static final BlockPos TABLEAU = new BlockPos(-11, 66, 0);
 	// interieur : x -11..11, z -9..9, sol a y=64, plafond a y=71
@@ -242,6 +242,13 @@ public final class GrandeGuildeConstruction {
 				set(w, x, PLAFOND, z, Blocks.GLOWSTONE.getDefaultState());
 		for (int[] t : tables)
 			set(w, t[0], SOL + 2, t[1], Blocks.LANTERN.getDefaultState());
+		// lustres : des chaines qui descendent du plafond, avec une lanterne au bout
+		int[][] lustres = {{-6, -2}, {6, -2}, {-6, 5}, {6, 5}, {0, 1}, {0, 6}};
+		for (int[] l : lustres) {
+			for (int y = SOL + 5; y < PLAFOND; y++)
+				set(w, l[0], y, l[1], Blocks.CHAIN.getDefaultState());
+			set(w, l[0], SOL + 4, l[1], Blocks.LANTERN.getDefaultState().with(LanternBlock.HANGING, true));
+		}
 		// la lumiere est recalculee partout dans la salle (les blocs ont ete poses sans mise a jour)
 		net.minecraft.world.lighting.WorldLightManager lumiere = w.getChunkProvider().getLightManager();
 		for (BlockPos p : BlockPos.getAllInBoxMutable(new BlockPos(X0 - 2, SOL - 2, Z0 - 2), new BlockPos(X1 + 2, PLAFOND + 13, Z1 + 14)))
