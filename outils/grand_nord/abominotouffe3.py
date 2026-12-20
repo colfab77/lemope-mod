@@ -14,8 +14,8 @@ from base import cote, pattes_avant, pattes_arriere
 #  laine, ombre, clair, bout, oreille, yeux, nez, sabots, motif, laine pendante
 MN.ROBES['abomino3'] = ((232, 226, 210), (74, 62, 56), (246, 242, 232), (40, 32, 30), (150, 110, 100), (24, 20, 18),
                         (46, 38, 36), (52, 44, 40), (200, 190, 170), (236, 230, 214))
-MN.ROBES['abomino3_tondu'] = ((198, 176, 156), (74, 62, 56), (222, 204, 186), (40, 32, 30), (150, 110, 100), (24, 20, 18),
-                              (46, 38, 36), (52, 44, 40), (170, 150, 130), (236, 230, 214))
+MN.ROBES['abomino3_tondu'] = ((232, 226, 210), (74, 62, 56), (246, 242, 232), (40, 32, 30), (150, 110, 100), (24, 20, 18),
+                              (46, 38, 36), (52, 44, 40), (200, 190, 170), (206, 196, 176))
 
 
 def teinte(robe):
@@ -60,10 +60,15 @@ def bete(m, laine=True):
         for k in range(4):                                                     # meches sur le dos
             lame(m, c, [-6 + k * 4, 35.6, -12 + k * 2], 4.0, 3.0, 0.8, 'f_fur_light', rot=(-60, 0, (k - 1.5) * 10))
     else:
-        m.cube(c, [-9, 13, -14], [18, 16, 27], 'f_fur')
-        m.cube(c, [-7.5, 28.6, -13], [15, 4, 12], 'f_fur')
-        for x, z in ((-5, -10), (1, -6), (-3, 2), (2, 7)):                     # restes de laine mal tondue
-            m.cube(c, [x, 28.6 if z < 0 else 28.8, z], [4, 1.6, 4], 'g_laine')
+        # tondue « coupe de caniche » : corps en laine courte, criniere gardee sur le garrot, le cou et la tete
+        m.cube(c, [-10, 11, -15], [20, 18, 28], 'g_laine')
+        m.cube(c, [-10.6, 22, -16.4], [21.2, 14, 13], 'f_fur')                  # criniere du garrot
+        m.cube(c, [-9, 34, -15.4], [18, 3, 11], 'f_fur_light')
+        for s in (1, -1):
+            for k in range(3):
+                lame(m, c, P(s, 10.8, 22.5, -14 + k * 4.2), 4.4, 7.0, 0.8, 'f_fur', rot=(180, 0, s * -6))
+        for k in range(5):
+            lame(m, c, [-8 + k * 4, 22.0, -16.8], 4.4, 9.0, 0.8, 'f_fur', rot=(180, 0, 0))
     # cou et tete basse de bison
     m.bone('cou', c, [0, 24, -15])
     m.cube('cou', [-8, 13, -22], [16, 15, 9], 'g_laine')
@@ -92,7 +97,7 @@ def bete(m, laine=True):
     # pattes epaisses et sombres, sabots
     pattes_avant(m, 7.0, 14.0, -10.0, 3.8, mat='f_fur_dark', sabot='f_claw')
     pattes_arriere(m, 7.0, 14.0, 9.0, 3.8, mat='f_fur_dark', sabot='f_claw')
-    if laine:
+    if True:
         for nom in ('epaule', 'cuisse'):
             for s in (1, -1):
                 b = nom + '_' + cote(s)
