@@ -50,7 +50,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 public class MiniyetiEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(0.9f, 1.6f)).build("miniyeti").setRegistryName("miniyeti");
+			.size(0.7f, 1.2f)).build("miniyeti").setRegistryName("miniyeti");
 
 	public MiniyetiEntity(Lemopemodv2ModElements instance) {
 		super(instance, 1127);
