@@ -40,9 +40,11 @@ public class Fleureetoilephase1MiseAJourDuTickProcedure {
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		if (!net.mcreator.lemopemod.outils.Cultures.pousse(world, new BlockPos(x, y, z)))
 			return;
-		if (world.getWorldInfo().getDayTime() >= 12000 && (world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 1
-				|| world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 3 || world.getDimensionType()
-						.getMoonPhase(world.func_241851_ab()) == 5) == (((world instanceof World) ? ((World) world).isDaytime() : false) == false)) {
+		// s'ouvre la nuit (heure du jour en cours) les nuits de lune 1, 3 et 5
+		// (avant : l'heure totale etait utilisee, et la condition laissait aussi pousser de jour)
+		long _t = world.getWorldInfo().getDayTime() % 24000L;
+		int _lune = world.getDimensionType().getMoonPhase(world.func_241851_ab());
+		if (_t >= 12000 && (_lune == 1 || _lune == 3 || _lune == 5)) {
 			{
 				BlockPos _bp = new BlockPos(x, y, z);
 				BlockState _bs = Fleureetoilephase2Block.block.getDefaultState();

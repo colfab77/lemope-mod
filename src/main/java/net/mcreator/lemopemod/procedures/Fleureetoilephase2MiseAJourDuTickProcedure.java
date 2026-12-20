@@ -37,7 +37,7 @@ public class Fleureetoilephase2MiseAJourDuTickProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if (world.getWorldInfo().getDayTime() <= 12000 || world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 0
+		if (world.getWorldInfo().getDayTime() % 24000L <= 12000 || world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 0
 				|| world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 2
 				|| world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 6
 				|| world.getDimensionType().getMoonPhase(world.func_241851_ab()) == 7

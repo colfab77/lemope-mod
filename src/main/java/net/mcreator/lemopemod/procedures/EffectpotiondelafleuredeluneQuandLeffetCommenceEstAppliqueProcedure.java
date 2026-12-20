@@ -46,20 +46,23 @@ public class EffectpotiondelafleuredeluneQuandLeffetCommenceEstAppliqueProcedure
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		if (world.getWorldInfo().getDayTime() < 12000 && world.canBlockSeeSky(new BlockPos(x, y, z))) {
+		if (world.isRemote()) // le serveur donne les effets (avant : aussi cote client, effets fantomes)
+			return;
+		// heure du jour en cours (avant : l'heure totale, donc toujours « la nuit » apres le premier jour)
+		if (world.getWorldInfo().getDayTime() % 24000L < 12000 && world.canBlockSeeSky(new BlockPos(x, y, z))) {
 			if (entity instanceof LivingEntity)
 				((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.SLOWNESS, (int) 60, (int) 2, (false), (false)));
 			if (entity instanceof LivingEntity) // au soleil, la potion de lune affaiblit (avant : la vie etait remise a 10 a chaque tick)
 				((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.WEAKNESS, (int) 60, (int) 0, (false), (false)));
 		} else {
-			if (world.getWorldInfo().getDayTime() < 12000 && !world.canBlockSeeSky(new BlockPos(x, y, z))) {
+			if (world.getWorldInfo().getDayTime() % 24000L < 12000 && !world.canBlockSeeSky(new BlockPos(x, y, z))) {
 				if (entity instanceof LivingEntity)
 					((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.NIGHT_VISION, (int) 60, (int) 1, (false), (false)));
 				if (entity instanceof LivingEntity)
 					((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.SPEED, (int) 60, (int) 2, (false), (false)));
 				entity.extinguish();
 			} else {
-				if (world.getWorldInfo().getDayTime() >= 12000) {
+				if (world.getWorldInfo().getDayTime() % 24000L >= 12000) {
 					if (entity instanceof LivingEntity)
 						((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.NIGHT_VISION, (int) 60, (int) 1, (false), (false)));
 					if (entity instanceof LivingEntity)
