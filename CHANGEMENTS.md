@@ -1720,3 +1720,11 @@ Après trois essais, versions validées (générées par `outils/grand_nord/fabr
   effets d'armures et de robe, pomme macabre, potion playa, autres rochers médicaux.
 - **Elfes** : confirmé, ils n'apparaissent plus dans le monde normal depuis la PR #164.
 - **Minuteurs MCreator** : vérifié, il n'en reste plus (les 22 derniers sont passés sur `Differe` le 19 décembre).
+## Vampires (lot 1) : la cour d'Arkhangrad
+
+- **7 nobles vampires** du roman de Brunelia, modelés d'après leurs portraits, aux tailles de leur fiche : **Sanguina** (Reine des Vampires et Régente), **Maximilien de Bloodworth** (chambellan), **Duchesse Vermilia Noctivagant** (Arts obscurs), **Lyssandra Voilesang** (Rituels et Sacrifices), **Comte Mordred Noir-de-Nocturn** (Finances sombres), **Comtesse Ravena Mortefaille**, **Lady Lilispera** (diplomate, avec son ombrelle). Yeux lumineux, robes et capes en cloche.
+- Nouvel onglet « Cour d'Arkhangrad » avec leurs œufs. Pas encore d'apparition naturelle (ils auront leur château).
+- **Nobles, pas sauvages** : ils ne lancent jamais le combat. Clic droit : révérence et une réplique dans le chat. Frapper l'un d'eux met toute la cour (32 blocs) contre toi.
+- Leurs griffes volent un peu de vie. **Magie du sang** (toutes les 8 à 10 s en combat) : Sanguina, Marée de sang (saigne tout à 6 blocs, se soigne, régénère la cour) ; Maximilien, Ordre de la cour (force et résistance aux nobles) ; Vermilia relève 2 squelettes pour 30 s et aveugle ; Lyssandra, Saignée (flétrissure, elle boit) ; Mordred, Dette de sang (faim et faiblesse, absorption pour lui) ; Ravena se change en nuée de chauves-souris et réapparaît dans ton dos ; Lilispera, Charme (la cible titube, un monstre oublie sa cible).
+- **Au soleil** à ciel ouvert, ils faiblissent (faiblesse et lenteur, petite fumée), sauf Lilispera sous son ombrelle.
+- Guide : nouveau chapitre « Cour d'Arkhangrad ». Modèles : `outils/vampires/fabriquer.py`, aperçus : `outils/vampires/voir.py`.
