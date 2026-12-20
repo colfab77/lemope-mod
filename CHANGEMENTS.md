@@ -1692,3 +1692,16 @@ Nouveaux modèles, textures et animations (générés par `outils/grand_nord/fab
   Quand il attend sur du sable sans cible, il s'enfouit : seuls les yeux et les narines dépassent.
 - **Mini yéti** : refait comme un petit du Grand Yéti (même fourrure, peau bleu nuit, petites cornes de glace, trois cristaux). 0,9 × 1,6.
 Aperçus : `apercus/grand_nord/` dans les fichiers du projet.
+
+## Pingouin, abominotouffe et mini yéti refaits d'après la description du propriétaire (20 décembre)
+Après trois essais, versions validées (générées par `outils/grand_nord/fabriquer.py`) :
+- **Pingouin** : grand comme un manchot empereur (0,8 × 1,9), élancé, très coloré (dos bleu nuit, bandes turquoise,
+  gorge et joues dorées), énorme crête de plumes rouges en éventail, longues aigrettes dorées, collerette, cape de plumes
+  et longue traîne jusqu'au sol. Gros bec qui s'ouvre en **4 pétales** pleins de dents quand il chasse ; nage en torpille.
+- **Bébé pingouin** : duvet gris clair, masque blanc, gros yeux, petite houppe rouge (le propriétaire hésite à le garder).
+- **Abominotouffe** : entre la vache laineuse et le bison, cubique et massive (1,7 × 2,3), tête basse sombre,
+  **cornes de bélier enroulées**, longues franges. **Tondue** : coupe « caniche » (crinière gardée sur le garrot, le cou
+  et la tête, corps en laine courte). **Petit** : veau rond aux bourgeons de cornes.
+- **Mini yéti** : une autre espèce que le Grand Yéti. Petit cyclope à l'œil rouge, gueule presque toujours ouverte,
+  très grandes oreilles de lapin, pas de bras, petites pattes, piquants de hérisson, longue queue-main à trois griffes
+  qui frappe par-dessus sa tête (0,7 × 1,2).

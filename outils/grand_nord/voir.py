@@ -34,3 +34,19 @@ def planche(dossier, nom, entrees, larg=520, haut=520):
     f = os.path.join(dossier, nom + '.png')
     o.save(f)
     print('->', f)
+
+
+def planche2(dossier, nom, entrees, larg=420, haut=460):
+    """Comme planche, mais entrees : [(titre, modele, fonction de teinte, pose, yaw, pitch)]."""
+    o = Image.new('RGB', (larg * len(entrees), haut), FOND)
+    for i, (t, m, tein, pose, yaw, pitch) in enumerate(entrees):
+        W, H, pl = dense2.pack(m, D=2)
+        tein()
+        img, gl = texture.paint(m, W, H, pl)
+        q = [(v, uv, 0) for v, uv, c in geo.world_quads(m, pose)]
+        im = render(q, [img], (larg, haut), yaw, pitch, glow_textures=[gl], bg=FOND)[0]
+        ImageDraw.Draw(im).text((14, 10), t, fill=(220, 230, 245), font=police(20))
+        o.paste(im, (i * larg, 0))
+    f = os.path.join(dossier, nom + '.png')
+    o.save(f)
+    print('->', f)

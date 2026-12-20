@@ -4,7 +4,7 @@ import nord  # noqa: F401
 from anims import anim
 import anim_smilodon as AS
 
-SIDED = AS.SIDED + ('aile', 'aile2', 'oeil', 'patte', 'bec_cote')
+SIDED = AS.SIDED + ('aile', 'aile2', 'oeil', 'patte', 'bec_cote', 'oreille2')
 
 
 def a(length, loop, bones):
@@ -142,3 +142,57 @@ def pingouin(bebe=False):
         'bec_bas': {'rot': {0: (0, 0, 0), 1.4: (-20, 0, 0)}},
     })
     return A
+
+
+def mini_yeti():
+    """Mini yeti (version 3) : gueule presque toujours ouverte, sautille sur ses petites pattes,
+    la queue-main fouette par-dessus la tete pour frapper."""
+    A = {}
+    A['idle'] = a(3.0, True, {
+        'machoire': {'rot': {0: (-18, 0, 0), 1.0: (-26, 0, 0), 1.2: (-6, 0, 0), 1.35: (-30, 0, 0), 2.2: (-18, 0, 0), 3.0: (-18, 0, 0)}},
+        'corps': {'pos': {0: (0, 0, 0), 1.5: (0, -0.3, 0), 3.0: (0, 0, 0)}},
+        'oreille': {'rot': {0: (0, 0, 0), 0.6: (-8, 0, 6), 1.5: (0, 0, 0), 2.4: (6, 0, -4), 3.0: (0, 0, 0)}},
+        'oreille2': {'rot': {0: (0, 0, 0), 0.8: (-12, 0, 0), 1.8: (6, 0, 0), 3.0: (0, 0, 0)}},
+        'queue1': {'rot': {0: (0, 10, 0), 1.5: (0, -10, 0), 3.0: (0, 10, 0)}},
+        'queue3': {'rot': {0: (0, 0, 0), 1.5: (10, 0, 0), 3.0: (0, 0, 0)}},
+        'queue4': {'rot': {0: (0, 0, 0), 0.75: (0, 20, 0), 2.25: (0, -20, 0), 3.0: (0, 0, 0)}},
+    })
+    pas = {
+        'corps': {'pos': {0: (0, 0, 0), 0.15: (0, 1.2, 0), 0.3: (0, 0, 0), 0.45: (0, 1.2, 0), 0.6: (0, 0, 0)},
+                  'rot': {0: (0, 0, 6), 0.3: (0, 0, -6), 0.6: (0, 0, 6)}},
+        'patte': {'rot': {0: (30, 0, 0), 0.3: (-30, 0, 0), 0.6: (30, 0, 0)}, 'rot_r': {0: (-30, 0, 0), 0.3: (30, 0, 0), 0.6: (-30, 0, 0)}},
+        'machoire': {'rot': {0: (-20, 0, 0), 0.3: (-28, 0, 0), 0.6: (-20, 0, 0)}},
+        'oreille': {'rot': {0: (10, 0, 0), 0.15: (-6, 0, 0), 0.3: (10, 0, 0), 0.45: (-6, 0, 0), 0.6: (10, 0, 0)}},
+        'queue1': {'rot': {0: (0, 14, 0), 0.3: (0, -14, 0), 0.6: (0, 14, 0)}},
+    }
+    A['walk'] = a(0.6, True, pas)
+    A['sprint'] = _vitesse(A['walk'], 1.6)
+    A['swim'] = _vitesse(A['walk'], 0.7)
+    A['sneak'] = _fusion(_vitesse(A['walk'], 0.5), a(1.2, True, {'corps': {'pos': {0: (0, -1.0, 0)}}, 'oreille': {'rot': {0: (40, 0, 0)}}}))
+    # attaque : la queue passe par-dessus la tete et frappe devant, la gueule s'ouvre en grand
+    A['attack'] = a(0.8, False, {
+        'queue1': {'rot': {0: (0, 0, 0), 0.25: (-40, 0, 0), 0.45: (-100, 0, 0), 0.8: (0, 0, 0)}},
+        'queue2': {'rot': {0: (0, 0, 0), 0.25: (10, 0, 0), 0.45: (40, 0, 0), 0.8: (0, 0, 0)}},
+        'queue3': {'rot': {0: (0, 0, 0), 0.25: (10, 0, 0), 0.45: (40, 0, 0), 0.8: (0, 0, 0)}},
+        'queue4': {'rot': {0: (0, 0, 0), 0.45: (40, 0, 0), 0.8: (0, 0, 0)}},
+        'machoire': {'rot': {0: (-20, 0, 0), 0.3: (-50, 0, 0), 0.5: (-5, 0, 0), 0.8: (-20, 0, 0)}},
+        'corps': {'rot': {0: (0, 0, 0), 0.3: (-8, 0, 0), 0.5: (10, 0, 0), 0.8: (0, 0, 0)}},
+        'oreille': {'rot': {0: (0, 0, 0), 0.3: (30, 0, -10), 0.8: (0, 0, 0)}},
+    })
+    A['death'] = a(1.2, 'hold', {
+        'corps': {'rot': {0: (0, 0, 0), 0.7: (0, 0, 90)}, 'pos': {0: (0, 0, 0), 0.7: (0, -2.0, 0)}},
+        'machoire': {'rot': {0: (-20, 0, 0), 1.2: (-40, 0, 0)}},
+        'oreille': {'rot': {0: (0, 0, 0), 1.2: (40, 0, 30)}},
+        'queue1': {'rot': {0: (0, 0, 0), 1.2: (20, 0, 0)}},
+    })
+    return A
+
+
+def _vitesse(an, f):
+    an = copy.deepcopy(an)
+    an['animation_length'] = round(an['animation_length'] / f, 3)
+    for ch in an['bones'].values():
+        for cle in ('rotation', 'position'):
+            if cle in ch:
+                ch[cle] = {'%.2f' % (float(t) / f): v for t, v in ch[cle].items()}
+    return an
