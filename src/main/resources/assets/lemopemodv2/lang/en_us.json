@@ -1441,5 +1441,15 @@
   "item.lemopemodv2.oeuf_dragon_vouivre": "Œuf de Vouivre",
   "item.lemopemodv2.oeuf_dragon_wyverne": "Œuf de Wyverne d'orage",
   "item.lemopemodv2.oeuf_dragon_dore": "Œuf de Dragon de Sable",
-  "item.lemopemodv2.oeuf_dragon_simoun": "Œuf de Simoun"
+  "item.lemopemodv2.oeuf_dragon_simoun": "Œuf de Simoun",
+  "itemGroup.tabgrande_guilde": "Grande Guilde",
+  "item.lemopemodv2.piece_cuivre": "Pièce de cuivre",
+  "item.lemopemodv2.piece_argent": "Pièce d'argent",
+  "item.lemopemodv2.piece_or": "Pièce d'or",
+  "item.lemopemodv2.piece_mithril": "Pièce de mithril",
+  "item.lemopemodv2.carte_aventurier": "Carte d'aventurier",
+  "block.lemopemodv2.tableau_quetes": "Tableau des quêtes",
+  "block.lemopemodv2.hotel_de_ville": "Hôtel de ville",
+  "entity.lemopemodv2.maitresse_guilde": "Maîtresse de guilde",
+  "item.lemopemodv2.maitresse_guilde_spawn_egg": "Œuf : maîtresse de guilde"
 }

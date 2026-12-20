@@ -5,6 +5,11 @@ name: Essai visuel des sorts
 # Tres lourd : seulement a la main (onglet Actions, « Run workflow », choisir la branche).
 on:
   workflow_dispatch:
+    inputs:
+      sorts:
+        description: "Sorts a essayer (separes par des virgules), vide = tous, ou « guilde » pour la Grande Guilde"
+        required: false
+        default: ''
 
 jobs:
   essai:
@@ -46,7 +51,7 @@ jobs:
           Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
           export DISPLAY=:99
           sleep 2
-          (timeout 2400 gradle runClient --no-daemon -Pessai=1 > client.log 2>&1; echo "client fini $?" >> client.log) &
+          (timeout 2400 gradle runClient --no-daemon -Pessai=1 -Psorts="${{ github.event.inputs.sorts }}" > client.log 2>&1; echo "client fini $?" >> client.log) &
           for i in $(seq 1 800); do grep -q 'ESSAI FIN\|client fini' client.log && break; grep -q 'Minecraft Crash Report\|has crashed' client.log && break; sleep 3; done
           sleep 10
           grep -A40 "Minecraft Crash Report\|Rendering entity in world" client.log | head -120 || true

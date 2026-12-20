@@ -174,6 +174,8 @@ public final class QuetesClient {
 				return Theme.ALCHIMIE;
 			case "vide" :
 				return Theme.VIDE;
+			case "guilde" :
+				return Theme.GUILDE;
 			default :
 				return Theme.TORTUES;
 		}

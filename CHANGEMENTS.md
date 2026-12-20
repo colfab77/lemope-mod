@@ -1720,3 +1720,24 @@ Après trois essais, versions validées (générées par `outils/grand_nord/fabr
   effets d'armures et de robe, pomme macabre, potion playa, autres rochers médicaux.
 - **Elfes** : confirmé, ils n'apparaissent plus dans le monde normal depuis la PR #164.
 - **Minuteurs MCreator** : vérifié, il n'en reste plus (les 22 derniers sont passés sur `Differe` le 19 décembre).
+
+## La Grande Guilde et la cité du joueur : première tranche (20 décembre)
+- **Carte d'aventurier** (2 papiers, 1 cuir, 1 lingot de cuivre). Clic droit : ta carte (rang, points de guilde,
+  quêtes faites, bourse, cité). Accroupi + clic droit : voyage vers la **Grande Guilde**, et retour à l'endroit de départ.
+- **La Grande Guilde** : une nouvelle dimension de poche, « hors du temps » (toujours midi, aucun monstre, ni faim
+  ni blessure qui dure, rien ne se casse). Une salle provisoire est construite au premier passage : comptoir de la
+  **maîtresse de guilde**, **tableau des quêtes**, tables, coin des trophées, bibliothèque.
+- **Rangs F, E, D, C, B, A, S, SS+** : on monte avec les points des quêtes de guilde (E à 60, D à 200). Les rangs
+  au-dessus de D viendront plus tard (donjon, butin rapporté).
+- **Tableau des quêtes** : 17 affiches classées par rang, des orties (F) au Dragon squelette royal (SS+). On prend
+  celles de son rang et du rang au-dessus. Elles se rendent à la maîtresse de guilde (pièces, points, expérience).
+- **Pièces** de cuivre, d'argent, d'or et de mithril (10 pour 1). Clic droit : échanger 10 pièces contre 1 du métal
+  suivant ; accroupi : casser 1 pièce en 10.
+- **Hôtel de ville et territoire** : au rang E, l'affiche « Fonder sa cité » donne l'hôtel de ville. Posé dans
+  Arcanum Mortem, il fonde la cité (une par joueur) et un territoire carré où personne d'autre ne peut casser ni
+  poser de blocs. Clic droit : la fenêtre de la cité, les frontières dorées, et le passage à l'âge suivant contre des
+  pièces (6 âges : Fondation 65×65 blocs, Village, Bourg, Ville, Royaume, Empire 257×257).
+- Nouveau chapitre « La Grande Guilde » dans le guide. Commandes (op) : `/guilde aller`, `/guilde points <n>`,
+  `/guilde rang <0-7>`, `/guilde reset`, `/guilde reconstruire`.
+- Provisoire : l'apparence de la maîtresse de guilde (corps de joueur) et la salle (construite par le code), en attendant
+  le personnage et le bâtiment choisis par colfab77.

@@ -171,6 +171,8 @@ public final class QuetesServeur {
 		for (String r : q.requis)
 			if (!finie(p, r))
 				return false;
+		if (!q.rang.isEmpty() && !net.mcreator.lemopemod.guilde.Guilde.peutPrendre(p, q.rang))
+			return false;
 		Lemopemodv2ModVariables.PlayerVariables vars = Lemopemodv2ModVariables.pv(p);
 		if (q.tribuRequise && !vars.afiliation_tortue)
 			return false;
@@ -367,6 +369,11 @@ public final class QuetesServeur {
 
 	// ---------------------------------------------------------------- dialogue
 
+	/** Parler a un PNJ sans etre accroupi (maitresse de guilde). */
+	public static void parler(ServerPlayerEntity p, Entity pnj) {
+		parler(p, pnj, idDe(pnj));
+	}
+
 	private static void parler(ServerPlayerEntity p, Entity pnj, String id) {
 		// 1. objectifs "aller parler a ..."
 		Quete parlee = null;
@@ -459,6 +466,8 @@ public final class QuetesServeur {
 		d.putString("faction", q.faction);
 		d.putString("resume", q.resume);
 		d.putString("nom", q.nomPnj);
+		d.putString("rang", q.rang);
+		d.putInt("pg", q.pointsGuilde);
 		d.putString("pnjId", q.rendu().isEmpty() ? "" : q.rendu().get(0));
 		boolean act = active(p, q.id);
 		int[] pr = act ? progres(p, q) : new int[q.objectifs.size()];
@@ -489,6 +498,41 @@ public final class QuetesServeur {
 		if (act && p instanceof ServerPlayerEntity)
 			cible((ServerPlayerEntity) p, q, d);
 		return d;
+	}
+
+	/** Etat d'une affiche du tableau pour ce joueur. */
+	public static final int AFFICHE_LIBRE = 0, AFFICHE_EN_COURS = 1, AFFICHE_RANG = 2, AFFICHE_DEMAIN = 3, AFFICHE_FAITE = 4, AFFICHE_INSCRIPTION = 5;
+
+	/** Le tableau des quetes de la Grande Guilde : toutes les affiches, du rang F au rang SS+. */
+	public static void envoyerTableau(ServerPlayerEntity p) {
+		CompoundNBT d = new CompoundNBT();
+		ListNBT l = new ListNBT();
+		List<Quete> affiches = new ArrayList<>();
+		for (Quete q : QueteRegistre.liste())
+			if (q.tableau)
+				affiches.add(q);
+		affiches.sort((a, b) -> net.mcreator.lemopemod.guilde.Guilde.indexRang(a.rang) - net.mcreator.lemopemod.guilde.Guilde.indexRang(b.rang));
+		for (Quete q : affiches) {
+			CompoundNBT c = decrire(p, q);
+			int etat;
+			if (active(p, q.id))
+				etat = AFFICHE_EN_COURS;
+			else if (disponible(p, q))
+				etat = AFFICHE_LIBRE;
+			else if (finie(p, q.id) && !q.repetable)
+				etat = AFFICHE_FAITE;
+			else if (!q.rang.isEmpty() && !net.mcreator.lemopemod.guilde.Guilde.peutPrendre(p, q.rang))
+				etat = AFFICHE_RANG;
+			else if (finie(p, q.id) && q.repetable)
+				etat = AFFICHE_DEMAIN;
+			else
+				etat = AFFICHE_INSCRIPTION;
+			c.putInt("etat", etat);
+			l.add(c);
+		}
+		d.put("affiches", l);
+		d.putString("rangJoueur", net.mcreator.lemopemod.guilde.Guilde.rang(p));
+		net.mcreator.lemopemod.guilde.GuildeReseau.envoyer(p, net.mcreator.lemopemod.guilde.GuildeReseau.TABLEAU, d);
 	}
 
 	public static void synchroniser(ServerPlayerEntity p) {
@@ -553,11 +597,20 @@ public final class QuetesServeur {
 		boolean proche = pnj != null && pnj.isAlive() && p.getDistanceSq(pnj) < 12 * 12;
 		switch (action) {
 			case QuetesReseau.ACCEPTER :
+				// affiche prise au tableau des quetes de la Grande Guilde
+				if (entite < 0 && q.tableau && net.mcreator.lemopemod.guilde.TableauQuetesBlock.procheDe(p) && disponible(p, q)) {
+					commencer(p, q);
+					envoyerTableau(p);
+					break;
+				}
 				if (proche && q.pnj.contains(idDe(pnj)) && disponible(p, q)) {
 					racine(p).getCompound("donneurs").putUniqueId(q.id, pnj.getUniqueID());
 					racine(p).getCompound("positions").putIntArray(q.id, new int[]{(int) pnj.getPosX(), (int) pnj.getPosY(), (int) pnj.getPosZ()});
 					racine(p).getCompound("dims").putString(q.id, p.world.getDimensionKey().getLocation().toString());
 					commencer(p, q);
+					// une quete sans objectif (accueil) est rendue tout de suite
+					if (q.objectifs.isEmpty() && bonReceveur(p, q, pnj))
+						terminer(p, q);
 				}
 				break;
 			case QuetesReseau.RENDRE :
@@ -629,6 +682,8 @@ public final class QuetesServeur {
 		}
 		if (q.xp > 0)
 			p.giveExperiencePoints(q.xp);
+		if (q.pointsGuilde > 0)
+			net.mcreator.lemopemod.guilde.Guilde.ajouterPoints(p, q.pointsGuilde);
 		if (q.reputation > 0) {
 			if (Lemopemodv2ModVariables.pv(p).afiliation_tortue)
 				ReputationTortue.ajouterPoints(p, q.reputation);

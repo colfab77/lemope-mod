@@ -30,7 +30,7 @@ public final class EssaiVisuel {
 	private EssaiVisuel() {
 	}
 
-	private static boolean lance, pret;
+	private static boolean lance, pret, guilde;
 	private static int attente, etape, tic;
 	private static final List<Sort> SORTS = new ArrayList<>();
 	private static final int DUREE = 66;
@@ -39,6 +39,14 @@ public final class EssaiVisuel {
 		if (!"1".equals(System.getProperty("lemope.essai")))
 			return;
 		String liste = System.getProperty("lemope.essai.sorts", "");
+		if ("guilde".equals(liste)) {
+			// essai de la Grande Guilde (salle, tableau, carte, cite) au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiGuilde.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de la guilde");
+			return;
+		}
 		for (Sort s : Sort.TOUS)
 			if (liste.isEmpty() || (("," + liste + ",").contains("," + s.name().toLowerCase() + ",")))
 				SORTS.add(s);
@@ -46,7 +54,7 @@ public final class EssaiVisuel {
 		log("essai visuel actif : " + SORTS.size() + " sorts");
 	}
 
-	private static void log(String m) {
+	static void log(String m) {
 		org.apache.logging.log4j.LogManager.getLogger("lemope-essai").info("ESSAI " + m);
 	}
 
@@ -74,11 +82,11 @@ public final class EssaiVisuel {
 		}
 	}
 
-	private static void cmd(IntegratedServer s, String c) {
+	static void cmd(IntegratedServer s, String c) {
 		s.execute(() -> s.getCommandManager().handleCommand(s.getCommandSource(), c));
 	}
 
-	private static void capture(Minecraft mc, String nom) {
+	static void capture(Minecraft mc, String nom) {
 		ScreenShotHelper.saveScreenshot(mc.gameDir, nom + ".png", mc.getMainWindow().getFramebufferWidth(), mc.getMainWindow().getFramebufferHeight(),
 				mc.getFramebuffer(), m -> {
 				});
@@ -97,6 +105,8 @@ public final class EssaiVisuel {
 			}
 			return;
 		}
+		if (guilde)
+			return;
 		IntegratedServer s = mc.getIntegratedServer();
 		if (mc.player == null || mc.world == null || s == null)
 			return;

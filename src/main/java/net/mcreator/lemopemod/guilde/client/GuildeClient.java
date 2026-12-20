@@ -1,0 +1,48 @@
+package net.mcreator.lemopemod.guilde.client;
+
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.client.renderer.RenderTypeLookup;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.quete.client.TableauScreen;
+import net.mcreator.lemopemod.guilde.GuildeReseau;
+import net.mcreator.lemopemod.guilde.GuildeModule;
+
+/** Cote joueur : ouverture des fenetres de la guilde et rendu de la maitresse de guilde. */
+@OnlyIn(Dist.CLIENT)
+public final class GuildeClient {
+	private GuildeClient() {
+	}
+
+	public static void recevoir(int type, CompoundNBT data) {
+		Minecraft mc = Minecraft.getInstance();
+		if (type == GuildeReseau.CARTE)
+			mc.displayGuiScreen(new CarteScreen(data));
+		else if (type == GuildeReseau.CITE)
+			mc.displayGuiScreen(new CiteScreen(data));
+		else if (type == GuildeReseau.TABLEAU) {
+			if (mc.currentScreen instanceof TableauScreen)
+				((TableauScreen) mc.currentScreen).actualiser(data);
+			else
+				mc.displayGuiScreen(new TableauScreen(data));
+		}
+	}
+
+	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+	public static class Enregistrement {
+		@SubscribeEvent
+		public static void rendus(final FMLClientSetupEvent event) {
+			RenderingRegistry.registerEntityRenderingHandler(GuildeModule.maitresse, MaitresseRendu::new);
+			RenderTypeLookup.setRenderLayer(GuildeModule.tableau, RenderType.getCutout());
+			RenderTypeLookup.setRenderLayer(GuildeModule.hotel, RenderType.getCutout());
+		}
+	}
+}

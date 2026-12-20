@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "lemopemodv2:coopperingot"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:carte_aventurier",
+    "count": 1
+  }
+}

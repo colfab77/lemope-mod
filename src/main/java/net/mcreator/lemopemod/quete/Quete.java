@@ -45,6 +45,13 @@ public final class Quete {
 	public int xp = 0;
 	public double reputation = 0;
 
+	/** Quetes de la Grande Guilde : rang de l'affiche (F, E, D, C, B, A, S, SS+), vide = quete ordinaire. */
+	public String rang = "";
+	/** Vrai : la quete se prend au tableau des quetes (pas aupres d'un PNJ). */
+	public boolean tableau = false;
+	/** Points de guilde gagnes en rendant la quete (font monter le rang de la carte d'aventurier). */
+	public int pointsGuilde = 0;
+
 	public static final class Objectif {
 		public String type = TUER;
 		/** Mobs a tuer, objets a apporter (un seul suffit, ils comptent ensemble) ou PNJ a qui parler. */
@@ -76,6 +83,8 @@ public final class Quete {
 		q.repetable = o.has("repetable") && o.get("repetable").getAsBoolean();
 		if (o.has("delai_jours"))
 			q.delai = (long) (o.get("delai_jours").getAsDouble() * 24000);
+		q.rang = texte(o, "rang", "").toUpperCase();
+		q.tableau = o.has("tableau") && o.get("tableau").getAsBoolean();
 		liste(o, "dialogue_debut", q.dialogueDebut);
 		liste(o, "dialogue_attente", q.dialogueAttente);
 		liste(o, "dialogue_fin", q.dialogueFin);
@@ -114,6 +123,7 @@ public final class Quete {
 			}
 			q.xp = r.has("xp") ? r.get("xp").getAsInt() : 0;
 			q.reputation = r.has("reputation_tortue") ? r.get("reputation_tortue").getAsDouble() : 0;
+			q.pointsGuilde = r.has("points_guilde") ? r.get("points_guilde").getAsInt() : 0;
 		}
 		return q;
 	}
