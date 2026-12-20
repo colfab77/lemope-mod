@@ -36,7 +36,7 @@ public final class EssaiGuilde {
 			{500, new String[]{"gamemode creative @a", "fill -3 99 -3 3 99 3 minecraft:grass_block", "setblock 0 100 0 lemopemodv2:hotel_de_ville",
 					"execute as @a at @s run tp @s 0.5 100 3.5 180 20", "give @a lemopemodv2:piece_or 3", "execute as @a run guilde cite 0 100 0"}, "g09_cite_ecran"},
 			{560, new String[]{"execute as @a at @s run tp @s 0.5 100 3.5 180 25"}, "g10_hotel_de_ville"},
-			{600, new String[]{"gamemode spectator @a", "execute as @a at @s run tp @s 30.5 101 30.5 135 10", "execute as @a run guilde frontieres"}, "g11_frontieres"},
+			{600, new String[]{"gamemode spectator @a", "execute as @a at @s run tp @s 26.5 101 26.5 -45 10", "execute as @a run guilde frontieres"}, "g11_frontieres"},
 	};
 
 	@SubscribeEvent
