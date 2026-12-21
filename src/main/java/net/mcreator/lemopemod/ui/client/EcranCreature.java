@@ -161,8 +161,8 @@ public abstract class EcranCreature extends Screen {
 			if (ici)
 				LemopeUI.outline(ms, vx - 1, vy - 1, VIGNETTE + 2, VIGNETTE + 2, (t.accent & 0x00FFFFFF) | 0x80000000);
 			Decor.plaque(ms, vx, vy, VIGNETTE, VIGNETTE, ici ? t.accent : dessus ? t.frame : t.slotEdge, t.slotBg,
-					LemopeUI.mix(t.slotBg, t.accent, ici ? 0.45f : dessus ? 0.25f : 0.1f));
-			Decor.creature(e, vx + 2, vy + 2, VIGNETTE - 4, VIGNETTE - 4, zoom(), vx + 40, vy + 8);
+					LemopeUI.mix(t.slotBg, t.accent, ici ? 0.6f : dessus ? 0.5f : 0.35f));
+			Decor.creature(e, vx + 2, vy + 2, VIGNETTE - 4, VIGNETTE - 4, zoom() * 1.35f, vx + 40, vy + 8);
 			if (dessus)
 				survol = e.getDisplayName().getString() + "  " + (int) e.getHealth() + " / " + (int) e.getMaxHealth() + " PV";
 		}

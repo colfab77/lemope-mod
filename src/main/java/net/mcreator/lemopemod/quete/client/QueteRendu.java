@@ -45,12 +45,16 @@ final class QueteRendu {
 			CompoundNBT o = l.getCompound(i);
 			int c = o.getInt("c"), n = Math.max(1, o.getInt("n"));
 			boolean fait = c >= n;
-			// case
-			LemopeUI.rect(ms, x, yy + 1, 8, 8, 0xFF000000);
-			LemopeUI.rect(ms, x + 1, yy + 2, 6, 6, fait ? Theme.OR : t.slotBg);
-			if (fait)
-				LemopeUI.rect(ms, x + 2, yy + 3, 4, 4, Theme.OR_CLAIR);
-			int tx = x + 12;
+			boolean affiche = t == Theme.PARCHEMIN;
+			int tx = x;
+			if (!affiche) {
+				// case
+				LemopeUI.rect(ms, x, yy + 1, 8, 8, 0xFF000000);
+				LemopeUI.rect(ms, x + 1, yy + 2, 6, 6, fait ? Theme.OR : t.slotBg);
+				if (fait)
+					LemopeUI.rect(ms, x + 2, yy + 3, 4, 4, Theme.OR_CLAIR);
+				tx = x + 12;
+			}
 			ItemStack st = o.contains("objet") ? objet(o.getString("objet"), n) : ItemStack.EMPTY;
 			if (!st.isEmpty()) {
 				ms.push();
@@ -64,9 +68,13 @@ final class QueteRendu {
 			String compteur = c + "/" + n;
 			int cw = font.getStringWidth(compteur);
 			String texte = o.getString("t");
+			// sur une affiche, l'icone dit deja « apporter » : on garde la place pour le nom
+			if (affiche && !st.isEmpty() && texte.startsWith("Apporter ")) {
+				texte = texte.substring(9).replaceFirst("^(des |de la |du |de l'|un |une )", "");
+				texte = texte.substring(0, 1).toUpperCase() + texte.substring(1);
+			}
 			int maxw = w - (tx - x) - cw - (progression ? 36 : 6);
-			while (font.getStringWidth(texte) > maxw && texte.length() > 3)
-				texte = texte.substring(0, texte.length() - 4) + "...";
+			texte = LemopeUI.couper(font, texte, maxw);
 			font.drawString(ms, texte, tx, yy + 1, fait ? t.muted : t.text);
 			if (progression)
 				LemopeUI.bar(ms, x + w - cw - 34, yy + 3, 28, 4, (double) c / n, Theme.OR_CLAIR, Theme.OR, Theme.OR_SOMBRE, t.slotBg);

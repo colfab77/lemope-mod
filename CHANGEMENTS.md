@@ -1768,3 +1768,20 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   `/guilde rang <0-7>`, `/guilde reset`, `/guilde reconstruire`.
 - Provisoire : l'apparence de la maîtresse de guilde (corps de joueur) et la salle (construite par le code), en attendant
   le personnage et le bâtiment choisis par colfab77.
+
+## Les grands menus refaits (21 décembre)
+- **Nouvel habillage** : cadres ouvragés en métal avec gemmes, plaques de titre, icônes, propres à chaque univers
+  (or et bleu pour la guilde, bronze à griffes pour les dragons, argent lilas pour les papillons, cuivre et rouages
+  pour les compagnons). Image fabriquée par `outils/menus/fabriquer.py`, dessin commun dans `ui/client/Decor.java`.
+- **Bâton du Dompteur, Bâton du Papillonnier et Ligavox** ont maintenant la même présentation : la créature en 3D, sa vie
+  et son état à gauche, les ordres en cartes avec icône à droite, l'explication de la carte survolée en dessous. En bas,
+  une vignette par créature : un clic passe de l'une à l'autre (molette ou flèches du clavier aussi).
+- **Papillons** : le menu montre l'espèce, le bienfait en selle et le pouvoir (touche R). « Sacoches » est grisé s'il
+  n'en porte pas.
+- **Compagnons** : deux onglets, « Ordres » (attitude, ce qu'elle fait en ce moment, tâche à annuler, actions) et
+  « Aptitudes » (points à placer). Jauges de vie et d'expérience.
+- **Tableau des quêtes** : affiches de parchemin clouées sur du bois, avec un sceau de cire de la couleur du rang, l'objet
+  demandé et l'état (en cours, faite, verrouillée). Filtre par rang en haut, progression vers le rang suivant, et
+  l'affiche choisie en grand à droite.
+- La carte d'aventurier et la fenêtre de la cité prennent le même cadre.
+- Essai visuel : `sorts=menus` ouvre et photographie tous ces menus.

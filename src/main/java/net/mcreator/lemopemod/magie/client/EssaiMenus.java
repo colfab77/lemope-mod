@@ -120,6 +120,10 @@ public final class EssaiMenus {
 				EssaiVisuel.capture(mc, "m05_aptitudes_a");
 				mc.displayGuiScreen(null);
 				EssaiVisuel.cmd(s, "execute as @a run guilde points 70");
+				EssaiVisuel.cmd(s, "execute as @a run quetes commencer guilde_orties");
+				// inscrit a la guilde
+				s.execute(() -> s.getPlayerList().getPlayers().get(0).getPersistentData().getCompound("PlayerPersisted").getCompound("lemope_quetes")
+						.getCompound("finies").putBoolean("guilde_bienvenue", true));
 				EssaiVisuel.cmd(s, "execute as @a run guilde tableau");
 				break;
 			case 340 :
@@ -129,19 +133,23 @@ public final class EssaiMenus {
 				break;
 			case 360 :
 				EssaiVisuel.capture(mc, "m07_affiche_a");
+				clic(mc, -40, 80);
+				break;
+			case 380 :
+				EssaiVisuel.capture(mc, "m08_cite_a");
 				if (mc.currentScreen != null)
 					for (int i = 0; i < 9; i++)
 						mc.currentScreen.mouseScrolled(0, 0, -1);
 				break;
-			case 380 :
-				EssaiVisuel.capture(mc, "m08_tableau_bas_a");
+			case 395 :
+				EssaiVisuel.capture(mc, "m09_tableau_bas_a");
 				mc.displayGuiScreen(null);
 				EssaiVisuel.cmd(s, "execute as @a run guilde carte");
 				break;
-			case 410 :
-				EssaiVisuel.capture(mc, "m09_carte_a");
+			case 420 :
+				EssaiVisuel.capture(mc, "m10_carte_a");
 				break;
-			case 430 :
+			case 440 :
 				EssaiVisuel.log("FIN");
 				mc.shutdown();
 				break;

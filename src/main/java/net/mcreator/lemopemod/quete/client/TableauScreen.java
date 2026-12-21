@@ -185,7 +185,7 @@ public class TableauScreen extends Screen {
 			case QuetesServeur.AFFICHE_FAITE :
 				return "Quête accomplie.";
 			case QuetesServeur.AFFICHE_INSCRIPTION :
-				return "Inscris-toi d'abord auprès de la maîtresse de guilde.";
+				return "Inscris-toi chez la maîtresse de guilde.";
 			default :
 				return "";
 		}
@@ -225,14 +225,14 @@ public class TableauScreen extends Screen {
 		LemopeUI.rect(ms, ax + 2, ay + 3, AW - 2, AH - 2, 0x70000000);
 		if (choisie)
 			LemopeUI.outline(ms, ax - 1, ay - 1, AW + 2, AH + 2, Theme.OR_CLAIR);
-		Decor.parchemin(ms, ax, ay, AW, AH, terne ? 0xFF8E8A86 : choisie || survol ? 0xFFFFFFFF : 0xFFE9E2D8);
+		Decor.parchemin(ms, ax, ay, AW, AH, terne ? 0xFFB4ACA2 : choisie || survol ? 0xFFFFFFFF : 0xFFE9E2D8);
 		sujet(ms, q, ax + 5, ay + 4);
 		int c = Guilde.COULEURS[Guilde.indexRang(q.getString("rang"))];
 		Decor.sceau(ms, font, q.getString("rang"), ax + 13, ay + 28, 18, terne ? LemopeUI.mix(c, 0xFF555555, 0.55f) : c);
 		List<String> l = LemopeUI.wrap(font, q.getString("titre"), AW - 32);
 		int n = Math.min(3, l.size()), ty = ay + 2 + (AH - n * 10) / 2;
 		for (int i = 0; i < n; i++)
-			font.drawString(ms, LemopeUI.couper(font, l.get(i), AW - 28), ax + 25, ty + i * 10, terne ? 0xFF3C3428 : ENCRE.text);
+			font.drawString(ms, LemopeUI.couper(font, l.get(i), AW - 28), ax + 25, ty + i * 10, terne ? 0xFF32281A : ENCRE.text);
 		Decor.clou(ms, ax + AW / 2, ay + 2);
 		Decor.Icone ic = etatIcone(e);
 		if (ic != null)
@@ -255,7 +255,8 @@ public class TableauScreen extends Screen {
 		dy += 5;
 		// place prise par le bas de l'affiche : objectifs, recompenses, bouton
 		int hObj = QueteRendu.hauteurObjectifs(q);
-		int bas = py + PH - 30, hBas = 11 + hObj + 23;
+		boolean entete = hObj < 40;
+		int bas = py + PH - 26, hBas = (entete ? 11 : 0) + hObj + 23;
 		for (String s : LemopeUI.wrap(font, q.getString("resume"), dw)) {
 			if (dy + 10 > bas - hBas)
 				break;
@@ -263,8 +264,10 @@ public class TableauScreen extends Screen {
 			dy += 10;
 		}
 		dy = Math.min(dy + 4, bas - hBas + 1);
-		font.drawString(ms, "Objectifs", dx, dy, ENCRE.muted);
-		dy += 11;
+		if (entete) {
+			font.drawString(ms, "Objectifs", dx, dy, ENCRE.muted);
+			dy += 11;
+		}
 		dy += QueteRendu.objectifs(ms, font, itemRenderer, q, dx, dy, dw, ENCRE, false, mx, my);
 		// recompenses : des cases, puis les points de guilde et l'experience
 		ListNBT l = q.getList("recomp", 10);
@@ -316,7 +319,7 @@ public class TableauScreen extends Screen {
 		// ---- ton rang et ta progression
 		int rang = Guilde.indexRang(d.getString("rangJoueur")), pts = d.getInt("points"), seuil = d.getInt("seuil"), base = d.getInt("seuilActuel");
 		Decor.sceau(ms, font, Guilde.RANGS[rang], x + PX + 10, y + 22, 22, Guilde.COULEURS[rang]);
-		font.drawStringWithShadow(ms, seuil > 0 ? "Ton rang : " + pts + " / " + seuil + " pts" : "Ton rang : " + pts + " pts", x + PX + 25, y + 13, Theme.OR_CLAIR);
+		font.drawStringWithShadow(ms, seuil > 0 ? "Ton rang : " + pts + " / " + seuil + " points" : "Ton rang : " + pts + " points", x + PX + 25, y + 13, Theme.OR_CLAIR);
 		LemopeUI.bar(ms, x + PX + 26, y + 25, 116, 4, seuil > 0 ? (pts - base) / (double) Math.max(1, seuil - base) : 1, Theme.OR_CLAIR, Theme.OR,
 				Theme.OR_SOMBRE, t.slotBg);
 		// ---- le tableau
