@@ -53,7 +53,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 public class HippodesableEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(1.4f, 1.4f)).build("hippodesable").setRegistryName("hippodesable");
+			.size(2.6f, 2.4f)).build("hippodesable").setRegistryName("hippodesable");
 
 	public HippodesableEntity(Lemopemodv2ModElements instance) {
 		super(instance, 1056);

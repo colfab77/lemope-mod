@@ -1785,3 +1785,36 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   l'affiche choisie en grand à droite.
 - La carte d'aventurier et la fenêtre de la cité prennent le même cadre.
 - Essai visuel : `sorts=menus` ouvre et photographie tous ces menus.
+
+## Retours en jeu sur les créatures (21 décembre)
+- **Volf** : les ailes étaient à l'envers (plumes devant) ; les plumes partent maintenant vers l'arrière.
+- **Loup licorne et Volf** : bien plus gros (loup 1,7 × 2,1 ; Volf 2,2 × 2,4) et **5 pelages** chacun, choisis au hasard
+  à l'apparition (toujours le même pour une bête) : loup neige, argent, crème, nuit et **aurore** (rare, environ 1 sur 25) ;
+  Volf anthracite, roux, acier, cendre et **sang** (rare).
+- **Hippo des sables** : refait en gros monstre anguleux (2,6 × 2,4, plus de 4 blocs de long) : blocs massifs, cuirasse de
+  plaques osseuses et pointes sur le dos, énorme gueule carrée à défenses, pattes en piliers. Il s'enfouit toujours dans le sable.
+- **Pingouin** : corps et tête en blocs anguleux au lieu de formes arrondies (plumes et bec en 4 pétales gardés).
+- **Abominotouffe** : le modèle d'origine revient (avec ses textures et animations d'origine), agrandi 1,6 fois
+  (le petit 1,4 fois). Le bug « l'œuf fait apparaître la version sans laine, la cisaille fait apparaître la laine » venait
+  de l'inversion des deux modèles : il disparaît avec le retour du modèle d'origine.
+- **Nouveau : le Yack** (ancienne version 3 de l'abominotouffe) : plus grand, poil long en plusieurs couches, cornes de
+  bélier écartées en diagonale pour bien les voir. À la cisaille il donne 2 à 4 blocs de laine et passe en version tondue ;
+  la toison repousse quand il broute (ou toute seule au bout d'un moment). Se reproduit avec la fleur de givre ou le blé ;
+  le petit est un yack en miniature. Apparaît dans les biomes froids du mod ; œuf dans l'onglet du clan kobold.
+
+## Aetheria : rayon d'autonomie triplé (retour du 21 décembre)
+
+- En attitude **Autonome**, elle peut s'éloigner jusqu'à **60 blocs** de toi (avant 20) : elle cherche du travail
+  autour d'elle, ramasse le butin et chasse dans cette zone. Au-delà, elle revient (et se téléporte au-delà de 72 blocs).
+## Murets des blocs des peuples sans texture (21 décembre)
+- Les 4 murets (briques naines, roche de nid, briques de neige, grès des dunes) s'affichaient sans texture : leur
+  fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
+  `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.
+
+## Bébé pingouin retiré (21 décembre)
+- Le bébé pingouin n'apparaît plus : plus d'apparition naturelle, son œuf n'est plus dans l'onglet créatures, et les
+  œufs de pingouin font maintenant éclore un **pingouin adulte**. La créature reste déclarée dans le code pour ne pas
+  abîmer les mondes existants, ce qui permet de la remettre facilement si besoin.
+## Cercle des offrandes : nouvelle pierre sculptée (retour du 21 décembre)
+
+- La pierre sculptée du cercle éveillé (à la place des briques sculptées) n'a plus la tache sombre du nœud : c'est un panneau de pierre claire sculpté d'une **fougère elfique en relief**, avec un cadre à biseau, quatre clous d'or vieilli et un peu de mousse. Les cercles déjà construits prennent la nouvelle texture tout seuls.

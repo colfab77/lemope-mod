@@ -97,6 +97,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public static final String[] AIDE_APTITUDES = {"+15 points de vie par rang", "+0,5 dégât par rang", "+1,5 défense par rang",
 			"frappe et court plus vite"};
 	public static final int RANG_MAX = 10;
+	/** Distance (blocs) a laquelle elle peut s'eloigner de son maitre en attitude autonome. */
+	public static final int RAYON_AUTONOME = 60;
 	/** Taches (montrees au Ligavox) : les metiers de la Memoire (BOIS, MINE, CHAMPS) ou un coffre a remplir. */
 	public static final int TACHE_COFFRE = 10;
 	public static final int NIVEAU_MAX = 30;

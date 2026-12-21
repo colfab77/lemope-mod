@@ -1557,5 +1557,7 @@
   "block.lemopemodv2.toile_tente_fennec_dalle": "Dalle en toile fennec",
   "block.lemopemodv2.toile_tente_fennec_tapis": "Tapis en toile fennec",
   "block.lemopemodv2.tapis_fennec": "Bloc de tapis fennec",
-  "block.lemopemodv2.tapis_fennec_tapis": "Tapis fennec"
+  "block.lemopemodv2.tapis_fennec_tapis": "Tapis fennec",
+  "entity.lemopemodv2.yack": "Yack",
+  "item.lemopemodv2.yack_spawn_egg": "Œuf d'apparition de Yack"
 }

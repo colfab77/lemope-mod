@@ -60,7 +60,7 @@ import java.util.Random;
 public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(1.6f, 1.9f)).build("volf").setRegistryName("volf");
+			.size(2.2f, 2.4f)).build("volf").setRegistryName("volf");
 
 	public VolfEntity(Lemopemodv2ModElements instance) {
 		super(instance, 171);

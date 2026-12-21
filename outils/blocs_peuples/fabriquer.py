@@ -438,7 +438,7 @@ def muret(i, t):
             a = {"model": m(i + suf), "uvlock": True}
             if y:
                 a["y"] = y
-            parts.append({"when": {f + "_wall": h}, "apply": a})
+            parts.append({"when": {f: h}, "apply": a})  # en 1.16 : north, east... (pas north_wall)
     etat(i, {"multipart": parts})
     objet(i, m(i + '_inventory'))
 

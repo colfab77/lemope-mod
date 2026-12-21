@@ -176,7 +176,7 @@ public class Cerveau extends Goal {
 		if (this.immobile >= 4) {
 			this.immobile = 0;
 			LivingEntity m = c.getOwner();
-			boolean versMaitre = m != null && (this.courante instanceof Actions.Suivre || c.getDistanceSq(m) > 24 * 24 && c.ordre() != Compagnon.TENIR
+			boolean versMaitre = m != null && (this.courante instanceof Actions.Suivre || c.getDistanceSq(m) > (c.ordre() == Compagnon.AUTONOME ? 72 * 72 : 24 * 24) && c.ordre() != Compagnon.TENIR
 					&& !c.aUneTache());
 			if (versMaitre)
 				c.teleporterPres(m.getPosition());
@@ -376,7 +376,7 @@ public class Cerveau extends Goal {
 		if (c.ticksExisted < this.prochaineChasse)
 			return null;
 		this.prochaineChasse = c.ticksExisted + 30;
-		List<AnimalEntity> l = c.world.getEntitiesWithinAABB(AnimalEntity.class, new AxisAlignedBB(centre).grow(14, 6, 14),
+		List<AnimalEntity> l = c.world.getEntitiesWithinAABB(AnimalEntity.class, new AxisAlignedBB(centre).grow(42, 8, 42),
 				a -> a.isAlive() && gibier(a) && !a.isChild() && !a.hasCustomName() && !(a instanceof TameableEntity));
 		AnimalEntity best = null;
 		double bd = Double.MAX_VALUE;

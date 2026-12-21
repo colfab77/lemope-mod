@@ -1,4 +1,5 @@
-"""Abominotouffe, version 3 (description du proprietaire, 20 decembre) :
+"""Yack (ancien abominotouffe version 3, renomme le 21 decembre : l'abominotouffe d'origine revient a cote).
+Version 3 (description du proprietaire, 20 decembre) :
 grosse bete entre la vache laineuse et le bison, assez cubique, plus grande que le joueur et massive,
 cornes torsadees enroulees comme un belier.  (Images de reference : grand boeuf blanc tres poilu, tete
 basse au visage sombre, bosse sur le garrot, longues franges, pattes sombres a sabots, queue touffue.)
@@ -31,7 +32,7 @@ def corne_belier(m, b, s, x, y, z, tours=1.15, R=5.2, ep=2.8):
         t = k / n
         a = math.radians(-60 + t * 360 * tours)          # angle autour de l'axe X (cote de la tete)
         r = R * (1 - 0.55 * t)
-        pts.append([s * (x + t * 3.4), y + math.cos(a) * r - R * 0.5, z + math.sin(a) * r * 1.0 + R * 0.8])
+        pts.append([s * (x + t * 8.0 + (1 - math.cos(a)) * 1.6), y + math.cos(a) * r - R * 0.5, z + math.sin(a) * r * 0.85 + R * 0.6])
     for k in range(n):
         p, q = pts[k], pts[k + 1]
         d = [q[i] - p[i] for i in range(3)]
@@ -52,11 +53,16 @@ def bete(m, laine=True):
         for s in (1, -1):
             for k in range(7):
                 z = -15 + k * 4.2
-                lame(m, c, P(s, 11.7, 12.5, z + 2), 4.6, 8.0 + (k % 2) * 1.6, 0.8, 'g_laine', rot=(180, 0, s * -6))
+                lame(m, c, P(s, 11.9, 12.5, z + 2), 4.8, 11.0 + (k % 2) * 1.6, 0.8, 'g_laine', rot=(180, 90, s * 6))
+            # poil de yack : trois couches de longues meches sur les flancs
+            for r, y in enumerate((31.0, 25.0, 19.0)):
+                for k in range(6):
+                    z = -14 + k * 5.0 + (r % 2) * 2.0
+                    lame(m, c, P(s, 12.0 + r * 0.4, y, z), 5.4, 9.0, 0.7, 'g_laine' if (k + r) % 2 else 'f_fur', rot=(180, 90, s * 10))
         for k in range(5):
             x = -9 + k * 4.5
-            lame(m, c, [x, 12.5, 14.2], 4.6, 7.0 + (k % 2), 0.8, 'g_laine', rot=(180, 0, 0))
-            lame(m, c, [x, 14.0, -16.4], 4.8, 10.0 + (k % 2) * 1.5, 0.8, 'g_laine', rot=(180, 0, 0))   # plastron
+            lame(m, c, [x, 12.5, 14.2], 4.6, 10.0 + (k % 2), 0.8, 'g_laine', rot=(180, 0, 0))
+            lame(m, c, [x, 16.0, -16.4], 4.8, 14.0 + (k % 2) * 1.5, 0.8, 'g_laine', rot=(180, 0, 0))   # plastron
         for k in range(4):                                                     # meches sur le dos
             lame(m, c, [-6 + k * 4, 35.6, -12 + k * 2], 4.0, 3.0, 0.8, 'f_fur_light', rot=(-60, 0, (k - 1.5) * 10))
     else:
@@ -85,7 +91,7 @@ def bete(m, laine=True):
         px, py, pz = P(s, 6.4, 17.0, -24.0)
         m.bone(o, h, [px, py, pz], [0, 0, s * -60])
         m.cube(o, [px - 1.4, py - 0.4, pz - 0.6], [2.8, 4.4, 1.2], 'f_fur_dark')
-        corne_belier(m, h, s, 5.6, 21.0, -24.0, R=7.4, ep=3.6)
+        corne_belier(m, h, s, 7.0, 21.0, -24.0, R=7.4, ep=3.6)
     # toupet de laine sur le front et barbe
     m.cube(h, [-6.5, 19, -29.6], [13, 4, 10], 'g_laine')
     for k in range(4):
@@ -112,7 +118,7 @@ def bete(m, laine=True):
 
 
 def build(variante='laine'):
-    m = Model('abominotouffe' + ('' if variante == 'laine' else '_' + variante))
+    m = Model('yack' + ('' if variante == 'laine' else '_' + variante))
     bete(m, laine=variante != 'tondu')
     if variante == 'petit':
         h = m.by_name['tete']
@@ -121,6 +127,9 @@ def build(variante='laine'):
             m.horn('tete', P(s, 5.0, 21.0, -24.0), [s, 0.6, 0.3], 2.4, 2.4, 'g_corne', parts=1)
         scale_bones(m, ['tete', 'machoire', 'oreille_l', 'oreille_r'], m.by_name['tete'].pivot, 1.35)
         scale_bones(m, [b.name for b in m.bones], [0, 0, 0], 0.42)
+        m.by_name['root'].pivot = [0, 0, 0]
+    if variante != 'petit':   # plus gros (retour du 21 decembre)
+        scale_bones(m, [b.name for b in m.bones], [0, 0, 0], 1.25)
         m.by_name['root'].pivot = [0, 0, 0]
     chanfrein(m, seuil=1.6, frac=0.16, maxi=1.4, sauf=('f_eye', 'f_nose', 'g_laine', 'g_corne', 'f_fur_light'))
     return m
