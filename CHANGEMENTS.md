@@ -1793,3 +1793,6 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 - Les 4 murets (briques naines, roche de nid, briques de neige, grès des dunes) s'affichaient sans texture : leur
   fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
   `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.
+## Cercle des offrandes : nouvelle pierre sculptée (retour du 21 décembre)
+
+- La pierre sculptée du cercle éveillé (à la place des briques sculptées) n'a plus la tache sombre du nœud : c'est un panneau de pierre claire sculpté d'une **fougère elfique en relief**, avec un cadre à biseau, quatre clous d'or vieilli et un peu de mousse. Les cercles déjà construits prennent la nouvelle texture tout seuls.
