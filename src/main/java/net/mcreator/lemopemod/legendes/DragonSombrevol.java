@@ -50,17 +50,17 @@ public class DragonSombrevol extends DragonFeu {
 
 	@Override
 	protected double hauteurSelle() {
-		return 2.45;
+		return 3.05;
 	}
 
 	@Override
 	protected double avantSelle() {
-		return 0.25;
+		return 0.4;
 	}
 
 	@Override
 	protected Vector3d bouche(boolean enVol) {
-		return enVol ? new Vector3d(2.5, 1.9, 0) : new Vector3d(2.4, 1.8, 0);
+		return enVol ? new Vector3d(3.2, 2.3, 0) : new Vector3d(3.1, 2.2, 0);
 	}
 
 	@Override

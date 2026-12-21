@@ -14,7 +14,7 @@ from formes import chanfrein
 import matieres_vampires as MV
 
 NOM = 'dragon_sombrevol'
-ECHELLE = 1.35
+ECHELLE = 1.7
 Y = 22.0          # hauteur des epaules et de l'aile (modele non mis a l'echelle)
 
 

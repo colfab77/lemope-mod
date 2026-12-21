@@ -21,8 +21,8 @@ import net.minecraft.entity.EntityClassification;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
- * La cour d'Arkhangrad (peuple des vampires) : les neuf nobles du roman de Brunelia et le Chuchoteur des Ombres.
- * Leurs montures volantes (Nocturn, Sombrevol) sont avec les dragons legendaires (legendes/).
+ * La cour d'Arkhangrad (peuple des vampires) : les neuf nobles du roman de Brunelia.
+ * Leurs montures volantes (Nocturn, le Chuchoteur des Ombres, Sombrevol) sont avec les dragons legendaires (legendes/).
  * Oeufs dans l'onglet « Cour d'Arkhangrad ». Pas encore d'apparition naturelle : ils vivront dans leur chateau
  * (lot suivant : chateau, goules, reputation et quetes).
  */
@@ -37,11 +37,6 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<VampireNoble.Maximilien> maximilien = type("vampire_maximilien", VampireNoble.Maximilien::new, 0.6F, 2.0F);
 	public static final EntityType<VampireNoble.Vladislav> vladislav = type("vampire_vladislav", VampireNoble.Vladislav::new, 0.6F, 2.05F);
 	public static final EntityType<VampireNoble.Varlock> varlock = type("vampire_varlock", VampireNoble.Varlock::new, 0.7F, 2.0F);
-	public static final EntityType<ChuchoteurOmbres> chuchoteur = EntityType.Builder.create(ChuchoteurOmbres::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(0.6F, 0.9F).build("chuchoteur_ombres");
-	static {
-		chuchoteur.setRegistryName("chuchoteur_ombres");
-	}
 
 	public static ItemGroup onglet;
 
@@ -75,7 +70,6 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 		ajouter(lilispera, "vampire_lilispera", 0x1E1A20, 0xB0B0B8);
 		ajouter(vladislav, "vampire_vladislav", 0x1A1A1E, 0xE0141E);
 		ajouter(varlock, "vampire_varlock", 0x1E1E22, 0x781220);
-		ajouter(chuchoteur, "chuchoteur_ombres", 0x463468, 0xAC9CCC);
 	}
 
 	private void ajouter(EntityType<?> t, String nom, int c1, int c2) {
@@ -101,7 +95,6 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 			event.put(lilispera, base(110, 6).create());
 			event.put(vladislav, base(170, 8).createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32).create());
 			event.put(varlock, base(200, 11).createMutableAttribute(Attributes.ARMOR, 12).create());
-			event.put(chuchoteur, ChuchoteurOmbres.attributs().create());
 		}
 	}
 }

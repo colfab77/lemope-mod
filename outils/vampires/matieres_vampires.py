@@ -17,7 +17,7 @@ from texture import noise2
 import dense2
 
 # plus de texels pour les yeux (iris lisible), la dentelle et les cheveux
-dense2.FIN.update({'v_eye': 6, 'v_lip': 4, 'v_lace': 4, 'v_hair': 3, 'v_gem': 4, 'v_rose': 4})
+dense2.FIN.update({'v_ombre': 4, 'v_eye': 6, 'v_lip': 4, 'v_lace': 4, 'v_hair': 3, 'v_gem': 4, 'v_rose': 4})
 
 _peintre_avant = texture.paint_face
 SIDE = ('north', 'south', 'east', 'west')
@@ -66,9 +66,9 @@ ORDRE = ['lilispera', 'lyssandra', 'vermilia', 'sanguina', 'mordred', 'ravena', 
 MATS = ('v_skin', 'v_lip', 'v_brow', 'v_eye', 'v_fang', 'v_hair', 'v_robe', 'v_robe2', 'v_brode', 'v_brode2',
         'v_cape', 'v_cape_in', 'v_lace', 'v_metal', 'v_gem', 'v_rose', 'v_leaf', 'v_shoe', 'v_bas', 'v_ombrelle',
         'v_claw', 'v_perle', 'v_lame', 'v_plate', 'v_maille', 'v_rune', 'v_cuir', 'v_page', 'v_plume', 'v_duvet',
-        'v_membrane', 'v_fourrure')
+        'v_membrane', 'v_fourrure', 'v_ombre')
 LUMINEUX = {'v_gem', 'v_rune'}
-VIVES = ('v_skin', 'v_eye', 'v_rune', 'v_lame', 'v_lip', 'v_brow', 'v_fang', 'v_gem', 'v_claw', 'v_perle', 'v_rose', 'v_leaf')
+VIVES = ('v_skin', 'v_ombre', 'v_eye', 'v_rune', 'v_lame', 'v_lip', 'v_brow', 'v_fang', 'v_gem', 'v_claw', 'v_perle', 'v_rose', 'v_leaf')
 ETAT = {'qui': 'lilispera'}
 
 
@@ -80,6 +80,8 @@ def variante(qui):
     T = PALETTES[qui]
     P = texture.PAL
     P['v_skin'] = T['skin']
+    # fard et ombres du visage : la peau assombrie, tiree vers le prune
+    P['v_ombre'] = tuple(int(c * 0.62 + d) for c, d in zip(T['skin'], (18, 0, 22)))
     P['v_lip'] = T['lip']
     P['v_brow'] = _assombrir(T['hair'], 0.7) if sum(T['hair']) > 300 else T['hair']
     P['v_eye'] = (246, 240, 236)
@@ -152,15 +154,15 @@ def paint_face(img, glow, c, f, u, v, w, h):
 
     if mat == 'v_skin':
         shade = 1.0 + (n1 - 0.5) * 0.02 + ((0.03 - gy * 0.05) if side else (-0.08 if f == 'down' else 0))
-    elif mat in ('v_lip', 'v_brow', 'v_fang', 'v_claw'):
+    elif mat in ('v_lip', 'v_brow', 'v_fang', 'v_claw', 'v_ombre'):
         shade = np.ones((h, w))
     elif mat == 'v_eye':
         shade = np.ones((h, w))
         if f == 'north' and w >= 2:
             ix = w // 2
-            iris = (np.abs(xx - ix + 0.5) <= max(0.6, w / 4))
+            iris = (np.abs(xx - ix + 0.5) <= max(0.8, w / 3.2))
             col = np.where(iris[..., None], np.array(T['eye'], float), col)
-            pupille = iris & (np.abs(xx - ix + 0.5) < 0.6) & (yy >= h // 3)
+            pupille = iris & (np.abs(xx - ix + 0.5) < 0.5) & (yy >= h // 2)
             col = np.where(pupille[..., None], np.array((20, 8, 12), float), col)
             col = np.where((yy == 0)[..., None], np.array((26, 20, 26), float), col)
             lueur_masque = iris & ~pupille & (yy > 0)

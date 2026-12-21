@@ -5,7 +5,7 @@ from anims import anim
 
 SIDED = ('bras', 'avbras', 'doigt1', 'doigt2', 'doigt3', 'doigt4', 'patte', 'oreille')
 ESSAI = {}
-SOL = -4.7          # le modele est pose pattes en l'air : on le descend au sol
+SOL = -6.0          # le modele est pose pattes en l air : on le descend au sol
 
 
 def a(length, loop, bones):

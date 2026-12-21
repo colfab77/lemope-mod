@@ -45,8 +45,12 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(4.0F, 4.8F).build("dragon_nocturn");
 	public static final EntityType<DragonSombrevol> dragon_sombrevol = EntityType.Builder
 			.<DragonSombrevol>create(DragonSombrevol::new, EntityClassification.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(96)
-			.setUpdateInterval(1).size(2.2F, 2.2F).build("dragon_sombrevol");
+			.setUpdateInterval(1).size(3.0F, 2.8F).build("dragon_sombrevol");
+	public static final EntityType<DragonChuchoteur> chuchoteur_ombres = EntityType.Builder
+			.<DragonChuchoteur>create(DragonChuchoteur::new, EntityClassification.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(96)
+			.setUpdateInterval(1).size(2.0F, 3.4F).build("chuchoteur_ombres");
 	static {
+		chuchoteur_ombres.setRegistryName("chuchoteur_ombres");
 		dragon_nocturn.setRegistryName("dragon_nocturn");
 		dragon_sombrevol.setRegistryName("dragon_sombrevol");
 		dragon_simoun.setRegistryName("dragon_simoun");
@@ -102,6 +106,9 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> dragon_nocturn);
 		elements.items.add(() -> new SpawnEggItem(dragon_nocturn, 0x16101A, 0x58346E, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_nocturn_spawn_egg"));
+		elements.entities.add(() -> chuchoteur_ombres);
+		elements.items.add(() -> new SpawnEggItem(chuchoteur_ombres, 0x463468, 0xAC9CCC, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("chuchoteur_ombres_spawn_egg"));
 		elements.entities.add(() -> dragon_sombrevol);
 		elements.items.add(() -> new SpawnEggItem(dragon_sombrevol, 0x1E1C22, 0xB08088, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_sombrevol_spawn_egg"));
@@ -126,6 +133,10 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 					.createMutableAttribute(Attributes.MAX_HEALTH, 280).createMutableAttribute(Attributes.ARMOR, 10)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 4).createMutableAttribute(Attributes.ATTACK_DAMAGE, 15)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.9).create());
+			event.put(chuchoteur_ombres, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 110).createMutableAttribute(Attributes.ARMOR, 4)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 1).createMutableAttribute(Attributes.ATTACK_DAMAGE, 8)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.4).create());
 			event.put(dragon_sombrevol, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 120).createMutableAttribute(Attributes.ARMOR, 5)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 1).createMutableAttribute(Attributes.ATTACK_DAMAGE, 9)

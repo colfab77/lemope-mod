@@ -122,7 +122,6 @@ public class VampireRendu extends GeoEntityRenderer<VampireNoble> {
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.maximilien, m -> new VampireRendu(m, "maximilien", 0.5F));
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vladislav, m -> new VampireRendu(m, "vladislav", 0.5F));
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.varlock, m -> new VampireRendu(m, "varlock", 0.6F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.chuchoteur, ChuchoteurRendu::new);
 		}
 	}
 }

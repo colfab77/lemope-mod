@@ -1798,9 +1798,11 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 
 - **Les 7 nobles enrichis**, dans un style plus « hard fantasy » : Sanguina porte un sceptre et des épaulières à pointes, Lyssandra une dague rituelle, Vermilia un grimoire qui flotte, Maximilien sa chaîne de chambellan et une rapière, Mordred sa bourse et sa chaîne de montre, Ravena des chauves-souris brodées sur la cape, Lilispera un éventail. Broderies en rinceaux, armures filigranées, runes qui luisent.
 - **La canne de Mordred** est maintenant droite dans sa main.
-- **Vladislav Sombreflamme** (ministre des Ombres et des Espions, 1,90 m) : *Voile d'ombre*, il disparaît, t'aveugle, te fait briller et lâche son grand-duc sur toi.
+- **Vladislav Sombreflamme** (ministre des Ombres et des Espions, 1,90 m) : *Voile d'ombre*, il disparaît dans une nuée de chauves-souris, t'aveugle et te fait briller (on te voit à travers les murs).
 - **Varlock Cœur-de-Nuit** (maître vampire, 1,85 m, épée runique) : *Lame de sang*, il bondit sur toi, entaille et boit.
-- **Le Chuchoteur des Ombres** : le grand-duc violet de Vladislav. Il vole, fond en piqué, aveugle et fait briller sa cible (on la voit à travers les murs). Appelé par Vladislav, il repart en fumée au bout d'une minute.
+- **Le Chuchoteur des Ombres** : le grand-duc géant de Lilispera, une monture (onglet des dragons, trois blocs de haut). Hululement qui glace et fait briller, coup d'ailes qui aveugle, piqué serres en avant ; son cavalier voit la nuit.
 - **Nocturn, le dragon de Sanguina** : grande wyverne noire aux membranes violettes déchirées. Monture (onglet des dragons) : brume de sang qui ronge et le soigne, coup d'ailes qui aveugle, pluie de sang en vol. Il se soigne la nuit et ne s'en prend pas aux vampires.
 - **Sombrevol** : grande chauve-souris de monte à selle de cuir. Cri qui assourdit, morsure en piqué, et son cavalier voit dans le noir. Mange des fruits.
+- Visages refaits sur le modèle d'Aetheria : grands yeux qui s'allument, fard sombre, menton, chevelures en volume. Tous les nobles ont maintenant la taille d'Aetheria ou un peu plus.
+- Sombrevol agrandi (une vraie monture, environ 9 blocs d'envergure ailes ouvertes).
 - Aucun bâtiment : le château viendra plus tard.

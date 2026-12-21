@@ -44,7 +44,7 @@
     },
     {
       "titre": "Vladislav",
-      "texte": "Ombres et Espions.\nVoile d'ombre : disparaît, t'aveugle et lâche son grand-duc.",
+      "texte": "Ombres et Espions.\nVoile d'ombre : disparaît dans une nuée de chauves-souris, t'aveugle et te marque.",
       "mob": "vampire_vladislav"
     },
     {
@@ -54,7 +54,7 @@
     },
     {
       "titre": "Le Chuchoteur",
-      "texte": "Le grand-duc de Vladislav.\nFond en piqué, aveugle et te fait briller à travers les murs.",
+      "texte": "Grand-duc géant de Lilispera, monture.\nHululement glaçant, coup d'ailes qui aveugle.\nMange : lapin, yeux d'araignée.",
       "mob": "chuchoteur_ombres"
     },
     {

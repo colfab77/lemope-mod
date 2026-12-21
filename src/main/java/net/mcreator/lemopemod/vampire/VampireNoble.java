@@ -342,19 +342,17 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 				break;
 			}
 			case VLADISLAV : {
-				// voile d'ombre : il disparait, aveugle sa cible et lache son grand-duc espion sur elle
+				// voile d'ombre : il disparait dans une nuee de chauves-souris, aveugle sa cible et la marque
 				this.addPotionEffect(new EffectInstance(Effects.INVISIBILITY, 80, 0, false, false));
 				this.addPotionEffect(new EffectInstance(Effects.SPEED, 80, 1, false, false));
 				cible.addPotionEffect(new EffectInstance(Effects.BLINDNESS, 80, 0));
 				cible.addPotionEffect(new EffectInstance(Effects.GLOWING, 200, 0));
 				sw.spawnParticle(ParticleTypes.LARGE_SMOKE, this.getPosX(), this.getPosYHeight(0.5), this.getPosZ(), 40, 0.5, 0.9, 0.5, 0.02);
-				if (this.world.getEntitiesWithinAABB(ChuchoteurOmbres.class, this.getBoundingBox().grow(32, 16, 32)).isEmpty()) {
-					ChuchoteurOmbres h = CourVampire.chuchoteur.create(sw);
-					if (h != null) {
-						h.setLocationAndAngles(this.getPosX(), this.getPosY() + 2.5, this.getPosZ(), this.rotationYaw, 0);
-						h.setAttackTarget(cible);
-						h.lache();
-						sw.addEntity(h);
+				for (int i = 0; i < 3; i++) {
+					BatEntity chauve = EntityType.BAT.create(sw);
+					if (chauve != null) {
+						chauve.setLocationAndAngles(this.getPosX(), this.getPosYHeight(0.6), this.getPosZ(), this.rand.nextFloat() * 360F, 0);
+						sw.addEntity(chauve);
 					}
 				}
 				son(SoundEvents.ENTITY_ILLUSIONER_MIRROR_MOVE);

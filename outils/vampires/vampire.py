@@ -70,17 +70,20 @@ def corps(m, homme, peau_jambes):
     h = 'tete'
     lt = 4.8 if homme else 4.6
     m.cube(h, [-lt / 2, 26.6, -2.45], [lt, 4.8, 4.5], 'v_skin')
+    m.cube(h, [-lt / 2 + 0.7, 25.7, -2.35], [lt - 1.4, 1.1, 3.3], 'v_skin')        # menton (comme Aetheria)
     m.cube(h, [-0.3, 27.4, -2.85], [0.6, 1.3, 0.45], 'v_skin')                    # nez
+    m.cube(h, [-0.38, 27.35, -2.62], [0.76, 0.35, 0.2], 'v_ombre')                # ombre sous le nez
     for s in (1, -1):
         m.mirror_group('oeil')
-        # yeux en amande un peu brides : regard de vampire, l'iris s'allume
-        box(m, h, s, 0.5, 28.45, -2.52, 1.2, 0.6, 0.12, 'v_eye', pivot=P(s, 1.1, 28.75, -2.52), rotation=[0, 0, s * 6])
-        box(m, h, s, 0.45, 29.45, -2.53, 1.4, 0.22, 0.12, 'v_brow', pivot=P(s, 1.2, 29.55, -2.53), rotation=[0, 0, s * -5])
+        # grands yeux en amande qui s'allument (taille de ceux d'Aetheria), fard sombre autour : regard de vampire
+        box(m, h, s, 0.35, 28.2, -2.5, 1.65, 1.05, 0.1, 'v_ombre', pivot=P(s, 1.1, 28.75, -2.5), rotation=[0, 0, s * 6])
+        box(m, h, s, 0.45, 28.4, -2.56, 1.4, 0.7, 0.12, 'v_eye', pivot=P(s, 1.1, 28.75, -2.56), rotation=[0, 0, s * 8])
+        box(m, h, s, 0.35, 29.45, -2.57, 1.6, 0.32, 0.14, 'v_brow', pivot=P(s, 1.2, 29.6, -2.57), rotation=[0, 0, s * -9])
         m.mirror_group(None)
     m.bone('machoire', h, [0, 26.6, -1.6])
-    m.cube('machoire', [-0.55, 27.1, -2.52], [1.1, 0.3, 0.12], 'v_lip')
+    m.cube('machoire', [-0.6, 26.75, -2.56], [1.2, 0.42, 0.14], 'v_lip')
     for s in (1, -1):
-        box(m, 'machoire', s, 0.28, 26.82, -2.51, 0.2, 0.3, 0.1, 'v_fang')          # crocs
+        box(m, 'machoire', s, 0.3, 26.45, -2.55, 0.22, 0.4, 0.12, 'v_fang')         # crocs
 
     ax = 3.0 * k + 0.2
     for s in (1, -1):
@@ -192,15 +195,28 @@ def griffes(m, d, mat='v_claw', longueur=1.2):
 
 
 def cheveux_dessus(m, mat='v_hair', frange=False, raie=True):
+    """Chevelure en volume (comme Aetheria) : calotte, meches qui debordent du crane, meches du front et des tempes."""
     h = 'tete'
     m.cube(h, [-2.55, 30.5, -2.7], [5.1, 1.3, 5.0], mat)
     m.cube(h, [-2.6, 26.6, 0.3], [5.2, 4.8, 2.0], mat)
     for s in (1, -1):
         box(m, h, s, 2.15, 27.4, -2.5, 0.5, 3.6, 2.9, mat)
+    # meches du crane, un peu soulevees et ecartees : la silhouette n'est plus un cube
+    for i, x in enumerate((-1.9, -0.7, 0.5, 1.7)):
+        rz = (x / 2.0) * -12
+        m.cube(h, [x - 0.7, 31.2 + (0.25 if i % 2 else 0), -2.5], [1.4, 0.9, 4.6], mat, pivot=[x, 31.4, 0], rotation=[6, 0, rz])
+    for s in (1, -1):
+        m.cube(h, [-0.8, 30.6, 1.9], [1.6, 1.0, 1.2], mat, pivot=[0, 31, 2], rotation=[-20, 0, 0])
+        box(m, h, s, 2.2, 30.2, -1.8, 0.9, 1.4, 3.8, mat, pivot=P(s, 2.6, 31.0, 0), rotation=[0, 0, s * -18])   # volume des tempes
     if frange:
-        m.cube(h, [-2.5, 29.6, -2.9], [5.0, 1.2, 0.45], mat)
+        for i, x in enumerate((-1.8, -0.6, 0.6, 1.8)):
+            m.cube(h, [x - 0.65, 29.3 - (0.35 if i % 2 else 0), -2.95], [1.3, 1.6, 0.5], mat, pivot=[x, 30.6, -2.7],
+                   rotation=[-8, 0, (x / 2.0) * 10])
     elif raie:
-        m.cube(h, [-2.45, 30.0, -2.85], [3.4, 0.9, 0.5], mat, pivot=[0, 30.4, -2.6], rotation=[0, 0, -8])
+        # meche balayee sur le front, en deux pans
+        m.cube(h, [-2.5, 29.8, -2.9], [3.0, 1.1, 0.55], mat, pivot=[0, 30.4, -2.6], rotation=[0, 0, -14])
+        m.cube(h, [-2.6, 28.6, -2.85], [0.9, 1.8, 0.5], mat, pivot=[-2.2, 29.8, -2.6], rotation=[0, 0, 10])
+        m.cube(h, [0.5, 30.2, -2.8], [2.0, 0.8, 0.45], mat, pivot=[1.5, 30.6, -2.6], rotation=[0, 0, 8])
 
 
 def cheveux_longs(m, bas, larg, mat='v_hair', ondule=True, devant=True):
@@ -687,11 +703,12 @@ def varlock(m, d):
     k, ax, hx = d['k'], d['ax'], d['hx']
     t, h, b = 'torse', 'tete', 'bassin'
     # cheveux noirs courts en arriere, meches sur le front ; traits sombres sous les yeux
-    m.cube(h, [-2.6, 30.4, -2.6], [5.2, 1.4, 4.9], 'v_hair')
-    m.cube(h, [-2.65, 27.6, 0.4], [5.3, 3.6, 1.9], 'v_hair')
+    cheveux_dessus(m, raie=False)
     for s in (1, -1):
-        box(m, h, s, 2.2, 28.4, -1.8, 0.5, 2.4, 2.4, 'v_hair')
-        box(m, h, s, 0.7, 27.0, -2.52, 0.2, 1.3, 0.1, 'v_brow')
+        # meches en pointes rejetees en arriere
+        for j in range(3):
+            box(m, h, s, 0.4 + j * 0.8, 31.0, -1.0 + j * 0.6, 0.9, 0.9, 4.2, 'v_hair', pivot=P(s, 0.8 + j * 0.8, 31.4, 1.0),
+                rotation=[18 + j * 6, s * (8 + j * 6), 0])
     m.segment(h, [-0.6, 31.0, -2.8], [-0.3, -1, -0.1], 2.4, 0.6, 0.4, 'v_hair')
     m.segment(h, [0.6, 31.0, -2.8], [0.25, -1, -0.1], 1.8, 0.5, 0.4, 'v_hair')
     # gorgerin et cuirasse
@@ -740,7 +757,8 @@ KITS = {'lilispera': lilispera, 'lyssandra': lyssandra, 'vermilia': vermilia, 's
 # tailles de la fiche du roman, en metres (le modele de base mesure 1,96 m)
 TAILLE = {'lilispera': 1.68, 'lyssandra': 1.70, 'vermilia': 1.78, 'sanguina': 1.75, 'mordred': 1.75,
           'ravena': 1.72, 'maximilien': 1.83, 'vladislav': 1.90, 'varlock': 1.85}
-ECHELLE = {q: TAILLE[q] / 1.96 * 1.05 for q in TAILLE}
+# tous a la taille d'Aetheria (1.04) ou un peu plus grands, les plus grands de la fiche un peu plus
+ECHELLE = {q: 1.04 + (TAILLE[q] - 1.68) * 0.5 for q in TAILLE}
 PEAU_JAMBES = {'lyssandra': 'v_skin', 'vermilia': 'v_skin', 'sanguina': 'v_skin'}
 
 

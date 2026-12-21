@@ -24,6 +24,36 @@ PELAGES_SOMBREVOL = [dict(robe=(66, 48, 38), robe2=(90, 68, 54), cape_in=(52, 36
                      dict(robe=(196, 190, 192), robe2=(226, 220, 222), cape_in=(150, 130, 136))]
 
 
+# pelages du Chuchoteur : plumage et disque facial
+PELAGES_CHUCHOTEUR = [dict(robe=(46, 40, 60), robe2=(140, 130, 160)),
+                      dict(robe=(96, 74, 50), robe2=(214, 196, 160), eye=(255, 190, 60)),
+                      dict(robe=(150, 150, 164), robe2=(232, 230, 240), eye=(140, 210, 255)),
+                      dict(robe=(90, 30, 44), robe2=(190, 140, 150), eye=(255, 70, 70))]
+
+
+def monture(A, mod, anim_mod, palette, pelages):
+    """Modele avec et sans selle, texture de base + 4 pelages (et leurs lueurs), animations."""
+    dd = os.path.join(A, 'textures/entities/dragons')
+    m = mod.build()
+    W, H, pl = dense2.pack(m)
+    base = dict(MV.PALETTES[palette])
+    for i, change in enumerate([{}] + pelages):
+        MV.PALETTES[palette] = dict(base, **change)
+        MV.variante(palette)
+        img, gl = texture.paint(m, W, H, pl)
+        suf = '' if i == 0 else '_p%d' % i
+        Image.fromarray(img, 'RGBA').save(os.path.join(dd, '%s%s.png' % (mod.NOM, suf)), optimize=True)
+        Image.fromarray(gl, 'RGBA').save(os.path.join(dd, '%s%s_glow.png' % (mod.NOM, suf)), optimize=True)
+    MV.PALETTES[palette] = base
+    geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % mod.NOM), bounds=(8, 5))
+    garde = m.bones
+    m.bones = [b for b in garde if b.name != 'selle' and b.parent != 'selle']
+    geo.export_geo(m, W, H, os.path.join(A, 'geo/%s_sauvage.geo.json' % mod.NOM), bounds=(8, 5))
+    m.bones = garde
+    anims.export(anim_mod.build(), os.path.join(A, 'animations/%s.animation.json' % mod.NOM))
+    print('%s : %d os, %d cubes, texture %dx%d' % (mod.NOM, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
+
+
 def main():
     A = chemins_vampires.ASSETS
     dt = os.path.join(A, 'textures/entities/vampires')
@@ -39,36 +69,9 @@ def main():
         print('%s : %d os, %d cubes, texture %dx%d' % (qui, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
     anims.export(anim_vampire.build(), os.path.join(A, 'animations/vampire.animation.json'))
 
-    # Chuchoteur des Ombres
-    m = chuchoteur.build()
-    W, H, pl = dense2.pack(m)
-    MV.variante('chuchoteur')
-    img, gl = texture.paint(m, W, H, pl)
-    Image.fromarray(img, 'RGBA').save(os.path.join(dt, 'chuchoteur_ombres.png'), optimize=True)
-    Image.fromarray(gl, 'RGBA').save(os.path.join(dt, 'chuchoteur_ombres_glow.png'), optimize=True)
-    geo.export_geo(m, W, H, os.path.join(A, 'geo/chuchoteur_ombres.geo.json'), bounds=(2, 2))
-    anims.export(anim_chuchoteur.build(), os.path.join(A, 'animations/chuchoteur_ombres.animation.json'))
-
-    # Sombrevol : rendu par le moteur des dragons (monture volante), d'ou ses fichiers dans dragons/
-    dd = os.path.join(A, 'textures/entities/dragons')
-    m = sombrevol.build()
-    W, H, pl = dense2.pack(m)
-    base = dict(MV.PALETTES['sombrevol'])
-    for i, change in enumerate([{}] + PELAGES_SOMBREVOL):
-        MV.PALETTES['sombrevol'] = dict(base, **change)
-        MV.variante('sombrevol')
-        img, gl = texture.paint(m, W, H, pl)
-        suf = '' if i == 0 else '_p%d' % i
-        Image.fromarray(img, 'RGBA').save(os.path.join(dd, '%s%s.png' % (sombrevol.NOM, suf)), optimize=True)
-        Image.fromarray(gl, 'RGBA').save(os.path.join(dd, '%s%s_glow.png' % (sombrevol.NOM, suf)), optimize=True)
-    MV.PALETTES['sombrevol'] = base
-    geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % sombrevol.NOM), bounds=(8, 4))
-    garde = m.bones
-    m.bones = [b for b in garde if b.name != 'selle' and b.parent != 'selle']
-    geo.export_geo(m, W, H, os.path.join(A, 'geo/%s_sauvage.geo.json' % sombrevol.NOM), bounds=(8, 4))
-    m.bones = garde
-    anims.export(anim_sombrevol.build(), os.path.join(A, 'animations/%s.animation.json' % sombrevol.NOM))
-    print('chuchoteur et sombrevol : ok')
+    # montures de la cour : rendues par le moteur des dragons (vol, selle), d'ou leurs fichiers dans dragons/
+    monture(A, chuchoteur, anim_chuchoteur, 'chuchoteur', PELAGES_CHUCHOTEUR)
+    monture(A, sombrevol, anim_sombrevol, 'sombrevol', PELAGES_SOMBREVOL)
 
 
 if __name__ == '__main__':
