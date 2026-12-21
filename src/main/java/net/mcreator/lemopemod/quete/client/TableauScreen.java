@@ -257,11 +257,12 @@ public class TableauScreen extends Screen {
 		int hObj = QueteRendu.hauteurObjectifs(q);
 		boolean entete = hObj < 40;
 		int bas = py + PH - 26, hBas = (entete ? 11 : 0) + hObj + 23;
-		for (String s : LemopeUI.wrap(font, q.getString("resume"), dw)) {
-			if (dy + 10 > bas - hBas)
-				break;
-			font.drawString(ms, s, dx, dy, ENCRE.text);
-			dy += 10;
+		List<String> resume = LemopeUI.wrap(font, q.getString("resume"), dw);
+		int place = bas - hBas - dy, pas = resume.size() * 10 > place ? 9 : 10, n = Math.min(resume.size(), Math.max(1, place / pas));
+		for (int i = 0; i < n; i++) {
+			String s = resume.get(i);
+			font.drawString(ms, i == n - 1 && n < resume.size() ? LemopeUI.couper(font, s + " ...", dw) : s, dx, dy, ENCRE.text);
+			dy += pas;
 		}
 		dy = Math.min(dy + 4, bas - hBas + 1);
 		if (entete) {
@@ -319,7 +320,7 @@ public class TableauScreen extends Screen {
 		// ---- ton rang et ta progression
 		int rang = Guilde.indexRang(d.getString("rangJoueur")), pts = d.getInt("points"), seuil = d.getInt("seuil"), base = d.getInt("seuilActuel");
 		Decor.sceau(ms, font, Guilde.RANGS[rang], x + PX + 10, y + 22, 22, Guilde.COULEURS[rang]);
-		font.drawStringWithShadow(ms, seuil > 0 ? "Ton rang : " + pts + " / " + seuil + " points" : "Ton rang : " + pts + " points", x + PX + 25, y + 13, Theme.OR_CLAIR);
+		font.drawStringWithShadow(ms, seuil > 0 ? "Ton rang : " + pts + " / " + seuil + " pts" : "Ton rang : " + pts + " pts", x + PX + 25, y + 13, Theme.OR_CLAIR);
 		LemopeUI.bar(ms, x + PX + 26, y + 25, 116, 4, seuil > 0 ? (pts - base) / (double) Math.max(1, seuil - base) : 1, Theme.OR_CLAIR, Theme.OR,
 				Theme.OR_SOMBRE, t.slotBg);
 		// ---- le tableau

@@ -69,6 +69,8 @@ final class QueteRendu {
 			int cw = font.getStringWidth(compteur);
 			String texte = o.getString("t");
 			// sur une affiche, l'icone dit deja « apporter » : on garde la place pour le nom
+			if (affiche && !st.isEmpty())
+				texte = texte.replaceFirst(" \\(.*\\)$", "");
 			if (affiche && !st.isEmpty() && texte.startsWith("Apporter ")) {
 				texte = texte.substring(9).replaceFirst("^(des |de la |du |de l'|un |une )", "");
 				texte = texte.substring(0, 1).toUpperCase() + texte.substring(1);

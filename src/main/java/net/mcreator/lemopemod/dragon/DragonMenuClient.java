@@ -149,6 +149,11 @@ public class DragonMenuClient {
 		}
 
 		@Override
+		protected float zoom(LivingEntity e) {
+			return e instanceof net.mcreator.lemopemod.legendes.DragonLegendaire ? 0.6f : 1f;
+		}
+
+		@Override
 		protected String conseil() {
 			return "Tes autres montures et bêtes de guerre apparaîtront ici.";
 		}
