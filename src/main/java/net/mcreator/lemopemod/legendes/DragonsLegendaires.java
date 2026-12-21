@@ -41,7 +41,14 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.0F, 4.2F).build("dragon_dore");
 	public static final EntityType<DragonSimoun> dragon_simoun = EntityType.Builder.<DragonSimoun>create(DragonSimoun::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.3F, 4.0F).build("dragon_simoun");
+	public static final EntityType<DragonNocturn> dragon_nocturn = EntityType.Builder.<DragonNocturn>create(DragonNocturn::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(4.0F, 4.8F).build("dragon_nocturn");
+	public static final EntityType<DragonSombrevol> dragon_sombrevol = EntityType.Builder
+			.<DragonSombrevol>create(DragonSombrevol::new, EntityClassification.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(96)
+			.setUpdateInterval(1).size(2.2F, 2.2F).build("dragon_sombrevol");
 	static {
+		dragon_nocturn.setRegistryName("dragon_nocturn");
+		dragon_sombrevol.setRegistryName("dragon_sombrevol");
 		dragon_simoun.setRegistryName("dragon_simoun");
 		dragon_dore.setRegistryName("dragon_dore");
 		dragon_wyverne.setRegistryName("dragon_wyverne");
@@ -91,6 +98,13 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> dragon_simoun);
 		elements.items.add(() -> new SpawnEggItem(dragon_simoun, 0xD8803A, 0x3A2010, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_simoun_spawn_egg"));
+		// les montures de la cour d'Arkhangrad (vampires)
+		elements.entities.add(() -> dragon_nocturn);
+		elements.items.add(() -> new SpawnEggItem(dragon_nocturn, 0x16101A, 0x58346E, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragon_nocturn_spawn_egg"));
+		elements.entities.add(() -> dragon_sombrevol);
+		elements.items.add(() -> new SpawnEggItem(dragon_sombrevol, 0x1E1C22, 0xB08088, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragon_sombrevol_spawn_egg"));
 	}
 
 	private static class Attributs {
@@ -108,6 +122,14 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 					.createMutableAttribute(Attributes.MAX_HEALTH, 320).createMutableAttribute(Attributes.ARMOR, 12)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 4).createMutableAttribute(Attributes.ATTACK_DAMAGE, 16)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(dragon_nocturn, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 280).createMutableAttribute(Attributes.ARMOR, 10)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 4).createMutableAttribute(Attributes.ATTACK_DAMAGE, 15)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.9).create());
+			event.put(dragon_sombrevol, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 120).createMutableAttribute(Attributes.ARMOR, 5)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 1).createMutableAttribute(Attributes.ATTACK_DAMAGE, 9)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.4).create());
 			event.put(dragon_wyverne, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.34)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 220).createMutableAttribute(Attributes.ARMOR, 9)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 3).createMutableAttribute(Attributes.ATTACK_DAMAGE, 13)

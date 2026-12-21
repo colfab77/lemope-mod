@@ -21,7 +21,7 @@ from formes import chanfrein
 import matieres_vampires as MV
 
 NOMS = MV.ORDRE
-HOMMES = ('mordred', 'maximilien')
+HOMMES = ('mordred', 'maximilien', 'vladislav', 'varlock')
 
 
 def cote(s):
@@ -391,11 +391,10 @@ def mordred(m, d):
         box(m, 'avbras_' + cote(s), s, ax - 1.0, 14.4, -1.25, 2.6, 2.0, 2.6, 'v_brode')
     poignets(m, d, 0.8)
     # canne noire a pommeau d'or, main droite
-    m.bone('canne', 'main_r', [-(ax + 0.3), 13.6, 0])
-    x0 = -(ax + 0.3)
-    m.cube('canne', [x0 - 0.25, 0.0, -1.0], [0.5, 13.0, 0.5], 'v_shoe')
-    m.cube('canne', [x0 - 0.55, 12.8, -1.3], [1.1, 1.6, 1.1], 'v_metal')
-    m.cube('canne', [x0 - 0.3, -0.2, -1.05], [0.6, 0.5, 0.6], 'v_metal')
+    x0 = tenu(m, 'canne', d)
+    m.cube('canne', [x0 - 0.25, 0.0, -0.25], [0.5, 13.0, 0.5], 'v_shoe')
+    m.cube('canne', [x0 - 0.55, 12.8, -0.55], [1.1, 1.6, 1.1], 'v_metal')
+    m.cube('canne', [x0 - 0.3, -0.2, -0.3], [0.6, 0.5, 0.6], 'v_metal')
 
 
 def ravena(m, d):
@@ -456,11 +455,291 @@ def maximilien(m, d):
         box(m, 'main_' + cote(s), s, ax - 0.55, 13.0, -0.85, 1.7, 0.4, 0.5, 'v_metal')
 
 
+# ====================================================================== atours (bijoux, armes, ornements)
+COMPENSE = -48   # le bras et l'avant-bras penchent de 48 degres au repos : un objet tenu reste droit
+
+
+def ourlet_cloche(m, y, r, mat='v_metal', n=14, h=0.5, ep=0.3, bone='bassin', z0=0.0, arc=(0, 360), saut=0):
+    """Galon autour du bas d'une cloche (jupe, manteau) : n petites barres tangentes."""
+    pas = 360.0 / n
+    a = arc[0] + pas / 2
+    corde = 2 * r * math.sin(math.pi / n) * 1.45
+    while a < arc[1]:
+        if not (saut and abs(((a + 180) % 360) - 180) < saut):
+            ra = math.radians(a)
+            cx, cz = math.sin(ra) * r, z0 - math.cos(ra) * r
+            m.cube(bone, [cx - corde / 2, y, cz - ep / 2], [corde, h, ep], mat, pivot=[cx, y, cz], rotation=[0, -a, 0])
+        a += pas
+
+
+def tenu(m, nom, d, droite=True):
+    """Os d'un objet tenu en main, redresse (le bras penche au repos)."""
+    ax = d['ax']
+    x = -(ax + 0.3) if droite else ax + 0.3
+    m.bone(nom, 'main_r' if droite else 'main_l', [x, 13.6, 0], [COMPENSE, 0, 0])
+    return x
+
+
+def ceinture(m, d, y=15.2, mat='v_metal', boucle='v_gem', larg=None):
+    k = d['k']
+    lw = larg or 4.6 * k
+    m.cube('bassin', [-lw / 2 - 0.15, y, -1.85], [lw + 0.3, 0.6, 3.7], mat)
+    m.cube('bassin', [-0.55, y - 0.25, -2.1], [1.1, 1.1, 0.35], boucle)
+
+
+def chaine(m, pts, mat='v_metal', bone='torse', ep=0.22):
+    m.polyline(bone, pts, ep, ep, mat)
+
+
+def epaulieres_pointes(m, d, mat='v_plate', etages=3, pointes=2, gemme=True):
+    """Epaulieres d'acier en etages, pointes recourbees : la silhouette 'hard fantasy'."""
+    ax = d['ax']
+    for s in (1, -1):
+        a = 'bras_' + cote(s)
+        piv = P(s, ax, 23.4, 0)
+        for i in range(etages):
+            box(m, a, s, ax - 1.6 + i * 0.35, 22.4 - i * 1.4, -2.0 + i * 0.1, 3.5 - i * 0.3, 1.8, 4.0 - i * 0.2, mat,
+                pivot=piv, rotation=[0, 0, s * -(12 + i * 7)])
+        for j in range(pointes):
+            z = -1.0 + j * 1.8 if pointes > 1 else 0
+            m.horn(a, P(s, ax + 0.4, 24.4, z), [s * 0.45, 1, 0.1], 2.6, 0.8, mat, bend=(s * 0.08, 0, 0), parts=3)
+        if gemme:
+            box(m, a, s, ax + 1.8, 22.6, -0.5, 0.3, 1.0, 1.0, 'v_gem', pivot=piv, rotation=[0, 0, s * -12])
+
+
+def sceptre(m, d):
+    """Sceptre de sang de la Reine : hampe noire, cage de pointes autour d'un cristal de sang allume."""
+    x = tenu(m, 'sceptre', d)
+    o = 'sceptre'
+    m.cube(o, [x - 0.25, 0.5, -0.25], [0.5, 23.0, 0.5], 'v_metal')
+    for y in (8.0, 13.0, 18.0):
+        m.cube(o, [x - 0.4, y, -0.4], [0.8, 0.5, 0.8], 'v_lame')
+    m.cube(o, [x - 0.55, 23.0, -0.55], [1.1, 1.2, 1.1], 'v_metal')
+    m.cube(o, [x - 0.7, 24.0, -0.7], [1.4, 2.4, 1.4], 'v_gem', pivot=[x, 25.2, 0], rotation=[0, 45, 0])
+    for i in range(4):
+        a = i * math.pi / 2 + math.pi / 4
+        m.horn(o, [x + math.cos(a) * 0.6, 23.8, math.sin(a) * 0.6], [math.cos(a) * 0.35, 1, math.sin(a) * 0.35], 3.6, 0.45, 'v_metal',
+               bend=(-math.cos(a) * 0.1, 0, -math.sin(a) * 0.1), parts=3)
+    m.horn(o, [x, 26.2, 0], [0, 1, 0], 1.6, 0.5, 'v_metal', parts=2)
+
+
+def dague(m, d, nom='dague', droite=True, courbe=True):
+    """Dague rituelle tenue pointe en bas (lame courbe), pommeau de rubis."""
+    x = tenu(m, nom, d, droite)
+    m.cube(nom, [x - 0.25, 12.6, -0.25], [0.5, 2.2, 0.5], 'v_cuir')
+    m.cube(nom, [x - 0.4, 14.8, -0.4], [0.8, 0.6, 0.8], 'v_gem')
+    m.cube(nom, [x - 0.3, 12.2, -1.1], [0.6, 0.4, 2.2], 'v_metal')
+    m.horn(nom, [x, 12.3, 0], [0, -1, -0.2 if courbe else 0], 5.0, 0.7, 'v_lame', bend=(0, 0, 0.18 if courbe else 0), parts=4)
+
+
+def grimoire(m, d):
+    """Grimoire qui flotte a cote de Vermilia, ouvert, des runes violettes allumees sur la couverture."""
+    m.bone('grimoire', 'torse', [-5.0, 21.0, -2.0], [-20, 30, 10])
+    g = 'grimoire'
+    x, y, z = -5.0, 21.0, -2.0
+    for s in (1, -1):
+        m.cube(g, [x - 0.1 if s > 0 else x - 2.6, y - 1.6, z - 0.2], [2.7, 3.4, 0.3], 'v_cuir', pivot=[x, y, z], rotation=[0, s * -14, 0])
+        m.cube(g, [x if s > 0 else x - 2.4, y - 1.4, z - 0.5], [2.4, 3.0, 0.3], 'v_page', pivot=[x, y, z], rotation=[0, s * -14, 0])
+    m.cube(g, [x - 1.0, y - 0.6, z - 0.8], [2.0, 1.4, 0.2], 'v_rune')
+    for i in range(3):
+        m.cube(g, [x - 1.6 + i * 1.4, y + 2.4 + i * 0.5, z - 0.4], [0.4, 0.4, 0.4], 'v_rune')
+
+
+def epee_fourreau(m, d, s=1, mat_garde='v_metal'):
+    """Epee au fourreau sur la hanche (cote s), poignee qui depasse."""
+    b = 'bassin'
+    st = P(s, 3.0, 15.0, -1.0)
+    _, fin = m.segment(b, st, [s * 0.1, -1, 0.5], 11.0, 0.8, 1.1, 'v_cuir')
+    m.cube(b, [fin[0] - 0.45, fin[1] - 0.45, fin[2] - 0.45], [0.9, 0.9, 0.9], mat_garde)
+    m.segment(b, st, [-s * 0.1, 1, -0.5], 2.6, 0.5, 0.5, 'v_cuir')
+    m.cube(b, [st[0] - 1.1, st[1] - 0.2, st[2] - 0.3], [2.2, 0.4, 0.6], mat_garde)
+
+
+def epee_main(m, d, nom='epee'):
+    """Grande epee tenue pointe en bas, lame gravee de runes."""
+    x = tenu(m, nom, d)
+    m.cube(nom, [x - 0.3, 12.4, -0.3], [0.6, 2.6, 0.6], 'v_cuir')
+    m.cube(nom, [x - 0.45, 15.0, -0.45], [0.9, 0.9, 0.9], 'v_gem')
+    m.cube(nom, [x - 0.4, 11.9, -1.8], [0.8, 0.6, 3.6], 'v_metal')
+    for z in (-1.8, 1.8):
+        m.horn(nom, [x, 12.2, z], [0, 0.6, z * 0.3], 1.4, 0.5, 'v_metal', parts=2)
+    m.cube(nom, [x - 0.2, -0.8, -0.65], [0.4, 12.8, 1.3], 'v_lame')
+    m.cube(nom, [x - 0.25, 4.0, -0.2], [0.5, 7.0, 0.4], 'v_rune')
+    m.horn(nom, [x, -0.6, 0], [0, -1, 0], 1.6, 1.2, 'v_lame', parts=2)
+
+
+def chauves_souris_brodees(m, n=3):
+    """Petites chauves-souris d'argent sur le dos de la cape de Ravena."""
+    for i in range(n):
+        x, y = (-1.6 + i * 1.6), 18.0 - (i % 2) * 2.4
+        z = 4.2 + (23.8 - y) * 0.12
+        m.cube('cape', [x - 0.3, y - 0.3, z], [0.6, 0.6, 0.3], 'v_metal')
+        for s in (1, -1):
+            m.cube('cape', [x + (0.3 if s > 0 else -1.3), y - 0.1, z], [1.0, 0.4, 0.3], 'v_metal', pivot=[x, y, z], rotation=[0, 0, s * 18])
+
+
+def atours(m, d, qui):
+    t = 'torse'
+    k = d['k']
+    if qui == 'lilispera':
+        ourlet_cloche(m, 0.0, 6.6, 'v_metal', n=14, h=0.4)
+        ceinture(m, d, mat='v_metal', boucle='v_rose')
+        # eventail ferme pendu au poignet droit
+        x = tenu(m, 'eventail', d)
+        m.cube('eventail', [x - 0.3, 8.6, -0.5], [0.6, 4.0, 1.0], 'v_robe2')
+        m.cube('eventail', [x - 0.35, 8.4, -0.55], [0.7, 0.5, 1.1], 'v_metal')
+    elif qui == 'lyssandra':
+        ourlet_cloche(m, 0.0, 4.0, 'v_metal', n=12, h=0.5, saut=18)
+        ceinture(m, d, y=15.0, mat='v_metal', boucle='v_gem')
+        dague(m, d)
+        # calice de sang accroche a la ceinture
+        m.cube('bassin', [2.4, 12.4, -1.4], [1.0, 0.8, 1.0], 'v_metal')
+        m.cube('bassin', [2.2, 13.2, -1.6], [1.4, 1.2, 1.4], 'v_metal')
+        m.cube('bassin', [2.35, 14.1, -1.45], [1.1, 0.2, 1.1], 'v_gem')
+    elif qui == 'vermilia':
+        ourlet_cloche(m, 0.0, 3.8, 'v_metal', n=12, h=0.4, saut=18)
+        ourlet_cloche(m, 2.6, 8.2, 'v_metal', n=14, h=0.35, bone='cape', z0=0.4, arc=(70, 290))
+        grimoire(m, d)
+        # diademe d'argent a gemme violette
+        m.cube('tete', [-2.4, 30.6, -2.75], [4.8, 0.35, 0.3], 'v_metal')
+        m.cube('tete', [-0.4, 30.4, -2.95], [0.8, 0.9, 0.3], 'v_rune')
+        ceinture(m, d, y=15.4, mat='v_metal', boucle='v_gem')
+    elif qui == 'sanguina':
+        ourlet_cloche(m, 0.0, 4.4, 'v_metal', n=12, h=0.4, saut=14)
+        ourlet_cloche(m, 0.0, 9.2, 'v_cape_in', n=16, h=0.5, bone='cape', z0=0.4, arc=(60, 300))
+        epaulieres_pointes(m, d, mat='v_metal', etages=2, pointes=2)
+        sceptre(m, d)
+        ceinture(m, d, y=15.2, mat='v_metal', boucle='v_gem')
+        chaine(m, [[-2.2, 23.6, -2.0], [-1.2, 20.8, -2.4], [0, 19.8, -2.55], [1.2, 20.8, -2.4], [2.2, 23.6, -2.0]])
+    elif qui == 'mordred':
+        ourlet_cloche(m, 2.6, 4.2, 'v_metal', n=12, h=0.4, saut=28)
+        ceinture(m, d, y=15.6, mat='v_cuir', boucle='v_metal')
+        # bourse d'or et chaine de montre
+        m.cube('bassin', [2.2, 12.0, -1.6], [1.4, 1.8, 1.2], 'v_cuir')
+        m.cube('bassin', [2.3, 13.6, -1.7], [1.2, 0.4, 1.4], 'v_metal')
+        chaine(m, [[-1.4, 18.6, -2.2], [-0.4, 17.6, -2.3], [1.0, 18.0, -2.3], [1.4, 19.0, -2.2]])
+        for s in (1, -1):
+            box(m, 'main_' + cote(s), s, d['ax'] - 0.45, 13.1, -0.75, 1.45, 0.35, 0.5, 'v_metal')
+    elif qui == 'ravena':
+        ourlet_cloche(m, 0.0, 3.2, 'v_metal', n=12, h=0.4)
+        ourlet_cloche(m, 0.4, 7.8, 'v_metal', n=14, h=0.35, bone='cape', z0=0.4, arc=(64, 296))
+        chauves_souris_brodees(m)
+        ceinture(m, d, y=15.4, mat='v_metal', boucle='v_gem')
+        epee_fourreau(m, d, s=1)
+    elif qui == 'maximilien':
+        # chaine d'office du chambellan (medaillon), rapiere a la hanche, gants noirs
+        chaine(m, [[-2.6, 23.8, -1.8], [-1.8, 21.6, -2.6], [-0.6, 20.4, -2.75], [0.6, 20.4, -2.75], [1.8, 21.6, -2.6], [2.6, 23.8, -1.8]],
+               ep=0.3)
+        m.cube(t, [-0.7, 19.2, -2.95], [1.4, 1.4, 0.35], 'v_metal')
+        m.cube(t, [-0.35, 19.55, -3.15], [0.7, 0.7, 0.3], 'v_gem')
+        epee_fourreau(m, d, s=1)
+        ourlet_cloche(m, 9.2, 3.2 * k, 'v_metal', n=12, h=0.35, saut=30)
+    elif qui == 'vladislav':
+        pass
+    elif qui == 'varlock':
+        pass
+
+
+# ====================================================================== les deux de l'ombre
+def vladislav(m, d):
+    """Vladislav Sombreflamme, ministre des Ombres et des Espions : longs cheveux noirs, visage blafard, yeux rouges,
+    long manteau de cuir noir grave de runes, gants, hautes bottes, canne-epee a pommeau d'argent, carnet des secrets."""
+    k, ax = d['k'], d['ax']
+    t, h, b = 'torse', 'tete', 'bassin'
+    cheveux_dessus(m, raie=False)
+    m.cube(h, [-2.6, 29.6, -2.85], [1.8, 1.8, 0.45], 'v_hair')
+    m.cube(h, [0.8, 29.6, -2.85], [1.8, 1.8, 0.45], 'v_hair')
+    cheveux_longs(m, 9.0, 5.4, ondule=False)
+    # gilet noir, col montant, boutons d'argent
+    m.cube(t, [-1.5, 15.6, -1.95], [3.0, 7.8, 0.4], 'v_robe2')
+    for y in (16.6, 18.0, 19.4, 20.8, 22.2):
+        m.cube(t, [-0.25, y, -2.15], [0.5, 0.5, 0.2], 'v_metal')
+    m.cube('cou', [-1.15, 24.0, -1.2], [2.3, 1.9, 2.3], 'v_robe2')
+    # long manteau de cuir, revers brodes d'argent, runes au bas
+    for s in (1, -1):
+        box(m, t, s, 1.4, 15.4, -2.05, 1.9 * k, 8.4, 0.45, 'v_brode')
+        box(m, t, s, 0.9, 21.2, -2.35, 1.4, 2.8, 0.3, 'v_brode', pivot=P(s, 1.4, 22.6, -2.2), rotation=[0, 0, s * 22])
+    m.cube(t, [-3.3 * k, 15.4, 1.55], [6.6 * k, 8.6, 0.4], 'v_robe')
+    cloche(m, 15.6, 1.4, 2.5, 4.4, 'v_robe', n=12, ouverture=26, mat_dedans='v_robe2')
+    ourlet_cloche(m, 2.0, 4.6, 'v_rune', n=12, h=0.6, saut=26)
+    ourlet_cloche(m, 1.4, 4.6, 'v_metal', n=12, h=0.35, saut=26)
+    haut_col(m, 4.4, 3.2, 'v_brode', 'v_robe2', evase=6)
+    ceinture(m, d, y=15.4, mat='v_cuir', boucle='v_metal')
+    for s in (1, -1):
+        box(m, 'avbras_' + cote(s), s, ax - 1.0, 14.2, -1.25, 2.6, 2.2, 2.6, 'v_brode')
+        box(m, 'main_' + cote(s), s, ax - 0.4, 12.8, -0.7, 1.35, 2.1, 1.35, 'v_shoe')        # gants
+        box(m, 'tibia_' + cote(s), s, d['hx'] - 1.25, 1.0, -1.3, 2.5, 7.6, 2.6, 'v_shoe')     # hautes bottes
+        box(m, 'tibia_' + cote(s), s, d['hx'] - 1.35, 7.6, -1.4, 2.7, 1.0, 2.8, 'v_shoe')
+    # canne-epee (main gauche) et carnet de cuir (main droite)
+    x = tenu(m, 'canne', d, droite=False)
+    m.cube('canne', [x - 0.25, 0.0, -0.25], [0.5, 12.8, 0.5], 'v_shoe')
+    m.cube('canne', [x - 0.5, 12.6, -0.5], [1.0, 1.8, 1.0], 'v_metal')
+    m.cube('canne', [x - 0.3, -0.2, -0.3], [0.6, 0.5, 0.6], 'v_metal')
+    x = tenu(m, 'carnet', d)
+    m.cube('carnet', [x - 1.4, 12.4, -1.6], [2.8, 3.6, 0.9], 'v_cuir')
+    m.cube('carnet', [x - 1.3, 12.5, -1.75], [2.6, 3.4, 0.2], 'v_page')
+    m.cube('carnet', [x + 1.0, 12.2, -1.7], [0.25, 3.0, 0.25], 'v_metal')               # plume d'argent
+
+
+def varlock(m, d):
+    """Varlock Coeur-de-Nuit, maitre vampire, apprenti de Vladislav : armure d'acier noirci a filigrane d'argent et rubis,
+    epaulieres en etages, cotte de mailles, grande cape noire doublee de rouge bordee de runes, epee runique."""
+    k, ax, hx = d['k'], d['ax'], d['hx']
+    t, h, b = 'torse', 'tete', 'bassin'
+    # cheveux noirs courts en arriere, meches sur le front ; traits sombres sous les yeux
+    m.cube(h, [-2.6, 30.4, -2.6], [5.2, 1.4, 4.9], 'v_hair')
+    m.cube(h, [-2.65, 27.6, 0.4], [5.3, 3.6, 1.9], 'v_hair')
+    for s in (1, -1):
+        box(m, h, s, 2.2, 28.4, -1.8, 0.5, 2.4, 2.4, 'v_hair')
+        box(m, h, s, 0.7, 27.0, -2.52, 0.2, 1.3, 0.1, 'v_brow')
+    m.segment(h, [-0.6, 31.0, -2.8], [-0.3, -1, -0.1], 2.4, 0.6, 0.4, 'v_hair')
+    m.segment(h, [0.6, 31.0, -2.8], [0.25, -1, -0.1], 1.8, 0.5, 0.4, 'v_hair')
+    # gorgerin et cuirasse
+    m.cube('cou', [-1.3, 24.0, -1.35], [2.6, 1.8, 2.6], 'v_plate')
+    m.cube(t, [-3.15 * k, 18.2, -2.2], [6.3 * k, 5.6, 0.6], 'v_plate')
+    m.cube(t, [-2.5 * k, 15.6, -2.05], [5.0 * k, 2.8, 0.5], 'v_plate')
+    m.cube(t, [-0.35, 16.0, -2.5], [0.7, 7.4, 0.4], 'v_plate')                            # arete centrale
+    m.cube(t, [-3.2 * k, 16.0, 1.55], [6.4 * k, 7.8, 0.5], 'v_plate')
+    for s in (1, -1):
+        box(m, t, s, 2.6, 16.0, -1.9, 0.5, 7.6, 3.6, 'v_plate')
+        box(m, t, s, 1.5, 22.8, -2.45, 0.5, 0.5, 0.3, 'v_gem')
+    m.cube(t, [-0.4, 20.0, -2.8], [0.8, 1.0, 0.3], 'v_gem')
+    epaulieres_pointes(m, d, mat='v_plate', etages=3, pointes=2)
+    # brassards et gantelets
+    for s in (1, -1):
+        f, mn = 'avbras_' + cote(s), 'main_' + cote(s)
+        box(m, f, s, ax - 0.95, 14.6, -1.2, 2.4, 3.6, 2.5, 'v_plate')
+        box(m, f, s, ax - 0.85, 18.2, -1.3, 2.2, 1.2, 2.4, 'v_plate')
+        m.horn(f, P(s, ax + 0.9, 16.4, 0), [s * 1, 0.3, 0], 1.4, 0.5, 'v_plate', parts=2)
+        box(m, mn, s, ax - 0.45, 12.8, -0.75, 1.5, 2.1, 1.5, 'v_plate')
+    # ceinture, cotte de mailles, tassettes
+    ceinture(m, d, y=15.0, mat='v_cuir', boucle='v_metal', larg=5.2 * k)
+    cloche(m, 15.4, 9.2, 2.5, 3.0, 'v_maille', n=12)
+    for s in (1, -1):
+        for i in range(2):
+            box(m, b, s, 0.6 + i * 0.2, 11.6 - i * 2.0, -2.4 - i * 0.3, 2.6, 2.4, 0.45, 'v_plate')
+    # cuissots, genouilleres, greves, solerets
+    for s in (1, -1):
+        c, tb, p = 'cuisse_' + cote(s), 'tibia_' + cote(s), 'pied_' + cote(s)
+        box(m, c, s, hx - 1.35, 9.0, -1.5, 2.7, 5.0, 0.5, 'v_plate')
+        box(m, tb, s, hx - 1.3, 7.2, -1.65, 2.6, 1.8, 0.6, 'v_plate')
+        m.horn(tb, P(s, hx, 8.0, -1.9), [0, 0.2, -1], 1.2, 0.8, 'v_plate', parts=2)
+        box(m, tb, s, hx - 1.25, 1.2, -1.4, 2.5, 6.0, 2.7, 'v_shoe')
+        box(m, tb, s, hx - 1.2, 2.4, -1.6, 2.4, 4.6, 0.4, 'v_plate')
+        box(m, p, s, hx - 1.15, 0.2, -3.2, 2.3, 1.2, 2.2, 'v_plate')
+    # grande cape noire doublee de rouge, bordee de runes
+    cape_cloche(m, 3.6, 8.6, 0.2, arc=(62, 298), n=16)
+    ourlet_cloche(m, 0.8, 8.8, 'v_rune', n=16, h=0.7, bone='cape', z0=0.4, arc=(62, 298))
+    ourlet_cloche(m, 0.2, 8.8, 'v_metal', n=16, h=0.35, bone='cape', z0=0.4, arc=(62, 298))
+    epee_fourreau(m, d, s=1)
+    epee_main(m, d)
+
+
 KITS = {'lilispera': lilispera, 'lyssandra': lyssandra, 'vermilia': vermilia, 'sanguina': sanguina,
-        'mordred': mordred, 'ravena': ravena, 'maximilien': maximilien}
+        'mordred': mordred, 'ravena': ravena, 'maximilien': maximilien, 'vladislav': vladislav, 'varlock': varlock}
 # tailles de la fiche du roman, en metres (le modele de base mesure 1,96 m)
 TAILLE = {'lilispera': 1.68, 'lyssandra': 1.70, 'vermilia': 1.78, 'sanguina': 1.75, 'mordred': 1.75,
-          'ravena': 1.72, 'maximilien': 1.83}
+          'ravena': 1.72, 'maximilien': 1.83, 'vladislav': 1.90, 'varlock': 1.85}
 ECHELLE = {q: TAILLE[q] / 1.96 * 1.05 for q in TAILLE}
 PEAU_JAMBES = {'lyssandra': 'v_skin', 'vermilia': 'v_skin', 'sanguina': 'v_skin'}
 
@@ -469,6 +748,7 @@ def build(qui):
     m = Model('vampire_' + qui)
     d = corps(m, qui in HOMMES, PEAU_JAMBES.get(qui, 'v_bas'))
     KITS[qui](m, d)
+    atours(m, d, qui)
     e = ECHELLE[qui]
     for bn in m.bones:
         bn.pivot = [x * e for x in bn.pivot]

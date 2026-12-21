@@ -41,6 +41,31 @@
       "titre": "Lilispera",
       "texte": "La diplomate. Le soleil ne la gêne pas.\nCharme : la cible titube.",
       "mob": "vampire_lilispera"
+    },
+    {
+      "titre": "Vladislav",
+      "texte": "Ombres et Espions.\nVoile d'ombre : disparaît, t'aveugle et lâche son grand-duc.",
+      "mob": "vampire_vladislav"
+    },
+    {
+      "titre": "Varlock",
+      "texte": "Maître vampire, élève de Vladislav.\nLame de sang : bondit sur toi et entaille.",
+      "mob": "vampire_varlock"
+    },
+    {
+      "titre": "Le Chuchoteur",
+      "texte": "Le grand-duc de Vladislav.\nFond en piqué, aveugle et te fait briller à travers les murs.",
+      "mob": "chuchoteur_ombres"
+    },
+    {
+      "titre": "Nocturn",
+      "texte": "Le dragon de Sanguina.\nBrume de sang, coup d'ailes qui aveugle. Se soigne la nuit.\nMange : fioles d'expérience, viande.",
+      "mob": "dragon_nocturn"
+    },
+    {
+      "titre": "Sombrevol",
+      "texte": "Chauve-souris de monte.\nCri qui assourdit ; son cavalier voit la nuit.\nMange : fruits, melon.",
+      "mob": "dragon_sombrevol"
     }
   ]
 }

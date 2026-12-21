@@ -45,14 +45,30 @@ PALETTES = {
     'maximilien': dict(skin=(238, 226, 220), hair=(22, 24, 36), eye=(80, 120, 230), lip=(170, 120, 120),
                        robe=(30, 30, 34), robe2=(22, 22, 28), fil=(200, 202, 212), cape=(30, 30, 34), cape_in=(40, 40, 48),
                        lace=(236, 236, 240), metal=(214, 176, 80), gem=(180, 20, 34), shoe=(18, 18, 20), bas=(28, 28, 32)),
+    'vladislav': dict(skin=(236, 234, 236), hair=(18, 18, 22), eye=(230, 20, 30), lip=(120, 100, 110),
+                      robe=(26, 26, 30), robe2=(34, 34, 40), fil=(190, 194, 206), cape=(26, 26, 30), cape_in=(40, 40, 48),
+                      lace=(200, 200, 210), metal=(196, 200, 212), gem=(200, 20, 30), shoe=(16, 16, 20), bas=(22, 22, 26)),
+    'chuchoteur': dict(skin=(200, 186, 220), hair=(92, 70, 130), eye=(196, 160, 255), lip=(60, 56, 64),
+                       robe=(70, 52, 104), robe2=(172, 156, 204), fil=(196, 180, 230), cape=(28, 22, 38), cape_in=(60, 48, 84),
+                       lace=(226, 218, 240), metal=(36, 32, 44), gem=(170, 120, 255), shoe=(40, 36, 46), bas=(60, 50, 80)),
+    # Sombrevol : grande chauve-souris de monte, fourrure noire, membranes de cuir noir, oreilles roses, yeux rouges
+    'sombrevol': dict(skin=(40, 36, 42), hair=(26, 24, 30), eye=(230, 30, 40), lip=(176, 128, 136),
+                      robe=(46, 42, 52), robe2=(66, 60, 72), fil=(120, 110, 120), cape=(20, 18, 24), cape_in=(34, 30, 38),
+                      lace=(200, 190, 190), metal=(170, 160, 150), gem=(240, 30, 40), shoe=(30, 26, 30), bas=(40, 36, 42)),
+    'varlock': dict(skin=(232, 226, 222), hair=(18, 18, 24), eye=(200, 30, 40), lip=(130, 90, 96),
+                    robe=(30, 30, 34), robe2=(22, 22, 26), fil=(186, 190, 202), cape=(26, 26, 30), cape_in=(120, 18, 30),
+                    lace=(200, 200, 210), metal=(186, 190, 202), gem=(210, 24, 36), shoe=(16, 16, 20), bas=(22, 22, 26)),
 }
-ORDRE = ['lilispera', 'lyssandra', 'vermilia', 'sanguina', 'mordred', 'ravena', 'maximilien']
+# runes et lueurs de chacun (sceptre, grimoire, lames)
+RUNE = {'vermilia': (190, 120, 255), 'lyssandra': (255, 60, 50), 'vladislav': (220, 40, 50), 'varlock': (230, 40, 50)}
+ORDRE = ['lilispera', 'lyssandra', 'vermilia', 'sanguina', 'mordred', 'ravena', 'maximilien', 'vladislav', 'varlock']
 
 MATS = ('v_skin', 'v_lip', 'v_brow', 'v_eye', 'v_fang', 'v_hair', 'v_robe', 'v_robe2', 'v_brode', 'v_brode2',
         'v_cape', 'v_cape_in', 'v_lace', 'v_metal', 'v_gem', 'v_rose', 'v_leaf', 'v_shoe', 'v_bas', 'v_ombrelle',
-        'v_claw', 'v_perle')
-LUMINEUX = {'v_gem'}
-VIVES = ('v_skin', 'v_eye', 'v_lip', 'v_brow', 'v_fang', 'v_gem', 'v_claw', 'v_perle', 'v_rose', 'v_leaf')
+        'v_claw', 'v_perle', 'v_lame', 'v_plate', 'v_maille', 'v_rune', 'v_cuir', 'v_page', 'v_plume', 'v_duvet',
+        'v_membrane', 'v_fourrure')
+LUMINEUX = {'v_gem', 'v_rune'}
+VIVES = ('v_skin', 'v_eye', 'v_rune', 'v_lame', 'v_lip', 'v_brow', 'v_fang', 'v_gem', 'v_claw', 'v_perle', 'v_rose', 'v_leaf')
 ETAT = {'qui': 'lilispera'}
 
 
@@ -76,8 +92,18 @@ def variante(qui):
     P['v_rose'], P['v_leaf'] = (190, 20, 34), (40, 90, 40)
     P['v_shoe'], P['v_bas'] = T['shoe'], T['bas']
     P['v_ombrelle'] = (24, 20, 26)
-    P['v_claw'] = (130, 14, 26)
+    P['v_claw'] = (28, 24, 32) if qui in ('chuchoteur', 'sombrevol') else (130, 14, 26)
     P['v_perle'] = (240, 238, 232)
+    P['v_lame'] = (200, 204, 214)
+    P['v_plate'] = (44, 44, 52)
+    P['v_maille'] = (70, 70, 80)
+    P['v_rune'] = RUNE.get(qui, (230, 30, 44))
+    P['v_cuir'] = (92, 52, 34)
+    P['v_page'] = (226, 214, 184)
+    P['v_plume'] = T['robe']
+    P['v_duvet'] = T['robe2']
+    P['v_membrane'] = T['cape_in']
+    P['v_fourrure'] = T['robe']
     ETAT['qui'] = qui
 
 
@@ -143,14 +169,16 @@ def paint_face(img, glow, c, f, u, v, w, h):
         shade = shade + me * (0.16 if sum(T['hair']) > 300 else 0.35)
         if side:
             shade = shade + (0.08 - gy * 0.14)
-            reflet = np.clip(0.2 - np.abs(gy - 0.18), 0, 1) * (60 if sum(T['hair']) > 300 else 90)
+            reflet = np.clip(0.22 - np.abs(gy - 0.18), 0, 1) * (70 if sum(T['hair']) > 300 else 140)
             col = col + reflet[..., None]
     elif mat in ('v_robe', 'v_robe2', 'v_cape', 'v_cape_in', 'v_bas', 'v_ombrelle'):
         clair = sum(base) > 200
         plis = np.sin(xx * 0.7 + n1 * 4) * (0.07 if clair else 0.16)
-        shade = shade + plis + ((0.06 - gy * 0.12) if side else 0)
+        shade = shade + plis + ((0.1 - gy * 0.2) if side else 0)
         if not clair:
-            col = col + 6
+            # etoffe sombre : reflet satine sur le haut des plis, comme un velours
+            satin = np.clip(np.sin(xx * 0.7 + n1 * 4), 0, 1) ** 3
+            col = col + 8 + (satin * 26)[..., None] * (1 - gy[..., None] * 0.6)
         if f == 'down':
             shade = shade - 0.12
         if mat == 'v_cape' and side and h >= 4:
@@ -163,8 +191,11 @@ def paint_face(img, glow, c, f, u, v, w, h):
             alpha = np.where((bas == 0) & ((xx % 2) == 1), 0, 255)
     elif mat in ('v_brode', 'v_brode2'):
         plis = np.sin(xx * 0.6 + n1 * 4) * 0.08
-        shade = shade + plis + ((0.05 - gy * 0.1) if side else 0)
-        col = col + 6
+        shade = shade + plis + ((0.08 - gy * 0.16) if side else 0)
+        # damas : grands medaillons ton sur ton, plus clairs que le fond
+        dyy, dxx = (yy % 12) - 5.5, (xx % 10) - 4.5
+        med = (dxx / 4.5) ** 2 + (dyy / 5.5) ** 2
+        col = col + 10 + (np.clip(1 - med, 0, 1) * 22)[..., None]
         if min(w, h) >= 3:
             vol = _volutes(w, h, c.seed)
             col = np.where(vol[..., None], fil * 0.62 + col * 0.38, col)
@@ -200,6 +231,66 @@ def paint_face(img, glow, c, f, u, v, w, h):
         shade = np.ones((h, w))
     elif mat == 'v_leaf':
         col = np.where(((xx == w // 2) | (yy == h // 2))[..., None], base * 1.3, base)
+    elif mat == 'v_lame':
+        L = h if h >= w else w
+        t = yy if h >= w else xx
+        q = xx if h >= w else yy
+        mid = (w if h >= w else h) // 2
+        shade = 1.0 + (0.14 - t / max(1, L - 1) * 0.14)
+        col = np.where((q == mid)[..., None], np.minimum(col * 1.15 + 20, 255), col * 0.92)
+    elif mat == 'v_plate':
+        # acier noirci, filigrane d'argent grave (volutes), lisere d'argent, reflet en haut
+        shade = 1.0 + (n1 - 0.5) * 0.06 + ((0.16 - gy * 0.3) if side else 0.12)
+        if min(w, h) >= 4:
+            vr = np.abs(np.sin(xx * 0.8 + np.sin(yy * 0.5 + c.seed * 0.7) * 2.4)) < 0.16
+            col = np.where(vr[..., None], fil * 0.4 + col * 0.6, col)
+            col = np.where((e == 0)[..., None], fil * 0.55 + col * 0.45, col)
+        else:
+            col = np.where((e == 0)[..., None], fil * 0.35 + col * 0.65, col)
+    elif mat == 'v_maille':
+        anneau = ((xx + (yy // 2) % 2) % 2 == 0) & (yy % 2 == 0)
+        col = np.where(anneau[..., None], col * 1.6 + 20, col * 0.7)
+        shade = np.ones((h, w)) + ((0.08 - gy * 0.14) if side else 0)
+    elif mat == 'v_rune':
+        shade = np.ones((h, w))
+        if min(w, h) >= 3:
+            sig = ((xx + c.seed) % 3 == 0) | ((yy + c.seed) % 4 == 1)
+            sig &= noise2(w, h, c.seed + 9, 1.0) > 0.35
+            col = np.where(sig[..., None], np.minimum(col * 1.1 + 40, 255), col * 0.35)
+            lueur_masque = sig
+    elif mat in ('v_cuir', 'v_page'):
+        grain = noise2(w, h, c.seed * 5 + 2, 1.2)
+        shade = shade + (grain - 0.5) * 0.14 + ((0.06 - gy * 0.12) if side else 0)
+        if mat == 'v_page' and side:
+            col = np.where(((yy % 2) == 0)[..., None], col * 0.9, col)
+    elif mat == 'v_plume':
+        # plumes en ecailles : rangs de demi-cercles, bord clair, tache sombre au milieu (comme le dessin)
+        rx, ry = 4.0, 3.0
+        dec = np.where((np.floor(yy / ry) % 2) == 0, 0, rx / 2)
+        px = ((xx + dec) % rx) - rx / 2
+        py = (yy % ry)
+        bord = np.abs(np.sqrt(px ** 2 + (py * 1.2) ** 2) - rx * 0.45) < 0.5
+        tache = (np.abs(px) < 0.7) & (py > 0.6) & (py < 2.2)
+        col = np.where(bord[..., None], np.minimum(col * 1.2 + 10, 255), col)
+        col = np.where(tache[..., None], col * 0.6, col)
+        shade = shade + ((0.08 - gy * 0.16) if side else 0.05)
+    elif mat == 'v_duvet':
+        stries = (np.abs(((xx * 0.7 + yy * 0.2) % 3) - 1.5) < 0.4) & (noise2(w, h, c.seed + 4, 1.0) > 0.4)
+        col = np.where(stries[..., None], np.array(T['robe'], float) * 0.5 + col * 0.5, col)
+        shade = shade + ((0.06 - gy * 0.1) if side else 0)
+    elif mat == 'v_membrane':
+        # cuir d'aile : fines rides et veinules sombres, un peu translucide vers le bord
+        rides = np.abs(np.sin(xx * 0.9 + noise2(w, h, c.seed * 3 + 1, 3.0) * 6)) < 0.12
+        veinule = np.abs(np.sin((xx * 0.35 + yy * 0.8) + noise2(w, h, c.seed + 9, 6.0) * 5)) < 0.06
+        col = col * (0.85 + 0.3 * noise2(w, h, c.seed * 7 + 2, 8.0))[..., None]
+        col = np.where(rides[..., None], col * 0.8, col)
+        col = np.where(veinule[..., None], col * 0.6 + np.array((60, 20, 30.0)) * 0.4, col)
+    elif mat == 'v_fourrure':
+        # fourrure : meches en virgules, plus claires a la pointe
+        mech = ((xx + (yy // 3) * 2) % 3 == 0) & (yy % 3 != 2)
+        col = np.where(mech[..., None], np.minimum(col * 1.3 + 6, 255), col)
+        col = col * (0.85 + 0.3 * noise2(w, h, c.seed * 5 + 3, 2.0))[..., None]
+        shade = shade + ((0.08 - gy * 0.14) if side else 0.06)
     elif mat == 'v_shoe':
         shade = shade + ((0.12 - gy * 0.2) if side else 0.1)
 

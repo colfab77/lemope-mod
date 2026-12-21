@@ -40,6 +40,8 @@ public class DragonLegendeRendu {
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_eau, m -> new Rendu<DragonEau>(m, "dragon_eau", 5.0F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_vouivre, m -> new Rendu<DragonVouivre>(m, "dragon_vouivre", 2.0F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_wyverne, m -> new Rendu<DragonWyverne>(m, "dragon_wyverne", 2.2F));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_nocturn, m -> new Rendu<DragonNocturn>(m, "dragon_nocturn", 2.8F));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_sombrevol, m -> new Rendu<DragonSombrevol>(m, "dragon_sombrevol", 1.4F));
 	}
 
 	/** Textures des pelages : nom.png (d'origine) puis nom_p1.png ... (variantes de couleurs). */

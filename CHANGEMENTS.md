@@ -1768,3 +1768,14 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   `/guilde rang <0-7>`, `/guilde reset`, `/guilde reconstruire`.
 - Provisoire : l'apparence de la maîtresse de guilde (corps de joueur) et la salle (construite par le code), en attendant
   le personnage et le bâtiment choisis par colfab77.
+
+## Vampires (lot 2) : une cour plus sombre, ses espions et ses montures
+
+- **Les 7 nobles enrichis**, dans un style plus « hard fantasy » : Sanguina porte un sceptre et des épaulières à pointes, Lyssandra une dague rituelle, Vermilia un grimoire qui flotte, Maximilien sa chaîne de chambellan et une rapière, Mordred sa bourse et sa chaîne de montre, Ravena des chauves-souris brodées sur la cape, Lilispera un éventail. Broderies en rinceaux, armures filigranées, runes qui luisent.
+- **La canne de Mordred** est maintenant droite dans sa main.
+- **Vladislav Sombreflamme** (ministre des Ombres et des Espions, 1,90 m) : *Voile d'ombre*, il disparaît, t'aveugle, te fait briller et lâche son grand-duc sur toi.
+- **Varlock Cœur-de-Nuit** (maître vampire, 1,85 m, épée runique) : *Lame de sang*, il bondit sur toi, entaille et boit.
+- **Le Chuchoteur des Ombres** : le grand-duc violet de Vladislav. Il vole, fond en piqué, aveugle et fait briller sa cible (on la voit à travers les murs). Appelé par Vladislav, il repart en fumée au bout d'une minute.
+- **Nocturn, le dragon de Sanguina** : grande wyverne noire aux membranes violettes déchirées. Monture (onglet des dragons) : brume de sang qui ronge et le soigne, coup d'ailes qui aveugle, pluie de sang en vol. Il se soigne la nuit et ne s'en prend pas aux vampires.
+- **Sombrevol** : grande chauve-souris de monte à selle de cuir. Cri qui assourdit, morsure en piqué, et son cavalier voit dans le noir. Mange des fruits.
+- Aucun bâtiment : le château viendra plus tard.
