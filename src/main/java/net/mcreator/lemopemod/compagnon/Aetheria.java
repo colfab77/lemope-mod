@@ -142,6 +142,16 @@ public class Aetheria extends Compagnon {
 	}
 
 	@Override
+	protected float chanceParade() {
+		return 0.3F;
+	}
+
+	@Override
+	protected boolean intercepteFleches() {
+		return true;
+	}
+
+	@Override
 	protected boolean attaqueADistance() {
 		return true;
 	}
@@ -191,6 +201,10 @@ public class Aetheria extends Compagnon {
 			{"file", "Noté. Je m'en occupe dès que j'ai fini.", "Ajouté à ma liste. Une chose à la fois."},
 			{"filepleine", "Cinq tâches en attente, c'est mon maximum. Patience.", "Ma liste est pleine."},
 			{"suivante", "Terminé. Je passe à la tâche suivante.", "Suivante sur la liste."},
+			{"parade", "Parée. Votre technique est prévisible.", "Bloqué. À mon tour.", "Trop lent."},
+			{"fleche", "Flèche interceptée. De rien.", "Je coupe les flèches, vous avancez.", "Personne ne vous tire dessus tant que je suis là."},
+			{"alerte", "Attention, derrière vous :", "Menace dans votre dos :", "Je le marque :"},
+			{"filon", "Minerai repéré :", "Mes capteurs signalent un filon :", "Ne passez pas à côté :"},
 			{"dos", "Derrière vous. Je m'en occupe.", "Vos arrières sont couverts."},
 			{"couvre", "Partez. Je les retiens.", "Fuyez, je couvre votre retraite.", "Par ici, ferraille sur pattes. C'est moi votre adversaire."},
 			{"galerie", "Galerie propre, deux de haut. Les minerais des murs sont pour moi.", "Je creuse en lignes droites. Comme une personne sensée."},
