@@ -84,12 +84,12 @@ def ailes(m):
         # rangee de couvertures (courtes) puis grandes remiges qui pendent vers l'arriere
         for k in range(6):
             x = 5.0 + k * 2.2
-            lame(m, a, P(s, x, 21.6 + k * 0.38, -6.4 + k * 0.1), 2.6, 7.0 + k * 0.4, 0.4, 'g_aile', rot=(-96, 0, s * 4))
-            lame(m, a, P(s, x, 22.2 + k * 0.38, -6.6 + k * 0.1), 2.4, 3.6, 0.45, 'g_plume', rot=(-90, 0, s * 4))
+            lame(m, a, P(s, x, 21.6 + k * 0.38, -6.4 + k * 0.1), 2.6, 7.0 + k * 0.4, 0.4, 'g_aile', rot=(96, 0, s * 4))
+            lame(m, a, P(s, x, 22.2 + k * 0.38, -6.6 + k * 0.1), 2.4, 3.6, 0.45, 'g_plume', rot=(90, 0, s * 4))
         for k in range(7):
             x = 18.4 + k * 1.8
-            lame(m, b, P(s, x, 24.0 - k * 0.08, -5.4 + k * 0.42), 2.3, 9.0 + k * 0.6, 0.4, 'g_aile', rot=(-98 + k * 4, s * k * 5, s * 4))
-        lame(m, b, P(s, 30.0, 23.4, -2.4), 2.0, 10.0, 0.4, 'g_aile', rot=(-80, s * 40, 0))   # pointe
+            lame(m, b, P(s, x, 24.0 - k * 0.08, -5.4 + k * 0.42), 2.3, 9.0 + k * 0.6, 0.4, 'g_aile', rot=(98 - k * 4, s * k * -5, s * 4))
+        lame(m, b, P(s, 30.0, 23.4, -2.4), 2.0, 10.0, 0.4, 'g_aile', rot=(80, s * -40, 0))   # pointe
 
 
 def build(volf=False):
@@ -100,8 +100,51 @@ def build(volf=False):
         # cicatrices et yeux rouges : la bete marquee des hauteurs
         for s in (1, -1):
             m.horn('tete', P(s, 2.4, 25.6, -18.6), [s * 0.5, 0.7, 0.6], 3.0, 1.0, 'k_horn', bend=(0, -0.2, 0.2), parts=2)
-        noms = [b.name for b in m.bones]
-        scale_bones(m, noms, [0, 0, 0], 1.3)
-        m.by_name['root'].pivot = [0, 0, 0]
+    # retour en jeu (21 decembre) : plus gros et imposants
+    noms = [b.name for b in m.bones]
+    scale_bones(m, noms, [0, 0, 0], 1.75 if volf else 1.4)
+    m.by_name['root'].pivot = [0, 0, 0]
     chanfrein(m, seuil=1.6, frac=0.22, maxi=1.2, sauf=('f_eye', 'f_nose', 'c_mane', 'c_mane_tuft', 'c_ear', 'k_ice_glow', 'g_aile', 'g_plume'))
     return m
+
+
+# ------------------------------------------------------------------ pelages (4 courants + 1 rare « chroma »)
+import matieres_nord as MN  # noqa: E402
+import texture  # noqa: E402
+
+#  fourrure, dos, ventre, bout, oreille, yeux, truffe, griffes, motif, criniere
+MN.ROBES.update({
+    'loup_licorne_argent': ((168, 172, 180), (110, 114, 126), (226, 228, 232), (50, 54, 66), (140, 116, 124), (150, 220, 255),
+                            (36, 38, 46), (50, 52, 60), (90, 96, 110), (214, 218, 226)),
+    'loup_licorne_creme': ((226, 210, 178), (176, 150, 112), (246, 238, 220), (90, 70, 50), (170, 120, 110), (255, 210, 110),
+                           (60, 44, 36), (70, 56, 46), (150, 120, 90), (246, 236, 214)),
+    'loup_licorne_nuit': ((56, 64, 92), (30, 34, 56), (120, 132, 168), (14, 16, 30), (90, 70, 100), (140, 240, 255),
+                          (16, 18, 28), (24, 26, 40), (20, 24, 44), (170, 184, 220)),
+    'loup_licorne_aurore': ((150, 220, 214), (70, 150, 170), (226, 250, 246), (60, 40, 110), (190, 120, 200), (255, 140, 240),
+                            (40, 30, 70), (50, 40, 80), (110, 70, 170), (240, 200, 250)),
+    'volf_roux': ((132, 72, 42), (80, 40, 24), (200, 150, 110), (30, 18, 14), (120, 70, 60), (255, 170, 40),
+                  (24, 16, 14), (36, 26, 22), (60, 30, 20), (170, 110, 70)),
+    'volf_acier': ((116, 122, 134), (70, 74, 86), (176, 182, 192), (24, 26, 32), (110, 90, 96), (120, 220, 255),
+                   (22, 24, 30), (34, 36, 44), (50, 54, 64), (150, 156, 170)),
+    'volf_cendre': ((206, 204, 198), (150, 148, 144), (236, 234, 230), (60, 58, 56), (150, 120, 120), (255, 90, 60),
+                    (40, 38, 38), (56, 54, 54), (120, 118, 114), (226, 224, 220)),
+    'volf_sang': ((112, 20, 28), (54, 8, 14), (176, 60, 60), (16, 6, 8), (90, 20, 30), (255, 220, 80),
+                  (12, 6, 8), (20, 10, 12), (40, 6, 10), (150, 40, 44)),
+})
+ROBES_LOUP = ['loup_licorne', 'loup_licorne_argent', 'loup_licorne_creme', 'loup_licorne_nuit', 'loup_licorne_aurore']
+ROBES_VOLF = ['volf', 'volf_roux', 'volf_acier', 'volf_cendre', 'volf_sang']
+
+
+def teinte(robe):
+    def f():
+        MN.variante(robe)
+        P = texture.PAL
+        if robe == 'loup_licorne_aurore':          # corne d'aurore : rose et violet
+            P['k_ice'], P['k_ice_glow'] = (230, 150, 240), (255, 120, 230)
+        elif robe == 'loup_licorne_nuit':
+            P['k_ice'], P['k_ice_glow'] = (120, 140, 240), (90, 200, 255)
+        else:
+            P['k_ice'], P['k_ice_glow'] = (170, 222, 244), (70, 170, 235)
+        if robe == 'volf_sang':
+            P['g_aile'], P['g_plume'] = (90, 16, 24), (40, 6, 10)
+    return f
