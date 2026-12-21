@@ -1784,3 +1784,12 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   bélier écartées en diagonale pour bien les voir. À la cisaille il donne 2 à 4 blocs de laine et passe en version tondue ;
   la toison repousse quand il broute (ou toute seule au bout d'un moment). Se reproduit avec la fleur de givre ou le blé ;
   le petit est un yack en miniature. Apparaît dans les biomes froids du mod ; œuf dans l'onglet du clan kobold.
+
+## Aetheria : rayon d'autonomie triplé (retour du 21 décembre)
+
+- En attitude **Autonome**, elle peut s'éloigner jusqu'à **60 blocs** de toi (avant 20) : elle cherche du travail
+  autour d'elle, ramasse le butin et chasse dans cette zone. Au-delà, elle revient (et se téléporte au-delà de 72 blocs).
+## Murets des blocs des peuples sans texture (21 décembre)
+- Les 4 murets (briques naines, roche de nid, briques de neige, grès des dunes) s'affichaient sans texture : leur
+  fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
+  `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.

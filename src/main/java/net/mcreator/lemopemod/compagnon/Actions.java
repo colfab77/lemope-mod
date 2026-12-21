@@ -264,7 +264,7 @@ public final class Actions {
 				case Compagnon.PRUDENTE :
 					return d > 3.0 ? 0.55F : 0;
 				case Compagnon.AUTONOME :
-					return d > 30 ? 0.8F : d > 20 ? 0.5F : 0;
+					return d > Compagnon.RAYON_AUTONOME * 1.5 ? 0.8F : d > Compagnon.RAYON_AUTONOME ? 0.5F : 0;
 				default :
 					return d > 10 ? 0.6F : d > 4.5 ? 0.4F : 0;
 			}
@@ -376,7 +376,7 @@ public final class Actions {
 			this.duree = 0;
 			Vector3d v = RandomPositionGenerator.findRandomTarget(c, 10, 4);
 			LivingEntity m = c.getOwner();
-			if (v != null && (m == null || m.getDistanceSq(v.x, v.y, v.z) < 18 * 18))
+			if (v != null && (m == null || m.getDistanceSq(v.x, v.y, v.z) < Compagnon.RAYON_AUTONOME * Compagnon.RAYON_AUTONOME))
 				aller(c, v.x, v.y, v.z, 0.9);
 		}
 
@@ -442,7 +442,8 @@ public final class Actions {
 				return 0;
 			this.attente = 4;
 			LivingEntity m = c.getOwner();
-			if (m != null && !c.aUneTache() && c.getDistanceSq(m) > 14 * 14)
+			double lim = c.ordre() == Compagnon.AUTONOME ? Compagnon.RAYON_AUTONOME : 14;
+			if (m != null && !c.aUneTache() && c.getDistanceSq(m) > lim * lim)
 				return 0;
 			this.vise = null;
 			double best = Double.MAX_VALUE;
@@ -644,7 +645,10 @@ public final class Actions {
 			if (c.aUneTache())
 				return c.lieuTache();
 			LivingEntity m = c.getOwner();
-			return m != null ? m.getPosition() : c.getPosition();
+			// autonome : elle cherche du travail autour d'elle, tant qu'elle reste a portee de son maitre
+			if (c.ordre() == Compagnon.AUTONOME || m == null)
+				return c.getPosition();
+			return m.getPosition();
 		}
 
 		private boolean cible(BlockPos p, BlockState s) {

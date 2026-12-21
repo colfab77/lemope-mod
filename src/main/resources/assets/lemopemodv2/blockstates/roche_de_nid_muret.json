@@ -10,7 +10,7 @@
     },
     {
       "when": {
-        "north_wall": "low"
+        "north": "low"
       },
       "apply": {
         "model": "lemopemodv2:block/roche_de_nid_muret_side",
@@ -19,7 +19,7 @@
     },
     {
       "when": {
-        "north_wall": "tall"
+        "north": "tall"
       },
       "apply": {
         "model": "lemopemodv2:block/roche_de_nid_muret_side_tall",
@@ -28,7 +28,7 @@
     },
     {
       "when": {
-        "east_wall": "low"
+        "east": "low"
       },
       "apply": {
         "model": "lemopemodv2:block/roche_de_nid_muret_side",
@@ -38,7 +38,7 @@
     },
     {
       "when": {
-        "east_wall": "tall"
+        "east": "tall"
       },
       "apply": {
         "model": "lemopemodv2:block/roche_de_nid_muret_side_tall",
@@ -48,7 +48,7 @@
     },
     {
       "when": {
-        "south_wall": "low"
+        "south": "low"
       },
       "apply": {
         "model": "lemopemodv2:block/roche_de_nid_muret_side",
@@ -58,7 +58,7 @@
     },
     {
       "when": {
-        "south_wall": "tall"
+        "south": "tall"
       },
       "apply": {
         "model": "lemopemodv2:block/roche_de_nid_muret_side_tall",
@@ -68,7 +68,7 @@
     },
     {
       "when": {
-        "west_wall": "low"
+        "west": "low"
       },
       "apply": {
         "model": "lemopemodv2:block/roche_de_nid_muret_side",
@@ -78,7 +78,7 @@
     },
     {
       "when": {
-        "west_wall": "tall"
+        "west": "tall"
       },
       "apply": {
         "model": "lemopemodv2:block/roche_de_nid_muret_side_tall",
