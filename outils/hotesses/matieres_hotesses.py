@@ -31,7 +31,31 @@ def variante(nom):
     texture.PAL.update(p)
 
 
+def _oeil(img, f, u, v, w, h):
+    """Oeil humain (pas l'iris mecanique d'Aetheria) : cils noirs epais avec une pointe au coin exterieur,
+    iris rond de la couleur du personnage, pupille sombre, petit reflet blanc."""
+    blanc = np.array((236, 230, 226), float)
+    col = np.repeat(np.repeat(blanc[None, None, :], h, 0), w, 1)
+    if f == 'north' and w >= 4 and h >= 3:
+        iris = np.array(MA.IRIS, float)
+        yy, xx = np.mgrid[0:h, 0:w]
+        cx = (w - 1) / 2.0
+        ri = max(1.2, h * 0.55)
+        d = np.sqrt((xx - cx) ** 2 + ((yy - h * 0.55) * 0.9) ** 2)
+        col = np.where((d <= ri)[..., None], iris * (1.05 - 0.35 * (yy / float(h - 1)))[..., None], col)
+        col = np.where(((np.abs(xx - cx) <= 1.0) & (yy >= h // 2 - 1) & (yy <= h // 2))[..., None], np.array((26, 18, 24), float), col)
+        col = np.where(((xx == int(cx) - 1) & (yy == 1))[..., None], np.array((255, 255, 255), float), col)
+        col = np.where((yy == 0)[..., None], np.array((30, 22, 28), float), col)
+        col = np.where(((yy == 1) & ((xx == 0) | (xx == w - 1)))[..., None], np.array((30, 22, 28), float), col)
+    else:
+        col = col * 0.8
+    img[v:v + h, u:u + w, :3] = np.clip(col, 0, 255)
+    img[v:v + h, u:u + w, 3] = 255
+
+
 def paint_face(img, glow, c, f, u, v, w, h):
+    if c.mat == 'a_eye':
+        return _oeil(img, f, u, v, w, h)
     if c.mat not in ('h_bas', 'a_page'):
         return _peintre_aetheria(img, glow, c, f, u, v, w, h)
     base = np.array(texture.PAL[c.mat], float)

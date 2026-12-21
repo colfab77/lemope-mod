@@ -53,15 +53,15 @@ def corps(m, k, poitrine=True):
     m.bone('tete', 'cou', [0, 26.0, -0.2])
     h = 'tete'
     m.cube(h, [-2.25, 26.6, -2.4], [4.5, 4.8, 4.4], 'a_skin')
-    m.cube(h, [-1.55, 25.7, -2.3], [3.1, 1.1, 3.2], 'a_skin')                    # menton fin
+    m.cube(h, [-1.15, 25.95, -2.15], [2.3, 0.8, 2.9], 'a_skin')                   # menton fin
     m.cube(h, [-0.3, 27.4, -2.8], [0.6, 1.3, 0.45], 'a_skin')                    # nez
     for s in (1, -1):
         m.mirror_group('oeil')
         box(m, h, s, 0.45, 28.4, -2.5, 1.35, 0.75, 0.2, 'a_eye', pivot=P(s, 1.1, 28.8, -2.5), rotation=[0, 0, s * 6])
-        box(m, h, s, 0.35, 29.45, -2.52, 1.6, 0.3, 0.2, 'a_brow', pivot=P(s, 1.2, 29.6, -2.5), rotation=[0, 0, s * -7])
+        box(m, h, s, 0.4, 29.5, -2.52, 1.5, 0.25, 0.2, 'a_brow', pivot=P(s, 1.2, 29.6, -2.5), rotation=[0, 0, s * 4])
         m.mirror_group(None)
     m.bone('machoire', h, [0, 26.6, -1.6])
-    m.cube('machoire', [-0.55, 26.75, -2.5], [1.1, 0.35, 0.2], 'a_lip')
+    m.cube('machoire', [-0.45, 27.0, -2.5], [0.9, 0.3, 0.2], 'a_lip')
     ax = 2.9 * k + 0.2
     for s in (1, -1):
         a, f, mn = 'bras_' + cote(s), 'avbras_' + cote(s), 'main_' + cote(s)
@@ -140,7 +140,6 @@ def maitresse():
     m.cube(c, [-2.5, 31.85, -1.9], [3.0, 0.7, 3.0], 'a_blouse')                 # ruban violet
     m.cube(c, [-0.3, 32.0, -2.05], [0.6, 0.6, 0.3], 'a_gem')                    # agrafe
     m.horn(c, [-2.6, 32.3, 0.0], [-0.45, 1, 0.55], 4.6, 0.7, 'a_silver', parts=3)  # plume
-    m.cube(c, [-3.0, 29.2, -2.45], [3.4, 2.3, 0.12], 'a_lace')                  # voilette
     # ---- registre de la guilde, tenu au bras gauche
     g = 'arme_g'
     x0 = ax + 0.3
@@ -180,7 +179,7 @@ def veloria():
     # ---- longs cheveux auburn ondules : raie sur le cote, cascade dans le dos jusqu'a la taille
     m.cube(h, [-2.45, 30.6, -2.6], [4.9, 1.1, 4.8], 'a_hair')
     m.cube(h, [-2.5, 26.4, 0.4], [5.0, 4.8, 1.9], 'a_hair')
-    m.cube(h, [-2.5, 29.9, -2.75], [3.3, 1.0, 0.5], 'a_hair', pivot=[-0.8, 30.4, -2.5], rotation=[0, 0, -10])
+    m.cube(h, [-2.5, 30.25, -2.75], [3.3, 0.75, 0.45], 'a_hair', pivot=[-0.8, 30.6, -2.5], rotation=[0, 0, -5])
     m.cube(h, [0.4, 30.2, -2.7], [2.1, 0.7, 0.45], 'a_hair')
     for s in (1, -1):
         box(m, h, s, 2.1, 26.4, -2.3, 0.55, 5.0, 2.8, 'a_hair')
