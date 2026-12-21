@@ -1768,3 +1768,19 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   `/guilde rang <0-7>`, `/guilde reset`, `/guilde reconstruire`.
 - Provisoire : l'apparence de la maîtresse de guilde (corps de joueur) et la salle (construite par le code), en attendant
   le personnage et le bâtiment choisis par colfab77.
+
+## Retours en jeu sur les créatures (21 décembre)
+- **Volf** : les ailes étaient à l'envers (plumes devant) ; les plumes partent maintenant vers l'arrière.
+- **Loup licorne et Volf** : bien plus gros (loup 1,7 × 2,1 ; Volf 2,2 × 2,4) et **5 pelages** chacun, choisis au hasard
+  à l'apparition (toujours le même pour une bête) : loup neige, argent, crème, nuit et **aurore** (rare, environ 1 sur 25) ;
+  Volf anthracite, roux, acier, cendre et **sang** (rare).
+- **Hippo des sables** : refait en gros monstre anguleux (2,6 × 2,4, plus de 4 blocs de long) : blocs massifs, cuirasse de
+  plaques osseuses et pointes sur le dos, énorme gueule carrée à défenses, pattes en piliers. Il s'enfouit toujours dans le sable.
+- **Pingouin** : corps et tête en blocs anguleux au lieu de formes arrondies (plumes et bec en 4 pétales gardés).
+- **Abominotouffe** : le modèle d'origine revient (avec ses textures et animations d'origine), agrandi 1,6 fois
+  (le petit 1,4 fois). Le bug « l'œuf fait apparaître la version sans laine, la cisaille fait apparaître la laine » venait
+  de l'inversion des deux modèles : il disparaît avec le retour du modèle d'origine.
+- **Nouveau : le Yack** (ancienne version 3 de l'abominotouffe) : plus grand, poil long en plusieurs couches, cornes de
+  bélier écartées en diagonale pour bien les voir. À la cisaille il donne 2 à 4 blocs de laine et passe en version tondue ;
+  la toison repousse quand il broute (ou toute seule au bout d'un moment). Se reproduit avec la fleur de givre ou le blé ;
+  le petit est un yack en miniature. Apparaît dans les biomes froids du mod ; œuf dans l'onglet du clan kobold.

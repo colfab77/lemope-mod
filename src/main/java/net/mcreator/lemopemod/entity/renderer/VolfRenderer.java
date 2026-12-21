@@ -22,7 +22,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 public class VolfRenderer extends GeoEntityRenderer<VolfEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(VolfEntity.CustomEntity entity) {
-		return new ResourceLocation("lemopemodv2:textures/entities/texture_volf.png");
+		return net.mcreator.lemopemod.nord.Robes.texture("texture_volf", entity);
 	}
 
 	public VolfRenderer(EntityRendererManager renderManager) {

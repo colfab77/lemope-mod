@@ -20,7 +20,7 @@ public class LouplicornModelProcedure extends AnimatedGeoModel<LouplicornEntity.
 
 	@Override
 	public ResourceLocation getTextureLocation(LouplicornEntity.CustomEntity entity) {
-		return new ResourceLocation("lemopemodv2", "textures/entities/texture_loup_licorn.png");
+		return net.mcreator.lemopemod.nord.Robes.texture("texture_loup_licorn", entity);
 	}
 	/**
 	@Override
