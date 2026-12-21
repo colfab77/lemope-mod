@@ -1205,22 +1205,31 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		}
 	}
 
-	/** Ce que le menu affiche (une ligne par element, separees par \n). */
-	public String infos() {
-		StringBuilder sb = new StringBuilder();
-		sb.append("Vie ").append((int) getHealth()).append(" / ").append((int) getMaxHealth());
-		sb.append("   Niveau ").append(niveau());
-		if (this.points > 0)
-			sb.append("   ").append(this.points).append(" point(s) à placer !");
-		if (niveau() < NIVEAU_MAX)
-			sb.append(" (").append(this.xp).append(" / ").append(xpPourNiveau()).append(" xp)");
-		sb.append('\n').append("Attitude : ").append(ORDRES[ordre()]).append("   En ce moment : ").append(Cerveau.NOMS_INTENTION[intention()]);
-		if (aUneTache())
-			sb.append('\n').append("Tâche : ").append(nomTache()).append(this.fileTaches.isEmpty() ? "" : " (+" + this.fileTaches.size() + " en attente)");
-		else
-			sb.append('\n').append("Sac : ").append(Math.round(remplissage() * 100)).append(" %   Tenue : ").append(armure() ? "armure" : nomTenue(tenue()));
-		sb.append('\n').append("J'ai observé : ").append(this.memoire.resume());
-		return sb.toString();
+	/** Tout ce que montre le menu du Ligavox (envoye au joueur). */
+	public CompoundNBT fiche() {
+		CompoundNBT d = new CompoundNBT();
+		d.putString("nom", getDisplayName().getString());
+		d.putInt("ordre", ordre());
+		d.putInt("vie", (int) getHealth());
+		d.putInt("vieMax", (int) getMaxHealth());
+		d.putInt("niveau", niveau());
+		if (niveau() < NIVEAU_MAX) {
+			d.putInt("xp", this.xp);
+			d.putInt("xpMax", xpPourNiveau());
+		}
+		d.putInt("intention", intention());
+		if (aUneTache()) {
+			d.putString("tache", nomTache());
+			d.putInt("attente", this.fileTaches.size());
+		}
+		d.putInt("sac", Math.round(remplissage() * 100));
+		d.putInt("tenues", nbTenues());
+		d.putString("tenue", armure() ? "armure" : nomTenue(tenue()));
+		d.putBoolean("armure", armure());
+		d.putString("observe", this.memoire.resume());
+		d.putInt("points", this.points);
+		d.putIntArray("aptitudes", this.aptitudes);
+		return d;
 	}
 
 	/** Le maitre vient de faire quelque chose (appele par {@link CompagnonEvenements}). */

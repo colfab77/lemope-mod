@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       sorts:
-        description: "Sorts a essayer (separes par des virgules), vide = tous, ou « guilde » pour la Grande Guilde"
+        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, ou « menus » pour les menus"
         required: false
         default: ''
 
@@ -68,13 +68,13 @@ jobs:
           for a in fichiers:
               autres = [a.replace('_a.png', '_b.png'), a.replace('_a.png', '_c.png')]
               ims = [Image.open(x).convert('RGB') for x in [a] + autres if os.path.exists(x)]
-              w = 400
+              w = 1280 if '${{ github.event.inputs.sorts }}' == 'menus' else 400
               ims = [i.resize((w, int(i.height * w / i.width))) for i in ims]
               out = Image.new('RGB', (w * len(ims), ims[0].height))
               for k, i in enumerate(ims):
                   out.paste(i, (k * w, 0))
               buf = io.BytesIO()
-              out.save(buf, 'JPEG', quality=62)
+              out.save(buf, 'JPEG', quality=85 if w > 400 else 62)
               nom = os.path.basename(a)[:-6]
               print('CAPTURE_DEBUT', nom)
               d = base64.b64encode(buf.getvalue()).decode()
