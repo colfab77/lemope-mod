@@ -27,6 +27,7 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 	@Override
 	protected void addWidgets() {
 		button(GuibatonnecromancienGui.BOUTON_LIER, 116, 70, 60, "Lier", LemopeButton.Style.PRINCIPAL);
+		button(GuibatonnecromancienGui.BOUTON_FORGER, 116, 10, 60, "Forger", LemopeButton.Style.PRINCIPAL).tooltip = "Composer ton propre sort avec des glyphes";
 	}
 
 	@Override
@@ -49,8 +50,7 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 		LemopeUI.smallCentered(ms, font, "pas besoin du bâton", 146, 52, theme.text);
 		int actif = net.mcreator.lemopemod.sort.client.RoueSortsClient.actif;
 		LemopeUI.smallCentered(ms, font, "✦", 72, 45, theme.accent);
-		int[] roue = net.mcreator.lemopemod.sort.client.RoueSortsClient.roue;
-		String a = net.mcreator.lemopemod.sort.RoueSorts.nom(roue[Math.floorMod(actif, roue.length)]);
+		String a = net.mcreator.lemopemod.sort.client.RoueSortsClient.nom(actif);
 		LemopeUI.smallCentered(ms, font, "actif : " + a, 72, 88, theme.accent);
 	}
 }

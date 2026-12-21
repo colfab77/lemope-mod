@@ -26,7 +26,7 @@ public class GuibatonnecromancienGui extends Lemopemodv2ModElements.ModElement {
 	/** Cases 0 a 3 = les 4 emplacements de la roue des sorts. */
 	public static final int[] CASE_ROUE = {0, 1, 2, 3};
 	public static final int[][] POS_ROUE = {{64, 14}, {90, 40}, {64, 66}, {38, 40}};
-	public static final int BOUTON_LIER = 0;
+	public static final int BOUTON_LIER = 0, BOUTON_FORGER = 1;
 	private static ContainerType<GuiContainerMod> containerType = null;
 
 	public GuibatonnecromancienGui(Lemopemodv2ModElements instance) {
@@ -51,12 +51,16 @@ public class GuibatonnecromancienGui extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public void onButton(ServerPlayerEntity player, int buttonId) {
+			if (buttonId == BOUTON_FORGER) {
+				net.mcreator.lemopemod.sort.forge.ForgeGui.ouvrir(player, new net.minecraft.util.math.BlockPos(x, y, z));
+				return;
+			}
 			if (buttonId != BOUTON_LIER)
 				return;
-			int[] ids = new int[RoueSorts.TAILLE];
+			net.minecraft.item.ItemStack[] livres = new net.minecraft.item.ItemStack[RoueSorts.TAILLE];
 			for (int i = 0; i < RoueSorts.TAILLE; i++)
-				ids[i] = RoueSorts.idDuLivre(internal.getStackInSlot(CASE_ROUE[i]));
-			RoueSorts.lier(player, ids, 0);
+				livres[i] = internal.getStackInSlot(CASE_ROUE[i]);
+			RoueSorts.lier(player, livres);
 		}
 	}
 }

@@ -47,6 +47,14 @@ public final class EssaiVisuel {
 			log("essai visuel de la guilde");
 			return;
 		}
+		if ("necro".equals(liste)) {
+			// la forge de nécromancie : ses formes, ses effets et son écran
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.sort.forge.client.EssaiNecro.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de la necromancie");
+			return;
+		}
 		for (Sort s : Sort.TOUS)
 			if (liste.isEmpty() || (("," + liste + ",").contains("," + s.name().toLowerCase() + ",")))
 				SORTS.add(s);
@@ -54,7 +62,7 @@ public final class EssaiVisuel {
 		log("essai visuel actif : " + SORTS.size() + " sorts");
 	}
 
-	static void log(String m) {
+	public static void log(String m) {
 		org.apache.logging.log4j.LogManager.getLogger("lemope-essai").info("ESSAI " + m);
 	}
 
@@ -82,11 +90,11 @@ public final class EssaiVisuel {
 		}
 	}
 
-	static void cmd(IntegratedServer s, String c) {
+	public static void cmd(IntegratedServer s, String c) {
 		s.execute(() -> s.getCommandManager().handleCommand(s.getCommandSource(), c));
 	}
 
-	static void capture(Minecraft mc, String nom) {
+	public static void capture(Minecraft mc, String nom) {
 		ScreenShotHelper.saveScreenshot(mc.gameDir, nom + ".png", mc.getMainWindow().getFramebufferWidth(), mc.getMainWindow().getFramebufferHeight(),
 				mc.getFramebuffer(), m -> {
 				});

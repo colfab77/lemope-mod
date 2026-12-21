@@ -9,7 +9,11 @@ Fichier de travail : où en est la magie, ce qui existe, et les idées de colfab
   - Affinité : chaque élément pratiqué réduit son coût en mana (maîtrise).
   - Puissance selon le lieu : ex. le feu plus fort au soleil, au désert et au Nether, plus faible sous la pluie.
   - Depuis les tests en jeu : **plus de recharge** (seulement ½ s pour ne pas lancer deux fois d'un coup) et **plus de réactif** (essence, cristal). Le mana seul limite. Les anciennes valeurs sont gardées dans le code (`rechargeOrigine`, `reactifOrigine`) et dans le tableau ci-dessous.
-- **Nécromancie** (bâton nécromancien) : livres de sorts rangés dans une roue de 4 emplacements (touche R) + un sort fixe au maj + clic droit. Traînée d'âme rouge et or. À refaire au niveau de la magie élémentaire (prévu plus tard).
+- **Nécromancie** (bâton nécromancien) : livres de sorts rangés dans une roue de 4 emplacements (touche R) + un sort fixe au maj + clic droit. **Forge des sorts** à l'autel (bouton Forger) : 1 forme + 1 ou 2 effets + des rites, sur 5 cases, gravés dans un Grimoire forgé.
+  - Code : `sort/forge/`. `GlypheNecro` (les glyphes, leurs prix), `Recette` (règles, mana, recharge), `SortsNecro` (le moteur), `client/SortNecroRendu` (le dessin).
+  - Ajouter un glyphe : une ligne **à la fin** de `GlypheNecro` (l'ordre est sauvegardé), son effet dans `SortsNecro`, son symbole dans `outils/necromancie/fabriquer.py`.
+  - Les 6 livres de combat utilisent le même moteur (`SortsNecro.ANCIENS`). Les livres d'invocation gardent leur code.
+  - Essai visuel : `essai-visuel.yml` avec `sorts=necro`.
 
 ## 2. Types de sorts
 
@@ -177,6 +181,6 @@ Rayon, orbe (projectile), cercle au sol, colonne, nappe (vague, mur de flammes),
 - **Revoir la puissance vers le haut**, rang par rang, en comparant avec les références.
 - **Beaucoup plus de sorts** : à terme plus de 400. Le grimoire tourne déjà les pages quand un élément a plus de 10 sorts.
 - **Équipement de mage** : tenues, artefacts, objets, améliorations du livre (plus de sorts dedans, plus de mana stocké, meilleure régénération).
-- **Nécromancie** refaite au même niveau que la magie élémentaire.
+- **Nécromancie** : la forge est faite ; il reste les livres d'invocation à rendre plus spectaculaires.
 - **Gardiens, plante carnivore, éveil de la forêt** : de vrais modèles (golems) au lieu des créatures en blocs.
 - **Sorts des peuples** : nains (terre, runes, forge, bière), elfes (élémentaires, forêt, se cacher en bloc de forêt, invoquer des montures).
