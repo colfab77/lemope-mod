@@ -1768,3 +1768,8 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   `/guilde rang <0-7>`, `/guilde reset`, `/guilde reconstruire`.
 - Provisoire : l'apparence de la maîtresse de guilde (corps de joueur) et la salle (construite par le code), en attendant
   le personnage et le bâtiment choisis par colfab77.
+
+## Murets des blocs des peuples sans texture (21 décembre)
+- Les 4 murets (briques naines, roche de nid, briques de neige, grès des dunes) s'affichaient sans texture : leur
+  fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
+  `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.
