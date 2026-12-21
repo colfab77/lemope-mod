@@ -1,7 +1,7 @@
 package net.mcreator.lemopemod.magie.client;
 
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
