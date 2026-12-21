@@ -22,7 +22,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 public class LouplicornRenderer extends GeoEntityRenderer<LouplicornEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(LouplicornEntity.CustomEntity entity) {
-		return new ResourceLocation("lemopemodv2:textures/entities/texture_loup_licorn.png");
+		return net.mcreator.lemopemod.nord.Robes.texture("texture_loup_licorn", entity);
 	}
 
 	public LouplicornRenderer(EntityRendererManager renderManager) {
