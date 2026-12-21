@@ -1793,3 +1793,8 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 - Les 4 murets (briques naines, roche de nid, briques de neige, grès des dunes) s'affichaient sans texture : leur
   fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
   `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.
+
+## Bébé pingouin retiré (21 décembre)
+- Le bébé pingouin n'apparaît plus : plus d'apparition naturelle, son œuf n'est plus dans l'onglet créatures, et les
+  œufs de pingouin font maintenant éclore un **pingouin adulte**. La créature reste déclarée dans le code pour ne pas
+  abîmer les mondes existants, ce qui permet de la remettre facilement si besoin.
