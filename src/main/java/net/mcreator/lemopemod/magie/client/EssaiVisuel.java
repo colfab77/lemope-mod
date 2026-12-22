@@ -137,6 +137,14 @@ public final class EssaiVisuel {
 			log("essai visuel des betes");
 			return;
 		}
+		if ("fabuleux".equals(liste)) {
+			// griffon, loup-garou, minotaure et mimique au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiFabuleux.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des creatures de legende");
+			return;
+		}
 		if ("exsangues".equals(liste) || "seigneurs".equals(liste)) {
 			// les vampires Exsangues ou leurs seigneurs : repos, gestes et combats
 			EssaiExsangues.seigneurs = "seigneurs".equals(liste);

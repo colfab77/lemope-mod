@@ -219,6 +219,20 @@
       "mob": "dragonsquelettiqueinvocation"
     },
     {
+      "titre": "Griffon",
+      "texte": "Rare : Sanctuaire verdoyant, Mont Blizzard, royaume du Dieu Dragon. Nourris-le de lapin ou de viande crue.",
+      "mob": "griffon"
+    },
+    {
+      "titre": "Monter un griffon",
+      "texte": [
+        "Une selle, puis clic à main vide. Espace : saute, puis s'envole. Ctrl : descend.",
+        "§lClic gauche§r : bec, ou serres en vol.",
+        "§lClic droit ou R§r : son cri repousse et affaiblit.",
+        "§lV§r : coup d'ailes."
+      ]
+    },
+    {
       "titre": "Œufs de dragons",
       "mob": "dragon_feu",
       "objets": [

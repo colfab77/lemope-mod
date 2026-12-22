@@ -2214,3 +2214,19 @@ Lézards et grenouilles sont en paix entre eux ; l'hydre épargne les deux. Troi
 - **Boss : le Roi des gobelins** (380 PV) : hachoir, balayage, bond et séisme à sauter, larbins en renfort.
 - **Oreille de gobelin** : preuve de chasse pour trois nouvelles affiches de la guilde (rangs E, D et B).
 - Un chapitre du guide et un onglet créatif. Un objet volé est toujours rendu à la mort du larbin ; `mobGriefing` coupe le vol.
+
+## Griffon, loup-garou, minotaure et coffre qui mord (22 décembre)
+
+Quatre créatures de légende, œufs d'apparition dans l'onglet Créatures, chacune avec quatre robes dont une rare.
+
+- **Griffon** : monture volante. Rare au Sanctuaire verdoyant, au Mont Blizzard et au royaume du Dieu Dragon. Il s'apprivoise avec du lapin
+  ou de la viande crue, se selle et obéit au Bâton du Dompteur comme les dragons. Bec au sol, serres en vol, cri qui repousse et
+  affaiblit (clic droit ou R), bourrasque d'ailes (V).
+- **Loup-garou** : de jour, un bûcheron solitaire (Sanctuaire verdoyant, forêt des pétales, Valse macabre) qui parle par énigmes. Les nuits de
+  pleine lune il se transforme : course à quatre pattes, bonds, trois coups de griffes de suite, hurlement. L'argent et l'or lui font
+  le double de dégâts. Il redevient homme au matin. Une pomme d'or donnée au bûcheron le guérit pour toujours.
+- **Minotaure** : hache qui s'abat ou qui balaie, et charge annoncée (il gratte le sol). S'il percute un mur, il est assommé 3 secondes.
+- **Mimique** : un vrai faux coffre, dur et aligné sur les blocs. Elle épie quand on lui tourne le dos ; elle se réveille si on l'ouvre, si
+  on la frappe ou si on passe trop près debout. Elle mord, attire avec sa langue, et se referme si la proie s'enfuit.
+- Le minotaure et la mimique n'apparaissent pas encore seuls : ils attendent leur donjon.
+- Modèles et animations : `outils/fabuleux/` (`fabriquer.py`, planches `voir.py` et `voir_anim.py`). Code : `fabuleux/`.
