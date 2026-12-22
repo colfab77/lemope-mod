@@ -62,9 +62,9 @@ public abstract class DragonPattes extends DragonFeu {
 	/** Cote d'un domaine, et du repaire qu'il contient (en blocs). */
 	private static final int DOMAINE = 384, REPAIRE = 64;
 	/** Pas deux dragons sauvages a moins de cette distance. */
-	private static final double ECART = 192;
+	public static final double ECART = 192;
 	/** Marque d'un dragon pose par un oeuf ou une commande : il n'est jamais en surnombre. */
-	private static final String POSE = "LemopeDragonPose";
+	public static final String POSE = "LemopeDragonPose";
 
 	/**
 	 * Le monde est decoupe en domaines de 384 blocs, chacun avec un seul repaire de 64 blocs tire au sort : un dragon sauvage n'apparait que la.
@@ -77,7 +77,8 @@ public abstract class DragonPattes extends DragonFeu {
 				&& world.getEntitiesWithinAABB(DragonPattes.class, new AxisAlignedBB(pos).grow(ECART), d -> !d.isTamed()).isEmpty();
 	}
 
-	private static boolean repaire(long graine, BlockPos pos) {
+	/** Vrai si cette position est dans le repaire de son domaine. Les grands serpents ont les leurs (autre graine). */
+	public static boolean repaire(long graine, BlockPos pos) {
 		int dx = Math.floorDiv(pos.getX(), DOMAINE), dz = Math.floorDiv(pos.getZ(), DOMAINE);
 		Random r = new Random(graine ^ dx * 341873128712L ^ dz * 132897987541L);
 		r.nextInt();
