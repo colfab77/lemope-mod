@@ -186,7 +186,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 		/** Un cavalier kobold s'assied sur son dos. */
 		@Override
 		public double getMountedYOffset() {
-			return 2.3D;
+			return 3.0D;
 		}
 
 		@Override

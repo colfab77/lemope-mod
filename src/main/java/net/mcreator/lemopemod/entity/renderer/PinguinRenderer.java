@@ -8,7 +8,6 @@ import software.bernie.geckolib3.geo.render.built.GeoBone;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
-import net.minecraft.util.math.vector.Vector3f;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -51,8 +50,7 @@ public class PinguinRenderer extends GeoEntityRenderer<PinguinEntity.CustomEntit
 				return;
 			boolean nage = e.isInWaterOrBubbleColumn();
 			stack.push();
-			stack.translate(0, nage ? 0.45 : 1.42, nage ? -1.85 : -0.75);
-			stack.rotate(Vector3f.XP.rotationDegrees(90F));
+			stack.translate(0, nage ? 0.45 : 1.42, nage ? -1.95 : -0.85);
 			stack.scale(0.6F, 0.6F, 0.6F);
 			Minecraft.getInstance().getItemRenderer().renderItem(s, ItemCameraTransforms.TransformType.FIXED, light, OverlayTexture.NO_OVERLAY, stack, buffer);
 			stack.pop();
