@@ -2,6 +2,7 @@
   "titre": "Agriculture",
   "couleur": "#6FA83A",
   "icone": "tomate",
+  "categorie": "vie",
   "pages": [
     {
       "titre": "L'agriculture",

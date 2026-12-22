@@ -48,7 +48,7 @@ public final class Commandes {
 			MagieJoueur.mana(p, MagieJoueur.manaMax(p));
 			MagieObjets.donnerGrimoire(p);
 			MagieJoueur.synchroniser(p);
-			ctx.getSource().sendFeedback(new StringTextComponent(TextFormatting.GOLD + "Tu connais les 90 sorts. Roue : maintiens Z. Lancer : C."), false);
+			ctx.getSource().sendFeedback(new StringTextComponent(TextFormatting.GOLD + "Tu connais tous les sorts. Roue : maintiens Z. Lancer : C."), false);
 			return 1;
 		})).then(Commands.literal("element").then(Commands.argument("element", StringArgumentType.word()).executes(ctx -> {
 			ServerPlayerEntity p = ctx.getSource().asPlayer();
@@ -58,8 +58,8 @@ public final class Commandes {
 				return 0;
 			}
 			MagieJoueur.ouvrirEcole(p, el);
-			for (int i = 0; i < 10; i++)
-				MagieJoueur.apprendre(p, Sort.de(el, i));
+			for (Sort s : Sort.de(el))
+				MagieJoueur.apprendre(p, s);
 			// la roue montre cet élément
 			for (int i = 0; i < MagieJoueur.ROUE; i++)
 				MagieJoueur.assigner(p, i, Sort.de(el, i == 7 ? 9 : i).ordinal());

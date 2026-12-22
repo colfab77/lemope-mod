@@ -26,6 +26,8 @@ import net.mcreator.lemopemod.quete.client.JournalScreen;
 import net.mcreator.lemopemod.invocation.client.ChampScreen;
 import net.mcreator.lemopemod.invocation.TotemEntity;
 import net.mcreator.lemopemod.invocation.ChampReseau;
+import net.mcreator.lemopemod.magie.Sort;
+import net.mcreator.lemopemod.magie.Element;
 import net.mcreator.lemopemod.quete.QuetesServeur;
 import net.mcreator.lemopemod.procedures.PreocedureouvertureGUItributtortueProcedure;
 import net.mcreator.lemopemod.procedures.ProcedureaffichagerecompencetributdestortueProcedure;
@@ -122,7 +124,37 @@ public final class EssaiEcrans {
 		return d;
 	}
 
+	/** -Dlemope.essai.sorts=livres : le grimoire, le guide et le livre de cuisine. */
+	private static void livres() {
+		Minecraft mc = Minecraft.getInstance();
+		for (String c : new String[]{"magie element feu", "magie element glace", "magie element lumiere"})
+			EssaiVisuel.cmd(mc.getIntegratedServer(), "execute as @a run " + c);
+		client("grimoire_accueil", () -> mc.displayGuiScreen(new GrimoireScreen(-2)));
+		client("grimoire_feu", () -> mc.displayGuiScreen(new GrimoireScreen(Element.FEU.ordinal())));
+		client("grimoire_meteore", () -> mc.displayGuiScreen(new GrimoireScreen(Element.FEU.ordinal(), Sort.METEORE.ordinal())));
+		client("grimoire_glace", () -> mc.displayGuiScreen(new GrimoireScreen(Element.GLACE.ordinal(), Sort.de(Element.GLACE, 1).ordinal())));
+		client("grimoire_ferme", () -> mc.displayGuiScreen(new GrimoireScreen(Element.PLANTE.ordinal(), Sort.EVEIL_FORET.ordinal())));
+		client("roue", () -> mc.displayGuiScreen(new RoueMagieScreen()));
+		for (String v : new String[]{"accueil_livre", "peuples", "debut", "accueil", "tortues", "necromancie", "necromancie:6", "minerais:2", "papillons", "betes",
+				"terres:14", "?tort"})
+			livre("livre", "Guide de Lemope", v);
+		for (String v : new String[]{"accueil_livre", "cuisine_livre/machines", "cuisine_livre/plats", "cuisine_livre/plats:4", "?pain"})
+			livre("livre_cuisine", "Livre de cuisine", v);
+	}
+
+	private static void livre(String livre, String titre, String vue) {
+		String[] v = vue.split(":");
+		client(livre + "_" + vue.replaceAll("[^a-z0-9]", "_"), () -> {
+			net.mcreator.lemopemod.guide.GuideScreen.ouvrir(livre, titre);
+			((net.mcreator.lemopemod.guide.GuideScreen) Minecraft.getInstance().currentScreen).allerA(v[0], v.length > 1 ? Integer.parseInt(v[1]) : 0);
+		});
+	}
+
 	private static void preparer() {
+		if ("livres".equals(System.getProperty("lemope.essai.sorts"))) {
+			livres();
+			return;
+		}
 		Minecraft mc = Minecraft.getInstance();
 		serveur(null, (p, w) -> {
 			for (String id : new String[]{"minisquelettephase_1", "minisquelettephase_2", "minisquelettephase_3", "loupssquelettique"})
