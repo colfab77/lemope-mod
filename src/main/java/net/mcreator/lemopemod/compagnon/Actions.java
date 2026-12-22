@@ -558,7 +558,7 @@ public final class Actions {
 				TileEntity te = c.world.getTileEntity(k);
 				if (te instanceof IInventory) {
 					boolean pontGarde = false;
-					for (int i = 0; i < c.sac.getSizeInventory(); i++) {
+					for (int i = Compagnon.RESERVE; i < c.sac.getSizeInventory(); i++) {
 						ItemStack st = c.sac.getStackInSlot(i);
 						if (!pontGarde && Terrain.blocDePont(st)) {
 							pontGarde = true; // elle garde un stack de blocs pour ses ponts

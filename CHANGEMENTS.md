@@ -2280,3 +2280,14 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Colibri géant** : une seule fleur, un sucre ou un miel suffit pour l'apprivoiser. Il ne disparaît plus, suit son maître en volant et
   donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
 - **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.
+
+## Aetheria : retours du 22 décembre
+
+- **Entité invisible qui pousse** : c'était bien elle, repliée pendant que tu étais sur une monture. Repliée, elle ne
+  pousse plus personne, et elle revient même si tu descends dans l'eau ou en vol (2 secondes au plus).
+- **Une tâche passe avant les monstres** : avec une tâche (bois, mine, coffre à remplir) ou un chantier en cours, elle
+  ne part plus attaquer les monstres qui passent. Elle ne lâche son travail que pour ce qui l'attaque, ce qui t'attaque,
+  un monstre à moins de 4 blocs, ou une cible que tu lui montres au Ligavox.
+- **Sa réserve** : la première ligne de son sac (9 cases) est à elle. Outils, torches, blocs que tu y mets ne sont
+  jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
+- **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.
