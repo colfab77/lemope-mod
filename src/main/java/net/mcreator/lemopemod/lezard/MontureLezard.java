@@ -74,6 +74,14 @@ public abstract class MontureLezard extends MontureTribu {
 	}
 
 	@Override
+	public boolean attackEntityFrom(DamageSource source, float amount) {
+		boolean ok = super.attackEntityFrom(source, amount);
+		if (ok)
+			HommeLezard.riposter(this, source);
+		return ok;
+	}
+
+	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
 		HommeLezard.appelerLePeuple(this, agresseur, 24);
 	}

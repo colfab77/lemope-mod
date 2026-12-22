@@ -118,6 +118,26 @@ public abstract class HommeLezard extends RatTribuEntity {
 			aider(r, agresseur);
 	}
 
+	/** Frappe de pres alors qu'il visait un ennemi plus lointain (venu aider les siens) : il se retourne contre celui qui le frappe. */
+	static void riposter(RatTribuEntity r, DamageSource source) {
+		Entity src = source.getTrueSource();
+		if (r.world.isRemote || !r.isAlive() || !r.sauvage() || !(src instanceof LivingEntity) || !src.isAlive() || r.memeCamp(src))
+			return;
+		if (src instanceof PlayerEntity && (((PlayerEntity) src).isCreative() || src.isSpectator()))
+			return;
+		LivingEntity c = r.getAttackTarget();
+		if (c != null && c != src && r.getDistanceSq(src) < r.getDistanceSq(c))
+			r.setAttackTarget((LivingEntity) src);
+	}
+
+	@Override
+	public boolean attackEntityFrom(DamageSource source, float amount) {
+		boolean ok = super.attackEntityFrom(source, amount);
+		if (ok)
+			riposter(this, source);
+		return ok;
+	}
+
 	/** Un voyageur sur le territoire : un cri pour prevenir, puis l'attaque s'il reste cinq secondes de plus. */
 	private void surveiller() {
 		PlayerEntity p = this.world.getClosestPlayer(this.getPosX(), this.getPosY(), this.getPosZ(), TERRITOIRE,

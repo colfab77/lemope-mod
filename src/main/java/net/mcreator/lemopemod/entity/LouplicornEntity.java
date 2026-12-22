@@ -77,11 +77,10 @@ import java.util.AbstractMap;
 public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(1.7f, 2.1f)).build("louplicorn").setRegistryName("louplicorn");
+			.size(1.9f, 2.8f)).build("louplicorn").setRegistryName("louplicorn");
 
 	public LouplicornEntity(Lemopemodv2ModElements instance) {
 		super(instance, 170);
-		FMLJavaModLoadingContext.get().getModEventBus().register(new LouplicornGeckolibEntity());
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
 	}
@@ -108,7 +107,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			biomeCriteria = true;
 		if (!biomeCriteria)
 			return;
-		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(entity, 20, 4, 4));
+		event.getSpawns().getSpawner(EntityClassification.MONSTER).add(new MobSpawnInfo.Spawners(entity, 12, 2, 3));
 	}
 
 	@Override
@@ -122,9 +121,9 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 10);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 40);
 			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 3);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 6);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
 			event.put(entity, ammma.create());
 		}
@@ -145,12 +144,15 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			this.ignoreFrustumCheck = true;
 			experienceValue = 0;
 			setNoAI(false);
+			this.stepHeight = 1.1F;
 		}
 
 		@Override
 		public void livingTick() {
 			super.livingTick();
 			this.updateArmSwingProgress();
+			if (!this.world.isRemote() && this.isSprinting() != (this.getAttackTarget() != null))
+				this.setSprinting(this.getAttackTarget() != null); // galop quand il chasse
 		}
 
 		@Override
@@ -210,7 +212,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(3, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, true) {
 				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
-					return (double) (4.0 + entity.getWidth() * entity.getWidth());
+					return 3.4 * 3.4; // la gueule est loin devant le centre du corps
 				}
 			});
 			this.targetSelector.addGoal(4, new HurtByTargetGoal(this).setCallsForHelp());
@@ -425,31 +427,18 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
-			if (this.animationprocedure.equals("empty")) {
-				if (event.isMoving()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.dead) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSprinting()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sprint", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSneaking()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sneak", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
-				return PlayState.CONTINUE;
-			}
-			return PlayState.STOP;
+			String nom;
+			if (this.getHealth() <= 0)
+				nom = "death";
+			else if (this.isInWaterOrBubbleColumn())
+				nom = "swim";
+			else if (event.isMoving())
+				nom = this.isSprinting() ? "sprint" : "walk";
+			else
+				nom = this.isSneaking() ? "sneak" : "idle";
+			event.getController().setAnimation(
+					new AnimationBuilder().addAnimation(nom, nom.equals("death") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME : EDefaultLoopTypes.LOOP));
+			return PlayState.CONTINUE;
 		}
 
 		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {
