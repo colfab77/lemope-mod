@@ -53,10 +53,11 @@ jobs:
           # le clan des gobelins : meme epreuve, chacun dans son enclos
           def gobelins():
               castes = ['gobelin_' + g for g in ('larbin', 'rodeur', 'egorgeur', 'chamane', 'soldat', 'broyeur', 'capitaine', 'roi')]
-              cmd('forceload add 64 192 223 223')
+              cmd('forceload add 64 192 319 223')
+              cmd('forceload add 320 192 591 223')
               time.sleep(3)
               for i, g in enumerate(castes):
-                  x = 66 + i * 18
+                  x = 66 + i * 62
                   cmd('fill %d 199 194 %d 199 220 minecraft:stone' % (x, x + 14))
                   cmd('fill %d 200 193 %d 209 221 minecraft:barrier hollow' % (x - 1, x + 15))
                   cmd('fill %d 200 194 %d 208 220 minecraft:air' % (x, x + 14))
@@ -71,7 +72,7 @@ jobs:
                   for i, g in enumerate(castes):
                       for qui in ('type=lemopemodv2:' + g, 'tag=gob%d' % i):
                           s.sendall(pkt(2, 2, 'data get entity @e[%s,limit=1] Health' % qui)); r = lire(s)
-                          vies.append(r.split(': ')[-1].rstrip('f') if 'entity data' in r else 'mort')
+                          vies.append(r.strip().split(': ')[-1].rstrip('f') if 'entity data' in r else 'mort')
                   print('GOBELINS', ' | '.join('%s %s/%s' % (g[8:], vies[2 * i], vies[2 * i + 1]) for i, g in enumerate(castes)), flush=True)
               cmd('effect give @e[type=lemopemodv2:gobelin_roi] minecraft:instant_damage 1 6')
               for g in castes:
@@ -85,8 +86,9 @@ jobs:
               m = re.search(r'\[(-?\d+), [^,]+, (-?\d+)\]', r)
               if m:
                   x, z = int(m.group(1)), int(m.group(2))
-                  cmd(ou + 'forceload add %d %d %d %d' % (x - 120, z - 120, x + 119, z + 119))
-                  for k in range(8):
+                  for dx, dz in ((0, 0), (0, 240), (-240, 0), (240, 0)):
+                      cmd(ou + 'forceload add %d %d %d %d' % (x + dx - 120, z + dz - 120, x + dx + 119, z + dz + 119))
+                  for k in range(12):
                       time.sleep(8)
                       cmd('execute if entity @e[type=lemopemodv2:gobelin_soldat]')
                   for g in castes:
