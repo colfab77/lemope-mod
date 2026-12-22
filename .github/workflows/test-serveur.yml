@@ -263,6 +263,33 @@ jobs:
           cmd('execute as @e[type=lemopemodv2:tigre_blanc] run data get entity @s Passengers[0].id')
           for p in pandas:
               cmd('kill @e[type=lemopemodv2:' + p + ']')
+          # les corbeaux pillards : grands enclos hauts (ils volent), un vindicateur « Johnny » contre chacun ; le corbeau, calme, est apprivoise et agressif
+          cmd('forceload add 64 256 223 287')
+          time.sleep(3)
+          corbeaux = ['pillard_rodeur', 'pillard_harponneur', 'pillard_enfumeuse', 'pillard_roi', 'fumecorbeau']
+          for i, p in enumerate(corbeaux):
+              x = 66 + i * 31
+              cmd('fill %d 199 257 %d 199 285 minecraft:stone' % (x, x + 28))
+              cmd('fill %d 200 256 %d 222 286 minecraft:barrier hollow' % (x - 1, x + 29))
+              cmd('fill %d 200 257 %d 221 285 minecraft:air' % (x, x + 28))
+              cmd('summon lemopemodv2:%s %d 200 266%s' % (p, x + 14, ' {Maitre:[I;1,2,3,4],ModeCombat:2b,Mode:3b,Selle:1b}' if p == 'fumecorbeau' else ''))
+              if p == 'pillard_enfumeuse':
+                  cmd('effect give @e[type=lemopemodv2:' + p + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 274 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:120}],Health:120f,Tags:["cor%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 14, i))
+          cmd('execute as @e[type=lemopemodv2:fumecorbeau] run data get entity @s Passengers[0].id')
+          for t in range(4):
+              time.sleep(5)
+              for i, p in enumerate(corbeaux):
+                  cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Health')
+                  cmd('data get entity @e[tag=cor%d,limit=1] Health' % i)
+              cmd('execute as @e[type=lemopemodv2:fumecorbeau] run data get entity @s Pos')
+          for p in corbeaux:
+              cmd('kill @e[type=lemopemodv2:' + p + ']')
+          # un voleur charge s'evapore et son sac tombe
+          cmd('summon lemopemodv2:pillard_rodeur 80 200 270 {Butin:{id:"minecraft:cake",Count:1b}}')
+          time.sleep(24)
+          cmd('execute as @e[type=minecraft:item] run data get entity @s Item.id')
+          cmd('execute if entity @e[type=lemopemodv2:pillard_rodeur]')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')

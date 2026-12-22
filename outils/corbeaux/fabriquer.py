@@ -28,6 +28,8 @@ ECHELLE_CORBEAU = 1.4
 PLUMAGES = ('braise', 'mantele', 'spectre')                            # variantes 0, 1, 2 (voir Fumecorbeau.java)
 ICONE = ("................", ".....NNNN.......", "...NNNNNNN......", "..NNNNNNNNN.....", "..NNGNNNNNNN....", ".KKNRRNNNNNN....", "KKKKRONNNNNNN...", "KkKKKNNNNNNNN...",
          "Kk.KKNNNNNGNNN..", "k....NNNNGNGNN..", ".....NNNGNNNNNN.", "....NNNNNGNNNNF.", "....NNGNNNNNNFf.", "...NNNNNGNNNFf..", "...NN.NNNNNFf...", "...N...NN.F.f...")
+PLUME = ("............FF..", "..........FOGNF.", ".........NGNNNF.", "........NGNNNO..", ".......NGNNNF...", "......NGNNNNO...", ".....NGNNNNF....", ".....NGNNNF.....", "....NGNNNNO.....", "....NGNNNF......",
+         "...NGNNNO.......", "...NGNNF........", "...KNNO.........", "..K.............", ".K..............", "K...............")
 COULEURS = {'.': (0, 0, 0, 0), 'N': (32, 30, 42, 255), 'G': (74, 70, 96, 255), 'K': (92, 86, 88, 255), 'k': (54, 50, 54, 255), 'R': (255, 120, 30, 255), 'O': (255, 214, 90, 255),
             'F': (120, 112, 132, 220), 'f': (160, 152, 170, 130)}
 
@@ -59,9 +61,10 @@ def un(qui):
 
 def main():
     os.makedirs(SORTIE, exist_ok=True)
-    im = Image.new('RGBA', (16, 16))
-    im.putdata([COULEURS[c] for ligne in ICONE for c in ligne])
-    im.save(os.path.join(A, 'textures/items/icone_corbeaux.png'))
+    for nom, dessin in (('icone_corbeaux', ICONE), ('plume_augure', PLUME)):
+        im = Image.new('RGBA', (16, 16))
+        im.putdata([COULEURS[c] for ligne in dessin for c in ligne])
+        im.save(os.path.join(A, 'textures/items/%s.png' % nom))
     with ProcessPoolExecutor(4) as ex:
         for r in ex.map(un, ['fumecorbeau'] + list(pillard.RANGS)):
             print(r)

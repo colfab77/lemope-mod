@@ -1725,5 +1725,18 @@
   "item.lemopemodv2.oeuf_dragon_lent": "Œuf de Petit Dragon Lent",
   "item.lemopemodv2.oeuf_dragon_phenix": "Œuf de Phénix",
   "item.lemopemodv2.oeuf_dragon_dragonnet": "Œuf de Dragonnet d'épaule",
-  "item.lemopemodv2.oeuf_dragon_cocatrix": "Œuf de Cocatrix"
+  "item.lemopemodv2.oeuf_dragon_cocatrix": "Œuf de Cocatrix",
+  "itemGroup.tabclan_corbeaux": "Corbeaux pillards",
+  "item.lemopemodv2.icone_corbeaux": "Icône : Corbeaux pillards",
+  "item.lemopemodv2.plume_augure": "Plume d'augure",
+  "entity.lemopemodv2.pillard_rodeur": "Rôdeur (corbeau pillard)",
+  "item.lemopemodv2.pillard_rodeur_spawn_egg": "Oeuf d'apparition : Rôdeur (corbeau pillard)",
+  "entity.lemopemodv2.pillard_harponneur": "Harponneur (corbeau pillard)",
+  "item.lemopemodv2.pillard_harponneur_spawn_egg": "Oeuf d'apparition : Harponneur (corbeau pillard)",
+  "entity.lemopemodv2.pillard_enfumeuse": "Enfumeuse (corbeau pillard)",
+  "item.lemopemodv2.pillard_enfumeuse_spawn_egg": "Oeuf d'apparition : Enfumeuse (corbeau pillard)",
+  "entity.lemopemodv2.pillard_roi": "Roi Charognard (corbeau pillard)",
+  "item.lemopemodv2.pillard_roi_spawn_egg": "Oeuf d'apparition : Roi Charognard (corbeau pillard)",
+  "entity.lemopemodv2.fumecorbeau": "Fumecorbeau",
+  "item.lemopemodv2.fumecorbeau_spawn_egg": "Oeuf d'apparition : Fumecorbeau"
 }
