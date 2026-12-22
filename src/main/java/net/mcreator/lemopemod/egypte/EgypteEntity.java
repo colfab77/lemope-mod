@@ -114,9 +114,9 @@ public abstract class EgypteEntity extends MonsterEntity implements IAnimatable 
 		return 14;
 	}
 
-	/** Duree de l'animation de mort, en ticks. */
+	/** Duree de la mort, en ticks : un peu moins que son animation, sinon le corps se releve. */
 	protected int dureeMort() {
-		return 28;
+		return 27;
 	}
 
 	/** Vitesse de course vers la cible. */

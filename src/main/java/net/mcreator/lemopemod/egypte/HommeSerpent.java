@@ -24,7 +24,7 @@ public abstract class HommeSerpent extends EgypteEntity {
 
 	@Override
 	protected int dureeMort() {
-		return 34;
+		return 31;
 	}
 
 	public static class Garde extends HommeSerpent {

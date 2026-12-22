@@ -116,15 +116,15 @@ public final class EssaiEgypte {
 		fin += 50;
 		// chaque rang : ses gestes (numeros et durees dans sa classe), puis sa mort
 		int[][] durees = {{16, 20}, {30, 40}, {16, 30}, {24, 36}, {34, 60, 36}};
-		int[] morts = {34, 34, 28, 28, 64};
+		int[] morts = {31, 31, 27, 27, 59};
 		for (int i = 0; i < rangs.length; i++) {
 			scene(PointOfView.FIRST_PERSON, invoquer(rangs[i], 2.1, 6, FACE), invoquer(rangs[i], -1.6, 6, PROFIL));
 			gestes(rangs[i], durees[i], morts[i]);
 		}
 		scene(PointOfView.FIRST_PERSON, invoquer("sphinx_scorpion", 0.5, 15, FACE));
-		gestes("sphinx_scorpion", new int[]{30, 32, 44, 70, 52}, 86);
+		gestes("sphinx_scorpion", new int[]{30, 32, 44, 70, 52}, 70);
 		scene(PointOfView.FIRST_PERSON, invoquer("sphinx_scorpion", 0.5, 15, PROFIL));
-		gestes("sphinx_scorpion", new int[]{30, 32}, 86);
+		gestes("sphinx_scorpion", new int[]{30, 32}, 70);
 		// la guerre, avec leur intelligence
 		scene(PointOfView.FIRST_PERSON, "difficulty normal", "summon lemopemodv2:egypte_garde 5 100 9", "summon lemopemodv2:egypte_pretresse 8 100 12",
 				"summon lemopemodv2:egypte_soldat -2 100 8", "summon lemopemodv2:egypte_soldat -3 100 10", "summon lemopemodv2:egypte_hierophante -8 100 13");

@@ -131,7 +131,7 @@ public class PeupleEgypte extends Lemopemodv2ModElements.ModElement {
 
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
-			event.put(garde, base(0.29, 50, 8, 8, 0.4));
+			event.put(garde, base(0.29, 65, 8, 8, 0.4));
 			event.put(pretresse, base(0.28, 40, 4, 7, 0.2));
 			event.put(soldat, base(0.26, 26, 4, 5, 0));
 			event.put(gardien, base(0.22, 110, 12, 13, 0.9));

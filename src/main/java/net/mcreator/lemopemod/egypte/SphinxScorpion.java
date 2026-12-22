@@ -65,7 +65,7 @@ public class SphinxScorpion extends EgypteBoss {
 
 	@Override
 	protected int dureeMort() {
-		return 86;
+		return 70;
 	}
 
 	@Override
