@@ -1738,5 +1738,19 @@
   "entity.lemopemodv2.egypte_hierophante": "Hiérophante des Âmes",
   "item.lemopemodv2.egypte_hierophante_spawn_egg": "Oeuf d'apparition : Hiérophante des Âmes",
   "entity.lemopemodv2.sphinx_scorpion": "Sphinx-scorpion",
-  "item.lemopemodv2.sphinx_scorpion_spawn_egg": "Oeuf d'apparition : Sphinx-scorpion"
+  "item.lemopemodv2.sphinx_scorpion_spawn_egg": "Oeuf d'apparition : Sphinx-scorpion",
+  "entity.lemopemodv2.colosse_saguaro": "Colosse saguaro",
+  "item.lemopemodv2.colosse_saguaro_spawn_egg": "Oeuf d'apparition : Colosse saguaro",
+  "entity.lemopemodv2.piquant_guerrier": "Piquant guerrier",
+  "item.lemopemodv2.piquant_guerrier_spawn_egg": "Oeuf d'apparition : Piquant guerrier",
+  "entity.lemopemodv2.piquant_chamane": "Piquant chamane",
+  "item.lemopemodv2.piquant_chamane_spawn_egg": "Oeuf d'apparition : Piquant chamane",
+  "entity.lemopemodv2.dionee": "Dionée à trois gueules",
+  "item.lemopemodv2.dionee_spawn_egg": "Oeuf d'apparition : Dionée à trois gueules",
+  "entity.lemopemodv2.nepenthes": "Népenthès-gouffre",
+  "item.lemopemodv2.nepenthes_spawn_egg": "Oeuf d'apparition : Népenthès-gouffre",
+  "entity.lemopemodv2.rossolis": "Rossolis perle-de-rosée",
+  "item.lemopemodv2.rossolis_spawn_egg": "Oeuf d'apparition : Rossolis perle-de-rosée",
+  "entity.lemopemodv2.rafflesia": "Rafflésia-leurre",
+  "item.lemopemodv2.rafflesia_spawn_egg": "Oeuf d'apparition : Rafflésia-leurre"
 }

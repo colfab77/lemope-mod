@@ -1,0 +1,135 @@
+package net.mcreator.lemopemod.plante;
+
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.server.integrated.IntegratedServer;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.magie.client.EssaiVisuel;
+
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ * Essai visuel des plantes (seulement avec -Dlemope.essai=1 -Dlemope.essai.sorts=plantes, sur GitHub) :
+ * les sept cote a cote, puis chaque plante face a une proie, les cactus contre des zombies, et le joueur avale par le nepenthes.
+ */
+@OnlyIn(Dist.CLIENT)
+public final class EssaiPlantes {
+	private EssaiPlantes() {
+	}
+
+	private static class Action {
+		private final int quand;
+		private final Runnable fait;
+
+		Action(int quand, Runnable fait) {
+			this.quand = quand;
+			this.fait = fait;
+		}
+	}
+
+	private static final List<Action> ACTIONS = new ArrayList<>();
+	private static final String FACE = "{NoAI:1b,Rotation:[205f,0f]}";
+	private static int tic = -1, fin = 120, numero;
+
+	private static void a(int apres, Runnable fait) {
+		ACTIONS.add(new Action(fin + apres, fait));
+	}
+
+	private static void cmds(String... l) {
+		IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+		if (s != null)
+			for (String c : l)
+				EssaiVisuel.cmd(s, c);
+	}
+
+	private static void scene(PointOfView vue, String... commandes) {
+		a(0, () -> {
+			Minecraft.getInstance().gameSettings.setPointOfView(vue);
+			IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+			s.execute(() -> s.getWorld(net.minecraft.world.World.OVERWORLD).getEntities().filter(e -> !(e instanceof ServerPlayerEntity))
+					.collect(java.util.stream.Collectors.toList()).forEach(net.minecraft.entity.Entity::remove));
+			cmds("tp @a 0.5 100 0.5 0 5");
+		});
+		a(4, () -> cmds(commandes));
+	}
+
+	/** Trois images d'une meme scene, cote a cote sur la planche. */
+	private static void film(String nom, int... instants) {
+		String n = String.format("%02d_%s_", ++numero, nom);
+		for (int i = 0; i < instants.length; i++) {
+			String f = n + "abc".charAt(i);
+			a(instants[i], () -> {
+				Minecraft mc = Minecraft.getInstance();
+				mc.gameSettings.hideGUI = true;
+				mc.getToastGui().clear();
+				EssaiVisuel.capture(mc, f);
+			});
+		}
+	}
+
+	private static String mob(String nom, double x, double z, String nbt) {
+		return "summon " + (nom.contains(":") ? nom : "lemopemodv2:" + nom) + " " + x + " 100 " + z + " " + nbt;
+	}
+
+	private static void preparer() {
+		scene(PointOfView.FIRST_PERSON, mob("colosse_saguaro", 4.5, 9, FACE), mob("piquant_guerrier", 0.5, 6, FACE), mob("piquant_chamane", -2.5, 6.5, FACE));
+		film("cactus", 45);
+		fin += 50;
+		scene(PointOfView.FIRST_PERSON, mob("dionee", 9, 14, FACE), mob("nepenthes", 2.8, 14, FACE), mob("rossolis", -3, 14, FACE), mob("rafflesia", -9, 14, FACE));
+		film("carnivores", 45);
+		fin += 50;
+		String proie = "{PersistenceRequired:1b,Attributes:[{Name:\"generic.max_health\",Base:60}],Health:60f}";
+		String[] plantes = {"dionee", "nepenthes", "rossolis", "rafflesia"};
+		double[] ou = {3.4, 5, 2.6, 1.6};
+		for (int i = 0; i < 4; i++) {
+			scene(PointOfView.FIRST_PERSON, "difficulty normal", mob(plantes[i], 0.5, 9, "{Rotation:[180f,0f]}"), mob("minecraft:vindicator", 0.5 - ou[i], 9 - 0.8, proie));
+			film(plantes[i] + "_chasse", 14, 24, 34);
+			film(plantes[i] + "_chasse2", 48, 64, 90);
+			a(100, () -> cmds("kill @e[type=!player]"));
+			film(plantes[i] + "_mort", 108, 118, 130);
+			fin += 145;
+		}
+		scene(PointOfView.FIRST_PERSON, mob("colosse_saguaro", 4.5, 9, "{}"), mob("piquant_guerrier", 2, 7, "{}"), mob("piquant_guerrier", 3, 10, "{}"),
+				mob("piquant_chamane", 6, 6, "{Health:20f}"), mob("minecraft:husk", -3, 8, proie), mob("minecraft:husk", -4, 10, proie), mob("minecraft:husk", -4, 7, proie));
+		film("cactus_combat", 25, 40, 55);
+		film("cactus_combat2", 70, 85, 100);
+		film("cactus_combat3", 115, 130, 145);
+		fin += 155;
+		// le joueur, en survie, se fait avaler
+		scene(PointOfView.THIRD_PERSON_BACK, "gamemode survival @a", "effect give @a minecraft:resistance 60 4 true", mob("nepenthes", 0.5, 5.5, "{Rotation:[180f,0f]}"));
+		film("joueur_avale", 30, 55, 75);
+		a(80, () -> Minecraft.getInstance().gameSettings.setPointOfView(PointOfView.FIRST_PERSON));
+		film("joueur_yeux", 95);
+		a(97, () -> EssaiVisuel.log("joueur avale " + (Minecraft.getInstance().player.getRidingEntity() instanceof PlanteCarnivore)));
+		fin += 100;
+	}
+
+	@SubscribeEvent
+	public static void onTick(TickEvent.ClientTickEvent e) {
+		if (e.phase != TickEvent.Phase.END)
+			return;
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null || mc.world == null || mc.getIntegratedServer() == null)
+			return;
+		if (++tic == 0)
+			preparer();
+		if (tic == 20)
+			cmds("gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
+					"gamerule doWeatherCycle false", "gamerule doMobLoot false", "gamemode creative @a", "time set 6000", "weather clear",
+					"fill -30 99 -30 30 99 30 minecraft:grass_block", "tp @a 0.5 100 0.5 0 5");
+		for (Action x : ACTIONS)
+			if (x.quand == tic)
+				x.fait.run();
+		if (tic == fin + 20) {
+			EssaiVisuel.log("FIN");
+			mc.shutdown();
+		}
+	}
+}
