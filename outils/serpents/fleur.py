@@ -46,17 +46,19 @@ def fleur(m, os, c, axe_z, n, L, W, mats, ouvert, e=1.2, phase=0.0, courbe=0.0):
 
 
 def build():
-    mat.palette(PAL)
+    mat.palette(dict(PAL, **Q.SELLE))
     m = Model(NOM)
     m.bone('root', None, [0, 0, 0])
     m.bone('corps', 'root', [0, 46, 0])
     c = 'corps'
     Q.torse(m, c, [(-28, -10, 47, 36, 34), (-10, 8, 46, 38, 36), (8, 24, 45, 35, 33), (24, 38, 43, 29, 27)], cote='cote', dos='mousse')
     # carapace d'ecorce le long du dos, champignons et petites fleurs
+    # epines du dos la ou se pose la selle : dans un os a part, absent du modele selle
+    m.bone('sans_selle', c, [0, 62, 0])
     for k in range(5):
         z = -26 + k * 13
         m.cube(c, [-9 + k * 0.6, 60 - k * 1.1, z], [18 - k * 1.2, 5, 14], 'dos', pivot=[0, 61, z], rotation=[-10, 0, 0])
-        m.horn(c, [0, 64 - k * 1.2, z + 8], [0, 1, 0.7], 13 - k, 5, 'epine', bend=(0, 0, 0.2), parts=3)
+        m.horn('sans_selle' if k in (1, 2) else c, [0, 64 - k * 1.2, z + 8], [0, 1, 0.7], 13 - k, 5, 'epine', bend=(0, 0, 0.2), parts=3)
     for s in (1, -1):
         m.mirror_group('dos')
         for k in range(4):
@@ -85,6 +87,8 @@ def build():
             m.mirror_group(None)
     Q.patte(m, c, 'avant', [(15, 42, -18), (20, 25, -12), (19, 11, -18)], (17, 14, 13), plaque='dos', pied=(18, 15), griffes=7, eperon=9, e_griffe=4)
     Q.patte(m, c, 'arriere', [(13, 42, 27), (18, 24, 19), (17, 12, 30)], (18, 14, 12.5), plaque='dos', pied=(17, 15), griffes=7, eperon=8, e_griffe=4)
+
+    Q.selle(m, c, 66.4, 4, 15)
 
     # queue de liane et fleur de nuit
     segs = [(13, 0, -14), (13, 8, -26), (13, 20, -26), (12, 32, -12), (12, 36, 10), (11, 30, 32), (10, 18, 50)]

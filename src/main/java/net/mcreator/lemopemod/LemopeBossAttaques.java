@@ -112,6 +112,10 @@ public class LemopeBossAttaques {
 				}
 				return 80;
 			case "chevalierboss" :
+				int coup = net.mcreator.lemopemod.chevalier.CombatMaudit.attaque(e, cible, sw, phase2);
+				if (coup > 0)
+					return coup;
+				sw.setEntityState(e, net.mcreator.lemopemod.chevalier.AnimChevalier.CHARGE);
 				charge(e, cible, sw, 1.4, "entity.wither_skeleton.ambient");
 				return 100;
 			case "geantsquelette" :
