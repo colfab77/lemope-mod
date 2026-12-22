@@ -108,7 +108,8 @@ public class SortNecroRendu extends EntityRenderer<SortNecroEntity> {
 				break;
 			case SortNecroEntity.RUBAN :
 				if (suivi != null)
-					ruban(ms, buf, t, e.vie(), taille, entre(suivi, pt).add(0, suivi.getHeight() * 0.55, 0).subtract(entre(e, pt)));
+					ruban(ms, buf, t, e.vie(), taille, entre(suivi, pt).add(0, suivi.getHeight() * 0.55, 0).subtract(entre(e, pt)),
+							SortRendu.premierePersonne(suivi));
 				break;
 			default :
 				break;
@@ -126,6 +127,8 @@ public class SortNecroRendu extends EntityRenderer<SortNecroEntity> {
 
 	private void orbe(SortNecroEntity e, MatrixStack ms, IRenderTypeBuffer buf, float t, float k, GlypheNecro c1, GlypheNecro c2, int light) {
 		Vector3d m = e.getMotion();
+		// il grossit en partant : sinon il remplit l'écran du lanceur
+		k *= MathHelper.clamp((t - 0.5F) / 4F, 0.05F, 1F);
 		// la traîne : des orbes de plus en plus petits et pâles derrière
 		for (int i = 5; i > 0; i--) {
 			ms.push();
@@ -315,10 +318,15 @@ public class SortNecroRendu extends EntityRenderer<SortNecroEntity> {
 	}
 
 	/** Le sang volé file de la victime vers le lanceur : une bande qui ondule, avec une goutte brillante en tête. */
-	private void ruban(MatrixStack ms, IRenderTypeBuffer buf, float t, float vie, float large, Vector3d vers) {
+	private void ruban(MatrixStack ms, IRenderTypeBuffer buf, float t, float vie, float large, Vector3d vers, boolean moi) {
 		GlypheNecro c = GlypheNecro.SANG;
 		int n = 18;
 		float tete = Math.min(1F, t / (vie * 0.55F)), queue = Math.max(0F, (t - vie * 0.4F) / (vie * 0.6F));
+		// vu par le lanceur, le ruban s'arrête avant ses yeux et brille moins
+		if (moi) {
+			vers = vers.scale(Math.max(0, 1 - 1.3 / Math.max(0.1, vers.length())));
+			large *= 0.6F;
+		}
 		double l = vers.length();
 		if (l < 0.3 || queue >= 1)
 			return;
@@ -348,7 +356,7 @@ public class SortNecroRendu extends EntityRenderer<SortNecroEntity> {
 		ms.push();
 		ms.translate(avant.x, avant.y, avant.z);
 		face(ms, buf.getBuffer(MagieRendus.voile(COEUR)), large * 0.9F, 0, c, 1F, 1F);
-		face(ms, buf.getBuffer(MagieRendus.lueur(LUEUR)), large * 3F, 0, c, 1F, 1F);
+		face(ms, buf.getBuffer(MagieRendus.lueur(LUEUR)), large * (moi ? 1.6F : 3F), 0, c, moi ? 0.6F : 1F, 1F);
 		ms.pop();
 	}
 }

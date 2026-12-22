@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public final class Recette {
 	/** Le nombre de cases de la formule. */
 	public static final int CASES = 5;
-	public static final int NOM_MAX = 24;
+	public static final int NOM_MAX = 36;
 
 	public final int glyphes;
 	public final String nom;

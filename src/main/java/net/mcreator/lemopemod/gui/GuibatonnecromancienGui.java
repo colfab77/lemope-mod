@@ -46,7 +46,7 @@ public class GuibatonnecromancienGui extends Lemopemodv2ModElements.ModElement {
 			// seules les pages de sort entrent (maj + clic sur le bâton ne le met plus dans une case de sort)
 			for (int i = 0; i < 4; i++)
 				filtered(CASE_ROUE[i], POS_ROUE[i][0], POS_ROUE[i][1], stack -> RoueSorts.idDuLivre(stack) > 0);
-			playerInventory(inv, 11, 102);
+			playerInventory(inv, 11, 109);
 		}
 
 		@Override

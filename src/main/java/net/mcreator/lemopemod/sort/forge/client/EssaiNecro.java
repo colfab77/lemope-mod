@@ -36,10 +36,11 @@ public final class EssaiNecro {
 			{GlypheNecro.ORBE, GlypheNecro.CHAINES}, {GlypheNecro.TOUCHER, GlypheNecro.SANG, GlypheNecro.PUISSANCE},
 			{GlypheNecro.CERCLE, GlypheNecro.OS, GlypheNecro.SANG}, {GlypheNecro.CERCLE, GlypheNecro.MALEDICTION, GlypheNecro.AME, GlypheNecro.ETENDUE},
 			{GlypheNecro.CERCLE, GlypheNecro.RELEVE, GlypheNecro.CHAINES, GlypheNecro.PUISSANCE}, {GlypheNecro.SOI, GlypheNecro.OS, GlypheNecro.AME},
-			{GlypheNecro.SOI, GlypheNecro.CHAINES, GlypheNecro.MALEDICTION}};
+			{GlypheNecro.SOI, GlypheNecro.CHAINES, GlypheNecro.MALEDICTION},
+			{GlypheNecro.ORBE, GlypheNecro.OS, GlypheNecro.RELEVE, GlypheNecro.ECHO}};
 	/** Les captures, en ticks après le lancer. */
 	private static final int[][] INSTANTS = {{2, 7, 12}, {2, 7, 14}, {3, 12, 30}, {2, 5, 10}, {8, 13, 34}, {8, 13, 34}, {14, 32, 50}, {6, 20, 40},
-			{4, 14, 40}};
+			{4, 14, 40}, {3, 24, 45}};
 	private static final int DEPART = 60, PAS = 90;
 	private static int tic = -1;
 
@@ -60,7 +61,7 @@ public final class EssaiNecro {
 			for (String c : new String[]{"gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false",
 					"gamerule announceAdvancements false", "time set 6000", "weather clear", "gamemode survival @a", "effect give @a minecraft:resistance 9999 10 true",
 					"fill -24 99 -24 24 99 24 minecraft:grass_block", "fill -24 100 -24 24 107 24 minecraft:air", "tp @a 0 100 0 0 12",
-					"give @a lemopemodv2:batonnecromancien_1", "execute as @a run necro glyphes"})
+					"replaceitem entity @a weapon.mainhand lemopemodv2:batonnecromancien_1", "execute as @a run necro glyphes"})
 				EssaiVisuel.cmd(s, c);
 		int n = tic < DEPART ? -1 : (tic - DEPART) / PAS, t = (tic - DEPART) % PAS;
 		if (n >= 0 && n < SORTS.length)
@@ -74,7 +75,7 @@ public final class EssaiNecro {
 		if (t == 0) {
 			mc.gameSettings.hideGUI = true;
 			mc.gameSettings.setPointOfView(soi ? PointOfView.THIRD_PERSON_BACK : PointOfView.FIRST_PERSON);
-			String casque = "ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",Count:1b}],PersistenceRequired:1b,NoAI:1b";
+			String casque = "ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",Count:1b}],PersistenceRequired:1b,NoAI:1b" + (n == 9 ? ",Health:6f" : "");
 			// la moitié des essais de nuit : un sort doit se lire dans les deux cas
 			for (String c : new String[]{"kill @e[type=!minecraft:player]", "effect clear @a minecraft:invisibility", "time set " + (n % 2 == 0 ? 6000 : 18000),
 					"tp @a 0 100 0 0 " + (SORTS[n][0] == GlypheNecro.CERCLE ? 22 : 10), "summon minecraft:zombie 0 100 " + (SORTS[n][0] == GlypheNecro.TOUCHER ? 3 : 6) + " {" + casque + "}",
@@ -105,6 +106,7 @@ public final class EssaiNecro {
 
 	private static void ecrans(Minecraft mc, IntegratedServer s, int t) {
 		int grande = Recette.masque(GlypheNecro.CERCLE, GlypheNecro.OS, GlypheNecro.SANG, GlypheNecro.PUISSANCE, GlypheNecro.ETENDUE);
+		mc.getToastGui().clear();
 		if (t == 0) {
 			mc.gameSettings.hideGUI = false;
 			mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
@@ -156,6 +158,16 @@ public final class EssaiNecro {
 			});
 		if (t == 110)
 			EssaiVisuel.capture(mc, "p5_baton_hud_a");
+		if (t == 111)
+			joueur(s, p -> {
+				// un ancien livre (malédiction, emplacement 3), après la recharge
+				EssaiVisuel.log("mana après le sort forgé : " + (int) p.getPersistentData().getDouble("mana_necromancien") + ", recharge "
+						+ p.getCooldownTracker().hasCooldown(p.getHeldItemMainhand().getItem()));
+				RoueSorts.tourner(p, RoueSorts.CHOIX + 2);
+				p.getPersistentData().putDouble("mana_necromancien", 800);
+				p.getHeldItemMainhand().useItemRightClick(p.world, p, net.minecraft.util.Hand.MAIN_HAND);
+				EssaiVisuel.log("mana après l'ancien livre : " + (int) p.getPersistentData().getDouble("mana_necromancien"));
+			});
 		if (t == 112)
 			joueur(s, p -> {
 				net.minecraft.util.math.BlockPos q = new net.minecraft.util.math.BlockPos(0, 100, 3);
