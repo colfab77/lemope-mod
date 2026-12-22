@@ -87,6 +87,14 @@ public final class EssaiOcean {
 				photo(mc, "p0" + (k + 1) + "_geste");
 		}
 		// la vraie dimension : le lagon vu du ciel, sous l'eau, puis la fosse et son habitant
+		if (tic == 370 || tic == 440 || tic == 480)
+			s.execute(() -> {
+				for (ServerWorld w : s.getWorlds())
+					w.getEntities().filter(x -> x.getType() == Ocean.kraken).forEach(x -> EssaiVisuel.log("kraken age " + x.ticksExisted + " en " + x.getPositionVec() + " maison "
+							+ x.writeWithoutTypeId(new net.minecraft.nbt.CompoundNBT()).get("Maison") + " cible " + ((net.minecraft.entity.MobEntity) x).getAttackTarget()));
+			});
+		if (tic == 1100)
+			s.execute(() -> recenser(s));
 		if (tic == 1140)
 			s.execute(() -> aller(s, Ocean.LAGON, 28));
 		if (tic == 1540)
@@ -121,12 +129,26 @@ public final class EssaiOcean {
 		}
 	}
 
+	/** Part de chaque biome dans la dimension, sur un carre de 25 600 blocs. */
+	private static void recenser(IntegratedServer s) {
+		ServerWorld w = s.getWorld(RegistryKey.getOrCreateKey(Registry.WORLD_KEY, new ResourceLocation("lemopemodv2", "arcanum_mortem")));
+		if (w == null)
+			return;
+		java.util.Map<String, Integer> n = new java.util.TreeMap<>();
+		for (int x = -100; x < 100; x++)
+			for (int z = -100; z < 100; z++)
+				n.merge(String.valueOf(w.func_241828_r().getRegistry(Registry.BIOME_KEY)
+						.getKey(w.getChunkProvider().getChunkGenerator().getBiomeProvider().getNoiseBiome(x * 32, 0, z * 32))), 1, Integer::sum);
+		for (java.util.Map.Entry<String, Integer> b : n.entrySet())
+			EssaiVisuel.log("part " + b.getKey() + " " + b.getValue() / 400F + " %");
+	}
+
 	private static void photo(Minecraft mc, String nom) {
 		mc.gameSettings.hideGUI = true;
 		mc.getToastGui().clear();
 		if (mc.currentScreen != null)
 			mc.displayGuiScreen(null);
-		EssaiVisuel.capture(mc, nom);
+		EssaiVisuel.capture(mc, nom + "_a");
 	}
 
 	private static void aller(IntegratedServer s, ResourceLocation biome, int hauteur) {
