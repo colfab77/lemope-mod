@@ -168,7 +168,6 @@ def tete(m, genre, d):
     # yeux en tourelles, tournes vers l'avant et le cote, pupille couchee
     ey = {'rainette': 5.2, 'reine': 4.8, 'dendrobate': 4.0, 'crapaud': 4.2}[genre] * G
     ex, yy, ez = 3.7 * G, y0 + 2.4 * G, z0 - 7.2 * lg
-    m.bone('paupiere', h, [0, yy + ey, ez + ey])
     for s in (1, -1):
         m.mirror_group('oeil')
         c = P(s, ex, yy + ey / 2, ez + ey / 2)
@@ -179,6 +178,10 @@ def tete(m, genre, d):
         box(m, h, s, x + ey - 0.2, yy + 0.2, ez + 0.75, 0.6, ey - 0.6, ey - 0.6, 'g_oeil', **kw)        # vers le cote
         box(m, h, s, x - 0.3, yy + ey - 0.45, ez - 0.3, ey + 0.8, 0.7, ey + 0.6, 'g_dos', **kw)          # paupiere
         box(m, h, s, x - 0.2, yy - 0.55, ez - 0.3, ey + 0.6, 0.9, ey + 0.5, 'g_peau', **kw)
+        n = 'paupiere_' + cote(s)                                     # voile cache dans l'orbite : il glisse devant l'oeil pour cligner
+        m.bone(n, h, c)
+        box(m, n, s, x + 0.3, yy + 0.1, ez + 0.9, ey - 0.6, ey - 0.5, 0.5, 'g_dos', **kw)
+        box(m, n, s, x + ey - 0.8, yy + 0.1, ez + 1.0, 0.5, ey - 0.5, ey - 1.0, 'g_dos', **kw)
         # narine, bande de l'oeil a l'epaule
         box(m, h, s, 1.0 * G, y0 + 1.5 * G, z0 - 11.15 * lg, 0.7, 0.55, 0.4, 'g_noir')
         if genre != 'crapaud':

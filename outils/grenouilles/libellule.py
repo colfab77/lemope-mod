@@ -2,8 +2,9 @@
 
 Tete a deux enormes yeux composes et machoires crochues, thorax cuirasse, quatre ailes vitrees, long abdomen a anneaux
 irises termine par des pinces et une lanterne, six pattes epineuses.
-niveau 0 : sauvage ; 1 : selle de roseaux ; 2 : harnais de guerre (bronze, nacre, etendards, lucioles).
-Os : root, corps, tete, mandibule_l/r, antenne_l/r, aile_av_l/r, aile_ar_l/r, abdo1..5, lanterne, patte1..3_l/r, griffe1..3_l/r, selle.
+niveau 0 : sauvage ; 1 : selle de roseaux ; 2 : harnais de guerre (bronze, nacre, etendards, lucioles) ;
+3 : tout a la fois (pour peindre une seule texture).
+Os : root, corps, tete, mandibule_l/r, antenne_l/r, aile_av_l/r, aile_ar_l/r, abdo1..5, lanterne, patte1..3_l/r, griffe1..3_l/r, selle, paniers.
 """
 import math
 import chemins_grenouilles  # noqa: F401
@@ -121,10 +122,13 @@ def corps(m):
             m.mirror_group(None)
 
 
-def selle(m, guerre):
+def selle(m, guerre, paniers):
     Y = VOL
     b, c, h = 'selle', 'corps', 'tete'
     m.bone(b, c, [0, Y + 6, 0])
+    if paniers:                                                       # un os a part : le harnais de guerre les remplace
+        m.bone('paniers', b, [0, Y + 6, 0])
+        luciole(m, 'paniers', [0, Y + 12.0, 9.8], 1.2, 1.6)
     m.cube(b, [-4.4, Y + 5.6, -4.0], [8.8, 1.4, 11.4], 'g_jonc')
     m.cube(b, [-3.4, Y + 6.8, -2.6], [6.8, 1.6, 8.6], 'g_cuir')
     lame(m, b, [0, Y + 7.0, 6.0], 7.0, 6.2, 1.3, 'g_jonc', rot=(18, 0, 0))
@@ -134,12 +138,11 @@ def selle(m, guerre):
     for s in (1, -1):
         lame(m, b, P(s, 4.8, Y + 6.0, 1.0), 8.6, 10.6, 0.5, 'g_tissu', rot=(180, 90, s * -10))
         m.polyline(h, [P(s, 3.0, Y - 1.6, -18.6), P(s, 8.4, Y + 1.0, -14.0), P(s, 5.0, Y + 8.6, -8.0)], 0.6, 0.6, 'g_cuir')
-        if not guerre:
-            box(m, b, s, 5.4, Y - 2.0, 4.0, 3.0, 5.0, 5.0, 'g_jonc')                              # paniers
-            box(m, b, s, 5.2, Y + 2.8, 3.8, 3.4, 0.9, 5.4, 'g_corde')
+        if paniers:
+            box(m, 'paniers', s, 5.4, Y - 2.0, 4.0, 3.0, 5.0, 5.0, 'g_jonc')
+            box(m, 'paniers', s, 5.2, Y + 2.8, 3.8, 3.4, 0.9, 5.4, 'g_corde')
     m.cube(c, [-5.8, Y - 6.3, -0.6], [11.6, 12.6, 1.6], 'g_cuir')
     if not guerre:
-        luciole(m, b, [0, Y + 12.0, 9.8], 1.2, 1.6)
         return
     # chanfrein de bronze et croissant, colliers, plaques de thorax
     m.cube(h, [-1.6, Y + 2.0, -19.6], [3.2, 5.6, 1.4], 'g_bronze', pivot=[0, Y + 2, -19], rotation=[-18, 0, 0])
@@ -172,7 +175,7 @@ def build(niveau=0):
     m = Model('libellule_brumes')
     corps(m)
     if niveau:
-        selle(m, niveau == 2)
+        selle(m, niveau >= 2, niveau != 2)
     echelle(m, K)
     durs = {c.mat for b in m.bones for c in b.cubes} - {'g_chitine', 'g_facette', 'g_luciole'}
     return chanfrein(m, seuil=3.0, frac=0.2, maxi=1.6, sauf=durs)

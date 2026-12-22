@@ -2054,3 +2054,19 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - **Cocatrix** (terres de sécheresse, lac de désolation) : un peu plus petit que le joueur, compagnon sans selle. Regard qui pétrifie, queue
   venimeuse, chante au lever du jour. Mange graines, araignées, lapin, carotte dorée.
 - Un dragon apprivoisé n'empêche plus les dragons sauvages d'apparaître autour de lui.
+
+## Le peuple des grenouilles (22 décembre)
+
+Peuple frère des lézards : eux ont le soleil, l'or et les plumes ; ici la lune, la nacre et les plantes d'eau. Surtout au Lac de la Désolation,
+un peu aux Lacs de cratère volcanique (dimension du mod seulement). Ils préviennent avant d'attaquer, s'entraident, nagent vite et bondissent.
+Lézards et grenouilles sont en paix entre eux ; l'hydre épargne les deux. Trois robes par rang, nouvel onglet créatif, pages dans le guide.
+
+- **Saute-Joncs** : harpon à corde qui attrape et tire vers lui, grands bonds.
+- **Lame-Venin** : saute par-dessus toi et frappe dans le dos, deux serpes empoisonnées.
+- **Chevalier-Libellule** : longue lance, bouclier de nacre, deux fois sur trois sur une libellule. Il plane.
+- **Rempart** (crapaud) : protégé devant (bouclier) et derrière (coquille). On le frappe de côté, ou juste après son coup d'ancre.
+- **Chamane des Brumes** (crapaud) : nuage qui empoisonne et ralentit ; il soigne les siens.
+- **Reine-Lune** : le chef. Trident, pluie de rayons de lune (un cercle prévient au sol), cri qui protège les siens, garde appelée à la moitié de sa vie.
+- **Libellule des Brumes** : monture volante, quatre robes. Viande, puis selle, puis coffre (harnais de guerre). Espace pour monter, Ctrl pour
+  descendre, surplace quand on ne touche à rien. En combat elle plonge, mord et repart.
+- Leurs coups de près partent après un petit élan : on peut reculer à temps.

@@ -202,10 +202,10 @@ public class MontureTribu extends RatTribuEntity {
 				if (this.rand.nextInt(3) == 0) {
 					apprivoiser(joueur);
 					particules(ParticleTypes.HEART, 12);
-					dire(joueur, TextFormatting.GREEN + nomEspece() + " apprivoisé ! " + TextFormatting.WHITE + conseilApprivoise());
+					dire(joueur, TextFormatting.GREEN + nomEspece() + (feminin() ? " apprivoisée ! " : " apprivoisé ! ") + TextFormatting.WHITE + conseilApprivoise());
 				} else {
 					particules(ParticleTypes.SMOKE, 8);
-					dire(joueur, TextFormatting.YELLOW + "Il hésite encore… offre-lui un autre morceau de viande.");
+					dire(joueur, TextFormatting.YELLOW + (feminin() ? "Elle" : "Il") + " hésite encore… offre-lui un autre morceau de viande.");
 				}
 			}
 			return ActionResultType.func_233537_a_(!serveur);
@@ -213,7 +213,7 @@ public class MontureTribu extends RatTribuEntity {
 		// 2. Le Belbe de quelqu'un d'autre
 		if (!isOwner(joueur)) {
 			if (serveur)
-				dire(joueur, TextFormatting.GRAY + "Ce " + nomEspece() + " appartient à quelqu'un d'autre.");
+				dire(joueur, TextFormatting.GRAY + (feminin() ? "Cette " : "Ce ") + nomEspece() + " appartient à quelqu'un d'autre.");
 			return ActionResultType.func_233537_a_(!serveur);
 		}
 		// 3. Mon Belbe : soigner, seller, equiper de coffres, ouvrir les coffres, monter
@@ -232,14 +232,14 @@ public class MontureTribu extends RatTribuEntity {
 				if (!joueur.abilities.isCreativeMode)
 					objet.shrink(1);
 				this.playSound(SoundEvents.ENTITY_HORSE_SADDLE, 0.8F, 1.0F);
-				dire(joueur, TextFormatting.GREEN + "Selle posée. " + TextFormatting.WHITE + "Clic droit à main vide pour le monter." + (accepteCoffre() ? " Avec la selle, un coffre en main ajoute de petits coffres." : ""));
+				dire(joueur, TextFormatting.GREEN + "Selle posée. " + TextFormatting.WHITE + "Clic droit à main vide pour " + (feminin() ? "la" : "le") + " monter." + (accepteCoffre() ? " Avec la selle, un coffre en main ajoute de petits coffres." : ""));
 			}
 			return ActionResultType.func_233537_a_(!serveur);
 		}
 		if (objet.getItem() == Items.CHEST && !aCoffre() && accepteCoffre()) {
 			if (serveur) {
 				if (!aSelle()) {
-					dire(joueur, TextFormatting.YELLOW + "Il faut d'abord seller ce " + nomEspece() + ".");
+					dire(joueur, TextFormatting.YELLOW + "Il faut d'abord seller " + (feminin() ? "cette " : "ce ") + nomEspece() + ".");
 				} else {
 					this.dataManager.set(COFFRE, true);
 					if (!joueur.abilities.isCreativeMode)
@@ -253,15 +253,15 @@ public class MontureTribu extends RatTribuEntity {
 		if (joueur.isSecondaryUseActive() && objet.isEmpty()) {
 			if (aCoffre()) {
 				if (serveur)
-					CoffreCarrosse.ouvrir(joueur, this, "Petits coffres du " + nomEspece());
+					CoffreCarrosse.ouvrir(joueur, this, (feminin() ? "Petits coffres de la " : "Petits coffres du ") + nomEspece());
 			} else if (serveur) {
-				dire(joueur, TextFormatting.GRAY + "Ce " + nomEspece() + " ne porte pas de coffres (selle, puis un coffre en main).");
+				dire(joueur, TextFormatting.GRAY + (feminin() ? "Cette " : "Ce ") + nomEspece() + " ne porte pas de coffres (selle, puis un coffre en main).");
 			}
 			return ActionResultType.func_233537_a_(!serveur);
 		}
 		if (!aSelle()) {
 			if (serveur && objet.isEmpty())
-				dire(joueur, TextFormatting.AQUA + "Pour le monter : selle en main, clic droit. Pour le gérer : Bâton du Dompteur.");
+				dire(joueur, TextFormatting.AQUA + "Pour " + (feminin() ? "la" : "le") + " monter : selle en main, clic droit. Pour " + (feminin() ? "la" : "le") + " gérer : Bâton du Dompteur.");
 			return ActionResultType.func_233537_a_(!serveur);
 		}
 		ActionResultType r = super.func_230254_b_(joueur, main); // le maitre monte (peutEtreMonte)
@@ -283,6 +283,11 @@ public class MontureTribu extends RatTribuEntity {
 	/** Nom de l'espece dans les messages (« Belbe apprivoisé ! »). */
 	protected String nomEspece() {
 		return "Belbe";
+	}
+
+	/** Accord des messages (« Cette libellule », « Ce Belbe »). */
+	protected boolean feminin() {
+		return false;
 	}
 
 	protected String conseilApprivoise() {

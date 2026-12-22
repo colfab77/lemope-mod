@@ -138,6 +138,22 @@ def libellule_vues(d):
     planche(d, 'libellule_vues', [(n, q, img, gl, y, p) for n, y, p in (('face', 0, -5), ('profil', 90, -3), ('dessus', 25, -70))], (700, 560))
 
 
+def gestes(d, quoi, n=5):
+    """Bandes d'images : une ligne par animation (RANG/anim1,anim2)."""
+    import anims
+    import anim_grenouilles
+    rang, noms = quoi.split('/')
+    m = HG.build(rang)
+    img, gl = peint(m, HG.RANGS[rang]['robe'])
+    A, L = anim_grenouilles.hommes(rang), []
+    for a in noms.split(','):
+        T = A[a]['animation_length']
+        for i in range(n):
+            t = T * i / (n if A[a].get('loop') is True else n - 1)
+            L.append(('%s %.2f' % (a, t), quads(m, anims.pose(A[a], t)), img, gl, 60, -8))
+    planche(d, 'gestes_' + rang, L, (300, 300), cols=n)
+
+
 def mannequin():
     """Un joueur de 32 pixels de haut, pour l'echelle."""
     m = geo.Model('joueur')
