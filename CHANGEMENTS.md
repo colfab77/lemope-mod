@@ -2077,3 +2077,24 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
   Il ne quitte pas sa fosse, n'attaque que ceux qui sont dans l'eau ou en barque, et un kraken vaincu ne revient jamais dans la même fosse.
   Butin : cœur de la mer, trident, orichalque, diamants, nautiles, encre, prismarine.
 - L'océan n'apparaît que dans les zones de la dimension qui ne sont pas encore explorées.
+
+## Le peuple des pandas et le grand tigre blanc (22 décembre)
+
+Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet « Peuple des pandas », nouveau chapitre dans le guide.
+
+- **Paisibles** : ils n'attaquent jamais un joueur les premiers et chassent les monstres autour d'eux. Si on en frappe un, tous ceux
+  qui sont autour réagissent. On peut dormir près d'eux.
+- **Sentinelle de bambou** : longue lance ; à plusieurs, elles se couvrent et encaissent 40 % de moins.
+- **Lutteur de jade** : trois coups de suite, le dernier projette tous les ennemis autour.
+- **Maître du thé** : soigne les siens, brûle et ralentit les ennemis. Clic droit à main vide : il offre un thé (régénération et cœurs
+  en plus), une fois toutes les 5 minutes.
+- **Éclaireuse rousse** : panda roux archère ; coup de pied si l'ennemi est trop près.
+- **Général de la forêt** : toujours sur un tigre blanc harnaché, large coup de lame, cri qui donne force et vitesse aux siens.
+- **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
+  coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
+
+## Roues des sorts refaites (22 décembre)
+
+- **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
+  Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
+- **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.

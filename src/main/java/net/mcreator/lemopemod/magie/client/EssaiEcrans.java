@@ -134,7 +134,18 @@ public final class EssaiEcrans {
 		client("grimoire_meteore", () -> mc.displayGuiScreen(new GrimoireScreen(Element.FEU.ordinal(), Sort.METEORE.ordinal())));
 		client("grimoire_glace", () -> mc.displayGuiScreen(new GrimoireScreen(Element.GLACE.ordinal(), Sort.de(Element.GLACE, 1).ordinal())));
 		client("grimoire_ferme", () -> mc.displayGuiScreen(new GrimoireScreen(Element.PLANTE.ordinal(), Sort.EVEIL_FORET.ordinal())));
-		client("roue", () -> mc.displayGuiScreen(new RoueMagieScreen()));
+		client("roue", () -> {
+			mc.displayGuiScreen(new RoueMagieScreen());
+			org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getMainWindow().getHandle(), 860, 260);
+		});
+		client("roue_necro", () -> {
+			int[] r = net.mcreator.lemopemod.sort.client.RoueSortsClient.roue;
+			r[0] = 4;
+			r[1] = 13;
+			r[2] = 10;
+			mc.displayGuiScreen(new net.mcreator.lemopemod.sort.client.RoueSortsScreen());
+			org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getMainWindow().getHandle(), 860, 350);
+		});
 		for (String v : new String[]{"accueil_livre", "peuples", "debut", "accueil", "tortues", "necromancie", "necromancie:6", "minerais:2", "papillons", "betes",
 				"terres:14", "?tort"})
 			livre("livre", "Guide de Lemope", v);
