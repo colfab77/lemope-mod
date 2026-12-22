@@ -129,7 +129,7 @@ public final class EssaiGeants {
 			vus.add(Colosse.Coup.CRI);
 			for (Colosse.Coup k : vus) {
 				coups(t, k);
-				film(c.nom + "_" + k.anim, t + k.touche - 4, t + k.touche + 1, t + k.touche + 5);
+				film(c.nom + "_" + k.anim, t + k.touche - 5, t + k.touche, t + k.touche + 5);
 				t += k.duree + 8;
 			}
 			agir(t, GeantEntity.class, LivingEntity::onKillCommand);

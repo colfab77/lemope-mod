@@ -388,7 +388,7 @@ public class GeantEntity extends MonsterEntity implements IAnimatable {
 				faceEntity(this.cible, 30.0F, 30.0F);
 				renderYawOffset = rotationYaw;
 			}
-			if (this.coup == Colosse.Coup.ESTOC && this.temps == 6 && this.cible != null) {
+			if (this.coup == Colosse.Coup.ESTOC && this.temps == 9 && this.cible != null) {
 				double elan = MathHelper.clamp((getDistance(this.cible) - 3) * 0.28, 0, 1.3);
 				float a = rotationYaw * ((float) Math.PI / 180F);
 				setMotion(-MathHelper.sin(a) * elan, 0.12, MathHelper.cos(a) * elan);
@@ -396,7 +396,7 @@ public class GeantEntity extends MonsterEntity implements IAnimatable {
 			if (this.temps == this.coup.touche)
 				toucher(this.coup, this.cible);
 			if (this.temps >= this.coup.duree) {
-				this.attente = rage ? 2 : this.coup == Colosse.Coup.SEISME ? 24 : 12;
+				this.attente = rage ? 2 : this.coup == Colosse.Coup.SEISME ? 20 : 8;
 				this.coup = null;
 				this.cible = null;
 			}
@@ -736,7 +736,7 @@ public class GeantEntity extends MonsterEntity implements IAnimatable {
 	@Override
 	public void registerControllers(AnimationData data) {
 		data.addAnimationController(new AnimationController<>(this, "mouvement", 6, this::mouvement));
-		data.addAnimationController(new AnimationController<>(this, "action", 3, this::geste));
+		data.addAnimationController(new AnimationController<>(this, "action", 2, this::geste));
 	}
 
 	@Override

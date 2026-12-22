@@ -2,7 +2,7 @@
 
 L'arme est tenue main droite.  On donne son inclinaison voulue (0 = droite, -90 = pointee devant, +60 = armee dans le dos) :
 la rotation de l'os 'arme' s'en deduit, quelle que soit la pose du bras (fonction coup).
-Moments ou le coup touche : voir geants/Colosse.java (memes durees).
+Moments ou le coup touche : voir geants/Colosse.java (3 ticks plus tard).
 """
 import math
 import chemins_geants  # noqa: F401

@@ -52,10 +52,16 @@
     "elementaires",
     "necromancie",
     "terres",
+    "plantes_vivantes",
     "froid",
     "rats",
     "lezards",
+<<<<<<< HEAD
     "pandas", "geants",
+=======
+    "pandas",
+    "egypte",
+>>>>>>> origin/main
     "orient",
     "cuisine",
     "agriculture",
