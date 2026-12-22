@@ -98,6 +98,13 @@ public class DragonLegendeRendu {
 			IBone root = this.getAnimationProcessor().getBone("root");
 			if (root != null && e.suitPente())
 				root.setRotationX(root.getRotationX() - (float) Math.toRadians(e.getPente(event.getPartialTick())));
+			// montee, la Tarasque deroule sa queue vers l'arriere : enroulee, elle boucherait la vue du cavalier
+			if (e instanceof Tarasque && e.isBeingRidden())
+				for (int i = 1; i <= 8; i++) {
+					IBone q = this.getAnimationProcessor().getBone("queue" + i);
+					if (q != null)
+						q.setRotationX(q.getRotationX() - q.getInitialSnapshot().rotationValueX * 0.65F);
+				}
 			List<EntityModelData> extra = event.getExtraDataOfType(EntityModelData.class);
 			if (extra.isEmpty())
 				return;
