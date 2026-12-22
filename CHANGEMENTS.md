@@ -2098,6 +2098,17 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - Butin : fourrure de yéti, givrelithe, os, et les flèches plantées dans son dos. Œuf d'apparition dans l'onglet Créatures.
 - Modèle : `outils/epique/yeti_corne.py`, planche : `outils/epique/voir_yeti.py`. Code : `nord/YetiCorneEntity.java`.
 
+## Le peuple d'Égypte (22 décembre)
+
+Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans fin (dimension du mod). Deux camps se font la guerre :
+
+- **Les vivants** (hommes-serpents) préviennent avant d'attaquer. **Garde naja** : khépesh, bouclier de face, morsure venimeuse.
+  **Prêtresse du Soleil** : boules de feu, soigne les siens. Le serpent à sonnette est leur allié.
+- **Les morts** attaquent à vue et craignent le feu. **Soldat momie** en troupe, **Gardien du Tombeau** derrière son sarcophage
+  (le contourner, ou frapper pendant ses attaques), **Hiérophante des Âmes** (rare) : traits d'âme, appel des soldats, nova.
+- **Sphinx-scorpion**, boss très rare du Désert de braises blanches (8 blocs) : pinces, dard, onde de sable à sauter, rayon d'âme.
+- Œufs d'apparition dans l'onglet « Peuple d'Égypte », chapitre dans le guide, butin pour chacun.
+
 ## Gobelins, hobgobelins et Forêt des Spores (22 décembre)
 
 - **Nouveau biome, la Forêt des Spores** (dimension du mod) : sol de mycélium, champignons géants jusqu'à 18 blocs, certains

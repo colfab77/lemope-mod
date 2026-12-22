@@ -317,6 +317,29 @@ jobs:
           cmd('execute as @e[type=lemopemodv2:tigre_blanc] run data get entity @s Passengers[0].id')
           for p in pandas:
               cmd('kill @e[type=lemopemodv2:' + p + ']')
+          # le peuple d'Egypte dans les memes enclos ; dans le septieme, un vivant contre un mort, sans vindicateur
+          cmd('kill @e[type=minecraft:vindicator]')
+          egypte = ['egypte_garde', 'egypte_pretresse', 'egypte_soldat', 'egypte_gardien', 'egypte_hierophante', 'sphinx_scorpion']
+          for i, l in enumerate(egypte):
+              x = 66 + i * 18
+              cmd('summon lemopemodv2:%s %d 200 151' % (l, x + 7))
+              if l in ('egypte_pretresse', 'egypte_soldat'):
+                  cmd('effect give @e[type=lemopemodv2:' + l + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 161 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["egy%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 7, i))
+          cmd('summon lemopemodv2:egypte_garde 181 200 151 {Tags:["vivant"]}')
+          cmd('summon lemopemodv2:egypte_gardien 181 200 161 {Tags:["mort"]}')
+          time.sleep(35)
+          for i, l in enumerate(egypte):
+              cmd('data get entity @e[type=lemopemodv2:' + l + ',limit=1] Health')
+              cmd('data get entity @e[tag=egy%d,limit=1] Health' % i)
+              cmd('loot spawn 66 201 160 loot lemopemodv2:entities/' + l)
+          cmd('data get entity @e[tag=vivant,limit=1] Health')
+          cmd('data get entity @e[tag=mort,limit=1] Health')
+          cmd('execute if entity @e[type=lemopemodv2:egypte_soldat]')  # plus d'un : le hierophante a leve des morts
+          for l in egypte:
+              cmd('kill @e[type=lemopemodv2:' + l + ']')
+          time.sleep(6)
+          cmd('execute if entity @e[type=lemopemodv2:sphinx_scorpion]')
           gobelins()
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
