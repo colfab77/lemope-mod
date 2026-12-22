@@ -204,7 +204,7 @@ public class Fumecorbeau extends MontureTribu {
 		Vector3d m = this.getMotion();
 		if (d > 0.2)
 			m = m.scale(0.86).add(v.scale(Math.min(this.allure, d * 0.2) / d * 0.14));
-		if (this.collidedHorizontally)
+		if (this.collidedHorizontally && this.getPosY() < this.cap.y + 6)  // il passe par-dessus l'obstacle, sans grimper sans fin
 			m = new Vector3d(m.x, Math.max(m.y, 0.35), m.z);
 		this.setNoGravity(true);
 		this.fallDistance = 0;
@@ -347,7 +347,7 @@ public class Fumecorbeau extends MontureTribu {
 	 */
 	private class Assaut extends Goal {
 		private float angle;
-		private int plonge, attente;
+		private int plonge, attente, sens = 1;
 
 		Assaut() {
 			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
@@ -406,7 +406,9 @@ public class Fumecorbeau extends MontureTribu {
 				playSound(SoundEvents.ENTITY_PHANTOM_SWOOP, 1.6F, 0.7F);
 				return;
 			}
-			this.angle += 0.045F;
+			if (collidedHorizontally && ticksExisted % 10 == 0)              // un mur : il tourne dans l'autre sens
+				this.sens = -this.sens;
+			this.angle += 0.045F * this.sens;
 			viser(c.getPosX() + MathHelper.cos(this.angle) * 11, c.getPosY() + 7, c.getPosZ() + MathHelper.sin(this.angle) * 11, 0.65);
 		}
 	}

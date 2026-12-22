@@ -288,7 +288,7 @@ jobs:
           # un voleur charge s'evapore et son sac tombe
           cmd('summon lemopemodv2:pillard_rodeur 80 200 270 {Butin:{id:"minecraft:cake",Count:1b}}')
           time.sleep(24)
-          cmd('execute as @e[type=minecraft:item] run data get entity @s Item.id')
+          cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:cake"}}]')
           cmd('execute if entity @e[type=lemopemodv2:pillard_rodeur]')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')

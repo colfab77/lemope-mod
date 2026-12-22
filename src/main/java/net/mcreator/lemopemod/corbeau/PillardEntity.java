@@ -127,6 +127,18 @@ public abstract class PillardEntity extends RatTribuEntity {
 			aider(r, agresseur);
 	}
 
+	/** Frappe de pres, il se retourne contre son agresseur plutot que de viser une proie lointaine. */
+	@Override
+	public boolean attackEntityFrom(DamageSource source, float amount) {
+		boolean ok = super.attackEntityFrom(source, amount);
+		Entity e = source.getImmediateSource();
+		LivingEntity c = this.getAttackTarget();
+		if (ok && !this.world.isRemote && e instanceof LivingEntity && c != e && !memeCamp(e) && !(e instanceof PlayerEntity && ((PlayerEntity) e).isCreative())
+				&& (c == null || c.getDistanceSq(this) > 8 * 8))
+			this.setAttackTarget((LivingEntity) e);
+		return ok;
+	}
+
 	/** La fumee est leur element. */
 	@Override
 	public boolean isPotionApplicable(EffectInstance effet) {
