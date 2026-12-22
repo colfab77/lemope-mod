@@ -145,12 +145,13 @@ jobs:
               cmd('fill %d 200 97 %d 209 125 minecraft:barrier hollow' % (x - 1, x + 15))
               cmd('fill %d 200 98 %d 208 124 minecraft:air' % (x, x + 14))
               cmd('summon lemopemodv2:%s %d 200 105' % (l, x + 6))
-              cmd('summon minecraft:vindicator %d 200 118 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["lez%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
-          time.sleep(25)
+              cmd('summon minecraft:vindicator %d 200 110 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["lez%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+          time.sleep(35)
           for i, l in enumerate(lezards):
               cmd('data get entity @e[type=lemopemodv2:' + l + ',limit=1] Health')
               cmd('data get entity @e[tag=lez%d,limit=1] Health' % i)
-              cmd('data get entity @e[type=lemopemodv2:' + l + ',limit=1] RootVehicle')
+          for m in ('lezard_de_guerre', 'crapaud_tonnerre'):
+              cmd('execute as @e[type=lemopemodv2:' + m + '] run data get entity @s Passengers[0].id')
           cmd('execute as @e[type=lemopemodv2:hydre_du_marais] run data get entity @s Pos')
           for l in lezards:
               cmd('kill @e[type=lemopemodv2:' + l + ']')
