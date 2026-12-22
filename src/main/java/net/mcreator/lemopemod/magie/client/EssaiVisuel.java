@@ -79,6 +79,14 @@ public final class EssaiVisuel {
 			log("essai visuel des lezards");
 			return;
 		}
+		if ("egypte".equals(liste)) {
+			// le peuple d'Egypte et le sphinx-scorpion
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.egypte.EssaiEgypte.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel d'egypte");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);

@@ -2054,3 +2054,14 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - **Cocatrix** (terres de sécheresse, lac de désolation) : un peu plus petit que le joueur, compagnon sans selle. Regard qui pétrifie, queue
   venimeuse, chante au lever du jour. Mange graines, araignées, lapin, carotte dorée.
 - Un dragon apprivoisé n'empêche plus les dragons sauvages d'apparaître autour de lui.
+
+## Le peuple d'Égypte (22 décembre)
+
+Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans fin (dimension du mod). Deux camps se font la guerre :
+
+- **Les vivants** (hommes-serpents) préviennent avant d'attaquer. **Garde naja** : khépesh, bouclier de face, morsure venimeuse.
+  **Prêtresse du Soleil** : boules de feu, soigne les siens. Le serpent à sonnette est leur allié.
+- **Les morts** attaquent à vue et craignent le feu. **Soldat momie** en troupe, **Gardien du Tombeau** derrière son sarcophage
+  (le contourner, ou frapper pendant ses attaques), **Hiérophante des Âmes** (rare) : traits d'âme, appel des soldats, nova.
+- **Sphinx-scorpion**, boss très rare du Désert de braises blanches (8 blocs) : pinces, dard, onde de sable à sauter, rayon d'âme.
+- Œufs d'apparition dans l'onglet « Peuple d'Égypte », chapitre dans le guide, butin pour chacun.
