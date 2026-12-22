@@ -119,8 +119,6 @@
       "mob": "volf",
       "butin": [
         "givrelitheitem",
-        "minecraft:feather",
-        "minecraft:chain",
         "minecraft:diamond"
       ]
     },

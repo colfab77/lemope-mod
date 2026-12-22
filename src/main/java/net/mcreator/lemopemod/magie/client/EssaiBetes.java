@@ -32,7 +32,7 @@ public final class EssaiBetes {
 	/** Chaque etape : au tic donne, des commandes, puis une capture 40 tics plus tard. */
 	private static final Object[][] ETAPES = {
 			{20, new String[]{"gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
-					"gamerule doWeatherCycle false", "gamemode creative @a", "time set 6000", "weather clear", "fill -40 90 -8 40 99 40 minecraft:sand",
+					"gamerule doWeatherCycle false", "gamemode creative @a", "time set 6000", "weather clear", "fill -40 95 -8 40 95 40 minecraft:stone", "fill -40 96 -8 40 99 40 minecraft:sand",
 					place(0.5, 101, -1.5, 0, 5)}, null},
 			{120, new String[]{VIDE, pose("louplicorn", 0.5, 6)}, "b01_loup"},
 			{180, new String[]{VIDE, pose("louplicorn", -6, 11), pose("louplicorn", -2, 11), pose("louplicorn", 2, 11), pose("louplicorn", 6, 11), pose("louplicorn", 10, 11)}, "b02_pelages"},
