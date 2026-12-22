@@ -2108,3 +2108,12 @@ Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans f
   (le contourner, ou frapper pendant ses attaques), **Hiérophante des Âmes** (rare) : traits d'âme, appel des soldats, nova.
 - **Sphinx-scorpion**, boss très rare du Désert de braises blanches (8 blocs) : pinces, dard, onde de sable à sauter, rayon d'âme.
 - Œufs d'apparition dans l'onglet « Peuple d'Égypte », chapitre dans le guide, butin pour chacun.
+
+## Le tigre aux ailes de feu (22 décembre)
+
+Seconde monture du peuple des pandas, dans la forêt de bambou. Œuf dans l'onglet « Peuple des pandas ».
+
+- **Il vole** : Espace pour décoller et monter, Ctrl pour descendre, et il va où tu regardes. Au sol, il court comme le tigre blanc.
+- **Souffle de feu** : touche R sur son dos (toutes les 4 secondes). Il brûle les ennemis devant lui, jamais les blocs, ni tes familiers.
+- **Il ne craint pas le feu**, et son cavalier non plus tant qu'il est sur son dos. Pas de dégâts de chute.
+- **Encore plus rare** que le tigre blanc, et plus difficile à apprivoiser (une chance sur quinze par morceau de viande). Un général sur huit en monte un.

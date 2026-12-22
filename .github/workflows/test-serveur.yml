@@ -244,15 +244,15 @@ jobs:
           time.sleep(6)
           cmd('execute if entity @e[type=lemopemodv2:hydre_du_marais]')
           # le peuple des pandas et le tigre blanc : meme epreuve (le tigre, paisible, est apprivoise et agressif)
-          cmd('forceload add 64 192 191 223')
+          cmd('forceload add 64 192 207 223')
           time.sleep(3)
-          pandas = ['panda_sentinelle', 'panda_lutteur', 'panda_maitre_the', 'panda_eclaireuse', 'panda_general', 'tigre_blanc']
+          pandas = ['panda_sentinelle', 'panda_lutteur', 'panda_maitre_the', 'panda_eclaireuse', 'panda_general', 'tigre_blanc', 'tigre_feu']
           for i, p in enumerate(pandas):
               x = 66 + i * 18
               cmd('fill %d 199 194 %d 199 220 minecraft:stone' % (x, x + 14))
               cmd('fill %d 200 193 %d 209 221 minecraft:barrier hollow' % (x - 1, x + 15))
               cmd('fill %d 200 194 %d 208 220 minecraft:air' % (x, x + 14))
-              cmd('summon lemopemodv2:%s %d 200 201%s' % (p, x + 6, ' {Maitre:[I;1,2,3,4],ModeCombat:2b,Mode:3b,Selle:1b}' if p == 'tigre_blanc' else ''))
+              cmd('summon lemopemodv2:%s %d 200 201%s' % (p, x + 6, ' {Maitre:[I;1,2,3,4],ModeCombat:2b,Mode:3b,Selle:1b}' if p.startswith('tigre') else ''))
               if p in ('panda_maitre_the', 'panda_eclaireuse'):
                   cmd('effect give @e[type=lemopemodv2:' + p + '] minecraft:resistance 60 3')
               cmd('summon minecraft:vindicator %d 200 207 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:80}],Health:80f,Tags:["pan%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
