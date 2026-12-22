@@ -55,7 +55,7 @@ public final class Meteo {
 		ServerWorld w = (ServerWorld) e.getWorld();
 		if (w.getDimensionKey() == World.OVERWORLD)
 			return;
-		ciel(w).func_241114_a_(e.getNewTime());
+		ciel(w).setDayTime(e.getNewTime());
 		if (w.getGameRules().getBoolean(GameRules.DO_WEATHER_CYCLE) && w.isRaining())
 			beau(w, 12000);
 	}
