@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " O ",
+    "OEO",
+    "OBO"
+  ],
+  "key": {
+    "O": {
+      "item": "lemopemodv2:lingot_oricron"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:lame_oricron"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "lemopemodv2:custom/lame_oricron_ancien",
+  "textures": {
+    "0": "lemopemodv2:blocks/texture_lame_oricron_ancien",
+    "particle": "lemopemodv2:blocks/texture_lame_oricron_ancien"
+  }
+}

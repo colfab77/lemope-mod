@@ -1829,3 +1829,15 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   le ciel, descend vers un joueur qui tient de la **poudre lumineuse**, et porte jusqu'à 4 joueurs. Le premier la guide du
   regard en avançant. Quand on descend, on tombe en plume. Pas encore de palais ni d'apparition naturelle.
 - Modèles, textures, calques lumineux et animations : `outils/epique/fabriquer.py`.
+
+## Armure de givrelithe et Oricron (22 décembre)
+
+- **Armure de givrelithe** : nouveau modèle (acier noir gelé, éclats de glace, fourrure de yéti, heaume à cornes, cape qui se
+  soulève quand on court) et nouvelles icônes. Même protection. Le plastron demande un **cœur du Grand Yéti** au centre.
+- **Oricron** : nouveau minerai rare, sous y 14, pioche en netherite. Oricron brut, lingot et bloc.
+- **Lame et lance d'Oricron** : nouveaux modèles, la lance est bien plus longue en main. Mêmes dégâts. Elles se fabriquent
+  enfin (lingots d'Oricron, émeraude, os) et se réparent au lingot.
+- Les anciens modèles des deux armes sont gardés, visibles en jeu avec `{CustomModelData:1}` à la fin du `/give`. Pour y
+  revenir : `python3 outils/givrelithe_oricron/fabriquer.py --anciennes-armes`.
+- Étiquettes Forge communes (`forge:ingots`, `forge:ores`, `forge:gems`) : elles ne contenaient que le dernier minerai du
+  mod, elles les contiennent maintenant tous.
