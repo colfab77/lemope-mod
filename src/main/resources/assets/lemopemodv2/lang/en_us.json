@@ -1462,6 +1462,8 @@
   "block.lemopemodv2.hotel_de_ville": "Hôtel de ville",
   "entity.lemopemodv2.maitresse_guilde": "Maîtresse de guilde",
   "item.lemopemodv2.maitresse_guilde_spawn_egg": "Œuf : maîtresse de guilde",
+  "entity.lemopemodv2.veloria": "Véloria",
+  "item.lemopemodv2.veloria_spawn_egg": "Œuf : Véloria",
   "entity.lemopemodv2.vampire_lilispera": "Lady Lilispera",
   "item.lemopemodv2.vampire_lilispera_spawn_egg": "Oeuf d'apparition : Lady Lilispera",
   "entity.lemopemodv2.vampire_lyssandra": "Lyssandra Voilesang",

@@ -16,7 +16,7 @@ import net.mcreator.lemopemod.quete.client.TableauScreen;
 import net.mcreator.lemopemod.guilde.GuildeReseau;
 import net.mcreator.lemopemod.guilde.GuildeModule;
 
-/** Cote joueur : ouverture des fenetres de la guilde et rendu de la maitresse de guilde. */
+/** Cote joueur : ouverture des fenetres de la guilde et rendu des deux hotesses. */
 @OnlyIn(Dist.CLIENT)
 public final class GuildeClient {
 	private GuildeClient() {
@@ -40,7 +40,8 @@ public final class GuildeClient {
 	public static class Enregistrement {
 		@SubscribeEvent
 		public static void rendus(final FMLClientSetupEvent event) {
-			RenderingRegistry.registerEntityRenderingHandler(GuildeModule.maitresse, MaitresseRendu::new);
+			RenderingRegistry.registerEntityRenderingHandler(GuildeModule.maitresse, m -> new HotesseRendu<>(m, "maitresse_guilde"));
+			RenderingRegistry.registerEntityRenderingHandler(GuildeModule.veloria, m -> new HotesseRendu<>(m, "veloria"));
 			RenderTypeLookup.setRenderLayer(GuildeModule.tableau, RenderType.getCutout());
 			RenderTypeLookup.setRenderLayer(GuildeModule.hotel, RenderType.getCutout());
 		}
