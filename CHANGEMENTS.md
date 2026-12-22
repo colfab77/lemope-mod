@@ -2103,6 +2103,21 @@ Six créatures nouvelles, dans la dimension du mod seulement. Œufs dans l'ongle
   Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
 - **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
 
+## Les Exsangues, la seconde espèce de vampires (22 décembre)
+
+Des vampires bestiaux, à l'opposé de la cour d'Arkhangrad. Ils vivent dans la Valse Macabre, au Lac de la Désolation et (sauf la Pleureuse
+et le boss) à Froidhiver. Chaque morsure les soigne, le feu les blesse davantage. Œufs dans l'onglet des créatures, chapitre dans le guide.
+
+- **Le Rampant** : goule aveugle en meute. Il sent sa proie à travers les murs mais la perd dans l'eau. Affamé (ventre noir), il court et
+  bondit ; après trois morsures (ventre rouge), il est soigné et lent pendant une minute. Le soleil le brûle.
+- **Le Veilleur pendu** : dort au plafond, drapé dans ses ailes ; on passe dessous accroupi. Réveillé, il tourne en vol, pique sur sa proie
+  (cercle au sol), puis se bat à terre : claquement d'ailes, cri qui aveugle. Un piqué raté le laisse sonné.
+- **La Pleureuse** : prêtresse flottante à quatre bras. Sanglot qui attire, larmes de sang, et un rituel qui soigne les siens et appelle des
+  Rampants : assez de dégâts pendant ce temps le brisent.
+- **Boss : le Premier-Né** (850 PV) : griffes, écrasement, bond, ruée, flot de sang, lames de sang, appel des Rampants. À mi-vie, il
+  s'arrache le pieu du cœur et ses ailes s'ouvrent. Il laisse toujours ce **pieu** : une arme qui rend de la vie et transperce les
+  morts-vivants et les vampires.
+
 ## Un deuxième « Yéti », à un œil et une corne (22 décembre)
 
 - Les aventuriers l'appellent Yéti comme l'autre, mais c'est une créature différente : debout, 4,5 blocs de haut (6 avec la corne), long poil
@@ -2138,3 +2153,30 @@ Sept nouvelles créatures, seulement dans la dimension du mod. Œufs dans l'ongl
   - **Rossolis** : ses gouttes collent, elle s'enroule ; les flèches y restent prises.
   - **Rafflésia-leurre** : son fruit attire les animaux, ses pétales se referment sur qui marche dessus.
   - De la viande les calme deux minutes. Le feu et la hache leur font plus mal.
+
+## Le peuple des grenouilles (22 décembre)
+
+Peuple frère des lézards : eux ont le soleil, l'or et les plumes ; ici la lune, la nacre et les plantes d'eau. Surtout au Lac de la Désolation,
+un peu aux Lacs de cratère volcanique (dimension du mod seulement). Ils préviennent avant d'attaquer, s'entraident, nagent vite et bondissent.
+Lézards et grenouilles sont en paix entre eux ; l'hydre épargne les deux. Trois robes par rang, nouvel onglet créatif, pages dans le guide.
+
+- **Saute-Joncs** : harpon à corde qui attrape et tire vers lui, grands bonds.
+- **Lame-Venin** : saute par-dessus toi et frappe dans le dos, deux serpes empoisonnées.
+- **Chevalier-Libellule** : longue lance, bouclier de nacre, deux fois sur trois sur une libellule. Il plane.
+- **Rempart** (crapaud) : protégé devant (bouclier) et derrière (coquille). On le frappe de côté, ou juste après son coup d'ancre.
+- **Chamane des Brumes** (crapaud) : nuage qui empoisonne et ralentit ; il soigne les siens.
+- **Reine-Lune** : le chef. Trident, pluie de rayons de lune (un cercle prévient au sol), cri qui protège les siens, garde appelée à la moitié de sa vie.
+- **Libellule des Brumes** : monture volante, quatre robes. Viande, puis selle, puis coffre (harnais de guerre). Espace pour monter, Ctrl pour
+  descendre, surplace quand on ne touche à rien. En combat elle plonge, mord et repart.
+- Leurs coups de près partent après un petit élan : on peut reculer à temps.
+
+## Gobelins, hobgobelins et Forêt des Spores (22 décembre)
+
+- **Nouveau biome, la Forêt des Spores** (dimension du mod) : sol de mycélium, champignons géants jusqu'à 18 blocs, certains
+  luisants, spores dans l'air. Dans un monde déjà joué, elle apparaît dans les zones pas encore visitées.
+- **Le clan de la Main Rouge** : larbin (lâche seul, voleur), rôdeur (archer), égorgeur (bond et poison), chamane (boule verte qu'on
+  esquive, soins), légionnaire hobgobelin (mur de boucliers), broyeur (marteau qui brise la garde), chef de guerre (cri qui enrage le clan).
+- **Camps** : palissade, tentes, tour de guet, cage, et une tanière au trésor sous un tertre. Un camp sur quatre est royal.
+- **Boss : le Roi des gobelins** (380 PV) : hachoir, balayage, bond et séisme à sauter, larbins en renfort.
+- **Oreille de gobelin** : preuve de chasse pour trois nouvelles affiches de la guilde (rangs E, D et B).
+- Un chapitre du guide et un onglet créatif. Un objet volé est toujours rendu à la mort du larbin ; `mobGriefing` coupe le vol.

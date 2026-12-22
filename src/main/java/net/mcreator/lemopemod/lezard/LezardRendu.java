@@ -32,14 +32,19 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import java.util.function.ToIntFunction;
 import java.util.List;
 
-/** Rendu des hommes-lezards, de l'hydre et des pandas : une texture et une lueur par robe, la tete suit le regard. */
+/** Rendu des hommes-lezards, de l'hydre, des gobelins et des pandas : une texture et une lueur par robe, la tete suit le regard. */
 @OnlyIn(Dist.CLIENT)
 public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
 	private final Modele<T> modele;
 
-	/** regard : les os qui suivent le regard (ils se partagent l'angle). */
 	public LezardRendu(EntityRendererManager manager, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre, String... regard) {
-		this(manager, new Modele<>("lezards", nom, anim, robes, robe, regard), ombre);
+		this(manager, "lezards", nom, anim, robes, robe, ombre, regard);
+	}
+
+	/** dossier : celui des textures ; regard : les os qui suivent le regard (ils se partagent l'angle). */
+	public LezardRendu(EntityRendererManager manager, String dossier, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre,
+			String[] regard) {
+		this(manager, new Modele<>(dossier, nom, anim, robes, robe, regard), ombre);
 	}
 
 	/** Un seul os, « tete », suit le regard ; textures et animations d'un autre peuple (dossier de textures/entities). */
