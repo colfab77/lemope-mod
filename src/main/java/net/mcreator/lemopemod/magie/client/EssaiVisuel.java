@@ -79,12 +79,28 @@ public final class EssaiVisuel {
 			log("essai visuel des lezards");
 			return;
 		}
+		if ("egypte".equals(liste)) {
+			// le peuple d'Egypte et le sphinx-scorpion
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.egypte.EssaiEgypte.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel d'egypte");
+			return;
+		}
 		if ("pandas".equals(liste)) {
 			// le peuple des pandas et le tigre blanc
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.panda.EssaiPandas.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel des pandas");
+			return;
+		}
+		if ("plantes".equals(liste)) {
+			// les cactus vivants et les plantes carnivores
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.plante.EssaiPlantes.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des plantes");
 			return;
 		}
 		if ("corbeaux".equals(liste)) {
