@@ -78,6 +78,8 @@ public class LemopeBoss {
 		BOSS.put("matriarche", new Boss("La Matriarche", "Mère de tout ce qui rampe et tisse", null, "entity.spider.ambient"));
 		BOSS.put("hydre_du_marais", new Boss("L'Hydre du Marais", "Ses blessures se referment : seul le feu l'en empêche", null, "entity.ender_dragon.growl"));
 		BOSS.get("hydre_du_marais").musique = "lemopemodv2:boss_bete";
+		BOSS.put("gobelin_roi", new Boss("Le Roi des gobelins", "Sa couronne est faite des épées de ceux qui l'ont défié", null, "entity.ravager.roar")); // il siffle lui-meme ses larbins
+		BOSS.get("gobelin_roi").musique = "lemopemodv2:boss_bete";
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
 		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";
