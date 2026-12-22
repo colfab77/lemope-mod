@@ -49,7 +49,7 @@ public class NidsKraken extends WorldSavedData {
 			if (dx * dx + dz * dz < (double) ECART * ECART)
 				return;
 		}
-		for (int essai = 0; essai < 12; essai++) {
+		for (int essai = 0; essai < 20; essai++) {
 			double a = w.rand.nextDouble() * Math.PI * 2, d = 24 + w.rand.nextInt(28);
 			BlockPos fond = fond(w, ici.getX() + (int) (Math.cos(a) * d), ici.getZ() + (int) (Math.sin(a) * d));
 			if (fond == null)
@@ -69,7 +69,7 @@ public class NidsKraken extends WorldSavedData {
 
 	private static BlockPos fond(World w, int x, int z) {
 		int haut = 0;
-		for (int[] c : new int[][]{{0, 0}, {6, 0}, {-6, 0}, {0, 6}, {0, -6}}) {
+		for (int[] c : new int[][]{{0, 0}, {5, 0}, {-5, 0}, {0, 5}, {0, -5}, {11, 0}, {-11, 0}, {0, 11}, {0, -11}, {8, 8}, {-8, 8}, {8, -8}, {-8, -8}}) {
 			BlockPos p = new BlockPos(x + c[0], 60, z + c[1]);
 			if (!w.isBlockLoaded(p) || !Ocean.dansFosse(w, p))
 				return null;
