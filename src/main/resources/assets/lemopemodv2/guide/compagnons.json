@@ -242,15 +242,25 @@
       ]
     },
     {
-      "titre": "Créatures rares",
+      "titre": "Nocturne et Lent",
       "texte": [
-        "Elles s'apprivoisent avec ce qu'elles mangent (clic avec un autre objet : elles te le disent).",
-        "§lNocturne§r : dort le jour. V : vous disparaissez. §lLent§r : porte 27 cases d'affaires (V, ou accroupi + clic).",
-        "§lDragon long§r : V appelle ou chasse la pluie. §lPhénix§r : il renaît une fois par jour ; V soigne."
+        "Ils s'apprivoisent en les nourrissant (clic avec un autre objet : ils te disent quoi).",
+        "§lNocturne§r : dort le jour. V : vous disparaissez.",
+        "§lLent§r : porte 27 cases (V, ou accroupi + clic)."
       ],
       "objets": [
         "oeuf_dragon_nuit",
-        "oeuf_dragon_lent",
+        "oeuf_dragon_lent"
+      ]
+    },
+    {
+      "titre": "Long et Phénix",
+      "texte": [
+        "Toujours en vol : dis-leur de rester pour qu'ils se posent.",
+        "§lDragon long§r : V appelle ou chasse la pluie.",
+        "§lPhénix§r : il renaît une fois par jour. V soigne."
+      ],
+      "objets": [
         "oeuf_dragon_long",
         "oeuf_dragon_phenix"
       ]
@@ -259,8 +269,7 @@
       "titre": "Petits compagnons",
       "texte": [
         "§lDragonnet§r : clic main vide, il saute sur ton épaule. V : il redescend. Il te défend et amortit tes chutes.",
-        "§lCocatrix§r : son regard pétrifie, sa queue empoisonne.",
-        "Le phénix et le dragon long ne se posent que si tu leur dis de rester."
+        "§lCocatrix§r : son regard pétrifie, sa queue empoisonne."
       ],
       "objets": [
         "oeuf_dragon_dragonnet",
