@@ -1886,3 +1886,18 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
 - **Elle reprend après une interruption** : un combat, une esquive ou une réparation ne lui fait plus oublier son
   travail. Elle dit « Je reprends où j'en étais » et y retourne.
 - **Moins distraite** : un bloc entamé passe avant le reste (sauf un danger ou un combat).
+
+## Le peuple des lézards, ses montures et l'Hydre du Marais (22 décembre)
+
+Nouveau peuple au look inca, maya et aztèque, dans la dimension du mod seulement (Lacs de cratère volcanique, Lac de la
+Désolation). Pas de bâtiment ni de biome pour l'instant. Œufs dans le nouvel onglet « Peuple des lézards », chapitre dans
+le guide. Modèles et animations : `outils/lezards/`, code : paquet `lezard/`.
+- **Six rangs**, trois robes chacun : Œil-de-Liane (caméléon invisible, sarbacane empoisonnée), Guerrier-Jaguar (bond et
+  bouclier), Guerrier-Aigle (longue lance), Gardien du Temple (caïman géant, massue), Prêtre du Soleil (rayon brûlant,
+  soins), Empereur-Serpent (chef, son cri renforce les siens).
+- Ils **préviennent d'abord** par un cri ; ils attaquent si on reste sur leur territoire ou si on frappe l'un d'eux.
+- **Lézard de guerre** : la variante du lézard à collerette des fennecs, que ce peuple leur achète. Plus grand, quatre
+  robes, selle tissée, puis harnais d'or, de plumes et d'obsidienne. On peut le récupérer quand ses maîtres ne sont plus là.
+- **Crapaud-Tonnerre** : monture sauvage des lacs, grands bonds, onde de choc quand il retombe.
+- **Hydre du Marais** (boss, 500 points de vie, quatre robes) : morsures en série, souffle d'acide, coup de queue, cri à
+  mi-vie. Ses blessures se referment, sauf si on la brûle.

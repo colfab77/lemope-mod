@@ -17,6 +17,9 @@ from apercus import police
 import homme_lezard as lezard
 import crapaud as mod_crapaud
 import hydre as mod_hydre
+import monture_lezard as mod_monture
+import anim_lezards
+import anims
 
 FOND = (50, 58, 62)
 TXT = (244, 220, 160)
@@ -150,11 +153,66 @@ def hydre_vues(d):
     planche(d, 'hydre_vues', L, (900, 800))
 
 
+def peint_monture(m, robe):
+    mod_monture.robe(robe)
+    W, H, pl = dense2.pack(m, W=1024, D=2)
+    return texture.paint(m, W, H, pl)
+
+
+def monture(d):
+    """Le lezard de guerre (variante du lezard des fennecs) : nu, selle, harnais, monte."""
+    A = anim_lezards.monture(mod_monture.K)
+    ouverte = anims.pose(A['cri'], 0.6)
+    L = []
+    for niv, robe, t, pose in ((0, 'quetzal', 'Lézard de guerre (nu)', None), (1, 'corail', 'Avec sa selle', None),
+                               (2, 'jade', 'Harnais de guerre', None), (2, 'obsidienne', 'Il menace, collerette ouverte', ouverte)):
+        m = mod_monture.build(niv)
+        img, gl = peint_monture(m, robe)
+        L.append((t, quads(m, pose), img, gl, 35, -12))
+    m = mod_monture.build(2)
+    q, img, gl = monte(peint_monture(m, 'jade'), quads(m), 'jaguar', *mod_monture.SIEGE)
+    L.append(('Monté par un Guerrier-Jaguar', q, img, gl, 40, -8))
+    L.append(('', q, img, gl, 90, -3))
+    planche(d, 'lezard_de_guerre', L, (820, 620), cols=2)
+
+
+def _bande(d, nom, m, tex, A, noms, yaw=60, pas=4, taille=(400, 420)):
+    """Une rangee par animation, plusieurs instants."""
+    L = []
+    for n in noms:
+        D = A[n]['animation_length']
+        for k in range(pas):
+            t = D * k / pas if A[n].get('loop') is True else D * (k + 1) / (pas + 0.6)
+            L.append(('%s %.2f' % (n, t), quads(m, anims.pose(A[n], t)), tex[0], tex[1], yaw, -6))
+    planche(d, nom, L, taille, cols=pas)
+
+
+def anim_homme(d, spec):
+    rang, noms = spec.split('/')
+    m = lezard.build(rang)
+    _bande(d, 'anim_' + rang, m, peint(m, lezard.RANGS[rang]['robe']), anim_lezards.hommes(), noms.split(','))
+
+
+def anim_monture(d, spec):
+    m = mod_monture.build(1)
+    _bande(d, 'anim_monture', m, peint_monture(m, 'jade'), anim_lezards.monture(mod_monture.K), spec.split(','))
+
+
+def anim_crapaud(d, spec):
+    m = mod_crapaud.build(1)
+    _bande(d, 'anim_crapaud', m, peint(m, 'marecage'), anim_lezards.crapaud(), spec.split(','))
+
+
+def anim_hydre(d, spec):
+    m = mod_hydre.build()
+    _bande(d, 'anim_hydre', m, peint(m, 'venin', D=1), anim_lezards.hydre(), spec.split(','), taille=(620, 480))
+
+
 if __name__ == '__main__':
     d = sys.argv[1]
     os.makedirs(d, exist_ok=True)
     for w in sys.argv[2:] or ['clan']:
         if ':' in w:
-            globals()[w.split(':')[0]](d, w.split(':')[1])
+            globals()[w.split(':')[0]](d, w.split(':', 1)[1])
         else:
             globals()[w](d)

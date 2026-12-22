@@ -2,7 +2,7 @@
 
 Masse anguleuse, gueule enorme, cornes au-dessus des yeux, pustules qui luisent sur le dos.
 niveau 0 : sauvage ; 1 : selle tissee ; 2 : harnais de guerre (or, turquoise, plumes).
-Os : root, corps, gorge, tete, machoire, langue, epaule/avpatte/main_l/r, cuisse/tibia/pied_l/r, selle.
+Os : root, corps, gorge, tete, machoire, langue1..3 (langue, langue2, langue3), epaule/avpatte/main_l/r, cuisse/tibia/pied_l/r, selle.
 """
 import chemins  # noqa: F401
 from geo import Model
@@ -72,6 +72,11 @@ def corps(m):
             m.horn(j, P(s, 1.2 + i * 1.7, 10.2, -20.0), [0, 1, 0], 1.3, 0.7, 'l_dent', parts=1)
     m.bone('langue', j, [0, 10.8, -11.0])
     m.cube('langue', [-2.4, 10.7, -18.6], [4.8, 0.9, 8.6], 'l_langue')
+    # deux rallonges cachees dans la premiere : elles coulissent quand la langue claque
+    for i, (w, e) in enumerate(((2.1, 0.7), (1.8, 0.5)), 2):
+        n = 'langue%d' % i
+        m.bone(n, 'langue' if i == 2 else 'langue2', [0, 10.8, -11.0])
+        m.cube(n, [-w, 11.15 - e / 2, -18.4 + (i - 2) * 0.2], [2 * w, e, 8.2], 'l_langue')
     # gorge qui gonfle (croassement-tonnerre)
     m.bone('gorge', c, [0, 6.6, -10.0])
     m.cube('gorge', [-6.6, 3.0, -14.6], [13.2, 5.6, 6.6], 'l_ventre')

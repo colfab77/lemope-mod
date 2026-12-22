@@ -70,6 +70,8 @@ public class LemopeBoss {
 				"lemopemodv2:squeletteavecepeealpha", "entity.wither.spawn"));
 		BOSS.put("grandyeti", new Boss("Le Grand Yéti", "Le blizzard se lève avec lui", null, "entity.polar_bear.warning"));
 		BOSS.put("papillongeantboss", new Boss("Le Papillon Géant", "La reine des ailes protège son nid", null, "entity.phantom.swoop"));
+		BOSS.put("hydre_du_marais", new Boss("L'Hydre du Marais", "Ses blessures se referment : seul le feu l'en empêche", null, "entity.ender_dragon.growl"));
+		BOSS.get("hydre_du_marais").musique = "lemopemodv2:boss_bete";
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
 		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";

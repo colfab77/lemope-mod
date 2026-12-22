@@ -426,7 +426,7 @@ public class GuideScreen extends Screen {
 			return 12;
 		if (n == 13)
 			return 11;
-		return Math.max(9, Math.min(11, 138 / (n - 1)));
+		return Math.max(8, Math.min(11, 138 / (n - 1)));
 	}
 
 	private int sommaire(MatrixStack ms, int x, int y, int mx, int my) {

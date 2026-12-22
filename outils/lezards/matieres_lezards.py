@@ -1,4 +1,4 @@
-"""Matieres du peuple des lezards (hommes-lezards, crapaud geant, hydre).  Toutes commencent par l_.
+"""Matieres du peuple des lezards (hommes-lezards, crapaud geant, hydre).  Toutes commencent par l_ (liste : MIENNES).
 
 - l_ecaille / l_plaque / l_ventre : ecailles en quinconce, grosses plaques du dos, plastron annele ;
 - l_glyphe : plaque a glyphe allume ;
@@ -53,6 +53,8 @@ def robe(nom):
 
 
 robe('emeraude')
+# le lezard des fennecs a aussi des matieres en l_ (peintes par outils/fennecs/desert.py) : on ne prend que les notres
+MIENNES = set(FIXE) | set(ROBE_MATS) | {'l_lueur', 'l_poche', 'l_peau', 'l_glyphe'}
 _suivant = texture.paint_face
 
 # frise en escalier (grecque azteque), 8 x 6
@@ -66,7 +68,7 @@ def _bord(w, h):
 
 def paint_face(img, glow, c, f, u, v, w, h):
     mat = c.mat
-    if not mat.startswith('l_'):
+    if mat not in MIENNES:
         return _suivant(img, glow, c, f, u, v, w, h)
     base = np.array(P[mat], float)
     rng = np.random.RandomState((c.seed * 31 + sum(map(ord, f))) % 2**31)
