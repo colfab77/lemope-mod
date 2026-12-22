@@ -1,4 +1,4 @@
-"""Fabrique les Exsangues en jeu : modeles, textures (et lueurs), animations, icone du pieu.
+"""Fabrique les Exsangues et leurs seigneurs : modeles, textures (et lueurs), animations, icones du pieu, du medaillon et de la canne.
 
     python3 outils/exsangues/fabriquer.py [nom...]     (depuis la racine du depot ; sans nom : tout)
 
@@ -16,6 +16,8 @@ import dense2
 import geo
 import peintre_sang
 import anim_exsangues
+import anim_seigneurs
+import seigneurs
 
 A = chemins_bestiaire.ASSETS
 # nom en jeu -> (module, bornes du modele, {suffixe: palette}, echelle)
@@ -34,7 +36,25 @@ def agrandir(m, k):
                 c.pivot = [x * k for x in c.pivot]
 
 
+ECHELLES = {'maitre': 1.16, 'duc': 1.1, 'comte': 1.12}            # les autres restent a la taille de la cour d'Arkhangrad
+
+
+def seigneur(qui):
+    m = {n: f for n, _, f in seigneurs.TOUS}[qui]()
+    W, H, pl = dense2.pack(m, W=512, D=3)
+    img, gl = peintre_sang.peindre(m, W, H, pl, seigneurs.PALS[qui], 3)
+    gl[gl[..., 3] == 0] = 0
+    for fin, im in (('', img), ('_glow', gl)):
+        Image.fromarray(im, 'RGBA').save(os.path.join(A, 'textures/entities/texture_seigneur_%s%s.png' % (qui, fin)), optimize=True)
+    agrandir(m, ECHELLES.get(qui, 1.0))
+    geo.export_geo(m, W, H, os.path.join(A, 'geo/seigneur_%s.geo.json' % qui), bounds=(4, 4))
+    anims.export(anim_seigneurs.build(qui, {b.name for b in m.bones}), os.path.join(A, 'animations/seigneur_%s.animation.json' % qui))
+    return '%-12s %3d os %4d cubes  texture %dx%d' % (qui, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H)
+
+
 def un(nom):
+    if nom in anim_seigneurs.TOUTES:
+        return seigneur(nom)
     mod, bornes, robes, k = LISTE[nom]
     mod = importlib.import_module(mod)
     m = mod.build()
@@ -61,20 +81,26 @@ def un(nom):
 PIEU = ['............kk..', '...........kbbk.', '..........kbBbk.', '.........kfbbk..', '........kFffk...', '.......kbBfk....', '......kbBbk.....', '.....kbBbk......',
         '....kbbrk.......', '....kbrk........', '...krRk.........', '..kRrk..........', '..krk...........', '.kRk............', '.kk.....r.......', '................']
 TEINTES = {'k': (24, 14, 18), 'b': (86, 58, 42), 'B': (120, 84, 58), 'f': (92, 92, 102), 'F': (152, 152, 164), 'r': (150, 14, 26), 'R': (236, 40, 40)}
+MEDAILLON = ['....o......o....', '...o........o...', '...o........o...', '....o......o....', '.....o....o.....', '......oddo......', '.....dDDDDd.....', '....dDkkkkDd....',
+             '....dkrRRrkd....', '....dkRWRrkd....', '....dkrRrrkd....', '....dDkrrkDd....', '.....dDkkDd.....', '......dDDd......', '.......dd.......', '................']
+CANNE = ['..............ww', '.............wW.', '............wW..', '...........wW...', '..........wW....', '.........wW.....', '........wW......', '...k...wW.......',
+         '...kd.wW........', '....dDW.........', '.....Ddk........', '....kk.dk.......', '...kk...........', '.dkk............', 'dRd.............', '.d..............']
+TEINTES.update({'o': (150, 112, 40), 'd': (176, 134, 48), 'D': (232, 192, 88), 'W': (250, 246, 250), 'w': (168, 172, 188)})
 
 
-def pieu():
+def icone(nom, dessin):
     im = Image.new('RGBA', (16, 16))
-    for y, ligne in enumerate(PIEU):
+    for y, ligne in enumerate(dessin):
         for x, c in enumerate(ligne):
             if c in TEINTES:
                 im.putpixel((x, y), TEINTES[c] + (255,))
-    im.save(os.path.join(A, 'textures/items/pieu_premier_ne.png'))
+    im.save(os.path.join(A, 'textures/items/%s.png' % nom))
 
 
 if __name__ == '__main__':
-    noms = sys.argv[1:] or list(LISTE)
+    noms = sys.argv[1:] or list(LISTE) + list(anim_seigneurs.TOUTES)
     with multiprocessing.Pool(4) as pool:
         for ligne in pool.imap(un, noms, 1):
             print(ligne)
-    pieu()
+    for nom, dessin in (('pieu_premier_ne', PIEU), ('medaillon_du_maitre', MEDAILLON), ('canne_epee', CANNE)):
+        icone(nom, dessin)

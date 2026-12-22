@@ -40,6 +40,8 @@ import net.mcreator.lemopemod.outils.OrdreAnimations;
 import net.mcreator.lemopemod.outils.MeleeSur;
 import net.mcreator.lemopemod.LemopeBossMMO;
 
+import javax.annotation.Nullable;
+
 /**
  * Les Exsangues, la seconde espece de vampires : des betes affamees, a l'oppose de la cour d'Arkhangrad (vampire/).
  * Ce qu'ils ont tous : ce sont des morts-vivants, ils boivent le sang qu'ils font couler, et le feu les blesse davantage.
@@ -50,12 +52,14 @@ public abstract class ExsangueEntity extends MonsterEntity implements IAnimatabl
 	private static final DataParameter<Byte> ETAT = EntityDataManager.createKey(ExsangueEntity.class, DataSerializers.BYTE);
 	private static final DataParameter<Boolean> COMBAT = EntityDataManager.createKey(ExsangueEntity.class, DataSerializers.BOOLEAN);
 	/** Codes envoyes au client, juste avant ceux de LemopeBossMMO (71 a 86). */
-	static final byte PHASE = 69, REVEIL = 70;
-	static final int DUREE_REVEIL = 24, DUREE_PHASE = 60;
+	static final byte SALUT = 68, PHASE = 69, REVEIL = 70;
+	static final int DUREE_REVEIL = 24, DUREE_PHASE = 60, DUREE_SALUT = 40;
 
 	private final AnimationFactory factory = new AnimationFactory(this);
 	/** Ticks pendant lesquels il ne peut rien faire (il se reveille, il est sonne...). */
 	protected int leve;
+	/** Tant qu'un seigneur en paix le retient (SeigneurEntity), il ne chasse pas les joueurs. */
+	private int retenu;
 
 	protected ExsangueEntity(EntityType<? extends ExsangueEntity> type, World world, int experience) {
 		super(type, world);
@@ -129,6 +133,11 @@ public abstract class ExsangueEntity extends MonsterEntity implements IAnimatabl
 		return CreatureAttribute.UNDEAD;
 	}
 
+	@Override
+	public boolean isOnSameTeam(Entity autre) {
+		return autre instanceof ExsangueEntity || super.isOnSameTeam(autre);
+	}
+
 	/** Une proie possible pour les recherches faites a la main. */
 	static boolean proie(LivingEntity c) {
 		return c != null && c.isAlive() && !(c instanceof PlayerEntity && (((PlayerEntity) c).isCreative() || c.isSpectator()));
@@ -141,8 +150,20 @@ public abstract class ExsangueEntity extends MonsterEntity implements IAnimatabl
 			return;
 		if (this.leve > 0)
 			this.leve--;
+		if (this.retenu > 0)
+			this.retenu--;
 		LivingEntity cible = this.getAttackTarget();
 		this.dataManager.set(COMBAT, cible != null && cible.isAlive());
+	}
+
+	void retenir(int ticks) {
+		this.retenu = ticks;
+	}
+
+	/** Retenu, il ne s'en prend qu'au joueur qui l'a frappe. */
+	@Override
+	public void setAttackTarget(@Nullable LivingEntity cible) {
+		super.setAttackTarget(this.retenu > 0 && cible instanceof PlayerEntity && cible != this.getRevengeTarget() ? null : cible);
 	}
 
 	/** Vrai si le soleil le touche en ce moment. */
@@ -206,13 +227,13 @@ public abstract class ExsangueEntity extends MonsterEntity implements IAnimatabl
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void handleStatusUpdate(byte id) {
-		String nom = id == REVEIL ? "reveil" : id == PHASE ? "phase" : LemopeBossMMO.nomAnimation(id);
+		String nom = id == REVEIL ? "reveil" : id == PHASE ? "phase" : id == SALUT ? "salut" : LemopeBossMMO.nomAnimation(id);
 		if (nom == null) {
 			super.handleStatusUpdate(id);
 			return;
 		}
 		this.speciale = nom;
-		this.specialeFin = this.ticksExisted + (id == REVEIL ? DUREE_REVEIL : id == PHASE ? DUREE_PHASE : LemopeBossMMO.dureeAnimation(id));
+		this.specialeFin = this.ticksExisted + (id == REVEIL ? DUREE_REVEIL : id == PHASE ? DUREE_PHASE : id == SALUT ? DUREE_SALUT : LemopeBossMMO.dureeAnimation(id));
 		this.relancer = true;
 	}
 
