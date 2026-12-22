@@ -11,6 +11,7 @@ import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.Item;
 import net.minecraft.entity.ai.attributes.Attributes;
@@ -83,7 +84,7 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 			case "le_desertde_braises_blanches" :
 				ajouter(event, guerrier, 5, 2, 4);
 				ajouter(event, chamane, 2, 1, 1);
-				ajouter(event, colosse, 2, 1, 1);
+				ajouter(event, colosse, 4, 1, 1);
 				break;
 			case "le_lacdela_desolation" :                                  // le marais
 			case "sanctuaire_verdoyant" :                                   // la jungle
@@ -113,10 +114,23 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 		if (new Random(graine).nextInt(3) != 0)
 			return false;
 		for (int x = -2; x <= 2; x += 2)                                     // un sol a peu pres plat, et du ciel au-dessus
-			for (int z = -2; z <= 2; z += 2)
+			for (int z = -2; z <= 2; z += 2) {
+				if ((p.getX() + x) >> 4 != p.getX() >> 4 || (p.getZ() + z) >> 4 != p.getZ() >> 4)
+					continue;                                               // pendant la creation du terrain, lire le troncon voisin fait planter le jeu
 				if (!monde.isAirBlock(p.add(x, 2, z)) || monde.isAirBlock(p.add(x, -2, z)))
 					return false;
+			}
 		return true;
+	}
+
+	/** Le colosse nait avec le terrain, mais aussi plus tard dans les terres deja visitees : jamais deux a moins de 80 blocs. */
+	private static boolean placeColosse(IServerWorld monde, SpawnReason raison, BlockPos p) {
+		if (!monde.getBlockState(p.down()).getMaterial().isSolid() || !monde.getFluidState(p).isEmpty())
+			return false;
+		if (raison == SpawnReason.NATURAL)
+			return monde.canSeeSky(p) && monde.getEntitiesWithinAABB(CactusEntity.class, new AxisAlignedBB(p).grow(80), c -> c.rang == Rang.COLOSSE).isEmpty();
+		// pendant la generation, seule la colonne ou il se tient est lue : les chunks voisins n'existent peut-etre pas encore
+		return raison != SpawnReason.CHUNK_GENERATION || monde.isAirBlock(p.up(2)) && monde.isAirBlock(p.up(5));
 	}
 
 	@Override
@@ -125,7 +139,7 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 			EntitySpawnPlacementRegistry.register(t, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
 					(type, monde, raison, pos, hasard) -> MobEntity.canSpawnOn(type, monde, raison, pos, hasard));
 		EntitySpawnPlacementRegistry.register(colosse, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
-				(type, monde, raison, pos, hasard) -> place(type, monde, raison, pos));
+				(type, monde, raison, pos, hasard) -> placeColosse(monde, raison, pos));
 		for (EntityType<PlanteCarnivore> t : java.util.Arrays.asList(dionee, nepenthes, rossolis, rafflesia))
 			EntitySpawnPlacementRegistry.register(t, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
 					(type, monde, raison, pos, hasard) -> place(type, monde, raison, pos));

@@ -39,7 +39,7 @@ public class ReineFleur extends Feuillu implements IRangedAttackMob {
 	private static final byte TEMPETE = ANIM_TIR, EPINES = ANIM_SORT;
 	/** Chapeaux moisis demandes pour un petale royal. */
 	private static final int PRIX = 8;
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.PINK, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.PINK, BossInfo.Overlay.NOTCHED_10);
 	private final List<Epine> epines = new ArrayList<>();
 	private int reposTempete = 80, appels;
 

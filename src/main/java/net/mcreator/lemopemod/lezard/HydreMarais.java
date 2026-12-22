@@ -80,7 +80,7 @@ public class HydreMarais extends MonsterEntity implements IAnimatable {
 	private static final RedstoneParticleData ACIDE = new RedstoneParticleData(0.6F, 1.0F, 0.2F, 2.2F);
 
 	private final AnimationFactory factory = new AnimationFactory(this);
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.GREEN, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.GREEN, BossInfo.Overlay.NOTCHED_10);
 	private int temps;
 	private int repos = 20, reposSouffle = 100, reposQueue = 60;
 	/** Ticks pendant lesquels ses blessures ne se referment pas. */

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       seulement:
-        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « meteo » = la pluie dans la dimension"
+        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « meteo » = la pluie dans la dimension ; « puissance » = le point de depart et les degats des boss ; « terrain » = creer du terrain dans chaque biome de la dimension"
         required: false
         default: ""
   push:
@@ -163,6 +163,67 @@ jobs:
                   v = d[d.index(b'\x00\x07raining') + 9]
                   print('METEO', ordre, 'pluie =', v, 'OK' if v == attendu else 'ECHEC', flush=True)
               cmd(ou + 'forceload remove all')
+          # le point de depart (terre ferme, tortues et Valse Macabre tout pres), puis la vie et la force d'un boss regle par Puissance
+          def puissance():
+              ou = 'execute in lemopemodv2:arcanum_mortem '
+              for b in ('sanctuaire_verdoyant', 'valse_macabre'):
+                  cmd(ou + 'positioned 1872 80 3760 run locatebiome lemopemodv2:' + b)
+              cmd(ou + 'run forceload add 1856 3744 1887 3775')
+              time.sleep(20)
+              cmd(ou + 'run summon minecraft:armor_stand 1872 120 3760 {Tags:["depart"]}')
+              time.sleep(1)
+              cmd(ou + 'run spreadplayers 1872 3760 0 1 false @e[tag=depart]')
+              cmd('data get entity @e[tag=depart,limit=1] Pos')
+              cmd('forceload add 64 64 111 111')
+              time.sleep(3)
+              cmd('fill 66 199 66 98 199 98 minecraft:stone')
+              cmd('fill 66 200 66 98 204 98 minecraft:barrier hollow')
+              cmd('fill 67 200 67 97 203 97 minecraft:air')
+              cmd('summon lemopemodv2:fenrir 78 200 82')
+              cmd('summon minecraft:vindicator 82 200 82 {Johnny:1b,PersistenceRequired:1b,Tags:["proie"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}],Attributes:[{Name:"minecraft:generic.max_health",Base:900}],Health:900f}')
+              for k in range(12):
+                  time.sleep(2)
+                  cmd('data get entity @e[type=lemopemodv2:fenrir,limit=1] Health')
+                  cmd('data get entity @e[tag=proie,limit=1] Health')
+          if os.environ.get('SEULEMENT') == 'puissance':
+              puissance()
+              cmd('stop')
+              sys.exit()
+          # creer du terrain neuf dans chaque biome de la dimension : un decor ou une apparition qui deborde arrete le serveur
+          def terrain():
+              import json, re
+              ou = 'execute in lemopemodv2:arcanum_mortem '
+              d = json.load(open('src/main/resources/data/lemopemodv2/dimension/arcanum_mortem.json'))
+              for biome in sorted({b['biome'] for b in d['generator']['biome_source']['biomes']}):
+                  s.sendall(pkt(2, 2, ou + 'run locatebiome ' + biome)); r = lire(s)
+                  m = re.search(r'\[(-?\d+), [^,]+, (-?\d+)\]', r)
+                  if not m:
+                      print('TERRAIN', biome, 'INTROUVABLE', r, flush=True)
+                      continue
+                  x, z = int(m.group(1)), int(m.group(2))
+                  # les biomes des deux crashs du 22/12/2026 ont droit a quatre carres de 16 x 16 troncons, les autres a un
+                  large = any(n in biome for n in ('lagon', 'desolation', 'verdoyant'))
+                  for dx, dz in ((-120, -120), (120, -120), (-120, 120), (120, 120)) if large else ((0, 0),):
+                      a, b = x + dx, z + dz
+                      cmd(ou + 'run forceload add %d %d %d %d' % (a - 120, b - 120, a + 119, b + 119))
+                      reste = [(a + i, b + j) for i in (-120, 0, 119) for j in (-120, 0, 119)]
+                      for k in range(60):
+                          time.sleep(2)
+                          encore = []
+                          for q in reste:
+                              s.sendall(pkt(2, 2, ou + 'if block %d 0 %d minecraft:bedrock' % q))
+                              if 'not loaded' in lire(s):
+                                  encore.append(q)
+                          reste = encore
+                          if not reste:
+                              break
+                      print('TERRAIN', biome, a, b, 'OK' if not reste else 'INCOMPLET', flush=True)
+                      cmd(ou + 'run forceload remove all')
+              print('TERRAIN FINI', flush=True)
+          if os.environ.get('SEULEMENT') == 'terrain':
+              terrain()
+              cmd('stop')
+              sys.exit()
           if os.environ.get('SEULEMENT') == 'meteo':
               meteo()
               sys.exit()
@@ -658,7 +719,7 @@ jobs:
           cmd('kill @e[type=lemopemodv2:sort_elementaire]')
           cmd('stop')
           PY
-          python3 rcon.py || true
+          python3 rcon.py | tee rcon.log || true
           sleep 10
           echo "=== LOG DU SERVEUR (extraits) ==="
           grep -n -i "exception\|ERROR\]\|Exception loading" serveur.log | tail -40
@@ -666,6 +727,8 @@ jobs:
           grep -n "totem_fermier\|minisquelettefermier\|farmland\|Retour" serveur.log | head -20
           echo "=== MAGIE ==="
           grep -n "MAGIE_ESSAI\|lemope-magie" serveur.log | head -20
+          if grep -n -A12 "out of bound\|This crash report has been saved" serveur.log | head -60 | grep .; then echo "Le serveur a plante"; exit 1; fi
+          if [ "$SEULEMENT" = terrain ] && ! grep -q "TERRAIN FINI" rcon.log; then echo "L'essai de terrain n'est pas alle au bout"; exit 1; fi
       - uses: actions/upload-artifact@v6
         if: always()
         continue-on-error: true
