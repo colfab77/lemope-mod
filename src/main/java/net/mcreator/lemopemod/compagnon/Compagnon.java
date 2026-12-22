@@ -1637,7 +1637,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	@Override
 	public void registerControllers(AnimationData data) {
 		data.addAnimationController(new AnimationController<>(this, "mouvement", 6, this::mouvement));
-		data.addAnimationController(new AnimationController<>(this, "attaque", 2, this::attaque));
+		data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 2, this::attaque));
 		data.addAnimationController(new AnimationController<>(this, "special", 2, this::special));
 		data.addAnimationController(new AnimationController<>(this, "fond", 0, this::fond));
 	}

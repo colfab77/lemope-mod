@@ -63,12 +63,44 @@ public final class EssaiVisuel {
 			log("essai visuel des dragons");
 			return;
 		}
+		if ("attaques".equals(liste)) {
+			// un mob de chaque famille frappe : l'animation d'attaque se voit-elle ?
+			MinecraftForge.EVENT_BUS.register(EssaiAttaques.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des attaques");
+			return;
+		}
+		if ("lezards".equals(liste)) {
+			// le peuple des lezards, ses montures et l'hydre
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.lezard.EssaiLezards.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des lezards");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel de noel");
+			return;
+		}
+		if ("betes".equals(liste)) {
+			// essai des grandes betes epiques au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiBetes.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des betes");
+			return;
+		}
+		if ("bestiaire".equals(liste)) {
+			// essai des creatures du bestiaire (repos, combat, montures) au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiBestiaire.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du bestiaire");
 			return;
 		}
 		if ("necro".equals(liste)) {

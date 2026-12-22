@@ -25,6 +25,8 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 
+import net.mcreator.lemopemod.bestiaire.BeteBossEntity;
+
 import java.util.Map;
 import java.util.List;
 import java.util.HashMap;
@@ -70,6 +72,12 @@ public class LemopeBoss {
 				"lemopemodv2:squeletteavecepeealpha", "entity.wither.spawn"));
 		BOSS.put("grandyeti", new Boss("Le Grand Yéti", "Le blizzard se lève avec lui", null, "entity.polar_bear.warning"));
 		BOSS.put("papillongeantboss", new Boss("Le Papillon Géant", "La reine des ailes protège son nid", null, "entity.phantom.swoop"));
+		BOSS.put("fenrir", new Boss("Fenrir", "Le loup enchaîné a brisé ses fers", null, "entity.wolf.howl"));
+		BOSS.put("taureau_celeste", new Boss("Le Taureau Céleste", "L'orage marche dans son ombre", null, "entity.ravager.roar"));
+		BOSS.put("golem_ancien", new Boss("Le Golem Ancien", "La montagne ouvre les yeux", null, "entity.ravager.roar"));
+		BOSS.put("matriarche", new Boss("La Matriarche", "Mère de tout ce qui rampe et tisse", null, "entity.spider.ambient"));
+		BOSS.put("hydre_du_marais", new Boss("L'Hydre du Marais", "Ses blessures se referment : seul le feu l'en empêche", null, "entity.ender_dragon.growl"));
+		BOSS.get("hydre_du_marais").musique = "lemopemodv2:boss_bete";
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
 		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";
@@ -78,6 +86,10 @@ public class LemopeBoss {
 		BOSS.get("reinedessquelettes").musique = "lemopemodv2:boss_reine";
 		BOSS.get("empereurdessquelettes").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("grandyeti").musique = "lemopemodv2:boss_yeti";
+		BOSS.get("fenrir").musique = "lemopemodv2:boss_yeti";
+		BOSS.get("taureau_celeste").musique = "lemopemodv2:boss_bete";
+		BOSS.get("golem_ancien").musique = "lemopemodv2:boss_bete";
+		BOSS.get("matriarche").musique = "lemopemodv2:boss_reine";
 		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
 	}
 
@@ -120,6 +132,9 @@ public class LemopeBoss {
 			return;
 		Boss b = boss(e);
 		if (b == null)
+			return;
+		// le golem ancien se fait passer pour un rocher : pas d'annonce tant qu'il dort
+		if (e instanceof BeteBossEntity && ((BeteBossEntity) e).endormi())
 			return;
 		if (e.getPersistentData().getBoolean(TAG_INTRO)) {
 			relancerMusique(e, b);

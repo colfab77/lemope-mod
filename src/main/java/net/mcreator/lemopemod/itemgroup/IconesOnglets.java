@@ -25,7 +25,7 @@ public class IconesOnglets extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> elfes = new Item(new Item.Properties()).setRegistryName("icone_elfes"));
 		elements.items.add(() -> grues = new Item(new Item.Properties()).setRegistryName("icone_grues"));
 		elements.items.add(() -> flamboyants = new Item(new Item.Properties()).setRegistryName("icone_flamboyants"));
-		// l'ancienne icone lezard des kobolds, gardee pour le futur onglet des hommes-lezards
+		// l'ancienne icone lezard des kobolds, gardee pour le onglet du peuple des lezards
 		elements.items.add(() -> hommesLezards = new Item(new Item.Properties()).setRegistryName("icone_hommes_lezards"));
 	}
 }

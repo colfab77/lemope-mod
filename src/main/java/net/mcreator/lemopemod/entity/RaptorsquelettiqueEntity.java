@@ -211,7 +211,7 @@ public class RaptorsquelettiqueEntity extends Lemopemodv2ModElements.ModElement 
 		@Override
 		public void registerControllers(AnimationData data) {
 			data.addAnimationController(new AnimationController<>(this, "movement", 4, this::mouvement));
-			data.addAnimationController(new AnimationController<>(this, "attacking", 2, this::attaque));
+			data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 2, this::attaque));
 		}
 
 		@Override

@@ -1883,10 +1883,11 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 - **Loup à corne** : grand loup des neiges (dos à 2,6 blocs), 40 PV et 6 de dégâts, galope quand il chasse, se couche quand on lui
   dit de rester. Cinq pelages (neige, argent, crème, nuit, aurore rare). Meutes de 2 ou 3 au lieu de 4.
 - **Volf** : même famille, bien plus gros, cornes, chaînes brisées et plumes vers l'arrière. Il devient un boss de zone :
-  300 PV, 14 de dégâts, barre de vie. Cinq pelages, dont un rare.
+  300 PV, 14 de dégâts, barre de vie. Cinq pelages, dont un rare. Butin : 6 à 12 givrelithes, des plumes, des bouts
+  de chaîne, et des diamants ou des émeraudes.
 - **Hippo des sables** : colosse de 9 blocs de long, 150 PV, 12 de dégâts, solitaire. Au calme sur du sable il s'enfouit : on ne
   voit que ses yeux, ses cornes et la ruine de son dos. À moins de 7 blocs il jaillit et projette le joueur en l'air.
-- **Abominotouffe** : modèle d'origine embelli et agrandi (environ 3 blocs), version tondue avec un motif peint. 30 PV.
+- **Abominotouffe** : modèle d'origine embelli et agrandi (environ 3 blocs), version tondue avec un motif peint. 30 PV. Le petit compagnon a le même style, en bébé.
 - Modèles, textures, lueurs et animations : `outils/epique/fabriquer.py betes`. Rendu commun : `nord/EpiqueRendu.java`.
 
 ## Cinq grands serpents (22 décembre)
@@ -1952,6 +1953,21 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
 - Sombrevol agrandi (une vraie monture, environ 9 blocs d'envergure ailes ouvertes).
 - Aucun bâtiment : le château viendra plus tard.
 
+## Le peuple des lézards, ses montures et l'Hydre du Marais (22 décembre)
+
+Nouveau peuple au look inca, maya et aztèque, dans la dimension du mod seulement (Lacs de cratère volcanique, Lac de la
+Désolation). Pas de bâtiment ni de biome pour l'instant. Œufs dans le nouvel onglet « Peuple des lézards », chapitre dans
+le guide. Modèles et animations : `outils/lezards/`, code : paquet `lezard/`.
+- **Six rangs**, trois robes chacun : Œil-de-Liane (caméléon invisible, sarbacane empoisonnée), Guerrier-Jaguar (bond et
+  bouclier), Guerrier-Aigle (longue lance), Gardien du Temple (caïman géant, massue), Prêtre du Soleil (rayon brûlant,
+  soins), Empereur-Serpent (chef, son cri renforce les siens).
+- Ils **préviennent d'abord** par un cri ; ils attaquent si on reste sur leur territoire ou si on frappe l'un d'eux.
+- **Lézard de guerre** : la variante du lézard à collerette des fennecs, que ce peuple leur achète. Plus grand, quatre
+  robes, selle tissée, puis harnais d'or, de plumes et d'obsidienne. On peut le récupérer quand ses maîtres ne sont plus là.
+- **Crapaud-Tonnerre** : monture sauvage des lacs, grands bonds, onde de choc quand il retombe.
+- **Hydre du Marais** (boss, 500 points de vie, quatre robes) : morsures en série, souffle d'acide, coup de queue, cri à
+  mi-vie. Ses blessures se referment, sauf si on la brûle.
+
 ## Les deux hôtesses (22 décembre)
 - **Maîtresse de la Grande Guilde** : nouveau modèle animé (comme Aetheria). C'est une bourgeoise victorienne en violet avec un corset noir à baleines d'or, un jabot de dentelle et une broche d'améthyste. Elle porte un haut chignon et un petit haut-de-forme à plumes, et tient le registre de la guilde.
 - **Véloria**, l'hôtesse de ta cité (d'après son portrait) : robe bordeaux, longs cheveux auburn ondulés, yeux verts, clés et bourse à la ceinture.
@@ -1959,6 +1975,18 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
   - Clic droit sur elle : la fenêtre de ta cité.
   - Si elle disparaît, un clic droit sur l'hôtel de ville la fait revenir. Si l'hôtel de ville est cassé, elle s'en va.
   - On ne peut pas la blesser (sauf en créatif). Œuf dans l'onglet de la Grande Guilde.
+
+## Le bestiaire : sept nouvelles créatures (22 décembre)
+Toutes vivent dans la dimension du mod. Les boss naissent avec le terrain, dans les zones **jamais explorées** ; sinon, œufs dans l'onglet des créatures.
+- **Fenrir** (boss, 650 PV, Givrelame) : crocs, griffes, souffle de givre, bond, ruée. Son hurlement affaiblit et appelle la meute.
+- **Le Décharné** (180 PV, Mont Blizzard et Vallée du Blizzard, la nuit) : il s'enfonce dans la neige et ressort dans ton dos. Il craint le feu.
+- **Le Taureau Céleste** (boss, 700 PV, Désert de Braises Blanches) : foudre, bourrasque, piqué. Si sa charge finit dans un mur, il est sonné 3 secondes.
+- **Le Golem Ancien** (boss, 800 PV, 7 blocs, pierre ou sable) : il dort en rocher et se réveille quand on l'approche ou qu'on le frappe. La pioche le blesse mieux.
+  - Il laisse son **cœur** : posé au sol, il devient un golem à toi en 30 minutes (la pierre et les minerais l'aident). Adulte, on monte sur ses épaules ; ses sauts ébranlent le sol.
+- **La Matriarche** (boss, 550 PV, trois robes selon le lieu) : venin, toiles, bonds, couvée d'araignées.
+  - Elle laisse son **œuf** : l'araignée grandit en 20 minutes (la viande l'aide). Sellée, elle grimpe aux murs et ne craint pas les chutes.
+- **Hippocampe** (lacs et rivières, trois robes) : il s'apprivoise avec des algues, puis se selle. Son cavalier respire et voit sous l'eau.
+- **Flakes** refaits (modèle et comportement) : ils ont quitté la neige pour la forêt des pétales. Ils fuient, se cachent sous leur chapeau, suivent leur chef, cultivent, et ne pensent qu'aux pommes.
 
 ## Quatre dragons à pattes (22 décembre)
 
@@ -1974,6 +2002,18 @@ vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
 - **Tarasque** (lac de désolation, cratères volcaniques) : elle attaque ceux qui approchent, sauf s'ils tiennent sa nourriture (viande, poisson, pain,
   pomme dorée). Haleine brûlante, dard venimeux. V : *Carapace*, blesse qui la frappe.
 - **Grands serpents** : leur animation de mort va maintenant jusqu'au bout.
+
+## Peuple des lézards : corrections après essai dans un vrai Minecraft (22 décembre)
+- **Attaques bien visibles** : l'animation de repos écrasait celle d'attaque, les bras et les cous bougeaient à peine. Corrigé pour les
+  lézards, l'Hydre et toutes les tribus bâties sur le même code (rats, fennecs, etc.), voir `outils/OrdreAnimations.java`.
+- Le Gardien du Temple et l'Empereur-Serpent jouent leur coup de massue en entier.
+- Essai visuel automatique : `essai-visuel.yml` avec `sorts=lezards`.
+
+## Attaques visibles pour tous les mobs (22 décembre)
+- Dans presque tout le mod (88 fichiers de créatures : yétis, loups, papillons, squelettes, tortues, vampires, clan de Noël, grands serpents, grandes
+  bêtes…), l'animation de marche ou de repos écrasait celle de l'attaque. Les coups se voient maintenant en entier.
+- Un mob qui meurt ne rejoue plus son attaque.
+- Essai visuel : `essai-visuel.yml` avec `sorts=attaques` (22 mobs filmés en train de frapper).
 
 ## Toutes les autres fenêtres remises au goût du jour (retour du 22 décembre)
 

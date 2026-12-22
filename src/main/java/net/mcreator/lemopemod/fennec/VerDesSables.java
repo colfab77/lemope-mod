@@ -523,7 +523,7 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 	@Override
 	public void registerControllers(AnimationData data) {
 		data.addAnimationController(new AnimationController<>(this, "corps", 5, this::corps));
-		data.addAnimationController(new AnimationController<>(this, "attaque", 2, this::attaque));
+		data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 2, this::attaque));
 	}
 
 	@Override
