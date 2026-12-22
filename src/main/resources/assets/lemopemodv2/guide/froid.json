@@ -115,8 +115,14 @@
     },
     {
       "titre": "Volf",
-      "texte": "Loup ailé légendaire qui a brisé ses chaînes. 300 PV : viens équipé.",
-      "mob": "volf"
+      "texte": "Loup ailé légendaire. 300 PV.",
+      "mob": "volf",
+      "butin": [
+        "givrelitheitem",
+        "minecraft:feather",
+        "minecraft:chain",
+        "minecraft:diamond"
+      ]
     },
     {
       "titre": "Glacies",

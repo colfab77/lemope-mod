@@ -38,7 +38,7 @@ public final class EssaiBetes {
 			{180, new String[]{VIDE, pose("louplicorn", -6, 11), pose("louplicorn", -2, 11), pose("louplicorn", 2, 11), pose("louplicorn", 6, 11), pose("louplicorn", 10, 11)}, "b02_pelages"},
 			{240, new String[]{VIDE, pose("volf", 0.5, 13)}, "b03_volf"},
 			{300, new String[]{VIDE, "time set 18000", pose("volf", 0.5, 13)}, "b04_volf_nuit"},
-			{360, new String[]{VIDE, "time set 6000", pose("abominotouffeb", -2.5, 6), pose("abominotouffea", 2.5, 6)}, "b05_abominotouffe"},
+			{360, new String[]{VIDE, "time set 6000", pose("abominotouffeb", -2.5, 6), pose("abominotouffea", 2.5, 6), pose("abominotouffepet", 0.2, 4)}, "b05_abominotouffe"},
 			{420, new String[]{VIDE, pose("hippodesable", 0.5, 10)}, "b06_hippo"},
 			{480, new String[]{VIDE, "summon lemopemodv2:hippodesable 0.5 100 10 {Rotation:[215f,0f]}"}, null},
 			{680, new String[]{}, "b07_hippo_enfoui"},

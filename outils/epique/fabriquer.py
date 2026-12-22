@@ -77,6 +77,7 @@ def betes():
     exporter(loup.build(True), 'volf', 1.8, AB.volf(1.8), (26, 14), robes=tuple(zip(SUFFIXES, ('volf', 'volf_roux', 'volf_acier', 'volf_cendre', 'volf_sang'))))
     exporter(hippo2.build(), 'hippodesable', 1.3, AB.hippo(1.3), (12, 7))
     exporter(abominotouffe.build(), 'abominotouffe', 1.0, AB.abomino(1.0), (5, 4))
+    exporter(abominotouffe.build(bebe=True), 'abominotouffepet', 0.42, AB.abomino(0.42), (2, 2))
     exporter(abominotouffe.build(True), 'abominotouffe_tondu', 1.0, AB.abomino(1.0), (5, 4))
 
 
