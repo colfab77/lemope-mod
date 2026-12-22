@@ -294,11 +294,9 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 			if (!isInGroup(g))
 				return;
 			l.add(new ItemStack(this));
-			for (int i = 0; i < 9; i++) {
-				Sort s = Sort.de(e, i);
-				if ((s.rang() == 0) != ancien)
+			for (Sort s : Sort.de(e))
+				if (s.rang() < 3 && (s.rang() == 0) != ancien)
 					l.add(parchemin(s));
-			}
 		}
 
 		@Override
@@ -314,11 +312,9 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 			Sort s = sortDe(st);
 			if (s == null) {
 				List<Sort> possibles = new ArrayList<>();
-				for (int i = 0; i < 9; i++) {
-					Sort x = Sort.de(e, i);
-					if ((ancien ? x.rang() > 0 : x.rang() == 0) && MagieJoueur.obstacle(p, x) == null)
+				for (Sort x : Sort.de(e))
+					if (x.rang() < 3 && (ancien ? x.rang() > 0 : x.rang() == 0) && MagieJoueur.obstacle(p, x) == null)
 						possibles.add(x);
-				}
 				if (possibles.isEmpty()) {
 					p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + (ancien
 							? "Ce parchemin ancien ne t'apprend rien pour l'instant : il faut connaître 2 sorts Novice (puis 2 Adepte) " + MagieJoueur.de(e) + "."
@@ -365,8 +361,9 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 		public void fillItemGroup(ItemGroup g, NonNullList<ItemStack> l) {
 			if (!isInGroup(g))
 				return;
-			for (Element e : Element.values())
-				l.add(parchemin(Sort.de(e, 9)));
+			for (Sort s : Sort.TOUS)
+				if (s.rang() == 3)
+					l.add(parchemin(s));
 		}
 
 		@Override

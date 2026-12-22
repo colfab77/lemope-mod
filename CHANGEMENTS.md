@@ -2027,3 +2027,15 @@ vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
 - **Plan du champ** et **marché des tortues** : plus compacts, le titre n'est plus coupé.
 - Textes qui se chevauchaient corrigés (alambic, marchand fennec), offres trop chères plus lisibles.
 - **Journal de quêtes** : les onglets ne cachent plus le titre de la quête, et les récompenses se lisent sur fond clair.
+
+## Grimoire des Arcanes, Guide de Lemope et livre de cuisine refaits (22 décembre)
+
+- **Trois vrais livres ouverts**, avec leur reliure : cuir vert et or pour le guide, cuir rouge et cuivre pour la cuisine, cuir violet
+  et pages de nuit pour le grimoire. Les pages se tournent, avec le bruit du papier.
+- **Une icône pour chacun des 90 sorts** et un blason par élément, dans le grimoire, la roue et le petit cadre de magie.
+- **Grimoire** : page d'accueil avec les éléments en cercle et ta progression, le coût, la force du sort là où tu te trouves,
+  et comment l'apprendre. On **glisse un sort** sur une case de la roue (cliquer puis cliquer marche toujours).
+- **Guide** : six rubriques à gauche, leurs chapitres à droite, une **recherche** (nom d'objet, de créature ou de lieu),
+  « Reprendre ma lecture », et une étoile sur les chapitres nouveaux ou agrandis.
+- Les chapitres **« Autres terres » et « Élémentaires »** (39 pages) existaient mais ne s'ouvraient nulle part : ils sont dans le guide.
+- **Prévu pour grandir** : un élément, un sort, un chapitre ou une rubrique de plus s'affiche tout seul (voir `CLAUDE.md`).

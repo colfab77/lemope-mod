@@ -2,6 +2,7 @@
   "titre": "Bienvenue",
   "couleur": "#7A5230",
   "icone": "guide_lemope",
+  "categorie": "debut",
   "pages": [
     {
       "titre": "Guide de Lemope",
@@ -20,9 +21,11 @@
     {
       "titre": "Comment lire",
       "texte": [
-        "§lOnglets§r : à droite, un par univers.",
-        "§lFlèches§r : en bas, ou molette.",
+        "§lÀ gauche§r : les rubriques. §lÀ droite§r : leurs chapitres.",
+        "§lFlèches§r ou molette : tourner les pages.",
+        "§lLoupe§r : écris un nom, le livre trouve la page.",
         "§lObjets§r : survole pour le nom. Souligné en bleu ? Clique pour ouvrir sa page.",
+        "§lÉtoile§r : un chapitre nouveau.",
         "§lRetour§r : clic droit."
       ]
     },

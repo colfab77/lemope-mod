@@ -4,19 +4,20 @@ Usage : python3 outils/verifier_guide.py  (depuis la racine du depot)"""
 import json, os, re, sys, glob
 R = 'src/main/resources/assets/lemopemodv2'
 D = 'src/main/resources/data/lemopemodv2'
-PAGE_W, HAUT = 122, 156
+PAGE_W, HAUT = 152, 159  # comme ui/client/Livre.java
 # largeur des caracteres de la police Minecraft (avance, espace compris)
 NARROW = {'i': 2, '!': 2, '.': 2, ',': 2, ':': 2, ';': 2, "'": 2, '|': 2, 'l': 3, '`': 3, 't': 4, 'I': 4, '[': 4, ']': 4, ' ': 4, 'f': 5, 'k': 5, '<': 5, '>': 5, '(': 5, ')': 5, '{': 5, '}': 5, '"': 5, '*': 5, '@': 7, '~': 7}
 def larg(s):
     s = re.sub('§.', '', s)
     return sum(NARROW.get(c, 6) for c in s)
-def couper(t):
+def couper(t, retrait=0):
+    # retrait : place prise par la grande lettre, sur les deux premieres lignes
     out = []
     for para in t.split('\n'):
         ligne = ''
         for mot in para.split(' '):
             essai = mot if not ligne else ligne + ' ' + mot
-            if ligne and larg(essai) > PAGE_W:
+            if ligne and larg(essai) > PAGE_W - (retrait if len(out) < 2 else 0):
                 out.append(ligne); ligne = mot
             else:
                 ligne = essai
@@ -35,25 +36,26 @@ def ok_item(i):
     return i.startswith('minecraft:') or i.split(':')[-1] in items
 
 
-def pas_sommaire(n):
-    # comme GuideScreen.pasSommaire
-    if n <= 11: return 14
-    if n == 12: return 12
-    if n == 13: return 11
-    return max(8, min(11, 138 // (n - 1)))
-
-
 erreurs = 0
+# un fichier de chapitre oublie dans la liste ne se voit pas en jeu
+listes = [c for l in ('livre', 'livre_cuisine') for c in json.load(open(R + '/guide/%s.json' % l, encoding='utf-8'))['chapitres']]
+for f in glob.glob(R + '/guide/**/*.json', recursive=True):
+    ch = os.path.relpath(f, R + '/guide')[:-5].replace(os.sep, '/')
+    if not ch.startswith('livre') and ch not in listes: print(ch, 'n\'est dans aucun livre'); erreurs += 1
 for nom_livre in ('livre', 'livre_cuisine'):  # le Guide de Lemope et le livre de cuisine
     livre = json.load(open(R + '/guide/%s.json' % nom_livre, encoding='utf-8'))
+    cats = [k['id'] for k in livre.get('categories', [])]
+    for k in livre.get('categories', []):
+        if not ok_item(k['icone']): print(k['id'], 'icone inconnue', k['icone']); erreurs += 1
     for ch in livre['chapitres']:
         c = json.load(open(R + '/guide/%s.json' % ch, encoding='utf-8'))
         if not ok_item(c.get('icone', '?')): print(ch, 'icone inconnue', c.get('icone')); erreurs += 1
+        if cats and c.get('categorie') not in cats: print(ch, ': categorie absente ou inconnue, ira dans « Autres »')
         for n, p in enumerate(c['pages'], 1):
             h = 0
             if p.get('titre'): h += 10 * len(couper(p['titre'])) + 6
-            if p.get('texte'): h += 10 * len(couper(txt(p['texte']))) + 3
-            if p.get('sommaire'): h += pas_sommaire(len(livre['chapitres'])) * (len(livre['chapitres']) - 1) + 2
+            if p.get('texte'): h += 10 * len(couper(txt(p['texte']), 23 if n == 1 else 0)) + 4
+            if p.get('sommaire'): h += 140
             if p.get('sousmenu'): h += 4 + 15 * len(p['sousmenu'])
             if p.get('mob'):
                 h += 68

@@ -5,6 +5,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.Util;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.resources.IResource;
 import net.minecraft.item.crafting.ShapedRecipe;
@@ -21,6 +23,8 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.AbstractGui;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.ui.client.Livre;
+import net.mcreator.lemopemod.ui.client.LemopeUI;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.Map;
@@ -34,27 +38,43 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 /**
- * L'ecran du Guide de Lemope : un livre ouvert sur deux pages, avec un onglet par univers.
- * Tout le contenu vient des fichiers JSON (voir GuideData).
+ * L'écran des livres du mod (Guide de Lemope, livre de cuisine) : un livre ouvert sur deux pages.
+ * Onglets de gauche : l'accueil, la recherche, puis les catégories. Onglets de droite : les chapitres de la catégorie ouverte.
+ * Tout le contenu vient des fichiers JSON (voir GuideData) : une catégorie ou un chapitre de plus trouve sa place tout seul,
+ * et les onglets défilent quand il y en a trop. Les pages d'accueil, de catégorie et de recherche se fabriquent toutes seules.
  */
 @OnlyIn(Dist.CLIENT)
 public class GuideScreen extends Screen {
-	// Taille du livre (en pixels de l'interface)
-	private static final int W = 300, H = 190;
-	private static final int PAGE_W = 122;
-	private static final int ENCRE = 0xFF3C281E, TITRE = 0xFF82202A, GRIS = 0xFF7A6A5A, LIEN = 0xFF2A4A8A;
-	private static final int PAPIER = 0xFFECDEBA, COUVERTURE = 0xFF4A261E, CASE = 0xFF8B8B8B, CASE_BORD = 0xFF373737;
+	private static final int PAGE_W = Livre.PAGE_W;
+	private static final int CASE = 0x38503418, CASE_BORD = 0xA0785028;
+	/** Place prise avec les onglets : le tout se réduit si l'écran est plus petit. */
+	private static final int TOUT_L = Livre.W + 46, TOUT_H = Livre.H + 12;
+	private static final int ONGLETS = 10, H_ONGLET = 20;
+	/** Les vues qui ne sont pas un chapitre : l'accueil, la recherche, et CATEGORIE - n pour la catégorie n. */
+	private static final int ACCUEIL = -1, RECHERCHE = -2, CATEGORIE = -10;
+	private static final int CARTE = 26, RESULTAT = 18, RESULTATS = 8;
 
 	// On garde la position du lecteur quand il referme le livre
 	// (une position et un cache par livre : le guide de Lemope, le livre de cuisine...)
 	private static final Map<String, int[]> positions = new HashMap<>();
 	private static final Map<String, GuideData> caches = new HashMap<>();
 
+	private final Livre L;
+	private final int ENCRE, TITRE, GRIS, LIEN;
 	private final GuideData data;
-	private int chapitre, page; // page = premiere page (gauche) de la double page
+	private final String livre;
+	private int chapitre, page; // chapitre : un chapitre (0 et plus) ou une des vues ; page = premiere page (gauche) de la double page
+	private int dernierChapitre = -1, dernierePage;
 	private final Deque<int[]> historique = new ArrayDeque<>();
 
+	private float k = 1F;
 	private int left, top;
+	private int premierGauche, premierDroite;
+	private long tourneDepuis;
+	private boolean versDroite, tourne;
+	private String recherche = "";
+	private List<GuideRecherche.Trouve> trouves = new ArrayList<>();
+	private GuideRecherche index;
 	private ItemStack survolObjet = ItemStack.EMPTY;
 	private String survolTexte;
 	private final List<Zone> zones = new ArrayList<>();
@@ -98,16 +118,43 @@ public class GuideScreen extends Screen {
 		Minecraft.getInstance().displayGuiScreen(new GuideScreen(d, livre, titre));
 	}
 
-	private final String livre;
-
 	public GuideScreen(GuideData data, String livre, String titre) {
 		super(new StringTextComponent(titre));
 		this.data = data;
 		this.livre = livre;
+		this.L = "livre_cuisine".equals(livre) ? Livre.CUISINE : Livre.GUIDE;
+		ENCRE = L.encre;
+		TITRE = L.titre;
+		GRIS = L.pale;
+		LIEN = L.lien;
+		GuideLu.ouvrir(livre, data);
 		int[] pos = positions.get(livre);
-		this.chapitre = pos == null ? 0 : Math.min(pos[0], Math.max(0, data.chapitres.size() - 1));
+		if (pos != null) {
+			dernierChapitre = pos[2] < data.chapitres.size() ? pos[2] : -1;
+			dernierePage = pos[3];
+		}
+		this.chapitre = pos == null || !existe(pos[0]) ? ACCUEIL : pos[0];
 		this.page = pos == null ? 0 : pos[1];
 		corrigerPage();
+		montrerOnglets();
+	}
+
+	/** Ouvre le livre à un endroit précis : "accueil", une catégorie, un chapitre, ou "?mot" pour une recherche (essai visuel). */
+	public void allerA(String ou, int p) {
+		if (ou.startsWith("?")) {
+			aller(RECHERCHE, 0, false);
+			recherche = ou.substring(1);
+			chercher();
+			return;
+		}
+		int v = ACCUEIL;
+		for (int i = 0; i < data.categories.size(); i++)
+			if (ou.equals(data.categories.get(i).id))
+				v = CATEGORIE - i;
+		for (int i = 0; i < data.chapitres.size(); i++)
+			if (ou.equals(data.chapitres.get(i).id))
+				v = i;
+		aller(v, p, false);
 	}
 
 	@Override
@@ -115,139 +162,456 @@ public class GuideScreen extends Screen {
 		return false;
 	}
 
+	private void mesurer() {
+		k = Math.min(1F, Math.min(height / (float) TOUT_H, width / (float) TOUT_L));
+		left = ((int) (width / k) - Livre.W) / 2;
+		top = ((int) (height / k) - Livre.H) / 2;
+	}
+
 	@Override
 	protected void init() {
 		super.init();
-		left = (width - W) / 2 - 8;
-		top = (height - H) / 2;
+		mesurer();
+	}
+
+	// ---------------------------------------------------------------- navigation
+
+	private boolean existe(int vue) {
+		return vue <= CATEGORIE ? CATEGORIE - vue < data.categories.size() : vue < data.chapitres.size();
+	}
+
+	/** La categorie ouverte, ou -1. */
+	private int categorie() {
+		return chapitre <= CATEGORIE ? CATEGORIE - chapitre : chapitre >= 0 ? data.chapitres.get(chapitre).categorie : -1;
+	}
+
+	/** Nombre de pages de la vue ouverte. */
+	private int total() {
+		if (chapitre >= 0)
+			return data.chapitres.get(chapitre).pages.size();
+		if (chapitre <= CATEGORIE) {
+			int n = data.categories.get(CATEGORIE - chapitre).nombre;
+			return n <= 4 ? 1 : 1 + (n - 4 + 5) / 6;
+		}
+		return chapitre == RECHERCHE ? 1 + (Math.max(0, trouves.size() - RESULTATS + 1) + RESULTATS - 1) / RESULTATS : 2;
 	}
 
 	private void corrigerPage() {
-		if (data.chapitres.isEmpty()) {
-			page = 0;
-			return;
-		}
-		int n = data.chapitres.get(chapitre).pages.size();
+		int n = total();
 		if (page >= n)
 			page = Math.max(0, (n - 1) / 2 * 2);
-		if (page < 0)
-			page = 0;
-		page = page / 2 * 2;
-		positions.put(livre, new int[]{chapitre, page});
+		page = Math.max(0, page) / 2 * 2;
+		if (chapitre >= 0) {
+			dernierChapitre = chapitre;
+			dernierePage = page;
+			GuideLu.lire(livre, data.chapitres.get(chapitre));
+		}
+		positions.put(livre, new int[]{chapitre == RECHERCHE ? ACCUEIL : chapitre, page, dernierChapitre, dernierePage});
 	}
 
 	private void aller(int c, int p, boolean memoriser) {
-		if (memoriser)
-			historique.push(new int[]{chapitre, page});
+		int avantC = chapitre, avantP = page;
 		chapitre = c;
 		page = p;
 		corrigerPage();
+		if (chapitre == avantC && page == avantP)
+			return;
+		if (memoriser)
+			historique.push(new int[]{avantC, avantP});
+		tourner(rang(chapitre) > rang(avantC) || chapitre == avantC && page > avantP);
+		montrerOnglets();
+	}
+
+	/** Place d'une vue dans le livre, pour savoir de quel cote tourner la page. */
+	private int rang(int vue) {
+		return vue <= CATEGORIE ? data.categories.get(CATEGORIE - vue).debut * 2 + 1 : vue >= 0 ? vue * 2 + 2 : vue == RECHERCHE ? 0 : -1;
+	}
+
+	private void tourner(boolean droite) {
+		versDroite = droite;
+		tourneDepuis = Util.milliTime();
+		Livre.sonPage();
 	}
 
 	private void retour() {
 		if (!historique.isEmpty()) {
 			int[] h = historique.pop();
-			chapitre = h[0];
-			page = h[1];
-			corrigerPage();
+			aller(h[0], h[1], false);
+		} else if (chapitre != ACCUEIL)
+			aller(ACCUEIL, 0, false);
+	}
+
+	/** Page suivante ou precedente, en passant au chapitre voisin au bout du chapitre. */
+	private void feuilleter(int sens) {
+		if (data.chapitres.isEmpty())
+			return;
+		if (sens > 0) {
+			if (page + 2 < total())
+				aller(chapitre, page + 2, false);
+			else if (chapitre == ACCUEIL)
+				aller(data.categories.isEmpty() ? 0 : CATEGORIE, 0, false);
+			else if (chapitre <= CATEGORIE)
+				aller(data.categories.get(CATEGORIE - chapitre).debut, 0, false);
+			else if (chapitre >= 0 && chapitre + 1 < data.chapitres.size()) {
+				int k = data.chapitres.get(chapitre + 1).categorie;
+				aller(k != categorie() ? CATEGORIE - k : chapitre + 1, 0, false);
+			}
+		} else if (page > 0)
+			aller(chapitre, page - 2, false);
+		else if (chapitre <= CATEGORIE) {
+			int d = data.categories.get(CATEGORIE - chapitre).debut;
+			aller(d == 0 ? ACCUEIL : d - 1, d == 0 ? 0 : 1000, false);
+		} else if (chapitre >= 0) {
+			boolean premier = chapitre == 0 || data.chapitres.get(chapitre - 1).categorie != categorie();
+			aller(!premier ? chapitre - 1 : categorie() >= 0 ? CATEGORIE - categorie() : ACCUEIL, premier ? 0 : 1000, false);
 		}
+	}
+
+	private boolean peutFeuilleter(int sens) {
+		if (sens < 0)
+			return chapitre >= 0 || chapitre <= CATEGORIE || page > 0;
+		return !data.chapitres.isEmpty() && (page + 2 < total() || chapitre != RECHERCHE && chapitre + 1 < data.chapitres.size());
+	}
+
+	private void chercher() {
+		if (index == null)
+			index = new GuideRecherche(data);
+		trouves = index.chercher(recherche);
+		page = 0;
 	}
 
 	// ---------------------------------------------------------------- dessin
 
 	@Override
-	public void render(MatrixStack ms, int mx, int my, float pt) {
+	public void render(MatrixStack ms, int sx, int sy, float pt) {
 		renderBackground(ms);
+		mesurer();
 		zones.clear();
 		survolObjet = ItemStack.EMPTY;
 		survolTexte = null;
+		int mx = (int) (sx / k), my = (int) (sy / k);
+		float t = (Util.milliTime() - tourneDepuis) / 260F;
+		tourne = t < 1F;
+		// les objets et les creatures suivent la matrice du jeu, pas celle du texte : on reduit donc tout ici
+		RenderSystem.pushMatrix();
+		RenderSystem.scalef(k, k, 1F);
 
-		dessinerOnglets(ms, mx, my);
-		// couverture et papier
-		AbstractGui.fill(ms, left, top, left + W, top + H, COUVERTURE);
-		AbstractGui.fill(ms, left + 6, top + 5, left + W / 2 - 1, top + H - 5, PAPIER);
-		AbstractGui.fill(ms, left + W / 2 + 1, top + 5, left + W - 6, top + H - 5, PAPIER);
-		AbstractGui.fill(ms, left + W / 2 - 1, top + 5, left + W / 2 + 1, top + H - 5, 0xFF9A7850);
-
-		if (data.chapitres.isEmpty()) {
-			font.drawString(ms, "Livre vide : guide/" + livre + ".json introuvable.", left + 14, top + 14, TITRE);
-			super.render(ms, mx, my, pt);
-			return;
+		ongletsGauche(ms, mx, my);
+		ongletsDroite(ms, mx, my);
+		L.fond(ms, left, top);
+		int x1 = left + Livre.GAUCHE, x2 = left + Livre.DROITE, y = top + Livre.HAUT;
+		if (data.chapitres.isEmpty())
+			font.drawString(ms, "Livre vide : guide/" + livre + ".json", x1, y, TITRE);
+		else if (chapitre == ACCUEIL)
+			accueil(ms, x1, x2, y, mx, my);
+		else if (chapitre == RECHERCHE)
+			pagesRecherche(ms, x1, x2, y, mx, my);
+		else if (chapitre <= CATEGORIE)
+			pagesCategorie(ms, data.categories.get(CATEGORIE - chapitre), x1, x2, y, mx, my);
+		else {
+			GuideData.Chapitre c = data.chapitres.get(chapitre);
+			if (page < c.pages.size())
+				dessinerPage(ms, c, c.pages.get(page), x1, y, mx, my);
+			if (page + 1 < c.pages.size())
+				dessinerPage(ms, c, c.pages.get(page + 1), x2, y, mx, my);
+			enTete(ms, c.categorie >= 0 ? data.categories.get(c.categorie).titre : title.getString(), x1);
+			enTete(ms, c.titre, x2);
 		}
-		GuideData.Chapitre c = data.chapitres.get(chapitre);
-		// petit ruban de couleur du chapitre
-		AbstractGui.fill(ms, left + 14, top + 5, left + 20, top + 18, c.couleur);
-
-		int x1 = left + 14, x2 = left + W / 2 + 9, y = top + 12;
-		if (page < c.pages.size())
-			dessinerPage(ms, c, c.pages.get(page), x1, y, mx, my);
-		if (page + 1 < c.pages.size())
-			dessinerPage(ms, c, c.pages.get(page + 1), x2, y, mx, my);
-
-		// navigation
-		int total = c.pages.size();
-		String num = (page + 1) + "-" + Math.min(page + 2, total) + " / " + total;
-		font.drawString(ms, num, left + W / 2 - font.getStringWidth(num) / 2, top + H - 16, GRIS);
-		if (page > 0)
-			bouton(ms, "<", left + 16, top + H - 17, mx, my, () -> aller(chapitre, page - 2, false));
-		else if (chapitre > 0)
-			bouton(ms, "<", left + 16, top + H - 17, mx, my, () -> aller(chapitre - 1, 1000, false));
-		if (page + 2 < total)
-			bouton(ms, ">", left + W - 22, top + H - 17, mx, my, () -> aller(chapitre, page + 2, false));
-		else if (chapitre + 1 < data.chapitres.size())
-			bouton(ms, ">", left + W - 22, top + H - 17, mx, my, () -> aller(chapitre + 1, 0, false));
-		if (!historique.isEmpty())
-			bouton(ms, "Retour", left + 30, top + H - 17, mx, my, this::retour);
-
-		super.render(ms, mx, my, pt);
+		navigation(ms, x1, x2, mx, my);
+		if (tourne)
+			L.pageQuiTourne(ms, left, top, versDroite, versDroite ? t : 1F - t);
 
 		if (!survolObjet.isEmpty())
 			renderTooltip(ms, survolObjet, mx, my);
 		else if (survolTexte != null)
 			renderTooltip(ms, new StringTextComponent(survolTexte), mx, my);
+		RenderSystem.popMatrix();
+		super.render(ms, sx, sy, pt);
 	}
 
-	private void bouton(MatrixStack ms, String t, int x, int y, int mx, int my, Action a) {
-		int w = font.getStringWidth(t);
-		boolean dessus = mx >= x - 2 && my >= y - 2 && mx < x + w + 2 && my < y + 10;
-		font.drawString(ms, t, x, y, dessus ? TITRE : GRIS);
-		zones.add(new Zone(x - 2, y - 2, w + 4, 12, a));
+	private void enTete(MatrixStack ms, String t, int x) {
+		Livre.centre(ms, font, t, x + PAGE_W / 2F, top + 19, 0.75F, PAGE_W, GRIS);
 	}
 
-	private void dessinerOnglets(MatrixStack ms, int mx, int my) {
-		int n = data.chapitres.size();
-		if (n == 0)
-			return;
-		int h = Math.min(20, (H - 10) / n);
-		for (int i = 0; i < n; i++) {
-			GuideData.Chapitre c = data.chapitres.get(i);
-			int x = left + W - 4, y = top + 6 + i * h;
-			int larg = (i == chapitre) ? 26 : 20;
-			AbstractGui.fill(ms, x, y, x + larg, y + h - 2, c.couleur);
-			AbstractGui.fill(ms, x + larg - 1, y, x + larg, y + h - 2, 0x40000000);
-			ItemStack ic = GuideData.pile(c.icone);
-			if (!ic.isEmpty() && h >= 16) {
-				itemRenderer.renderItemAndEffectIntoGUI(ic, x + larg - 19, y + (h - 2 - 16) / 2);
-			}
-			final int ci = i;
-			Zone z = new Zone(x, y, larg, h - 2, () -> aller(ci, 0, true));
+	private void navigation(MatrixStack ms, int x1, int x2, int mx, int my) {
+		int y = top + 197, total = total();
+		Livre.centre(ms, font, "" + (page + 1), x1 + PAGE_W / 2F, top + 200, 0.9F, 30, GRIS);
+		if (page + 1 < total)
+			Livre.centre(ms, font, "" + (page + 2), x2 + PAGE_W / 2F, top + 200, 0.9F, 30, GRIS);
+		if (peutFeuilleter(-1)) {
+			Zone z = new Zone(x1 - 2, y - 2, 20, 16, () -> feuilleter(-1));
 			zones.add(z);
-			if (z.dedans(mx, my))
-				survolTexte = c.titre;
+			L.fleche(ms, x1, y, false, z.dedans(mx, my) ? TITRE : 0xFF000000 | L.filet);
+		}
+		if (peutFeuilleter(1)) {
+			Zone z = new Zone(x2 + PAGE_W - 18, y - 2, 20, 16, () -> feuilleter(1));
+			zones.add(z);
+			L.fleche(ms, x2 + PAGE_W - 16, y, true, z.dedans(mx, my) ? TITRE : 0xFF000000 | L.filet);
+		}
+		if (!historique.isEmpty()) {
+			Zone z = new Zone(x1 - 3, top + 16, 14, 11, this::retour);
+			zones.add(z);
+			boolean dessus = z.dedans(mx, my);
+			L.petite(ms, Livre.SIGNET, x1 - 2, top + 17, 9, dessus ? 0xFFFFFFFF : TITRE);
+			if (dessus)
+				survolTexte = "Revenir où j'étais (clic droit)";
 		}
 	}
+
+	// ---------------------------------------------------------------- onglets
+
+	private int nbGauche() {
+		return 2 + data.categories.size();
+	}
+
+	private int ongletGauche() {
+		return chapitre == ACCUEIL ? 0 : chapitre == RECHERCHE ? 1 : categorie() + 2;
+	}
+
+	/** Les chapitres montres a droite : { premier, nombre }. */
+	private int[] chapitresADroite() {
+		if (data.categories.isEmpty())
+			return new int[]{0, data.chapitres.size()};
+		int c = categorie();
+		return c < 0 ? new int[]{0, 0} : new int[]{data.categories.get(c).debut, data.categories.get(c).nombre};
+	}
+
+	private static int cadrer(int premier, int choisi, int nombre) {
+		if (choisi >= 0)
+			premier = MathHelper.clamp(premier, choisi - ONGLETS + 1, choisi);
+		return MathHelper.clamp(premier, 0, Math.max(0, nombre - ONGLETS));
+	}
+
+	private void montrerOnglets() {
+		premierGauche = cadrer(premierGauche, ongletGauche(), nbGauche());
+		int[] d = chapitresADroite();
+		premierDroite = cadrer(premierDroite, chapitre >= 0 ? chapitre - d[0] : 0, d[1]);
+	}
+
+	private void ongletsGauche(MatrixStack ms, int mx, int my) {
+		int n = nbGauche();
+		for (int i = 0; i < ONGLETS && premierGauche + i < n; i++) {
+			int o = premierGauche + i, y = top + 10 + i * H_ONGLET;
+			GuideData.Categorie c = o < 2 ? null : data.categories.get(o - 2);
+			Zone z = new Zone(left - 22, y, 24, H_ONGLET, () -> aller(o == 0 ? ACCUEIL : o == 1 ? RECHERCHE : CATEGORIE - (o - 2), 0, true));
+			zones.add(z);
+			boolean dessus = z.dedans(mx, my);
+			int sorti = o == ongletGauche() ? 22 : dessus ? 20 : 18;
+			L.onglet(ms, left, y, true, sorti, 20, c == null ? 0xFFB8923E : c.couleur);
+			if (c == null)
+				L.petite(ms, o == 0 ? Livre.MAISON : Livre.LOUPE, left - sorti + 4, y + 4, 12, 0xFFFFF4D0);
+			else {
+				icone(GuideData.pile(c.icone), left - sorti + 3, y + 3, 14);
+				if (nouveaux(c) > 0)
+					etoile(ms, left - sorti - 1, y);
+			}
+			if (dessus)
+				survolTexte = o == 0 ? "Accueil" : o == 1 ? "Chercher (Ctrl + F)" : c.titre;
+		}
+		fleches(ms, left - 9, premierGauche, n);
+	}
+
+	private void ongletsDroite(MatrixStack ms, int mx, int my) {
+		int[] d = chapitresADroite();
+		for (int i = 0; i < ONGLETS && premierDroite + i < d[1]; i++) {
+			int ci = d[0] + premierDroite + i, y = top + 10 + i * H_ONGLET;
+			GuideData.Chapitre c = data.chapitres.get(ci);
+			Zone z = new Zone(left + Livre.W - 2, y, 24, H_ONGLET, () -> aller(ci, 0, true));
+			zones.add(z);
+			boolean dessus = z.dedans(mx, my);
+			int sorti = ci == chapitre ? 22 : dessus ? 20 : 18;
+			L.onglet(ms, left, y, false, sorti, 20, c.couleur);
+			icone(GuideData.pile(c.icone), left + Livre.W + sorti - 17, y + 3, 14);
+			if (GuideLu.nouveau(livre, c))
+				etoile(ms, left + Livre.W + sorti - 8, y);
+			if (dessus)
+				survolTexte = c.titre + (GuideLu.nouveau(livre, c) ? "  §6Nouveau" : "");
+		}
+		fleches(ms, left + Livre.W + 9, premierDroite, d[1]);
+	}
+
+	private void fleches(MatrixStack ms, int cx, int premier, int n) {
+		if (premier > 0)
+			LemopeUI.textCentered(ms, font, "▲", cx, top, 0xFFE0B860);
+		if (premier + ONGLETS < n)
+			LemopeUI.textCentered(ms, font, "▼", cx, top + 11 + ONGLETS * H_ONGLET, 0xFFE0B860);
+	}
+
+	private void etoile(MatrixStack ms, int x, int y) {
+		ms.push();
+		ms.translate(0, 0, 300);
+		L.petite(ms, Livre.ETOILE, x, y, 9, 0xFFFFD84A);
+		ms.pop();
+	}
+
+	private int nouveaux(GuideData.Categorie c) {
+		int n = 0;
+		for (int i = c.debut; i < c.debut + c.nombre; i++)
+			if (GuideLu.nouveau(livre, data.chapitres.get(i)))
+				n++;
+		return n;
+	}
+
+	/** Un objet dessine a la taille voulue. */
+	private void icone(ItemStack s, int x, int y, int taille) {
+		if (s.isEmpty())
+			return;
+		RenderSystem.pushMatrix();
+		RenderSystem.translatef(x, y, 0);
+		RenderSystem.scalef(taille / 16F, taille / 16F, 1F);
+		itemRenderer.renderItemAndEffectIntoGUI(s, 0, 0);
+		RenderSystem.popMatrix();
+	}
+
+	// ---------------------------------------------------------------- pages faites toutes seules
+
+	/** Une ligne a cliquer : case avec l'objet, titre, petit texte dessous. */
+	private void carte(MatrixStack ms, int x, int y, int h, ItemStack ic, String titre, String sous, int couleur, boolean nouveau, int mx, int my,
+			Action a) {
+		Zone z = new Zone(x, y, PAGE_W, h - 2, a);
+		zones.add(z);
+		boolean dessus = z.dedans(mx, my);
+		LemopeUI.rect(ms, x, y, PAGE_W, h - 2, dessus ? 0x38A06A20 : 0x16503010);
+		LemopeUI.rect(ms, x, y, 2, h - 2, couleur);
+		if (dessus)
+			LemopeUI.outline(ms, x, y, PAGE_W, h - 2, 0xFF000000 | L.filet);
+		int ti = Math.min(16, h - 4);
+		if (h >= 24)
+			L.caseMetal(ms, x + 4, y + (h - 2 - 22) / 2, 22, 0xFFFFFFFF);
+		icone(ic, x + (h >= 24 ? 7 : 5), y + (h - 2 - ti) / 2, ti);
+		int tx = x + (h >= 24 ? 31 : 25), place = PAGE_W - (tx - x) - 4 - (nouveau ? 12 : 0);
+		float e = Math.min(1F, place / (float) font.getStringWidth(titre));
+		boolean deux = sous != null && h >= 17;
+		Livre.texte(ms, font, titre, tx, y + (deux ? (h - 2 - 16) / 2F : (h - 2 - 8) / 2F), e, dessus ? TITRE : ENCRE);
+		if (deux)
+			Livre.texte(ms, font, sous, tx, y + (h - 2 - 16) / 2F + 10, 0.75F, GRIS);
+		if (nouveau)
+			L.petite(ms, Livre.ETOILE, x + PAGE_W - 13, y + (h - 2 - 10) / 2, 10, 0xFFD89A1A);
+	}
+
+	private void carteChapitre(MatrixStack ms, int ci, int x, int y, int h, int mx, int my) {
+		GuideData.Chapitre c = data.chapitres.get(ci);
+		boolean n = GuideLu.nouveau(livre, c);
+		carte(ms, x, y, h, GuideData.pile(c.icone), c.titre, c.pages.size() + " pages" + (n ? " · Nouveau" : ""), c.couleur, n, mx, my,
+				() -> aller(ci, 0, true));
+	}
+
+	private void carteCategorie(MatrixStack ms, int i, int x, int y, int h, int mx, int my) {
+		GuideData.Categorie c = data.categories.get(i);
+		int n = nouveaux(c);
+		carte(ms, x, y, h, GuideData.pile(c.icone), c.titre, c.nombre + (c.nombre > 1 ? " chapitres" : " chapitre") + (n > 0 ? " · " + n + " à lire" : ""),
+				c.couleur, n > 0, mx, my, () -> aller(CATEGORIE - i, 0, true));
+	}
+
+	private void champ(MatrixStack ms, int x, int y, boolean actif, int mx, int my) {
+		Zone z = new Zone(x, y, PAGE_W, 16, () -> aller(RECHERCHE, 0, true));
+		zones.add(z);
+		LemopeUI.rect(ms, x, y, PAGE_W, 16, 0xFF000000 | L.filet);
+		LemopeUI.rect(ms, x + 1, y + 1, PAGE_W - 2, 14, actif || z.dedans(mx, my) ? 0xFFFFF8E4 : 0xFFF2E6C8);
+		L.petite(ms, Livre.LOUPE, x + 3, y + 3, 10, TITRE);
+		if (recherche.isEmpty() && !actif)
+			font.drawString(ms, "Chercher...", x + 17, y + 4, GRIS);
+		else {
+			String t = recherche;
+			while (font.getStringWidth(t) > PAGE_W - 26)
+				t = t.substring(1);
+			font.drawString(ms, t + (actif && Util.milliTime() / 500 % 2 == 0 ? "_" : ""), x + 17, y + 4, ENCRE);
+		}
+	}
+
+	private void grandTitre(MatrixStack ms, String t, int x, int y) {
+		Livre.centre(ms, font, t, x + PAGE_W / 2F, y, 1.35F, PAGE_W, TITRE);
+		L.fleuron(ms, x + PAGE_W / 2, y + 14, 96, 0xFF000000 | L.filet);
+	}
+
+	private void accueil(MatrixStack ms, int x1, int x2, int y, int mx, int my) {
+		int cx = x1 + PAGE_W / 2;
+		grandTitre(ms, title.getString(), x1, y);
+		L.cercle(ms, cx, y + 66, 38, Livre.tour(4), 0x70000000 | L.filet);
+		L.medaillon(ms, cx, y + 66, 52);
+		icone(GuideData.pile("livre_cuisine".equals(livre) ? GuideData.complet("livre_cuisine") : GuideData.complet("guide_lemope")), cx - 14, y + 52, 28);
+		champ(ms, x1, y + 111, false, mx, my);
+		if (dernierChapitre >= 0) {
+			GuideData.Chapitre c = data.chapitres.get(dernierChapitre);
+			carte(ms, x1, y + 133, CARTE, GuideData.pile(c.icone), "Reprendre ma lecture", c.titre + ", page " + (dernierePage + 1), c.couleur, false,
+					mx, my, () -> aller(dernierChapitre, dernierePage, true));
+		} else {
+			int ly = y + 134;
+			for (String l : couper("Ouvre une rubrique, ou écris le nom d'un objet ou d'une créature.", PAGE_W)) {
+				Livre.centre(ms, font, l, cx, ly, 1F, PAGE_W, GRIS);
+				ly += 10;
+			}
+		}
+		boolean cat = !data.categories.isEmpty();
+		int n = cat ? data.categories.size() : data.chapitres.size();
+		int h = Math.min(CARTE, (Livre.BAS - Livre.HAUT) / n);
+		for (int i = 0; i < n; i++)
+			if (cat)
+				carteCategorie(ms, i, x2, y + i * h, h, mx, my);
+			else
+				carteChapitre(ms, i, x2, y + i * h, h, mx, my);
+	}
+
+	/** Une categorie : son titre et 4 chapitres sur la premiere page, 6 chapitres sur les suivantes. */
+	private void pagesCategorie(MatrixStack ms, GuideData.Categorie c, int x1, int x2, int y, int mx, int my) {
+		for (int cote = 0; cote < 2; cote++) {
+			int p = page + cote, x = cote == 0 ? x1 : x2;
+			if (p == 0) {
+				grandTitre(ms, c.titre, x, y);
+				if (c.texte != null) {
+					int ly = y + 30;
+					for (String l : couper(c.texte, PAGE_W)) {
+						if (ly > y + 40)
+							break;
+						Livre.centre(ms, font, l, x + PAGE_W / 2F, ly, 1F, PAGE_W, GRIS);
+						ly += 10;
+					}
+				}
+			}
+			int premier = p == 0 ? 0 : 4 + (p - 1) * 6, combien = p == 0 ? 4 : 6, haut = p == 0 ? y + 54 : y;
+			for (int i = 0; i < combien && premier + i < c.nombre; i++)
+				carteChapitre(ms, c.debut + premier + i, x, haut + i * CARTE, CARTE, mx, my);
+		}
+	}
+
+	private void pagesRecherche(MatrixStack ms, int x1, int x2, int y, int mx, int my) {
+		// la premiere page garde une ligne pour le champ
+		if (page == 0)
+			champ(ms, x1, y, true, mx, my);
+		if (trouves.isEmpty()) {
+			String t = recherche.trim().length() < 2 ? "Écris le nom d'un objet, d'une créature ou d'un lieu." : "Rien trouvé. Essaie un mot plus court.";
+			texte(ms, t, x1, y + 24, top + Livre.BAS);
+			return;
+		}
+		for (int cote = 0; cote < 2; cote++) {
+			int p = page + cote, x = cote == 0 ? x1 : x2;
+			int premier = p == 0 ? 0 : RESULTATS - 1 + (p - 1) * RESULTATS, combien = p == 0 ? RESULTATS - 1 : RESULTATS, haut = p == 0 ? y + 22 : y;
+			for (int i = 0; i < combien && premier + i < trouves.size(); i++) {
+				GuideRecherche.Trouve t = trouves.get(premier + i);
+				GuideData.Chapitre c = data.chapitres.get(t.chapitre);
+				carte(ms, x, haut + i * RESULTAT, RESULTAT, GuideData.pile(t.objet != null ? t.objet : c.icone), t.titre, c.titre + ", page " + (t.page + 1),
+						c.couleur, false, mx, my, () -> aller(t.chapitre, t.page, true));
+			}
+		}
+	}
+
+	// ---------------------------------------------------------------- pages ecrites dans les fichiers
 
 	private void dessinerPage(MatrixStack ms, GuideData.Chapitre c, GuideData.Page p, int x, int y, int mx, int my) {
-		int bas = top + H - 22;
+		int bas = top + Livre.BAS;
 		if (p.titre != null) {
 			for (String l : couper(p.titre, PAGE_W)) {
-				font.drawString(ms, l, x, y, TITRE);
+				Livre.centre(ms, font, l, x + PAGE_W / 2F, y, 1F, PAGE_W, TITRE);
 				y += 10;
 			}
-			AbstractGui.fill(ms, x, y, x + PAGE_W, y + 1, 0x60823020);
+			// un filet, avec un losange a la couleur du chapitre
+			LemopeUI.rect(ms, x + 8, y + 1, PAGE_W - 16, 1, 0x90000000 | L.filet);
+			for (int i = 0; i < 3; i++)
+				LemopeUI.rect(ms, x + PAGE_W / 2 - 2 + i, y + 1 - i, 5 - 2 * i, 1 + 2 * i, c.couleur);
 			y += 5;
 		}
-		y = texte(ms, p.texte, x, y, bas);
+		// la premiere page d'un chapitre commence par une grande lettre
+		y = p == c.pages.get(0) && lettrine(p.texte) ? texteLettrine(ms, p.texte, x, y, bas, c.couleur) : texte(ms, p.texte, x, y, bas);
 		if (p.sommaire)
 			y = sommaire(ms, x, y, mx, my);
 		if (!p.sousmenu.isEmpty())
@@ -288,6 +652,30 @@ public class GuideScreen extends Screen {
 			y += 10;
 		}
 		return y + 3;
+	}
+
+	private static boolean lettrine(String t) {
+		return t != null && t.indexOf('\n') != 0 && t.length() > 60 && Character.isLetter(t.charAt(0));
+	}
+
+	private int texteLettrine(MatrixStack ms, String t, int x, int y, int bas, int couleur) {
+		L.encadre(ms, x, y, 20, couleur);
+		String lettre = t.substring(0, 1);
+		Livre.centre(ms, font, lettre, x + 10.5F, y + 4, 1.6F, 18, TITRE);
+		// les deux premieres lignes, a cote de la lettre
+		String para = t.contains("\n") ? t.substring(0, t.indexOf('\n')) : t, suite = t.substring(para.length());
+		List<String> l = couper(para.substring(1), PAGE_W - 23);
+		for (int i = 0; i < 2 && i < l.size(); i++)
+			font.drawString(ms, l.get(i), x + 23, y + 1 + i * 10, ENCRE);
+		y += 21;
+		if (l.size() > 2) {
+			String style = dernierStyle(l.get(0) + l.get(1), "");
+			StringBuilder reste = new StringBuilder();
+			for (int i = 2; i < l.size(); i++)
+				reste.append(i > 2 ? " " : style).append(l.get(i));
+			return texte(ms, reste + suite, x, y, bas);
+		}
+		return suite.isEmpty() ? y + 3 : texte(ms, suite.substring(1), x, y, bas);
 	}
 
 	/** Coupe un texte en lignes qui tiennent dans la largeur (garde les \n et les codes couleur §). */
@@ -408,8 +796,9 @@ public class GuideScreen extends Screen {
 		y += 2;
 		for (GuideData.Entree en : entrees) {
 			boolean dessus = mx >= x && my >= y && mx < x + PAGE_W && my < y + 14;
-			AbstractGui.fill(ms, x, y, x + PAGE_W, y + 13, dessus ? 0x30000000 : 0x14000000);
-			font.drawString(ms, "> " + en.titre, x + 4, y + 3, dessus ? TITRE : ENCRE);
+			AbstractGui.fill(ms, x, y, x + PAGE_W, y + 13, dessus ? 0x38A06A20 : 0x16503010);
+			AbstractGui.fill(ms, x, y, x + 2, y + 13, data.chapitres.get(chapitre).couleur);
+			font.drawString(ms, en.titre, x + 8, y + 3, dessus ? TITRE : ENCRE);
 			final int cible = en.vers;
 			final int ch = chapitre;
 			zones.add(new Zone(x, y, PAGE_W, 14, () -> aller(ch, cible, true)));
@@ -418,45 +807,26 @@ public class GuideScreen extends Screen {
 		return y + 2;
 	}
 
-	/** Hauteur d'une ligne du sommaire : 14 jusqu'a 11 chapitres, puis 12, 11, et au-dela de 13 de quoi tenir dans la page (9 au moins). */
-	static int pasSommaire(int n) {
-		if (n <= 11)
-			return 14;
-		if (n == 12)
-			return 12;
-		if (n == 13)
-			return 11;
-		return Math.max(8, Math.min(11, 138 / (n - 1)));
-	}
-
+	/** Le sommaire : les categories du livre, ou ses chapitres s'il n'a pas de categories. */
 	private int sommaire(MatrixStack ms, int x, int y, int mx, int my) {
-		// plus il y a de chapitres, plus les lignes sont serrees (icones reduites) pour que tout tienne dans la page
-		int pas = pasSommaire(data.chapitres.size());
-		for (int i = 0; i < data.chapitres.size(); i++) {
-			GuideData.Chapitre c = data.chapitres.get(i);
-			if (i == chapitre)
+		boolean cat = !data.categories.isEmpty();
+		int n = cat ? data.categories.size() : data.chapitres.size() - 1;
+		int h = Math.min(22, 138 / Math.max(1, n)), i = 0;
+		for (int j = 0; j < (cat ? n : n + 1); j++) {
+			if (!cat && j == chapitre)
 				continue;
-			if (pas < 14) {
-				RenderSystem.pushMatrix();
-				RenderSystem.translatef(x + 2, y, 0);
-				float e = pas >= 11 ? 0.75F : pas >= 9 ? 0.6F : 0.5F;
-				RenderSystem.scalef(e, e, 1F);
-				itemRenderer.renderItemAndEffectIntoGUI(GuideData.pile(c.icone), 0, 0);
-				RenderSystem.popMatrix();
-			} else
-				objet(ms, GuideData.pile(c.icone), x, y, -1, -1);
-			boolean dessus = mx >= x && my >= y && mx < x + PAGE_W && my < y + pas;
-			font.drawString(ms, c.titre, x + 20, y + pas / 2 - 3, dessus ? TITRE : ENCRE);
-			final int ci = i;
-			zones.add(new Zone(x, y, PAGE_W, pas, () -> aller(ci, 0, true)));
-			y += pas;
+			if (cat)
+				carteCategorie(ms, j, x, y + i * h, h, mx, my);
+			else
+				carteChapitre(ms, j, x, y + i * h, h, mx, my);
+			i++;
 		}
-		return y + 2;
+		return y + n * h + 2;
 	}
 
 	private int mob(MatrixStack ms, GuideData.Page p, int x, int y, int mx, int my) {
 		int boite = 64;
-		AbstractGui.fill(ms, x, y, x + PAGE_W, y + boite, 0x20000000);
+		vitrine(ms, x, y, PAGE_W, boite);
 		mobDans(p.mob, p.tailleMob, x, y, PAGE_W, boite, mx, my);
 		return y + boite + 4;
 	}
@@ -466,10 +836,15 @@ public class GuideScreen extends Screen {
 		int cw = PAGE_W / 2 - 2, ch = 62;
 		for (int i = 0; i < ids.size(); i++) {
 			int cx = x + (i % 2) * (cw + 4), cy = y + (i / 2) * (ch + 3);
-			AbstractGui.fill(ms, cx, cy, cx + cw, cy + ch, 0x20000000);
+			vitrine(ms, cx, cy, cw, ch);
 			mobDans(ids.get(i), taille, cx, cy, cw, ch, mx, my);
 		}
 		return y + ((ids.size() + 1) / 2) * (ch + 3) + 2;
+	}
+
+	private void vitrine(MatrixStack ms, int x, int y, int w, int h) {
+		LemopeUI.gradient(ms, x, y, w, h, 0x10402808, 0x40402808);
+		LemopeUI.outline(ms, x, y, w, h, 0x90000000 | L.filet);
 	}
 
 	private void mobDans(String id, float echelle, int x, int y, int w, int boite, int mx, int my) {
@@ -484,7 +859,7 @@ public class GuideScreen extends Screen {
 			}
 			mobs.put(id, e);
 		}
-		if (e != null) {
+		if (e != null && !tourne) {
 			float taille = Math.max(e.getHeight(), e.getWidth() * 0.9F);
 			int scale = (int) Math.max(4, Math.min(34, (boite - 10) / taille * echelle));
 			int cx = x + w / 2, cy = y + boite - 5;
@@ -620,6 +995,8 @@ public class GuideScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(double mx, double my, int bouton) {
+		mx /= k;
+		my /= k;
 		if (bouton == 1) {
 			retour();
 			return true;
@@ -635,31 +1012,62 @@ public class GuideScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double delta) {
-		if (data.chapitres.isEmpty())
-			return false;
-		int total = data.chapitres.get(chapitre).pages.size();
-		if (delta < 0 && page + 2 < total)
-			aller(chapitre, page + 2, false);
-		else if (delta > 0 && page > 0)
-			aller(chapitre, page - 2, false);
+		int sens = delta < 0 ? 1 : -1;
+		mx /= k;
+		// sur les onglets : ils defilent ; sur le livre : on tourne les pages de la vue ouverte
+		if (mx < left)
+			premierGauche = cadrer(premierGauche + sens, -1, nbGauche());
+		else if (mx > left + Livre.W)
+			premierDroite = cadrer(premierDroite + sens, -1, chapitresADroite()[1]);
+		else if (sens > 0 ? page + 2 < total() : page > 0)
+			aller(chapitre, page + 2 * sens, false);
 		return true;
+	}
+
+	@Override
+	public boolean charTyped(char c, int mod) {
+		if ((chapitre == ACCUEIL || chapitre == RECHERCHE) && c >= ' ' && c != '§' && recherche.length() < 40) {
+			if (chapitre == ACCUEIL) {
+				recherche = "";
+				aller(RECHERCHE, 0, true);
+			}
+			recherche += c;
+			chercher();
+			return true;
+		}
+		return super.charTyped(c, mod);
 	}
 
 	@Override
 	public boolean keyPressed(int key, int scan, int mod) {
 		if (data.chapitres.isEmpty())
 			return super.keyPressed(key, scan, mod);
-		int total = data.chapitres.get(chapitre).pages.size();
-		if (key == 262 && page + 2 < total) { // fleche droite
-			aller(chapitre, page + 2, false);
+		if (key == 70 && Screen.hasControlDown()) { // Ctrl + F
+			aller(RECHERCHE, 0, true);
 			return true;
 		}
-		if (key == 263 && page > 0) { // fleche gauche
-			aller(chapitre, page - 2, false);
+		if (key == 262 || key == 267) { // fleche droite, page suivante
+			feuilleter(1);
 			return true;
 		}
-		if (key == 259) { // retour arriere
-			retour();
+		if (key == 263 || key == 266) { // fleche gauche, page precedente
+			feuilleter(-1);
+			return true;
+		}
+		if (key == 268) { // debut
+			aller(ACCUEIL, 0, true);
+			return true;
+		}
+		if (key == 259) { // retour arriere : efface une lettre, ou revient en arriere
+			if (chapitre == RECHERCHE && !recherche.isEmpty()) {
+				recherche = recherche.substring(0, recherche.length() - 1);
+				chercher();
+			} else
+				retour();
+			return true;
+		}
+		if ((key == 257 || key == 335) && chapitre == RECHERCHE && !trouves.isEmpty()) { // entree : le premier resultat
+			aller(trouves.get(0).chapitre, trouves.get(0).page, true);
 			return true;
 		}
 		return super.keyPressed(key, scan, mod);

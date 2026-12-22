@@ -47,7 +47,7 @@ public final class MagieHud {
 		AbstractGui.fill(ms, x - 1, y - 1, x + W + 1, y + H + 1, bord);
 		AbstractGui.fill(ms, x, y, x + W, y + H, 0xD0100C14);
 		if (s != null) {
-			RoueMagieScreen.icone(ms, mc, s.element, x + 2, y + 2, 16);
+			IconesMagie.sort(ms, s, x + 2, y + 2, 16, 0xFFFFFFFF);
 			int rc = MagieClient.etat.recharges[s.ordinal()];
 			if (rc > 0) {
 				int hh = Math.min(16, (int) Math.ceil(rc / (float) Math.max(1, s.recharge) * 16));
