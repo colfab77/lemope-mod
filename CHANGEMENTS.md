@@ -2090,6 +2090,8 @@ Seconde monture du peuple des pandas, dans la forêt de bambou. Œuf dans l'ongl
 - **Souffle de feu** : touche R sur son dos (toutes les 4 secondes). Il brûle les ennemis devant lui, jamais les blocs, ni tes familiers.
 - **Il ne craint pas le feu**, et son cavalier non plus tant qu'il est sur son dos. Pas de dégâts de chute.
 - **Encore plus rare** que le tigre blanc, et plus difficile à apprivoiser (une chance sur quinze par morceau de viande). Un général sur huit en monte un.
+- **Vue du cavalier** : sur les deux tigres, la vue à la première personne est plus haute, comme sur les dragons, pour voir par-dessus leur tête.
+  En vue extérieure (F5), la caméra recule plus sur le tigre aux ailes de feu, pour voir ses ailes.
 
 ## Géants vikings et trolls (22 décembre)
 
