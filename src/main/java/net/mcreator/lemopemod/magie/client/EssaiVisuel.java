@@ -63,6 +63,14 @@ public final class EssaiVisuel {
 			log("essai visuel des dragons");
 			return;
 		}
+		if ("lezards".equals(liste)) {
+			// le peuple des lezards, ses montures et l'hydre
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.lezard.EssaiLezards.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des lezards");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);

@@ -71,7 +71,7 @@ import java.util.EnumSet;
  */
 public class HydreMarais extends MonsterEntity implements IAnimatable {
 	public static final int NB_ROBES = 4;
-	private static final int RIEN = 0, MORSURE = 1, SOUFFLE = 2, QUEUE = 3, CRI = 4;
+	static final int RIEN = 0, MORSURE = 1, SOUFFLE = 2, QUEUE = 3, CRI = 4;
 	private static final String[] ANIM = {"", "morsure", "souffle", "queue", "cri"};
 	private static final int[] DUREE = {0, 30, 60, 32, 52};
 	private static final int MORT = 90, BRULURE = 200;
@@ -242,7 +242,7 @@ public class HydreMarais extends MonsterEntity implements IAnimatable {
 		}
 	}
 
-	private void lancer(int a) {
+	void lancer(int a) {
 		this.dataManager.set(ATTAQUE, a);
 		this.temps = 0;
 		this.getNavigator().clearPath();
