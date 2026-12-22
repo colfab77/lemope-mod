@@ -1886,3 +1886,18 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
 - **Elle reprend après une interruption** : un combat, une esquive ou une réparation ne lui fait plus oublier son
   travail. Elle dit « Je reprends où j'en étais » et y retourne.
 - **Moins distraite** : un bloc entamé passe avant le reste (sauf un danger ou un combat).
+
+## L'Ordre du Serment Brisé : chevaliers corrompus (22 décembre)
+
+- **Le Chevalier Maudit** (ancien « Chevalier boss ») et ses trois suivants, **le Faucheur**, **le Briseur** et **le Porte-Serment** :
+  nouveaux modèles animés (marche, course, coups, chute), avec des parties qui brillent dans le noir.
+- **Combat du boss** : en plus de sa charge, il abat Parjure au sol (un cercle violet montre la zone ; sauter évite l'onde),
+  balaie avec sa serre (flétrit et le soigne) et, à mi-vie, repousse tout le monde et relève ses suivants tombés.
+- **Leurs armes en main** : fauchard, marteau et épée ont le même modèle que ceux des chevaliers et se réparent au fer.
+  Mêmes dégâts qu'avant. Nouveaux : **Parjure**, l'espadon du boss (rare), et l'**écu du serment brisé**, un vrai bouclier.
+- **Quatre armures à porter** : Faucheur (rapidité), Briseur (force), Porte-Serment (résistance), Chevalier Maudit (force, et qui
+  frappe le porteur se flétrit). Le pouvoir demande l'armure complète. Elles se réparent au fer.
+- **Butin** : un suivant lâche parfois un morceau de son armure (12 %). Le boss lâche toujours un morceau de la sienne et un
+  morceau de celle d'un suivant ; Parjure 20 %.
+- **Armure du guerrier nécromancien** : nouveau modèle d'os et d'or, âmes vertes lumineuses. Même protection.
+- Tout est écrit par `python3 outils/chevaliers/fabriquer.py`.

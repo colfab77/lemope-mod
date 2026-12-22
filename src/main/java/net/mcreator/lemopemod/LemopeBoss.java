@@ -57,7 +57,7 @@ public class LemopeBoss {
 		BOSS.put("magesqueletique", new Boss("Le Mage Squelettique", "Gardien des premiers grimoires de la mort",
 				"lemopemodv2:minisqueletteagressif", "entity.evoker.prepare_summon"));
 		BOSS.put("chevalierboss", new Boss("Le Chevalier Maudit", "Son serment l'enchaîne encore à ce monde",
-				"lemopemodv2:chevaliersquelettique", "entity.wither_skeleton.ambient"));
+				null, "entity.wither_skeleton.ambient")); // il releve lui-meme ses chevaliers (CombatMaudit)
 		BOSS.put("geantsquelette", new Boss("Le Géant d'Os", "Le sol tremble sous les pas des anciens",
 				"lemopemodv2:squeletteavecepee", "entity.ravager.roar"));
 		BOSS.put("trexsquelettique", new Boss("Le T-Rex Squelettique", "Un prédateur que même la mort n'a pas arrêté",
