@@ -21,7 +21,7 @@ FOND = (40, 36, 48)
 TXT = (230, 190, 200)
 NOMS = {'lilispera': 'Lady Lilispera', 'lyssandra': 'Lyssandra Voilesang', 'vermilia': 'Duchesse Vermilia Noctivagant',
         'sanguina': 'Sanguina, la Reine', 'mordred': 'Mordred Noir-de-Nocturn', 'ravena': 'Comtesse Ravena Mortefaille',
-        'maximilien': 'Maximilien de Bloodworth'}
+        'maximilien': 'Maximilien de Bloodworth', 'vladislav': 'Vladislav Sombreflamme', 'varlock': 'Varlock Coeur-de-Nuit'}
 CACHES = ('arme', 'arme_g')
 
 
@@ -75,7 +75,7 @@ def vues(dossier, qui):
 
 
 def portraits(dossier):
-    o = Image.new('RGB', (360 * 7, 400), FOND)
+    o = Image.new('RGB', (360 * len(MV.ORDRE), 400), FOND)
     for i, qui in enumerate(MV.ORDRE):
         m, img, gl = peint(qui)
         q = quads(m)

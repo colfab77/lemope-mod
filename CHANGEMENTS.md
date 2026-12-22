@@ -1851,6 +1851,33 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
   étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
 
+## Clan de Noël (22 décembre)
+- Nouveau clan dans la neige d'Arcanum Mortem (Froid d'hiver, Mont Blizzard, Vallée du Blizzard) : **Père Noël** (boss,
+  marteau-cloche, pluie de cadeaux piégés), **Mère Noël** (givre, soigne le clan), **Père Fouettard** (fouet qui ramène la
+  cible), **lutins** garde, artificier et archer (3 teintes). Œufs dans l'onglet « Clan de Noël ».
+- **Neutre toute l'année** : ils n'attaquent que si on frappe l'un des leurs, et alors tout le clan (28 blocs) réplique.
+  Clic droit : ils parlent. En décembre, ils sortent aussi le jour.
+- **Cadeaux piégés** : ils se promènent seuls ou font semblant d'être un vrai paquet. Ouverts ou frappés, ils courent et
+  explosent (aucun bloc cassé). Détruits à temps, ils laissent parfois un vrai cadeau.
+- **Cadeaux de décembre** (date réelle) : un cadeau par jour jusqu'au 31, un grand le 24 et le 25. Celui du 24 contient
+  toujours le grelot du traîneau. Le Père Noël en donne un de plus par jour (clic droit).
+- **Traîneau de guerre** à deux rennes, 2 places, rapide sur la neige, et il vole (Espace monte, Ctrl descend).
+- Chapitre « Clan de Noël » dans le guide. Commandes (op) : `/noel cadeau`, `/noel grand`, `/noel fete oui|non|auto`.
+- Fichiers : code dans `noel/`, modèles, textures et animations dans `outils/noel/fabriquer.py`, butin dans `loot_tables/noel/`.
+
+## Polar Puffle, escargot polaire et cigogne-phénix (22 décembre)
+
+- **Polar Puffle** refait : grand pélican des glaces (4 blocs de haut, 11 d'envergure). Il vole, marche, flotte, dort la
+  nuit et chasse les poissons. 40 PV. Clic droit avec du poisson : il l'avale et rend parfois du fer ou un élixir.
+- **Escargot polaire** refait de zéro : bête de bât paisible (60 PV). Fleur de givre pour l'apprivoiser, puis une selle et
+  un coffre. Clic droit pour monter, accroupi + clic droit pour ouvrir le coffre (27 cases). Il monte les blocs.
+  Sa bave couvre la glace sur 3 blocs de large : on n'y glisse plus, et la glace redevient normale après une minute.
+  Blessé, il rentre dans sa coquille. Il est aussi plus rare qu'avant (1 ou 2 au lieu de 3 ou 4).
+- **Cigogne-phénix d'or** (nouvelle, œuf dans l'onglet Grues de lumière) : environ 80 blocs d'envergure. Elle tourne dans
+  le ciel, descend vers un joueur qui tient de la **poudre lumineuse**, et porte jusqu'à 4 joueurs. Le premier la guide du
+  regard en avançant. Quand on descend, on tombe en plume. Pas encore de palais ni d'apparition naturelle.
+- Modèles, textures, calques lumineux et animations : `outils/epique/fabriquer.py`.
+
 ## Cinq grands serpents (22 décembre)
 
 Nouvelles créatures rares de la dimension du mod (jamais dans l'Overworld), avec leurs œufs d'apparition dans l'onglet
@@ -1901,3 +1928,15 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
   morceau de celle d'un suivant ; Parjure 20 %.
 - **Armure du guerrier nécromancien** : nouveau modèle d'os et d'or, âmes vertes lumineuses. Même protection.
 - Tout est écrit par `python3 outils/chevaliers/fabriquer.py`.
+## Vampires (lot 2) : une cour plus sombre, ses espions et ses montures
+
+- **Les 7 nobles enrichis**, dans un style plus « hard fantasy » : Sanguina porte un sceptre et des épaulières à pointes, Lyssandra une dague rituelle, Vermilia un grimoire qui flotte, Maximilien sa chaîne de chambellan et une rapière, Mordred sa bourse et sa chaîne de montre, Ravena des chauves-souris brodées sur la cape, Lilispera un éventail. Broderies en rinceaux, armures filigranées, runes qui luisent.
+- **La canne de Mordred** est maintenant droite dans sa main.
+- **Vladislav Sombreflamme** (ministre des Ombres et des Espions, 1,90 m) : *Voile d'ombre*, il disparaît dans une nuée de chauves-souris, t'aveugle et te fait briller (on te voit à travers les murs).
+- **Varlock Cœur-de-Nuit** (maître vampire, 1,85 m, épée runique) : *Lame de sang*, il bondit sur toi, entaille et boit.
+- **Le Chuchoteur des Ombres** : le grand-duc géant de Lilispera, une monture (onglet des dragons, trois blocs de haut). Hululement qui glace et fait briller, coup d'ailes qui aveugle, piqué serres en avant ; son cavalier voit la nuit.
+- **Nocturn, le dragon de Sanguina** : grande wyverne noire aux membranes violettes déchirées. Monture (onglet des dragons) : brume de sang qui ronge et le soigne, coup d'ailes qui aveugle, pluie de sang en vol. Il se soigne la nuit et ne s'en prend pas aux vampires.
+- **Sombrevol** : grande chauve-souris de monte à selle de cuir. Cri qui assourdit, morsure en piqué, et son cavalier voit dans le noir. Mange des fruits.
+- Visages refaits sur le modèle d'Aetheria : grands yeux qui s'allument, fard sombre, menton, chevelures en volume. Tous les nobles ont maintenant la taille d'Aetheria ou un peu plus.
+- Sombrevol agrandi (une vraie monture, environ 9 blocs d'envergure ailes ouvertes).
+- Aucun bâtiment : le château viendra plus tard.

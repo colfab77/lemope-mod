@@ -47,6 +47,9 @@ VARIANTES = {
     'wyverne': [('Tempete rouge', {'corps': (86, 42, 46), 'accent': (255, 110, 90), 'membrane': (70, 30, 34)}),
                 ('Ciel clair', {'corps': (116, 136, 168), 'accent': (230, 250, 255), 'membrane': (90, 110, 140)}),
                 ('Orage violet', {'corps': (64, 46, 92), 'accent': (210, 150, 255), 'membrane': (50, 34, 76)})],
+    'nocturn': [('Nuit sans lune', {'corps': (30, 26, 34), 'membrane': (40, 22, 52)}),
+                ('Sang royal', {'membrane': (96, 18, 34), 'accent': (255, 60, 70)}),
+                ('Ombre pale', {'corps': (84, 76, 96), 'membrane': (70, 50, 90), 'accent': (200, 120, 255)})],
 }
 
 
