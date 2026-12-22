@@ -23,7 +23,7 @@ import net.mcreator.lemopemod.rat.RatTribuEntity;
  */
 public class Marechal extends Champignon {
 	private static final byte BALAYAGE = ANIM_TIR, SEISME = ANIM_SORT;
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
 	private int reposBalayage = 60, reposSeisme = 110, appels;
 
 	public Marechal(EntityType<? extends MonsterEntity> type, World world) {

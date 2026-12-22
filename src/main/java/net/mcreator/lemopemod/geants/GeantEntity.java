@@ -89,7 +89,7 @@ public class GeantEntity extends MonsterEntity implements IAnimatable {
 
 	private final AnimationFactory factory = new AnimationFactory(this);
 	private final ActionAnimee action = new ActionAnimee();
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.BLUE, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.BLUE, BossInfo.Overlay.NOTCHED_10);
 	private final Map<UUID, Long> payes = new HashMap<>();
 	public final Colosse colosse;
 	private Combat combat;

@@ -227,7 +227,7 @@ public class GeantsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 			return false;
 		}
 
-		private final ServerBossInfo bossInfo = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.WHITE, BossInfo.Overlay.PROGRESS);
+		private final ServerBossInfo bossInfo = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.WHITE, BossInfo.Overlay.PROGRESS);
 
 		@Override
 		public void addTrackingPlayer(ServerPlayerEntity player) {

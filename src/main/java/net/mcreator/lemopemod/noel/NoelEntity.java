@@ -80,7 +80,7 @@ public class NoelEntity extends MonsterEntity implements IAnimatable, IRangedAtt
 	private static final int[] DUREE_1 = {32, 30, 22, 12, 18, 26};
 
 	private final AnimationFactory factory = new AnimationFactory(this);
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
 	private int recharge = 40, parleDans, actionDans = -1, action;
 
 	public NoelEntity(EntityType<? extends MonsterEntity> type, World world) {

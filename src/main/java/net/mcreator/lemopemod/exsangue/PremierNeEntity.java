@@ -26,7 +26,7 @@ import net.minecraft.block.BlockState;
 public class PremierNeEntity extends ExsangueEntity {
 	/** Le pieu est arrache, les ailes sont ouvertes. */
 	public static final int DECHAINE = 1;
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
 
 	public PremierNeEntity(EntityType<? extends PremierNeEntity> type, World world) {
 		super(type, world, 300);

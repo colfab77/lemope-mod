@@ -78,7 +78,7 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 	private static final double BOND_PORTEE = 59.0 / 16.0;
 	private int prochainBond = 100;
 	private final AnimationFactory factory = new AnimationFactory(this);
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.YELLOW, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.YELLOW, BossInfo.Overlay.NOTCHED_10);
 	private int chrono;
 	private int criFin;
 

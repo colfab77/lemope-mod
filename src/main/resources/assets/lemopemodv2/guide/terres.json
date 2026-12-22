@@ -13,6 +13,25 @@
       ]
     },
     {
+      "titre": "La route du voyage",
+      "texte": [
+        "1. Les tortues",
+        "2. La Valse Macabre",
+        "3. Les neiges",
+        "4. Les déserts",
+        "5. Les légendes",
+        "",
+        "Une armure trop ancienne laisse passer les coups. Son infobulle dit où elle tient."
+      ]
+    },
+    {
+      "titre": "Masque de clairvoyance",
+      "texte": "Ni cécité, ni nausée. À l'établi avec un casque : il garde tout et gagne ce pouvoir.",
+      "objets": [
+        "masque_clairvoyance"
+      ]
+    },
+    {
       "titre": "Mouton verdoyant",
       "mob": "mouton_verdoyant"
     },
@@ -140,12 +159,12 @@
     },
     {
       "titre": "Boss : Taureau Céleste",
-      "texte": "700 PV, au désert de Braises. Attire sa charge contre un mur : il est sonné.",
+      "texte": "1900 PV, au désert de Braises. Attire sa charge contre un mur : il est sonné.",
       "mob": "taureau_celeste"
     },
     {
       "titre": "Boss : Golem Ancien",
-      "texte": "800 PV. Un gros rocher qui dort. La pioche le blesse mieux que l'épée.",
+      "texte": "1500 PV. Un gros rocher qui dort. La pioche le blesse mieux que l'épée.",
       "mob": "golem_ancien",
       "butin": [
         "coeur_golem",
@@ -162,7 +181,7 @@
     },
     {
       "titre": "Boss : la Matriarche",
-      "texte": "550 PV. Venin, toiles et bonds. Elle laisse toujours un œuf.",
+      "texte": "1300 PV. Venin, toiles et bonds. Elle laisse toujours un œuf.",
       "mob": "matriarche",
       "butin": [
         "oeuf_matriarche"
@@ -230,7 +249,7 @@
     },
     {
       "titre": "Boss : le Kraken",
-      "texte": "900 PV, un seul par fosse. Il coule les barques et ne revient jamais.",
+      "texte": "2600 PV, un seul par fosse. Il coule les barques et ne revient jamais.",
       "mob": "kraken",
       "butin": [
         "lingot_orichalque"

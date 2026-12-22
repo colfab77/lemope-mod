@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "O O",
+    "OOO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "lemopemodv2:lingot_oricron"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:armure_oricron_chestplate"
+  }
+}

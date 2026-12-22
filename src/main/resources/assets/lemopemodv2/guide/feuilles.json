@@ -61,7 +61,7 @@
   {
    "titre": "Défier la reine",
    "texte": [
-    "Attaquée, elle devient un boss (360 PV).",
+    "Attaquée, elle devient un boss (900 PV).",
     "Un cercle rose au sol annonce ses épines : sors-en vite !"
    ]
   },
@@ -146,7 +146,7 @@
   {
    "titre": "Le Maréchal",
    "texte": [
-    "Boss d'un bastion sur deux, 420 PV.",
+    "Boss d'un bastion sur deux, 950 PV.",
     "Il lève sa hache, puis tout tremble : saute, et sors du nuage !"
    ],
    "mob": "champignon_chef"
