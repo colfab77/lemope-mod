@@ -155,6 +155,8 @@ jobs:
               cmd('fill %d 200 97 %d 209 125 minecraft:barrier hollow' % (x - 1, x + 15))
               cmd('fill %d 200 98 %d 208 124 minecraft:air' % (x, x + 14))
               cmd('summon lemopemodv2:%s %d 200 105' % (l, x + 6))
+              if l in ('lezard_eclaireur', 'lezard_pretre'):  # les tireurs, fragiles : proteges pour avoir le temps de tirer
+                  cmd('effect give @e[type=lemopemodv2:' + l + '] minecraft:resistance 60 3')
               cmd('summon minecraft:vindicator %d 200 110 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["lez%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
           time.sleep(35)
           for i, l in enumerate(lezards):
