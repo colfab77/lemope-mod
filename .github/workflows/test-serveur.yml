@@ -95,6 +95,13 @@ jobs:
           time.sleep(7)
           cmd('execute if entity @e[type=lemopemodv2:minisquelettefermier]')
           cmd('execute if entity @e[type=lemopemodv2:totem_fermier]')
+          # les grandes betes epiques vivent quelques secondes dans une zone chargee
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+              cmd('summon lemopemodv2:' + b + ' 30 202 30')
+          time.sleep(6)
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+              cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Health')
+              cmd('kill @e[type=lemopemodv2:' + b + ']')
           # les cinq grands serpents, dans des chunks actifs : un vindicateur « Johnny » attaque chacun, ils doivent riposter
           for c in ['forceload add 64 64 159 79', 'gamerule doMobSpawning false']:
               cmd(c)

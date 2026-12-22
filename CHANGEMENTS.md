@@ -1851,6 +1851,19 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
   étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
 
+## Polar Puffle, escargot polaire et cigogne-phénix (22 décembre)
+
+- **Polar Puffle** refait : grand pélican des glaces (4 blocs de haut, 11 d'envergure). Il vole, marche, flotte, dort la
+  nuit et chasse les poissons. 40 PV. Clic droit avec du poisson : il l'avale et rend parfois du fer ou un élixir.
+- **Escargot polaire** refait de zéro : bête de bât paisible (60 PV). Fleur de givre pour l'apprivoiser, puis une selle et
+  un coffre. Clic droit pour monter, accroupi + clic droit pour ouvrir le coffre (27 cases). Il monte les blocs.
+  Sa bave couvre la glace sur 3 blocs de large : on n'y glisse plus, et la glace redevient normale après une minute.
+  Blessé, il rentre dans sa coquille. Il est aussi plus rare qu'avant (1 ou 2 au lieu de 3 ou 4).
+- **Cigogne-phénix d'or** (nouvelle, œuf dans l'onglet Grues de lumière) : environ 80 blocs d'envergure. Elle tourne dans
+  le ciel, descend vers un joueur qui tient de la **poudre lumineuse**, et porte jusqu'à 4 joueurs. Le premier la guide du
+  regard en avançant. Quand on descend, on tombe en plume. Pas encore de palais ni d'apparition naturelle.
+- Modèles, textures, calques lumineux et animations : `outils/epique/fabriquer.py`.
+
 ## Cinq grands serpents (22 décembre)
 
 Nouvelles créatures rares de la dimension du mod (jamais dans l'Overworld), avec leurs œufs d'apparition dans l'onglet
