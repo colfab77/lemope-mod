@@ -56,8 +56,8 @@ public class PleureuseEntity extends ExsangueEntity {
 				this.world.addParticle(SANG, this.getPosXRandom(1.2), this.getPosY() + 0.8 + this.rand.nextDouble(), this.getPosZRandom(1.2), 0, -0.05, 0);
 			return;
 		}
-		if (!this.onGround && this.getMotion().y < -0.12)
-			this.setMotion(this.getMotion().mul(1, 0.6, 1));
+		if (!this.onGround && this.getMotion().y < -0.35)
+			this.setMotion(this.getMotion().mul(1, 0.85, 1));
 		if (getEtat() != RITE || !this.isAlive())
 			return;
 		ServerWorld sw = (ServerWorld) this.world;
