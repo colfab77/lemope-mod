@@ -134,7 +134,7 @@
       ]
     },
     {
-      "titre": "Louplicorn",
+      "titre": "Loup à corne",
       "mob": "louplicorn",
       "objets": [
         "minecraft:cod"
@@ -142,7 +142,7 @@
     },
     {
       "titre": "Mode d'emploi",
-      "texte": "§lApprivoiser§r : du poisson cru (morue). Un loup-licorne fidèle des neiges."
+      "texte": "§lApprivoiser§r : du poisson cru (morue). Clic droit : il se couche et reste sur place."
     },
     {
       "titre": "Vautour",

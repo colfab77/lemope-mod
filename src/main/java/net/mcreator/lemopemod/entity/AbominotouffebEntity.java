@@ -65,11 +65,10 @@ import java.util.AbstractMap;
 public class AbominotouffebEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(1.9f, 1.8f)).build("abominotouffeb").setRegistryName("abominotouffeb");
+			.size(2.2f, 2.4f)).build("abominotouffeb").setRegistryName("abominotouffeb");
 
 	public AbominotouffebEntity(Lemopemodv2ModElements instance) {
 		super(instance, 175);
-		FMLJavaModLoadingContext.get().getModEventBus().register(new AbominotouffebGeckolibEntity());
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
 	}
@@ -107,7 +106,7 @@ public class AbominotouffebEntity extends Lemopemodv2ModElements.ModElement {
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.2);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 12);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 30);
 			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
 			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 2);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
@@ -197,31 +196,18 @@ public class AbominotouffebEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
-			if (this.animationprocedure.equals("empty")) {
-				if (event.isMoving()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.dead) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSprinting()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sprint", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSneaking()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sneak", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
-				return PlayState.CONTINUE;
-			}
-			return PlayState.STOP;
+			String nom;
+			if (this.getHealth() <= 0)
+				nom = "death";
+			else if (this.isInWaterOrBubbleColumn())
+				nom = "swim";
+			else if (event.isMoving())
+				nom = this.isSprinting() ? "sprint" : "walk";
+			else
+				nom = this.isSneaking() ? "sneak" : "idle";
+			event.getController().setAnimation(
+					new AnimationBuilder().addAnimation(nom, nom.equals("death") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME : EDefaultLoopTypes.LOOP));
+			return PlayState.CONTINUE;
 		}
 
 		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {

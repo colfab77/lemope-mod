@@ -1,5 +1,14 @@
 package net.mcreator.lemopemod.guilde;
 
+import software.bernie.geckolib3.core.manager.AnimationFactory;
+import software.bernie.geckolib3.core.manager.AnimationData;
+import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
+import software.bernie.geckolib3.core.controller.AnimationController;
+import software.bernie.geckolib3.core.builder.ILoopType.EDefaultLoopTypes;
+import software.bernie.geckolib3.core.builder.AnimationBuilder;
+import software.bernie.geckolib3.core.PlayState;
+import software.bernie.geckolib3.core.IAnimatable;
+
 import net.minecraft.world.World;
 import net.minecraft.util.Hand;
 import net.minecraft.util.DamageSource;
@@ -19,9 +28,11 @@ import net.mcreator.lemopemod.quete.QuetesServeur;
 /**
  * La maitresse de guilde, derriere son comptoir de la Grande Guilde.
  * Clic droit : on lui parle (accueil, quetes a rendre). Elle ne bouge pas et ne peut pas etre blessee.
- * Son apparence est provisoire (le personnage sera choisi par colfab77).
+ * Modele GeckoLib : bourgeoise victorienne en violet, petit chapeau (outils/hotesses).
  */
-public class MaitresseGuildeEntity extends CreatureEntity {
+public class MaitresseGuildeEntity extends CreatureEntity implements IAnimatable {
+	private final AnimationFactory factory = new AnimationFactory(this);
+
 	public MaitresseGuildeEntity(EntityType<? extends CreatureEntity> type, World world) {
 		super(type, world);
 		enablePersistence();
@@ -75,5 +86,21 @@ public class MaitresseGuildeEntity extends CreatureEntity {
 		super.livingTick();
 		// elle reste a son comptoir
 		setMotion(0, getMotion().y, 0);
+	}
+
+	private <E extends IAnimatable> PlayState corps(AnimationEvent<E> event) {
+		String a = event.isMoving() ? "walk" : "idle";
+		event.getController().setAnimation(new AnimationBuilder().addAnimation(a, EDefaultLoopTypes.LOOP));
+		return PlayState.CONTINUE;
+	}
+
+	@Override
+	public void registerControllers(AnimationData data) {
+		data.addAnimationController(new AnimationController<>(this, "corps", 5, this::corps));
+	}
+
+	@Override
+	public AnimationFactory getFactory() {
+		return this.factory;
 	}
 }

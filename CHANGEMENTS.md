@@ -1878,6 +1878,17 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   regard en avançant. Quand on descend, on tombe en plume. Pas encore de palais ni d'apparition naturelle.
 - Modèles, textures, calques lumineux et animations : `outils/epique/fabriquer.py`.
 
+## Loup à corne, Volf, hippo des sables et Abominotouffe refaits (22 décembre)
+
+- **Loup à corne** : grand loup des neiges (dos à 2,6 blocs), 40 PV et 6 de dégâts, galope quand il chasse, se couche quand on lui
+  dit de rester. Cinq pelages (neige, argent, crème, nuit, aurore rare). Meutes de 2 ou 3 au lieu de 4.
+- **Volf** : même famille, bien plus gros, cornes, chaînes brisées et plumes vers l'arrière. Il devient un boss de zone :
+  300 PV, 14 de dégâts, barre de vie. Cinq pelages, dont un rare.
+- **Hippo des sables** : colosse de 9 blocs de long, 150 PV, 12 de dégâts, solitaire. Au calme sur du sable il s'enfouit : on ne
+  voit que ses yeux, ses cornes et la ruine de son dos. À moins de 7 blocs il jaillit et projette le joueur en l'air.
+- **Abominotouffe** : modèle d'origine embelli et agrandi (environ 3 blocs), version tondue avec un motif peint. 30 PV.
+- Modèles, textures, lueurs et animations : `outils/epique/fabriquer.py betes`. Rendu commun : `nord/EpiqueRendu.java`.
+
 ## Cinq grands serpents (22 décembre)
 
 Nouvelles créatures rares de la dimension du mod (jamais dans l'Overworld), avec leurs œufs d'apparition dans l'onglet
@@ -1914,6 +1925,20 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
   travail. Elle dit « Je reprends où j'en étais » et y retourne.
 - **Moins distraite** : un bloc entamé passe avant le reste (sauf un danger ou un combat).
 
+## L'Ordre du Serment Brisé : chevaliers corrompus (22 décembre)
+
+- **Le Chevalier Maudit** (ancien « Chevalier boss ») et ses trois suivants, **le Faucheur**, **le Briseur** et **le Porte-Serment** :
+  nouveaux modèles animés (marche, course, coups, chute), avec des parties qui brillent dans le noir.
+- **Combat du boss** : en plus de sa charge, il abat Parjure au sol (un cercle violet montre la zone ; sauter évite l'onde),
+  balaie avec sa serre (flétrit et le soigne) et, à mi-vie, repousse tout le monde et relève ses suivants tombés.
+- **Leurs armes en main** : fauchard, marteau et épée ont le même modèle que ceux des chevaliers et se réparent au fer.
+  Mêmes dégâts qu'avant. Nouveaux : **Parjure**, l'espadon du boss (rare), et l'**écu du serment brisé**, un vrai bouclier.
+- **Quatre armures à porter** : Faucheur (rapidité), Briseur (force), Porte-Serment (résistance), Chevalier Maudit (force, et qui
+  frappe le porteur se flétrit). Le pouvoir demande l'armure complète. Elles se réparent au fer.
+- **Butin** : un suivant lâche parfois un morceau de son armure (12 %). Le boss lâche toujours un morceau de la sienne et un
+  morceau de celle d'un suivant ; Parjure 20 %.
+- **Armure du guerrier nécromancien** : nouveau modèle d'os et d'or, âmes vertes lumineuses. Même protection.
+- Tout est écrit par `python3 outils/chevaliers/fabriquer.py`.
 ## Vampires (lot 2) : une cour plus sombre, ses espions et ses montures
 
 - **Les 7 nobles enrichis**, dans un style plus « hard fantasy » : Sanguina porte un sceptre et des épaulières à pointes, Lyssandra une dague rituelle, Vermilia un grimoire qui flotte, Maximilien sa chaîne de chambellan et une rapière, Mordred sa bourse et sa chaîne de montre, Ravena des chauves-souris brodées sur la cape, Lilispera un éventail. Broderies en rinceaux, armures filigranées, runes qui luisent.
@@ -1926,6 +1951,14 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
 - Visages refaits sur le modèle d'Aetheria : grands yeux qui s'allument, fard sombre, menton, chevelures en volume. Tous les nobles ont maintenant la taille d'Aetheria ou un peu plus.
 - Sombrevol agrandi (une vraie monture, environ 9 blocs d'envergure ailes ouvertes).
 - Aucun bâtiment : le château viendra plus tard.
+
+## Les deux hôtesses (22 décembre)
+- **Maîtresse de la Grande Guilde** : nouveau modèle animé (comme Aetheria). C'est une bourgeoise victorienne en violet avec un corset noir à baleines d'or, un jabot de dentelle et une broche d'améthyste. Elle porte un haut chignon et un petit haut-de-forme à plumes, et tient le registre de la guilde.
+- **Véloria**, l'hôtesse de ta cité (d'après son portrait) : robe bordeaux, longs cheveux auburn ondulés, yeux verts, clés et bourse à la ceinture.
+  - Elle arrive quand tu poses ton hôtel de ville et se promène autour.
+  - Clic droit sur elle : la fenêtre de ta cité.
+  - Si elle disparaît, un clic droit sur l'hôtel de ville la fait revenir. Si l'hôtel de ville est cassé, elle s'en va.
+  - On ne peut pas la blesser (sauf en créatif). Œuf dans l'onglet de la Grande Guilde.
 
 ## Quatre dragons à pattes (22 décembre)
 

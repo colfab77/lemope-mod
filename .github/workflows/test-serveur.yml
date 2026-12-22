@@ -54,6 +54,14 @@ jobs:
           # la cour d'Arkhangrad : les 9 nobles vampires, le grand-duc de Vladislav et les montures de la cour
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera', 'vladislav', 'varlock']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
+          # l'Ordre du Serment Brise : le Chevalier Maudit arrive avec ses trois suivants, et son butin
+          cmd('forceload add 0 0 31 31')
+          time.sleep(3)
+          cmd('summon lemopemodv2:chevalierboss 14 120 14')
+          for v in ['soldierknightfauchard', 'soldierknighthammer', 'soldierknightsword']:
+              cmd('execute if entity @e[type=lemopemodv2:' + v + ']')
+          for v in ['chevalierboss', 'soldierknightsword']:
+              cmd('loot spawn 14 121 14 loot lemopemodv2:entities/' + v)
           for e in ['chuchoteur_ombres', 'dragon_nocturn', 'dragon_sombrevol']:
               cmd('summon lemopemodv2:' + e + ' 30 120 30')
           # clan de Noel : les 6 personnages (un golem les attaque : le clan replique), le cadeau piege, le traineau, les cadeaux
@@ -110,12 +118,22 @@ jobs:
           cmd('execute if entity @e[type=lemopemodv2:minisquelettefermier]')
           cmd('execute if entity @e[type=lemopemodv2:totem_fermier]')
           # les grandes betes epiques vivent quelques secondes dans une zone chargee
-          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix', 'louplicorn', 'volf', 'hippodesable', 'abominotouffea', 'abominotouffeb']:
               cmd('summon lemopemodv2:' + b + ' 30 202 30')
           time.sleep(6)
-          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix', 'louplicorn', 'volf', 'hippodesable', 'abominotouffea', 'abominotouffeb']:
               cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Health')
               cmd('kill @e[type=lemopemodv2:' + b + ']')
+          # l'hippo des sables, au calme sur du sable, doit s'enfouir (Enfoui: 1b), puis jaillir quand on le frappe
+          cmd('fill 24 200 24 36 200 36 minecraft:sandstone')
+          cmd('fill 24 201 24 36 201 36 minecraft:sand')
+          cmd('summon lemopemodv2:hippodesable 30 202 30')
+          time.sleep(20)
+          cmd('data get entity @e[type=lemopemodv2:hippodesable,limit=1] Enfoui')
+          cmd('effect give @e[type=lemopemodv2:hippodesable] minecraft:instant_damage 1 0')
+          time.sleep(1)
+          cmd('data get entity @e[type=lemopemodv2:hippodesable,limit=1] Enfoui')
+          cmd('kill @e[type=lemopemodv2:hippodesable]')
           # les cinq grands serpents, dans des chunks actifs : un vindicateur « Johnny » attaque chacun, ils doivent riposter
           for c in ['forceload add 64 64 159 79', 'gamerule doMobSpawning false']:
               cmd(c)
