@@ -38,6 +38,7 @@ import net.minecraft.entity.Entity;
 
 import net.mcreator.lemopemod.rat.RatTribuEntity;
 import net.mcreator.lemopemod.outils.MeleeSur;
+import net.mcreator.lemopemod.lezard.HommeLezard;
 
 import javax.annotation.Nullable;
 
@@ -92,6 +93,15 @@ public abstract class Gobelin extends RatTribuEntity {
 		for (Gobelin g : autour(rayon))
 			if (peutAider(g, agresseur))
 				aider(g, agresseur);
+	}
+
+	/** Venu aider au loin, il se retourne contre celui qui le frappe de plus pres. */
+	@Override
+	public boolean attackEntityFrom(DamageSource source, float amount) {
+		boolean ok = super.attackEntityFrom(source, amount);
+		if (ok)
+			HommeLezard.riposter(this, source);
+		return ok;
 	}
 
 	/** Les autres membres du clan, vivants, dans ce rayon. */

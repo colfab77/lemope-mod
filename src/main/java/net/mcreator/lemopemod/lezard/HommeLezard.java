@@ -119,7 +119,7 @@ public abstract class HommeLezard extends RatTribuEntity {
 	}
 
 	/** Frappe de pres alors qu'il visait un ennemi plus lointain (venu aider les siens) : il se retourne contre celui qui le frappe. */
-	static void riposter(RatTribuEntity r, DamageSource source) {
+	public static void riposter(RatTribuEntity r, DamageSource source) {
 		Entity src = source.getTrueSource();
 		if (r.world.isRemote || !r.isAlive() || !r.sauvage() || !(src instanceof LivingEntity) || !src.isAlive() || r.memeCamp(src))
 			return;

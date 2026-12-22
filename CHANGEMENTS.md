@@ -2067,6 +2067,48 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - Les chapitres **« Autres terres » et « Élémentaires »** (39 pages) existaient mais ne s'ouvraient nulle part : ils sont dans le guide.
 - **Prévu pour grandir** : un élément, un sort, un chapitre ou une rubrique de plus s'affiche tout seul (voir `CLAUDE.md`).
 
+## Le peuple des pandas et le grand tigre blanc (22 décembre)
+
+Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet « Peuple des pandas », nouveau chapitre dans le guide.
+
+- **Paisibles** : ils n'attaquent jamais un joueur les premiers et chassent les monstres autour d'eux. Si on en frappe un, tous ceux
+  qui sont autour réagissent. On peut dormir près d'eux.
+- **Sentinelle de bambou** : longue lance ; à plusieurs, elles se couvrent et encaissent 40 % de moins.
+- **Lutteur de jade** : trois coups de suite, le dernier projette tous les ennemis autour.
+- **Maître du thé** : soigne les siens, brûle et ralentit les ennemis. Clic droit à main vide : il offre un thé (régénération et cœurs
+  en plus), une fois toutes les 5 minutes.
+- **Éclaireuse rousse** : panda roux archère ; coup de pied si l'ennemi est trop près.
+- **Général de la forêt** : toujours sur un tigre blanc harnaché, large coup de lame, cri qui donne force et vitesse aux siens.
+- **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
+  coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
+
+## Roues des sorts refaites (22 décembre)
+
+- **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
+  Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
+- **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
+
+## Un deuxième « Yéti », à un œil et une corne (22 décembre)
+
+- Les aventuriers l'appellent Yéti comme l'autre, mais c'est une créature différente : debout, 4,5 blocs de haut (6 avec la corne), long poil
+  sombre, un seul œil, une corne, des mains immenses. Quatre pelages : brun (le plus courant), nuit, cendre, roux.
+- Rare et toujours seul, au **Mont Blizzard**, de jour comme de nuit. Il **observe le joueur de loin** et change de poste autour de lui.
+  Il attaque à moins de 9 blocs (5 si on marche accroupi) ou si on le frappe ; il hurle d'abord. Il abandonne à 48 blocs.
+- 160 PV. Coups de griffes à gauche et à droite, et **saisie** : il soulève sa proie et la jette (s'accroupir pour se dégager).
+- Butin : fourrure de yéti, givrelithe, os, et les flèches plantées dans son dos. Œuf d'apparition dans l'onglet Créatures.
+- Modèle : `outils/epique/yeti_corne.py`, planche : `outils/epique/voir_yeti.py`. Code : `nord/YetiCorneEntity.java`.
+
+## Le peuple d'Égypte (22 décembre)
+
+Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans fin (dimension du mod). Deux camps se font la guerre :
+
+- **Les vivants** (hommes-serpents) préviennent avant d'attaquer. **Garde naja** : khépesh, bouclier de face, morsure venimeuse.
+  **Prêtresse du Soleil** : boules de feu, soigne les siens. Le serpent à sonnette est leur allié.
+- **Les morts** attaquent à vue et craignent le feu. **Soldat momie** en troupe, **Gardien du Tombeau** derrière son sarcophage
+  (le contourner, ou frapper pendant ses attaques), **Hiérophante des Âmes** (rare) : traits d'âme, appel des soldats, nova.
+- **Sphinx-scorpion**, boss très rare du Désert de braises blanches (8 blocs) : pinces, dard, onde de sable à sauter, rayon d'âme.
+- Œufs d'apparition dans l'onglet « Peuple d'Égypte », chapitre dans le guide, butin pour chacun.
+
 ## Gobelins, hobgobelins et Forêt des Spores (22 décembre)
 
 - **Nouveau biome, la Forêt des Spores** (dimension du mod) : sol de mycélium, champignons géants jusqu'à 18 blocs, certains
