@@ -32,14 +32,19 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import java.util.function.ToIntFunction;
 import java.util.List;
 
-/** Rendu des hommes-lezards et de l'hydre : une texture et une lueur par robe, la tete suit le regard. */
+/** Rendu des hommes-lezards, de l'hydre et des pandas : une texture et une lueur par robe, la tete suit le regard. */
 @OnlyIn(Dist.CLIENT)
 public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
 	private final Modele<T> modele;
 
 	/** regard : les os qui suivent le regard (ils se partagent l'angle). */
 	public LezardRendu(EntityRendererManager manager, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre, String... regard) {
-		this(manager, new Modele<>(nom, anim, robes, robe, regard), ombre);
+		this(manager, new Modele<>("lezards", nom, anim, robes, robe, regard), ombre);
+	}
+
+	/** Un seul os, « tete », suit le regard ; textures et animations d'un autre peuple (dossier de textures/entities). */
+	public static <E extends LivingEntity & IAnimatable> LezardRendu<E> dePeuple(EntityRendererManager manager, String dossier, String nom, float ombre) {
+		return new LezardRendu<E>(manager, new Modele<E>(dossier, nom, nom, 1, e -> 0, new String[]{"tete"}), ombre);
 	}
 
 	private LezardRendu(EntityRendererManager manager, Modele<T> modele, float ombre) {
@@ -72,7 +77,7 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 		private final ToIntFunction<T> robe;
 		private final String[] regard;
 
-		Modele(String nom, String anim, int robes, ToIntFunction<T> robe, String[] regard) {
+		Modele(String dossier, String nom, String anim, int robes, ToIntFunction<T> robe, String[] regard) {
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
 			this.anim = new ResourceLocation("lemopemodv2", "animations/" + anim + ".animation.json");
 			this.robe = robe;
@@ -80,8 +85,8 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 			this.textures = new ResourceLocation[robes];
 			this.lueurs = new ResourceLocation[robes];
 			for (int i = 0; i < robes; i++) {
-				this.textures[i] = new ResourceLocation("lemopemodv2", "textures/entities/lezards/" + nom + "_" + i + ".png");
-				this.lueurs[i] = new ResourceLocation("lemopemodv2", "textures/entities/lezards/" + nom + "_" + i + "_glow.png");
+				this.textures[i] = new ResourceLocation("lemopemodv2", "textures/entities/" + dossier + "/" + nom + "_" + i + ".png");
+				this.lueurs[i] = new ResourceLocation("lemopemodv2", "textures/entities/" + dossier + "/" + nom + "_" + i + "_glow.png");
 			}
 		}
 
