@@ -121,6 +121,14 @@ public final class EssaiVisuel {
 			log("essai visuel des gobelins");
 			return;
 		}
+		if ("corbeaux".equals(liste)) {
+			// les corbeaux pillards et leur Fumecorbeau
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.corbeau.EssaiCorbeaux.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des corbeaux pillards");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);

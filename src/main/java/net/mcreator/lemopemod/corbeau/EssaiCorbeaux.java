@@ -1,0 +1,204 @@
+package net.mcreator.lemopemod.corbeau;
+
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.util.Hand;
+import net.minecraft.server.integrated.IntegratedServer;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.rat.RatTribuEntity;
+import net.mcreator.lemopemod.magie.client.EssaiVisuel;
+
+import java.util.function.Consumer;
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ * Essai visuel des corbeaux pillards (seulement avec -Dlemope.essai=1 -Dlemope.essai.sorts=corbeaux, sur GitHub) :
+ * le peuple cote a cote, chaque rang de pres et en action, le Fumecorbeau avec ses plumages, ses cavaliers et le joueur, puis un raid.
+ */
+@OnlyIn(Dist.CLIENT)
+public final class EssaiCorbeaux {
+	private EssaiCorbeaux() {
+	}
+
+	private static final String[] RANGS = {"pillard_rodeur", "pillard_harponneur", "pillard_enfumeuse", "pillard_roi"};
+	private static final int DEBUT = 120;
+	private static final String FACE = "NoAI:1b,PersistenceRequired:1b,Rotation:[205f,0f]", PROFIL = "NoAI:1b,PersistenceRequired:1b,Rotation:[255f,0f]";
+
+	/** Une action a un moment donne (en ticks depuis le debut de l'essai). */
+	private static class Action {
+		private final int quand;
+		private final Runnable fait;
+
+		Action(int quand, Runnable fait) {
+			this.quand = quand;
+			this.fait = fait;
+		}
+	}
+
+	private static final List<Action> ACTIONS = new ArrayList<>();
+	private static int tic = -1, fin = DEBUT;
+
+	private static void a(int apres, Runnable fait) {
+		ACTIONS.add(new Action(fin + apres, fait));
+	}
+
+	private static void cmds(String... l) {
+		IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+		if (s != null)
+			for (String c : l)
+				EssaiVisuel.cmd(s, c);
+	}
+
+	/** Une scene neuve : tout le monde disparait, le joueur revient a sa place, puis les invocations. */
+	private static void scene(PointOfView vue, String... invocations) {
+		a(0, () -> {
+			Minecraft.getInstance().gameSettings.setPointOfView(vue);
+			// disparition immediate (« kill » laisserait les corps tomber dans la scene suivante)
+			IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+			s.execute(() -> s.getWorld(net.minecraft.world.World.OVERWORLD).getEntities().filter(e -> !(e instanceof ServerPlayerEntity))
+					.collect(java.util.stream.Collectors.toList()).forEach(net.minecraft.entity.Entity::remove));
+			cmds("tp @a 0.5 100 0.5 0 5");
+		});
+		a(4, () -> cmds(invocations));
+	}
+
+	private static void photo(int apres, String nom) {
+		String n = String.format("%02d_%s_a", ++numero, nom);
+		a(apres, () -> {
+			Minecraft mc = Minecraft.getInstance();
+			mc.gameSettings.hideGUI = true;
+			mc.getToastGui().clear();
+			EssaiVisuel.capture(mc, n);
+		});
+	}
+
+	private static int numero;
+
+	/** Trois images d'un meme geste, cote a cote sur la planche. */
+	private static void film(String nom, int... instants) {
+		String n = String.format("%02d_%s_", ++numero, nom);
+		for (int i = 0; i < instants.length; i++) {
+			String f = n + "abc".charAt(i);
+			a(instants[i], () -> {
+				EssaiVisuel.capture(Minecraft.getInstance(), f);
+				EssaiVisuel.log(f + " | " + Minecraft.getInstance().debug);
+			});
+		}
+	}
+
+	private static <T extends LivingEntity> void agir(int apres, Class<T> type, Consumer<T> fait) {
+		a(apres, () -> {
+			IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+			s.execute(() -> {
+				for (ServerPlayerEntity j : s.getPlayerList().getPlayers())
+					for (T e : j.world.getEntitiesWithinAABB(type, j.getBoundingBox().grow(40)))
+						fait.accept(e);
+			});
+		});
+	}
+
+	private static String invoquer(String nom, double x, double z, String nbt) {
+		return "summon lemopemodv2:" + nom + " " + x + " 100 " + z + " {" + nbt + "}";
+	}
+
+	private static void preparer() {
+		String[] l = new String[RANGS.length];
+		for (int i = 0; i < RANGS.length; i++)
+			l[i] = invoquer(RANGS[i], 5.3 - i * 2.4, 7.5, FACE);
+		scene(PointOfView.FIRST_PERSON, l);
+		photo(45, "peuple");
+		fin += 50;
+		// chaque rang de pres : repos puis geste, puis mort
+		for (int i = 0; i < RANGS.length; i++) {
+			byte geste = i == 2 ? RatTribuEntity.ANIM_SORT : i == 1 ? RatTribuEntity.ANIM_TIR : 0;
+			scene(PointOfView.FIRST_PERSON, invoquer(RANGS[i], 2.2, 5.2, FACE), invoquer(RANGS[i], -1.6, 5.2, PROFIL));
+			photo(40, RANGS[i] + "_repos");
+			agir(42, PillardEntity.class, p -> {
+				if (geste != 0)
+					p.world.setEntityState(p, geste);
+				else
+					p.swingArm(Hand.MAIN_HAND);
+			});
+			film(RANGS[i] + "_geste1", 45, 48, 51);
+			film(RANGS[i] + "_geste2", 54, 57, 60);
+			agir(80, PillardEntity.class, p -> p.world.setEntityState(p, RatTribuEntity.ANIM_CRI));
+			agir(120, PillardEntity.class, LivingEntity::onKillCommand);
+			film(RANGS[i] + "_cri_mort", 94, 132, 144);
+			fin += 155;
+		}
+		// le Fumecorbeau : trois plumages et trois harnais ; en vol ; puis les cavaliers ; puis le joueur
+		String m = "fumecorbeau";
+		scene(PointOfView.FIRST_PERSON, invoquer(m, 6.5, 12, FACE), invoquer(m, 0.5, 12, FACE + ",Selle:1b,Variante:1"),
+				invoquer(m, -5.5, 12, FACE + ",Selle:1b,Coffre:1b,Variante:2"));
+		photo(40, m + "_plumages");
+		agir(42, Fumecorbeau.class, b -> b.world.setEntityState(b, RatTribuEntity.ANIM_CRI));
+		photo(56, m + "_cri");
+		agir(80, Fumecorbeau.class, b -> b.swingArm(Hand.MAIN_HAND));
+		film(m + "_bec", 83, 86, 89);
+		agir(100, Fumecorbeau.class, LivingEntity::onKillCommand);
+		film(m + "_mort", 108, 118, 124);
+		fin += 135;
+		String selle = ",Selle:1b,Coffre:1b,Passengers:[{id:\"lemopemodv2:pillard_%s\",NoAI:1b,PersistenceRequired:1b,Rotation:[%sf,0f]}]";
+		scene(PointOfView.FIRST_PERSON, invoquer(m, 4.2, 10, FACE + String.format(selle, "harponneur", "205")), invoquer(m, -3.4, 10, PROFIL + String.format(selle, "roi", "255")));
+		photo(40, m + "_cavaliers");
+		agir(42, PillardEntity.class, p -> p.world.setEntityState(p, RatTribuEntity.ANIM_TIR));
+		film(m + "_harpon", 47, 52, 57);
+		fin += 65;
+		scene(PointOfView.THIRD_PERSON_BACK, invoquer(m, 0.5, 3, FACE + ",Selle:1b"));
+		a(12, () -> {
+			IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+			s.execute(() -> {
+				for (ServerPlayerEntity j : s.getPlayerList().getPlayers())
+					for (Fumecorbeau b : j.world.getEntitiesWithinAABB(Fumecorbeau.class, j.getBoundingBox().grow(20))) {
+						b.apprivoiser(j);
+						b.func_230254_b_(j, Hand.MAIN_HAND);
+						EssaiVisuel.log(m + " monte " + b.isBeingRidden());
+					}
+			});
+		});
+		photo(50, m + "_joueur_dos");
+		a(52, () -> Minecraft.getInstance().gameSettings.setPointOfView(PointOfView.THIRD_PERSON_FRONT));
+		photo(60, m + "_joueur_face");
+		a(62, () -> Minecraft.getInstance().gameSettings.setPointOfView(PointOfView.FIRST_PERSON));
+		photo(70, m + "_joueur_yeux");
+		fin += 75;
+		// un vrai raid (avec leur intelligence) contre un golem
+		scene(PointOfView.FIRST_PERSON, "difficulty normal", "summon minecraft:iron_golem 0 100 22 {PersistenceRequired:1b}", "summon lemopemodv2:pillard_harponneur 10 108 34",
+				"summon lemopemodv2:pillard_harponneur -10 110 34");
+		agir(10, PillardEntity.class, p -> p.world.getEntitiesWithinAABB(net.minecraft.entity.passive.IronGolemEntity.class, p.getBoundingBox().grow(60)).forEach(p::setAttackTarget));
+		film("raid_1", 25, 45, 65);
+		film("raid_2", 85, 105, 125);
+		film("raid_3", 145, 165, 185);
+		fin += 195;
+	}
+
+	@SubscribeEvent
+	public static void onTick(TickEvent.ClientTickEvent e) {
+		if (e.phase != TickEvent.Phase.END)
+			return;
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null || mc.world == null || mc.getIntegratedServer() == null)
+			return;
+		if (++tic == 0)
+			preparer();
+		if (tic == 20)
+			cmds("gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
+					"gamerule doWeatherCycle false", "gamerule doMobLoot false", "gamemode creative @a", "time set 6000", "weather clear",
+					"fill -30 99 -30 30 99 30 minecraft:grass_block", "tp @a 0.5 100 0.5 0 5");
+		for (Action x : ACTIONS)
+			if (x.quand == tic)
+				x.fait.run();
+		if (tic == fin + 20) {
+			EssaiVisuel.log("FIN");
+			mc.shutdown();
+		}
+	}
+}
