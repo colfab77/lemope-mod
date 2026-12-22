@@ -1,6 +1,6 @@
 """Fabrique les grandes betes « epiques » en jeu : modeles, textures (et calque lumineux), animations.
 
-    python3 outils/epique/fabriquer.py [betes]     (depuis la racine ; « betes » : loup, Volf, hippo et abominotouffe seulement)
+    python3 outils/epique/fabriquer.py [betes|yeti]     (depuis la racine ; « betes » : loup, Volf, hippo, abominotouffe et yeti ; « yeti » : le yeti cyclope seul)
 """
 import os
 import sys
@@ -18,6 +18,8 @@ import phenix
 import loup
 import hippo2
 import abominotouffe
+import yeti_corne
+import anim_yeti_corne
 import anim_epique as AE
 import anim_betes as AB
 from formes_epique import agrandir
@@ -35,11 +37,11 @@ def sans(m, prefixes):
     return garde
 
 
-def exporter(m, nom, e, animations, bornes, variantes=(('', ()),), robes=(('', None),)):
+def exporter(m, nom, e, animations, bornes, variantes=(('', ()),), robes=(('', None),), teindre=None):
     W, H, pl = dense2.pack(m, D=2)
     for suffixe, robe in robes:                                       # une texture (et sa lueur) par pelage
         if robe:
-            matieres_epique.robe(robe)
+            (teindre or matieres_epique.robe)(robe)
         img, gl = texture.paint(m, W, H, pl)
         Image.fromarray(img, 'RGBA').save(os.path.join(A, 'textures/entities/texture_%s%s.png' % (nom, suffixe)), optimize=True)
         gl[gl[..., 3] == 0] = 0
@@ -81,8 +83,17 @@ def betes():
     exporter(abominotouffe.build(True), 'abominotouffe_tondu', 1.0, AB.abomino(1.0), (5, 4))
 
 
+def yeti():
+    exporter(yeti_corne.build(), 'yeti_corne', 1.0, anim_yeti_corne.yeti(1.0), (8, 9), robes=(('', 'brun'), ('_1', 'nuit'), ('_2', 'cendre'), ('_3', 'roux')),
+             teindre=yeti_corne.pelage)
+
+
 def main():
+    if 'yeti' in sys.argv:
+        yeti()
+        return
     betes()
+    yeti()
     if 'betes' in sys.argv:
         return
     bave()

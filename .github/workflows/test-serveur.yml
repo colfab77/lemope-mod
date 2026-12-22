@@ -169,6 +169,18 @@ jobs:
           for o in ['oeuf_matriarche', 'coeur_golem_sable', 'coeur_golem']:
               cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"lemopemodv2:' + o + '"}}]')
           cmd('kill @e[type=minecraft:vindicator]')
+          # le yeti cyclope : un vindicateur « Johnny » costaud l'attaque ; il doit riposter et le soulever (Passengers) au moins une fois
+          cmd('fill 65 199 64 79 210 79 minecraft:barrier hollow')  # murs hauts : la proie est jetee en l'air
+          cmd('summon lemopemodv2:yeti_corne 70 200 70')
+          cmd('summon minecraft:vindicator 75 200 74 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["randonneur"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}')
+          for _ in range(50):
+              time.sleep(0.4)
+              cmd('data get entity @e[type=lemopemodv2:yeti_corne,limit=1] Passengers[0].id')
+          cmd('data get entity @e[type=lemopemodv2:yeti_corne,limit=1] Health')
+          cmd('data get entity @e[tag=randonneur,limit=1] Health')
+          cmd('loot spawn 66 201 66 loot lemopemodv2:entities/yeti_corne')
+          cmd('kill @e[type=lemopemodv2:yeti_corne]')
+          cmd('kill @e[type=minecraft:vindicator]')
           # montures (adultes puis en oeuf) et hippocampe dans l'eau ; le chef des Flakes doit appeler sa bande
           cmd('fill 102 199 65 114 199 78 minecraft:stone')
           cmd('fill 103 200 66 113 205 77 minecraft:water')
@@ -231,6 +243,26 @@ jobs:
               cmd('kill @e[type=lemopemodv2:' + l + ']')
           time.sleep(6)
           cmd('execute if entity @e[type=lemopemodv2:hydre_du_marais]')
+          # le peuple des pandas et le tigre blanc : meme epreuve (le tigre, paisible, est apprivoise et agressif)
+          cmd('forceload add 64 192 191 223')
+          time.sleep(3)
+          pandas = ['panda_sentinelle', 'panda_lutteur', 'panda_maitre_the', 'panda_eclaireuse', 'panda_general', 'tigre_blanc']
+          for i, p in enumerate(pandas):
+              x = 66 + i * 18
+              cmd('fill %d 199 194 %d 199 220 minecraft:stone' % (x, x + 14))
+              cmd('fill %d 200 193 %d 209 221 minecraft:barrier hollow' % (x - 1, x + 15))
+              cmd('fill %d 200 194 %d 208 220 minecraft:air' % (x, x + 14))
+              cmd('summon lemopemodv2:%s %d 200 201%s' % (p, x + 6, ' {Maitre:[I;1,2,3,4],ModeCombat:2b,Mode:3b,Selle:1b}' if p == 'tigre_blanc' else ''))
+              if p in ('panda_maitre_the', 'panda_eclaireuse'):
+                  cmd('effect give @e[type=lemopemodv2:' + p + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 207 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:80}],Health:80f,Tags:["pan%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+          time.sleep(12)
+          for i, p in enumerate(pandas):
+              cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Health')
+              cmd('data get entity @e[tag=pan%d,limit=1] Health' % i)
+          cmd('execute as @e[type=lemopemodv2:tigre_blanc] run data get entity @s Passengers[0].id')
+          for p in pandas:
+              cmd('kill @e[type=lemopemodv2:' + p + ']')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')
