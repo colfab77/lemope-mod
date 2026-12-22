@@ -79,6 +79,10 @@ public class LemopeBoss {
 		BOSS.put("exsangue_premier_ne", new Boss("Le Premier-Né", "Un pieu dans le cœur, et il marche encore", null, "entity.wither.ambient"));
 		BOSS.put("hydre_du_marais", new Boss("L'Hydre du Marais", "Ses blessures se referment : seul le feu l'en empêche", null, "entity.ender_dragon.growl"));
 		BOSS.get("hydre_du_marais").musique = "lemopemodv2:boss_bete";
+		BOSS.put("egypte_hierophante", new Boss("Le Hiérophante des Âmes", "Les morts du désert répondent à sa voix", null, "entity.evoker.prepare_summon"));
+		BOSS.get("egypte_hierophante").musique = "lemopemodv2:boss_reine";
+		BOSS.put("sphinx_scorpion", new Boss("Le Sphinx-scorpion", "La statue s'éveille et le sable tremble", null, "entity.ender_dragon.growl"));
+		BOSS.get("sphinx_scorpion").musique = "lemopemodv2:boss_bete";
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
 		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";

@@ -10,6 +10,12 @@ public final class Robes {
 	private Robes() {
 	}
 
+	/** Pelages du yeti cyclope : brun le plus souvent, sinon nuit, cendre ou roux. */
+	public static String yeti(Entity e) {
+		int i = ((e.getUniqueID().hashCode() * 31 + 7) & 0x7fffffff) % 100;
+		return i < 55 ? "" : i < 70 ? "_1" : i < 85 ? "_2" : "_3";
+	}
+
 	/** Suffixe de la texture : "" (robe de base), "_1", "_2", "_3" ou "_rare". */
 	public static String suffixe(Entity e) {
 		int h = (e.getUniqueID().hashCode() * 31 + 7) & 0x7fffffff;
