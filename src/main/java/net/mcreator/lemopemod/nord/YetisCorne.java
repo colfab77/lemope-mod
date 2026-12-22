@@ -82,7 +82,7 @@ public class YetisCorne extends Lemopemodv2ModElements.ModElement {
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
 			event.put(yeti_corne, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.24)
-					.createMutableAttribute(Attributes.MAX_HEALTH, 120).createMutableAttribute(Attributes.ARMOR, 6)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 160).createMutableAttribute(Attributes.ARMOR, 6)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.8)
 					.createMutableAttribute(Attributes.ATTACK_KNOCKBACK, 0.5).createMutableAttribute(Attributes.ATTACK_DAMAGE, 11).create());
 		}
