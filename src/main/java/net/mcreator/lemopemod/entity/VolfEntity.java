@@ -22,7 +22,9 @@ import net.minecraftforge.common.MinecraftForge;
 
 import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
+import net.minecraft.world.server.ServerBossInfo;
 import net.minecraft.world.World;
+import net.minecraft.world.BossInfo;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.ResourceLocation;
@@ -31,6 +33,7 @@ import net.minecraft.pathfinding.FlyingPathNavigator;
 import net.minecraft.network.IPacket;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.Item;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraft.entity.ai.goal.SwimGoal;
@@ -60,11 +63,10 @@ import java.util.Random;
 public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(2.2f, 2.4f)).build("volf").setRegistryName("volf");
+			.size(3.0f, 3.6f)).build("volf").setRegistryName("volf");
 
 	public VolfEntity(Lemopemodv2ModElements instance) {
 		super(instance, 171);
-		FMLJavaModLoadingContext.get().getModEventBus().register(new VolfGeckolibEntity());
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
 	}
@@ -105,10 +107,11 @@ public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
 			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 80);
-			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 6);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 8);
-			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 32);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 300);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 10);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 14);
+			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 40);
+			ammma = ammma.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.8);
 			ammma = ammma.createMutableAttribute(Attributes.FLYING_SPEED, 0.3);
 			event.put(entity, ammma.create());
 		}
@@ -119,6 +122,7 @@ public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 		public String animationprocedure = "empty";
 		private boolean swinging;
 		private long lastSwing;
+		private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
 
 		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
 			this(entity, world);
@@ -127,7 +131,7 @@ public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 30;
+			experienceValue = 120;
 			setNoAI(false);
 			this.moveController = new FlyingMovementController(this, 10, true);
 			this.navigator = new FlyingPathNavigator(this, this.world);
@@ -136,6 +140,23 @@ public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 		public void livingTick() {
 			super.livingTick();
 			this.setNoGravity(true);
+			if (!this.world.isRemote()) {
+				if (this.isSprinting() != (this.getAttackTarget() != null))
+					this.setSprinting(this.getAttackTarget() != null);
+				this.barre.setPercent(this.getHealth() / this.getMaxHealth());
+			}
+		}
+
+		@Override
+		public void addTrackingPlayer(ServerPlayerEntity joueur) {
+			super.addTrackingPlayer(joueur);
+			this.barre.addPlayer(joueur);
+		}
+
+		@Override
+		public void removeTrackingPlayer(ServerPlayerEntity joueur) {
+			super.removeTrackingPlayer(joueur);
+			this.barre.removePlayer(joueur);
 		}
 
 		@Override
@@ -149,7 +170,7 @@ public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(1, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, false) {
 				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
-					return (double) (4.0 + entity.getWidth() * entity.getWidth());
+					return 4.8 * 4.8; // la gueule est loin devant le centre du corps
 				}
 			});
 			this.goalSelector.addGoal(2, new RandomWalkingGoal(this, 1));
@@ -212,31 +233,18 @@ public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
-			if (this.animationprocedure.equals("empty")) {
-				if (event.isMoving()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.dead) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSprinting()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sprint", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSneaking()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sneak", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
-				return PlayState.CONTINUE;
-			}
-			return PlayState.STOP;
+			String nom;
+			if (this.getHealth() <= 0)
+				nom = "death";
+			else if (this.isInWaterOrBubbleColumn())
+				nom = "swim";
+			else if (event.isMoving())
+				nom = this.isSprinting() ? "sprint" : "walk";
+			else
+				nom = this.isSneaking() ? "sneak" : "idle";
+			event.getController().setAnimation(
+					new AnimationBuilder().addAnimation(nom, nom.equals("death") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME : EDefaultLoopTypes.LOOP));
+			return PlayState.CONTINUE;
 		}
 
 		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {
