@@ -3,6 +3,7 @@
 Les six rangs ont des jambes de longueurs differentes : chacun a son fichier.  Les jambes sont calculees : on donne le
 bassin et la place des pieds, la cuisse, le genou et la cheville suivent (les pieds ne glissent pas et ne s'enfoncent pas).
 """
+import itertools
 import math
 import chemins_grenouilles  # noqa: F401
 from anims import anim, pose
@@ -56,8 +57,15 @@ class Corps:
     def plus_bas(self, A, t):
         """Point le plus bas du corps (sans les bras ni les jambes) dans une pose."""
         T = geo.bone_transforms(self.modele, pose(A, t))
-        return min(T[n](P)[1] for n in ('bassin', 'torse', 'tete', 'coquille') if n in self.os for c in self.modele.by_name[n].cubes
-                   for P in ([c.origin[i] + c.size[i] * f[i] for i in range(3)] for f in ((0, 0, 0), (1, 0, 0), (0, 0, 1), (1, 0, 1), (0, 1, 1), (1, 1, 1))))
+        bas = 99
+        for n in ('bassin', 'torse', 'tete', 'coquille'):
+            for c in self.modele.by_name[n].cubes if n in self.os else ():
+                M = geo.rot_matrix(*(c.rotation or (0, 0, 0)))          # un cube peut etre tourne autour de son propre pivot
+                piv = c.pivot or (0, 0, 0)
+                for f in itertools.product((0, 1), repeat=3):
+                    v = geo.matvec(M, [c.origin[i] + c.size[i] * f[i] - piv[i] for i in range(3)])
+                    bas = min(bas, T[n]([v[i] + piv[i] for i in range(3)])[1])
+        return bas
 
     def jambe(self, bp, B, pied):
         """bp : deplacement du bassin (y, z) ; B : son angle ; pied : (dy, dz, angle du pied, angle des orteils)."""
@@ -299,7 +307,7 @@ def hommes(rang):
          'torse': {'rot': {0: Z, 0.35: (10, 0, 0), 0.9: (2, 0, 0)}}, 'tete': {'rot': {0: Z, 0.35: (-20, 0, 0), 0.9: (6, 14, 8), 1.3: (6, 14, 8)}},
          'machoire': {'rot': {0: Z, 0.3: (-28, 0, 0), 1.3: (-20, 0, 0)}}, 'langue': {'pos': {0: Z, 0.9: Z, 1.1: (1, -0.6, -4)}, 'rot': {0: Z, 1.1: (-16, 20, 0)}},
          'corolle': {'rot': {0: Z, 0.9: (-66, 0, 0), 1.3: (-70, 0, 0)}}, 'traine': {'rot': {0: Z, 0.9: (44, 0, 0)}}, 'foulard': {'rot': {0: Z, 0.9: (-60, 20, 0)}},
-         'foulard2': {'rot': {0: Z, 0.9: (-60, -20, 0)}}, 'aile_cape1': {'rot': {0: Z, 0.9: (-10, 60, 0)}}, 'aile_cape2': {'rot': {0: Z, 0.9: (-10, 60, 0)}},
+         'foulard2': {'rot': {0: Z, 0.9: (-60, -20, 0)}}, 'aile_cape1': {'rot': {0: Z, 0.9: (48, 0, 0)}}, 'aile_cape2': {'rot': {0: Z, 0.9: (48, 0, 0)}},
          'paupiere': {'pos': {0: Z, 0.9: Z, 1.1: (0.5, 0, -1.7)}, 'pos_r': {0: Z, 0.9: Z, 1.1: (-0.5, 0, -1.7)}}}
     p.update(deux({0: (0, 0, 0, 0), 0.35: (60, 80, 0, 30), 0.9: (70, 60, 0, 60), 1.3: (76, 66, 0, 64)}, {0: (0, 0, 0, 0), 0.35: (40, 60, 0, 30), 0.9: (30, 40, 0, 70), 1.3: (30, 40, 0, 74)}))
     pattes = {'l': {0: (0, 0, 0, 0), 0.35: (0, 0, 0, 0), 0.9: (7, -6, 40, 20), 1.05: (9, -10, 60, 40), 1.3: (7, -7, 50, 30)},
