@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       sorts:
-        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les menus, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel"
+        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les menus, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus"
         required: false
         default: ''
 

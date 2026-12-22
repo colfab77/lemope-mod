@@ -71,6 +71,14 @@ public final class EssaiVisuel {
 			log("essai visuel de la necromancie");
 			return;
 		}
+		if ("chevaliers".equals(liste)) {
+			// les chevaliers corrompus : mobs, armures et armes
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.chevalier.client.EssaiChevaliers.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des chevaliers");
+			return;
+		}
 		for (Sort s : Sort.TOUS)
 			if (liste.isEmpty() || (("," + liste + ",").contains("," + s.name().toLowerCase() + ",")))
 				SORTS.add(s);
