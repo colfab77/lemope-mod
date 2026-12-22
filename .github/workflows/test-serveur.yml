@@ -169,6 +169,18 @@ jobs:
           for o in ['oeuf_matriarche', 'coeur_golem_sable', 'coeur_golem']:
               cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"lemopemodv2:' + o + '"}}]')
           cmd('kill @e[type=minecraft:vindicator]')
+          # le yeti cyclope : un vindicateur « Johnny » costaud l'attaque ; il doit riposter et le soulever (Passengers) au moins une fois
+          cmd('fill 65 199 64 79 210 79 minecraft:barrier hollow')  # murs hauts : la proie est jetee en l'air
+          cmd('summon lemopemodv2:yeti_corne 70 200 70')
+          cmd('summon minecraft:vindicator 75 200 74 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["randonneur"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}')
+          for _ in range(50):
+              time.sleep(0.4)
+              cmd('data get entity @e[type=lemopemodv2:yeti_corne,limit=1] Passengers[0].id')
+          cmd('data get entity @e[type=lemopemodv2:yeti_corne,limit=1] Health')
+          cmd('data get entity @e[tag=randonneur,limit=1] Health')
+          cmd('loot spawn 66 201 66 loot lemopemodv2:entities/yeti_corne')
+          cmd('kill @e[type=lemopemodv2:yeti_corne]')
+          cmd('kill @e[type=minecraft:vindicator]')
           # montures (adultes puis en oeuf) et hippocampe dans l'eau ; le chef des Flakes doit appeler sa bande
           cmd('fill 102 199 65 114 199 78 minecraft:stone')
           cmd('fill 103 200 66 113 205 77 minecraft:water')
@@ -251,6 +263,29 @@ jobs:
           cmd('execute as @e[type=lemopemodv2:tigre_blanc] run data get entity @s Passengers[0].id')
           for p in pandas:
               cmd('kill @e[type=lemopemodv2:' + p + ']')
+          # le peuple d'Egypte dans les memes enclos ; dans le septieme, un vivant contre un mort, sans vindicateur
+          cmd('kill @e[type=minecraft:vindicator]')
+          egypte = ['egypte_garde', 'egypte_pretresse', 'egypte_soldat', 'egypte_gardien', 'egypte_hierophante', 'sphinx_scorpion']
+          for i, l in enumerate(egypte):
+              x = 66 + i * 18
+              cmd('summon lemopemodv2:%s %d 200 151' % (l, x + 7))
+              if l in ('egypte_pretresse', 'egypte_soldat'):
+                  cmd('effect give @e[type=lemopemodv2:' + l + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 161 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["egy%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 7, i))
+          cmd('summon lemopemodv2:egypte_garde 181 200 151 {Tags:["vivant"]}')
+          cmd('summon lemopemodv2:egypte_gardien 181 200 161 {Tags:["mort"]}')
+          time.sleep(35)
+          for i, l in enumerate(egypte):
+              cmd('data get entity @e[type=lemopemodv2:' + l + ',limit=1] Health')
+              cmd('data get entity @e[tag=egy%d,limit=1] Health' % i)
+              cmd('loot spawn 66 201 160 loot lemopemodv2:entities/' + l)
+          cmd('data get entity @e[tag=vivant,limit=1] Health')
+          cmd('data get entity @e[tag=mort,limit=1] Health')
+          cmd('execute if entity @e[type=lemopemodv2:egypte_soldat]')  # plus d'un : le hierophante a leve des morts
+          for l in egypte:
+              cmd('kill @e[type=lemopemodv2:' + l + ']')
+          time.sleep(6)
+          cmd('execute if entity @e[type=lemopemodv2:sphinx_scorpion]')
           # les plantes carnivores : chacune doit blesser un vindicateur pose a cote ; les cactus : un zombie du desert attaque
           cmd('forceload add 64 240 207 271')
           time.sleep(3)
