@@ -117,6 +117,25 @@
       ]
     },
     {
+      "titre": "Oricron",
+      "texte": "Un métal rouge sang veiné d'émeraude, tout au fond (sous y 14).\n§cPioche en netherite obligatoire.",
+      "ancres": [
+        "lingot_oricron"
+      ],
+      "objets": [
+        "lingot_oricron",
+        "minerai_oricron"
+      ]
+    },
+    {
+      "titre": "Lame d'Oricron",
+      "craft": "lame_oricron"
+    },
+    {
+      "titre": "Lance d'Oricron",
+      "craft": "lanceoricron"
+    },
+    {
       "titre": "Gemmes",
       "texte": "§lSaphir§r : sous y 30.\n§lSombrelite§r : tout au fond, sous y 10.\n§lAmbrefeu§r : dans le Nether.\n§lAetherium§r : dans l'End.",
       "objets": [

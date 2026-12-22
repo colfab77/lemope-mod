@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "lemopemodv2:saphir",
+    "lemopemodv2:sombrelite",
+    "lemopemodv2:ambrefeu",
     "lemopemodv2:aetherium"
   ]
 }

@@ -154,7 +154,7 @@ public abstract class Metier {
 		if (Tags.Blocks.ORES_COAL.contains(b))
 			return 15;
 		String n = b.getRegistryName() == null ? "" : b.getRegistryName().getPath();
-		if (n.contains("adamantium"))
+		if (n.contains("adamantium") || n.contains("oricron"))
 			return 110;
 		if (n.contains("mithril") || n.contains("aetherium"))
 			return 95;
