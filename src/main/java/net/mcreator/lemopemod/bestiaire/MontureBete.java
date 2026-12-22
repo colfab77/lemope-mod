@@ -223,7 +223,7 @@ public abstract class MontureBete extends MontureTribu {
 			}
 			int reste = Math.max(1, (duree() - this.age) / 1200);
 			dire(joueur, TextFormatting.AQUA + nomFamilier() + " : " + TextFormatting.WHITE + (int) (croissance() * 100) + " %" + TextFormatting.GRAY + " (encore "
-					+ reste + " min, " + conseilAliment() + ")"));
+					+ reste + " min, " + conseilAliment() + ")");
 		}
 		return ActionResultType.func_233537_a_(this.world.isRemote);
 	}
