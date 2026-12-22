@@ -27,7 +27,7 @@ PAL = {
 
 
 def build():
-    mat.palette(PAL)
+    mat.palette(dict(PAL, **Q.SELLE))
     m = Model(NOM)
     m.bone('root', None, [0, 0, 0])
     m.bone('corps', 'root', [0, 34, 0])
@@ -39,12 +39,14 @@ def build():
     m.cube(k, [-27, 38, -33], [54, 8, 76], 'dos2')
     m.cube(k, [-23, 44, -29], [46, 10, 67], 'dos')
     m.cube(k, [-15, 52, -23], [30, 8, 54], 'dos')
+    # epines du dos la ou se pose la selle : dans un os a part, absent du modele selle
+    m.bone('sans_selle', k, [0, 60, 0])
     for i in range(5):
         z = -33 + i * 15.4
         t = 1 - abs(i - 1.8) * 0.09
         # rang central
         m.cube(k, [-8, 57 * 1.0 - abs(i - 1.8) * 1.6, z], [16, 5, 15], 'dos', pivot=[0, 60, z], rotation=[-9, 0, 0])
-        m.horn(k, [0, 60 - abs(i - 1.8) * 1.6, z + 8], [0, 1, 0.35], 25 * t, 8.4, 'corne', bend=(0, 0, 0.12), parts=4)
+        m.horn('sans_selle' if i in (1, 2) else k, [0, 60 - abs(i - 1.8) * 1.6, z + 8], [0, 1, 0.35], 25 * t, 8.4, 'corne', bend=(0, 0, 0.12), parts=4)
         for s in (1, -1):
             m.mirror_group('car%d' % i)
             box(m, k, s, 6, 52 - abs(i - 1.8), z, 18, 5, 14.6, 'dos', pivot=P(s, 8, 58, z), rotation=[-7, 0, -s * 30])
@@ -62,6 +64,8 @@ def build():
             for j in range(4):
                 F.touffe(m, os, P(s, 25 + 5 * math.sin(j * 1.6), 18, z + dz + 7 * math.cos(j * 1.6)), [s * math.sin(j * 1.6) * 0.4, -1, math.cos(j * 1.6) * 0.4], 13, 8, 'crin', 'crin2', roulis=0)
             m.mirror_group(None)
+
+    Q.selle(m, 'carapace', 63.4, 2, 15)
 
     # queue de serpent, bout en dard de scorpion
     segs = [(13, 0, 8), (13, 8, 26), (13, 14, 42), (13, 16, 60), (12, 14, 84), (12, 8, 112), (11, 4, 142), (10, 0, 170)]

@@ -17,7 +17,7 @@ def modele(nom, variante=None, joueur=None):
     mod = importlib.import_module(nom)
     m = mod.build(variante) if variante else mod.build()
     if joueur:
-        temoin(m, *joueur)
+        temoin(m, *joueur, e=getattr(mod, 'ECHELLE', 1))
     W, H, pl = texture.pack(m, 1024 if sum(len(b.cubes) for b in m.bones) > 350 else 512)
     img, glow = texture.paint(m, W, H, pl)
     return m, img, glow, (W, H)
@@ -30,16 +30,22 @@ def vue(m, img, glow, taille, yaw, pitch, titre='', pose=None, police_t=24):
     return im
 
 
-def temoin(m, x, y, z):
+def temoin(m, x, y, z, e=1):
     """Joueur de 1,8 bloc pour donner l'echelle."""
     mat.M['temoin'] = ('uni', np.array((150, 156, 168), float))
     m.bone('temoin', None, [0, 0, 0])
     for o, t in (((-4, 24, -4), (8, 8, 8)), ((-4, 12, -2), (8, 12, 4)), ((-8, 12, -2), (3.8, 12, 4)), ((4.2, 12, -2), (3.8, 12, 4)), ((-4, 0, -2), (3.9, 12, 4)), ((0.1, 0, -2), (3.9, 12, 4))):
-        m.cube('temoin', [x + o[0], y + o[1], z + o[2]], list(t), 'temoin')
+        m.cube('temoin', [x + o[0] * e, y + o[1] * e, z + o[2] * e], [v * e for v in t], 'temoin')
 
 
 # creature -> (titre, position du joueur temoin, angle de la grande vue)
 REGLAGES = {
+    'phenix': ('Phénix', (48, 0, 0), (40, -14)),
+    'epaule': ("Dragonnet d'épaule", (96, 0, 40), (36, -14)),
+    'nocturne': ('Petit dragon nocturne', (40, 0, -16), (38, -14)),
+    'longdragon': ("Dragon long d'Orient", (62, 10, 30), (52, -6)),
+    'lent': ('Petit dragon lent', (40, 0, -20), (38, -14)),
+    'cocatrix': ('Cocatrix', (27, 0, -8), (38, -10)),
     'sonnette': ("Serpent à sonnette d'Égypte", (46, 0, -14), (38, -14)),
     'quetzal': ('Serpent à plumes (Quetzalcoatl)', (58, -18, 60), (40, 13)),
     'basilic': ('Basilic', (62, 0, -20), (38, -12)),

@@ -60,7 +60,11 @@ public class OeufsDragons extends Lemopemodv2ModElements.ModElement {
 		VOUIVRE("vouivre", () -> DragonsLegendaires.dragon_vouivre),
 		WYVERNE("wyverne", () -> DragonsLegendaires.dragon_wyverne),
 		DORE("dore", () -> DragonsLegendaires.dragon_dore),
-		SIMOUN("simoun", () -> DragonsLegendaires.dragon_simoun);
+		SIMOUN("simoun", () -> DragonsLegendaires.dragon_simoun),
+		TERRE("terre", () -> DragonsLegendaires.dragon_terre),
+		LUMIERE("lumiere", () -> DragonsLegendaires.dragon_lumiere),
+		FLEUR("fleur", () -> DragonsLegendaires.dragon_fleur),
+		TARASQUE("tarasque", () -> DragonsLegendaires.tarasque);
 
 		public final String nom;
 		final Supplier<EntityType<? extends DragonLegendaire>> type;

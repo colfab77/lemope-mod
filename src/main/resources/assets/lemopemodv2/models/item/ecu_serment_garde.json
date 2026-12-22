@@ -1,0 +1,113 @@
+{
+ "parent": "builtin/entity",
+ "gui_light": "front",
+ "textures": {
+  "particle": "lemopemodv2:items/chevaliers/particule"
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    36,
+    48,
+    0
+   ],
+   "translation": [
+    4.6,
+    -1.5,
+    -4.2
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    -144,
+    -48,
+    180
+   ],
+   "translation": [
+    4.6,
+    -1.5,
+    -4.2
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    85,
+    0
+   ],
+   "translation": [
+    -4,
+    1,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    -95,
+    0
+   ],
+   "translation": [
+    -4,
+    1,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "gui": {
+   "rotation": [
+    10,
+    -65,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.78,
+    0.78,
+    0.78
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  }
+ }
+}

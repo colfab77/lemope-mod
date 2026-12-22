@@ -1925,6 +1925,20 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
   travail. Elle dit « Je reprends où j'en étais » et y retourne.
 - **Moins distraite** : un bloc entamé passe avant le reste (sauf un danger ou un combat).
 
+## L'Ordre du Serment Brisé : chevaliers corrompus (22 décembre)
+
+- **Le Chevalier Maudit** (ancien « Chevalier boss ») et ses trois suivants, **le Faucheur**, **le Briseur** et **le Porte-Serment** :
+  nouveaux modèles animés (marche, course, coups, chute), avec des parties qui brillent dans le noir.
+- **Combat du boss** : en plus de sa charge, il abat Parjure au sol (un cercle violet montre la zone ; sauter évite l'onde),
+  balaie avec sa serre (flétrit et le soigne) et, à mi-vie, repousse tout le monde et relève ses suivants tombés.
+- **Leurs armes en main** : fauchard, marteau et épée ont le même modèle que ceux des chevaliers et se réparent au fer.
+  Mêmes dégâts qu'avant. Nouveaux : **Parjure**, l'espadon du boss (rare), et l'**écu du serment brisé**, un vrai bouclier.
+- **Quatre armures à porter** : Faucheur (rapidité), Briseur (force), Porte-Serment (résistance), Chevalier Maudit (force, et qui
+  frappe le porteur se flétrit). Le pouvoir demande l'armure complète. Elles se réparent au fer.
+- **Butin** : un suivant lâche parfois un morceau de son armure (12 %). Le boss lâche toujours un morceau de la sienne et un
+  morceau de celle d'un suivant ; Parjure 20 %.
+- **Armure du guerrier nécromancien** : nouveau modèle d'os et d'or, âmes vertes lumineuses. Même protection.
+- Tout est écrit par `python3 outils/chevaliers/fabriquer.py`.
 ## Vampires (lot 2) : une cour plus sombre, ses espions et ses montures
 
 - **Les 7 nobles enrichis**, dans un style plus « hard fantasy » : Sanguina porte un sceptre et des épaulières à pointes, Lyssandra une dague rituelle, Vermilia un grimoire qui flotte, Maximilien sa chaîne de chambellan et une rapière, Mordred sa bourse et sa chaîne de montre, Ravena des chauves-souris brodées sur la cape, Lilispera un éventail. Broderies en rinceaux, armures filigranées, runes qui luisent.
@@ -1960,3 +1974,18 @@ le guide. Modèles et animations : `outils/lezards/`, code : paquet `lezard/`.
   - Clic droit sur elle : la fenêtre de ta cité.
   - Si elle disparaît, un clic droit sur l'hôtel de ville la fait revenir. Si l'hôtel de ville est cassé, elle s'en va.
   - On ne peut pas la blesser (sauf en créatif). Œuf dans l'onglet de la Grande Guilde.
+
+## Quatre dragons à pattes (22 décembre)
+
+Très rares, dans la dimension du mod. On les apprivoise, on les selle, on les monte et on les commande comme les autres dragons ;
+vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
+
+- **Dragon de Terre** (terres de sécheresse, cratères volcaniques) : il se dresse et retombe, une vague de terre projette tout devant
+  lui ; sa queue fauche autour de lui. V : *Peau de pierre*. Mange des minerais (diamant, émeraude, lingots, charbon).
+- **Dragon de Lumière** (royaume du Dieu Dragon, sanctuaire verdoyant) : vole, souffle un rayon de soleil terrible pour les
+  morts-vivants, qu'il chasse de lui-même. V : *Aube*, soigne et purifie les alliés. Mange pommes et carottes dorées, pierre lumineuse.
+- **Dragon Fleur** (forêt des pétales, sanctuaire verdoyant) : pollen toxique, tempête de pétales qui soigne ses amis, plane sur ses
+  feuilles (garder Espace en l'air). V : *Floraison*, fait pousser les cultures. Mange miel, baies, fleurs.
+- **Tarasque** (lac de désolation, cratères volcaniques) : elle attaque ceux qui approchent, sauf s'ils tiennent sa nourriture (viande, poisson, pain,
+  pomme dorée). Haleine brûlante, dard venimeux. V : *Carapace*, blesse qui la frappe.
+- **Grands serpents** : leur animation de mort va maintenant jusqu'au bout.
