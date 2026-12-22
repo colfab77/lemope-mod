@@ -1,6 +1,16 @@
 {
   "replace": false,
   "values": [
-    "lemopemodv2:lingot_adamantium"
+    "lemopemodv2:lingot_etain",
+    "lemopemodv2:lingot_argent",
+    "lemopemodv2:lingot_orichalque",
+    "lemopemodv2:lingot_platine",
+    "lemopemodv2:lingot_lihrium",
+    "lemopemodv2:lingot_ferrocendre",
+    "lemopemodv2:lingot_ithildin",
+    "lemopemodv2:lingot_mithril",
+    "lemopemodv2:lingot_iridium",
+    "lemopemodv2:lingot_adamantium",
+    "lemopemodv2:lingot_oricron"
   ]
 }

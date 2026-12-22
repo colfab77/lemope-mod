@@ -66,7 +66,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 
 	// ------------------------------------------------------------------ outils
 
-	private static void v(IVertexBuilder b, Matrix4f m, float x, float y, float z, float u, float vv, float r, float g, float bl, float a, int lum) {
+	public static void v(IVertexBuilder b, Matrix4f m, float x, float y, float z, float u, float vv, float r, float g, float bl, float a, int lum) {
 		b.pos(m, x, y, z).color(r, g, bl, a).tex(u, vv).overlay(OverlayTexture.NO_OVERLAY).lightmap(lum).normal(0, 1, 0).endVertex();
 	}
 
@@ -85,7 +85,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 	}
 
 	/** Un disque à plat (cercle runique). */
-	private static void sol(MatrixStack ms, IVertexBuilder b, float rayon, float angle, float r, float g, float bl, float a) {
+	public static void sol(MatrixStack ms, IVertexBuilder b, float rayon, float angle, float r, float g, float bl, float a) {
 		ms.push();
 		ms.rotate(Vector3f.YP.rotationDegrees(angle));
 		Matrix4f m = ms.getLast().getMatrix();
@@ -154,7 +154,7 @@ public class SortRendu extends EntityRenderer<SortEntity> {
 		return new Vector3d(MathHelper.lerp(pt, e.prevPosX, e.getPosX()), MathHelper.lerp(pt, e.prevPosY, e.getPosY()), MathHelper.lerp(pt, e.prevPosZ, e.getPosZ()));
 	}
 
-	private static boolean premierePersonne(Entity e) {
+	public static boolean premierePersonne(Entity e) {
 		Minecraft mc = Minecraft.getInstance();
 		return e == mc.getRenderViewEntity() && mc.gameSettings.getPointOfView().func_243192_a();
 	}

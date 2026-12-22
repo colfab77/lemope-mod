@@ -62,6 +62,9 @@ public class Batonnecromancien1Item extends Lemopemodv2ModElements.ModElement {
 			public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity entity, Hand hand) {
 				ActionResult<ItemStack> retval = super.onItemRightClick(world, entity, hand);
 				ItemStack itemstack = retval.getResult();
+				// sorts forgés et livres de combat : le moteur de la forge
+				if (net.mcreator.lemopemod.sort.forge.SortsNecro.depuisBaton(world, entity))
+					return ActionResult.resultSuccess(itemstack);
 				double x = entity.getPosX();
 				double y = entity.getPosY();
 				double z = entity.getPosZ();

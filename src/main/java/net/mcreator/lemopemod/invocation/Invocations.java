@@ -50,7 +50,7 @@ public class Invocations {
 	public static final String GARDE_X = "lemope_garde_x", GARDE_Y = "lemope_garde_y", GARDE_Z = "lemope_garde_z";
 	public static final String ZONE = "lemope_zone";
 	public static final String MAITRE = "lemope_maitre";
-	static final String IA_POSEE = "lemope_ia";
+	public static final String IA_POSEE = "lemope_ia";
 
 	public static final Set<String> SOLDATS = new HashSet<>(Arrays.asList("minisquelettephase_1", "minisquelettephase_2", "minisquelettephase_3",
 			"loupssquelettique"));
@@ -260,7 +260,8 @@ public class Invocations {
 	/** Au plus 5 soldats en vie par nécromancien : une 6e invocation fait se dissiper la plus ancienne. */
 	private static void limiter(MobEntity nouveau, PlayerEntity joueur) {
 		java.util.List<MobEntity> siens = new java.util.ArrayList<>(nouveau.world.getEntitiesWithinAABB(MobEntity.class,
-				joueur.getBoundingBox().grow(160), m -> m != nouveau && m.isAlive() && SOLDATS.contains(id(m)) && estMaitre(m, joueur)));
+				joueur.getBoundingBox().grow(160), m -> m != nouveau && m.isAlive() && SOLDATS.contains(id(m)) && estMaitre(m, joueur)
+						&& !m.getPersistentData().contains(net.mcreator.lemopemod.sort.forge.SortsNecro.TEMPORAIRE)));
 		if (siens.size() < LIMITE)
 			return;
 		siens.sort((a, b) -> Integer.compare(b.ticksExisted, a.ticksExisted));

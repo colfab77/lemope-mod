@@ -151,15 +151,12 @@ public class Ligavox extends Item {
 	}
 
 	/** Une creature apprivoisee du joueur (cheval, dragon...) : elle devient la monture du compagnon le plus proche. */
+	/** Une creature du joueur qui se monte : cheval, dromaxe et montures du mod, dragon et autres volants. */
 	static boolean saMonture(PlayerEntity p, LivingEntity e) {
-		if (e instanceof Compagnon)
+		if (e instanceof Compagnon || !Cerveau.aLui(e, p))
 			return false;
-		if (e instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity) {
-			net.minecraft.entity.passive.horse.AbstractHorseEntity h = (net.minecraft.entity.passive.horse.AbstractHorseEntity) e;
-			return h.isTame() && p.getUniqueID().equals(h.getOwnerUniqueId());
-		}
-		return e instanceof net.minecraft.entity.passive.TameableEntity && ((net.minecraft.entity.passive.TameableEntity) e).isTamed()
-				&& ((net.minecraft.entity.passive.TameableEntity) e).isOwner(p);
+		return e instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity || e instanceof net.mcreator.lemopemod.rat.MontureTribu
+				|| e instanceof net.mcreator.lemopemod.legendes.DragonLegendaire || Compagnon.volante(e);
 	}
 
 	private static void viserCreature(ServerPlayerEntity p, LivingEntity vise) {
@@ -174,6 +171,10 @@ public class Ligavox extends Item {
 				if (proche == null || c.getDistanceSq(vise) < proche.getDistanceSq(vise))
 					proche = c;
 			proche.commander(p, Compagnon.MONTURE, vise.getEntityId(), null);
+			return;
+		}
+		if (Cerveau.aLui(vise, p)) {
+			p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "C'est une de tes créatures : elle ne l'attaquera pas."), true);
 			return;
 		}
 		for (Compagnon c : l)
