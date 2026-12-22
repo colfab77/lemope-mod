@@ -119,6 +119,14 @@ public final class EssaiVisuel {
 			log("essai visuel des betes");
 			return;
 		}
+		if ("exsangues".equals(liste)) {
+			// les vampires Exsangues : repos, gestes et combats
+			MinecraftForge.EVENT_BUS.register(EssaiExsangues.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des exsangues");
+			return;
+		}
 		if ("bestiaire".equals(liste)) {
 			// essai des creatures du bestiaire (repos, combat, montures) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiBestiaire.class);
