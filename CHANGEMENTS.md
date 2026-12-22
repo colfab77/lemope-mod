@@ -1816,3 +1816,16 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   son nom dans la barre de message. Elle signale aussi les minerais précieux cachés près d'elle (diamant, émeraude,
   or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
   étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
+
+## Cinq grands serpents (22 décembre)
+
+Nouvelles créatures rares de la dimension du mod (jamais dans l'Overworld), avec leurs œufs d'apparition dans l'onglet
+des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent/`.
+- **Serpent à sonnette d'Égypte** (Dunes sans fin, Désert de Braises Blanches) : souffle de sable brûlant qui aveugle, morsure venimeuse.
+- **Serpent à plumes** (forêt de bambou, Sanctuaire Verdoyant) : il vole, paisible ; bourrasque qui repousse et soulève.
+- **Basilic** (Terres de Sécheresse, Lac de la Désolation) : le seul qui attaque à vue. Son regard pétrifie ceux qui le
+  regardent : il faut détourner les yeux.
+- **Serpent des glaces** (Montblizard, Vallée du Blizzard, Givrelame), à plumes bleues ou rouges : souffle de givre qui ralentit.
+- **Grand serpent des glaces à collerette** (Givrelame) : il ouvre sa collerette et lance une vague de froid autour de lui.
+- Les serpents au sol non agressifs préviennent d'abord (ils se dressent et sifflent) ; ils attaquent si on reste collé
+  à eux plus de quelques secondes, ou si on les frappe.

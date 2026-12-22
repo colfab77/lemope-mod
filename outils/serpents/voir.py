@@ -41,7 +41,7 @@ def temoin(m, x, y, z):
 # creature -> (titre, position du joueur temoin, angle de la grande vue)
 REGLAGES = {
     'sonnette': ("Serpent à sonnette d'Égypte", (46, 0, -14), (38, -14)),
-    'quetzal': ('Serpent à plumes (Quetzalcoatl)', (58, 20, 60), (40, 13)),
+    'quetzal': ('Serpent à plumes (Quetzalcoatl)', (58, -18, 60), (40, 13)),
     'basilic': ('Basilic', (62, 0, -20), (38, -12)),
     'terre': ('Dragon de terre', (74, 0, -34), (38, -14)),
     'lumiere': ('Dragon de lumière', (60, 0, -30), (38, -10)),

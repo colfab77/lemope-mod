@@ -54,6 +54,12 @@ jobs:
           # la cour d'Arkhangrad : les 7 nobles vampires
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
+          # les cinq grands serpents
+          for sp in ['serpent_sonnette', 'serpent_plumes', 'basilic', 'serpent_glace', 'serpent_collerette']:
+              cmd('summon lemopemodv2:' + sp + ' 12 120 -12')
+          time.sleep(4)
+          for sp in ['serpent_sonnette', 'serpent_plumes', 'basilic', 'serpent_glace', 'serpent_collerette']:
+              cmd('data get entity @e[type=lemopemodv2:' + sp + ',limit=1] Health')
           for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
               cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
           time.sleep(5)
