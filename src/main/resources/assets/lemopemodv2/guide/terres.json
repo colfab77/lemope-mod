@@ -59,7 +59,8 @@
       "texte": "Désert de Braises Blanches, Dunes Sans Fin, Terres de Sécheresse, Lac de la Désolation."
     },
     {
-      "titre": "Hippodesable",
+      "titre": "Hippo des sables",
+      "texte": "Enfoui dans le sable, il ressemble à une petite ruine. Si elle a des yeux, recule.",
       "mob": "hippodesable"
     },
     {
