@@ -286,6 +286,27 @@ jobs:
               cmd('kill @e[type=lemopemodv2:' + l + ']')
           time.sleep(6)
           cmd('execute if entity @e[type=lemopemodv2:sphinx_scorpion]')
+          # les plantes carnivores : chacune doit blesser un vindicateur pose a cote ; les cactus : un zombie du desert attaque
+          cmd('forceload add 64 240 207 271')
+          time.sleep(3)
+          plantes = ['dionee', 'nepenthes', 'rossolis', 'rafflesia', 'colosse_saguaro', 'piquant_guerrier', 'piquant_chamane']
+          for i, p in enumerate(plantes):
+              x = 66 + i * 18
+              cmd('fill %d 199 242 %d 199 268 minecraft:stone' % (x, x + 14))
+              cmd('fill %d 200 241 %d 209 269 minecraft:barrier hollow' % (x - 1, x + 15))
+              cmd('fill %d 200 242 %d 208 268 minecraft:air' % (x, x + 14))
+              cmd('summon lemopemodv2:%s %d 200 250' % (p, x + 6))
+              cmd('summon minecraft:%s %d 200 25%d {PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:90}],Health:90f,Tags:["pla%d"]}'
+                  % ('vindicator' if i < 4 else 'husk', x + 6, 1 if p == 'rafflesia' else 3, i))
+          time.sleep(4)
+          cmd('data get entity @e[type=lemopemodv2:nepenthes,limit=1] Passengers[0].id')
+          time.sleep(10)
+          for i, p in enumerate(plantes):
+              cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Health')
+              cmd('data get entity @e[tag=pla%d,limit=1] Health' % i)
+              cmd('loot spawn 66 201 250 loot lemopemodv2:entities/' + p)
+          for p in plantes:
+              cmd('kill @e[type=lemopemodv2:' + p + ']')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')

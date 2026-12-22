@@ -1,0 +1,85 @@
+{
+ "titre": "Plantes vivantes",
+ "categorie": "betes",
+ "couleur": "#4E8F4A",
+ "icone": "minecraft:cactus",
+ "pages": [
+  {
+   "titre": "Plantes vivantes",
+   "texte": [
+    "Dans le désert, des cactus marchent.",
+    "Au marais et dans le Sanctuaire, d'autres plantes ont faim."
+   ],
+   "mob": "piquant_guerrier"
+  },
+  {
+   "titre": "Piquant guerrier",
+   "texte": [
+    "Il ne t'attaque pas : il chasse les zombies et les squelettes.",
+    "Frappe un cactus, et tous arrivent !"
+   ],
+   "mob": "piquant_guerrier"
+  },
+  {
+   "titre": "Piquant chamane",
+   "texte": [
+    "Il soigne les siens. Quand le sol tremble sous tes pieds, bouge : ses épines vont sortir."
+   ],
+   "mob": "piquant_chamane"
+  },
+  {
+   "titre": "Colosse saguaro",
+   "texte": [
+    "Le vieux géant. Son bras s'abat devant lui : passe derrière."
+   ],
+   "mob": "colosse_saguaro",
+   "taille": 0.7
+  },
+  {
+   "titre": "Un peu d'eau",
+   "texte": [
+    "Donne une fiole ou un seau d'eau à un cactus : il te fait un cadeau (toutes les 5 min)."
+   ]
+  },
+  {
+   "titre": "Les carnivores",
+   "texte": [
+    "Enracinées, elles ne te suivent pas.",
+    "",
+    "De la viande les calme deux minutes. Le feu et la hache leur font plus mal."
+   ]
+  },
+  {
+   "titre": "Dionée à trois gueules",
+   "texte": [
+    "Elle se tourne vers toi et mord. Reste à plus de 5 blocs."
+   ],
+   "mob": "dionee",
+   "taille": 0.7
+  },
+  {
+   "titre": "Népenthès-gouffre",
+   "texte": [
+    "Ses vrilles t'attrapent et il t'avale ! Frappe-le de l'intérieur : il te recrache."
+   ],
+   "mob": "nepenthes",
+   "taille": 0.7
+  },
+  {
+   "titre": "Rossolis",
+   "texte": [
+    "Ses gouttes collent : on n'avance presque plus. Les flèches y restent prises."
+   ],
+   "mob": "rossolis",
+   "taille": 0.7
+  },
+  {
+   "titre": "Rafflésia-leurre",
+   "texte": [
+    "Son fruit brille et attire les bêtes. Ne marche pas sur ses pétales."
+   ],
+   "mob": "rafflesia",
+   "taille": 0.6
+  }
+ ]
+}
