@@ -89,14 +89,12 @@ public class RoueMagieScreen extends Screen {
 			fill(ms, x - t - 1, y - t - 1, x + t + 1, y + t + 1, bord);
 			fill(ms, x - t, y - t, x + t, y + t, sel ? 0xF0302838 : 0xE0141018);
 			if (s != null) {
-				icone(ms, minecraft, s.element, x - 12, y - 14, 24);
+				IconesMagie.sort(ms, s, x - 16, y - 16, 32, 0xFFFFFFFF);
 				int rc = MagieClient.etat.recharges[s.ordinal()];
 				if (rc > 0) {
 					int h = Math.min(t * 2, (int) Math.ceil(rc / (float) Math.max(1, s.recharge) * t * 2));
 					fill(ms, x - t, y + t - h, x + t, y + t, 0x90000000);
 				}
-				String num = "" + (s.numero() + 1);
-				font.drawStringWithShadow(ms, num, x + t - 2 - font.getStringWidth(num), y + t - 9, 0xFFFFFF);
 			}
 			if (act)
 				fill(ms, x - t + 3, y + t - 3, x + t - 3, y + t - 1, 0xFFFFD040);

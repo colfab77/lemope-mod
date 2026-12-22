@@ -30,6 +30,10 @@ Code : `src/main/java/net/mcreator/lemopemod/`
 - À la racine : `Lemopemodv2Mod.java` (point d'entrée), `Lemopemodv2ModElements.java` (enregistrement des éléments, annotation `@Lemopemodv2ModElements.ModElement.Tag`), `Lemopemodv2ModVariables.java` (variables joueur et monde), `LemopeBoss*.java` (boss).
 - HUD (dessin par-dessus le jeu) : tout nouveau HUD se déclare dans `ui/client/HudPlace.java` et se dessine entre `HudPlace.debut(...)` et `HudPlace.fin(...)`, pour que le joueur puisse le déplacer (touche H).
 - Grands menus : `ui/client/Decor.java` (cadres, icônes, sceaux), `BoutonDecor` et `EcranCreature` (menu commun des créatures). Captures : essai visuel avec `-f 'inputs[sorts]=menus'` (grands menus) ou `=ecrans` (toutes les autres fenêtres).
+- Livres (`ui/client/Livre.java`, images de `outils/livres/fabriquer.py`) : guide, cuisine, grimoire. Captures : `-f 'inputs[sorts]=livres'`.
+  - **Nouveau sort** : à la fin de `magie/Sort.java`, avec son rang ; son icône dans `outils/livres/sorts.py` (sinon il prend le blason de l'élément).
+  - **Nouvel élément** : à la fin de `magie/Element.java`, blason dans `outils/livres/sorts.py`, petite icône `screens/magie/<id>.png`, cercle `entities/magie/cercle_<id>.png`.
+  - **Nouveau chapitre du guide** : un fichier `guide/<id>.json` avec sa `"categorie"`, et son nom dans `guide/livre.json` (où sont aussi les rubriques).
 - Les moteurs de rendu GeckoLib s'appellent `…Rendu.java` (exemple : `rat/RatRendu.java`).
 
 Ressources : `src/main/resources/`

@@ -2,6 +2,7 @@
   "titre": "La Grande Guilde",
   "couleur": "#D9A93A",
   "icone": "carte_aventurier",
+  "categorie": "debut",
   "pages": [
     {
       "titre": "La carte d'aventurier",
