@@ -106,8 +106,8 @@ public class PandasPeuple extends Lemopemodv2ModElements.ModElement {
 
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
-			event.put(sentinelle, base(0.29, 36, 8, 7, 0.3).create());
-			event.put(lutteur, base(0.27, 70, 8, 9, 0.8).create());
+			event.put(sentinelle, base(0.29, 48, 10, 8, 0.4).create());
+			event.put(lutteur, base(0.27, 100, 10, 10, 0.8).create());
 			event.put(maitreThe, base(0.27, 40, 4, 5, 0.2).create());
 			event.put(eclaireuse, base(0.33, 26, 4, 4, 0).create());
 			event.put(general, base(0.29, 130, 14, 12, 0.7).create());
