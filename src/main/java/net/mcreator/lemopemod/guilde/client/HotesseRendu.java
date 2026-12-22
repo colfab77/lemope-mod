@@ -27,9 +27,17 @@ import com.mojang.blaze3d.matrix.MatrixStack;
  */
 @OnlyIn(Dist.CLIENT)
 public class HotesseRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
+	private final ResourceLocation texture;
+
 	public HotesseRendu(EntityRendererManager manager, String nom) {
 		super(manager, new Modele<T>(nom));
 		this.shadowSize = 0.5F;
+		this.texture = new ResourceLocation("lemopemodv2", "textures/entities/hotesses/" + nom + ".png");
+	}
+
+	@Override
+	public ResourceLocation getEntityTexture(T e) {
+		return texture;
 	}
 
 	@Override
