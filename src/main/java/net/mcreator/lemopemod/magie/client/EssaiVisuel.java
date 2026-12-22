@@ -30,7 +30,7 @@ public final class EssaiVisuel {
 	private EssaiVisuel() {
 	}
 
-	private static boolean lance, pret, guilde;
+	private static boolean lance, pret, guilde; // guilde : un autre essai remplace celui des sorts
 	private static int attente, etape, tic;
 	private static final List<Sort> SORTS = new ArrayList<>();
 	private static final int DUREE = 66;
@@ -45,6 +45,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel de la guilde");
+			return;
+		}
+		if ("noel".equals(liste)) {
+			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de noel");
 			return;
 		}
 		for (Sort s : Sort.TOUS)

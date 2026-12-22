@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       sorts:
-        description: "Sorts a essayer (separes par des virgules), vide = tous, ou « guilde » pour la Grande Guilde"
+        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « noel » pour le clan de Noel"
         required: false
         default: ''
 
@@ -68,7 +68,7 @@ jobs:
           for a in fichiers:
               autres = [a.replace('_a.png', '_b.png'), a.replace('_a.png', '_c.png')]
               ims = [Image.open(x).convert('RGB') for x in [a] + autres if os.path.exists(x)]
-              w = 400
+              w = 400 if len(ims) > 1 else 800
               ims = [i.resize((w, int(i.height * w / i.width))) for i in ims]
               out = Image.new('RGB', (w * len(ims), ims[0].height))
               for k, i in enumerate(ims):
