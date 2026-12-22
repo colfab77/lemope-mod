@@ -62,7 +62,11 @@ public final class EssaiLezards {
 	private static void scene(PointOfView vue, String... invocations) {
 		a(0, () -> {
 			Minecraft.getInstance().gameSettings.setPointOfView(vue);
-			cmds("kill @e[type=!minecraft:player]", "tp @a 0.5 100 0.5 0 5");
+			// disparition immediate (« kill » laisserait les corps tomber dans la scene suivante)
+			IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+			s.execute(() -> s.getWorld(net.minecraft.world.World.OVERWORLD).getEntities().filter(e -> !(e instanceof ServerPlayerEntity))
+					.collect(java.util.stream.Collectors.toList()).forEach(net.minecraft.entity.Entity::remove));
+			cmds("tp @a 0.5 100 0.5 0 5");
 		});
 		a(4, () -> cmds(invocations));
 	}
@@ -78,6 +82,15 @@ public final class EssaiLezards {
 	}
 
 	private static int numero;
+
+	/** Trois images d'un meme geste, cote a cote sur la planche. */
+	private static void film(String nom, int... instants) {
+		String n = String.format("%02d_%s_", ++numero, nom);
+		for (int i = 0; i < instants.length; i++) {
+			String f = n + "abc".charAt(i);
+			a(instants[i], () -> EssaiVisuel.capture(Minecraft.getInstance(), f));
+		}
+	}
 
 	private static <T extends LivingEntity> void agir(int apres, Class<T> type, Consumer<T> fait) {
 		a(apres, () -> {
@@ -115,7 +128,7 @@ public final class EssaiLezards {
 				else
 					e.swingArm(Hand.MAIN_HAND);
 			});
-			photo(geste != 0 ? 54 : 49, RANGS[i] + "_geste");
+			film(RANGS[i] + "_geste", 47, 51, 55);
 			fin += 60;
 		}
 		// l'eclaireur invisible : seuls ses yeux luisent
@@ -156,16 +169,16 @@ public final class EssaiLezards {
 			fin += 75;
 		}
 		// une vraie melee (avec leur intelligence) : marche, course, coups
-		scene(PointOfView.FIRST_PERSON, "difficulty normal", "summon lemopemodv2:lezard_jaguar 5 100 9 {}", "summon lemopemodv2:lezard_aigle 4 100 11 {}",
-				"summon lemopemodv2:lezard_gardien 6 100 11 {}",
-				"summon minecraft:ravager -4 100 10 {PersistenceRequired:1b,Attributes:[{Name:\"generic.max_health\",Base:400}],Health:400f}");
+		scene(PointOfView.FIRST_PERSON, "difficulty normal", "summon lemopemodv2:lezard_jaguar 5 100 6 {}", "summon lemopemodv2:lezard_aigle 4 100 8 {}",
+				"summon lemopemodv2:lezard_gardien 6 100 8 {}",
+				"summon minecraft:ravager -3 100 7 {NoAI:1b,PersistenceRequired:1b,Attributes:[{Name:\"generic.max_health\",Base:400}],Health:400f}");
 		agir(8, HommeLezard.class, l -> {
 			for (LivingEntity r : l.world.getEntitiesWithinAABB(net.minecraft.entity.monster.RavagerEntity.class, l.getBoundingBox().grow(30)))
 				l.setAttackTarget(r);
 		});
-		photo(26, "combat_course");
-		photo(60, "combat_coups");
-		fin += 65;
+		film("combat_course", 18, 23, 28);
+		film("combat_coups", 45, 55, 65);
+		fin += 70;
 		// l'hydre
 		scene(PointOfView.FIRST_PERSON, invoquer("hydre_du_marais", 7, 17, FACE + ",Robe:0"), invoquer("hydre_du_marais", -7, 17, FACE + ",Robe:1"));
 		photo(45, "hydre_robes_0_1");
@@ -173,17 +186,17 @@ public final class EssaiLezards {
 		scene(PointOfView.FIRST_PERSON, invoquer("hydre_du_marais", 7, 17, FACE + ",Robe:2"), invoquer("hydre_du_marais", -7, 17, FACE + ",Robe:3"));
 		photo(45, "hydre_robes_2_3");
 		fin += 50;
-		scene(PointOfView.FIRST_PERSON, invoquer("hydre_du_marais", 0.5, 12, FACE + ",Robe:0"));
+		scene(PointOfView.FIRST_PERSON, invoquer("hydre_du_marais", 0.5, 17, FACE + ",Robe:0"));
 		int[] gestes = {HydreMarais.MORSURE, HydreMarais.SOUFFLE, HydreMarais.QUEUE, HydreMarais.CRI};
 		String[] noms = {"morsure", "souffle", "queue", "cri"};
-		int[] instants = {10, 36, 17, 22};
+		int[][] instants = {{8, 13, 21}, {16, 30, 46}, {10, 17, 24}, {12, 24, 38}};
 		for (int i = 0; i < gestes.length; i++) {
 			int g = gestes[i], t = 40 + i * 80;
 			agir(t, HydreMarais.class, h -> h.lancer(g));
-			photo(t + instants[i], "hydre_" + noms[i]);
+			film("hydre_" + noms[i], t + instants[i][0], t + instants[i][1], t + instants[i][2]);
 		}
 		agir(360, HydreMarais.class, h -> h.onKillCommand());
-		photo(430, "hydre_mort");
+		film("hydre_mort", 380, 410, 440);
 		fin += 460;
 	}
 
