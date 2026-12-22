@@ -97,6 +97,11 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		return "attack";
 	}
 
+	/** Duree (ticks) de l'animation de corps a corps : une arme lourde peut l'allonger. */
+	protected int dureeAttaque() {
+		return 14;
+	}
+
 	/** Les montures volantes (vautour). */
 	protected boolean estEnVol() {
 		return false;
@@ -618,7 +623,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 			event.getController().markNeedsReload();
 			event.getController().setAnimation(new AnimationBuilder().addAnimation(animAttaque(), EDefaultLoopTypes.PLAY_ONCE));
 		}
-		if (this.frappe && this.debutFrappe + 14L <= this.world.getGameTime())
+		if (this.frappe && this.debutFrappe + dureeAttaque() <= this.world.getGameTime())
 			this.frappe = false;
 		return this.frappe ? PlayState.CONTINUE : PlayState.STOP;
 	}
@@ -642,7 +647,7 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	@Override
 	public void registerControllers(AnimationData data) {
 		data.addAnimationController(new AnimationController<>(this, "mouvement", 4, this::mouvement));
-		data.addAnimationController(new AnimationController<>(this, "attaque", 2, this::attaque));
+		data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 2, this::attaque));
 		data.addAnimationController(new AnimationController<>(this, "special", 2, this::special));
 	}
 

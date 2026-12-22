@@ -425,6 +425,11 @@ public abstract class HommeLezard extends RatTribuEntity {
 		}
 
 		@Override
+		protected int dureeAttaque() {
+			return 22;
+		}
+
+		@Override
 		protected void registerGoals() {
 			super.registerGoals();
 			this.goalSelector.addGoal(2, new Frapper(this, 1.15, 3.0));
@@ -509,6 +514,11 @@ public abstract class HommeLezard extends RatTribuEntity {
 		@Override
 		protected String animAttaque() {
 			return "attack_marteau";
+		}
+
+		@Override
+		protected int dureeAttaque() {
+			return 22;
 		}
 
 		@Override

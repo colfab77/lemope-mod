@@ -2002,3 +2002,9 @@ vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
 - **Tarasque** (lac de désolation, cratères volcaniques) : elle attaque ceux qui approchent, sauf s'ils tiennent sa nourriture (viande, poisson, pain,
   pomme dorée). Haleine brûlante, dard venimeux. V : *Carapace*, blesse qui la frappe.
 - **Grands serpents** : leur animation de mort va maintenant jusqu'au bout.
+
+## Peuple des lézards : corrections après essai dans un vrai Minecraft (22 décembre)
+- **Attaques bien visibles** : l'animation de repos écrasait celle d'attaque, les bras et les cous bougeaient à peine. Corrigé pour les
+  lézards, l'Hydre et toutes les tribus bâties sur le même code (rats, fennecs, etc.), voir `outils/OrdreAnimations.java`.
+- Le Gardien du Temple et l'Empereur-Serpent jouent leur coup de massue en entier.
+- Essai visuel automatique : `essai-visuel.yml` avec `sorts=lezards`.
