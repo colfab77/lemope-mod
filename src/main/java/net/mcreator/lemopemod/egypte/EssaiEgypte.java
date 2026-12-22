@@ -124,7 +124,7 @@ public final class EssaiEgypte {
 		scene(PointOfView.FIRST_PERSON, invoquer("sphinx_scorpion", 0.5, 15, FACE));
 		gestes("sphinx_scorpion", new int[]{30, 32, 44, 70, 52}, 86);
 		scene(PointOfView.FIRST_PERSON, invoquer("sphinx_scorpion", 0.5, 15, PROFIL));
-		gestes("sphinx_profil", new int[]{30, 32}, 86);
+		gestes("sphinx_scorpion", new int[]{30, 32}, 86);
 		// la guerre, avec leur intelligence
 		scene(PointOfView.FIRST_PERSON, "difficulty normal", "summon lemopemodv2:egypte_garde 5 100 9", "summon lemopemodv2:egypte_pretresse 8 100 12",
 				"summon lemopemodv2:egypte_soldat -2 100 8", "summon lemopemodv2:egypte_soldat -3 100 10", "summon lemopemodv2:egypte_hierophante -8 100 13");
@@ -138,7 +138,11 @@ public final class EssaiEgypte {
 		photo(t, nom + "_repos");
 		for (int g = 0; g < durees.length; g++) {
 			int n = g + 1, d = durees[g];
-			agir(t + 4, EgypteEntity.class, e -> e.lancer(n));
+			agir(t + 4, EgypteEntity.class, e -> {
+				// pas les soldats que l'hierophante vient de lever : ils n'ont pas les memes gestes
+				if (nom.equals(e.getType().getRegistryName().getPath()))
+					e.lancer(n);
+			});
 			film(nom + "_geste" + n, t + 6 + d / 3, t + 6 + d / 2, t + 6 + d * 3 / 4);
 			t += d + 16;
 		}

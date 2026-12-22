@@ -360,6 +360,9 @@ public abstract class EgypteEntity extends MonsterEntity implements IAnimatable 
 
 	/** Lance un trait de lumiere vers la cible. On l'evite en faisant un pas de cote. */
 	protected void tirer(Vector3d depart, LivingEntity cible, double vitesse, float degats, double ecart) {
+		// cible collee a lui : le trait part du corps, sinon il naitrait derriere elle
+		if (ecart(cible) < 1.5)
+			depart = this.getPositionVec().add(0, this.getHeight() * 0.6, 0);
 		Vector3d d = cible.getPositionVec().add(0, cible.getHeight() * 0.55, 0).subtract(depart).normalize();
 		d = d.add((this.rand.nextDouble() - 0.5) * ecart, (this.rand.nextDouble() - 0.5) * ecart * 0.5, (this.rand.nextDouble() - 0.5) * ecart).normalize();
 		this.traits.add(new Trait(depart, d.scale(vitesse), degats));
