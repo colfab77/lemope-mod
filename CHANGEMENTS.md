@@ -1829,3 +1829,15 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
 - **Grand serpent des glaces à collerette** (Givrelame) : il ouvre sa collerette et lance une vague de froid autour de lui.
 - Les serpents au sol non agressifs préviennent d'abord (ils se dressent et sifflent) ; ils attaquent si on reste collé
   à eux plus de quelques secondes, ou si on les frappe.
+
+## Armure de givrelithe et Oricron (22 décembre)
+
+- **Armure de givrelithe** : nouveau modèle (acier noir gelé, éclats de glace, fourrure de yéti, heaume à cornes, cape qui se
+  soulève quand on court) et nouvelles icônes. Même protection. Le plastron demande un **cœur du Grand Yéti** au centre.
+- **Oricron** : nouveau minerai rare, sous y 14, pioche en netherite. Oricron brut, lingot et bloc.
+- **Lame et lance d'Oricron** : nouveaux modèles, la lance est bien plus longue en main. Mêmes dégâts. Elles se fabriquent
+  enfin (lingots d'Oricron, émeraude, os) et se réparent au lingot.
+- Les anciens modèles des deux armes sont gardés, visibles en jeu avec `{CustomModelData:1}` à la fin du `/give`. Pour y
+  revenir : `python3 outils/givrelithe_oricron/fabriquer.py --anciennes-armes`.
+- Étiquettes Forge communes (`forge:ingots`, `forge:ores`, `forge:gems`) : elles ne contenaient que le dernier minerai du
+  mod, elles les contiennent maintenant tous.
