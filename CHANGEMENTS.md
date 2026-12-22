@@ -2087,3 +2087,18 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
   Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
 - **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
+
+## Les Exsangues, la seconde espèce de vampires (22 décembre)
+
+Des vampires bestiaux, à l'opposé de la cour d'Arkhangrad. Ils vivent dans la Valse Macabre, au Lac de la Désolation et (sauf la Pleureuse
+et le boss) à Froidhiver. Chaque morsure les soigne, le feu les blesse davantage. Œufs dans l'onglet des créatures, chapitre dans le guide.
+
+- **Le Rampant** : goule aveugle en meute. Il sent sa proie à travers les murs mais la perd dans l'eau. Affamé (ventre noir), il court et
+  bondit ; après trois morsures (ventre rouge), il est soigné et lent pendant une minute. Le soleil le brûle.
+- **Le Veilleur pendu** : dort au plafond, drapé dans ses ailes ; on passe dessous accroupi. Réveillé, il tourne en vol, pique sur sa proie
+  (cercle au sol), puis se bat à terre : claquement d'ailes, cri qui aveugle. Un piqué raté le laisse sonné.
+- **La Pleureuse** : prêtresse flottante à quatre bras. Sanglot qui attire, larmes de sang, et un rituel qui soigne les siens et appelle des
+  Rampants : assez de dégâts pendant ce temps le brisent.
+- **Boss : le Premier-Né** (850 PV) : griffes, écrasement, bond, ruée, flot de sang, lames de sang, appel des Rampants. À mi-vie, il
+  s'arrache le pieu du cœur et ses ailes s'ouvrent. Il laisse toujours ce **pieu** : une arme qui rend de la vie et transperce les
+  morts-vivants et les vampires.

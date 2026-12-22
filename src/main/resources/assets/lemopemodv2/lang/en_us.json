@@ -1723,5 +1723,14 @@
   "item.lemopemodv2.oeuf_dragon_lent": "Œuf de Petit Dragon Lent",
   "item.lemopemodv2.oeuf_dragon_phenix": "Œuf de Phénix",
   "item.lemopemodv2.oeuf_dragon_dragonnet": "Œuf de Dragonnet d'épaule",
-  "item.lemopemodv2.oeuf_dragon_cocatrix": "Œuf de Cocatrix"
+  "item.lemopemodv2.oeuf_dragon_cocatrix": "Œuf de Cocatrix",
+  "entity.lemopemodv2.exsangue_rampant": "Le Rampant",
+  "item.lemopemodv2.exsangue_rampant_spawn_egg": "Œuf d'apparition : Le Rampant",
+  "entity.lemopemodv2.exsangue_veilleur": "Le Veilleur pendu",
+  "item.lemopemodv2.exsangue_veilleur_spawn_egg": "Œuf d'apparition : Le Veilleur pendu",
+  "entity.lemopemodv2.exsangue_pleureuse": "La Pleureuse",
+  "item.lemopemodv2.exsangue_pleureuse_spawn_egg": "Œuf d'apparition : La Pleureuse",
+  "entity.lemopemodv2.exsangue_premier_ne": "Le Premier-Né",
+  "item.lemopemodv2.exsangue_premier_ne_spawn_egg": "Œuf d'apparition : Le Premier-Né",
+  "item.lemopemodv2.pieu_premier_ne": "Pieu du Premier-Né"
 }

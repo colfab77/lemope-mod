@@ -76,6 +76,7 @@ public class LemopeBoss {
 		BOSS.put("taureau_celeste", new Boss("Le Taureau Céleste", "L'orage marche dans son ombre", null, "entity.ravager.roar"));
 		BOSS.put("golem_ancien", new Boss("Le Golem Ancien", "La montagne ouvre les yeux", null, "entity.ravager.roar"));
 		BOSS.put("matriarche", new Boss("La Matriarche", "Mère de tout ce qui rampe et tisse", null, "entity.spider.ambient"));
+		BOSS.put("exsangue_premier_ne", new Boss("Le Premier-Né", "Un pieu dans le cœur, et il marche encore", null, "entity.wither.ambient"));
 		BOSS.put("hydre_du_marais", new Boss("L'Hydre du Marais", "Ses blessures se referment : seul le feu l'en empêche", null, "entity.ender_dragon.growl"));
 		BOSS.get("hydre_du_marais").musique = "lemopemodv2:boss_bete";
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
@@ -90,6 +91,7 @@ public class LemopeBoss {
 		BOSS.get("taureau_celeste").musique = "lemopemodv2:boss_bete";
 		BOSS.get("golem_ancien").musique = "lemopemodv2:boss_bete";
 		BOSS.get("matriarche").musique = "lemopemodv2:boss_reine";
+		BOSS.get("exsangue_premier_ne").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
 	}
 
