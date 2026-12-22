@@ -103,6 +103,14 @@ public final class EssaiVisuel {
 			log("essai visuel des betes");
 			return;
 		}
+		if ("fabuleux".equals(liste)) {
+			// griffon, loup-garou, minotaure et mimique au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiFabuleux.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des creatures de legende");
+			return;
+		}
 		if ("bestiaire".equals(liste)) {
 			// essai des creatures du bestiaire (repos, combat, montures) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiBestiaire.class);

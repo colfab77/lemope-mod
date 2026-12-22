@@ -2097,3 +2097,19 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - 160 PV. Coups de griffes à gauche et à droite, et **saisie** : il soulève sa proie et la jette (s'accroupir pour se dégager).
 - Butin : fourrure de yéti, givrelithe, os, et les flèches plantées dans son dos. Œuf d'apparition dans l'onglet Créatures.
 - Modèle : `outils/epique/yeti_corne.py`, planche : `outils/epique/voir_yeti.py`. Code : `nord/YetiCorneEntity.java`.
+
+## Griffon, loup-garou, minotaure et coffre qui mord (22 décembre)
+
+Quatre créatures de légende, œufs d'apparition dans l'onglet Créatures, chacune avec quatre robes dont une rare.
+
+- **Griffon** : monture volante. Rare au Sanctuaire verdoyant, au Mont Blizzard et au royaume du Dieu Dragon. Il s'apprivoise avec du lapin
+  ou de la viande crue, se selle et obéit au Bâton du Dompteur comme les dragons. Bec au sol, serres en vol, cri qui repousse et
+  affaiblit (clic droit ou R), bourrasque d'ailes (V).
+- **Loup-garou** : de jour, un bûcheron solitaire (Sanctuaire verdoyant, forêt des pétales, Valse macabre) qui parle par énigmes. Les nuits de
+  pleine lune il se transforme : course à quatre pattes, bonds, trois coups de griffes de suite, hurlement. L'argent et l'or lui font
+  le double de dégâts. Il redevient homme au matin. Une pomme d'or donnée au bûcheron le guérit pour toujours.
+- **Minotaure** : hache qui s'abat ou qui balaie, et charge annoncée (il gratte le sol). S'il percute un mur, il est assommé 3 secondes.
+- **Mimique** : un vrai faux coffre, dur et aligné sur les blocs. Elle épie quand on lui tourne le dos ; elle se réveille si on l'ouvre, si
+  on la frappe ou si on passe trop près debout. Elle mord, attire avec sa langue, et se referme si la proie s'enfuit.
+- Le minotaure et la mimique n'apparaissent pas encore seuls : ils attendent leur donjon.
+- Modèles et animations : `outils/fabuleux/` (`fabriquer.py`, planches `voir.py` et `voir_anim.py`). Code : `fabuleux/`.

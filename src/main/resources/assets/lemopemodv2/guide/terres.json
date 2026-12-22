@@ -180,6 +180,35 @@
       "titre": "Hippocampe",
       "texte": "Il aime les algues. Sellé, il te fait respirer et voir sous l'eau.",
       "mob": "hippocampe"
+    },
+    {
+      "titre": "Le bûcheron",
+      "texte": "Il vit seul, un fer brisé au poignet. Parle-lui : il compte les nuits avant la pleine lune.",
+      "mob": "bucheron"
+    },
+    {
+      "titre": "Loup-garou",
+      "texte": "Les nuits de pleine lune. L'argent et l'or le brûlent. Au matin, il redevient un homme.",
+      "mob": "loup_garou"
+    },
+    {
+      "titre": "Le guérir",
+      "texte": [
+        "Donne une §6pomme d'or§r au bûcheron avant la pleine lune : il est guéri pour toujours, et il te remercie."
+      ],
+      "objets": [
+        "minecraft:golden_apple"
+      ]
+    },
+    {
+      "titre": "Minotaure",
+      "texte": "Il gratte le sol, puis charge tout droit. Place-toi devant un mur : il s'assomme.",
+      "mob": "minotaure"
+    },
+    {
+      "titre": "Mimique",
+      "texte": "Un coffre qui t'épie dès que tu tournes le dos. Accroupi, tu passes sans la réveiller.",
+      "mob": "mimique"
     }
   ]
 }

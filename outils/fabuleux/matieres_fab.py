@@ -61,6 +61,17 @@ def garou(nom):
               'l_pantalon': ('tissu', (58, 64, 92), (34, 38, 60)), 'l_chemise': ('carreaux', (134, 38, 40), (52, 20, 28))})
 
 
+def homme(nom):
+    """Le bucheron : cheveux et barbe de la couleur de son futur pelage."""
+    d, f, c, _p, l = GAROUS[nom]
+    garou(nom)
+    ME.MATIERES.update({
+        'h_peau': ('peau', (206, 158, 128), (168, 118, 94)), 'h_nez': ('peau', (196, 138, 112), (160, 106, 86)), 'h_cerne': ('peau', (140, 98, 96), (112, 74, 76)),
+        'h_poil': ('poil', f, _f(d, 0.9)), 'h_meche': ('meche', d, f, c), 'h_oeil': ('peau', _clair(l, 0.25), l), 'h_pupille': ('peau', (20, 16, 18), (10, 8, 10)),
+        'h_blanc': ('peau', (236, 230, 220), (210, 200, 190)), 'h_botte': ('cuir', (74, 50, 38), (38, 26, 22)), 'h_semelle': ('cuir', (40, 32, 30), (24, 18, 18)), 'h_bandage': ('poil', (214, 204, 184), (170, 156, 132)),
+    })
+
+
 # ------------------------------------------------------------------ minotaure : poil, sombre, clair, peau, braise
 TAUREAUX = {
     'brun': ((96, 52, 34), (50, 28, 24), (160, 104, 66), (142, 92, 70), (255, 140, 40)),
