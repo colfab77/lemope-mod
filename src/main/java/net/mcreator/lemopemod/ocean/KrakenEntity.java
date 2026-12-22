@@ -74,7 +74,7 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 	private static final RedstoneParticleData DANGER = new RedstoneParticleData(1.0F, 0.2F, 0.2F, 2.5F);
 
 	private final AnimationFactory factory = new AnimationFactory(this);
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.BLUE, BossInfo.Overlay.PROGRESS);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.BLUE, BossInfo.Overlay.PROGRESS);
 	private BlockPos maison;
 	private int attaque = -1, temps, pause = 60, nombre, auSec;
 	private LivingEntity prise;

@@ -245,10 +245,9 @@
     {
       "titre": "Dragons à pattes",
       "texte": [
-        "Très rares, dans la dimension du mod :",
-        "§lTerre§r : terres sèches et cratères. Pioche en main, avance : il creuse et te rend les minerais.",
+        "§lTerre§r : terres sèches et cratères. Avance pioche en main : il creuse.",
         "§lLumière§r : royaume du Dieu Dragon.",
-        "§lFleur§r : forêt des pétales, vole lentement. §lTarasque§r : lacs de désolation. Elle attaque, sauf si tu lui tends de la viande."
+        "§lFleur§r : forêt des pétales, vole lentement. §lTarasque§r : lacs de désolation. Tends-lui de la viande."
       ],
       "objets": [
         "oeuf_dragon_terre",

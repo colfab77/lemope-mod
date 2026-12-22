@@ -21,6 +21,8 @@ import net.minecraft.network.play.server.SStopSoundPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.effect.LightningBoltEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
@@ -80,16 +82,11 @@ public class LemopeBoss {
 		BOSS.put("exsangue_premier_ne", new Boss("Le Premier-Né", "Un pieu dans le cœur, et il marche encore", null, "entity.wither.ambient"));
 		BOSS.put("hydre_du_marais", new Boss("L'Hydre du Marais", "Ses blessures se referment : seul le feu l'en empêche", null, "entity.ender_dragon.growl"));
 		BOSS.put("kraken", new Boss("Le Kraken", "La fosse ouvre les yeux", null, "entity.elder_guardian.curse"));
-		BOSS.get("kraken").musique = "lemopemodv2:boss_bete";
-		BOSS.get("hydre_du_marais").musique = "lemopemodv2:boss_bete";
 		BOSS.put("egypte_hierophante", new Boss("Le Hiérophante des Âmes", "Les morts du désert répondent à sa voix", null, "entity.evoker.prepare_summon"));
-		BOSS.get("egypte_hierophante").musique = "lemopemodv2:boss_reine";
 		BOSS.put("sphinx_scorpion", new Boss("Le Sphinx-scorpion", "La statue s'éveille et le sable tremble", null, "entity.ender_dragon.growl"));
-		BOSS.get("sphinx_scorpion").musique = "lemopemodv2:boss_bete";
 		BOSS.put("gobelin_roi", new Boss("Le Roi des gobelins", "Sa couronne est faite des épées de ceux qui l'ont défié", null, "entity.ravager.roar")); // il siffle lui-meme ses larbins
-		BOSS.get("gobelin_roi").musique = "lemopemodv2:boss_bete";
 		BOSS.put("champignon_chef", new Boss("Le Maréchal des Moisissures", "Tout ce qui pousse finit par pourrir à ses pieds", null, "entity.hoglin.angry")); // il sonne lui-meme le rassemblement
-		BOSS.get("champignon_chef").musique = "lemopemodv2:boss_bete";
+		// Musiques : seuls les anciens boss en ont une. Les autres attendent la leur (ne pas recycler celles-ci).
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
 		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";
@@ -98,13 +95,7 @@ public class LemopeBoss {
 		BOSS.get("reinedessquelettes").musique = "lemopemodv2:boss_reine";
 		BOSS.get("empereurdessquelettes").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("grandyeti").musique = "lemopemodv2:boss_yeti";
-		BOSS.get("fenrir").musique = "lemopemodv2:boss_yeti";
-		BOSS.get("taureau_celeste").musique = "lemopemodv2:boss_bete";
-		BOSS.get("golem_ancien").musique = "lemopemodv2:boss_bete";
-		BOSS.get("matriarche").musique = "lemopemodv2:boss_reine";
 		BOSS.put("seigneur_maitre", new Boss("Le Maître", "Il régnait déjà avant Arkhangrad", null, "entity.wither.ambient"));
-		BOSS.get("seigneur_maitre").musique = "lemopemodv2:boss_empereur";
-		BOSS.get("exsangue_premier_ne").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
 	}
 
@@ -139,7 +130,12 @@ public class LemopeBoss {
 		}
 	}
 
-	/** Entree en scene : quand un joueur approche pour la premiere fois. */
+	/** Il vise un joueur, ou un joueur l'a frappe. */
+	private static boolean enCombat(LivingEntity e) {
+		return e instanceof MobEntity && ((MobEntity) e).getAttackTarget() instanceof PlayerEntity || e.getRevengeTarget() instanceof PlayerEntity;
+	}
+
+	/** Entree en scene : au debut du combat, pas avant, pour laisser la surprise. */
 	@SubscribeEvent
 	public static void onBossTick(LivingEvent.LivingUpdateEvent event) {
 		LivingEntity e = event.getEntityLiving();
@@ -158,8 +154,7 @@ public class LemopeBoss {
 			relancerMusique(e, b);
 			return;
 		}
-		List<ServerPlayerEntity> proches = joueursProches(e, 20);
-		if (proches.isEmpty())
+		if (!enCombat(e))
 			return;
 		e.getPersistentData().putBoolean(TAG_INTRO, true);
 		e.getPersistentData().putLong("lemope_musique_fin", e.world.getGameTime() + duree(b));
