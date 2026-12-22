@@ -2292,3 +2292,9 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Kobolds** : une monture sur trois (hors harnais de guerre) est un loup à corne.
 - **Œuf de la Matriarche et cœurs de golem** : le message dit clairement que la nourriture ne sert qu'après la naissance, et dans combien de temps.
 - **Peuple serpent** et grand serpent à sonnette : vrai bruit de sonnette de crotale (`outils/egypte/sonnette_son.py`).
+## Crashs pendant la création du terrain (22 décembre)
+- **Pics du lagon des sirènes** : quand le sommet d'un pic tombait juste au niveau du fond, le calcul donnait un pic infini et le jeu
+  plantait. Un pic fait maintenant toujours au moins 3 blocs de haut.
+- **Plantes carnivores et Colosse saguaro** : en cherchant un sol plat, ils regardaient parfois le morceau de terrain voisin, pas encore
+  créé, et le jeu plantait. Ils ne regardent plus que le leur.
+- **Nouvel essai automatique** « terrain » : un vrai serveur crée du terrain dans tous les biomes de la dimension.

@@ -113,9 +113,12 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 		if (new Random(graine).nextInt(3) != 0)
 			return false;
 		for (int x = -2; x <= 2; x += 2)                                     // un sol a peu pres plat, et du ciel au-dessus
-			for (int z = -2; z <= 2; z += 2)
+			for (int z = -2; z <= 2; z += 2) {
+				if ((p.getX() + x) >> 4 != p.getX() >> 4 || (p.getZ() + z) >> 4 != p.getZ() >> 4)
+					continue;                                               // pendant la creation du terrain, lire le troncon voisin fait planter le jeu
 				if (!monde.isAirBlock(p.add(x, 2, z)) || monde.isAirBlock(p.add(x, -2, z)))
 					return false;
+			}
 		return true;
 	}
 
