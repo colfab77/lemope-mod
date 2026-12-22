@@ -86,3 +86,37 @@ def poutre_axe(m, os, p, d, L, w, h, mat_, a):
     M = [[tx[k], ny[k], d[k]] for k in range(3)]
     m.cube(os, [p[0] - w / 2, p[1] - h / 2, p[2]], [w, h, L], mat_, pivot=list(p), rotation=[round(x, 3) for x in F.euler(M)])
     return [p[k] + d[k] * L * 0.95 for k in range(3)]
+
+
+# matieres de la selle, communes aux quatre dragons
+SELLE = {
+    'selle_cuir': ('tissu', (92, 54, 34), (62, 34, 24), (136, 84, 50)),
+    'selle_drap': ('tissu', (112, 26, 34), (74, 16, 26), (196, 150, 62)),
+    'selle_metal': ('metal', (206, 158, 66), (118, 78, 28), (255, 230, 150)),
+}
+
+
+def selle(m, parent, y, z, l, flanc=0, tombe=16):
+    """Selle a haut dossier posee a la hauteur y, centree en z, dans son propre os (absent du modele sauvage).
+    l = largeur du siege ; flanc = demi-largeur ou pendent les pans du tapis (0 : pas de pans)."""
+    b = 'selle'
+    m.bone(b, parent, [0, y, z])
+    m.cube(b, [-l / 2 - 2, y, z - 12], [l + 4, 1.4, 25], 'selle_drap')
+    m.cube(b, [-l / 2, y + 1.4, z - 10], [l, 3, 20], 'selle_cuir')
+    m.cube(b, [-l / 2 + 2, y + 4.4, z - 7], [l - 4, 1.2, 13], 'selle_cuir')
+    # dossier et pommeau cornus
+    m.cube(b, [-l / 2 + 0.6, y + 4, z + 7], [l - 1.2, 8, 3], 'selle_cuir', pivot=[0, y + 4, z + 8], rotation=[14, 0, 0])
+    m.cube(b, [-2.2, y + 4, z - 11], [4.4, 5.4, 3], 'selle_metal', pivot=[0, y + 4, z - 9], rotation=[-12, 0, 0])
+    for s in (1, -1):
+        m.mirror_group('selle')
+        m.horn(b, P(s, l / 2 - 2.4, y + 10, z + 10), [s * 0.5, 1, 0.5], 8, 2.6, 'selle_metal', parts=3)
+        m.horn(b, P(s, 1.4, y + 8.4, z - 10.5), [s * 0.8, 0.8, -0.3], 5, 2, 'selle_metal', parts=2)
+        # etrier
+        x = max(l / 2 + 1, flanc)
+        if flanc:
+            box(m, b, s, l / 2, y, z - 10, flanc - l / 2 + 1, 1.2, 21, 'selle_drap')
+            box(m, b, s, flanc, y - tombe, z - 10, 1.2, tombe + 1.2, 21, 'selle_drap')
+            m.horn(b, P(s, flanc + 0.6, y - tombe + 1, z), [0, -1, 0], 7, 4, 'selle_metal', parts=2)
+        box(m, b, s, x + 1.4, y - 12, z - 3, 1, 14, 2, 'selle_cuir')
+        box(m, b, s, x + 0.4, y - 15, z - 4.4, 4, 3, 5, 'selle_metal')
+        m.mirror_group(None)

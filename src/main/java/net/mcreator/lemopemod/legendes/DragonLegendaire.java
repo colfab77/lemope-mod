@@ -80,6 +80,11 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	/** Pelage (texture) : 0 = d'origine, 1 a 3 = variantes de couleurs, tire au hasard a l'apparition. */
 	private static final DataParameter<Integer> PELAGE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.VARINT);
 	public static final int PELAGES = 5;
+	/** Nombre de pelages dessines pour ce dragon. */
+	protected int pelages() {
+		return PELAGES;
+	}
+
 	private static final DataParameter<Byte> MODE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BYTE);
 	private static final DataParameter<Byte> COMBAT = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BYTE);
 	private static final DataParameter<Boolean> VOLE = EntityDataManager.createKey(DragonLegendaire.class, DataSerializers.BOOLEAN);
@@ -192,7 +197,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	}
 
 	/** Dessus du premier bloc solide en descendant depuis un peu au-dessus de lui. */
-	private double hauteurSol(double x, double z) {
+	protected double hauteurSol(double x, double z) {
 		BlockPos.Mutable p = new BlockPos.Mutable();
 		int y0 = MathHelper.floor(this.getPosY());
 		for (int y = y0 + 2; y >= y0 - 3; y--) {
@@ -331,7 +336,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	@Nullable
 	public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulty, SpawnReason reason, @Nullable ILivingEntityData data,
 			@Nullable CompoundNBT tag) {
-		this.dataManager.set(PELAGE, this.rand.nextInt(PELAGES));
+		this.dataManager.set(PELAGE, this.rand.nextInt(pelages()));
 		return super.onInitialSpawn(world, difficulty, reason, data, tag);
 	}
 
@@ -377,7 +382,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
 		this.dataManager.set(SELLE, nbt.getBoolean("Selle"));
-		this.dataManager.set(PELAGE, Math.floorMod(nbt.getByte("Pelage"), PELAGES));
+		this.dataManager.set(PELAGE, Math.floorMod(nbt.getByte("Pelage"), pelages()));
 		this.dataManager.set(MODE, nbt.getByte("Mode"));
 		if (nbt.contains("Combat"))
 			this.dataManager.set(COMBAT, nbt.getByte("Combat"));

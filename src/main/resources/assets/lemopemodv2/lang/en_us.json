@@ -765,6 +765,14 @@
   "item.lemopemodv2.dragon_wyverne_spawn_egg": "Œuf d'apparition : Wyverne d'orage",
   "entity.lemopemodv2.dragon_dore": "Dragon de Sable",
   "item.lemopemodv2.dragon_dore_spawn_egg": "Œuf d'apparition : Dragon de Sable",
+  "entity.lemopemodv2.dragon_terre": "Dragon de Terre",
+  "item.lemopemodv2.dragon_terre_spawn_egg": "Œuf d'apparition : Dragon de Terre",
+  "entity.lemopemodv2.dragon_lumiere": "Dragon de Lumière",
+  "item.lemopemodv2.dragon_lumiere_spawn_egg": "Œuf d'apparition : Dragon de Lumière",
+  "entity.lemopemodv2.dragon_fleur": "Dragon Fleur",
+  "item.lemopemodv2.dragon_fleur_spawn_egg": "Œuf d'apparition : Dragon Fleur",
+  "entity.lemopemodv2.tarasque": "Tarasque",
+  "item.lemopemodv2.tarasque_spawn_egg": "Œuf d'apparition : Tarasque",
   "entity.lemopemodv2.dragon_simoun": "Simoun",
   "item.lemopemodv2.dragon_simoun_spawn_egg": "Œuf d'apparition : Simoun",
   "entity.lemopemodv2.fennec_eclaireur": "Fennec éclaireur",
@@ -1643,5 +1651,9 @@
   "entity.lemopemodv2.dragon_nocturn": "Nocturn",
   "item.lemopemodv2.dragon_nocturn_spawn_egg": "Œuf d'apparition : Nocturn, dragon de Sanguina",
   "entity.lemopemodv2.dragon_sombrevol": "Sombrevol",
-  "item.lemopemodv2.dragon_sombrevol_spawn_egg": "Œuf d'apparition : Sombrevol"
+  "item.lemopemodv2.dragon_sombrevol_spawn_egg": "Œuf d'apparition : Sombrevol",
+  "item.lemopemodv2.oeuf_dragon_terre": "Œuf de Dragon de Terre",
+  "item.lemopemodv2.oeuf_dragon_lumiere": "Œuf de Dragon de Lumière",
+  "item.lemopemodv2.oeuf_dragon_fleur": "Œuf de Dragon Fleur",
+  "item.lemopemodv2.oeuf_dragon_tarasque": "Œuf de Tarasque"
 }

@@ -214,3 +214,48 @@ def aile(m, parent, pre, base, taille, couleurs, repos, W=5.0, n_mains=7, n_avan
         rang(n2, bx + LB, LA, n_avant + 1, 2, 12, 13, 14, Pt, 2.0, W)
         rang(n3, bx + LB + LA, LM * 0.66, n_mains - 2, 18, 74, 15, 13, Pt, 2.0, W)
         m.mirror_group(None)
+
+
+def aile_peau(m, parent, pre, base, taille, repos, peau='peau', os_mat='flanc', griffe='corne', doigts=((12, 1.0), (40, 1.06), (68, 0.92), (94, 0.74)), pans=3, e=0.9, bras=1.0):
+    """Aile de chauve-souris (deux cotes), en trois os, construite a plat vers +x : doigts osseux et peau tendue, bord en festons.
+    doigts = [(angle depuis l'axe du bras vers l'arriere, longueur relative)]. repos = rotations des trois os (cote gauche)."""
+    k = taille
+    LB, LA, LD = 20 * k * bras, 26 * k * bras, 50 * k
+    bx, by, bz = base
+    for s in (1, -1):
+        c = 'l' if s > 0 else 'r'
+        n1, n2, n3 = ['%s%d_%s' % (pre, i, c) for i in (1, 2, 3)]
+        r = [[a, s * b, s * g] for a, b, g in repos]
+        m.bone(n1, parent, P(s, bx, by, bz), r[0])
+        m.bone(n2, n1, P(s, bx + LB, by, bz), r[1])
+        m.bone(n3, n2, P(s, bx + LB + LA, by, bz), r[2])
+        m.mirror_group(pre)
+        box(m, n1, s, bx - 2, by - 2.6 * k, bz - 2.6 * k, LB + 3, 5.2 * k, 5.2 * k, os_mat)
+        box(m, n2, s, bx + LB - 2, by - 2 * k, bz - 2.2 * k, LA + 3, 4 * k, 4.4 * k, os_mat)
+        m.horn(n2, P(s, bx + LB, by + k, bz), [-s * 0.3, 0.5, 1], 7 * k, 2.6 * k, griffe, parts=2)
+        m.horn(n3, P(s, bx + LB + LA, by, bz - k), [s * 0.5, 0.4, -1], 11 * k, 3.2 * k, griffe, bend=(s * 0.25, -0.2, 0.1), parts=3)
+        xw = bx + LB + LA
+        # doigts et pans de peau entre eux
+        for i, (a, l) in enumerate(doigts):
+            ar = math.radians(a)
+            m.horn(n3, P(s, xw, by, bz), [s * math.cos(ar), 0.02, math.sin(ar)], LD * l, 2.7 * k, os_mat, bend=(-s * 0.05 * math.sin(ar), -0.03, 0.05), parts=4)
+            if i + 1 == len(doigts):
+                break
+            a2, l2 = doigts[i + 1]
+            for j in range(pans):
+                t = (j + 0.5) / pans
+                am = math.radians(a + (a2 - a) * t)
+                L = LD * (l + (l2 - l) * t) * (0.93 - 0.3 * math.sin(math.pi * t))
+                W = 2 * L * math.tan(math.radians(a2 - a) / pans / 2)
+                d = [s * math.cos(am), -0.02, math.sin(am)]
+                # deux longueurs : la peau s'elargit en s'eloignant du poignet
+                p = poutre(m, n3, P(s, xw, by - 0.3 - 0.12 * (j % 2), bz), d, L * 0.5, W * 0.62, e, peau, 0, 0.98)
+                poutre(m, n3, p, d, L * 0.5, W * 1.04, e, peau, 0)
+        # peau du bras jusqu'au corps
+        fin = LD * doigts[-1][1] * 0.9
+        for os, x0, lg, n, l0, l1 in ((n1, bx, LB, 3, fin * 0.72, fin * 0.66), (n2, bx + LB, LA, 4, fin * 0.68, fin * 0.95)):
+            for i in range(n):
+                t = (i + 0.5) / n
+                L = l0 + (l1 - l0) * t
+                box(m, os, s, x0 + lg * i / n - 0.4, by - 0.75 - 0.12 * (i % 2), bz, lg / n + 0.8, e, L, peau)
+        m.mirror_group(None)

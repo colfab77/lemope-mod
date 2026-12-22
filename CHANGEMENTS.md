@@ -1959,3 +1959,18 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
   - Clic droit sur elle : la fenêtre de ta cité.
   - Si elle disparaît, un clic droit sur l'hôtel de ville la fait revenir. Si l'hôtel de ville est cassé, elle s'en va.
   - On ne peut pas la blesser (sauf en créatif). Œuf dans l'onglet de la Grande Guilde.
+
+## Quatre dragons à pattes (22 décembre)
+
+Très rares, dans la dimension du mod. On les apprivoise, on les selle, on les monte et on les commande comme les autres dragons ;
+vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
+
+- **Dragon de Terre** (terres de sécheresse, cratères volcaniques) : il se dresse et retombe, une vague de terre projette tout devant
+  lui ; sa queue fauche autour de lui. V : *Peau de pierre*. Mange des minerais (diamant, émeraude, lingots, charbon).
+- **Dragon de Lumière** (royaume du Dieu Dragon, sanctuaire verdoyant) : vole, souffle un rayon de soleil terrible pour les
+  morts-vivants, qu'il chasse de lui-même. V : *Aube*, soigne et purifie les alliés. Mange pommes et carottes dorées, pierre lumineuse.
+- **Dragon Fleur** (forêt des pétales, sanctuaire verdoyant) : pollen toxique, tempête de pétales qui soigne ses amis, plane sur ses
+  feuilles (garder Espace en l'air). V : *Floraison*, fait pousser les cultures. Mange miel, baies, fleurs.
+- **Tarasque** (lac de désolation, cratères volcaniques) : elle attaque ceux qui approchent, sauf s'ils tiennent sa nourriture (viande, poisson, pain,
+  pomme dorée). Haleine brûlante, dard venimeux. V : *Carapace*, blesse qui la frappe.
+- **Grands serpents** : leur animation de mort va maintenant jusqu'au bout.
