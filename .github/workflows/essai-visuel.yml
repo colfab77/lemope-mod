@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       sorts:
-        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « livres » pour le grimoire et les guides, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « betes » pour les grandes betes, « lezards » pour le peuple des lézards et l'hydre, « egypte » pour le peuple d'Égypte et le sphinx-scorpion, « pandas » pour le peuple des pandas et le tigre blanc, « gobelins » pour les gobelins, leur camp et leur forêt, « attaques » pour les coups d'un mob de chaque famille"
+        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « livres » pour le grimoire et les guides, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « betes » pour les grandes betes, « lezards » pour le peuple des lézards et l'hydre, « egypte » pour le peuple d'Égypte et le sphinx-scorpion, « pandas » pour le peuple des pandas et le tigre blanc, « plantes » pour les cactus et les plantes carnivores, « exsangues » pour les vampires Exsangues, « grenouilles » pour le peuple des grenouilles et la libellule, « gobelins » pour les gobelins, leur camp et leur forêt, « attaques » pour les coups d'un mob de chaque famille"
         required: false
         default: ''
 

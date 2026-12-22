@@ -17,7 +17,8 @@ public final class GobelinRendu {
 	}
 
 	private static <E extends Gobelin> void caste(EntityType<E> t, String nom, int teintes, float ombre) {
-		RenderingRegistry.registerEntityRenderingHandler(t, m -> new LezardRendu<E>(m, "gobelins", nom, nom, teintes, Gobelin::getVariante, ombre, "tete"));
+		RenderingRegistry.registerEntityRenderingHandler(t, m -> new LezardRendu<E>(m, "gobelins", nom, nom, teintes, Gobelin::getVariante, ombre,
+				new String[]{"tete"}));
 	}
 
 	@SubscribeEvent
