@@ -54,6 +54,20 @@ jobs:
           # la cour d'Arkhangrad : les 7 nobles vampires
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
+          # clan de Noel : les 6 personnages (un golem les attaque : le clan replique), le cadeau piege, le traineau, les cadeaux
+          for c in ['forceload add 60 60 70 70', 'fill 58 119 58 72 119 72 minecraft:stone']:
+              cmd(c)
+          for v in ['pere', 'mere', 'fouettard', 'garde', 'artificier', 'archer', 'cadeau', 'traineau']:
+              cmd('summon lemopemodv2:noel_' + v + ' 65 120 65')
+          cmd('summon minecraft:iron_golem 68 120 65')
+          for t in ['cadeau', 'grand_cadeau']:
+              cmd('loot spawn 65 121 65 loot lemopemodv2:noel/' + t)
+          for v in ['pere', 'garde', 'cadeau']:
+              cmd('loot spawn 65 121 65 loot lemopemodv2:entities/noel_' + v)
+          time.sleep(20)
+          for v in ['pere', 'mere', 'fouettard', 'traineau']:
+              cmd('data get entity @e[type=lemopemodv2:noel_' + v + ',limit=1] Health')
+          cmd('data get entity @e[type=minecraft:iron_golem,limit=1] Health')
           for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
               cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
           time.sleep(5)
