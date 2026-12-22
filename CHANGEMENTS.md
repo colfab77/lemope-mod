@@ -1769,6 +1769,23 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 - Provisoire : l'apparence de la maîtresse de guilde (corps de joueur) et la salle (construite par le code), en attendant
   le personnage et le bâtiment choisis par colfab77.
 
+## Les grands menus refaits (21 décembre)
+- **Nouvel habillage** : cadres ouvragés en métal avec gemmes, plaques de titre, icônes, propres à chaque univers
+  (or et bleu pour la guilde, bronze à griffes pour les dragons, argent lilas pour les papillons, cuivre et rouages
+  pour les compagnons). Image fabriquée par `outils/menus/fabriquer.py`, dessin commun dans `ui/client/Decor.java`.
+- **Bâton du Dompteur, Bâton du Papillonnier et Ligavox** ont maintenant la même présentation : la créature en 3D, sa vie
+  et son état à gauche, les ordres en cartes avec icône à droite, l'explication de la carte survolée en dessous. En bas,
+  une vignette par créature : un clic passe de l'une à l'autre (molette ou flèches du clavier aussi).
+- **Papillons** : le menu montre l'espèce, le bienfait en selle et le pouvoir (touche R). « Sacoches » est grisé s'il
+  n'en porte pas.
+- **Compagnons** : deux onglets, « Ordres » (attitude, ce qu'elle fait en ce moment, tâche à annuler, actions) et
+  « Aptitudes » (points à placer). Jauges de vie et d'expérience.
+- **Tableau des quêtes** : affiches de parchemin clouées sur du bois, avec un sceau de cire de la couleur du rang, l'objet
+  demandé et l'état (en cours, faite, verrouillée). Filtre par rang en haut, progression vers le rang suivant, et
+  l'affiche choisie en grand à droite.
+- La carte d'aventurier et la fenêtre de la cité prennent le même cadre.
+- Essai visuel : `sorts=menus` ouvre et photographie tous ces menus.
+
 ## Retours en jeu sur les créatures (21 décembre)
 - **Volf** : les ailes étaient à l'envers (plumes devant) ; les plumes partent maintenant vers l'arrière.
 - **Loup licorne et Volf** : bien plus gros (loup 1,7 × 2,1 ; Volf 2,2 × 2,4) et **5 pelages** chacun, choisis au hasard
@@ -1794,6 +1811,23 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
   `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.
 
+## La forge des sorts de nécromancie (21 décembre)
+- À l'**autel nécromancien**, nouveau bouton **Forger** : on compose son propre sort avec des **glyphes**, sur 5 cases.
+  Un sort = 1 forme (Orbe, Toucher, Cercle, Soi) + 1 ou 2 effets (Os, Sang, Âme, Malédiction, Chaînes, Relève) + des rites
+  (Puissance, Étendue, Durée, Écho, Fourche, Hâte). L'écran montre le prix en mana, la recharge et ce que fait le sort.
+- Un livre vierge devient un **Grimoire forgé**, avec le nom qu'on lui donne. Il se lie à la roue (touche R) comme les autres.
+  Remis dans la forge, il peut être regravé sans autre livre.
+- **16 glyphes**. Orbe et Os sont connus dès le départ, 10 se fabriquent (cendre d'os, sang de terre, une pièce et un
+  ingrédient), 4 tombent des boss : Chaînes (Reine), Relève (Géant), Écho (Empereur), Fourche (Dragon Squelette).
+  Clic droit pour apprendre un glyphe. Il reste connu après la mort.
+- **Recharge courte** après un sort de ce moteur : une demi-seconde, plus 1 seconde par tranche de 200 mana.
+- Les **6 livres de combat** (malédiction, emprisonnement, armée d'os, drain de vie, zone de dégâts, transmutation) passent
+  par le même moteur, au même prix en mana : cercles runiques, pics d'os, chaînes et rubans de sang à la place des anciens
+  blocs à effet. Ils ne blessent plus le lanceur ni ses invocations. L'armée d'os se bat pour toi (avant, elle attaquait aussi
+  le joueur). Accroupi, la transmutation change toujours le bloc visé.
+- Les squelettes levés par un sort durent 30 secondes (50 avec Durée), 4 au plus, et ne comptent pas dans la limite de 5 invocations.
+- Guide : 5 pages dans le chapitre Nécromancie. Commandes (op) : `/necro glyphes` (tout apprendre), `/necro oublier`.
+
 ## Bébé pingouin retiré (21 décembre)
 - Le bébé pingouin n'apparaît plus : plus d'apparition naturelle, son œuf n'est plus dans l'onglet créatures, et les
   œufs de pingouin font maintenant éclore un **pingouin adulte**. La créature reste déclarée dans le code pour ne pas
@@ -1801,3 +1835,41 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 ## Cercle des offrandes : nouvelle pierre sculptée (retour du 21 décembre)
 
 - La pierre sculptée du cercle éveillé (à la place des briques sculptées) n'a plus la tache sombre du nœud : c'est un panneau de pierre claire sculpté d'une **fougère elfique en relief**, avec un cadre à biseau, quatre clous d'or vieilli et un peu de mousse. Les cercles déjà construits prennent la nouvelle texture tout seuls.
+
+## Aetheria : dromaxe, dragon en vol, parade et veille (retour du 21 décembre)
+
+- **Dromaxe** : viser ton dromaxe (ou une autre monture du mod) au Ligavox en fait sa monture ; elle ne l'attaque plus.
+  Plus généralement, elle ne frappe jamais une de tes créatures (dromaxes, rats, dragons, familiers, invocations), et
+  le Ligavox dit « C'est une de tes créatures » si tu en vises une qui ne se monte pas.
+- **Dragon** : quand elle monte un dragon légendaire et te suit en vol, le dragon passe vraiment en mode vol
+  (animations de vol, il ne retombe plus) et se pose quand vous atterrissez.
+- **Parade** : un coup porté de face a 30 % de chances d'être paré (plus avec la Vivacité) : étincelles, bruit de
+  bouclier, aucun dégât, et riposte immédiate si l'ennemi est au contact. Jamais dans le dos.
+- **Coupe les flèches** : une flèche ou un projectile qui file vers toi près d'elle est tranché en vol.
+- **Veille** : un monstre qui arrive dans ton dos (ou un creeper) est marqué en surbrillance, avec un tintement et
+  son nom dans la barre de message. Elle signale aussi les minerais précieux cachés près d'elle (diamant, émeraude,
+  or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
+  étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
+
+## Armure de givrelithe et Oricron (22 décembre)
+
+- **Armure de givrelithe** : nouveau modèle (acier noir gelé, éclats de glace, fourrure de yéti, heaume à cornes, cape qui se
+  soulève quand on court) et nouvelles icônes. Même protection. Le plastron demande un **cœur du Grand Yéti** au centre.
+- **Oricron** : nouveau minerai rare, sous y 14, pioche en netherite. Oricron brut, lingot et bloc.
+- **Lame et lance d'Oricron** : nouveaux modèles, la lance est bien plus longue en main. Mêmes dégâts. Elles se fabriquent
+  enfin (lingots d'Oricron, émeraude, os) et se réparent au lingot.
+- Les anciens modèles des deux armes sont gardés, visibles en jeu avec `{CustomModelData:1}` à la fin du `/give`. Pour y
+  revenir : `python3 outils/givrelithe_oricron/fabriquer.py --anciennes-armes`.
+- Étiquettes Forge communes (`forge:ingots`, `forge:ores`, `forge:gems`) : elles ne contenaient que le dernier minerai du
+  mod, elles les contiennent maintenant tous.
+
+## Aetheria : elle finit ce qu'elle commence (retour du 22 décembre, « elle décroche très vite »)
+
+- **Plus de va-et-vient entre deux blocs** : avant, après chaque bloc cassé elle rendait la main pendant une seconde
+  et repartait vers toi, puis revenait. Maintenant elle enchaîne directement sur le bloc suivant.
+- **Chantier** : quand elle se met à miner, couper ou récolter parce que tu le fais, elle s'engage à finir la zone
+  (« Je finis cette zone, même si vous partez »), même si tu passes à autre chose. Le chantier dure 2 minutes après
+  son dernier bloc et s'arrête quand la zone est vide (« Zone terminée ») ou si tu pars à plus de 24 blocs.
+- **Elle reprend après une interruption** : un combat, une esquive ou une réparation ne lui fait plus oublier son
+  travail. Elle dit « Je reprends où j'en étais » et y retourne.
+- **Moins distraite** : un bloc entamé passe avant le reste (sauf un danger ou un combat).

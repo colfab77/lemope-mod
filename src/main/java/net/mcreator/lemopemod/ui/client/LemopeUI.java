@@ -129,6 +129,15 @@ public final class LemopeUI extends AbstractGui {
 		ms.pop();
 	}
 
+	/** Raccourcit un texte trop long (« ... » a la fin). */
+	public static String couper(FontRenderer font, String s, int max) {
+		if (font.getStringWidth(s) <= max)
+			return s;
+		while (s.length() > 1 && font.getStringWidth(s + "...") > max)
+			s = s.substring(0, s.length() - 1);
+		return s.trim() + "...";
+	}
+
 	/** Coupe un texte en lignes de largeur maximale donnee. */
 	public static List<String> wrap(FontRenderer font, String s, int maxWidth) {
 		List<String> lines = new ArrayList<>();
