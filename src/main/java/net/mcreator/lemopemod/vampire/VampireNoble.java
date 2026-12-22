@@ -72,8 +72,8 @@ import java.util.ArrayList;
  * Modeles, textures et animations : outils/vampires/fabriquer.py.
  */
 public abstract class VampireNoble extends MonsterEntity implements IAnimatable {
-	public static final String[] NOMS = {"lilispera", "lyssandra", "vermilia", "sanguina", "mordred", "ravena", "maximilien"};
-	public static final int LILISPERA = 0, LYSSANDRA = 1, VERMILIA = 2, SANGUINA = 3, MORDRED = 4, RAVENA = 5, MAXIMILIEN = 6;
+	public static final String[] NOMS = {"lilispera", "lyssandra", "vermilia", "sanguina", "mordred", "ravena", "maximilien", "vladislav", "varlock"};
+	public static final int LILISPERA = 0, LYSSANDRA = 1, VERMILIA = 2, SANGUINA = 3, MORDRED = 4, RAVENA = 5, MAXIMILIEN = 6, VLADISLAV = 7, VARLOCK = 8;
 	static final byte ANIM_SORT = 72, ANIM_SALUT = 76;
 	static final RedstoneParticleData SANG = new RedstoneParticleData(0.62F, 0.02F, 0.08F, 1.6F);
 	private static final String MARQUE_INVOQUE = "lemope_vermilia";
@@ -111,6 +111,10 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 				return "Comte Mordred Noir-de-Nocturn, ministre des Finances sombres";
 			case RAVENA :
 				return "Comtesse Ravena Mortefaille, ministre d'Arkhangrad";
+			case VLADISLAV :
+				return "Vladislav Sombreflamme, ministre des Ombres et des Espions";
+			case VARLOCK :
+				return "Varlock Cœur-de-Nuit, maître vampire";
 			default :
 				return "Maximilien de Bloodworth, chambellan du Royaume vampirique";
 		}
@@ -137,7 +141,13 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 					"Ne te retourne pas trop vite. Je suis peut-être déjà derrière toi."},
 			{"Le chambellan vous souhaite la bienvenue. Restez à votre place.",
 					"Sa Majesté ne reçoit pas aujourd'hui. Revenez à la nuit tombée.",
-					"L'étiquette de la cour est simple : on ne mord pas sans y être invité."}};
+					"L'étiquette de la cour est simple : on ne mord pas sans y être invité."},
+			{"Je sais déjà ce que tu allais me dire. Le Chuchoteur me l'a soufflé.",
+					"Chaque ombre d'Arkhangrad a des oreilles. Les miennes.",
+					"Un secret bien gardé vaut une armée. Un secret vendu en vaut deux."},
+			{"Mon maître m'a appris l'ombre. Ma lame m'a appris le reste.",
+					"Dégaine, ou passe ton chemin.",
+					"Le sang chante sur les runes de mon épée. Veux-tu l'entendre ?"}};
 
 	@Override
 	public IPacket<?> createSpawnPacket() {
@@ -196,7 +206,7 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 	}
 
 	boolean homme() {
-		return qui() == MORDRED || qui() == MAXIMILIEN;
+		return qui() == MORDRED || qui() == MAXIMILIEN || qui() == VLADISLAV || qui() == VARLOCK;
 	}
 
 	// ================================================================== combat
@@ -329,6 +339,41 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 			}
 			case RAVENA : {
 				nuee(sw, cible);
+				break;
+			}
+			case VLADISLAV : {
+				// voile d'ombre : il disparait dans une nuee de chauves-souris, aveugle sa cible et la marque
+				this.addPotionEffect(new EffectInstance(Effects.INVISIBILITY, 80, 0, false, false));
+				this.addPotionEffect(new EffectInstance(Effects.SPEED, 80, 1, false, false));
+				cible.addPotionEffect(new EffectInstance(Effects.BLINDNESS, 80, 0));
+				cible.addPotionEffect(new EffectInstance(Effects.GLOWING, 200, 0));
+				sw.spawnParticle(ParticleTypes.LARGE_SMOKE, this.getPosX(), this.getPosYHeight(0.5), this.getPosZ(), 40, 0.5, 0.9, 0.5, 0.02);
+				for (int i = 0; i < 3; i++) {
+					BatEntity chauve = EntityType.BAT.create(sw);
+					if (chauve != null) {
+						chauve.setLocationAndAngles(this.getPosX(), this.getPosYHeight(0.6), this.getPosZ(), this.rand.nextFloat() * 360F, 0);
+						sw.addEntity(chauve);
+					}
+				}
+				son(SoundEvents.ENTITY_ILLUSIONER_MIRROR_MOVE);
+				break;
+			}
+			case VARLOCK : {
+				// lame de sang : il bondit sur sa cible, l'entaille et boit
+				Vector3d d = cible.getPositionVec().subtract(this.getPositionVec());
+				if (d.lengthSquared() > 9) {
+					Vector3d arrivee = cible.getPositionVec().subtract(d.normalize().scale(1.4));
+					sw.spawnParticle(SANG, this.getPosX(), this.getPosYHeight(0.5), this.getPosZ(), 20, 0.3, 0.6, 0.3, 0.0);
+					this.attemptTeleport(arrivee.x, cible.getPosY(), arrivee.z, false);
+				}
+				if (cible.attackEntityFrom(DamageSource.causeMobDamage(this), 9.0F)) {
+					cible.addPotionEffect(new EffectInstance(Effects.WITHER, 100, 1));
+					this.heal(5.0F);
+				}
+				this.swingArm(Hand.MAIN_HAND);
+				filDeSang(sw, cible);
+				sw.spawnParticle(ParticleTypes.SWEEP_ATTACK, cible.getPosX(), cible.getPosYHeight(0.6), cible.getPosZ(), 3, 0.4, 0.2, 0.4, 0.0);
+				son(SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP);
 				break;
 			}
 			default : {
@@ -474,8 +519,14 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 			c.setAnimation(new AnimationBuilder().addAnimation(this.isAggressive() ? "run" : "walk", EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
-		c.setAnimation(new AnimationBuilder().addAnimation(qui() == LILISPERA ? "idle_ombrelle" : "idle", EDefaultLoopTypes.LOOP));
+		c.setAnimation(new AnimationBuilder().addAnimation(mainsPrises() ? "idle_ombrelle" : "idle", EDefaultLoopTypes.LOOP));
 		return PlayState.CONTINUE;
+	}
+
+	/** Ceux qui tiennent quelque chose (ombrelle, canne, sceptre, parchemin, epee) gardent les bras le long du corps au repos. */
+	private boolean mainsPrises() {
+		int q = qui();
+		return q == LILISPERA || q == MORDRED || q == SANGUINA || q == VLADISLAV || q == VARLOCK;
 	}
 
 	private <E extends IAnimatable> PlayState attaque(AnimationEvent<E> event) {
@@ -518,7 +569,7 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 		return this.factory;
 	}
 
-	// ================================================================== les sept
+	// ================================================================== les neuf
 	public static class Lilispera extends VampireNoble {
 		public Lilispera(EntityType<? extends MonsterEntity> t, World w) {
 			super(t, w);
@@ -593,6 +644,28 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 		@Override
 		public int qui() {
 			return MAXIMILIEN;
+		}
+	}
+
+	public static class Vladislav extends VampireNoble {
+		public Vladislav(EntityType<? extends MonsterEntity> t, World w) {
+			super(t, w);
+		}
+
+		@Override
+		public int qui() {
+			return VLADISLAV;
+		}
+	}
+
+	public static class Varlock extends VampireNoble {
+		public Varlock(EntityType<? extends MonsterEntity> t, World w) {
+			super(t, w);
+		}
+
+		@Override
+		public int qui() {
+			return VARLOCK;
 		}
 	}
 }
