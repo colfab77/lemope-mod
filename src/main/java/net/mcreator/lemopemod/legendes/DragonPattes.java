@@ -17,7 +17,8 @@ import net.minecraft.entity.SpawnReason;
 import java.util.Random;
 
 /**
- * Base des dragons a pattes : dragon de terre, dragon de lumiere, dragon fleur et Tarasque.
+ * Base des dragons a pattes : dragon de terre, dragon de lumiere, dragon fleur, Tarasque, petit dragon nocturne, petit dragon lent,
+ * dragonnet d'epaule ; et des creatures toujours en vol (DragonVolant).
  * Ils partagent le souffle et la frappe du Dragon de Feu (chacun avec ses effets), epousent la pente du terrain,
  * et ont une capacite propre que le cavalier lance avec la touche V. Ils apparaissent seuls, tres rarement.
  * Modeles et animations : outils/serpents/fabriquer_dragons.py.
@@ -56,7 +57,7 @@ public abstract class DragonPattes extends DragonFeu {
 	/** Une chance sur huit, sous le ciel, sur un sol solide, et jamais deux dragons sauvages dans le meme coin. */
 	public static <T extends DragonPattes> boolean peutApparaitre(EntityType<T> type, IServerWorld world, SpawnReason raison, BlockPos pos, Random rand) {
 		return rand.nextInt(8) == 0 && world.getBlockState(pos.down()).getMaterial().isSolid() && world.canSeeSky(pos)
-				&& world.getEntitiesWithinAABB(DragonPattes.class, new AxisAlignedBB(pos).grow(96)).isEmpty();
+				&& world.getEntitiesWithinAABB(DragonPattes.class, new AxisAlignedBB(pos).grow(96), d -> !d.isTamed()).isEmpty();
 	}
 
 	@Override
