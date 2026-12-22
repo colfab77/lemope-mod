@@ -87,6 +87,14 @@ public final class EssaiVisuel {
 			log("essai visuel des pandas");
 			return;
 		}
+		if ("geants".equals(liste)) {
+			// les geants vikings et les trolls
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.geants.EssaiGeants.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des geants");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);

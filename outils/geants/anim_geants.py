@@ -136,9 +136,9 @@ def gifle(L, T):
     return coup(L, {0: {}, T * 0.6: c(-34, 66, 48, 26, -6), T * 0.82: c(-38, 70, 52, 28, -10), T: c(26, 66, -14, 4, -22), T + 0.16: c(34, 56, -24, 10, -14), L: {}})
 
 
-def cri(L):
+def cri(L, ecart=46):
     c = lambda q: {'torse': (12, 0, 0), 'cou': (12, 0, 0), 'cou2': (12, 0, 0), 'tete': (12, 0, q), 'tete2': (12, 0, -q), 'machoire': (-32, 0, 0), 'machoire2': (-32, 0, 0), 'bras_l': (26, 0, 56), 'avbras_l': (24, 0, 0),
-                   'bras_r': (12, 0, -46), 'avbras_r': (4, 0, 0), 'arme': (4, 0, 58), 'cape': (-14, 0, 0), 'natte': (-14, 0, 0)}
+                   'bras_r': (12, 0, -ecart), 'avbras_r': (4, 0, 0), 'arme': (4, 0, ecart + 12), 'cape': (-14, 0, 0), 'natte': (-14, 0, 0)}
     return coup(L, {0: {}, 0.3: {'torse': (-12, 0, 0), 'cou': (-6, 0, 0), 'cou2': (-6, 0, 0), 'arme': (-6, 0, 0)}, 0.6: c(0), 0.75: c(4), 0.9: c(-4), 1.05: c(4), 1.2: c(-4), 1.35: c(0), L: {}})
 
 
@@ -190,16 +190,16 @@ def toutes(nom, e, m):
     A['idle'] = a(8.0, True, dict(respire, **accessoires(8, 0.6, 2)), e)
     p = -4 if troll else -3
     A['walk'] = a(L, True, dict(pas(L, 22, 16, p, lourd), **accessoires(L, 1.0, 1, 6)), e)
-    A['sprint'] = a(L * 0.62, True, dict(pas(L * 0.62, 32, 30, p - 9, lourd), **accessoires(L * 0.62, 1.4, 1, 18)), e)
+    A['sprint'] = a(L * 0.78, True, dict(pas(L * 0.78, 32, 30, p - 9, lourd), **accessoires(L * 0.78, 1.4, 1, 18)), e)
     A['frappe'] = a(1.3, False, frappe(1.3, 0.6), e)
     A['balaye'] = a(1.3, False, balaye(1.3, 0.6), e)
     A['seisme'] = a(1.8, False, seisme(1.8, 0.9), e)
     A['gifle'] = a(0.95, False, gifle(0.95, 0.45), e)
-    A['cri'] = a(1.6, False, cri(1.6), e)
+    A['cri'] = a(1.6, False, cri(1.6, 10 if nom == 'marais' else 46), e)
     A['death'] = a(2.2, 'hold', mort(-1 if troll else 1), e)
     if nom == 'guerriere':
         A['estoc'] = a(1.1, False, estoc(1.1, 0.5), e)
-        A['garde'] = a(2.0, True, dict(pas(2.0, 14, 0, -6, 0.6), **dict(accessoires(2.0, 0.8, 1, 4), bras={'rot': (28, 0, -10), 'rot_r': (-8, 0, 0)}, avbras={'rot': (-10, 0, 0), 'rot_r': (6, 0, 0)}, arme={'rot': (-22, 0, 0)})), e)
+        A['garde'] = a(2.0, True, dict(pas(2.0, 0, 0, -6, 0.5), **dict(accessoires(2.0, 0.8, 1, 4), bras={'rot': (28, 0, -10), 'rot_r': (-8, 0, 0)}, avbras={'rot': (-10, 0, 0), 'rot_r': (6, 0, 0)}, arme={'rot': (-22, 0, 0)})), e)
     if troll:                                                         # la statue : une grimace figee, tournee vers le ciel
         fige = coup(1.0, {0: {'torse': (6, 0, 0), 'cou': (10, 12, 0), 'cou2': (8, -14, 0), 'machoire': (-20, 0, 0), 'machoire2': (-20, 0, 0), 'bras_l': (40, 0, 46), 'avbras_l': (24, 0, 0), 'arme': (-4, 0, 0),
                               'cuisse_l': (6, 0, 0), 'queue': (10, 10, 0)}})
