@@ -2066,3 +2066,9 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
   « Reprendre ma lecture », et une étoile sur les chapitres nouveaux ou agrandis.
 - Les chapitres **« Autres terres » et « Élémentaires »** (39 pages) existaient mais ne s'ouvraient nulle part : ils sont dans le guide.
 - **Prévu pour grandir** : un élément, un sort, un chapitre ou une rubrique de plus s'affiche tout seul (voir `CLAUDE.md`).
+
+## Roues des sorts refaites (22 décembre)
+
+- **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
+  Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
+- **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.

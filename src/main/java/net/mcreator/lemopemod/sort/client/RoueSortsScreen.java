@@ -12,6 +12,8 @@ import net.minecraft.client.util.InputMappings;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.ui.client.RoueDecor;
+import net.mcreator.lemopemod.ui.client.Livre;
 import net.mcreator.lemopemod.sort.RoueSorts;
 
 /**
@@ -20,7 +22,7 @@ import net.mcreator.lemopemod.sort.RoueSorts;
  */
 @OnlyIn(Dist.CLIENT)
 public class RoueSortsScreen extends Screen {
-	private static final int OR = 0xFFE8B23A, SANG = 0xFF7A0A12, NOIR = 0xE0100608, BORD = 0xFF3A0A0E;
+	private static final int OR = 0xFFE8B23A, SANG = 0xFFC01A24;
 	private static final String[] ICONES = {null, "livre_squelette_t1", "livre_squelette_t2", "livre_squelette_t3", "livre_dragon_squelettique",
 			"livre_monture_squelettique", "livre_char_squelettique", "livre_loup_squelettique", "livre_fermier_squelettique",
 			"livre_chest_squelettique", "livre_sort_malediction_squelettique", "livre_sort_emprisonement_squelettique",
@@ -41,6 +43,8 @@ public class RoueSortsScreen extends Screen {
 	@Override
 	public void tick() {
 		Minecraft mc = Minecraft.getInstance();
+		if (System.getProperty("lemope.essai.sorts") != null)
+			return; // essai visuel : personne ne tient la touche
 		if (RoueSortsClient.touche == null || !InputMappings.isKeyDown(mc.getMainWindow().getHandle(),
 				RoueSortsClient.touche.getKey().getKeyCode()))
 			choisir();
@@ -60,7 +64,7 @@ public class RoueSortsScreen extends Screen {
 
 	@Override
 	public void render(MatrixStack ms, int mx, int my, float pt) {
-		int cx = width / 2, cy = height / 2, r = 58, t = 22;
+		int cx = width / 2, cy = height / 2 - 6, r = 62, t = 42;
 		double dx = mx - cx, dy = my - cy;
 		vise = -1;
 		if (dx * dx + dy * dy > 15 * 15) {
@@ -69,44 +73,47 @@ public class RoueSortsScreen extends Screen {
 			else
 				vise = dy > 0 ? 2 : 0;
 		}
-		// voile sombre et cercle central
 		fill(ms, 0, 0, width, height, 0x60000000);
-		cadre(ms, cx - 16, cy - 16, 32, 32, false);
+		RoueDecor.fond(ms, cx, cy, 70, SANG);
+		if (vise >= 0)
+			RoueDecor.aiguille(ms, cx, cy, 14, r - 26, vise * Math.PI / 2, SANG);
 		for (int i = 0; i < RoueSorts.TAILLE; i++) {
 			int x = cx + DIR[i][0] * r, y = cy + DIR[i][1] * r;
-			boolean sel = i == vise, act = i == RoueSortsClient.actif;
-			cadre(ms, x - t, y - t, t * 2, t * 2, sel);
-			if (act)
-				fill(ms, x - t + 3, y + t - 5, x + t - 3, y + t - 3, OR);
-			int id = RoueSortsClient.roue[i];
-			String tex = id >= RoueSorts.FORGE ? "livre_forge" : id > 0 && id < ICONES.length ? ICONES[id] : null;
-			if (tex != null) {
-				RenderSystem.color4f(1, 1, 1, 1);
-				minecraft.getTextureManager().bindTexture(new ResourceLocation("lemopemodv2", "textures/screens/" + tex + ".png"));
-				blit(ms, x - 12, y - 14, 0, 0, 24, 24, 24, 24);
-				if (id >= RoueSorts.FORGE && RoueSortsClient.forges[i] != null)
-					glyphe(ms, RoueSortsClient.forges[i], x + 2, y);
-			}
+			boolean sel = i == vise;
+			int g = sel ? t + 6 : t, ic = g - 14;
+			RoueDecor.emplacement(ms, x, y, g, sel, i == RoueSortsClient.actif, SANG);
+			dessin(ms, i, x, y, ic);
+			// le nom : au-dessus, en dessous, ou sur le côté de la case
 			String nom = RoueSortsClient.nom(i);
-			int ny = DIR[i][1] > 0 ? y + t + 4 : DIR[i][1] < 0 ? y - t - 12 : y + t + 4;
-			drawCenteredString(ms, font, (sel ? "§6§l" : "§7") + nom, x, ny, 0xFFFFFF);
+			int couleur = sel ? OR : 0xFFB8A8A0, large = 110, l = Math.min(large, font.getStringWidth(nom));
+			int nx = DIR[i][0] == 0 ? x : x + DIR[i][0] * (g / 2 + 6 + l / 2);
+			int ny = DIR[i][1] == 0 ? y - 4 : DIR[i][1] < 0 ? y - g / 2 - 15 : y + g / 2 + 5;
+			Livre.centre(ms, font, nom, nx, ny, 1F, large, couleur);
 		}
-		String centre = vise >= 0 ? RoueSortsClient.nom(vise) : "Sort " + (RoueSortsClient.actif + 1);
-		drawCenteredString(ms, font, "§4§l✦", cx, cy - 4, 0xFFFFFF);
-		drawCenteredString(ms, font, "§6" + centre, cx, cy + r + t + 18, 0xFFFFFF);
-		drawCenteredString(ms, font, "§8Vise un sort et relâche R. Emplacement vide : lie un livre à l'autel.", cx, height - 30, 0xFFFFFF);
+		int c = vise >= 0 ? vise : RoueSortsClient.actif;
+		RoueDecor.centre(ms, cx, cy, 34);
+		dessin(ms, c, cx, cy, 16);
+		drawCenteredString(ms, font, "§7Vise un sort et relâche R. Case vide : lie un livre à l'autel.", cx, height - 14, 0xFFFFFF);
 		super.render(ms, mx, my, pt);
+	}
+
+	/** Le livre d'une case (rien si elle est vide), centré en x, y. */
+	private void dessin(MatrixStack ms, int i, int x, int y, int taille) {
+		int id = RoueSortsClient.roue[i];
+		String tex = id >= RoueSorts.FORGE ? "livre_forge" : id > 0 && id < ICONES.length ? ICONES[id] : null;
+		if (tex == null)
+			return;
+		RenderSystem.enableBlend();
+		RenderSystem.color4f(1, 1, 1, 1);
+		minecraft.getTextureManager().bindTexture(new ResourceLocation("lemopemodv2", "textures/screens/" + tex + ".png"));
+		blit(ms, x - taille / 2, y - taille / 2, 0, 0, taille, taille, taille, taille);
+		if (id >= RoueSorts.FORGE && RoueSortsClient.forges[i] != null && taille > 20)
+			glyphe(ms, RoueSortsClient.forges[i], x + taille / 2 - 10, y + taille / 2 - 10);
 	}
 
 	/** Le premier effet d'un sort forgé, en petit sur son livre. */
 	private void glyphe(MatrixStack ms, net.mcreator.lemopemod.sort.forge.Recette r, int x, int y) {
 		minecraft.getTextureManager().bindTexture(new ResourceLocation("lemopemodv2", "textures/items/" + r.effet(0).objet() + ".png"));
 		blit(ms, x, y, 0, 0, 12, 12, 12, 12);
-	}
-
-	private void cadre(MatrixStack ms, int x, int y, int w, int h, boolean sel) {
-		fill(ms, x - 1, y - 1, x + w + 1, y + h + 1, sel ? OR : BORD);
-		fill(ms, x, y, x + w, y + h, sel ? SANG : NOIR);
-		fill(ms, x + 1, y + 1, x + w - 1, y + 2, sel ? OR : SANG);
 	}
 }
