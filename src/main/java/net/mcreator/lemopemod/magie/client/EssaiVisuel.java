@@ -58,6 +58,8 @@ public final class EssaiVisuel {
 		if ("dragons".equals(liste)) {
 			// essai des dragons a pattes et des grands serpents (poses, pouvoirs, monture) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiDragons.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
 			log("essai visuel des dragons");
 			return;
 		}
