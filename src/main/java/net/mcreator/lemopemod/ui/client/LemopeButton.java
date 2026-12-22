@@ -72,12 +72,14 @@ public class LemopeButton extends Button {
 			txt = 0xFF8A8A8A;
 			edge = 0xFF333333;
 		}
-		LemopeUI.rect(ms, x, y, width, height, edge);
-		LemopeUI.rect(ms, x + 1, y + 1, width - 2, height - 2, bg);
-		if (style != Style.SECONDAIRE && style != Style.ONGLET)
-			LemopeUI.rect(ms, x + 1, y + height - 3, width - 2, 2, shade);
+		boolean plein = style != Style.SECONDAIRE && style != Style.ONGLET;
+		Decor.plaque(ms, x, y, width, height, plein && this.active ? LemopeUI.mix(bg, 0xFFFFFFFF, hover ? 0.6f : 0.3f) : edge,
+				plein ? LemopeUI.mix(bg, 0xFFFFFFFF, 0.1f) : bg, shade);
 		String label = getMessage().getString();
-		int ty = y + (height - 8) / 2 + (style == Style.SECONDAIRE || style == Style.ONGLET ? 0 : -1) + (this.active && hover ? 0 : 0);
-		font.drawString(ms, label, x + (width - font.getStringWidth(label)) / 2f, ty, txt);
+		int ty = y + (height - 8) / 2;
+		if (font.getStringWidth(label) > width - 6) // trop long : en petit
+			LemopeUI.smallCentered(ms, font, label, x + width / 2, ty + 1, txt);
+		else
+			font.drawString(ms, label, x + (width - font.getStringWidth(label)) / 2f, ty, txt);
 	}
 }

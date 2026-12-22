@@ -86,6 +86,14 @@ final class QueteRendu {
 		return yy - y;
 	}
 
+	/** Un texte de couleur : clair et ombre sur fond sombre, fonce et net sur fond clair. */
+	static void vif(MatrixStack ms, FontRenderer font, String s, int x, int y, int surSombre, int surClair, Theme t) {
+		if (t == Theme.TORTUES || t == Theme.PARCHEMIN)
+			font.drawString(ms, s, x, y, surClair);
+		else
+			font.drawStringWithShadow(ms, s, x, y, surSombre);
+	}
+
 	/** Icones des objets donnes, puis l'experience et la reputation. */
 	static void recompenses(MatrixStack ms, FontRenderer font, ItemRenderer items, CompoundNBT q, int x, int y, Theme t, int mx, int my) {
 		ListNBT l = q.getList("recomp", 10);
@@ -105,12 +113,12 @@ final class QueteRendu {
 		int ty = y + 5;
 		if (q.getInt("xp") > 0) {
 			String s = "+" + q.getInt("xp") + " XP";
-			font.drawStringWithShadow(ms, s, xx + 2, ty, 0xFF9CFF5A);
+			vif(ms, font, s, xx + 2, ty, 0xFF9CFF5A, 0xFF3A7A1C, t);
 			xx += font.getStringWidth(s) + 8;
 		}
 		if (q.getDouble("rep") > 0) {
 			String s = "+" + (long) q.getDouble("rep") + " réputation";
-			font.drawStringWithShadow(ms, s, xx + 2, ty, Theme.OR_CLAIR);
+			vif(ms, font, s, xx + 2, ty, Theme.OR_CLAIR, 0xFF8A5A00, t);
 		}
 	}
 }

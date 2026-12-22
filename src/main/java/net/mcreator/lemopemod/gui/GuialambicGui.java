@@ -37,7 +37,7 @@ public class GuialambicGui extends Lemopemodv2ModElements.ModElement {
 			slot(1, 25, 52);
 			output(2, 101, 35);
 			output(3, 125, 35);
-			playerInventory(inv, 11, 102);
+			playerInventory(inv, 11, 110);
 		}
 
 		@Override

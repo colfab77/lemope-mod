@@ -29,13 +29,13 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 /** Ecran du commerce des tortues : onglets, cartes d'offres cliquables, bourse et surtaxe. */
 @OnlyIn(Dist.CLIENT)
 public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiContainerMod> {
-	private static final int COLS = 3, CW = 78, CH = 22, GX = 7, GY = 34, PAS_X = 82, PAS_Y = 24;
+	private static final int COLS = 3, CW = 78, CH = 21, GX = 7, GY = 32, PAS_X = 82, PAS_Y = 22;
 	private int onglet = 0;
 	private LemopeButton[] onglets;
 
 	public TortueCommerceScreen(TortueCommerceGui.GuiContainerMod container, PlayerInventory inventory, ITextComponent text) {
 		super(container, inventory, text, Theme.TORTUES, container.boutique == TortueCommerce.REINE ? "La Reine des Tortues" : "Marchand tortue",
-				256, 244);
+				256, 226);
 	}
 
 	private int nbOnglets() {
@@ -107,8 +107,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 			TortueCommerce.Offre o = list.get(i);
 			int cx = guiLeft + GX + (i % COLS) * PAS_X, cy = guiTop + GY + (i / COLS) * PAS_Y;
 			boolean ok = abordable(o);
-			LemopeUI.rect(ms, cx, cy, CW, CH, i == hover && ok ? theme.accent : theme.slotEdge);
-			LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, theme.slotBg);
+			LemopeUI.carte(ms, cx, cy, CW, CH, i == hover && ok ? theme.accent : theme.slotEdge, theme);
 			int ac = ok ? theme.accent : theme.muted;
 			LemopeUI.rect(ms, cx + 30, cy + 10, 15, 2, ac);
 			LemopeUI.rect(ms, cx + 43, cy + 8, 2, 6, ac);
@@ -122,9 +121,9 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 		Item[] monnaies = {PiecetortueItem.block, PiecedelareinetortueItem.block, Items.EMERALD};
 		int bx = guiLeft + 70;
 		for (Item m : monnaies) {
-			itemRenderer.renderItemAndEffectIntoGUI(new ItemStack(m), bx, guiTop + 222);
+			itemRenderer.renderItemAndEffectIntoGUI(new ItemStack(m), bx, guiTop + 204);
 			String n = String.valueOf(TortueCommerce.compter(playerInventory.player, m));
-			font.drawString(ms, n, bx + 18, guiTop + 226, theme.text);
+			font.drawString(ms, n, bx + 18, guiTop + 208, theme.text);
 			bx += 26 + font.getStringWidth(n);
 		}
 	}
@@ -136,7 +135,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 		for (int i = 0; i < list.size(); i++) {
 			if (!abordable(list.get(i))) {
 				int cx = GX + (i % COLS) * PAS_X, cy = GY + (i / COLS) * PAS_Y;
-				LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, 0x88E8DCB6);
+				LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, 0x60E8DCB6);
 			}
 		}
 		int sur = container.surtaxe;
@@ -147,9 +146,9 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 			info = "La tribu se méfie de toi : +" + sur + " pièce(s) sur chaque prix.";
 		else
 			info = "Pièces tortue : le marché. Pièces de la Reine : ses trésors.";
-		LemopeUI.small(ms, font, info, 8, 205, sur > 0 || !permis() ? theme.accent : theme.muted);
-		LemopeUI.text(ms, font, "Ta bourse :", 8, 226, theme.muted);
-		LemopeUI.rect(ms, 7, 216, 242, 1, theme.slotEdge);
+		LemopeUI.small(ms, font, info, 8, 189, sur > 0 || !permis() ? theme.accent : theme.muted);
+		LemopeUI.text(ms, font, "Ta bourse :", 8, 208, theme.muted);
+		LemopeUI.rect(ms, 7, 199, 242, 1, theme.slotEdge);
 	}
 
 	@Override

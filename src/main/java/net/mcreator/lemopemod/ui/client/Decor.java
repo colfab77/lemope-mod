@@ -24,6 +24,12 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 @OnlyIn(Dist.CLIENT)
 public final class Decor {
 	private static final ResourceLocation PLANCHE = new ResourceLocation("lemopemodv2:textures/screens/menus.png");
+	/** Les cadres des autres univers. */
+	private static final ResourceLocation PLANCHE2 = new ResourceLocation("lemopemodv2:textures/screens/menus2.png");
+	private static ResourceLocation courante = PLANCHE;
+	/** Ordre des cadres sur les planches (4 sur la premiere, les autres sur la seconde). */
+	private static final Theme[] CADRES = {Theme.GUILDE, Theme.DRAGON, Theme.PAPILLON, Theme.COMPAGNON, Theme.NECROMANCIE, Theme.TORTUES, Theme.ALCHIMIE,
+			Theme.DESERT, Theme.VIDE, Theme.FORGE, Theme.HERBIER};
 
 	/** Les icones de la planche, dans l'ordre ou l'outil les dessine. */
 	public enum Icone {
@@ -34,16 +40,25 @@ public final class Decor {
 	private Decor() {
 	}
 
-	/** Colonne du cadre de cet univers sur la planche. */
-	private static int colonne(Theme t) {
-		return t == Theme.DRAGON ? 1 : t == Theme.PAPILLON ? 2 : t == Theme.COMPAGNON ? 3 : 0;
+	/** Place du cadre de cet univers sur sa planche {colonne, haut} ; choisit la planche (a remettre avec {@link #fini}). */
+	private static int[] place(Theme t) {
+		int k = 0;
+		for (int i = 0; i < CADRES.length; i++)
+			if (CADRES[i] == t)
+				k = i;
+		courante = k < 4 ? PLANCHE : PLANCHE2;
+		return k < 4 ? new int[]{k, 0} : new int[]{(k - 4) % 4, (k - 4) / 4 * 120};
+	}
+
+	private static void fini() {
+		courante = PLANCHE;
 	}
 
 	/** Un morceau de la planche, etire a w x h et teinte (couleur 0xAARRGGBB). */
 	private static void morceau(MatrixStack ms, int x, int y, int w, int h, int u, int v, int uw, int vh, int couleur) {
 		if (w <= 0 || h <= 0)
 			return;
-		Minecraft.getInstance().getTextureManager().bindTexture(PLANCHE);
+		Minecraft.getInstance().getTextureManager().bindTexture(courante);
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
 		RenderSystem.color4f(((couleur >> 16) & 255) / 255f, ((couleur >> 8) & 255) / 255f, (couleur & 255) / 255f, (couleur >>> 24) / 255f);
@@ -75,25 +90,43 @@ public final class Decor {
 
 	/** Le grand cadre ouvrage d'un menu. Les coins debordent de 6 pixels autour du rectangle. */
 	public static void cadre(MatrixStack ms, int x, int y, int w, int h, Theme t) {
-		int k = colonne(t);
+		int[] k = place(t);
 		// ombre portee
 		for (int i = 3; i > 0; i--)
 			LemopeUI.rect(ms, x - i, y - i + 2, w + 2 * i, h + 2 * i, 0x22000000);
 		LemopeUI.gradient(ms, x + 2, y + 2, w - 4, h - 4, t.bgTop, t.bgBottom);
-		motif(ms, x + 3, y + 3, w - 6, h - 6, k * 32, 88, 32, 32, (t.frame & 0x00FFFFFF) | 0x12000000);
+		motif(ms, x + 3, y + 3, w - 6, h - 6, k[0] * (courante == PLANCHE ? 32 : 64), k[1] + 88, 32, 32, (t.frame & 0x00FFFFFF) | 0x12000000);
 		// lueur en haut de la fenetre
 		LemopeUI.gradient(ms, x + 3, y + 3, w - 6, 34, (t.accent & 0x00FFFFFF) | 0x26000000, t.accent & 0x00FFFFFF);
-		neuf(ms, x - 6, y - 6, w + 12, h + 12, k * 64, 0, 64, 28, false, 0xFFFFFFFF);
+		neuf(ms, x - 6, y - 6, w + 12, h + 12, k[0] * 64, k[1], 64, 28, false, 0xFFFFFFFF);
+		fini();
 	}
 
 	/** La plaque de titre, a cheval sur le haut du cadre (y = haut du cadre). */
 	public static void titre(MatrixStack ms, FontRenderer font, int cx, int y, String texte, Theme t) {
-		int u = colonne(t) * 64;
+		int[] k = place(t);
+		int u = k[0] * 64, v = k[1] + 64;
 		int w = Math.max(96, font.getStringWidth(texte) + 40), x = cx - w / 2, py = y - 11;
-		morceau(ms, x, py, 24, 24, u, 64, 24, 24, 0xFFFFFFFF);
-		morceau(ms, x + 24, py, w - 48, 24, u + 24, 64, 16, 24, 0xFFFFFFFF);
-		morceau(ms, x + w - 24, py, 24, 24, u + 40, 64, 24, 24, 0xFFFFFFFF);
-		font.drawStringWithShadow(ms, texte, cx - font.getStringWidth(texte) / 2f, py + 8, t == Theme.GUILDE ? Theme.OR_CLAIR : t.plateText);
+		morceau(ms, x, py, 24, 24, u, v, 24, 24, 0xFFFFFFFF);
+		morceau(ms, x + 24, py, w - 48, 24, u + 24, v, 16, 24, 0xFFFFFFFF);
+		morceau(ms, x + w - 24, py, 24, 24, u + 40, v, 24, 24, 0xFFFFFFFF);
+		fini();
+		font.drawStringWithShadow(ms, texte, cx - font.getStringWidth(texte) / 2f, py + 8, couleurTitre(t));
+	}
+
+	/** Le coeur des plaques est sombre : le texte doit etre clair. */
+	private static int couleurTitre(Theme t) {
+		switch (t) {
+			case GUILDE :
+			case NECROMANCIE :
+				return Theme.OR_CLAIR;
+			case ALCHIMIE :
+			case DESERT :
+			case FORGE :
+				return t.text;
+			default :
+				return t.plateText;
+		}
 	}
 
 	/** Un titre de rubrique : icone, mot, et un filet qui s'efface vers la droite. */

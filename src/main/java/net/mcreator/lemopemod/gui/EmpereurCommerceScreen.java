@@ -94,8 +94,7 @@ public class EmpereurCommerceScreen<M extends EmpereurCommerce.Menu> extends Lem
 			EmpereurCommerce.Offre o = list.get(i);
 			int cx = guiLeft + GX + (i % COLS) * PAS_X, cy = guiTop + GY + (i / COLS) * PAS_Y;
 			boolean ok = abordable(o);
-			LemopeUI.rect(ms, cx, cy, CW, CH, i == hover && ok ? theme.accent : theme.slotEdge);
-			LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, theme.slotBg);
+			LemopeUI.carte(ms, cx, cy, CW, CH, i == hover && ok ? theme.accent : theme.slotEdge, theme);
 			// fleche
 			int ac = ok ? theme.accent : 0xFF490000;
 			LemopeUI.rect(ms, cx + 30, cy + 10, 15, 2, ac);
@@ -125,7 +124,7 @@ public class EmpereurCommerceScreen<M extends EmpereurCommerce.Menu> extends Lem
 		for (int i = 0; i < list.size(); i++) {
 			if (!abordable(list.get(i))) {
 				int cx = GX + (i % COLS) * PAS_X, cy = GY + (i / COLS) * PAS_Y;
-				LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, 0x990A0405);
+				LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, 0x500A0405);
 			}
 		}
 		LemopeUI.text(ms, font, "Ta bourse :", 40, 186, theme.muted);

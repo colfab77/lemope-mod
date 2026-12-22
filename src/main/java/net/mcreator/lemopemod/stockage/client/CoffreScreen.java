@@ -22,6 +22,6 @@ public class CoffreScreen extends LemopeScreen<Stockage.CoffreMenu> {
 
 	@Override
 	protected void addWidgets() {
-		button(0, xSize - 46, 3, 40, 12, "Trier", LemopeButton.Style.SECONDAIRE);
+		button(0, container.playerInvX + 119, container.playerInvY - 13, 42, 11, "Trier", LemopeButton.Style.SECONDAIRE);
 	}
 }

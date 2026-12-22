@@ -2014,3 +2014,16 @@ vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
   bêtes…), l'animation de marche ou de repos écrasait celle de l'attaque. Les coups se voient maintenant en entier.
 - Un mob qui meurt ne rejoue plus son attaque.
 - Essai visuel : `essai-visuel.yml` avec `sorts=attaques` (22 mobs filmés en train de frapper).
+
+## Toutes les autres fenêtres remises au goût du jour (retour du 22 décembre)
+
+- **Sept nouveaux cadres ouvragés**, un par univers : nécromancie (os et or), tortues (jade), alchimie (cuivre), fennecs (laiton),
+  Vide (nuit étoilée), Forge-Noire (bronze) et herboristerie (feuillage). Boutiques, coffres, alambics, ruche, fumoir, enclume,
+  autels, pierres du Vide, journal de quêtes, dialogues et herbier les utilisent.
+- **Menus des invocations refaits** : la créature en 3D, les cinq ordres en cartes avec leur explication, et pour la troupe
+  des cartes à cocher. « Renvoyer » demande une confirmation.
+- **L'inventaire** prend la couleur de la fenêtre au lieu d'un bloc gris.
+- **Coffres d'or et de mithril** : plus larges et moins hauts, ils dépassaient de l'écran. Leur contenu ne bouge pas.
+- **Plan du champ** et **marché des tortues** : plus compacts, le titre n'est plus coupé.
+- Textes qui se chevauchaient corrigés (alambic, marchand fennec), offres trop chères plus lisibles.
+- **Journal de quêtes** : les onglets ne cachent plus le titre de la quête, et les récompenses se lisent sur fond clair.

@@ -72,7 +72,7 @@ public class AlambicScreen extends LemopeScreen<Apiculture.AlambicMenu> {
 		LemopeUI.small(ms, font, nom == null ? "Cuve vide" : "Essence de", 134, 22, theme.muted);
 		if (nom != null)
 			LemopeUI.small(ms, font, nom.toLowerCase(), 134, 30, Recettes.COULEURS_ESSENCES[idx]);
-		LemopeUI.small(ms, font, doses + "/" + AlambicHerboristeBlock.MAX + " doses", 134, 40, theme.text);
+		LemopeUI.small(ms, font, doses + "/" + AlambicHerboristeBlock.MAX, 134, 40, theme.text);
 		boolean chaud = d(2) == 1;
 		LemopeUI.smallCentered(ms, font, chaud ? "Chauffé" : "Pas de feu", 39, 66, chaud ? 0xFFFFB84D : 0xFFFF5A5A);
 		if (!chaud)

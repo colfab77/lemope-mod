@@ -52,7 +52,11 @@ public class GuiaffichagerecompencetortueGuiWindow extends LemopeScreen<Guiaffic
 		for (int rang = 0; rang < 6; rang++) {
 			int x = carteX(rang), y = carteY(rang);
 			boolean atteint = rang <= r;
-			LemopeUI.text(ms, font, ReputationTortue.RANGS[rang], x + 27, y + 6, atteint ? theme.text : 0xFF6B5D3B);
+			String nom = ReputationTortue.RANGS[rang];
+			if (font.getStringWidth(nom) > 82)
+				LemopeUI.small(ms, font, nom, x + 27, y + 7, atteint ? theme.text : 0xFF6B5D3B);
+			else
+				LemopeUI.text(ms, font, nom, x + 27, y + 6, atteint ? theme.text : 0xFF6B5D3B);
 			boolean max = rang == r && r == ReputationTortue.SEUILS.length - 1;
 			String sous = ReputationTortue.format(ReputationTortue.SEUILS[rang]) + " pts"
 					+ (max ? " · rang maximum !" : rang == r ? " · ton rang" : atteint ? " · obtenu" : "");

@@ -155,7 +155,7 @@ public class HerbierScreen extends Screen {
 		}
 		// barre de progression
 		LemopeUI.small(ms, font, "Découvertes " + nConnus + "/" + l.size(), x + 12, y + H - 20, T.muted);
-		LemopeUI.bar(ms, x + 80, y + H - 20, W - 92, 5, nConnus / (double) Math.max(1, l.size()), 0xFFFFE08A, T.accent, 0xFF9A7420, 0xFF1A140A);
+		LemopeUI.bar(ms, x + 88, y + H - 20, W - 100, 5, nConnus / (double) Math.max(1, l.size()), 0xFFFFE08A, T.accent, 0xFF9A7420, 0xFF1A140A);
 		// fiche
 		if (choix.isEmpty()) {
 			int lignes = 0;

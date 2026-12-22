@@ -5,6 +5,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.AbstractGui;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -37,32 +38,20 @@ public final class LemopeUI extends AbstractGui {
 		I.fillGradient(ms, x, y, x + w, y + h, top, bottom);
 	}
 
-	/** Le grand cadre d'une fenetre : bord noir, double filet de l'univers, fond en degrade, rivets aux coins. */
+	/** Le grand cadre d'une fenetre : le cadre ouvrage de l'univers, qui deborde un peu pour ne pas toucher le contenu. */
 	public static void panel(MatrixStack ms, int x, int y, int w, int h, Theme t) {
-		rect(ms, x, y, w, h, 0xFF000000);
-		rect(ms, x + 1, y + 1, w - 2, h - 2, t.frameDark);
-		rect(ms, x + 2, y + 2, w - 4, h - 4, t.frame);
-		rect(ms, x + 3, y + 3, w - 6, h - 6, t.frameDark);
-		rect(ms, x + 4, y + 4, w - 8, h - 8, 0xFF000000);
-		gradient(ms, x + 5, y + 5, w - 10, h - 10, t.bgTop, t.bgBottom);
-		// rivets
-		int[][] c = {{x + 1, y + 1}, {x + w - 4, y + 1}, {x + 1, y + h - 4}, {x + w - 4, y + h - 4}};
-		for (int[] p : c) {
-			rect(ms, p[0], p[1], 3, 3, 0xFF000000);
-			rect(ms, p[0] + 1, p[1] + 1, 1, 1, t.accent);
-		}
+		int e = Math.max(0, Math.min(4, (Minecraft.getInstance().getMainWindow().getScaledHeight() - h) / 2 - 6));
+		Decor.cadre(ms, x - e, y - e, w + 2 * e, h + 2 * e, t);
 	}
 
-	/** Plaque gravee qui porte le titre, centree sur cx, a cheval sur le haut du cadre. */
+	/** Plaque qui porte le titre, centree sur cx, a cheval sur le haut du cadre. */
 	public static void titlePlate(MatrixStack ms, FontRenderer font, int cx, int y, String text, Theme t) {
-		int w = font.getStringWidth(text) + 16;
-		int x = cx - w / 2;
-		rect(ms, x - 1, y - 1, w + 2, 15, 0xFF000000);
-		rect(ms, x, y, w, 13, t.frame);
-		rect(ms, x, y + 11, w, 2, t.frameDark);
-		rect(ms, x + 2, y + 2, 1, 1, t.frameDark);
-		rect(ms, x + w - 3, y + 2, 1, 1, t.frameDark);
-		font.drawString(ms, text, cx - font.getStringWidth(text) / 2f, y + 2, t.plateText);
+		Decor.titre(ms, font, cx, y + 3, text, t);
+	}
+
+	/** Une ligne d'etal ou une offre : bord de la couleur donnee, fond sombre en leger degrade. */
+	public static void carte(MatrixStack ms, int x, int y, int w, int h, int bord, Theme t) {
+		Decor.plaque(ms, x, y, w, h, bord, mix(t.slotBg, 0xFFFFFFFF, 0.1f), t.slotBg);
 	}
 
 	/** Une case de la machine (18x18, x/y = coin haut gauche). */
@@ -73,18 +62,23 @@ public final class LemopeUI extends AbstractGui {
 			outline(ms, x - 1, y - 1, 20, 20, (t.accent & 0x00FFFFFF) | 0x55000000);
 	}
 
-	/** Une case de l'inventaire du joueur (toujours le meme style neutre). */
-	public static void invSlot(MatrixStack ms, int x, int y) {
-		rect(ms, x, y, 18, 18, 0xFF3A3A40);
-		rect(ms, x, y, 17, 17, 0xFF000000);
-		rect(ms, x + 1, y + 1, 16, 16, Theme.INV_CASE);
+	/** Une case de l'inventaire du joueur : creusee dans le bloc, plus sobre que les cases de la machine. */
+	public static void invSlot(MatrixStack ms, int x, int y, Theme t) {
+		int fond = invFond(t);
+		rect(ms, x, y, 18, 18, mix(fond, 0xFFFFFFFF, 0.14f));
+		rect(ms, x, y, 17, 17, mix(fond, 0xFF000000, 0.6f));
+		rect(ms, x + 1, y + 1, 16, 16, t == Theme.TORTUES ? t.slotBg : mix(fond, 0xFF000000, 0.35f));
+	}
+
+	/** Le fond du bloc "Inventaire", a la couleur de l'univers. */
+	private static int invFond(Theme t) {
+		return t == Theme.TORTUES ? mix(t.bgBottom, 0xFF000000, 0.1f) : mix(t.bgBottom, t.slotEdge, 0.18f);
 	}
 
 	/** Le bloc sombre "Inventaire" qui entoure les cases du joueur. */
-	public static void invBlock(MatrixStack ms, int x, int y, int w, int h) {
-		rect(ms, x, y, w, h, 0xFF000000);
-		rect(ms, x + 1, y + 1, w - 2, h - 2, Theme.INV_BORD);
-		rect(ms, x + 2, y + 2, w - 4, h - 4, Theme.INV_FOND);
+	public static void invBlock(MatrixStack ms, int x, int y, int w, int h, Theme t) {
+		int fond = invFond(t);
+		Decor.plaque(ms, x, y, w, h, t.slotEdge, mix(fond, 0xFFFFFFFF, 0.05f), fond);
 	}
 
 	/** Barre de progression avec reflet (haut clair, milieu, bas sombre). */

@@ -70,8 +70,4 @@ public enum Theme {
 	public static final int OR_SOMBRE = 0xFF9A7420;
 	public static final int DANGER = 0xFFFF5A5A;
 	public static final int DANGER_FOND = 0xFF3A0F18;
-	public static final int INV_FOND = 0xFF2A2A2E;
-	public static final int INV_BORD = 0xFF5B5B63;
-	public static final int INV_CASE = 0xFF161618;
-	public static final int INV_TEXTE = 0xFFA9A9B3;
 }

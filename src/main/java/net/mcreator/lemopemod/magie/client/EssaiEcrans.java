@@ -1,0 +1,233 @@
+package net.mcreator.lemopemod.magie.client;
+
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.world.server.ServerWorld;
+import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Hand;
+import net.minecraft.util.Direction;
+import net.minecraft.server.integrated.IntegratedServer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.Entity;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.quete.client.JournalScreen;
+import net.mcreator.lemopemod.invocation.client.ChampScreen;
+import net.mcreator.lemopemod.invocation.TotemEntity;
+import net.mcreator.lemopemod.invocation.ChampReseau;
+import net.mcreator.lemopemod.quete.QuetesServeur;
+import net.mcreator.lemopemod.procedures.PreocedureouvertureGUItributtortueProcedure;
+import net.mcreator.lemopemod.procedures.ProcedureaffichagerecompencetributdestortueProcedure;
+import net.mcreator.lemopemod.procedures.EmpereurdessquelettespassifQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
+import net.mcreator.lemopemod.musique.client.InstrumentScreen;
+import net.mcreator.lemopemod.invocation.client.OrdresScreen;
+import net.mcreator.lemopemod.invocation.client.GroupeScreen;
+import net.mcreator.lemopemod.gui.TortueCommerce;
+import net.mcreator.lemopemod.gui.PierreDuTempsGui;
+import net.mcreator.lemopemod.fennec.MarchandCommerce;
+import net.mcreator.lemopemod.fennec.FennecsClasses;
+import net.mcreator.lemopemod.agriculture.client.HerbierScreen;
+
+import java.util.Map;
+import java.util.List;
+import java.util.HashMap;
+import java.util.Collections;
+import java.util.ArrayList;
+
+/**
+ * Essai visuel de toutes les autres fenetres (-Dlemope.essai.sorts=ecrans, sur GitHub) : boutiques, machines, coffres, dialogues,
+ * journal, invocations. Une fenetre toutes les 30 images de jeu, une capture chacune.
+ */
+@OnlyIn(Dist.CLIENT)
+public final class EssaiEcrans {
+	private EssaiEcrans() {
+	}
+
+	private interface Action {
+		void faire(ServerPlayerEntity p, ServerWorld w);
+	}
+
+	private static final class Etape {
+		final String nom;
+		final Action serveur;
+		final Runnable client;
+
+		Etape(String nom, Action serveur, Runnable client) {
+			this.nom = nom;
+			this.serveur = serveur;
+			this.client = client;
+		}
+	}
+
+	private static final int PAS = 30;
+	private static final List<Etape> ETAPES = new ArrayList<>();
+	private static int tic = -1;
+
+	private static void serveur(String nom, Action a) {
+		ETAPES.add(new Etape(nom, a, null));
+	}
+
+	private static void client(String nom, Runnable r) {
+		ETAPES.add(new Etape(nom, null, r));
+	}
+
+	private static int blocs;
+
+	/** Pose un bloc autour du joueur (chacun sa place, des le debut : le client doit le connaitre avant d'ouvrir), puis clique dessus. */
+	private static void bloc(String id) {
+		BlockPos pos = new BlockPos(blocs % 9 - 4, 100, -2 - blocs / 9);
+		blocs++;
+		EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), "setblock " + pos.getX() + " 100 " + pos.getZ() + " lemopemodv2:" + id);
+		serveur(id, (p, w) -> w.getBlockState(pos).onBlockActivated(w, p, Hand.MAIN_HAND,
+				new BlockRayTraceResult(Vector3d.copyCentered(pos), Direction.UP, pos, false)));
+	}
+
+	/** Met un objet en main, puis fait clic droit a l'etape suivante (le client doit deja le voir en main). */
+	private static void objet(String id) {
+		serveur(null, (p, w) -> p.setHeldItem(Hand.MAIN_HAND, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("lemopemodv2", id)))));
+		serveur(id, (p, w) -> p.getHeldItemMainhand().useItemRightClick(w, p, Hand.MAIN_HAND));
+	}
+
+	private static Entity creature(ServerPlayerEntity p, ServerWorld w, String id, double x, double z) {
+		EntityType<?> type = ForgeRegistries.ENTITIES.getValue(new ResourceLocation("lemopemodv2", id));
+		Entity e = type.create(w);
+		e.setLocationAndAngles(x, 100, z, 180, 0);
+		if (e instanceof MobEntity)
+			((MobEntity) e).setNoAI(true);
+		if (e instanceof TameableEntity)
+			((TameableEntity) e).setTamedBy(p);
+		w.addEntity(e);
+		return e;
+	}
+
+	private static Map<String, Object> deps(ServerPlayerEntity p, ServerWorld w, Entity e) {
+		Map<String, Object> d = new HashMap<>();
+		d.put("entity", e);
+		d.put("sourceentity", p);
+		d.put("x", p.getPosX());
+		d.put("y", p.getPosY());
+		d.put("z", p.getPosZ());
+		d.put("world", w);
+		return d;
+	}
+
+	private static void preparer() {
+		Minecraft mc = Minecraft.getInstance();
+		serveur(null, (p, w) -> {
+			for (String id : new String[]{"minisquelettephase_1", "minisquelettephase_2", "minisquelettephase_3", "loupssquelettique"})
+				creature(p, w, id, id.charAt(id.length() - 1) % 4 - 2, 6);
+		});
+		client("invocation", () -> {
+			for (Entity e : mc.world.getAllEntities())
+				if (e.getType().getRegistryName().getPath().equals("minisquelettephase_2"))
+					OrdresScreen.ouvrir(e);
+		});
+		client("invocations_groupe", () -> mc.displayGuiScreen(new GroupeScreen()));
+		serveur("dialogue", (p, w) -> QuetesServeur.parler(p, creature(p, w, "empereurdessquelettespassif", 0, 4)));
+		serveur("empereur", (p, w) -> EmpereurdessquelettespassifQuandLeJoueurFaitUnClicDroitSurLentiteProcedure
+				.executeProcedure(deps(p, w, p)));
+		serveur("tortue_marchand", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "fennec_marchand", 3, 4), TortueCommerce.MARCHAND));
+		serveur("tortue_reine", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "fennec_marchand", 3, 4), TortueCommerce.REINE));
+		serveur("fennec_marchand", (p, w) -> MarchandCommerce.ouvrir(p, (FennecsClasses.Marchand) creature(p, w, "fennec_marchand", 1, 4)));
+		serveur("tablette", (p, w) -> PreocedureouvertureGUItributtortueProcedure.executeProcedure(deps(p, w, p)));
+		serveur("recompenses", (p, w) -> ProcedureaffichagerecompencetributdestortueProcedure.executeProcedure(deps(p, w, p)));
+		bloc("alambic");
+		bloc("alambic_cuivre");
+		bloc("alambic_herboriste");
+		bloc("ruche_herboriste");
+		bloc("fumoir");
+		bloc("atelier_cuisine");
+		bloc("enclume_runique");
+		bloc("autel_sylve");
+		bloc("autelnecromancien");
+		bloc("coffre_fer");
+		bloc("coffre_or");
+		bloc("coffre_mithril");
+		bloc("coffre_guilde");
+		serveur("ossuaire", (p, w) -> ((MobEntity) creature(p, w, "coffreentitesquelettique", -3, 4)).processInitialInteract(p, Hand.MAIN_HAND));
+		client("champ", () -> {
+			ChampReseau.Champ c = new ChampReseau.Champ();
+			c.ouvrir = true;
+			for (int i = 0; i < c.etats.length; i++) {
+				c.etats[i] = i % 9 < 2 ? ChampReseau.HERBE : i % 3 == 0 ? ChampReseau.MURE : i % 3 == 1 ? ChampReseau.POUSSE : ChampReseau.TERRE;
+				c.ages[i] = (byte) (i % 3 == 0 ? 100 : 50);
+				c.plans[i] = i % 9 == 8 ? TotemEntity.LAISSER_VIDE : "minecraft:wheat_seeds";
+				c.objets[i] = i % 9 < 2 || i % 3 == 2 ? "" : "minecraft:wheat_seeds";
+			}
+			c.stock.put("minecraft:wheat_seeds", 42);
+			ChampScreen.recevoir(c);
+		});
+		objet("voidestone");
+		objet("voidestonet_2");
+		objet("sac_des_liens");
+		serveur("pierre_du_temps", (p, w) -> PierreDuTempsGui.ouvrir(p));
+		client("herbier", () -> HerbierScreen.ouvrir(Collections.emptyList(), Collections.emptyList()));
+		client("journal", () -> mc.displayGuiScreen(new JournalScreen()));
+		client("tambour", () -> InstrumentScreen.ouvrir(0, new BlockPos(5, 100, 0)));
+		EssaiVisuel.cmd(mc.getIntegratedServer(), "setblock 5 100 0 lemopemodv2:tambourtortue");
+	}
+
+	@SubscribeEvent
+	public static void onTick(TickEvent.ClientTickEvent ev) {
+		if (ev.phase != TickEvent.Phase.END)
+			return;
+		Minecraft mc = Minecraft.getInstance();
+		IntegratedServer s = mc.getIntegratedServer();
+		if (mc.player == null || mc.world == null || s == null)
+			return;
+		tic++;
+		if (tic == 20) {
+			for (String c : new String[]{"gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false",
+					"time set 6000", "gamemode survival @a", "effect give @a minecraft:resistance 9999 10 true", "fill -24 99 -24 24 99 24 minecraft:grass_block",
+					"tp @a 0 100 0 0 15", "execute as @a run quetes commencer tortues_1_etranger", "execute as @a run quetes commencer guilde_orties"})
+				EssaiVisuel.cmd(s, c);
+			preparer();
+		}
+		int k = (tic - 60) / PAS, r = (tic - 60) % PAS;
+		if (tic < 60)
+			return;
+		if (k >= ETAPES.size()) {
+			EssaiVisuel.log("FIN");
+			mc.shutdown();
+			return;
+		}
+		Etape e = ETAPES.get(k);
+		if (r == 0) {
+			if (mc.currentScreen != null)
+				mc.player.closeScreen();
+			mc.getToastGui().clear();
+		} else if (r == 3) {
+			try {
+				if (e.client != null)
+					e.client.run();
+			} catch (Exception x) {
+				EssaiVisuel.log("ecran " + e.nom + " : " + x);
+			}
+			if (e.serveur != null)
+				s.execute(() -> {
+					try {
+						ServerPlayerEntity p = s.getPlayerList().getPlayers().get(0);
+						e.serveur.faire(p, (ServerWorld) p.world);
+					} catch (Exception x) {
+						EssaiVisuel.log("ecran " + e.nom + " : " + x);
+					}
+				});
+		} else if (r == PAS - 2 && e.nom != null) {
+			if (mc.currentScreen == null)
+				EssaiVisuel.log("ecran " + e.nom + " : rien ne s'est ouvert");
+			else
+				EssaiVisuel.capture(mc, String.format("e%02d_%s_a", k, e.nom));
+		}
+	}
+}

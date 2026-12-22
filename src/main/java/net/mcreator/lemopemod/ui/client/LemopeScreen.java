@@ -96,6 +96,8 @@ public abstract class LemopeScreen<M extends LemopeMenu> extends ContainerScreen
 	@Override
 	protected void init() {
 		super.init();
+		// une grande fenetre descend un peu pour que sa plaque de titre reste a l'ecran
+		guiTop = Math.max(guiTop, Math.min(11, height - ySize - 3));
 		addWidgets();
 	}
 
@@ -126,13 +128,13 @@ public abstract class LemopeScreen<M extends LemopeMenu> extends ContainerScreen
 		LemopeUI.panel(ms, guiLeft, guiTop, xSize, ySize, theme);
 		if (container.inventorySlots.size() > container.customSlotCount()) {
 			int ix = guiLeft + container.playerInvX - 5, iy = guiTop + container.playerInvY - 14;
-			LemopeUI.invBlock(ms, ix, iy, 9 * 18 + 8, 18 * 4 + 4 + 14 + 4);
+			LemopeUI.invBlock(ms, ix, iy, 9 * 18 + 8, 18 * 4 + 4 + 14 + 4, theme);
 		}
 		for (Slot s : container.inventorySlots) {
 			if (container.isCustomSlot(s))
 				LemopeUI.slot(ms, guiLeft + s.xPos - 1, guiTop + s.yPos - 1, theme, highlighted.contains(s.getSlotIndex()));
 			else
-				LemopeUI.invSlot(ms, guiLeft + s.xPos - 1, guiTop + s.yPos - 1);
+				LemopeUI.invSlot(ms, guiLeft + s.xPos - 1, guiTop + s.yPos - 1, theme);
 		}
 		ms.push();
 		ms.translate(guiLeft, guiTop, 0);
@@ -149,7 +151,7 @@ public abstract class LemopeScreen<M extends LemopeMenu> extends ContainerScreen
 		}
 		LemopeUI.titlePlate(ms, font, xSize / 2, -7, heading, theme);
 		if (container.inventorySlots.size() > container.customSlotCount())
-			LemopeUI.text(ms, font, "Inventaire", container.playerInvX - 1, container.playerInvY - 11, Theme.INV_TEXTE);
+			LemopeUI.text(ms, font, "Inventaire", container.playerInvX - 1, container.playerInvY - 11, theme.muted);
 		drawForeground(ms, mouseX, mouseY);
 		RenderSystem.enableDepthTest();
 	}

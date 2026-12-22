@@ -39,7 +39,7 @@ public class EnclumeScreen extends LemopeScreen<EnclumeMenu> {
 	private LemopeButton frappe;
 
 	public EnclumeScreen(EnclumeMenu menu, PlayerInventory inv, ITextComponent title) {
-		super(menu, inv, title, Theme.FORGE, "Enclume runique", 176, 206);
+		super(menu, inv, title, Theme.FORGE, "Enclume runique", 176, 212);
 		hint(EnclumeMenu.OBJET, "Arme, outil ou armure");
 		hint(EnclumeMenu.RUNE, "Rune à graver");
 		hint(EnclumeMenu.RENFORT, "2 lingots de ferrocendre (2 runes) ou de mithril (3 runes)");
