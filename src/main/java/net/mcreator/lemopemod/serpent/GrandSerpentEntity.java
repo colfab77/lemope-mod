@@ -512,6 +512,16 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 		return SoundEvents.ENTITY_RAVAGER_HURT;
 	}
 
+	/** Il reste le temps de son animation de mort (1,6 s) ; le jeu retire les creatures au bout d'une seconde. */
+	@Override
+	protected void onDeathUpdate() {
+		if (++this.deathTime < 34)
+			return;
+		this.remove();
+		for (int i = 0; i < 20; i++)
+			this.world.addParticle(ParticleTypes.POOF, this.getPosXRandom(1.2), this.getPosYRandom(), this.getPosZRandom(1.2), 0, 0.03, 0);
+	}
+
 	@Override
 	protected SoundEvent getDeathSound() {
 		return SoundEvents.ENTITY_RAVAGER_DEATH;
