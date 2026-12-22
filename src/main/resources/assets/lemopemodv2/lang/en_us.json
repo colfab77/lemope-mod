@@ -1594,5 +1594,15 @@
   "item.lemopemodv2.lingot_oricron": "Lingot d'oricron",
   "item.lemopemodv2.oricron_brut": "Oricron brut",
   "block.lemopemodv2.minerai_oricron": "Minerai d'oricron",
-  "block.lemopemodv2.bloc_oricron": "Bloc d'oricron"
+  "block.lemopemodv2.bloc_oricron": "Bloc d'oricron",
+  "entity.lemopemodv2.vampire_vladislav": "Vladislav Sombreflamme",
+  "item.lemopemodv2.vampire_vladislav_spawn_egg": "Oeuf d'apparition : Vladislav Sombreflamme",
+  "entity.lemopemodv2.vampire_varlock": "Varlock Cœur-de-Nuit",
+  "item.lemopemodv2.vampire_varlock_spawn_egg": "Oeuf d'apparition : Varlock Cœur-de-Nuit",
+  "entity.lemopemodv2.chuchoteur_ombres": "Chuchoteur des Ombres",
+  "item.lemopemodv2.chuchoteur_ombres_spawn_egg": "Oeuf d'apparition : Chuchoteur des Ombres",
+  "entity.lemopemodv2.dragon_nocturn": "Nocturn",
+  "item.lemopemodv2.dragon_nocturn_spawn_egg": "Œuf d'apparition : Nocturn, dragon de Sanguina",
+  "entity.lemopemodv2.dragon_sombrevol": "Sombrevol",
+  "item.lemopemodv2.dragon_sombrevol_spawn_egg": "Œuf d'apparition : Sombrevol"
 }
