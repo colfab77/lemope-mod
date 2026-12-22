@@ -33,11 +33,12 @@ public class PicsLagon extends Feature<NoFeatureConfig> {
 		int bas = w.getHeight(Heightmap.Type.OCEAN_FLOOR_WG, x0, z0);
 		if (bas > MER - 4)
 			return;
-		int sommet = MER + (r.nextInt(3) == 0 ? -4 : 3) + r.nextInt((int) (rayon * 4));
+		// au moins 3 blocs de haut : un sommet au niveau du fond donnait une division par zero, donc un pic infini et un crash
+		int sommet = Math.max(bas + 3, MER + (r.nextInt(3) == 0 ? -4 : 3) + r.nextInt((int) (rayon * 4)));
 		double px = (r.nextDouble() - 0.5) * 0.22, pz = (r.nextDouble() - 0.5) * 0.22;   // il penche un peu
 		BlockPos.Mutable p = new BlockPos.Mutable();
 		for (int y = bas - 2; y <= sommet; y++) {
-			double t = (y - bas) / (double) (sommet - bas), e = rayon * (1.25 - 1.1 * t) + 0.25;
+			double t = Math.max(0, y - bas) / (double) (sommet - bas), e = rayon * (1.25 - 1.1 * t) + 0.25;
 			double cx = x0 + px * (y - bas), cz = z0 + pz * (y - bas);
 			int m = (int) Math.ceil(e);
 			for (int x = -m; x <= m; x++)
