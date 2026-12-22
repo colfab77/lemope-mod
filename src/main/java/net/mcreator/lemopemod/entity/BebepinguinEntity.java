@@ -81,12 +81,16 @@ public class BebepinguinEntity extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> entity);
-		elements.items.add(() -> new SpawnEggItem(entity, -16777216, -1, new Item.Properties().group(CreaturesItemGroup.tab))
+		elements.items.add(() -> new SpawnEggItem(entity, -16777216, -1, new Item.Properties())
 				.setRegistryName("bebepinguin_spawn_egg"));
 	}
 
 	@SubscribeEvent
 	public void addFeatureToBiomes(BiomeLoadingEvent event) {
+		// Bébé pingouin retiré du jeu (choix de colfab77, 21 décembre) : il n'apparaît plus.
+		// Pour le remettre : supprimer ce return, remettre l'onglet de l'œuf et l'éclosion dans OeufpinguinMiseAJourDuTickProcedure.
+		if (true)
+			return;
 		boolean biomeCriteria = false;
 		if (new ResourceLocation("lemopemodv2:froidhiver").equals(event.getName()))
 			biomeCriteria = true;
