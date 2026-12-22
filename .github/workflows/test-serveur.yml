@@ -237,6 +237,37 @@ jobs:
           cmd('loot spawn 66 201 66 loot lemopemodv2:entities/yeti_corne')
           cmd('kill @e[type=lemopemodv2:yeti_corne]')
           cmd('kill @e[type=minecraft:vindicator]')
+          # creatures de legende : dans l'enclos du yeti. Pleine lune : le bucheron doit devenir loup-garou, se battre, puis redevenir homme au matin
+          V = 'summon minecraft:vindicator %d 200 74 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["heros"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}'
+          cmd('gamerule doDaylightCycle false')
+          cmd('time set 18000')
+          cmd('summon lemopemodv2:bucheron 70 200 70')
+          time.sleep(9)
+          cmd('execute if entity @e[type=lemopemodv2:bucheron]')
+          cmd('data get entity @e[type=lemopemodv2:loup_garou,limit=1] Maudit')
+          cmd(V % 75)
+          time.sleep(12)
+          cmd('data get entity @e[type=lemopemodv2:loup_garou,limit=1] Health')
+          cmd('data get entity @e[tag=heros,limit=1] Health')
+          cmd('kill @e[type=minecraft:vindicator]')
+          cmd('time set 1000')
+          time.sleep(3)
+          cmd('execute if entity @e[type=lemopemodv2:loup_garou]')
+          cmd('data get entity @e[type=lemopemodv2:bucheron,limit=1] Health')
+          cmd('kill @e[type=lemopemodv2:bucheron]')
+          for f in ['minotaure', 'mimique', 'griffon']:
+              cmd('summon lemopemodv2:%s 70 200 70' % f)
+              cmd(V % (72 if f == 'mimique' else 76))
+              time.sleep(3)
+              cmd('data get entity @e[type=lemopemodv2:' + f + ',limit=1] Pos')
+              time.sleep(9)
+              cmd('data get entity @e[type=lemopemodv2:' + f + ',limit=1] Health')
+              cmd('data get entity @e[tag=heros,limit=1] Health')
+              cmd('kill @e[type=minecraft:vindicator]')
+              cmd('kill @e[type=lemopemodv2:' + f + ']')
+          for f in ['griffon', 'loup_garou', 'bucheron', 'minotaure', 'mimique']:
+              cmd('loot spawn 66 201 66 loot lemopemodv2:entities/' + f)
+          cmd('gamerule doDaylightCycle true')
           # montures (adultes puis en oeuf) et hippocampe dans l'eau ; le chef des Flakes doit appeler sa bande
           cmd('fill 102 199 65 114 199 78 minecraft:stone')
           cmd('fill 103 200 66 113 205 77 minecraft:water')
@@ -255,6 +286,40 @@ jobs:
           cmd('data get entity @e[type=lemopemodv2:hippocampe,limit=1] Pos')
           for m in ['hippocampe', 'araignee_monture', 'golem_monture', 'roiflake', 'villageoisflake']:
               cmd('kill @e[type=lemopemodv2:' + m + ']')
+          # l'ocean : les deux biomes existent, les sirenes vivent dans l'eau, le kraken se bat dans son bassin puis laisse son butin
+          for b in ['lagon_sirenes', 'fosse_kraken']:
+              cmd('execute in lemopemodv2:arcanum_mortem run locatebiome lemopemodv2:' + b)
+          cmd('forceload add 64 64 111 111')
+          time.sleep(3)
+          cmd('fill 66 199 66 98 199 98 minecraft:stone')
+          for y in range(200, 224, 4):
+              cmd('fill 66 %d 66 98 %d 98 minecraft:glass hollow' % (y, y + 3))
+          for y in range(200, 224, 4):
+              cmd('fill 67 %d 67 97 %d 97 minecraft:water' % (y, y + 3))
+          for m in ['sirene_chanteuse 70 206 70', 'sirene_gardienne 94 206 70']:
+              cmd('summon lemopemodv2:' + m)
+          time.sleep(8)
+          for m in ['sirene_chanteuse', 'sirene_gardienne']:
+              cmd('data get entity @e[type=lemopemodv2:' + m + ',limit=1] Pos')
+              cmd('kill @e[type=lemopemodv2:' + m + ']')
+          cmd('summon lemopemodv2:kraken 82 201 82')
+          # (un combat contre un vrai joueur est joue dans l'essai visuel « ocean » : ici on verifie seulement que le kraken vit)
+          cmd('summon minecraft:vindicator 82 201 87 {Johnny:1b,PersistenceRequired:1b,Tags:["proie"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}],Attributes:[{Name:"minecraft:generic.max_health",Base:400}],Health:400f}')
+          cmd('effect give @e[tag=proie] minecraft:water_breathing 60 0 true')
+          for k in range(3):
+              time.sleep(5)
+              cmd('data get entity @e[type=lemopemodv2:kraken,limit=1] Maison')
+              cmd('data get entity @e[type=lemopemodv2:kraken,limit=1] Pos')
+              cmd('data get entity @e[type=lemopemodv2:kraken,limit=1] Health')
+              cmd('data get entity @e[tag=proie,limit=1] Health')
+          cmd('kill @e[tag=proie]')
+          cmd('kill @e[type=lemopemodv2:kraken]')
+          time.sleep(5)
+          cmd('execute if entity @e[type=lemopemodv2:kraken]')
+          cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:heart_of_the_sea"}}]')
+          for y in range(200, 224, 4):
+              cmd('fill 66 %d 66 98 %d 98 minecraft:air' % (y, y + 3))
+          cmd('kill @e[type=minecraft:item]')
           # les dragons a pattes, le dragon long, le phenix, le dragonnet et le cocatrix : meme epreuve, un vindicateur « Johnny » contre chacun
           for c in ['forceload add 64 96 335 127']:
               cmd(c)
