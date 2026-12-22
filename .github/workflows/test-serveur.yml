@@ -3,6 +3,11 @@ name: Test serveur (apparition des boss)
 # Lourd : seulement apres fusion sur main, ou a la main (onglet Actions, « Run workflow »).
 on:
   workflow_dispatch:
+    inputs:
+      seulement:
+        description: "Vide = tout ; « gobelins » = seulement leur combat et leurs camps"
+        required: false
+        default: ""
   push:
     branches: [main]
 
@@ -45,6 +50,53 @@ jobs:
               s.sendall(pkt(2, 2, c))
               r = lire(s)
               print('>', c, '=>', r, flush=True)
+          # le clan des gobelins : meme epreuve, chacun dans son enclos
+          def gobelins():
+              castes = ['gobelin_' + g for g in ('larbin', 'rodeur', 'egorgeur', 'chamane', 'soldat', 'broyeur', 'capitaine', 'roi')]
+              cmd('forceload add 64 192 223 223')
+              time.sleep(3)
+              for i, g in enumerate(castes):
+                  x = 66 + i * 18
+                  cmd('fill %d 199 194 %d 199 220 minecraft:stone' % (x, x + 14))
+                  cmd('fill %d 200 193 %d 209 221 minecraft:barrier hollow' % (x - 1, x + 15))
+                  cmd('fill %d 200 194 %d 208 220 minecraft:air' % (x, x + 14))
+                  cmd('summon lemopemodv2:%s %d 200 201' % (g, x + 6))
+                  if i < 5:  # les plus fragiles : proteges pour avoir le temps de frapper
+                      cmd('effect give @e[type=lemopemodv2:' + g + '] minecraft:resistance 60 3')
+                  cmd('summon minecraft:vindicator %d 200 207 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["gob%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+              # un releve de vie toutes les trois secondes : on voit qui touche qui
+              for k in range(12):
+                  time.sleep(3)
+                  vies = []
+                  for i, g in enumerate(castes):
+                      for qui in ('type=lemopemodv2:' + g, 'tag=gob%d' % i):
+                          s.sendall(pkt(2, 2, 'data get entity @e[%s,limit=1] Health' % qui)); r = lire(s)
+                          vies.append(r.split(': ')[-1].rstrip('f') if 'entity data' in r else 'mort')
+                  print('GOBELINS', ' | '.join('%s %s/%s' % (g[8:], vies[2 * i], vies[2 * i + 1]) for i, g in enumerate(castes)), flush=True)
+              cmd('effect give @e[type=lemopemodv2:gobelin_roi] minecraft:instant_damage 1 6')
+              for g in castes:
+                  cmd('kill @e[type=lemopemodv2:' + g + ']')
+              time.sleep(3)
+              cmd('kill @e[type=item]')
+              # leur foret : on la cherche, on genere un carre de 16 x 16 troncons, et on compte la garnison des camps
+              import re
+              ou = 'execute in lemopemodv2:arcanum_mortem run '
+              s.sendall(pkt(2, 2, ou + 'locatebiome lemopemodv2:foret_des_spores')); r = lire(s); print('> foret =>', r, flush=True)
+              m = re.search(r'\[(-?\d+), [^,]+, (-?\d+)\]', r)
+              if m:
+                  x, z = int(m.group(1)), int(m.group(2))
+                  cmd(ou + 'forceload add %d %d %d %d' % (x - 120, z - 120, x + 119, z + 119))
+                  for k in range(8):
+                      time.sleep(8)
+                      cmd('execute if entity @e[type=lemopemodv2:gobelin_soldat]')
+                  for g in castes:
+                      cmd('execute if entity @e[type=lemopemodv2:' + g + ']')
+                  cmd('execute as @e[type=lemopemodv2:gobelin_soldat] run data get entity @s Pos')
+                  cmd(ou + 'forceload remove all')
+          if '${{ github.event.inputs.seulement }}' == 'gobelins':
+              gobelins()
+              cmd('stop')
+              sys.exit()
           for boss in ['dragonsquelette', 'dragonsqueletteroyal', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes', 'raptorsquelettique']:
               cmd('summon lemopemodv2:' + boss + ' 8 120 8')
           time.sleep(20)
@@ -231,41 +283,7 @@ jobs:
               cmd('kill @e[type=lemopemodv2:' + l + ']')
           time.sleep(6)
           cmd('execute if entity @e[type=lemopemodv2:hydre_du_marais]')
-          # le clan des gobelins : meme epreuve, chacun dans son enclos
-          cmd('forceload add 64 192 223 223')
-          time.sleep(3)
-          gobelins = ['gobelin_' + g for g in ('larbin', 'rodeur', 'egorgeur', 'chamane', 'soldat', 'broyeur', 'capitaine', 'roi')]
-          for i, g in enumerate(gobelins):
-              x = 66 + i * 18
-              cmd('fill %d 199 194 %d 199 220 minecraft:stone' % (x, x + 14))
-              cmd('fill %d 200 193 %d 209 221 minecraft:barrier hollow' % (x - 1, x + 15))
-              cmd('fill %d 200 194 %d 208 220 minecraft:air' % (x, x + 14))
-              cmd('summon lemopemodv2:%s %d 200 201' % (g, x + 6))
-              if i < 5:  # les plus fragiles : proteges pour avoir le temps de frapper
-                  cmd('effect give @e[type=lemopemodv2:' + g + '] minecraft:resistance 60 3')
-              cmd('summon minecraft:vindicator %d 200 207 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["gob%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
-          time.sleep(35)
-          for i, g in enumerate(gobelins):
-              cmd('data get entity @e[type=lemopemodv2:' + g + ',limit=1] Health')
-              cmd('data get entity @e[tag=gob%d,limit=1] Health' % i)
-          cmd('effect give @e[type=lemopemodv2:gobelin_roi] minecraft:instant_damage 1 6')
-          for g in gobelins:
-              cmd('kill @e[type=lemopemodv2:' + g + ']')
-          time.sleep(3)
-          cmd('kill @e[type=item]')
-          # leur foret : on la cherche, on genere un carre de 16 x 16 troncons, et on compte la garnison des camps
-          import re
-          ou = 'execute in lemopemodv2:arcanum_mortem run '
-          s.sendall(pkt(2, 2, ou + 'locatebiome lemopemodv2:foret_des_spores')); r = lire(s); print('> foret =>', r, flush=True)
-          m = re.search(r'\[(-?\d+), [^,]+, (-?\d+)\]', r)
-          if m:
-              x, z = int(m.group(1)), int(m.group(2))
-              cmd(ou + 'forceload add %d %d %d %d' % (x - 120, z - 120, x + 119, z + 119))
-              time.sleep(60)
-              for g in gobelins:
-                  cmd('execute if entity @e[type=lemopemodv2:' + g + ']')
-              cmd('execute as @e[type=lemopemodv2:gobelin_soldat] run data get entity @s Pos')
-              cmd(ou + 'forceload remove all')
+          gobelins()
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')
