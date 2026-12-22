@@ -337,6 +337,28 @@ jobs:
           cmd('execute as @e[type=lemopemodv2:tigre_blanc] run data get entity @s Passengers[0].id')
           for p in pandas:
               cmd('kill @e[type=lemopemodv2:' + p + ']')
+          # geants et trolls, la nuit (de jour les trolls sont en pierre) ; puis le soleil se leve
+          cmd('forceload add 64 288 191 319')
+          time.sleep(3)
+          cmd('time set 18000')
+          geants = ['geant_jarl', 'geant_guerriere', 'geant_berserker', 'troll_moussu', 'troll_deux_tetes', 'troll_passeur']
+          for i, p in enumerate(geants):
+              x = 66 + i * 18
+              cmd('fill %d 199 290 %d 199 316 minecraft:stone' % (x, x + 14))
+              cmd('fill %d 200 289 %d 211 317 minecraft:barrier hollow' % (x - 1, x + 15))
+              cmd('fill %d 200 290 %d 210 316 minecraft:air' % (x, x + 14))
+              cmd('summon lemopemodv2:%s %d 200 297 {PersistenceRequired:1b}' % (p, x + 6))
+              cmd('summon minecraft:vindicator %d 200 305 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:80}],Health:80f,Tags:["gea%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+          time.sleep(14)
+          for i, p in enumerate(geants):
+              cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Health')
+              cmd('data get entity @e[tag=gea%d,limit=1] Health' % i)
+          cmd('time set 1000')
+          time.sleep(3)
+          for p in geants:
+              cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Pierre')
+              cmd('kill @e[type=lemopemodv2:' + p + ']')
+          cmd('kill @e[type=minecraft:vindicator]')
           # les Exsangues, de nuit : meme epreuve ; puis un veilleur pose sous un plafond doit dormir (Etat 1) et se reveiller blesse
           cmd('forceload add 64 240 175 271')
           cmd('time set midnight')

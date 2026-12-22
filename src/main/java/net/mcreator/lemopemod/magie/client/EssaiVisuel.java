@@ -97,6 +97,14 @@ public final class EssaiVisuel {
 			log("essai visuel des pandas");
 			return;
 		}
+		if ("geants".equals(liste)) {
+			// les geants vikings et les trolls
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.geants.EssaiGeants.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des geants");
+			return;
+		}
 		if ("plantes".equals(liste)) {
 			// les cactus vivants et les plantes carnivores
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.plante.EssaiPlantes.class);
