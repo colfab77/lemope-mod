@@ -35,9 +35,12 @@ def entre(a, b, t):
 
 
 class Sang(Atelier):
-    def toile(self, os_, pts, mat, veines=None, libre=(), key=None):
+    def toile(self, os_, pts, mat, veines=None, libre=(), envers=False):
         """Plan decoupe suivant le polygone pts (points 3D a peu pres coplanaires).
         veines : point d'ou partent les nervures ; libre : numeros des aretes au bord dechire (arete i = pts[i] vers pts[i+1])."""
+        if envers:                                                   # retourne le plan : la doublure passe de l'autre cote
+            nb = len(pts)
+            pts, libre = pts[::-1], [(nb - 2 - i) % nb for i in libre]
         o = pts[0]
         U = norme(moins(pts[1], o))
         n = [0, 0, 0]
