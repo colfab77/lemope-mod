@@ -135,6 +135,15 @@ def paint_face(img, glow, c, f, u, v, w, h):
         mets(dx > w * 0.36, c3, 0.55)
         mets((xx % 3 == 1) & (n1 > 0.4), c2, 0.3)
         shade = shade * (1.04 - 0.16 * bas)
+    elif style == 'cuir':
+        # peau d'aile : cuir marbre, veines fines qui suivent la longueur
+        long_v = f in ('up', 'down')
+        axe, trav = (yy, xx) if long_v else (xx, yy)
+        veine = np.abs(trav - w * 0.5 - np.sin(axe * 0.33 + c.seed) * w * 0.3 - (n1 - 0.5) * 3) < 0.5
+        mets(n1 > 0.6, np.minimum(255, c1 * 1.22), 0.6)
+        mets(n1 < 0.35, c2, 0.45)
+        mets(veine & (noise2(w, h, seed * 5, 5) > 0.42), c3, 0.8)
+        shade = shade * (1.05 - 0.18 * bas)
     elif style == 'tissu':
         k = (xx if f in ('east', 'west') else yy) % 6
         mets(k < 3, c2)

@@ -1,8 +1,12 @@
-"""Fabrique la Cour vampire (9 nobles), le Chuchoteur des Ombres et Sombrevol : modeles, textures (+ lueurs), animations.
+"""Fabrique la Cour vampire (9 nobles), le Chuchoteur des Ombres : modeles, textures (+ lueurs), animations.
 
     python3 outils/vampires/fabriquer.py        (depuis la racine du depot)
+    python3 outils/vampires/fabriquer.py chuchoteur
+
+Sombrevol se fabrique avec les dragons : outils/serpents/sombrevol.py.
 """
 import os
+import sys
 from PIL import Image
 import chemins_vampires
 import matieres_vampires as MV
@@ -14,15 +18,6 @@ import vampire
 import anim_vampire
 import chuchoteur
 import anim_chuchoteur
-import sombrevol
-import anim_sombrevol
-
-# pelages de Sombrevol (le moteur des dragons en tire un au hasard) : couleur de la fourrure et des ailes
-PELAGES_SOMBREVOL = [dict(robe=(66, 48, 38), robe2=(90, 68, 54), cape_in=(52, 36, 30)),
-                     dict(robe=(84, 84, 92), robe2=(110, 110, 120), cape_in=(60, 60, 68)),
-                     dict(robe=(30, 26, 30), robe2=(44, 40, 46), cape_in=(70, 14, 24)),
-                     dict(robe=(196, 190, 192), robe2=(226, 220, 222), cape_in=(150, 130, 136))]
-
 
 # pelages du Chuchoteur : plumage et disque facial
 PELAGES_CHUCHOTEUR = [dict(robe=(46, 40, 60), robe2=(140, 130, 160)),
@@ -56,6 +51,9 @@ def monture(A, mod, anim_mod, palette, pelages):
 
 def main():
     A = chemins_vampires.ASSETS
+    if 'chuchoteur' in sys.argv[1:]:
+        monture(A, chuchoteur, anim_chuchoteur, 'chuchoteur', PELAGES_CHUCHOTEUR)
+        return
     dt = os.path.join(A, 'textures/entities/vampires')
     os.makedirs(dt, exist_ok=True)
     for qui in MV.ORDRE:
@@ -71,7 +69,6 @@ def main():
 
     # montures de la cour : rendues par le moteur des dragons (vol, selle), d'ou leurs fichiers dans dragons/
     monture(A, chuchoteur, anim_chuchoteur, 'chuchoteur', PELAGES_CHUCHOTEUR)
-    monture(A, sombrevol, anim_sombrevol, 'sombrevol', PELAGES_SOMBREVOL)
 
 
 if __name__ == '__main__':

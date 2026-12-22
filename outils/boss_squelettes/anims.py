@@ -43,6 +43,10 @@ def anim(length, loop, bones, sided):
             p = chans.get('pos_r' if suf == '_r' and 'pos_r' in chans else 'pos')
             if p is not None:
                 b['position'] = track(p, 1, pos=True)
+            e = chans.get('ech_r' if suf == '_r' and 'ech_r' in chans else 'ech')
+            if e is not None:
+                # echelle de l'os autour de son pivot (membrane qui se resserre)
+                b['scale'] = {'%.2f' % t: {'vector': [round(x, 3) for x in v], 'easing': 'easeInOutSine'} for t, v in sorted((e if isinstance(e, dict) else {0.0: e}).items())}
             if b:
                 data['bones'][name + suf] = b
     return data
@@ -76,7 +80,21 @@ def pose(A, t):
         r = interp(ch['rotation'], t) if 'rotation' in ch else (0, 0, 0)
         p = interp(ch['position'], t) if 'position' in ch else (0, 0, 0)
         out[bone] = (-r[0], -r[1], r[2], -p[0], p[1], p[2])
+        if 'scale' in ch:
+            out[bone] += tuple(interp(ch['scale'], t))
     return out
+
+
+def lisser(A, mini=8):
+    """Les mouvements echantillonnes (8 cles et plus) passent en lineaire : avec un depart et un arret en douceur
+    a chaque cle, une respiration ou une marche avance par saccades."""
+    for a in A.values():
+        for ch in a['bones'].values():
+            for keys in ch.values():
+                if len(keys) >= mini:
+                    for k in keys.values():
+                        k['easing'] = 'linear'
+    return A
 
 
 def export(A, path):

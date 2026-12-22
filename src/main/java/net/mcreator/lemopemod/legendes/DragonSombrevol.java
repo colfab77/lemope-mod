@@ -50,17 +50,17 @@ public class DragonSombrevol extends DragonFeu {
 
 	@Override
 	protected double hauteurSelle() {
-		return 3.05;
+		return 2.4;
 	}
 
 	@Override
 	protected double avantSelle() {
-		return 0.4;
+		return -0.05;
 	}
 
 	@Override
 	protected Vector3d bouche(boolean enVol) {
-		return enVol ? new Vector3d(3.2, 2.3, 0) : new Vector3d(3.1, 2.2, 0);
+		return new Vector3d(2.9, 2.2, 0);
 	}
 
 	@Override
@@ -103,6 +103,13 @@ public class DragonSombrevol extends DragonFeu {
 			for (Entity p : this.getPassengers())
 				if (p instanceof LivingEntity)
 					((LivingEntity) p).addPotionEffect(new EffectInstance(Effects.NIGHT_VISION, 320, 0, false, false));
+	}
+
+	/** Cri strident, pas un grondement de dragon. */
+	@Override
+	protected void sonElan() {
+		this.playSound(SoundEvents.ENTITY_BAT_HURT, 3.0F, 0.4F);
+		this.playSound(SoundEvents.ENTITY_PHANTOM_AMBIENT, 2.0F, 1.6F);
 	}
 
 	// ------------------------------------------------------------ cri aigu (a la place du souffle)

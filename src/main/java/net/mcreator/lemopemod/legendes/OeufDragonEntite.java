@@ -1,5 +1,8 @@
 package net.mcreator.lemopemod.legendes;
 
+import net.mcreator.lemopemod.serpent.GrandSerpentEntity;
+
+import net.minecraft.entity.passive.TameableEntity;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
@@ -103,13 +106,16 @@ public class OeufDragonEntite extends MobEntity implements IAnimatable {
 
 	private void eclore() {
 		ServerWorld w = (ServerWorld) this.world;
-		DragonLegendaire d = espece().type.get().create(w);
+		TameableEntity d = espece().type.get().create(w);
 		this.remove();
 		if (d == null)
 			return;
 		d.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0);
 		d.onInitialSpawn(w, w.getDifficultyForLocation(this.getPosition()), SpawnReason.BREEDING, null, null);
-		d.setAge(0);
+		if (d instanceof DragonLegendaire)
+			((DragonLegendaire) d).setAge(0);
+		else if (d instanceof GrandSerpentEntity)
+			((GrandSerpentEntity) d).setAge(0);
 		d.setHealth(d.getMaxHealth());
 		if (this.maitre != null) {
 			// apprivoise meme si le joueur est loin ou deconnecte
@@ -117,8 +123,10 @@ public class OeufDragonEntite extends MobEntity implements IAnimatable {
 			d.setOwnerId(this.maitre);
 			PlayerEntity p = w.getPlayerByUuid(this.maitre);
 			if (p != null)
-				DragonLegendaire.dire(p, TextFormatting.GOLD + "Ton œuf a éclos : un bébé " + d.nomFamilier() + " est né ! " + TextFormatting.WHITE
-						+ "Nourris-le pour qu'il grandisse (selle à partir de 40 %).");
+				DragonLegendaire.dire(p, TextFormatting.GOLD + "Ton œuf a éclos : un bébé "
+						+ (d instanceof DragonLegendaire ? ((DragonLegendaire) d).nomFamilier() : d.getName().getString()) + " est né ! " + TextFormatting.WHITE
+						+ (d instanceof DragonLegendaire ? "Nourris-le pour qu'il grandisse (selle à partir de 40 %)."
+								: "Donne-lui de la viande pour qu'il grandisse, clic main vide pour qu'il attende."));
 		}
 		w.addEntity(d);
 		w.playSound(null, this.getPosition(), SoundEvents.ENTITY_TURTLE_EGG_HATCH, SoundCategory.NEUTRAL, 1.0F, 0.7F);

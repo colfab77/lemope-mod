@@ -28,6 +28,11 @@ OEUFS = [
     ('phenix', 'Œuf de Phénix', 0x96181F, 0xFFCE56),
     ('dragonnet', "Œuf de Dragonnet d'épaule", 0x703EA4, 0x40AABE),
     ('cocatrix', 'Œuf de Cocatrix', 0xC87A22, 0x3E7A4A),
+    ('serpent_sonnette', "Œuf de Serpent à sonnette d'Égypte", 0xC48A34, 0x203F8A),
+    ('serpent_plumes', 'Œuf de Serpent à plumes', 0x12805C, 0xD02024),
+    ('basilic', 'Œuf de Basilic', 0x224230, 0xC4FF28),
+    ('serpent_glace', 'Œuf de Serpent des glaces', 0xEAF0F8, 0x4088D6),
+    ('serpent_collerette', 'Œuf de Serpent des glaces à collerette', 0xEAF0F8, 0xCE1C26),
 ]
 NOMS_MOBS = {'feu': 'Dragon de Feu', 'glace': 'Dragon de Glace', 'acier': "Dragon d'Acier", 'jungle': 'Dragon de la Jungle',
              'sable': 'Dragon des Dunes', 'eau': "Dragon d'Eau", 'vouivre': 'Vouivre', 'wyverne': "Wyverne d'orage",

@@ -116,6 +116,13 @@ public class DragonLegendeRendu {
 					if (q != null)
 						q.setRotationX(q.getRotationX() - q.getInitialSnapshot().rotationValueX * 0.65F);
 				}
+			// montee, la chouette se penche presque a plat : son dos porte la selle, la tete et les pattes restent droites
+			if (e instanceof DragonChuchoteur && e.isBeingRidden())
+				for (String n : new String[]{"corps", "tete", "patte_l", "patte_r"}) {
+					IBone b = this.getAnimationProcessor().getBone(n);
+					if (b != null)
+						b.setRotationX(b.getRotationX() + b.getInitialSnapshot().rotationValueX * 0.9F);
+				}
 			// monte, le dragon long allonge son cou : dresse, sa criniere cacherait la route
 			if (e instanceof DragonLong && e.isBeingRidden())
 				for (int i = 1; i <= 6; i++) {
@@ -166,7 +173,7 @@ public class DragonLegendeRendu {
 		/** Les dragons a pattes s'affaissent dans leur animation : pas de bascule sur le cote. */
 		@Override
 		protected float getDeathMaxRotation(T e) {
-			return e instanceof DragonPattes ? 0.0F : super.getDeathMaxRotation(e);
+			return e instanceof DragonPattes || e instanceof DragonSombrevol ? 0.0F : super.getDeathMaxRotation(e);
 		}
 
 		/** Bebe et jeune dragons (sortis d'un oeuf) : tout le modele a leur taille. */

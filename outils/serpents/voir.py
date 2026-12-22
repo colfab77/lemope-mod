@@ -40,6 +40,7 @@ def temoin(m, x, y, z, e=1):
 
 # creature -> (titre, position du joueur temoin, angle de la grande vue)
 REGLAGES = {
+    'sombrevol': ('Sombrevol', (44, 0, -20), (38, -12)),
     'phenix': ('Phénix', (48, 0, 0), (40, -14)),
     'epaule': ("Dragonnet d'épaule", (96, 0, 40), (36, -14)),
     'nocturne': ('Petit dragon nocturne', (40, 0, -16), (38, -14)),

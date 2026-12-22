@@ -2283,6 +2283,19 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
   donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
 - **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.
 
+## Dragons, chouette et serpents (retour de test du 22 décembre)
+- **Sombrevol** entièrement refait : vraie chauve-souris géante, ailes repliées qui posent leurs poignets au sol, selle ajustée, nouvelles
+  animations. Cinq pelages. Il pousse un cri strident au lieu d'un grondement de dragon.
+- **Chuchoteur des ombres** : hululements de chouette (sons nouveaux), pouvoir en anneaux de son et plumes au lieu d'un souffle de dragon ;
+  petite selle sur le dos, la chouette se penche quand on la monte.
+- **Dragon fleur** : feuilles une fois et demie plus grandes, il vole vraiment, lentement.
+- **Dragon de terre** : si son cavalier avance une pioche en main, il creuse un tunnel à sa taille (regarder en bas ou en haut pour descendre
+  ou monter). Il avale la roche, les minerais vont au cavalier avec les enchantements de la pioche, qui s'use un peu.
+- **Petit dragon lent** : ses petites ailes battent très vite en l'air, sans effet ; il se penche moins sur les marches.
+- **Tous les dragons et serpents** : mouvements plus fluides (ils ralentissaient à chaque étape de l'animation).
+- **Grands serpents** : zone touchable à la taille du modèle. Un sauvage vaincu laisse un œuf ; le petit grandit (20 minutes, moins avec de
+  la viande), suit et défend son maître, attend sur ordre (clic main vide).
+
 ## Bêtes du Grand Nord, hippo, loups et œufs (retour de test du 22 décembre)
 - **Pingouin** : il nage enfin sur le ventre, bec en avant (l'animation basculait à l'envers ; corrigé aussi pour l'attaque et le repas, et
   pour le bébé). Il plonge vraiment pour pêcher et mange sa prise. Avant, la balade passait toujours avant la chasse.

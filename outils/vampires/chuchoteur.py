@@ -82,18 +82,24 @@ def build(selle_visible=True):
 
 
 def selle(m):
-    """Selle de cuir noir et argent sur le dos, entre les ailes ; sangle et etriers."""
-    m.bone('selle', 'corps', [0, 10, 3])
+    """Petite selle de cuir noir et argent, a la taille du cavalier : un tapis colle au dos, et un siege pose a plat quand
+    l'oiseau se penche pour porter (DragonLegendeRendu l'incline alors de 0,9 fois PENCHE en plus)."""
+    m.bone('selle', 'corps', [0, 7, 3.2])
     t = 'selle'
-    m.cube(t, [-2.6, 6.0, 3.0], [5.2, 5.0, 0.7], 'v_cuir')
-    m.cube(t, [-2.0, 10.4, 2.8], [4.0, 1.0, 1.4], 'v_cuir')                       # pommeau (vers la tete)
-    m.cube(t, [-2.2, 5.6, 2.8], [4.4, 1.2, 1.6], 'v_cuir')                         # troussequin
-    m.cube(t, [-0.3, 10.7, 3.9], [0.6, 0.4, 0.5], 'v_metal')
+    m.cube(t, [-2.5, 4.2, 3.1], [5.0, 5.4, 0.35], 'v_cuir')                       # tapis sur les plumes
+    m.cube(t, [-2.7, 9.3, 3.0], [5.4, 0.5, 0.55], 'v_metal')
+    m.cube(t, [-2.7, 4.0, 3.0], [5.4, 0.5, 0.55], 'v_metal')
+    m.bone('siege', t, [0, 7, 3.2], [61, 0, 0])
+    b = 'siege'
+    m.cube(b, [-1.3, 6.4, -1.5], [2.6, 1.7, 3.0], 'v_cuir')                       # coussin
+    m.cube(b, [-1.0, 5.6, 0.2], [2.0, 1.2, 1.7], 'v_cuir')
+    m.cube(b, [-1.3, 8.0, 1.3], [2.6, 1.0, 0.45], 'v_cuir', pivot=[0, 8, 1.4], rotation=[14, 0, 0])      # troussequin
+    m.cube(b, [-0.35, 8.0, -1.6], [0.7, 0.9, 0.45], 'v_metal')                     # pommeau
     for s in (1, -1):
         m.mirror_group('selle')
-        box(m, t, s, 2.6, 6.4, 2.6, 0.5, 4.0, 0.8, 'v_cuir')
-        box(m, t, s, 3.4, 7.8, -2.8, 0.3, 0.6, 6.0, 'v_cuir')                       # sangle
-        box(m, t, s, 3.0, 4.8, 0.4, 0.4, 3.2, 0.3, 'v_cuir')                        # etriviere
-        box(m, t, s, 2.8, 4.4, 0.0, 0.8, 0.4, 1.0, 'v_metal')                       # etrier
+        m.horn(b, P(s, 1.1, 8.8, 1.7), [s * 0.4, 1, 0.4], 0.8, 0.35, 'v_metal', parts=2)
+        box(m, b, s, 1.25, 7.0, -0.6, 1.5, 0.25, 1.3, 'v_cuir')                    # quartier
+        box(m, b, s, 2.7, 5.2, -0.3, 0.25, 2.0, 0.45, 'v_cuir')                    # etriviere
+        box(m, b, s, 2.5, 4.9, -0.45, 0.8, 0.3, 0.8, 'v_metal')                    # etrier
+        box(m, t, s, 3.55, 7.8, -2.8, 0.3, 0.6, 6.1, 'v_cuir')                     # sangle
         m.mirror_group(None)
-

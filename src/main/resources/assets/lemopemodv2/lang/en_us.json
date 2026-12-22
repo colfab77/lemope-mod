@@ -705,6 +705,8 @@
   "item.lemopemodv2.grandyeti_spawn_egg": "Œuf du Grand Yéti",
   "item.lemopemodv2.coeur_yeti": "Cœur du Grand Yéti",
   "subtitles.lemopemodv2.boss_yeti": "Musique du Grand Yéti",
+  "subtitles.lemopemodv2.chouette_hululement": "Une grande chouette hulule",
+  "subtitles.lemopemodv2.chouette_cri": "Une grande chouette crie",
   "entity.lemopemodv2.rat_soldat": "Rat soldat",
   "item.lemopemodv2.rat_soldat_spawn_egg": "Oeuf d'apparition : Rat soldat",
   "entity.lemopemodv2.rat_assassin": "Rat assassin",
@@ -1896,6 +1898,11 @@
   "item.lemopemodv2.feuillage_araignee_spawn_egg": "Oeuf d'apparition : Araignée-loup",
   "entity.lemopemodv2.feuillage_colibri": "Colibri géant",
   "item.lemopemodv2.feuillage_colibri_spawn_egg": "Oeuf d'apparition : Colibri géant",
+  "item.lemopemodv2.oeuf_dragon_serpent_sonnette": "Œuf de Serpent à sonnette d'Égypte",
+  "item.lemopemodv2.oeuf_dragon_serpent_plumes": "Œuf de Serpent à plumes",
+  "item.lemopemodv2.oeuf_dragon_basilic": "Œuf de Basilic",
+  "item.lemopemodv2.oeuf_dragon_serpent_glace": "Œuf de Serpent des glaces",
+  "item.lemopemodv2.oeuf_dragon_serpent_collerette": "Œuf de Serpent des glaces à collerette",
   "subtitles.lemopemodv2.sonnette_serpent": "Une queue de serpent vibre",
   "item.lemopemodv2.masque_clairvoyance": "Masque de clairvoyance"
 }

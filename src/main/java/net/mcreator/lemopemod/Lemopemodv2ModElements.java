@@ -47,6 +47,10 @@ public class Lemopemodv2ModElements {
 	public static Map<ResourceLocation, net.minecraft.util.SoundEvent> sounds = new HashMap<>();
 
 	public Lemopemodv2ModElements() {
+		sounds.put(new ResourceLocation("lemopemodv2", "chouette_hululement"),
+				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "chouette_hululement")));
+		sounds.put(new ResourceLocation("lemopemodv2", "chouette_cri"),
+				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "chouette_cri")));
 		sounds.put(new ResourceLocation("lemopemodv2", "hurlement_mendragore"),
 				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "hurlement_mendragore")));
 		sounds.put(new ResourceLocation("lemopemodv2", "tambourtortue"),

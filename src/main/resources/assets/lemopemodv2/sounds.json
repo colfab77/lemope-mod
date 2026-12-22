@@ -103,6 +103,20 @@
       }
     ]
   },
+  "chouette_hululement": {
+    "category": "neutral",
+    "subtitle": "subtitles.lemopemodv2.chouette_hululement",
+    "sounds": [
+      "lemopemodv2:chouette_hululement"
+    ]
+  },
+  "chouette_cri": {
+    "category": "neutral",
+    "subtitle": "subtitles.lemopemodv2.chouette_cri",
+    "sounds": [
+      "lemopemodv2:chouette_cri"
+    ]
+  },
   "sonnette_serpent": {
     "category": "hostile",
     "subtitle": "subtitles.lemopemodv2.sonnette_serpent",

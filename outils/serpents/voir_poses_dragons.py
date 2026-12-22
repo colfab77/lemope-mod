@@ -23,7 +23,7 @@ if __name__ == '__main__':
     m, img, glow, _ = modele(nom)
     cacher(m, 'sans_selle' if 'selle' in sys.argv[3:] else 'selle')
     A = animations(m, nom)
-    poses = POSES_VOL if nom in anim_volants.ESPECES else POSES + ((('fly', 0.0, 'vol 1'), ('fly', 0.6, 'vol 2'), ('hover', 0.3, 'vol sur place'), ('glide', 0.0, 'plané')) if nom in ('lumiere', 'fleur', 'nocturne', 'epaule', 'cocatrix') else ()) + ((('perche', 0.0, 'perché'),) if nom == 'epaule' else ())
+    poses = POSES_VOL if nom in anim_volants.ESPECES else POSES + ((('fly', 0.0, 'vol 1'), ('fly', 0.6, 'vol 2'), ('hover', 0.3, 'vol sur place'), ('glide', 0.0, 'plané')) if nom in ('lumiere', 'fleur', 'nocturne', 'epaule', 'cocatrix', 'sombrevol') else ()) + ((('perche', 0.0, 'perché'),) if nom == 'epaule' else ())
     if 'profil' in sys.argv[3:]:
         yaw, pitch = 90, 0
     else:

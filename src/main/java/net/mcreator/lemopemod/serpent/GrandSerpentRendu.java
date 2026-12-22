@@ -40,6 +40,17 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> {
 		return new ResourceLocation("lemopemodv2", "textures/entities/serpents/" + e.espece.nom + variante + suffixe + ".png");
 	}
 
+	/** Les petits sortis d'un oeuf : tout le modele a leur taille. */
+	@Override
+	public void render(GrandSerpentEntity e, float yaw, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffers, int light) {
+		float s = e.taille();
+		this.shadowSize = e.espece.largeur * 0.5F * s;
+		stack.push();
+		stack.scale(s, s, s);
+		super.render(e, yaw, partialTicks, stack, buffers, light);
+		stack.pop();
+	}
+
 	@Override
 	public ResourceLocation getEntityTexture(GrandSerpentEntity e) {
 		return texture(e, "");
