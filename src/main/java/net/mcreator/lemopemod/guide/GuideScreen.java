@@ -439,7 +439,7 @@ public class GuideScreen extends Screen {
 			if (pas < 14) {
 				RenderSystem.pushMatrix();
 				RenderSystem.translatef(x + 2, y, 0);
-				float e = pas >= 11 ? 0.75F : 0.6F;
+				float e = pas >= 11 ? 0.75F : pas >= 9 ? 0.6F : 0.5F;
 				RenderSystem.scalef(e, e, 1F);
 				itemRenderer.renderItemAndEffectIntoGUI(GuideData.pile(c.icone), 0, 0);
 				RenderSystem.popMatrix();
