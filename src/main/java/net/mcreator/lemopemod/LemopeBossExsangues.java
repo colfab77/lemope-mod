@@ -21,9 +21,10 @@ import static net.mcreator.lemopemod.LemopeBossBestiaire.*;
  * Les temps d'impact (en ticks) suivent outils/exsangues/anim_exsangues.py.
  */
 public class LemopeBossExsangues {
-	private static final String COUPS = "lemope_exsangue_coups", RAMPANT = "lemopemodv2:exsangue_rampant";
-	private static final RedstoneParticleData SANG = new RedstoneParticleData(0.85F, 0.03F, 0.08F, 1.9F);
-	private static final BlockParticleData GERBE = new BlockParticleData(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.getDefaultState());
+	private static final String COUPS = "lemope_exsangue_coups";
+	static final String RAMPANT = "lemopemodv2:exsangue_rampant";
+	static final RedstoneParticleData SANG = new RedstoneParticleData(0.85F, 0.03F, 0.08F, 1.9F);
+	static final BlockParticleData GERBE = new BlockParticleData(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.getDefaultState());
 
 	/** Lance une attaque et renvoie le delai (en ticks) avant la suivante. */
 	public static int attaque(String nom, LivingEntity e, LivingEntity cible, ServerWorld sw, boolean phase2) {
@@ -41,7 +42,7 @@ public class LemopeBossExsangues {
 		}
 	}
 
-	private static void saigner(LivingEntity e, PlayerEntity p, float soin) {
+	static void saigner(LivingEntity e, PlayerEntity p, float soin) {
 		if (e instanceof ExsangueEntity)
 			((ExsangueEntity) e).boire(p, soin);
 	}
@@ -108,7 +109,7 @@ public class LemopeBossExsangues {
 	}
 
 	/** Une colonne de sang jaillit d'un cercle annonce. */
-	private static void larme(LivingEntity e, ServerWorld sw, PlayerEntity cible, int i, double rayon, int quand, float degats) {
+	static void larme(LivingEntity e, ServerWorld sw, PlayerEntity cible, int i, double rayon, int quand, float degats) {
 		double x = cible.getPosX() + ecart(e, i, 7), z = cible.getPosZ() + ecart(e, i, 7), y = cible.getPosY();
 		LemopeBossMMO.zoneAnnoncee(sw, x, y, z, rayon, quand, SANG, () -> {
 			if (!e.isAlive())

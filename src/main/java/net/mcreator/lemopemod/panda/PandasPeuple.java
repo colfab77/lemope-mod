@@ -36,10 +36,15 @@ public class PandasPeuple extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<PandaEntity.Eclaireuse> eclaireuse = type("panda_eclaireuse", PandaEntity.Eclaireuse::new, 0.8F, 1.9F);
 	public static final EntityType<PandaEntity.General> general = type("panda_general", PandaEntity.General::new, 1.4F, 2.5F);
 	public static final EntityType<TigreBlanc> tigreBlanc = type("tigre_blanc", TigreBlanc::new, 1.9F, 2.7F);
+	public static final EntityType<TigreFeu> tigreFeu = nommer("tigre_feu",
+			EntityType.Builder.<TigreFeu>create(TigreFeu::new, EntityClassification.MONSTER).immuneToFire(), 1.9F, 2.7F);
 
 	private static <T extends MonsterEntity> EntityType<T> type(String nom, EntityType.IFactory<T> f, float l, float h) {
-		EntityType<T> t = EntityType.Builder.create(f, EntityClassification.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(80)
-				.setUpdateInterval(3).size(l, h).build(nom);
+		return nommer(nom, EntityType.Builder.create(f, EntityClassification.MONSTER), l, h);
+	}
+
+	private static <T extends MonsterEntity> EntityType<T> nommer(String nom, EntityType.Builder<T> b, float l, float h) {
+		EntityType<T> t = b.setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).size(l, h).build(nom);
 		t.setRegistryName(nom);
 		return t;
 	}
@@ -58,6 +63,7 @@ public class PandasPeuple extends Lemopemodv2ModElements.ModElement {
 		ajouter(eclaireuse, "panda_eclaireuse", 0xC05A22, 0xF0E6D2);
 		ajouter(general, "panda_general", 0x22202A, 0xD6A83C);
 		ajouter(tigreBlanc, "tigre_blanc", 0xF4F6F8, 0x1E1E2C);
+		ajouter(tigreFeu, "tigre_feu", 0xF4F0EA, 0xFF7A1E);
 	}
 
 	private void ajouter(EntityType<?> t, String nom, int c1, int c2) {
@@ -75,6 +81,7 @@ public class PandasPeuple extends Lemopemodv2ModElements.ModElement {
 		ajouter(event, maitreThe, 2, 1, 1);
 		ajouter(event, general, 1, 1, 1);
 		ajouter(event, tigreBlanc, 1, 1, 1);
+		ajouter(event, tigreFeu, 1, 1, 1); // encore plus rare : voir init
 	}
 
 	private static void ajouter(BiomeLoadingEvent event, EntityType<?> t, int poids, int min, int max) {
@@ -89,6 +96,8 @@ public class PandasPeuple extends Lemopemodv2ModElements.ModElement {
 		placer(eclaireuse);
 		placer(general);
 		placer(tigreBlanc);
+		EntitySpawnPlacementRegistry.register(tigreFeu, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+				(tt, w, r, p, rnd) -> rnd.nextInt(5) == 0 && MobEntity.canSpawnOn(tt, w, r, p, rnd));
 	}
 
 	/** De nuit comme de jour (un peu moins de jour), comme les autres peuples. */
@@ -111,6 +120,7 @@ public class PandasPeuple extends Lemopemodv2ModElements.ModElement {
 			event.put(maitreThe, base(0.27, 40, 4, 5, 0.2).create());
 			event.put(eclaireuse, base(0.33, 26, 4, 4, 0).create());
 			event.put(general, base(0.29, 130, 14, 12, 0.7).create());
+			event.put(tigreFeu, MontureTribu.attributs(0.32, 120, 10, 13).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.8).create());
 			event.put(tigreBlanc, MontureTribu.attributs(0.32, 90, 8, 11).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.7).create());
 		}
 	}

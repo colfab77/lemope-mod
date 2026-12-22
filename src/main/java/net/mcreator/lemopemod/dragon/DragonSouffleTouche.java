@@ -24,6 +24,7 @@ import java.util.function.Supplier;
 
 /**
  * Quand tu montes ton dragon : clic gauche = morsure, clic droit (ou R) = souffle d'ames.
+ * Sur un tigre aux ailes de feu : R = souffle de feu.
  * Sur un papillon geant : R = pouvoir de son espece (voir PapillonPouvoirs).
  */
 @Lemopemodv2ModElements.ModElement.Tag
@@ -64,7 +65,8 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 		}
 		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == touche.getKey().getKeyCode()) {
 			if (mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture
-					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire)
+					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire
+					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.panda.TigreFeu)
 				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(1));
 			else if (mc.player.getRidingEntity() != null && PapillonPouvoirs.espece(mc.player.getRidingEntity()) != null)
 				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(9)); // pouvoir du papillon geant
@@ -130,6 +132,12 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 						else
 							d.setVole(m.type == 2);
 					}
+					return;
+				}
+				if (p != null && p.getRidingEntity() instanceof net.mcreator.lemopemod.panda.TigreFeu) {
+					net.mcreator.lemopemod.panda.TigreFeu t = (net.mcreator.lemopemod.panda.TigreFeu) p.getRidingEntity();
+					if (m.type == 1 && t.isOwner(p))
+						t.souffler();
 					return;
 				}
 				if (p != null && p.getRidingEntity() instanceof DragonroyalmontureEntity.Monture) {

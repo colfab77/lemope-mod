@@ -2082,6 +2082,15 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
   coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
 
+## Le tigre aux ailes de feu (22 décembre)
+
+Seconde monture du peuple des pandas, dans la forêt de bambou. Œuf dans l'onglet « Peuple des pandas ».
+
+- **Il vole** : Espace pour décoller et monter, Ctrl pour descendre, et il va où tu regardes. Au sol, il court comme le tigre blanc.
+- **Souffle de feu** : touche R sur son dos (toutes les 4 secondes). Il brûle les ennemis devant lui, jamais les blocs, ni tes familiers.
+- **Il ne craint pas le feu**, et son cavalier non plus tant qu'il est sur son dos. Pas de dégâts de chute.
+- **Encore plus rare** que le tigre blanc, et plus difficile à apprivoiser (une chance sur quinze par morceau de viande). Un général sur huit en monte un.
+
 ## Géants vikings et trolls (22 décembre)
 
 Six créatures nouvelles, dans la dimension du mod seulement. Œufs dans l'onglet des créatures, nouveau chapitre « Géants et trolls » dans le guide.
@@ -2102,6 +2111,20 @@ Six créatures nouvelles, dans la dimension du mod seulement. Œufs dans l'ongle
 - **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
   Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
 - **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
+
+## Les seigneurs vampires, maîtres des Exsangues (22 décembre)
+
+Cinq vampires gothiques à l'ancienne, rivaux de la cour d'Arkhangrad (ils s'attaquent à vue). La nuit, dans la Valse Macabre et au Lac de
+la Désolation, rares, avec un ou deux Rampants. Clic droit : une révérence et une réplique. Ils n'attaquent jamais un joueur en premier, et
+tant qu'ils sont en paix leurs Exsangues non plus. Frapper le seigneur ou l'une de ses bêtes les lance tous. Le soleil les affaiblit.
+
+- **Le Vicomte** (200 PV) : fente, moulinet, et un coup de chapeau pour réapparaître dans ton dos. Laisse parfois sa **canne-épée** (clic
+  droit : une fente qui transperce).
+- **Le Comte** (240 PV) : s'enfonce dans son ombre et ressort derrière toi, longues griffes, cercles de peste.
+- **Le Duc** (320 PV) : ligne de pals qui jaillit du sol, charge, grand coup de lance, ordre qui renforce ses bêtes.
+- **La Marquise** (220 PV) : baiser qui boit le sang à distance, valse funèbre, charme qui attire.
+- **Boss : le Maître** (900 PV, naît avec le terrain) : piliers de sang, nuée de chauves-souris, disparition, et un regard qu'il ne faut pas
+  croiser. Laisse toujours son **médaillon** (clic droit : tu files jusqu'à 12 blocs, invisible 4 secondes).
 
 ## Les Exsangues, la seconde espèce de vampires (22 décembre)
 

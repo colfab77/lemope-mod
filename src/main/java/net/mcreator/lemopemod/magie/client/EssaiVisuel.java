@@ -145,8 +145,9 @@ public final class EssaiVisuel {
 			log("essai visuel des creatures de legende");
 			return;
 		}
-		if ("exsangues".equals(liste)) {
-			// les vampires Exsangues : repos, gestes et combats
+		if ("exsangues".equals(liste) || "seigneurs".equals(liste)) {
+			// les vampires Exsangues ou leurs seigneurs : repos, gestes et combats
+			EssaiExsangues.seigneurs = "seigneurs".equals(liste);
 			MinecraftForge.EVENT_BUS.register(EssaiExsangues.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
