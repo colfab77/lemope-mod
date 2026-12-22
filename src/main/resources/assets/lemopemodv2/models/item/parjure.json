@@ -1,0 +1,128 @@
+{
+ "parent": "builtin/entity",
+ "gui_light": "front",
+ "textures": {
+  "particle": "lemopemodv2:items/chevaliers/particule"
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    8
+   ],
+   "translation": [
+    0,
+    2,
+    0.5
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -8
+   ],
+   "translation": [
+    0,
+    2,
+    0.5
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    20
+   ],
+   "translation": [
+    1.1,
+    2.6,
+    1.1
+   ],
+   "scale": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -20
+   ],
+   "translation": [
+    1.1,
+    2.6,
+    1.1
+   ],
+   "scale": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.42,
+    0.42,
+    0.42
+   ]
+  },
+  "gui": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    -4.89,
+    -4.92,
+    0
+   ],
+   "scale": [
+    0.449,
+    0.449,
+    0.449
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    45
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.47145000000000004,
+    0.47145000000000004,
+    0.47145000000000004
+   ]
+  }
+ }
+}

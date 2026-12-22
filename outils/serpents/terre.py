@@ -21,7 +21,7 @@ PAL = {
 
 
 def build():
-    mat.palette(PAL)
+    mat.palette(dict(PAL, **Q.SELLE))
     m = Model(NOM)
     m.bone('root', None, [0, 0, 0])
     m.bone('corps', 'root', [0, 40, 0])
@@ -39,10 +39,14 @@ def build():
             Q.pics(m, c, s, [(19 - k * 0.8, 40 - (k % 2) * 5, -10 + k * 7, (1, 0.25, 0.7), 11, 4.2)])
             Q.pics(m, c, s, [(12, 60 - k * 2.6, -26 + k * 12, (0.55, 1, 0.6), 15 - k, 5)])
         m.mirror_group(None)
+    # epines du dos la ou se pose la selle : dans un os a part, absent du modele selle
+    m.bone('sans_selle', c, [0, 60, 0])
     for k in range(7):
-        m.horn(c, [0, 60 - max(0, k - 2) * 2.1, -32 + k * 11], [0, 1, 0.55], 24 - abs(k - 1.5) * 1.8, 8 - k * 0.3, 'corne', bend=(0, -0.05, 0.22), parts=4)
+        m.horn('sans_selle' if k in (2, 3) else c, [0, 60 - max(0, k - 2) * 2.1, -32 + k * 11], [0, 1, 0.55], 24 - abs(k - 1.5) * 1.8, 8 - k * 0.3, 'corne', bend=(0, -0.05, 0.22), parts=4)
     Q.patte(m, c, 'avant', [(19, 40, -24), (27, 24, -15), (25, 11, -25)], (23, 17, 15), plaque='dos2', pied=(23, 20), griffes=17, eperon=16, e_griffe=5.4, ouvert=56)
     Q.patte(m, c, 'arriere', [(15, 36, 28), (22, 21, 18), (21, 11, 34)], (22, 16, 12.5), plaque='dos2', pied=(19, 17), griffes=12, eperon=10, e_griffe=4.6)
+
+    Q.selle(m, c, 62, 2, 15)
 
     # queue courte et lourde, terminee en masse herissee
     larg = [30, 27, 24, 21, 18, 15.5, 13]

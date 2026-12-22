@@ -43,11 +43,15 @@ public class DragonLegendeRendu {
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_nocturn, m -> new Rendu<DragonNocturn>(m, "dragon_nocturn", 2.8F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_sombrevol, m -> new Rendu<DragonSombrevol>(m, "dragon_sombrevol", 2.0F));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.chuchoteur_ombres, m -> new Rendu<DragonChuchoteur>(m, "chuchoteur_ombres", 1.3F));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_terre, m -> new Rendu<DragonTerre>(m, "dragon_terre", 2.6F, 1));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_lumiere, m -> new Rendu<DragonLumiere>(m, "dragon_lumiere", 2.4F, 1));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_fleur, m -> new Rendu<DragonFleur>(m, "dragon_fleur", 2.4F, 1));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.tarasque, m -> new Rendu<Tarasque>(m, "tarasque", 2.6F, 1));
 	}
 
 	/** Textures des pelages : nom.png (d'origine) puis nom_p1.png ... (variantes de couleurs). */
-	static ResourceLocation[] textures(String nom, String suffixe) {
-		ResourceLocation[] t = new ResourceLocation[DragonLegendaire.PELAGES];
+	static ResourceLocation[] textures(String nom, String suffixe, int pelages) {
+		ResourceLocation[] t = new ResourceLocation[pelages];
 		for (int i = 0; i < t.length; i++)
 			t[i] = new ResourceLocation("lemopemodv2", "textures/entities/dragons/" + nom + (i == 0 ? "" : "_p" + i) + suffixe + ".png");
 		return t;
@@ -58,11 +62,11 @@ public class DragonLegendeRendu {
 		private final ResourceLocation geo, geoSauvage, anim;
 		private final ResourceLocation[] textures;
 
-		public Modele(String nom) {
+		public Modele(String nom, int pelages) {
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
 			// sans selle : GeckoLib ne cache pas un os a la volee en jeu, on change donc de modele
 			this.geoSauvage = new ResourceLocation("lemopemodv2", "geo/" + nom + "_sauvage.geo.json");
-			this.textures = textures(nom, "");
+			this.textures = textures(nom, "", pelages);
 			this.anim = new ResourceLocation("lemopemodv2", "animations/" + nom + ".animation.json");
 		}
 
@@ -94,6 +98,13 @@ public class DragonLegendeRendu {
 			IBone root = this.getAnimationProcessor().getBone("root");
 			if (root != null && e.suitPente())
 				root.setRotationX(root.getRotationX() - (float) Math.toRadians(e.getPente(event.getPartialTick())));
+			// montee, la Tarasque deroule sa queue vers l'arriere : enroulee, elle boucherait la vue du cavalier
+			if (e instanceof Tarasque && e.isBeingRidden())
+				for (int i = 1; i <= 8; i++) {
+					IBone q = this.getAnimationProcessor().getBone("queue" + i);
+					if (q != null)
+						q.setRotationX(q.getRotationX() - q.getInitialSnapshot().rotationValueX * 0.65F);
+				}
 			List<EntityModelData> extra = event.getExtraDataOfType(EntityModelData.class);
 			if (extra.isEmpty())
 				return;
@@ -117,11 +128,21 @@ public class DragonLegendeRendu {
 		private final float ombre;
 
 		public Rendu(EntityRendererManager m, String nom, float ombre) {
-			super(m, new Modele<T>(nom));
-			this.textures = textures(nom, "");
+			this(m, nom, ombre, DragonLegendaire.PELAGES);
+		}
+
+		public Rendu(EntityRendererManager m, String nom, float ombre, int pelages) {
+			super(m, new Modele<T>(nom, pelages));
+			this.textures = textures(nom, "", pelages);
 			this.ombre = ombre;
 			this.shadowSize = ombre;
-			this.addLayer(new Lueur<T>(this, textures(nom, "_glow")));
+			this.addLayer(new Lueur<T>(this, textures(nom, "_glow", pelages)));
+		}
+
+		/** Les dragons a pattes s'affaissent dans leur animation : pas de bascule sur le cote. */
+		@Override
+		protected float getDeathMaxRotation(T e) {
+			return e instanceof DragonPattes ? 0.0F : super.getDeathMaxRotation(e);
 		}
 
 		/** Bebe et jeune dragons (sortis d'un oeuf) : tout le modele a leur taille. */

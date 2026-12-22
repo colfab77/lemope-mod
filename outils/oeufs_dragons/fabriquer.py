@@ -18,10 +18,15 @@ OEUFS = [
     ('wyverne', "Œuf de Wyverne d'orage", 0x5C6880, 0xFFF060),
     ('dore', 'Œuf de Dragon de Sable', 0xF0C040, 0x9A1418),
     ('simoun', 'Œuf de Simoun', 0xD8803A, 0x3A2010),
+    ('terre', 'Œuf de Dragon de Terre', 0x8A5A34, 0xFFA028),
+    ('lumiere', 'Œuf de Dragon de Lumière', 0xF4F0E4, 0xEEBA42),
+    ('fleur', 'Œuf de Dragon Fleur', 0x4E8030, 0xD6286E),
+    ('tarasque', 'Œuf de Tarasque', 0x7E2622, 0xC8983E),
 ]
 NOMS_MOBS = {'feu': 'Dragon de Feu', 'glace': 'Dragon de Glace', 'acier': "Dragon d'Acier", 'jungle': 'Dragon de la Jungle',
              'sable': 'Dragon des Dunes', 'eau': "Dragon d'Eau", 'vouivre': 'Vouivre', 'wyverne': "Wyverne d'orage",
-             'dore': 'Dragon de Sable', 'simoun': 'Simoun'}
+             'dore': 'Dragon de Sable', 'simoun': 'Simoun', 'terre': 'Dragon de Terre', 'lumiere': 'Dragon de Lumière',
+             'fleur': 'Dragon Fleur'}
 
 
 def rgb(c):

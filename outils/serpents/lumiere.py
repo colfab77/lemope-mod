@@ -26,15 +26,17 @@ PAL = {
 
 
 def build():
-    mat.palette(PAL)
+    mat.palette(dict(PAL, **Q.SELLE))
     m = Model(NOM)
     m.bone('root', None, [0, 0, 0])
     m.bone('corps', 'root', [0, 56, 0])
     c = 'corps'
     # poitrail de lion, taille fine
     Q.torse(m, c, [(-24, -8, 57, 29, 32), (-8, 8, 57, 25, 27), (8, 22, 57, 21.5, 22), (22, 36, 56, 24, 25)], cote='cote', leve=9)
+    # epines du dos la ou se pose la selle : dans un os a part, absent du modele selle
+    m.bone('sans_selle', c, [0, 72, 0])
     for k in range(6):
-        m.horn(c, [0, 73 - abs(k - 1) * 0.9, -20 + k * 9], [0, 1, 0.9], 13 - k * 0.6, 3.8, 'corne', bend=(0, -0.15, 0.2), parts=3)
+        m.horn('sans_selle' if k in (1, 2, 3) else c, [0, 73 - abs(k - 1) * 0.9, -20 + k * 9], [0, 1, 0.9], 13 - k * 0.6, 3.8, 'corne', bend=(0, -0.15, 0.2), parts=3)
     # plastron : trois pointes d'or et un coeur de lumiere
     m.cube(c, [-9, 44, -28], [18, 17, 6], 'dos')
     m.cube(c, [-4.4, 50, -30.5], [8.8, 8.8, 4], 'or')
@@ -50,6 +52,8 @@ def build():
     Q.patte(m, c, 'avant', [(12, 52, -17), (16, 32, -8), (15, 13, -16)], (15, 10.5, 8), plaque='dos', pied=(13, 13), griffes=9, eperon=13, e_griffe=3)
     Q.patte(m, c, 'arriere', [(11, 54, 29), (15, 34, 17), (14, 17, 36)], (18, 11, 7.6), plaque='dos', pied=(12.5, 13), griffes=8, eperon=9, e_griffe=3)
     F.aile(m, c, 'aile', (10, 69, -14), 1.12, [('p1', 'p2'), ('p1', 'p3'), ('p2', 'p1')], [(26, 16, 52), (0, -12, -18), (0, -10, -14)], os_mat='or')
+
+    Q.selle(m, c, 72, 3, 14, 13.5, 20)
 
     # queue fine de felin, bout en soleil
     segs = [(12, 0, -16), (12, -6, -34), (12, -16, -44), (12, -28, -34), (12, -36, -10), (12, -34, 16), (11, -26, 38), (11, -14, 54)]
