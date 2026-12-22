@@ -27,6 +27,7 @@ import net.minecraft.entity.EntityType;
 
 import java.util.List;
 
+import net.mcreator.lemopemod.exsangue.ExsangueEntity;
 import net.mcreator.lemopemod.bestiaire.BeteBossEntity;
 
 /**
@@ -52,6 +53,9 @@ public class LemopeBossAttaques {
 			return;
 		// le golem ancien encore endormi en rocher ne vise personne
 		if (e instanceof BeteBossEntity && !((BeteBossEntity) e).pretAuCombat())
+			return;
+		// un veilleur endormi ou en vol, une pleureuse en plein rituel
+		if (e instanceof ExsangueEntity && !((ExsangueEntity) e).pretAuCombat())
 			return;
 		LivingEntity cible = ((MobEntity) e).getAttackTarget();
 		ServerWorld sw = (ServerWorld) e.world;
@@ -100,6 +104,9 @@ public class LemopeBossAttaques {
 			case "taureau_celeste" :
 			case "golem_ancien" :
 			case "matriarche" :
+			case "exsangue_veilleur" :
+			case "exsangue_pleureuse" :
+			case "exsangue_premier_ne" :
 				return true;
 			default :
 				return false;
@@ -151,6 +158,10 @@ public class LemopeBossAttaques {
 			case "golem_ancien" :
 			case "matriarche" :
 				return LemopeBossBestiaire.attaque(nom, e, cible, sw, phase2);
+			case "exsangue_veilleur" :
+			case "exsangue_pleureuse" :
+			case "exsangue_premier_ne" :
+				return LemopeBossExsangues.attaque(nom, e, cible, sw, phase2);
 			case "empereurdessquelettes" :
 				if (phase2 && e.getRNG().nextInt(5) == 0) {
 					pluieDeCranes(e, cible, sw, 4);

@@ -67,6 +67,8 @@ public class MarchandCommerce extends Lemopemodv2ModElements.ModElement {
 				return 20;
 			case "crapaud_tonnerre" :
 				return 28;
+			case "libellule_des_brumes" :
+				return 34;
 			case "scarabee_bat" :
 				return 22;
 			case "scorpion_fennec" :

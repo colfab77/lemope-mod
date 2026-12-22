@@ -566,11 +566,16 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 		String nom = id == ANIM_TIR ? "tir" : id == ANIM_RECHARGE ? "recharge" : id == ANIM_SORT ? "sort" : id == ANIM_BLOQUE ? "bloque"
 				: id == ANIM_CRI ? "cri" : id == ANIM_TIR_ARC ? "tir_arc" : null;
 		if (nom != null) {
-			this.speciale = nom;
+			this.speciale = animSpeciale(nom);
 			this.joue = ""; // relancer l'animation meme si c'est la meme qu'avant (tirs rapproches)
 			this.specialeFin = this.ticksExisted + dureeSpeciale(id);
 		} else
 			super.handleStatusUpdate(id);
+	}
+
+	/** Variante d'un geste (en selle, en marchant...) : par defaut, le geste lui-meme. */
+	protected String animSpeciale(String nom) {
+		return nom;
 	}
 
 	/** Duree (ticks) de l'animation speciale ; une espece peut l'ajuster a ses propres animations. */
