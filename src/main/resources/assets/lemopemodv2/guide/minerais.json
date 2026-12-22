@@ -2,6 +2,7 @@
   "titre": "Minerais",
   "couleur": "#B7D4EE",
   "icone": "lingot_mithril",
+  "categorie": "terres",
   "pages": [
     {
       "titre": "Minerais et métaux",

@@ -2,6 +2,7 @@
   "titre": "Compagnons et montures",
   "couleur": "#3C8CB4",
   "icone": "minecraft:saddle",
+  "categorie": "betes",
   "pages": [
     {
       "titre": "Compagnons",

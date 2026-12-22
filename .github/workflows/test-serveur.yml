@@ -170,7 +170,7 @@ jobs:
               cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"lemopemodv2:' + o + '"}}]')
           cmd('kill @e[type=minecraft:vindicator]')
           # le yeti cyclope : un vindicateur « Johnny » costaud l'attaque ; il doit riposter et le soulever (Passengers) au moins une fois
-          cmd('fill 66 200 65 78 208 78 minecraft:air')
+          cmd('fill 65 199 64 79 210 79 minecraft:barrier hollow')  # murs hauts : la proie est jetee en l'air
           cmd('summon lemopemodv2:yeti_corne 70 200 70')
           cmd('summon minecraft:vindicator 75 200 74 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["randonneur"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}')
           for _ in range(50):

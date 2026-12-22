@@ -1,7 +1,10 @@
 package net.mcreator.lemopemod.magie;
 
 /**
- * Les 90 sorts : 10 par élément. Rang 0 = Novice (n° 1 à 3), 1 = Adepte (4 à 6), 2 = Maître (7 à 9), 3 = Ultime (10).
+ * Les 90 sorts : 10 par élément.
+ * Pour en ajouter : toujours à la fin de la liste (les mondes déjà joués gardent les sorts appris par leur position), avec son rang ;
+ * le grimoire, la roue et les parchemins le montrent tout seuls. Son icône se dessine dans outils/livres/sorts.py.
+ * Rang 0 = Novice (n° 1 à 3), 1 = Adepte (4 à 6), 2 = Maître (7 à 9), 3 = Ultime (10).
  * Réactif : 0 = rien, 1 = une essence de l'élément, 2 = un cristal de l'élément.
  * L'effet de chaque sort est dans Sorts*.java (un fichier par élément), son visuel dans SortEntity et SortRendu.
  */
@@ -131,12 +134,28 @@ public enum Sort {
 		this.description = description;
 	}
 
-	/** Position dans son élément : 0 à 9. */
+	/** Un sort ajouté après les 10 premiers de son élément : on donne son rang (0 Novice, 1 Adepte, 2 Maître, 3 Ultime). */
+	Sort(Element element, int rang, String nom, int mana, float recharge, int reactif, String description) {
+		this(element, nom, mana, recharge, reactif, description);
+		this.rangChoisi = rang;
+	}
+
+	private int rangChoisi = -1;
+
+	/** Position dans son élément, à partir de 0. */
 	public int numero() {
-		return ordinal() % 10;
+		int n = 0;
+		for (Sort s : TOUS)
+			if (s == this)
+				break;
+			else if (s.element == element)
+				n++;
+		return n;
 	}
 
 	public int rang() {
+		if (rangChoisi >= 0)
+			return rangChoisi;
 		int n = numero();
 		return n < 3 ? 0 : n < 6 ? 1 : n < 9 ? 2 : 3;
 	}
@@ -155,7 +174,7 @@ public enum Sort {
 	}
 
 	public static Sort de(Element e, int numero) {
-		return TOUS[e.ordinal() * 10 + numero];
+		return de(e).get(numero);
 	}
 
 	public String reactifTexte() {

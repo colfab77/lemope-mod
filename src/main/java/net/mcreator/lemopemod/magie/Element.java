@@ -9,7 +9,8 @@ import net.minecraft.block.Blocks;
 import net.minecraft.tags.BlockTags;
 
 /**
- * Les 9 éléments de la magie (idée 41). Chacun a sa couleur, son essence (alambic), son cristal,
+ * Les 9 éléments de la magie (idée 41). Pour en ajouter un : à la fin de la liste, avec son blason (outils/livres/sorts.py) ;
+ * le grimoire lui fait sa place tout seul. Chacun a sa couleur, son essence (alambic), son cristal,
  * et des bonus/malus liés au monde de Minecraft (météo, lumière, biome, bloc sous les pieds).
  */
 public enum Element {
@@ -178,8 +179,10 @@ public enum Element {
 				return "Plus fort sur l'herbe, en forêt et en jungle, sous la pluie. Faible au désert.";
 			case FOUDRE :
 				return "Deux fois plus fort sous l'orage, une fois et demie sous la pluie.";
-			default :
+			case GLACE :
 				return "Plus fort dans le froid, la nuit, sur la neige ou la glace. Impossible dans le Nether.";
+			default : // un élément ajouté plus tard, sans texte à lui
+				return "Sa force est la même partout.";
 		}
 	}
 }
