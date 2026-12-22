@@ -1,0 +1,72 @@
+{
+ "titre": "Le peuple d'Égypte",
+ "couleur": "#B8862B",
+ "icone": "minecraft:golden_helmet",
+ "categorie": "peuples",
+ "pages": [
+  {
+   "titre": "Le peuple d'Égypte",
+   "texte": [
+    "Désert de braises blanches et Dunes sans fin.",
+    "Deux camps en guerre : les vivants et les morts."
+   ],
+   "mob": "egypte_garde"
+  },
+  {
+   "titre": "Garde naja",
+   "texte": [
+    "Vivant. Il te prévient : recule, ou il attaque !",
+    "Son bouclier arrête les coups de face. Sa morsure empoisonne."
+   ],
+   "mob": "egypte_garde"
+  },
+  {
+   "titre": "Prêtresse du Soleil",
+   "texte": [
+    "Vivante. Ses boules de feu brûlent, sa lumière soigne les siens.",
+    "Vise-la en premier !"
+   ],
+   "mob": "egypte_pretresse"
+  },
+  {
+   "titre": "Soldat momie",
+   "texte": [
+    "Mort. Il attaque à vue, en petite troupe.",
+    "Comme tous les morts, il craint le feu."
+   ],
+   "mob": "egypte_soldat"
+  },
+  {
+   "titre": "Gardien du Tombeau",
+   "texte": [
+    "Mort. Son sarcophage arrête presque tout : passe derrière,",
+    "ou frappe pendant qu'il attaque."
+   ],
+   "mob": "egypte_gardien"
+  },
+  {
+   "titre": "Hiérophante des Âmes",
+   "texte": [
+    "Chef des morts, rare. Trois traits d'âme, puis il appelle des soldats.",
+    "Trop près de lui, il te repousse et boit ta vie."
+   ],
+   "mob": "egypte_hierophante"
+  },
+  {
+   "titre": "Sphinx-scorpion",
+   "texte": [
+    "Boss très rare du Désert de braises blanches.",
+    "Huit blocs de haut, deux pinces et un dard."
+   ],
+   "mob": "sphinx_scorpion"
+  },
+  {
+   "titre": "Combattre le sphinx",
+   "texte": [
+    "Il se cabre : saute quand l'onde de sable arrive.",
+    "Le masque s'ouvre : cours sur le côté, son rayon tourne lentement.",
+    "À la moitié de sa vie, il attaque plus vite."
+   ]
+  }
+ ]
+}

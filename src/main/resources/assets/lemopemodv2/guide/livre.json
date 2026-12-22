@@ -52,11 +52,13 @@
     "elementaires",
     "necromancie",
     "terres",
+    "plantes_vivantes",
     "froid",
     "rats",
     "lezards",
     "grenouilles",
     "pandas",
+    "egypte",
     "orient",
     "cuisine",
     "agriculture",
@@ -65,6 +67,7 @@
     "runes",
     "elfes",
     "vampires",
+    "exsangues",
     "noel"
   ]
 }
