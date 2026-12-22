@@ -122,7 +122,7 @@ public class VolfEntity extends Lemopemodv2ModElements.ModElement {
 		public String animationprocedure = "empty";
 		private boolean swinging;
 		private long lastSwing;
-		private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
+		private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
 
 		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
 			this(entity, world);

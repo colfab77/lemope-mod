@@ -47,7 +47,7 @@
     },
     {
       "titre": "Boss : le Grand Yéti",
-      "texte": "600 PV. Ses coups sont marqués au sol : sors des cercles, saute les ondes.",
+      "texte": "1500 PV. Ses coups sont marqués au sol : sors des cercles, saute les ondes.",
       "mob": "grandyeti"
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       "titre": "Boss : Fenrir",
-      "texte": "650 PV, à Givrelame. Il bondit, charge, souffle le givre. Son hurlement appelle la meute.",
+      "texte": "1600 PV, à Givrelame. Il bondit, charge, souffle le givre. Son hurlement appelle la meute.",
       "mob": "fenrir"
     },
     {
@@ -114,7 +114,7 @@
     },
     {
       "titre": "Volf",
-      "texte": "Loup ailé légendaire. 300 PV.",
+      "texte": "Loup ailé légendaire. 900 PV.",
       "mob": "volf",
       "butin": [
         "givrelitheitem",

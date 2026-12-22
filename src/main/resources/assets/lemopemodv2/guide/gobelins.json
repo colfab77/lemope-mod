@@ -83,7 +83,7 @@
   {
    "titre": "Le Roi des gobelins",
    "texte": [
-    "Boss des camps royaux (un camp sur quatre), 380 PV.",
+    "Boss des camps royaux (un camp sur quatre), 900 PV.",
     "Il appelle ses larbins deux fois pendant le combat."
    ],
    "mob": "gobelin_roi"

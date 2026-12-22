@@ -26,7 +26,7 @@ public class GivrelithethinksAxeItem extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> new AxeItem(new IItemTier() {
 			public int getMaxUses() {
-				return 1164;
+				return 2000;
 			}
 
 			public float getEfficiency() {
@@ -34,7 +34,7 @@ public class GivrelithethinksAxeItem extends Lemopemodv2ModElements.ModElement {
 			}
 
 			public float getAttackDamage() {
-				return 4f;
+				return 17f;
 			}
 
 			public int getHarvestLevel() {

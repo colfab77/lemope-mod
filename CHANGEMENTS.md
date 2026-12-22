@@ -2280,3 +2280,21 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Colibri géant** : une seule fleur, un sucre ou un miel suffit pour l'apprivoiser. Il ne disparaît plus, suit son maître en volant et
   donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
 - **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.
+
+## Puissance des boss et ordre du voyage (retour de test du 22 décembre)
+- **Cinq étapes** : tortues, Valse Macabre, neiges, déserts, légendes. L'ordre se change en échangeant deux lignes de `equilibre/Etape.java` ;
+  tous les chiffres sont dans `equilibre/Puissance.java`.
+- **Vie** : Fenrir 650 → 1600, Grand Yéti 600 → 1500, Jarl 400 → 1500, Taureau céleste 700 → 1900, Golem 800 → 1500, Sphinx-scorpion 550 → 2200,
+  Matriarche 550 → 1300, Basilic 260 → 1600, Kraken 900 → 2600, Minotaure 260 → 1300, loup-garou 130 → 420, momies environ × 2,5. Minecraft
+  s'arrête à 1024 : au-delà, la créature encaisse mieux, et le compteur de vie d'un autre mod montre l'ancien chiffre.
+- **Coups** : morsures et attaques spéciales montent aussi, et une part passe toujours à travers l'armure, plus grande si l'armure est d'une
+  étape ancienne. Les compagnons ne prennent que la moitié de la hausse. Squelettes et vampires servent de référence : leur vie et leurs
+  dégâts de base ne changent pas.
+- **Légendes** : dragons et serpents sauvages 3 à 7 fois plus solides (phénix : un peu). Apprivoisés, ils gardent leurs valeurs.
+- **Équipement** : armure de givrelithe 18 → 27 d'armure, épée 11 → 18 de dégâts, hache 5 → 18. L'armure d'oricron a enfin une recette.
+- **Butin** : un boss vaincu donne aussi le matériau de l'étape suivante (givrelithe, puis oricron).
+- **Barre de boss** : visible seulement si on a frappé le boss, elle s'efface après 30 secondes sans combat. L'annonce attend aussi le combat.
+- **Musiques** : seuls les anciens boss gardent la leur (Mage sans musique, Chevalier maudit, Géant, T-Rex, Dragon, Reine, Empereur, Grand Yéti,
+  Papillon géant). Les autres n'en ont plus.
+- **Masque de clairvoyance** (3 or, 2 vitres, 1 œil de l'Ender) : ni cécité ni nausée. À l'établi avec un casque, il lui donne ce pouvoir.
+- **Premier voyage** : le portail mène au Sanctuaire des tortues, à environ 140 blocs d'une grande Valse Macabre.

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       seulement:
-        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « meteo » = la pluie dans la dimension"
+        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « meteo » = la pluie dans la dimension ; « puissance » = le point de depart et les degats des boss"
         required: false
         default: ""
   push:
@@ -163,6 +163,31 @@ jobs:
                   v = d[d.index(b'\x00\x07raining') + 9]
                   print('METEO', ordre, 'pluie =', v, 'OK' if v == attendu else 'ECHEC', flush=True)
               cmd(ou + 'forceload remove all')
+          # le point de depart (terre ferme, tortues et Valse Macabre tout pres), puis la vie et la force d'un boss regle par Puissance
+          def puissance():
+              ou = 'execute in lemopemodv2:arcanum_mortem '
+              for b in ('sanctuaire_verdoyant', 'valse_macabre'):
+                  cmd(ou + 'positioned 1872 80 3760 run locatebiome lemopemodv2:' + b)
+              cmd(ou + 'run forceload add 1856 3744 1887 3775')
+              time.sleep(20)
+              cmd(ou + 'run summon minecraft:armor_stand 1872 120 3760 {Tags:["depart"]}')
+              time.sleep(1)
+              cmd(ou + 'run spreadplayers 1872 3760 0 1 false @e[tag=depart]')
+              cmd('data get entity @e[tag=depart,limit=1] Pos')
+              cmd('forceload add 64 64 111 111')
+              time.sleep(3)
+              cmd('fill 66 199 66 98 199 98 minecraft:stone')
+              cmd('fill 66 200 66 98 204 98 minecraft:barrier hollow')
+              cmd('fill 67 200 67 97 203 97 minecraft:air')
+              cmd('summon lemopemodv2:fenrir 78 200 82')
+              cmd('summon minecraft:vindicator 82 200 82 {Johnny:1b,PersistenceRequired:1b,Tags:["proie"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}],Attributes:[{Name:"minecraft:generic.max_health",Base:900}],Health:900f}')
+              for k in range(12):
+                  time.sleep(2)
+                  cmd('data get entity @e[type=lemopemodv2:fenrir,limit=1] Health')
+                  cmd('data get entity @e[tag=proie,limit=1] Health')
+          if os.environ.get('SEULEMENT') == 'puissance':
+              puissance()
+              sys.exit()
           if os.environ.get('SEULEMENT') == 'meteo':
               meteo()
               sys.exit()
