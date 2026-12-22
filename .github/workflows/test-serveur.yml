@@ -103,6 +103,24 @@ jobs:
           for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
               cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Health')
               cmd('kill @e[type=lemopemodv2:' + b + ']')
+          # les cinq grands serpents, dans des chunks actifs : un vindicateur « Johnny » attaque chacun, ils doivent riposter
+          for c in ['forceload add 64 64 159 79', 'gamerule doMobSpawning false']:
+              cmd(c)
+          time.sleep(3)
+          serpents = ['serpent_sonnette', 'serpent_plumes', 'basilic', 'serpent_glace', 'serpent_collerette']
+          for i, sp in enumerate(serpents):
+              x = 66 + i * 18
+              cmd('fill %d 199 65 %d 199 78 minecraft:stone' % (x, x + 12))
+              cmd('fill %d 200 64 %d 202 79 minecraft:barrier hollow' % (x - 1, x + 13))
+              cmd('fill %d 200 65 %d 206 78 minecraft:air' % (x, x + 12))
+              cmd('summon lemopemodv2:%s %d 200 70' % (sp, x + 4))
+              cmd('summon minecraft:vindicator %d 200 74 {Johnny:1b,PersistenceRequired:1b,Tags:["cobaye%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 9, i))
+          time.sleep(20)
+          for i, sp in enumerate(serpents):
+              cmd('data get entity @e[type=lemopemodv2:' + sp + ',limit=1] Health')
+              cmd('data get entity @e[tag=cobaye%d,limit=1] Health' % i)
+          for sp in serpents:
+              cmd('kill @e[type=lemopemodv2:' + sp + ']')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')

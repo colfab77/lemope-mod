@@ -1811,6 +1811,23 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
   `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.
 
+## La forge des sorts de nécromancie (21 décembre)
+- À l'**autel nécromancien**, nouveau bouton **Forger** : on compose son propre sort avec des **glyphes**, sur 5 cases.
+  Un sort = 1 forme (Orbe, Toucher, Cercle, Soi) + 1 ou 2 effets (Os, Sang, Âme, Malédiction, Chaînes, Relève) + des rites
+  (Puissance, Étendue, Durée, Écho, Fourche, Hâte). L'écran montre le prix en mana, la recharge et ce que fait le sort.
+- Un livre vierge devient un **Grimoire forgé**, avec le nom qu'on lui donne. Il se lie à la roue (touche R) comme les autres.
+  Remis dans la forge, il peut être regravé sans autre livre.
+- **16 glyphes**. Orbe et Os sont connus dès le départ, 10 se fabriquent (cendre d'os, sang de terre, une pièce et un
+  ingrédient), 4 tombent des boss : Chaînes (Reine), Relève (Géant), Écho (Empereur), Fourche (Dragon Squelette).
+  Clic droit pour apprendre un glyphe. Il reste connu après la mort.
+- **Recharge courte** après un sort de ce moteur : une demi-seconde, plus 1 seconde par tranche de 200 mana.
+- Les **6 livres de combat** (malédiction, emprisonnement, armée d'os, drain de vie, zone de dégâts, transmutation) passent
+  par le même moteur, au même prix en mana : cercles runiques, pics d'os, chaînes et rubans de sang à la place des anciens
+  blocs à effet. Ils ne blessent plus le lanceur ni ses invocations. L'armée d'os se bat pour toi (avant, elle attaquait aussi
+  le joueur). Accroupi, la transmutation change toujours le bloc visé.
+- Les squelettes levés par un sort durent 30 secondes (50 avec Durée), 4 au plus, et ne comptent pas dans la limite de 5 invocations.
+- Guide : 5 pages dans le chapitre Nécromancie. Commandes (op) : `/necro glyphes` (tout apprendre), `/necro oublier`.
+
 ## Bébé pingouin retiré (21 décembre)
 - Le bébé pingouin n'apparaît plus : plus d'apparition naturelle, son œuf n'est plus dans l'onglet créatures, et les
   œufs de pingouin font maintenant éclore un **pingouin adulte**. La créature reste déclarée dans le code pour ne pas
@@ -1846,6 +1863,19 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   le ciel, descend vers un joueur qui tient de la **poudre lumineuse**, et porte jusqu'à 4 joueurs. Le premier la guide du
   regard en avançant. Quand on descend, on tombe en plume. Pas encore de palais ni d'apparition naturelle.
 - Modèles, textures, calques lumineux et animations : `outils/epique/fabriquer.py`.
+
+## Cinq grands serpents (22 décembre)
+
+Nouvelles créatures rares de la dimension du mod (jamais dans l'Overworld), avec leurs œufs d'apparition dans l'onglet
+des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent/`.
+- **Serpent à sonnette d'Égypte** (Dunes sans fin, Désert de Braises Blanches) : souffle de sable brûlant qui aveugle, morsure venimeuse.
+- **Serpent à plumes** (forêt de bambou, Sanctuaire Verdoyant) : il vole, paisible ; bourrasque qui repousse et soulève.
+- **Basilic** (Terres de Sécheresse, Lac de la Désolation) : le seul qui attaque à vue. Son regard pétrifie ceux qui le
+  regardent : il faut détourner les yeux.
+- **Serpent des glaces** (Montblizard, Vallée du Blizzard, Givrelame), à plumes bleues ou rouges : souffle de givre qui ralentit.
+- **Grand serpent des glaces à collerette** (Givrelame) : il ouvre sa collerette et lance une vague de froid autour de lui.
+- Les serpents au sol non agressifs préviennent d'abord (ils se dressent et sifflent) ; ils attaquent si on reste collé
+  à eux plus de quelques secondes, ou si on les frappe.
 
 ## Armure de givrelithe et Oricron (22 décembre)
 
