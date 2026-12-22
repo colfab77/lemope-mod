@@ -55,7 +55,8 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
  * L'ocean de la dimension : le Lagon des sirenes (eau turquoise, coraux, pics de pierre) et, en son coeur, la Fosse du kraken.
- * Modeles, textures, animations : outils/ocean/fabriquer.py. La place des biomes est dans data/.../dimension/arcanum_mortem.json.
+ * Modeles, textures, animations : outils/ocean/fabriquer.py. La place des biomes est dans data/.../dimension/arcanum_mortem.json :
+ * la carte est la meme dans tous les mondes (graine fixe), et l'ocean est place loin du point 0,0 pour ne pas noyer l'arrivee des joueurs.
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Ocean extends Lemopemodv2ModElements.ModElement {

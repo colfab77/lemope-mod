@@ -38,7 +38,7 @@ public final class EssaiOcean {
 	/** Chaque etape : au tic donne, des commandes, puis une capture un peu plus tard. */
 	private static final Object[][] ETAPES = {
 			{20, new String[]{"gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
-					"gamerule doWeatherCycle false", "gamemode creative @a", "time set 6000", "weather clear", "fill -24 99 -24 24 99 40 minecraft:sand",
+					"gamerule doWeatherCycle false", "gamemode spectator @a", "time set 6000", "weather clear", "fill -24 99 -24 24 99 40 minecraft:sand",
 					"effect give @a minecraft:night_vision 9999 0 true", "effect give @a minecraft:water_breathing 9999 0 true", "tp @a 0.5 100 0.5 0 0"}, null},
 			{120, new String[]{VIDE, pose("sirene_chanteuse", -2, 100, 5, ""), pose("sirene_gardienne", 2.5, 100, 5, "")}, "o01_sirenes"},
 			{210, new String[]{VIDE, pose("sirene_chanteuse", -3, 100, 6, ",Robe:1"), pose("sirene_gardienne", 0, 100, 6, ",Robe:1"), pose("sirene_chanteuse", 3, 100, 6, ",Robe:2")}, "o02_robes"},
@@ -93,6 +93,13 @@ public final class EssaiOcean {
 					w.getEntities().filter(x -> x.getType() == Ocean.kraken).forEach(x -> EssaiVisuel.log("kraken age " + x.ticksExisted + " en " + x.getPositionVec() + " maison "
 							+ x.writeWithoutTypeId(new net.minecraft.nbt.CompoundNBT()).get("Maison") + " cible " + ((net.minecraft.entity.MobEntity) x).getAttackTarget()));
 			});
+		// les sirenes de pres, sur une estrade au-dessus de l'eau
+		if (tic == 1000)
+			for (String c : new String[]{VIDE, "fill -8 149 -8 8 149 12 minecraft:sand", pose("sirene_chanteuse", -1.6, 150, 5, ""), pose("sirene_gardienne", 1.6, 150, 5, ""),
+					pose("sirene_chanteuse", -4.5, 150, 8, ",Robe:1"), pose("sirene_gardienne", 0, 150, 9, ",Robe:1"), pose("sirene_chanteuse", 4.5, 150, 8, ",Robe:2"), "tp @a 0.5 150 0.5 0 0"})
+				EssaiVisuel.cmd(s, c);
+		if (tic == 1090)
+			photo(mc, "p05_sirenes");
 		if (tic == 1100)
 			s.execute(() -> recenser(s));
 		if (tic == 1140)
@@ -105,8 +112,12 @@ public final class EssaiOcean {
 			photo(mc, "q02_lagon_eau");
 		if (tic == 1690)
 			s.execute(() -> aller(s, Ocean.FOSSE, 20));
-		if (tic == 2060)
+		if (tic == 1900)
 			photo(mc, "q03_fosse");
+		if (tic == 1910)
+			EssaiVisuel.cmd(s, "gamemode creative @a");
+		if (tic == 2065)
+			EssaiVisuel.cmd(s, "gamemode spectator @a");
 		if (tic == 2070)
 			s.execute(() -> {
 				boolean trouve = false;
@@ -157,7 +168,7 @@ public final class EssaiOcean {
 			EssaiVisuel.log("dimension absente");
 			return;
 		}
-		BlockPos p = w.func_241116_a_(w.func_241828_r().getRegistry(Registry.BIOME_KEY).getOrDefault(biome), BlockPos.ZERO, 6400, 8);
+		BlockPos p = w.func_241116_a_(w.func_241828_r().getRegistry(Registry.BIOME_KEY).getOrDefault(biome), BlockPos.ZERO, 6400, 32);
 		EssaiVisuel.log(biome + " trouve en " + p);
 		if (p == null)
 			return;

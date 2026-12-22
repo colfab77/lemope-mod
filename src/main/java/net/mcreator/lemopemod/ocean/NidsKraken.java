@@ -26,7 +26,7 @@ import java.util.ArrayList;
 @Mod.EventBusSubscriber
 public class NidsKraken extends WorldSavedData {
 	private static final String NOM = "lemope_nids_kraken";
-	private static final int ECART = 400, FOND = 24;
+	private static final int ECART = 700, FOND = 24;
 	private final List<BlockPos> nids = new ArrayList<>();
 
 	public NidsKraken() {

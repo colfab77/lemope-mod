@@ -190,6 +190,8 @@ jobs:
           # l'ocean : les deux biomes existent, les sirenes vivent dans l'eau, le kraken se bat dans son bassin puis laisse son butin
           for b in ['lagon_sirenes', 'fosse_kraken']:
               cmd('execute in lemopemodv2:arcanum_mortem run locatebiome lemopemodv2:' + b)
+          cmd('forceload add 64 64 111 111')
+          time.sleep(3)
           cmd('fill 66 199 66 98 199 98 minecraft:stone')
           for y in range(200, 224, 4):
               cmd('fill 66 %d 66 98 %d 98 minecraft:glass hollow' % (y, y + 3))
