@@ -1726,7 +1726,6 @@
   "item.lemopemodv2.oeuf_dragon_phenix": "Œuf de Phénix",
   "item.lemopemodv2.oeuf_dragon_dragonnet": "Œuf de Dragonnet d'épaule",
   "item.lemopemodv2.oeuf_dragon_cocatrix": "Œuf de Cocatrix",
-<<<<<<< HEAD
   "entity.lemopemodv2.geant_jarl": "Jarl des géants",
   "item.lemopemodv2.geant_jarl_spawn_egg": "Oeuf d'apparition : Jarl des géants",
   "entity.lemopemodv2.geant_guerriere": "Guerrière géante au bouclier",
@@ -1738,8 +1737,7 @@
   "entity.lemopemodv2.troll_deux_tetes": "Troll à deux têtes",
   "item.lemopemodv2.troll_deux_tetes_spawn_egg": "Oeuf d'apparition : Troll à deux têtes",
   "entity.lemopemodv2.troll_passeur": "Troll passeur",
-  "item.lemopemodv2.troll_passeur_spawn_egg": "Oeuf d'apparition : Troll passeur"
-=======
+  "item.lemopemodv2.troll_passeur_spawn_egg": "Oeuf d'apparition : Troll passeur",
   "itemGroup.tabpeuple_egypte": "Peuple d'Égypte",
   "entity.lemopemodv2.egypte_garde": "Garde naja (homme-serpent)",
   "item.lemopemodv2.egypte_garde_spawn_egg": "Oeuf d'apparition : Garde naja (homme-serpent)",
@@ -1767,5 +1765,4 @@
   "item.lemopemodv2.rossolis_spawn_egg": "Oeuf d'apparition : Rossolis perle-de-rosée",
   "entity.lemopemodv2.rafflesia": "Rafflésia-leurre",
   "item.lemopemodv2.rafflesia_spawn_egg": "Oeuf d'apparition : Rafflésia-leurre"
->>>>>>> origin/main
 }

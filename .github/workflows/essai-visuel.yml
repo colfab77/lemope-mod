@@ -7,11 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       sorts:
-<<<<<<< HEAD
-        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « livres » pour le grimoire et les guides, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « betes » pour les grandes betes, « lezards » pour le peuple des lézards et l'hydre, « pandas » pour le peuple des pandas et le tigre blanc, « geants » pour les géants vikings et les trolls, « attaques » pour les coups d'un mob de chaque famille"
-=======
-        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « livres » pour le grimoire et les guides, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « betes » pour les grandes betes, « lezards » pour le peuple des lézards et l'hydre, « egypte » pour le peuple d'Égypte et le sphinx-scorpion, « pandas » pour le peuple des pandas et le tigre blanc, « plantes » pour les cactus et les plantes carnivores, « attaques » pour les coups d'un mob de chaque famille"
->>>>>>> origin/main
+        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « livres » pour le grimoire et les guides, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « betes » pour les grandes betes, « lezards » pour le peuple des lézards et l'hydre, « egypte » pour le peuple d'Égypte et le sphinx-scorpion, « pandas » pour le peuple des pandas et le tigre blanc, « geants » pour les géants vikings et les trolls, « plantes » pour les cactus et les plantes carnivores, « attaques » pour les coups d'un mob de chaque famille"
         required: false
         default: ''
 

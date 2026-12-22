@@ -263,19 +263,18 @@ jobs:
           cmd('execute as @e[type=lemopemodv2:tigre_blanc] run data get entity @s Passengers[0].id')
           for p in pandas:
               cmd('kill @e[type=lemopemodv2:' + p + ']')
-<<<<<<< HEAD
           # geants et trolls, la nuit (de jour les trolls sont en pierre) ; puis le soleil se leve
-          cmd('forceload add 64 240 191 271')
+          cmd('forceload add 64 288 191 319')
           time.sleep(3)
           cmd('time set 18000')
           geants = ['geant_jarl', 'geant_guerriere', 'geant_berserker', 'troll_moussu', 'troll_deux_tetes', 'troll_passeur']
           for i, p in enumerate(geants):
               x = 66 + i * 18
-              cmd('fill %d 199 242 %d 199 268 minecraft:stone' % (x, x + 14))
-              cmd('fill %d 200 241 %d 211 269 minecraft:barrier hollow' % (x - 1, x + 15))
-              cmd('fill %d 200 242 %d 210 268 minecraft:air' % (x, x + 14))
-              cmd('summon lemopemodv2:%s %d 200 249 {PersistenceRequired:1b}' % (p, x + 6))
-              cmd('summon minecraft:vindicator %d 200 257 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:80}],Health:80f,Tags:["gea%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+              cmd('fill %d 199 290 %d 199 316 minecraft:stone' % (x, x + 14))
+              cmd('fill %d 200 289 %d 211 317 minecraft:barrier hollow' % (x - 1, x + 15))
+              cmd('fill %d 200 290 %d 210 316 minecraft:air' % (x, x + 14))
+              cmd('summon lemopemodv2:%s %d 200 297 {PersistenceRequired:1b}' % (p, x + 6))
+              cmd('summon minecraft:vindicator %d 200 305 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:80}],Health:80f,Tags:["gea%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
           time.sleep(14)
           for i, p in enumerate(geants):
               cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Health')
@@ -284,7 +283,8 @@ jobs:
           time.sleep(3)
           for p in geants:
               cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Pierre')
-=======
+              cmd('kill @e[type=lemopemodv2:' + p + ']')
+          cmd('kill @e[type=minecraft:vindicator]')
           # le peuple d'Egypte dans les memes enclos ; dans le septieme, un vivant contre un mort, sans vindicateur
           cmd('kill @e[type=minecraft:vindicator]')
           egypte = ['egypte_garde', 'egypte_pretresse', 'egypte_soldat', 'egypte_gardien', 'egypte_hierophante', 'sphinx_scorpion']
@@ -328,7 +328,6 @@ jobs:
               cmd('data get entity @e[tag=pla%d,limit=1] Health' % i)
               cmd('loot spawn 66 201 250 loot lemopemodv2:entities/' + p)
           for p in plantes:
->>>>>>> origin/main
               cmd('kill @e[type=lemopemodv2:' + p + ']')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
