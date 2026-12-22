@@ -32,7 +32,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import java.util.function.ToIntFunction;
 import java.util.List;
 
-/** Rendu des hommes-lezards, de l'hydre et des pandas : une texture et une lueur par robe, la tete suit le regard. */
+/** Rendu des hommes-lezards, de l'hydre, des gobelins et des pandas : une texture et une lueur par robe, la tete suit le regard. */
 @OnlyIn(Dist.CLIENT)
 public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
 	private final Modele<T> modele;

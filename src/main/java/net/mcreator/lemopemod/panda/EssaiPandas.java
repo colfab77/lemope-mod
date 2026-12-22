@@ -8,6 +8,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraft.util.Hand;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.client.settings.PointOfView;
 import net.minecraft.client.Minecraft;
@@ -167,6 +168,36 @@ public final class EssaiPandas {
 		a(62, () -> Minecraft.getInstance().gameSettings.setPointOfView(PointOfView.FIRST_PERSON));
 		photo(70, m + "_joueur_yeux");
 		fin += 75;
+		// le tigre aux ailes de feu : au sol, souffle, puis en vol avec le joueur
+		String f = "tigre_feu";
+		scene(PointOfView.FIRST_PERSON, invoquer(f, 4.5, 11, FACE), invoquer(f, -3.5, 11, PROFIL + ",Selle:1b,Coffre:1b"));
+		photo(40, f + "_harnais");
+		agir(42, TigreFeu.class, TigreFeu::souffler);
+		film(f + "_souffle", 50, 58, 66);
+		fin += 75;
+		scene(PointOfView.THIRD_PERSON_BACK, invoquer(f, 0.5, 3, "PersistenceRequired:1b,Selle:1b"));
+		agir(12, TigreFeu.class, b -> {
+			PlayerEntity j = b.world.getClosestPlayer(b, 20);
+			b.apprivoiser(j);
+			b.func_230254_b_(j, Hand.MAIN_HAND);
+		});
+		a(30, () -> Minecraft.getInstance().gameSettings.keyBindJump.setPressed(true));
+		film(f + "_decolle", 32, 38, 46);
+		a(50, () -> {
+			Minecraft.getInstance().gameSettings.keyBindJump.setPressed(false);
+			Minecraft.getInstance().gameSettings.keyBindForward.setPressed(true);
+		});
+		film(f + "_vole", 56, 62, 68);
+		a(70, () -> Minecraft.getInstance().gameSettings.setPointOfView(PointOfView.THIRD_PERSON_FRONT));
+		film(f + "_vole_face", 74, 80, 86);
+		a(88, () -> {
+			Minecraft.getInstance().gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+			EssaiVisuel.log("tigre en vol, hauteur " + Minecraft.getInstance().player.getPosY());
+		});
+		agir(90, TigreFeu.class, TigreFeu::souffler);
+		film(f + "_vole_yeux", 94, 102, 110);
+		a(112, () -> Minecraft.getInstance().gameSettings.keyBindForward.setPressed(false));
+		fin += 118;
 		// une vraie melee (avec leur intelligence) contre des vindicateurs
 		String v = "{PersistenceRequired:1b,Attributes:[{Name:\"generic.max_health\",Base:80}],Health:80f,HandItems:[{id:\"minecraft:iron_axe\",Count:1b},{}]}";
 		scene(PointOfView.FIRST_PERSON, "difficulty normal", "summon lemopemodv2:panda_general 7 100 14", "summon lemopemodv2:panda_sentinelle 5 100 10",

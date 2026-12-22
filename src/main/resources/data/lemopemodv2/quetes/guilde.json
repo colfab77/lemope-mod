@@ -401,6 +401,48 @@
       }
     },
     {
+      "id": "guilde_gobelins",
+      "titre": "Oreilles de gobelin",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "E",
+      "tableau": true,
+      "resume": "Des gobelins rôdent dans la Forêt des Spores. Rapporte leurs oreilles comme preuve. Et n'y va pas seul la nuit.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des oreilles de gobelin",
+          "objet": "lemopemodv2:oreille_gobelin",
+          "nombre": 10
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_argent",
+            "nombre": 4
+          }
+        ],
+        "points_guilde": 25,
+        "xp": 40
+      }
+    },
+    {
       "id": "guilde_rats",
       "titre": "La menace des rats",
       "faction": "guilde",
@@ -545,6 +587,56 @@
       }
     },
     {
+      "id": "guilde_hobgobelins",
+      "titre": "La légion rouge",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "D",
+      "tableau": true,
+      "resume": "Des hobgobelins en armure encadrent les bandes. Casse leur mur de boucliers.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des hobgobelins",
+          "cibles": [
+            "lemopemodv2:gobelin_soldat",
+            "lemopemodv2:gobelin_broyeur",
+            "lemopemodv2:gobelin_capitaine"
+          ],
+          "nombre": 5
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_or",
+            "nombre": 1
+          },
+          {
+            "id": "lemopemodv2:piece_argent",
+            "nombre": 5
+          }
+        ],
+        "points_guilde": 40,
+        "xp": 80
+      }
+    },
+    {
       "id": "guilde_mages",
       "titre": "Les mages squelettiques",
       "faction": "guilde",
@@ -614,6 +706,48 @@
           "type": "tuer",
           "texte": "Vaincre le Géant squelette",
           "cible": "lemopemodv2:geantsquelette",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_or",
+            "nombre": 8
+          }
+        ],
+        "points_guilde": 100,
+        "xp": 300
+      }
+    },
+    {
+      "id": "guilde_roi_gobelin",
+      "titre": "Le Roi des gobelins",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "B",
+      "tableau": true,
+      "resume": "Un gobelin s'est couronné avec les épées de ceux qui l'ont défié. Trouve un camp royal et détrône-le.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre le Roi des gobelins",
+          "cible": "lemopemodv2:gobelin_roi",
           "nombre": 1
         }
       ],

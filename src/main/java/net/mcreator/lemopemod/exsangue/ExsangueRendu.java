@@ -73,6 +73,11 @@ public class ExsangueRendu<T extends ExsangueEntity> extends EpiqueRendu<T> {
 			RenderingRegistry.registerEntityRenderingHandler(Exsangues.veilleur, m -> new ExsangueRendu<VeilleurEntity>(m, "exsangue_veilleur", 0.9F, 0.5F, e -> ""));
 			RenderingRegistry.registerEntityRenderingHandler(Exsangues.pleureuse, m -> new ExsangueRendu<PleureuseEntity>(m, "exsangue_pleureuse", 0.8F, 0.4F, e -> ""));
 			RenderingRegistry.registerEntityRenderingHandler(Exsangues.premier_ne, m -> new ExsangueRendu<PremierNeEntity>(m, "exsangue_premier_ne", 2.6F, 0.3F, e -> ""));
+			RenderingRegistry.registerEntityRenderingHandler(Exsangues.seigneur_maitre, m -> new ExsangueRendu<SeigneurEntity>(m, "seigneur_maitre", 0.6F, 0.8F, e -> ""));
+			RenderingRegistry.registerEntityRenderingHandler(Exsangues.seigneur_duc, m -> new ExsangueRendu<SeigneurEntity>(m, "seigneur_duc", 0.7F, 0.8F, e -> ""));
+			RenderingRegistry.registerEntityRenderingHandler(Exsangues.seigneur_comte, m -> new ExsangueRendu<SeigneurEntity>(m, "seigneur_comte", 0.5F, 0.8F, e -> ""));
+			RenderingRegistry.registerEntityRenderingHandler(Exsangues.seigneur_vicomte, m -> new ExsangueRendu<SeigneurEntity>(m, "seigneur_vicomte", 0.45F, 0.8F, e -> ""));
+			RenderingRegistry.registerEntityRenderingHandler(Exsangues.seigneur_marquise, m -> new ExsangueRendu<SeigneurEntity>(m, "seigneur_marquise", 0.6F, 0.8F, e -> ""));
 		}
 	}
 }

@@ -304,3 +304,39 @@ def tigre(e):
         'queue1': {'rot': {0: z, 0.4: (-16, 14, 0), 0.8: (-16, -14, 0), 1.5: z}}, 'queue3': {'rot': {0: z, 0.4: (0, 20, 0), 0.8: (0, -20, 0), 1.5: z}},
     }, None, e)
     return A
+
+
+# ====================================================================== tigre aux ailes de feu
+def tigre_feu(e):
+    """Les gestes du tigre blanc, avec les ailes : relevees et repliees vers l'arriere au sol, grandes ouvertes en vol."""
+    A = tigre(e)
+    z = (0, 0, 0)
+
+    def ailes(L, base, amp, n=1, d=0.0):                                # epaule, coude, poignet : l'onde court jusqu'au bout
+        return {nom: {'rot': onde(L, b, x, d + 0.12 * i, cycles=n, n=max(8, 8 * n))} for i, (nom, b, x) in enumerate(zip(('aile', 'aile2', 'aile3'), base, amp))}
+    REPOS = ((50, -34, 44), (0, -26, -8), (0, -30, -12))
+    COURSE = ((34, -50, 26), (0, -30, -6), (0, -34, -8))
+    for nom, L, base, amp, n in (('idle', 6.0, REPOS, ((3, 2, 4), (0, 3, 4), (0, 3, 5)), 2), ('walk', 1.1, REPOS, ((2, 2, 4), (0, 2, 3), (0, 2, 4)), 2),
+                                 ('sprint', 0.6, COURSE, ((3, 3, 5), (0, 3, 4), (0, 3, 5)), 1)):
+        A[nom]['bones'].update(a(L, True, ailes(L, base, amp, n), None, e)['bones'])
+    A['run'] = A['sprint']
+    pattes = {
+        'epaule': {'rot': onde(1.2, (34, 0, 0), (4, 0, 0))}, 'avpatte': {'rot': onde(1.2, (-52, 0, 0), (6, 0, 0), 0.1)}, 'main': {'rot': (-30, 0, 0)},
+        'cuisse': {'rot': onde(1.2, (-34, 0, 0), (4, 0, 0), 0.2)}, 'tibia': {'rot': (10, 0, 0)}, 'pied': {'rot': (-34, 0, 0)}, 'oreille': {'rot': (22, 0, 0)}}
+
+    def vol(L, base, amp, pompe, d=0.0):
+        s = dict(pattes, corps={'rot': onde(L, (2, 0, 0), (2, 0, 0)), 'pos': onde(L, z, (0, -pompe, 0))}, cou={'rot': onde(L, (-6, 0, 0), (-2, 0, 0))})
+        s.update(ailes(L, base, amp))
+        s.update({'queue%d' % i: {'rot': onde(L, (-7 if i < 3 else -3, 0, 0), (5, 3, 0), 0.12 * i)} for i in range(1, 6)})
+        return a(L, True, s, None, e)
+    A['vol'] = vol(1.2, ((0, 0, 8), z, (0, 0, -4)), ((7, 0, 36), (0, 0, 20), (0, 0, 24)), 1.8)
+    A['plane'] = vol(2.4, ((-4, -6, 10), (0, -4, 2), (0, -6, 4)), ((1, 0, 3), (0, 0, 3), (0, 0, 5)), 0.6)
+    A['saut'] = A['vol']
+    # souffle de feu : la tete recule, puis la gueule crache droit devant pendant une seconde
+    k = lambda r, v: {0: z, 0.22: r, 0.36: v, 1.1: v, 1.4: z}
+    A['sort'] = a(1.4, False, {
+        'cou': {'rot': k((16, 0, 0), (-12, 0, 0))}, 'machoire': {'rot': k((-8, 0, 0), (-46, 0, 0))}, 'oreille': {'rot': k((30, 0, 0), (30, 0, 0))},
+        'tete': {'rot': {0: z, 0.22: (12, 0, 0), 0.36: (8, 0, 0), 0.6: (8, 9, 0), 0.85: (8, -9, 0), 1.1: (8, 0, 0), 1.4: z}}}, None, e)
+    fin = lambda v, w: {'rot': {0: v, 0.5: tuple(x * 1.15 for x in v), 1.1: w, 1.4: w}}
+    A['death']['bones'].update(a(A['death']['animation_length'], 'hold', {'aile': fin(REPOS[0], (8, -50, 6)), 'aile2': fin(REPOS[1], (0, -30, 0)), 'aile3': fin(REPOS[2], (0, -30, 0))}, None, e)['bones'])
+    return A

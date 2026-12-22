@@ -97,12 +97,28 @@ public final class EssaiVisuel {
 			log("essai visuel des pandas");
 			return;
 		}
+		if ("geants".equals(liste)) {
+			// les geants vikings et les trolls
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.geants.EssaiGeants.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des geants");
+			return;
+		}
 		if ("plantes".equals(liste)) {
 			// les cactus vivants et les plantes carnivores
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.plante.EssaiPlantes.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel des plantes");
+			return;
+		}
+		if ("gobelins".equals(liste)) {
+			// le clan de la Main Rouge, son roi, ses camps et la Foret des Spores
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.gobelin.EssaiGobelins.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des gobelins");
 			return;
 		}
 		if ("corbeaux".equals(liste)) {
@@ -129,8 +145,9 @@ public final class EssaiVisuel {
 			log("essai visuel des betes");
 			return;
 		}
-		if ("exsangues".equals(liste)) {
-			// les vampires Exsangues : repos, gestes et combats
+		if ("exsangues".equals(liste) || "seigneurs".equals(liste)) {
+			// les vampires Exsangues ou leurs seigneurs : repos, gestes et combats
+			EssaiExsangues.seigneurs = "seigneurs".equals(liste);
 			MinecraftForge.EVENT_BUS.register(EssaiExsangues.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
