@@ -227,7 +227,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - À 50 % de croissance : selle, puis on le chevauche. Espace = décoller/monter, Ctrl = descendre, R = souffle.
 - Pages ajoutées dans le guide (Nécromancie).
 
-
 ## Sorts et invocations : 2e retour de test
 
 ### Autel du nécromancien refait pour la roue
@@ -290,7 +289,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 - **Pierre de protection** refaite : une coque (sol, murs, plafond) se forme autour de toi pendant 12 s, se fissure, puis disparaît, plus Résistance II. Elle ne remplace que l'air et les herbes, jamais le terrain. Avant, le terrain était écrasé et le sol devenait de la pierre. Recharge : 1 minute.
 - **Pierre du temps** : ouvre un cadran avec l'heure exacte et le jour, 8 moments de la journée, ± 1 h et ± 10 min. Elle marche aussi dans Arcanum Mortem (avant, rien ne s'y passait). Avant, cliquer sur un bloc avançait le temps 2 fois, et le compteur de jours repartait à zéro.
 - **Pierre de téléportation** : elle voyage maintenant **d'un monde à l'autre**. Maj + clic droit retient l'endroit, clic droit t'y ramène. Maj + clic droit en regardant le ciel te ramène au **lieu de ta dernière mort**. La Reine tortue l'offre une fois aux membres de rang Gardien (5 000 points) ou plus.
-
 
 ## Sorts et invocations : 3e retour de test
 - **Touche R réparée** : elle était partagée avec le souffle du dragon, et Minecraft ne la donnait qu'au dragon. Maintenant, bâton en main (hors monture), R ouvre la roue ; sur le dragon, R reste le souffle.
@@ -359,7 +357,6 @@ donc des explosions en chaîne. Maintenant le squelette est « amorcé » une se
 
 ## Gardes tortues : plus d'attaque gratuite
 - Les gardes tortues (et le Géant, la Reine en robe) n'attaquent plus **aucun joueur** sans provocation, même s'il n'est pas encore membre de la tribu. Rejoindre la tribu devient plus simple. Si tu frappes une tortue, la colère marche comme avant.
-
 
 ## Nouveaux modèles : Empereur, T-Rex, papillons géants, Reine des Tortues
 Fabriqués par `outils/modeles_v3/fabriquer.py` (même boîte à outils que le Dragon, le Géant et la Reine). Les anciens modèles restent dans le dépôt pour comparer.
@@ -862,7 +859,6 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Les œufs des félins avaient une icône manquante : corrigé.
 - Modèles faits par `outils/kobolds/fabriquer.py` (aperçus : `outils/kobolds/voir.py`).
 
-
 ## Clan porcin : premiers modèles et comportement
 
 - **Hommes-sangliers du grand froid** : massifs, voûtés, bosse d'épaules hérissée de soies, gros ventre, sabots fendus, défenses, petits yeux de braise. Tous poilus et couverts de fourrures.
@@ -888,7 +884,6 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - Démarche plus lourde, grondement au repos. Plus solide (85 PV) et plus fort.
 - Les dresseurs et chefs kobolds arrivent sur l'un ou l'autre au hasard ; œuf à part dans l'onglet.
 
-
 ## Clan porcin v2 : les Hures (à côté de la v1, pour comparer)
 - Nouvelle version **plus monstrueuse** (orc / ogre à tête de verrat), la v1 reste en jeu. Tout est marqué « (v2) » dans l'onglet « Clan porcin ».
 - Les Hures : 3 à 3,8 blocs, voûtées, torse en tonneau, bras de gorille et gros poings, jambes arquées sur sabots, peau nue marbrée (cicatrices, griffes de peinture de guerre), crête de soies noires, gueule à dents, grandes défenses, yeux rouges. 4 peaux (rose, cendre, brun, noir), 2 configurations par troupe.
@@ -896,7 +891,6 @@ Un même corps de rat bipède et voûté (1,3 à 1,4 bloc, le chef environ 1,6) 
 - **Verrat monstre** : gueule ouverte, défenses en crochet, cornes d'os sur le groin, plaques d'os sur l'échine. Sauvage, selle de guerre, ou barde lourde avec trophées.
 - **Mammouth de guerre** : double défense (grandes en spirale + paire basse en lances), yeux rouges. Sauvage, ou **structure de guerre** (plateforme, toit de peaux en tente, bannières, échelle, boucliers, 3 places), ou avec tambours, brasero, cors et cargaison.
 - Modèles : `python3 outils/porcins/fabriquer.py v2`.
-
 
 ## Retrait : plus de mini-squelette en marchant
 - Supprimé : marcher sur du sable, de la terre, de la pierre ou de la neige ne fait plus apparaître de mini-squelette agressif au hasard (procédure « Procedureminioncachersousblock »).
@@ -1099,7 +1093,6 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Pour l'instant : œufs d'apparition dans l'onglet « Troupe flamboyante » (pas encore d'apparition naturelle).
 - Modèles : `python3 outils/flamboyants/fabriquer.py` (aperçus : `outils/flamboyants/voir.py`).
 
-
 ## Peuple des elfes de la Sylve (1re étape)
 - 5 rangs (onglet « Elfes de la Sylve ») : Sentinelle des Sylves (archère, arc de bois vivant), Gardien des Ronces (armure et écu d'écorce,
   lame-feuille, pare souvent, ronces qui empoisonnent), Semeuse (druidesse de la plante : racines qui clouent au sol, soigne les siens),
@@ -1144,7 +1137,6 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Pousse d'arbre et Courant : plus besoin de viser au pixel près, une pousse ou un levier à moins de 2,5 blocs du regard est pris.
 - Double d'ombre : le double apparaît à côté de toi (il ne bouche plus la vue).
 - Grimoire : le cercle runique est bien transparent derrière le texte, le filet qui barrait la ligne d'affinité est retiré.
-
 
 ## Dragons : retours de test du 7 décembre, et icônes des onglets
 - **Dragon d'Eau** : la queue ondule maintenant de haut en bas (comme une baleine), à la nage, au repos, en rampant et en planant
@@ -1463,7 +1455,6 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Nouvelle fenêtre, comme sur la capture** : à gauche tous les plats (ceux qu'on peut faire d'abord, les autres grisés), à droite le plat choisi avec ses ingrédients (« en stock / il faut », vert ou rouge) et les boutons **Cuisiner**, **x10** et **Tout**. Plus besoin de poser les ingrédients dans une grille.
 - Les ingrédients sont pris dans **l'inventaire, puis dans les coffres, tonneaux et tiroirs à 5 blocs** de l'atelier. Les restes (bols, seaux…) reviennent dans l'inventaire.
 
-
 ## Nettoyage du vieux code MCreator (audit du 13 décembre)
 
 - **Fleurs de la mort** : réécrites (1 800 lignes → 80). Corrige un bug : si on cassait un bloc voisin pendant les 6 secondes d'attente, sa version noire réapparaissait quand même (bloc gratuit). Les minuteurs ne s'empilent plus.
@@ -1746,7 +1737,6 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   (animée). Le **minerai de givrelithe** prend la nouvelle texture.
 - Redessinés avec les couleurs du dessin, car ils perdaient leur forme en 16×16 : tuiles de temple, écailles,
   papier shoji, gravier ratissé.
-
 
 ## La Grande Guilde et la cité du joueur : première tranche (20 décembre)
 - **Carte d'aventurier** (2 papiers, 1 cuir, 1 lingot de cuivre). Clic droit : ta carte (rang, points de guilde,
@@ -2067,6 +2057,17 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - Les chapitres **« Autres terres » et « Élémentaires »** (39 pages) existaient mais ne s'ouvraient nulle part : ils sont dans le guide.
 - **Prévu pour grandir** : un élément, un sort, un chapitre ou une rubrique de plus s'affiche tout seul (voir `CLAUDE.md`).
 
+## L'océan : lagon, sirènes et kraken (22 décembre)
+
+- **Lagon des sirènes**, nouveau biome de la dimension : eau turquoise, coraux, poissons tropicaux, pics de pierre qui percent la surface.
+- **Fosse du kraken** : au milieu du lagon, l'eau devient bleu nuit et le fond tombe. Des noyés et des gardiennes y rôdent.
+- **Sirènes chanteuses** (30 PV) et **gardiennes** (50 PV), trois couleurs dont une nacrée rare. Paisibles : en blesser une fâche les autres.
+  Les gardiennes chassent les noyés. Une **fleur** offerte à une chanteuse : 8 minutes à respirer et voir sous l'eau, 2 minutes de nage rapide.
+- **Le Kraken**, boss de 900 PV : fouet, étreinte (20 dégâts pour qu'il lâche), encre, et tourbillon sous la moitié de sa vie. Il coule les barques.
+  Il ne quitte pas sa fosse, n'attaque que ceux qui sont dans l'eau ou en barque, et un kraken vaincu ne revient jamais dans la même fosse.
+  Butin : cœur de la mer, trident, orichalque, diamants, nautiles, encre, prismarine.
+- L'océan n'apparaît que dans les zones de la dimension qui ne sont pas encore explorées.
+
 ## Le peuple des pandas et le grand tigre blanc (22 décembre)
 
 Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet « Peuple des pandas », nouveau chapitre dans le guide.
@@ -2090,6 +2091,8 @@ Seconde monture du peuple des pandas, dans la forêt de bambou. Œuf dans l'ongl
 - **Souffle de feu** : touche R sur son dos (toutes les 4 secondes). Il brûle les ennemis devant lui, jamais les blocs, ni tes familiers.
 - **Il ne craint pas le feu**, et son cavalier non plus tant qu'il est sur son dos. Pas de dégâts de chute.
 - **Encore plus rare** que le tigre blanc, et plus difficile à apprivoiser (une chance sur quinze par morceau de viande). Un général sur huit en monte un.
+- **Vue du cavalier** : sur les deux tigres, la vue à la première personne est plus haute, comme sur les dragons, pour voir par-dessus leur tête.
+  En vue extérieure (F5), la caméra recule plus sur le tigre aux ailes de feu, pour voir ses ailes.
 
 ## Géants vikings et trolls (22 décembre)
 
@@ -2212,3 +2215,47 @@ Les cactus vivants forment maintenant un petit clan.
 - **Objets** : la fleur de saguaro (se mange et soigne) et la lance de piquant (ralentit la cible, se répare au cactus).
 - Un cactus posé avec un œuf ou une structure reste à moins de 20 blocs de cet endroit, pour peupler un futur village.
 - Guide : nouveau chapitre « Clan des Piquants » dans « Les peuples ».
+
+## Griffon, loup-garou, minotaure et coffre qui mord (22 décembre)
+
+Quatre créatures de légende, œufs d'apparition dans l'onglet Créatures, chacune avec quatre robes dont une rare.
+
+- **Griffon** : monture volante. Rare au Sanctuaire verdoyant, au Mont Blizzard et au royaume du Dieu Dragon. Il s'apprivoise avec du lapin
+  ou de la viande crue, se selle et obéit au Bâton du Dompteur comme les dragons. Bec au sol, serres en vol, cri qui repousse et
+  affaiblit (clic droit ou R), bourrasque d'ailes (V).
+- **Loup-garou** : de jour, un bûcheron solitaire (Sanctuaire verdoyant, forêt des pétales, Valse macabre) qui parle par énigmes. Les nuits de
+  pleine lune il se transforme : course à quatre pattes, bonds, trois coups de griffes de suite, hurlement. L'argent et l'or lui font
+  le double de dégâts. Il redevient homme au matin. Une pomme d'or donnée au bûcheron le guérit pour toujours.
+- **Minotaure** : hache qui s'abat ou qui balaie, et charge annoncée (il gratte le sol). S'il percute un mur, il est assommé 3 secondes.
+- **Mimique** : un vrai faux coffre, dur et aligné sur les blocs. Elle épie quand on lui tourne le dos ; elle se réveille si on l'ouvre, si
+  on la frappe ou si on passe trop près debout. Elle mord, attire avec sa langue, et se referme si la proie s'enfuit.
+- Le minotaure et la mimique n'apparaissent pas encore seuls : ils attendent leur donjon.
+- Modèles et animations : `outils/fabuleux/` (`fabriquer.py`, planches `voir.py` et `voir_anim.py`). Code : `fabuleux/`.
+
+## Les corbeaux pillards et le Fumecorbeau (22 décembre)
+
+Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet « Corbeaux pillards », nouveau chapitre dans le guide.
+
+- **Raids** : environ un par heure, seulement en surface. Trois à cinq pillards arrivent par le ciel sur leurs corbeaux géants. Après trois
+  minutes, ceux qui restent repartent en fumée. La **plume d'augure** (Roi Charognard, parfois Fumecorbeau) en déclenche un tout de suite.
+- **Rôdeur** : deux dagues. Il peut voler jusqu'à 16 objets d'une case du sac (ni la barre rapide, ni les objets enchantés), puis il s'enfuit,
+  à dos de corbeau s'il en trouve un. Rien n'est perdu : le sac tombe à sa mort ou quand il s'évapore.
+- **Harponneur** : il se bat en selle, son harpon tire la victime vers lui.
+- **Enfumeuse** : nuage qui aveugle et ralentit, soigne les siens, s'évapore quand on la frappe de près.
+- **Roi Charognard** : 170 PV, large coup de faux qui le soigne ; à la moitié de sa vie, il appelle deux harponneurs.
+- **Fumecorbeau** : sans cavalier, il attend une minute puis s'efface. Pendant ce temps, s'il n'y a plus de pillard autour, il s'apprivoise à la
+  viande (une chance sur six par morceau). Selle, coffre, vol libre. Trois plumages : noir, gris, blanc (très rare).
+- Leur biome, la Forêt de Cendre, arrive dans une prochaine version ; en attendant ils viennent par les raids.
+
+## Peuple des feuilles, clan des champignons et Jardin des Géants (22 décembre)
+
+- **Nouveau biome, le Jardin des Géants** (dimension du mod) : marguerites hautes comme des arbres, tulipes et clochettes qui luisent,
+  brins d'herbe, trèfles, fraises et pastèques géantes. Dans un monde déjà joué, il apparaît dans les zones pas encore visitées.
+- **Le peuple des feuilles**, noble et paisible : garde-lance, duelliste, tireur à la sarbacane, mage de la vie. Ils chassent les
+  monstres ; si on en frappe un, tous répondent. Le mage soigne les voyageurs et offre une sève de vie (toutes les 5 minutes).
+- **La Reine-Fleur** (une cité sur trois) échange 8 chapeaux moisis contre un pétale royal. Attaquée, c'est un boss (360 PV).
+- **Montures** : moineau géant (il vole), scolopendre (rapide, franchit deux blocs), araignée-loup (grimpe aux murs).
+  Le **colibri géant**, libre, laisse une plume contre une fleur, du sucre ou du miel.
+- **Le clan des champignons** (Forêt des Spores), hostile et ennemi des feuilles et des gobelins : trouffion, piquier, grenadier, brute,
+  chamane. **Boss : le Maréchal des Moisissures** (420 PV), dans un bastion sur deux.
+- Deux affiches de la guilde (rangs D et B), un chapitre du guide, un onglet créatif. Modèles : `outils/feuilles/`.

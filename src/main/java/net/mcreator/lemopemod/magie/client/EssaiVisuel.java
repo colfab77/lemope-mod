@@ -121,6 +121,22 @@ public final class EssaiVisuel {
 			log("essai visuel des gobelins");
 			return;
 		}
+		if ("corbeaux".equals(liste)) {
+			// les corbeaux pillards et leur Fumecorbeau
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.corbeau.EssaiCorbeaux.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des corbeaux pillards");
+			return;
+		}
+		if ("feuilles".equals(liste)) {
+			// le peuple des feuilles, le clan des champignons, leurs montures, le Jardin des Geants, une cite et un bastion
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.feuille.EssaiFeuilles.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des feuilles");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);
@@ -135,6 +151,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel des betes");
+			return;
+		}
+		if ("fabuleux".equals(liste)) {
+			// griffon, loup-garou, minotaure et mimique au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiFabuleux.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des creatures de legende");
 			return;
 		}
 		if ("exsangues".equals(liste) || "seigneurs".equals(liste)) {
@@ -152,6 +176,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel du bestiaire");
+			return;
+		}
+		if ("ocean".equals(liste)) {
+			// le lagon, les sirenes et le kraken
+			MinecraftForge.EVENT_BUS.register(EssaiOcean.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de l'ocean");
 			return;
 		}
 		if ("necro".equals(liste)) {

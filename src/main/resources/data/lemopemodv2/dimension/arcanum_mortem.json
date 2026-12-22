@@ -186,12 +186,42 @@
           }
         },
         {
+          "biome": "lemopemodv2:lagon_sirenes",
+          "parameters": {
+            "temperature": 0.108,
+            "humidity": -0.323,
+            "altitude": -0.425,
+            "weirdness": 0.472,
+            "offset": 0.324
+          }
+        },
+        {
+          "biome": "lemopemodv2:fosse_kraken",
+          "parameters": {
+            "temperature": 0.103,
+            "humidity": -0.351,
+            "altitude": -0.592,
+            "weirdness": 0.579,
+            "offset": 0.203
+          }
+        },
+        {
           "biome": "lemopemodv2:foret_des_spores",
           "parameters": {
             "temperature": 0.28,
             "humidity": 0.33,
             "altitude": 0.15,
             "weirdness": 0.15,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "lemopemodv2:jardin_des_geants",
+          "parameters": {
+            "temperature": 0.48,
+            "humidity": 0.22,
+            "altitude": 0.12,
+            "weirdness": -0.12,
             "offset": 0
           }
         }
