@@ -15,6 +15,23 @@ SIDED = tuple('%s%d' % (p, i) for p in PATTES for i in (1, 2, 3)) + ('aile1', 'a
 ETALE = 0.93
 
 
+# reglages de chaque espece
+#   gueule : ouverture au repos ; marche, foulee, galop : duree d'un pas, longueur, duree d'un bond ; bas : descente du corps couche
+#   souffle : (elan du cou, projection, compensation de la tete) ; mort : part du cou qui retombe ; vol : cou en vol
+#   frappe : queue, dard, ailes ; pli : ailes repliees
+PLUMES = ((-6, -46, 30), (0, -26, -30), (0, -42, -10))
+PEAU = ((-4, -66, 26), (0, -18, -30), (0, -50, 8))
+REGLAGES = {
+    'terre': dict(gueule=20, marche=1.5, foulee=24, galop=0.75, bas=-17, mort=8, frappe='queue'),
+    'lumiere': dict(gueule=14, marche=1.25, foulee=26, galop=0.66, bas=-30, souffle=(20, -46, 34), mort=14, vol=-46, frappe='ailes', pli=PLUMES),
+    'fleur': dict(gueule=12, marche=1.7, foulee=22, galop=0.85, bas=-19, souffle=(16, -40, 26), mort=10, frappe='ailes'),
+    'tarasque': dict(gueule=26, marche=1.3, foulee=17, galop=0.62, bas=-12, souffle=(18, -10, 4), mort=6, frappe='dard'),
+    'nocturne': dict(gueule=8, marche=1.0, foulee=22, galop=0.5, bas=-20, souffle=(18, -40, 30), mort=12, vol=-42, frappe='ailes', pli=PEAU),
+    'lent': dict(gueule=7, marche=1.9, foulee=13, galop=1.0, bas=-9, souffle=(12, -12, 8), mort=5, frappe='queue', pli=PEAU),
+    'epaule': dict(gueule=9, marche=0.7, foulee=15, galop=0.4, bas=-15, souffle=(16, -34, 26), mort=10, vol=-36, frappe='ailes', pli=PEAU),
+}
+
+
 def onde(T, f, n=8):
     return {round(T * i / n, 3): f(2 * math.pi * i / n) for i in range(n + 1)}
 
@@ -41,10 +58,10 @@ def tourne(y, z, deg):
 
 
 class Pattes:
-    def __init__(self, m):
+    def __init__(self, m, noms=PATTES):
         self.pivot = m.by_name['corps'].pivot
         self.p = {}
-        for n in PATTES:
+        for n in noms:
             if n + '1_l' in m.by_name:
                 self.p[n] = [m.by_name['%s%d_l' % (n, i)].pivot[1:] for i in (1, 2, 3)]
 
@@ -114,7 +131,8 @@ def animations(m, espece):
     Q = sorted((n for n in noms if n.startswith('queue')), key=lambda n: int(n[5:]))
     C = sorted((n for n in noms if n.startswith('cou') and n[3:].isdigit()), key=lambda n: int(n[3:]))
     nq, nc = len(Q), len(C)
-    ferme = {'terre': 20, 'lumiere': 14, 'fleur': 12, 'tarasque': 26}[espece] * 0.86
+    R = REGLAGES[espece]
+    ferme = R['gueule'] * 0.86
     ailes_ = 'aile1_l' in noms
     feuilles_ = 'feuille1_l' in noms
     H = PT.pivot[1]
@@ -147,15 +165,18 @@ def animations(m, espece):
         out = {}
         if ailes_:
             # repliees contre les flancs, l'extremite vers l'arriere
-            pli = ((-6, -46, 30), (0, -26, -30), (0, -42, -10))
+            pli = R['pli']
             bat = {'plie': (pli, (1.6, 1.0, 0.8)), 'leve': (((0, 10, 26), (0, 0, 6), (0, 0, 4)), (5, 3, 3)),
                    'vol': (((0, 6, -20), (0, 8, 14), (0, 8, 12)), (36, 18, 15)), 'plane': (((0, 8, -10), (0, 10, 12), (0, 8, 12)), (3, 2, 3))}
-            base, a = bat[etat]
+            if pli is PEAU:
+                # couche, le bras se leve pour que les doigts ne passent pas sous le sol
+                bat['couche'] = (((0, -50, 36), (0, -14, -30), (0, -60, 0)), (1.0, 0.8, 0.6))
+            base, a = bat[etat] if etat in bat else bat['plie']
             for i, w in enumerate(('aile1', 'aile2', 'aile3')):
                 out[w] = {'rot': onde(T, lambda p, i=i: (base[i][0] + (6 * math.sin(p - i * 0.7) if etat == 'vol' and i == 0 else 0), base[i][1],
                                                         base[i][2] + amp * a[i] * math.cos(p - i * 0.75)), n)}
         if feuilles_:
-            base, a = {'plie': ((0, 0, 10), 2.5), 'leve': ((0, 0, 16), 5), 'vol': ((0, 0, -26), 24), 'plane': ((0, 0, -46), 4)}[etat]
+            base, a = {'plie': ((0, 0, 10), 2.5), 'couche': ((0, 0, 10), 2.5), 'leve': ((0, 0, 16), 5), 'vol': ((0, 0, -26), 24), 'plane': ((0, 0, -46), 4)}[etat]
             for i, w in enumerate(('feuille1', 'feuille2')):
                 out[w] = {'rot': onde(T, lambda p, i=i: (2 * math.sin(p + i), 0, base[2] * (1 - 0.15 * i) + amp * a * math.cos(p - i * 0.8)), n)}
         return out
@@ -200,8 +221,7 @@ def animations(m, espece):
         return anim(T, True, melange(corps_t(co, lac, rou), PT.pistes(ts, co, pied), queue(T, lat_q, 1.2, vague=0.55),
                                      cou(T, lat_c, 1.2, base_cou), ailes(T, etat), divers(T)), SIDED)
 
-    lourd = {'terre': 1.5, 'lumiere': 1.25, 'fleur': 1.7, 'tarasque': 1.3}[espece]
-    grand = {'terre': 24, 'lumiere': 26, 'fleur': 22, 'tarasque': 17}[espece]
+    lourd, grand = R['marche'], R['foulee']
     if six:
         # trois pattes en appui, trois en l'air, comme un insecte
         ph = {('avant', 1): 0, ('milieu', -1): 0.03, ('arriere', 1): 0.06, ('avant', -1): 0.5, ('milieu', 1): 0.53, ('arriere', -1): 0.56}
@@ -212,21 +232,28 @@ def animations(m, espece):
         A['walk'] = allure(lourd, grand, 9, 0.66, ph, 16, (1.2, True), 0.8, 6, 1.8, 'plie')
         # galop : l'arriere pousse, l'avant recoit
         ph = {('arriere', 1): 0, ('arriere', -1): 0.1, ('avant', 1): 0.48, ('avant', -1): 0.6}
-        A['run'] = allure({'terre': 0.75, 'lumiere': 0.66, 'fleur': 0.85}[espece], grand * 1.6, 13, 0.42, ph, 12, (2.4, False), 4.5, 3, 0.8, 'plie', -10)
+        A['run'] = allure(R['galop'], grand * 1.6, 13, 0.42, ph, 12, (2.4, False), 4.5, 3, 0.8, 'plie', -10)
 
     # ------------------------------------------------------------- couche : ventre au sol, pattes repliees, queue enroulee
     T = 5.0
     ts = [round(T * i / 8, 3) for i in range(9)]
-    bas = {'terre': -17, 'lumiere': -30, 'fleur': -19, 'tarasque': -12}[espece]
+    bas = R['bas']
     co = {t: Corps(0, bas + 0.7 * math.sin(2 * math.pi * t / T)) for t in ts}
     etale = {n: PT.allonge(n, Corps(0, bas), ETALE, -1 if n == 'avant' else 1) for n in PT.p}
     couche = PT.pistes(ts, co, lambda n, s, t: (0, etale[n], 0))
-    b = melange(corps_t(co), couche, cou(T, 1.0, 0.8, -bas * 0.35), ailes(T, 'plie', 0.6), divers(T))
+    b = melange(corps_t(co), couche, cou(T, 1.0, 0.8, -bas * 0.35), ailes(T, 'couche', 0.6), divers(T))
     for i, q in enumerate(Q):
         r = m.by_name[q].rotation[0]
         # la queue s'etale : on annule une partie de sa courbe et elle s'enroule sur le cote
         b[q] = {'rot': onde(T, lambda p, i=i, r=r: ((6 if i == 0 else 0) - (r * 0.6 if espece != 'tarasque' else 0), 15 + 1.5 * math.sin(p - i * 0.4), 0))}
     A['sit'] = anim(T, True, b, SIDED)
+    if espece == 'epaule':
+        # perche sur l'epaule : couche, la queue pend dans le dos de son maitre
+        b = dict(b)
+        for i, q in enumerate(Q):
+            r = m.by_name[q].rotation[0]
+            b[q] = {'rot': onde(T, lambda p, i=i, r=r: (-r + (58 if i == 0 else 4), (5 if i else 0) + 3 * math.sin(p - i * 0.5), 0))}
+        A['perche'] = anim(T, True, b, SIDED)
 
     # ------------------------------------------------------------- vol
     if ailes_:
@@ -238,9 +265,10 @@ def animations(m, espece):
         b = melange(PT.ballants(pav, par, T, 3), queue(T, 2.5, 3.5, vague=0.6), cou(T, 0.9, 1.2, base_cou), ailes(T, etat, amp), divers(T))
         b['corps'] = {'pos': onde(T, lambda p: (0, -monte * math.cos(p - 0.6), 0)), 'rot': onde(T, lambda p: (tangage + 1.2 * math.sin(p), 0, 0))}
         return anim(T, True, b, SIDED)
-    A['fly'] = en_vol(1.3, 'vol', 1.0, 0, 5, -46 if ailes_ else 0)
-    A['hover'] = en_vol(1.5, 'vol', 0.9, 14, 6, -20 if ailes_ else 0)
-    A['glide'] = en_vol(3.0, 'plane', 1.0, -3, 1.5, -46 if ailes_ else 0)
+    nez = R.get('vol', 0)
+    A['fly'] = en_vol(1.3, 'vol', 1.0, 0, 5, nez)
+    A['hover'] = en_vol(1.5, 'vol', 0.9, 14, 6, nez * 20 / 46)
+    A['glide'] = en_vol(3.0, 'plane', 1.0, -3, 1.5, nez)
 
     # ------------------------------------------------------------- actions
     # une action laisse libres les os dont elle ne parle pas : le dragon peut marcher en mordant
@@ -252,6 +280,7 @@ def animations(m, espece):
         return out
 
     f = ferme
+    pli = R.get('pli')
     A['attack'] = anim(1.1, False, cou_cles({0: (0, 0, f, 0), 0.26: (22, -6, -24, 0), 0.42: (-34, 16, -30, 0), 0.5: (-38, 24, f, 0),
                                             0.68: (-28, 16, f, 14), 0.82: (-20, 10, f, -10), 1.1: (0, 0, f, 0)}), SIDED)
 
@@ -287,8 +316,7 @@ def animations(m, espece):
                             {0: (0, 0, f, 0), 0.5: (16, -14, -10, 0), 0.8: (-16, 4, -30, 0), 1.4: (-6, 8, -34, 6), 1.9: (-6, 8, -34, -6), 2.4: (-8, 4, -20, 0), 3.0: (0, 0, f, 0)})
     else:
         # souffle : il inspire, la tete se jette en avant et balaie
-        haut = {'lumiere': (20, -46), 'fleur': (16, -40), 'tarasque': (18, -10)}[espece]
-        compense = {'lumiere': 34, 'fleur': 26, 'tarasque': 4}[espece]
+        haut, compense = R['souffle'][:2], R['souffle'][2]
         ts = {0: (0, 0, 0), 0.6: (4, 0, 2), 0.85: (-3, -3, -4), 2.7: (-3, -3, -4), 3.0: (0, 0, 0)}
         co = {t: Corps(*v) for t, v in ts.items()}
         b = melange(corps_t(co), PT.pistes(sorted(co), co), cou_cles({0: (0, 0, f, 0), 0.6: (haut[0], -10, f * 0.6, 0), 0.8: (haut[1], compense, -26, 0), 1.3: (haut[1], compense, -30, 9),
@@ -301,7 +329,7 @@ def animations(m, espece):
         A['breath'] = anim(3.0, False, b, SIDED)
 
     # frappe (impact a 0,7 s)
-    if espece == 'terre':
+    if R['frappe'] == 'queue':
         # la masse de la queue fauche tout autour : le corps pivote, les pattes suivent
         ts = {0: 0, 0.4: 16, 0.7: -34, 0.95: -26, 1.5: 0}
         co = {t: Corps(0, -4 if 0 < t < 1.5 else 0) for t in ts}
@@ -310,7 +338,7 @@ def animations(m, espece):
             b[q] = {'rot': {0: (0, 0, 0), 0.4: (0, 13, 0), 0.62: (-2, -10, 0), 0.78 + i * 0.02: (-2, -24, 0), 1.0: (0, -14, 0), 1.5: (0, 0, 0)}}
         b.update(cou_cles({0: (0, 0, f, 0), 0.4: (0, 0, -10, 22), 0.7: (0, 0, -26, -30), 1.5: (0, 0, f, 0)}))
         A['buffet'] = anim(1.5, False, b, SIDED)
-    elif espece == 'tarasque':
+    elif R['frappe'] == 'dard':
         # le dard passe par-dessus la carapace et frappe devant
         ts = {0: (0, 0, 0), 0.4: (-4, -3, 0), 0.7: (6, -2, -5), 0.9: (5, -2, -4), 1.5: (0, 0, 0)}
         co = {t: Corps(*v) for t, v in ts.items()}
@@ -326,10 +354,11 @@ def animations(m, espece):
         A['buffet'] = anim(1.5, False, b, SIDED)
     else:
         extra = {}
+        ab = 0.45 if pli is PEAU else 1  # ailes de peau : plus longues que hautes, elles s'arretent avant le sol
         if ailes_:
-            extra = {'aile1': {'rot': {0: (-6, -46, 30), 0.45: (0, 14, 40), 0.7: (10, -14, -38), 0.95: (8, -10, -30), 1.5: (-6, -46, 30)}},
-                     'aile2': {'rot': {0: (0, -26, -30), 0.45: (0, 6, 18), 0.7: (0, 0, -12), 0.95: (0, 0, -8), 1.5: (0, -26, -30)}},
-                     'aile3': {'rot': {0: (0, -42, -10), 0.45: (0, 4, 14), 0.75: (0, 0, -14), 0.95: (0, 0, -8), 1.5: (0, -42, -10)}}}
+            extra = {'aile1': {'rot': {0: pli[0], 0.45: (0, 14, 40), 0.7: (10, -14, -38 * ab), 0.95: (8, -10, -30 * ab), 1.5: pli[0]}},
+                     'aile2': {'rot': {0: pli[1], 0.45: (0, 6, 18), 0.7: (0, 0, -12), 0.95: (0, 0, -8), 1.5: pli[1]}},
+                     'aile3': {'rot': {0: pli[2], 0.45: (0, 4, 14), 0.75: (0, 0, -14), 0.95: (0, 0, -8), 1.5: pli[2]}}}
         if feuilles_:
             extra = {w: {'rot': {0: (0, 0, 10), 0.45: (0, 0, 30), 0.7: (0, 0, -50), 1.0: (0, 0, -36), 1.5: (0, 0, 10)}} for w in ('feuille1', 'feuille2')}
         a = 30 if ailes_ else 20
@@ -342,14 +371,14 @@ def animations(m, espece):
     b = melange(corps_t(co), PT.pistes(sorted(ts), co), cou_cles({0: (0, 0, f, 0), 0.4: (-12, 6, f, 0), 0.8: (26, 4, -34, 0), 1.05: (26, 4, -30, 5), 1.3: (26, 4, -35, -5),
                                                                 1.55: (26, 4, -30, 4), 1.75: (22, 2, -28, 0), 2.2: (0, 0, f, 0)}))
     if ailes_:
-        b.update({'aile1': {'rot': {0: (-6, -46, 30), 0.8: (0, 6, 34), 1.7: (0, 6, 30), 2.2: (-6, -46, 30)}}, 'aile2': {'rot': {0: (0, -26, -30), 0.8: (0, 4, 8), 1.7: (0, 4, 6), 2.2: (0, -26, -30)}},
-                  'aile3': {'rot': {0: (0, -42, -10), 0.85: (0, 4, 8), 1.7: (0, 4, 6), 2.2: (0, -42, -10)}}})
+        b.update({'aile1': {'rot': {0: pli[0], 0.8: (0, 6, 34), 1.7: (0, 6, 30), 2.2: pli[0]}}, 'aile2': {'rot': {0: pli[1], 0.8: (0, 4, 8), 1.7: (0, 4, 6), 2.2: pli[1]}},
+                  'aile3': {'rot': {0: pli[2], 0.85: (0, 4, 8), 1.7: (0, 4, 6), 2.2: pli[2]}}})
     if feuilles_:
         b.update({w: {'rot': {0: (0, 0, 10), 0.8: (0, 0, -34), 1.2: (0, 0, -22), 1.7: (0, 0, -34), 2.2: (0, 0, 10)}} for w in ('feuille1', 'feuille2')})
     A['roar'] = anim(2.2, False, b, SIDED)
 
     # eclat en vol : un grand coup d'ailes
-    b = cou_cles({0: (-46 if ailes_ else 0, 46 if ailes_ else 0, f, 0), 0.4: (-20, 20, -26, 0), 1.0: (-46 if ailes_ else 0, 46 if ailes_ else 0, f, 0)})
+    b = cou_cles({0: (nez, -nez, f, 0), 0.4: (-20, 20, -26, 0), 1.0: (nez, -nez, f, 0)})
     if ailes_:
         b.update({'aile1': {'rot': {0: (0, 6, -10), 0.3: (0, 12, 40), 0.55: (8, -6, -52), 1.0: (0, 6, -10)}}, 'aile2': {'rot': {0: (0, 8, 10), 0.35: (0, 6, 22), 0.6: (0, 0, -14), 1.0: (0, 8, 10)}},
                   'aile3': {'rot': {0: (0, 8, 10), 0.35: (0, 6, 16), 0.65: (0, 0, -16), 1.0: (0, 8, 10)}}})
@@ -365,7 +394,7 @@ def animations(m, espece):
         return 0, etale[n] * k, 0
     b = melange(corps_t(co, None, {t: (0 if t < 1 else 3) for t in ts}), PT.pistes(sorted(ts), co, lache))
     r = sum(m.by_name[n].rotation[0] for n in C)
-    plus = {'terre': 8, 'lumiere': 14, 'fleur': 10, 'tarasque': 6}[espece]
+    plus = R['mort']
     for i, c in enumerate(C):
         r0 = m.by_name[c].rotation[0]
         fin = -r0 + (-plus if i == 0 else plus * 0.8 if i == nc - 1 else 0)
@@ -376,8 +405,8 @@ def animations(m, espece):
         r0 = m.by_name[q].rotation[0]
         b[q] = {'rot': {0: (0, 0, 0), 0.4: (0, 3, 0), 1.3: (-r0 + (3 if i == 0 else 0), 7, 0), T: (-r0 + (3 if i == 0 else 0), 7, 0)}}
     if ailes_:
-        b.update({'aile1': {'rot': {0: (-6, -46, 30), 0.5: (0, 0, 40), 1.4: (0, -8, -26), T: (0, -8, -26)}}, 'aile2': {'rot': {0: (0, -26, -30), 1.4: (0, -6, 10), T: (0, -6, 10)}},
-                  'aile3': {'rot': {0: (0, -42, -10), 1.4: (0, -10, 12), T: (0, -10, 12)}}})
+        b.update({'aile1': {'rot': {0: pli[0], 0.5: (0, 0, 40), 1.4: (0, -8, -26), T: (0, -8, -26)}}, 'aile2': {'rot': {0: pli[1], 1.4: (0, -6, 10), T: (0, -6, 10)}},
+                  'aile3': {'rot': {0: pli[2], 1.4: (0, -10, 12), T: (0, -10, 12)}}})
     if feuilles_:
         b.update({w: {'rot': {0: (0, 0, 10), 0.5: (0, 0, 24), 1.5: (0, 0, -44), T: (0, 0, -44)}} for w in ('feuille1', 'feuille2')})
     A['death'] = anim(T, 'hold', b, SIDED)

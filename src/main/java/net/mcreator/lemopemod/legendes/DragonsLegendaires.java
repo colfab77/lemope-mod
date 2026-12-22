@@ -23,7 +23,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 /**
  * Les dragons legendaires (crees de zero) : Dragon de Feu, Dragon de Glace.
  * Pas d'apparition naturelle : on les fait venir avec leur oeuf d'apparition (creatif), sauf les dragons a pattes
- * (terre, lumiere, fleur, Tarasque), tres rares dans quelques biomes du mod.
+ * (terre, lumiere, fleur, Tarasque, nocturne, lent, dragonnet), le dragon long, le phenix et le cocatrix, tres rares dans quelques biomes du mod.
  * Modeles, textures et animations : outils/dragons/fabriquer.py.
  */
 @Lemopemodv2ModElements.ModElement.Tag
@@ -64,7 +64,25 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(3.0F, 4.0F).build("dragon_fleur");
 	public static final EntityType<Tarasque> tarasque = EntityType.Builder.<Tarasque>create(Tarasque::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.4F, 4.2F).build("tarasque");
+	public static final EntityType<DragonNuit> dragon_nuit = EntityType.Builder.<DragonNuit>create(DragonNuit::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(2.0F, 2.5F).build("dragon_nuit");
+	public static final EntityType<DragonLong> dragon_long = EntityType.Builder.<DragonLong>create(DragonLong::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(3.0F, 4.4F).build("dragon_long");
+	public static final EntityType<DragonLent> dragon_lent = EntityType.Builder.<DragonLent>create(DragonLent::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(2.2F, 2.4F).build("dragon_lent");
+	public static final EntityType<Phenix> phenix = EntityType.Builder.<Phenix>create(Phenix::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(2.2F, 3.4F).build("phenix");
+	public static final EntityType<Dragonnet> dragonnet = EntityType.Builder.<Dragonnet>create(Dragonnet::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).size(0.55F, 0.6F).build("dragonnet");
+	public static final EntityType<Cocatrix> cocatrix = EntityType.Builder.<Cocatrix>create(Cocatrix::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(1).size(0.8F, 1.6F).build("cocatrix");
 	static {
+		cocatrix.setRegistryName("cocatrix");
+		dragon_nuit.setRegistryName("dragon_nuit");
+		dragon_long.setRegistryName("dragon_long");
+		dragon_lent.setRegistryName("dragon_lent");
+		phenix.setRegistryName("phenix");
+		dragonnet.setRegistryName("dragonnet");
 		dragon_terre.setRegistryName("dragon_terre");
 		dragon_lumiere.setRegistryName("dragon_lumiere");
 		dragon_fleur.setRegistryName("dragon_fleur");
@@ -96,24 +114,43 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 			return;
 		switch (event.getName().getPath()) {
 			case "les_terres_de_secheresse" :
+				ajouter(event, dragon_lent, 3);
+				ajouter(event, cocatrix, 3);
 				ajouter(event, dragon_terre, 2);
 				break;
 			case "leslacsdecraterevolcanique" :
+				ajouter(event, phenix, 2);
 				ajouter(event, dragon_terre, 2);
 				ajouter(event, tarasque, 1);
 				break;
 			case "le_lacdela_desolation" :
+				ajouter(event, dragon_nuit, 2);
+				ajouter(event, cocatrix, 3);
 				ajouter(event, tarasque, 2);
 				break;
 			case "ryujinno_okoku_kingdomofthe_dragon_god" :
+				ajouter(event, dragon_long, 2);
 				ajouter(event, dragon_lumiere, 2);
 				break;
 			case "sanctuaire_verdoyant" :
+				ajouter(event, dragon_lent, 3);
+				ajouter(event, dragon_nuit, 2);
+				ajouter(event, dragonnet, 3);
 				ajouter(event, dragon_lumiere, 1);
 				ajouter(event, dragon_fleur, 2);
 				break;
 			case "hanabirano_hayashi_forestof_petals" :
+				ajouter(event, dragon_lent, 2);
+				ajouter(event, dragonnet, 4);
 				ajouter(event, dragon_fleur, 2);
+				break;
+			case "sokono_moriforetdebambou" :
+				ajouter(event, dragon_long, 1);
+				ajouter(event, dragon_nuit, 2);
+				ajouter(event, dragonnet, 3);
+				break;
+			case "le_desertde_braises_blanches" :
+				ajouter(event, phenix, 2);
 				break;
 			default :
 				break;
@@ -130,6 +167,14 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		placer(dragon_lumiere);
 		placer(dragon_fleur);
 		placer(tarasque);
+		placer(dragon_long);
+		placer(dragon_lent);
+		placer(phenix);
+		placer(dragonnet);
+		placer(cocatrix);
+		// celui-ci ne sort que la nuit
+		EntitySpawnPlacementRegistry.register(dragon_nuit, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+				DragonNuit::apparition);
 	}
 
 	private static <T extends DragonPattes> void placer(EntityType<T> t) {
@@ -192,11 +237,53 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> tarasque);
 		elements.items.add(() -> new SpawnEggItem(tarasque, 0x7E2622, 0xC8983E, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("tarasque_spawn_egg"));
+		elements.entities.add(() -> dragon_nuit);
+		elements.items.add(() -> new SpawnEggItem(dragon_nuit, 0x14142A, 0xB0CEFF, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragon_nuit_spawn_egg"));
+		elements.entities.add(() -> dragon_long);
+		elements.items.add(() -> new SpawnEggItem(dragon_long, 0x184A8E, 0xF0B040, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragon_long_spawn_egg"));
+		elements.entities.add(() -> dragon_lent);
+		elements.items.add(() -> new SpawnEggItem(dragon_lent, 0x526A7C, 0xB0683A, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragon_lent_spawn_egg"));
+		elements.entities.add(() -> phenix);
+		elements.items.add(() -> new SpawnEggItem(phenix, 0x96181F, 0xFFCE56, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("phenix_spawn_egg"));
+		elements.entities.add(() -> dragonnet);
+		elements.items.add(() -> new SpawnEggItem(dragonnet, 0x703EA4, 0x40AABE, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragonnet_spawn_egg"));
+		elements.entities.add(() -> cocatrix);
+		elements.items.add(() -> new SpawnEggItem(cocatrix, 0xC87A22, 0x3E7A4A, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("cocatrix_spawn_egg"));
 	}
 
 	private static class Attributs {
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
+			event.put(dragon_nuit, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.36)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 140).createMutableAttribute(Attributes.ARMOR, 8)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 2).createMutableAttribute(Attributes.ATTACK_DAMAGE, 10)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.5).create());
+			event.put(dragon_long, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 340).createMutableAttribute(Attributes.ARMOR, 12)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 5).createMutableAttribute(Attributes.ATTACK_DAMAGE, 15)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 48).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(dragon_lent, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.23)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 220).createMutableAttribute(Attributes.ARMOR, 14)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 4).createMutableAttribute(Attributes.ATTACK_DAMAGE, 9)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 24).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(phenix, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 180).createMutableAttribute(Attributes.ARMOR, 8)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 2).createMutableAttribute(Attributes.ATTACK_DAMAGE, 11)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6).create());
+			event.put(cocatrix, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 60).createMutableAttribute(Attributes.ARMOR, 6)
+					.createMutableAttribute(Attributes.ATTACK_DAMAGE, 6).createMutableAttribute(Attributes.FOLLOW_RANGE, 32)
+					.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.3).create());
+			event.put(dragonnet, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 30).createMutableAttribute(Attributes.ARMOR, 4)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 0).createMutableAttribute(Attributes.ATTACK_DAMAGE, 3)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 20).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.0).create());
 			event.put(dragon_terre, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 320).createMutableAttribute(Attributes.ARMOR, 16)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 8).createMutableAttribute(Attributes.ATTACK_DAMAGE, 17)

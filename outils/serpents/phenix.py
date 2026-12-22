@@ -5,6 +5,7 @@ import matieres_serpents as mat
 from geo import Model
 from dragon import box, P
 import formes_serpents as F
+import formes_quadrupedes as Q
 
 NOM = 'phenix'
 PAL = {
@@ -21,6 +22,8 @@ PAL = {
     'ocelle': ('lueur', (90, 210, 255), (40, 120, 230), (220, 250, 255)),
     'creux': ('uni', (34, 8, 14)), 'langue': ('uni', (230, 120, 70)),
 }
+PAL.update(Q.SELLE)
+PAL['selle_drap'] = ('tissu', (92, 20, 58), (52, 10, 36), (240, 184, 62))
 
 
 def build():
@@ -50,6 +53,7 @@ def build():
             p = m.by_name[os].pivot
             m.cube(os, [p[0] + s * x - 1.8, p[1] + 1.6, p[2] - 3], [3.6, 3.2, 3.6], 'braise', pivot=[p[0] + s * x, p[1] + 3, p[2] - 1.2], rotation=[0, 45, 0])
 
+    Q.selle(m, c, y0 + 8.4, 3, 11, 9.4, 11)
     # serres repliees en vol
     for s in (1, -1):
         e = 'l' if s > 0 else 'r'

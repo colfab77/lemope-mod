@@ -41,6 +41,11 @@ def build():
     for k in (0, 4):
         m.cube(c, [-6, 33.4 - (k > 0) * 2.4, -20 + k * 11], [12, 3, 10], 'dos', pivot=[0, 34, -20 + k * 11], rotation=[-8, 0, 0])
         m.horn(c, [0, 35.6 - (k > 0) * 2.4, -13 + k * 11], [0, 1, 0.5], 7, 4, 'corne', parts=3)
+    # sans le bat, les plaques du dos sont completes
+    m.bone('sans_selle', c, [0, 33, 0])
+    for k in (1, 2, 3):
+        m.cube('sans_selle', [-6, 33 - (k == 3), -20 + k * 11], [12, 3, 10], 'dos', pivot=[0, 34, -20 + k * 11], rotation=[-8, 0, 0])
+        m.horn('sans_selle', [0, 35.2 - (k == 3), -13 + k * 11], [0, 1, 0.5], 7, 4, 'corne', parts=3)
     Q.patte(m, c, 'avant', [(10, 20, -14), (13, 13, -10), (12.5, 7, -14)], (13.5, 11, 10), plaque='cote', pied=(13, 11), griffes=5, eperon=0, e_griffe=3.2, doigts=3)
     Q.patte(m, c, 'arriere', [(9, 20, 20), (12, 13, 15), (11.5, 7, 21)], (14, 11, 10), plaque='cote', pied=(13, 11), griffes=5, eperon=0, e_griffe=3.2, doigts=3)
     # ailerons : de vraies ailes, mais bien trop petites

@@ -4,11 +4,14 @@ import chemins_serpents  # noqa: F401
 from PIL import Image
 import anims
 import geo
-from anim_quadrupedes import animations
+import anim_volants
+from fabriquer_dragons import animations
 from voir import modele, vue
 
 POSES = (('idle', 0.0, 'repos'), ('walk', 0.25, 'marche'), ('run', 0.2, 'course 1'), ('run', 0.5, 'course 2'), ('sit', 0.0, 'couché'), ('attack', 0.42, 'morsure'),
          ('breath', 0.55, 'pouvoir : élan'), ('breath', 1.3, 'pouvoir'), ('buffet', 0.45, 'frappe : élan'), ('buffet', 0.7, 'frappe'), ('roar', 1.0, 'rugissement'), ('death', 1.8, 'mort'))
+POSES_VOL = (('fly', 0.0, 'vol 1'), ('fly', 0.7, 'vol 2'), ('hover', 0.0, 'sur place 1'), ('hover', 1.0, 'sur place 2'), ('glide', 0.0, 'plané'), ('attack', 0.42, 'morsure'),
+             ('breath', 0.55, 'pouvoir : élan'), ('breath', 1.3, 'pouvoir'), ('buffet', 0.45, 'frappe : élan'), ('buffet', 0.7, 'frappe'), ('roar', 1.0, 'cri'), ('death', 1.8, 'mort'))
 
 
 def cacher(m, os):
@@ -20,7 +23,7 @@ if __name__ == '__main__':
     m, img, glow, _ = modele(nom)
     cacher(m, 'sans_selle' if 'selle' in sys.argv[3:] else 'selle')
     A = animations(m, nom)
-    poses = POSES + ((('fly', 0.0, 'vol 1'), ('fly', 0.6, 'vol 2'), ('hover', 0.3, 'vol sur place'), ('glide', 0.0, 'plané')) if nom in ('lumiere', 'fleur') else ())
+    poses = POSES_VOL if nom in anim_volants.ESPECES else POSES + ((('fly', 0.0, 'vol 1'), ('fly', 0.6, 'vol 2'), ('hover', 0.3, 'vol sur place'), ('glide', 0.0, 'plané')) if nom in ('lumiere', 'fleur', 'nocturne', 'epaule', 'cocatrix') else ()) + ((('perche', 0.0, 'perché'),) if nom == 'epaule' else ())
     if 'profil' in sys.argv[3:]:
         yaw, pitch = 90, 0
     else:
