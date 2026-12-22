@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       seulement:
-        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays"
+        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « meteo » = la pluie dans la dimension"
         required: false
         default: ""
   push:
@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          printf 'online-mode=false\nlevel-seed=1\ndifficulty=normal\nspawn-protection=0\nview-distance=4\nenable-rcon=true\nrcon.port=25575\nrcon.password=test\n' > run/server.properties
+          printf 'online-mode=false\nlevel-seed=1\ndifficulty=normal\nenable-command-block=true\nspawn-protection=0\nview-distance=4\nenable-rcon=true\nrcon.port=25575\nrcon.password=test\n' > run/server.properties
           (gradle runServer --no-daemon > serveur.log 2>&1 &)
           for i in $(seq 1 240); do grep -q 'Done (' serveur.log && break; sleep 3; done
           grep -q 'Done (' serveur.log || { echo "Le serveur n'a pas demarre"; grep -n -B2 -A25 "ERROR\]\|invalid dist\|Caused by" serveur.log | head -250; echo '=== FIN DU JOURNAL ==='; tail -80 serveur.log; exit 1; }
@@ -147,6 +147,25 @@ jobs:
                       for g in qui:
                           cmd('execute if entity @e[type=lemopemodv2:' + g + ']')
                       cmd(ou + 'forceload remove all')
+          # « /weather » tape depuis la dimension du mod (par un bloc de commande) doit changer la meteo commune
+          def meteo():
+              import gzip, glob
+              ou = 'execute in lemopemodv2:arcanum_mortem run '
+              cmd(ou + 'forceload add 0 0')
+              time.sleep(10)
+              for ordre, attendu in (('rain', 1), ('clear', 0)):
+                  cmd(ou + 'setblock 1 250 1 minecraft:air')
+                  cmd(ou + 'setblock 1 250 1 minecraft:command_block{auto:1b,Command:"weather %s"}' % ordre)
+                  time.sleep(4)
+                  cmd('save-all flush')
+                  time.sleep(4)
+                  d = gzip.open(glob.glob('run/*/level.dat')[0]).read()
+                  v = d[d.index(b'\x00\x07raining') + 9]
+                  print('METEO', ordre, 'pluie =', v, 'OK' if v == attendu else 'ECHEC', flush=True)
+              cmd(ou + 'forceload remove all')
+          if os.environ.get('SEULEMENT') == 'meteo':
+              meteo()
+              sys.exit()
           if os.environ.get('SEULEMENT') in ('gobelins', 'feuilles'):
               {'gobelins': gobelins, 'feuilles': feuilles}[os.environ['SEULEMENT']]()
               cmd('stop')

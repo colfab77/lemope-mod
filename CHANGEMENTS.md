@@ -2259,3 +2259,11 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Le clan des champignons** (Forêt des Spores), hostile et ennemi des feuilles et des gobelins : trouffion, piquier, grenadier, brute,
   chamane. **Boss : le Maréchal des Moisissures** (420 PV), dans un bastion sur deux.
 - Deux affiches de la guilde (rangs D et B), un chapitre du guide, un onglet créatif. Modèles : `outils/feuilles/`.
+
+## Pluie dans la dimension et lags (22 décembre)
+
+- **Pluie** : dans Arcanum Mortem, `/weather clear` et dormir ne faisaient rien, sans le dire. Les deux marchent maintenant, et dormir fait
+  aussi vraiment passer la nuit. Même correction pour la pierre runique de beau temps et la Danse de la Pluie.
+- **Affichage** : 94 fichiers de créatures les faisaient dessiner et animer même derrière le joueur. Elles ne le sont plus que dans le champ de vision.
+- **Apparitions sans limite** : les créatures qui ne disparaissent jamais (dragons, Reine tortue, T-Rex squelettique…) n'étaient pas comptées
+  par Minecraft, qui en rajoutait toujours. Une nouvelle n'apparaît seule que s'il n'y en a pas déjà une de son espèce à 128 blocs.

@@ -58,7 +58,11 @@ public class YetiCorneEntity extends MonsterEntity implements IAnimatable {
 		super(type, world);
 		this.stepHeight = 1.2F;
 		this.experienceValue = 40;
-		this.ignoreFrustumCheck = true;
+	}
+
+	@Override
+	public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+		return net.mcreator.lemopemod.outils.Cadrage.large(this);
 	}
 
 	@Override

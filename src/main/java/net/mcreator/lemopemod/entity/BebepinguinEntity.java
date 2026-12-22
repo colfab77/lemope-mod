@@ -139,7 +139,6 @@ public class BebepinguinEntity extends Lemopemodv2ModElements.ModElement {
 
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			experienceValue = 0;
 			setNoAI(false);
 			this.setPathPriority(PathNodeType.WATER, 0);
@@ -176,6 +175,11 @@ public class BebepinguinEntity extends Lemopemodv2ModElements.ModElement {
 				}
 			};
 			this.navigator = new SwimmerPathNavigator(this, this.world);
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		@Override

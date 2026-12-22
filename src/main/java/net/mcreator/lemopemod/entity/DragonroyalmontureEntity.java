@@ -136,10 +136,14 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public Monture(EntityType type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			this.stepHeight = 1.6F;
 			this.experienceValue = 0;
 			enablePersistence();
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		@Override

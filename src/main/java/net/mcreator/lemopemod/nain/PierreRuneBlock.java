@@ -141,7 +141,7 @@ public class PierreRuneBlock extends Block {
 
 	private void beauTemps(ServerWorld w, BlockPos pos) {
 		if (w.isRaining() || w.isThundering())
-			w.func_241113_a_(6000, 0, false, false);
+			net.mcreator.lemopemod.world.Meteo.beau(w, 6000);
 		w.spawnParticle(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 2, 0.2, 0.2, 0.2, 0.01);
 	}
 
