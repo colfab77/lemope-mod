@@ -243,6 +243,24 @@ jobs:
               cmd('kill @e[type=lemopemodv2:' + l + ']')
           time.sleep(6)
           cmd('execute if entity @e[type=lemopemodv2:hydre_du_marais]')
+          # le peuple des grenouilles et sa libellule : meme epreuve
+          grenouilles = ['grenouille_sauteur', 'grenouille_lame', 'grenouille_chevalier', 'grenouille_rempart', 'grenouille_chamane', 'grenouille_reine', 'libellule_des_brumes']
+          cmd('kill @e[type=minecraft:vindicator]')
+          for i, l in enumerate(grenouilles):
+              x = 66 + i * 18
+              cmd('summon lemopemodv2:%s %d 200 153' % (l, x + 6))
+              if l in ('grenouille_sauteur', 'grenouille_chamane'):
+                  cmd('effect give @e[type=lemopemodv2:' + l + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 160 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["gre%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+          time.sleep(35)
+          for i, l in enumerate(grenouilles):
+              cmd('data get entity @e[type=lemopemodv2:' + l + ',limit=1] Health')
+              cmd('data get entity @e[tag=gre%d,limit=1] Health' % i)
+              cmd('execute as @e[type=lemopemodv2:' + l + ',limit=1] run data get entity @s Pos')
+          cmd('execute as @e[type=lemopemodv2:libellule_des_brumes] run data get entity @s Passengers[0].id')
+          for l in grenouilles:
+              cmd('kill @e[type=lemopemodv2:' + l + ']')
+          time.sleep(3)
           # le peuple des pandas et le tigre blanc : meme epreuve (le tigre, paisible, est apprivoise et agressif)
           cmd('forceload add 64 192 191 223')
           time.sleep(3)
