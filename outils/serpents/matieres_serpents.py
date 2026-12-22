@@ -121,6 +121,20 @@ def paint_face(img, glow, c, f, u, v, w, h):
         mets(edge == 0, c2, 0.55)
         mets((xx + yy) % 7 == 1, c3, 0.5)
         shade = shade * (1.1 - 0.3 * bas)
+    elif style == 'ecorce':
+        # fibres de bois dans la longueur, noeuds et mousse dans les creux
+        long_x = w > h
+        k = noise2(w, h * 1, seed * 3, 1.2) if min(w, h) < 3 else (noise2(w, 1, seed * 3, 1.1).repeat(h, 0) if not long_x else noise2(1, h, seed * 3, 1.1).repeat(w, 1))
+        mets(k > 0.62, c2, 0.7)
+        mets(k < 0.25, np.minimum(255, c1 * 1.3), 0.5)
+        mets(noise2(w, h, seed * 7, 3.5) > 0.7, c3, 0.55)
+        shade = shade * (1.06 - 0.26 * bas)
+    elif style == 'petale':
+        # coeur sombre, bord clair, fines nervures
+        dx = np.abs(xx + 0.5 - w / 2)
+        mets(dx > w * 0.36, c3, 0.55)
+        mets((xx % 3 == 1) & (n1 > 0.4), c2, 0.3)
+        shade = shade * (1.04 - 0.16 * bas)
     elif style == 'tissu':
         k = (xx if f in ('east', 'west') else yy) % 6
         mets(k < 3, c2)

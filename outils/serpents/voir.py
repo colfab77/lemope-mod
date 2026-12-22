@@ -43,6 +43,11 @@ REGLAGES = {
     'sonnette': ("Serpent à sonnette d'Égypte", (46, 0, -14), (38, -14)),
     'quetzal': ('Serpent à plumes (Quetzalcoatl)', (58, 20, 60), (40, 13)),
     'basilic': ('Basilic', (62, 0, -20), (38, -12)),
+    'terre': ('Dragon de terre', (74, 0, -34), (38, -14)),
+    'lumiere': ('Dragon de lumière', (60, 0, -30), (38, -10)),
+    'fleur': ('Dragon fleur', (64, 0, -30), (38, -12)),
+    'tarasque': ('Tarasque', (70, 0, -34), (38, -14)),
+    'givre_cobra': ('Grand serpent des glaces à collerette', (56, 0, -26), (30, -8)),
     'givre': ('Serpent des glaces', (46, 0, -14), (38, -14)),
 }
 
