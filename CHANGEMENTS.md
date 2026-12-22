@@ -1851,6 +1851,20 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
   étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
 
+## Clan de Noël (22 décembre)
+- Nouveau clan dans la neige d'Arcanum Mortem (Froid d'hiver, Mont Blizzard, Vallée du Blizzard) : **Père Noël** (boss,
+  marteau-cloche, pluie de cadeaux piégés), **Mère Noël** (givre, soigne le clan), **Père Fouettard** (fouet qui ramène la
+  cible), **lutins** garde, artificier et archer (3 teintes). Œufs dans l'onglet « Clan de Noël ».
+- **Neutre toute l'année** : ils n'attaquent que si on frappe l'un des leurs, et alors tout le clan (28 blocs) réplique.
+  Clic droit : ils parlent. En décembre, ils sortent aussi le jour.
+- **Cadeaux piégés** : ils se promènent seuls ou font semblant d'être un vrai paquet. Ouverts ou frappés, ils courent et
+  explosent (aucun bloc cassé). Détruits à temps, ils laissent parfois un vrai cadeau.
+- **Cadeaux de décembre** (date réelle) : un cadeau par jour jusqu'au 31, un grand le 24 et le 25. Celui du 24 contient
+  toujours le grelot du traîneau. Le Père Noël en donne un de plus par jour (clic droit).
+- **Traîneau de guerre** à deux rennes, 2 places, rapide sur la neige, et il vole (Espace monte, Ctrl descend).
+- Chapitre « Clan de Noël » dans le guide. Commandes (op) : `/noel cadeau`, `/noel grand`, `/noel fete oui|non|auto`.
+- Fichiers : code dans `noel/`, modèles, textures et animations dans `outils/noel/fabriquer.py`, butin dans `loot_tables/noel/`.
+
 ## Polar Puffle, escargot polaire et cigogne-phénix (22 décembre)
 
 - **Polar Puffle** refait : grand pélican des glaces (4 blocs de haut, 11 d'envergure). Il vole, marche, flotte, dort la
