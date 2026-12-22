@@ -46,7 +46,6 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 @OnlyIn(Dist.CLIENT)
 public class GuideScreen extends Screen {
 	private static final int PAGE_W = Livre.PAGE_W;
-	private static final int CASE = 0x38503418, CASE_BORD = 0xA0785028;
 	/** Place prise avec les onglets : le tout se réduit si l'écran est plus petit. */
 	private static final int TOUT_L = Livre.W + 46, TOUT_H = Livre.H + 12;
 	private static final int ONGLETS = 10, H_ONGLET = 20;
@@ -191,7 +190,7 @@ public class GuideScreen extends Screen {
 			return data.chapitres.get(chapitre).pages.size();
 		if (chapitre <= CATEGORIE) {
 			int n = data.categories.get(CATEGORIE - chapitre).nombre;
-			return n <= 4 ? 1 : 1 + (n - 4 + 5) / 6;
+			return n <= 8 ? 2 : 1 + (n + 5) / 6;
 		}
 		return chapitre == RECHERCHE ? 1 + (Math.max(0, trouves.size() - RESULTATS + 1) + RESULTATS - 1) / RESULTATS : 2;
 	}
@@ -334,19 +333,19 @@ public class GuideScreen extends Screen {
 	}
 
 	private void navigation(MatrixStack ms, int x1, int x2, int mx, int my) {
-		int y = top + 197, total = total();
-		Livre.centre(ms, font, "" + (page + 1), x1 + PAGE_W / 2F, top + 200, 0.9F, 30, GRIS);
+		int y = top + 191, total = total();
+		Livre.centre(ms, font, "" + (page + 1), x1 + PAGE_W / 2F, top + 193, 0.9F, 26, GRIS);
 		if (page + 1 < total)
-			Livre.centre(ms, font, "" + (page + 2), x2 + PAGE_W / 2F, top + 200, 0.9F, 30, GRIS);
+			Livre.centre(ms, font, "" + (page + 2), x2 + PAGE_W / 2F, top + 193, 0.9F, 26, GRIS);
 		if (peutFeuilleter(-1)) {
-			Zone z = new Zone(x1 - 2, y - 2, 20, 16, () -> feuilleter(-1));
+			Zone z = new Zone(x1 + 6, y - 2, 20, 16, () -> feuilleter(-1));
 			zones.add(z);
-			L.fleche(ms, x1, y, false, z.dedans(mx, my) ? TITRE : 0xFF000000 | L.filet);
+			L.fleche(ms, x1 + 8, y, false, z.dedans(mx, my) ? TITRE : 0xFF000000 | L.filet);
 		}
 		if (peutFeuilleter(1)) {
-			Zone z = new Zone(x2 + PAGE_W - 18, y - 2, 20, 16, () -> feuilleter(1));
+			Zone z = new Zone(x2 + PAGE_W - 26, y - 2, 20, 16, () -> feuilleter(1));
 			zones.add(z);
-			L.fleche(ms, x2 + PAGE_W - 16, y, true, z.dedans(mx, my) ? TITRE : 0xFF000000 | L.filet);
+			L.fleche(ms, x2 + PAGE_W - 24, y, true, z.dedans(mx, my) ? TITRE : 0xFF000000 | L.filet);
 		}
 		if (!historique.isEmpty()) {
 			Zone z = new Zone(x1 - 3, top + 16, 14, 11, this::retour);
@@ -396,12 +395,13 @@ public class GuideScreen extends Screen {
 			Zone z = new Zone(left - 22, y, 24, H_ONGLET, () -> aller(o == 0 ? ACCUEIL : o == 1 ? RECHERCHE : CATEGORIE - (o - 2), 0, true));
 			zones.add(z);
 			boolean dessus = z.dedans(mx, my);
-			int sorti = o == ongletGauche() ? 22 : dessus ? 20 : 18;
-			L.onglet(ms, left, y, true, sorti, 20, c == null ? 0xFFB8923E : c.couleur);
+			boolean vif = dessus || o == ongletGauche();
+			int sorti = o == ongletGauche() ? 23 : 21;
+			L.onglet(ms, left, y, true, sorti, 20, teinte(c == null ? 0xFFD8AE50 : c.couleur, vif));
 			if (c == null)
-				L.petite(ms, o == 0 ? Livre.MAISON : Livre.LOUPE, left - sorti + 4, y + 4, 12, 0xFFFFF4D0);
+				L.petite(ms, o == 0 ? Livre.MAISON : Livre.LOUPE, left - sorti + 3, y + 4, 12, 0xFFFFF4D0);
 			else {
-				icone(GuideData.pile(c.icone), left - sorti + 3, y + 3, 14);
+				icone(GuideData.pile(c.icone), left - sorti + 2, y + 3, 13);
 				if (nouveaux(c) > 0)
 					etoile(ms, left - sorti - 1, y);
 			}
@@ -419,15 +419,20 @@ public class GuideScreen extends Screen {
 			Zone z = new Zone(left + Livre.W - 2, y, 24, H_ONGLET, () -> aller(ci, 0, true));
 			zones.add(z);
 			boolean dessus = z.dedans(mx, my);
-			int sorti = ci == chapitre ? 22 : dessus ? 20 : 18;
-			L.onglet(ms, left, y, false, sorti, 20, c.couleur);
-			icone(GuideData.pile(c.icone), left + Livre.W + sorti - 17, y + 3, 14);
+			int sorti = ci == chapitre ? 23 : 21;
+			L.onglet(ms, left, y, false, sorti, 20, teinte(c.couleur, dessus || ci == chapitre));
+			icone(GuideData.pile(c.icone), left + Livre.W + sorti - 15, y + 3, 13);
 			if (GuideLu.nouveau(livre, c))
 				etoile(ms, left + Livre.W + sorti - 8, y);
 			if (dessus)
 				survolTexte = c.titre + (GuideLu.nouveau(livre, c) ? "  §6Nouveau" : "");
 		}
 		fleches(ms, left + Livre.W + 9, premierDroite, d[1]);
+	}
+
+	/** Les onglets fermes sont plus sombres que celui qu'on lit. */
+	private static int teinte(int couleur, boolean vif) {
+		return vif ? couleur : LemopeUI.mix(0xFF000000, couleur, 0.7F);
 	}
 
 	private void fleches(MatrixStack ms, int cx, int premier, int n) {
@@ -552,25 +557,28 @@ public class GuideScreen extends Screen {
 				carteChapitre(ms, i, x2, y + i * h, h, mx, my);
 	}
 
-	/** Une categorie : son titre et 4 chapitres sur la premiere page, 6 chapitres sur les suivantes. */
+	/** Une categorie : a gauche son titre et son embleme, a droite ses chapitres (jusqu'a 8, sinon 6 par page). */
 	private void pagesCategorie(MatrixStack ms, GuideData.Categorie c, int x1, int x2, int y, int mx, int my) {
+		int parPage = c.nombre <= 8 ? 8 : 6, h = c.nombre <= 6 || parPage == 6 ? CARTE : (Livre.BAS - Livre.HAUT) / c.nombre;
 		for (int cote = 0; cote < 2; cote++) {
 			int p = page + cote, x = cote == 0 ? x1 : x2;
 			if (p == 0) {
+				int cx = x + PAGE_W / 2;
 				grandTitre(ms, c.titre, x, y);
-				if (c.texte != null) {
-					int ly = y + 30;
-					for (String l : couper(c.texte, PAGE_W)) {
-						if (ly > y + 40)
-							break;
-						Livre.centre(ms, font, l, x + PAGE_W / 2F, ly, 1F, PAGE_W, GRIS);
+				L.cercle(ms, cx, y + 72, 40, Livre.tour(4), 0x90000000 | c.couleur & 0xFFFFFF);
+				L.medaillon(ms, cx, y + 72, 56);
+				icone(GuideData.pile(c.icone), cx - 15, y + 57, 30);
+				int ly = y + 122;
+				if (c.texte != null)
+					for (String l : couper(c.texte, PAGE_W - 16)) {
+						Livre.centre(ms, font, l, cx, ly, 1F, PAGE_W, GRIS);
 						ly += 10;
 					}
-				}
+				continue;
 			}
-			int premier = p == 0 ? 0 : 4 + (p - 1) * 6, combien = p == 0 ? 4 : 6, haut = p == 0 ? y + 54 : y;
-			for (int i = 0; i < combien && premier + i < c.nombre; i++)
-				carteChapitre(ms, c.debut + premier + i, x, haut + i * CARTE, CARTE, mx, my);
+			int premier = (p - 1) * parPage;
+			for (int i = 0; i < parPage && premier + i < c.nombre; i++)
+				carteChapitre(ms, c.debut + premier + i, x, y + i * h, h, mx, my);
 		}
 	}
 
@@ -896,7 +904,7 @@ public class GuideScreen extends Screen {
 				w = h * dim[0] / dim[1];
 			}
 			int ix = x + (PAGE_W - w) / 2;
-			AbstractGui.fill(ms, ix - 1, y - 1, ix + w + 1, y + h + 1, 0xFF5A4030);
+			vitrine(ms, ix - 1, y - 1, w + 2, h + 2);
 			RenderSystem.color4f(1F, 1F, 1F, 1F);
 			minecraft.getTextureManager().bindTexture(rl);
 			AbstractGui.blit(ms, ix, y, 0F, 0F, w, h, w, h);
@@ -932,19 +940,18 @@ public class GuideScreen extends Screen {
 		int lw = 3;
 		if (recette instanceof ShapedRecipe)
 			lw = ((ShapedRecipe) recette).getRecipeWidth();
-		for (int i = 0; i < 9; i++) {
-			int cx = x + (i % 3) * 18, cy = y + (i / 3) * 18;
-			caseVide(ms, cx, cy);
-		}
+		x += 15;
+		for (int i = 0; i < 9; i++)
+			caseVide(ms, x + (i % 3) * 19, y + 2 + (i / 3) * 19);
 		for (int i = 0; i < ing.size(); i++) {
 			int col = (recette instanceof ShapedRecipe) ? i % lw : i % 3;
 			int lig = (recette instanceof ShapedRecipe) ? i / lw : i / 3;
-			objet(ms, cycle(ing.get(i), tour), x + col * 18, y + lig * 18, mx, my);
+			objet(ms, cycle(ing.get(i), tour), x + col * 19, y + 2 + lig * 19, mx, my);
 		}
-		fleche(ms, x + 60, y + 22);
-		caseVide(ms, x + 90, y + 18);
-		objet(ms, recette.getRecipeOutput(), x + 90, y + 18, mx, my);
-		return y + 58;
+		fleche(ms, x + 65, y + 25);
+		L.caseMetal(ms, x + 94, y + 16, 26, 0xFFFFFFFF);
+		objet(ms, recette.getRecipeOutput(), x + 99, y + 21, mx, my);
+		return y + 62;
 	}
 
 	private ItemStack cycle(Ingredient ing, int tour) {
@@ -957,8 +964,7 @@ public class GuideScreen extends Screen {
 	}
 
 	private void caseVide(MatrixStack ms, int x, int y) {
-		AbstractGui.fill(ms, x - 1, y - 1, x + 17, y + 17, CASE_BORD);
-		AbstractGui.fill(ms, x, y, x + 16, y + 16, CASE);
+		L.caseMetal(ms, x - 1, y - 1, 18, 0xFFFFFFFF);
 	}
 
 	private void fleche(MatrixStack ms, int x, int y) {

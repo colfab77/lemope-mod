@@ -66,7 +66,7 @@ for nom_livre in ('livre', 'livre_cuisine'):  # le Guide de Lemope et le livre d
                 reserve = (2 + 19 * len(p['butin']) if p.get('butin') else 0) + (22 + 18 * ((len(p['objets']) - 1) // 6) if p.get('objets') else 0) + (5 + 10 * len(couper(txt(p['apres']))) if p.get('apres') else 0)
                 h += max(34, min(94, HAUT - h - reserve))
             if p.get('craft'):
-                h += 58
+                h += 62
                 if not ok_item(p['craft']): print(ch, n, 'objet inconnu', p['craft']); erreurs += 1
                 elif p['craft'].split(':')[-1] not in recettes: print(ch, n, 'pas de recette pour', p['craft']); erreurs += 1
             for key in ('objets', 'ancres'):

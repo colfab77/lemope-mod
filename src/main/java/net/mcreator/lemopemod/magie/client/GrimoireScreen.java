@@ -144,7 +144,7 @@ public class GrimoireScreen extends Screen {
 
 	private int caseSous(double mx, double my) {
 		double x = mx - x0() - Livre.W, y = my - y0() - 10;
-		if (x < -1 || x > 22 || y < 0)
+		if (x < -1 || x > 24 || y < 0)
 			return -1;
 		int i = (int) y / H_ONGLET;
 		return i < MagieJoueur.ROUE ? i : -1;
@@ -332,15 +332,15 @@ public class GrimoireScreen extends Screen {
 		int ongletVise = ongletSous(mx, my), caseVisee = caseSous(mx, my), blasonVise = blasonSous(mx, my);
 
 		for (int i = 0; i < ONGLETS && premierOnglet + i <= Element.values().length; i++) {
-			int o = premierOnglet + i, sorti = o == onglet() ? 22 : o == ongletVise ? 20 : 17, y = y0 + 10 + i * H_ONGLET;
+			int o = premierOnglet + i, sorti = o == onglet() ? 23 : 21, y = y0 + 10 + i * H_ONGLET;
 			Element e = o == 0 ? null : Element.values()[o - 1];
 			boolean ouvert = e == null || MagieClient.ecole(e);
-			int c = e == null ? 0xFFB8923E : 0xFF000000 | LemopeUI.mix(0xFF000000, 0xFF000000 | e.couleur, ouvert ? 0.85F : 0.35F);
+			int c = e == null ? (o == onglet() || o == ongletVise ? 0xFFD8AE50 : 0xFF8A6C2C) : 0xFF000000 | LemopeUI.mix(0xFF000000, 0xFF000000 | e.couleur, !ouvert ? 0.3F : o == onglet() || o == ongletVise ? 1F : 0.65F);
 			L.onglet(ms, x0, y, true, sorti, 20, c);
 			if (e == null)
-				L.petite(ms, Livre.MAISON, x0 - sorti + 4, y + 4, 12, 0xFFFFF4D0);
+				L.petite(ms, Livre.MAISON, x0 - sorti + 3, y + 4, 12, 0xFFFFF4D0);
 			else
-				IconesMagie.blason(ms, e, x0 - sorti + 3, y + 3, 14, ouvert ? 0xFFFFFFFF : 0xFF808080);
+				IconesMagie.blason(ms, e, x0 - sorti + 2, y + 3, 13, ouvert ? 0xFFFFFFFF : 0xFF808080);
 		}
 		if (premierOnglet > 0)
 			LemopeUI.textCentered(ms, font, "▲", x0 - 9, y0, L.filet | 0xFF000000);
@@ -482,7 +482,7 @@ public class GrimoireScreen extends Screen {
 			LemopeUI.rect(ms, g + Livre.PAGE_W - 2, y0 + LISTE, 2, h, 0x30FFFFFF);
 			LemopeUI.rect(ms, g + Livre.PAGE_W - 2, y0 + LISTE + (h - b) * premiereLigne / (t.size() - LIGNES), 2, b, 0xFF000000 | L.filet);
 		}
-		Livre.centre(ms, font, connus(el) + " / " + t.size(), x0 + G - 0.5F, y0 + 200, 0.9F, 40, L.pale);
+		Livre.centre(ms, font, connus(el) + "/" + t.size(), x0 + G, y0 + 193, 0.8F, 26, L.pale);
 	}
 
 	private void pageAffinite(MatrixStack ms, int x0, int y0) {
@@ -492,7 +492,7 @@ public class GrimoireScreen extends Screen {
 		IconesMagie.blason(ms, el, d - 21, y0 + 45, 42, 0xFFFFFFFF);
 		int y = y0 + 113;
 		L.fleuron(ms, d, y, 80, 0xFF000000 | L.filet);
-		y = paragraphe(ms, el.bonus(), d, y + 13, 34, L.encre) + 4;
+		y = paragraphe(ms, el.bonus(), d, y + 13, 42, L.encre) + 4;
 		if (!MagieClient.ecole(el))
 			paragraphe(ms, "Lis le Grimoire " + MagieJoueur.de(el) + " pour ouvrir cette école.", d, y, 24, ROUGE);
 		else
@@ -526,7 +526,7 @@ public class GrimoireScreen extends Screen {
 
 	/** La réserve de mana, en bas de la page de droite. */
 	private void mana(MatrixStack ms, int x0, int y0) {
-		int g = x0 + Livre.DROITE + 6, w = Livre.PAGE_W - 12, y = y0 + 199;
+		int g = x0 + Livre.DROITE + 6, w = Livre.PAGE_W - 12, y = y0 + 194;
 		float m = MagieClient.etat.max > 0 ? MathHelper.clamp(MagieClient.etat.mana / MagieClient.etat.max, 0, 1) : 0;
 		LemopeUI.rect(ms, g - 1, y - 1, w + 2, 9, 0xFF000000 | L.filet);
 		LemopeUI.rect(ms, g, y, w, 7, 0xFF0C0A1E);
@@ -537,7 +537,7 @@ public class GrimoireScreen extends Screen {
 
 	private void roue(MatrixStack ms, int x0, int y0, int vise) {
 		for (int i = 0; i < MagieJoueur.ROUE; i++) {
-			int x = x0 + Livre.W + 1, y = y0 + 10 + i * H_ONGLET;
+			int x = x0 + Livre.W + 4, y = y0 + 10 + i * H_ONGLET;
 			boolean actif = i == MagieClient.etat.actif;
 			Sort s = Sort.de(MagieClient.etat.roue[i]);
 			if (i == vise || actif)
