@@ -74,7 +74,7 @@ public class BeteBossEntity extends MonsterEntity implements IAnimatable {
 	private static final int DUREE_REVEIL = 36, DUREE_MORT = 60;
 
 	private final AnimationFactory factory = new AnimationFactory(this);
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.PURPLE, BossInfo.Overlay.PROGRESS);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.PURPLE, BossInfo.Overlay.PROGRESS);
 	public final Bete bete;
 	/** Ticks avant de pouvoir bouger (le rocher se deplie). */
 	private int leve;

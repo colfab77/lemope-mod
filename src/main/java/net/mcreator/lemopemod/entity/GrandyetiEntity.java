@@ -191,7 +191,7 @@ public class GrandyetiEntity extends Lemopemodv2ModElements.ModElement {
 			return false;
 		}
 
-		private final ServerBossInfo bossInfo = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.BLUE, BossInfo.Overlay.PROGRESS);
+		private final ServerBossInfo bossInfo = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.BLUE, BossInfo.Overlay.PROGRESS);
 
 		@Override
 		public void addTrackingPlayer(ServerPlayerEntity player) {

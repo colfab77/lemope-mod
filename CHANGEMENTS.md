@@ -2287,3 +2287,28 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Épines** : 40 % d'un coup au corps à corps revient à l'attaquant, à travers son armure. Les flèches ne craignent rien.
 - **Cadeau** : toutes les 3 minutes pour chaque cactus ; s'il n'a plus soif, il te laisse ton eau et dit quand revenir.
 - **Colosse saguaro** plus fréquent, y compris dans les terres déjà explorées (jamais deux à moins de 80 blocs).
+
+## Puissance des boss et ordre du voyage (retour de test du 22 décembre)
+- **Cinq étapes** : tortues, Valse Macabre, neiges, déserts, légendes. L'ordre se change en échangeant deux lignes de `equilibre/Etape.java` ;
+  tous les chiffres sont dans `equilibre/Puissance.java`.
+- **Vie** : Fenrir 650 → 1600, Grand Yéti 600 → 1500, Jarl 400 → 1500, Taureau céleste 700 → 1900, Golem 800 → 1500, Sphinx-scorpion 550 → 2200,
+  Matriarche 550 → 1300, Basilic 260 → 1600, Kraken 900 → 2600, Minotaure 260 → 1300, loup-garou 130 → 420, momies environ × 2,5. Minecraft
+  s'arrête à 1024 : au-delà, la créature encaisse mieux, et le compteur de vie d'un autre mod montre l'ancien chiffre.
+- **Coups** : morsures et attaques spéciales montent aussi, et une part passe toujours à travers l'armure, plus grande si l'armure est d'une
+  étape ancienne. Les compagnons ne prennent que la moitié de la hausse. Squelettes et vampires servent de référence : leur vie et leurs
+  dégâts de base ne changent pas.
+- **Légendes** : dragons et serpents sauvages 3 à 7 fois plus solides (phénix : un peu). Apprivoisés, ils gardent leurs valeurs.
+- **Équipement** : armure de givrelithe 18 → 27 d'armure, épée 11 → 18 de dégâts, hache 5 → 18. L'armure d'oricron a enfin une recette.
+- **Butin** : un boss vaincu donne aussi le matériau de l'étape suivante (givrelithe, puis oricron).
+- **Barre de boss** : visible seulement si on a frappé le boss, elle s'efface après 30 secondes sans combat. L'annonce attend aussi le combat.
+- **Musiques** : seuls les anciens boss gardent la leur (Mage sans musique, Chevalier maudit, Géant, T-Rex, Dragon, Reine, Empereur, Grand Yéti,
+  Papillon géant). Les autres n'en ont plus.
+- **Masque de clairvoyance** (3 or, 2 vitres, 1 œil de l'Ender) : ni cécité ni nausée. À l'établi avec un casque, il lui donne ce pouvoir.
+- **Premier voyage** : le portail mène au Sanctuaire des tortues, à environ 140 blocs d'une grande Valse Macabre.
+
+## Crashs pendant la création du terrain (22 décembre)
+- **Pics du lagon des sirènes** : quand le sommet d'un pic tombait juste au niveau du fond, le calcul donnait un pic infini et le jeu
+  plantait. Un pic fait maintenant toujours au moins 3 blocs de haut.
+- **Plantes carnivores et Colosse saguaro** : en cherchant un sol plat, ils regardaient parfois le morceau de terrain voisin, pas encore
+  créé, et le jeu plantait. Ils ne regardent plus que le leur.
+- **Nouvel essai automatique** « terrain » : un vrai serveur crée du terrain dans tous les biomes de la dimension.

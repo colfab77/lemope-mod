@@ -182,7 +182,7 @@ public class EmpereurdessquelettesEntity extends Lemopemodv2ModElements.ModEleme
 			return false;
 		}
 
-		private final net.minecraft.world.server.ServerBossInfo bossInfo = new net.minecraft.world.server.ServerBossInfo(this.getDisplayName(),
+		private final net.minecraft.world.server.ServerBossInfo bossInfo = new net.mcreator.lemopemod.equilibre.BarreBoss(this,
 				net.minecraft.world.BossInfo.Color.YELLOW, net.minecraft.world.BossInfo.Overlay.NOTCHED_10);
 
 		@Override
