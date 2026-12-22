@@ -929,6 +929,90 @@
         "points_guilde": 500,
         "xp": 2000
       }
+    },
+    {
+      "id": "guilde_champignons",
+      "titre": "Chapeaux moisis",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "D",
+      "tableau": true,
+      "resume": "Le clan des champignons saccage la Forêt des Spores. Rapporte leurs chapeaux comme preuve. Tu peux aussi les porter à la Reine-Fleur : elle paie autrement.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des chapeaux moisis",
+          "objet": "lemopemodv2:chapeau_moisi",
+          "nombre": 10
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_argent",
+            "nombre": 7
+          }
+        ],
+        "points_guilde": 35,
+        "xp": 70
+      }
+    },
+    {
+      "id": "guilde_marechal",
+      "titre": "Le Maréchal des Moisissures",
+      "faction": "guilde",
+      "nom_pnj": "Maîtresse de guilde",
+      "rang": "B",
+      "tableau": true,
+      "resume": "Il commande les bastions de la Forêt des Spores. Entre dans son donjon et fais taire son cor.",
+      "pnj": [],
+      "pnj_rendu": [
+        "lemopemodv2:maitresse_guilde"
+      ],
+      "requis": [
+        "guilde_bienvenue"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_attente": [
+        "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
+      ],
+      "dialogue_fin": [
+        "Parfait, c'est noté sur ta carte. Voici ta récompense."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre le Maréchal des Moisissures",
+          "cible": "lemopemodv2:champignon_chef",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piece_or",
+            "nombre": 9
+          }
+        ],
+        "points_guilde": 110,
+        "xp": 330
+      }
     }
   ]
 }

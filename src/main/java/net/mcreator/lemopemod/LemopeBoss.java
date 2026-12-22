@@ -88,6 +88,8 @@ public class LemopeBoss {
 		BOSS.get("sphinx_scorpion").musique = "lemopemodv2:boss_bete";
 		BOSS.put("gobelin_roi", new Boss("Le Roi des gobelins", "Sa couronne est faite des épées de ceux qui l'ont défié", null, "entity.ravager.roar")); // il siffle lui-meme ses larbins
 		BOSS.get("gobelin_roi").musique = "lemopemodv2:boss_bete";
+		BOSS.put("champignon_chef", new Boss("Le Maréchal des Moisissures", "Tout ce qui pousse finit par pourrir à ses pieds", null, "entity.hoglin.angry")); // il sonne lui-meme le rassemblement
+		BOSS.get("champignon_chef").musique = "lemopemodv2:boss_bete";
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
 		BOSS.get("geantsquelette").musique = "lemopemodv2:boss_bete";
