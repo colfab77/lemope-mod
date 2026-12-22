@@ -2067,6 +2067,27 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - Les chapitres **« Autres terres » et « Élémentaires »** (39 pages) existaient mais ne s'ouvraient nulle part : ils sont dans le guide.
 - **Prévu pour grandir** : un élément, un sort, un chapitre ou une rubrique de plus s'affiche tout seul (voir `CLAUDE.md`).
 
+## Le peuple des pandas et le grand tigre blanc (22 décembre)
+
+Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet « Peuple des pandas », nouveau chapitre dans le guide.
+
+- **Paisibles** : ils n'attaquent jamais un joueur les premiers et chassent les monstres autour d'eux. Si on en frappe un, tous ceux
+  qui sont autour réagissent. On peut dormir près d'eux.
+- **Sentinelle de bambou** : longue lance ; à plusieurs, elles se couvrent et encaissent 40 % de moins.
+- **Lutteur de jade** : trois coups de suite, le dernier projette tous les ennemis autour.
+- **Maître du thé** : soigne les siens, brûle et ralentit les ennemis. Clic droit à main vide : il offre un thé (régénération et cœurs
+  en plus), une fois toutes les 5 minutes.
+- **Éclaireuse rousse** : panda roux archère ; coup de pied si l'ennemi est trop près.
+- **Général de la forêt** : toujours sur un tigre blanc harnaché, large coup de lame, cri qui donne force et vitesse aux siens.
+- **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
+  coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
+
+## Roues des sorts refaites (22 décembre)
+
+- **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
+  Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
+- **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
+
 ## Le peuple d'Égypte (22 décembre)
 
 Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans fin (dimension du mod). Deux camps se font la guerre :

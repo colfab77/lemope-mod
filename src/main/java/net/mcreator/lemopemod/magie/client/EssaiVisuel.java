@@ -87,6 +87,14 @@ public final class EssaiVisuel {
 			log("essai visuel d'egypte");
 			return;
 		}
+		if ("pandas".equals(liste)) {
+			// le peuple des pandas et le tigre blanc
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.panda.EssaiPandas.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des pandas");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);
