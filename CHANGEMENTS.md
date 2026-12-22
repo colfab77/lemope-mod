@@ -2066,6 +2066,8 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - **Le Kraken**, boss de 900 PV : fouet, étreinte (20 dégâts pour qu'il lâche), encre, et tourbillon sous la moitié de sa vie. Il coule les barques.
   Il ne quitte pas sa fosse, n'attaque que ceux qui sont dans l'eau ou en barque, et un kraken vaincu ne revient jamais dans la même fosse.
   Butin : cœur de la mer, trident, orichalque, diamants, nautiles, encre, prismarine.
+- **Il nage vraiment** (retour de test) : des rondes au fond quand il est seul ; en combat il frappe trois fois, replonge et tourne autour de toi.
+  Trop frappé de près, il crache son encre, te repousse et s'enfuit. Sa zone touchable a la taille de son corps, et ses coups bousculent aussi ta monture.
 - L'océan n'apparaît que dans les zones de la dimension qui ne sont pas encore explorées.
 
 ## Le peuple des pandas et le grand tigre blanc (22 décembre)
@@ -2281,12 +2283,12 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
   donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
 - **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.
 
-## Le Kraken nage vraiment (22 décembre)
-
-- Il ne reste plus à la surface : sans proie il fait des rondes au fond de sa fosse, en combat il remonte frapper trois fois puis replonge et tourne autour de toi.
-- Trop frappé de près, il crache son encre, te repousse et s'enfuit au fond.
-- Sa zone touchable a la taille de son corps (19 blocs de haut au lieu de 13) : les flèches ne passent plus au-dessus de lui.
-- Son fouet et ses bras atteignent les nageurs de la surface, et ses coups bousculent aussi ta monture (hippocampe).
+## Retours sur les Piquants (22 décembre)
+- **Se faire pardonner** : un cactus en colère accepte enfin l'eau. Chaque fiole rend 2 points d'amitié et chaque seau 5, sans attente ; une fois pardonné, tous les cactus autour se calment.
+- **Plus solides** : colosse 400 PV (avant 180), guerrier 80 (34), chamane 90 (40), avec plus d'armure et de dégâts. Les cactus déjà nés en profitent aussi.
+- **Épines** : 40 % d'un coup au corps à corps revient à l'attaquant, à travers son armure. Les flèches ne craignent rien.
+- **Cadeau** : toutes les 3 minutes pour chaque cactus ; s'il n'a plus soif, il te laisse ton eau et dit quand revenir.
+- **Colosse saguaro** plus fréquent, y compris dans les terres déjà explorées (jamais deux à moins de 80 blocs).
 
 ## Puissance des boss et ordre du voyage (retour de test du 22 décembre)
 - **Cinq étapes** : tortues, Valse Macabre, neiges, déserts, légendes. L'ordre se change en échangeant deux lignes de `equilibre/Etape.java` ;
