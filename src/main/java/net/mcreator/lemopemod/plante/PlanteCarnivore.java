@@ -88,8 +88,12 @@ public class PlanteCarnivore extends CreatureEntity implements IAnimatable {
 	public PlanteCarnivore(EntityType<? extends PlanteCarnivore> type, World world, Espece espece) {
 		super(type, world);
 		this.espece = espece;
-		this.ignoreFrustumCheck = true;
 		this.experienceValue = 15;
+	}
+
+	@Override
+	public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+		return net.mcreator.lemopemod.outils.Cadrage.large(this);
 	}
 
 	@Override

@@ -87,8 +87,8 @@ public final class Instruments {
 	private static void meteo(ServerPlayerEntity p, BlockPos pos) {
 		ServerWorld w = p.getServerWorld();
 		if (w.isRaining())
-			w.func_241113_a_(12000, 0, false, false);
+			net.mcreator.lemopemod.world.Meteo.beau(w, 12000);
 		else
-			w.func_241113_a_(0, 6000, true, false);
+			net.mcreator.lemopemod.world.Meteo.pluie(w, 6000);
 	}
 }

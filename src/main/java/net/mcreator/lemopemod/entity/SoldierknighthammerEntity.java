@@ -85,9 +85,13 @@ public class SoldierknighthammerEntity extends Lemopemodv2ModElements.ModElement
 
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			experienceValue = 2;
 			setNoAI(false);
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		@Override

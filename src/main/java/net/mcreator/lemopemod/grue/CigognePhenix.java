@@ -90,10 +90,14 @@ public class CigognePhenix extends Lemopemodv2ModElements.ModElement {
 
 		public Cigogne(EntityType<? extends CreatureEntity> type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			this.noClip = true;
 			this.setNoGravity(true);
 			this.enablePersistence();
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		@Override

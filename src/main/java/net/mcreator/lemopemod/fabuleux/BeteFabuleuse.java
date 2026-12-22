@@ -49,7 +49,11 @@ public abstract class BeteFabuleuse extends MonsterEntity implements IAnimatable
 
 	protected BeteFabuleuse(EntityType<? extends BeteFabuleuse> type, World world) {
 		super(type, world);
-		this.ignoreFrustumCheck = true;
+	}
+
+	@Override
+	public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+		return net.mcreator.lemopemod.outils.Cadrage.large(this);
 	}
 
 	// ------------------------------------------------------------------ ce que chaque bete definit

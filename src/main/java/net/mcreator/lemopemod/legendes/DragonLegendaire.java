@@ -114,10 +114,14 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 
 	protected DragonLegendaire(EntityType<? extends TameableEntity> type, World world) {
 		super(type, world);
-		this.ignoreFrustumCheck = true;
 		this.stepHeight = 1.6F;
 		this.experienceValue = 40;
 		enablePersistence();
+	}
+
+	@Override
+	public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+		return net.mcreator.lemopemod.outils.Cadrage.large(this);
 	}
 
 	// ------------------------------------------------------------ ce que chaque dragon definit
