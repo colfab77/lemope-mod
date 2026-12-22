@@ -17,8 +17,8 @@ PALETTES = {
         h_bas=(40, 30, 48), a_page=(236, 226, 198), iris=(150, 92, 210)),
     # Veloria : bordeaux du portrait, cheveux auburn, yeux verts, escarpins noirs
     'veloria': dict(
-        a_blouse=(122, 30, 50), a_skirt=(116, 28, 48), a_col=(78, 16, 30), a_lace=(200, 170, 150),
-        a_silver=(184, 160, 120), a_gold=(204, 132, 70), a_gem=(122, 30, 50), a_leather=(28, 24, 28),
+        a_blouse=(122, 30, 50), a_skirt=(116, 28, 48), a_col=(78, 16, 30), a_lace=(232, 214, 190),
+        a_silver=(184, 160, 120), a_gold=(214, 170, 84), a_gem=(52, 150, 100), a_leather=(28, 24, 28),
         a_hair=(172, 78, 38), a_brow=(120, 54, 30), a_lip=(186, 84, 86), a_skin=(244, 222, 206), a_hand=(244, 222, 206),
         h_bas=(70, 52, 44), a_page=(236, 226, 198), iris=(64, 160, 110)),
 }

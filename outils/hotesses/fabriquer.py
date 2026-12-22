@@ -18,7 +18,7 @@ dense2.FIN.update({'a_lace': 4, 'a_eye': 6, 'a_hair': 3})
 
 def main():
     A = chemins_hotesses.ASSETS
-    dt = os.path.join(A, 'textures/entities/guilde')
+    dt = os.path.join(A, 'textures/entities/hotesses')
     os.makedirs(dt, exist_ok=True)
     for nom, f in (('maitresse_guilde', hotesses.maitresse), ('veloria', hotesses.veloria)):
         m = f()
