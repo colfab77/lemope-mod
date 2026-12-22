@@ -2081,3 +2081,18 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - **Général de la forêt** : toujours sur un tigre blanc harnaché, large coup de lame, cri qui donne force et vitesse aux siens.
 - **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
   coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
+
+## Cactus vivants et plantes carnivores (22 décembre)
+
+Sept nouvelles créatures, seulement dans la dimension du mod. Œufs dans l'onglet des créatures, chapitre « Plantes vivantes » dans le guide.
+
+- **Cactus** (Dunes sans fin, Terres de Sécheresse, Désert de Braises Blanches) : paisibles, ils chassent zombies et squelettes. En frapper un
+  fait réagir tous les autres. Une fiole ou un seau d'eau : ils font un cadeau (toutes les 5 minutes).
+  - **Guerrier** : coup de lance. **Chamane** : soigne les siens et fait sortir des épines du sol (le sol tremble avant).
+  - **Colosse saguaro** : 180 points de vie, son bras s'abat devant lui.
+- **Plantes carnivores** (Lac de la Désolation, Sanctuaire Verdoyant), enracinées :
+  - **Dionée à trois gueules** : elle mord ce qui approche à moins de 5 blocs.
+  - **Népenthès-gouffre** : ses vrilles tirent la proie, il l'avale et la digère. Le frapper de l'intérieur le force à recracher.
+  - **Rossolis** : ses gouttes collent, elle s'enroule ; les flèches y restent prises.
+  - **Rafflésia-leurre** : son fruit attire les animaux, ses pétales se referment sur qui marche dessus.
+  - De la viande les calme deux minutes. Le feu et la hache leur font plus mal.

@@ -87,6 +87,14 @@ public final class EssaiVisuel {
 			log("essai visuel des pandas");
 			return;
 		}
+		if ("plantes".equals(liste)) {
+			// les cactus vivants et les plantes carnivores
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.plante.EssaiPlantes.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des plantes");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);
