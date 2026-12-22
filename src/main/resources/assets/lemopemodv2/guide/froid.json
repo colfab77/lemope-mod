@@ -40,23 +40,6 @@
       ]
     },
     {
-      "titre": "Les Flakes",
-      "texte": [
-        "Un peuple de flocons vit dans un village de glace.",
-        "",
-        "Leur Roi règne sur le froid."
-      ],
-      "mob": "roiflake"
-    },
-    {
-      "titre": "Village Flake",
-      "image": "lemopemodv2:textures/guide/village_flake.png"
-    },
-    {
-      "titre": "Villageois Flake",
-      "mob": "villageoisflake"
-    },
-    {
       "titre": "Mini Yéti",
       "texte": "Petit mais costaud.",
       "mob": "miniyeti"
@@ -84,6 +67,16 @@
         "givrelitheitem",
         "laineabominotouffe"
       ]
+    },
+    {
+      "titre": "Boss : Fenrir",
+      "texte": "650 PV, à Givrelame. Il bondit, charge, souffle le givre. Son hurlement appelle la meute.",
+      "mob": "fenrir"
+    },
+    {
+      "titre": "Le Décharné",
+      "texte": "Il chasse la nuit dans la neige. Il s'y enfonce et ressort dans ton dos. Il craint le feu.",
+      "mob": "decharne"
     },
     {
       "titre": "Abominotouffe",
