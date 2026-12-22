@@ -31,7 +31,7 @@ public final class EssaiLezards {
 	private static final String[] RANGS = {"lezard_eclaireur", "lezard_jaguar", "lezard_aigle", "lezard_gardien", "lezard_pretre", "lezard_empereur"};
 	private static final String[] MONTURES = {"lezard_de_guerre", "crapaud_tonnerre"};
 	private static final int DEBUT = 120;
-	private static final String FACE = "NoAI:1b,PersistenceRequired:1b,Rotation:[205f,0f]", PROFIL = "NoAI:1b,PersistenceRequired:1b,Rotation:[255f,0f]";
+	public static final String FACE = "NoAI:1b,PersistenceRequired:1b,Rotation:[205f,0f]", PROFIL = "NoAI:1b,PersistenceRequired:1b,Rotation:[255f,0f]";
 
 	/** Une action a un moment donne (en ticks depuis le debut de l'essai). */
 	private static class Action {
@@ -46,12 +46,20 @@ public final class EssaiLezards {
 
 	private static final List<Action> ACTIONS = new ArrayList<>();
 	private static int tic = -1, fin = DEBUT;
+	/** Les scenes a jouer ; un autre peuple peut donner les siennes. */
+	public static Runnable scenario = EssaiLezards::preparer;
 
-	private static void a(int apres, Runnable fait) {
+	/** Fin de la scene en cours : la suivante commence apres ces ticks. */
+	public static void avancer(int ticks) {
+		fin += ticks;
+	}
+
+
+	public static void a(int apres, Runnable fait) {
 		ACTIONS.add(new Action(fin + apres, fait));
 	}
 
-	private static void cmds(String... l) {
+	public static void cmds(String... l) {
 		IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
 		if (s != null)
 			for (String c : l)
@@ -59,7 +67,7 @@ public final class EssaiLezards {
 	}
 
 	/** Une scene neuve : tout le monde disparait, le joueur revient a sa place, puis les invocations. */
-	private static void scene(PointOfView vue, String... invocations) {
+	public static void scene(PointOfView vue, String... invocations) {
 		a(0, () -> {
 			Minecraft.getInstance().gameSettings.setPointOfView(vue);
 			// disparition immediate (« kill » laisserait les corps tomber dans la scene suivante)
@@ -71,7 +79,7 @@ public final class EssaiLezards {
 		a(4, () -> cmds(invocations));
 	}
 
-	private static void photo(int apres, String nom) {
+	public static void photo(int apres, String nom) {
 		String n = String.format("%02d_%s_a", ++numero, nom);
 		a(apres, () -> {
 			Minecraft mc = Minecraft.getInstance();
@@ -84,7 +92,7 @@ public final class EssaiLezards {
 	private static int numero;
 
 	/** Trois images d'un meme geste, cote a cote sur la planche. */
-	private static void film(String nom, int... instants) {
+	public static void film(String nom, int... instants) {
 		String n = String.format("%02d_%s_", ++numero, nom);
 		for (int i = 0; i < instants.length; i++) {
 			String f = n + "abc".charAt(i);
@@ -95,7 +103,7 @@ public final class EssaiLezards {
 		}
 	}
 
-	private static <T extends LivingEntity> void agir(int apres, Class<T> type, Consumer<T> fait) {
+	public static <T extends LivingEntity> void agir(int apres, Class<T> type, Consumer<T> fait) {
 		a(apres, () -> {
 			IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
 			s.execute(() -> {
@@ -106,7 +114,7 @@ public final class EssaiLezards {
 		});
 	}
 
-	private static String invoquer(String nom, double x, double z, String nbt) {
+	public static String invoquer(String nom, double x, double z, String nbt) {
 		return "summon lemopemodv2:" + nom + " " + x + " 100 " + z + " {" + nbt + "}";
 	}
 
@@ -215,7 +223,7 @@ public final class EssaiLezards {
 		if (mc.player == null || mc.world == null || mc.getIntegratedServer() == null)
 			return;
 		if (++tic == 0)
-			preparer();
+			scenario.run();
 		if (tic == 20)
 			cmds("gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
 					"gamerule doWeatherCycle false", "gamerule doMobLoot false", "gamemode creative @a", "time set 6000", "weather clear",

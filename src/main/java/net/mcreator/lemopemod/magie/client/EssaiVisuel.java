@@ -71,12 +71,14 @@ public final class EssaiVisuel {
 			log("essai visuel des attaques");
 			return;
 		}
-		if ("lezards".equals(liste)) {
-			// le peuple des lezards, ses montures et l'hydre
+		if ("lezards".equals(liste) || "grenouilles".equals(liste)) {
+			if ("grenouilles".equals(liste))
+				net.mcreator.lemopemod.grenouille.EssaiGrenouilles.preparer();
+			// les peuples du marais : lezards, montures et hydre, ou grenouilles et libellule
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.lezard.EssaiLezards.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
-			log("essai visuel des lezards");
+			log("essai visuel des " + liste);
 			return;
 		}
 		if ("egypte".equals(liste)) {
@@ -101,6 +103,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel des plantes");
+			return;
+		}
+		if ("gobelins".equals(liste)) {
+			// le clan de la Main Rouge, son roi, ses camps et la Foret des Spores
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.gobelin.EssaiGobelins.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des gobelins");
 			return;
 		}
 		if ("noel".equals(liste)) {
