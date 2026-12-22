@@ -154,11 +154,8 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
 		this.merci = nbt.getInt("Merci");
-		if (nbt.contains("Foyer")) {
-			BlockPos f = BlockPos.fromLong(nbt.getLong("Foyer"));
-			// pose avec une structure (ou emmene ailleurs) : son foyer est la ou il se trouve
-			habiter(f.withinDistance(this.getPositionVec(), 48) ? f : this.getPosition());
-		}
+		if (nbt.contains("Foyer"))
+			habiter(BlockPos.fromLong(nbt.getLong("Foyer")));
 	}
 
 	/** Un cactus pose par un joueur (oeuf, distributeur) ou par une structure reste pres de chez lui : pratique pour peupler un village. */
@@ -244,6 +241,9 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		super.livingTick();
 		if (this.world.isRemote || !this.isAlive())
 			return;
+		// pose avec une structure (ou emmene ailleurs) : son foyer est la ou il se trouve ; au premier tick, sa position est sure
+		if (this.ticksExisted == 1 && this.foyer != null && !this.foyer.withinDistance(this.getPositionVec(), 48))
+			habiter(this.getPosition());
 		if (this.recharge > 0)
 			this.recharge--;
 		if (this.merci > 0)
