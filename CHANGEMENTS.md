@@ -2280,3 +2280,10 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Colibri géant** : une seule fleur, un sucre ou un miel suffit pour l'apprivoiser. Il ne disparaît plus, suit son maître en volant et
   donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
 - **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.
+
+## Crashs pendant la création du terrain (22 décembre)
+- **Pics du lagon des sirènes** : quand le sommet d'un pic tombait juste au niveau du fond, le calcul donnait un pic infini et le jeu
+  plantait. Un pic fait maintenant toujours au moins 3 blocs de haut.
+- **Plantes carnivores et Colosse saguaro** : en cherchant un sol plat, ils regardaient parfois le morceau de terrain voisin, pas encore
+  créé, et le jeu plantait. Ils ne regardent plus que le leur.
+- **Nouvel essai automatique** « terrain » : un vrai serveur crée du terrain dans tous les biomes de la dimension.
