@@ -2281,6 +2281,13 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
   donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
 - **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.
 
+## Retours sur les Piquants (22 décembre)
+- **Se faire pardonner** : un cactus en colère accepte enfin l'eau. Chaque fiole rend 2 points d'amitié et chaque seau 5, sans attente ; une fois pardonné, tous les cactus autour se calment.
+- **Plus solides** : colosse 400 PV (avant 180), guerrier 80 (34), chamane 90 (40), avec plus d'armure et de dégâts. Les cactus déjà nés en profitent aussi.
+- **Épines** : 40 % d'un coup au corps à corps revient à l'attaquant, à travers son armure. Les flèches ne craignent rien.
+- **Cadeau** : toutes les 3 minutes pour chaque cactus ; s'il n'a plus soif, il te laisse ton eau et dit quand revenir.
+- **Colosse saguaro** plus fréquent, y compris dans les terres déjà explorées (jamais deux à moins de 80 blocs).
+
 ## Puissance des boss et ordre du voyage (retour de test du 22 décembre)
 - **Cinq étapes** : tortues, Valse Macabre, neiges, déserts, légendes. L'ordre se change en échangeant deux lignes de `equilibre/Etape.java` ;
   tous les chiffres sont dans `equilibre/Puissance.java`.

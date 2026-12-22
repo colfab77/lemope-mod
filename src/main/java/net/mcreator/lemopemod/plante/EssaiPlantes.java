@@ -109,6 +109,33 @@ public final class EssaiPlantes {
 		film("joueur_yeux", 95);
 		a(97, () -> EssaiVisuel.log("joueur avale " + (Minecraft.getInstance().player.getRidingEntity() instanceof PlanteCarnivore)));
 		fin += 100;
+		// dispute avec les cactus : le coup revient en partie, puis l'eau ramene la paix
+		scene(PointOfView.FIRST_PERSON, "effect clear @a", mob("piquant_guerrier", 0.5, 3.5, "{}"), mob("piquant_guerrier", 3.5, 4.5, "{}"));
+		a(20, () -> joueur((p, c) -> {
+			ClanPiquants.amitie(p, -12);
+			float vie = p.getHealth();
+			c.attackEntityFrom(net.minecraft.util.DamageSource.causePlayerDamage(p), 10);
+			EssaiVisuel.log("cactus frappe : vie " + c.getHealth() + "/" + c.getMaxHealth() + ", joueur " + vie + " -> " + p.getHealth());
+		}));
+		a(40, () -> joueur((p, c) -> {
+			EssaiVisuel.log("cactus en colere : amitie " + ClanPiquants.amitie(p) + ", cible " + c.getAttackTarget());
+			p.setHeldItem(net.minecraft.util.Hand.MAIN_HAND, net.minecraft.potion.PotionUtils
+					.addPotionToItemStack(new net.minecraft.item.ItemStack(net.minecraft.item.Items.POTION, 16), net.minecraft.potion.Potions.WATER));
+			for (int i = 0; i < 10; i++)
+				c.processInitialInteract(p, net.minecraft.util.Hand.MAIN_HAND);
+			EssaiVisuel.log("apres l'eau : amitie " + ClanPiquants.amitie(p) + ", fioles " + p.getHeldItemMainhand().getCount());
+		}));
+		a(90, () -> joueur((p, c) -> EssaiVisuel.log("cactus calme : cible " + c.getAttackTarget() + ", amitie " + ClanPiquants.amitie(p))));
+		fin += 100;
+	}
+
+	/** Sur le serveur, avec le joueur et le premier cactus trouve. */
+	private static void joueur(java.util.function.BiConsumer<ServerPlayerEntity, CactusEntity> fait) {
+		IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+		s.execute(() -> {
+			ServerPlayerEntity p = s.getPlayerList().getPlayers().get(0);
+			p.world.getEntitiesWithinAABB(CactusEntity.class, p.getBoundingBox().grow(16)).stream().findFirst().ifPresent(c -> fait.accept(p, c));
+		});
 	}
 
 	@SubscribeEvent
