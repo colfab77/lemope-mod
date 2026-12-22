@@ -2154,3 +2154,14 @@ Lézards et grenouilles sont en paix entre eux ; l'hydre épargne les deux. Troi
 - **Libellule des Brumes** : monture volante, quatre robes. Viande, puis selle, puis coffre (harnais de guerre). Espace pour monter, Ctrl pour
   descendre, surplace quand on ne touche à rien. En combat elle plonge, mord et repart.
 - Leurs coups de près partent après un petit élan : on peut reculer à temps.
+
+## Gobelins, hobgobelins et Forêt des Spores (22 décembre)
+
+- **Nouveau biome, la Forêt des Spores** (dimension du mod) : sol de mycélium, champignons géants jusqu'à 18 blocs, certains
+  luisants, spores dans l'air. Dans un monde déjà joué, elle apparaît dans les zones pas encore visitées.
+- **Le clan de la Main Rouge** : larbin (lâche seul, voleur), rôdeur (archer), égorgeur (bond et poison), chamane (boule verte qu'on
+  esquive, soins), légionnaire hobgobelin (mur de boucliers), broyeur (marteau qui brise la garde), chef de guerre (cri qui enrage le clan).
+- **Camps** : palissade, tentes, tour de guet, cage, et une tanière au trésor sous un tertre. Un camp sur quatre est royal.
+- **Boss : le Roi des gobelins** (380 PV) : hachoir, balayage, bond et séisme à sauter, larbins en renfort.
+- **Oreille de gobelin** : preuve de chasse pour trois nouvelles affiches de la guilde (rangs E, D et B).
+- Un chapitre du guide et un onglet créatif. Un objet volé est toujours rendu à la mort du larbin ; `mobGriefing` coupe le vol.
