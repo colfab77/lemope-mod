@@ -90,7 +90,7 @@ public class RoueMagieScreen extends Screen {
 			vise = Math.floorMod((int) Math.round(Math.atan2(dx, -dy) / (Math.PI * 2 / n)), n);
 		Sort s = vise >= 0 ? Sort.de(MagieClient.etat.roue[vise]) : MagieClient.actif();
 		int teinte = s != null ? s.element.couleur : 0x8A7AB0;
-		fill(ms, 0, 0, width, height, 0x60000008);
+		fill(ms, 0, 0, width, height, 0x98000008);
 		RoueDecor.fond(ms, cx, cy, r, teinte);
 		if (vise >= 0)
 			RoueDecor.aiguille(ms, cx, cy, 24, r - 22, vise * Math.PI * 2 / n, teinte);

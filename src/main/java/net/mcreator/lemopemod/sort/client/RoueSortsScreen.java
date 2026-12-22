@@ -73,7 +73,7 @@ public class RoueSortsScreen extends Screen {
 			else
 				vise = dy > 0 ? 2 : 0;
 		}
-		fill(ms, 0, 0, width, height, 0x60000000);
+		fill(ms, 0, 0, width, height, 0x98000000);
 		RoueDecor.fond(ms, cx, cy, 70, SANG);
 		if (vise >= 0)
 			RoueDecor.aiguille(ms, cx, cy, 14, r - 26, vise * Math.PI / 2, SANG);
