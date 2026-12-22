@@ -1,0 +1,83 @@
+package net.mcreator.lemopemod.magie.client;
+
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.server.integrated.IntegratedServer;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.client.Minecraft;
+
+/**
+ * Essai visuel des grandes betes (seulement avec -Dlemope.essai=1 -Dlemope.essai.sorts=betes, sur GitHub) :
+ * chacune au repos, puis au combat ; l'hippo s'enfouit et jaillit.
+ */
+@OnlyIn(Dist.CLIENT)
+public final class EssaiBetes {
+	private EssaiBetes() {
+	}
+
+	private static int tic = -1;
+	private static final String VIDE = "kill @e[type=!minecraft:player]";
+
+	private static String pose(String type, double x, double z) {
+		return "summon lemopemodv2:" + type + " " + x + " 100 " + z + " {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f]}";
+	}
+
+	private static String place(double x, double y, double z, int yaw, int pitch) {
+		return "tp @a " + x + " " + y + " " + z + " " + yaw + " " + pitch;
+	}
+
+	/** Chaque etape : au tic donne, des commandes, puis une capture 40 tics plus tard. */
+	private static final Object[][] ETAPES = {
+			{20, new String[]{"gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
+					"gamerule doWeatherCycle false", "gamemode creative @a", "time set 6000", "weather clear", "fill -40 90 -8 40 99 40 minecraft:sand",
+					place(0.5, 101, -1.5, 0, 5)}, null},
+			{120, new String[]{VIDE, pose("louplicorn", 0.5, 6)}, "b01_loup"},
+			{180, new String[]{VIDE, pose("louplicorn", -6, 11), pose("louplicorn", -2, 11), pose("louplicorn", 2, 11), pose("louplicorn", 6, 11), pose("louplicorn", 10, 11)}, "b02_pelages"},
+			{240, new String[]{VIDE, pose("volf", 0.5, 13)}, "b03_volf"},
+			{300, new String[]{VIDE, "time set 18000", pose("volf", 0.5, 13)}, "b04_volf_nuit"},
+			{360, new String[]{VIDE, "time set 6000", pose("abominotouffeb", -2.5, 6), pose("abominotouffea", 2.5, 6)}, "b05_abominotouffe"},
+			{420, new String[]{VIDE, pose("hippodesable", 0.5, 10)}, "b06_hippo"},
+			{480, new String[]{VIDE, "summon lemopemodv2:hippodesable 0.5 100 10 {Rotation:[215f,0f]}"}, null},
+			{680, new String[]{}, "b07_hippo_enfoui"},
+			{724, new String[]{"effect give @e[type=lemopemodv2:hippodesable] minecraft:instant_damage 1 0"}, null},
+			{692, new String[]{}, "b08_hippo_jaillit"},
+			{780, new String[]{VIDE, "summon lemopemodv2:louplicorn 0.5 100 9", "summon minecraft:iron_golem 0.5 100 13"}, null},
+			{785, new String[]{"effect give @e[type=minecraft:iron_golem] minecraft:resistance 60 4 true", "effect give @e[type=lemopemodv2:louplicorn] minecraft:resistance 60 4 true"}, "b09_loup_combat"},
+			{860, new String[]{VIDE, pose("polarpuffle", -6, 9), pose("escargotpolaire", 0.5, 8), "fill 4 100 7 9 100 12 minecraft:ice"}, "b10_puffle_escargot"},
+			{920, new String[]{VIDE, place(0.5, 101, -1.5, 0, -25), "summon lemopemodv2:cigogne_phenix 0.5 150 70 {NoAI:1b,Rotation:[215f,0f]}"}, "b11_cigogne"},
+	};
+
+	@SubscribeEvent
+	public static void onTick(TickEvent.ClientTickEvent e) {
+		if (e.phase != TickEvent.Phase.END)
+			return;
+		Minecraft mc = Minecraft.getInstance();
+		IntegratedServer s = mc.getIntegratedServer();
+		if (mc.player == null || mc.world == null || s == null)
+			return;
+		tic++;
+		mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+		for (Object[] et : ETAPES) {
+			int t = (Integer) et[0];
+			if (tic == t) {
+				if (mc.currentScreen != null && !(mc.currentScreen instanceof net.minecraft.client.gui.screen.ChatScreen))
+					mc.displayGuiScreen(null);
+				for (String c : (String[]) et[1])
+					EssaiVisuel.cmd(s, c);
+				EssaiVisuel.log("betes etape " + t);
+			}
+			if (et[2] != null && tic == t + 40) {
+				mc.gameSettings.hideGUI = true;
+				mc.getToastGui().clear();
+				EssaiVisuel.capture(mc, et[2] + "_a");
+			}
+		}
+		if (tic == 1000) {
+			EssaiVisuel.log("FIN");
+			mc.shutdown();
+		}
+	}
+}
