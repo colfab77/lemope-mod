@@ -29,6 +29,7 @@ MINERAIS = [
     ('mithril', 'Mithril', 'metal', '#B7D4EE', 'surface', 0),
     ('iridium', 'Iridium', 'metal', '#A9B6F0', 'surface', 1.4),
     ('adamantium', 'Adamantium', 'metal', '#2F8C7C', 'surface', 2.0),
+    ('oricron', 'Oricron', 'metal', '#C02A2E', 'surface', 2.0),  # textures refaites par outils/givrelithe_oricron
     ('saphir', 'Saphir', 'gemme', '#2E5BE0', 'surface', 1.0),
     ('sombrelite', 'Sombrelite', 'gemme', '#5A2F86', 'surface', 1.2),
     ('pierre_runique', 'Pierre-runique', 'eclat', '#FFA032', 'surface', 0.7),
@@ -327,7 +328,13 @@ def stockage(objet, bloc):
                                                                'result': {'item': '%s:%s' % (MOD, objet), 'count': 9}})
 
 
+COMMUNES = {}
+
+
 def etiquette(chemin, valeurs):
+    # etiquettes communes a plusieurs minerais (ingots, ores...) : on cumule au lieu d'ecraser
+    valeurs = COMMUNES.get(chemin, []) + [v for v in valeurs if v not in COMMUNES.get(chemin, [])]
+    COMMUNES[chemin] = valeurs
     ecrire('%s/%s.json' % (F, chemin), {'replace': False, 'values': valeurs})
 
 

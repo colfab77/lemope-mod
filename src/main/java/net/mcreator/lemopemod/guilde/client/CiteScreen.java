@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screen.Screen;
 
 import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.LemopeUI;
+import net.mcreator.lemopemod.ui.client.Decor;
 import net.mcreator.lemopemod.ui.client.LemopeButton;
 import net.mcreator.lemopemod.guilde.Territoires;
 import net.mcreator.lemopemod.guilde.GuildeReseau;
@@ -56,8 +57,8 @@ public class CiteScreen extends Screen {
 	public void render(MatrixStack ms, int mx, int my, float pt) {
 		renderBackground(ms);
 		Theme t = Theme.GUILDE;
-		LemopeUI.panel(ms, x, y, W, H, t);
-		LemopeUI.titlePlate(ms, font, x + W / 2, y - 6, d.getString("nom"), t);
+		Decor.cadre(ms, x, y, W, H, t);
+		Decor.titre(ms, font, x + W / 2, y, d.getString("nom"), t);
 		int ix = x + 14, iy = y + 18, iw = W - 28;
 		int niveau = d.getInt("niveau"), max = Math.max(1, d.getInt("niveauMax"));
 		font.drawStringWithShadow(ms, "Âge : " + d.getString("age"), ix, iy, Theme.OR_CLAIR);

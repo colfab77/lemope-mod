@@ -1,4 +1,3 @@
-
 package net.mcreator.lemopemod.entity;
 
 import software.bernie.geckolib3.core.manager.AnimationFactory;
@@ -10,7 +9,6 @@ import software.bernie.geckolib3.core.builder.AnimationBuilder;
 import software.bernie.geckolib3.core.PlayState;
 import software.bernie.geckolib3.core.IAnimatable;
 
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.fml.network.FMLPlayMessages;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -43,10 +41,8 @@ import net.minecraft.entity.passive.fish.CodEntity;
 import net.minecraft.entity.ai.goal.TemptGoal;
 import net.minecraft.entity.ai.goal.RandomWalkingGoal;
 import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
-import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
-import net.minecraft.entity.ai.goal.FollowMobGoal;
 import net.minecraft.entity.ai.controller.FlyingMovementController;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
@@ -57,31 +53,23 @@ import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.CreatureEntity;
-import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.BlockState;
 
+import net.mcreator.lemopemod.nord.ActionAnimee;
 import net.mcreator.lemopemod.itemgroup.ClanKoboldsItemGroup;
-import net.mcreator.lemopemod.procedures.PolarpuffleQuandLentiteEnTueUneAutreProcedure;
-import net.mcreator.lemopemod.procedures.PolarpuffleQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
-import net.mcreator.lemopemod.procedures.PolarpuffleChaqueMiseAJourDeTickDeLentiteProcedure;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-import java.util.stream.Stream;
 import java.util.Random;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.AbstractMap;
 
 @Lemopemodv2ModElements.ModElement.Tag
 public class PolarpuffleEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.CREATURE)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(1f, 0.6f))
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(1.6f, 3.4f))
 			.build("polarpuffle").setRegistryName("polarpuffle");
 
 	public PolarpuffleEntity(Lemopemodv2ModElements instance) {
 		super(instance, 172);
-		FMLJavaModLoadingContext.get().getModEventBus().register(new PolarpuffleGeckolibEntity());
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EntityAttributesRegisterHandler());
 		MinecraftForge.EVENT_BUS.register(this);
 	}
@@ -108,35 +96,39 @@ public class PolarpuffleEntity extends Lemopemodv2ModElements.ModElement {
 			biomeCriteria = true;
 		if (!biomeCriteria)
 			return;
-		event.getSpawns().getSpawner(EntityClassification.CREATURE).add(new MobSpawnInfo.Spawners(entity, 7, 3, 4));
+		event.getSpawns().getSpawner(EntityClassification.CREATURE).add(new MobSpawnInfo.Spawners(entity, 5, 1, 3));
 	}
 
 	@Override
 	public void init(FMLCommonSetupEvent event) {
 		EntitySpawnPlacementRegistry.register(entity, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
 				(entityType, world, reason, pos,
-						random) -> (world.getBlockState(pos.down()).getMaterial() == Material.ORGANIC && world.getLightSubtracted(pos, 0) > 8));
+						random) -> ((world.getBlockState(pos.down()).getMaterial() == Material.ORGANIC
+								|| world.getBlockState(pos.down()).getMaterial() == Material.SNOW_BLOCK) && world.getLightSubtracted(pos, 0) > 8));
 	}
 
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
 			AttributeModifierMap.MutableAttribute ammma = MobEntity.func_233666_p_();
-			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3);
-			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 15);
-			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 0);
-			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 1);
+			ammma = ammma.createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.25);
+			ammma = ammma.createMutableAttribute(Attributes.MAX_HEALTH, 40);
+			ammma = ammma.createMutableAttribute(Attributes.ARMOR, 3);
+			ammma = ammma.createMutableAttribute(Attributes.ATTACK_DAMAGE, 6);
 			ammma = ammma.createMutableAttribute(Attributes.FOLLOW_RANGE, 16);
-			ammma = ammma.createMutableAttribute(Attributes.FLYING_SPEED, 0.3);
+			ammma = ammma.createMutableAttribute(Attributes.FLYING_SPEED, 0.6);
 			event.put(entity, ammma.create());
 		}
 	}
 
+	/**
+	 * Le grand pelican des glaces : il alterne vol et repos au sol, dort la nuit, chasse les poissons.
+	 * On peut lui donner du poisson : il rend parfois ce qu'il gardait dans sa poche.
+	 */
 	public static class CustomEntity extends CreatureEntity implements IAnimatable {
-		private AnimationFactory factory = new AnimationFactory(this);
-		public String animationprocedure = "empty";
-		private boolean swinging;
-		private long lastSwing;
+		private static final byte COUP = 70, MANGE_SOL = 71, MANGE_AIR = 72;
+		private final AnimationFactory factory = new AnimationFactory(this);
+		private final ActionAnimee action = new ActionAnimee();
 
 		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
 			this(entity, world);
@@ -145,17 +137,10 @@ public class PolarpuffleEntity extends Lemopemodv2ModElements.ModElement {
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
 			this.ignoreFrustumCheck = true;
-			experienceValue = 0;
-			setNoAI(false);
+			this.experienceValue = 5;
+			this.jumpMovementFactor = 0.035F;
 			this.moveController = new FlyingMovementController(this, 10, true);
 			this.navigator = new FlyingPathNavigator(this, this.world);
-		}
-
-		@Override
-		public void livingTick() {
-			super.livingTick();
-			this.updateArmSwingProgress();
-			this.setNoGravity(true);
 		}
 
 		@Override
@@ -163,60 +148,132 @@ public class PolarpuffleEntity extends Lemopemodv2ModElements.ModElement {
 			return NetworkHooks.getEntitySpawningPacket(this);
 		}
 
+		private boolean nuit() {
+			long t = this.world.getDayTime() % 24000L;
+			return t > 13000 && t < 23000;
+		}
+
+		/** Environ 45 secondes en l'air, puis 45 secondes au sol ; toute la nuit au sol. */
+		private boolean repos() {
+			return nuit() || (this.ticksExisted + this.getEntityId() * 97) / 900 % 2 == 0;
+		}
+
 		@Override
 		protected void registerGoals() {
 			super.registerGoals();
 			this.goalSelector.addGoal(1, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, false) {
 				@Override
-				protected double getAttackReachSqr(LivingEntity entity) {
-					return (double) (4.0 + entity.getWidth() * entity.getWidth());
+				protected double getAttackReachSqr(LivingEntity cible) {
+					return 9.0 + cible.getWidth() * cible.getWidth();
 				}
 			});
-			this.goalSelector.addGoal(2, new RandomWalkingGoal(this, 0.7));
-			this.goalSelector.addGoal(3, new RandomWalkingGoal(this, 0.6, 20) {
+			this.goalSelector.addGoal(2, new TemptGoal(this, 1, Ingredient.fromItems(Items.COD, Items.SALMON, Items.TROPICAL_FISH), false));
+			// au sol : petites marches
+			this.goalSelector.addGoal(3, new RandomWalkingGoal(this, 0.7) {
+				@Override
+				public boolean shouldExecute() {
+					return repos() && !nuit() && CustomEntity.this.isOnGround() && super.shouldExecute();
+				}
+			});
+			// en vol : grands trajets
+			this.goalSelector.addGoal(4, new RandomWalkingGoal(this, 1.0, 10) {
+				@Override
+				public boolean shouldExecute() {
+					return !repos() && super.shouldExecute();
+				}
+
 				@Override
 				protected Vector3d getPosition() {
-					Random random = CustomEntity.this.getRNG();
-					double dir_x = CustomEntity.this.getPosX() + ((random.nextFloat() * 2 - 1) * 16);
-					double dir_y = CustomEntity.this.getPosY() + ((random.nextFloat() * 2 - 1) * 16);
-					double dir_z = CustomEntity.this.getPosZ() + ((random.nextFloat() * 2 - 1) * 16);
-					return new Vector3d(dir_x, dir_y, dir_z);
+					Random r = CustomEntity.this.getRNG();
+					double x = CustomEntity.this.getPosX() + (r.nextFloat() * 2 - 1) * 20;
+					double z = CustomEntity.this.getPosZ() + (r.nextFloat() * 2 - 1) * 20;
+					int sol = CustomEntity.this.world.getHeight(Heightmap.Type.MOTION_BLOCKING, (int) x, (int) z);
+					return new Vector3d(x, sol + 4 + r.nextFloat() * 9, z);
 				}
 			});
-			this.targetSelector.addGoal(4, new HurtByTargetGoal(this));
-			this.goalSelector.addGoal(5, new FollowMobGoal(this, (float) 1, 10, 5));
-			this.goalSelector.addGoal(6, new LookRandomlyGoal(this));
-			this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, SalmonEntity.class, false, false));
-			this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, CodEntity.class, false, false));
-			this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, TropicalFishEntity.class, false, false));
-			this.goalSelector.addGoal(10, new TemptGoal(this, 1, Ingredient.fromItems(Items.COD), false));
-			this.goalSelector.addGoal(11, new TemptGoal(this, 1, Ingredient.fromItems(Items.SALMON), false));
-			this.goalSelector.addGoal(12, new TemptGoal(this, 1, Ingredient.fromItems(Items.TROPICAL_FISH), false));
+			this.goalSelector.addGoal(5, new LookRandomlyGoal(this) {
+				@Override
+				public boolean shouldExecute() {
+					return !nuit() && super.shouldExecute();
+				}
+			});
+			this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, SalmonEntity.class, false, false));
+			this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, CodEntity.class, false, false));
+			this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, TropicalFishEntity.class, false, false));
 		}
 
 		@Override
-		public CreatureAttribute getCreatureAttribute() {
-			return CreatureAttribute.UNDEFINED;
+		public void livingTick() {
+			super.livingTick();
+			this.setNoGravity(true);
+			if (this.world.isRemote)
+				return;
+			this.setSneaking(nuit() && this.isOnGround() && this.getAttackTarget() == null);
+			if (this.getAttackTarget() == null && repos()) {
+				Vector3d m = this.getMotion();
+				if (nuit())
+					this.getNavigator().clearPath();
+				if (this.isInWater())
+					this.setMotion(m.x * 0.8, 0.04, m.z * 0.8); // il flotte
+				else if (this.isOnGround())
+					this.setMotion(m.x, -0.08, m.z);
+				else if (this.getNavigator().noPath())
+					this.setMotion(m.x * 0.9, -0.14, m.z * 0.9); // il se pose en planant
+			}
+		}
+
+		@Override
+		public boolean attackEntityAsMob(Entity cible) {
+			this.world.setEntityState(this, COUP);
+			return super.attackEntityAsMob(cible);
+		}
+
+		/** Une proie avalee : il remonte d'un coup d'aile. */
+		@Override
+		public void awardKillScore(Entity tue, int score, DamageSource source) {
+			super.awardKillScore(tue, score, source);
+			this.setMotion(0, 0.5, 0);
+		}
+
+		@Override
+		public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
+			ItemStack objet = joueur.getHeldItem(main);
+			if (objet.getItem() != Items.SALMON && objet.getItem() != Items.COD && objet.getItem() != Items.TROPICAL_FISH)
+				return super.func_230254_b_(joueur, main);
+			if (!this.world.isRemote) {
+				if (!joueur.abilities.isCreativeMode)
+					objet.shrink(1);
+				this.heal(6);
+				this.world.setEntityState(this, this.isOnGround() ? MANGE_SOL : MANGE_AIR);
+				this.playSound(net.minecraft.util.SoundEvents.ENTITY_GENERIC_EAT, 1F, 0.8F);
+				int r = this.rand.nextInt(100);
+				if (r < 10)
+					this.entityDropItem(new ItemStack(Items.IRON_INGOT, 1 + this.rand.nextInt(3)));
+				else if (r < 17)
+					this.entityDropItem(new ItemStack(net.mcreator.lemopemod.item.ElexirederesurectionItem.block));
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getAmbientSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.ambient"));
+			return this.isSneaking() ? null : net.minecraft.util.SoundEvents.ENTITY_PARROT_AMBIENT;
 		}
 
 		@Override
 		protected float getSoundPitch() {
-			return (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.2F;
+			return 0.45F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.08F;
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getHurtSound(DamageSource ds) {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.hurt"));
+			return net.minecraft.util.SoundEvents.ENTITY_PARROT_HURT;
 		}
 
 		@Override
 		public net.minecraft.util.SoundEvent getDeathSound() {
-			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.death"));
+			return net.minecraft.util.SoundEvents.ENTITY_PARROT_DEATH;
 		}
 
 		@Override
@@ -226,54 +283,7 @@ public class PolarpuffleEntity extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public boolean attackEntityFrom(DamageSource source, float amount) {
-			if (source == DamageSource.FALL)
-				return false;
-			if (source == DamageSource.DROWN)
-				return false;
-			return super.attackEntityFrom(source, amount);
-		}
-
-		@Override
-		public ActionResultType func_230254_b_(PlayerEntity sourceentity, Hand hand) {
-			ItemStack itemstack = sourceentity.getHeldItem(hand);
-			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
-			super.func_230254_b_(sourceentity, hand);
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
-
-			PolarpuffleQuandLeJoueurFaitUnClicDroitSurLentiteProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z), new AbstractMap.SimpleEntry<>("entity", entity),
-							new AbstractMap.SimpleEntry<>("sourceentity", sourceentity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			return retval;
-		}
-
-		@Override
-		public void awardKillScore(Entity entity, int score, DamageSource damageSource) {
-			super.awardKillScore(entity, score, damageSource);
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity sourceentity = this;
-
-			PolarpuffleQuandLentiteEnTueUneAutreProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("sourceentity", sourceentity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-		}
-
-		@Override
-		public void baseTick() {
-			super.baseTick();
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
-
-			PolarpuffleChaqueMiseAJourDeTickDeLentiteProcedure
-					.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-							.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+			return source != DamageSource.FALL && source != DamageSource.DROWN && super.attackEntityFrom(source, amount);
 		}
 
 		@Override
@@ -281,71 +291,40 @@ public class PolarpuffleEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
-		public void setNoGravity(boolean ignored) {
-			super.setNoGravity(true);
+		public void handleStatusUpdate(byte id) {
+			if (id == COUP)
+				this.action.lancer("attack", 14, this.ticksExisted);
+			else if (id == MANGE_SOL || id == MANGE_AIR)
+				this.action.lancer(id == MANGE_SOL ? "mange_sol" : "mange_air", 32, this.ticksExisted);
+			else
+				super.handleStatusUpdate(id);
 		}
 
-		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
-			if (this.animationprocedure.equals("empty")) {
-				if (event.isMoving()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.dead) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSprinting()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sprint", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				if (this.isSneaking()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("sneak", EDefaultLoopTypes.LOOP));
-					return PlayState.CONTINUE;
-				}
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("idle", EDefaultLoopTypes.LOOP));
-				return PlayState.CONTINUE;
-			}
-			return PlayState.STOP;
-		}
-
-		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {
-			if (getSwingProgress(event.getPartialTick()) > 0f && !this.swinging) {
-				this.swinging = true;
-				this.lastSwing = world.getGameTime();
-			}
-			if (this.swinging && this.lastSwing + 15L <= world.getGameTime()) {
-				this.swinging = false;
-			}
-			if (this.swinging && event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-				event.getController().markNeedsReload();
-				event.getController().setAnimation(new AnimationBuilder().addAnimation("attack", EDefaultLoopTypes.PLAY_ONCE));
-				return PlayState.CONTINUE;
-			}
+		private <E extends IAnimatable> PlayState mouvement(AnimationEvent<E> event) {
+			String nom;
+			if (this.getHealth() <= 0)
+				nom = "death";
+			else if (this.isInWater())
+				nom = "swim";
+			else if (!this.isOnGround())
+				nom = "vol";
+			else if (this.isSneaking())
+				nom = "sneak";
+			else
+				nom = event.isMoving() ? "walk" : "idle";
+			event.getController().setAnimation(new AnimationBuilder().addAnimation(nom,
+					nom.equals("death") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME : EDefaultLoopTypes.LOOP));
 			return PlayState.CONTINUE;
 		}
 
-		private <E extends IAnimatable> PlayState procedurePredicate(AnimationEvent<E> event) {
-			if (!(this.animationprocedure.equals("empty"))
-					&& event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-				event.getController().setAnimation(new AnimationBuilder().addAnimation(this.animationprocedure, EDefaultLoopTypes.PLAY_ONCE));
-				if (event.getController().getAnimationState().equals(software.bernie.geckolib3.core.AnimationState.Stopped)) {
-					this.animationprocedure = "empty";
-					event.getController().markNeedsReload();
-				}
-			}
-			return PlayState.CONTINUE;
+		private <E extends IAnimatable> PlayState action(AnimationEvent<E> event) {
+			return this.action.jouer(event, this.ticksExisted);
 		}
 
 		@Override
 		public void registerControllers(AnimationData data) {
-			data.addAnimationController(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-			data.addAnimationController(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-			data.addAnimationController(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+			data.addAnimationController(new AnimationController<>(this, "mouvement", 6, this::mouvement));
+			data.addAnimationController(new AnimationController<>(this, "action", 2, this::action));
 		}
 
 		@Override

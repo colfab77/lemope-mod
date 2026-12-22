@@ -51,13 +51,29 @@ jobs:
           # elfes de la Sylve : chaque rang (le chevalier arrive sur sa biche)
           for elfe in ['elfe_sentinelle', 'elfe_gardien', 'elfe_semeuse', 'elfe_chevalier', 'elfe_dame', 'biche_sylve']:
               cmd('summon lemopemodv2:' + elfe + ' 20 120 20')
-          # la cour d'Arkhangrad : les 7 nobles vampires
-          for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera']:
+          # la cour d'Arkhangrad : les 9 nobles vampires, le grand-duc de Vladislav et les montures de la cour
+          for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera', 'vladislav', 'varlock']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
+          for e in ['chuchoteur_ombres', 'dragon_nocturn', 'dragon_sombrevol']:
+              cmd('summon lemopemodv2:' + e + ' 30 120 30')
+          # clan de Noel : les 6 personnages (un golem les attaque : le clan replique), le cadeau piege, le traineau, les cadeaux
+          for c in ['forceload add 60 60 70 70', 'fill 58 119 58 72 119 72 minecraft:stone']:
+              cmd(c)
+          for v in ['pere', 'mere', 'fouettard', 'garde', 'artificier', 'archer', 'cadeau', 'traineau']:
+              cmd('summon lemopemodv2:noel_' + v + ' 65 120 65')
+          cmd('summon minecraft:iron_golem 68 120 65')
+          for t in ['cadeau', 'grand_cadeau']:
+              cmd('loot spawn 65 121 65 loot lemopemodv2:noel/' + t)
+          for v in ['pere', 'garde', 'cadeau']:
+              cmd('loot spawn 65 121 65 loot lemopemodv2:entities/noel_' + v)
+          time.sleep(20)
+          for v in ['pere', 'mere', 'fouettard', 'traineau']:
+              cmd('data get entity @e[type=lemopemodv2:noel_' + v + ',limit=1] Health')
+          cmd('data get entity @e[type=minecraft:iron_golem,limit=1] Health')
           for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
               cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
           time.sleep(5)
-          for v in ['sanguina', 'lilispera']:
+          for v in ['sanguina', 'lilispera', 'vladislav', 'varlock']:
               cmd('data get entity @e[type=lemopemodv2:vampire_' + v + ',limit=1] Health')
           # agriculture : les cultures, leur TileEntity (qualites) et leurs recoltes
           # (sans joueur, le serveur ne fait pas de ticks aleatoires : la pousse et le croisement se testent en jeu)
@@ -93,6 +109,31 @@ jobs:
           time.sleep(7)
           cmd('execute if entity @e[type=lemopemodv2:minisquelettefermier]')
           cmd('execute if entity @e[type=lemopemodv2:totem_fermier]')
+          # les grandes betes epiques vivent quelques secondes dans une zone chargee
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+              cmd('summon lemopemodv2:' + b + ' 30 202 30')
+          time.sleep(6)
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+              cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Health')
+              cmd('kill @e[type=lemopemodv2:' + b + ']')
+          # les cinq grands serpents, dans des chunks actifs : un vindicateur « Johnny » attaque chacun, ils doivent riposter
+          for c in ['forceload add 64 64 159 79', 'gamerule doMobSpawning false']:
+              cmd(c)
+          time.sleep(3)
+          serpents = ['serpent_sonnette', 'serpent_plumes', 'basilic', 'serpent_glace', 'serpent_collerette']
+          for i, sp in enumerate(serpents):
+              x = 66 + i * 18
+              cmd('fill %d 199 65 %d 199 78 minecraft:stone' % (x, x + 12))
+              cmd('fill %d 200 64 %d 202 79 minecraft:barrier hollow' % (x - 1, x + 13))
+              cmd('fill %d 200 65 %d 206 78 minecraft:air' % (x, x + 12))
+              cmd('summon lemopemodv2:%s %d 200 70' % (sp, x + 4))
+              cmd('summon minecraft:vindicator %d 200 74 {Johnny:1b,PersistenceRequired:1b,Tags:["cobaye%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 9, i))
+          time.sleep(20)
+          for i, sp in enumerate(serpents):
+              cmd('data get entity @e[type=lemopemodv2:' + sp + ',limit=1] Health')
+              cmd('data get entity @e[tag=cobaye%d,limit=1] Health' % i)
+          for sp in serpents:
+              cmd('kill @e[type=lemopemodv2:' + sp + ']')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')
