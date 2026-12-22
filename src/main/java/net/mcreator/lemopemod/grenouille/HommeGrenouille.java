@@ -64,27 +64,10 @@ public abstract class HommeGrenouille extends HommeLezard implements PeupleGreno
 		return "des grenouilles";
 	}
 
-	static boolean duPeupleGrenouille(@Nullable Entity e) {
-		return e instanceof PeupleGrenouille;
-	}
-
-	@Override
-	protected void appeler(LivingEntity agresseur, double rayon) {
-		appelerLesGrenouilles(this, agresseur, rayon);
-	}
-
-	static void appelerLesGrenouilles(RatTribuEntity source, LivingEntity agresseur, double rayon) {
-		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()) || source.memeCamp(agresseur))
-			return;
-		for (RatTribuEntity r : source.world.getEntitiesWithinAABB(RatTribuEntity.class, source.getBoundingBox().grow(rayon, 14, rayon),
-				r -> r != source && duPeupleGrenouille(r) && peutAider(r, agresseur)))
-			aider(r, agresseur);
-	}
-
-	/** Les siens (et leurs libellules) autour de lui. */
+	/** Les siens et leurs freres lezards (montures comprises) autour de lui. */
 	protected List<RatTribuEntity> siens(double rayon) {
 		return this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(rayon, 8, rayon),
-				r -> duPeupleGrenouille(r) && r.isAlive() && allies(this, r));
+				r -> duMarais(r) && r.isAlive() && allies(this, r));
 	}
 
 	/** Victimes d'un effet de zone : la cible, les joueurs et ceux qui s'en prennent aux siens ; jamais une bete de passage. */
@@ -93,7 +76,7 @@ public abstract class HommeGrenouille extends HommeLezard implements PeupleGreno
 			return false;
 		if (c instanceof PlayerEntity)
 			return !((PlayerEntity) c).isCreative() && !c.isSpectator() && (sauvage() || c == this.getAttackTarget());
-		return c == this.getAttackTarget() || c instanceof MobEntity && duPeupleGrenouille(((MobEntity) c).getAttackTarget());
+		return c == this.getAttackTarget() || c instanceof MobEntity && duMarais(((MobEntity) c).getAttackTarget());
 	}
 
 	// ------------------------------------------------------------------ eau et sauts

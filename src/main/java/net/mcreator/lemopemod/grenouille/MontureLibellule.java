@@ -28,6 +28,7 @@ import net.minecraft.block.BlockState;
 
 import net.mcreator.lemopemod.rat.RatTribuEntity;
 import net.mcreator.lemopemod.lezard.MontureLezard;
+import net.mcreator.lemopemod.lezard.HommeLezard;
 import net.mcreator.lemopemod.dragon.DragonTouches;
 
 /**
@@ -103,7 +104,7 @@ public class MontureLibellule extends MontureLezard implements PeupleGrenouille 
 
 	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
-		HommeGrenouille.appelerLesGrenouilles(this, agresseur, 24);
+		HommeLezard.appelerLePeuple(this, agresseur, 24);
 	}
 
 	// ------------------------------------------------------------------ assise
