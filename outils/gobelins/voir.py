@@ -1,6 +1,6 @@
 """Planches d'apercu du clan de la Main Rouge.
 
-    python3 outils/gobelins/voir.py DOSSIER [clan] [portraits] [toutes_vues] [vues:RANG[,RANG]]     (depuis la racine)
+    python3 outils/gobelins/voir.py DOSSIER [clan] [portraits] [toutes_vues] [vues:RANG[,RANG]] [anim:RANG/walk,attack]     (depuis la racine)
 """
 import os
 import sys
@@ -12,6 +12,8 @@ import dense2
 import texture
 import geo
 import gobelins
+import anim_gobelins
+import anims
 from geo import Model
 from rendu import render, view_matrix
 
@@ -39,8 +41,8 @@ def joueur():
     return m
 
 
-def quads(m):
-    return [(v, uv, 0) for v, uv, _ in geo.world_quads(m)]
+def quads(m, pose=None):
+    return [(v, uv, 0) for v, uv, _ in geo.world_quads(m, pose)]
 
 
 def une(a):
@@ -136,12 +138,43 @@ def vues(d, rangs, taille=(440, 500), nom=None):
     assembler(d, nom or 'vues_' + '_'.join(rangs), grille(ims, t, 6 if len(rangs) > 1 else 3), 'Face, profil et dos')
 
 
+def _pose(a):
+    rang, nom, t, yaw, taille, fit = a
+    m = gobelins.build(rang)
+    img, gl = peint(m, rang)
+    q = quads(m, anims.pose(anim_gobelins.animations(rang)[nom], t))
+    return render(q, [img], taille, yaw, -6, glow_textures=[gl], bg=FOND, fit=fit, ss=1)[0].convert('RGB')
+
+
+def anim(d, spec, taille=(300, 320), pas=5):
+    """anim:rang/nom,nom : une rangee par animation, plusieurs instants, cadre fixe."""
+    rang, noms = spec.split('/')
+    noms = noms.split(',')
+    A = anim_gobelins.animations(rang)
+    m = gobelins.build(rang)
+    peint(m, rang)
+    H = max(v[1] for t in quads(m) for v in t[0])
+    fit = (np.array([-H * 0.75, -H * 0.12, 0]), np.array([H * 0.75, H * 1.35, 0]))
+    jobs, titres = [], []
+    for n in noms:
+        L = A[n]['animation_length']
+        for k in range(pas):
+            t = L * k / pas if A[n].get('loop') is True else L * (k + 0.7) / pas
+            jobs.append((rang, n, t, 60, taille, fit))
+            titres.append('%s %.2f' % (n, t))
+    with ProcessPoolExecutor(4) as ex:
+        ims = list(ex.map(_pose, jobs))
+    assembler(d, 'anim_' + rang, grille(ims, titres, pas), rang)
+
+
 if __name__ == '__main__':
     D = sys.argv[1]
     os.makedirs(D, exist_ok=True)
     for x in sys.argv[2:] or ['clan', 'portraits']:
         if x.startswith('vues:'):
             vues(D, x[5:])
+        elif x.startswith('anim:'):
+            anim(D, x[5:])
         elif x == 'toutes_vues':
             vues(D, ','.join(gobelins.CLASSES[:4]), nom='4_gobelins_face_profil_dos')
             vues(D, ','.join(gobelins.CLASSES[4:]), nom='5_hobgobelins_face_profil_dos')
