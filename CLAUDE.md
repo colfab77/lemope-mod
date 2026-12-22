@@ -26,6 +26,7 @@ Code : `src/main/java/net/mcreator/lemopemod/`
 - `procedures/` (≈330) : logique héritée de MCreator, une classe par action.
 - `block/` (≈220), `item/` (≈160), `world/` (génération, structures, dimensions).
 - Dossiers par thème, écrits à la main : `dragon/`, `elfe/`, `nain/`, `kobold/`, `rat/`, `fennec/`, `felin/`, `grue/`, `porcin/`, `flamboyant/`, `tortue/`, `papillon/`, `magie/`, `sort/`, `quete/`, `agriculture/`, `aliments/`, `invocation/`, `legendes/`, `guide/`, `ui/`, `client/`.
+- `ocean/` : Lagon des sirènes, Fosse du kraken (biomes, sirènes, boss) ; modèles dans `outils/ocean/`.
 - `gobelin/` : clan des gobelins, Forêt des Spores (biome) et camps construits par code (`CampGobelins.java`).
 - `feuille/` : peuple des feuilles et clan des champignons, leurs montures, Jardin des Géants (`JardinGeants.java`), cités et bastions (`Batisseur.java`). Modèles : `outils/feuilles/`.
 - `nord/` : bêtes du Grand Nord et rendu commun des grandes bêtes épiques (`EpiqueRendu.java`, modèles dans `outils/epique/`).

@@ -29,6 +29,7 @@ import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 
+import net.mcreator.lemopemod.grenouille.PeupleGrenouille;
 import net.mcreator.lemopemod.rat.RatTribuEntity;
 import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.outils.MeleeSur;
@@ -74,12 +75,18 @@ public abstract class HommeLezard extends RatTribuEntity {
 	}
 
 	// ------------------------------------------------------------------ camps
-	static boolean duPeuple(@Nullable Entity e) {
+	/** Un lezard ou sa monture. Les grenouilles partagent le meme code, mais forment un autre peuple. */
+	public static boolean duPeuple(@Nullable Entity e) {
+		return (e instanceof HommeLezard || e instanceof MontureLezard) && !(e instanceof PeupleGrenouille);
+	}
+
+	/** Lezards et grenouilles sont freres : entre sauvages, ils ne se battent pas (mais ils ne s'entraident pas non plus). */
+	public static boolean duMarais(@Nullable Entity e) {
 		return e instanceof HommeLezard || e instanceof MontureLezard;
 	}
 
 	/** Meme camp entre membres du peuple : deux sauvages, ou deux serviteurs du meme maitre. */
-	static boolean allies(RatTribuEntity a, RatTribuEntity b) {
+	public static boolean allies(RatTribuEntity a, RatTribuEntity b) {
 		if (a.sauvage() || b.sauvage())
 			return a.sauvage() && b.sauvage();
 		PlayerEntity m = a.getMaitre();
@@ -90,7 +97,7 @@ public abstract class HommeLezard extends RatTribuEntity {
 	public boolean memeCamp(@Nullable Entity e) {
 		if (sauvage() && e instanceof HydreMarais)
 			return true;
-		if (duPeuple(e))
+		if (duMarais(e))
 			return allies(this, (RatTribuEntity) e);
 		if (e instanceof RatTribuEntity && sauvage())
 			return false;
@@ -105,7 +112,12 @@ public abstract class HommeLezard extends RatTribuEntity {
 
 	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
-		appelerLePeuple(this, agresseur, 32);
+		appeler(agresseur, 32);
+	}
+
+	/** Fait venir les siens contre l'agresseur. */
+	protected void appeler(LivingEntity agresseur, double rayon) {
+		appelerLePeuple(this, agresseur, rayon);
 	}
 
 	static void appelerLePeuple(RatTribuEntity source, LivingEntity agresseur, double rayon) {
@@ -138,6 +150,10 @@ public abstract class HommeLezard extends RatTribuEntity {
 		return ok;
 	}
 
+	protected String nomPeuple() {
+		return "des lézards";
+	}
+
 	/** Un voyageur sur le territoire : un cri pour prevenir, puis l'attaque s'il reste cinq secondes de plus. */
 	private void surveiller() {
 		PlayerEntity p = this.world.getClosestPlayer(this.getPosX(), this.getPosY(), this.getPosZ(), TERRITOIRE,
@@ -149,12 +165,12 @@ public abstract class HommeLezard extends RatTribuEntity {
 		this.getLookController().setLookPositionWithEntity(p, 30F, 30F);
 		if (++this.patience == 1) {
 			crier();
-			p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Le peuple des lézards t'observe. " + TextFormatting.WHITE
+			p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Le peuple " + nomPeuple() + " t'observe. " + TextFormatting.WHITE
 					+ "Éloigne-toi de leur territoire !"), true);
 		} else if (this.patience > 6) {
 			this.patience = 0;
 			this.setAttackTarget(p);
-			appelerLePeuple(this, p, 16);
+			appeler(p, 16);
 		}
 	}
 
@@ -163,6 +179,10 @@ public abstract class HommeLezard extends RatTribuEntity {
 			return;
 		this.dernierCri = this.world.getGameTime();
 		this.world.setEntityState(this, ANIM_CRI);
+		sonCri();
+	}
+
+	protected void sonCri() {
 		this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_RAVAGER_ROAR, SoundCategory.HOSTILE, 0.8F, 1.6F);
 	}
 
@@ -173,6 +193,11 @@ public abstract class HommeLezard extends RatTribuEntity {
 
 	protected void preparer(LivingEntity cible, byte anim, int delai) {
 		this.world.setEntityState(this, anim);
+		differer(cible, delai);
+	}
+
+	/** L'effet du geste (voir {@link #lacher}) part dans ce nombre de ticks. */
+	protected void differer(LivingEntity cible, int delai) {
 		this.cibleGeste = cible;
 		this.delaiGeste = delai;
 	}
@@ -191,7 +216,7 @@ public abstract class HommeLezard extends RatTribuEntity {
 	}
 
 	/** En selle, c'est lui qui mene sa monture vers sa cible. */
-	private void piloter() {
+	protected void piloter() {
 		LivingEntity c = this.getAttackTarget();
 		if (c == null || !c.isAlive() || !(this.getRidingEntity() instanceof MontureTribu))
 			return;
@@ -263,11 +288,11 @@ public abstract class HommeLezard extends RatTribuEntity {
 	}
 
 	/** Corps a corps ; plus d'allonge en selle. */
-	static class Frapper extends MeleeSur {
+	public static class Frapper extends MeleeSur {
 		private final HommeLezard l;
 		private final double portee;
 
-		Frapper(HommeLezard l, double vitesse, double portee) {
+		public Frapper(HommeLezard l, double vitesse, double portee) {
 			super(l, vitesse, true);
 			this.l = l;
 			this.portee = portee;
@@ -529,7 +554,7 @@ public abstract class HommeLezard extends RatTribuEntity {
 
 		@Override
 		protected void appelerLaTribu(LivingEntity agresseur) {
-			appelerLePeuple(this, agresseur, 44);
+			appeler(agresseur, 44);
 		}
 
 		/** En combat, son cri exalte tout le peuple autour (force et vitesse). */

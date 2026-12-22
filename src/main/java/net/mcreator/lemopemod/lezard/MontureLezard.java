@@ -25,6 +25,7 @@ import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 
+import net.mcreator.lemopemod.grenouille.PeupleGrenouille;
 import net.mcreator.lemopemod.rat.RatTribuEntity;
 import net.mcreator.lemopemod.rat.MontureTribu;
 
@@ -37,7 +38,7 @@ import javax.annotation.Nullable;
 public abstract class MontureLezard extends MontureTribu {
 	public static final int NB_ROBES = 4;
 	/** Un joueur assis a le bassin a cette hauteur au-dessus de son point d'attache. */
-	static final double ASSISE = 0.30D;
+	public static final double ASSISE = 0.30D;
 
 	protected MontureLezard(EntityType<? extends MonsterEntity> type, World world) {
 		super(type, world);
@@ -66,7 +67,7 @@ public abstract class MontureLezard extends MontureTribu {
 	public boolean memeCamp(@Nullable Entity e) {
 		if (sauvage() && e instanceof HydreMarais)
 			return true;
-		if (HommeLezard.duPeuple(e))
+		if (HommeLezard.duMarais(e))
 			return HommeLezard.allies(this, (RatTribuEntity) e);
 		if (e instanceof RatTribuEntity && sauvage())
 			return false;
@@ -91,6 +92,10 @@ public abstract class MontureLezard extends MontureTribu {
 		return true;
 	}
 
+	protected String nomPeuple() {
+		return "des lézards";
+	}
+
 	/** Hauteur de l'assise du modele, en blocs (outils/lezards : SIEGE). */
 	protected abstract double assise();
 
@@ -113,10 +118,10 @@ public abstract class MontureLezard extends MontureTribu {
 
 	@Override
 	public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
-		if (sauvage() && aSelle() && !this.world.getEntitiesWithinAABB(HommeLezard.class, this.getBoundingBox().grow(24, 8, 24), l -> l.isAlive() && l.sauvage())
-				.isEmpty()) {
+		if (sauvage() && aSelle() && !this.world.getEntitiesWithinAABB(HommeLezard.class, this.getBoundingBox().grow(24, 8, 24),
+				l -> l.isAlive() && l.sauvage() && l instanceof PeupleGrenouille == this instanceof PeupleGrenouille).isEmpty()) {
 			if (!this.world.isRemote)
-				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Cette monture appartient au peuple des lézards. " + TextFormatting.WHITE
+				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Cette monture appartient au peuple " + nomPeuple() + ". " + TextFormatting.WHITE
 						+ "Tant que l'un d'eux est près d'elle, elle ne te suivra pas."), true);
 			return ActionResultType.func_233537_a_(this.world.isRemote);
 		}

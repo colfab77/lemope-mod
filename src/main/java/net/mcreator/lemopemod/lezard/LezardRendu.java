@@ -32,14 +32,18 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import java.util.function.ToIntFunction;
 import java.util.List;
 
-/** Rendu des hommes-lezards, de l'hydre, des pandas et des gobelins : une texture et une lueur par robe, la tete suit le regard. */
+/** Rendu des hommes-lezards, de l'hydre, des gobelins et des pandas : une texture et une lueur par robe, la tete suit le regard. */
 @OnlyIn(Dist.CLIENT)
 public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
 	private final Modele<T> modele;
 
-	/** dossier : sous textures/entities ; regard : les os qui suivent le regard (ils se partagent l'angle). */
+	public LezardRendu(EntityRendererManager manager, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre, String... regard) {
+		this(manager, "lezards", nom, anim, robes, robe, ombre, regard);
+	}
+
+	/** dossier : celui des textures ; regard : les os qui suivent le regard (ils se partagent l'angle). */
 	public LezardRendu(EntityRendererManager manager, String dossier, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre,
-			String... regard) {
+			String[] regard) {
 		this(manager, new Modele<>(dossier, nom, anim, robes, robe, regard), ombre);
 	}
 
@@ -152,7 +156,7 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 	public static class Enregistrement {
 		private static <E extends HommeLezard> void homme(EntityType<E> t, String nom, float ombre) {
 			RenderingRegistry.registerEntityRenderingHandler(t,
-					m -> new LezardRendu<E>(m, "lezards", nom, "lezards_tribu", HommeLezard.NB_ROBES, HommeLezard::getVariante, ombre, "tete"));
+					m -> new LezardRendu<E>(m, nom, "lezards_tribu", HommeLezard.NB_ROBES, HommeLezard::getVariante, ombre, "tete"));
 		}
 
 		@SubscribeEvent
@@ -168,8 +172,8 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 					m -> new MontureRendu(m, "lezards", "lezard_de_guerre", MontureLezard.NB_ROBES, 0.9F, 2));
 			RenderingRegistry.registerEntityRenderingHandler((EntityType) LezardsPeuple.crapaud,
 					m -> new MontureRendu(m, "lezards", "crapaud_tonnerre", MontureLezard.NB_ROBES, 1.3F, 2));
-			RenderingRegistry.registerEntityRenderingHandler(LezardsPeuple.hydre, m -> new LezardRendu<HydreMarais>(m, "lezards", "hydre_du_marais",
-					"hydre_du_marais", HydreMarais.NB_ROBES, HydreMarais::getRobe, 3.2F, "cou2_2", "cou3_2", "cou4_2"));
+			RenderingRegistry.registerEntityRenderingHandler(LezardsPeuple.hydre, m -> new LezardRendu<HydreMarais>(m, "hydre_du_marais", "hydre_du_marais",
+					HydreMarais.NB_ROBES, HydreMarais::getRobe, 3.2F, "cou2_2", "cou3_2", "cou4_2"));
 		}
 	}
 }

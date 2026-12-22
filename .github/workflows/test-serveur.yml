@@ -14,7 +14,7 @@ on:
 jobs:
   serveur:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -55,18 +55,18 @@ jobs:
           # le clan des gobelins : meme epreuve, chacun dans son enclos
           def gobelins():
               castes = ['gobelin_' + g for g in ('larbin', 'rodeur', 'egorgeur', 'chamane', 'soldat', 'broyeur', 'capitaine', 'roi')]
-              cmd('forceload add 64 240 319 271')
-              cmd('forceload add 320 240 591 271')
+              cmd('forceload add 64 288 319 319')
+              cmd('forceload add 320 288 591 319')
               time.sleep(3)
               for i, g in enumerate(castes):
                   x = 66 + i * 62
-                  cmd('fill %d 199 242 %d 199 268 minecraft:stone' % (x, x + 14))
-                  cmd('fill %d 200 241 %d 209 269 minecraft:barrier hollow' % (x - 1, x + 15))
-                  cmd('fill %d 200 242 %d 208 268 minecraft:air' % (x, x + 14))
-                  cmd('summon lemopemodv2:%s %d 200 249' % (g, x + 6))
+                  cmd('fill %d 199 290 %d 199 316 minecraft:stone' % (x, x + 14))
+                  cmd('fill %d 200 289 %d 209 317 minecraft:barrier hollow' % (x - 1, x + 15))
+                  cmd('fill %d 200 290 %d 208 316 minecraft:air' % (x, x + 14))
+                  cmd('summon lemopemodv2:%s %d 200 297' % (g, x + 6))
                   if i < 5:  # les plus fragiles : proteges pour avoir le temps de frapper
                       cmd('effect give @e[type=lemopemodv2:' + g + '] minecraft:resistance 60 3')
-                  cmd('summon minecraft:vindicator %d 200 255 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["gob%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+                  cmd('summon minecraft:vindicator %d 200 303 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["gob%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
               # un releve de vie toutes les trois secondes : on voit qui touche qui
               for k in range(12):
                   time.sleep(3)
@@ -287,6 +287,37 @@ jobs:
           cmd('loot spawn 66 201 66 loot lemopemodv2:entities/yeti_corne')
           cmd('kill @e[type=lemopemodv2:yeti_corne]')
           cmd('kill @e[type=minecraft:vindicator]')
+          # creatures de legende : dans l'enclos du yeti. Pleine lune : le bucheron doit devenir loup-garou, se battre, puis redevenir homme au matin
+          V = 'summon minecraft:vindicator %d 200 74 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["heros"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}'
+          cmd('gamerule doDaylightCycle false')
+          cmd('time set 18000')
+          cmd('summon lemopemodv2:bucheron 70 200 70')
+          time.sleep(9)
+          cmd('execute if entity @e[type=lemopemodv2:bucheron]')
+          cmd('data get entity @e[type=lemopemodv2:loup_garou,limit=1] Maudit')
+          cmd(V % 75)
+          time.sleep(12)
+          cmd('data get entity @e[type=lemopemodv2:loup_garou,limit=1] Health')
+          cmd('data get entity @e[tag=heros,limit=1] Health')
+          cmd('kill @e[type=minecraft:vindicator]')
+          cmd('time set 1000')
+          time.sleep(3)
+          cmd('execute if entity @e[type=lemopemodv2:loup_garou]')
+          cmd('data get entity @e[type=lemopemodv2:bucheron,limit=1] Health')
+          cmd('kill @e[type=lemopemodv2:bucheron]')
+          for f in ['minotaure', 'mimique', 'griffon']:
+              cmd('summon lemopemodv2:%s 70 200 70' % f)
+              cmd(V % (72 if f == 'mimique' else 76))
+              time.sleep(3)
+              cmd('data get entity @e[type=lemopemodv2:' + f + ',limit=1] Pos')
+              time.sleep(9)
+              cmd('data get entity @e[type=lemopemodv2:' + f + ',limit=1] Health')
+              cmd('data get entity @e[tag=heros,limit=1] Health')
+              cmd('kill @e[type=minecraft:vindicator]')
+              cmd('kill @e[type=lemopemodv2:' + f + ']')
+          for f in ['griffon', 'loup_garou', 'bucheron', 'minotaure', 'mimique']:
+              cmd('loot spawn 66 201 66 loot lemopemodv2:entities/' + f)
+          cmd('gamerule doDaylightCycle true')
           # montures (adultes puis en oeuf) et hippocampe dans l'eau ; le chef des Flakes doit appeler sa bande
           cmd('fill 102 199 65 114 199 78 minecraft:stone')
           cmd('fill 103 200 66 113 205 77 minecraft:water')
@@ -305,6 +336,40 @@ jobs:
           cmd('data get entity @e[type=lemopemodv2:hippocampe,limit=1] Pos')
           for m in ['hippocampe', 'araignee_monture', 'golem_monture', 'roiflake', 'villageoisflake']:
               cmd('kill @e[type=lemopemodv2:' + m + ']')
+          # l'ocean : les deux biomes existent, les sirenes vivent dans l'eau, le kraken se bat dans son bassin puis laisse son butin
+          for b in ['lagon_sirenes', 'fosse_kraken']:
+              cmd('execute in lemopemodv2:arcanum_mortem run locatebiome lemopemodv2:' + b)
+          cmd('forceload add 64 64 111 111')
+          time.sleep(3)
+          cmd('fill 66 199 66 98 199 98 minecraft:stone')
+          for y in range(200, 224, 4):
+              cmd('fill 66 %d 66 98 %d 98 minecraft:glass hollow' % (y, y + 3))
+          for y in range(200, 224, 4):
+              cmd('fill 67 %d 67 97 %d 97 minecraft:water' % (y, y + 3))
+          for m in ['sirene_chanteuse 70 206 70', 'sirene_gardienne 94 206 70']:
+              cmd('summon lemopemodv2:' + m)
+          time.sleep(8)
+          for m in ['sirene_chanteuse', 'sirene_gardienne']:
+              cmd('data get entity @e[type=lemopemodv2:' + m + ',limit=1] Pos')
+              cmd('kill @e[type=lemopemodv2:' + m + ']')
+          cmd('summon lemopemodv2:kraken 82 201 82')
+          # (un combat contre un vrai joueur est joue dans l'essai visuel « ocean » : ici on verifie seulement que le kraken vit)
+          cmd('summon minecraft:vindicator 82 201 87 {Johnny:1b,PersistenceRequired:1b,Tags:["proie"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}],Attributes:[{Name:"minecraft:generic.max_health",Base:400}],Health:400f}')
+          cmd('effect give @e[tag=proie] minecraft:water_breathing 60 0 true')
+          for k in range(3):
+              time.sleep(5)
+              cmd('data get entity @e[type=lemopemodv2:kraken,limit=1] Maison')
+              cmd('data get entity @e[type=lemopemodv2:kraken,limit=1] Pos')
+              cmd('data get entity @e[type=lemopemodv2:kraken,limit=1] Health')
+              cmd('data get entity @e[tag=proie,limit=1] Health')
+          cmd('kill @e[tag=proie]')
+          cmd('kill @e[type=lemopemodv2:kraken]')
+          time.sleep(5)
+          cmd('execute if entity @e[type=lemopemodv2:kraken]')
+          cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:heart_of_the_sea"}}]')
+          for y in range(200, 224, 4):
+              cmd('fill 66 %d 66 98 %d 98 minecraft:air' % (y, y + 3))
+          cmd('kill @e[type=minecraft:item]')
           # les dragons a pattes, le dragon long, le phenix, le dragonnet et le cocatrix : meme epreuve, un vindicateur « Johnny » contre chacun
           for c in ['forceload add 64 96 335 127']:
               cmd(c)
@@ -349,16 +414,34 @@ jobs:
               cmd('kill @e[type=lemopemodv2:' + l + ']')
           time.sleep(6)
           cmd('execute if entity @e[type=lemopemodv2:hydre_du_marais]')
-          # le peuple des pandas et le tigre blanc : meme epreuve (le tigre, paisible, est apprivoise et agressif)
-          cmd('forceload add 64 192 191 223')
+          # le peuple des grenouilles et sa libellule : meme epreuve
+          grenouilles = ['grenouille_sauteur', 'grenouille_lame', 'grenouille_chevalier', 'grenouille_rempart', 'grenouille_chamane', 'grenouille_reine', 'libellule_des_brumes']
+          cmd('kill @e[type=minecraft:vindicator]')
+          for i, l in enumerate(grenouilles):
+              x = 66 + i * 18
+              cmd('summon lemopemodv2:%s %d 200 153' % (l, x + 6))
+              if l in ('grenouille_sauteur', 'grenouille_chamane'):
+                  cmd('effect give @e[type=lemopemodv2:' + l + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 160 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["gre%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+          time.sleep(35)
+          for i, l in enumerate(grenouilles):
+              cmd('data get entity @e[type=lemopemodv2:' + l + ',limit=1] Health')
+              cmd('data get entity @e[tag=gre%d,limit=1] Health' % i)
+              cmd('execute as @e[type=lemopemodv2:' + l + ',limit=1] run data get entity @s Pos')
+          cmd('execute as @e[type=lemopemodv2:libellule_des_brumes] run data get entity @s Passengers[0].id')
+          for l in grenouilles:
+              cmd('kill @e[type=lemopemodv2:' + l + ']')
           time.sleep(3)
-          pandas = ['panda_sentinelle', 'panda_lutteur', 'panda_maitre_the', 'panda_eclaireuse', 'panda_general', 'tigre_blanc']
+          # le peuple des pandas et le tigre blanc : meme epreuve (le tigre, paisible, est apprivoise et agressif)
+          cmd('forceload add 64 192 207 223')
+          time.sleep(3)
+          pandas = ['panda_sentinelle', 'panda_lutteur', 'panda_maitre_the', 'panda_eclaireuse', 'panda_general', 'tigre_blanc', 'tigre_feu']
           for i, p in enumerate(pandas):
               x = 66 + i * 18
               cmd('fill %d 199 194 %d 199 220 minecraft:stone' % (x, x + 14))
               cmd('fill %d 200 193 %d 209 221 minecraft:barrier hollow' % (x - 1, x + 15))
               cmd('fill %d 200 194 %d 208 220 minecraft:air' % (x, x + 14))
-              cmd('summon lemopemodv2:%s %d 200 201%s' % (p, x + 6, ' {Maitre:[I;1,2,3,4],ModeCombat:2b,Mode:3b,Selle:1b}' if p == 'tigre_blanc' else ''))
+              cmd('summon lemopemodv2:%s %d 200 201%s' % (p, x + 6, ' {Maitre:[I;1,2,3,4],ModeCombat:2b,Mode:3b,Selle:1b}' if p.startswith('tigre') else ''))
               if p in ('panda_maitre_the', 'panda_eclaireuse'):
                   cmd('effect give @e[type=lemopemodv2:' + p + '] minecraft:resistance 60 3')
               cmd('summon minecraft:vindicator %d 200 207 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:80}],Health:80f,Tags:["pan%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
@@ -369,6 +452,93 @@ jobs:
           cmd('execute as @e[type=lemopemodv2:tigre_blanc] run data get entity @s Passengers[0].id')
           for p in pandas:
               cmd('kill @e[type=lemopemodv2:' + p + ']')
+          # geants et trolls, la nuit (de jour les trolls sont en pierre) ; puis le soleil se leve
+          cmd('forceload add 64 288 191 319')
+          time.sleep(3)
+          cmd('time set 18000')
+          geants = ['geant_jarl', 'geant_guerriere', 'geant_berserker', 'troll_moussu', 'troll_deux_tetes', 'troll_passeur']
+          for i, p in enumerate(geants):
+              x = 66 + i * 18
+              cmd('fill %d 199 290 %d 199 316 minecraft:stone' % (x, x + 14))
+              cmd('fill %d 200 289 %d 211 317 minecraft:barrier hollow' % (x - 1, x + 15))
+              cmd('fill %d 200 290 %d 210 316 minecraft:air' % (x, x + 14))
+              cmd('summon lemopemodv2:%s %d 200 297 {PersistenceRequired:1b}' % (p, x + 6))
+              cmd('summon minecraft:vindicator %d 200 305 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:80}],Health:80f,Tags:["gea%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+          time.sleep(14)
+          for i, p in enumerate(geants):
+              cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Health')
+              cmd('data get entity @e[tag=gea%d,limit=1] Health' % i)
+          cmd('time set 1000')
+          time.sleep(3)
+          for p in geants:
+              cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Pierre')
+              cmd('kill @e[type=lemopemodv2:' + p + ']')
+          cmd('kill @e[type=minecraft:vindicator]')
+          # les Exsangues, de nuit : meme epreuve ; puis un veilleur pose sous un plafond doit dormir (Etat 1) et se reveiller blesse
+          cmd('forceload add 64 240 175 271')
+          cmd('time set midnight')
+          time.sleep(3)
+          exsangues = ['exsangue_rampant', 'exsangue_veilleur', 'exsangue_pleureuse', 'exsangue_premier_ne']
+          for i, v in enumerate(exsangues):
+              x = 66 + i * 22
+              cmd('fill %d 199 242 %d 199 268 minecraft:stone' % (x, x + 18))
+              cmd('fill %d 200 241 %d 212 269 minecraft:barrier hollow' % (x - 1, x + 19))
+              cmd('fill %d 200 242 %d 212 268 minecraft:air' % (x, x + 18))
+              cmd('summon lemopemodv2:%s %d 200 250' % (v, x + 9))
+              cmd('summon minecraft:vindicator %d 200 256 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["exs%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 9, i))
+          for k in range(3):
+              time.sleep(8)
+              for i, v in enumerate(exsangues):
+                  cmd('data get entity @e[type=lemopemodv2:' + v + ',limit=1] Health')
+                  cmd('data get entity @e[tag=exs%d,limit=1] Health' % i)
+              cmd('data get entity @e[type=lemopemodv2:exsangue_veilleur,limit=1] Pos')
+          for v in exsangues:
+              cmd('loot spawn 66 201 244 loot lemopemodv2:entities/' + v)
+              cmd('kill @e[type=lemopemodv2:' + v + ']')
+          time.sleep(5)
+          cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"lemopemodv2:pieu_premier_ne"}}]')
+          cmd('fill 66 211 242 84 211 268 minecraft:stone')
+          cmd('summon lemopemodv2:exsangue_veilleur 75 206 255 {Etat:1,Plafond:211d}')
+          time.sleep(3)
+          cmd('data get entity @e[type=lemopemodv2:exsangue_veilleur,limit=1] Etat')
+          cmd('data get entity @e[type=lemopemodv2:exsangue_veilleur,limit=1] Pos')
+          cmd('effect give @e[type=lemopemodv2:exsangue_veilleur] minecraft:instant_health 1 1')
+          time.sleep(2)
+          cmd('data get entity @e[type=lemopemodv2:exsangue_veilleur,limit=1] Etat')
+          cmd('data get entity @e[type=lemopemodv2:exsangue_veilleur,limit=1] Pos')
+          time.sleep(12)
+          cmd('data get entity @e[type=lemopemodv2:exsangue_veilleur,limit=1] Etat')
+          cmd('kill @e[type=lemopemodv2:exsangue_veilleur]')
+          # leurs seigneurs, dans les memes enclos ; puis un Vicomte et une noble d'Arkhangrad doivent s'attaquer a vue
+          cmd('kill @e[type=minecraft:vindicator]')
+          cmd('fill 154 199 242 172 199 268 minecraft:stone')
+          cmd('fill 153 200 241 173 212 269 minecraft:barrier hollow')
+          cmd('fill 154 200 242 172 212 268 minecraft:air')
+          seigneurs = ['seigneur_maitre', 'seigneur_duc', 'seigneur_comte', 'seigneur_marquise', 'seigneur_vicomte']
+          for i, v in enumerate(seigneurs):
+              x = 66 + i * 22
+              cmd('summon lemopemodv2:%s %d 200 250' % (v, x + 9))
+              cmd('summon minecraft:vindicator %d 200 256 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["sei%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 9, i))
+          for k in range(3):
+              time.sleep(8)
+              for i, v in enumerate(seigneurs):
+                  cmd('data get entity @e[type=lemopemodv2:' + v + ',limit=1] Health')
+                  cmd('data get entity @e[tag=sei%d,limit=1] Health' % i)
+          for v in seigneurs:
+              cmd('loot spawn 66 201 244 loot lemopemodv2:entities/' + v)
+              cmd('kill @e[type=lemopemodv2:' + v + ']')
+          cmd('kill @e[type=minecraft:vindicator]')
+          cmd('kill @e[type=lemopemodv2:exsangue_rampant]')
+          time.sleep(5)
+          cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"lemopemodv2:medaillon_du_maitre"}}]')
+          cmd('summon lemopemodv2:seigneur_vicomte 75 200 250')
+          cmd('summon lemopemodv2:vampire_ravena 75 200 258')
+          time.sleep(12)
+          cmd('data get entity @e[type=lemopemodv2:seigneur_vicomte,limit=1] Health')
+          cmd('data get entity @e[type=lemopemodv2:vampire_ravena,limit=1] Health')
+          cmd('kill @e[type=lemopemodv2:seigneur_vicomte]')
+          cmd('kill @e[type=lemopemodv2:vampire_ravena]')
+          cmd('time set day')
           # le peuple d'Egypte dans les memes enclos ; dans le septieme, un vivant contre un mort, sans vindicateur
           cmd('kill @e[type=minecraft:vindicator]')
           egypte = ['egypte_garde', 'egypte_pretresse', 'egypte_soldat', 'egypte_gardien', 'egypte_hierophante', 'sphinx_scorpion']

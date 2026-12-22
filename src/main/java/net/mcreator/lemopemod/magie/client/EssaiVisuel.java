@@ -71,12 +71,14 @@ public final class EssaiVisuel {
 			log("essai visuel des attaques");
 			return;
 		}
-		if ("lezards".equals(liste)) {
-			// le peuple des lezards, ses montures et l'hydre
+		if ("lezards".equals(liste) || "grenouilles".equals(liste)) {
+			if ("grenouilles".equals(liste))
+				net.mcreator.lemopemod.grenouille.EssaiGrenouilles.preparer();
+			// les peuples du marais : lezards, montures et hydre, ou grenouilles et libellule
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.lezard.EssaiLezards.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
-			log("essai visuel des lezards");
+			log("essai visuel des " + liste);
 			return;
 		}
 		if ("egypte".equals(liste)) {
@@ -93,6 +95,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel des pandas");
+			return;
+		}
+		if ("geants".equals(liste)) {
+			// les geants vikings et les trolls
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.geants.EssaiGeants.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des geants");
 			return;
 		}
 		if ("plantes".equals(liste)) {
@@ -135,12 +145,37 @@ public final class EssaiVisuel {
 			log("essai visuel des betes");
 			return;
 		}
+		if ("fabuleux".equals(liste)) {
+			// griffon, loup-garou, minotaure et mimique au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiFabuleux.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des creatures de legende");
+			return;
+		}
+		if ("exsangues".equals(liste) || "seigneurs".equals(liste)) {
+			// les vampires Exsangues ou leurs seigneurs : repos, gestes et combats
+			EssaiExsangues.seigneurs = "seigneurs".equals(liste);
+			MinecraftForge.EVENT_BUS.register(EssaiExsangues.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des exsangues");
+			return;
+		}
 		if ("bestiaire".equals(liste)) {
 			// essai des creatures du bestiaire (repos, combat, montures) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiBestiaire.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel du bestiaire");
+			return;
+		}
+		if ("ocean".equals(liste)) {
+			// le lagon, les sirenes et le kraken
+			MinecraftForge.EVENT_BUS.register(EssaiOcean.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de l'ocean");
 			return;
 		}
 		if ("necro".equals(liste)) {

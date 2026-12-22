@@ -27,6 +27,8 @@ import net.minecraft.entity.EntityType;
 
 import java.util.List;
 
+import net.mcreator.lemopemod.exsangue.SeigneurEntity;
+import net.mcreator.lemopemod.exsangue.ExsangueEntity;
 import net.mcreator.lemopemod.bestiaire.BeteBossEntity;
 
 /**
@@ -53,14 +55,17 @@ public class LemopeBossAttaques {
 		// le golem ancien encore endormi en rocher ne vise personne
 		if (e instanceof BeteBossEntity && !((BeteBossEntity) e).pretAuCombat())
 			return;
+		// un veilleur endormi ou en vol, une pleureuse en plein rituel
+		if (e instanceof ExsangueEntity && !((ExsangueEntity) e).pretAuCombat())
+			return;
 		LivingEntity cible = ((MobEntity) e).getAttackTarget();
 		ServerWorld sw = (ServerWorld) e.world;
-		if (cible == null && e.ticksExisted % 20 == 0) {
+		if (cible == null && e.ticksExisted % 20 == 0 && !(e instanceof SeigneurEntity)) {
 			// certains anciens boss ne prennent jamais de cible : on leur donne le joueur le plus proche
 			PlayerEntity proche = sw.getClosestPlayer(e, 16);
 			if (proche != null && !proche.isCreative() && !proche.isSpectator()) {
 				((MobEntity) e).setAttackTarget(proche);
-				cible = proche;
+				cible = ((MobEntity) e).getAttackTarget(); // une bete retenue par son seigneur n'en prend pas
 			}
 		}
 		long t = sw.getGameTime();
@@ -100,6 +105,14 @@ public class LemopeBossAttaques {
 			case "taureau_celeste" :
 			case "golem_ancien" :
 			case "matriarche" :
+			case "exsangue_veilleur" :
+			case "exsangue_pleureuse" :
+			case "seigneur_maitre" :
+			case "seigneur_duc" :
+			case "seigneur_comte" :
+			case "seigneur_vicomte" :
+			case "seigneur_marquise" :
+			case "exsangue_premier_ne" :
 				return true;
 			default :
 				return false;
@@ -151,6 +164,16 @@ public class LemopeBossAttaques {
 			case "golem_ancien" :
 			case "matriarche" :
 				return LemopeBossBestiaire.attaque(nom, e, cible, sw, phase2);
+			case "exsangue_veilleur" :
+			case "exsangue_pleureuse" :
+			case "exsangue_premier_ne" :
+				return LemopeBossExsangues.attaque(nom, e, cible, sw, phase2);
+			case "seigneur_maitre" :
+			case "seigneur_duc" :
+			case "seigneur_comte" :
+			case "seigneur_vicomte" :
+			case "seigneur_marquise" :
+				return LemopeBossSeigneurs.attaque(nom, e, cible, sw, phase2);
 			case "empereurdessquelettes" :
 				if (phase2 && e.getRNG().nextInt(5) == 0) {
 					pluieDeCranes(e, cible, sw, 4);
