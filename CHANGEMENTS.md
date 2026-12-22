@@ -2088,6 +2088,20 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
   Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
 - **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
 
+## Les seigneurs vampires, maîtres des Exsangues (22 décembre)
+
+Cinq vampires gothiques à l'ancienne, rivaux de la cour d'Arkhangrad (ils s'attaquent à vue). La nuit, dans la Valse Macabre et au Lac de
+la Désolation, rares, avec un ou deux Rampants. Clic droit : une révérence et une réplique. Ils n'attaquent jamais un joueur en premier, et
+tant qu'ils sont en paix leurs Exsangues non plus. Frapper le seigneur ou l'une de ses bêtes les lance tous. Le soleil les affaiblit.
+
+- **Le Vicomte** (200 PV) : fente, moulinet, et un coup de chapeau pour réapparaître dans ton dos. Laisse parfois sa **canne-épée** (clic
+  droit : une fente qui transperce).
+- **Le Comte** (240 PV) : s'enfonce dans son ombre et ressort derrière toi, longues griffes, cercles de peste.
+- **Le Duc** (320 PV) : ligne de pals qui jaillit du sol, charge, grand coup de lance, ordre qui renforce ses bêtes.
+- **La Marquise** (220 PV) : baiser qui boit le sang à distance, valse funèbre, charme qui attire.
+- **Boss : le Maître** (900 PV, naît avec le terrain) : piliers de sang, nuée de chauves-souris, disparition, et un regard qu'il ne faut pas
+  croiser. Laisse toujours son **médaillon** (clic droit : tu files jusqu'à 12 blocs, invisible 4 secondes).
+
 ## Les Exsangues, la seconde espèce de vampires (22 décembre)
 
 Des vampires bestiaux, à l'opposé de la cour d'Arkhangrad. Ils vivent dans la Valse Macabre, au Lac de la Désolation et (sauf la Pleureuse

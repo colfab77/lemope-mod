@@ -298,6 +298,35 @@ jobs:
           time.sleep(12)
           cmd('data get entity @e[type=lemopemodv2:exsangue_veilleur,limit=1] Etat')
           cmd('kill @e[type=lemopemodv2:exsangue_veilleur]')
+          # leurs seigneurs, dans les memes enclos ; puis un Vicomte et une noble d'Arkhangrad doivent s'attaquer a vue
+          cmd('kill @e[type=minecraft:vindicator]')
+          cmd('fill 154 199 242 172 199 268 minecraft:stone')
+          cmd('fill 153 200 241 173 212 269 minecraft:barrier hollow')
+          cmd('fill 154 200 242 172 212 268 minecraft:air')
+          seigneurs = ['seigneur_maitre', 'seigneur_duc', 'seigneur_comte', 'seigneur_marquise', 'seigneur_vicomte']
+          for i, v in enumerate(seigneurs):
+              x = 66 + i * 22
+              cmd('summon lemopemodv2:%s %d 200 250' % (v, x + 9))
+              cmd('summon minecraft:vindicator %d 200 256 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["sei%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 9, i))
+          for k in range(3):
+              time.sleep(8)
+              for i, v in enumerate(seigneurs):
+                  cmd('data get entity @e[type=lemopemodv2:' + v + ',limit=1] Health')
+                  cmd('data get entity @e[tag=sei%d,limit=1] Health' % i)
+          for v in seigneurs:
+              cmd('loot spawn 66 201 244 loot lemopemodv2:entities/' + v)
+              cmd('kill @e[type=lemopemodv2:' + v + ']')
+          cmd('kill @e[type=minecraft:vindicator]')
+          cmd('kill @e[type=lemopemodv2:exsangue_rampant]')
+          time.sleep(5)
+          cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"lemopemodv2:medaillon_du_maitre"}}]')
+          cmd('summon lemopemodv2:seigneur_vicomte 75 200 250')
+          cmd('summon lemopemodv2:vampire_ravena 75 200 258')
+          time.sleep(12)
+          cmd('data get entity @e[type=lemopemodv2:seigneur_vicomte,limit=1] Health')
+          cmd('data get entity @e[type=lemopemodv2:vampire_ravena,limit=1] Health')
+          cmd('kill @e[type=lemopemodv2:seigneur_vicomte]')
+          cmd('kill @e[type=lemopemodv2:vampire_ravena]')
           cmd('time set day')
           # le peuple d'Egypte dans les memes enclos ; dans le septieme, un vivant contre un mort, sans vindicateur
           cmd('kill @e[type=minecraft:vindicator]')

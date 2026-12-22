@@ -25,6 +25,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 
+import net.mcreator.lemopemod.exsangue.SeigneurEntity;
 import net.mcreator.lemopemod.bestiaire.BeteBossEntity;
 
 import java.util.Map;
@@ -95,6 +96,8 @@ public class LemopeBoss {
 		BOSS.get("taureau_celeste").musique = "lemopemodv2:boss_bete";
 		BOSS.get("golem_ancien").musique = "lemopemodv2:boss_bete";
 		BOSS.get("matriarche").musique = "lemopemodv2:boss_reine";
+		BOSS.put("seigneur_maitre", new Boss("Le Maître", "Il régnait déjà avant Arkhangrad", null, "entity.wither.ambient"));
+		BOSS.get("seigneur_maitre").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("exsangue_premier_ne").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
 	}
@@ -141,6 +144,9 @@ public class LemopeBoss {
 			return;
 		// le golem ancien se fait passer pour un rocher : pas d'annonce tant qu'il dort
 		if (e instanceof BeteBossEntity && ((BeteBossEntity) e).endormi())
+			return;
+		// le Maitre recoit poliment : pas d'annonce tant qu'il n'a pas de cible
+		if (e instanceof SeigneurEntity && ((SeigneurEntity) e).getAttackTarget() == null)
 			return;
 		if (e.getPersistentData().getBoolean(TAG_INTRO)) {
 			relancerMusique(e, b);

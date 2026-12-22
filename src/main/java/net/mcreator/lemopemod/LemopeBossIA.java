@@ -32,7 +32,7 @@ import java.util.Set;
 @Mod.EventBusSubscriber
 public class LemopeBossIA {
 	private static final Set<String> BOSS = new HashSet<>(Arrays.asList("magesqueletique", "chevalierboss", "geantsquelette", "trexsquelettique",
-			"dragonsquelette", "reinedessquelettes", "empereurdessquelettes", "papillongeantboss", "grandyeti", "fenrir", "taureau_celeste", "golem_ancien", "matriarche", "exsangue_premier_ne"));
+			"dragonsquelette", "reinedessquelettes", "empereurdessquelettes", "papillongeantboss", "grandyeti", "fenrir", "taureau_celeste", "golem_ancien", "matriarche", "exsangue_premier_ne", "seigneur_maitre"));
 	private static final Set<String> VOLANTS = new HashSet<>(Arrays.asList("dragonsquelette", "papillongeantboss", "empereurdessquelettes")); // empereur : combat a distance (LemopeBossMMO)
 	private static final String MAISON = "lemope_ia_maison", MENACE = "lemope_ia_menace", FUREUR = "lemope_ia_fureur";
 	private static final String DERNIER_X = "lemope_ia_x", DERNIER_Z = "lemope_ia_z", COINCE = "lemope_ia_coince";
@@ -53,6 +53,9 @@ public class LemopeBossIA {
 	/** Un serviteur du boss (creature du mod, ni joueur ni invocation du joueur). */
 	private static boolean serviteur(Entity e) {
 		if (!(e instanceof MobEntity) || nom(e).isEmpty() || BOSS.contains(nom(e)))
+			return false;
+		// la cour d'Arkhangrad ne sert personne : elle se bat contre le Maitre
+		if (e instanceof net.mcreator.lemopemod.vampire.VampireNoble)
 			return false;
 		// un compagnon apprivoise (Aetheria...) est du cote du joueur
 		if (e instanceof net.minecraft.entity.passive.TameableEntity && ((net.minecraft.entity.passive.TameableEntity) e).isTamed())
