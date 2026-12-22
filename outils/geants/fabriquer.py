@@ -42,7 +42,7 @@ def main(noms):
         agrandir(m, e)
         haut = max(v[1] for q in geo.world_quads(m) for v in q[0]) / 16
         geo.export_geo(m, W, H, os.path.join(A, 'geo/%s.geo.json' % nom), bounds=(int(haut) + 6, int(haut) + 3))
-        anims.export(anim_geants.toutes(court, e, {b.name for b in m.bones}), os.path.join(A, 'animations/%s.animation.json' % nom))
+        anims.export(anim_geants.toutes(court, e, m), os.path.join(A, 'animations/%s.animation.json' % nom))
         print('%-18s %3d os %4d cubes texture %dx%d, %.1f blocs' % (nom, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H, haut))
 
 

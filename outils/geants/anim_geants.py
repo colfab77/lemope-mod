@@ -6,7 +6,8 @@ Moments ou le coup touche : voir geants/Colosse.java (memes durees).
 """
 import math
 import chemins_geants  # noqa: F401
-from anims import anim
+import geo
+from anims import anim, pose
 from anim_epique import onde
 
 COTES = ('cuisse', 'tibia', 'pied', 'bras', 'avbras', 'main', 'oreille', 'aile')
@@ -137,7 +138,7 @@ def gifle(L, T):
 
 def cri(L):
     c = lambda q: {'torse': (12, 0, 0), 'cou': (12, 0, 0), 'cou2': (12, 0, 0), 'tete': (12, 0, q), 'tete2': (12, 0, -q), 'machoire': (-32, 0, 0), 'machoire2': (-32, 0, 0), 'bras_l': (26, 0, 56), 'avbras_l': (24, 0, 0),
-                   'bras_r': (44, 0, -44), 'avbras_r': (10, 0, 0), 'arme': (10, 0, 30), 'cape': (-14, 0, 0), 'natte': (-14, 0, 0)}
+                   'bras_r': (12, 0, -46), 'avbras_r': (4, 0, 0), 'arme': (4, 0, 58), 'cape': (-14, 0, 0), 'natte': (-14, 0, 0)}
     return coup(L, {0: {}, 0.3: {'torse': (-12, 0, 0), 'cou': (-6, 0, 0), 'cou2': (-6, 0, 0), 'arme': (-6, 0, 0)}, 0.6: c(0), 0.75: c(4), 0.9: c(-4), 1.05: c(4), 1.2: c(-4), 1.35: c(0), L: {}})
 
 
@@ -145,7 +146,8 @@ def mort(sens):
     """Genoux, puis chute : en avant (sens -1) ou sur le dos (sens 1)."""
     h = {'cuisse_l': (40, 0, 4), 'tibia_l': (-78, 0, 0), 'cuisse_r': (40, 0, -4), 'tibia_r': (-78, 0, 0), 'pied_l': (30, 0, 0), 'pied_r': (30, 0, 0)}
     f = {'cuisse_l': (4, 0, 8), 'cuisse_r': (4, 0, -8), 'tibia_l': (-8, 0, 0), 'tibia_r': (-14, 0, 0), 'pied_l': (-30, 0, 0), 'pied_r': (-30, 0, 0)}
-    b = {'bras_l': (30, 0, 60), 'bras_r': (30, 0, -60), 'avbras_l': (-10, 0, 0), 'avbras_r': (-20, 0, 0)}
+    x = -14 if sens > 0 else 26
+    b = {'bras_l': (x, 0, 60), 'bras_r': (x, 0, -60), 'avbras_l': (-10, 0, 0), 'avbras_r': (-20, 0, 0)}
     tomb = dict(f, **dict(b, **{'root': (sens * 86, 0, 0), '+root': (0, 9, -sens * 30), 'cou': (-sens * 10, 0, 0), 'tete': (0, 24, 0), 'tete2': (0, -20, 0), 'machoire': (-14, 0, 0), 'machoire2': (-18, 0, 0),
                                 'arme': (sens * 86 - 4, 0, -36), 'cape': (sens * 3, 0, 0)}))
     return coup(2.2, {0: {}, 0.5: dict(h, **{'+root': (0, -11, 0), 'torse': (-14, 0, 0), 'cou': (-14, 0, 0), 'cou2': (-14, 0, 0), 'machoire': (-22, 0, 0), 'machoire2': (-22, 0, 0), 'arme': (0, 0, -6)}),
@@ -153,10 +155,23 @@ def mort(sens):
                       1.5: tomb, 2.2: tomb})
 
 
-def toutes(nom, e, os_presents):
+def au_sol(m, A):
+    """Cale la chute pour que le corps repose par terre, ni enfonce ni flottant."""
+    for t, v in A['bones']['root']['position'].items():
+        if float(t) > 0:
+            P = pose(A, float(t))
+            corps = [c for b in m.bones if b.name.rstrip('_lr') in ('torse', 'bassin', 'tete', 'tibia', 'cuisse', 'pied') for c in b.cubes]
+            garde = {id(c) for c in corps}
+            y = sorted(min(q[1] for q in v3) for v3, _, c in geo.world_quads(m, P) if id(c) in garde)
+            if y:                                                     # vide tant que les textures ne sont pas rangees
+                v['vector'][1] = round(v['vector'][1] - y[len(y) // 50], 2)
+
+
+def toutes(nom, e, m):
     troll = nom in ('mousse', 'deux', 'marais')
     lourd = {'jarl': 1.2, 'guerriere': 0.8, 'berserker': 1.1, 'mousse': 1.3, 'deux': 1.6, 'marais': 0.8}[nom]
     L = {'jarl': 1.7, 'guerriere': 1.45, 'berserker': 1.45, 'mousse': 1.6, 'deux': 2.0, 'marais': 1.1}[nom]
+    os_presents = {b.name for b in m.bones}
     A = {}
     respire = {
         'torse': {'rot': onde(8, (0, 0, 0), (1.3, 0, 0), cycles=2, n=16)},
@@ -186,14 +201,15 @@ def toutes(nom, e, os_presents):
         A['estoc'] = a(1.1, False, estoc(1.1, 0.5), e)
         A['garde'] = a(2.0, True, dict(pas(2.0, 14, 0, -6, 0.6), **dict(accessoires(2.0, 0.8, 1, 4), bras={'rot': (28, 0, -10), 'rot_r': (-8, 0, 0)}, avbras={'rot': (-10, 0, 0), 'rot_r': (6, 0, 0)}, arme={'rot': (-22, 0, 0)})), e)
     if troll:                                                         # la statue : une grimace figee, tournee vers le ciel
-        fige = coup(1.0, {0: {'torse': (6, 0, 0), 'cou': (10, 12, 0), 'cou2': (8, -14, 0), 'machoire': (-20, 0, 0), 'machoire2': (-20, 0, 0), 'bras_l': (56, 0, 30), 'avbras_l': (54, 0, 0), 'arme': (-4, 0, 0),
+        fige = coup(1.0, {0: {'torse': (6, 0, 0), 'cou': (10, 12, 0), 'cou2': (8, -14, 0), 'machoire': (-20, 0, 0), 'machoire2': (-20, 0, 0), 'bras_l': (40, 0, 46), 'avbras_l': (24, 0, 0), 'arme': (-4, 0, 0),
                               'cuisse_l': (6, 0, 0), 'queue': (10, 10, 0)}})
         A['pierre'] = a(1.0, True, fige, e)
     if nom == 'marais':                                               # la main tendue, il fait tinter sa lanterne
         A['peage'] = a(2.4, True, dict({
             'torse': {'rot': (-8, 0, 0)}, 'cou': {'rot': onde(2.4, (6, 0, 0), (0, 4, 0))}, 'tete': {'rot': onde(2.4, (0, 0, 8), (2, 0, 3), 0.2)}, 'machoire': {'rot': onde(2.4, (-8, 0, 0), (7, 0, 0), cycles=3, n=24)},
-            'bras': {'rot': onde(2.4, (54, 0, 4), (3, 0, 0), cycles=2, n=16), 'rot_r': (0, 0, 0)}, 'avbras': {'rot': (4, 0, 0), 'rot_r': (0, 0, 0)}, 'main': {'rot': onde(2.4, (30, 0, -70), (8, 0, 0), 0.2, cycles=2, n=16), 'rot_r': (0, 0, 0)},
+            'bras': {'rot': onde(2.4, (52, 0, 40), (3, 0, 0), cycles=2, n=16), 'rot_r': (0, 0, 0)}, 'avbras': {'rot': (-6, 0, 0), 'rot_r': (0, 0, 0)}, 'main': {'rot': onde(2.4, (20, 0, -20), (8, 0, 0), 0.2, cycles=2, n=16), 'rot_r': (0, 0, 0)},
             'arme': {'rot': (8, 0, 0)}}, **accessoires(2.4, 1.4, 1)), e)
     for d in A.values():                                              # seulement les os que ce modele possede
         d['bones'] = {k: v for k, v in d['bones'].items() if k in os_presents}
+    au_sol(m, A['death'])
     return A
