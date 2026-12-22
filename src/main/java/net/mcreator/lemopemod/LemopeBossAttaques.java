@@ -27,6 +27,8 @@ import net.minecraft.entity.EntityType;
 
 import java.util.List;
 
+import net.mcreator.lemopemod.bestiaire.BeteBossEntity;
+
 /**
  * Attaques speciales des gros boss : chaque boss a ses propres coups, avec visuels et sons.
  * Les attaques reviennent plus vite en deuxieme phase (mi-vie).
@@ -47,6 +49,9 @@ public class LemopeBossAttaques {
 		String nom = id.getPath();
 		// le dragon a son propre combat : dragon/DragonBossIA
 		if (!estBoss(nom) || !e.isAlive())
+			return;
+		// le golem ancien encore endormi en rocher ne vise personne
+		if (e instanceof BeteBossEntity && !((BeteBossEntity) e).pretAuCombat())
 			return;
 		LivingEntity cible = ((MobEntity) e).getAttackTarget();
 		ServerWorld sw = (ServerWorld) e.world;
@@ -90,6 +95,11 @@ public class LemopeBossAttaques {
 			case "reinedessquelettes" :
 			case "empereurdessquelettes" :
 			case "grandyeti" :
+			case "fenrir" :
+			case "decharne" :
+			case "taureau_celeste" :
+			case "golem_ancien" :
+			case "matriarche" :
 				return true;
 			default :
 				return false;
@@ -135,6 +145,12 @@ public class LemopeBossAttaques {
 				return LemopeBossMMO.reine(e, cible, sw, phase2);
 			case "grandyeti" :
 				return LemopeBossYeti.attaque(e, cible, sw, phase2);
+			case "fenrir" :
+			case "decharne" :
+			case "taureau_celeste" :
+			case "golem_ancien" :
+			case "matriarche" :
+				return LemopeBossBestiaire.attaque(nom, e, cible, sw, phase2);
 			case "empereurdessquelettes" :
 				if (phase2 && e.getRNG().nextInt(5) == 0) {
 					pluieDeCranes(e, cible, sw, 4);

@@ -6,15 +6,14 @@ from geo import Model
 from formes_epique import P, plume, chaine
 
 
-def corne(m, b, s):
+def corne(m, b, s, K=0.76):
     """Spirale carree dans le plan du flanc ; section qui diminue vers le coeur."""
     pts = [(-1, 19), (-1, 38), (-22, 38), (-22, 16.5), (-6.8, 16.5), (-6.8, 32), (-16, 32), (-16, 23), (-11.4, 23)]
     ep = [7.4, 7.2, 6.8, 6.2, 5.6, 5.0, 4.4, 3.8]
-    K = 0.76                                                              # taille de la spirale
     pts = [(-9 + (z + 11.5) * K, 27.5 + (y - 27) * K) for z, y in pts]
-    ep = [e * 0.78 for e in ep]
+    ep = [e * (K + 0.02) for e in ep]
     x = 18.8
-    m.segment(b, P(s, 12, 31, -1), [s, 0, 0], 6, 7, 7, 'e_laque_sombre')
+    m.segment(b, P(s, 12, 27.5 + 4.6 * K, -9 + 10.5 * K), [s, 0, 0], 6, 9 * K, 9 * K, 'e_laque_sombre')
     for k, ((z0, y0), (z1, y1)) in enumerate(zip(pts, pts[1:])):
         e = ep[k]
         dz, dy = z1 - z0, y1 - y0
@@ -28,8 +27,9 @@ def corne(m, b, s):
     m.cube(b, [s * x - 2.4, 23.4, -10.6], [4.8, 3.2, 3.2], 'e_lueur')
 
 
-def build(tondu=False):
-    m = Model('abominotouffe_tondu' if tondu else 'abominotouffe')
+def build(tondu=False, bebe=False):
+    """bebe : le petit compagnon, yeux plus grands, petites cornes, ni defenses ni givre."""
+    m = Model('abominotouffepet' if bebe else 'abominotouffe_tondu' if tondu else 'abominotouffe')
     m.bone('all', None, [0, 0, 0])
     b = 'body'
     m.bone(b, 'all', [0, 0, 0])
@@ -43,6 +43,10 @@ def build(tondu=False):
         m.cube(b, [s * 8 - 3.0, 26, F - 0.7], [6.0, 2.4, 1.2], 'e_vide')
         m.cube(b, [s * 8 - 1.2, 22.6, F - 0.7], [2.4, 3.6, 1.2], 'e_vide')
         m.cube(b, [s * 8 - 0.7, 26.4, F - 1.0], [1.4, 1.4, 0.6], 'e_lueur')
+        if bebe:
+            m.cube(b, [s * 8 - 3.6, 22.0, F - 0.8], [7.2, 6.8, 1.2], 'e_vide')
+            m.cube(b, [s * 8 - 0.2, 25.4, F - 1.1], [2.4, 2.4, 0.6], 'e_lueur')
+            continue
         m.horn(b, P(s, 4.0, 13.0, F - 1.0), [s * 0.12, 1, -0.2], 4.4, 1.9, 'e_ivoire_dent', parts=2)       # petites defenses
     m.cube(b, [-5.4, 12.6, F - 0.8], [10.8, 4.4, 1.4], 'e_vide')
     m.cube(b, [-3.6, 17.0, F - 0.8], [7.2, 1.8, 1.4], 'e_vide')
@@ -50,11 +54,12 @@ def build(tondu=False):
     m.cube(b, [-2.6, 20.2, F - 1.4], [5.2, 1.8, 1.6], 'e_peau_rose')                           # truffe
     for s in (1, -1):
         m.mirror_group('co')
-        corne(m, b, s)
+        corne(m, b, s, 0.5 if bebe else 0.76)
         # cordon rouge et grelot d'or pendus a la corne
-        m.segment(b, P(s, 18.8, 17.4, -15), [0, -1, 0], 4, 0.8, 0.8, 'e_laque')
-        m.cube(b, [s * 18.8 - 1.9, 10.2, -16.9], [3.8, 3.8, 3.8], 'e_or')
-        m.cube(b, [s * 18.8 - 0.5, 9.8, -17.2], [1, 2, 4.4], 'e_vide')
+        if not bebe:
+            m.segment(b, P(s, 18.8, 17.4, -15), [0, -1, 0], 4, 0.8, 0.8, 'e_laque')
+            m.cube(b, [s * 18.8 - 1.9, 10.2, -16.9], [3.8, 3.8, 3.8], 'e_or')
+            m.cube(b, [s * 18.8 - 0.5, 9.8, -17.2], [1, 2, 4.4], 'e_vide')
         m.mirror_group(None)
     if not tondu:
         # toison en couches : trois rangs de meches sur les flancs, l'arriere et sous le menton
@@ -80,7 +85,7 @@ def build(tondu=False):
             for k in range(4):
                 x = (k - 1.5) * 6.6
                 plume(m, b, [x, 35.0, -13 + r * 8 + (k % 2) * 3], [x * 0.03, 0.5, 1], 9.0, 7.4, 'e_meche_laine')
-        for (x, y, z, d, l, e) in ((-4, 34, 2, (-.3, 1, .1), 11, 3.6), (0, 34, 5, (.2, 1, .3), 14, 4.2), (4.4, 34, 1, (.5, 1, -.1), 8, 3.0),
+        for (x, y, z, d, l, e) in () if bebe else ((-4, 34, 2, (-.3, 1, .1), 11, 3.6), (0, 34, 5, (.2, 1, .3), 14, 4.2), (4.4, 34, 1, (.5, 1, -.1), 8, 3.0),
                                    (-1, 34, 11, (-.1, 1, .7), 9, 3.2), (7, 33, 9, (.8, 1, .5), 6.4, 2.6)):    # givre sur le dos
             m.horn(b, [x, y, z], d, l, e, 'e_glace', parts=3)
     else:

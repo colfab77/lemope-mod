@@ -79,6 +79,22 @@ public final class EssaiVisuel {
 			log("essai visuel de noel");
 			return;
 		}
+		if ("betes".equals(liste)) {
+			// essai des grandes betes epiques au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiBetes.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des betes");
+			return;
+		}
+		if ("bestiaire".equals(liste)) {
+			// essai des creatures du bestiaire (repos, combat, montures) au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiBestiaire.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du bestiaire");
+			return;
+		}
 		if ("necro".equals(liste)) {
 			// la forge de nécromancie : ses formes, ses effets et son écran
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.sort.forge.client.EssaiNecro.class);

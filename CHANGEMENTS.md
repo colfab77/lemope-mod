@@ -1883,10 +1883,11 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 - **Loup à corne** : grand loup des neiges (dos à 2,6 blocs), 40 PV et 6 de dégâts, galope quand il chasse, se couche quand on lui
   dit de rester. Cinq pelages (neige, argent, crème, nuit, aurore rare). Meutes de 2 ou 3 au lieu de 4.
 - **Volf** : même famille, bien plus gros, cornes, chaînes brisées et plumes vers l'arrière. Il devient un boss de zone :
-  300 PV, 14 de dégâts, barre de vie. Cinq pelages, dont un rare.
+  300 PV, 14 de dégâts, barre de vie. Cinq pelages, dont un rare. Butin : 6 à 12 givrelithes, des plumes, des bouts
+  de chaîne, et des diamants ou des émeraudes.
 - **Hippo des sables** : colosse de 9 blocs de long, 150 PV, 12 de dégâts, solitaire. Au calme sur du sable il s'enfouit : on ne
   voit que ses yeux, ses cornes et la ruine de son dos. À moins de 7 blocs il jaillit et projette le joueur en l'air.
-- **Abominotouffe** : modèle d'origine embelli et agrandi (environ 3 blocs), version tondue avec un motif peint. 30 PV.
+- **Abominotouffe** : modèle d'origine embelli et agrandi (environ 3 blocs), version tondue avec un motif peint. 30 PV. Le petit compagnon a le même style, en bébé.
 - Modèles, textures, lueurs et animations : `outils/epique/fabriquer.py betes`. Rendu commun : `nord/EpiqueRendu.java`.
 
 ## Cinq grands serpents (22 décembre)
@@ -1974,6 +1975,18 @@ le guide. Modèles et animations : `outils/lezards/`, code : paquet `lezard/`.
   - Clic droit sur elle : la fenêtre de ta cité.
   - Si elle disparaît, un clic droit sur l'hôtel de ville la fait revenir. Si l'hôtel de ville est cassé, elle s'en va.
   - On ne peut pas la blesser (sauf en créatif). Œuf dans l'onglet de la Grande Guilde.
+
+## Le bestiaire : sept nouvelles créatures (22 décembre)
+Toutes vivent dans la dimension du mod. Les boss naissent avec le terrain, dans les zones **jamais explorées** ; sinon, œufs dans l'onglet des créatures.
+- **Fenrir** (boss, 650 PV, Givrelame) : crocs, griffes, souffle de givre, bond, ruée. Son hurlement affaiblit et appelle la meute.
+- **Le Décharné** (180 PV, Mont Blizzard et Vallée du Blizzard, la nuit) : il s'enfonce dans la neige et ressort dans ton dos. Il craint le feu.
+- **Le Taureau Céleste** (boss, 700 PV, Désert de Braises Blanches) : foudre, bourrasque, piqué. Si sa charge finit dans un mur, il est sonné 3 secondes.
+- **Le Golem Ancien** (boss, 800 PV, 7 blocs, pierre ou sable) : il dort en rocher et se réveille quand on l'approche ou qu'on le frappe. La pioche le blesse mieux.
+  - Il laisse son **cœur** : posé au sol, il devient un golem à toi en 30 minutes (la pierre et les minerais l'aident). Adulte, on monte sur ses épaules ; ses sauts ébranlent le sol.
+- **La Matriarche** (boss, 550 PV, trois robes selon le lieu) : venin, toiles, bonds, couvée d'araignées.
+  - Elle laisse son **œuf** : l'araignée grandit en 20 minutes (la viande l'aide). Sellée, elle grimpe aux murs et ne craint pas les chutes.
+- **Hippocampe** (lacs et rivières, trois robes) : il s'apprivoise avec des algues, puis se selle. Son cavalier respire et voit sous l'eau.
+- **Flakes** refaits (modèle et comportement) : ils ont quitté la neige pour la forêt des pétales. Ils fuient, se cachent sous leur chapeau, suivent leur chef, cultivent, et ne pensent qu'aux pommes.
 
 ## Quatre dragons à pattes (22 décembre)
 

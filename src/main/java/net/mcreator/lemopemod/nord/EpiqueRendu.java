@@ -28,6 +28,7 @@ import net.mcreator.lemopemod.entity.PolarpuffleEntity;
 import net.mcreator.lemopemod.entity.LouplicornEntity;
 import net.mcreator.lemopemod.entity.HippodesableEntity;
 import net.mcreator.lemopemod.entity.EscargotpolaireEntity;
+import net.mcreator.lemopemod.entity.AbominotouffepetEntity;
 import net.mcreator.lemopemod.entity.AbominotouffebEntity;
 import net.mcreator.lemopemod.entity.AbominotouffeaEntity;
 
@@ -167,6 +168,8 @@ public class EpiqueRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 					m -> new EpiqueRendu<AbominotouffeaEntity.CustomEntity>(m, "abominotouffe_tondu", 1.3F, 0.0F, e -> ""));
 			RenderingRegistry.registerEntityRenderingHandler(AbominotouffebEntity.entity,
 					m -> new EpiqueRendu<AbominotouffebEntity.CustomEntity>(m, "abominotouffe", 1.4F, 0.0F, e -> ""));
+			RenderingRegistry.registerEntityRenderingHandler(AbominotouffepetEntity.entity,
+					m -> new EpiqueRendu<AbominotouffepetEntity.CustomEntity>(m, "abominotouffepet", 0.6F, 0.0F, e -> ""));
 		}
 	}
 }

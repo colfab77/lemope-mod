@@ -118,10 +118,10 @@ jobs:
           cmd('execute if entity @e[type=lemopemodv2:minisquelettefermier]')
           cmd('execute if entity @e[type=lemopemodv2:totem_fermier]')
           # les grandes betes epiques vivent quelques secondes dans une zone chargee
-          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix', 'louplicorn', 'volf', 'hippodesable', 'abominotouffea', 'abominotouffeb']:
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix', 'louplicorn', 'volf', 'hippodesable', 'abominotouffea', 'abominotouffeb', 'abominotouffepet']:
               cmd('summon lemopemodv2:' + b + ' 30 202 30')
           time.sleep(6)
-          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix', 'louplicorn', 'volf', 'hippodesable', 'abominotouffea', 'abominotouffeb']:
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix', 'louplicorn', 'volf', 'hippodesable', 'abominotouffea', 'abominotouffeb', 'abominotouffepet']:
               cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Health')
               cmd('kill @e[type=lemopemodv2:' + b + ']')
           # l'hippo des sables, au calme sur du sable, doit s'enfouir (Enfoui: 1b), puis jaillir quand on le frappe
@@ -152,6 +152,41 @@ jobs:
               cmd('data get entity @e[tag=cobaye%d,limit=1] Health' % i)
           for sp in serpents:
               cmd('kill @e[type=lemopemodv2:' + sp + ']')
+          # le bestiaire : chaque bete dans son enclos avec un vindicateur « Johnny » ; elle doit riposter (le golem se reveille quand on le frappe)
+          betes = ['fenrir', 'decharne', 'taureau_celeste', 'golem_ancien', 'matriarche']
+          for i, b in enumerate(betes):
+              x = 66 + i * 18
+              cmd('fill %d 200 65 %d 208 78 minecraft:air' % (x, x + 12))
+              cmd('summon lemopemodv2:%s %d 200 70' % (b, x + 4))
+              cmd('summon minecraft:vindicator %d 200 74 {Johnny:1b,PersistenceRequired:1b,Tags:["gibier%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 9, i))
+          time.sleep(20)
+          for i, b in enumerate(betes):
+              cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Health')
+              cmd('data get entity @e[tag=gibier%d,limit=1] Health' % i)
+              cmd('loot spawn 66 201 66 loot lemopemodv2:entities/' + b)
+              cmd('kill @e[type=lemopemodv2:' + b + ']')
+          time.sleep(5)
+          for o in ['oeuf_matriarche', 'coeur_golem_sable', 'coeur_golem']:
+              cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"lemopemodv2:' + o + '"}}]')
+          cmd('kill @e[type=minecraft:vindicator]')
+          # montures (adultes puis en oeuf) et hippocampe dans l'eau ; le chef des Flakes doit appeler sa bande
+          cmd('fill 102 199 65 114 199 78 minecraft:stone')
+          cmd('fill 103 200 66 113 205 77 minecraft:water')
+          cmd('summon lemopemodv2:hippocampe 108 201 71')
+          cmd('fill 66 199 65 96 199 78 minecraft:grass_block')
+          cmd('summon lemopemodv2:araignee_monture 70 200 70')
+          cmd('summon lemopemodv2:araignee_monture 74 200 70 {Croissance:0.1f,Age:2400}')
+          cmd('summon lemopemodv2:golem_monture 88 200 70')
+          cmd('summon lemopemodv2:golem_monture 92 200 74 {Croissance:0.1f,Age:3600}')
+          cmd('summon lemopemodv2:roiflake 70 200 74')
+          cmd('summon minecraft:item 72 200 74 {Item:{id:"minecraft:apple",Count:3b}}')
+          time.sleep(15)
+          for m in ['hippocampe', 'araignee_monture', 'golem_monture', 'roiflake', 'villageoisflake']:
+              cmd('execute if entity @e[type=lemopemodv2:' + m + ']')
+          cmd('execute as @e[type=lemopemodv2:araignee_monture] run data get entity @s Age')
+          cmd('data get entity @e[type=lemopemodv2:hippocampe,limit=1] Pos')
+          for m in ['hippocampe', 'araignee_monture', 'golem_monture', 'roiflake', 'villageoisflake']:
+              cmd('kill @e[type=lemopemodv2:' + m + ']')
           # les quatre dragons a pattes : meme epreuve, un vindicateur « Johnny » contre chacun
           for c in ['forceload add 64 96 175 127']:
               cmd(c)
