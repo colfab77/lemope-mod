@@ -20,7 +20,7 @@ public final class FeuillesRendu {
 
 	/** regard : l'os qui suit le regard. */
 	private static <E extends RatTribuEntity> void rang(EntityType<E> t, String nom, float ombre, String regard) {
-		RenderingRegistry.registerEntityRenderingHandler(t, m -> new LezardRendu<E>(m, "feuilles", nom, nom, 1, RatTribuEntity::getVariante, ombre, regard));
+		RenderingRegistry.registerEntityRenderingHandler(t, m -> new LezardRendu<E>(m, "feuilles", nom, nom, 1, RatTribuEntity::getVariante, ombre, new String[]{regard}));
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
