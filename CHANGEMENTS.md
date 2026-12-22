@@ -2287,3 +2287,10 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - Trop frappé de près, il crache son encre, te repousse et s'enfuit au fond.
 - Sa zone touchable a la taille de son corps (19 blocs de haut au lieu de 13) : les flèches ne passent plus au-dessus de lui.
 - Son fouet et ses bras atteignent les nageurs de la surface, et ses coups bousculent aussi ta monture (hippocampe).
+
+## Crashs pendant la création du terrain (22 décembre)
+- **Pics du lagon des sirènes** : quand le sommet d'un pic tombait juste au niveau du fond, le calcul donnait un pic infini et le jeu
+  plantait. Un pic fait maintenant toujours au moins 3 blocs de haut.
+- **Plantes carnivores et Colosse saguaro** : en cherchant un sol plat, ils regardaient parfois le morceau de terrain voisin, pas encore
+  créé, et le jeu plantait. Ils ne regardent plus que le leur.
+- **Nouvel essai automatique** « terrain » : un vrai serveur crée du terrain dans tous les biomes de la dimension.
