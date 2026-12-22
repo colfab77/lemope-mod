@@ -46,16 +46,13 @@ def case(ic, t=92):
 def planche_armure(sortie):
     m, tout, pos, img = G.construire()
     H, L = 620, 430
-    out = Image.new('RGB', (330 + 4 * L, 60 + H + 190), FOND)
+    out = Image.new('RGB', (4 * L, 60 + H + 190), FOND)
     d = ImageDraw.Draw(out)
     d.text((14, 12), 'Armure de givrelithe', fill=TITRE, font=A.police(32))
-    q, im = A.armure('GivrelithearmureArmorItem')
-    out.paste(render(q, im, (310, H), 35, 8, bg=A.fond_clair(310, H))[0], (0, 60))
-    d.text((12, 70), 'Avant', fill=TITRE, font=A.police(22))
     q = G.F.quads(tout, pos, 0) + A.mannequin(1)
-    for k, (yaw, pit, nom) in enumerate([(0, 6, 'Après : face'), (35, 8, 'trois quarts'), (145, 12, 'dos, trois quarts'), (180, 6, 'dos')]):
-        out.paste(render(q, [img, GRIS], (L, H), yaw, pit, bg=A.fond_clair(L, H))[0], (330 + k * L, 60))
-        d.text((342 + k * L, 70), nom, fill=TITRE, font=A.police(22))
+    for k, (yaw, pit, nom) in enumerate([(0, 6, 'face'), (35, 8, 'trois quarts'), (145, 12, 'dos, trois quarts'), (180, 6, 'dos')]):
+        out.paste(render(q, [img, GRIS], (L, H), yaw, pit, bg=A.fond_clair(L, H))[0], (k * L, 60))
+        d.text((12 + k * L, 70), nom, fill=TITRE, font=A.police(22))
     y = 60 + H + 20
     d.text((14, y), 'Dans l\'inventaire', fill=TITRE, font=A.police(20))
     for k, ic in enumerate(icones_armure().values()):
@@ -78,7 +75,7 @@ def planche_oricron(sortie):
     d.text((14, 12), 'Armes et minerai d\'Oricron', fill=TITRE, font=A.police(32))
     for r, (item, nom) in enumerate([('lame_oricron', 'Lame'), ('lanceoricron', 'Lance')]):
         y = 60 + r * (H + 10)
-        q, im = A.modele_json('item/' + item)
+        q, im = A.modele_json('item/' + item + '_ancien')
         out.paste(render(couchee(q), im, (390, H), 0, 0, bg=A.fond_clair(390, H))[0], (0, y))
         d.text((12, y + 8), nom + ', avant', fill=TITRE, font=A.police(20))
         mod, tex = W.construire(item)

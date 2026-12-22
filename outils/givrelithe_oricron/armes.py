@@ -15,10 +15,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', 'armes_armures'))
 from peinture import ASSETS, bruit, fbm, melange  # noqa: E402
 
-RES = 2     # cases par unite de modele
-FIN = 2     # pixels de texture par case
 Z0 = -16.0  # limites d'un modele JSON : -16 a 32
-NZ, NX = 96, 64   # 48 x 32 unites
+LZ, LX = 48, 32
 TAILLE = 256
 
 ROUGE_FOND, ROUGE, ROUGE_VIF = (44, 8, 16), (128, 22, 30), (226, 66, 50)
@@ -28,8 +26,11 @@ NOIR, NOIR_CLAIR = (24, 20, 26), (64, 54, 62)
 
 
 class Arme:
-    def __init__(self, axe):
-        self.axe = axe
+    def __init__(self, axe, res=2):
+        """res : cases par unite de modele (la texture garde 4 pixels par unite)."""
+        self.axe, self.res, self.fin = axe, res, 4 // res
+        self.nz, self.nx = LZ * res, LX * res
+        NZ, NX = self.nz, self.nx
         self.h = np.zeros((NZ, NX))
         self.mat = np.full((NZ, NX), '', object)
         self.dist = np.zeros((NZ, NX))
@@ -37,6 +38,7 @@ class Arme:
     def forme(self, pts, epaisseur, mat, sym=True):
         """Polygone (x mesure depuis l'axe, z) ; sym : ajoute son reflet."""
         s = 8
+        NZ, NX, RES = self.nz, self.nx, self.res
         img = Image.new('L', (NX * s, NZ * s), 0)
         d = ImageDraw.Draw(img)
         for sg in ((1, -1) if sym else (1,)):
@@ -55,6 +57,7 @@ class Arme:
 
     # ------------------------------------------------------------ modele
     def elements(self, y=1.0):
+        NZ, NX = self.nz, self.nx
         out = []
         niveaux = sorted(set(self.h[self.h > 0].ravel()))
         for e in niveaux:
@@ -77,6 +80,7 @@ class Arme:
         return out
 
     def boite(self, i, i2, j, j2, y, e):
+        NX, RES, FIN = self.nx, self.res, self.fin
         x1, x2 = self.axe + (i - NX / 2) / RES, self.axe + (i2 - NX / 2) / RES
         z1, z2 = Z0 + j / RES, Z0 + j2 / RES
         u = 16.0 * FIN / TAILLE
@@ -91,6 +95,7 @@ class Arme:
 
     # ------------------------------------------------------------ peinture
     def image(self):
+        NZ, NX, RES, FIN = self.nz, self.nx, self.res, self.fin
         img = np.zeros((TAILLE, TAILLE, 4), np.uint8)
         H, W = NZ * FIN, NX * FIN
         jj, ii = np.mgrid[0:H, 0:W]
@@ -187,26 +192,26 @@ def lame():
 
 
 def lance():
-    a = Arme(8.34)
-    a.forme(rect(0, 0.5, -1, 31), 1.0, 'fer')
+    """Longue et fine : le fer fait un tiers de la longueur, la hampe le reste."""
+    a = Arme(8.34, 4)
+    a.forme(rect(0, 0.3, -1, 31), 0.6, 'fer')
     # fer de lance : feuille rouge, ailes et crochets
-    a.forme([(0, -16), (0.6, -14), (1.6, -10.8), (2.3, -7.8), (1.9, -5), (1.1, -2.6), (1.1, 0), (0, 0)], 0.5, 'lame')
-    a.forme([(0.8, -4.0), (2.6, -3.6), (4.0, -5.4), (4.4, -8.2), (5.1, -5.0), (4.4, -2.0), (2.6, -0.2), (0.8, 0.4)], 0.6, 'lame')
-    a.forme([(1.0, -0.4), (2.6, 0.4), (3.4, 2.8), (2.0, 1.8), (0.8, 1.6)], 0.6, 'rouge')
+    a.forme([(0, -16), (0.35, -14.4), (0.9, -11.4), (1.4, -8.6), (1.2, -6), (0.75, -3.4), (0.75, -1), (0, -1)], 0.35, 'lame')
+    a.forme([(0.5, -4.6), (1.6, -4.4), (2.3, -5.8), (2.5, -8.0), (3.0, -5.4), (2.6, -3.0), (1.6, -1.6), (0.5, -1.2)], 0.4, 'lame')
+    a.forme([(0.6, -1.6), (1.5, -1.0), (2.0, 0.8), (1.2, 0.2), (0.5, 0)], 0.4, 'rouge')
     # ame d'ivoire en Y (le dessin d'origine) et gorge d'emeraude
-    a.forme([(0, -12), (0.7, -9.5), (1.0, -7), (0.8, -3.4), (1.6, -1.6), (2.6, -2.2), (3.4, -4.2), (3.6, -3.0), (2.6, -0.6), (1.2, 0.4), (0, 1.2)], 1.0, 'ivoire')
-    a.forme([(0, -9.2), (0.5, -7.6), (0.5, -4.2), (0, -3.6)], 1.0, 'coeur')
-    a.forme([(0, -2.8), (1.0, -1.2), (0, 0.4)], 1.8, 'emeraude')
+    a.forme([(0, -12.6), (0.5, -10), (0.75, -7.6), (0.6, -4.6), (1.0, -3), (1.6, -3.4), (2.0, -4.8), (2.2, -3.9), (1.6, -1.9), (0.8, -1.1), (0, -0.4)], 0.65, 'ivoire')
+    a.forme([(0, -9.8), (0.5, -8.4), (0.5, -5.2), (0, -4.6)], 0.65, 'coeur')
+    a.forme([(0, -4.0), (0.8, -2.7), (0, -1.4)], 1.1, 'emeraude')
     # douille, crin rouge, bagues
-    a.forme(rect(0, 1.0, 1, 3.5), 1.5, 'rouge')
-    a.forme([(0, 3.4), (1.6, 3.4), (2.0, 5.5), (1.6, 8.4), (1.0, 7.4), (0.5, 9.0), (0, 8.0)], 1.4, 'crin')
-    a.forme(rect(0, 1.0, 1, 1.5), 1.8, 'ivoire')
-    a.forme(rect(0, 1.0, 3, 3.5), 1.8, 'ivoire')
-    a.forme(rect(0, 0.75, 11, 19), 1.25, 'cuir')
-    for z in (10.5, 14.5, 19, 24.5):
-        a.forme(rect(0, 1.0, z, z + 0.5), 1.5, 'ivoire')
-    a.forme([(0, 26.5), (1.0, 26.5), (1.6, 28), (0.7, 29.5), (0.5, 32), (0, 32)], 1.4, 'ivoire')
-    a.forme([(0, 27), (0.6, 28), (0, 29)], 1.7, 'emeraude')
+    a.forme(rect(0, 0.55, -0.6, 1.6), 0.95, 'rouge')
+    a.forme([(0, 1.5), (0.9, 1.5), (1.15, 3.0), (0.9, 5.2), (0.6, 4.6), (0.3, 5.8), (0, 5.2)], 0.95, 'crin')
+    a.forme(rect(0, 0.6, -0.5, -0.25), 1.15, 'ivoire')
+    a.forme(rect(0, 0.6, 1.25, 1.75), 1.15, 'ivoire')
+    a.forme(rect(0, 0.45, 7, 14), 0.8, 'cuir')
+    for z in (6.75, 10.25, 14, 19.5, 20.25, 25):
+        a.forme(rect(0, 0.6, z, z + 0.5), 1.0, 'ivoire')
+    a.forme([(0, 27.2), (0.6, 27.2), (0.95, 28.2), (0.5, 29.4), (0.3, 32), (0, 32)], 0.9, 'ivoire')
     return a
 
 
@@ -215,18 +220,18 @@ ARMES = {'lame_oricron': (lame, 'lame_oricron', 'texture_lame_oricron'),
 
 
 def tenue(display):
-    """Lance en main : agrandie dans la longueur plutot que dans la largeur."""
+    """Lance en main : agrandie dans la longueur (4,5 blocs au lieu de 3,2)."""
     d = json.loads(json.dumps(display))
     for v in d.values():
         if v.get('scale') == [1.5, 1.9, 1.3]:
-            v['scale'] = [1.3, 1.9, 1.5]
+            v['scale'] = [1.5, 1.9, 1.5]
     return d
 
 
 def construire(item):
     f, custom, tex = ARMES[item]
     a = f()
-    vieux = json.load(open(os.path.join(ASSETS, 'models/custom', custom + '.json')))
+    vieux = json.load(open(os.path.join(ASSETS, 'models/custom', custom + '_ancien.json')))
     modele = {'credit': 'outils/givrelithe_oricron/armes.py', 'parent': vieux.get('parent', 'block/block'),
               'texture_size': [TAILLE, TAILLE], 'textures': {'0': 'lemopemodv2:blocks/' + tex},
               'elements': a.elements(), 'display': tenue(vieux['display'])}
