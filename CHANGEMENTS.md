@@ -1926,3 +1926,11 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
 - Visages refaits sur le modèle d'Aetheria : grands yeux qui s'allument, fard sombre, menton, chevelures en volume. Tous les nobles ont maintenant la taille d'Aetheria ou un peu plus.
 - Sombrevol agrandi (une vraie monture, environ 9 blocs d'envergure ailes ouvertes).
 - Aucun bâtiment : le château viendra plus tard.
+
+## Les deux hôtesses (22 décembre)
+- **Maîtresse de la Grande Guilde** : nouveau modèle animé (comme Aetheria). C'est une bourgeoise victorienne en violet avec un corset noir à baleines d'or, un jabot de dentelle et une broche d'améthyste. Elle porte un haut chignon et un petit haut-de-forme à plumes, et tient le registre de la guilde.
+- **Véloria**, l'hôtesse de ta cité (d'après son portrait) : robe bordeaux, longs cheveux auburn ondulés, yeux verts, clés et bourse à la ceinture.
+  - Elle arrive quand tu poses ton hôtel de ville et se promène autour.
+  - Clic droit sur elle : la fenêtre de ta cité.
+  - Si elle disparaît, un clic droit sur l'hôtel de ville la fait revenir. Si l'hôtel de ville est cassé, elle s'en va.
+  - On ne peut pas la blesser (sauf en créatif). Œuf dans l'onglet de la Grande Guilde.
