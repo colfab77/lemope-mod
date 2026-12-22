@@ -2207,6 +2207,15 @@ Lézards et grenouilles sont en paix et s'entraident : frapper l'un fait accouri
 - **Oreille de gobelin** : preuve de chasse pour trois nouvelles affiches de la guilde (rangs E, D et B).
 - Un chapitre du guide et un onglet créatif. Un objet volé est toujours rendu à la mort du larbin ; `mobGriefing` coupe le vol.
 
+## Le clan des Piquants (22 décembre)
+Les cactus vivants forment maintenant un petit clan.
+- **Amitié** : elle monte avec l'eau offerte et les quêtes, elle baisse si on les frappe. Un ami est défendu contre les monstres, un ennemi est attaqué à vue.
+- **Troc** : clic droit sur le chamane, un objet contre un autre, sans monnaie. Certains échanges sont réservés aux amis.
+- **Quêtes** : cinq quêtes qui se suivent (guerrier, chamane, colosse) et deux quêtes quotidiennes. Accroupi + clic droit pour parler.
+- **Objets** : la fleur de saguaro (se mange et soigne) et la lance de piquant (ralentit la cible, se répare au cactus).
+- Un cactus posé avec un œuf ou une structure reste à moins de 20 blocs de cet endroit, pour peupler un futur village.
+- Guide : nouveau chapitre « Clan des Piquants » dans « Les peuples ».
+
 ## Griffon, loup-garou, minotaure et coffre qui mord (22 décembre)
 
 Quatre créatures de légende, œufs d'apparition dans l'onglet Créatures, chacune avec quatre robes dont une rare.

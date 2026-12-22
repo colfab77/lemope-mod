@@ -44,6 +44,8 @@ public final class Quete {
 	public final List<Integer> recompenseNombres = new ArrayList<>();
 	public int xp = 0;
 	public double reputation = 0;
+	/** Amitie avec le clan des Piquants : minimum pour prendre la quete, et gain en la rendant. */
+	public int amitiePiquantsMin = -100, amitiePiquants = 0;
 
 	/** Quetes de la Grande Guilde : rang de l'affiche (F, E, D, C, B, A, S, SS+), vide = quete ordinaire. */
 	public String rang = "";
@@ -79,6 +81,7 @@ public final class Quete {
 		liste(o, "pnj_rendu", q.pnjRendu);
 		liste(o, "requis", q.requis);
 		q.reputationMin = o.has("reputation_min") ? o.get("reputation_min").getAsDouble() : 0;
+		q.amitiePiquantsMin = o.has("amitie_piquants_min") ? o.get("amitie_piquants_min").getAsInt() : -100;
 		q.tribuRequise = o.has("tribu_requise") && o.get("tribu_requise").getAsBoolean();
 		q.repetable = o.has("repetable") && o.get("repetable").getAsBoolean();
 		if (o.has("delai_jours"))
@@ -123,6 +126,7 @@ public final class Quete {
 			}
 			q.xp = r.has("xp") ? r.get("xp").getAsInt() : 0;
 			q.reputation = r.has("reputation_tortue") ? r.get("reputation_tortue").getAsDouble() : 0;
+			q.amitiePiquants = r.has("amitie_piquants") ? r.get("amitie_piquants").getAsInt() : 0;
 			q.pointsGuilde = r.has("points_guilde") ? r.get("points_guilde").getAsInt() : 0;
 		}
 		return q;

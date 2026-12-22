@@ -1,0 +1,348 @@
+{
+  "quetes": [
+    {
+      "id": "piquants_1_eau",
+      "titre": "De l'eau pour les racines",
+      "faction": "piquants",
+      "nom_pnj": "Piquant guerrier",
+      "resume": "Le puits du clan est à sec. Apporte de l'eau aux Piquants.",
+      "pnj": [
+        "lemopemodv2:piquant_guerrier"
+      ],
+      "dialogue_debut": [
+        "Halte, peau molle ! Pas un pas de plus, ou je pique.",
+        "... Tu n'as pas l'air d'un mort-vivant. Bon. Notre puits est à sec, et les petits ont soif.",
+        "Apporte deux seaux d'eau, et le clan se souviendra de toi."
+      ],
+      "dialogue_attente": [
+        "Toujours sec, le puits. Toujours sec, moi aussi."
+      ],
+      "dialogue_fin": [
+        "De l'eau ! De la vraie ! Écoute-les boire...",
+        "Tiens, reprends tes seaux. Et goûte cette fleur : elle a poussé sur la tête du Vieux Géant."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des seaux d'eau",
+          "objet": "minecraft:water_bucket",
+          "nombre": 2
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "minecraft:bucket",
+            "nombre": 2
+          },
+          {
+            "id": "lemopemodv2:fleur_de_saguaro",
+            "nombre": 2
+          }
+        ],
+        "xp": 30,
+        "amitie_piquants": 4
+      }
+    },
+    {
+      "id": "piquants_2_morts",
+      "titre": "Les morts dans le sable",
+      "faction": "piquants",
+      "nom_pnj": "Piquant guerrier",
+      "resume": "Des morts-vivants rôdent la nuit autour du clan. Aide les guerriers à les repousser.",
+      "pnj": [
+        "lemopemodv2:piquant_guerrier"
+      ],
+      "requis": [
+        "piquants_1_eau"
+      ],
+      "dialogue_debut": [
+        "La nuit, les morts sortent du sable. Ils n'ont pas soif, eux. Ils ont faim.",
+        "Nous piquons, mais ils sont trop nombreux. Prends la garde avec nous : douze de moins, et nous dormirons."
+      ],
+      "dialogue_attente": [
+        "Écoute... Ça gratte encore, sous la dune."
+      ],
+      "dialogue_fin": [
+        "Douze ! Je les ai comptés sur mes épines.",
+        "Va voir notre chamane. Dis-lui que c'est moi qui t'envoie."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des zombies ou des squelettes",
+          "cibles": [
+            "minecraft:zombie",
+            "minecraft:husk",
+            "minecraft:zombie_villager",
+            "minecraft:drowned",
+            "minecraft:skeleton",
+            "minecraft:stray",
+            "minecraft:wither_skeleton"
+          ],
+          "nombre": 12
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "minecraft:gold_nugget",
+            "nombre": 12
+          },
+          {
+            "id": "lemopemodv2:fleur_de_saguaro",
+            "nombre": 2
+          }
+        ],
+        "xp": 60,
+        "amitie_piquants": 5
+      }
+    },
+    {
+      "id": "piquants_3_remede",
+      "titre": "Le remède du chamane",
+      "faction": "piquants",
+      "nom_pnj": "Piquant chamane",
+      "resume": "Le Vieux Géant perd ses fleurs. Le chamane a besoin d'ingrédients pour le soigner.",
+      "pnj": [
+        "lemopemodv2:piquant_chamane"
+      ],
+      "requis": [
+        "piquants_2_morts"
+      ],
+      "dialogue_debut": [
+        "Le sable m'a parlé de toi, porteur d'eau.",
+        "Notre aîné, le colosse, perd ses fleurs. Sans lui, le clan n'a plus de mémoire.",
+        "Il me faut de la poudre d'os pour ses racines et de la poudre qui brille pour ses rêves."
+      ],
+      "dialogue_attente": [
+        "Les os pour les racines, la lumière pour les rêves. Il me faut les deux."
+      ],
+      "dialogue_fin": [
+        "Bien. Je broie, je chante, et le remède est prêt.",
+        "Tu as la main douce. Presque une main de cactus."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter de la poudre d'os",
+          "objet": "minecraft:bone_meal",
+          "nombre": 16
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter de la poudre lumineuse",
+          "objet": "minecraft:glowstone_dust",
+          "nombre": 4
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "minecraft:golden_carrot",
+            "nombre": 6
+          },
+          {
+            "id": "lemopemodv2:fleur_de_saguaro",
+            "nombre": 3
+          }
+        ],
+        "xp": 80,
+        "amitie_piquants": 6
+      }
+    },
+    {
+      "id": "piquants_4_geant",
+      "titre": "La mémoire du Vieux Géant",
+      "faction": "piquants",
+      "nom_pnj": "Piquant chamane",
+      "resume": "Trouve un colosse saguaro dans le désert et porte-lui le remède du chamane.",
+      "pnj": [
+        "lemopemodv2:piquant_chamane"
+      ],
+      "requis": [
+        "piquants_3_remede"
+      ],
+      "pnj_rendu": [
+        "lemopemodv2:piquant_chamane"
+      ],
+      "dialogue_debut": [
+        "Le remède ne sert à rien dans ma gourde. Cherche un colosse saguaro, là où le désert est le plus ouvert.",
+        "Accroupis-toi devant lui et parle doucement. Il est vieux, et il a le bras lourd."
+      ],
+      "dialogue_attente": [
+        "Un cactus haut comme trois hommes, avec une barbe. Tu ne peux pas le rater."
+      ],
+      "dialogue_fin": [
+        "Il t'a parlé ? À toi ? ... Alors tu es des nôtres.",
+        "Prends ceci. Le clan ne donne pas ses secrets à n'importe qui."
+      ],
+      "objectifs": [
+        {
+          "type": "parler",
+          "texte": "Parler à un colosse saguaro",
+          "pnj": "lemopemodv2:colosse_saguaro",
+          "dialogue": [
+            "Hmmm... Une peau molle. Il y a cent étés que je n'en avais pas vu.",
+            "Ce remède sent la main de mon petit chamane. Ahhh... mes fleurs reviennent.",
+            "Je me souviens, à présent. Sous les dunes dort une bête qui avalait nos villages. Un ver. Elle se réveille.",
+            "Rentre dire au chamane que j'ai parlé. Puis reviens me voir, si tu as du courage."
+          ]
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "minecraft:emerald",
+            "nombre": 6
+          }
+        ],
+        "xp": 80,
+        "amitie_piquants": 6
+      }
+    },
+    {
+      "id": "piquants_5_ver",
+      "titre": "Celui qui avalait les villages",
+      "faction": "piquants",
+      "nom_pnj": "Colosse saguaro",
+      "resume": "Le ver des sables géant s'est réveillé sous les dunes. Le colosse te demande de le vaincre.",
+      "pnj": [
+        "lemopemodv2:colosse_saguaro"
+      ],
+      "requis": [
+        "piquants_4_geant"
+      ],
+      "dialogue_debut": [
+        "Tu es revenu, petit. Écoute la dune : elle respire. C'est lui.",
+        "Le ver des sables a mangé trois de nos villages. Je suis trop lent pour le poursuivre. Toi, non.",
+        "Abats-le, et mes guerriers te donneront leur lance."
+      ],
+      "dialogue_attente": [
+        "La dune respire encore. Prends des amis avec toi."
+      ],
+      "dialogue_fin": [
+        "... Le sable se tait. Enfin.",
+        "Prends cette lance. Tu n'es plus une peau molle : tu es un Piquant sans épines."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre un ver des sables géant",
+          "cible": "lemopemodv2:ver_des_sables",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:lance_de_piquant",
+            "nombre": 1
+          },
+          {
+            "id": "lemopemodv2:fleur_de_saguaro",
+            "nombre": 6
+          }
+        ],
+        "xp": 250,
+        "amitie_piquants": 10
+      }
+    },
+    {
+      "id": "piquants_ronde",
+      "titre": "La ronde de nuit",
+      "faction": "piquants",
+      "nom_pnj": "Piquant guerrier",
+      "resume": "Prends ton tour de garde avec les guerriers du clan.",
+      "pnj": [
+        "lemopemodv2:piquant_guerrier"
+      ],
+      "requis": [
+        "piquants_2_morts"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "C'est ton tour de garde, l'ami. Huit morts-vivants, et tu pourras dormir."
+      ],
+      "dialogue_attente": [
+        "La nuit n'est pas finie."
+      ],
+      "dialogue_fin": [
+        "Belle ronde. Repose tes racines... enfin, tes pieds."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des zombies ou des squelettes",
+          "cibles": [
+            "minecraft:zombie",
+            "minecraft:husk",
+            "minecraft:zombie_villager",
+            "minecraft:drowned",
+            "minecraft:skeleton",
+            "minecraft:stray",
+            "minecraft:wither_skeleton"
+          ],
+          "nombre": 8
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "minecraft:gold_nugget",
+            "nombre": 8
+          }
+        ],
+        "xp": 30,
+        "amitie_piquants": 2
+      }
+    },
+    {
+      "id": "piquants_offrande",
+      "titre": "L'offrande au soleil",
+      "faction": "piquants",
+      "nom_pnj": "Piquant chamane",
+      "resume": "Le chamane prépare son offrande au soleil et a besoin de fleurs jaunes.",
+      "pnj": [
+        "lemopemodv2:piquant_chamane"
+      ],
+      "requis": [
+        "piquants_1_eau"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Demain, le soleil se lèvera. Je préfère m'en assurer.",
+        "Apporte-moi six pissenlits ou tournesols pour l'offrande."
+      ],
+      "dialogue_attente": [
+        "Le soleil est patient. Moi, un peu moins."
+      ],
+      "dialogue_fin": [
+        "Il se lèvera. Merci pour lui."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des pissenlits ou des tournesols",
+          "objets": [
+            "minecraft:dandelion",
+            "minecraft:sunflower"
+          ],
+          "nombre": 6
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:fleur_de_saguaro",
+            "nombre": 1
+          }
+        ],
+        "xp": 20,
+        "amitie_piquants": 2
+      }
+    }
+  ]
+}

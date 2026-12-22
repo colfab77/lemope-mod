@@ -1,45 +1,17 @@
 {
- "titre": "Plantes vivantes",
+ "titre": "Plantes carnivores",
  "categorie": "betes",
  "couleur": "#4E8F4A",
- "icone": "minecraft:cactus",
+ "icone": "minecraft:lily_pad",
  "pages": [
   {
-   "titre": "Plantes vivantes",
+   "titre": "Plantes carnivores",
    "texte": [
-    "Dans le désert, des cactus marchent.",
-    "Au marais et dans le Sanctuaire, d'autres plantes ont faim."
+    "Au marais et dans le Sanctuaire Verdoyant, des plantes ont faim.",
+    "Les cactus vivants, eux, ont leur chapitre dans « Les peuples »."
    ],
-   "mob": "piquant_guerrier"
-  },
-  {
-   "titre": "Piquant guerrier",
-   "texte": [
-    "Il ne t'attaque pas : il chasse les zombies et les squelettes.",
-    "Frappe un cactus, et tous arrivent !"
-   ],
-   "mob": "piquant_guerrier"
-  },
-  {
-   "titre": "Piquant chamane",
-   "texte": [
-    "Il soigne les siens. Quand le sol tremble sous tes pieds, bouge : ses épines vont sortir."
-   ],
-   "mob": "piquant_chamane"
-  },
-  {
-   "titre": "Colosse saguaro",
-   "texte": [
-    "Le vieux géant. Son bras s'abat devant lui : passe derrière."
-   ],
-   "mob": "colosse_saguaro",
-   "taille": 0.7
-  },
-  {
-   "titre": "Un peu d'eau",
-   "texte": [
-    "Donne une fiole ou un seau d'eau à un cactus : il te fait un cadeau (toutes les 5 min)."
-   ]
+   "mob": "dionee",
+   "taille": 0.6
   },
   {
    "titre": "Les carnivores",
