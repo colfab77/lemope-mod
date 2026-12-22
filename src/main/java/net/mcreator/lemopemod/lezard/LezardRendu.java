@@ -32,14 +32,15 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import java.util.function.ToIntFunction;
 import java.util.List;
 
-/** Rendu des hommes-lezards et de l'hydre : une texture et une lueur par robe, la tete suit le regard. */
+/** Rendu des hommes-lezards, de l'hydre et des gobelins : une texture et une lueur par robe, la tete suit le regard. */
 @OnlyIn(Dist.CLIENT)
 public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
 	private final Modele<T> modele;
 
-	/** regard : les os qui suivent le regard (ils se partagent l'angle). */
-	public LezardRendu(EntityRendererManager manager, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre, String... regard) {
-		this(manager, new Modele<>(nom, anim, robes, robe, regard), ombre);
+	/** dossier : sous textures/entities ; regard : les os qui suivent le regard (ils se partagent l'angle). */
+	public LezardRendu(EntityRendererManager manager, String dossier, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre,
+			String... regard) {
+		this(manager, new Modele<>(dossier, nom, anim, robes, robe, regard), ombre);
 	}
 
 	private LezardRendu(EntityRendererManager manager, Modele<T> modele, float ombre) {
@@ -72,7 +73,7 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 		private final ToIntFunction<T> robe;
 		private final String[] regard;
 
-		Modele(String nom, String anim, int robes, ToIntFunction<T> robe, String[] regard) {
+		Modele(String dossier, String nom, String anim, int robes, ToIntFunction<T> robe, String[] regard) {
 			this.geo = new ResourceLocation("lemopemodv2", "geo/" + nom + ".geo.json");
 			this.anim = new ResourceLocation("lemopemodv2", "animations/" + anim + ".animation.json");
 			this.robe = robe;
@@ -80,8 +81,8 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 			this.textures = new ResourceLocation[robes];
 			this.lueurs = new ResourceLocation[robes];
 			for (int i = 0; i < robes; i++) {
-				this.textures[i] = new ResourceLocation("lemopemodv2", "textures/entities/lezards/" + nom + "_" + i + ".png");
-				this.lueurs[i] = new ResourceLocation("lemopemodv2", "textures/entities/lezards/" + nom + "_" + i + "_glow.png");
+				this.textures[i] = new ResourceLocation("lemopemodv2", "textures/entities/" + dossier + "/" + nom + "_" + i + ".png");
+				this.lueurs[i] = new ResourceLocation("lemopemodv2", "textures/entities/" + dossier + "/" + nom + "_" + i + "_glow.png");
 			}
 		}
 
@@ -146,7 +147,7 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 	public static class Enregistrement {
 		private static <E extends HommeLezard> void homme(EntityType<E> t, String nom, float ombre) {
 			RenderingRegistry.registerEntityRenderingHandler(t,
-					m -> new LezardRendu<E>(m, nom, "lezards_tribu", HommeLezard.NB_ROBES, HommeLezard::getVariante, ombre, "tete"));
+					m -> new LezardRendu<E>(m, "lezards", nom, "lezards_tribu", HommeLezard.NB_ROBES, HommeLezard::getVariante, ombre, "tete"));
 		}
 
 		@SubscribeEvent
@@ -162,8 +163,8 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 					m -> new MontureRendu(m, "lezards", "lezard_de_guerre", MontureLezard.NB_ROBES, 0.9F, 2));
 			RenderingRegistry.registerEntityRenderingHandler((EntityType) LezardsPeuple.crapaud,
 					m -> new MontureRendu(m, "lezards", "crapaud_tonnerre", MontureLezard.NB_ROBES, 1.3F, 2));
-			RenderingRegistry.registerEntityRenderingHandler(LezardsPeuple.hydre, m -> new LezardRendu<HydreMarais>(m, "hydre_du_marais", "hydre_du_marais",
-					HydreMarais.NB_ROBES, HydreMarais::getRobe, 3.2F, "cou2_2", "cou3_2", "cou4_2"));
+			RenderingRegistry.registerEntityRenderingHandler(LezardsPeuple.hydre, m -> new LezardRendu<HydreMarais>(m, "lezards", "hydre_du_marais",
+					"hydre_du_marais", HydreMarais.NB_ROBES, HydreMarais::getRobe, 3.2F, "cou2_2", "cou3_2", "cou4_2"));
 		}
 	}
 }
