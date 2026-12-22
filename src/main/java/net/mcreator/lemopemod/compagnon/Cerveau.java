@@ -193,7 +193,24 @@ public class Cerveau extends Goal {
 			return false;
 		if (e == maitre || e == c)
 			return true;
-		return e instanceof TameableEntity && ((TameableEntity) e).isTamed() && ((TameableEntity) e).getOwner() == maitre;
+		return aLui(e, maitre);
+	}
+
+	/**
+	 * Cette creature appartient-elle au maitre ? Tous les systemes du mod : animaux apprivoises de Minecraft, chevaux,
+	 * familiers du mod (dromaxes, rats, dragons, elfes...) et invocations.
+	 */
+	static boolean aLui(LivingEntity e, LivingEntity maitre) {
+		if (e == null || maitre == null)
+			return false;
+		if (e instanceof TameableEntity && ((TameableEntity) e).isTamed() && maitre.getUniqueID().equals(((TameableEntity) e).getOwnerId()))
+			return true;
+		if (e instanceof net.minecraft.entity.passive.horse.AbstractHorseEntity && ((net.minecraft.entity.passive.horse.AbstractHorseEntity) e).isTame()
+				&& maitre.getUniqueID().equals(((net.minecraft.entity.passive.horse.AbstractHorseEntity) e).getOwnerUniqueId()))
+			return true;
+		if (e instanceof net.mcreator.lemopemod.dragon.FamilierGerable && ((net.mcreator.lemopemod.dragon.FamilierGerable) e).estMaitre(maitre))
+			return true;
+		return maitre instanceof PlayerEntity && net.mcreator.lemopemod.invocation.Invocations.estMaitre(e, (PlayerEntity) maitre);
 	}
 
 	static boolean peuple(LivingEntity e) {
