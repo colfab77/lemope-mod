@@ -57,12 +57,6 @@ jobs:
           grep -A40 "Minecraft Crash Report\|Rendering entity in world" client.log | head -120 || true
           grep -n "ESSAI\|Exception\|ERROR\]" client.log | grep -v "BiomeGenerationSettings\|recettepoussepalmier\|deleted_mod_element\|JigsawPattern" | head -150
           ls run/screenshots | head -300
-      - name: TEMPORAIRE geckolib
-        if: always()
-        run: |
-          j=$(find / -name "geckolib*1.16.5*.jar" -not -name "*sources*" 2>/dev/null | head -1); echo "JAR $j"
-          javap -p -c -cp "$j" software.bernie.geckolib3.core.manager.AnimationData | grep -i "map\|class" | head -40
-          javap -p -c -cp "$j" software.bernie.geckolib3.core.processor.AnimationProcessor | grep -A260 "tickAnimation" | grep "invoke\|if" | head -120
       - name: Captures dans le journal
         if: always()
         run: |
