@@ -107,8 +107,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 			TortueCommerce.Offre o = list.get(i);
 			int cx = guiLeft + GX + (i % COLS) * PAS_X, cy = guiTop + GY + (i / COLS) * PAS_Y;
 			boolean ok = abordable(o);
-			LemopeUI.rect(ms, cx, cy, CW, CH, i == hover && ok ? theme.accent : theme.slotEdge);
-			LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, theme.slotBg);
+			LemopeUI.carte(ms, cx, cy, CW, CH, i == hover && ok ? theme.accent : theme.slotEdge, theme);
 			int ac = ok ? theme.accent : theme.muted;
 			LemopeUI.rect(ms, cx + 30, cy + 10, 15, 2, ac);
 			LemopeUI.rect(ms, cx + 43, cy + 8, 2, 6, ac);

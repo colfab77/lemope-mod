@@ -11,17 +11,19 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 SORTIE = "src/main/resources/assets/lemopemodv2/textures/screens/menus.png"
+SORTIE2 = "src/main/resources/assets/lemopemodv2/textures/screens/menus2.png"
 D = 2          # pixels par unite d'interface
 S = 8          # pixels de dessin par unite (reduit ensuite : bords lisses)
 planche = Image.new("RGBA", (256 * D, 256 * D), (0, 0, 0, 0))
+planche2 = planche.copy()   # les cadres des autres univers : 4 par rangee de 120 (cadre 64, plaque 24, motif 32)
 
 
 def toile(w, h):
     return Image.new("RGBA", (int(w * S), int(h * S)), (0, 0, 0, 0))
 
 
-def poser(im, x, y, w, h):
-    planche.paste(im.resize((int(w * D), int(h * D)), Image.BOX), (int(x * D), int(y * D)))
+def poser(im, x, y, w, h, sur=None):
+    (sur or planche).paste(im.resize((int(w * D), int(h * D)), Image.BOX), (int(x * D), int(y * D)))
 
 
 def hexa(c, a=255):
@@ -152,7 +154,16 @@ UNIVERS = [
     ("dragon", 0xF2C27A, 0xA8642C, 0x44200E, 0xFF5A22),
     ("papillon", 0xF6F0FF, 0xA99BD6, 0x4B3F7E, 0x3FE0CF),
     ("compagnon", 0xFFD0A2, 0xC27848, 0x5A2C18, 0x46D8A8),
+    # planche 2
+    ("necromancie", 0xF4DC86, 0xA88A1E, 0x3E2E08, 0xC4142A),
+    ("tortues", 0xBFF0D2, 0x3F8F74, 0x14382E, 0xF07050),
+    ("alchimie", 0xFFD29A, 0xB9783A, 0x4E2A12, 0xFFB030),
+    ("desert", 0xFFEDB4, 0xCB9A4C, 0x634420, 0xF0762A),
+    ("vide", 0xDCC8FF, 0x7658DC, 0x2A1C66, 0xF050FF),
+    ("forge", 0xE8B07E, 0x8E5A34, 0x35200F, 0xFFA030),
+    ("herbier", 0xDDF0A0, 0x74A03E, 0x2E481A, 0xFFBA30),
 ]
+LOSANGES = ("guilde", "dragon", "vide", "forge", "desert")   # les autres ont une gemme ronde
 C = 28    # taille d'un coin
 O = 6     # debord a l'exterieur du cadre
 
@@ -183,6 +194,52 @@ def coin(nom, f):
                     a, b, ang = b, a, math.pi / 2 - ang
                 feuille(f, a, b, ang, l, e)
         f.rond(8, 8, 4.4)
+    elif nom == "necromancie":   # cotes et griffes
+        f.rond(8.5, 8.5, 5.4)
+        for s in (0, 1):
+            for k, (d, l) in enumerate(((11, 4.6), (15.5, 4), (20, 3.2), (24, 2.4))):
+                p = courbe((d, 9), (d + 1, 7 - l * .5), (d + 1.5, 6 - l), (d - 1.6, 6.2 - l), 30)
+                f.pointe([(b, a) for a, b in p] if s else p, 2.1, .4)
+            p = courbe((11, 11), (15, 12), (17, 15), (16, 20))
+            f.pointe([(b, a) for a, b in p] if s else p, 2.2, .3)
+    elif nom == "tortues":       # ecaille et vagues
+        f.poly([(8.5 + 7 * math.cos(k * math.pi / 3 + math.pi / 12), 8.5 + 7 * math.sin(k * math.pi / 3 + math.pi / 12)) for k in range(6)])
+        for s in (0, 1):
+            for d, r0 in ((18, 2.6), (24, 1.9)):
+                p = spirale(d, 6.8, r0, .4, math.pi, 1.1, 60)
+                p = courbe((d - 4.6, 9), (d - 4, 6), (d - 3, 5), p[0], 16) + p
+                f.pointe([(b, a) for a, b in p] if s else p, 1.7, .7)
+    elif nom == "alchimie":      # tuyaux a brides et goutte
+        f.rond(8.5, 8.5, 6.4)
+        for s in (0, 1):
+            for x0, y0, x1, y1 in ((14, 4.6, 16.2, 10.4), (16.2, 5.6, 21, 9.4), (21, 4.6, 23.2, 10.4)):
+                f.rect(*((y0, x0, y1, x1) if s else (x0, y0, x1, y1)))
+            f.rond(*((8, 13.4) if s else (13.4, 8)), 2.4)
+    elif nom == "desert":        # soleil et gradins
+        f.poly([(8.5 + (7.6 if k % 2 == 0 else 5) * math.cos(k * math.pi / 12), 8.5 + (7.6 if k % 2 == 0 else 5) * math.sin(k * math.pi / 12)) for k in range(24)])
+        for s in (0, 1):
+            for x0, y0, x1, y1 in ((15, 4, 18, 11), (18, 5, 21, 10), (21, 5.6, 24, 9.4)):
+                f.rect(*((y0, x0, y1, x1) if s else (x0, y0, x1, y1)))
+    elif nom == "vide":          # eclats de cristal
+        for a, l, e in ((math.pi / 4, 15, 2.2), (0, 15, 2.4), (math.pi / 2, 15, 2.4), (-.3, 9, 1.8), (math.pi / 2 + .3, 9, 1.8), (.38, 12, 1.6), (math.pi / 2 - .38, 12, 1.6)):
+            ca, sa = math.cos(a), math.sin(a)
+            f.poly([(8 + p * ca - q * sa, 8 + p * sa + q * ca) for p, q in ((0, -e * .7), (l * .55, -e), (l, 0), (l * .55, e), (0, e * .7))])
+        f.poly([(1.6, 8), (8, 1.6), (12, 8), (8, 12)])
+        for s in (0, 1):
+            g = [(22, 7.5), (24.5, 5), (27, 7.5), (24.5, 10)]
+            f.poly([(b, a) for a, b in g] if s else g)
+    elif nom == "forge":         # noeud nain, tout en angles
+        f.poly([(3, 1.6), (13.4, 1.6), (15.4, 3.6), (15.4, 13.4), (13.4, 15.4), (3.6, 15.4), (1.6, 13.4), (1.6, 3)])
+        for s in (0, 1):
+            f.trait([(b, a) for a, b in ((15, 4), (22, 4), (22, 11), (18, 11), (18, 7.5), (27, 7.5))] if s
+                    else [(15, 4), (22, 4), (22, 11), (18, 11), (18, 7.5), (27, 7.5)], 1.5)
+        f.rect(3.4, 3.4, 13.6, 4.2, 0).rect(3.4, 12.8, 13.6, 13.6, 0)
+    elif nom == "herbier":       # feuilles
+        for a, b, ang, l, e in ((8, 7, -.12, 13, 2.7), (17, 7.6, -.45, 7, 1.7), (18, 7.6, .4, 7, 1.7), (9, 9, math.pi / 4, 10, 2.4)):
+            feuille(f, a, b, ang, l, e)
+            if ang != math.pi / 4:
+                feuille(f, b, a, math.pi / 2 - ang, l, -e)
+        f.rond(8, 8, 4.8)
     else:
         engrenage(f, 8.5, 8.5, 7.4, 10, 0)
         engrenage(f, 19.5, 6.6, 3.7, 8, 1.1)
@@ -191,6 +248,7 @@ def coin(nom, f):
 
 for i, (nom, cl, mo, so, ge) in enumerate(UNIVERS):
     cl, mo, so = hexa(cl), hexa(mo), hexa(so)
+    sur, cx0, cy0 = (planche, i, 0) if i < 4 else (planche2, (i - 4) % 4, (i - 4) // 4 * 120)
     im = toile(64, 64)
     # bande de metal
     f = Forme(64, 64).rect(O, O, 64 - O, 64 - O).rect(O + 3, O + 3, 61 - O, 61 - O, 0)
@@ -209,29 +267,30 @@ for i, (nom, cl, mo, so, ge) in enumerate(UNIVERS):
     im.alpha_composite(metal(m, cl, mo, so, biseau=.9, contour=.9))
     for a in (0, 1):
         for b in (0, 1):
-            g = {"guilde": 8.2, "dragon": 8, "papillon": 8, "compagnon": 8.5}[nom]
-            gemme(im, 64 - g if a else g, 64 - g if b else g, 2.9 if nom != "compagnon" else 3.1, ge, nom in ("guilde", "dragon"))
-    poser(im, i * 64, 0, 64, 64)
+            g = {"guilde": 8.2, "dragon": 8, "papillon": 8, "vide": 8, "herbier": 8}.get(nom, 8.5)
+            gemme(im, 64 - g if a else g, 64 - g if b else g, 2.9 if i < 3 else 3.1, ge, nom in LOSANGES)
+    poser(im, cx0 * 64, cy0, 64, 64, sur)
 
     # ---- plaque de titre 64x24 : bouts de 24, milieu de 16
     im = toile(64, 24)
     if nom == "guilde":
         c = [(1.2, 12), (6, 4), (58, 4), (62.8, 12), (58, 20), (6, 20)]
-    elif nom == "dragon":
+    elif nom in ("dragon", "necromancie", "vide"):
         c = [(1.4, 2), (9, 5), (55, 5), (62.6, 2), (59, 12), (62.6, 22), (55, 19), (9, 19), (1.4, 22), (5, 12)]
-    elif nom == "papillon":
+    elif nom in ("papillon", "herbier", "tortues"):
         c = [(1, 12)] + courbe((1, 12), (4, 2), (8, 6), (13, 4), 20) + [(51, 4)] + courbe((51, 4), (56, 6), (60, 2), (63, 12), 20) \
             + courbe((63, 12), (60, 22), (56, 18), (51, 20), 20) + [(13, 20)] + courbe((13, 20), (8, 18), (4, 22), (1, 12), 20)
     else:
         c = [(3, 6), (6, 4), (58, 4), (61, 6), (61, 18), (58, 20), (6, 20), (3, 18)]
     im.alpha_composite(metal(Forme(64, 24).poly(c).m, cl, mo, so, biseau=1))
     # coeur sombre de la plaque
-    fonds = {"guilde": 0x14203C, "dragon": 0x2A0D0B, "papillon": 0x1A1638, "compagnon": 0x10211E}[nom]
+    fonds = {"guilde": 0x14203C, "dragon": 0x2A0D0B, "papillon": 0x1A1638, "compagnon": 0x10211E, "necromancie": 0x1C0608, "tortues": 0x10302A,
+             "alchimie": 0x23160C, "desert": 0x2C1A0C, "vide": 0x140C30, "forge": 0x1A1413, "herbier": 0x1C2410}[nom]
     f = Forme(64, 24).poly([(8, 12), (11, 6), (53, 6), (56, 12), (53, 18), (11, 18)])
     im.alpha_composite(metal(f.m, melange(hexa(fonds), (0, 0, 0), .5), hexa(fonds), melange(hexa(fonds), (255, 255, 255), .18), biseau=.7, contour=.5))
-    gemme(im, 5.6 if nom != "papillon" else 7, 12, 2.2, ge, nom in ("guilde", "dragon"))
-    gemme(im, 58.4 if nom != "papillon" else 57, 12, 2.2, ge, nom in ("guilde", "dragon"))
-    poser(im, i * 64, 64, 64, 24)
+    gemme(im, 5.6 if nom not in ("papillon", "herbier", "tortues") else 7, 12, 2.2, ge, nom in LOSANGES)
+    gemme(im, 58.4 if nom not in ("papillon", "herbier", "tortues") else 57, 12, 2.2, ge, nom in LOSANGES)
+    poser(im, cx0 * 64, cy0 + 64, 64, 24, sur)
 
     # ---- motif de fond 32x32 qui se repete (blanc, tres transparent)
     m = Image.new("L", (32 * S * 3, 32 * S * 3), 0)
@@ -254,6 +313,31 @@ for i, (nom, cl, mo, so, ge) in enumerate(UNIVERS):
     elif nom == "papillon":   # nervures d'aile
         rep(lambda x, y: (arc(x + 16, y + 16, 13, 0, 360, .5), arc(x, y, 13, 0, 360, .5), arc(x + 32, y, 13, 0, 360, .5), arc(x, y + 32, 13, 0, 360, .5),
                           arc(x + 32, y + 32, 13, 0, 360, .5), arc(x + 16, y + 16, 3, 0, 360, .6), arc(x, y, 3, 0, 360, .6)))
+    elif nom == "tortues":    # carapace
+        def hexagone(x, y):
+            for hx, hy in ((8, 8), (24, 24), (24, -8), (-8, 24), (8, 40), (40, 8)):
+                p = [((x + hx + a) * S, (y + hy + b) * S) for a, b in ((-6, -8), (6, -8), (10, 0), (6, 8), (-6, 8), (-10, 0), (-6, -8))]
+                d.line(p, fill=255, width=int(.6 * S))
+        rep(hexagone)
+    elif nom == "desert":     # chevrons
+        rep(lambda x, y: [d.line([((x + k * 8) * S, (y + l * 8 + (0 if k % 2 else 4)) * S), ((x + k * 8 + 8) * S, (y + l * 8 + (4 if k % 2 else 0)) * S)], fill=255,
+                                 width=int(.6 * S)) for k in range(4) for l in range(4)])
+    elif nom == "vide":       # etoiles
+        rep(lambda x, y: [(d.line([((x + a - r) * S, (y + b) * S), ((x + a + r) * S, (y + b) * S)], fill=255, width=int(.5 * S)),
+                           d.line([((x + a) * S, (y + b - r) * S), ((x + a) * S, (y + b + r) * S)], fill=255, width=int(.5 * S)))
+                          for a, b, r in ((6, 7, 3), (22, 4, 1.2), (15, 17, 1.6), (27, 21, 3), (7, 26, 1.2))])
+    elif nom == "forge":      # meandres
+        rep(lambda x, y: [d.line([((x + a + u) * S, (y + b + v) * S) for u, v in ((1, 15), (1, 2), (14, 2), (14, 12), (5, 12), (5, 6), (10, 6), (10, 9))], fill=255,
+                                 width=int(.6 * S)) for a in (0, 16) for b in (0, 16)])
+    elif nom == "herbier":    # alveoles
+        rep(lambda x, y: [d.line([((x + hx + a) * S, (y + hy + b) * S) for a, b in ((0, -5.3), (5.3, -2.7), (5.3, 2.7), (0, 5.3), (-5.3, 2.7), (-5.3, -2.7), (0, -5.3))],
+                                 fill=255, width=int(.6 * S)) for hx in (5.3, 16, 26.7) for hy in (5.3, 21.3)] and
+            [d.line([((x + hx) * S, (y + hy) * S), ((x + hx) * S, (y + hy + 5.4) * S)], fill=255, width=int(.6 * S)) for hx in (5.3, 16, 26.7) for hy in (10.6, 26.6)])
+    elif nom == "necromancie":  # croix d'os
+        rep(lambda x, y: [(d.line([((x + a - 4) * S, (y + b - 4) * S), ((x + a + 4) * S, (y + b + 4) * S)], fill=255, width=int(.7 * S)),
+                           d.line([((x + a + 4) * S, (y + b - 4) * S), ((x + a - 4) * S, (y + b + 4) * S)], fill=255, width=int(.7 * S)),
+                           [d.ellipse([(x + a + u - 1) * S, (y + b + v - 1) * S, (x + a + u + 1) * S, (y + b + v + 1) * S], fill=255) for u in (-4, 4) for v in (-4, 4)])
+                          for a, b in ((8, 8), (24, 24))])
     else:                     # plaques rivetees
         rep(lambda x, y: (d.rectangle([x * S, y * S, (x + 32) * S, (y + 32) * S], outline=255, width=int(.5 * S)),
                           [d.ellipse([(x + a - 1) * S, (y + b - 1) * S, (x + a + 1) * S, (y + b + 1) * S], fill=255) for a in (4, 28) for b in (4, 28)],
@@ -261,7 +345,7 @@ for i, (nom, cl, mo, so, ge) in enumerate(UNIVERS):
     m = m.crop((32 * S, 32 * S, 64 * S, 64 * S))
     im = Image.new("RGBA", m.size, (255, 255, 255, 0))
     im.putalpha(m)
-    poser(im, i * 32, 88, 32, 32)
+    poser(im, i * 32 if i < 4 else cx0 * 64, 88 + cy0, 32, 32, sur)
 
 # ------------------------------------------------------------------ bois du tableau 64x32
 rnd = random.Random(7)
@@ -625,5 +709,6 @@ assert len(noms) <= 48
 
 os.makedirs(os.path.dirname(SORTIE), exist_ok=True)
 planche.save(SORTIE)
+planche2.save(SORTIE2)
 print("planche :", SORTIE)
 print("icones, dans l'ordre (Decor.Icone) :", ", ".join(n.upper() for n in noms))

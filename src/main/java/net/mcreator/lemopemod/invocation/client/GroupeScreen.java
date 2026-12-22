@@ -9,15 +9,18 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
-import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
-import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.Entity;
 import net.minecraft.client.settings.KeyBinding;
-import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.client.gui.widget.Widget;
 import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.ui.client.Theme;
+import net.mcreator.lemopemod.ui.client.LemopeUI;
+import net.mcreator.lemopemod.ui.client.Decor;
+import net.mcreator.lemopemod.ui.client.BoutonDecor;
 
 import net.mcreator.lemopemod.invocation.OrdresReseau;
 import net.mcreator.lemopemod.invocation.Invocations;
@@ -32,7 +35,7 @@ import java.util.Set;
 
 /**
  * Ordres de groupe, bâton de nécromancien en main, touche G : la liste de tes invocations (5 au plus),
- * on coche celles qu'on veut et on leur donne le même ordre d'un coup.
+ * on clique sur celles qui doivent obéir et on leur donne le même ordre d'un coup.
  */
 @OnlyIn(Dist.CLIENT)
 public class GroupeScreen extends Screen {
@@ -62,19 +65,18 @@ public class GroupeScreen extends Screen {
 			mc.displayGuiScreen(new GroupeScreen());
 	}
 
-	private final List<MobEntity> liste = new ArrayList<>();
+	private static final int W = 392, H = 208, CW = 70, CH = 76;
+	private static final Theme T = Theme.NECROMANCIE;
+	private final List<LivingEntity> liste;
 	private final Set<Integer> choisis = new HashSet<>();
-	private final List<Button> lignes = new ArrayList<>();
+	private final List<BoutonDecor> actions = new ArrayList<>();
+	private int x, y;
+	private boolean confirmer;
 
 	public GroupeScreen() {
 		super(new StringTextComponent("Tes invocations"));
-		Minecraft mc = Minecraft.getInstance();
-		for (Entity e : mc.world.getAllEntities())
-			if (e instanceof MobEntity && e.isAlive() && Invocations.SOLDATS.contains(Invocations.id(e)) && e.getDistanceSq(mc.player) < 150 * 150
-					&& Invocations.estMaitre(e, mc.player))
-				liste.add((MobEntity) e);
-		liste.sort((a, b) -> Integer.compare(a.getEntityId(), b.getEntityId()));
-		for (MobEntity m : liste)
+		this.liste = OrdresScreen.soldats(Minecraft.getInstance());
+		for (LivingEntity m : liste)
 			choisis.add(m.getEntityId());
 	}
 
@@ -83,83 +85,126 @@ public class GroupeScreen extends Screen {
 		return false;
 	}
 
-	private int haut() {
-		return this.height / 2 - 20 - Math.max(1, liste.size()) * 12;
+	private int carteX(int i) {
+		int n = Math.min(Invocations.LIMITE, liste.size());
+		return x + (W - n * (CW + 4) + 4) / 2 + i * (CW + 4);
+	}
+
+	private BoutonDecor bouton(BoutonDecor.Genre genre, int bx, int by, int w, int h, Decor.Icone ic, String mot, String aide, int couleur, Runnable r) {
+		return this.addButton(new BoutonDecor(genre, x + bx, y + by, w, h, ic, mot, aide, couleur, T, b -> r.run()));
 	}
 
 	@Override
 	protected void init() {
-		int x = this.width / 2;
-		int y = haut();
-		lignes.clear();
-		for (int i = 0; i < liste.size(); i++) {
-			final MobEntity m = liste.get(i);
-			Button b = this.addButton(new Button(x - 150, y + 30 + i * 24, 300, 20, StringTextComponent.EMPTY, bt -> {
-				if (!choisis.remove(m.getEntityId()))
-					choisis.add(m.getEntityId());
-				textes();
-			}));
-			lignes.add(b);
-		}
-		int ob = y + 34 + Math.max(1, liste.size()) * 24;
-		this.addButton(new Button(x - 150, ob, 148, 20, new StringTextComponent("Tout choisir"), b -> {
-			for (MobEntity m : liste)
+		x = (this.width - W) / 2;
+		y = (this.height - H) / 2 + 3;
+		actions.clear();
+		bouton(BoutonDecor.Genre.ACTION, W - 25, 9, 15, 15, Decor.Icone.CROIX, "", "", T.accent, this::closeScreen);
+		bouton(BoutonDecor.Genre.ACTION, W - 152, 9, 58, 15, null, "Tous", "", T.accent, () -> {
+			for (LivingEntity m : liste)
 				choisis.add(m.getEntityId());
 			textes();
-		}));
-		this.addButton(new Button(x + 2, ob, 148, 20, new StringTextComponent("Aucun"), b -> {
+		});
+		bouton(BoutonDecor.Genre.ACTION, W - 90, 9, 58, 15, null, "Aucun", "", T.accent, () -> {
 			choisis.clear();
 			textes();
-		}));
-		int n = Invocations.NOMS_SOLDAT.length;
-		for (int i = 0; i < n; i++) {
+		});
+		for (int i = 0; i < OrdresScreen.MOTS.length; i++) {
 			final int mode = i;
-			int col = i % 3, lig = i / 3;
-			this.addButton(new Button(x - 150 + col * 101, ob + 24 + lig * 24, 98, 20, new StringTextComponent(Invocations.NOMS_SOLDAT[i]), b -> ordre(mode)));
+			actions.add(bouton(BoutonDecor.Genre.CARTE, 14 + i * 74, 110, 68, 38, OrdresScreen.ICONES[i], OrdresScreen.MOTS[i], Invocations.AIDE_SOLDAT[i] + ".",
+					OrdresScreen.COULEURS[i], () -> ordre(mode)));
 		}
-		int bas = ob + 24 + 2 * 24;
-		this.addButton(new Button(x - 150, bas, 98, 20, new StringTextComponent("Viens ici !"), b -> ordre(Invocations.RAPPEL)));
-		this.addButton(new Button(x - 49, bas, 98, 20, new StringTextComponent(TextFormatting.RED + "Renvoyer"), b -> {
-			ordre(Invocations.RENVOYER);
-			this.closeScreen();
-		}));
-		this.addButton(new Button(x + 52, bas, 98, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+		actions.add(bouton(BoutonDecor.Genre.PRINCIPAL, 14, 180, 180, 18, Decor.Icone.COR, "Venez ici !", "Les appelle tout de suite près de toi.", T.buttonBg,
+				() -> ordre(Invocations.RAPPEL)));
+		actions.add(bouton(confirmer ? BoutonDecor.Genre.PRINCIPAL : BoutonDecor.Genre.ACTION, 198, 180, 180, 18, Decor.Icone.CRANE,
+				confirmer ? "Les renvoyer pour de bon ?" : "Renvoyer", "Ils retournent à la poussière. C'est définitif.", 0xFF8A1420, () -> {
+					if (confirmer) {
+						ordre(Invocations.RENVOYER);
+						this.closeScreen();
+					} else {
+						confirmer = true;
+						this.init(this.minecraft, this.width, this.height);
+					}
+				}));
 		textes();
 	}
 
 	private void ordre(int mode) {
-		for (MobEntity m : liste)
+		for (LivingEntity m : liste)
 			if (choisis.contains(m.getEntityId())) {
 				OrdresReseau.envoyer(m.getEntityId(), mode);
 				if (mode >= 0 && mode < Invocations.NOMS_SOLDAT.length)
 					m.getPersistentData().putInt(Invocations.MODE, mode);
 			}
+		textes();
 	}
 
+	/** Un ordre est allume quand toutes les invocations choisies le suivent deja. */
 	private void textes() {
-		for (int i = 0; i < lignes.size(); i++) {
-			MobEntity m = liste.get(i);
-			String nom = m.getDisplayName().getString();
-			lignes.get(i).setMessage(new StringTextComponent((choisis.contains(m.getEntityId()) ? TextFormatting.GREEN + "[x] " : TextFormatting.GRAY + "[ ] ")
-					+ TextFormatting.WHITE + nom + TextFormatting.RED + "  " + (int) Math.ceil(m.getHealth()) + "/" + (int) m.getMaxHealth()));
+		int commun = -2;
+		for (LivingEntity m : liste)
+			if (choisis.contains(m.getEntityId())) {
+				int mode = m.getPersistentData().getInt(Invocations.MODE);
+				commun = commun == -2 || commun == mode ? mode : -1;
+			}
+		for (int i = 0; i < actions.size(); i++) {
+			actions.get(i).active = commun != -2;
+			actions.get(i).choisie = i == commun && i < OrdresScreen.MOTS.length;
 		}
 	}
 
 	@Override
-	public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
+	public boolean mouseClicked(double mx, double my, int button) {
+		if (super.mouseClicked(mx, my, button))
+			return true;
+		for (int i = 0; i < liste.size() && i < Invocations.LIMITE; i++)
+			if (mx >= carteX(i) && mx < carteX(i) + CW && my >= y + 29 && my < y + 29 + CH) {
+				int id = liste.get(i).getEntityId();
+				if (!choisis.remove(id))
+					choisis.add(id);
+				this.minecraft.getSoundHandler()
+						.play(net.minecraft.client.audio.SimpleSound.master(net.minecraft.util.SoundEvents.UI_BUTTON_CLICK, 1.0F));
+				textes();
+				return true;
+			}
+		return false;
+	}
+
+	@Override
+	public void render(MatrixStack ms, int mx, int my, float partialTicks) {
 		this.renderBackground(ms);
-		int x = this.width / 2;
-		int y = haut();
-		drawCenteredString(ms, this.font, TextFormatting.GOLD + "Tes invocations (" + liste.size() + " / " + Invocations.LIMITE + ")", x, y + 4, 0xFFFFFF);
-		drawCenteredString(ms, this.font, TextFormatting.GRAY + "Coche celles qui doivent obéir, puis choisis l'ordre.", x, y + 16, 0xFFFFFF);
+		Decor.cadre(ms, x, y, W, H, T);
+		font.drawStringWithShadow(ms, "Clique sur ceux qui doivent obéir", x + 16, y + 13, T.text);
 		if (liste.isEmpty())
-			drawCenteredString(ms, this.font, TextFormatting.RED + "Aucune invocation à toi à proximité.", x, y + 42, 0xFFFFFF);
-		super.render(ms, mouseX, mouseY, partialTicks);
+			LemopeUI.textCentered(ms, font, "Aucune invocation à toi à proximité.", x + W / 2, y + 62, T.muted);
+		for (int i = 0; i < liste.size() && i < Invocations.LIMITE; i++) {
+			LivingEntity m = liste.get(i);
+			int cx = carteX(i), cy = y + 29;
+			boolean oui = choisis.contains(m.getEntityId()), dessus = mx >= cx && mx < cx + CW && my >= cy && my < cy + CH;
+			Decor.plaque(ms, cx, cy, CW, CH, oui ? T.accent : dessus ? T.muted : T.slotEdge, T.slotBg, oui ? 0xFF5A0A12 : LemopeUI.mix(T.slotBg, 0xFF490000, 0.4f));
+			if (oui)
+				Decor.halo(ms, cx + CW / 2, cy + 30, 30, 0x70CCAA00);
+			Decor.creature(m, cx + 3, cy + 3, CW - 6, 50, 1f, mx, my);
+			LemopeUI.textCentered(ms, font, LemopeUI.couper(font, m.getDisplayName().getString(), CW - 6), cx + CW / 2, cy + 54, oui ? 0xFFFFFFFF : T.muted);
+			LemopeUI.bar(ms, cx + 6, cy + 67, CW - 12, 3, m.getHealth() / Math.max(1f, m.getMaxHealth()), 0xFFFF8080, 0xFFC22A2A, 0xFF601010, 0xFF150808);
+			if (oui)
+				Decor.iconeOmbre(ms, Decor.Icone.COCHE, cx + CW - 14, cy + 4, 10, Theme.OR_CLAIR);
+		}
+		String aide = "Choisis un ordre : toute la troupe cochée le suit.";
+		for (Widget w : this.buttons)
+			if (w instanceof BoutonDecor && w.isHovered() && !((BoutonDecor) w).aide.isEmpty())
+				aide = ((BoutonDecor) w).aide;
+		List<String> l = LemopeUI.wrap(font, aide, W - 44);
+		Decor.encart(ms, x + 14, y + 151, W - 28, 25, T);
+		for (int i = 0; i < l.size() && i < 2; i++)
+			font.drawStringWithShadow(ms, l.get(i), x + 21, y + (l.size() > 1 ? 154 : 160) + i * 10, T.text);
+		super.render(ms, mx, my, partialTicks);
+		Decor.titre(ms, font, x + W / 2, y, "Tes invocations (" + liste.size() + " / " + Invocations.LIMITE + ")", T);
 	}
 
 	@Override
 	public void tick() {
-		liste.removeIf(m -> !m.isAlive());
-		textes();
+		if (liste.removeIf(m -> !m.isAlive()))
+			textes();
 	}
 }

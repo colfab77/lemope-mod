@@ -124,8 +124,7 @@ public class MarchandScreen extends LemopeScreen<MarchandCommerce.Menu> {
 		for (int i = 0; i < lignes(); i++) {
 			int y = LY + i * (LH + 1);
 			boolean ok = em >= prix(i);
-			LemopeUI.rect(ms, LX, y, LW, LH, i == hover && ok ? theme.accent : theme.slotEdge);
-			LemopeUI.rect(ms, LX + 1, y + 1, LW - 2, LH - 2, theme.slotBg);
+			LemopeUI.carte(ms, LX, y, LW, LH, i == hover && ok ? theme.accent : theme.slotEdge, theme);
 		}
 		// case de vente
 		LemopeUI.rect(ms, 186, 26, 64, 86, theme.slotEdge);
