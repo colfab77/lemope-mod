@@ -26,6 +26,7 @@ Code : `src/main/java/net/mcreator/lemopemod/`
 - `procedures/` (≈330) : logique héritée de MCreator, une classe par action.
 - `block/` (≈220), `item/` (≈160), `world/` (génération, structures, dimensions).
 - Dossiers par thème, écrits à la main : `dragon/`, `elfe/`, `nain/`, `kobold/`, `rat/`, `fennec/`, `felin/`, `grue/`, `porcin/`, `flamboyant/`, `tortue/`, `papillon/`, `magie/`, `sort/`, `quete/`, `agriculture/`, `aliments/`, `invocation/`, `legendes/`, `guide/`, `ui/`, `client/`.
+- `ocean/` : Lagon des sirènes, Fosse du kraken (biomes, sirènes, boss) ; modèles dans `outils/ocean/`.
 - `nord/` : bêtes du Grand Nord et rendu commun des grandes bêtes épiques (`EpiqueRendu.java`, modèles dans `outils/epique/`).
 - À la racine : `Lemopemodv2Mod.java` (point d'entrée), `Lemopemodv2ModElements.java` (enregistrement des éléments, annotation `@Lemopemodv2ModElements.ModElement.Tag`), `Lemopemodv2ModVariables.java` (variables joueur et monde), `LemopeBoss*.java` (boss).
 - HUD (dessin par-dessus le jeu) : tout nouveau HUD se déclare dans `ui/client/HudPlace.java` et se dessine entre `HudPlace.debut(...)` et `HudPlace.fin(...)`, pour que le joueur puisse le déplacer (touche H).

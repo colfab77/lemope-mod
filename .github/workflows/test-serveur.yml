@@ -187,6 +187,33 @@ jobs:
           cmd('data get entity @e[type=lemopemodv2:hippocampe,limit=1] Pos')
           for m in ['hippocampe', 'araignee_monture', 'golem_monture', 'roiflake', 'villageoisflake']:
               cmd('kill @e[type=lemopemodv2:' + m + ']')
+          # l'ocean : les deux biomes existent, les sirenes vivent dans l'eau, le kraken se bat dans son bassin puis laisse son butin
+          for b in ['lagon_sirenes', 'fosse_kraken']:
+              cmd('execute in lemopemodv2:arcanum_mortem run locatebiome lemopemodv2:' + b)
+          cmd('fill 66 199 66 98 199 98 minecraft:stone')
+          for y in range(200, 224, 4):
+              cmd('fill 66 %d 66 98 %d 98 minecraft:glass hollow' % (y, y + 3))
+          for y in range(200, 224, 4):
+              cmd('fill 67 %d 67 97 %d 97 minecraft:water' % (y, y + 3))
+          for m in ['sirene_chanteuse 70 206 70', 'sirene_gardienne 94 206 70']:
+              cmd('summon lemopemodv2:' + m)
+          time.sleep(8)
+          for m in ['sirene_chanteuse', 'sirene_gardienne']:
+              cmd('data get entity @e[type=lemopemodv2:' + m + ',limit=1] Pos')
+              cmd('kill @e[type=lemopemodv2:' + m + ']')
+          cmd('summon lemopemodv2:kraken 82 201 82')
+          cmd('summon minecraft:drowned 82 206 92 {PersistenceRequired:1b,Tags:["proie"],Attributes:[{Name:"minecraft:generic.max_health",Base:400}],Health:400f}')
+          time.sleep(3)
+          cmd('data get entity @e[type=lemopemodv2:kraken,limit=1] Maison')
+          cmd('data get entity @e[tag=proie,limit=1] Health')
+          cmd('kill @e[tag=proie]')
+          cmd('kill @e[type=lemopemodv2:kraken]')
+          time.sleep(5)
+          cmd('execute if entity @e[type=lemopemodv2:kraken]')
+          cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:heart_of_the_sea"}}]')
+          for y in range(200, 224, 4):
+              cmd('fill 66 %d 66 98 %d 98 minecraft:air' % (y, y + 3))
+          cmd('kill @e[type=minecraft:item]')
           # les dragons a pattes, le dragon long, le phenix, le dragonnet et le cocatrix : meme epreuve, un vindicateur « Johnny » contre chacun
           for c in ['forceload add 64 96 335 127']:
               cmd(c)

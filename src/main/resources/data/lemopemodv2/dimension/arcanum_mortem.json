@@ -184,6 +184,26 @@
             "weirdness": -0.9,
             "offset": 0
           }
+        },
+        {
+          "biome": "lemopemodv2:lagon_sirenes",
+          "parameters": {
+            "temperature": 0.3,
+            "humidity": 0,
+            "altitude": -0.45,
+            "weirdness": 0.1,
+            "offset": 0.3
+          }
+        },
+        {
+          "biome": "lemopemodv2:fosse_kraken",
+          "parameters": {
+            "temperature": 0.35,
+            "humidity": 0,
+            "altitude": -0.7,
+            "weirdness": 0.1,
+            "offset": 0.1
+          }
         }
       ]
     },

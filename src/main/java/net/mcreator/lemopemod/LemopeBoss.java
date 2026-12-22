@@ -77,6 +77,8 @@ public class LemopeBoss {
 		BOSS.put("golem_ancien", new Boss("Le Golem Ancien", "La montagne ouvre les yeux", null, "entity.ravager.roar"));
 		BOSS.put("matriarche", new Boss("La Matriarche", "Mère de tout ce qui rampe et tisse", null, "entity.spider.ambient"));
 		BOSS.put("hydre_du_marais", new Boss("L'Hydre du Marais", "Ses blessures se referment : seul le feu l'en empêche", null, "entity.ender_dragon.growl"));
+		BOSS.put("kraken", new Boss("Le Kraken", "La fosse ouvre les yeux", null, "entity.elder_guardian.curse"));
+		BOSS.get("kraken").musique = "lemopemodv2:boss_bete";
 		BOSS.get("hydre_du_marais").musique = "lemopemodv2:boss_bete";
 		BOSS.get("magesqueletique").musique = null; // mini-boss commun : pas de musique
 		BOSS.get("chevalierboss").musique = "music.nether.crimson_forest";
