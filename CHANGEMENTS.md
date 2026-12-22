@@ -1816,3 +1816,14 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   son nom dans la barre de message. Elle signale aussi les minerais précieux cachés près d'elle (diamant, émeraude,
   or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
   étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
+
+## Aetheria : elle finit ce qu'elle commence (retour du 22 décembre, « elle décroche très vite »)
+
+- **Plus de va-et-vient entre deux blocs** : avant, après chaque bloc cassé elle rendait la main pendant une seconde
+  et repartait vers toi, puis revenait. Maintenant elle enchaîne directement sur le bloc suivant.
+- **Chantier** : quand elle se met à miner, couper ou récolter parce que tu le fais, elle s'engage à finir la zone
+  (« Je finis cette zone, même si vous partez »), même si tu passes à autre chose. Le chantier dure 2 minutes après
+  son dernier bloc et s'arrête quand la zone est vide (« Zone terminée ») ou si tu pars à plus de 24 blocs.
+- **Elle reprend après une interruption** : un combat, une esquive ou une réparation ne lui fait plus oublier son
+  travail. Elle dit « Je reprends où j'en étais » et y retourne.
+- **Moins distraite** : un bloc entamé passe avant le reste (sauf un danger ou un combat).

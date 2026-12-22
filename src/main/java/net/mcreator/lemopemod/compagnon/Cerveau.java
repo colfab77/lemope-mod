@@ -74,6 +74,11 @@ public class Cerveau extends Goal {
 
 		public abstract byte intention();
 
+		/** Bonus de constance quand c'est l'action en cours : plus elle est engagee, moins elle se laisse distraire. */
+		public float engagement() {
+			return 0F;
+		}
+
 		/** Ou elle essaie d'aller (pour l'anti-coincement) ; null = elle ne se deplace pas. */
 		public BlockPos but() {
 			return null;
@@ -84,6 +89,7 @@ public class Cerveau extends Goal {
 	private final List<Action> actions = new ArrayList<>();
 	private Action courante;
 	private int prochainChoix;
+	private boolean interrompue;
 	// anti-coincement
 	private Vector3d ancienne = Vector3d.ZERO;
 	private int immobile;
@@ -144,13 +150,22 @@ public class Cerveau extends Goal {
 			if (n <= 0)
 				continue;
 			if (a == this.courante)
-				n += 0.1F; // constance : on ne change pas d'avis pour un rien
+				n += 0.1F + a.engagement(); // constance : on ne change pas d'avis pour un rien
 			if (n > bn) {
 				bn = n;
 				best = a;
 			}
 		}
 		if (best != this.courante) {
+			// elle reprend son travail apres une interruption (combat, esquive, reparation) : elle le dit
+			if (best instanceof Actions.Travailler && ((Actions.Travailler) best).engage() && (this.courante instanceof Actions.Combattre
+					|| this.courante instanceof Actions.Esquiver || this.courante instanceof Actions.Reculer || this.interrompue)) {
+				c.dire("reprend");
+				this.interrompue = false;
+			}
+			if (this.courante instanceof Actions.Travailler && best != null && !(best instanceof Actions.Travailler)
+					&& ((Actions.Travailler) this.courante).engage() && best.intention() == I_COMBAT)
+				this.interrompue = true;
 			if (this.courante != null)
 				this.courante.fin();
 			this.courante = best;
