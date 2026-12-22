@@ -138,6 +138,16 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		return g;
 	}
 
+	/** Il mange cet objet. */
+	protected boolean aime(ItemStack stack) {
+		return gainNourriture(stack) > 0;
+	}
+
+	/** Peut-on lui mettre une selle ? */
+	protected boolean accepteSelle() {
+		return true;
+	}
+
 	/** Points de confiance a atteindre pour l'apprivoiser. */
 	protected int confianceVoulue() {
 		return 8;
@@ -749,6 +759,10 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 			this.heal(10 * gain);
 			this.world.setEntityState(this, (byte) 7);
 			this.playSound(SoundEvents.ENTITY_GENERIC_EAT, 1.5F, 0.5F);
+			return ActionResultType.CONSUME;
+		}
+		if (stack.getItem() == Items.SADDLE && !accepteSelle()) {
+			dire(joueur, nomFamilier() + " est bien trop petit pour une selle.");
 			return ActionResultType.CONSUME;
 		}
 		if (stack.getItem() == Items.SADDLE && !estSelle() && !estMontable()) {

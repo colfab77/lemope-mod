@@ -7,7 +7,8 @@ from dragon import box, P
 import formes_serpents as F
 import formes_quadrupedes as Q
 
-NOM = 'dragon_nocturne'
+# dragon_nocturn (sans e) est deja la monture des vampires : d'ou ce nom
+NOM = 'dragon_nuit'
 PAL = {
     'dos': ('plaque', (38, 40, 62), (16, 16, 30), (92, 96, 150)),
     'flanc': ('ecaille', (28, 30, 48), (12, 12, 22), (66, 70, 112)),
@@ -21,6 +22,9 @@ PAL = {
     'creux': ('uni', (8, 8, 16)), 'bouche': ('uni', (84, 30, 70)), 'langue': ('uni', (150, 70, 130)),
     'dent': ('uni', (228, 230, 244)),
 }
+PAL.update(Q.SELLE)
+PAL['selle_drap'] = ('tissu', (44, 44, 104), (22, 20, 58), (176, 184, 220))
+PAL['selle_metal'] = PAL['argent']
 
 
 def croissant(m, os, c, R, e, mat_, n=7, ouvre=200, plan='xy', depart=0):
@@ -46,8 +50,9 @@ def build():
     c = 'corps'
     # poitrail bombe, taille de levrier
     Q.torse(m, c, [(-16, -5, 31, 16, 18), (-5, 6, 31, 13.5, 14.5), (6, 16, 31.5, 11.5, 11.5), (16, 25, 31, 13.5, 13.5)], cote='cote', leve=9)
+    m.bone('sans_selle', c, [0, 38, 0])
     for k in range(6):
-        m.horn(c, [0, 39.5 - abs(k - 1) * 0.8, -13 + k * 6.5], [0, 0.6, 1], 9 - k * 0.4, 2.6, 'corne', bend=(0, 0.05, 0), parts=2)
+        m.horn('sans_selle' if 1 <= k <= 3 else c, [0, 39.5 - abs(k - 1) * 0.8, -13 + k * 6.5], [0, 0.6, 1], 9 - k * 0.4, 2.6, 'corne', bend=(0, 0.05, 0), parts=2)
     m.cube(c, [-2.2, 26, -18.4], [4.4, 4.4, 3], 'lune', pivot=[0, 28, -17], rotation=[0, 0, 45])
     for s in (1, -1):
         m.mirror_group('epaule')
@@ -58,6 +63,7 @@ def build():
         for (y, z) in ((33, -2), (30, 4), (34, 9), (31, 20)):
             box(m, c, s, 6.3, y, z, 1.1, 1.3, 1.3, 'lune')
         m.mirror_group(None)
+    Q.selle(m, c, 38.4, 2, 11, 8.6, 13)
     Q.patte(m, c, 'avant', [(7, 28, -11), (9.5, 17, -6), (9, 7.5, -11)], (9, 6, 4.6), plaque='dos', pied=(8, 8), griffes=5, eperon=7, e_griffe=1.9)
     Q.patte(m, c, 'arriere', [(6, 30, 20), (9, 18, 12), (8.5, 9.5, 24)], (11, 6.4, 4.4), plaque='dos', pied=(7.6, 8), griffes=5, eperon=6, e_griffe=1.9)
     F.aile_peau(m, c, 'aile', (6, 38, -8), 0.92, [(16, 16, 40), (0, -10, -20), (0, -8, -10)], griffe='argent', os_mat='dos', doigts=((8, 1.12), (34, 1.1), (60, 0.94), (88, 0.76)))

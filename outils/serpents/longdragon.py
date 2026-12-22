@@ -23,6 +23,7 @@ PAL = {
     'creux': ('uni', (12, 16, 30)), 'bouche': ('uni', (150, 30, 40)), 'langue': ('uni', (220, 70, 80)),
     'dent': ('uni', (250, 244, 224)),
 }
+PAL.update(Q.SELLE)
 
 
 def patte(m, parent, pre, y0, z, w, perle=False):
@@ -68,18 +69,20 @@ def build():
         segs.append((13.5, 46 * math.sin(p * 1.25 + 0.2), 34 * math.sin(p * 1.6 + 3.5) - 2))
     larg = [20, 20.5, 21, 21, 21, 20.5, 20, 19.4, 18.6, 17.6, 16.4, 15, 13.6, 12, 10.4, 8.8, 7.4]
     q, fin = F.chaine(m, 'corps', F.ID, 'queue', y0, 0, 1, segs, (0, y0, 0))
+    m.bone('sans_selle', 'queue1', [0, y0, 6])
     for i, (os, za, zb, _, _) in enumerate(q):
         w = larg[i]
         F.anneau(m, os, y0, za, zb, w, w * 0.96, dos='dos' if i % 2 else 'dos2', cote='cote', tuiles=2, leve=11)
         # crete de feu tout le long du dos
         for k in range(3):
             z = za + 1 + k * 4.5
-            F.touffe(m, os, [0, y0 + w * 0.42, z], [0, 1, 0.95], 17 - i * 0.45, 4.6, 'crin', 'crin2', roulis=90, e=3)
+            F.touffe(m, 'sans_selle' if i == 0 else os, [0, y0 + w * 0.42, z], [0, 1, 0.95], 17 - i * 0.45, 4.6, 'crin', 'crin2', roulis=90, e=3)
         # filet d'or sous les flancs
         for s in (1, -1):
             m.mirror_group('or%d' % i)
             box(m, os, s, w * 0.44, y0 - w * 0.36, za, 1.8, 2.4, 13, 'or', rotation=[0, 0, 0], pivot=P(s, w * 0.44, y0 - w * 0.36, za))
             m.mirror_group(None)
+    Q.selle(m, 'queue1', y0 + 10, 6, 14, 11.6, 14)
     patte(m, 'queue3', 'arrierebras', y0, 30, 21, perle=True)
     patte(m, 'queue11', 'patte', y0, 138, 17)
     b, _, z, _ = fin
