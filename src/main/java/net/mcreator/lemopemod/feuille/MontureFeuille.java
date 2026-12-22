@@ -442,7 +442,7 @@ public abstract class MontureFeuille extends MontureTribu {
 
 		@Override
 		public boolean onLivingFall(float distance, float multiplier) {
-			return super.onLivingFall(Math.max(0, distance - 6), multiplier);
+			return false; // aucun degat de chute, ni pour elle ni pour son cavalier
 		}
 	}
 }

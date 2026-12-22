@@ -85,15 +85,15 @@
    "titre": "L'araignée-loup",
    "texte": [
     "Même nourriture que la scolopendre.",
-    "Avance contre un mur : elle grimpe !"
+    "Elle grimpe aux murs et ne craint pas les chutes."
    ],
    "mob": "feuillage_araignee"
   },
   {
    "titre": "Le colibri géant",
    "texte": [
-    "Offre-lui une fleur, du sucre ou du miel : il laisse une plume.",
-    "La plume rend léger et rapide pendant 45 secondes."
+    "Une fleur, du sucre ou du miel : il est apprivoisé et te suit.",
+    "Régale-le pour ses plumes : léger et rapide pendant 45 s."
    ],
    "mob": "feuillage_colibri"
   },
