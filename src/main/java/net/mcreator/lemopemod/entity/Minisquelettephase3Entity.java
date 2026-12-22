@@ -113,10 +113,14 @@ public class Minisquelettephase3Entity extends Lemopemodv2ModElements.ModElement
 
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			experienceValue = 0;
 			setNoAI(false);
 			enablePersistence();
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		@Override

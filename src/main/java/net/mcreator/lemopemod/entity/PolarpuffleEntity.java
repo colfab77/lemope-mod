@@ -136,11 +136,15 @@ public class PolarpuffleEntity extends Lemopemodv2ModElements.ModElement {
 
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			this.experienceValue = 5;
 			this.jumpMovementFactor = 0.035F;
 			this.moveController = new FlyingMovementController(this, 10, true);
 			this.navigator = new FlyingPathNavigator(this, this.world);
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		@Override

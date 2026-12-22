@@ -143,11 +143,15 @@ public class DragonsqueletteEntity extends Lemopemodv2ModElements.ModElement {
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public CustomEntity(EntityType type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			this.experienceValue = 400;
 			this.stepHeight = 2.0F;
 			setNoAI(false);
 			enablePersistence();
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		@Override

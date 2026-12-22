@@ -2267,3 +2267,16 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - Dans un monde déjà joué, ceux qui sont en trop s'en vont quand le joueur est à plus de 48 blocs. Restent : les apprivoisés, ceux qui ont
   un nom, ceux qu'on a commencé à nourrir, et ceux posés avec un œuf à partir de cette version.
 - Même règle pour les grands serpents, avec leurs propres repaires.
+
+## Pluie dans la dimension et lags (22 décembre)
+
+- **Pluie** : dans Arcanum Mortem, `/weather clear` et dormir ne faisaient rien, sans le dire. Les deux marchent maintenant, et dormir fait
+  aussi vraiment passer la nuit. Même correction pour la pierre runique de beau temps et la Danse de la Pluie.
+- **Affichage** : 94 fichiers de créatures les faisaient dessiner et animer même derrière le joueur. Elles ne le sont plus que dans le champ de vision.
+- **Apparitions sans limite** : les créatures qui ne disparaissent jamais (dragons, Reine tortue, T-Rex squelettique…) n'étaient pas comptées
+  par Minecraft, qui en rajoutait toujours. Une nouvelle n'apparaît seule que s'il n'y en a pas déjà une de son espèce à 128 blocs.
+
+## Colibri géant et araignée-loup (retour de test du 22 décembre)
+- **Colibri géant** : une seule fleur, un sucre ou un miel suffit pour l'apprivoiser. Il ne disparaît plus, suit son maître en volant et
+  donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
+- **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.

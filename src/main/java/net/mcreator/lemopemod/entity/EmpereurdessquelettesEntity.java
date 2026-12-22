@@ -116,10 +116,14 @@ public class EmpereurdessquelettesEntity extends Lemopemodv2ModElements.ModEleme
 
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			experienceValue = 1500;
 			setNoAI(false);
 			enablePersistence();
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		@Override

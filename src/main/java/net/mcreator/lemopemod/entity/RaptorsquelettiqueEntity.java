@@ -105,10 +105,14 @@ public class RaptorsquelettiqueEntity extends Lemopemodv2ModElements.ModElement 
 
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
-			this.ignoreFrustumCheck = true;
 			this.experienceValue = 20;
 			this.stepHeight = 1.1F;
 			enablePersistence();
+		}
+
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return net.mcreator.lemopemod.outils.Cadrage.large(this);
 		}
 
 		public void setRole(int r) {
