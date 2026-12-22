@@ -1,0 +1,39 @@
+{
+  "titre": "Les Exsangues",
+  "couleur": "#6E1420",
+  "icone": "pieu_premier_ne",
+  "categorie": "betes",
+  "pages": [
+    {
+      "titre": "Les Exsangues",
+      "texte": "Des vampires sans cour ni manières : la faim, et rien d'autre.\nValse Macabre, Lac de la Désolation, Froidhiver.\nChaque morsure les soigne. Le feu les blesse davantage."
+    },
+    {
+      "titre": "Le Rampant",
+      "texte": "Aveugle, il te sent à travers les murs. Entre dans l'eau et il te perd.\nVentre noir : affamé et rapide. Ventre rouge : repu et lent.\nLe soleil le brûle.",
+      "mob": "exsangue_rampant"
+    },
+    {
+      "titre": "Le Veilleur pendu",
+      "texte": "Il dort au plafond. Accroupi, tu passes dessous sans le réveiller.\nEn vol, il pique : quitte le cercle, il restera sonné.",
+      "mob": "exsangue_veilleur"
+    },
+    {
+      "titre": "La Pleureuse",
+      "texte": "Son sanglot t'attire, ses larmes jaillissent du sol.\nPendant son rituel, frappe fort : tu le brises.",
+      "mob": "exsangue_pleureuse"
+    },
+    {
+      "titre": "Boss : le Premier-Né",
+      "texte": "850 PV, rare. À mi-vie, il s'arrache le pieu du cœur et ses ailes s'ouvrent.\nContre un mur, sa ruée le sonne.",
+      "mob": "exsangue_premier_ne"
+    },
+    {
+      "titre": "Le pieu",
+      "texte": "Le Premier-Né laisse toujours son pieu.\nIl te rend un demi-cœur par coup et transperce les morts-vivants et les vampires.",
+      "butin": [
+        "pieu_premier_ne"
+      ]
+    }
+  ]
+}

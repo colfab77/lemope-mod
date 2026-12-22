@@ -412,7 +412,7 @@ public class LemopeBossMMO {
 		return i >= 0 && i < DUREES.length ? DUREES[i] : 0;
 	}
 
-	static void jouer(LivingEntity e, String anim) {
+	public static void jouer(LivingEntity e, String anim) {
 		for (int i = 0; i < ANIMS.length; i++)
 			if (ANIMS[i].equals(anim))
 				e.world.setEntityState(e, (byte) (PREMIER_CODE + i));
