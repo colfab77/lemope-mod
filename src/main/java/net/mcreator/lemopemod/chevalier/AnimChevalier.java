@@ -113,7 +113,7 @@ public class AnimChevalier<T extends MobEntity & IAnimatable> {
 
 	public void controleurs(AnimationData data) {
 		data.addAnimationController(new AnimationController<>(this.e, "mouvement", 4, this::mouvement));
-		AnimationController<T> coup = new AnimationController<>(this.e, "attaque", 2, this::attaque);
+		AnimationController<T> coup = new AnimationController<>(this.e, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 2, this::attaque);
 		coup.setAnimationSpeed(1.5D);
 		data.addAnimationController(coup);
 		data.addAnimationController(new AnimationController<>(this.e, "special", 2, this::special));

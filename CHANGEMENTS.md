@@ -2008,3 +2008,9 @@ vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
   lézards, l'Hydre et toutes les tribus bâties sur le même code (rats, fennecs, etc.), voir `outils/OrdreAnimations.java`.
 - Le Gardien du Temple et l'Empereur-Serpent jouent leur coup de massue en entier.
 - Essai visuel automatique : `essai-visuel.yml` avec `sorts=lezards`.
+
+## Attaques visibles pour tous les mobs (22 décembre)
+- Dans presque tout le mod (88 fichiers de créatures : yétis, loups, papillons, squelettes, tortues, vampires, clan de Noël, grands serpents, grandes
+  bêtes…), l'animation de marche ou de repos écrasait celle de l'attaque. Les coups se voient maintenant en entier.
+- Un mob qui meurt ne rejoue plus son attaque.
+- Essai visuel : `essai-visuel.yml` avec `sorts=attaques` (22 mobs filmés en train de frapper).
