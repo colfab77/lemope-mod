@@ -34,13 +34,10 @@ import javax.annotation.Nullable;
 import java.util.EnumSet;
 
 /**
- * Le colibri geant du Jardin des Geants : libre et paisible, il va de fleur en fleur en vol sur place. Une fleur, du sucre ou du miel
- * offert contre une plume de colibri (une fois toutes les dix minutes).
+ * Le colibri geant du Jardin des Geants : paisible, il va de fleur en fleur en vol sur place. Une seule friandise (fleur, sucre ou
+ * miel) l'apprivoise : il ne disparait plus, suit son maitre en volant et laisse une plume une fois sur trois quand on le regale.
  */
 public class Colibri extends RatTribuEntity {
-	private static final int REPOUSSE = 20 * 60 * 10;
-	private int prochainePlume;
-
 	public Colibri(EntityType<? extends MonsterEntity> type, World world) {
 		super(type, world);
 		this.experienceValue = 6;
@@ -71,7 +68,7 @@ public class Colibri extends RatTribuEntity {
 
 	@Override
 	public boolean memeCamp(@Nullable Entity e) {
-		return e instanceof Colibri;
+		return e instanceof Colibri || !sauvage() && super.memeCamp(e);
 	}
 
 	@Override
@@ -120,8 +117,6 @@ public class Colibri extends RatTribuEntity {
 	@Override
 	public void livingTick() {
 		super.livingTick();
-		if (this.prochainePlume > 0)
-			this.prochainePlume--;
 		if (!this.world.isRemote && this.isAlive() && this.ticksExisted % 20 == 0)
 			this.playSound(SoundEvents.ENTITY_BEE_LOOP, 0.5F, 0.6F);
 	}
@@ -130,12 +125,24 @@ public class Colibri extends RatTribuEntity {
 	private class Butiner extends Goal {
 		private int attente;
 
+		/** Le maitre a suivre, ou null (sauvage, ordre de rester ou de vivre sa vie, maitre absent). */
+		@Nullable
+		private PlayerEntity aSuivre() {
+			PlayerEntity m = sauvage() || getMode() > 1 ? null : getMaitre();
+			return m != null && m.isAlive() && !m.isSpectator() ? m : null;
+		}
+
 		Butiner() {
 			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE));
 		}
 
 		@Override
 		public boolean shouldExecute() {
+			if (!sauvage() && getMode() == 2)
+				return false; // « reste ici »
+			PlayerEntity m = aSuivre();
+			if (m != null && getDistance(m) > 9)
+				return ticksExisted % 10 == 0;
 			boolean peur = getRevengeTarget() != null && ticksExisted - getRevengeTimer() < 100;
 			return !moveController.isUpdating() && (peur || --this.attente <= 0);
 		}
@@ -147,9 +154,19 @@ public class Colibri extends RatTribuEntity {
 
 		@Override
 		public void startExecuting() {
+			PlayerEntity m = aSuivre();
+			if (m != null && getDistance(m) > 9) {
+				double x = m.getPosX() + rand.nextInt(5) - 2, y = m.getPosY() + 2.5, z = m.getPosZ() + rand.nextInt(5) - 2;
+				if (getDistance(m) > 32) {
+					setMotion(Vector3d.ZERO);
+					setLocationAndAngles(x, y, z, rotationYaw, rotationPitch);
+				} else
+					moveController.setMoveTo(x, y, z, 1.8);
+				return;
+			}
 			boolean peur = getRevengeTarget() != null && ticksExisted - getRevengeTimer() < 100;
 			this.attente = 30 + rand.nextInt(80);
-			int portee = peur ? 20 : 10;
+			int portee = peur ? 20 : m != null ? 5 : 10;
 			for (int essai = 0; essai < 6; essai++) {
 				int x = (int) getPosX() + rand.nextInt(portee * 2 + 1) - portee, z = (int) getPosZ() + rand.nextInt(portee * 2 + 1) - portee;
 				BlockPos p = new BlockPos(x, getPosY(), z);
@@ -215,17 +232,24 @@ public class Colibri extends RatTribuEntity {
 			String texte;
 			if (!friandise(s))
 				texte = TextFormatting.AQUA + "Le colibri géant aime les fleurs, le sucre et le miel.";
-			else if (this.prochainePlume > 0)
-				texte = TextFormatting.GOLD + "Il n'a plus faim. " + TextFormatting.WHITE + "Reviens dans " + (1 + this.prochainePlume / 1200) + " min.";
+			else if (!sauvage() && !isOwner(joueur))
+				texte = TextFormatting.GRAY + "Ce colibri géant appartient à quelqu'un d'autre.";
 			else {
+				boolean nouveau = sauvage();
 				if (!joueur.abilities.isCreativeMode)
 					s.shrink(1);
-				this.prochainePlume = REPOUSSE;
-				this.entityDropItem(new ItemStack(PeupleFeuilles.plume));
+				if (nouveau)
+					apprivoiser(joueur);
+				this.heal(6F);
+				boolean plume = nouveau || this.rand.nextInt(3) == 0;
+				if (plume)
+					this.entityDropItem(new ItemStack(PeupleFeuilles.plume));
 				((ServerWorld) this.world).spawnParticle(ParticleTypes.HEART, this.getPosX(), this.getPosYHeight(0.8), this.getPosZ(), 8, 0.6, 0.4, 0.6, 0.02);
 				this.world.setEntityState(this, ANIM_CRI);
 				this.playSound(SoundEvents.ENTITY_PARROT_AMBIENT, 1F, 1.9F);
-				texte = TextFormatting.GREEN + "Le colibri géant te laisse une plume !";
+				texte = nouveau ? TextFormatting.GREEN + "Colibri géant apprivoisé ! " + TextFormatting.WHITE + "Il te suit et te laisse une plume."
+						: plume ? TextFormatting.GREEN + "Ton colibri géant te laisse une plume !"
+								: TextFormatting.YELLOW + "Il se régale… encore une friandise et tu auras peut-être une plume.";
 			}
 			joueur.sendStatusMessage(new StringTextComponent(texte), true);
 		}
@@ -233,15 +257,8 @@ public class Colibri extends RatTribuEntity {
 	}
 
 	@Override
-	public void writeAdditional(CompoundNBT nbt) {
-		super.writeAdditional(nbt);
-		nbt.putInt("Plume", this.prochainePlume);
-	}
-
-	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
-		this.prochainePlume = nbt.getInt("Plume");
 		this.setNoGravity(true);
 	}
 

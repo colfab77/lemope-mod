@@ -2259,3 +2259,8 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Le clan des champignons** (Forêt des Spores), hostile et ennemi des feuilles et des gobelins : trouffion, piquier, grenadier, brute,
   chamane. **Boss : le Maréchal des Moisissures** (420 PV), dans un bastion sur deux.
 - Deux affiches de la guilde (rangs D et B), un chapitre du guide, un onglet créatif. Modèles : `outils/feuilles/`.
+
+## Colibri géant et araignée-loup (retour de test du 22 décembre)
+- **Colibri géant** : une seule fleur, un sucre ou un miel suffit pour l'apprivoiser. Il ne disparaît plus, suit son maître en volant et
+  donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
+- **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.
