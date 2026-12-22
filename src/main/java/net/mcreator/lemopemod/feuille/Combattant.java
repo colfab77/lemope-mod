@@ -111,6 +111,10 @@ public abstract class Combattant extends RatTribuEntity {
 	protected void appeler(LivingEntity agresseur, double rayon) {
 		if (epargne(agresseur) || memeCamp(agresseur))
 			return;
+		// lui-meme riposte contre celui qui le frappe, meme s'il visait quelqu'un de plus lointain
+		LivingEntity c = this.getAttackTarget();
+		if (c != agresseur && (c == null || !c.isAlive() || this.getDistanceSq(agresseur) < this.getDistanceSq(c)))
+			aider(this, agresseur);
 		for (RatTribuEntity r : siens(rayon))
 			if (peutAider(r, agresseur))
 				aider(r, agresseur);

@@ -274,7 +274,8 @@ public final class EssaiFeuilles {
 		int[] c = LIEUX.get(n);
 		IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
 		s.execute(() -> {
-			sol = dimension().getChunk(c[0] >> 4, c[1] >> 4).getTopBlockY(net.minecraft.world.gen.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, c[0] & 15, c[1] & 15);
+			dimension().getChunk(c[0] >> 4, c[1] >> 4);
+			sol = ForetSpores.sol(dimension(), c[0], c[1]); // sous le chapeau ou la fleur
 			EssaiVisuel.log("lieu " + n + " en " + c[0] + " " + sol + " " + c[1] + ", habitants "
 					+ dimension().getEntities().filter(e -> e instanceof RatTribuEntity && e.getDistanceSq(c[0], e.getPosY(), c[1]) < 400).count());
 			double px = x, pz = z, wz = vz, wx = 0;

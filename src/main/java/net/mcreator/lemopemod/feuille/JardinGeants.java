@@ -195,7 +195,7 @@ public class JardinGeants extends Lemopemodv2ModElements.ModElement {
 	/** Une tige qui ondule, avec ses feuilles. Rend {x, z} du sommet. */
 	private static int[] tige(ISeedReader w, Random r, int x, int y, int z, int h, boolean epaisse) {
 		int sx = r.nextInt(3) - 1, sz = sx == 0 ? r.nextBoolean() ? 1 : -1 : r.nextInt(3) - 1;
-		BlockState vert = Blocks.GREEN_TERRACOTTA.getDefaultState(), clair = Blocks.LIME_TERRACOTTA.getDefaultState();
+		BlockState vert = Blocks.GREEN_WOOL.getDefaultState(), clair = Blocks.LIME_CONCRETE.getDefaultState();
 		for (int i = 0; i < h; i++) {
 			if (i > 0 && (i == h / 3 || i == h * 2 / 3)) {
 				poser(w, x + sx, y + i - 1, z + sz, vert);
@@ -264,7 +264,7 @@ public class JardinGeants extends Lemopemodv2ModElements.ModElement {
 		int h = 10 + r.nextInt(5), sx = r.nextBoolean() ? 1 : -1;
 		int[] t = tige(w, r, x, y, z, h, false);
 		for (int i = 0; i <= 4; i++)
-			poser(w, t[0] + sx * i, y + h + (i == 0 || i == 4 ? 0 : 1), t[1], Blocks.GREEN_TERRACOTTA);
+			poser(w, t[0] + sx * i, y + h + (i == 0 || i == 4 ? 0 : 1), t[1], Blocks.GREEN_WOOL);
 		int bx = t[0] + sx * 4, by = y + h - 1;
 		Block laine = r.nextBoolean() ? Blocks.PURPLE_WOOL : Blocks.LIGHT_BLUE_WOOL;
 		for (int v = 0; v <= 4; v++) {
@@ -298,7 +298,7 @@ public class JardinGeants extends Lemopemodv2ModElements.ModElement {
 	private static void trefle(ISeedReader w, Random r, int x, int y, int z) {
 		int h = 4 + r.nextInt(3), n = r.nextInt(10) == 0 ? 4 : 3;
 		for (int i = 0; i < h; i++)
-			poser(w, x, y + i, z, Blocks.LIME_TERRACOTTA);
+			poser(w, x, y + i, z, Blocks.LIME_CONCRETE);
 		for (int k = 0; k < n; k++) {
 			double a = Math.PI * 2 * k / n + 0.4;
 			int px = (int) Math.round(x + Math.cos(a) * 2.6), pz = (int) Math.round(z + Math.sin(a) * 2.6);
@@ -324,8 +324,8 @@ public class JardinGeants extends Lemopemodv2ModElements.ModElement {
 			for (int dz = -2; dz <= 2; dz++)
 				if (fraise && (dx == 0 || dz == 0 || Math.abs(dx) == Math.abs(dz)))
 					poser(w, x + dx, y + h, z + dz, Batisseur.feuilles(Blocks.OAK_LEAVES));
-		poser(w, x, y + h, z, Blocks.GREEN_TERRACOTTA);
-		poser(w, x, y + h + 1, z, Blocks.GREEN_TERRACOTTA);
+		poser(w, x, y + h, z, Blocks.GREEN_WOOL);
+		poser(w, x, y + h + 1, z, Blocks.GREEN_WOOL);
 	}
 
 	/** Une grosse goutte de rosee. */

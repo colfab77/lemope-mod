@@ -151,7 +151,7 @@ final class CiteFeuilles extends Batisseur {
 			for (int dx = -1; dx <= 1; dx++)
 				for (int dz = -1; dz <= 0; dz++)
 					if (y < 16 && (dx == 0 || y < 7) || dx == 0 && dz == 0)
-						set(dx, y, hz + dz, (y + dx) % 5 == 0 ? Blocks.LIME_TERRACOTTA : Blocks.GREEN_TERRACOTTA);
+						set(dx, y, hz + dz, (y + dx) % 5 == 0 ? Blocks.LIME_CONCRETE : Blocks.GREEN_WOOL);
 		}
 		corolle(0, 19, hz, royale ? 7 : 6, royale ? new Block[]{Blocks.PINK_WOOL, Blocks.MAGENTA_WOOL, Blocks.WHITE_WOOL}
 				: new Block[]{Blocks.LIGHT_BLUE_WOOL, Blocks.BLUE_WOOL, Blocks.WHITE_WOOL});
@@ -206,7 +206,7 @@ final class CiteFeuilles extends Batisseur {
 	private void tulipe(int x, int z, Block laine, Block fonce) {
 		int h = 7 + this.r.nextInt(3);
 		for (int y = 1; y <= h; y++)
-			set(x, y, z, y % 4 == 0 ? Blocks.LIME_TERRACOTTA : Blocks.GREEN_TERRACOTTA);
+			set(x, y, z, y % 4 == 0 ? Blocks.LIME_CONCRETE : Blocks.GREEN_WOOL);
 		for (int d = 0; d < 2; d++) {
 			int s = d == 0 ? 1 : -1;
 			set(x + s, 2 + d, z, feuilles(Blocks.OAK_LEAVES));
