@@ -1,4 +1,4 @@
-"""Planches d'apercu des corbeaux pillards : python3 outils/corbeaux/apercus.py DOSSIER [peuple|corbeau|cavaliers|rangs]"""
+"""Planches d'apercu des corbeaux pillards : python3 outils/corbeaux/apercus.py DOSSIER [peuple|corbeau|cavaliers|rangs|anim:RANG/geste|anim:fumecorbeau/geste|anim:selle:RANG/geste]"""
 import multiprocessing
 import os
 import sys
@@ -84,10 +84,31 @@ def rangs(d):
     planche(d + '/pillards_detail_2.png', cases[8:], 4)
 
 
+def film(d, spec, n=6):
+    """Un geste en n images : anim:rodeur/attack, anim:fumecorbeau/vol, ou anim:selle:harponneur/tir (par-dessus la pose en selle)."""
+    import anims
+    import anim_corbeaux
+    qui, nom = spec.split('/')
+    selle, rang = qui.startswith('selle:'), qui.split(':')[-1]
+    bete = rang == 'fumecorbeau'
+    m = corbeau_geant.build() if bete else pillard.RANGS[rang]()
+    t, e = peint(m), E_CORBEAU if bete else pillard.ECHELLE[rang]
+    A = anim_corbeaux.fumecorbeau(e) if bete else anim_corbeaux.pillards(rang)
+    L, cases = A[nom]['animation_length'], []
+    vol = bete and nom in ('vol', 'plane', 'pique')
+    for yaw, pitch in ((35, -8), (90, -3)):
+        for i in range(n):
+            x = L * i / (n - 1)
+            p = {**(anims.pose(A['monte'], 0.5) if selle else {}), **anims.pose(A[nom], x)}
+            p = {k: v[:3] + tuple(q / e for q in v[3:]) for k, v in p.items()}        # les positions du fichier sont a l'echelle du jeu
+            cases.append(('%s %.2f' % (nom, x), scene([acteur(m, t, p, ('harnais', 'pliee' if vol else 'aile') if bete else (), e)], yaw, pitch, (330, 360))))
+    planche('%s/anim_%s_%s.png' % (d, qui.replace(':', '_'), nom), cases, n)
+
+
 if __name__ == '__main__':
     os.makedirs(sys.argv[1], exist_ok=True)
     quoi = sys.argv[2:] or ['peuple', 'corbeau', 'cavaliers', 'rangs']
-    lots = [multiprocessing.Process(target=globals()[q], args=(sys.argv[1],)) for q in quoi]
+    lots = [multiprocessing.Process(target=film if q.startswith('anim:') else globals()[q], args=(sys.argv[1],) + ((q[5:],) if q.startswith('anim:') else ())) for q in quoi]
     for x in lots:
         x.start()
     for x in lots:
