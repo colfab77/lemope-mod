@@ -209,6 +209,44 @@
       "titre": "Mimique",
       "texte": "Un coffre qui t'épie dès que tu tournes le dos. Accroupi, tu passes sans la réveiller.",
       "mob": "mimique"
+    },
+    {
+      "titre": "Lagon des sirènes",
+      "texte": [
+        "Une mer turquoise pleine de coraux, percée de pics de pierre.",
+        "",
+        "Là où l'eau devient bleu nuit, le fond tombe : c'est la Fosse du kraken."
+      ]
+    },
+    {
+      "titre": "Sirène chanteuse",
+      "texte": "Paisible. Offre-lui une fleur : 8 minutes à respirer et à voir sous l'eau.",
+      "mob": "sirene_chanteuse"
+    },
+    {
+      "titre": "Sirène gardienne",
+      "texte": "Elle chasse les noyés. Blesse une sirène et toutes t'attaquent.",
+      "mob": "sirene_gardienne"
+    },
+    {
+      "titre": "Boss : le Kraken",
+      "texte": "900 PV, un seul par fosse. Il coule les barques et ne revient jamais.",
+      "mob": "kraken",
+      "butin": [
+        "lingot_orichalque"
+      ]
+    },
+    {
+      "titre": "Vaincre le Kraken",
+      "texte": [
+        "Demande d'abord une chanson aux sirènes.",
+        "- Fouet : passe derrière lui",
+        "- Étreinte : frappe fort, il lâche",
+        "- Encre : recule",
+        "- Tourbillon : nage loin",
+        "",
+        "De trop loin, tes flèches ricochent."
+      ]
     }
   ]
 }

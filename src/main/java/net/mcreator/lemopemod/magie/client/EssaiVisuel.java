@@ -162,6 +162,14 @@ public final class EssaiVisuel {
 			log("essai visuel du bestiaire");
 			return;
 		}
+		if ("ocean".equals(liste)) {
+			// le lagon, les sirenes et le kraken
+			MinecraftForge.EVENT_BUS.register(EssaiOcean.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de l'ocean");
+			return;
+		}
 		if ("necro".equals(liste)) {
 			// la forge de nécromancie : ses formes, ses effets et son écran
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.sort.forge.client.EssaiNecro.class);

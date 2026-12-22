@@ -79,6 +79,8 @@ public class LemopeBoss {
 		BOSS.put("matriarche", new Boss("La Matriarche", "Mère de tout ce qui rampe et tisse", null, "entity.spider.ambient"));
 		BOSS.put("exsangue_premier_ne", new Boss("Le Premier-Né", "Un pieu dans le cœur, et il marche encore", null, "entity.wither.ambient"));
 		BOSS.put("hydre_du_marais", new Boss("L'Hydre du Marais", "Ses blessures se referment : seul le feu l'en empêche", null, "entity.ender_dragon.growl"));
+		BOSS.put("kraken", new Boss("Le Kraken", "La fosse ouvre les yeux", null, "entity.elder_guardian.curse"));
+		BOSS.get("kraken").musique = "lemopemodv2:boss_bete";
 		BOSS.get("hydre_du_marais").musique = "lemopemodv2:boss_bete";
 		BOSS.put("egypte_hierophante", new Boss("Le Hiérophante des Âmes", "Les morts du désert répondent à sa voix", null, "entity.evoker.prepare_summon"));
 		BOSS.get("egypte_hierophante").musique = "lemopemodv2:boss_reine";
