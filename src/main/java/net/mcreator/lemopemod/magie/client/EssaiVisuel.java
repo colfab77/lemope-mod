@@ -79,6 +79,14 @@ public final class EssaiVisuel {
 			log("essai visuel des lezards");
 			return;
 		}
+		if ("pandas".equals(liste)) {
+			// le peuple des pandas et le tigre blanc
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.panda.EssaiPandas.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des pandas");
+			return;
+		}
 		if ("gobelins".equals(liste)) {
 			// le clan de la Main Rouge, son roi, ses camps et la Foret des Spores
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.gobelin.EssaiGobelins.class);
