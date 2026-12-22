@@ -495,7 +495,7 @@ public abstract class HommeGrenouille extends HommeLezard implements PeupleGreno
 
 		@Override
 		public boolean attackEntityAsMob(Entity cible) {
-			this.gardeBaissee = this.ticksExisted + 32;
+			this.gardeBaissee = this.ticksExisted + 22;
 			return super.attackEntityAsMob(cible);
 		}
 

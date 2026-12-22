@@ -128,11 +128,11 @@ public class GrenouillesPeuple extends Lemopemodv2ModElements.ModElement {
 
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
-			event.put(sauteur, base(0.31, 22, 2, 5, 0).create());
-			event.put(lame, base(0.35, 26, 3, 6, 0).create());
+			event.put(sauteur, base(0.31, 28, 3, 5, 0).create());
+			event.put(lame, base(0.35, 34, 5, 6, 0).create());
 			event.put(chevalier, base(0.3, 40, 10, 8, 0.2).create());
-			event.put(rempart, base(0.22, 90, 14, 13, 1.0).create());
-			event.put(chamane, base(0.27, 34, 4, 4, 0).create());
+			event.put(rempart, base(0.22, 120, 16, 13, 1.0).create());
+			event.put(chamane, base(0.27, 42, 5, 4, 0).create());
 			event.put(reine, base(0.3, 140, 12, 12, 0.7).create());
 			event.put(libellule, MontureTribu.attributs(0.3, 50, 6, 7).createMutableAttribute(Attributes.FOLLOW_RANGE, 36).create());
 		}
