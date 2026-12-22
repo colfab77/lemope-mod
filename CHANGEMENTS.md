@@ -2088,7 +2088,6 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
   Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
 - **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
 
-<<<<<<< HEAD
 ## Les Exsangues, la seconde espèce de vampires (22 décembre)
 
 Des vampires bestiaux, à l'opposé de la cour d'Arkhangrad. Ils vivent dans la Valse Macabre, au Lac de la Désolation et (sauf la Pleureuse
@@ -2103,7 +2102,7 @@ et le boss) à Froidhiver. Chaque morsure les soigne, le feu les blesse davantag
 - **Boss : le Premier-Né** (850 PV) : griffes, écrasement, bond, ruée, flot de sang, lames de sang, appel des Rampants. À mi-vie, il
   s'arrache le pieu du cœur et ses ailes s'ouvrent. Il laisse toujours ce **pieu** : une arme qui rend de la vie et transperce les
   morts-vivants et les vampires.
-=======
+
 ## Un deuxième « Yéti », à un œil et une corne (22 décembre)
 
 - Les aventuriers l'appellent Yéti comme l'autre, mais c'est une créature différente : debout, 4,5 blocs de haut (6 avec la corne), long poil
@@ -2124,4 +2123,3 @@ Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans f
   (le contourner, ou frapper pendant ses attaques), **Hiérophante des Âmes** (rare) : traits d'âme, appel des soldats, nova.
 - **Sphinx-scorpion**, boss très rare du Désert de braises blanches (8 blocs) : pinces, dard, onde de sable à sauter, rayon d'âme.
 - Œufs d'apparition dans l'onglet « Peuple d'Égypte », chapitre dans le guide, butin pour chacun.
->>>>>>> origin/main
