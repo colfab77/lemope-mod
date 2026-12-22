@@ -2091,6 +2091,21 @@ Seconde monture du peuple des pandas, dans la forêt de bambou. Œuf dans l'ongl
 - **Il ne craint pas le feu**, et son cavalier non plus tant qu'il est sur son dos. Pas de dégâts de chute.
 - **Encore plus rare** que le tigre blanc, et plus difficile à apprivoiser (une chance sur quinze par morceau de viande). Un général sur huit en monte un.
 
+## Géants vikings et trolls (22 décembre)
+
+Six créatures nouvelles, dans la dimension du mod seulement. Œufs dans l'onglet des créatures, nouveau chapitre « Géants et trolls » dans le guide.
+
+- **Géants vikings** (Montblizard, vallée du blizzard, Givrelame) : ils laissent les joueurs tranquilles et attaquent les trolls. Si on en
+  frappe un, tous ceux du coin arrivent. On peut dormir près d'eux.
+  - **Jarl** (400 points de vie, barre de vie en combat, rare) : coup de hache, balayage, onde runique qui projette et ralentit.
+  - **Guerrière au bouclier** : charge à la lance ; de face, son bouclier arrête la moitié des dégâts quand elle n'attaque pas.
+  - **Berserker à l'ancre** : sous 40 % de vie, il devient plus rapide, plus fort et plus résistant.
+- **Trolls**, la nuit. Au soleil ils se changent en **pierre** (dégâts divisés par cinq, sauf à la pioche) et se réveillent à l'ombre ou à la nuit.
+  - **Troll moussu** (Froidhiver, Sanctuaire verdoyant) : se soigne tout seul, sauf s'il brûle.
+  - **Troll à deux têtes** (Givrelame, vallée du blizzard) : ses têtes se disputent ; son marteau projette tout le monde en l'air.
+  - **Troll passeur** (lacs) : il réclame un péage. Clic droit avec une pièce, une pépite ou un lingot d'or, ou une émeraude : un jour de paix et
+    un petit cadeau. Si on reste devant lui sans payer pendant 15 secondes, il attaque ; si on s'éloigne, il laisse partir.
+
 ## Roues des sorts refaites (22 décembre)
 
 - **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
