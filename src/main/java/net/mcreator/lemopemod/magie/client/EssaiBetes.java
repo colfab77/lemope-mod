@@ -60,8 +60,10 @@ public final class EssaiBetes {
 			{1210, new String[]{}, "b18_yeti_attaque3"},
 			{1225, new String[]{}, "b19_yeti_attaque4"},
 			{1240, new String[]{}, "b20_yeti_attaque5"},
-			{1300, new String[]{"gamemode creative @a", "effect give @e[type=lemopemodv2:yeti_corne] minecraft:instant_damage 1 9"}, null},
-			{1282, new String[]{}, "b21_yeti_mort"},
+			{1255, new String[]{}, "b21_yeti_apres_jet"},
+			{1330, new String[]{"gamemode creative @a", VIDE, place(0.5, 101, -1.5, 0, 5), pose("yeti_corne", 0.5, 8)}, null},
+			{1360, new String[]{"effect give @e[type=lemopemodv2:yeti_corne] minecraft:instant_damage 1 9"}, null},
+			{1335, new String[]{}, "b22_yeti_mort"},
 	};
 
 	@SubscribeEvent
