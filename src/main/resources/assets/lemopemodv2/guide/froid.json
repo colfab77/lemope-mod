@@ -94,7 +94,7 @@
     },
     {
       "titre": "Pingouin",
-      "texte": "Ils pondent des œufs sur la glace.",
+      "texte": "Il plonge pour pêcher. Nourris-le de poisson : il t'adopte et te rapporte poissons, cailloux et trésors de la mer.",
       "mob": "pinguin"
     },
     {
@@ -109,7 +109,7 @@
     },
     {
       "titre": "Loup à corne",
-      "texte": "Grand loup des neiges à corne de cristal, en petite meute. Cinq pelages, dont un rare.",
+      "texte": "Grand loup des neiges à corne de cristal, en meute. Il attaque à vue : tends-lui du poisson pour le calmer, puis l'apprivoiser.",
       "mob": "louplicorn"
     },
     {

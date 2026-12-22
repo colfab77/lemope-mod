@@ -64,7 +64,7 @@ import net.minecraft.entity.AgeableEntity;
 import net.mcreator.lemopemod.itemgroup.ClanKoboldsItemGroup;
 import net.mcreator.lemopemod.procedures.ProceduretickapprivoisersneakProcedure;
 import net.mcreator.lemopemod.procedures.ProcedureentiteapprivoisebougepasProcedure;
-import net.mcreator.lemopemod.procedures.ProcedureattackplayerlouplicornProcedure;
+import net.mcreator.lemopemod.kobold.KoboldEntity;
 import net.mcreator.lemopemod.procedures.LouplicornQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -157,6 +157,36 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			this.updateArmSwingProgress();
 			if (!this.world.isRemote() && this.isSprinting() != (this.getAttackTarget() != null))
 				this.setSprinting(this.getAttackTarget() != null); // galop quand il chasse
+			if (!this.world.isRemote() && this.getAttackTarget() instanceof PlayerEntity && this.getRevengeTarget() == null && !this.isTamed()
+					&& !this.deFenrir() && !this.isBeingRidden() && this.montrePoisson((PlayerEntity) this.getAttackTarget()))
+				this.setAttackTarget(null); // un poisson tendu le calme
+		}
+
+		/** Appele par le hurlement de Fenrir : il se bat a ses cotes et ne s'apprivoise pas. */
+		public static final String DE_FENRIR = "loup_de_fenrir";
+
+		public boolean deFenrir() {
+			return this.getPersistentData().getBoolean(DE_FENRIR);
+		}
+
+		private boolean montrePoisson(PlayerEntity p) {
+			return this.isBreedingItem(p.getHeldItemMainhand()) || this.isBreedingItem(p.getHeldItemOffhand());
+		}
+
+		/** Sauvage, il attaque les joueurs a vue ; sauf celui qui lui tend un poisson, ou que son cavalier kobold respecte. */
+		private boolean chasse(LivingEntity e) {
+			if (this.isTamed() || !(e instanceof PlayerEntity) || this.world.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL)
+				return false;
+			for (Entity c : this.getPassengers())
+				if (c instanceof KoboldEntity)
+					return ((KoboldEntity) c).sauvage() && !KoboldEntity.porteLeCoeur(e);
+			return this.deFenrir() || !this.montrePoisson((PlayerEntity) e);
+		}
+
+		/** Un cavalier kobold s'assied sur son dos. */
+		@Override
+		public double getMountedYOffset() {
+			return 2.3D;
 		}
 
 		@Override
@@ -167,7 +197,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 		@Override
 		protected void registerGoals() {
 			super.registerGoals();
-			this.goalSelector.addGoal(1, new RandomWalkingGoal(this, 1) {
+			this.goalSelector.addGoal(5, new RandomWalkingGoal(this, 1) {
 				@Override
 				public boolean shouldExecute() {
 					double x = CustomEntity.this.getPosX();
@@ -190,7 +220,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 				}
 			});
-			this.goalSelector.addGoal(2, new FollowMobGoal(this, (float) 1, 10, 5) {
+			this.goalSelector.addGoal(6, new FollowMobGoal(this, (float) 1, 10, 5) {
 				@Override
 				public boolean shouldExecute() {
 					double x = CustomEntity.this.getPosX();
@@ -213,37 +243,15 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 				}
 			});
-			this.goalSelector.addGoal(3, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, true) {
+			this.goalSelector.addGoal(2, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, true) {
 				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
 					return 3.4 * 3.4; // la gueule est loin devant le centre du corps
 				}
 			});
 			this.targetSelector.addGoal(4, new HurtByTargetGoal(this).setCallsForHelp());
-			this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, PlayerEntity.class, false, false) {
-				@Override
-				public boolean shouldExecute() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldExecute()
-							&& ProcedureattackplayerlouplicornProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
-
-				@Override
-				public boolean shouldContinueExecuting() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldContinueExecuting()
-							&& ProcedureattackplayerlouplicornProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
-			});
-			this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1, (float) 10, (float) 2, false) {
+			this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<PlayerEntity>(this, PlayerEntity.class, 10, true, false, this::chasse));
+			this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1, (float) 10, (float) 2, false) {
 				@Override
 				public boolean shouldExecute() {
 					double x = CustomEntity.this.getPosX();
@@ -266,7 +274,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 				}
 			});
-			this.goalSelector.addGoal(7, new OwnerHurtTargetGoal(this) {
+			this.targetSelector.addGoal(1, new OwnerHurtTargetGoal(this) {
 				@Override
 				public boolean shouldExecute() {
 					double x = CustomEntity.this.getPosX();
@@ -289,7 +297,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 				}
 			});
-			this.goalSelector.addGoal(8, new OwnerHurtByTargetGoal(this) {
+			this.targetSelector.addGoal(2, new OwnerHurtByTargetGoal(this) {
 				@Override
 				public boolean shouldExecute() {
 					double x = CustomEntity.this.getPosX();
@@ -313,7 +321,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 				}
 			});
 			this.goalSelector.addGoal(9, new LookRandomlyGoal(this));
-			this.goalSelector.addGoal(10, new SwimGoal(this));
+			this.goalSelector.addGoal(1, new SwimGoal(this));
 		}
 
 		@Override
@@ -384,10 +392,11 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 							retval = super.func_230254_b_(sourceentity, hand);
 						}
 					}
-				} else if (this.isBreedingItem(itemstack)) {
+				} else if (this.isBreedingItem(itemstack) && !this.deFenrir()) {
 					this.consumeItemFromStack(sourceentity, itemstack);
 					if (this.rand.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, sourceentity)) {
 						this.setTamedBy(sourceentity);
+						this.setAttackTarget(null);
 						this.world.setEntityState(this, (byte) 7);
 					} else {
 						this.world.setEntityState(this, (byte) 6);

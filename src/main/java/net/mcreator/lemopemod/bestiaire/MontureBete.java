@@ -135,6 +135,11 @@ public abstract class MontureBete extends MontureTribu {
 		return "Ton œuf vient d'éclore !";
 	}
 
+	/** Clic droit avant la naissance. */
+	protected String texteGerme() {
+		return "L'œuf n'a pas encore éclos.";
+	}
+
 	protected String texteAdulte() {
 		return nomFamilier() + " est adulte !";
 	}
@@ -210,9 +215,15 @@ public abstract class MontureBete extends MontureTribu {
 					s.shrink(1);
 				particules(ParticleTypes.HAPPY_VILLAGER, 6);
 			}
+			if (enGerme()) {
+				int naissance = Math.max(1, (int) Math.ceil((duree() * GERME - this.age) / 1200F));
+				dire(joueur, TextFormatting.AQUA + texteGerme() + " Naissance dans " + naissance + " min." + (aliment(s) > 0
+						? TextFormatting.YELLOW + " Garde ça : tu pourras le nourrir une fois né." : TextFormatting.GRAY + " Rien à lui donner avant."));
+				return ActionResultType.CONSUME;
+			}
 			int reste = Math.max(1, (duree() - this.age) / 1200);
 			dire(joueur, TextFormatting.AQUA + nomFamilier() + " : " + TextFormatting.WHITE + (int) (croissance() * 100) + " %" + TextFormatting.GRAY + " (encore "
-					+ reste + " min" + (enGerme() ? ")" : ", " + conseilAliment() + ")"));
+					+ reste + " min, " + conseilAliment() + ")"));
 		}
 		return ActionResultType.func_233537_a_(this.world.isRemote);
 	}

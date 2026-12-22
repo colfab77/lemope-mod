@@ -1,5 +1,7 @@
 package net.mcreator.lemopemod.egypte;
 
+import net.mcreator.lemopemod.Lemopemodv2ModElements;
+import net.minecraft.util.ResourceLocation;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
@@ -263,7 +265,8 @@ public abstract class EgypteEntity extends MonsterEntity implements IAnimatable 
 		if (menace) {
 			this.getNavigator().clearPath();
 			this.getLookController().setLookPositionWithEntity(p, 30F, 30F);
-			this.playSound(SoundEvents.BLOCK_BAMBOO_HIT, 1.2F, 1.9F);
+			if (this.patience % 2 == 0) // le son dure deux secondes
+				this.playSound(Lemopemodv2ModElements.sounds.get(new ResourceLocation("lemopemodv2", "sonnette_serpent")), 0.9F, 0.95F + this.rand.nextFloat() * 0.1F);
 			if (++this.patience == 1)
 				this.playSound(SoundEvents.ENTITY_CAT_HISS, 1.4F, 0.6F);
 			else if (this.patience > 6) {
