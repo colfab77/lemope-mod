@@ -18,11 +18,12 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
  * La Grande Guilde et la cite du joueur (premiere tranche) :
- * pieces (cuivre, argent, or, mithril), carte d'aventurier, tableau des quetes, maitresse de guilde, hotel de ville.
+ * pieces (cuivre, argent, or, mithril), carte d'aventurier, tableau des quetes, maitresse de guilde, hotel de ville et Veloria, l'hotesse de la cite.
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class GuildeModule extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<MaitresseGuildeEntity> maitresse = type();
+	public static final EntityType<VeloriaEntity> veloria = typeVeloria();
 	public static Item carte;
 	public static PieceItem[] pieces = new PieceItem[4];
 	public static TableauQuetesBlock tableau;
@@ -32,6 +33,13 @@ public class GuildeModule extends Lemopemodv2ModElements.ModElement {
 		EntityType<MaitresseGuildeEntity> t = EntityType.Builder.create(MaitresseGuildeEntity::new, EntityClassification.MISC).setTrackingRange(64)
 				.setUpdateInterval(3).setShouldReceiveVelocityUpdates(true).size(0.6F, 1.8F).build("maitresse_guilde");
 		t.setRegistryName("maitresse_guilde");
+		return t;
+	}
+
+	private static EntityType<VeloriaEntity> typeVeloria() {
+		EntityType<VeloriaEntity> t = EntityType.Builder.create(VeloriaEntity::new, EntityClassification.MISC).setTrackingRange(64)
+				.setUpdateInterval(3).setShouldReceiveVelocityUpdates(true).size(0.6F, 1.9F).build("veloria");
+		t.setRegistryName("veloria");
 		return t;
 	}
 
@@ -58,12 +66,17 @@ public class GuildeModule extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> maitresse);
 		elements.items.add(() -> new SpawnEggItem(maitresse, 0x1E2A4A, 0xD9A93A, new Item.Properties().group(GuildeItemGroup.tab))
 				.setRegistryName("maitresse_guilde_spawn_egg"));
+		elements.entities.add(() -> veloria);
+		elements.items.add(() -> new SpawnEggItem(veloria, 0x7A1E32, 0xAC4E26, new Item.Properties().group(GuildeItemGroup.tab))
+				.setRegistryName("veloria_spawn_egg"));
 	}
 
 	private static class Attributs {
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
 			event.put(maitresse, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.2)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 40).createMutableAttribute(Attributes.FOLLOW_RANGE, 16).create());
+			event.put(veloria, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.25)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 40).createMutableAttribute(Attributes.FOLLOW_RANGE, 16).create());
 		}
 	}

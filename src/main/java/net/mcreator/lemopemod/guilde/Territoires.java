@@ -200,6 +200,11 @@ public final class Territoires {
 		p.sendMessage(new StringTextComponent(TextFormatting.GRAY + "Personne d'autre ne peut y casser ni y poser de blocs. Clic droit sur l'hôtel de ville : ta cité."),
 				p.getUniqueID());
 		w.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.BLOCKS, 1f, 1f);
+		if (w instanceof ServerWorld) {
+			VeloriaEntity.accueillir((ServerWorld) w, pos);
+			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + "Véloria : " + TextFormatting.WHITE
+					+ "Bienvenue chez toi ! Je tiendrai ta cité. Viens me parler quand tu veux."), p.getUniqueID());
+		}
 		montrer(p);
 		return c;
 	}
@@ -228,7 +233,8 @@ public final class Territoires {
 				return;
 			}
 			c = fonder(p, p.world, pos);
-		}
+		} else if (p.world instanceof ServerWorld)
+			VeloriaEntity.accueillir((ServerWorld) p.world, pos); // revient si elle a disparu
 		CompoundNBT t = new CompoundNBT();
 		t.putString("nom", c.nom());
 		t.putString("proprio", c.nomProprietaire);
