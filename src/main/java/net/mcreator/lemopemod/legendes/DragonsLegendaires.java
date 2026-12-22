@@ -52,7 +52,7 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(4.0F, 4.8F).build("dragon_nocturn");
 	public static final EntityType<DragonSombrevol> dragon_sombrevol = EntityType.Builder
 			.<DragonSombrevol>create(DragonSombrevol::new, EntityClassification.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(96)
-			.setUpdateInterval(1).size(3.0F, 2.8F).build("dragon_sombrevol");
+			.setUpdateInterval(1).size(2.4F, 2.7F).build("dragon_sombrevol");
 	public static final EntityType<DragonChuchoteur> chuchoteur_ombres = EntityType.Builder
 			.<DragonChuchoteur>create(DragonChuchoteur::new, EntityClassification.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(96)
 			.setUpdateInterval(1).size(2.0F, 3.4F).build("chuchoteur_ombres");

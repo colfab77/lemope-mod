@@ -107,7 +107,7 @@ public class GrandsSerpents extends Lemopemodv2ModElements.ModElement {
 					(type, world, raison, pos, random) -> random.nextInt(raison == SpawnReason.CHUNK_GENERATION ? 8 : 30) == 0
 							&& DragonPattes.repaire(world.getWorld().getSeed() + 7919L, pos) && world.getBlockState(pos.down()).getMaterial().isSolid()
 							&& world.canSeeSky(pos)
-							&& world.getEntitiesWithinAABB(GrandSerpentEntity.class, new AxisAlignedBB(pos).grow(DragonPattes.ECART)).isEmpty());
+							&& world.getEntitiesWithinAABB(GrandSerpentEntity.class, new AxisAlignedBB(pos).grow(DragonPattes.ECART), s -> !s.isTamed()).isEmpty());
 	}
 
 	private static class Attributs {

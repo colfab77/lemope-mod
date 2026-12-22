@@ -29,6 +29,7 @@ Code : `src/main/java/net/mcreator/lemopemod/`
 - `ocean/` : Lagon des sirènes, Fosse du kraken (biomes, sirènes, boss) ; modèles dans `outils/ocean/`.
 - `gobelin/` : clan des gobelins, Forêt des Spores (biome) et camps construits par code (`CampGobelins.java`).
 - `feuille/` : peuple des feuilles et clan des champignons, leurs montures, Jardin des Géants (`JardinGeants.java`), cités et bastions (`Batisseur.java`). Modèles : `outils/feuilles/`.
+- `legendes/` et `serpent/` : dragons légendaires et grands serpents. **Avant de créer ou refaire un dragon, lire `outils/serpents/RECETTE.md`.**
 - `nord/` : bêtes du Grand Nord et rendu commun des grandes bêtes épiques (`EpiqueRendu.java`, modèles dans `outils/epique/`).
 - À la racine : `Lemopemodv2Mod.java` (point d'entrée), `Lemopemodv2ModElements.java` (enregistrement des éléments, annotation `@Lemopemodv2ModElements.ModElement.Tag`), `Lemopemodv2ModVariables.java` (variables joueur et monde), `LemopeBoss*.java` (boss).
 - HUD (dessin par-dessus le jeu) : tout nouveau HUD se déclare dans `ui/client/HudPlace.java` et se dessine entre `HudPlace.debut(...)` et `HudPlace.fin(...)`, pour que le joueur puisse le déplacer (touche H).

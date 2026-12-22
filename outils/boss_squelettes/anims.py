@@ -85,6 +85,18 @@ def pose(A, t):
     return out
 
 
+def lisser(A, mini=8):
+    """Les mouvements echantillonnes (8 cles et plus) passent en lineaire : avec un depart et un arret en douceur
+    a chaque cle, une respiration ou une marche avance par saccades."""
+    for a in A.values():
+        for ch in a['bones'].values():
+            for keys in ch.values():
+                if len(keys) >= mini:
+                    for k in keys.values():
+                        k['easing'] = 'linear'
+    return A
+
+
 def export(A, path):
     with open(path, 'w') as fh:
         json.dump({'format_version': '1.8.0', 'animations': A}, fh, indent=1)

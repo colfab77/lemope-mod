@@ -182,7 +182,7 @@ def animations(m):
         return anim(T, True, b, SIDED)
     A['fly'] = en_vol(1.0, 40, 6, 2, 5, (-46, -20, 24))
     # sur place : le corps se redresse, les pattes pendent
-    A['hover'] = en_vol(1.1, 38, 4, 34, 6, (-26, 10, -26))
+    A['hover'] = en_vol(1.1, 27, 4, 24, 6, (-26, 10, -26))
     A['glide'] = en_vol(3.0, 3, 9, -3, 1.2, (-50, -20, 24))
 
     # ------------------------------------------------------------- actions

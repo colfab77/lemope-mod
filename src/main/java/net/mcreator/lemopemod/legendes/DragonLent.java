@@ -23,6 +23,8 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 
+import javax.annotation.Nullable;
+
 /**
  * Le Petit Dragon Lent : trapu, placide, increvable. Ses ailes sont bien trop petites pour voler, mais il porte tout : avec sa selle
  * vient un bat de voyage de 27 cases (touche V en selle, ou accroupi + main vide). Il souffle une vapeur brulante.
@@ -74,6 +76,19 @@ public class DragonLent extends DragonPattes {
 	@Override
 	public boolean isImmuneToFire() {
 		return false;
+	}
+
+	/** En l'air, il bat de ses ailes minuscules de toutes ses forces. Cela ne sert a rien. */
+	@Override
+	@Nullable
+	protected String animSpeciale() {
+		return !this.onGround && !this.isInWater() && Math.abs(this.getMotion().y) > 0.1 ? "volette" : null;
+	}
+
+	/** Court sur pattes : sur une marche, il ne se couche qu'a moitie dans la pente. */
+	@Override
+	protected float penteCible() {
+		return super.penteCible() * 0.45F;
 	}
 
 	@Override

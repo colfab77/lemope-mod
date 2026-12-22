@@ -71,7 +71,7 @@ def build():
             Q.feuille(m, c, p, [s * 0.35, -1, 0.15], 15 + (k * 7) % 6, 5.4, 'f1' if k % 2 else 'f2', roulis=0, courbe=0.02)
         m.mirror_group(None)
         # grandes feuilles du dos : deux paires, chacune sur son os (elles pourront battre)
-        for j, (z, L, W, d, up) in enumerate(((-14, 84, 27, (1, 1.05, 0.34), 30), (12, 66, 23, (1, 0.85, 0.95), 26))):
+        for j, (z, L, W, d, up) in enumerate(((-14, 128, 44, (1, 1.05, 0.3), 30), (12, 100, 37, (1, 0.85, 0.95), 26))):
             os = 'feuille%d_%s' % (j + 1, 'l' if s > 0 else 'r')
             b = P(s, 9, 60 - j * 2, z)
             m.bone(os, c, b)
@@ -82,7 +82,7 @@ def build():
             p, dd = list(b), [s * d[0], d[1], d[2]]
             q = math.sqrt(sum(x * x for x in dd)); dd = [x / q for x in dd]
             for k, l in enumerate((0.14, 0.16, 0.2, 0.18, 0.15)):
-                p = F.poutre(m, os, p, dd, L * l, 3.6 - k * 0.5, 3.4 - k * 0.4, 'dos', 0, 0.96)
+                p = F.poutre(m, os, p, dd, L * l, 5 - k * 0.7, 4.6 - k * 0.6, 'dos', 0, 0.96)
                 dd[1] -= 0.23
             m.mirror_group(None)
     Q.patte(m, c, 'avant', [(15, 42, -18), (20, 25, -12), (19, 11, -18)], (17, 14, 13), plaque='dos', pied=(18, 15), griffes=7, eperon=9, e_griffe=4)

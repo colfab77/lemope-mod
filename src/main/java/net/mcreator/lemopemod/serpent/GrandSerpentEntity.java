@@ -34,6 +34,10 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.ai.goal.OwnerHurtTargetGoal;
+import net.minecraft.entity.ai.goal.OwnerHurtByTargetGoal;
 import net.minecraft.entity.ai.goal.WaterAvoidingRandomWalkingGoal;
 import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
@@ -42,26 +46,49 @@ import net.minecraft.entity.ai.goal.LookAtGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.Pose;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.CreatureEntity;
+import net.minecraft.entity.EntitySize;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.ai.attributes.Attributes;
+import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.entity.ai.attributes.ModifiableAttributeInstance;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.entity.AgeableEntity;
 
+import net.mcreator.lemopemod.legendes.OeufsDragons;
 import net.mcreator.lemopemod.legendes.DragonPattes;
 
+import javax.annotation.Nullable;
+
+import java.util.UUID;
 import java.util.EnumSet;
 
 /**
  * Les grands serpents : a sonnette (Egypte), a plumes (volant), basilic, des glaces (bleu ou rouge) et a collerette.
  * Morsure au contact, et un pouvoir par espece (voir {@link #pouvoir}). Seul le basilic attaque a vue ;
  * les autres previennent (posture de menace) puis attaquent si on reste trop pres ou si on les frappe.
+ * Vaincu, un sauvage laisse son oeuf : le petit qui en sort est apprivoise, grandit et defend son maitre.
  */
-public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
+public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 	private static final DataParameter<Integer> VARIANTE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.VARINT);
 	/** 0 rien, 1 morsure, 2 pouvoir. */
 	private static final DataParameter<Integer> ATTAQUE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.VARINT);
 	private static final DataParameter<Boolean> MENACE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.BOOLEAN);
+
+	private static final DataParameter<Integer> AGE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.VARINT);
+	/** Rester sur place (ordre du maitre). */
+	private static final DataParameter<Boolean> RESTE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.BOOLEAN);
+	/** Age adulte, en ticks (20 minutes ; la viande accelere). */
+	private static final int ADULTE = 24000;
+	private static final UUID CROISSANCE = UUID.fromString("5d0f0c52-7c0b-4e0e-9f0e-3a4a3c1d7b11");
 
 	private static final int DUREE_MORSURE = 18, DUREE_POUVOIR = 40;
 	private static final RedstoneParticleData VENIN = new RedstoneParticleData(0.6F, 1.0F, 0.2F, 1.4F);
@@ -93,15 +120,28 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 	private void buts() {
 		this.goalSelector.addGoal(0, new SwimGoal(this));
 		this.goalSelector.addGoal(1, new Combat(this));
+		this.goalSelector.addGoal(3, new Suivre(this));
 		if (this.espece.vole)
 			this.goalSelector.addGoal(5, new Planer(this));
 		else
-			this.goalSelector.addGoal(5, new WaterAvoidingRandomWalkingGoal(this, 0.7));
+			this.goalSelector.addGoal(5, new WaterAvoidingRandomWalkingGoal(this, 0.7) {
+				@Override
+				public boolean shouldExecute() {
+					return !reste() && super.shouldExecute();
+				}
+			});
 		this.goalSelector.addGoal(6, new LookAtGoal(this, PlayerEntity.class, 14.0F));
 		this.goalSelector.addGoal(7, new LookRandomlyGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+		this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
+		this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
 		if (this.espece.agressif)
-			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, true));
+			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<PlayerEntity>(this, PlayerEntity.class, true) {
+				@Override
+				public boolean shouldExecute() {
+					return !isTamed() && super.shouldExecute();
+				}
+			});
 	}
 
 	@Override
@@ -110,6 +150,134 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 		this.dataManager.register(VARIANTE, 0);
 		this.dataManager.register(ATTAQUE, 0);
 		this.dataManager.register(MENACE, false);
+		this.dataManager.register(AGE, ADULTE);
+		this.dataManager.register(RESTE, false);
+	}
+
+	// ------------------------------------------------------------------ compagnon : age, ordres, soins
+
+	public int getAge() {
+		return this.dataManager.get(AGE);
+	}
+
+	/** 0 a l'eclosion, ADULTE ensuite ; vie et force suivent. */
+	public void setAge(int age) {
+		this.dataManager.set(AGE, MathHelper.clamp(age, 0, ADULTE));
+		if (this.world.isRemote)
+			return;
+		double f = 0.2 + 0.8 * getAge() / ADULTE;
+		this.grandir(this.getAttribute(Attributes.MAX_HEALTH), f);
+		this.grandir(this.getAttribute(Attributes.ATTACK_DAMAGE), f);
+		if (this.getHealth() > this.getMaxHealth())
+			this.setHealth(this.getMaxHealth());
+	}
+
+	private void grandir(@Nullable ModifiableAttributeInstance a, double f) {
+		if (a == null)
+			return;
+		a.removeModifier(CROISSANCE);
+		if (f < 1)
+			a.applyNonPersistentModifier(new AttributeModifier(CROISSANCE, "croissance", f - 1, AttributeModifier.Operation.MULTIPLY_TOTAL));
+	}
+
+	/** Echelle du modele et de la boite : un petit fait 15 % de l'adulte. */
+	public float taille() {
+		return 0.15F + 0.85F * getAge() / ADULTE;
+	}
+
+	@Override
+	public EntitySize getSize(Pose pose) {
+		return super.getSize(pose).scale(this.taille());
+	}
+
+	@Override
+	public void notifyDataManagerChange(DataParameter<?> cle) {
+		super.notifyDataManagerChange(cle);
+		if (AGE.equals(cle))
+			this.recalculateSize();
+	}
+
+	private boolean reste() {
+		return this.dataManager.get(RESTE);
+	}
+
+	private static void dire(PlayerEntity j, String texte) {
+		j.sendStatusMessage(new StringTextComponent(texte), true);
+	}
+
+	@Override
+	public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
+		ItemStack s = joueur.getHeldItem(main);
+		if (!this.isTamed()) {
+			if (!this.world.isRemote && main == Hand.MAIN_HAND && s.isEmpty())
+				dire(joueur, "Un serpent sauvage ne s'apprivoise pas. Vaincs-le : le petit né de son œuf sera à toi.");
+			return super.func_230254_b_(joueur, main);
+		}
+		if (!this.isOwner(joueur))
+			return super.func_230254_b_(joueur, main);
+		boolean viande = s.getItem().getFood() != null && s.getItem().getFood().isMeat();
+		if (viande && (getAge() < ADULTE || this.getHealth() < this.getMaxHealth())) {
+			if (!this.world.isRemote) {
+				if (!joueur.abilities.isCreativeMode)
+					s.shrink(1);
+				boolean petit = getAge() < ADULTE;
+				setAge(getAge() + ADULTE / 16);
+				this.heal(12);
+				this.playSound(SoundEvents.ENTITY_GENERIC_EAT, 1.2F, 0.6F);
+				this.world.setEntityState(this, (byte) 7);
+				if (petit)
+					dire(joueur, getAge() >= ADULTE ? "Ton serpent est adulte !" : "Ton serpent grandit : " + getAge() * 100 / ADULTE + " %");
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
+		}
+		if (s.isEmpty() && main == Hand.MAIN_HAND) {
+			if (!this.world.isRemote) {
+				this.dataManager.set(RESTE, !reste());
+				this.getNavigator().clearPath();
+				this.setAttackTarget(null);
+				dire(joueur, reste() ? "Ton serpent t'attend ici." : "Ton serpent te suit.");
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
+		}
+		return super.func_230254_b_(joueur, main);
+	}
+
+	/** Il epargne son maitre et ses autres betes. */
+	private boolean ami(LivingEntity c) {
+		return this.isTamed() && (this.isOwner(c) || c instanceof TameableEntity && ((TameableEntity) c).isTamed() && this.getOwnerId() != null
+				&& this.getOwnerId().equals(((TameableEntity) c).getOwnerId()));
+	}
+
+	@Override
+	public boolean shouldAttackEntity(LivingEntity cible, LivingEntity maitre) {
+		return !ami(cible);
+	}
+
+	@Override
+	public boolean attackEntityFrom(DamageSource source, float degats) {
+		Entity e = source.getTrueSource();
+		if (source == DamageSource.IN_WALL || e instanceof LivingEntity && ami((LivingEntity) e))
+			return false;
+		return super.attackEntityFrom(source, degats);
+	}
+
+	@Override
+	public boolean isBreedingItem(ItemStack s) {
+		return false;
+	}
+
+	@Override
+	@Nullable
+	public AgeableEntity func_241840_a(ServerWorld w, AgeableEntity autre) {
+		return null;
+	}
+
+	@Override
+	protected void dropSpecialItems(DamageSource source, int butin, boolean parJoueur) {
+		super.dropSpecialItems(source, butin, parJoueur);
+		Item oeuf = OeufsDragons.oeufDe(this.getType());
+		if (!this.isTamed() && parJoueur && oeuf != null)
+			this.entityDropItem(oeuf);
 	}
 
 	public int getVariante() {
@@ -133,12 +301,16 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 	public void writeAdditional(CompoundNBT nbt) {
 		super.writeAdditional(nbt);
 		nbt.putInt("Variante", this.getVariante());
+		nbt.putInt("AgeSerpent", this.getAge());
+		nbt.putBoolean("Reste", this.reste());
 	}
 
 	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
 		this.dataManager.set(VARIANTE, nbt.getInt("Variante"));
+		this.setAge(nbt.contains("AgeSerpent") ? nbt.getInt("AgeSerpent") : ADULTE);
+		this.dataManager.set(RESTE, nbt.getBoolean("Reste"));
 	}
 
 	// ------------------------------------------------------------------ vie de tous les jours
@@ -156,18 +328,22 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 			this.suivreAttaque();
 		if (this.ticksExisted % 10 == 0)
 			this.surveiller();
+		if (getAge() < ADULTE && this.ticksExisted % 20 == 0)
+			setAge(getAge() + 20);
+		if (this.isTamed() && this.ticksExisted % 40 == 0 && this.hurtTime == 0 && this.getAttackTarget() == null)
+			this.heal(2);
 		if (this.ticksExisted % 200 == 100 && this.enSurnombre())
 			this.remove();
 	}
 
 	/** Trop de serpents dans le coin (mondes deja peuples) : celui-ci s'en va, loin des regards. */
 	private boolean enSurnombre() {
-		if (this.hasCustomName() || this.getLeashed() || this.isPassenger() || this.getAttackTarget() != null
+		if (this.isTamed() || this.hasCustomName() || this.getLeashed() || this.isPassenger() || this.getAttackTarget() != null
 				|| this.getPersistentData().getBoolean(DragonPattes.POSE))
 			return false;
 		PlayerEntity proche = this.world.getClosestPlayer(this, -1);
 		return proche != null && this.getDistanceSq(proche) > 48 * 48 && !this.world
-				.getEntitiesWithinAABB(GrandSerpentEntity.class, this.getBoundingBox().grow(DragonPattes.ECART), s -> s != this && s.isAlive()).isEmpty();
+				.getEntitiesWithinAABB(GrandSerpentEntity.class, this.getBoundingBox().grow(DragonPattes.ECART), s -> s != this && s.isAlive() && !s.isTamed()).isEmpty();
 	}
 
 	/** Posture de menace quand un joueur approche ; s'il reste trop pres plus de quatre secondes, le serpent attaque. */
@@ -176,7 +352,7 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 		if (proie != null && (!proie.isAlive() || this.getDistance(proie) > 36))
 			this.setAttackTarget(null);
 		boolean menace = this.getAttackTarget() != null;
-		if (!menace && !this.espece.vole) {
+		if (!menace && !this.espece.vole && !this.isTamed()) {
 			PlayerEntity j = this.world.getClosestPlayer(this.getPosX(), this.getPosY(), this.getPosZ(), 11, true);
 			menace = j != null && this.canEntityBeSeen(j);
 			if (menace) {
@@ -256,7 +432,7 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 	/** Position de la gueule. */
 	private Vector3d bouche() {
 		Vector3d avant = Vector3d.fromPitchYaw(0, this.renderYawOffset);
-		return this.getPositionVec().add(avant.scale(this.espece.boucheDevant)).add(0, this.espece.boucheHaut, 0);
+		return this.getPositionVec().add(avant.scale(this.espece.boucheDevant * this.taille())).add(0, this.espece.boucheHaut * this.taille(), 0);
 	}
 
 	/**
@@ -303,11 +479,11 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 
 	/** Cible legitime d'une attaque de zone : la cible du moment, ou un joueur non creatif. */
 	private boolean vise(LivingEntity c) {
-		if (c == this || !c.isAlive() || c instanceof GrandSerpentEntity)
+		if (c == this || !c.isAlive() || ami(c) || c instanceof GrandSerpentEntity && c != this.getAttackTarget())
 			return false;
 		if (c instanceof PlayerEntity && (((PlayerEntity) c).isCreative() || c.isSpectator()))
 			return false;
-		return c == this.getAttackTarget() || c instanceof PlayerEntity;
+		return c == this.getAttackTarget() || (this.isTamed() ? c instanceof IMob : c instanceof PlayerEntity);
 	}
 
 	/** Souffle en cone depuis la gueule, vers la cible ; touche toutes les demi-secondes. */
@@ -434,6 +610,48 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 		}
 	}
 
+	/** Apprivoise : il suit son maitre, et le rejoint s'il est vraiment loin. */
+	private static class Suivre extends Goal {
+		private final GrandSerpentEntity s;
+
+		Suivre(GrandSerpentEntity s) {
+			this.s = s;
+			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE));
+		}
+
+		private boolean plusLoinQue(double d) {
+			LivingEntity m = s.isTamed() && !s.reste() && s.getAttackTarget() == null ? s.getOwner() : null;
+			return m != null && m.isAlive() && !m.isSpectator() && m.world == s.world && s.getDistance(m) > d;
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			return plusLoinQue(s.espece.vole ? 48 : 10);
+		}
+
+		@Override
+		public boolean shouldContinueExecuting() {
+			return plusLoinQue(s.espece.vole ? 48 : 6);
+		}
+
+		@Override
+		public void resetTask() {
+			s.getNavigator().clearPath();
+		}
+
+		@Override
+		public void tick() {
+			LivingEntity m = s.getOwner();
+			if (m == null)
+				return;
+			if (s.getDistance(m) > 40 && (s.espece.vole || m.isOnGround())) {
+				s.setPositionAndUpdate(m.getPosX(), m.getPosY() + (s.espece.vole ? 8 : 0), m.getPosZ());
+				s.getNavigator().clearPath();
+			} else if (s.ticksExisted % 10 == 0)
+				s.getNavigator().tryMoveToEntityLiving(m, 1.3);
+		}
+	}
+
 	// ------------------------------------------------------------------ vol du serpent a plumes
 
 	/** Accelere doucement vers un point et tourne le corps dans le sens du vol. */
@@ -485,6 +703,23 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 
 		@Override
 		public void tick() {
+			LivingEntity maitre = s.isTamed() ? s.getOwner() : null;
+			if (s.reste()) {
+				// il attend, en tournant au-dessus du meme endroit
+				if (but == null || s.getPositionVec().squareDistanceTo(but) < 9 || --temps <= 0) {
+					BlockPos p = s.getPosition();
+					double a = s.getRNG().nextDouble() * Math.PI * 2;
+					but = new Vector3d(p.getX() + Math.cos(a) * 5, s.world.getHeight(Heightmap.Type.MOTION_BLOCKING, p.getX(), p.getZ()) + 4, p.getZ() + Math.sin(a) * 5);
+					temps = 100;
+				}
+				s.volerVers(but, 0.16);
+				return;
+			}
+			if (maitre != null && maitre.world == s.world) {
+				double a = s.ticksExisted * 0.02;
+				s.volerVers(maitre.getPositionVec().add(Math.cos(a) * 9, 7, Math.sin(a) * 9), s.getDistance(maitre) > 24 ? 0.8 : 0.4);
+				return;
+			}
 			if (but == null || --temps <= 0 || s.collidedHorizontally || s.getPositionVec().squareDistanceTo(but) < 16) {
 				double x = s.getPosX() + (s.getRNG().nextDouble() - 0.5) * 60, z = s.getPosZ() + (s.getRNG().nextDouble() - 0.5) * 60;
 				BlockPos p = new BlockPos(x, s.getPosY(), z);
@@ -506,6 +741,11 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 		if (e.getPotion() == Effects.SLOWNESS && (this.espece == Espece.GLACE || this.espece == Espece.COLLERETTE))
 			return false;
 		return super.isPotionApplicable(e);
+	}
+
+	@Override
+	protected int getExperiencePoints(PlayerEntity joueur) {
+		return this.isTamed() ? 0 : this.experienceValue;
 	}
 
 	@Override

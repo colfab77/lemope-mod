@@ -1,12 +1,9 @@
 package net.mcreator.lemopemod.legendes;
 
-import net.mcreator.lemopemod.dragon.DragonTouches;
-
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.math.vector.Vector3d;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundEvent;
@@ -26,12 +23,10 @@ import net.minecraft.block.IGrowable;
 import net.minecraft.block.GrassBlock;
 import net.minecraft.block.BlockState;
 
-import javax.annotation.Nullable;
-
 /**
  * Le Dragon Fleur : vieux dragon des sous-bois, d'ecorce et de mousse, une corolle geante autour du cou.
- * Il souffle un pollen toxique, et une pluie de petales qui soigne ses amis quand il retombe sur ses pattes. Il ne vole pas,
- * mais ses quatre grandes feuilles le font planer (garder la touche de saut en l'air).
+ * Il souffle un pollen toxique, et une pluie de petales qui soigne ses amis quand il retombe sur ses pattes.
+ * Ses quatre feuilles geantes le portent en vol, lentement.
  * Cavalier, touche V : Floraison (les cultures alentour poussent). Il mange des fleurs, des baies et du miel.
  */
 public class DragonFleur extends DragonPattes {
@@ -98,31 +93,15 @@ public class DragonFleur extends DragonPattes {
 		return false;
 	}
 
-	// ------------------------------------------------------------ vol plane sur ses feuilles
-	private boolean plane() {
-		Vector3d m = this.getMotion();
-		return this.isBeingRidden() && !this.onGround && !this.isInWater() && m.y < -0.02 && m.y > -0.25 && m.x * m.x + m.z * m.z > 0.04;
+	// ------------------------------------------------------------ vol lourd et lent sur ses quatre feuilles
+	@Override
+	protected boolean peutVoler() {
+		return true;
 	}
 
 	@Override
-	@Nullable
-	protected String animSpeciale() {
-		return plane() ? "glide" : null;
-	}
-
-	@Override
-	public void travel(Vector3d mouvement) {
-		super.travel(mouvement);
-		if (!this.isAlive() || !this.world.isRemote || !this.isBeingRidden() || !this.canPassengerSteer() || this.onGround || this.isInWater()
-				|| !DragonTouches.monter())
-			return;
-		Vector3d m = this.getMotion();
-		if (m.y >= 0)
-			return;
-		float yaw = this.rotationYaw * ((float) Math.PI / 180F);
-		double v = 0.7;
-		this.setMotion(m.x * 0.92 - MathHelper.sin(yaw) * v * 0.08, Math.max(m.y, -0.14), m.z * 0.92 + MathHelper.cos(yaw) * v * 0.08);
-		this.fallDistance = 0;
+	protected double vitesseVol() {
+		return 0.6;
 	}
 
 	// ------------------------------------------------------------ souffle de pollen

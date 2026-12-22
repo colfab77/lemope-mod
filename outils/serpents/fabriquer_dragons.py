@@ -54,7 +54,7 @@ def fabriquer(nom):
         Image.fromarray(glow, 'RGBA').save(os.path.join(dossier, mod.NOM + suf + '_glow.png'))
     exporter(m, W, H, os.path.join(A, 'geo/%s.geo.json' % mod.NOM), 'sans_selle')
     exporter(m, W, H, os.path.join(A, 'geo/%s_sauvage.geo.json' % mod.NOM), 'selle')
-    anims.export(animations(m, nom), os.path.join(A, 'animations/%s.animation.json' % mod.NOM))
+    anims.export(anims.lisser(animations(m, nom)), os.path.join(A, 'animations/%s.animation.json' % mod.NOM))
     print('%s : %d os, %d cubes, texture %dx%d' % (mod.NOM, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H))
 
 

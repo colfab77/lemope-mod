@@ -20,11 +20,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.ai.attributes.Attributes;
+import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.client.util.ITooltipFlag;
 
+import net.mcreator.lemopemod.serpent.GrandsSerpents;
 import net.mcreator.lemopemod.itemgroup.DragonsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -70,13 +72,19 @@ public class OeufsDragons extends Lemopemodv2ModElements.ModElement {
 		LENT("lent", () -> DragonsLegendaires.dragon_lent),
 		PHENIX("phenix", () -> DragonsLegendaires.phenix),
 		DRAGONNET("dragonnet", () -> DragonsLegendaires.dragonnet),
-		COCATRIX("cocatrix", () -> DragonsLegendaires.cocatrix);
+		COCATRIX("cocatrix", () -> DragonsLegendaires.cocatrix),
+		// les grands serpents (serpent/) : meme oeuf, le petit suit et defend son maitre
+		SERPENT_SONNETTE("serpent_sonnette", () -> GrandsSerpents.sonnette),
+		SERPENT_PLUMES("serpent_plumes", () -> GrandsSerpents.plumes),
+		BASILIC("basilic", () -> GrandsSerpents.basilic),
+		SERPENT_GLACE("serpent_glace", () -> GrandsSerpents.glace),
+		SERPENT_COLLERETTE("serpent_collerette", () -> GrandsSerpents.collerette);
 
 		public final String nom;
-		final Supplier<EntityType<? extends DragonLegendaire>> type;
+		final Supplier<EntityType<? extends TameableEntity>> type;
 		Item objet;
 
-		Espece(String nom, Supplier<EntityType<? extends DragonLegendaire>> type) {
+		Espece(String nom, Supplier<EntityType<? extends TameableEntity>> type) {
 			this.nom = nom;
 			this.type = type;
 		}

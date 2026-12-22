@@ -55,7 +55,7 @@
     },
     {
       "titre": "Le Chuchoteur",
-      "texte": "Grand-duc géant de Lilispera, monture.\nHululement glaçant, coup d'ailes qui aveugle.\nMange : lapin, yeux d'araignée.",
+      "texte": "Grand-duc géant de Lilispera, monture.\nSon hululement part en anneaux et glace ; ses plumes aveuglent.\nMange : lapin, yeux d'araignée.",
       "mob": "chuchoteur_ombres"
     },
     {
@@ -65,7 +65,7 @@
     },
     {
       "titre": "Sombrevol",
-      "texte": "Chauve-souris de monte.\nCri qui assourdit ; son cavalier voit la nuit.\nMange : fruits, melon.",
+      "texte": "Grande chauve-souris de monte.\nCri qui assourdit ; son cavalier voit la nuit.\nMange : fruits, melon.",
       "mob": "dragon_sombrevol"
     }
   ]

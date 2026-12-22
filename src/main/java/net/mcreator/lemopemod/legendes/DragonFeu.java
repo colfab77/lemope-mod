@@ -90,6 +90,11 @@ public class DragonFeu extends DragonLegendaire {
 		this.recharge[1] = 140;
 		action(1);
 		this.souffleAttente = 16;
+		sonElan();
+	}
+
+	/** Son au moment ou il prend son souffle. */
+	protected void sonElan() {
 		this.playSound(SoundEvents.ENTITY_ENDER_DRAGON_GROWL, 3.0F, 0.6F);
 	}
 

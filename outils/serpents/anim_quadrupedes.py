@@ -176,7 +176,7 @@ def animations(m, espece):
                 out[w] = {'rot': onde(T, lambda p, i=i: (base[i][0] + (6 * math.sin(p - i * 0.7) if etat == 'vol' and i == 0 else 0), base[i][1],
                                                         base[i][2] + amp * a[i] * math.cos(p - i * 0.75)), n)}
         if feuilles_:
-            base, a = {'plie': ((0, 0, 10), 2.5), 'couche': ((0, 0, 10), 2.5), 'leve': ((0, 0, 16), 5), 'vol': ((0, 0, -26), 24), 'plane': ((0, 0, -46), 4)}[etat]
+            base, a = {'plie': ((0, 0, 10), 2.5), 'couche': ((0, 0, 10), 2.5), 'leve': ((0, 0, 16), 5), 'vol': ((0, 0, -34), 34), 'plane': ((0, 0, -46), 4)}[etat]
             for i, w in enumerate(('feuille1', 'feuille2')):
                 out[w] = {'rot': onde(T, lambda p, i=i: (2 * math.sin(p + i), 0, base[2] * (1 - 0.15 * i) + amp * a * math.cos(p - i * 0.8)), n)}
         return out
@@ -269,6 +269,12 @@ def animations(m, espece):
     A['fly'] = en_vol(1.3, 'vol', 1.0, 0, 5, nez)
     A['hover'] = en_vol(1.5, 'vol', 0.9, 14, 6, nez * 20 / 46)
     A['glide'] = en_vol(3.0, 'plane', 1.0, -3, 1.5, nez)
+    if espece == 'lent':
+        # il saute : les pattes pedalent un peu et les ailerons s'affolent, sans aucun effet
+        T = 0.32
+        b = melange(PT.ballants((14, -16, 0), (-12, 10, 0), T, 5), queue(T, 1, 3), cou(T, 0.5, 1.5, 8), ailes(T, 'vol', 1.25), divers(T))
+        b['corps'] = {'pos': onde(T, lambda p: (0, 0.8 * math.sin(p), 0)), 'rot': (2, 0, 0)}
+        A['volette'] = anim(T, True, b, SIDED)
 
     # ------------------------------------------------------------- actions
     # une action laisse libres les os dont elle ne parle pas : le dragon peut marcher en mordant

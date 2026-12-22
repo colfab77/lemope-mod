@@ -246,8 +246,9 @@
       "titre": "Dragons à pattes",
       "texte": [
         "Très rares, dans la dimension du mod :",
-        "§lTerre§r : terres sèches et cratères. §lLumière§r : royaume du Dieu Dragon.",
-        "§lFleur§r : forêt des pétales. §lTarasque§r : lacs de désolation. Elle attaque, sauf si tu lui tends de la viande."
+        "§lTerre§r : terres sèches et cratères. Pioche en main, avance : il creuse et te rend les minerais.",
+        "§lLumière§r : royaume du Dieu Dragon.",
+        "§lFleur§r : forêt des pétales, vole lentement. §lTarasque§r : lacs de désolation. Elle attaque, sauf si tu lui tends de la viande."
       ],
       "objets": [
         "oeuf_dragon_terre",
@@ -289,6 +290,20 @@
       "objets": [
         "oeuf_dragon_dragonnet",
         "oeuf_dragon_cocatrix"
+      ]
+    },
+    {
+      "titre": "Grands serpents",
+      "texte": [
+        "Très rares. Vaincu, un sauvage laisse son §6œuf§r.",
+        "Le petit te suit et te défend. Viande : il grandit et guérit. Clic main vide : il attend ou te suit."
+      ],
+      "objets": [
+        "oeuf_dragon_serpent_sonnette",
+        "oeuf_dragon_serpent_plumes",
+        "oeuf_dragon_basilic",
+        "oeuf_dragon_serpent_glace",
+        "oeuf_dragon_serpent_collerette"
       ]
     },
     {
