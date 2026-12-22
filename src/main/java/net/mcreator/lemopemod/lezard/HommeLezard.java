@@ -29,7 +29,6 @@ import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 
-import net.mcreator.lemopemod.grenouille.PeupleGrenouille;
 import net.mcreator.lemopemod.rat.RatTribuEntity;
 import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.outils.MeleeSur;
@@ -75,12 +74,7 @@ public abstract class HommeLezard extends RatTribuEntity {
 	}
 
 	// ------------------------------------------------------------------ camps
-	/** Un lezard ou sa monture. Les grenouilles partagent le meme code, mais forment un autre peuple. */
-	public static boolean duPeuple(@Nullable Entity e) {
-		return (e instanceof HommeLezard || e instanceof MontureLezard) && !(e instanceof PeupleGrenouille);
-	}
-
-	/** Lezards et grenouilles sont freres : entre sauvages, ils ne se battent pas (mais ils ne s'entraident pas non plus). */
+	/** Un lezard, une grenouille ou l'une de leurs montures : deux peuples freres, en paix, qui s'entraident au combat. */
 	public static boolean duMarais(@Nullable Entity e) {
 		return e instanceof HommeLezard || e instanceof MontureLezard;
 	}
@@ -120,13 +114,12 @@ public abstract class HommeLezard extends RatTribuEntity {
 		appelerLePeuple(this, agresseur, rayon);
 	}
 
-	static void appelerLePeuple(RatTribuEntity source, LivingEntity agresseur, double rayon) {
-		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
+	/** Lezards et grenouilles accourent ensemble, quel que soit le peuple attaque. */
+	public static void appelerLePeuple(RatTribuEntity source, LivingEntity agresseur, double rayon) {
+		if (agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()) || source.memeCamp(agresseur))
 			return;
-		if (duPeuple(agresseur) && ((RatTribuEntity) agresseur).sauvage() || agresseur instanceof HydreMarais)
-			return;
-		for (RatTribuEntity r : source.world.getEntitiesWithinAABB(RatTribuEntity.class, source.getBoundingBox().grow(rayon, 10, rayon),
-				r -> r != source && duPeuple(r) && peutAider(r, agresseur)))
+		for (RatTribuEntity r : source.world.getEntitiesWithinAABB(RatTribuEntity.class, source.getBoundingBox().grow(rayon, 14, rayon),
+				r -> r != source && duMarais(r) && peutAider(r, agresseur)))
 			aider(r, agresseur);
 	}
 
@@ -520,7 +513,7 @@ public abstract class HommeLezard extends RatTribuEntity {
 				cible.setFire(4);
 			this.playSound(SoundEvents.ENTITY_BLAZE_SHOOT, 1F, 1.3F);
 			for (RatTribuEntity r : sw.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(12, 4, 12),
-					r -> r != this && duPeuple(r) && allies(this, r) && r.getHealth() < r.getMaxHealth())) {
+					r -> r != this && duMarais(r) && allies(this, r) && r.getHealth() < r.getMaxHealth())) {
 				r.heal(4.0F);
 				sw.spawnParticle(ParticleTypes.HAPPY_VILLAGER, r.getPosX(), r.getPosYHeight(0.7), r.getPosZ(), 6, 0.4, 0.4, 0.4, 0);
 			}
@@ -557,7 +550,7 @@ public abstract class HommeLezard extends RatTribuEntity {
 			appeler(agresseur, 44);
 		}
 
-		/** En combat, son cri exalte tout le peuple autour (force et vitesse). */
+		/** En combat, son cri exalte les siens et les grenouilles autour (force et vitesse). */
 		@Override
 		public void livingTick() {
 			super.livingTick();
@@ -566,7 +559,7 @@ public abstract class HommeLezard extends RatTribuEntity {
 			this.prochainOrdre = this.ticksExisted + 300;
 			crier();
 			List<RatTribuEntity> siens = this.world.getEntitiesWithinAABB(RatTribuEntity.class, this.getBoundingBox().grow(20, 8, 20),
-					r -> duPeuple(r) && allies(this, r));
+					r -> duMarais(r) && allies(this, r));
 			for (RatTribuEntity r : siens) {
 				r.addPotionEffect(new EffectInstance(Effects.STRENGTH, 160, 0));
 				r.addPotionEffect(new EffectInstance(Effects.SPEED, 160, 0));

@@ -2184,7 +2184,7 @@ Sept nouvelles créatures, seulement dans la dimension du mod. Œufs dans l'ongl
 
 Peuple frère des lézards : eux ont le soleil, l'or et les plumes ; ici la lune, la nacre et les plantes d'eau. Surtout au Lac de la Désolation,
 un peu aux Lacs de cratère volcanique (dimension du mod seulement). Ils préviennent avant d'attaquer, s'entraident, nagent vite et bondissent.
-Lézards et grenouilles sont en paix entre eux ; l'hydre épargne les deux. Trois robes par rang, nouvel onglet créatif, pages dans le guide.
+Lézards et grenouilles sont en paix et s'entraident : frapper l'un fait accourir les deux peuples, et leurs soins et cris profitent aux deux ; l'hydre épargne les deux. Trois robes par rang, nouvel onglet créatif, pages dans le guide.
 
 - **Saute-Joncs** : harpon à corde qui attrape et tire vers lui, grands bonds.
 - **Lame-Venin** : saute par-dessus toi et frappe dans le dos, deux serpes empoisonnées.
