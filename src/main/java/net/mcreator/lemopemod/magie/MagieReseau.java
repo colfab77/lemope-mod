@@ -35,7 +35,7 @@ public final class MagieReseau {
 		public boolean grimoire;
 		public int[] roue = new int[MagieJoueur.ROUE];
 		public int[] recharges = new int[Sort.TOUS.length];
-		public float[] maitrise = new float[9], peuple = new float[9];
+		public float[] maitrise = new float[Element.values().length], peuple = new float[Element.values().length];
 		public long recu;
 
 		public Etat() {
@@ -80,7 +80,7 @@ public final class MagieReseau {
 				roue[i] = b.readVarInt() - 1;
 			for (int i = 0; i < recharges.length; i++)
 				recharges[i] = b.readVarInt();
-			for (int i = 0; i < 9; i++) {
+			for (int i = 0; i < maitrise.length; i++) {
 				maitrise[i] = b.readFloat();
 				peuple[i] = b.readFloat();
 			}
@@ -101,7 +101,7 @@ public final class MagieReseau {
 				b.writeVarInt(e.roue[i] + 1);
 			for (int i = 0; i < e.recharges.length; i++)
 				b.writeVarInt(e.recharges[i]);
-			for (int i = 0; i < 9; i++) {
+			for (int i = 0; i < e.maitrise.length; i++) {
 				b.writeFloat(e.maitrise[i]);
 				b.writeFloat(e.peuple[i]);
 			}

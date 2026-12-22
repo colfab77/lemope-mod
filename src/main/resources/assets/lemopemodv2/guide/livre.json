@@ -1,11 +1,57 @@
 {
+  "categories": [
+    {
+      "id": "debut",
+      "titre": "Premiers pas",
+      "icone": "guide_lemope",
+      "couleur": "#8A5A30",
+      "texte": "Pour bien commencer."
+    },
+    {
+      "id": "peuples",
+      "titre": "Les peuples",
+      "icone": "piecetortue",
+      "couleur": "#2E8B6A",
+      "texte": "Ils ont leurs terres, leurs lois, leurs quêtes."
+    },
+    {
+      "id": "betes",
+      "titre": "Bêtes et compagnons",
+      "icone": "minecraft:saddle",
+      "couleur": "#3C8CB4",
+      "texte": "À dompter, à monter, ou à fuir."
+    },
+    {
+      "id": "terres",
+      "titre": "Terres et boss",
+      "icone": "lingot_mithril",
+      "couleur": "#B08A4A",
+      "texte": "Ce que cache le monde."
+    },
+    {
+      "id": "magie",
+      "titre": "Magie et nécromancie",
+      "icone": "batonnecromancien_1",
+      "couleur": "#6A3FA0",
+      "texte": "Les pouvoirs qui se paient."
+    },
+    {
+      "id": "vie",
+      "titre": "Champs et cuisine",
+      "icone": "item_croissant",
+      "couleur": "#6FA83A",
+      "texte": "Semer, récolter, régaler."
+    }
+  ],
   "chapitres": [
     "accueil",
     "guilde",
     "tortues",
     "papillons",
     "compagnons",
+    "elementaires",
     "necromancie",
+    "terres",
     "froid",
     "rats",
     "lezards",

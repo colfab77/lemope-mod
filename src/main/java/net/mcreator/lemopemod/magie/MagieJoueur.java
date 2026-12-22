@@ -100,11 +100,9 @@ public final class MagieJoueur {
 	/** Les sorts connus d'un rang dans un élément. */
 	public static int nbConnus(PlayerEntity p, Element e, int rang) {
 		int n = 0;
-		for (int i = 0; i < 10; i++) {
-			Sort s = Sort.de(e, i);
+		for (Sort s : Sort.de(e))
 			if (s.rang() == rang && connait(p, s))
 				n++;
-		}
 		return n;
 	}
 

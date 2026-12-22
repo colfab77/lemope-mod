@@ -2,6 +2,7 @@
   "titre": "Autres terres",
   "couleur": "#5E8C3A",
   "icone": "nenuphare",
+  "categorie": "terres",
   "pages": [
     {
       "titre": "Autres terres",
@@ -79,6 +80,7 @@
       "titre": "Le Chevalier Maudit",
       "texte": "300 PV, avec trois suivants. Saute quand sa lame frappe le sol, recule devant sa serre.",
       "mob": "chevalierboss",
+      "taille": 0.7,
       "objets": [
         "spawnchevalierboss"
       ]
