@@ -72,12 +72,12 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 	private static final int DUREE_MORT = 60;
 	/** Rayon de sa fosse, hauteur de sa gueule et de son corps, en blocs. */
 	private static final double TERRITOIRE = 56, GUEULE = 5.8, CORPS = 19;
-	/** Degats encaisses d'affilee avant de prendre la fuite. */
-	private static final float SEUIL_FUITE = 70F;
+	/** Part de sa vie perdue d'affilee avant de prendre la fuite, et pour qu'il lache sa prise. */
+	private static final float SEUIL_FUITE = 0.05F, SEUIL_LACHE = 0.015F;
 	private static final RedstoneParticleData DANGER = new RedstoneParticleData(1.0F, 0.2F, 0.2F, 2.5F);
 
 	private final AnimationFactory factory = new AnimationFactory(this);
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.BLUE, BossInfo.Overlay.PROGRESS);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.BLUE, BossInfo.Overlay.PROGRESS);
 	private BlockPos maison;
 	private int attaque = -1, temps, pause = 60, nombre, auSec;
 	private LivingEntity prise;
@@ -268,7 +268,7 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 		if (this.attaque >= 0)
 			attaquer(cible);
 		else if (cible != null && this.plongee <= 0) {
-			if (this.encaisse >= SEUIL_FUITE)                             // trop frappe de pres : il crache son encre et s'enfuit
+			if (this.encaisse >= this.getMaxHealth() * SEUIL_FUITE)                             // trop frappe de pres : il crache son encre et s'enfuit
 				commencer(ENCRE, "§fIl crache son encre et plonge !");
 			else if (--this.pause <= 0)
 				choisir(cible);
@@ -452,7 +452,7 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 				break;
 		}
 		if (t >= DUREES[this.attaque]) {
-			boolean fuit = this.encaisse >= SEUIL_FUITE;
+			boolean fuit = this.encaisse >= this.getMaxHealth() * SEUIL_FUITE;
 			this.attaque = -1;
 			this.prise = null;
 			this.pause = f ? 25 : 40;
@@ -477,7 +477,7 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 		}
 		if (this.prise == null || t > 52)
 			return;
-		if (!this.prise.isAlive() || this.vieAvantPrise - this.getHealth() >= 20F) {
+		if (!this.prise.isAlive() || this.vieAvantPrise - this.getHealth() >= this.getMaxHealth() * SEUIL_LACHE) {
 			if (this.prise.isAlive()) {                                   // assez blesse : il lache
 				Vector3d v = this.prise.getPositionVec().subtract(this.getPositionVec()).normalize();
 				pousser(this.prise, new Vector3d(v.x, 0.3, v.z));

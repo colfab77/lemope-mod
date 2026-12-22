@@ -29,7 +29,7 @@ import net.minecraft.entity.EntityType;
  */
 public class RoiGobelin extends Gobelin {
 	private static final byte BALAYAGE = ANIM_TIR, SEISME = ANIM_SORT;
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10);
 	private int reposBalayage = 60, reposSeisme = 120;
 	/** Nombre de fois ou il a deja appele du renfort (0 a 2). */
 	private int appels;

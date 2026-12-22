@@ -11,7 +11,7 @@ import net.minecraft.entity.Entity;
 
 /** Les deux maitres des morts : barre de vie, et ils ne disparaissent pas quand un combat est commence. */
 abstract class EgypteBoss extends EgypteEntity {
-	private final ServerBossInfo barre = new ServerBossInfo(this.getDisplayName(), BossInfo.Color.BLUE, BossInfo.Overlay.NOTCHED_10);
+	private final ServerBossInfo barre = new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.BLUE, BossInfo.Overlay.NOTCHED_10);
 
 	EgypteBoss(EntityType<? extends MonsterEntity> type, World world) {
 		super(type, world);

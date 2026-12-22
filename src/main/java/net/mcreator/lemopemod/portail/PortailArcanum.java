@@ -29,7 +29,7 @@ import net.mcreator.lemopemod.block.BlocportailarcanummortemBlock;
  * Portail d'ortie (Arcanum Mortem), réécrit :
  * - compteur propre à chaque joueur (avant : un seul compteur partagé par tout le monde, même les mobs) ;
  * - il faut rester ~3 secondes dans le portail, puis en sortir avant de pouvoir le reprendre ;
- * - on arrive à l'endroit d'où on était parti (et non au point d'apparition du monde) ;
+ * - la première fois on arrive chez les tortues, ensuite à l'endroit d'où on était parti ;
  * - un portail de retour est posé à l'arrivée s'il n'y en a pas déjà un tout près.
  */
 public final class PortailArcanum {
@@ -39,6 +39,12 @@ public final class PortailArcanum {
 	private static final String T_CONTACT = "lemope_portail_contact";
 	private static final String T_DERNIER = "lemope_portail_dernier";
 	private static final String T_SORTIR = "lemope_portail_sortir";
+
+	/**
+	 * Premiere arrivee : le Sanctuaire verdoyant (les tortues), a environ 140 blocs d'une grande Valse Macabre au sud-est. La carte des
+	 * biomes est la meme dans tous les mondes (graine fixe dans dimension/arcanum_mortem.json) : si on touche aux biomes, verifier ce point.
+	 */
+	private static final int DEPART_X = 1872, DEPART_Z = 3760;
 
 	private PortailArcanum() {
 	}
@@ -91,7 +97,8 @@ public final class PortailArcanum {
 		if (mem.length == 3) {
 			dest = new BlockPos(mem[0], mem[1], mem[2]);
 		} else {
-			int x = (int) Math.floor(p.getPosX()), z = (int) Math.floor(p.getPosZ());
+			// premier voyage : chez les tortues, avec la Valse Macabre a cote
+			int x = versArcanum ? DEPART_X : (int) Math.floor(p.getPosX()), z = versArcanum ? DEPART_Z : (int) Math.floor(p.getPosZ());
 			cible.getChunk(x >> 4, z >> 4);
 			int y = cible.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
 			if (y <= 1)
