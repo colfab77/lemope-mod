@@ -88,7 +88,7 @@ public class TrocPiquantsScreen extends LemopeScreen<ClanPiquants.Menu> {
 			ItemStack r = o.recoit();
 			LemopeUI.text(ms, font, "x" + o.nombre, LX + 19, y + 3, !ouverte(o) ? theme.muted : manque(o) == 0 ? VERT : Theme.DANGER);
 			LemopeUI.text(ms, font, "→", LX + 41, y + 3, theme.muted);
-			String nom = ouverte(o) ? (r.getCount() > 1 ? r.getCount() + " " : "") + r.getDisplayName().getString() : "Réservé : " + ClanPiquants.titre(o.amitie);
+			String nom = ouverte(o) ? (r.getCount() > 1 ? r.getCount() + " " : "") + r.getDisplayName().getString() : o.amitie >= ClanPiquants.FRERE ? "Réservé aux frères" : o.amitie >= ClanPiquants.AMI ? "Réservé aux amis" : "Pas encore assez ami";
 			LemopeUI.small(ms, font, LemopeUI.couper(font, nom, 124), LX + 71, y + 4, ouverte(o) ? theme.text : theme.muted);
 		}
 		LemopeUI.textCentered(ms, font, "Amitié", 216, 26, theme.muted);
