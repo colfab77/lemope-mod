@@ -169,6 +169,31 @@ jobs:
               cmd('data get entity @e[type=lemopemodv2:' + d + ',limit=1] Health')
               cmd('data get entity @e[tag=proie%d,limit=1] Health' % i)
               cmd('kill @e[type=lemopemodv2:' + d + ']')
+          # le peuple des lezards (avec leurs montures) et l'hydre : meme epreuve, chacun dans son enclos
+          cmd('forceload add 64 144 239 175')
+          time.sleep(3)
+          lezards = ['lezard_eclaireur', 'lezard_jaguar', 'lezard_aigle', 'lezard_gardien', 'lezard_pretre', 'lezard_empereur', 'lezard_de_guerre',
+                     'crapaud_tonnerre', 'hydre_du_marais']
+          for i, l in enumerate(lezards):
+              x = 66 + i * 18
+              cmd('fill %d 199 146 %d 199 172 minecraft:stone' % (x, x + 14))
+              cmd('fill %d 200 145 %d 209 173 minecraft:barrier hollow' % (x - 1, x + 15))
+              cmd('fill %d 200 146 %d 208 172 minecraft:air' % (x, x + 14))
+              cmd('summon lemopemodv2:%s %d 200 153' % (l, x + 6))
+              if l in ('lezard_eclaireur', 'lezard_pretre'):  # les tireurs, fragiles : proteges pour avoir le temps de tirer
+                  cmd('effect give @e[type=lemopemodv2:' + l + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 158 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["lez%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+          time.sleep(35)
+          for i, l in enumerate(lezards):
+              cmd('data get entity @e[type=lemopemodv2:' + l + ',limit=1] Health')
+              cmd('data get entity @e[tag=lez%d,limit=1] Health' % i)
+          for m in ('lezard_de_guerre', 'crapaud_tonnerre'):
+              cmd('execute as @e[type=lemopemodv2:' + m + '] run data get entity @s Passengers[0].id')
+          cmd('execute as @e[type=lemopemodv2:hydre_du_marais] run data get entity @s Pos')
+          for l in lezards:
+              cmd('kill @e[type=lemopemodv2:' + l + ']')
+          time.sleep(6)
+          cmd('execute if entity @e[type=lemopemodv2:hydre_du_marais]')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')
