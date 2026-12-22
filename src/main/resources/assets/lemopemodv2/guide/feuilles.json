@@ -1,0 +1,155 @@
+{
+ "titre": "Feuilles et champignons",
+ "couleur": "#4E9A34",
+ "icone": "icone_feuilles",
+ "categorie": "peuples",
+ "pages": [
+  {
+   "titre": "Le peuple des feuilles",
+   "texte": [
+    "Grands, nobles et polis, ils vivent dans le Jardin des Géants.",
+    "Ils ne t'attaquent jamais les premiers. Mais frappe l'un d'eux, et tous répondent."
+   ],
+   "mob": "feuille_lancier"
+  },
+  {
+   "titre": "Le Jardin des Géants",
+   "texte": [
+    "Des fleurs hautes comme des arbres, des fraises plus grosses que toi.",
+    "Cherche leurs cités : une haie fleurie et une fleur immense au fond."
+   ]
+  },
+  {
+   "titre": "Garde-lance",
+   "texte": [
+    "Son bouclier-feuille pare de face, sa lance frappe de loin.",
+    "Parfois il monte une araignée-loup."
+   ],
+   "mob": "feuille_lancier"
+  },
+  {
+   "titre": "Duelliste",
+   "texte": [
+    "Une fente éclair, puis un revers.",
+    "Elle chevauche la scolopendre."
+   ],
+   "mob": "feuille_duelliste"
+  },
+  {
+   "titre": "Tireur",
+   "texte": [
+    "Ses fléchettes de sarbacane ralentissent et affaiblissent."
+   ],
+   "mob": "feuille_tireur"
+  },
+  {
+   "titre": "Mage de la vie",
+   "texte": [
+    "Il soigne les siens, et toi aussi si tu es blessé près de lui.",
+    "Clic droit à main vide : il t'offre une sève de vie (toutes les 5 minutes)."
+   ],
+   "mob": "feuille_mage"
+  },
+  {
+   "titre": "La Reine-Fleur",
+   "texte": [
+    "Elle tient sa cour dans une cité sur trois.",
+    "Apporte-lui 8 chapeaux moisis : elle t'offre un pétale royal."
+   ],
+   "mob": "feuille_reine"
+  },
+  {
+   "titre": "Défier la reine",
+   "texte": [
+    "Attaquée, elle devient un boss (360 PV).",
+    "Un cercle rose au sol annonce ses épines : sors-en vite !"
+   ]
+  },
+  {
+   "titre": "Le moineau géant",
+   "texte": [
+    "Donne-lui des graines pour l'apprivoiser, puis une selle.",
+    "Espace : décoller. En vol, il va où tu regardes."
+   ],
+   "mob": "feuillage_moineau"
+  },
+  {
+   "titre": "La scolopendre",
+   "texte": [
+    "Viande ou œil d'araignée pour l'apprivoiser, puis une selle.",
+    "Très rapide, elle franchit deux blocs sans sauter."
+   ],
+   "mob": "feuillage_scolopendre"
+  },
+  {
+   "titre": "L'araignée-loup",
+   "texte": [
+    "Même nourriture que la scolopendre.",
+    "Avance contre un mur : elle grimpe !"
+   ],
+   "mob": "feuillage_araignee"
+  },
+  {
+   "titre": "Le colibri géant",
+   "texte": [
+    "Offre-lui une fleur, du sucre ou du miel : il laisse une plume.",
+    "La plume rend léger et rapide pendant 45 secondes."
+   ],
+   "mob": "feuillage_colibri"
+  },
+  {
+   "titre": "Le clan des champignons",
+   "texte": [
+    "Sales et brutaux, ils attaquent à vue dans la Forêt des Spores.",
+    "Ils sont en guerre contre les feuilles et contre les gobelins : profites-en !"
+   ],
+   "mob": "champignon_trouffion"
+  },
+  {
+   "titre": "Piquier",
+   "texte": [
+    "Sa pique te tient à distance et te fait tomber de ta monture."
+   ],
+   "mob": "champignon_piquier"
+  },
+  {
+   "titre": "Grenadier",
+   "texte": [
+    "Ses vesses-de-loup éclatent en nuage empoisonné.",
+    "Il en lâche un dernier en mourant : recule."
+   ],
+   "mob": "champignon_grenadier"
+  },
+  {
+   "titre": "Brute cèpe",
+   "texte": [
+    "Son tronc clouté brise ta garde.",
+    "Lente : frappe-la après son coup."
+   ],
+   "mob": "champignon_brute"
+  },
+  {
+   "titre": "Chamane mycène",
+   "texte": [
+    "Ses spores bleues font tourner la tête.",
+    "Il soigne et accélère le clan : vise-le en premier."
+   ],
+   "mob": "champignon_chamane"
+  },
+  {
+   "titre": "Les bastions",
+   "texte": [
+    "Un rempart de boue, et un donjon creusé dans un champignon colossal.",
+    "Le trésor est au fond de la salle."
+   ]
+  },
+  {
+   "titre": "Le Maréchal",
+   "texte": [
+    "Boss d'un bastion sur deux, 420 PV.",
+    "Il lève sa hache, puis tout tremble : saute, et sors du nuage !"
+   ],
+   "mob": "champignon_chef"
+  }
+ ]
+}

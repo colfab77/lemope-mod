@@ -194,6 +194,16 @@
             "weirdness": 0.15,
             "offset": 0
           }
+        },
+        {
+          "biome": "lemopemodv2:jardin_des_geants",
+          "parameters": {
+            "temperature": 0.36,
+            "humidity": 0.16,
+            "altitude": 0.1,
+            "weirdness": -0.08,
+            "offset": 0
+          }
         }
       ]
     },

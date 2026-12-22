@@ -43,6 +43,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
+import net.mcreator.lemopemod.feuille.Bastion;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.Random;
@@ -132,12 +133,17 @@ public class ForetSpores extends Lemopemodv2ModElements.ModElement {
 	}
 
 	/** Hauteur du premier bloc de terrain, sous les arbres et les champignons. */
-	static int sol(ISeedReader w, int x, int z) {
+	public static int sol(ISeedReader w, int x, int z) {
 		int y = Math.max(w.getHeight(Heightmap.Type.OCEAN_FLOOR, x, z), w.getHeight(Heightmap.Type.WORLD_SURFACE, x, z)) + 1;
 		BlockPos.Mutable p = new BlockPos.Mutable(x, y, z);
 		while (y > 2 && !terrain(w.getBlockState(p)))
 			p.setPos(x, --y, z);
 		return y;
+	}
+
+	/** Un camp de gobelins ou un bastion de champignons est-il prevu a moins de d blocs ? */
+	private static boolean occupe(long graine, int x, int z, int d) {
+		return CampGobelins.proche(graine, x, z, d) || Bastion.proche(graine, x, z, d + 2);
 	}
 
 	private static boolean libre(BlockState s) {
@@ -159,7 +165,7 @@ public class ForetSpores extends Lemopemodv2ModElements.ModElement {
 			int x = cx + r.nextInt(16), z = cz + r.nextInt(16), rayon = 2 + r.nextInt(3);
 			for (int dx = -rayon; dx <= rayon; dx++)
 				for (int dz = -rayon; dz <= rayon; dz++) {
-					if (dx * dx + dz * dz > rayon * rayon - r.nextInt(3) || CampGobelins.proche(graine, x + dx, z + dz, 13))
+					if (dx * dx + dz * dz > rayon * rayon - r.nextInt(3) || occupe(graine, x + dx, z + dz, 13))
 						continue;
 					int y = sol(w, x + dx, z + dz);
 					if (!w.getBlockState(new BlockPos(x + dx, y, z + dz)).isIn(Blocks.MYCELIUM))
@@ -173,7 +179,7 @@ public class ForetSpores extends Lemopemodv2ModElements.ModElement {
 		int nombre = 4 + r.nextInt(4);
 		for (int i = 0; i < nombre; i++) {
 			int x = cx + r.nextInt(16), z = cz + r.nextInt(16);
-			if (CampGobelins.proche(graine, x, z, 15))
+			if (occupe(graine, x, z, 15))
 				continue;
 			int y = sol(w, x, z);
 			BlockState s = w.getBlockState(new BlockPos(x, y, z));
@@ -186,7 +192,7 @@ public class ForetSpores extends Lemopemodv2ModElements.ModElement {
 			boolean ew = r.nextBoolean();
 			for (int i = 0; i < l; i++) {
 				int px = x + (ew ? i : 0), pz = z + (ew ? 0 : i), y = sol(w, px, pz);
-				if (CampGobelins.proche(graine, px, pz, 13) || !libre(w.getBlockState(new BlockPos(px, y + 1, pz))))
+				if (occupe(graine, px, pz, 13) || !libre(w.getBlockState(new BlockPos(px, y + 1, pz))))
 					break;
 				poser(w, px, y + 1, pz, Blocks.DARK_OAK_LOG.getDefaultState().with(RotatedPillarBlock.AXIS, ew ? Direction.Axis.X : Direction.Axis.Z));
 			}
@@ -195,7 +201,7 @@ public class ForetSpores extends Lemopemodv2ModElements.ModElement {
 		Block[] petits = {Blocks.RED_MUSHROOM, Blocks.BROWN_MUSHROOM, Blocks.BROWN_MUSHROOM, Blocks.WARPED_FUNGUS, Blocks.CRIMSON_FUNGUS};
 		for (int i = 0; i < 22; i++) {
 			int x = cx + r.nextInt(16), z = cz + r.nextInt(16), y = sol(w, x, z);
-			if (w.getBlockState(new BlockPos(x, y, z)).isIn(Blocks.MYCELIUM) && !CampGobelins.proche(graine, x, z, 11))
+			if (w.getBlockState(new BlockPos(x, y, z)).isIn(Blocks.MYCELIUM) && !occupe(graine, x, z, 11))
 				poser(w, x, y + 1, z, petits[r.nextInt(petits.length)].getDefaultState());
 		}
 	}

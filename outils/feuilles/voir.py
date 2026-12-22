@@ -1,6 +1,6 @@
 """Planches d'apercu du peuple des feuilles et du clan des champignons.
 
-    python3 outils/feuilles/voir.py DOSSIER [toutes | peuples | montures | portraits | vues | essai:NOM[,NOM]]     (depuis la racine)
+    python3 outils/feuilles/voir.py DOSSIER [toutes | peuples | montures | portraits | vues | essai:NOM[,NOM] | tour:NOM | anim:NOM/idle,walk]     (depuis la racine)
 """
 import os
 import sys
@@ -14,6 +14,8 @@ import geo
 import feuillus
 import champignons
 import montures
+import anims
+import anim_feuilles as AF
 from geo import Model
 from rendu import render, view_matrix
 
@@ -136,6 +138,53 @@ def vues(d, fichier, titre, noms, taille=(440, 480), cols=6):
     assembler(d, fichier, grille(ims, ['%s, %s' % (NOMS[n], v[0]) for n in noms for v in V], cols), titre)
 
 
+PRET = {}                                                               # modele deja peint, partage avec les processus lances ensuite
+
+
+def preparer(nom):
+    m = construire(nom)
+    MF.robe(nom)
+    W, H, pl = dense2.pack(m, W=1024, D=1)
+    PRET[nom] = (m, AF.animations(nom)) + tuple(texture.paint(m, W, H, pl))
+    return m
+
+
+def _pose(a):
+    nom, an, t, yaw, taille, fit = a
+    m, A, img, gl = PRET[nom]
+    A = A[an]
+    nul = {b for b, c in A['bones'].items() if c.get('scale', {}).get('0.00', {}).get('vector', [1])[0] < 0.1}
+    def cache(b):
+        while b:
+            if b.name in nul:
+                return True
+            b = m.by_name[b.parent] if b.parent else None
+        return False
+    garde = {id(c) for b in m.bones if not cache(b) for c in b.cubes}
+    q = [(v, uv, 0) for v, uv, c in geo.world_quads(m, anims.pose(A, t)) if id(c) in garde]
+    return render(q, [img], taille, yaw, -8, glow_textures=[gl // 2], bg=FOND, fit=fit, ss=1)[0].convert('RGB')
+
+
+def anim(d, spec, taille=(300, 300), pas=5, yaw=60):
+    """anim:nom/animation,animation : une rangee par animation, plusieurs instants, cadre fixe."""
+    nom, noms = spec.split('/')
+    m = preparer(nom)
+    A = PRET[nom][1]
+    P = np.array([v for v_, _, _ in geo.world_quads(m, montures.RANGS.get(nom, {}).get('pose')) for v in v_])
+    R = max(P[:, 1].max(), np.abs(P[:, 2]).max() * 1.1, np.abs(P[:, 0]).max() * 1.1)
+    fit = (np.array([-R * 0.95, -R * 0.35, 0]), np.array([R * 0.95, R * 1.4, 0]))
+    jobs, titres = [], []
+    for n in noms.split(','):
+        L = A[n]['animation_length']
+        for k in range(pas):
+            t = L * k / pas if A[n].get('loop') is True else L * (k + 0.7) / pas
+            jobs.append((nom, n, t, yaw, taille, fit))
+            titres.append('%s %.2f' % (n, t))
+    with ProcessPoolExecutor(4) as ex:
+        ims = list(ex.map(_pose, jobs))
+    assembler(d, 'anim_' + nom, grille(ims, titres, pas), nom)
+
+
 def toutes(d):
     F, C, B = feuillus.CLASSES, champignons.CLASSES, montures.CLASSES
     echelle(d, '1_feuilles_meme_echelle', 'Le peuple des feuilles (tous à la même échelle)', [['joueur'] + F], 11)
@@ -154,6 +203,8 @@ if __name__ == '__main__':
     for x in sys.argv[2:] or ['toutes']:
         if x.startswith('essai:'):
             portraits(D, 'essai', 'essai', x[6:].split(','), 3)
+        elif x.startswith('anim:'):
+            anim(D, x[5:])
         elif x.startswith('tour:'):
             vues(D, 'tour', 'tour', x[5:].split(','))
         else:

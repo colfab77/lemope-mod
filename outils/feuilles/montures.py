@@ -123,13 +123,14 @@ def moineau():
         plume(m, 'queue', [x * 1.0, 16.0 - abs(x) * 0.3, 13], [x * 0.09, 0.10, 1], 16 - abs(x) * 0.6, 3.6, 'v_pl_noir' if k % 2 else 'v_pl_brun', roll=x * -5)
     # harnachement : selle, renes de liane, lanternes-fleurs
     b = selle(m, c, [0, 23.6, 2.0], 11, 11, 8)
+    m.bone('harnais_tete', h, q(0, 0, 0))                               # a part : le moineau sauvage n'a ni selle ni renes
     for s in (1, -1):
         chaine(m, b, [S(s, [6.4, 23.2, 0]), S(s, [8.9, 16, -1]), S(s, [7.6, 8.4, -0.5]), [0, 6.6, -0.5]], [(1.4, 0.7)] * 3, 'v_liane')
         petales(m, b, S(s, [6.6, 24.6, -7.6]), [s * 0.4, -1, -0.3], 2.4)
     for s in (1, -1):
-        chaine(m, h, [q(0, -4.4, -2.0), q(s * 5.9, -3.0, -1.8), q(s * 5.9, 1.0, 2.6), q(s * 5.2, 4.6, 3.0), q(0, 5.2, 3.0)], [(0.8, 0.8)] * 4, 'v_liane')
-        pave(m, h, q(s * 6.0, -2.8, -1.7), [0.7, 1.6, 1.6], 'v_or', (45, 0, 0))
-    pave(m, h, q(0, 5.4, 3.0), [1.8, 1.0, 1.8], 'v_or', (0, 45, 0))
+        chaine(m, 'harnais_tete', [q(0, -4.4, -2.0), q(s * 5.9, -3.0, -1.8), q(s * 5.9, 1.0, 2.6), q(s * 5.2, 4.6, 3.0), q(0, 5.2, 3.0)], [(0.8, 0.8)] * 4, 'v_liane')
+        pave(m, 'harnais_tete', q(s * 6.0, -2.8, -1.7), [0.7, 1.6, 1.6], 'v_or', (45, 0, 0))
+    pave(m, 'harnais_tete', q(0, 5.4, 3.0), [1.8, 1.0, 1.8], 'v_or', (0, 45, 0))
     return m
 
 

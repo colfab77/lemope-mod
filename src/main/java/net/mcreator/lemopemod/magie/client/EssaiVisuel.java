@@ -87,6 +87,14 @@ public final class EssaiVisuel {
 			log("essai visuel des gobelins");
 			return;
 		}
+		if ("feuilles".equals(liste)) {
+			// le peuple des feuilles, le clan des champignons, leurs montures, le Jardin des Geants, une cite et un bastion
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.feuille.EssaiFeuilles.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des feuilles");
+			return;
+		}
 		if ("noel".equals(liste)) {
 			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);

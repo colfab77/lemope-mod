@@ -40,7 +40,7 @@ public final class CampGobelins {
 	}
 
 	/** {x, z, orientation, royal (0 ou 1)} du camp prevu dans le carre de ce troncon. */
-	static int[] plan(long graine, int cx, int cz) {
+	public static int[] plan(long graine, int cx, int cz) {
 		int gx = Math.floorDiv(cx, MAILLE), gz = Math.floorDiv(cz, MAILLE);
 		Random r = new Random(graine ^ gx * 341873128712L ^ gz * 132897987541L ^ 0x60B11AL);
 		r.nextInt();

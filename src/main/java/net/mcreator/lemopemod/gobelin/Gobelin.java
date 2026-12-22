@@ -68,6 +68,14 @@ public abstract class Gobelin extends RatTribuEntity {
 	}
 
 	// ------------------------------------------------------------------ clan
+	/** En guerre contre le clan des champignons, qui leur dispute la Foret des Spores. */
+	@Override
+	protected void registerGoals() {
+		super.registerGoals();
+		this.targetSelector.addGoal(3, new net.minecraft.entity.ai.goal.NearestAttackableTargetGoal<>(this, net.mcreator.lemopemod.feuille.Champignon.class, 10, true, false,
+				e -> sauvage()));
+	}
+
 	@Override
 	public boolean memeCamp(@Nullable Entity e) {
 		return e instanceof Gobelin;
