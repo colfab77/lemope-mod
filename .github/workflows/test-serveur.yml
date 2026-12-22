@@ -25,6 +25,8 @@ jobs:
         with:
           gradle-version: '7.6.4'
       - name: Lancer un vrai serveur et faire apparaitre les boss
+        env:  # pas d'expression dans le script : GitHub les refuse au-dela de 21 000 caracteres
+          SEULEMENT: ${{ github.event.inputs.seulement }}
         run: |
           mkdir -p run
           echo "eula=true" > run/eula.txt
@@ -34,7 +36,7 @@ jobs:
           grep -q 'Done (' serveur.log || { echo "Le serveur n'a pas demarre"; grep -n -B2 -A25 "ERROR\]\|invalid dist\|Caused by" serveur.log | head -250; echo '=== FIN DU JOURNAL ==='; tail -80 serveur.log; exit 1; }
           sleep 5
           cat > rcon.py <<'PY'
-          import socket, struct, sys, time
+          import os, socket, struct, sys, time
           def pkt(i, t, b):
               d = struct.pack('<ii', i, t) + b.encode() + b'\x00\x00'
               return struct.pack('<i', len(d)) + d
@@ -95,7 +97,7 @@ jobs:
                       cmd('execute if entity @e[type=lemopemodv2:' + g + ']')
                   cmd('execute as @e[type=lemopemodv2:gobelin_soldat] run data get entity @s Pos')
                   cmd(ou + 'forceload remove all')
-          if '${{ github.event.inputs.seulement }}' == 'gobelins':
+          if os.environ.get('SEULEMENT') == 'gobelins':
               gobelins()
               cmd('stop')
               sys.exit()
