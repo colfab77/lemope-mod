@@ -2260,6 +2260,14 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
   chamane. **Boss : le Maréchal des Moisissures** (420 PV), dans un bastion sur deux.
 - Deux affiches de la guilde (rangs D et B), un chapitre du guide, un onglet créatif. Modèles : `outils/feuilles/`.
 
+## Dragons sauvages beaucoup plus rares (22 décembre)
+
+- Les dragons sauvages (terre, lumière, fleur, Tarasque, nocturne, long, lent, phénix, dragonnet, cocatrix) n'apparaissent plus que dans
+  un « repaire » de 64 blocs par zone de 384 blocs, et jamais à moins de 192 blocs d'un autre dragon sauvage.
+- Dans un monde déjà joué, ceux qui sont en trop s'en vont quand le joueur est à plus de 48 blocs. Restent : les apprivoisés, ceux qui ont
+  un nom, ceux qu'on a commencé à nourrir, et ceux posés avec un œuf à partir de cette version.
+- Même règle pour les grands serpents, avec leurs propres repaires.
+
 ## Pluie dans la dimension et lags (22 décembre)
 
 - **Pluie** : dans Arcanum Mortem, `/weather clear` et dormir ne faisaient rien, sans le dire. Les deux marchent maintenant, et dormir fait

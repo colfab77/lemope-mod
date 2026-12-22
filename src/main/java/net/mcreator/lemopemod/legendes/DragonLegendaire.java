@@ -152,6 +152,11 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 		return true;
 	}
 
+	/** Vrai si un joueur a deja commence a l'apprivoiser. */
+	protected boolean aConfiance() {
+		return this.confiance > 0;
+	}
+
 	/** Points de confiance a atteindre pour l'apprivoiser. */
 	protected int confianceVoulue() {
 		return 8;

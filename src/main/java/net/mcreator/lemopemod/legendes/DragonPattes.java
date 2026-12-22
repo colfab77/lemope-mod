@@ -2,6 +2,7 @@ package net.mcreator.lemopemod.legendes;
 
 import net.minecraft.world.World;
 import net.minecraft.world.IServerWorld;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -13,6 +14,10 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.ILivingEntityData;
+import net.minecraft.nbt.CompoundNBT;
+
+import javax.annotation.Nullable;
 
 import java.util.Random;
 
@@ -54,10 +59,49 @@ public abstract class DragonPattes extends DragonFeu {
 		return isTamed();
 	}
 
-	/** Une chance sur huit, sous le ciel, sur un sol solide, et jamais deux dragons sauvages dans le meme coin. */
+	/** Cote d'un domaine, et du repaire qu'il contient (en blocs). */
+	private static final int DOMAINE = 384, REPAIRE = 64;
+	/** Pas deux dragons sauvages a moins de cette distance. */
+	public static final double ECART = 192;
+	/** Marque d'un dragon pose par un oeuf ou une commande : il n'est jamais en surnombre. */
+	public static final String POSE = "LemopeDragonPose";
+
+	/**
+	 * Le monde est decoupe en domaines de 384 blocs, chacun avec un seul repaire de 64 blocs tire au sort : un dragon sauvage n'apparait que la.
+	 * Le poids des biomes ne suffit pas (certains n'ont presque pas d'autres animaux), et pendant la creation du terrain
+	 * la recherche de voisins ne trouve jamais rien : c'est le repaire qui les limite.
+	 */
 	public static <T extends DragonPattes> boolean peutApparaitre(EntityType<T> type, IServerWorld world, SpawnReason raison, BlockPos pos, Random rand) {
-		return rand.nextInt(8) == 0 && world.getBlockState(pos.down()).getMaterial().isSolid() && world.canSeeSky(pos)
-				&& world.getEntitiesWithinAABB(DragonPattes.class, new AxisAlignedBB(pos).grow(96), d -> !d.isTamed()).isEmpty();
+		return rand.nextInt(raison == SpawnReason.CHUNK_GENERATION ? 8 : 30) == 0 && repaire(world.getWorld().getSeed(), pos)
+				&& world.getBlockState(pos.down()).getMaterial().isSolid() && world.canSeeSky(pos)
+				&& world.getEntitiesWithinAABB(DragonPattes.class, new AxisAlignedBB(pos).grow(ECART), d -> !d.isTamed()).isEmpty();
+	}
+
+	/** Vrai si cette position est dans le repaire de son domaine. Les grands serpents ont les leurs (autre graine). */
+	public static boolean repaire(long graine, BlockPos pos) {
+		int dx = Math.floorDiv(pos.getX(), DOMAINE), dz = Math.floorDiv(pos.getZ(), DOMAINE);
+		Random r = new Random(graine ^ dx * 341873128712L ^ dz * 132897987541L);
+		r.nextInt();
+		int cases = DOMAINE / REPAIRE;
+		return Math.floorMod(pos.getX(), DOMAINE) / REPAIRE == r.nextInt(cases) && Math.floorMod(pos.getZ(), DOMAINE) / REPAIRE == r.nextInt(cases);
+	}
+
+	@Override
+	public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulte, SpawnReason raison, @Nullable ILivingEntityData data,
+			@Nullable CompoundNBT nbt) {
+		if (raison != SpawnReason.NATURAL && raison != SpawnReason.CHUNK_GENERATION)
+			this.getPersistentData().putBoolean(POSE, true);
+		return super.onInitialSpawn(world, difficulte, raison, data, nbt);
+	}
+
+	/** Un sauvage que personne n'a approche s'en va s'il y en a deja un autre dans le coin : cela eclaircit les mondes deja peuples. */
+	private boolean enSurnombre() {
+		if (isTamed() || aConfiance() || this.hasCustomName() || this.getLeashed() || this.isBeingRidden() || this.isPassenger()
+				|| this.getAttackTarget() != null || this.getPersistentData().getBoolean(POSE))
+			return false;
+		PlayerEntity proche = this.world.getClosestPlayer(this, -1);
+		return proche != null && this.getDistanceSq(proche) > 48 * 48
+				&& !this.world.getEntitiesWithinAABB(DragonPattes.class, this.getBoundingBox().grow(ECART), d -> d != this && d.isAlive() && !d.isTamed()).isEmpty();
 	}
 
 	@Override
@@ -94,6 +138,8 @@ public abstract class DragonPattes extends DragonFeu {
 		super.tickPouvoirs();
 		if (this.capaciteAttente > 0)
 			this.capaciteAttente--;
+		if (!this.world.isRemote && this.ticksExisted % 200 == 100 && enSurnombre())
+			this.remove();
 	}
 
 	/** Amis a portee : lui, son cavalier, et ses allies s'il est apprivoise. */

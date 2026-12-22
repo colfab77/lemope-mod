@@ -11,12 +11,15 @@ import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.Item;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.entity.ai.attributes.Attributes;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 
+import net.mcreator.lemopemod.legendes.DragonPattes;
 import net.mcreator.lemopemod.itemgroup.DragonsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -99,10 +102,12 @@ public class GrandsSerpents extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void init(FMLCommonSetupEvent event) {
 		for (EntityType<GrandSerpentEntity> t : java.util.Arrays.asList(sonnette, plumes, basilic, glace, collerette))
-			// une chance sur quatre, sur un sol solide et a ciel ouvert : le serpent est grand
+			// sur un sol solide et a ciel ouvert, un seul repaire par zone, comme les dragons (voir DragonPattes.peutApparaitre)
 			EntitySpawnPlacementRegistry.register(t, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
-					(type, world, raison, pos, random) -> random.nextInt(4) == 0 && world.getBlockState(pos.down()).getMaterial().isSolid()
-							&& world.canSeeSky(pos));
+					(type, world, raison, pos, random) -> random.nextInt(raison == SpawnReason.CHUNK_GENERATION ? 8 : 30) == 0
+							&& DragonPattes.repaire(world.getWorld().getSeed() + 7919L, pos) && world.getBlockState(pos.down()).getMaterial().isSolid()
+							&& world.canSeeSky(pos)
+							&& world.getEntitiesWithinAABB(GrandSerpentEntity.class, new AxisAlignedBB(pos).grow(DragonPattes.ECART)).isEmpty());
 	}
 
 	private static class Attributs {

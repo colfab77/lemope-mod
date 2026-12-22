@@ -48,6 +48,8 @@ import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.CreatureEntity;
 
+import net.mcreator.lemopemod.legendes.DragonPattes;
+
 import java.util.EnumSet;
 
 /**
@@ -122,6 +124,8 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 	public ILivingEntityData onInitialSpawn(IServerWorld world, DifficultyInstance difficulte, SpawnReason raison, ILivingEntityData data,
 			CompoundNBT nbt) {
 		this.dataManager.set(VARIANTE, this.rand.nextInt(this.espece.variantes));
+		if (raison != SpawnReason.NATURAL && raison != SpawnReason.CHUNK_GENERATION)
+			this.getPersistentData().putBoolean(DragonPattes.POSE, true);
 		return super.onInitialSpawn(world, difficulte, raison, data, nbt);
 	}
 
@@ -152,6 +156,18 @@ public class GrandSerpentEntity extends CreatureEntity implements IAnimatable {
 			this.suivreAttaque();
 		if (this.ticksExisted % 10 == 0)
 			this.surveiller();
+		if (this.ticksExisted % 200 == 100 && this.enSurnombre())
+			this.remove();
+	}
+
+	/** Trop de serpents dans le coin (mondes deja peuples) : celui-ci s'en va, loin des regards. */
+	private boolean enSurnombre() {
+		if (this.hasCustomName() || this.getLeashed() || this.isPassenger() || this.getAttackTarget() != null
+				|| this.getPersistentData().getBoolean(DragonPattes.POSE))
+			return false;
+		PlayerEntity proche = this.world.getClosestPlayer(this, -1);
+		return proche != null && this.getDistanceSq(proche) > 48 * 48 && !this.world
+				.getEntitiesWithinAABB(GrandSerpentEntity.class, this.getBoundingBox().grow(DragonPattes.ECART), s -> s != this && s.isAlive()).isEmpty();
 	}
 
 	/** Posture de menace quand un joueur approche ; s'il reste trop pres plus de quatre secondes, le serpent attaque. */
