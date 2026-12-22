@@ -95,11 +95,11 @@ public class Bestiaire extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> araignee_monture);
 		elements.entities.add(() -> golem_monture);
 		elements.items.add(() -> oeuf_matriarche = new Germe("oeuf_matriarche", () -> araignee_monture, 0, "Pose-le : une araignée à toi en sortira.",
-				"Elle grandit en 20 minutes, plus vite avec de la viande."));
+				"Elle éclot en 4 minutes. Ensuite seulement, nourris-la de viande pour la faire grandir."));
 		elements.items.add(() -> coeur_golem = new Germe("coeur_golem", () -> golem_monture, 0, "Pose-le au sol : ton golem de pierre va pousser.",
-				"Il grandit en 30 minutes, plus vite avec de la pierre ou des minerais."));
+				"Il naît en 6 minutes. Ensuite seulement, donne-lui pierre et minerais pour le faire grandir."));
 		elements.items.add(() -> coeur_golem_sable = new Germe("coeur_golem_sable", () -> golem_monture, 1, "Pose-le au sol : ton golem de sable va pousser.",
-				"Il grandit en 30 minutes, plus vite avec du sable ou des minerais."));
+				"Il naît en 6 minutes. Ensuite seulement, donne-lui sable et minerais pour le faire grandir."));
 	}
 
 	private void creature(EntityType<?> t, int fond, int taches) {

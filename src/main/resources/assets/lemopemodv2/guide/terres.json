@@ -174,9 +174,9 @@
     {
       "titre": "Ton golem",
       "texte": [
-        "Pose son cœur au sol : un caillou pousse et devient un golem en 30 minutes.",
+        "Pose son cœur au sol : un caillou pousse. Le golem en naît au bout de 6 minutes.",
         "",
-        "Pierre et minerais l'aident. Adulte, clic droit à main vide pour monter."
+        "Une fois né, pas avant, pierre et minerais le font grandir plus vite. Adulte, clic droit à main vide pour monter."
       ]
     },
     {
@@ -190,7 +190,7 @@
     {
       "titre": "Ton araignée",
       "texte": [
-        "Pose l'œuf : elle naît en 4 minutes et grandit en 20. La viande l'aide.",
+        "Pose l'œuf : elle naît en 4 minutes. Une fois née, la viande la fait grandir plus vite.",
         "",
         "Avec une selle, elle grimpe aux murs et ne craint aucune chute."
       ]

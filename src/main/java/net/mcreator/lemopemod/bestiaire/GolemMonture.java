@@ -95,7 +95,12 @@ public class GolemMonture extends MontureBete {
 
 	@Override
 	protected String texteNaissance() {
-		return "Le caillou a bougé… Ton golem est né !";
+		return "Le caillou a bougé… Ton golem est né ! Donne-lui de la pierre, du sable ou des minerais : il grandira plus vite.";
+	}
+
+	@Override
+	protected String texteGerme() {
+		return "Ce caillou dort encore.";
 	}
 
 	@Override

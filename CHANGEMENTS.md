@@ -2283,6 +2283,18 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
   donne une plume tout de suite, puis environ une friandise sur trois. L'attente de 10 minutes est supprimée.
 - **Araignée-loup** : plus aucun dégât de chute, ni pour elle ni pour son cavalier.
 
+## Bêtes du Grand Nord, hippo, loups et œufs (retour de test du 22 décembre)
+- **Pingouin** : il nage enfin sur le ventre, bec en avant (l'animation basculait à l'envers ; corrigé aussi pour l'attaque et le repas, et
+  pour le bébé). Il plonge vraiment pour pêcher et mange sa prise. Avant, la balade passait toujours avant la chasse.
+  Nourri de poisson, il adopte le joueur : toutes les 3 à 6 minutes, il lui rapporte dans son bec un poisson, un caillou ou un trésor de
+  la mer (`loot_tables/gameplay/cadeau_pinguin.json`).
+- **Hippo des sables** : il vire lentement et s'arrête face à sa proie, au lieu de tourner dans tous les sens.
+- **Loup à corne** : une condition inversée n'attaquait les joueurs que s'il était apprivoisé, et se promener passait avant se battre.
+  Sauvage, il attaque à vue ; un poisson tendu le calme. Les loups appelés par Fenrir se battent à ses côtés, ceux des environs accourent.
+- **Kobolds** : une monture sur trois (hors harnais de guerre) est un loup à corne.
+- **Œuf de la Matriarche et cœurs de golem** : le message dit clairement que la nourriture ne sert qu'après la naissance, et dans combien de temps.
+- **Peuple serpent** et grand serpent à sonnette : vrai bruit de sonnette de crotale (`outils/egypte/sonnette_son.py`).
+
 ## Retours sur les Piquants (22 décembre)
 - **Se faire pardonner** : un cactus en colère accepte enfin l'eau. Chaque fiole rend 2 points d'amitié et chaque seau 5, sans attente ; une fois pardonné, tous les cactus autour se calment.
 - **Plus solides** : colosse 400 PV (avant 180), guerrier 80 (34), chamane 90 (40), avec plus d'armure et de dégâts. Les cactus déjà nés en profitent aussi.

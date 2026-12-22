@@ -61,6 +61,7 @@ import net.minecraft.block.BlockState;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
+import net.mcreator.lemopemod.nord.PasLourd;
 import net.mcreator.lemopemod.nord.ActionAnimee;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -138,6 +139,7 @@ public class HippodesableEntity extends Lemopemodv2ModElements.ModElement {
 			experienceValue = 40;
 			setNoAI(false);
 			this.stepHeight = 1.2F;
+			this.moveController = new PasLourd(this, 6F, 3.6);
 		}
 
 		@Override
@@ -271,7 +273,7 @@ public class HippodesableEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(4, new LookRandomlyGoal(this) {
 				@Override
 				public boolean shouldExecute() {
-					return !CustomEntity.this.estEnfoui() && super.shouldExecute();
+					return !CustomEntity.this.estEnfoui() && CustomEntity.this.rand.nextInt(6) == 0 && super.shouldExecute();
 				}
 			});
 			this.goalSelector.addGoal(5, new SwimGoal(this));

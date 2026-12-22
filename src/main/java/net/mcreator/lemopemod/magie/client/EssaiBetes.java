@@ -64,6 +64,13 @@ public final class EssaiBetes {
 			{1330, new String[]{"gamemode creative @a", VIDE, place(0.5, 101, -1.5, 0, 5), pose("yeti_corne", 0.5, 8)}, null},
 			{1360, new String[]{"effect give @e[type=lemopemodv2:yeti_corne] minecraft:instant_damage 1 9"}, null},
 			{1335, new String[]{}, "b22_yeti_mort"},
+			// le pingouin nage de profil derriere une vitre, porte un cadeau, puis peche pour de vrai ; un kobold sur un loup a corne
+			{1390, new String[]{VIDE, "fill -5 100 5 6 103 10 minecraft:glass", "fill -4 100 6 5 103 9 minecraft:water",
+					"summon lemopemodv2:pinguin 0.5 101 7.5 {NoAI:1b,Rotation:[90f,0f]}"}, "b23_pingouin_nage"},
+			{1440, new String[]{VIDE, "summon minecraft:cod -3 101 7.5", "summon minecraft:cod -3 102 8", "summon lemopemodv2:pinguin 4 101 7.5 {Faim:0}"}, "b24_pingouin_peche"},
+			{1500, new String[]{VIDE, "fill -5 100 5 6 103 10 minecraft:air",
+					"summon lemopemodv2:pinguin -2 100 5 {NoAI:1b,Rotation:[215f,0f],HandItems:[{id:\"minecraft:cod\",Count:1b},{}]}",
+					"summon lemopemodv2:louplicorn 3 100 8 {NoAI:1b,Rotation:[215f,0f],Passengers:[{id:\"lemopemodv2:kobold_chasseur\",NoAI:1b,Rotation:[215f,0f]}]}"}, "b25_cadeau_kobold"},
 	};
 
 	@SubscribeEvent
@@ -91,7 +98,7 @@ public final class EssaiBetes {
 				EssaiVisuel.capture(mc, et[2] + "_a");
 			}
 		}
-		if (tic == 1500) {
+		if (tic == 1600) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
