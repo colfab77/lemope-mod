@@ -2067,6 +2067,17 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - Les chapitres **« Autres terres » et « Élémentaires »** (39 pages) existaient mais ne s'ouvraient nulle part : ils sont dans le guide.
 - **Prévu pour grandir** : un élément, un sort, un chapitre ou une rubrique de plus s'affiche tout seul (voir `CLAUDE.md`).
 
+## L'océan : lagon, sirènes et kraken (22 décembre)
+
+- **Lagon des sirènes**, nouveau biome de la dimension : eau turquoise, coraux, poissons tropicaux, pics de pierre qui percent la surface.
+- **Fosse du kraken** : au milieu du lagon, l'eau devient bleu nuit et le fond tombe. Des noyés et des gardiennes y rôdent.
+- **Sirènes chanteuses** (30 PV) et **gardiennes** (50 PV), trois couleurs dont une nacrée rare. Paisibles : en blesser une fâche les autres.
+  Les gardiennes chassent les noyés. Une **fleur** offerte à une chanteuse : 8 minutes à respirer et voir sous l'eau, 2 minutes de nage rapide.
+- **Le Kraken**, boss de 900 PV : fouet, étreinte (20 dégâts pour qu'il lâche), encre, et tourbillon sous la moitié de sa vie. Il coule les barques.
+  Il ne quitte pas sa fosse, n'attaque que ceux qui sont dans l'eau ou en barque, et un kraken vaincu ne revient jamais dans la même fosse.
+  Butin : cœur de la mer, trident, orichalque, diamants, nautiles, encre, prismarine.
+- L'océan n'apparaît que dans les zones de la dimension qui ne sont pas encore explorées.
+
 ## Le peuple des pandas et le grand tigre blanc (22 décembre)
 
 Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet « Peuple des pandas », nouveau chapitre dans le guide.
