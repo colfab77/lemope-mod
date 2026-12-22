@@ -284,6 +284,38 @@ PALETTES = {
         'lame': (70, 84, 110),
         'nageoire': (40, 46, 60),
     },
+    # Nocturn, dragon de Sanguina : ecailles noires a reflets prune, ventre et membranes violets,
+    # membranes dechirees aux bords rouge sang, yeux et veines rouges
+    'nocturne': {
+        'ecaille': (22, 16, 26),
+        'ecaille_clair': (44, 32, 52),
+        'ecaille_sombre': (8, 6, 10),
+        'ventre': (88, 52, 110),
+        'ventre_sombre': (60, 34, 76),
+        'corne': (18, 14, 20),
+        'corne_pointe': (196, 180, 200),
+        'griffe': (12, 10, 14),
+        'membrane': (62, 30, 84),
+        'membrane_bord': (150, 20, 34),
+        'veine': (130, 22, 42),
+        'plume': (30, 20, 40),
+        'plume_milieu': (80, 40, 100),
+        'plume_pointe': (210, 50, 70),
+        'dent': (226, 220, 214),
+        'bouche': (70, 14, 24),
+        'langue': (120, 30, 50),
+        'magma': (210, 30, 50),
+        'magma_vif': (255, 120, 130),
+        'oeil': (255, 40, 50),
+        'cuir_selle': (36, 20, 26),
+        'tissu_selle': (100, 14, 30),
+        'or_selle': (200, 160, 80),
+        'masque': (60, 50, 70),
+        'cristal': (230, 40, 60),
+        'acier': (50, 44, 60),
+        'lame': (52, 34, 70),
+        'nageoire': (62, 30, 84),
+    },
     # Dragon de la jungle : vert mousse et brun de sous-bois en taches de camouflage, cornes jaunes,
     # nageoires veinees de jaune, yeux de reptile ambre ; lueurs bioluminescentes discretes
     'jungle': {
@@ -339,6 +371,8 @@ LUEUR_PLUMES = [0.8]
 CAMO = [False]
 # taches noires (leopard) sur les ecailles
 TACHES = [False]
+# membranes dechirees (Nocturn) : proportion de trous dans la toile, 0 = toile intacte
+TROUS = [0.0]
 # hauteurs (px) entre lesquelles on assombrit vers le bas : (bas, haut)
 HAUTEUR = [0.0, 110.0]
 
@@ -349,6 +383,7 @@ def palette(nom):
     texture.GLOW.update(GLOW_MATS)
     CAMO[0] = False
     TACHES[0] = False
+    TROUS[0] = 0.0
     HAUTEUR[:] = [0.0, 110.0]
     # couleurs des lueurs : on les reprend de la palette (elles changent selon le dragon)
 
@@ -467,6 +502,24 @@ def paint_face(img, glow, c, f, u, v, w, h):
             col = np.where(halo[..., None], col * 0.75 + np.array(P['veine'], float) * 0.25, col)
             col = np.where(veine[..., None], np.array(P['veine'], float), col)
             _lueur(glow, v, u, veine, P['veine'], 0.85)
+            if TROUS[0] > 0:
+                # trous et dechirures : cellules de 7 px en coordonnees monde (memes trous d'une image a l'autre),
+                # jamais sur les doigts ; bord des trous rouge sang, comme une plaie
+                g = 7.0
+                cx, cz = np.floor(X / g), np.floor(Z / g)
+                hsh = np.sin(cx * 12.9898 + cz * 78.233) * 43758.5453
+                r1 = hsh - np.floor(hsh)
+                hsh2 = np.sin(cx * 39.346 + cz * 11.135) * 24634.6345
+                r2 = hsh2 - np.floor(hsh2)
+                ox = (X / g - cx - 0.3 - r2 * 0.4) / (0.28 + r1 * 0.25)
+                oz = (Z / g - cz - 0.3 - r1 * 0.4) / (0.22 + r2 * 0.35)
+                rr = np.sqrt(ox * ox + oz * oz) + (n1 - 0.5) * 0.5
+                actif = r1 < TROUS[0]
+                loin = d > 1.4
+                trou = actif & loin & (rr < 1.0)
+                bord = actif & loin & (rr >= 1.0) & (rr < 1.45)
+                col = np.where(bord[..., None], col * 0.35 + np.array(P['membrane_bord'], float) * 0.65, col)
+                alpha = np.where(trou, 0, alpha)
         else:
             col = col * (0.9 + 0.2 * n1[..., None])
     elif mat == 'plume':

@@ -65,7 +65,7 @@ import java.util.AbstractMap;
 public class AbominotouffebEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.CREATURE)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(1.7f, 2.2f)).build("abominotouffeb").setRegistryName("abominotouffeb");
+			.size(1.9f, 1.8f)).build("abominotouffeb").setRegistryName("abominotouffeb");
 
 	public AbominotouffebEntity(Lemopemodv2ModElements instance) {
 		super(instance, 175);

@@ -1768,3 +1768,161 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   `/guilde rang <0-7>`, `/guilde reset`, `/guilde reconstruire`.
 - Provisoire : l'apparence de la maîtresse de guilde (corps de joueur) et la salle (construite par le code), en attendant
   le personnage et le bâtiment choisis par colfab77.
+
+## Les grands menus refaits (21 décembre)
+- **Nouvel habillage** : cadres ouvragés en métal avec gemmes, plaques de titre, icônes, propres à chaque univers
+  (or et bleu pour la guilde, bronze à griffes pour les dragons, argent lilas pour les papillons, cuivre et rouages
+  pour les compagnons). Image fabriquée par `outils/menus/fabriquer.py`, dessin commun dans `ui/client/Decor.java`.
+- **Bâton du Dompteur, Bâton du Papillonnier et Ligavox** ont maintenant la même présentation : la créature en 3D, sa vie
+  et son état à gauche, les ordres en cartes avec icône à droite, l'explication de la carte survolée en dessous. En bas,
+  une vignette par créature : un clic passe de l'une à l'autre (molette ou flèches du clavier aussi).
+- **Papillons** : le menu montre l'espèce, le bienfait en selle et le pouvoir (touche R). « Sacoches » est grisé s'il
+  n'en porte pas.
+- **Compagnons** : deux onglets, « Ordres » (attitude, ce qu'elle fait en ce moment, tâche à annuler, actions) et
+  « Aptitudes » (points à placer). Jauges de vie et d'expérience.
+- **Tableau des quêtes** : affiches de parchemin clouées sur du bois, avec un sceau de cire de la couleur du rang, l'objet
+  demandé et l'état (en cours, faite, verrouillée). Filtre par rang en haut, progression vers le rang suivant, et
+  l'affiche choisie en grand à droite.
+- La carte d'aventurier et la fenêtre de la cité prennent le même cadre.
+- Essai visuel : `sorts=menus` ouvre et photographie tous ces menus.
+
+## Retours en jeu sur les créatures (21 décembre)
+- **Volf** : les ailes étaient à l'envers (plumes devant) ; les plumes partent maintenant vers l'arrière.
+- **Loup licorne et Volf** : bien plus gros (loup 1,7 × 2,1 ; Volf 2,2 × 2,4) et **5 pelages** chacun, choisis au hasard
+  à l'apparition (toujours le même pour une bête) : loup neige, argent, crème, nuit et **aurore** (rare, environ 1 sur 25) ;
+  Volf anthracite, roux, acier, cendre et **sang** (rare).
+- **Hippo des sables** : refait en gros monstre anguleux (2,6 × 2,4, plus de 4 blocs de long) : blocs massifs, cuirasse de
+  plaques osseuses et pointes sur le dos, énorme gueule carrée à défenses, pattes en piliers. Il s'enfouit toujours dans le sable.
+- **Pingouin** : corps et tête en blocs anguleux au lieu de formes arrondies (plumes et bec en 4 pétales gardés).
+- **Abominotouffe** : le modèle d'origine revient (avec ses textures et animations d'origine), agrandi 1,6 fois
+  (le petit 1,4 fois). Le bug « l'œuf fait apparaître la version sans laine, la cisaille fait apparaître la laine » venait
+  de l'inversion des deux modèles : il disparaît avec le retour du modèle d'origine.
+- **Nouveau : le Yack** (ancienne version 3 de l'abominotouffe) : plus grand, poil long en plusieurs couches, cornes de
+  bélier écartées en diagonale pour bien les voir. À la cisaille il donne 2 à 4 blocs de laine et passe en version tondue ;
+  la toison repousse quand il broute (ou toute seule au bout d'un moment). Se reproduit avec la fleur de givre ou le blé ;
+  le petit est un yack en miniature. Apparaît dans les biomes froids du mod ; œuf dans l'onglet du clan kobold.
+
+## Aetheria : rayon d'autonomie triplé (retour du 21 décembre)
+
+- En attitude **Autonome**, elle peut s'éloigner jusqu'à **60 blocs** de toi (avant 20) : elle cherche du travail
+  autour d'elle, ramasse le butin et chasse dans cette zone. Au-delà, elle revient (et se téléporte au-delà de 72 blocs).
+## Murets des blocs des peuples sans texture (21 décembre)
+- Les 4 murets (briques naines, roche de nid, briques de neige, grès des dunes) s'affichaient sans texture : leur
+  fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
+  `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.
+
+## La forge des sorts de nécromancie (21 décembre)
+- À l'**autel nécromancien**, nouveau bouton **Forger** : on compose son propre sort avec des **glyphes**, sur 5 cases.
+  Un sort = 1 forme (Orbe, Toucher, Cercle, Soi) + 1 ou 2 effets (Os, Sang, Âme, Malédiction, Chaînes, Relève) + des rites
+  (Puissance, Étendue, Durée, Écho, Fourche, Hâte). L'écran montre le prix en mana, la recharge et ce que fait le sort.
+- Un livre vierge devient un **Grimoire forgé**, avec le nom qu'on lui donne. Il se lie à la roue (touche R) comme les autres.
+  Remis dans la forge, il peut être regravé sans autre livre.
+- **16 glyphes**. Orbe et Os sont connus dès le départ, 10 se fabriquent (cendre d'os, sang de terre, une pièce et un
+  ingrédient), 4 tombent des boss : Chaînes (Reine), Relève (Géant), Écho (Empereur), Fourche (Dragon Squelette).
+  Clic droit pour apprendre un glyphe. Il reste connu après la mort.
+- **Recharge courte** après un sort de ce moteur : une demi-seconde, plus 1 seconde par tranche de 200 mana.
+- Les **6 livres de combat** (malédiction, emprisonnement, armée d'os, drain de vie, zone de dégâts, transmutation) passent
+  par le même moteur, au même prix en mana : cercles runiques, pics d'os, chaînes et rubans de sang à la place des anciens
+  blocs à effet. Ils ne blessent plus le lanceur ni ses invocations. L'armée d'os se bat pour toi (avant, elle attaquait aussi
+  le joueur). Accroupi, la transmutation change toujours le bloc visé.
+- Les squelettes levés par un sort durent 30 secondes (50 avec Durée), 4 au plus, et ne comptent pas dans la limite de 5 invocations.
+- Guide : 5 pages dans le chapitre Nécromancie. Commandes (op) : `/necro glyphes` (tout apprendre), `/necro oublier`.
+
+## Bébé pingouin retiré (21 décembre)
+- Le bébé pingouin n'apparaît plus : plus d'apparition naturelle, son œuf n'est plus dans l'onglet créatures, et les
+  œufs de pingouin font maintenant éclore un **pingouin adulte**. La créature reste déclarée dans le code pour ne pas
+  abîmer les mondes existants, ce qui permet de la remettre facilement si besoin.
+## Cercle des offrandes : nouvelle pierre sculptée (retour du 21 décembre)
+
+- La pierre sculptée du cercle éveillé (à la place des briques sculptées) n'a plus la tache sombre du nœud : c'est un panneau de pierre claire sculpté d'une **fougère elfique en relief**, avec un cadre à biseau, quatre clous d'or vieilli et un peu de mousse. Les cercles déjà construits prennent la nouvelle texture tout seuls.
+
+## Aetheria : dromaxe, dragon en vol, parade et veille (retour du 21 décembre)
+
+- **Dromaxe** : viser ton dromaxe (ou une autre monture du mod) au Ligavox en fait sa monture ; elle ne l'attaque plus.
+  Plus généralement, elle ne frappe jamais une de tes créatures (dromaxes, rats, dragons, familiers, invocations), et
+  le Ligavox dit « C'est une de tes créatures » si tu en vises une qui ne se monte pas.
+- **Dragon** : quand elle monte un dragon légendaire et te suit en vol, le dragon passe vraiment en mode vol
+  (animations de vol, il ne retombe plus) et se pose quand vous atterrissez.
+- **Parade** : un coup porté de face a 30 % de chances d'être paré (plus avec la Vivacité) : étincelles, bruit de
+  bouclier, aucun dégât, et riposte immédiate si l'ennemi est au contact. Jamais dans le dos.
+- **Coupe les flèches** : une flèche ou un projectile qui file vers toi près d'elle est tranché en vol.
+- **Veille** : un monstre qui arrive dans ton dos (ou un creeper) est marqué en surbrillance, avec un tintement et
+  son nom dans la barre de message. Elle signale aussi les minerais précieux cachés près d'elle (diamant, émeraude,
+  or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
+  étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
+
+## Clan de Noël (22 décembre)
+- Nouveau clan dans la neige d'Arcanum Mortem (Froid d'hiver, Mont Blizzard, Vallée du Blizzard) : **Père Noël** (boss,
+  marteau-cloche, pluie de cadeaux piégés), **Mère Noël** (givre, soigne le clan), **Père Fouettard** (fouet qui ramène la
+  cible), **lutins** garde, artificier et archer (3 teintes). Œufs dans l'onglet « Clan de Noël ».
+- **Neutre toute l'année** : ils n'attaquent que si on frappe l'un des leurs, et alors tout le clan (28 blocs) réplique.
+  Clic droit : ils parlent. En décembre, ils sortent aussi le jour.
+- **Cadeaux piégés** : ils se promènent seuls ou font semblant d'être un vrai paquet. Ouverts ou frappés, ils courent et
+  explosent (aucun bloc cassé). Détruits à temps, ils laissent parfois un vrai cadeau.
+- **Cadeaux de décembre** (date réelle) : un cadeau par jour jusqu'au 31, un grand le 24 et le 25. Celui du 24 contient
+  toujours le grelot du traîneau. Le Père Noël en donne un de plus par jour (clic droit).
+- **Traîneau de guerre** à deux rennes, 2 places, rapide sur la neige, et il vole (Espace monte, Ctrl descend).
+- Chapitre « Clan de Noël » dans le guide. Commandes (op) : `/noel cadeau`, `/noel grand`, `/noel fete oui|non|auto`.
+- Fichiers : code dans `noel/`, modèles, textures et animations dans `outils/noel/fabriquer.py`, butin dans `loot_tables/noel/`.
+
+## Polar Puffle, escargot polaire et cigogne-phénix (22 décembre)
+
+- **Polar Puffle** refait : grand pélican des glaces (4 blocs de haut, 11 d'envergure). Il vole, marche, flotte, dort la
+  nuit et chasse les poissons. 40 PV. Clic droit avec du poisson : il l'avale et rend parfois du fer ou un élixir.
+- **Escargot polaire** refait de zéro : bête de bât paisible (60 PV). Fleur de givre pour l'apprivoiser, puis une selle et
+  un coffre. Clic droit pour monter, accroupi + clic droit pour ouvrir le coffre (27 cases). Il monte les blocs.
+  Sa bave couvre la glace sur 3 blocs de large : on n'y glisse plus, et la glace redevient normale après une minute.
+  Blessé, il rentre dans sa coquille. Il est aussi plus rare qu'avant (1 ou 2 au lieu de 3 ou 4).
+- **Cigogne-phénix d'or** (nouvelle, œuf dans l'onglet Grues de lumière) : environ 80 blocs d'envergure. Elle tourne dans
+  le ciel, descend vers un joueur qui tient de la **poudre lumineuse**, et porte jusqu'à 4 joueurs. Le premier la guide du
+  regard en avançant. Quand on descend, on tombe en plume. Pas encore de palais ni d'apparition naturelle.
+- Modèles, textures, calques lumineux et animations : `outils/epique/fabriquer.py`.
+
+## Cinq grands serpents (22 décembre)
+
+Nouvelles créatures rares de la dimension du mod (jamais dans l'Overworld), avec leurs œufs d'apparition dans l'onglet
+des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent/`.
+- **Serpent à sonnette d'Égypte** (Dunes sans fin, Désert de Braises Blanches) : souffle de sable brûlant qui aveugle, morsure venimeuse.
+- **Serpent à plumes** (forêt de bambou, Sanctuaire Verdoyant) : il vole, paisible ; bourrasque qui repousse et soulève.
+- **Basilic** (Terres de Sécheresse, Lac de la Désolation) : le seul qui attaque à vue. Son regard pétrifie ceux qui le
+  regardent : il faut détourner les yeux.
+- **Serpent des glaces** (Montblizard, Vallée du Blizzard, Givrelame), à plumes bleues ou rouges : souffle de givre qui ralentit.
+- **Grand serpent des glaces à collerette** (Givrelame) : il ouvre sa collerette et lance une vague de froid autour de lui.
+- Les serpents au sol non agressifs préviennent d'abord (ils se dressent et sifflent) ; ils attaquent si on reste collé
+  à eux plus de quelques secondes, ou si on les frappe.
+
+## Armure de givrelithe et Oricron (22 décembre)
+
+- **Armure de givrelithe** : nouveau modèle (acier noir gelé, éclats de glace, fourrure de yéti, heaume à cornes, cape qui se
+  soulève quand on court) et nouvelles icônes. Même protection. Le plastron demande un **cœur du Grand Yéti** au centre.
+- **Oricron** : nouveau minerai rare, sous y 14, pioche en netherite. Oricron brut, lingot et bloc.
+- **Lame et lance d'Oricron** : nouveaux modèles, la lance est bien plus longue en main. Mêmes dégâts. Elles se fabriquent
+  enfin (lingots d'Oricron, émeraude, os) et se réparent au lingot.
+- Les anciens modèles des deux armes sont gardés, visibles en jeu avec `{CustomModelData:1}` à la fin du `/give`. Pour y
+  revenir : `python3 outils/givrelithe_oricron/fabriquer.py --anciennes-armes`.
+- Étiquettes Forge communes (`forge:ingots`, `forge:ores`, `forge:gems`) : elles ne contenaient que le dernier minerai du
+  mod, elles les contiennent maintenant tous.
+
+## Aetheria : elle finit ce qu'elle commence (retour du 22 décembre, « elle décroche très vite »)
+
+- **Plus de va-et-vient entre deux blocs** : avant, après chaque bloc cassé elle rendait la main pendant une seconde
+  et repartait vers toi, puis revenait. Maintenant elle enchaîne directement sur le bloc suivant.
+- **Chantier** : quand elle se met à miner, couper ou récolter parce que tu le fais, elle s'engage à finir la zone
+  (« Je finis cette zone, même si vous partez »), même si tu passes à autre chose. Le chantier dure 2 minutes après
+  son dernier bloc et s'arrête quand la zone est vide (« Zone terminée ») ou si tu pars à plus de 24 blocs.
+- **Elle reprend après une interruption** : un combat, une esquive ou une réparation ne lui fait plus oublier son
+  travail. Elle dit « Je reprends où j'en étais » et y retourne.
+- **Moins distraite** : un bloc entamé passe avant le reste (sauf un danger ou un combat).
+
+## Vampires (lot 2) : une cour plus sombre, ses espions et ses montures
+
+- **Les 7 nobles enrichis**, dans un style plus « hard fantasy » : Sanguina porte un sceptre et des épaulières à pointes, Lyssandra une dague rituelle, Vermilia un grimoire qui flotte, Maximilien sa chaîne de chambellan et une rapière, Mordred sa bourse et sa chaîne de montre, Ravena des chauves-souris brodées sur la cape, Lilispera un éventail. Broderies en rinceaux, armures filigranées, runes qui luisent.
+- **La canne de Mordred** est maintenant droite dans sa main.
+- **Vladislav Sombreflamme** (ministre des Ombres et des Espions, 1,90 m) : *Voile d'ombre*, il disparaît dans une nuée de chauves-souris, t'aveugle et te fait briller (on te voit à travers les murs).
+- **Varlock Cœur-de-Nuit** (maître vampire, 1,85 m, épée runique) : *Lame de sang*, il bondit sur toi, entaille et boit.
+- **Le Chuchoteur des Ombres** : le grand-duc géant de Lilispera, une monture (onglet des dragons, trois blocs de haut). Hululement qui glace et fait briller, coup d'ailes qui aveugle, piqué serres en avant ; son cavalier voit la nuit.
+- **Nocturn, le dragon de Sanguina** : grande wyverne noire aux membranes violettes déchirées. Monture (onglet des dragons) : brume de sang qui ronge et le soigne, coup d'ailes qui aveugle, pluie de sang en vol. Il se soigne la nuit et ne s'en prend pas aux vampires.
+- **Sombrevol** : grande chauve-souris de monte à selle de cuir. Cri qui assourdit, morsure en piqué, et son cavalier voit dans le noir. Mange des fruits.
+- Visages refaits sur le modèle d'Aetheria : grands yeux qui s'allument, fard sombre, menton, chevelures en volume. Tous les nobles ont maintenant la taille d'Aetheria ou un peu plus.
+- Sombrevol agrandi (une vraie monture, environ 9 blocs d'envergure ailes ouvertes).
+- Aucun bâtiment : le château viendra plus tard.

@@ -532,6 +532,11 @@ public final class QuetesServeur {
 		}
 		d.put("affiches", l);
 		d.putString("rangJoueur", net.mcreator.lemopemod.guilde.Guilde.rang(p));
+		int niveau = net.mcreator.lemopemod.guilde.Guilde.niveau(p);
+		int[] seuils = net.mcreator.lemopemod.guilde.Guilde.SEUILS;
+		d.putInt("points", net.mcreator.lemopemod.guilde.Guilde.points(p));
+		d.putInt("seuil", net.mcreator.lemopemod.guilde.Guilde.seuilSuivant(p));
+		d.putInt("seuilActuel", niveau < seuils.length ? seuils[niveau] : 0);
 		net.mcreator.lemopemod.guilde.GuildeReseau.envoyer(p, net.mcreator.lemopemod.guilde.GuildeReseau.TABLEAU, d);
 	}
 

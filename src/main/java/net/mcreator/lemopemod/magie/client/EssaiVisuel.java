@@ -30,7 +30,7 @@ public final class EssaiVisuel {
 	private EssaiVisuel() {
 	}
 
-	private static boolean lance, pret, guilde;
+	private static boolean lance, pret, guilde; // guilde : un autre essai remplace celui des sorts
 	private static int attente, etape, tic;
 	private static final List<Sort> SORTS = new ArrayList<>();
 	private static final int DUREE = 66;
@@ -39,12 +39,36 @@ public final class EssaiVisuel {
 		if (!"1".equals(System.getProperty("lemope.essai")))
 			return;
 		String liste = System.getProperty("lemope.essai.sorts", "");
+		if ("menus".equals(liste)) {
+			// essai des grands menus (dresseur, compagnon, guilde) au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiMenus.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des menus");
+			return;
+		}
 		if ("guilde".equals(liste)) {
 			// essai de la Grande Guilde (salle, tableau, carte, cite) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiGuilde.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel de la guilde");
+			return;
+		}
+		if ("noel".equals(liste)) {
+			// essai du clan de Noel (personnages, combat, cadeaux, traineau) au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiNoel.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de noel");
+			return;
+		}
+		if ("necro".equals(liste)) {
+			// la forge de nécromancie : ses formes, ses effets et son écran
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.sort.forge.client.EssaiNecro.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de la necromancie");
 			return;
 		}
 		for (Sort s : Sort.TOUS)
@@ -54,7 +78,7 @@ public final class EssaiVisuel {
 		log("essai visuel actif : " + SORTS.size() + " sorts");
 	}
 
-	static void log(String m) {
+	public static void log(String m) {
 		org.apache.logging.log4j.LogManager.getLogger("lemope-essai").info("ESSAI " + m);
 	}
 
@@ -82,11 +106,11 @@ public final class EssaiVisuel {
 		}
 	}
 
-	static void cmd(IntegratedServer s, String c) {
+	public static void cmd(IntegratedServer s, String c) {
 		s.execute(() -> s.getCommandManager().handleCommand(s.getCommandSource(), c));
 	}
 
-	static void capture(Minecraft mc, String nom) {
+	public static void capture(Minecraft mc, String nom) {
 		ScreenShotHelper.saveScreenshot(mc.gameDir, nom + ".png", mc.getMainWindow().getFramebufferWidth(), mc.getMainWindow().getFramebufferHeight(),
 				mc.getFramebuffer(), m -> {
 				});

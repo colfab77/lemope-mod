@@ -25,8 +25,15 @@ def adulte(m):
     m.bone('root', None, [0, 0, 0])
     m.bone('corps', 'root', [0, 4, 0])
     c = 'corps'
-    ovoide(m, c, [0, 2.4, 0.8], [0, 23.0, -0.6], 5.8, 'f_fur', n=7, ep=0.95, oeuf=-0.25, bouts=0.5)
-    ovoide(m, c, [0, 3.4, -2.2], [0, 20.4, -2.6], 5.2, 's_blanc', n=6, ep=0.95, oeuf=-0.25, bouts=0.45)
+    # corps anguleux (retour du 21 decembre : moins arrondi) : trois blocs qui s'affinent vers le haut
+    m.cube(c, [-5.6, 2.6, -4.2], [11.2, 8.4, 9.4], 'f_fur')
+    m.cube(c, [-5.0, 11.0, -3.8], [10.0, 7.0, 8.4], 'f_fur')
+    m.cube(c, [-4.2, 18.0, -3.2], [8.4, 4.6, 7.0], 'f_fur')
+    m.cube(c, [-4.4, 3.4, -4.8], [8.8, 7.4, 0.8], 's_blanc')                          # plastron en plaques
+    m.cube(c, [-3.9, 10.6, -4.4], [7.8, 6.6, 0.8], 's_blanc')
+    m.cube(c, [-3.2, 17.0, -3.8], [6.4, 3.4, 0.8], 's_blanc')
+    for s in (1, -1):                                                                 # aretes du dos
+        box(m, c, s, 4.2, 4.0, 3.6, 1.2, 15.0, 1.4, 'f_fur_dark', pivot=P(s, 4.8, 11.5, 4.3), rotation=[4, 0, s * 4])
     for s in (1, -1):
         for k in range(5):
             lame(m, c, P(s, 4.6 - abs(k - 2) * 0.3, 4.0 + k * 3.4, -3.0), 1.1, 3.8, 0.5, 'g_turq', rot=(0, s * 60, 0))
@@ -45,7 +52,9 @@ def adulte(m):
     # tete sur un cou plus long
     m.bone('tete', c, [0, 21.6, -1.0])
     h = 'tete'
-    ovoide(m, h, [0, 21.2, 0.0], [0, 28.8, -1.2], 4.5, 'f_fur', n=4, ep=1.0, oeuf=-0.2, bouts=0.55)
+    m.cube(h, [-3.9, 21.4, -4.0], [7.8, 6.6, 7.4], 'f_fur')
+    m.cube(h, [-3.2, 28.0, -3.4], [6.4, 1.2, 6.0], 'f_fur')
+    m.cube(h, [-4.3, 25.6, -4.4], [8.6, 1.2, 2.0], 'f_fur_dark')                       # arcade sourciliere
     for s in (1, -1):
         lame(m, h, P(s, 3.6, 22.4, -1.0), 2.4, 3.4, 0.6, 'g_or', rot=(10, s * 80, s * -10))
         box(m, h, s, 2.4, 24.6, -3.6, 2.8, 2.8, 0.5, 's_oeil', pivot=P(s, 3.8, 26.0, -3.3), rotation=[0, s * -40, 0])
@@ -90,6 +99,6 @@ def build(petit=False):
         return V3.build(True)
     m = Model('pinguin')
     adulte(m)
-    chanfrein(m, seuil=1.6, frac=0.22, maxi=1.0, sauf=('f_eye', 's_oeil', 'g_gueule', 'g_or', 'g_bleu', 'g_crete', 'g_crete2',
+    chanfrein(m, seuil=2.4, frac=0.08, maxi=0.5, sauf=('f_eye', 's_oeil', 'g_gueule', 'g_or', 'g_bleu', 'g_crete', 'g_crete2',
                                                          'g_turq', 'k_tooth'))
     return m

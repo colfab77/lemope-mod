@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CSC",
+    "SXS",
+    "CPC"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:cendreossanctifeir"
+    },
+    "S": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "X": {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    "P": {
+      "item": "lemopemodv2:pieceempereurdessquelettes"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:glyphe_necro_malediction",
+    "count": 1
+  }
+}

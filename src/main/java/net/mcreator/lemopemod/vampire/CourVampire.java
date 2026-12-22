@@ -21,7 +21,8 @@ import net.minecraft.entity.EntityClassification;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
- * La cour d'Arkhangrad (peuple des vampires, premier lot) : les sept nobles du roman de Brunelia.
+ * La cour d'Arkhangrad (peuple des vampires) : les neuf nobles du roman de Brunelia.
+ * Leurs montures volantes (Nocturn, le Chuchoteur des Ombres, Sombrevol) sont avec les dragons legendaires (legendes/).
  * Oeufs dans l'onglet « Cour d'Arkhangrad ». Pas encore d'apparition naturelle : ils vivront dans leur chateau
  * (lot suivant : chateau, goules, reputation et quetes).
  */
@@ -34,6 +35,8 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<VampireNoble.Mordred> mordred = type("vampire_mordred", VampireNoble.Mordred::new, 0.6F, 1.9F);
 	public static final EntityType<VampireNoble.Ravena> ravena = type("vampire_ravena", VampireNoble.Ravena::new, 0.6F, 1.85F);
 	public static final EntityType<VampireNoble.Maximilien> maximilien = type("vampire_maximilien", VampireNoble.Maximilien::new, 0.6F, 2.0F);
+	public static final EntityType<VampireNoble.Vladislav> vladislav = type("vampire_vladislav", VampireNoble.Vladislav::new, 0.6F, 2.05F);
+	public static final EntityType<VampireNoble.Varlock> varlock = type("vampire_varlock", VampireNoble.Varlock::new, 0.7F, 2.0F);
 
 	public static ItemGroup onglet;
 
@@ -65,6 +68,8 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 		ajouter(ravena, "vampire_ravena", 0x1E1C20, 0xA01822);
 		ajouter(mordred, "vampire_mordred", 0x1A1820, 0x7A4EAA);
 		ajouter(lilispera, "vampire_lilispera", 0x1E1A20, 0xB0B0B8);
+		ajouter(vladislav, "vampire_vladislav", 0x1A1A1E, 0xE0141E);
+		ajouter(varlock, "vampire_varlock", 0x1E1E22, 0x781220);
 	}
 
 	private void ajouter(EntityType<?> t, String nom, int c1, int c2) {
@@ -88,6 +93,8 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 			event.put(mordred, base(160, 8).create());
 			event.put(ravena, base(150, 9).createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.33).create());
 			event.put(lilispera, base(110, 6).create());
+			event.put(vladislav, base(170, 8).createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32).create());
+			event.put(varlock, base(200, 11).createMutableAttribute(Attributes.ARMOR, 12).create());
 		}
 	}
 }

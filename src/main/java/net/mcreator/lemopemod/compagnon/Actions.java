@@ -264,7 +264,7 @@ public final class Actions {
 				case Compagnon.PRUDENTE :
 					return d > 3.0 ? 0.55F : 0;
 				case Compagnon.AUTONOME :
-					return d > 30 ? 0.8F : d > 20 ? 0.5F : 0;
+					return d > Compagnon.RAYON_AUTONOME * 1.5 ? 0.8F : d > Compagnon.RAYON_AUTONOME ? 0.5F : 0;
 				default :
 					return d > 10 ? 0.6F : d > 4.5 ? 0.4F : 0;
 			}
@@ -376,7 +376,7 @@ public final class Actions {
 			this.duree = 0;
 			Vector3d v = RandomPositionGenerator.findRandomTarget(c, 10, 4);
 			LivingEntity m = c.getOwner();
-			if (v != null && (m == null || m.getDistanceSq(v.x, v.y, v.z) < 18 * 18))
+			if (v != null && (m == null || m.getDistanceSq(v.x, v.y, v.z) < Compagnon.RAYON_AUTONOME * Compagnon.RAYON_AUTONOME))
 				aller(c, v.x, v.y, v.z, 0.9);
 		}
 
@@ -442,7 +442,8 @@ public final class Actions {
 				return 0;
 			this.attente = 4;
 			LivingEntity m = c.getOwner();
-			if (m != null && !c.aUneTache() && c.getDistanceSq(m) > 14 * 14)
+			double lim = c.ordre() == Compagnon.AUTONOME ? Compagnon.RAYON_AUTONOME : 14;
+			if (m != null && !c.aUneTache() && c.getDistanceSq(m) > lim * lim)
 				return 0;
 			this.vise = null;
 			double best = Double.MAX_VALUE;
@@ -609,6 +610,14 @@ public final class Actions {
 		/** La galerie en cours (voir {@link #prochainDeGalerie}). */
 		private BlockPos galerieOrigine, galerieBloc;
 		private net.minecraft.util.Direction galerieDir;
+		/**
+		 * Son chantier (retour du 22 decembre : « elle decroche tres vite, un peu TDAH ») : quand elle se met au travail
+		 * parce que tu travailles, elle s'engage a finir la zone, meme si tu passes a autre chose. Le chantier dure 2
+		 * minutes, prolonge a chaque bloc casse, et s'arrete quand la zone est vide ou que tu pars trop loin.
+		 */
+		private Metier chantierMetier;
+		private BlockPos chantierCentre;
+		private long chantierFin;
 
 		Travailler(Compagnon c) {
 			super(c);
@@ -625,6 +634,10 @@ public final class Actions {
 			}
 			if (c.aUneTache())
 				return 0;
+			if (chantierActif()) {
+				this.metier = this.chantierMetier;
+				return 0.5F;
+			}
 			int a = c.activiteRecente();
 			if (c.ordre() == Compagnon.EQUILIBREE && a >= 0 && Metier.de(a) != null) {
 				this.metier = Metier.de(a);
@@ -640,11 +653,46 @@ public final class Actions {
 			return 0;
 		}
 
+		private boolean chantierActif() {
+			if (this.chantierMetier == null || c.world.getGameTime() > this.chantierFin || c.ordre() == Compagnon.TENIR)
+				return false;
+			LivingEntity m = c.getOwner();
+			double lim = c.ordre() == Compagnon.AUTONOME ? Compagnon.RAYON_AUTONOME : 24;
+			if (m != null && m.getDistanceSq(this.chantierCentre.getX(), this.chantierCentre.getY(), this.chantierCentre.getZ()) > lim * lim) {
+				this.chantierMetier = null; // le maitre est parti : elle le suit
+				return false;
+			}
+			return true;
+		}
+
+		/** Le chantier commence (ou se prolonge) la ou elle travaille. */
+		private void engager() {
+			if (c.aUneTache() || this.metier == null)
+				return;
+			if (this.chantierMetier != this.metier || !chantierActif()) {
+				LivingEntity m = c.getOwner();
+				this.chantierCentre = c.ordre() == Compagnon.AUTONOME || m == null ? c.getPosition() : m.getPosition();
+				this.chantierMetier = this.metier;
+				c.dire("chantier");
+			}
+			this.chantierFin = c.world.getGameTime() + 2400;
+		}
+
+		/** Une interruption (combat, coffre...) ne compte pas : le chantier reprend apres. */
+		boolean engage() {
+			return c.aUneTache() || chantierActif();
+		}
+
 		private BlockPos centre() {
 			if (c.aUneTache())
 				return c.lieuTache();
+			if (chantierActif())
+				return this.chantierCentre;
 			LivingEntity m = c.getOwner();
-			return m != null ? m.getPosition() : c.getPosition();
+			// autonome : elle cherche du travail autour d'elle, tant qu'elle reste a portee de son maitre
+			if (c.ordre() == Compagnon.AUTONOME || m == null)
+				return c.getPosition();
+			return m.getPosition();
 		}
 
 		private boolean cible(BlockPos p, BlockState s) {
@@ -669,6 +717,11 @@ public final class Actions {
 				return this.noteTrouvee;
 			if (--this.attente > 0)
 				return 0;
+			return chercher();
+		}
+
+		/** Cherche le prochain bloc a casser (et le garde dans {@link #bloc}) ; renvoie la note, 0 si rien. */
+		private float chercher() {
 			this.attente = 6;
 			float n = vouloir();
 			if (n <= 0)
@@ -710,6 +763,10 @@ public final class Actions {
 				// tache terminee : plus rien a faire depuis 20 s
 				if (c.aUneTache() && ++this.rien >= 13)
 					c.finirTache("fini");
+				if (!c.aUneTache() && chantierActif() && ++this.rien >= 8) {
+					this.chantierMetier = null;
+					c.dire("chantierfini");
+				}
 				return 0;
 			}
 			this.rien = 0;
@@ -858,6 +915,12 @@ public final class Actions {
 			this.metier.apres(c, b, s);
 			c.gagnerXp(1);
 			this.bloc = null;
+			engager();
+			// enchaine aussitot sur le bloc suivant, sans rendre la main (avant, elle repartait 1 seconde vers toi entre deux blocs)
+			if (c.getAttackTarget() == null && !c.sacPlein() && chercher() > 0) {
+				debut();
+				return true;
+			}
 			return false;
 		}
 
@@ -867,6 +930,11 @@ public final class Actions {
 				if (c.sac.getStackInSlot(k).getItem() == i)
 					n += c.sac.getStackInSlot(k).getCount();
 			return n;
+		}
+
+		@Override
+		public float engagement() {
+			return this.bloc == null ? 0F : this.progres > 0 ? 0.3F : engage() ? 0.2F : 0.1F;
 		}
 
 		@Override

@@ -47,6 +47,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.monster.CreeperEntity;
+import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.goal.OpenDoorGoal;
@@ -97,6 +98,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public static final String[] AIDE_APTITUDES = {"+15 points de vie par rang", "+0,5 dégât par rang", "+1,5 défense par rang",
 			"frappe et court plus vite"};
 	public static final int RANG_MAX = 10;
+	/** Distance (blocs) a laquelle elle peut s'eloigner de son maitre en attitude autonome. */
+	public static final int RAYON_AUTONOME = 60;
 	/** Taches (montrees au Ligavox) : les metiers de la Memoire (BOIS, MINE, CHAMPS) ou un coffre a remplir. */
 	public static final int TACHE_COFFRE = 10;
 	public static final int NIVEAU_MAX = 30;
@@ -613,6 +616,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			this.memoire.observer(Memoire.DANGER, 2F);
 			this.prochainSoin = this.ticksExisted + 1200;
 		}
+		veille(maitre, enCombat);
 		// rend le butin quand le maitre est tout pres (sauf pendant un metier : elle le garde pour le coffre)
 		if (this.butinNeuf && this.ticksExisted % 20 == 0 && maitre instanceof PlayerEntity && !aUneTache() && ordre() != AUTONOME
 				&& getDistanceSq(maitre) < 3.5 * 3.5)
@@ -739,6 +743,12 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		double vz = d < 0.01 ? 0 : (place.z - v.getPosZ()) / d * vitesse;
 		double vy;
 		boolean volait = v.hasNoGravity() && v.getPersistentData().getBoolean("lemope_menee_vol");
+		if (v instanceof net.mcreator.lemopemod.legendes.DragonLegendaire) {
+			// le dragon a son propre etat de vol (ses animations de vol en dependent, et sans lui il retombe)
+			net.mcreator.lemopemod.legendes.DragonLegendaire dr = (net.mcreator.lemopemod.legendes.DragonLegendaire) v;
+			if (dr.vole() != vole && (vole || dr.isOnGround() || dr.isInWater()))
+				dr.setVole(vole);
+		}
 		if (vole) {
 			if (!volait) {
 				v.getPersistentData().putBoolean("lemope_menee_vol", true);
@@ -785,6 +795,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 
 	/** La monture qu'elle menait en vol retrouve sa gravite (a l'atterrissage, ou quand elle en descend). */
 	private static void poserMonture(Entity v) {
+		if (v instanceof net.mcreator.lemopemod.legendes.DragonLegendaire)
+			((net.mcreator.lemopemod.legendes.DragonLegendaire) v).setVole(false);
 		if (v == null || !v.getPersistentData().getBoolean("lemope_menee_vol"))
 			return;
 		v.getPersistentData().remove("lemope_menee_vol");
@@ -943,6 +955,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			return false;
 		Entity auteur = source.getTrueSource();
 		if (auteur != null && auteur == getOwner())
+			return false;
+		if (parer(source, auteur))
 			return false;
 		// carcasse solide : un seul coup ne lui prend jamais plus de 15 % de sa vie (souffles de dragon, boss)
 		amount = Math.min(amount, getMaxHealth() * 0.15F);
@@ -1205,22 +1219,31 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		}
 	}
 
-	/** Ce que le menu affiche (une ligne par element, separees par \n). */
-	public String infos() {
-		StringBuilder sb = new StringBuilder();
-		sb.append("Vie ").append((int) getHealth()).append(" / ").append((int) getMaxHealth());
-		sb.append("   Niveau ").append(niveau());
-		if (this.points > 0)
-			sb.append("   ").append(this.points).append(" point(s) à placer !");
-		if (niveau() < NIVEAU_MAX)
-			sb.append(" (").append(this.xp).append(" / ").append(xpPourNiveau()).append(" xp)");
-		sb.append('\n').append("Attitude : ").append(ORDRES[ordre()]).append("   En ce moment : ").append(Cerveau.NOMS_INTENTION[intention()]);
-		if (aUneTache())
-			sb.append('\n').append("Tâche : ").append(nomTache()).append(this.fileTaches.isEmpty() ? "" : " (+" + this.fileTaches.size() + " en attente)");
-		else
-			sb.append('\n').append("Sac : ").append(Math.round(remplissage() * 100)).append(" %   Tenue : ").append(armure() ? "armure" : nomTenue(tenue()));
-		sb.append('\n').append("J'ai observé : ").append(this.memoire.resume());
-		return sb.toString();
+	/** Tout ce que montre le menu du Ligavox (envoye au joueur). */
+	public CompoundNBT fiche() {
+		CompoundNBT d = new CompoundNBT();
+		d.putString("nom", getDisplayName().getString());
+		d.putInt("ordre", ordre());
+		d.putInt("vie", (int) getHealth());
+		d.putInt("vieMax", (int) getMaxHealth());
+		d.putInt("niveau", niveau());
+		if (niveau() < NIVEAU_MAX) {
+			d.putInt("xp", this.xp);
+			d.putInt("xpMax", xpPourNiveau());
+		}
+		d.putInt("intention", intention());
+		if (aUneTache()) {
+			d.putString("tache", nomTache());
+			d.putInt("attente", this.fileTaches.size());
+		}
+		d.putInt("sac", Math.round(remplissage() * 100));
+		d.putInt("tenues", nbTenues());
+		d.putString("tenue", armure() ? "armure" : nomTenue(tenue()));
+		d.putBoolean("armure", armure());
+		d.putString("observe", this.memoire.resume());
+		d.putInt("points", this.points);
+		d.putIntArray("aptitudes", this.aptitudes);
+		return d;
 	}
 
 	/** Le maitre vient de faire quelque chose (appele par {@link CompagnonEvenements}). */
@@ -1229,6 +1252,173 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.memoire.observer(habitude, n);
 		if (ordre() == AUTONOME && this.memoire.favori() != avant && this.memoire.favori() >= 0)
 			dire("apprend");
+	}
+
+	// ====================================================================== veille (atouts de machine)
+	private int prochaineAlerte, prochainFilon;
+	private final java.util.Set<Long> filonsVus = new java.util.HashSet<>();
+
+	/**
+	 * Ce qu'un joueur ne voit pas, elle le voit : un monstre qui arrive dans le dos du maitre (elle le marque en
+	 * surbrillance et le dit), un minerai precieux cache dans la roche pres d'elle (elle dit lequel et ou, et le fait
+	 * scintiller). Leger : une recherche toutes les 2 a 3 secondes.
+	 */
+	private void veille(LivingEntity maitre, boolean enCombat) {
+		if (horsService() || enVoyage() || !(maitre instanceof PlayerEntity))
+			return;
+		intercepter(maitre);
+		if (this.ticksExisted >= this.prochaineAlerte && this.ticksExisted % 10 == 0 && getDistanceSq(maitre) < 32 * 32) {
+			for (MobEntity m : this.world.getEntitiesWithinAABB(MobEntity.class, maitre.getBoundingBox().grow(12, 5, 12),
+					x -> x.isAlive() && !x.isPotionActive(Effects.GLOWING) && (x instanceof CreeperEntity || x.getAttackTarget() == maitre)
+							&& !Cerveau.aLui(x, maitre) && x.getDistanceSq(maitre) < 10 * 10 && Cerveau.derriere(maitre, x))) {
+				m.addPotionEffect(new EffectInstance(Effects.GLOWING, 160, 0));
+				this.world.playSound(null, maitre.getPosition(), SoundEvents.BLOCK_NOTE_BLOCK_BELL, SoundCategory.NEUTRAL, 0.8F, 1.6F);
+				direAvec("alerte", m.getDisplayName().getString() + " (" + (int) Math.sqrt(m.getDistanceSq(maitre)) + " blocs)");
+				this.prochaineAlerte = this.ticksExisted + 200;
+				break;
+			}
+		}
+		if (!enCombat && this.ticksExisted >= this.prochainFilon && getDistanceSq(maitre) < 24 * 24) {
+			this.prochainFilon = this.ticksExisted + 60;
+			BlockPos centre = getPosition();
+			BlockPos meilleur = null;
+			int valeurMax = 0;
+			for (BlockPos p : BlockPos.getAllInBoxMutable(centre.add(-8, -6, -8), centre.add(8, 4, 8))) {
+				BlockState b = this.world.getBlockState(p);
+				int v = valeurFilon(b);
+				if (v > valeurMax && !this.filonsVus.contains(p.toLong())) {
+					valeurMax = v;
+					meilleur = p.toImmutable();
+				}
+			}
+			if (meilleur != null) {
+				// tout le filon est marque comme vu, pour ne pas le repeter bloc par bloc
+				for (BlockPos p : BlockPos.getAllInBoxMutable(meilleur.add(-3, -3, -3), meilleur.add(3, 3, 3)))
+					if (valeurFilon(this.world.getBlockState(p)) > 0)
+						this.filonsVus.add(p.toLong());
+				if (this.filonsVus.size() > 512)
+					this.filonsVus.clear();
+				((ServerWorld) this.world).spawnParticle(ParticleTypes.HAPPY_VILLAGER, meilleur.getX() + 0.5, meilleur.getY() + 0.5, meilleur.getZ() + 0.5,
+						25, 0.6, 0.6, 0.6, 0.0);
+				this.world.playSound(null, getPosition(), SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.NEUTRAL, 0.7F, 1.4F);
+				direAvec("filon", this.world.getBlockState(meilleur).getBlock().getTranslatedName().getString() + ", " + ou(maitre, meilleur));
+			}
+		}
+	}
+
+	// ====================================================================== parade et interception
+	private int prochaineParade, prochaineRiposte, prochaineInterception, prochaineRepliqueParade;
+
+	/** Chance de parer un coup porte de face (0 = jamais). Aetheria : ses deux lames. */
+	protected float chanceParade() {
+		return 0F;
+	}
+
+	/** Sait-elle couper les fleches tirees sur son maitre ? */
+	protected boolean intercepteFleches() {
+		return false;
+	}
+
+	/**
+	 * Parade : un coup ou un projectile qui arrive de face peut etre pare (aucun degat, etincelles, bruit de bouclier),
+	 * puis elle riposte aussitot si l'agresseur est au contact. Pas plus d'une parade par seconde et demie, pour
+	 * qu'elle reste battable. La Vivacite augmente la chance.
+	 */
+	private boolean parer(DamageSource source, @javax.annotation.Nullable Entity auteur) {
+		float chance = chanceParade();
+		if (chance <= 0 || auteur == null || this.ticksExisted < this.prochaineParade || isPassenger() || source.isExplosion() || source.isFireDamage()
+				|| source.isMagicDamage() || source.isUnblockable())
+			return false;
+		Entity direct = source.getImmediateSource() != null ? source.getImmediateSource() : auteur;
+		Vector3d regard = getLookVec();
+		Vector3d vers = direct.getPositionVec().subtract(getPositionVec());
+		vers = new Vector3d(vers.x, 0, vers.z);
+		if (vers.lengthSquared() < 0.01 || new Vector3d(regard.x, 0, regard.z).normalize().dotProduct(vers.normalize()) < 0.2)
+			return false; // dans le dos : pas de parade
+		if (this.rand.nextFloat() >= chance + 0.02F * this.aptitudes[3])
+			return false;
+		this.prochaineParade = this.ticksExisted + 30;
+		swingArm(Hand.MAIN_HAND);
+		this.world.playSound(null, getPosition(), SoundEvents.ITEM_SHIELD_BLOCK, SoundCategory.NEUTRAL, 0.9F, 1.3F);
+		this.world.playSound(null, getPosition(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.NEUTRAL, 0.2F, 2.0F);
+		Vector3d e = getPositionVec().add(vers.normalize().scale(0.6)).add(0, 1.2, 0);
+		((ServerWorld) this.world).spawnParticle(ParticleTypes.CRIT, e.x, e.y, e.z, 14, 0.2, 0.2, 0.2, 0.4);
+		if (this.ticksExisted >= this.prochaineRepliqueParade) {
+			dire("parade");
+			this.prochaineRepliqueParade = this.ticksExisted + 400;
+		}
+		if (auteur instanceof LivingEntity && auteur == direct && getDistanceSq(auteur) < 3.2 * 3.2 && this.ticksExisted >= this.prochaineRiposte
+				&& auteur != getOwner()) {
+			this.prochaineRiposte = this.ticksExisted + 20;
+			getLookController().setLookPositionWithEntity(auteur, 60F, 60F);
+			attackEntityAsMob(auteur);
+		}
+		return true;
+	}
+
+	/** Une fleche (ou un autre projectile) file vers le maitre, a portee de ses lames : elle la coupe en vol. */
+	private void intercepter(LivingEntity maitre) {
+		if (!intercepteFleches() || this.ticksExisted < this.prochaineInterception || isPassenger() || getDistanceSq(maitre) > 7 * 7)
+			return;
+		for (net.minecraft.entity.projectile.ProjectileEntity t : this.world.getEntitiesWithinAABB(net.minecraft.entity.projectile.ProjectileEntity.class,
+				getBoundingBox().grow(4.5, 3, 4.5), x -> x.isAlive() && x.func_234616_v_() != maitre && x.func_234616_v_() != this
+						&& !Cerveau.aLui(x.func_234616_v_() instanceof LivingEntity ? (LivingEntity) x.func_234616_v_() : null, maitre))) {
+			Vector3d m = t.getMotion();
+			if (m.lengthSquared() < 0.09)
+				continue; // plantee ou au repos
+			Vector3d vers = maitre.getPositionVec().add(0, maitre.getHeight() * 0.5, 0).subtract(t.getPositionVec());
+			if (vers.lengthSquared() > 9 * 9 || m.normalize().dotProduct(vers.normalize()) < 0.85)
+				continue; // ne va pas vers le maitre
+			((ServerWorld) this.world).spawnParticle(ParticleTypes.CRIT, t.getPosX(), t.getPosY(), t.getPosZ(), 12, 0.15, 0.15, 0.15, 0.3);
+			((ServerWorld) this.world).spawnParticle(ParticleTypes.END_ROD, t.getPosX(), t.getPosY(), t.getPosZ(), 4, 0.1, 0.1, 0.1, 0.05);
+			this.world.playSound(null, t.getPosition(), SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, SoundCategory.NEUTRAL, 0.8F, 1.7F);
+			t.remove();
+			swingArm(Hand.MAIN_HAND);
+			getLookController().setLookPosition(t.getPosX(), t.getPosY(), t.getPosZ(), 60F, 60F);
+			this.prochaineInterception = this.ticksExisted + 8;
+			if (this.ticksExisted >= this.prochaineRepliqueParade) {
+				dire("fleche");
+				this.prochaineRepliqueParade = this.ticksExisted + 400;
+			}
+			return;
+		}
+	}
+
+	/** Les minerais qui valent la peine d'etre signales (le charbon et le fer, trop communs, non). */
+	private static int valeurFilon(BlockState b) {
+		if (!b.isIn(Tags.Blocks.ORES))
+			return 0;
+		net.minecraft.block.Block k = b.getBlock();
+		if (k == net.minecraft.block.Blocks.COAL_ORE || k == net.minecraft.block.Blocks.IRON_ORE || k == net.minecraft.block.Blocks.NETHER_QUARTZ_ORE)
+			return 0;
+		if (k == net.minecraft.block.Blocks.DIAMOND_ORE || k == net.minecraft.block.Blocks.ANCIENT_DEBRIS || k == net.minecraft.block.Blocks.EMERALD_ORE)
+			return 3;
+		return k.getRegistryName() != null && !"minecraft".equals(k.getRegistryName().getNamespace()) ? 2 : 1;
+	}
+
+	/** « 6 blocs sous toi, au nord-est » : ou est ce bloc par rapport au maitre. */
+	private static String ou(LivingEntity maitre, BlockPos p) {
+		double dx = p.getX() + 0.5 - maitre.getPosX(), dz = p.getZ() + 0.5 - maitre.getPosZ(), dy = p.getY() - maitre.getPosY();
+		int d = (int) Math.round(Math.sqrt(dx * dx + dz * dz + dy * dy));
+		String haut = dy < -1.5 ? " sous toi" : dy > 1.5 ? " au-dessus" : "";
+		String dir = "";
+		if (dx * dx + dz * dz > 4) {
+			String[] noms = {"au sud", "au sud-ouest", "à l'ouest", "au nord-ouest", "au nord", "au nord-est", "à l'est", "au sud-est"};
+			double a = Math.toDegrees(Math.atan2(-dx, dz)); // 0 = sud, 90 = ouest
+			dir = ", " + noms[Math.floorMod((int) Math.round(a / 45.0), 8)];
+		}
+		return d + " blocs" + haut + dir;
+	}
+
+	/** Une replique suivie d'un detail (nom, distance...). */
+	protected void direAvec(String cle, String detail) {
+		if (this.world.isRemote)
+			return;
+		String r = replique(cle);
+		LivingEntity m = getOwner();
+		if (r != null && m instanceof PlayerEntity)
+			((PlayerEntity) m).sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom() + " : " + TextFormatting.WHITE + r + " "
+					+ TextFormatting.AQUA + detail), true);
 	}
 
 	/** Envoie une replique au maitre (barre d'action). */

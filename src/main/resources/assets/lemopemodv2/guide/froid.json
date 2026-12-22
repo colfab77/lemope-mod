@@ -100,10 +100,12 @@
     },
     {
       "titre": "Polar Puffle",
+      "texte": "Grand pélican des glaces. Offre-lui du poisson : il rend parfois un trésor.",
       "mob": "polarpuffle"
     },
     {
       "titre": "Escargot polaire",
+      "texte": "Fleur de givre pour l'apprivoiser, puis une selle et un coffre. Sa bave empêche de glisser.",
       "mob": "escargotpolaire"
     },
     {

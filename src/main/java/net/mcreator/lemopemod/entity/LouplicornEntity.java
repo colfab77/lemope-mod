@@ -77,7 +77,7 @@ import java.util.AbstractMap;
 public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(1.3f, 1.6f)).build("louplicorn").setRegistryName("louplicorn");
+			.size(1.7f, 2.1f)).build("louplicorn").setRegistryName("louplicorn");
 
 	public LouplicornEntity(Lemopemodv2ModElements instance) {
 		super(instance, 170);

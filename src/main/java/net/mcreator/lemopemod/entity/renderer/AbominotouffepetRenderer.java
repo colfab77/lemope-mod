@@ -27,7 +27,7 @@ public class AbominotouffepetRenderer extends GeoEntityRenderer<Abominotouffepet
 
 	public AbominotouffepetRenderer(EntityRendererManager renderManager) {
 		super(renderManager, new AbominotouffepetModelProcedure());
-		this.shadowSize = 0.5F;
+		this.shadowSize = 0.6F;
 	}
 
 	@Override
@@ -35,6 +35,7 @@ public class AbominotouffepetRenderer extends GeoEntityRenderer<Abominotouffepet
 			IVertexBuilder vertexBuilder, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float partialTicks) {
 		super.renderEarly(animatable, stackIn, ticks, renderTypeBuffer, vertexBuilder, packedLightIn, packedOverlayIn, red, green, blue,
 				partialTicks);
+		stackIn.scale(1.4F, 1.4F, 1.4F); // modele d'origine agrandi (retour du 21 decembre)
 	}
 
 	@Override

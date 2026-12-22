@@ -12,6 +12,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.sort.forge.Recette;
+import net.mcreator.lemopemod.sort.forge.GlypheNecro;
 import net.mcreator.lemopemod.sort.RoueSorts;
 import net.mcreator.lemopemod.item.Batonnecromancien1Item;
 
@@ -31,7 +33,22 @@ public final class RoueSortsClient {
 		MinecraftForge.EVENT_BUS.register(RoueSortsClient.class);
 	}
 
-	public static void recevoir(int[] r, int a) {
+	/** Les sorts forgés rangés dans la roue (null = pas un Grimoire forgé). */
+	public static final Recette[] forges = new Recette[RoueSorts.TAILLE];
+	public static int glyphes = GlypheNecro.DE_BASE;
+
+	/** Le nom du sort de cet emplacement. */
+	public static String nom(int place) {
+		int i = Math.floorMod(place, RoueSorts.TAILLE);
+		if (roue[i] >= RoueSorts.FORGE)
+			return forges[i] == null ? "vide" : forges[i].nom;
+		return RoueSorts.nom(roue[i]);
+	}
+
+	public static void recevoir(int[] r, int a, int connus, net.minecraft.nbt.CompoundNBT f) {
+		glyphes = connus;
+		for (int i = 0; i < RoueSorts.TAILLE; i++)
+			forges[i] = Recette.lire(f == null ? null : f.getCompound("" + i));
 		if (r.length == RoueSorts.TAILLE)
 			roue = r;
 		actif = a;

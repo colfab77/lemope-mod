@@ -10,10 +10,14 @@ import net.minecraft.util.math.EntityRayTraceResult;
 import net.minecraft.entity.projectile.ProjectileHelper;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.client.gui.widget.button.Button;
-import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.ui.client.Theme;
+import net.mcreator.lemopemod.ui.client.LemopeUI;
+import net.mcreator.lemopemod.ui.client.EcranCreature;
+import net.mcreator.lemopemod.ui.client.Decor;
+import net.mcreator.lemopemod.ui.client.BoutonDecor;
+import net.mcreator.lemopemod.papillon.PapillonPouvoirs;
 import net.mcreator.lemopemod.papillon.PapillonOrdres;
 import net.mcreator.lemopemod.papillon.PapillonGestion;
 
@@ -22,7 +26,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Menu d'un papillon (Bâton du Papillonnier), même style que celui du dragon. On passe d'un papillon à l'autre avec les flèches. */
+/** Menu d'un papillon (Bâton du Papillonnier), même présentation que celui du dragon. */
 @OnlyIn(Dist.CLIENT)
 public class PapillonMenu {
 	/** Le papillon que tu vises ; sinon (id -1) le serveur choisit le plus proche. */
@@ -67,82 +71,112 @@ public class PapillonMenu {
 		return l;
 	}
 
-	static class Ecran extends Screen {
+	static class Ecran extends EcranCreature {
+		private static final Decor.Icone[] ICONES = {Decor.Icone.PAPILLON, Decor.Icone.RESTER, Decor.Icone.BOUSSOLE};
+		private static final String[] MOTS = {"Me suivre", "Rester", "Libre"};
+		private static final String[] AIDES = {"Vole près de toi et te rejoint si tu t'éloignes.", "Reste ici, en vol stationnaire.", "Se promène librement."};
 		final LivingEntity cible;
 		int mode;
-		private final Button[] boutons = new Button[PapillonGestion.NOMS.length];
+		private final BoutonDecor[] ordres = new BoutonDecor[MOTS.length];
 
 		Ecran(LivingEntity cible, int mode) {
-			super(new StringTextComponent("Ton papillon"));
+			super("Ton papillon", Theme.PAPILLON);
 			this.cible = cible;
 			this.mode = mode;
 		}
 
+		/** Nom de l'espece, bienfait en vol, pouvoir (touche R). */
+		private String[] espece() {
+			String e = PapillonPouvoirs.espece(this.cible);
+			if ("bleu".equals(e))
+				return new String[]{"Morpho de givre", "Aura de givre", "Rafale de givre"};
+			if ("vert".equals(e))
+				return new String[]{"Luna des prairies", "Régénération", "Pollen de vie"};
+			if ("violet".equals(e))
+				return new String[]{"Paon arcanique", "Vision de nuit, chute lente", "Ruée arcanique"};
+			return new String[]{"Sphinx de la nuit", "Force et résistance", "Nuée de cendres"};
+		}
+
 		@Override
-		protected void init() {
-			int x = this.width / 2;
-			int y = this.height / 2 - 92;
-			for (int i = 0; i < boutons.length; i++) {
+		protected String nom() {
+			return this.cible.hasCustomName() ? this.cible.getCustomName().getString() : espece()[0];
+		}
+
+		@Override
+		protected LivingEntity cible() {
+			return this.cible;
+		}
+
+		@Override
+		protected List<LivingEntity> toutes() {
+			return liste(this.minecraft);
+		}
+
+		@Override
+		protected void ouvrirAutre(LivingEntity e) {
+			PapillonOrdres.demander(e.getEntityId());
+		}
+
+		@Override
+		protected String conseil() {
+			return "Tes autres papillons apprivoisés apparaîtront ici.";
+		}
+
+		@Override
+		protected void boutons() {
+			for (int i = 0; i < MOTS.length; i++) {
 				final int n = i;
-				boutons[i] = this.addButton(new Button(x - 110, y + 40 + i * 24, 220, 20, StringTextComponent.EMPTY, b -> {
+				ordres[i] = carte(DX + i * 81, 32, 78, ICONES[i], MOTS[i], AIDES[i], t.accent, () -> {
 					PapillonOrdres.ordonner(this.cible.getEntityId(), n);
 					this.mode = n;
 					textes();
-				}));
+				});
 			}
-			int bas = y + 40 + boutons.length * 24 + 4;
-			this.addButton(new Button(x - 110, bas, 220, 20, new StringTextComponent("Viens ici !"), b -> {
+			action(DX, 161, 118, Decor.Icone.COR, "Viens ici !", "L'appelle tout de suite près de toi, même s'il est loin.", true, () -> {
 				PapillonOrdres.ordonner(this.cible.getEntityId(), PapillonGestion.RAPPEL);
 				this.closeScreen();
-			}));
-			this.addButton(new Button(x - 110, bas + 24, 220, 20, new StringTextComponent("Ouvrir les sacoches"), b -> {
-				PapillonOrdres.ordonner(this.cible.getEntityId(), PapillonGestion.SACOCHES);
-				this.closeScreen();
-			}));
-			this.addButton(new Button(x - 110, bas + 48, 108, 20, new StringTextComponent("< Précédent"), b -> voisin(-1)));
-			this.addButton(new Button(x + 2, bas + 48, 108, 20, new StringTextComponent("Suivant >"), b -> voisin(1)));
-			this.addButton(new Button(x - 110, bas + 72, 220, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
+			});
+			boolean sacoches = PapillonGestion.aSacoches(this.cible);
+			action(DX + 122, 161, 118, Decor.Icone.SAC, "Sacoches",
+					sacoches ? "Ouvre les sacoches qu'il porte." : "Il n'en porte pas : selle-le, puis pose des sacoches sur lui.", false, () -> {
+						PapillonOrdres.ordonner(this.cible.getEntityId(), PapillonGestion.SACOCHES);
+						this.closeScreen();
+					}).active = sacoches;
 			textes();
 		}
 
-		private void voisin(int sens) {
-			List<LivingEntity> l = liste(this.minecraft);
-			if (l.size() < 2)
-				return;
-			int i = l.indexOf(this.cible);
-			PapillonOrdres.demander(l.get(Math.floorMod(i + sens, l.size())).getEntityId());
-		}
-
 		void textes() {
-			for (int i = 0; i < boutons.length; i++)
-				if (boutons[i] != null)
-					boutons[i].setMessage(new StringTextComponent((i == mode ? TextFormatting.GOLD + "> " : "") + PapillonGestion.NOMS[i]));
+			for (int i = 0; i < ordres.length; i++)
+				if (ordres[i] != null)
+					ordres[i].choisie = i == mode;
 		}
 
 		@Override
-		public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
-			this.renderBackground(ms);
-			int x = this.width / 2;
-			int y = this.height / 2 - 92;
-			List<LivingEntity> l = liste(this.minecraft);
-			int rang = Math.max(0, l.indexOf(this.cible)) + 1;
-			String nom = this.cible.hasCustomName() ? this.cible.getCustomName().getString() : this.cible.getType().getName().getString();
-			drawCenteredString(ms, this.font, TextFormatting.GOLD + nom + TextFormatting.GRAY + "  (" + rang + " / " + Math.max(1, l.size()) + ")", x, y, 0xFFFFFF);
-			drawCenteredString(ms, this.font, "Vie " + (int) this.cible.getHealth() + " / " + (int) this.cible.getMaxHealth() + "   -   à "
-					+ (int) this.cible.getDistance(this.minecraft.player) + " blocs", x, y + 12, 0xCCCCCC);
-			drawCenteredString(ms, this.font, TextFormatting.AQUA + "Déplacement", x, y + 28, 0xFFFFFF);
-			super.render(ms, mouseX, mouseY, partialTicks);
+		protected void ordres(MatrixStack ms, int mx, int my) {
+			Decor.rubrique(ms, font, Decor.Icone.BOUSSOLE, "Déplacement", x + DX, y + 19, DW - 24, t.frame);
+			Decor.rubrique(ms, font, Decor.Icone.ETOILE, "Pouvoirs", x + DX, y + 76, DW, t.frame);
+			String[] e = espece();
+			Decor.encart(ms, x + DX, y + 88, DW, 38, t);
+			Decor.iconeOmbre(ms, Decor.Icone.PLUME, x + DX + 7, y + 93, 12, t.accent);
+			font.drawStringWithShadow(ms, "En selle : " + TextFormatting.WHITE + e[1], x + DX + 24, y + 95, t.muted);
+			Decor.iconeOmbre(ms, Decor.Icone.ECLAIR, x + DX + 7, y + 109, 12, t.accent);
+			font.drawStringWithShadow(ms, "Touche R : " + TextFormatting.WHITE + e[2], x + DX + 24, y + 111, t.muted);
+			explication(ms, 131, AIDES[Math.max(0, Math.min(AIDES.length - 1, mode))]);
+		}
+
+		@Override
+		protected void etat(MatrixStack ms, int gx, int gy, int gw) {
+			Decor.jauge(ms, font, gx, gy, gw, cible.getHealth() / Math.max(1f, cible.getMaxHealth()), 0xFFC23A6A,
+					(int) cible.getHealth() + " / " + (int) cible.getMaxHealth() + " PV");
+			boolean selle = PapillonGestion.estSelle(this.cible);
+			LemopeUI.textCentered(ms, font, selle ? "Sellé : tu peux le monter" : "Pas encore sellé", gx + gw / 2, gy + 17, selle ? t.accent : t.muted);
+			LemopeUI.textCentered(ms, font, "À " + (int) cible.getDistance(this.minecraft.player) + " blocs", gx + gw / 2, gy + 30, t.muted);
 		}
 
 		@Override
 		public void tick() {
 			if (!this.cible.isAlive())
 				this.closeScreen();
-		}
-
-		@Override
-		public boolean isPauseScreen() {
-			return false;
 		}
 	}
 }

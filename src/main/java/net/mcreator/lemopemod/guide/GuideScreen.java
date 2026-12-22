@@ -426,7 +426,7 @@ public class GuideScreen extends Screen {
 			return 12;
 		if (n == 13)
 			return 11;
-		return Math.max(9, Math.min(11, 138 / (n - 1)));
+		return Math.max(8, Math.min(11, 138 / (n - 1)));
 	}
 
 	private int sommaire(MatrixStack ms, int x, int y, int mx, int my) {
@@ -439,7 +439,7 @@ public class GuideScreen extends Screen {
 			if (pas < 14) {
 				RenderSystem.pushMatrix();
 				RenderSystem.translatef(x + 2, y, 0);
-				float e = pas >= 11 ? 0.75F : 0.6F;
+				float e = pas >= 11 ? 0.75F : pas >= 9 ? 0.6F : 0.5F;
 				RenderSystem.scalef(e, e, 1F);
 				itemRenderer.renderItemAndEffectIntoGUI(GuideData.pile(c.icone), 0, 0);
 				RenderSystem.popMatrix();

@@ -195,6 +195,9 @@ def _noeud(im, r, x0, y0, n, creux, filet):
 
 
 def pierre_sylve_sculptee():
+    """Panneau de pierre claire sculpte en relief d'une fougere elfique (retour du 21 decembre : le noeud celte
+    faisait une tache sombre). La gravure est en creux : fond sombre, bord eclaire en bas a droite, ombre en haut
+    a gauche, comme une vraie sculpture eclairee d'en haut. Cadre a biseau, coins de mousse, pas de couleur vive."""
     r = _rnd.Random(17)
     im = Image.new('RGBA', (16, 16))
     for y in range(16):
@@ -204,14 +207,31 @@ def pierre_sylve_sculptee():
             elif x == 1 or y == 1:
                 c = _b(r, CLAIR, 4)          # biseau eclaire en haut a gauche
             elif x == 14 or y == 14:
-                c = _b(r, _m(PIERRE, OMBRE, 0.5), 4)
-            elif x in (2, 13) or y in (2, 13):
-                c = _b(r, OR, 6)              # filet d'or vieilli
+                c = _b(r, _m(PIERRE, OMBRE, 0.45), 4)
             else:
-                c = _b(r, _m(PIERRE, CLAIR, 0.3), 5)
+                c = _b(r, _m(PIERRE, CLAIR, 0.25 + 0.03 * (14 - y) / 2), 4)
             im.putpixel((x, y), c)
-    _noeud(im, r, 3, 3, 10, GRAVURE, ARGENT)
-    for x, y in ((1, 13), (2, 14), (1, 14), (14, 2), (13, 1)):   # un peu de mousse aux coins
+    # la fougere : une tige qui ondule et 4 paires de folioles qui s'affinent vers le haut
+    creux = set()
+    for y in range(3, 14):
+        creux.add((7 + (1 if y in (5, 6) else 0), y))
+    for k, (y, l) in enumerate(((11, 4), (9, 4), (7, 3), (5, 2))):
+        tx = 7 + (1 if y in (5, 6) else 0)
+        for i in range(1, l + 1):
+            creux.add((tx - i, y - (i + 1) // 2))
+            creux.add((tx + i, y - (i + 1) // 2))
+    creux.add((7, 2))
+    fond = _m(GRAVURE, PIERRE, 0.25)
+    for (x, y) in creux:
+        im.putpixel((x, y), _b(r, fond, 3))
+    for (x, y) in creux:
+        if (x + 1, y + 1) not in creux and 2 <= x + 1 <= 13 and 2 <= y + 1 <= 13:
+            im.putpixel((x + 1, y + 1), _b(r, CLAIR, 3))          # lumiere sur la levre basse du creux
+        if (x - 1, y - 1) not in creux and 2 <= x - 1 and 2 <= y - 1:
+            im.putpixel((x - 1, y - 1), _b(r, _m(PIERRE, OMBRE, 0.35), 3))  # ombre portee en haut
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):              # quatre petits clous d'or vieilli
+        im.putpixel((x, y), _b(r, OR, 4))
+    for x, y in ((1, 13), (2, 14), (1, 14), (3, 14), (14, 2), (13, 1)):   # un peu de mousse aux coins
         im.putpixel((x, y), _b(r, MOUSSE, 6))
     return im
 
