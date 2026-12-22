@@ -131,16 +131,27 @@ public final class EssaiOcean {
 						j.teleport(w, k[0].getPosX(), k[0].getPosY() + 6, k[0].getPosZ() - 14, 0F, 0F);
 			});
 		}
-		if (tic >= 2100 && tic < 2700 && tic % 20 == 0)
+		if (tic >= 2100 && tic < 2900 && tic % 20 == 0)
 			s.execute(() -> {
 				for (ServerPlayerEntity j : s.getPlayerList().getPlayers())
 					for (net.minecraft.entity.Entity x : j.world.getEntitiesWithinAABB(net.mcreator.lemopemod.ocean.KrakenEntity.class, j.getBoundingBox().grow(48)))
 						EssaiVisuel.log("combat " + tic + " vie du joueur " + j.getHealth() + " a " + (int) j.getDistance(x) + " blocs, y joueur " + (int) j.getPosY() + " kraken " + x.getPosition()
-								+ " cible " + (((net.minecraft.entity.MobEntity) x).getAttackTarget() != null) + " effets " + j.getActivePotionEffects().size());
+								+ " cible " + (((net.minecraft.entity.MobEntity) x).getAttackTarget() != null) + " nage " + ((net.mcreator.lemopemod.ocean.KrakenEntity) x).nage() + " monture " + (j.getRidingEntity() != null) + " effets " + j.getActivePotionEffects().size());
 			});
-		if (tic >= 2150 && tic <= 2650 && tic % 100 == 50)
+		if (tic == 2500)
+			s.execute(() -> {
+				for (ServerPlayerEntity j : s.getPlayerList().getPlayers()) {
+					net.minecraft.entity.Entity h = net.mcreator.lemopemod.bestiaire.Bestiaire.hippocampe.create(j.world);
+					h.setPosition(j.getPosX(), j.getPosY(), j.getPosZ());
+					j.world.addEntity(h);
+					EssaiVisuel.log("sur l'hippocampe : " + j.startRiding(h, true));
+				}
+			});
+		if (tic >= 2000 && tic < 2070 && tic % 20 == 0)
+			s.execute(() -> dimension(s).getEntities().filter(x -> x.getType() == Ocean.kraken).forEach(x -> EssaiVisuel.log("ronde du kraken : " + x.getPositionVec())));
+		if (tic >= 2150 && tic <= 2850 && tic % 100 == 50)
 			photo(mc, "r" + tic);
-		if (tic == 2720) {
+		if (tic == 2920) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
