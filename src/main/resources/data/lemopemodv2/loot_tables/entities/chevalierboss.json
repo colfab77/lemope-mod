@@ -15,6 +15,103 @@
         {
           "type": "minecraft:item",
           "name": "lemopemodv2:knightsworddroned"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:ecu_serment"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_maudit_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_maudit_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_maudit_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_maudit_boots"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_faucheur_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_faucheur_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_faucheur_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_faucheur_boots"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_briseur_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_briseur_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_briseur_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_briseur_boots"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_porte_serment_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_porte_serment_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_porte_serment_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:armure_porte_serment_boots"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance_with_looting",
+          "chance": 0.2,
+          "looting_multiplier": 0.05
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:parjure"
         }
       ]
     },

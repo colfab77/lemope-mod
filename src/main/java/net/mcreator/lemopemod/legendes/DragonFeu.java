@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  */
 public class DragonFeu extends DragonLegendaire {
 	/** Souffle : attente avant le jet (le temps qu'il se gonfle), puis duree du jet. */
-	private int souffleAttente, souffleReste;
+	protected int souffleAttente, souffleReste;
 	private int frappeAttente;
 
 	public DragonFeu(EntityType<? extends DragonFeu> type, World world) {
@@ -93,7 +93,7 @@ public class DragonFeu extends DragonLegendaire {
 		this.playSound(SoundEvents.ENTITY_ENDER_DRAGON_GROWL, 3.0F, 0.6F);
 	}
 
-	private void jet() {
+	protected void jet() {
 		ServerWorld sw = (ServerWorld) this.world;
 		Vector3d dir = viser(cibleSeul());
 		Vector3d b = positionBouche(vole());
@@ -163,18 +163,27 @@ public class DragonFeu extends DragonLegendaire {
 		Vector3d av = avant();
 		Vector3d centre = this.getPositionVec().add(av.scale(5)).add(0, 1, 0);
 		particulesFrappe(sw, centre);
-		this.world.playSound(null, centre.x, centre.y, centre.z, SoundEvents.ENTITY_ENDER_DRAGON_FLAP, this.getSoundCategory(), 4.0F, 0.6F);
+		this.world.playSound(null, centre.x, centre.y, centre.z, sonFrappe(), this.getSoundCategory(), 4.0F, 0.6F);
 		for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(9, 3, 9))) {
 			if (c == this || estAmi(c) || this.isPassenger(c))
 				continue;
 			Vector3d vers = c.getPositionVec().subtract(this.getPositionVec());
-			if (vers.x * av.x + vers.z * av.z < -2)
+			if (!frappeTournante() && vers.x * av.x + vers.z * av.z < -2)
 				continue;
 			if (toucheFrappe(c)) {
 				c.applyKnockback(2.5F, -vers.x, -vers.z);
 				c.setMotion(c.getMotion().add(0, 0.5, 0));
 			}
 		}
+	}
+
+	/** La frappe touche aussi derriere lui (balayage de queue). */
+	protected boolean frappeTournante() {
+		return false;
+	}
+
+	protected net.minecraft.util.SoundEvent sonFrappe() {
+		return SoundEvents.ENTITY_ENDER_DRAGON_FLAP;
 	}
 
 	protected void particulesFrappe(ServerWorld sw, Vector3d centre) {

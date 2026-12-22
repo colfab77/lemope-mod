@@ -8,7 +8,8 @@ import net.minecraft.item.SwordItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.IItemTier;
 
-import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
+import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
+import net.mcreator.lemopemod.chevalier.ObjetsChevaliers;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 @Lemopemodv2ModElements.ModElement.Tag
@@ -44,9 +45,9 @@ public class FauchardItem extends Lemopemodv2ModElements.ModElement {
 			}
 
 			public Ingredient getRepairMaterial() {
-				return Ingredient.EMPTY;
+				return Ingredient.fromItems(net.minecraft.item.Items.IRON_INGOT);
 			}
-		}, 3, -1.6f, new Item.Properties().group(TributdestortuetabsItemGroup.tab)) {
+		}, 3, -1.6f, ObjetsChevaliers.enPieces(new Item.Properties().group(EquipementItemGroup.tab))) {
 		}.setRegistryName("fauchard"));
 	}
 }

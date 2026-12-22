@@ -54,6 +54,14 @@ jobs:
           # la cour d'Arkhangrad : les 9 nobles vampires, le grand-duc de Vladislav et les montures de la cour
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera', 'vladislav', 'varlock']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
+          # l'Ordre du Serment Brise : le Chevalier Maudit arrive avec ses trois suivants, et son butin
+          cmd('forceload add 0 0 31 31')
+          time.sleep(3)
+          cmd('summon lemopemodv2:chevalierboss 14 120 14')
+          for v in ['soldierknightfauchard', 'soldierknighthammer', 'soldierknightsword']:
+              cmd('execute if entity @e[type=lemopemodv2:' + v + ']')
+          for v in ['chevalierboss', 'soldierknightsword']:
+              cmd('loot spawn 14 121 14 loot lemopemodv2:entities/' + v)
           for e in ['chuchoteur_ombres', 'dragon_nocturn', 'dragon_sombrevol']:
               cmd('summon lemopemodv2:' + e + ' 30 120 30')
           # clan de Noel : les 6 personnages (un golem les attaque : le clan replique), le cadeau piege, le traineau, les cadeaux
@@ -179,6 +187,23 @@ jobs:
           cmd('data get entity @e[type=lemopemodv2:hippocampe,limit=1] Pos')
           for m in ['hippocampe', 'araignee_monture', 'golem_monture', 'roiflake', 'villageoisflake']:
               cmd('kill @e[type=lemopemodv2:' + m + ']')
+          # les quatre dragons a pattes : meme epreuve, un vindicateur « Johnny » contre chacun
+          for c in ['forceload add 64 96 175 127']:
+              cmd(c)
+          time.sleep(3)
+          dragons = ['dragon_terre', 'dragon_lumiere', 'dragon_fleur', 'tarasque']
+          for i, d in enumerate(dragons):
+              x = 66 + i * 27
+              cmd('fill %d 199 97 %d 199 120 minecraft:stone' % (x, x + 22))
+              cmd('fill %d 200 96 %d 203 121 minecraft:barrier hollow' % (x - 1, x + 23))
+              cmd('fill %d 200 97 %d 209 120 minecraft:air' % (x, x + 22))
+              cmd('summon lemopemodv2:%s %d 200 104' % (d, x + 9))
+              cmd('summon minecraft:vindicator %d 200 115 {Johnny:1b,PersistenceRequired:1b,Tags:["proie%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 14, i))
+          time.sleep(25)
+          for i, d in enumerate(dragons):
+              cmd('data get entity @e[type=lemopemodv2:' + d + ',limit=1] Health')
+              cmd('data get entity @e[tag=proie%d,limit=1] Health' % i)
+              cmd('kill @e[type=lemopemodv2:' + d + ']')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')

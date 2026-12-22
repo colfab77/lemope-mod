@@ -487,6 +487,10 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 	static {
 		PAGES.put("dragon_eau", Sort.GRANDE_MAREE);
 		PAGES.put("dragon_simoun", Sort.OURAGAN);
+		PAGES.put("dragon_terre", Sort.TITAN);
+		PAGES.put("dragon_lumiere", Sort.JUGEMENT);
+		PAGES.put("dragon_fleur", Sort.EVEIL_FORET);
+		PAGES.put("tarasque", Sort.ECLIPSE);
 		PAGES.put("dragon_acier", Sort.TITAN);
 		PAGES.put("dragon_sable", Sort.TITAN);
 		PAGES.put("dragon_feu", Sort.COEUR_VOLCAN);

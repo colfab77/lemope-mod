@@ -1,7 +1,128 @@
 {
-  "parent": "lemopemodv2:custom/fauchard",
-  "textures": {
-    "0": "lemopemodv2:blocks/fauchard_texture",
-    "particle": "lemopemodv2:items/fauchard_texture"
+ "parent": "builtin/entity",
+ "gui_light": "front",
+ "textures": {
+  "particle": "lemopemodv2:items/chevaliers/particule"
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    8
+   ],
+   "translation": [
+    0,
+    0,
+    0.5
+   ],
+   "scale": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -8
+   ],
+   "translation": [
+    0,
+    0,
+    0.5
+   ],
+   "scale": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    20
+   ],
+   "translation": [
+    1.1,
+    2.6,
+    1.1
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -20
+   ],
+   "translation": [
+    1.1,
+    2.6,
+    1.1
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.42,
+    0.42,
+    0.42
+   ]
+  },
+  "gui": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    -1.5,
+    -3.07,
+    0
+   ],
+   "scale": [
+    0.393,
+    0.393,
+    0.393
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    45
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.41265,
+    0.41265,
+    0.41265
+   ]
   }
+ }
 }

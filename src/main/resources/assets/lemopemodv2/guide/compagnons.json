@@ -228,6 +228,20 @@
       ]
     },
     {
+      "titre": "Dragons à pattes",
+      "texte": [
+        "Très rares, dans la dimension du mod :",
+        "§lTerre§r : terres sèches et cratères. §lLumière§r : royaume du Dieu Dragon.",
+        "§lFleur§r : forêt des pétales. §lTarasque§r : lacs de désolation. Elle attaque, sauf si tu lui tends de la viande."
+      ],
+      "objets": [
+        "oeuf_dragon_terre",
+        "oeuf_dragon_lumiere",
+        "oeuf_dragon_fleur",
+        "oeuf_dragon_tarasque"
+      ]
+    },
+    {
       "titre": "Faire éclore un œuf",
       "texte": [
         "Un dragon légendaire sauvage vaincu laisse son §6œuf§r.",

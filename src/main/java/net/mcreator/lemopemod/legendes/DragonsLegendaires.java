@@ -1,14 +1,20 @@
 package net.mcreator.lemopemod.legendes;
 
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.world.BiomeLoadingEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.common.MinecraftForge;
 
+import net.minecraft.world.gen.Heightmap;
+import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.Item;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 
 import net.mcreator.lemopemod.itemgroup.DragonsItemGroup;
@@ -16,7 +22,8 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
  * Les dragons legendaires (crees de zero) : Dragon de Feu, Dragon de Glace.
- * Pas d'apparition naturelle : on les fait venir avec leur oeuf d'apparition (creatif).
+ * Pas d'apparition naturelle : on les fait venir avec leur oeuf d'apparition (creatif), sauf les dragons a pattes
+ * (terre, lumiere, fleur, Tarasque), tres rares dans quelques biomes du mod.
  * Modeles, textures et animations : outils/dragons/fabriquer.py.
  */
 @Lemopemodv2ModElements.ModElement.Tag
@@ -49,7 +56,19 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<DragonChuchoteur> chuchoteur_ombres = EntityType.Builder
 			.<DragonChuchoteur>create(DragonChuchoteur::new, EntityClassification.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(96)
 			.setUpdateInterval(1).size(2.0F, 3.4F).build("chuchoteur_ombres");
+	public static final EntityType<DragonTerre> dragon_terre = EntityType.Builder.<DragonTerre>create(DragonTerre::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.0F, 3.8F).build("dragon_terre");
+	public static final EntityType<DragonLumiere> dragon_lumiere = EntityType.Builder.<DragonLumiere>create(DragonLumiere::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(2.8F, 4.4F).build("dragon_lumiere");
+	public static final EntityType<DragonFleur> dragon_fleur = EntityType.Builder.<DragonFleur>create(DragonFleur::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).size(3.0F, 4.0F).build("dragon_fleur");
+	public static final EntityType<Tarasque> tarasque = EntityType.Builder.<Tarasque>create(Tarasque::new, EntityClassification.CREATURE)
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(128).setUpdateInterval(1).immuneToFire().size(3.4F, 4.2F).build("tarasque");
 	static {
+		dragon_terre.setRegistryName("dragon_terre");
+		dragon_lumiere.setRegistryName("dragon_lumiere");
+		dragon_fleur.setRegistryName("dragon_fleur");
+		tarasque.setRegistryName("tarasque");
 		chuchoteur_ombres.setRegistryName("chuchoteur_ombres");
 		dragon_nocturn.setRegistryName("dragon_nocturn");
 		dragon_sombrevol.setRegistryName("dragon_sombrevol");
@@ -68,6 +87,54 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 	public DragonsLegendaires(Lemopemodv2ModElements instance) {
 		super(instance, 9500);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new Attributs());
+		MinecraftForge.EVENT_BUS.register(this);
+	}
+
+	@SubscribeEvent
+	public void apparitions(BiomeLoadingEvent event) {
+		if (event.getName() == null || !"lemopemodv2".equals(event.getName().getNamespace()))
+			return;
+		switch (event.getName().getPath()) {
+			case "les_terres_de_secheresse" :
+				ajouter(event, dragon_terre, 2);
+				break;
+			case "leslacsdecraterevolcanique" :
+				ajouter(event, dragon_terre, 2);
+				ajouter(event, tarasque, 1);
+				break;
+			case "le_lacdela_desolation" :
+				ajouter(event, tarasque, 2);
+				break;
+			case "ryujinno_okoku_kingdomofthe_dragon_god" :
+				ajouter(event, dragon_lumiere, 2);
+				break;
+			case "sanctuaire_verdoyant" :
+				ajouter(event, dragon_lumiere, 1);
+				ajouter(event, dragon_fleur, 2);
+				break;
+			case "hanabirano_hayashi_forestof_petals" :
+				ajouter(event, dragon_fleur, 2);
+				break;
+			default :
+				break;
+		}
+	}
+
+	private static void ajouter(BiomeLoadingEvent event, EntityType<? extends DragonPattes> t, int poids) {
+		event.getSpawns().getSpawner(EntityClassification.CREATURE).add(new MobSpawnInfo.Spawners(t, poids, 1, 1));
+	}
+
+	@Override
+	public void init(FMLCommonSetupEvent event) {
+		placer(dragon_terre);
+		placer(dragon_lumiere);
+		placer(dragon_fleur);
+		placer(tarasque);
+	}
+
+	private static <T extends DragonPattes> void placer(EntityType<T> t) {
+		EntitySpawnPlacementRegistry.register(t, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+				DragonPattes::peutApparaitre);
 	}
 
 	@Override
@@ -112,11 +179,40 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> dragon_sombrevol);
 		elements.items.add(() -> new SpawnEggItem(dragon_sombrevol, 0x1E1C22, 0xB08088, new Item.Properties().group(DragonsItemGroup.tab))
 				.setRegistryName("dragon_sombrevol_spawn_egg"));
+		// les dragons a pattes (outils/serpents/fabriquer_dragons.py) : ils apparaissent aussi seuls, tres rarement
+		elements.entities.add(() -> dragon_terre);
+		elements.items.add(() -> new SpawnEggItem(dragon_terre, 0x8A5A34, 0xFFA028, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragon_terre_spawn_egg"));
+		elements.entities.add(() -> dragon_lumiere);
+		elements.items.add(() -> new SpawnEggItem(dragon_lumiere, 0xF4F0E4, 0xEEBA42, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragon_lumiere_spawn_egg"));
+		elements.entities.add(() -> dragon_fleur);
+		elements.items.add(() -> new SpawnEggItem(dragon_fleur, 0x4E8030, 0xD6286E, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("dragon_fleur_spawn_egg"));
+		elements.entities.add(() -> tarasque);
+		elements.items.add(() -> new SpawnEggItem(tarasque, 0x7E2622, 0xC8983E, new Item.Properties().group(DragonsItemGroup.tab))
+				.setRegistryName("tarasque_spawn_egg"));
 	}
 
 	private static class Attributs {
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
+			event.put(dragon_terre, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.3)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 320).createMutableAttribute(Attributes.ARMOR, 16)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 8).createMutableAttribute(Attributes.ATTACK_DAMAGE, 17)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(dragon_lumiere, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.33)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 280).createMutableAttribute(Attributes.ARMOR, 10)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 4).createMutableAttribute(Attributes.ATTACK_DAMAGE, 15)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.9).create());
+			event.put(dragon_fleur, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.28)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 300).createMutableAttribute(Attributes.ARMOR, 12)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 4).createMutableAttribute(Attributes.ATTACK_DAMAGE, 13)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(tarasque, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.29)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 360).createMutableAttribute(Attributes.ARMOR, 18)
+					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 8).createMutableAttribute(Attributes.ATTACK_DAMAGE, 18)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 40).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
 			event.put(dragon_glace, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32)
 					.createMutableAttribute(Attributes.MAX_HEALTH, 360).createMutableAttribute(Attributes.ARMOR, 12)
 					.createMutableAttribute(Attributes.ARMOR_TOUGHNESS, 6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 16)
