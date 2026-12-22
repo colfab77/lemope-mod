@@ -88,7 +88,10 @@ public final class EssaiLezards {
 		String n = String.format("%02d_%s_", ++numero, nom);
 		for (int i = 0; i < instants.length; i++) {
 			String f = n + "abc".charAt(i);
-			a(instants[i], () -> EssaiVisuel.capture(Minecraft.getInstance(), f));
+			a(instants[i], () -> {
+				EssaiVisuel.capture(Minecraft.getInstance(), f);
+				EssaiVisuel.log(f + " | " + Minecraft.getInstance().debug);
+			});
 		}
 	}
 
@@ -128,8 +131,10 @@ public final class EssaiLezards {
 				else
 					e.swingArm(Hand.MAIN_HAND);
 			});
-			film(RANGS[i] + "_geste", 47, 51, 55);
-			fin += 60;
+			film(RANGS[i] + "_geste1", 44, 46, 48);
+			film(RANGS[i] + "_geste2", 50, 52, 54);
+			film(RANGS[i] + "_geste3", 57, 60, 64);
+			fin += 70;
 		}
 		// l'eclaireur invisible : seuls ses yeux luisent
 		scene(PointOfView.FIRST_PERSON, invoquer(RANGS[0], 0.5, 5, FACE + ",ActiveEffects:[{Id:14b,Amplifier:0b,Duration:9999,ShowParticles:0b}]"));
@@ -194,6 +199,8 @@ public final class EssaiLezards {
 			int g = gestes[i], t = 40 + i * 80;
 			agir(t, HydreMarais.class, h -> h.lancer(g));
 			film("hydre_" + noms[i], t + instants[i][0], t + instants[i][1], t + instants[i][2]);
+			if (g == HydreMarais.MORSURE)
+				film("hydre_morsure2", t + 10, t + 16, t + 26);
 		}
 		agir(360, HydreMarais.class, h -> h.onKillCommand());
 		film("hydre_mort", 380, 410, 440);
