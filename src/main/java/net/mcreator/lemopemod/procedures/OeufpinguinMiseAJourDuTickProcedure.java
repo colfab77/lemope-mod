@@ -12,7 +12,7 @@ import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.Entity;
 import net.minecraft.block.Blocks;
 
-import net.mcreator.lemopemod.entity.BebepinguinEntity;
+import net.mcreator.lemopemod.entity.PinguinEntity;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.Random;
@@ -49,7 +49,7 @@ public class OeufpinguinMiseAJourDuTickProcedure {
 			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5) == 1) {
 				world.setBlockState(new BlockPos(x, y, z), Blocks.AIR.getDefaultState(), 3);
 				if (world instanceof ServerWorld) {
-					Entity entityToSpawn = new BebepinguinEntity.CustomEntity(BebepinguinEntity.entity, (World) world);
+					Entity entityToSpawn = new PinguinEntity.CustomEntity(PinguinEntity.entity, (World) world);
 					entityToSpawn.setLocationAndAngles(x, y, z, world.getRandom().nextFloat() * 360F, 0);
 					if (entityToSpawn instanceof MobEntity)
 						((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),

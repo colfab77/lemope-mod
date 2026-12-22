@@ -39,6 +39,14 @@ public final class EssaiVisuel {
 		if (!"1".equals(System.getProperty("lemope.essai")))
 			return;
 		String liste = System.getProperty("lemope.essai.sorts", "");
+		if ("menus".equals(liste)) {
+			// essai des grands menus (dresseur, compagnon, guilde) au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(EssaiMenus.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des menus");
+			return;
+		}
 		if ("guilde".equals(liste)) {
 			// essai de la Grande Guilde (salle, tableau, carte, cite) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiGuilde.class);

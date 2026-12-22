@@ -29,7 +29,19 @@ public enum Theme {
 			0xFF1E1A10, 0xFF6F5A2A, 0xFF6F9A3A, 0xFF35501C, 0xFFF6F0D0, 0xFF000000),
 	/** Bleu nuit et or de la Grande Guilde (carte d'aventurier, tableau des quetes, cite). */
 	GUILDE(0xFF1E2A44, 0xFF0F1626, 0xFFD9A93A, 0xFF7A5A1A, 0xFF1A1206, 0xFFEDE6D2, 0xFF9AA4BC, 0xFFFFC94A,
-			0xFF0B111E, 0xFF3A4A70, 0xFF2C4A86, 0xFF1A2C54, 0xFFFFF4D6, 0xFFD9A93A);
+			0xFF0B111E, 0xFF3A4A70, 0xFF2C4A86, 0xFF1A2C54, 0xFFFFF4D6, 0xFFD9A93A),
+	/** Sang sombre, bronze et braise (baton du Dompteur : dragons et betes de guerre). */
+	DRAGON(0xFF2E1412, 0xFF100706, 0xFFC4824A, 0xFF5A2C14, 0xFFFFE3BC, 0xFFF2DFCB, 0xFFB4988A, 0xFFFF8A3C,
+			0xFF140807, 0xFF5E3324, 0xFF8A2C16, 0xFF4A140A, 0xFFFFE8D0, 0xFFC4824A),
+	/** Nuit indigo, argent lilas et lueur turquoise (baton du Papillonnier). */
+	PAPILLON(0xFF1F1B42, 0xFF0B0A1C, 0xFFB9ABE0, 0xFF4B3F7E, 0xFFF4EEFF, 0xFFE9E4FA, 0xFFA8A1CC, 0xFF5FE6D6,
+			0xFF0C0A1E, 0xFF4B4480, 0xFF4A3C92, 0xFF281F58, 0xFFF4EEFF, 0xFFB9ABE0),
+	/** Cuivre poli et vert-de-gris (collier Ligavox : les compagnons). */
+	COMPAGNON(0xFF1B2C2A, 0xFF0A1312, 0xFFC27848, 0xFF5A2C18, 0xFFFFE6CE, 0xFFEDE6DA, 0xFF9DB0A8, 0xFF58DDB0,
+			0xFF081110, 0xFF3F5E56, 0xFF9A5430, 0xFF552A16, 0xFFFFEEDC, 0xFFC27848),
+	/** Encre brune sur parchemin (l'affiche ouverte au tableau des quetes). */
+	PARCHEMIN(0xFFE2CCA0, 0xFFCDB484, 0xFF7A5A2E, 0xFF4E3618, 0xFF2E1E0E, 0xFF35230F, 0xFF75582F, 0xFF9A2A1C,
+			0xFFB79C6A, 0xFF7A5A2E, 0xFF7A5A2E, 0xFF4E3618, 0xFFFFF4D6, 0xFF4E3618);
 
 	public final int bgTop, bgBottom, frame, frameDark, plateText, text, muted, accent, slotBg, slotEdge, buttonBg, buttonShade,
 			buttonText, buttonEdge;
