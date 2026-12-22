@@ -292,7 +292,6 @@ jobs:
           cmd('kill @e[type=lemopemodv2:sort_elementaire]')
           cmd('stop')
           PY
-          sed -i 's/^          //' rcon.py
           python3 rcon.py || true
           sleep 10
           echo "=== LOG DU SERVEUR (extraits) ==="
