@@ -1818,3 +1818,18 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 ## Cercle des offrandes : nouvelle pierre sculptée (retour du 21 décembre)
 
 - La pierre sculptée du cercle éveillé (à la place des briques sculptées) n'a plus la tache sombre du nœud : c'est un panneau de pierre claire sculpté d'une **fougère elfique en relief**, avec un cadre à biseau, quatre clous d'or vieilli et un peu de mousse. Les cercles déjà construits prennent la nouvelle texture tout seuls.
+
+## Aetheria : dromaxe, dragon en vol, parade et veille (retour du 21 décembre)
+
+- **Dromaxe** : viser ton dromaxe (ou une autre monture du mod) au Ligavox en fait sa monture ; elle ne l'attaque plus.
+  Plus généralement, elle ne frappe jamais une de tes créatures (dromaxes, rats, dragons, familiers, invocations), et
+  le Ligavox dit « C'est une de tes créatures » si tu en vises une qui ne se monte pas.
+- **Dragon** : quand elle monte un dragon légendaire et te suit en vol, le dragon passe vraiment en mode vol
+  (animations de vol, il ne retombe plus) et se pose quand vous atterrissez.
+- **Parade** : un coup porté de face a 30 % de chances d'être paré (plus avec la Vivacité) : étincelles, bruit de
+  bouclier, aucun dégât, et riposte immédiate si l'ennemi est au contact. Jamais dans le dos.
+- **Coupe les flèches** : une flèche ou un projectile qui file vers toi près d'elle est tranché en vol.
+- **Veille** : un monstre qui arrive dans ton dos (ou un creeper) est marqué en surbrillance, avec un tintement et
+  son nom dans la barre de message. Elle signale aussi les minerais précieux cachés près d'elle (diamant, émeraude,
+  or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
+  étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
