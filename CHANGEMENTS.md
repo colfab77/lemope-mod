@@ -1957,3 +1957,4 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
 - **Coffres d'or et de mithril** : plus larges et moins hauts, ils dépassaient de l'écran. Leur contenu ne bouge pas.
 - **Plan du champ** et **marché des tortues** : plus compacts, le titre n'est plus coupé.
 - Textes qui se chevauchaient corrigés (alambic, marchand fennec), offres trop chères plus lisibles.
+- **Journal de quêtes** : les onglets ne cachent plus le titre de la quête, et les récompenses se lisent sur fond clair.

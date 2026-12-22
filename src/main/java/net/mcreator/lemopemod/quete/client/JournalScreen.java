@@ -68,9 +68,9 @@ public class JournalScreen extends Screen {
 		y = (height - H) / 2;
 		Theme t = theme();
 		int na = QuetesClient.etat.getList("actives", 10).size(), nf = QuetesClient.etat.getList("finies", 10).size();
-		addButton(new LemopeButton(x + 10, y + 16, 66, 14, "En cours (" + na + ")", ongletFinies ? LemopeButton.Style.ONGLET : LemopeButton.Style.ONGLET_ACTIF,
+		addButton(new LemopeButton(x + 9, y + 16, 62, 14, "En cours (" + na + ")", ongletFinies ? LemopeButton.Style.ONGLET : LemopeButton.Style.ONGLET_ACTIF,
 				t, b -> changerOnglet(false)));
-		addButton(new LemopeButton(x + 78, y + 16, 66, 14, "Finies (" + nf + ")", ongletFinies ? LemopeButton.Style.ONGLET_ACTIF : LemopeButton.Style.ONGLET,
+		addButton(new LemopeButton(x + 73, y + 16, 50, 14, "Finies (" + nf + ")", ongletFinies ? LemopeButton.Style.ONGLET_ACTIF : LemopeButton.Style.ONGLET,
 				t, b -> changerOnglet(true)));
 		CompoundNBT q = choisie();
 		if (!ongletFinies && q != null) {
@@ -204,7 +204,7 @@ public class JournalScreen extends Screen {
 				dy += 9;
 				dy += QueteRendu.objectifs(ms, font, itemRenderer, q, dx, dy, dw, t, true, mx, my);
 				if (q.getBoolean("pret")) {
-					font.drawStringWithShadow(ms, "✦ Prête ! Va voir " + (nom.isEmpty() ? "le PNJ" : nom), dx, dy, Theme.OR_CLAIR);
+					QueteRendu.vif(ms, font, "✦ Prête ! Va voir " + (nom.isEmpty() ? "le PNJ" : nom), dx, dy, Theme.OR_CLAIR, 0xFF8A5A00, t);
 					dy += 12;
 				}
 				boolean recomp = q.getList("recomp", 10).size() > 0 || q.getInt("xp") > 0 || q.getDouble("rep") > 0;
@@ -213,7 +213,7 @@ public class JournalScreen extends Screen {
 					QueteRendu.recompenses(ms, font, itemRenderer, q, dx, dy + 10, t, mx, my);
 				}
 			} else {
-				font.drawStringWithShadow(ms, "✔ Quête accomplie", dx, dy, Theme.OR_CLAIR);
+				QueteRendu.vif(ms, font, "✔ Quête accomplie", dx, dy, Theme.OR_CLAIR, 0xFF8A5A00, t);
 			}
 		}
 		LemopeUI.small(ms, font, "Clic sur une quête : la suivre à la boussole", x + 10, y + H - 14, t.muted);

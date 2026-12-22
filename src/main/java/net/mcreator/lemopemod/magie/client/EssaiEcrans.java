@@ -174,7 +174,8 @@ public final class EssaiEcrans {
 		serveur("pierre_du_temps", (p, w) -> PierreDuTempsGui.ouvrir(p));
 		client("herbier", () -> HerbierScreen.ouvrir(Collections.emptyList(), Collections.emptyList()));
 		client("journal", () -> mc.displayGuiScreen(new JournalScreen()));
-		client("tambour", () -> InstrumentScreen.ouvrir(0, new BlockPos(0, 100, 3)));
+		client("tambour", () -> InstrumentScreen.ouvrir(0, new BlockPos(5, 100, 0)));
+		EssaiVisuel.cmd(mc.getIntegratedServer(), "setblock 5 100 0 lemopemodv2:tambourtortue");
 	}
 
 	@SubscribeEvent
