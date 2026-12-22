@@ -25,7 +25,7 @@ Les quêtes sont de simples fichiers texte (JSON). Pas besoin de programmer.
     {
       "id": "ma_quete",                      // nom unique, sans espace ni accent
       "titre": "Titre affiché",
-      "faction": "tortues",                  // couleurs : tortues, necromancie, alchimie, vide
+      "faction": "tortues",                  // couleurs : tortues, necromancie, alchimie, vide, guilde, piquants
       "nom_pnj": "Guerrier Tortue",          // nom affiché (facultatif)
       "resume": "Texte du journal.",
       "pnj": ["lemopemodv2:tortuewarrior_1passif"],   // qui donne la quête
@@ -54,6 +54,9 @@ Les quêtes sont de simples fichiers texte (JSON). Pas besoin de programmer.
 }
 ```
 (Les `//` sont des explications : il ne faut pas les écrire dans le vrai fichier.)
+
+Pour le clan des cactus : `"amitie_piquants_min": 10` (amitié minimale pour prendre la quête) et, dans `recompenses`,
+`"amitie_piquants": 5` (amitié gagnée). Leurs quêtes sont dans `piquants.json`.
 
 Plusieurs mobs ou objets peuvent compter pour un même objectif : `"cibles": [ ... ]` ou `"objets": [ ... ]`.
 Les objets « apporter » sont pris dans l'inventaire au moment où l'on rend la quête.

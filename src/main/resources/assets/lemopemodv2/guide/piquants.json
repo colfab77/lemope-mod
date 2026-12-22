@@ -1,0 +1,69 @@
+{
+ "titre": "Clan des Piquants",
+ "categorie": "peuples",
+ "couleur": "#4E8F4A",
+ "icone": "minecraft:cactus",
+ "pages": [
+  {
+   "titre": "Clan des Piquants",
+   "texte": [
+    "Dans les déserts, des cactus marchent, parlent et montent la garde contre les morts-vivants."
+   ],
+   "mob": "piquant_guerrier"
+  },
+  {
+   "titre": "Piquant guerrier",
+   "texte": [
+    "Il ne t'attaque pas : il chasse les zombies et les squelettes.",
+    "Frappe un cactus, et tous arrivent !"
+   ],
+   "mob": "piquant_guerrier"
+  },
+  {
+   "titre": "Piquant chamane",
+   "texte": [
+    "Il soigne les siens. Quand le sol tremble sous tes pieds, bouge : ses épines vont sortir."
+   ],
+   "mob": "piquant_chamane"
+  },
+  {
+   "titre": "Colosse saguaro",
+   "texte": [
+    "Le vieux géant. Son bras s'abat devant lui : passe derrière."
+   ],
+   "mob": "colosse_saguaro",
+   "taille": 0.7
+  },
+  {
+   "titre": "Devenir leur ami",
+   "texte": [
+    "Donne une fiole ou un seau d'eau : il te fait un cadeau et t'aime un peu plus (toutes les 5 min).",
+    "",
+    "Ami du clan (10) : ils te défendent contre les monstres.",
+    "",
+    "Si tu les frappes trop, ils t'attaquent à vue. Leur offrir de l'eau les calme."
+   ]
+  },
+  {
+   "titre": "Le troc",
+   "texte": [
+    "Clic droit sur le chamane. Pas de monnaie : un objet contre un autre. Les meilleurs échanges sont pour ses amis."
+   ],
+   "butin": [
+    "lemopemodv2:fleur_de_saguaro",
+    "lemopemodv2:lance_de_piquant"
+   ],
+   "apres": "La fleur soigne. La lance ralentit, et se répare au cactus."
+  },
+  {
+   "titre": "Leurs quêtes",
+   "texte": [
+    "Accroupi + clic droit pour leur parler.",
+    "",
+    "Commence par un guerrier : le clan a soif. Le chamane et le Vieux Géant te parleront ensuite.",
+    "",
+    "La ronde de nuit et l'offrande au soleil reviennent chaque jour."
+   ]
+  }
+ ]
+}

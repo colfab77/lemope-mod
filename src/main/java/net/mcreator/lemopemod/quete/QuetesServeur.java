@@ -31,6 +31,8 @@ import net.minecraft.command.Commands;
 import net.minecraft.command.CommandSource;
 
 import net.mcreator.lemopemod.tortue.ReputationTortue;
+import net.mcreator.lemopemod.plante.ClanPiquants;
+import net.mcreator.lemopemod.plante.CactusEntity;
 import net.mcreator.lemopemod.Lemopemodv2ModVariables;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -174,6 +176,8 @@ public final class QuetesServeur {
 		if (!q.rang.isEmpty() && !net.mcreator.lemopemod.guilde.Guilde.peutPrendre(p, q.rang))
 			return false;
 		Lemopemodv2ModVariables.PlayerVariables vars = Lemopemodv2ModVariables.pv(p);
+		if (q.amitiePiquantsMin > -100 && ClanPiquants.amitie(p) < q.amitiePiquantsMin)
+			return false;
 		if (q.tribuRequise && !vars.afiliation_tortue)
 			return false;
 		return vars.nv_tortue >= q.reputationMin;
@@ -375,6 +379,10 @@ public final class QuetesServeur {
 	}
 
 	private static void parler(ServerPlayerEntity p, Entity pnj, String id) {
+		if (pnj instanceof CactusEntity && ClanPiquants.ennemi(p)) {
+			ouvrir(p, pnj, null, INFO, Collections.singletonList("Tu as frappé les nôtres. Apporte de l'eau à nos racines, et nous parlerons."));
+			return;
+		}
 		// 1. objectifs "aller parler a ..."
 		Quete parlee = null;
 		List<String> lignes = new ArrayList<>();
@@ -444,7 +452,8 @@ public final class QuetesServeur {
 		d.putInt("entite", pnj.getEntityId());
 		d.putInt("mode", mode);
 		if (q == null) {
-			d.putString("faction", pnj.getType().getRegistryName() != null && pnj.getType().getRegistryName().getPath().contains("squelet") ? "necromancie" : "tortues");
+			d.putString("faction", pnj.getType().getRegistryName() != null && pnj.getType().getRegistryName().getPath().contains("squelet") ? "necromancie"
+					: pnj instanceof CactusEntity ? "piquants" : "tortues");
 			d.putString("pnjId", idDe(pnj));
 		}
 		d.put("lignes", liste(lignes));
@@ -689,6 +698,8 @@ public final class QuetesServeur {
 			p.giveExperiencePoints(q.xp);
 		if (q.pointsGuilde > 0)
 			net.mcreator.lemopemod.guilde.Guilde.ajouterPoints(p, q.pointsGuilde);
+		if (q.amitiePiquants != 0)
+			ClanPiquants.amitie(p, q.amitiePiquants);
 		if (q.reputation > 0) {
 			if (Lemopemodv2ModVariables.pv(p).afiliation_tortue)
 				ReputationTortue.ajouterPoints(p, q.reputation);

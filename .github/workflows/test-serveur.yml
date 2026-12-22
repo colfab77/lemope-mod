@@ -468,6 +468,12 @@ jobs:
               cmd('loot spawn 66 201 250 loot lemopemodv2:entities/' + p)
           for p in plantes:
               cmd('kill @e[type=lemopemodv2:' + p + ']')
+          # le clan des Piquants : leurs quetes sont lues, et un cactus pose par une structure prend son foyer sur place
+          cmd('quetes liste')
+          cmd('summon lemopemodv2:piquant_guerrier 72 200 250 {Foyer:0L}')
+          time.sleep(1)
+          cmd('data get entity @e[type=lemopemodv2:piquant_guerrier,limit=1] Foyer')
+          cmd('kill @e[type=lemopemodv2:piquant_guerrier]')
           gobelins()
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')

@@ -183,6 +183,12 @@ public final class EssaiEcrans {
 		serveur("tortue_marchand", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "fennec_marchand", 3, 4), TortueCommerce.MARCHAND));
 		serveur("tortue_reine", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "fennec_marchand", 3, 4), TortueCommerce.REINE));
 		serveur("fennec_marchand", (p, w) -> MarchandCommerce.ouvrir(p, (FennecsClasses.Marchand) creature(p, w, "fennec_marchand", 1, 4)));
+		serveur("troc_piquants", (p, w) -> {
+			net.mcreator.lemopemod.plante.ClanPiquants.amitie(p, 12);
+			p.inventory.addItemStackToInventory(new ItemStack(net.minecraft.item.Items.HONEY_BOTTLE, 2));
+			net.mcreator.lemopemod.plante.ClanPiquants.ouvrir(p, (net.mcreator.lemopemod.plante.CactusEntity) creature(p, w, "piquant_chamane", 1, 4));
+		});
+		serveur("dialogue_piquants", (p, w) -> QuetesServeur.parler(p, creature(p, w, "piquant_guerrier", 0, 4)));
 		serveur("tablette", (p, w) -> PreocedureouvertureGUItributtortueProcedure.executeProcedure(deps(p, w, p)));
 		serveur("recompenses", (p, w) -> ProcedureaffichagerecompencetributdestortueProcedure.executeProcedure(deps(p, w, p)));
 		bloc("alambic");

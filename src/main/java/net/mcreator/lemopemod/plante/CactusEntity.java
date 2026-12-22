@@ -13,6 +13,11 @@ import net.minecraftforge.fml.network.NetworkHooks;
 
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
+import net.minecraft.world.IServerWorld;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundEvent;
@@ -28,7 +33,9 @@ import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.monster.ZombieEntity;
 import net.minecraft.entity.monster.AbstractSkeletonEntity;
 import net.minecraft.entity.ai.goal.WaterAvoidingRandomWalkingGoal;
@@ -38,7 +45,9 @@ import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.LookAtGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
@@ -84,6 +93,9 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 	private int elan, recharge, merci;
 	@Nullable
 	private LivingEntity vise;
+	/** Le coin ou il vit, s'il en a un (null : il erre dans le desert). */
+	@Nullable
+	private BlockPos foyer;
 	private Vector3d epines = Vector3d.ZERO;
 
 	public CactusEntity(EntityType<? extends CactusEntity> type, World world, Rang rang) {
@@ -114,6 +126,8 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		this.goalSelector.addGoal(5, new LookAtGoal(this, PlayerEntity.class, 8F));
 		this.goalSelector.addGoal(6, new LookRandomlyGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this, CactusEntity.class).setCallsForHelp());
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, 10, true, false,
+				j -> j instanceof PlayerEntity && ClanPiquants.ennemi((PlayerEntity) j)));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, ZombieEntity.class, true));
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractSkeletonEntity.class, true));
 	}
@@ -132,12 +146,33 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 	public void writeAdditional(CompoundNBT nbt) {
 		super.writeAdditional(nbt);
 		nbt.putInt("Merci", this.merci);
+		if (this.foyer != null)
+			nbt.putLong("Foyer", this.foyer.toLong());
 	}
 
 	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
 		this.merci = nbt.getInt("Merci");
+		if (nbt.contains("Foyer")) {
+			BlockPos f = BlockPos.fromLong(nbt.getLong("Foyer"));
+			// pose avec une structure (ou emmene ailleurs) : son foyer est la ou il se trouve
+			habiter(f.withinDistance(this.getPositionVec(), 48) ? f : this.getPosition());
+		}
+	}
+
+	/** Un cactus pose par un joueur (oeuf, distributeur) ou par une structure reste pres de chez lui : pratique pour peupler un village. */
+	private void habiter(BlockPos p) {
+		this.foyer = p;
+		this.setHomePosAndDistance(p, 20);
+	}
+
+	@Override
+	public ILivingEntityData onInitialSpawn(IServerWorld monde, DifficultyInstance difficulte, SpawnReason raison, @Nullable ILivingEntityData donnees,
+			@Nullable CompoundNBT nbt) {
+		if (raison == SpawnReason.SPAWN_EGG || raison == SpawnReason.DISPENSER || raison == SpawnReason.STRUCTURE)
+			habiter(this.getPosition());
+		return super.onInitialSpawn(monde, difficulte, raison, donnees, nbt);
 	}
 
 	// ------------------------------------------------------------------ combat
@@ -198,6 +233,8 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 	private boolean ennemi(LivingEntity e) {
 		if (e instanceof CactusEntity || !e.isAlive())
 			return false;
+		if (e instanceof PlayerEntity && ClanPiquants.ennemi((PlayerEntity) e))
+			return true;
 		return e == this.vise || e == this.getAttackTarget() || e instanceof ZombieEntity || e instanceof AbstractSkeletonEntity
 				|| e instanceof net.minecraft.entity.MobEntity && ((net.minecraft.entity.MobEntity) e).getAttackTarget() instanceof CactusEntity;
 	}
@@ -217,11 +254,24 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 			if (--this.elan == 0)
 				porter();
 		}
+		if (this.ticksExisted % 20 == 0 && this.getAttackTarget() == null)
+			defendre();
 		if (this.ticksExisted % 60 == 0) {
 			if (this.getAttackTarget() == null)
 				this.heal(1);
 			if (this.rang == Rang.CHAMANE && this.elan == 0)
 				soigner();
+		}
+	}
+
+	/** Un ami du clan se fait attaquer par un monstre : les cactus s'en melent. */
+	private void defendre() {
+		for (PlayerEntity j : this.world.getEntitiesWithinAABB(PlayerEntity.class, this.getBoundingBox().grow(16, 6, 16))) {
+			LivingEntity m = j.getRevengeTarget();
+			if (m instanceof IMob && m.isAlive() && m.getDistanceSq(this) < 400 && ClanPiquants.amitie(j) >= ClanPiquants.AMI) {
+				this.setAttackTarget(m);
+				return;
+			}
 		}
 	}
 
@@ -244,7 +294,9 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		if (source == DamageSource.CACTUS || source == DamageSource.SWEET_BERRY_BUSH || source == DamageSource.FALL && this.rang == Rang.COLOSSE)
 			return false;
 		boolean touche = super.attackEntityFrom(source, degats);
-		Entity qui = source.getImmediateSource();
+		Entity qui = source.getImmediateSource(), auteur = source.getTrueSource();
+		if (touche && !this.world.isRemote && auteur instanceof PlayerEntity && !((PlayerEntity) auteur).abilities.isCreativeMode)
+			ClanPiquants.amitie((PlayerEntity) auteur, this.getHealth() <= 0 ? -6 : -1);
 		// qui s'y frotte s'y pique (mais une arme d'hast ou une fleche ne craint rien)
 		if (touche && !this.world.isRemote && qui instanceof LivingEntity && !(qui instanceof CactusEntity) && qui.getDistanceSq(this) < 9 + this.getWidth() * this.getWidth()
 				&& ((LivingEntity) qui).getHeldItemMainhand().isEmpty())
@@ -258,7 +310,7 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		ItemStack s = joueur.getHeldItem(main);
 		boolean seau = s.getItem() == Items.WATER_BUCKET;
 		if (!seau && !(s.getItem() == Items.POTION && PotionUtils.getPotionFromItem(s) == Potions.WATER) || this.getAttackTarget() == joueur)
-			return super.func_230254_b_(joueur, main);
+			return main == Hand.MAIN_HAND && !joueur.isSneaking() ? accueillir(joueur) : super.func_230254_b_(joueur, main);
 		if (!this.world.isRemote) {
 			if (!joueur.abilities.isCreativeMode)
 				joueur.setHeldItem(main, new ItemStack(seau ? Items.BUCKET : Items.GLASS_BOTTLE));
@@ -268,8 +320,22 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 					this.getWidth() * 0.5, 0.4, this.getWidth() * 0.5, 0);
 			if (this.merci == 0) {
 				this.merci = 6000;
+				ClanPiquants.amitie(joueur, 1);
 				this.entityDropItem(new ItemStack(CADEAUX[this.rand.nextInt(CADEAUX.length)], this.rang == Rang.COLOSSE ? 3 : 1));
 			}
+		}
+		return ActionResultType.func_233537_a_(this.world.isRemote);
+	}
+
+	/** Clic droit sans eau : le chamane ouvre son troc, les autres expliquent comment leur parler. */
+	private ActionResultType accueillir(PlayerEntity joueur) {
+		if (joueur instanceof ServerPlayerEntity) {
+			if (ClanPiquants.ennemi(joueur))
+				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Le clan des Piquants se méfie de toi. Offre-leur de l'eau."), true);
+			else if (this.rang == Rang.CHAMANE)
+				ClanPiquants.ouvrir((ServerPlayerEntity) joueur, this);
+			else
+				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Accroupi + clic droit pour lui parler. Le chamane fait du troc."), true);
 		}
 		return ActionResultType.func_233537_a_(this.world.isRemote);
 	}
