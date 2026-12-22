@@ -24,6 +24,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraft.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.IRangedAttackMob;
@@ -34,6 +35,7 @@ import net.mcreator.lemopemod.rat.RatTribuEntity;
 import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.outils.MeleeSur;
 import net.mcreator.lemopemod.item.CoeurYetiItem;
+import net.mcreator.lemopemod.entity.LouplicornEntity;
 import net.mcreator.lemopemod.entity.GrandyetiEntity;
 
 import javax.annotation.Nullable;
@@ -71,7 +73,7 @@ public abstract class KoboldEntity extends RatTribuEntity {
 	/** Assis sur la selle d'un smilodon. */
 	@Override
 	public double getYOffset() {
-		return this.getRidingEntity() instanceof MontureTribu ? -0.30D : super.getYOffset();
+		return this.getRidingEntity() instanceof MontureTribu || this.getRidingEntity() instanceof LouplicornEntity.CustomEntity ? -0.30D : super.getYOffset();
 	}
 
 	// ------------------------------------------------------------------ camps
@@ -89,6 +91,8 @@ public abstract class KoboldEntity extends RatTribuEntity {
 			return true;
 		if (duClan(e))
 			return clanCommun(this, (RatTribuEntity) e);
+		if (e instanceof LouplicornEntity.CustomEntity && sauvage() && !((LouplicornEntity.CustomEntity) e).isTamed())
+			return true; // leurs montures, et la meute dont elles viennent
 		if (e instanceof RatTribuEntity && sauvage())
 			return false; // les rats, fennecs et felins ne sont pas des leurs
 		return super.memeCamp(e);
@@ -204,6 +208,8 @@ public abstract class KoboldEntity extends RatTribuEntity {
 	private void piloter() {
 		Entity v = this.getRidingEntity();
 		LivingEntity c = this.getAttackTarget();
+		if (v instanceof LouplicornEntity.CustomEntity && c != null && c.isAlive() && ((MobEntity) v).getAttackTarget() == null)
+			((MobEntity) v).setAttackTarget(c); // le loup a corne se dirige seul : ils ont la meme proie
 		if (!(v instanceof MontureTribu) || ((MontureTribu) v).getControllingPassenger() != this || c == null || !c.isAlive())
 			return;
 		MontureTribu b = (MontureTribu) v;
@@ -282,6 +288,8 @@ public abstract class KoboldEntity extends RatTribuEntity {
 
 	/** Fait apparaitre un smilodon selle sous ce kobold (dresseurs, chefs, quelques chasseurs). */
 	protected void monterSmilodon(IServerWorld world, DifficultyInstance difficulty, boolean guerre) {
+		if (!guerre && this.rand.nextInt(3) == 0 && monterLoup(world, difficulty))
+			return;
 		// le smilodon feroce est LA monture du clan ; l'ancien smilodon des glaciers, un oeuf de Paques (1 sur 25)
 		MontureTribu b = (this.rand.nextInt(25) != 0 ? KoboldsClan.smilodonFeroce : KoboldsClan.smilodon).create(world.getWorld());
 		if (b == null)
@@ -291,6 +299,29 @@ public abstract class KoboldEntity extends RatTribuEntity {
 		b.poserSelle(guerre);
 		world.addEntity(b);
 		this.startRiding(b);
+	}
+
+	/** Un sur trois, parmi ceux qui n'ont pas de harnais de guerre, monte un loup a corne. */
+	private boolean monterLoup(IServerWorld world, DifficultyInstance difficulty) {
+		LouplicornEntity.CustomEntity l = (LouplicornEntity.CustomEntity) LouplicornEntity.entity.create(world.getWorld());
+		if (l == null)
+			return false;
+		l.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);
+		l.onInitialSpawn(world, difficulty, SpawnReason.JOCKEY, null, null);
+		world.addEntity(l);
+		return this.startRiding(l);
+	}
+
+	/** Sa monture le suit dans son serment. */
+	@Override
+	public void apprivoiser(PlayerEntity joueur) {
+		super.apprivoiser(joueur);
+		if (this.getRidingEntity() instanceof LouplicornEntity.CustomEntity) {
+			LouplicornEntity.CustomEntity l = (LouplicornEntity.CustomEntity) this.getRidingEntity();
+			l.setTamedBy(joueur);
+			l.setAttackTarget(null);
+			l.enablePersistence();
+		}
 	}
 
 	static boolean apparitionVivante(SpawnReason r) {

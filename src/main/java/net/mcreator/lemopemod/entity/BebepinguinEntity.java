@@ -271,16 +271,16 @@ public class BebepinguinEntity extends Lemopemodv2ModElements.ModElement {
 
 		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
 			if (this.animationprocedure.equals("empty")) {
+				if (this.isInWaterOrBubbleColumn()) {
+					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
+					return PlayState.CONTINUE;
+				}
 				if (event.isMoving()) {
 					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
 					return PlayState.CONTINUE;
 				}
 				if (this.dead) {
 					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
 					return PlayState.CONTINUE;
 				}
 				if (this.isSprinting()) {

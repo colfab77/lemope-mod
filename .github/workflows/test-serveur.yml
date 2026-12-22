@@ -310,6 +310,16 @@ jobs:
           for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix', 'louplicorn', 'volf', 'hippodesable', 'abominotouffea', 'abominotouffeb', 'abominotouffepet']:
               cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Health')
               cmd('kill @e[type=lemopemodv2:' + b + ']')
+          # le pingouin affame doit manger la morue (il n'en reste plus), et le loup sauvage doit porter son cavalier kobold
+          cmd('fill 28 202 28 34 204 34 minecraft:glass')
+          cmd('fill 29 202 29 33 204 33 minecraft:water')
+          cmd('summon minecraft:cod 32 203 32')
+          cmd('summon lemopemodv2:pinguin 30 203 30 {Faim:0}')
+          time.sleep(15)
+          cmd('execute if entity @e[type=minecraft:cod,x=31,y=203,z=31,distance=..8]')
+          cmd('data get entity @e[type=lemopemodv2:pinguin,limit=1] Faim')
+          cmd('kill @e[type=lemopemodv2:pinguin]')
+          cmd('fill 28 202 28 34 204 34 minecraft:air')
           # l'hippo des sables, au calme sur du sable, doit s'enfouir (Enfoui: 1b), puis jaillir quand on le frappe
           cmd('fill 24 200 24 36 200 36 minecraft:sandstone')
           cmd('fill 24 201 24 36 201 36 minecraft:sand')

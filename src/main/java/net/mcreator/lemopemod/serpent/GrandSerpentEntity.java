@@ -1,5 +1,7 @@
 package net.mcreator.lemopemod.serpent;
 
+import net.mcreator.lemopemod.Lemopemodv2ModElements;
+import net.minecraft.util.ResourceLocation;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
@@ -356,8 +358,8 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 			PlayerEntity j = this.world.getClosestPlayer(this.getPosX(), this.getPosY(), this.getPosZ(), 11, true);
 			menace = j != null && this.canEntityBeSeen(j);
 			if (menace) {
-				if (this.ticksExisted % 30 == 0 && this.espece == Espece.SONNETTE)
-					this.playSound(SoundEvents.BLOCK_BAMBOO_HIT, 1.6F, 1.9F);
+				if (this.ticksExisted % 40 == 0 && this.espece == Espece.SONNETTE)
+					this.playSound(Lemopemodv2ModElements.sounds.get(new ResourceLocation("lemopemodv2", "sonnette_serpent")), 1.4F, 0.9F);
 				this.patience = this.getDistance(j) < 5 + this.getWidth() / 2 ? this.patience + 10 : Math.max(0, this.patience - 5);
 				if (this.patience > 80) {
 					this.patience = 0;

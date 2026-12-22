@@ -77,6 +77,11 @@ public class AraigneeMonture extends MontureBete {
 	}
 
 	@Override
+	protected String texteNaissance() {
+		return "Ton araignée est née ! Donne-lui de la viande : elle grandira plus vite.";
+	}
+
+	@Override
 	protected String texteAdulte() {
 		return "Ton araignée est adulte ! Pose-lui une selle : montée, elle grimpe aux murs.";
 	}

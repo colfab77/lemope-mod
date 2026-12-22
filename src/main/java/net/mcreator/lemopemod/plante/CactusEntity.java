@@ -9,6 +9,7 @@ import software.bernie.geckolib3.core.builder.AnimationBuilder;
 import software.bernie.geckolib3.core.PlayState;
 import software.bernie.geckolib3.core.IAnimatable;
 
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.fml.network.NetworkHooks;
 
 import net.minecraft.world.server.ServerWorld;
@@ -22,6 +23,7 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.Hand;
+import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.potion.Potions;
@@ -38,9 +40,12 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.monster.ZombieEntity;
 import net.minecraft.entity.monster.AbstractSkeletonEntity;
+import net.minecraft.entity.ai.attributes.ModifiableAttributeInstance;
+import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.goal.WaterAvoidingRandomWalkingGoal;
 import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.goal.RangedAttackGoal;
+import net.minecraft.entity.ai.goal.PrioritizedGoal;
 import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.LookAtGoal;
@@ -65,8 +70,8 @@ import javax.annotation.Nullable;
  */
 public class CactusEntity extends CreatureEntity implements IAnimatable, IRangedAttackMob {
 	public enum Rang {
-		COLOSSE("colosse_saguaro", 2.4F, 5.4F, 180, 14, 0.18, 8), GUERRIER("piquant_guerrier", 1.0F, 1.4F, 34, 6, 0.3, 4), CHAMANE("piquant_chamane", 1.0F, 2.3F,
-				40, 6, 0.27, 2);
+		COLOSSE("colosse_saguaro", 2.4F, 5.4F, 400, 18, 0.18, 10), GUERRIER("piquant_guerrier", 1.0F, 1.4F, 80, 9, 0.3, 8), CHAMANE("piquant_chamane", 1.0F, 2.3F,
+				90, 9, 0.27, 6);
 
 		public final String nom;
 		public final float largeur, hauteur;
@@ -83,6 +88,8 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		}
 	}
 
+	/** Ticks entre deux cadeaux contre de l'eau (3 minutes). */
+	private static final int MERCI = 3600;
 	private static final byte COUP = 70, SOIN = 71;
 	private static final Item[] CADEAUX = {Items.CACTUS, Items.PINK_DYE, Items.SWEET_BERRIES, Items.GOLD_NUGGET, Items.HONEY_BOTTLE};
 
@@ -153,7 +160,15 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
-		this.merci = nbt.getInt("Merci");
+		this.merci = Math.min(MERCI, nbt.getInt("Merci"));
+		// les cactus nes avant l'augmentation de leur vie la recoivent aussi
+		ModifiableAttributeInstance max = this.getAttribute(Attributes.MAX_HEALTH);
+		if (max.getBaseValue() < this.rang.vie) {
+			float part = this.getHealth() / this.getMaxHealth();
+			max.setBaseValue(this.rang.vie);
+			this.setHealth(part * this.getMaxHealth());
+			this.getAttribute(Attributes.ARMOR).setBaseValue(this.rang.armure);
+		}
 		if (nbt.contains("Foyer"))
 			habiter(BlockPos.fromLong(nbt.getLong("Foyer")));
 	}
@@ -297,10 +312,13 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		Entity qui = source.getImmediateSource(), auteur = source.getTrueSource();
 		if (touche && !this.world.isRemote && auteur instanceof PlayerEntity && !((PlayerEntity) auteur).abilities.isCreativeMode)
 			ClanPiquants.amitie((PlayerEntity) auteur, this.getHealth() <= 0 ? -6 : -1);
-		// qui s'y frotte s'y pique (mais une arme d'hast ou une fleche ne craint rien)
-		if (touche && !this.world.isRemote && qui instanceof LivingEntity && !(qui instanceof CactusEntity) && qui.getDistanceSq(this) < 9 + this.getWidth() * this.getWidth()
-				&& ((LivingEntity) qui).getHeldItemMainhand().isEmpty())
-			qui.attackEntityFrom(DamageSource.CACTUS, 2);
+		// qui s'y frotte s'y pique : 40 % du coup revient a l'attaquant, a travers son armure (pas pour une fleche, ni pour un renvoi d'epines)
+		if (touche && !this.world.isRemote && qui instanceof LivingEntity && !(qui instanceof CactusEntity)
+				&& !(source instanceof EntityDamageSource && ((EntityDamageSource) source).getIsThornsDamage())) {
+			DamageSource piquants = new EntityDamageSource("thorns", this).setIsThornsDamage().setDamageBypassesArmor();
+			if (qui.attackEntityFrom(piquants, Math.max(2, Math.min(12, degats * 0.4F))))
+				this.playSound(SoundEvents.ENCHANT_THORNS_HIT, 0.6F, 1.2F);
+		}
 		return touche;
 	}
 
@@ -309,22 +327,54 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 	public ActionResultType func_230254_b_(PlayerEntity joueur, Hand main) {
 		ItemStack s = joueur.getHeldItem(main);
 		boolean seau = s.getItem() == Items.WATER_BUCKET;
-		if (!seau && !(s.getItem() == Items.POTION && PotionUtils.getPotionFromItem(s) == Potions.WATER) || this.getAttackTarget() == joueur)
+		if (!seau && !(s.getItem() == Items.POTION && PotionUtils.getPotionFromItem(s) == Potions.WATER))
 			return main == Hand.MAIN_HAND && !joueur.isSneaking() ? accueillir(joueur) : super.func_230254_b_(joueur, main);
 		if (!this.world.isRemote) {
-			if (!joueur.abilities.isCreativeMode)
-				joueur.setHeldItem(main, new ItemStack(seau ? Items.BUCKET : Items.GLASS_BOTTLE));
+			boolean fache = ClanPiquants.ennemi(joueur) || this.getAttackTarget() == joueur || ClanPiquants.amitie(joueur) < 0;
+			if (!fache && this.merci > 0 && this.getHealth() >= this.getMaxHealth()) {
+				// il n'a plus soif : on ne gaspille pas l'eau, et on dit quand revenir
+				int s2 = this.merci / 20 + 1;
+				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Il n'a plus soif. Prochain cadeau dans "
+						+ (s2 >= 60 ? (s2 + 59) / 60 + " min." : s2 + " s.")), true);
+				return ActionResultType.CONSUME;
+			}
+			if (!joueur.abilities.isCreativeMode) {
+				s.shrink(1);
+				ItemHandlerHelper.giveItemToPlayer(joueur, new ItemStack(seau ? Items.BUCKET : Items.GLASS_BOTTLE));
+			}
 			this.playSound(SoundEvents.ENTITY_GENERIC_DRINK, 1F, 0.7F);
 			this.heal(10);
 			((ServerWorld) this.world).spawnParticle(ParticleTypes.HAPPY_VILLAGER, this.getPosX(), this.getPosY() + this.getHeight() * 0.8, this.getPosZ(), 10,
 					this.getWidth() * 0.5, 0.4, this.getWidth() * 0.5, 0);
-			if (this.merci == 0) {
-				this.merci = 6000;
+			if (fache) {
+				pardonner(joueur, seau ? 5 : 2);
+			} else if (this.merci == 0) {
+				this.merci = MERCI;
 				ClanPiquants.amitie(joueur, 1);
 				this.entityDropItem(new ItemStack(CADEAUX[this.rand.nextInt(CADEAUX.length)], this.rang == Rang.COLOSSE ? 3 : 1));
 			}
 		}
 		return ActionResultType.func_233537_a_(this.world.isRemote);
+	}
+
+	/** L'eau offerte apres une dispute : chaque gorgee compte, sans attente, jusqu'a la paix ; alors tous les cactus autour se calment. */
+	private void pardonner(PlayerEntity joueur, int gain) {
+		int a = ClanPiquants.amitie(joueur);
+		if (a < 0)
+			ClanPiquants.amitie(joueur, Math.min(gain, -a));
+		a = ClanPiquants.amitie(joueur);
+		if (ClanPiquants.ennemi(joueur)) {
+			joueur.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Il boit, encore méfiant. Amitié : " + a + " (paix à " + (ClanPiquants.ENNEMI + 1) + ")"), true);
+			return;
+		}
+		for (CactusEntity c : this.world.getEntitiesWithinAABB(CactusEntity.class, this.getBoundingBox().grow(32, 12, 32)))
+			if (c.getAttackTarget() == joueur || c.getRevengeTarget() == joueur) {
+				c.targetSelector.getRunningGoals().forEach(PrioritizedGoal::resetTask); // sinon le but en cours reprend sa cible
+				c.setAttackTarget(null);
+				c.setRevengeTarget(null);
+				c.elan = 0;
+			}
+		joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Le clan te pardonne." + (a < 0 ? " Amitié : " + a : "")), true);
 	}
 
 	/** Clic droit sans eau : le chamane ouvre son troc, les autres expliquent comment leur parler. */

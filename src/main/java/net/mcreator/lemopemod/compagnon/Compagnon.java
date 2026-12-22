@@ -550,10 +550,18 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	}
 
 	// ====================================================================== cerveau
+	private Cerveau cerveau;
+
+	/** Elle a un chantier en cours (zone a finir) : les monstres de passage ne la distraient pas. */
+	boolean engageeAuTravail() {
+		return this.cerveau != null && this.cerveau.auTravail();
+	}
+
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new SwimGoal(this));
-		this.goalSelector.addGoal(1, new Cerveau(this));
+		this.cerveau = new Cerveau(this);
+		this.goalSelector.addGoal(1, this.cerveau);
 		this.goalSelector.addGoal(2, new OpenDoorGoal(this, true));
 	}
 
@@ -839,6 +847,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return isPassenger() ? -0.45 : super.getYOffset();
 	}
 
+	private int horsSelle;
+
 	/** Le maitre part sur une monture : elle se replie (invisible, intouchable) et le suit ; elle revient quand il descend. */
 	private void voyage(LivingEntity maitre) {
 		boolean doit = maitre != null && maitre.isPassenger() && !isPassenger() && (enVoyage() || getDistanceSq(maitre) > 8 * 8);
@@ -858,7 +868,9 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			}
 			setPosition(maitre.getPosX(), maitre.getPosY(), maitre.getPosZ());
 			setMotion(Vector3d.ZERO);
-			if (!maitre.isPassenger() && maitre.isOnGround()) {
+			this.horsSelle = maitre.isPassenger() ? 0 : this.horsSelle + 1;
+			// descendu dans l'eau, en vol plane ou en creatif : elle revient quand meme apres 2 secondes
+			if (!maitre.isPassenger() && (maitre.isOnGround() || this.horsSelle > 40)) {
 				Vector3d v = maitre.getLookVec();
 				finVoyage(maitre.getPosX() - v.x * 1.5, maitre.getPosY(), maitre.getPosZ() - v.z * 1.5);
 			}
@@ -878,7 +890,28 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	/** Range un objet dans le sac ; ce qui ne rentre pas tombe par terre (si jeter) ou est rendu. */
 	public ItemStack ranger(ItemStack st, boolean jeter) {
 		int avant = st.getCount();
-		ItemStack reste = this.sac.addItem(st);
+		// le butin va dans le sac, hors de sa reserve (sauf pour completer une pile deja dans la reserve)
+		for (int i = 0; i < RESERVE && !st.isEmpty(); i++) {
+			ItemStack r = this.sac.getStackInSlot(i);
+			if (!r.isEmpty() && ItemStack.areItemsEqual(r, st) && ItemStack.areItemStackTagsEqual(r, st) && r.getCount() < r.getMaxStackSize()) {
+				int n = Math.min(st.getCount(), r.getMaxStackSize() - r.getCount());
+				r.grow(n);
+				st.shrink(n);
+			}
+		}
+		for (int i = RESERVE; i < this.sac.getSizeInventory() && !st.isEmpty(); i++) {
+			ItemStack r = this.sac.getStackInSlot(i);
+			if (r.isEmpty()) {
+				this.sac.setInventorySlotContents(i, st.copy());
+				st.setCount(0);
+			} else if (ItemStack.areItemsEqual(r, st) && ItemStack.areItemStackTagsEqual(r, st) && r.getCount() < r.getMaxStackSize()) {
+				int n = Math.min(st.getCount(), r.getMaxStackSize() - r.getCount());
+				r.grow(n);
+				st.shrink(n);
+			}
+		}
+		this.sac.markDirty();
+		ItemStack reste = st;
 		if (reste.getCount() != avant)
 			this.butinNeuf = true;
 		if (jeter && !reste.isEmpty()) {
@@ -900,18 +933,28 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 
 	public float remplissage() {
 		int n = 0;
-		for (int i = 0; i < this.sac.getSizeInventory(); i++)
+		for (int i = RESERVE; i < this.sac.getSizeInventory(); i++)
 			if (!this.sac.getStackInSlot(i).isEmpty())
 				n++;
-		return n / (float) this.sac.getSizeInventory();
+		return n / (float) (this.sac.getSizeInventory() - RESERVE);
 	}
 
 	public boolean sacPlein() {
 		return remplissage() >= 1F;
 	}
 
+	/**
+	 * Sa reserve (retour du 22 decembre : « quand je lui donne des outils, elle me les rend ») : la premiere ligne du
+	 * sac (9 cases) est a elle. Ce que tu y mets (outils, torches, blocs...) n'est jamais rendu ni range au coffre.
+	 */
+	public static final int RESERVE = 9;
+
+	public static boolean dansReserve(int slot) {
+		return slot < RESERVE;
+	}
+
 	private void rendreButin(PlayerEntity p) {
-		for (int i = 0; i < this.sac.getSizeInventory(); i++) {
+		for (int i = RESERVE; i < this.sac.getSizeInventory(); i++) {
 			ItemStack st = this.sac.getStackInSlot(i);
 			if (!st.isEmpty() && p.inventory.addItemStackToInventory(st))
 				this.sac.setInventorySlotContents(i, ItemStack.EMPTY);
@@ -1004,6 +1047,23 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public void applyEntityCollision(Entity e) {
 		if (!inerte() && !enVoyage())
 			super.applyEntityCollision(e);
+	}
+
+	/**
+	 * Retour du 22 decembre : « une entite invisible et intuable me pousse ». Repliee (voyage), elle suit le maitre a sa
+	 * place exacte ; cote client, son propre tick la faisait encore pousser le joueur. Repliee ou a genoux : aucune
+	 * collision, dans un sens comme dans l'autre.
+	 */
+	@Override
+	protected void collideWithNearbyEntities() {
+		if (!inerte() && !enVoyage())
+			super.collideWithNearbyEntities();
+	}
+
+	@Override
+	protected void collideWithEntity(Entity e) {
+		if (!inerte() && !enVoyage())
+			super.collideWithEntity(e);
 	}
 
 	@Override
@@ -1149,7 +1209,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			case SAC :
 				this.butinNeuf = false;
 				joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> new ChestContainer(ContainerType.GENERIC_9X3, id, inv, this.sac, 3),
-						new StringTextComponent("Sac de " + nom())));
+						new StringTextComponent("Sac de " + nom() + " (1re ligne : sa réserve, elle la garde)")));
 				this.world.playSound(null, getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, SoundCategory.NEUTRAL, 0.8F, 1.2F);
 				dire("sac");
 				break;
@@ -1304,12 +1364,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				break;
 			}
 		}
-		if (!enCombat && this.ticksExisted >= this.prochainFilon && getDistanceSq(maitre) < 24 * 24) {
+		// minerais : seulement sous terre (grotte, mine), a 6 blocs, comme un mineur attentif (retour : « un peu triche »)
+		if (!enCombat && this.ticksExisted >= this.prochainFilon && getDistanceSq(maitre) < 24 * 24
+				&& !this.world.canSeeSky(maitre.getPosition().up()) && !this.world.canSeeSky(getPosition().up())) {
 			this.prochainFilon = this.ticksExisted + 60;
 			BlockPos centre = getPosition();
 			BlockPos meilleur = null;
 			int valeurMax = 0;
-			for (BlockPos p : BlockPos.getAllInBoxMutable(centre.add(-8, -6, -8), centre.add(8, 4, 8))) {
+			for (BlockPos p : BlockPos.getAllInBoxMutable(centre.add(-6, -4, -6), centre.add(6, 3, 6))) {
 				BlockState b = this.world.getBlockState(p);
 				int v = valeurFilon(b);
 				if (v > valeurMax && !this.filonsVus.contains(p.toLong())) {

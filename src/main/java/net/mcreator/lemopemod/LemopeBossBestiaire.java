@@ -21,6 +21,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 import net.minecraft.block.Blocks;
 
+import net.mcreator.lemopemod.entity.LouplicornEntity;
 import net.mcreator.lemopemod.bestiaire.BeteBossEntity;
 
 import java.util.function.Consumer;
@@ -77,6 +78,10 @@ public class LemopeBossBestiaire {
 					effet(p, Effects.WEAKNESS, 120, 0);
 			});
 			renforts(e, c, sw, "lemopemodv2:louplicorn", p2 ? 2 : 1, 3);
+			// les loups sauvages des environs accourent aussi
+			for (LouplicornEntity.CustomEntity l : sw.getEntitiesWithinAABB(LouplicornEntity.CustomEntity.class, e.getBoundingBox().grow(32, 12, 32),
+					x -> x.isAlive() && !x.isTamed() && !x.isBeingRidden()))
+				l.setAttackTarget(c);
 			return 100;
 		}
 		if (dist <= 7) {
@@ -519,6 +524,8 @@ public class LemopeBossBestiaire {
 				if (m == null)
 					return;
 				m.setLocationAndAngles(x, y, z, e.rotationYaw, 0);
+				if (m instanceof LouplicornEntity.CustomEntity)
+					m.getPersistentData().putBoolean(LouplicornEntity.CustomEntity.DE_FENRIR, true);
 				sw.addEntity(m);
 				sw.spawnParticle(ParticleTypes.CLOUD, x, y + 0.5, z, 12, 0.4, 0.5, 0.4, 0.02);
 				if (m instanceof MobEntity && c.isAlive())

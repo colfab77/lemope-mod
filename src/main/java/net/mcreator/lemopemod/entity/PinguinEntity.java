@@ -19,6 +19,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.world.BiomeLoadingEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
@@ -37,18 +39,12 @@ import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.passive.fish.TropicalFishEntity;
-import net.minecraft.entity.passive.fish.SalmonEntity;
-import net.minecraft.entity.passive.fish.CodEntity;
 import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraft.entity.ai.goal.TemptGoal;
-import net.minecraft.entity.ai.goal.RandomWalkingGoal;
+import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.goal.RandomSwimmingGoal;
-import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
-import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.LookAtGoal;
-import net.minecraft.entity.ai.goal.FollowMobGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.SpawnReason;
@@ -65,6 +61,7 @@ import net.minecraft.entity.CreatureAttribute;
 import net.mcreator.lemopemod.procedures.PinguinQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
 import net.mcreator.lemopemod.procedures.PinguinLorsDeLapparitionInitialeDeLentiteProcedure;
 import net.mcreator.lemopemod.procedures.PinguinChaqueMiseAJourDeTickDeLentiteProcedure;
+import net.mcreator.lemopemod.nord.PecheEtCadeaux;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
@@ -138,6 +135,7 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 		public String animationprocedure = "empty";
 		private boolean swinging;
 		private long lastSwing;
+		private PecheEtCadeaux vie;
 
 		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
 			this(entity, world);
@@ -158,6 +156,31 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 		public void livingTick() {
 			super.livingTick();
 			this.updateArmSwingProgress();
+			if (!this.world.isRemote() && this.vie != null)
+				this.vie.compter();
+		}
+
+		@Override
+		public void writeAdditional(CompoundNBT nbt) {
+			super.writeAdditional(nbt);
+			if (this.vie != null)
+				this.vie.ecrire(nbt);
+		}
+
+		@Override
+		public void readAdditional(CompoundNBT nbt) {
+			super.readAdditional(nbt);
+			if (this.vie != null)
+				this.vie.lire(nbt);
+		}
+
+		@Override
+		@OnlyIn(Dist.CLIENT)
+		public void handleStatusUpdate(byte id) {
+			if (id == PecheEtCadeaux.MANGE)
+				this.animationprocedure = "mange";
+			else
+				super.handleStatusUpdate(id);
 		}
 
 		@Override
@@ -168,23 +191,13 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 		@Override
 		protected void registerGoals() {
 			super.registerGoals();
-			this.goalSelector.addGoal(1, new RandomWalkingGoal(this, 1));
-			this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 1.5, 40));
-			this.goalSelector.addGoal(3, new FollowMobGoal(this, (float) 1, 10, 5));
-			this.goalSelector.addGoal(4, new LookAtGoal(this, BebepinguinEntity.CustomEntity.class, (float) 6));
-			this.goalSelector.addGoal(5, new LookRandomlyGoal(this));
-			this.goalSelector.addGoal(6, new TemptGoal(this, 1, Ingredient.fromItems(Items.COD), false));
-			this.goalSelector.addGoal(7, new TemptGoal(this, 1, Ingredient.fromItems(Items.SALMON), false));
-			this.goalSelector.addGoal(8, new TemptGoal(this, 1, Ingredient.fromItems(Items.TROPICAL_FISH), false));
-			this.goalSelector.addGoal(9, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, false) {
-				@Override
-				protected double getAttackReachSqr(LivingEntity entity) {
-					return (double) (4.0 + entity.getWidth() * entity.getWidth());
-				}
-			});
-			this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, TropicalFishEntity.class, false, false));
-			this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, SalmonEntity.class, false, false));
-			this.targetSelector.addGoal(12, new NearestAttackableTargetGoal(this, CodEntity.class, false, false));
+			this.goalSelector.addGoal(1, this.vie = new PecheEtCadeaux(this));
+			this.goalSelector.addGoal(2, new SwimGoal(this));
+			this.goalSelector.addGoal(3, new TemptGoal(this, 1, Ingredient.fromItems(Items.COD, Items.SALMON, Items.TROPICAL_FISH), false));
+			this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.2, 60));
+			this.goalSelector.addGoal(5, new LookAtGoal(this, PlayerEntity.class, (float) 8));
+			this.goalSelector.addGoal(6, new LookAtGoal(this, BebepinguinEntity.CustomEntity.class, (float) 6));
+			this.goalSelector.addGoal(7, new LookRandomlyGoal(this));
 		}
 
 		@Override
@@ -242,6 +255,9 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 			ItemStack itemstack = sourceentity.getHeldItem(hand);
 			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
 			super.func_230254_b_(sourceentity, hand);
+			Item donne = sourceentity.getHeldItemMainhand().getItem();
+			if (!this.world.isRemote() && (donne == Items.COD || donne == Items.SALMON || donne == Items.TROPICAL_FISH))
+				this.vie.nourri(sourceentity);
 			double x = this.getPosX();
 			double y = this.getPosY();
 			double z = this.getPosZ();
@@ -269,16 +285,16 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 
 		private <E extends IAnimatable> PlayState movementPredicate(AnimationEvent<E> event) {
 			if (this.animationprocedure.equals("empty")) {
+				if (this.isInWaterOrBubbleColumn()) {
+					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
+					return PlayState.CONTINUE;
+				}
 				if (event.isMoving()) {
 					event.getController().setAnimation(new AnimationBuilder().addAnimation("walk", EDefaultLoopTypes.LOOP));
 					return PlayState.CONTINUE;
 				}
 				if (this.dead) {
 					event.getController().setAnimation(new AnimationBuilder().addAnimation("death", EDefaultLoopTypes.PLAY_ONCE));
-					return PlayState.CONTINUE;
-				}
-				if (this.isInWaterOrBubbleColumn()) {
-					event.getController().setAnimation(new AnimationBuilder().addAnimation("swim", EDefaultLoopTypes.LOOP));
 					return PlayState.CONTINUE;
 				}
 				if (this.isSprinting()) {

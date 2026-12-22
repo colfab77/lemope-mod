@@ -116,5 +116,15 @@
     "sounds": [
       "lemopemodv2:chouette_cri"
     ]
+  },
+  "sonnette_serpent": {
+    "category": "hostile",
+    "subtitle": "subtitles.lemopemodv2.sonnette_serpent",
+    "sounds": [
+      {
+        "name": "lemopemodv2:sonnette_serpent",
+        "stream": false
+      }
+    ]
   }
 }

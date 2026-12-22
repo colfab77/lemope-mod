@@ -2066,6 +2066,8 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - **Le Kraken**, boss de 900 PV : fouet, étreinte (20 dégâts pour qu'il lâche), encre, et tourbillon sous la moitié de sa vie. Il coule les barques.
   Il ne quitte pas sa fosse, n'attaque que ceux qui sont dans l'eau ou en barque, et un kraken vaincu ne revient jamais dans la même fosse.
   Butin : cœur de la mer, trident, orichalque, diamants, nautiles, encre, prismarine.
+- **Il nage vraiment** (retour de test) : des rondes au fond quand il est seul ; en combat il frappe trois fois, replonge et tourne autour de toi.
+  Trop frappé de près, il crache son encre, te repousse et s'enfuit. Sa zone touchable a la taille de son corps, et ses coups bousculent aussi ta monture.
 - L'océan n'apparaît que dans les zones de la dimension qui ne sont pas encore explorées.
 
 ## Le peuple des pandas et le grand tigre blanc (22 décembre)
@@ -2294,6 +2296,25 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Grands serpents** : zone touchable à la taille du modèle. Un sauvage vaincu laisse un œuf ; le petit grandit (20 minutes, moins avec de
   la viande), suit et défend son maître, attend sur ordre (clic main vide).
 
+## Bêtes du Grand Nord, hippo, loups et œufs (retour de test du 22 décembre)
+- **Pingouin** : il nage enfin sur le ventre, bec en avant (l'animation basculait à l'envers ; corrigé aussi pour l'attaque et le repas, et
+  pour le bébé). Il plonge vraiment pour pêcher et mange sa prise. Avant, la balade passait toujours avant la chasse.
+  Nourri de poisson, il adopte le joueur : toutes les 3 à 6 minutes, il lui rapporte dans son bec un poisson, un caillou ou un trésor de
+  la mer (`loot_tables/gameplay/cadeau_pinguin.json`).
+- **Hippo des sables** : il vire lentement et s'arrête face à sa proie, au lieu de tourner dans tous les sens.
+- **Loup à corne** : une condition inversée n'attaquait les joueurs que s'il était apprivoisé, et se promener passait avant se battre.
+  Sauvage, il attaque à vue ; un poisson tendu le calme. Les loups appelés par Fenrir se battent à ses côtés, ceux des environs accourent.
+- **Kobolds** : une monture sur trois (hors harnais de guerre) est un loup à corne.
+- **Œuf de la Matriarche et cœurs de golem** : le message dit clairement que la nourriture ne sert qu'après la naissance, et dans combien de temps.
+- **Peuple serpent** et grand serpent à sonnette : vrai bruit de sonnette de crotale (`outils/egypte/sonnette_son.py`).
+
+## Retours sur les Piquants (22 décembre)
+- **Se faire pardonner** : un cactus en colère accepte enfin l'eau. Chaque fiole rend 2 points d'amitié et chaque seau 5, sans attente ; une fois pardonné, tous les cactus autour se calment.
+- **Plus solides** : colosse 400 PV (avant 180), guerrier 80 (34), chamane 90 (40), avec plus d'armure et de dégâts. Les cactus déjà nés en profitent aussi.
+- **Épines** : 40 % d'un coup au corps à corps revient à l'attaquant, à travers son armure. Les flèches ne craignent rien.
+- **Cadeau** : toutes les 3 minutes pour chaque cactus ; s'il n'a plus soif, il te laisse ton eau et dit quand revenir.
+- **Colosse saguaro** plus fréquent, y compris dans les terres déjà explorées (jamais deux à moins de 80 blocs).
+
 ## Puissance des boss et ordre du voyage (retour de test du 22 décembre)
 - **Cinq étapes** : tortues, Valse Macabre, neiges, déserts, légendes. L'ordre se change en échangeant deux lignes de `equilibre/Etape.java` ;
   tous les chiffres sont dans `equilibre/Puissance.java`.
@@ -2318,3 +2339,14 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Plantes carnivores et Colosse saguaro** : en cherchant un sol plat, ils regardaient parfois le morceau de terrain voisin, pas encore
   créé, et le jeu plantait. Ils ne regardent plus que le leur.
 - **Nouvel essai automatique** « terrain » : un vrai serveur crée du terrain dans tous les biomes de la dimension.
+
+## Aetheria : retours du 22 décembre
+
+- **Entité invisible qui pousse** : c'était bien elle, repliée pendant que tu étais sur une monture. Repliée, elle ne
+  pousse plus personne, et elle revient même si tu descends dans l'eau ou en vol (2 secondes au plus).
+- **Une tâche passe avant les monstres** : avec une tâche (bois, mine, coffre à remplir) ou un chantier en cours, elle
+  ne part plus attaquer les monstres qui passent. Elle ne lâche son travail que pour ce qui l'attaque, ce qui t'attaque,
+  un monstre à moins de 4 blocs, ou une cible que tu lui montres au Ligavox.
+- **Sa réserve** : la première ligne de son sac (9 cases) est à elle. Outils, torches, blocs que tu y mets ne sont
+  jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
+- **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.

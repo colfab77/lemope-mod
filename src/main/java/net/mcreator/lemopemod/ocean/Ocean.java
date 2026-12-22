@@ -63,7 +63,7 @@ public class Ocean extends Lemopemodv2ModElements.ModElement {
 	public static final ResourceLocation LAGON = new ResourceLocation("lemopemodv2", "lagon_sirenes"), FOSSE = new ResourceLocation("lemopemodv2", "fosse_kraken");
 	public static final EntityType<SireneEntity> sirene_chanteuse = type("sirene_chanteuse", SireneEntity::new, EntityClassification.WATER_CREATURE, 0.9F, 2.6F);
 	public static final EntityType<SireneEntity> sirene_gardienne = type("sirene_gardienne", SireneEntity::new, EntityClassification.WATER_CREATURE, 0.9F, 2.6F);
-	public static final EntityType<KrakenEntity> kraken = type("kraken", KrakenEntity::new, EntityClassification.MONSTER, 5.5F, 13F);
+	public static final EntityType<KrakenEntity> kraken = type("kraken", KrakenEntity::new, EntityClassification.MONSTER, 7F, 19F);
 
 	private static ConfiguredFeature<?, ?> pics;
 	private static Biome lagon, fosse;
