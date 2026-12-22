@@ -22,11 +22,17 @@ OEUFS = [
     ('lumiere', 'Œuf de Dragon de Lumière', 0xF4F0E4, 0xEEBA42),
     ('fleur', 'Œuf de Dragon Fleur', 0x4E8030, 0xD6286E),
     ('tarasque', 'Œuf de Tarasque', 0x7E2622, 0xC8983E),
+    ('nuit', 'Œuf de Petit Dragon Nocturne', 0x14142A, 0xB0CEFF),
+    ('long', "Œuf de Dragon Long d'Orient", 0x184A8E, 0xF0B040),
+    ('lent', 'Œuf de Petit Dragon Lent', 0x526A7C, 0xB0683A),
+    ('phenix', 'Œuf de Phénix', 0x96181F, 0xFFCE56),
+    ('dragonnet', "Œuf de Dragonnet d'épaule", 0x703EA4, 0x40AABE),
+    ('cocatrix', 'Œuf de Cocatrix', 0xC87A22, 0x3E7A4A),
 ]
 NOMS_MOBS = {'feu': 'Dragon de Feu', 'glace': 'Dragon de Glace', 'acier': "Dragon d'Acier", 'jungle': 'Dragon de la Jungle',
              'sable': 'Dragon des Dunes', 'eau': "Dragon d'Eau", 'vouivre': 'Vouivre', 'wyverne': "Wyverne d'orage",
              'dore': 'Dragon de Sable', 'simoun': 'Simoun', 'terre': 'Dragon de Terre', 'lumiere': 'Dragon de Lumière',
-             'fleur': 'Dragon Fleur'}
+             'fleur': 'Dragon Fleur', 'nuit': 'Petit Dragon Nocturne', 'long': "Dragon Long d'Orient", 'lent': 'Petit Dragon Lent', 'phenix': 'Phénix'}
 
 
 def rgb(c):

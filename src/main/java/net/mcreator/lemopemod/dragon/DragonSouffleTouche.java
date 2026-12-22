@@ -56,6 +56,12 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(4));
 			return;
 		}
+		// a pied, un dragonnet sur l'epaule : la meme touche le fait redescendre
+		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && capacite != null
+				&& event.getKey() == capacite.getKey().getKeyCode() && net.mcreator.lemopemod.legendes.Dragonnet.surEpauleDe(mc.player) != null) {
+			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(5));
+			return;
+		}
 		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == touche.getKey().getKeyCode()) {
 			if (mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture
 					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire)
@@ -84,7 +90,7 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public static class Souffle {
-		final int type; // 0 morsure, 1 souffle, 2 s'envole, 3 se pose, 4 capacite, 9 pouvoir du papillon
+		final int type; // 0 morsure, 1 souffle, 2 s'envole, 3 se pose, 4 capacite, 5 le dragonnet descend de l'epaule, 9 pouvoir du papillon
 
 		public Souffle(int type) {
 			this.type = type;
@@ -104,6 +110,12 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 				ServerPlayerEntity p = c.getSender();
 				if (m.type == 9 && p != null && p.getRidingEntity() instanceof net.minecraft.entity.LivingEntity) {
 					PapillonPouvoirs.pouvoir(p, (net.minecraft.entity.LivingEntity) p.getRidingEntity());
+					return;
+				}
+				if (m.type == 5) {
+					net.mcreator.lemopemod.legendes.Dragonnet petit = p == null ? null : net.mcreator.lemopemod.legendes.Dragonnet.surEpauleDe(p);
+					if (petit != null)
+						petit.descendre();
 					return;
 				}
 				if (p != null && p.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire) {

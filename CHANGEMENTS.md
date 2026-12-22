@@ -2027,3 +2027,21 @@ vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
 - **Plan du champ** et **marché des tortues** : plus compacts, le titre n'est plus coupé.
 - Textes qui se chevauchaient corrigés (alambic, marchand fennec), offres trop chères plus lisibles.
 - **Journal de quêtes** : les onglets ne cachent plus le titre de la quête, et les récompenses se lisent sur fond clair.
+
+## Six nouvelles créatures à apprivoiser (22 décembre)
+
+Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en créatif, leurs œufs d'apparition sont dans l'onglet Dragons.
+
+- **Petit Dragon Nocturne** (bambous, sanctuaire verdoyant, lac de désolation, la nuit seulement) : dort le jour, très rapide en vol, surtout la nuit.
+  Souffle d'étoiles qui aveugle. V : *Voile de nuit*, invisibles tous les deux. Mange membrane de fantôme, chorus, lapin, baies.
+- **Dragon Long d'Orient** (royaume du Dieu Dragon, bambous) : nage dans le ciel, jet d'eau et de foudre. V : *Perle de pluie*, appelle ou chasse
+  la pluie, éteint les feux, arrose les champs. Mange nautile, poissons, prismarine, lapis.
+- **Petit Dragon Lent** (terres de sécheresse, sanctuaire, forêt des pétales) : ne vole pas, mais avec sa selle il porte 27 cases (V, ou accroupi
+  + main vide). Vapeur brûlante, coup de queue. Mange foin, pain, pommes, légumes.
+- **Phénix** (cratères volcaniques, désert de braises blanches) : toujours en vol, renaît de ses cendres une fois par jour. V : *Larmes*, soigne et
+  protège du feu. Mange blaze, crème de magma, pomme dorée.
+- **Dragonnet d'épaule** (forêt des pétales, bambous, sanctuaire) : clic main vide, il saute sur l'épaule ; V, il redescend. Il pique ceux qui
+  t'attaquent, feule quand un monstre te vise, amortit les chutes. Mange émeraude, gâteau, cookies, baies.
+- **Cocatrix** (terres de sécheresse, lac de désolation) : un peu plus petit que le joueur, compagnon sans selle. Regard qui pétrifie, queue
+  venimeuse, chante au lever du jour. Mange graines, araignées, lapin, carotte dorée.
+- Un dragon apprivoisé n'empêche plus les dragons sauvages d'apparaître autour de lui.

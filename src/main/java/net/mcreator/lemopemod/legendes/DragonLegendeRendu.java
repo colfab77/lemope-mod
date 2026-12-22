@@ -14,7 +14,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
+import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
 import net.minecraft.client.renderer.RenderType;
@@ -47,6 +52,12 @@ public class DragonLegendeRendu {
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_lumiere, m -> new Rendu<DragonLumiere>(m, "dragon_lumiere", 2.4F, 1));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_fleur, m -> new Rendu<DragonFleur>(m, "dragon_fleur", 2.4F, 1));
 		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.tarasque, m -> new Rendu<Tarasque>(m, "tarasque", 2.6F, 1));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_nuit, m -> new Rendu<DragonNuit>(m, "dragon_nuit", 1.6F, 1));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_long, m -> new Rendu<DragonLong>(m, "dragon_long", 2.2F, 1));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragon_lent, m -> new Rendu<DragonLent>(m, "dragon_lent", 1.7F, 1));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.phenix, m -> new Rendu<Phenix>(m, "phenix", 1.8F, 1));
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.dragonnet, RenduDragonnet::new);
+		RenderingRegistry.registerEntityRenderingHandler(DragonsLegendaires.cocatrix, m -> new Rendu<Cocatrix>(m, "cocatrix", 0.6F, 1, 0.44F));
 	}
 
 	/** Textures des pelages : nom.png (d'origine) puis nom_p1.png ... (variantes de couleurs). */
@@ -125,16 +136,22 @@ public class DragonLegendeRendu {
 	@OnlyIn(Dist.CLIENT)
 	public static class Rendu<T extends DragonLegendaire> extends GeoEntityRenderer<T> {
 		private final ResourceLocation[] textures;
-		private final float ombre;
+		private final float ombre, echelle;
 
 		public Rendu(EntityRendererManager m, String nom, float ombre) {
-			this(m, nom, ombre, DragonLegendaire.PELAGES);
+			this(m, nom, ombre, DragonLegendaire.PELAGES, 1.0F);
 		}
 
 		public Rendu(EntityRendererManager m, String nom, float ombre, int pelages) {
+			this(m, nom, ombre, pelages, 1.0F);
+		}
+
+		/** echelle : taille du modele en jeu par rapport au fichier (les petits sont construits plus grands, pour leurs details). */
+		public Rendu(EntityRendererManager m, String nom, float ombre, int pelages, float echelle) {
 			super(m, new Modele<T>(nom, pelages));
 			this.textures = textures(nom, "", pelages);
 			this.ombre = ombre;
+			this.echelle = echelle;
 			this.shadowSize = ombre;
 			this.addLayer(new Lueur<T>(this, textures(nom, "_glow", pelages)));
 		}
@@ -148,8 +165,8 @@ public class DragonLegendeRendu {
 		/** Bebe et jeune dragons (sortis d'un oeuf) : tout le modele a leur taille. */
 		@Override
 		public void render(T e, float yaw, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffers, int light) {
-			float s = e.taille();
-			this.shadowSize = this.ombre * s;
+			float s = e.taille() * this.echelle;
+			this.shadowSize = this.ombre * e.taille();
 			stack.push();
 			stack.scale(s, s, s);
 			super.render(e, yaw, partialTicks, stack, buffers, light);
@@ -166,6 +183,39 @@ public class DragonLegendeRendu {
 				int light, ResourceLocation tex) {
 			// membranes et plumes sont des plans : visibles des deux cotes
 			return RenderType.getEntityCutoutNoCull(tex);
+		}
+	}
+
+	/** Dragonnet : modele construit huit fois trop grand (ecailles fines) ; sur l'epaule, il suit exactement son maitre, sans retard. */
+	@OnlyIn(Dist.CLIENT)
+	public static class RenduDragonnet extends Rendu<Dragonnet> {
+		public RenduDragonnet(EntityRendererManager m) {
+			super(m, "dragonnet", 0.3F, 1, 0.125F);
+		}
+
+		@Override
+		public void render(Dragonnet e, float yaw, float t, MatrixStack stack, IRenderTypeBuffer buffers, int light) {
+			LivingEntity m = e.surEpaule() ? e.getOwner() : null;
+			if (m == null) {
+				super.render(e, yaw, t, stack, buffers, light);
+				return;
+			}
+			Minecraft mc = Minecraft.getInstance();
+			// en vue a la premiere personne, il cacherait l'ecran
+			if (m == mc.getRenderViewEntity() && mc.gameSettings.getPointOfView() == PointOfView.FIRST_PERSON)
+				return;
+			e.prevRenderYawOffset = m.prevRenderYawOffset;
+			e.renderYawOffset = m.renderYawOffset;
+			e.prevRotationYawHead = m.prevRotationYawHead;
+			e.rotationYawHead = m.rotationYawHead;
+			float corps = MathHelper.interpolateAngle(t, m.prevRenderYawOffset, m.renderYawOffset);
+			Vector3d p = Dragonnet.epaule(m, corps);
+			stack.push();
+			stack.translate(MathHelper.lerp(t, m.lastTickPosX, m.getPosX()) + p.x - MathHelper.lerp(t, e.lastTickPosX, e.getPosX()),
+					MathHelper.lerp(t, m.lastTickPosY, m.getPosY()) + p.y - MathHelper.lerp(t, e.lastTickPosY, e.getPosY()),
+					MathHelper.lerp(t, m.lastTickPosZ, m.getPosZ()) + p.z - MathHelper.lerp(t, e.lastTickPosZ, e.getPosZ()));
+			super.render(e, corps, t, stack, buffers, light);
+			stack.pop();
 		}
 	}
 

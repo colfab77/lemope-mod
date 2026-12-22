@@ -187,11 +187,11 @@ jobs:
           cmd('data get entity @e[type=lemopemodv2:hippocampe,limit=1] Pos')
           for m in ['hippocampe', 'araignee_monture', 'golem_monture', 'roiflake', 'villageoisflake']:
               cmd('kill @e[type=lemopemodv2:' + m + ']')
-          # les quatre dragons a pattes : meme epreuve, un vindicateur « Johnny » contre chacun
-          for c in ['forceload add 64 96 175 127']:
+          # les dragons a pattes, le dragon long, le phenix, le dragonnet et le cocatrix : meme epreuve, un vindicateur « Johnny » contre chacun
+          for c in ['forceload add 64 96 335 127']:
               cmd(c)
           time.sleep(3)
-          dragons = ['dragon_terre', 'dragon_lumiere', 'dragon_fleur', 'tarasque']
+          dragons = ['dragon_terre', 'dragon_lumiere', 'dragon_fleur', 'tarasque', 'dragon_nuit', 'dragon_long', 'dragon_lent', 'phenix', 'dragonnet', 'cocatrix']
           for i, d in enumerate(dragons):
               x = 66 + i * 27
               cmd('fill %d 199 97 %d 199 120 minecraft:stone' % (x, x + 22))
