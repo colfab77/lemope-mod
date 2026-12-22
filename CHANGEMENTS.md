@@ -2087,3 +2087,13 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
   Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
 - **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
+
+## Un deuxième « Yéti », à un œil et une corne (22 décembre)
+
+- Les aventuriers l'appellent Yéti comme l'autre, mais c'est une créature différente : debout, 4,5 blocs de haut (6 avec la corne), long poil
+  sombre, un seul œil, une corne, des mains immenses. Quatre pelages : brun (le plus courant), nuit, cendre, roux.
+- Rare et toujours seul, au **Mont Blizzard**, de jour comme de nuit. Il **observe le joueur de loin** et change de poste autour de lui.
+  Il attaque à moins de 9 blocs (5 si on marche accroupi) ou si on le frappe ; il hurle d'abord. Il abandonne à 48 blocs.
+- 160 PV. Coups de griffes à gauche et à droite, et **saisie** : il soulève sa proie et la jette (s'accroupir pour se dégager).
+- Butin : fourrure de yéti, givrelithe, os, et les flèches plantées dans son dos. Œuf d'apparition dans l'onglet Créatures.
+- Modèle : `outils/epique/yeti_corne.py`, planche : `outils/epique/voir_yeti.py`. Code : `nord/YetiCorneEntity.java`.
