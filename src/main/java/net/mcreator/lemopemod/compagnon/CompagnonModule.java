@@ -8,6 +8,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.network.PacketBuffer;
+import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.Entity;
 
@@ -54,15 +55,7 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 			return;
 		}
 		Lemopemodv2Mod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> p),
-				new Etat(c.getEntityId(), c.ordre(), c.getDisplayName().getString(), c.infos(), c.nbTenues(), c.armure(), c.aUneTache(), aptitudes(c)));
-	}
-
-	/** « points;rang0;rang1;... » pour la page des aptitudes du menu. */
-	static String aptitudes(Compagnon c) {
-		StringBuilder sb = new StringBuilder().append(c.points());
-		for (int i = 0; i < Compagnon.APTITUDES.length; i++)
-			sb.append(';').append(c.aptitude(i));
-		return sb.toString();
+				new Etat(c.getEntityId(), c.fiche()));
 	}
 
 	public static void demander(int id) {
@@ -144,48 +137,28 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 
 	/** Serveur -> joueur : l'etat d'un compagnon (ouvre ou met a jour le menu). */
 	public static class Etat {
-		final int entite, ordre, tenues;
-		final String nom, infos;
-		final boolean armure, tache;
-		final String aptitudes;
+		final int entite;
+		final CompoundNBT fiche;
 
-		public Etat(int entite, int ordre, String nom, String infos, int tenues, boolean armure, boolean tache, String aptitudes) {
-			this.aptitudes = aptitudes;
-			this.armure = armure;
-			this.tache = tache;
+		public Etat(int entite, CompoundNBT fiche) {
 			this.entite = entite;
-			this.ordre = ordre;
-			this.nom = nom;
-			this.infos = infos;
-			this.tenues = tenues;
+			this.fiche = fiche;
 		}
 
 		public Etat(PacketBuffer b) {
 			this.entite = b.readVarInt();
-			this.ordre = b.readVarInt();
-			this.nom = b.readString(64);
-			this.infos = b.readString(1024);
-			this.tenues = b.readVarInt();
-			this.armure = b.readBoolean();
-			this.tache = b.readBoolean();
-			this.aptitudes = b.readString(128);
+			this.fiche = b.readCompoundTag();
 		}
 
 		public static void encode(Etat m, PacketBuffer b) {
 			b.writeVarInt(m.entite);
-			b.writeVarInt(m.ordre);
-			b.writeString(m.nom, 64);
-			b.writeString(m.infos, 1024);
-			b.writeVarInt(m.tenues);
-			b.writeBoolean(m.armure);
-			b.writeBoolean(m.tache);
-			b.writeString(m.aptitudes, 128);
+			b.writeCompoundTag(m.fiche);
 		}
 
 		public static void handle(Etat m, Supplier<NetworkEvent.Context> ctx) {
 			NetworkEvent.Context c = ctx.get();
 			c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-					() -> () -> net.mcreator.lemopemod.compagnon.client.CompagnonMenu.recevoir(m.entite, m.ordre, m.nom, m.infos, m.tenues, m.armure, m.tache, m.aptitudes)));
+					() -> () -> net.mcreator.lemopemod.compagnon.client.CompagnonMenu.recevoir(m.entite, m.fiche)));
 			c.setPacketHandled(true);
 		}
 	}

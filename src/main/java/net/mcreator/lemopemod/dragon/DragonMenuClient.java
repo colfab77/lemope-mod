@@ -11,10 +11,13 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.entity.projectile.ProjectileHelper;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.client.gui.widget.button.Button;
-import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.ui.client.Theme;
+import net.mcreator.lemopemod.ui.client.LemopeUI;
+import net.mcreator.lemopemod.ui.client.EcranCreature;
+import net.mcreator.lemopemod.ui.client.Decor;
+import net.mcreator.lemopemod.ui.client.BoutonDecor;
 import net.mcreator.lemopemod.entity.DragonroyalmontureEntity;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
@@ -87,73 +90,102 @@ public class DragonMenuClient {
 			Minecraft.getInstance().displayGuiScreen(new Ecran(e));
 	}
 
-	static class Ecran extends Screen {
+	/** Ce que montre la carte d'un ordre de deplacement, d'apres son nom (chaque creature a les siens). */
+	private static Object[] deplacement(String nom) {
+		if (nom.contains("volant"))
+			return new Object[]{Decor.Icone.AILE, "En vol", "Te suit dans les airs."};
+		if (nom.contains("de près"))
+			return new Object[]{Decor.Icone.BOTTE, "De près", "Te suit en restant tout près de toi."};
+		if (nom.startsWith("Rester"))
+			return new Object[]{Decor.Icone.RESTER, "Rester", "Reste ici et t'attend, sans bouger."};
+		if (nom.contains("promener"))
+			return new Object[]{Decor.Icone.BOUSSOLE, "Libre", "Se promène librement."};
+		if (nom.contains("au sol"))
+			return new Object[]{Decor.Icone.BOTTE, "Au sol", "Te suit en marchant."};
+		return new Object[]{Decor.Icone.BOTTE, nom.startsWith("Me suivre") ? "Suivre" : nom, nom + "."};
+	}
+
+	static class Ecran extends EcranCreature {
 		private static final String[] MODES_DRAGON = {"Me suivre au sol", "Me suivre en volant", "Rester ici (couché)", "Se promener"};
-		private final String[] MODES;
-		private static final String[] COMBATS = {"Passif", "Me défendre et attaquer ma cible", "Attaquer les monstres", "Attaquer tout (sauf moi)"};
+		private static final Decor.Icone[] IC_COMBAT = {Decor.Icone.COLOMBE, Decor.Icone.BOUCLIER, Decor.Icone.EPEES, Decor.Icone.CRANE};
+		private static final String[] COMBATS = {"Passif", "Défense", "Monstres", "Tout"};
+		private static final String[] AIDE_COMBAT = {"N'attaque jamais.", "Te défend et attaque la même cible que toi.", "Attaque les monstres autour de lui.",
+				"Attaque tout ce qui bouge, sauf toi. Attention à tes animaux !"};
+		private static final int[] COULEURS_COMBAT = {0xFF7FD08A, 0xFF5FA8F0, 0xFFFF9A3C, 0xFFFF4A40};
 		private final LivingEntity dragon;
-		private final Button[] boutonsMode = new Button[4];
-		private final Button[] boutonsCombat = new Button[4];
+		private final String[] modes;
+		private final BoutonDecor[] cartesMode = new BoutonDecor[4], cartesCombat = new BoutonDecor[4];
 		private int mode, combat;
 
 		Ecran(DragonroyalmontureEntity.Monture d) {
-			super(new StringTextComponent("Ton dragon"));
+			super("Ton dragon", Theme.DRAGON);
 			this.dragon = d;
-			this.MODES = MODES_DRAGON;
+			this.modes = MODES_DRAGON;
 			this.mode = d.getMode();
 			this.combat = d.getCombat();
 		}
 
 		Ecran(LivingEntity e) {
-			super(new StringTextComponent(((FamilierGerable) e).nomFamilier()));
+			super(((FamilierGerable) e).nomFamilier(), Theme.DRAGON);
 			this.dragon = e;
-			this.MODES = ((FamilierGerable) e).nomsModes();
+			this.modes = ((FamilierGerable) e).nomsModes();
 			this.mode = ((FamilierGerable) e).getMode();
 			this.combat = ((FamilierGerable) e).getCombat();
 		}
 
 		@Override
-		protected void init() {
-			int x = this.width / 2;
-			int y = this.height / 2 - 92;
+		protected LivingEntity cible() {
+			return this.dragon;
+		}
+
+		@Override
+		protected List<LivingEntity> toutes() {
+			return mesFamiliers(this.minecraft);
+		}
+
+		@Override
+		protected void ouvrirAutre(LivingEntity e) {
+			ouvrirFamilier(e);
+		}
+
+		@Override
+		protected float zoom(LivingEntity e) {
+			return e instanceof net.mcreator.lemopemod.legendes.DragonLegendaire ? 0.6f : 1f;
+		}
+
+		@Override
+		protected String conseil() {
+			return "Tes autres montures et bêtes de guerre apparaîtront ici.";
+		}
+
+		@Override
+		protected void boutons() {
 			for (int i = 0; i < 4; i++) {
 				final int n = i;
-				boutonsMode[i] = this.addButton(new Button(x - 205, y + 40 + i * 24, 200, 20, StringTextComponent.EMPTY, b -> {
+				Object[] m = deplacement(this.modes[i]);
+				cartesMode[i] = carte(DX + i * 61, 32, 57, (Decor.Icone) m[0], (String) m[1], (String) m[2], t.accent, () -> {
 					envoyer(n);
 					this.mode = n;
-					textes();
-				}));
-				boutonsCombat[i] = this.addButton(new Button(x + 5, y + 40 + i * 24, 200, 20, StringTextComponent.EMPTY, b -> {
+					choix();
+				});
+				cartesCombat[i] = carte(DX + i * 61, 88, 57, IC_COMBAT[i], COMBATS[i], AIDE_COMBAT[i], COULEURS_COMBAT[i], () -> {
 					envoyer(10 + n);
 					this.combat = n;
-					textes();
-				}));
+					choix();
+				});
 			}
-			this.addButton(new Button(x - 100, y + 146, 200, 20, new StringTextComponent("Viens ici !"), b -> {
+			action(DX, 161, DW, Decor.Icone.COR, "Viens ici !", "L'appelle tout de suite près de toi, même s'il est loin.", true, () -> {
 				envoyer(DragonOrdres.RAPPEL);
-				this.mode = 0;
 				this.closeScreen();
-			}));
-			this.addButton(new Button(x - 100, y + 172, 200, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
-			this.addButton(new Button(x - 205, y + 172, 100, 20, new StringTextComponent("< Précédent"), b -> changer(-1)));
-			this.addButton(new Button(x + 105, y + 172, 100, 20, new StringTextComponent("Suivant >"), b -> changer(1)));
-			textes();
+			});
+			choix();
 		}
 
-		private void textes() {
+		private void choix() {
 			for (int i = 0; i < 4; i++) {
-				boutonsMode[i].setMessage(new StringTextComponent((i == mode ? TextFormatting.GOLD + "> " : "") + MODES[i]));
-				boutonsCombat[i].setMessage(new StringTextComponent((i == combat ? TextFormatting.GOLD + "> " : "") + COMBATS[i]));
+				cartesMode[i].choisie = i == mode;
+				cartesCombat[i].choisie = i == combat;
 			}
-		}
-
-		/** Passe au familier precedent / suivant (dragon, rats, vautours...), sans quitter le menu. */
-		private void changer(int sens) {
-			List<LivingEntity> l = mesFamiliers(this.minecraft);
-			if (l.size() < 2)
-				return;
-			int i = l.indexOf(this.dragon);
-			ouvrirFamilier(l.get(Math.floorMod(i + sens, l.size())));
 		}
 
 		private void envoyer(int action) {
@@ -161,36 +193,34 @@ public class DragonMenuClient {
 		}
 
 		@Override
-		public void render(MatrixStack ms, int mouseX, int mouseY, float partialTicks) {
-			this.renderBackground(ms);
-			int x = this.width / 2;
-			int y = this.height / 2 - 92;
-			String nom = this.dragon.hasCustomName() ? this.dragon.getCustomName().getString() : this.title.getString();
-			drawCenteredString(ms, this.font, TextFormatting.GOLD + nom, x, y, 0xFFFFFF);
-			String croissance = this.dragon instanceof DragonroyalmontureEntity.Monture
-					? "Croissance " + (int) (((DragonroyalmontureEntity.Monture) this.dragon).croissance() * 100) + " %   -   "
-					: "";
-			drawCenteredString(ms, this.font,
-					croissance + "Vie " + (int) this.dragon.getHealth() + " / " + (int) this.dragon.getMaxHealth() + "   -   à "
-							+ (int) this.dragon.getDistance(this.minecraft.player) + " blocs",
-					x, y + 12, 0xCCCCCC);
-			List<LivingEntity> tous = mesFamiliers(this.minecraft);
-			if (tous.size() > 1)
-				drawCenteredString(ms, this.font, TextFormatting.GRAY + "Familier " + (tous.indexOf(this.dragon) + 1) + " sur " + tous.size(), x, y - 12, 0xFFFFFF);
-			drawCenteredString(ms, this.font, TextFormatting.AQUA + "Déplacement", x - 105, y + 28, 0xFFFFFF);
-			drawCenteredString(ms, this.font, TextFormatting.RED + "Combat", x + 105, y + 28, 0xFFFFFF);
-			super.render(ms, mouseX, mouseY, partialTicks);
+		protected void ordres(MatrixStack ms, int mx, int my) {
+			Decor.rubrique(ms, font, Decor.Icone.BOUSSOLE, "Déplacement", x + DX, y + 19, DW - 24, t.frame);
+			Decor.rubrique(ms, font, Decor.Icone.EPEES, "Combat", x + DX, y + 76, DW, t.frame);
+			explication(ms, 131, cartesMode[Math.max(0, Math.min(3, mode))].aide, cartesCombat[Math.max(0, Math.min(3, combat))].aide);
+		}
+
+		@Override
+		protected void etat(MatrixStack ms, int gx, int gy, int gw) {
+			Decor.jauge(ms, font, gx, gy, gw, dragon.getHealth() / Math.max(1f, dragon.getMaxHealth()), 0xFFC22A2A,
+					(int) dragon.getHealth() + " / " + (int) dragon.getMaxHealth() + " PV");
+			int ly = gy + 15;
+			float c = dragon instanceof DragonroyalmontureEntity.Monture ? ((DragonroyalmontureEntity.Monture) dragon).croissance()
+					: dragon instanceof net.mcreator.lemopemod.legendes.DragonLegendaire ? ((net.mcreator.lemopemod.legendes.DragonLegendaire) dragon).croissance()
+							: -1;
+			if (c >= 1) {
+				LemopeUI.textCentered(ms, font, "Adulte", gx + gw / 2, ly + 2, t.accent);
+				ly += 14;
+			} else if (c >= 0) {
+				Decor.jauge(ms, font, gx, ly, gw, c, 0xFFB07A24, "Croissance " + (int) (c * 100) + " %");
+				ly += 15;
+			}
+			LemopeUI.textCentered(ms, font, "À " + (int) dragon.getDistance(this.minecraft.player) + " blocs", gx + gw / 2, ly + 2, t.muted);
 		}
 
 		@Override
 		public void tick() {
 			if (!this.dragon.isAlive())
 				this.closeScreen();
-		}
-
-		@Override
-		public boolean isPauseScreen() {
-			return false;
 		}
 	}
 }
