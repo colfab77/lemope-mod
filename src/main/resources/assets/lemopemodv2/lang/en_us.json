@@ -1685,6 +1685,8 @@
   "item.lemopemodv2.panda_eclaireuse_spawn_egg": "Oeuf d'apparition : Éclaireuse rousse (panda)",
   "entity.lemopemodv2.panda_general": "Général de la forêt (panda)",
   "item.lemopemodv2.panda_general_spawn_egg": "Oeuf d'apparition : Général de la forêt (panda)",
+  "entity.lemopemodv2.tigre_feu": "Tigre aux ailes de feu",
+  "item.lemopemodv2.tigre_feu_spawn_egg": "Oeuf d'apparition : Tigre aux ailes de feu",
   "entity.lemopemodv2.tigre_blanc": "Grand tigre blanc",
   "item.lemopemodv2.tigre_blanc_spawn_egg": "Oeuf d'apparition : Grand tigre blanc",
   "itemGroup.tabclan_lezards": "Peuple des lézards",

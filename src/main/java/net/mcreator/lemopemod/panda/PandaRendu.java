@@ -12,7 +12,7 @@ import net.minecraft.entity.EntityType;
 import net.mcreator.lemopemod.rat.MontureRendu;
 import net.mcreator.lemopemod.lezard.LezardRendu;
 
-/** Rendu des pandas et du tigre blanc : les moteurs de rendu communs aux peuples, textures dans textures/entities/pandas. */
+/** Rendu des pandas et de leurs tigres : les moteurs de rendu communs aux peuples, textures dans textures/entities/pandas. */
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class PandaRendu {
@@ -32,5 +32,6 @@ public final class PandaRendu {
 		panda(PandasPeuple.eclaireuse, "panda_eclaireuse", 0.5F);
 		panda(PandasPeuple.general, "panda_general", 0.85F);
 		RenderingRegistry.registerEntityRenderingHandler((EntityType) PandasPeuple.tigreBlanc, m -> new MontureRendu(m, "pandas", "tigre_blanc", 1, 1.3F, 2));
+		RenderingRegistry.registerEntityRenderingHandler((EntityType) PandasPeuple.tigreFeu, m -> new MontureRendu(m, "pandas", "tigre_feu", 1, 1.3F, 2));
 	}
 }

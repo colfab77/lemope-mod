@@ -40,9 +40,7 @@ public class TigreBlanc extends MontureTribu {
 	static final double ASSISE = 0.30D;
 	/** Dessus de la selle du modele (outils/pandas/tigre.py), en blocs ; elle est un peu en arriere du centre. */
 	private static final double SELLE = 2.94D, RECUL = 0.29D;
-	/** Une chance sur neuf par morceau de viande. */
-	private static final int DIFFICULTE = 9;
-	private int prochainRugissement;
+	protected int prochainRugissement;
 
 	public TigreBlanc(EntityType<? extends MonsterEntity> type, World world) {
 		super(type, world);
@@ -132,6 +130,11 @@ public class TigreBlanc extends MontureTribu {
 		return super.func_230254_b_(joueur, main);
 	}
 
+	/** Une chance sur tant, par morceau de viande. */
+	protected int difficulte() {
+		return 9;
+	}
+
 	private void nourrir(PlayerEntity joueur, ItemStack viande) {
 		String texte;
 		if (aSelle() && !this.world.getEntitiesWithinAABB(PandaEntity.class, this.getBoundingBox().grow(24, 8, 24), p -> p.isAlive() && p.sauvage()).isEmpty())
@@ -141,10 +144,10 @@ public class TigreBlanc extends MontureTribu {
 		else {
 			if (!joueur.abilities.isCreativeMode)
 				viande.shrink(1);
-			if (this.rand.nextInt(DIFFICULTE) == 0) {
+			if (this.rand.nextInt(difficulte()) == 0) {
 				apprivoiser(joueur);
 				particules(ParticleTypes.HEART, 14);
-				texte = TextFormatting.GREEN + "Le grand tigre blanc s'incline devant toi ! " + TextFormatting.WHITE + conseilApprivoise();
+				texte = TextFormatting.GREEN + "Le " + nomEspece() + " s'incline devant toi ! " + TextFormatting.WHITE + conseilApprivoise();
 			} else {
 				particules(ParticleTypes.SMOKE, 8);
 				texte = TextFormatting.YELLOW + "Il mange, mais reste fier… Il faut beaucoup de viande pour gagner sa confiance.";

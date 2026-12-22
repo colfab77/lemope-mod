@@ -2082,6 +2082,15 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
   coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
 
+## Le tigre aux ailes de feu (22 décembre)
+
+Seconde monture du peuple des pandas, dans la forêt de bambou. Œuf dans l'onglet « Peuple des pandas ».
+
+- **Il vole** : Espace pour décoller et monter, Ctrl pour descendre, et il va où tu regardes. Au sol, il court comme le tigre blanc.
+- **Souffle de feu** : touche R sur son dos (toutes les 4 secondes). Il brûle les ennemis devant lui, jamais les blocs, ni tes familiers.
+- **Il ne craint pas le feu**, et son cavalier non plus tant qu'il est sur son dos. Pas de dégâts de chute.
+- **Encore plus rare** que le tigre blanc, et plus difficile à apprivoiser (une chance sur quinze par morceau de viande). Un général sur huit en monte un.
+
 ## Géants vikings et trolls (22 décembre)
 
 Six créatures nouvelles, dans la dimension du mod seulement. Œufs dans l'onglet des créatures, nouveau chapitre « Géants et trolls » dans le guide.

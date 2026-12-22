@@ -664,7 +664,8 @@ public abstract class PandaEntity extends RatTribuEntity {
 		}
 
 		private void enSelle(IServerWorld world, DifficultyInstance difficulty) {
-			TigreBlanc b = PandasPeuple.tigreBlanc.create(world.getWorld());
+			// un general sur huit a merite un tigre aux ailes de feu
+			TigreBlanc b = (this.rand.nextInt(8) == 0 ? PandasPeuple.tigreFeu : PandasPeuple.tigreBlanc).create(world.getWorld());
 			if (b == null)
 				return;
 			b.setLocationAndAngles(this.getPosX(), this.getPosY(), this.getPosZ(), this.rotationYaw, 0F);

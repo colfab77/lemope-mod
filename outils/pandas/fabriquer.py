@@ -3,14 +3,14 @@
     python3 outils/pandas/fabriquer.py        (depuis la racine du depot)
 
 Un modele, une texture et un fichier d'animations par rang (chacun a sa pose de garde).
-Tigre blanc : modele nu, « _selle » et « _selle_coffre » (harnais de guerre), meme texture.
+Tigres (blanc, et aux ailes de feu) : modele nu, « _selle » et « _selle_coffre » (harnais de guerre), meme texture.
 """
 import importlib.util
 import os
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 import chemins
-import matieres_pandas  # noqa: F401
+import matieres_pandas
 import anim_pandas
 import anims
 import dense2
@@ -47,8 +47,11 @@ def ecrire(m, nom, e, animations, bornes, variantes=(('', ()),)):
 
 
 def un(qui):
-    if qui == 'tigre':
-        return ecrire(tigre.build(False), 'tigre_blanc', ECHELLE_TIGRE, anim_pandas.tigre(ECHELLE_TIGRE), (9, 6),
+    if qui in ('tigre', 'feu'):
+        feu = qui == 'feu'
+        matieres_pandas.robe('braise' if feu else 'neige')
+        return ecrire(tigre.build(feu), 'tigre_feu' if feu else 'tigre_blanc', ECHELLE_TIGRE, (anim_pandas.tigre_feu if feu else anim_pandas.tigre)(ECHELLE_TIGRE),
+                      (14, 10) if feu else (9, 6),
                       (('', ('harnais',)), ('_selle', ('harnais_',)), ('_selle_coffre', ())))
     return ecrire(panda.build(qui), 'panda_' + qui, panda.RANGS[qui][2], anim_pandas.pandas(qui), (5, 5))
 
@@ -59,7 +62,7 @@ def main():
     im.putdata([COULEURS[c] for ligne in ICONE for c in ligne])
     im.save(os.path.join(A, 'textures/items/icone_pandas.png'))
     with ProcessPoolExecutor(4) as ex:
-        for r in ex.map(un, ['tigre'] + list(panda.RANGS)):
+        for r in ex.map(un, ['tigre', 'feu'] + list(panda.RANGS)):
             print(r)
 
 
