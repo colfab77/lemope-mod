@@ -3,7 +3,7 @@ Le Polar Puffle a deux jeux d'ailes : 'pliee' (au sol) et 'aile' (vol) ; l'echel
 import math
 from anims import anim
 
-COTES = ('aile', 'aile2', 'aile3', 'pliee', 'patte', 'cuisse', 'tibia', 'pied', 'oeil', 'voile')
+COTES = ('aile', 'aile2', 'aile3', 'pliee', 'patte', 'cuisse', 'tibia', 'pied', 'oeil', 'voile', 'epaule', 'avpatte', 'main', 'oreille')
 
 
 def a(L, boucle, os_, echelle=None, e=1.0):
