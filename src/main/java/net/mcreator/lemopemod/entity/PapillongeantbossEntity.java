@@ -198,7 +198,7 @@ public class PapillongeantbossEntity extends Lemopemodv2ModElements.ModElement {
 			return false;
 		}
 
-		private final net.minecraft.world.server.ServerBossInfo bossInfo = new net.minecraft.world.server.ServerBossInfo(this.getDisplayName(),
+		private final net.minecraft.world.server.ServerBossInfo bossInfo = new net.mcreator.lemopemod.equilibre.BarreBoss(this,
 				net.minecraft.world.BossInfo.Color.GREEN, net.minecraft.world.BossInfo.Overlay.NOTCHED_10);
 
 		@Override

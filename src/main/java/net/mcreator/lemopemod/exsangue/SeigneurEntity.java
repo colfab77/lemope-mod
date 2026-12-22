@@ -86,7 +86,7 @@ public class SeigneurEntity extends ExsangueEntity {
 	public SeigneurEntity(EntityType<? extends SeigneurEntity> type, World world, Titre titre) {
 		super(type, world, titre == Titre.MAITRE ? 300 : 60);
 		this.titre = titre;
-		this.barre = titre == Titre.MAITRE ? new ServerBossInfo(this.getDisplayName(), BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10) : null;
+		this.barre = titre == Titre.MAITRE ? new net.mcreator.lemopemod.equilibre.BarreBoss(this, BossInfo.Color.RED, BossInfo.Overlay.NOTCHED_10) : null;
 		if (titre == Titre.MAITRE)
 			this.enablePersistence();
 	}

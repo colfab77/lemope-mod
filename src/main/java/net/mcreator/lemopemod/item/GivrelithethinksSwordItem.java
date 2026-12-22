@@ -43,7 +43,7 @@ public class GivrelithethinksSwordItem extends Lemopemodv2ModElements.ModElement
 	public void initElements() {
 		elements.items.add(() -> new SwordItem(new IItemTier() {
 			public int getMaxUses() {
-				return 1500;
+				return 2500;
 			}
 
 			public float getEfficiency() {
@@ -51,7 +51,7 @@ public class GivrelithethinksSwordItem extends Lemopemodv2ModElements.ModElement
 			}
 
 			public float getAttackDamage() {
-				return 7f;
+				return 14f;
 			}
 
 			public int getHarvestLevel() {
