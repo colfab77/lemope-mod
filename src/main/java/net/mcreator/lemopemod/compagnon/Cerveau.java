@@ -101,6 +101,13 @@ public class Cerveau extends Goal {
 		c.ajouterActions(this.actions);
 	}
 
+	boolean auTravail() {
+		for (Action a : this.actions)
+			if (a instanceof Actions.Travailler && ((Actions.Travailler) a).engage())
+				return true;
+		return false;
+	}
+
 	public Action courante() {
 		return this.courante;
 	}
@@ -283,6 +290,14 @@ public class Cerveau extends Goal {
 			s = Math.max(s, 3);
 		if (s == 0 && e == c.getAttackTarget() && gibier(e) && att == Compagnon.AUTONOME)
 			s = 1; // la proie en cours de chasse
+		// retour du 22 decembre : avec une tache ou un chantier, elle ne part plus chasser les monstres qui passent ;
+		// elle ne lache son travail que pour ce qui l'attaque, toi ou elle, ou pour une cible que tu designes
+		boolean auTravail = c.aUneTache() || c.engageeAuTravail();
+		if (auTravail && s == 0 && e instanceof MobEntity && hostile((MobEntity) e)) {
+			double dm = maitre == null ? 99 : Math.sqrt(e.getDistanceSq(maitre));
+			if (dm > 4 && Math.sqrt(c.getDistanceSq(e)) > 4)
+				return 0;
+		}
 		boolean calme = s == 0;
 		if (calme && (e instanceof AbstractVillagerEntity || e instanceof IronGolemEntity))
 			return 0;

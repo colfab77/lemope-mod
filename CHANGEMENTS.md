@@ -2314,3 +2314,14 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Plantes carnivores et Colosse saguaro** : en cherchant un sol plat, ils regardaient parfois le morceau de terrain voisin, pas encore
   créé, et le jeu plantait. Ils ne regardent plus que le leur.
 - **Nouvel essai automatique** « terrain » : un vrai serveur crée du terrain dans tous les biomes de la dimension.
+
+## Aetheria : retours du 22 décembre
+
+- **Entité invisible qui pousse** : c'était bien elle, repliée pendant que tu étais sur une monture. Repliée, elle ne
+  pousse plus personne, et elle revient même si tu descends dans l'eau ou en vol (2 secondes au plus).
+- **Une tâche passe avant les monstres** : avec une tâche (bois, mine, coffre à remplir) ou un chantier en cours, elle
+  ne part plus attaquer les monstres qui passent. Elle ne lâche son travail que pour ce qui l'attaque, ce qui t'attaque,
+  un monstre à moins de 4 blocs, ou une cible que tu lui montres au Ligavox.
+- **Sa réserve** : la première ligne de son sac (9 cases) est à elle. Outils, torches, blocs que tu y mets ne sont
+  jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
+- **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.
