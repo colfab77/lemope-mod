@@ -1952,6 +1952,21 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
 - Sombrevol agrandi (une vraie monture, environ 9 blocs d'envergure ailes ouvertes).
 - Aucun bâtiment : le château viendra plus tard.
 
+## Le peuple des lézards, ses montures et l'Hydre du Marais (22 décembre)
+
+Nouveau peuple au look inca, maya et aztèque, dans la dimension du mod seulement (Lacs de cratère volcanique, Lac de la
+Désolation). Pas de bâtiment ni de biome pour l'instant. Œufs dans le nouvel onglet « Peuple des lézards », chapitre dans
+le guide. Modèles et animations : `outils/lezards/`, code : paquet `lezard/`.
+- **Six rangs**, trois robes chacun : Œil-de-Liane (caméléon invisible, sarbacane empoisonnée), Guerrier-Jaguar (bond et
+  bouclier), Guerrier-Aigle (longue lance), Gardien du Temple (caïman géant, massue), Prêtre du Soleil (rayon brûlant,
+  soins), Empereur-Serpent (chef, son cri renforce les siens).
+- Ils **préviennent d'abord** par un cri ; ils attaquent si on reste sur leur territoire ou si on frappe l'un d'eux.
+- **Lézard de guerre** : la variante du lézard à collerette des fennecs, que ce peuple leur achète. Plus grand, quatre
+  robes, selle tissée, puis harnais d'or, de plumes et d'obsidienne. On peut le récupérer quand ses maîtres ne sont plus là.
+- **Crapaud-Tonnerre** : monture sauvage des lacs, grands bonds, onde de choc quand il retombe.
+- **Hydre du Marais** (boss, 500 points de vie, quatre robes) : morsures en série, souffle d'acide, coup de queue, cri à
+  mi-vie. Ses blessures se referment, sauf si on la brûle.
+
 ## Les deux hôtesses (22 décembre)
 - **Maîtresse de la Grande Guilde** : nouveau modèle animé (comme Aetheria). C'est une bourgeoise victorienne en violet avec un corset noir à baleines d'or, un jabot de dentelle et une broche d'améthyste. Elle porte un haut chignon et un petit haut-de-forme à plumes, et tient le registre de la guilde.
 - **Véloria**, l'hôtesse de ta cité (d'après son portrait) : robe bordeaux, longs cheveux auburn ondulés, yeux verts, clés et bourse à la ceinture.
