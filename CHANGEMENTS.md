@@ -1883,10 +1883,11 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 - **Loup à corne** : grand loup des neiges (dos à 2,6 blocs), 40 PV et 6 de dégâts, galope quand il chasse, se couche quand on lui
   dit de rester. Cinq pelages (neige, argent, crème, nuit, aurore rare). Meutes de 2 ou 3 au lieu de 4.
 - **Volf** : même famille, bien plus gros, cornes, chaînes brisées et plumes vers l'arrière. Il devient un boss de zone :
-  300 PV, 14 de dégâts, barre de vie. Cinq pelages, dont un rare.
+  300 PV, 14 de dégâts, barre de vie. Cinq pelages, dont un rare. Butin : 6 à 12 givrelithes, des plumes, des bouts
+  de chaîne, et des diamants ou des émeraudes.
 - **Hippo des sables** : colosse de 9 blocs de long, 150 PV, 12 de dégâts, solitaire. Au calme sur du sable il s'enfouit : on ne
   voit que ses yeux, ses cornes et la ruine de son dos. À moins de 7 blocs il jaillit et projette le joueur en l'air.
-- **Abominotouffe** : modèle d'origine embelli et agrandi (environ 3 blocs), version tondue avec un motif peint. 30 PV.
+- **Abominotouffe** : modèle d'origine embelli et agrandi (environ 3 blocs), version tondue avec un motif peint. 30 PV. Le petit compagnon a le même style, en bébé.
 - Modèles, textures, lueurs et animations : `outils/epique/fabriquer.py betes`. Rendu commun : `nord/EpiqueRendu.java`.
 
 ## Cinq grands serpents (22 décembre)
