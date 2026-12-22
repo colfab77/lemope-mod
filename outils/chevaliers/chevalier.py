@@ -179,8 +179,6 @@ def le_fauchard(m, d):
             bx(m, h, s, 1.1 + k * 0.7, 27.0, -5.08, 0.3, 1.5, 0.3, 'k_vide', rot=(0, -48, 0), piv=(0, 27, -5.0))
         bx(m, h, s, 2.2, 26.6, -2.4, 0.7, 5.0, 4.2, 'k_acier')
         bx(m, h, s, 2.6, 28.4, -1.7, 0.7, 1.7, 1.7, 'k_or', rot=(45, 0, 0))
-        # capuche d'etoffe sur les epaules
-        bx(m, t, s, 0.2, 22.6, 0.8, 3.6, 2.6, 2.6, 'k_cape', rot=(-14, 0, -16), piv=(0, 24.6, 1.5))
     m.cube(h, [-2.3, 26.2, -1.9], [4.6, 5.2, 3.9], 'k_vide')
     m.cube(h, [-2.3, 31.0, -2.6], [4.6, 1.2, 4.6], 'k_acier')
     m.cube(h, [-1.7, 32.0, -1.8], [3.4, 1.0, 3.8], 'k_acier')
@@ -191,6 +189,17 @@ def le_fauchard(m, d):
     # longs pans d'etoffe sur les hanches
     for s in (1, -1):
         bx(m, 'tabard_ar', s, 3.0, 3.6, -0.6, 0.3, 11.0, 3.4, 'k_tissu', rot=(0, 0, 7), piv=(3.0, 14.6, 0))
+    # manteau de plumes de corbeau : trois rangs qui se recouvrent, pointes gagnees par la corruption
+    m.bone('cape', t, [0, 23.8, 2.8], [-6, 0, 0])
+    for rang, (n, y, L, larg) in enumerate(((9, 22.6, 14.0, 9.6), (8, 23.6, 9.0, 8.8), (7, 24.6, 5.0, 7.6))):
+        for i in range(n):
+            u = 2.0 * i / (n - 1) - 1                          # de -1 a 1
+            lon = L * (1 - 0.22 * abs(u)) * (1 if (i + rang) % 3 else 0.88)
+            dr = [u * 0.34, -1, 0.10 + 0.05 * (2 - rang)]
+            z = 3.0 + (2 - rang) * -0.3 + (0.9 if rang else 0.4) - 0.9 * u * u + (0.12 if i % 2 else 0)
+            _, q = m.segment('cape', [u * larg / 2, y, z], dr, lon * 0.66, 1.75, 0.45, 'k_sombre')
+            _, q = m.segment('cape', q, dr, lon * 0.26, 1.45, 0.4, 'k_plume')
+            m.segment('cape', q, dr, lon * 0.14, 0.9, 0.35, 'k_cristal' if rang == 0 or i % 2 else 'k_plume')
     # corruption : eclats sur l'epaule gauche, fissures
     for (x, y, z), v, L in (((5.0, 24.6, 1.0), (0.5, 1, 0.5), 4.4), ((4.0, 24.8, 1.6), (0.1, 1, 0.7), 3.0), ((6.2, 23.8, 0.4), (1, 0.7, 0.3), 3.0)):
         eclat(m, 'bras_l', [x, y, z], v, L, 1.0)
@@ -222,6 +231,14 @@ def le_marteau(m, d):
     # corps epais : ventriere, chaines
     m.cube(t, [-1.5, 17.2, -4.3], [3.0, 2.6, 1.0], 'k_fele')
     chaine(m, t, [(-4.2, 23.0, -3.4), (-1.4, 20.6, -4.9), (1.8, 18.6, -4.4), (4.0, 17.2, -2.6)])
+    # le dos s'est ouvert : une crete de cristaux suit l'echine, sous un col de fourrure
+    m.cube(t, [-2.6, 17.6, 2.7], [5.2, 6.4, 0.9], 'k_fele')
+    for y, x, v, L, e in ((23.6, 0.2, (0.1, 1, 0.9), 8.4, 2.1), (21.8, -0.5, (-0.3, 0.75, 1), 6.8, 1.8), (20.0, 0.6, (0.3, 0.5, 1), 5.4, 1.5),
+                          (18.4, -0.3, (-0.15, 0.25, 1), 4.0, 1.2), (22.4, 2.0, (0.8, 0.9, 0.8), 5.4, 1.4), (22.0, -2.2, (-0.8, 0.8, 0.8), 4.6, 1.3),
+                          (19.6, 2.2, (0.9, 0.4, 0.9), 3.6, 1.0)):
+        eclat(m, t, [x, y, 3.2], v, L, e)
+    for i in range(9):
+        m.segment(t, [-5.6 + i * 1.4, 24.6 - 0.03 * (i - 4) ** 2, 1.6 + (0.5 if i % 2 else 0)], [(i - 4) * 0.12, 0.3 if i % 2 else 0.0, 1], 3.0, 1.7, 1.7, 'k_poil')
     etoffes(m, 5.4, 4.8)
     for (x, y, z), v, L in (((-5.0, 25.2, 1.6), (-0.3, 1, 0.8), 4.6), ((-6.6, 24.6, 1.4), (-1, 0.9, 0.6), 3.4)):
         eclat(m, 'bras_r', [x, y, z], v, L, 1.3)

@@ -10,7 +10,7 @@ import geo
 from rendu import render, view_matrix
 import chevalier
 
-FOND = (44, 42, 54)
+FOND = (58, 62, 74)
 
 
 def peint(m, D=2):

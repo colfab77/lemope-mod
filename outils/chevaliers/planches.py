@@ -20,7 +20,7 @@ GRIS = (196, 194, 206)
 NOMS = {'fauchard': 'Le Faucheur', 'marteau': 'Le Briseur', 'epee': 'Le Porte-Serment', 'boss': 'Le Chevalier Maudit'}
 POSES = {'fauchard': [('idle', 1.0, 'Repos'), ('walk', 0.0, 'Marche'), ('attack', 0.35, 'Fauche (élan)'), ('attack', 0.6, 'Fauche (coup)'), ('death', 2.2, 'Mort')],
          'marteau': [('idle', 1.0, 'Repos'), ('walk', 0.0, 'Marche'), ('attack', 0.55, 'Écrasement (élan)'), ('attack', 0.85, 'Écrasement (coup)'), ('death', 1.2, 'Mort (à genoux)')],
-         'epee': [('idle', 1.0, 'Repos'), ('walk', 0.0, 'Marche'), ('attack', 0.28, 'Taille (élan)'), ('attack', 0.5, 'Taille (coup)'), ('death', 1.2, 'Mort (à genoux)')],
+         'epee': [('idle', 1.0, 'Repos'), ('walk', 0.0, 'Marche'), ('attack', 0.28, 'Taille (élan)'), ('attack', 0.5, 'Taille (coup)'), ('death', 2.2, 'Mort')],
          'boss': [('charge', 0.0, 'Charge'), ('slam', 0.7, 'Écrasement (élan)'), ('slam', 1.05, 'Écrasement (coup)'), ('griffe', 0.3, 'Coup de serre'), ('rage', 0.8, 'Rage (2e phase)')]}
 
 
