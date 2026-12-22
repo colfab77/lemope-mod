@@ -29,8 +29,9 @@ import com.google.gson.JsonArray;
 /**
  * Le contenu du guide, lu dans les fichiers JSON de assets/lemopemodv2/guide/.
  *
- * livre.json donne la liste des chapitres, dans l'ordre des onglets.
- * Chaque chapitre est un fichier <id>.json avec un titre, une couleur, une icone et des pages.
+ * livre.json donne la liste des chapitres, et les categories du livre ("categories" : id, titre, icone, couleur, texte ; facultatif).
+ * Chaque chapitre est un fichier <id>.json avec un titre, une couleur, une icone, une "categorie" et des pages.
+ * Un chapitre sans categorie connue va tout seul dans la categorie « Autres ».
  */
 @OnlyIn(Dist.CLIENT)
 public class GuideData {
@@ -66,7 +67,17 @@ public class GuideData {
 		public boolean sommaire;
 	}
 
+	/** Un groupe de chapitres : un onglet a gauche du livre. Ses chapitres se suivent dans la liste, de debut a debut + nombre. */
+	public static class Categorie {
+		public String id, titre, icone, texte;
+		public int couleur = 0xFF8A6A3A;
+		public int debut, nombre;
+	}
+
 	public static class Chapitre {
+		/** rang dans categories (-1 : livre sans categories) */
+		public int categorie = -1;
+		private String nomCategorie;
 		public String id;
 		public String titre;
 		public int couleur = 0xFF7A5230;
@@ -85,6 +96,7 @@ public class GuideData {
 	}
 
 	public final List<Chapitre> chapitres = new ArrayList<>();
+	public final List<Categorie> categories = new ArrayList<>();
 	/** objet -> page qui en parle (pour cliquer sur une icone) */
 	public final Map<String, Lien> liens = new HashMap<>();
 
@@ -105,6 +117,8 @@ public class GuideData {
 					Lemopemodv2Mod.LOGGER.error("Guide : chapitre illisible " + id, ex);
 				}
 			}
+			if (livre.has("categories"))
+				data.classer(livre.getAsJsonArray("categories"));
 		} catch (Exception ex) {
 			Lemopemodv2Mod.LOGGER.error("Guide : impossible de lire guide/" + nomLivre + ".json", ex);
 		}
@@ -120,6 +134,44 @@ public class GuideData {
 			}
 		}
 		return data;
+	}
+
+	/** Range les chapitres par categorie (en gardant leur ordre dans chacune). */
+	private void classer(JsonArray liste) {
+		for (JsonElement e : liste) {
+			JsonObject o = e.getAsJsonObject();
+			Categorie k = new Categorie();
+			k.id = texte(o, "id");
+			k.titre = texte(o, "titre");
+			k.icone = complet(texte(o, "icone"));
+			k.texte = texte(o, "texte");
+			if (o.has("couleur"))
+				k.couleur = couleur(o);
+			categories.add(k);
+		}
+		Categorie autres = new Categorie();
+		autres.id = "autres";
+		autres.titre = "Autres";
+		autres.icone = "minecraft:book";
+		categories.add(autres);
+		List<Chapitre> avant = new ArrayList<>(chapitres);
+		chapitres.clear();
+		for (Categorie k : new ArrayList<>(categories)) {
+			k.debut = chapitres.size();
+			for (Chapitre c : new ArrayList<>(avant))
+				if (k == autres || k.id.equals(c.nomCategorie)) {
+					c.categorie = categories.indexOf(k);
+					chapitres.add(c);
+					avant.remove(c);
+				}
+			k.nombre = chapitres.size() - k.debut;
+			if (k.nombre == 0)
+				categories.remove(k);
+		}
+	}
+
+	private static int couleur(JsonObject o) {
+		return 0xFF000000 | Integer.parseInt(o.get("couleur").getAsString().replace("#", ""), 16);
 	}
 
 	private static JsonObject lireJson(String chemin) throws Exception {
@@ -173,10 +225,9 @@ public class GuideData {
 		Chapitre c = new Chapitre();
 		c.id = id;
 		c.titre = texte(o, "titre");
-		if (o.has("couleur")) {
-			String col = o.get("couleur").getAsString().replace("#", "");
-			c.couleur = 0xFF000000 | Integer.parseInt(col, 16);
-		}
+		if (o.has("couleur"))
+			c.couleur = couleur(o);
+		c.nomCategorie = texte(o, "categorie");
 		c.icone = complet(texte(o, "icone"));
 		JsonArray pages = o.getAsJsonArray("pages");
 		for (JsonElement pe : pages) {
