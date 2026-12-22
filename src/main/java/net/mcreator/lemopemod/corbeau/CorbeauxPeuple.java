@@ -84,7 +84,7 @@ public class CorbeauxPeuple extends Lemopemodv2ModElements.ModElement {
 
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
-			event.put(rodeur, base(0.34, 34, 4, 7, 0).create());
+			event.put(rodeur, base(0.34, 40, 6, 7, 0).create());
 			event.put(harponneur, base(0.29, 50, 10, 9, 0.3).create());
 			event.put(enfumeuse, base(0.29, 38, 4, 5, 0).create());
 			event.put(roi, base(0.3, 170, 12, 13, 0.7).create());

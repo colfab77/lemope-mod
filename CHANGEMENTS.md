@@ -2137,4 +2137,4 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Roi Charognard** : 170 PV, large coup de faux qui le soigne ; à la moitié de sa vie, il appelle deux harponneurs.
 - **Fumecorbeau** : sans cavalier, il attend une minute puis s'efface. Pendant ce temps, s'il n'y a plus de pillard autour, il s'apprivoise à la
   viande (une chance sur six par morceau). Selle, coffre, vol libre. Trois plumages : noir, gris, blanc (très rare).
-- Pas encore d'apparition naturelle : le biome reste à choisir.
+- Leur biome, la Forêt de Cendre, arrive dans une prochaine version ; en attendant ils viennent par les raids.
