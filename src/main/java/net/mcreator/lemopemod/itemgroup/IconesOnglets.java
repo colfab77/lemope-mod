@@ -7,7 +7,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 /** Icones des onglets creatifs (tetes de dragon, rat, fennec, kobold, nain, porcin, feline, elfe, grue, flamboyant) : objets caches, dans aucun onglet. */
 @Lemopemodv2ModElements.ModElement.Tag
 public class IconesOnglets extends Lemopemodv2ModElements.ModElement {
-	public static Item dragons, rats, fennecs, kobolds, nains, porcins, felines, elfes, grues, flamboyants, hommesLezards, hommesGrenouilles, pandas, gobelins, feuilles;
+	public static Item dragons, rats, fennecs, kobolds, nains, porcins, felines, elfes, grues, flamboyants, hommesLezards, hommesGrenouilles, pandas, gobelins, corbeaux, feuilles;
 
 	public IconesOnglets(Lemopemodv2ModElements instance) {
 		super(instance, 934);
@@ -30,6 +30,7 @@ public class IconesOnglets extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> hommesGrenouilles = new Item(new Item.Properties()).setRegistryName("icone_hommes_grenouilles"));
 		elements.items.add(() -> pandas = new Item(new Item.Properties()).setRegistryName("icone_pandas"));
 		elements.items.add(() -> gobelins = new Item(new Item.Properties()).setRegistryName("icone_gobelins"));
+		elements.items.add(() -> corbeaux = new Item(new Item.Properties()).setRegistryName("icone_corbeaux"));
 		elements.items.add(() -> feuilles = new Item(new Item.Properties()).setRegistryName("icone_feuilles"));
 	}
 }

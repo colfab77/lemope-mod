@@ -42,6 +42,9 @@ public class CameraMonture {
 		// char a voile : petite boite (2 x 1,2) mais un mat de presque 4 blocs ; on recule assez pour voir par-dessus la voile
 		if (monture instanceof net.mcreator.lemopemod.fennec.DesertBetes.CharAVoile)
 			return 4.5;
+		// tigre aux ailes de feu : ses ailes depassent largement de sa boite
+		if (monture instanceof net.mcreator.lemopemod.panda.TigreFeu)
+			return 4.5;
 		double taille = Math.max(monture.getWidth(), monture.getHeight() * 0.8);
 		if (taille < 1.6)
 			return 0;
@@ -50,6 +53,9 @@ public class CameraMonture {
 
 	/** Hauteur ajoutee (blocs) en 1re personne. */
 	static double hauteur(Entity monture) {
+		// les tigres des pandas : grosse tete et criniere dressee juste devant le cavalier
+		if (monture instanceof net.mcreator.lemopemod.panda.TigreBlanc)
+			return 1.25;
 		return Math.max(0, Math.min(1.8, (monture.getHeight() - 1.8) * 0.35));
 	}
 

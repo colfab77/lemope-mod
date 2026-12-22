@@ -2091,6 +2091,8 @@ Seconde monture du peuple des pandas, dans la forêt de bambou. Œuf dans l'ongl
 - **Souffle de feu** : touche R sur son dos (toutes les 4 secondes). Il brûle les ennemis devant lui, jamais les blocs, ni tes familiers.
 - **Il ne craint pas le feu**, et son cavalier non plus tant qu'il est sur son dos. Pas de dégâts de chute.
 - **Encore plus rare** que le tigre blanc, et plus difficile à apprivoiser (une chance sur quinze par morceau de viande). Un général sur huit en monte un.
+- **Vue du cavalier** : sur les deux tigres, la vue à la première personne est plus haute, comme sur les dragons, pour voir par-dessus leur tête.
+  En vue extérieure (F5), la caméra recule plus sur le tigre aux ailes de feu, pour voir ses ailes.
 
 ## Géants vikings et trolls (22 décembre)
 
@@ -2220,6 +2222,21 @@ Quatre créatures de légende, œufs d'apparition dans l'onglet Créatures, chac
   on la frappe ou si on passe trop près debout. Elle mord, attire avec sa langue, et se referme si la proie s'enfuit.
 - Le minotaure et la mimique n'apparaissent pas encore seuls : ils attendent leur donjon.
 - Modèles et animations : `outils/fabuleux/` (`fabriquer.py`, planches `voir.py` et `voir_anim.py`). Code : `fabuleux/`.
+
+## Les corbeaux pillards et le Fumecorbeau (22 décembre)
+
+Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet « Corbeaux pillards », nouveau chapitre dans le guide.
+
+- **Raids** : environ un par heure, seulement en surface. Trois à cinq pillards arrivent par le ciel sur leurs corbeaux géants. Après trois
+  minutes, ceux qui restent repartent en fumée. La **plume d'augure** (Roi Charognard, parfois Fumecorbeau) en déclenche un tout de suite.
+- **Rôdeur** : deux dagues. Il peut voler jusqu'à 16 objets d'une case du sac (ni la barre rapide, ni les objets enchantés), puis il s'enfuit,
+  à dos de corbeau s'il en trouve un. Rien n'est perdu : le sac tombe à sa mort ou quand il s'évapore.
+- **Harponneur** : il se bat en selle, son harpon tire la victime vers lui.
+- **Enfumeuse** : nuage qui aveugle et ralentit, soigne les siens, s'évapore quand on la frappe de près.
+- **Roi Charognard** : 170 PV, large coup de faux qui le soigne ; à la moitié de sa vie, il appelle deux harponneurs.
+- **Fumecorbeau** : sans cavalier, il attend une minute puis s'efface. Pendant ce temps, s'il n'y a plus de pillard autour, il s'apprivoise à la
+  viande (une chance sur six par morceau). Selle, coffre, vol libre. Trois plumages : noir, gris, blanc (très rare).
+- Leur biome, la Forêt de Cendre, arrive dans une prochaine version ; en attendant ils viennent par les raids.
 
 ## Peuple des feuilles, clan des champignons et Jardin des Géants (22 décembre)
 

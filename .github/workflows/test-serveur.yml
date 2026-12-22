@@ -584,6 +584,42 @@ jobs:
           for p in plantes:
               cmd('kill @e[type=lemopemodv2:' + p + ']')
           gobelins()
+          # les corbeaux pillards : grands enclos hauts (ils volent), un vindicateur « Johnny » contre chacun ; le corbeau, calme, est apprivoise et agressif
+          cmd('forceload add 64 448 223 479')
+          time.sleep(3)
+          corbeaux = ['pillard_rodeur', 'pillard_enfumeuse', 'pillard_roi', 'fumecorbeau']
+          for i, p in enumerate(corbeaux):
+              x = 66 + i * 31
+              cmd('fill %d 199 449 %d 199 477 minecraft:stone' % (x, x + 28))
+              cmd('fill %d 200 448 %d 226 478 minecraft:barrier hollow' % (x - 1, x + 29))
+              cmd('fill %d 200 449 %d 225 477 minecraft:air' % (x, x + 28))
+              cmd('summon lemopemodv2:%s %d 200 458%s' % (p, x + 14, ' {Maitre:[I;1,2,3,4],ModeCombat:2b,Mode:3b,Selle:1b}' if p == 'fumecorbeau' else ''))
+              if p == 'pillard_enfumeuse':
+                  cmd('effect give @e[type=lemopemodv2:' + p + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 466 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:120}],Health:120f,Tags:["cor%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 14, i))
+          cmd('execute as @e[type=lemopemodv2:fumecorbeau] run data get entity @s Passengers[0].id')
+          for t in range(4):
+              time.sleep(5)
+              for i, p in enumerate(corbeaux):
+                  cmd('data get entity @e[type=lemopemodv2:' + p + ',limit=1] Health')
+                  cmd('data get entity @e[tag=cor%d,limit=1] Health' % i)
+              cmd('execute as @e[type=lemopemodv2:fumecorbeau] run data get entity @s Pos')
+          for p in corbeaux:
+              cmd('kill @e[type=lemopemodv2:' + p + ']')
+          # un voleur charge s'evapore et son sac tombe
+          cmd('summon lemopemodv2:pillard_rodeur 80 200 460 {Butin:{id:"minecraft:cake",Count:1b}}')
+          # le harponneur, seul (les siens l'appelleraient dans un autre enclos) : il tourne au-dessus de sa proie et lance ses harpons
+          cmd('kill @e[tag=cor3]')
+          cmd('summon lemopemodv2:pillard_harponneur 173 203 458')
+          cmd('summon minecraft:vindicator 173 200 466 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:120}],Health:120f,Tags:["cor3"]}')
+          time.sleep(1)
+          for t in range(4):
+              time.sleep(6)
+              cmd('data get entity @e[type=lemopemodv2:pillard_harponneur,limit=1] Health')
+              cmd('data get entity @e[tag=cor3,limit=1] Health')
+              cmd('execute as @e[type=lemopemodv2:fumecorbeau] run data get entity @s Pos')
+          cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:cake"}}]')
+          cmd('execute if entity @e[type=lemopemodv2:pillard_rodeur]')
           feuilles()
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')

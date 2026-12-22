@@ -121,6 +121,14 @@ public final class EssaiVisuel {
 			log("essai visuel des gobelins");
 			return;
 		}
+		if ("corbeaux".equals(liste)) {
+			// les corbeaux pillards et leur Fumecorbeau
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.corbeau.EssaiCorbeaux.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des corbeaux pillards");
+			return;
+		}
 		if ("feuilles".equals(liste)) {
 			// le peuple des feuilles, le clan des champignons, leurs montures, le Jardin des Geants, une cite et un bastion
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.feuille.EssaiFeuilles.class);
