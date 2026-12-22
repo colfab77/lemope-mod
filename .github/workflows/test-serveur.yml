@@ -60,8 +60,6 @@ jobs:
           for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
               cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
           time.sleep(5)
-          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
-              cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Pos')
           for v in ['sanguina', 'lilispera']:
               cmd('data get entity @e[type=lemopemodv2:vampire_' + v + ',limit=1] Health')
           # agriculture : les cultures, leur TileEntity (qualites) et leurs recoltes
@@ -98,6 +96,13 @@ jobs:
           time.sleep(7)
           cmd('execute if entity @e[type=lemopemodv2:minisquelettefermier]')
           cmd('execute if entity @e[type=lemopemodv2:totem_fermier]')
+          # les grandes betes epiques vivent quelques secondes dans une zone chargee
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+              cmd('summon lemopemodv2:' + b + ' 30 202 30')
+          time.sleep(6)
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+              cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Health')
+              cmd('kill @e[type=lemopemodv2:' + b + ']')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')
