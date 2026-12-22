@@ -95,6 +95,7 @@ public final class EssaiVisuel {
 			log("essai visuel des pandas");
 			return;
 		}
+<<<<<<< HEAD
 		if ("gobelins".equals(liste)) {
 			// le clan de la Main Rouge, son roi, ses camps et la Foret des Spores
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.gobelin.EssaiGobelins.class);
@@ -109,6 +110,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel des feuilles");
+=======
+		if ("plantes".equals(liste)) {
+			// les cactus vivants et les plantes carnivores
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.plante.EssaiPlantes.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des plantes");
+>>>>>>> origin/main
 			return;
 		}
 		if ("noel".equals(liste)) {

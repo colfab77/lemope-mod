@@ -2109,6 +2109,7 @@ Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans f
 - **Sphinx-scorpion**, boss très rare du Désert de braises blanches (8 blocs) : pinces, dard, onde de sable à sauter, rayon d'âme.
 - Œufs d'apparition dans l'onglet « Peuple d'Égypte », chapitre dans le guide, butin pour chacun.
 
+<<<<<<< HEAD
 ## Gobelins, hobgobelins et Forêt des Spores (22 décembre)
 
 - **Nouveau biome, la Forêt des Spores** (dimension du mod) : sol de mycélium, champignons géants jusqu'à 18 blocs, certains
@@ -2132,3 +2133,19 @@ Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans f
 - **Le clan des champignons** (Forêt des Spores), hostile et ennemi des feuilles et des gobelins : trouffion, piquier, grenadier, brute,
   chamane. **Boss : le Maréchal des Moisissures** (420 PV), dans un bastion sur deux.
 - Deux affiches de la guilde (rangs D et B), un chapitre du guide, un onglet créatif. Modèles : `outils/feuilles/`.
+=======
+## Cactus vivants et plantes carnivores (22 décembre)
+
+Sept nouvelles créatures, seulement dans la dimension du mod. Œufs dans l'onglet des créatures, chapitre « Plantes vivantes » dans le guide.
+
+- **Cactus** (Dunes sans fin, Terres de Sécheresse, Désert de Braises Blanches) : paisibles, ils chassent zombies et squelettes. En frapper un
+  fait réagir tous les autres. Une fiole ou un seau d'eau : ils font un cadeau (toutes les 5 minutes).
+  - **Guerrier** : coup de lance. **Chamane** : soigne les siens et fait sortir des épines du sol (le sol tremble avant).
+  - **Colosse saguaro** : 180 points de vie, son bras s'abat devant lui.
+- **Plantes carnivores** (Lac de la Désolation, Sanctuaire Verdoyant), enracinées :
+  - **Dionée à trois gueules** : elle mord ce qui approche à moins de 5 blocs.
+  - **Népenthès-gouffre** : ses vrilles tirent la proie, il l'avale et la digère. Le frapper de l'intérieur le force à recracher.
+  - **Rossolis** : ses gouttes collent, elle s'enroule ; les flèches y restent prises.
+  - **Rafflésia-leurre** : son fruit attire les animaux, ses pétales se referment sur qui marche dessus.
+  - De la viande les calme deux minutes. Le feu et la hache leur font plus mal.
+>>>>>>> origin/main
