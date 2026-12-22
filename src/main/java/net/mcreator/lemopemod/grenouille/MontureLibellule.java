@@ -211,7 +211,7 @@ public class MontureLibellule extends MontureLezard implements PeupleGrenouille 
 		if (d > 0.01)
 			v = v.scale(Math.min(vitesse, d * 0.25) / d);
 		Vector3d m = this.getMotion().scale(0.86).add(v.scale(0.14));
-		if (this.collidedHorizontally)
+		if (this.collidedHorizontally && (regarde == null || this.phase != PLONGE)) // en plongee, monter annulerait la descente
 			m = m.add(0, 0.12, 0);
 		this.setMotion(m);
 		double lx = regarde != null ? regarde.getPosX() - this.getPosX() : m.x, lz = regarde != null ? regarde.getPosZ() - this.getPosZ() : m.z;
