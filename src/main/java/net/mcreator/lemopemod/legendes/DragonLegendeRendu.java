@@ -116,6 +116,13 @@ public class DragonLegendeRendu {
 					if (q != null)
 						q.setRotationX(q.getRotationX() - q.getInitialSnapshot().rotationValueX * 0.65F);
 				}
+			// monte, le dragon long allonge son cou : dresse, sa criniere cacherait la route
+			if (e instanceof DragonLong && e.isBeingRidden())
+				for (int i = 1; i <= 6; i++) {
+					IBone c = this.getAnimationProcessor().getBone("cou" + i);
+					if (c != null)
+						c.setRotationX(c.getRotationX() - c.getInitialSnapshot().rotationValueX * 0.65F);
+				}
 			List<EntityModelData> extra = event.getExtraDataOfType(EntityModelData.class);
 			if (extra.isEmpty())
 				return;

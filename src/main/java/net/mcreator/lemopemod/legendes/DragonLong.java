@@ -68,7 +68,7 @@ public class DragonLong extends DragonVolant {
 
 	@Override
 	protected Vector3d bouche(boolean enVol) {
-		return new Vector3d(6.2, 5.0, 0);
+		return this.isBeingRidden() ? new Vector3d(7.0, 3.6, 0) : new Vector3d(6.2, 5.0, 0);
 	}
 
 	@Override

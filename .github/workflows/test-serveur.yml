@@ -197,7 +197,9 @@ jobs:
               cmd('fill %d 199 97 %d 199 120 minecraft:stone' % (x, x + 22))
               cmd('fill %d 200 96 %d 203 121 minecraft:barrier hollow' % (x - 1, x + 23))
               cmd('fill %d 200 97 %d 209 120 minecraft:air' % (x, x + 22))
-              cmd('summon lemopemodv2:%s %d 200 104' % (d, x + 9))
+              # les six derniers sont calmes, endormis ou en l'air : apprivoises et agressifs, ils attaquent d'eux-memes
+              nbt = ' {Owner:[I;1,2,3,4],Mode:3b,Combat:3b}' if i >= 4 else ''
+              cmd('summon lemopemodv2:%s %d 200 104%s' % (d, x + 9, nbt))
               cmd('summon minecraft:vindicator %d 200 115 {Johnny:1b,PersistenceRequired:1b,Tags:["proie%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 14, i))
           time.sleep(25)
           for i, d in enumerate(dragons):
