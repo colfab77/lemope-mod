@@ -55,6 +55,8 @@ jobs:
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera', 'vladislav', 'varlock']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
           # l'Ordre du Serment Brise : le Chevalier Maudit arrive avec ses trois suivants, et son butin
+          cmd('forceload add 0 0 31 31')
+          time.sleep(3)
           cmd('summon lemopemodv2:chevalierboss 14 120 14')
           for v in ['soldierknightfauchard', 'soldierknighthammer', 'soldierknightsword']:
               cmd('execute if entity @e[type=lemopemodv2:' + v + ']')

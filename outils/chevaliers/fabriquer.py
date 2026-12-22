@@ -141,7 +141,7 @@ def modele_objet(nom, m, main):
             'gui': gui, 'fixed': fixe}}, indent=1)
 
 
-ARMES = {'fauchard': (armes.fauchard, (0, 0.95, 0.6)), 'knighthammerdroned': (armes.marteau, (0, 0.95, 0.6)),
+ARMES = {'fauchard': (armes.fauchard, (0, 0.95, 0.5)), 'knighthammerdroned': (armes.marteau, (0, 0.95, 0.6)),
          'knightsworddroned': (armes.epee, (1, 0.9, 0.62)), 'parjure': (armes.parjure, (2, 1.0, 0.62))}
 
 
@@ -168,17 +168,18 @@ def les_armes():
     commun = {'parent': 'builtin/entity', 'gui_light': 'front', 'textures': {'particle': MOD + ':items/chevaliers/particule'}}
     disp = {'thirdperson_righthand': {'rotation': [90, 0, 0], 'translation': [2.5, 0, 0]},
             'thirdperson_lefthand': {'rotation': [90, 180, 0], 'translation': [2.5, 0, 0]},
-            'firstperson_righthand': {'rotation': [0, 80, 0], 'translation': [0, 1, 0], 'scale': [0.8] * 3},
-            'firstperson_lefthand': {'rotation': [0, 80, 0], 'translation': [0, 1, 0], 'scale': [0.8] * 3},
+            'firstperson_righthand': {'rotation': [0, 80, 0], 'translation': [0, -3, 0], 'scale': [0.6] * 3},
+            'firstperson_lefthand': {'rotation': [0, -100, 0], 'translation': [0, -3, 0], 'scale': [0.6] * 3},
             'ground': {'rotation': [0, 0, 90], 'translation': [0, 2, 0], 'scale': [0.45] * 3},
             'gui': {'rotation': [10, -65, 0], 'translation': [0, 0, 0], 'scale': [0.78] * 3},
             'fixed': {'rotation': [0, 90, 0], 'scale': [0.8] * 3}}
     ecrire('models/item/ecu_serment.json', dict(commun, display=disp, overrides=[
         {'predicate': {'blocking': 1}, 'model': MOD + ':item/ecu_serment_garde'}]), indent=1)
-    garde = dict(disp, thirdperson_righthand={'rotation': [-36, 0, 90], 'translation': [0, 3, -2]},
-                 thirdperson_lefthand={'rotation': [-36, 0, 90], 'translation': [0, 3, -2]},
-                 firstperson_righthand={'rotation': [0, 90, 0], 'translation': [-3, 4, 0], 'scale': [0.9] * 3},
-                 firstperson_lefthand={'rotation': [0, 90, 0], 'translation': [-3, 4, 0], 'scale': [0.9] * 3})
+    # en garde : la face vers l'avant, le haut vers le haut, devant le bras leve
+    garde = dict(disp, thirdperson_righthand={'rotation': [36, 48, 0], 'translation': [4.6, -1.5, -4.2]},
+                 thirdperson_lefthand={'rotation': [-144, -48, 180], 'translation': [4.6, -1.5, -4.2]},
+                 firstperson_righthand={'rotation': [0, 85, 0], 'translation': [-4, 1, 0], 'scale': [0.7] * 3},
+                 firstperson_lefthand={'rotation': [0, -95, 0], 'translation': [-4, 1, 0], 'scale': [0.7] * 3})
     ecrire('models/item/ecu_serment_garde.json', dict(commun, display=garde), indent=1)
     image('textures/items/chevaliers/particule.png', Image.new('RGBA', (16, 16), (84, 84, 96, 255)))
 

@@ -108,11 +108,14 @@ public final class EssaiChevaliers {
 				else
 					porter(s, "@a", "armure_maudit");
 				mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+				mc.gameSettings.hideGUI = false;
 			}
 			if (tic == t + 20)
 				EssaiVisuel.capture(mc, "f" + k + "_main_a");
-			if (tic == t + 21)
+			if (tic == t + 21) {
 				mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_FRONT);
+				mc.gameSettings.hideGUI = true;
+			}
 			if (tic == t + 30)
 				EssaiVisuel.capture(mc, "g" + k + "_face_a");
 			if (tic == t + 31)
@@ -128,8 +131,10 @@ public final class EssaiChevaliers {
 			mc.gameSettings.keyBindUseItem.setPressed(true);
 		if (tic == 710)
 			EssaiVisuel.capture(mc, "i1_garde_a");
-		if (tic == 711)
+		if (tic == 711) {
 			mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+			mc.gameSettings.hideGUI = false;
+		}
 		if (tic == 725)
 			EssaiVisuel.capture(mc, "i2_garde_a");
 		if (tic == 741) {
