@@ -2028,6 +2028,15 @@ vaincus, ils laissent leur œuf. Touche V en selle : leur capacité propre.
 - Textes qui se chevauchaient corrigés (alambic, marchand fennec), offres trop chères plus lisibles.
 - **Journal de quêtes** : les onglets ne cachent plus le titre de la quête, et les récompenses se lisent sur fond clair.
 
+## Aetheria : « remplis ce coffre » et fabrication en chaîne (22 décembre)
+
+- **Remplis ce coffre** : montre un coffre au Ligavox, puis un arbre ou un filon. Elle ne s'arrête plus à la fin
+  du premier arbre : tant que le coffre a de la place, elle passe à l'arbre (ou au filon) suivant à moins de 24 blocs,
+  vide son sac dans le coffre quand il est plein, et continue (20 minutes au plus). Son menu affiche « couper du bois
+  jusqu'à remplir le coffre ».
+- **Fabrication en chaîne** : pour faire des torches, si elle a du charbon mais pas de bâton, elle transforme une
+  bûche en planches puis en bâtons, comme à l'établi.
+
 ## Grimoire des Arcanes, Guide de Lemope et livre de cuisine refaits (22 décembre)
 
 - **Trois vrais livres ouverts**, avec leur reliure : cuir vert et or pour le guide, cuir rouge et cuivre pour la cuisine, cuir violet

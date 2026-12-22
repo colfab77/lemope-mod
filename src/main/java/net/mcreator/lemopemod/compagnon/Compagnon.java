@@ -389,9 +389,9 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public String nomTache() {
 		switch (tache()) {
 			case Memoire.BOIS :
-				return "couper cet arbre et ceux d'à côté";
+				return remplirCoffre() ? "couper du bois jusqu'à remplir le coffre" : "couper cet arbre et ceux d'à côté";
 			case Memoire.MINE :
-				return "miner ce filon";
+				return remplirCoffre() ? "miner jusqu'à remplir le coffre" : "miner ce filon";
 			case Memoire.CHAMPS :
 				return "récolter ce champ";
 			case TACHE_COFFRE :
@@ -421,6 +421,32 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.tTache = this.world.getGameTime();
 		if (type == TACHE_COFFRE)
 			this.coffre = this.tacheLieu;
+	}
+
+	/**
+	 * « Remplis ce coffre » : un coffre montre au Ligavox (avec de la place) et une tache de bois ou de mine. Elle ne
+	 * s'arrete plus a la fin du premier arbre ou filon : elle passe au suivant, jusqu'a ce que le coffre soit plein
+	 * (20 minutes au plus).
+	 */
+	boolean remplirCoffre() {
+		int t = tache();
+		if ((t != Memoire.BOIS && t != Memoire.MINE) || this.coffre == null || this.tacheLieu == null
+				|| this.coffre.distanceSq(this.tacheLieu) > 64 * 64)
+			return false;
+		net.minecraft.tileentity.TileEntity te = this.world.getTileEntity(this.coffre);
+		if (!Actions.rangement(te))
+			return false;
+		net.minecraft.inventory.IInventory inv = (net.minecraft.inventory.IInventory) te;
+		for (int i = 0; i < inv.getSizeInventory(); i++)
+			if (inv.getStackInSlot(i).isEmpty())
+				return true;
+		return false;
+	}
+
+	/** La tache continue un peu plus loin (arbre ou filon suivant). */
+	void deplacerTache(BlockPos p) {
+		this.tacheLieu = p.toImmutable();
+		dire(tache() == Memoire.BOIS ? "arbresuivant" : "filonsuivant");
 	}
 
 	public int tachesEnAttente() {
@@ -604,7 +630,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			boolean coffreOk = this.coffre != null && Actions.rangement(this.world.getTileEntity(this.coffre));
 			if (sacPlein() && !coffreOk)
 				finirTache("plein");
-			else if (this.world.getGameTime() - this.tTache > 6000)
+			else if (this.world.getGameTime() - this.tTache > (remplirCoffre() ? 24000 : 6000))
 				finirTache("fini");
 		}
 		if (maitre == null)

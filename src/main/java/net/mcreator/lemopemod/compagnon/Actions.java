@@ -761,8 +761,14 @@ public final class Actions {
 			}
 			if (trouve == null) {
 				// tache terminee : plus rien a faire depuis 20 s
-				if (c.aUneTache() && ++this.rien >= 13)
-					c.finirTache("fini");
+				if (c.aUneTache() && ++this.rien >= 13) {
+					BlockPos suite = c.remplirCoffre() ? suivant(centre) : null;
+					if (suite != null) {
+						this.rien = 0;
+						c.deplacerTache(suite);
+					} else
+						c.finirTache("fini");
+				}
 				if (!c.aUneTache() && chantierActif() && ++this.rien >= 8) {
 					this.chantierMetier = null;
 					c.dire("chantierfini");
@@ -773,6 +779,25 @@ public final class Actions {
 			this.bloc = trouve;
 			this.noteTrouvee = n;
 			return n;
+		}
+
+		/** Le prochain arbre ou filon, a moins de 24 blocs de l'ancien (le plus proche d'elle). */
+		private BlockPos suivant(BlockPos centre) {
+			BlockPos best = null;
+			double bd = Double.MAX_VALUE;
+			for (BlockPos p : BlockPos.getAllInBoxMutable(centre.add(-24, -6, -24), centre.add(24, 10, 24))) {
+				if (this.rates.contains(p))
+					continue;
+				BlockState s = c.world.getBlockState(p);
+				if (s.isAir(c.world, p) || !this.metier.cible(c.world, p, s))
+					continue;
+				double d = c.getDistanceSq(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
+				if (d < bd) {
+					bd = d;
+					best = p.toImmutable();
+				}
+			}
+			return best;
 		}
 
 		@Override
@@ -970,11 +995,33 @@ public final class Actions {
 			if (charbon.isEmpty())
 				return false;
 			ItemStack baton = c.prendreDuSac(st -> st.getItem() == Items.STICK);
+			if (baton.isEmpty() && fabriquerBatons())
+				baton = c.prendreDuSac(st -> st.getItem() == Items.STICK);
 			if (baton.isEmpty()) {
 				c.ranger(charbon, true);
 				return false;
 			}
 			c.ranger(new ItemStack(Items.TORCH, 4), true);
+			return true;
+		}
+
+		/** Recettes en chaine, comme a l'etabli : une buche donne 4 planches, 2 planches donnent 4 batons. */
+		private boolean fabriquerBatons() {
+			ItemStack planche = c.prendreDuSac(st -> st.getItem().isIn(net.minecraft.tags.ItemTags.PLANKS));
+			if (planche.isEmpty()) {
+				ItemStack buche = c.prendreDuSac(st -> st.getItem().isIn(net.minecraft.tags.ItemTags.LOGS));
+				if (buche.isEmpty())
+					return false;
+				c.ranger(new ItemStack(Items.OAK_PLANKS, 4), true);
+				planche = c.prendreDuSac(st -> st.getItem() == Items.OAK_PLANKS);
+			}
+			ItemStack deux = c.prendreDuSac(st -> st.getItem().isIn(net.minecraft.tags.ItemTags.PLANKS));
+			if (deux.isEmpty()) {
+				c.ranger(planche, true);
+				return false;
+			}
+			c.ranger(new ItemStack(Items.STICK, 4), true);
+			c.dire("fabrique");
 			return true;
 		}
 
