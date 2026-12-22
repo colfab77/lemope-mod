@@ -37,9 +37,14 @@ import java.util.List;
 public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
 	private final Modele<T> modele;
 
-	/** regard : les os qui suivent le regard (ils se partagent l'angle). */
 	public LezardRendu(EntityRendererManager manager, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre, String... regard) {
-		this(manager, new Modele<>("lezards", nom, anim, robes, robe, regard), ombre);
+		this(manager, "lezards", nom, anim, robes, robe, ombre, regard);
+	}
+
+	/** dossier : celui des textures ; regard : les os qui suivent le regard (ils se partagent l'angle). */
+	public LezardRendu(EntityRendererManager manager, String dossier, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre,
+			String[] regard) {
+		this(manager, new Modele<>(dossier, nom, anim, robes, robe, regard), ombre);
 	}
 
 	/** Un seul os, « tete », suit le regard ; textures et animations d'un autre peuple (dossier de textures/entities). */

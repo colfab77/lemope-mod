@@ -1,0 +1,73 @@
+{
+ "titre": "Le peuple des grenouilles",
+ "couleur": "#4A4F9E",
+ "icone": "icone_hommes_grenouilles",
+ "categorie": "peuples",
+ "pages": [
+  {
+   "titre": "Le peuple des grenouilles",
+   "texte": [
+    "Lac de la Désolation. En paix avec les lézards.",
+    "Ils crient pour te prévenir. Pars, ou ils attaquent tous !"
+   ],
+   "mob": "grenouille_reine"
+  },
+  {
+   "titre": "Saute-Joncs",
+   "texte": [
+    "Son harpon à corde t'attrape et te tire vers lui.",
+    "Il bondit loin et nage vite."
+   ],
+   "mob": "grenouille_sauteur"
+  },
+  {
+   "titre": "Lame-Venin",
+   "texte": [
+    "Il saute par-dessus toi pour frapper ton dos. Ses serpes empoisonnent.",
+    "Retourne-toi dès qu'il bondit !"
+   ],
+   "mob": "grenouille_lame"
+  },
+  {
+   "titre": "Chevalier-Libellule",
+   "texte": [
+    "Longue lance, bouclier de nacre. Souvent sur une libellule.",
+    "Il plane : une chute ne lui fait rien."
+   ],
+   "mob": "grenouille_chevalier"
+  },
+  {
+   "titre": "Rempart",
+   "texte": [
+    "Bouclier devant, coquille derrière. Frappe-le de côté !",
+    "Ou juste après son coup d'ancre : sa garde est baissée."
+   ],
+   "mob": "grenouille_rempart"
+  },
+  {
+   "titre": "Chamane des Brumes",
+   "texte": [
+    "Sa brume verte empoisonne et ralentit : sors-en vite.",
+    "Il soigne les siens. Vise-le en premier !"
+   ],
+   "mob": "grenouille_chamane"
+  },
+  {
+   "titre": "Reine-Lune",
+   "texte": [
+    "Le chef. Un cercle brille au sol ? Un rayon de lune va tomber là.",
+    "Blessée, elle appelle sa garde."
+   ],
+   "mob": "grenouille_reine"
+  },
+  {
+   "titre": "Libellule des Brumes",
+   "texte": [
+    "Monture volante : viande, selle, coffre.",
+    "Espace pour monter, Ctrl pour descendre.",
+    "Sellée, elle est à eux : éloigne-les."
+   ],
+   "mob": "libellule_des_brumes"
+  }
+ ]
+}

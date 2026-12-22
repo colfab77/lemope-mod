@@ -156,9 +156,9 @@ public class HydreMarais extends MonsterEntity implements IAnimatable {
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, 10, true, false, null));
 	}
 
-	/** Ceux qu'elle epargne : le peuple des lezards sauvage et ses montures. */
+	/** Ceux qu'elle epargne : les peuples sauvages du marais (lezards et grenouilles) et leurs montures. */
 	private boolean epargne(LivingEntity c) {
-		return c == this || !c.isAlive() || c instanceof HydreMarais || HommeLezard.duPeuple(c) && ((net.mcreator.lemopemod.rat.RatTribuEntity) c).sauvage()
+		return c == this || !c.isAlive() || c instanceof HydreMarais || HommeLezard.duMarais(c) && ((net.mcreator.lemopemod.rat.RatTribuEntity) c).sauvage()
 				|| c instanceof PlayerEntity && (((PlayerEntity) c).isCreative() || c.isSpectator());
 	}
 
@@ -398,7 +398,7 @@ public class HydreMarais extends MonsterEntity implements IAnimatable {
 
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
-		if (source.getTrueSource() instanceof LivingEntity && source.getTrueSource() != this && HommeLezard.duPeuple(source.getTrueSource())
+		if (source.getTrueSource() instanceof LivingEntity && source.getTrueSource() != this && HommeLezard.duMarais(source.getTrueSource())
 				&& epargne((LivingEntity) source.getTrueSource()))
 			return false;
 		if (source.isFireDamage())
