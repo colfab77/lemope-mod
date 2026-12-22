@@ -44,13 +44,12 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 
 	@Override
 	protected void drawForeground(MatrixStack ms, int mouseX, int mouseY) {
-		LemopeUI.smallCentered(ms, font, "roue des sorts (R)", 72, 4, theme.muted);
 		LemopeUI.smallCentered(ms, font, "pose tes livres", 146, 30, theme.muted);
 		LemopeUI.smallCentered(ms, font, "puis Lier", 146, 40, theme.muted);
 		LemopeUI.smallCentered(ms, font, "sans le bâton", 146, 52, theme.text);
 		int actif = net.mcreator.lemopemod.sort.client.RoueSortsClient.actif;
 		LemopeUI.smallCentered(ms, font, "✦", 72, 45, theme.accent);
 		String a = net.mcreator.lemopemod.sort.client.RoueSortsClient.nom(actif);
-		LemopeUI.smallCentered(ms, font, "actif : " + a, 91, 87, theme.accent);
+		LemopeUI.smallCentered(ms, font, "roue (R), actif : " + a, 91, 87, theme.accent);
 	}
 }
