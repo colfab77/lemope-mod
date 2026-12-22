@@ -139,7 +139,7 @@ def tete(m):
     m.cube(h, [-3.9, Y - 3.5, Z - 1.1], [7.8, 7.0, 1.4], 'y_blanc')
     m.bone('iris', h, [0, Y, Z + 3])
     m.cube('iris', [-3.0, Y - 3.0, Z - 1.4], [6.0, 6.0, 0.3], 'y_iris', faces=['north'])
-    m.bone('paupiere', h, [0, Y + 3.4, Z])
+    m.bone('paupiere', h, [0, Y + 4.5, Z])                              # l'animation l'etire vers le bas pour cligner
     m.cube('paupiere', [-4.4, Y + 2.3, Z - 1.9], [8.8, 2.2, 2.4], 'y_clair')
     m.bone('paupiere_bas', h, [0, Y - 3.4, Z])
     m.cube('paupiere_bas', [-4.2, Y - 4.3, Z - 1.7], [8.4, 1.4, 2.2], 'y_clair')

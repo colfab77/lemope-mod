@@ -162,6 +162,8 @@ public class EpiqueRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 					m -> new EpiqueRendu<LouplicornEntity.CustomEntity>(m, "loup_licorn", 1.2F, 0.5F, e -> "", Robes::suffixe));
 			RenderingRegistry.registerEntityRenderingHandler(VolfEntity.entity,
 					m -> new EpiqueRendu<VolfEntity.CustomEntity>(m, "volf", 2.0F, 0.4F, e -> "", Robes::suffixe));
+			RenderingRegistry.registerEntityRenderingHandler(YetisCorne.yeti_corne,
+					m -> new EpiqueRendu<YetiCorneEntity>(m, "yeti_corne", 1.3F, 0.6F, e -> "", Robes::yeti));
 			RenderingRegistry.registerEntityRenderingHandler(HippodesableEntity.entity,
 					m -> new EpiqueRendu<HippodesableEntity.CustomEntity>(m, "hippodesable", 2.2F, 0.25F, e -> ""));
 			RenderingRegistry.registerEntityRenderingHandler(AbominotouffeaEntity.entity,

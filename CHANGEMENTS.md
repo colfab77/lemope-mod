@@ -2054,3 +2054,13 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - **Cocatrix** (terres de sécheresse, lac de désolation) : un peu plus petit que le joueur, compagnon sans selle. Regard qui pétrifie, queue
   venimeuse, chante au lever du jour. Mange graines, araignées, lapin, carotte dorée.
 - Un dragon apprivoisé n'empêche plus les dragons sauvages d'apparaître autour de lui.
+
+## Un deuxième « Yéti », à un œil et une corne (22 décembre)
+
+- Les aventuriers l'appellent Yéti comme l'autre, mais c'est une créature différente : debout, 4,5 blocs de haut (6 avec la corne), long poil
+  sombre, un seul œil, une corne, des mains immenses. Quatre pelages : brun (le plus courant), nuit, cendre, roux.
+- Rare et toujours seul, au **Mont Blizzard**, de jour comme de nuit. Il **observe le joueur de loin** et change de poste autour de lui.
+  Il attaque à moins de 9 blocs (5 si on marche accroupi) ou si on le frappe ; il hurle d'abord. Il abandonne à 48 blocs.
+- 120 PV. Coups de griffes à gauche et à droite, et **saisie** : il soulève sa proie et la jette (s'accroupir pour se dégager).
+- Butin : fourrure de yéti, givrelithe, os, et les flèches plantées dans son dos. Œuf d'apparition dans l'onglet Créatures.
+- Modèle : `outils/epique/yeti_corne.py`, planche : `outils/epique/voir_yeti.py`. Code : `nord/YetiCorneEntity.java`.

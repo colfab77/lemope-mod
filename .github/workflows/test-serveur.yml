@@ -169,6 +169,18 @@ jobs:
           for o in ['oeuf_matriarche', 'coeur_golem_sable', 'coeur_golem']:
               cmd('execute if entity @e[type=minecraft:item,nbt={Item:{id:"lemopemodv2:' + o + '"}}]')
           cmd('kill @e[type=minecraft:vindicator]')
+          # le yeti cyclope : un vindicateur « Johnny » costaud l'attaque ; il doit riposter et le soulever (Passengers) au moins une fois
+          cmd('fill 66 200 65 78 208 78 minecraft:air')
+          cmd('summon lemopemodv2:yeti_corne 70 200 70')
+          cmd('summon minecraft:vindicator 75 200 74 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:300}],Health:300f,Tags:["randonneur"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}')
+          for _ in range(50):
+              time.sleep(0.4)
+              cmd('data get entity @e[type=lemopemodv2:yeti_corne,limit=1] Passengers[0].id')
+          cmd('data get entity @e[type=lemopemodv2:yeti_corne,limit=1] Health')
+          cmd('data get entity @e[tag=randonneur,limit=1] Health')
+          cmd('loot spawn 66 201 66 loot lemopemodv2:entities/yeti_corne')
+          cmd('kill @e[type=lemopemodv2:yeti_corne]')
+          cmd('kill @e[type=minecraft:vindicator]')
           # montures (adultes puis en oeuf) et hippocampe dans l'eau ; le chef des Flakes doit appeler sa bande
           cmd('fill 102 199 65 114 199 78 minecraft:stone')
           cmd('fill 103 200 66 113 205 77 minecraft:water')

@@ -48,6 +48,20 @@ public final class EssaiBetes {
 			{785, new String[]{"effect give @e[type=minecraft:iron_golem] minecraft:resistance 60 4 true", "effect give @e[type=lemopemodv2:louplicorn] minecraft:resistance 60 4 true"}, "b09_loup_combat"},
 			{860, new String[]{VIDE, pose("polarpuffle", -6, 9), pose("escargotpolaire", 0.5, 8), "fill 4 100 7 9 100 12 minecraft:ice"}, "b10_puffle_escargot"},
 			{920, new String[]{VIDE, place(0.5, 101, -1.5, 0, -25), "summon lemopemodv2:cigogne_phenix 0.5 150 70 {NoAI:1b,Rotation:[215f,0f]}"}, "b11_cigogne"},
+			// le yeti cyclope : pose, quatre pelages, guet (vrai joueur en survie au loin), puis il attaque le joueur
+			{980, new String[]{VIDE, place(0.5, 101, -1.5, 0, 5), pose("yeti_corne", 0.5, 7)}, "b12_yeti"},
+			{1040, new String[]{VIDE, pose("yeti_corne", -8, 12), pose("yeti_corne", -4, 12), pose("yeti_corne", 0, 12), pose("yeti_corne", 4, 12), pose("yeti_corne", 8, 12)}, "b13_yeti_pelages"},
+			{1100, new String[]{VIDE, "gamemode survival @a", "effect give @a minecraft:resistance 60 4 true", "summon lemopemodv2:yeti_corne 0.5 100 13 {Rotation:[180f,0f]}"}, "b14_yeti_guet"},
+			// le joueur en survie, tout pres : il hurle, griffe, puis saisit
+			{1170, new String[]{VIDE, "gamemode survival @a", place(0.5, 101, 0.5, 0, -10), "summon lemopemodv2:yeti_corne 0.5 100 6 {Rotation:[180f,0f]}"}, null},
+			{1150, new String[]{}, "b15_yeti_cri"},
+			{1180, new String[]{}, "b16_yeti_attaque1"},
+			{1195, new String[]{}, "b17_yeti_attaque2"},
+			{1210, new String[]{}, "b18_yeti_attaque3"},
+			{1225, new String[]{}, "b19_yeti_attaque4"},
+			{1240, new String[]{}, "b20_yeti_attaque5"},
+			{1300, new String[]{"gamemode creative @a", "effect give @e[type=lemopemodv2:yeti_corne] minecraft:instant_damage 1 9"}, null},
+			{1282, new String[]{}, "b21_yeti_mort"},
 	};
 
 	@SubscribeEvent
@@ -75,7 +89,7 @@ public final class EssaiBetes {
 				EssaiVisuel.capture(mc, et[2] + "_a");
 			}
 		}
-		if (tic == 1000) {
+		if (tic == 1500) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
