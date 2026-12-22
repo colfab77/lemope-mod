@@ -1,5 +1,6 @@
 """Escargot polaire : grosse bete de bat des glaces.  Coquille en vraie spirale (plaques d'ardoise gravees de runes,
-pics de glace), manteau ondule, masque de chitine.  L'os 'harnais' (selle, coffre, lanternes) se montre une fois equipe."""
+pics de glace), manteau ondule, masque de chitine.  Les os 'harnais' (selle) et 'coffre' (coffre, lanternes)
+se montrent une fois la bete equipee."""
 import math
 from geo import Model
 from formes_epique import P, cote, chaine
@@ -109,12 +110,14 @@ def build():
     m.bone(b, q, [0, 36, 4])
     haut = CY + 14.0
     m.cube(b, [-6.4, haut - 0.6, -2.5], [12.8, 1.2, 11.5], 'e_cuir')
-    m.cube(b, [-5.4, haut + 0.6, 0.6], [10.8, 5.6, 7.4], 'e_bois')
-    m.cube(b, [-5.8, haut + 6.0, 0.2], [11.6, 2.6, 8.2], 'e_bois')
+    k = 'coffre'
+    m.bone(k, b, [0, 38, 4])
+    m.cube(k, [-5.4, haut + 0.6, 0.6], [10.8, 5.6, 7.4], 'e_bois')
+    m.cube(k, [-5.8, haut + 6.0, 0.2], [11.6, 2.6, 8.2], 'e_bois')
     for x in (-4.6, 3.2):
-        m.cube(b, [x, haut + 0.4, 0.0], [1.4, 8.6, 8.6], 'e_fer')
-    m.cube(b, [-1.2, haut + 4.6, -0.6], [2.4, 2.8, 1.0], 'e_or')
-    m.segment(b, [-5.4, haut + 9.6, 4.4], [1, 0, 0], 10.8, 3.0, 3.0, 'e_cuir')                      # couverture roulee
+        m.cube(k, [x, haut + 0.4, 0.0], [1.4, 8.6, 8.6], 'e_fer')
+    m.cube(k, [-1.2, haut + 4.6, -0.6], [2.4, 2.8, 1.0], 'e_or')
+    m.segment(k, [-5.4, haut + 9.6, 4.4], [1, 0, 0], 10.8, 3.0, 3.0, 'e_cuir')                      # couverture roulee
     # selle sur la nuque de la coquille
     m.segment(b, [0, haut - 1.8, -3.0], [0, -0.55, -1], 7.6, 9, 1.6, 'e_cuir')
     m.segment(b, [0, haut + 1.4, -2.6], [0, 1, 0.3], 4.6, 7.4, 1.2, 'e_cuir')
@@ -123,10 +126,10 @@ def build():
         m.mirror_group('hr')
         for z in (-1.6, 7.0):
             m.segment(b, P(s, 6.2, haut, z), [s * 0.28, -1, 0], 12, 0.7, 1.6, 'e_cuir')
-        m.segment(b, P(s, 5.6, haut + 7, -0.5), [s * 1, 0.4, -0.4], 6, 0.9, 0.9, 'e_fer')            # potence de lanterne
+        m.segment(k, P(s, 5.6, haut + 7, -0.5), [s * 1, 0.4, -0.4], 6, 0.9, 0.9, 'e_fer')            # potence de lanterne
         x, y, z = s * 10.8, haut + 5.4, -2.7
-        m.cube(b, [x - 1.5, y - 1.8, z - 1.5], [3, 3.2, 3], 'e_soleil')
-        m.cube(b, [x - 1.9, y + 1.3, z - 1.9], [3.8, 0.9, 3.8], 'e_fer')
-        m.cube(b, [x - 1.9, y - 2.6, z - 1.9], [3.8, 0.9, 3.8], 'e_fer')
+        m.cube(k, [x - 1.5, y - 1.8, z - 1.5], [3, 3.2, 3], 'e_soleil')
+        m.cube(k, [x - 1.9, y + 1.3, z - 1.9], [3.8, 0.9, 3.8], 'e_fer')
+        m.cube(k, [x - 1.9, y - 2.6, z - 1.9], [3.8, 0.9, 3.8], 'e_fer')
         m.mirror_group(None)
     return m

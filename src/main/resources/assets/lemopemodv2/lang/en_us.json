@@ -20,7 +20,7 @@
   "item.lemopemodv2.armure_oricron_chestplate": "Plastron de Armure Oricron",
   "block.lemopemodv2.cuivreblock": "Minerai de cuivre",
   "item.lemopemodv2.fruitfleureetoile": "Fruit de la fleur d'étoile",
-  "item.lemopemodv2.polarpuffle_spawn_egg": "Polar puffle Spawn Egg",
+  "item.lemopemodv2.polarpuffle_spawn_egg": "Œuf d'apparition de Polar Puffle",
   "biome.lemopemodv2.le_desertde_braises_blanches": "Le Désert de Braises Blanches",
   "block.lemopemodv2.lantern": "Lanterne de tortue",
   "biome.lemopemodv2.ryujinno_okoku_kingdomofthe_dragon_god": "Ryūjin no Okoku - Kingdom of the Dragon God",
@@ -220,7 +220,7 @@
   "item.lemopemodv2.elemetaireacier_spawn_egg": "Elemetaireacier Spawn Egg",
   "item.lemopemodv2.elementairedetenebre_spawn_egg": "Elementaire de tenebre Spawn Egg",
   "block.lemopemodv2.pancarterestaurant": "Pancarte mineur",
-  "item.lemopemodv2.escargotpolaire_spawn_egg": "Escargot polaire Spawn Egg",
+  "item.lemopemodv2.escargotpolaire_spawn_egg": "Œuf d'apparition d'escargot polaire",
   "entity.lemopemodv2.tortuewarrior_2passif": "Guerrier Tortue",
   "block.lemopemodv2.zabutonnoir": "Zabuton",
   "entity.lemopemodv2.chompchomp": "ChompChomp",
@@ -335,7 +335,7 @@
   "item.lemopemodv2.bombes_1": "Bombes",
   "entity.lemopemodv2.vagabonsquelette": "Vagabon Squelette",
   "block.lemopemodv2.avalvivantjaune": "Avalviavant jaune",
-  "entity.lemopemodv2.polarpuffle": "Polar puffle",
+  "entity.lemopemodv2.polarpuffle": "Polar Puffle",
   "block.lemopemodv2.blackcrackedstonebricks": "brique craquele de Sombreos",
   "item.lemopemodv2.necro_stone": "Necro Stone",
   "block.lemopemodv2.petitetablejaponnaiseacacia": "petite table japonnaise acacia",
@@ -1559,5 +1559,8 @@
   "block.lemopemodv2.tapis_fennec": "Bloc de tapis fennec",
   "block.lemopemodv2.tapis_fennec_tapis": "Tapis fennec",
   "entity.lemopemodv2.yack": "Yack",
-  "item.lemopemodv2.yack_spawn_egg": "Œuf d'apparition de Yack"
+  "item.lemopemodv2.yack_spawn_egg": "Œuf d'apparition de Yack",
+  "entity.lemopemodv2.cigogne_phenix": "Cigogne-phénix d'or",
+  "item.lemopemodv2.cigogne_phenix_spawn_egg": "Œuf d'apparition de cigogne-phénix",
+  "block.lemopemodv2.glace_baveuse": "Glace baveuse"
 }

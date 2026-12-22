@@ -51,12 +51,17 @@ jobs:
           # elfes de la Sylve : chaque rang (le chevalier arrive sur sa biche)
           for elfe in ['elfe_sentinelle', 'elfe_gardien', 'elfe_semeuse', 'elfe_chevalier', 'elfe_dame', 'biche_sylve']:
               cmd('summon lemopemodv2:' + elfe + ' 20 120 20')
+          # les grandes betes epiques
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+              cmd('summon lemopemodv2:' + b + ' 24 120 24')
           # la cour d'Arkhangrad : les 7 nobles vampires
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
           for boss in ['dragonsquelette', 'trexsquelettique', 'reinedessquelettes', 'empereurdessquelettes']:
               cmd('data get entity @e[type=lemopemodv2:' + boss + ',limit=1] Health')
           time.sleep(5)
+          for b in ['polarpuffle', 'escargotpolaire', 'cigogne_phenix']:
+              cmd('data get entity @e[type=lemopemodv2:' + b + ',limit=1] Pos')
           for v in ['sanguina', 'lilispera']:
               cmd('data get entity @e[type=lemopemodv2:vampire_' + v + ',limit=1] Health')
           # agriculture : les cultures, leur TileEntity (qualites) et leurs recoltes
