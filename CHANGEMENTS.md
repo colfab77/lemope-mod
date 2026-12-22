@@ -2298,3 +2298,10 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
   Papillon géant). Les autres n'en ont plus.
 - **Masque de clairvoyance** (3 or, 2 vitres, 1 œil de l'Ender) : ni cécité ni nausée. À l'établi avec un casque, il lui donne ce pouvoir.
 - **Premier voyage** : le portail mène au Sanctuaire des tortues, à environ 140 blocs d'une grande Valse Macabre.
+
+## Crashs pendant la création du terrain (22 décembre)
+- **Pics du lagon des sirènes** : quand le sommet d'un pic tombait juste au niveau du fond, le calcul donnait un pic infini et le jeu
+  plantait. Un pic fait maintenant toujours au moins 3 blocs de haut.
+- **Plantes carnivores et Colosse saguaro** : en cherchant un sol plat, ils regardaient parfois le morceau de terrain voisin, pas encore
+  créé, et le jeu plantait. Ils ne regardent plus que le leur.
+- **Nouvel essai automatique** « terrain » : un vrai serveur crée du terrain dans tous les biomes de la dimension.
