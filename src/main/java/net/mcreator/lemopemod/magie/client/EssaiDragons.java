@@ -25,10 +25,16 @@ public final class EssaiDragons {
 	private EssaiDragons() {
 	}
 
-	private static final String[] DRAGONS = {"dragon_terre", "dragon_lumiere", "dragon_fleur", "tarasque"};
+	private static final String[] DRAGONS = {"dragon_terre", "dragon_lumiere", "dragon_fleur", "tarasque", "dragon_nuit", "dragon_long", "dragon_lent", "phenix", "dragonnet",
+			"cocatrix"};
 	private static final String[] SERPENTS = {"serpent_sonnette", "serpent_plumes", "basilic", "serpent_glace", "serpent_collerette"};
-	private static final int PAS = 280, DEBUT = 120, FIN_DRAGONS = DEBUT + PAS * 4, FIN = FIN_DRAGONS + 80 * 5 + 40;
+	private static final int PAS = 280, DEBUT = 120, FIN_DRAGONS = DEBUT + PAS * DRAGONS.length, FIN = FIN_DRAGONS + 80 * 5 + 40;
 	private static int tic = -1;
+
+	/** Les petits se regardent de pres. */
+	private static String distance(String nom) {
+		return nom.equals("dragonnet") ? "2.4" : nom.equals("cocatrix") ? "4.5" : "13";
+	}
 
 	private static void cmds(IntegratedServer s, String... l) {
 		for (String c : l)
@@ -59,7 +65,7 @@ public final class EssaiDragons {
 					d.func_230254_b_(j, net.minecraft.util.Hand.MAIN_HAND);
 					j.setHeldItem(net.minecraft.util.Hand.MAIN_HAND, ItemStack.EMPTY);
 					d.func_230254_b_(j, net.minecraft.util.Hand.MAIN_HAND);
-					EssaiVisuel.log("selle " + d.estSelle() + ", monte " + d.isBeingRidden());
+					EssaiVisuel.log(d.nomFamilier() + " : selle " + d.estSelle() + ", monte " + d.isBeingRidden());
 				}
 		});
 	}
@@ -82,7 +88,7 @@ public final class EssaiDragons {
 			int t = (tic - DEBUT) % PAS;
 			mc.gameSettings.setPointOfView(t >= 180 ? PointOfView.THIRD_PERSON_BACK : PointOfView.FIRST_PERSON);
 			if (t == 0)
-				cmds(s, "kill @e[type=!minecraft:player]", "tp @a 0.5 101 0.5 0 5", "summon lemopemodv2:" + nom + " 0.5 100 13 {NoAI:1b,Rotation:[215f,0f]}");
+				cmds(s, "kill @e[type=!minecraft:player]", "tp @a 0.5 101 0.5 0 5", "summon lemopemodv2:" + nom + " 0.5 100 " + distance(nom) + " {NoAI:1b,Rotation:[215f,0f]}");
 			if (t == 40)
 				capture(mc, nom + "_1_repos");
 			if (t == 45)

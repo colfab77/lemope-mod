@@ -45,7 +45,7 @@ REGLAGES = {
     'nocturne': ('Petit dragon nocturne', (40, 0, -16), (38, -14)),
     'longdragon': ("Dragon long d'Orient", (62, 10, 30), (52, -6)),
     'lent': ('Petit dragon lent', (40, 0, -20), (38, -14)),
-    'cocatrix': ('Cocatrix', (27, 0, -8), (38, -10)),
+    'cocatrix': ('Cocatrix', (46, 0, -8), (38, -10)),
     'sonnette': ("Serpent à sonnette d'Égypte", (46, 0, -14), (38, -14)),
     'quetzal': ('Serpent à plumes (Quetzalcoatl)', (58, -18, 60), (40, 13)),
     'basilic': ('Basilic', (62, 0, -20), (38, -12)),

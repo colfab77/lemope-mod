@@ -161,20 +161,34 @@ public class DragonFeu extends DragonLegendaire {
 	private void frappeAilesImpact() {
 		ServerWorld sw = (ServerWorld) this.world;
 		Vector3d av = avant();
-		Vector3d centre = this.getPositionVec().add(av.scale(5)).add(0, 1, 0);
+		Vector3d centre = this.getPositionVec().add(av.scale(porteeFrappe() * 5 / 9)).add(0, 1, 0);
 		particulesFrappe(sw, centre);
 		this.world.playSound(null, centre.x, centre.y, centre.z, sonFrappe(), this.getSoundCategory(), 4.0F, 0.6F);
-		for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(9, 3, 9))) {
+		for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(porteeFrappe(), 3, porteeFrappe()))) {
 			if (c == this || estAmi(c) || this.isPassenger(c))
 				continue;
 			Vector3d vers = c.getPositionVec().subtract(this.getPositionVec());
 			if (!frappeTournante() && vers.x * av.x + vers.z * av.z < -2)
 				continue;
 			if (toucheFrappe(c)) {
-				c.applyKnockback(2.5F, -vers.x, -vers.z);
-				c.setMotion(c.getMotion().add(0, 0.5, 0));
+				c.applyKnockback(pousseeFrappe(), -vers.x, -vers.z);
+				c.setMotion(c.getMotion().add(0, pousseeFrappe() * 0.2, 0));
 			}
 		}
+	}
+
+	/** Portee de la frappe autour de lui. */
+	protected double porteeFrappe() {
+		return 9;
+	}
+
+	protected float pousseeFrappe() {
+		return 2.5F;
+	}
+
+	/** Seul, il frappe autour de lui quand un ennemi est colle a lui. */
+	protected boolean frappeSeul() {
+		return true;
 	}
 
 	/** La frappe touche aussi derriere lui (balayage de queue). */
@@ -242,7 +256,7 @@ public class DragonFeu extends DragonLegendaire {
 			frappeAilesImpact();
 		// seul et au sol : si un ennemi est colle a lui, coup d'ailes
 		LivingEntity cible = cibleSeul();
-		if (!this.isBeingRidden() && !vole() && cible != null && this.recharge[2] <= 0 && this.getDistance(cible) < 7 && this.frappeAttente == 0) {
+		if (frappeSeul() && !this.isBeingRidden() && !vole() && cible != null && this.recharge[2] <= 0 && this.getDistance(cible) < Math.min(7, porteeFrappe() + 1) && this.frappeAttente == 0) {
 			this.recharge[2] = 120;
 			this.frappeAttente = 14;
 			action(2);

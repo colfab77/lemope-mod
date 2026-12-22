@@ -1,4 +1,4 @@
-"""Fabrique les dragons a pattes (terre, lumiere, fleur, Tarasque) pour le jeu : modele selle, modele sauvage, textures, animations.
+"""Fabrique les dragons a pattes (terre, lumiere, fleur, Tarasque, nocturne, lent, dragonnet d'epaule), le dragon long, le phenix et le cocatrix pour le jeu : modele selle, modele sauvage, textures, animations.
 
     python3 outils/serpents/fabriquer_dragons.py            (tous)
     python3 outils/serpents/fabriquer_dragons.py terre      (un seul)
@@ -11,9 +11,17 @@ from PIL import Image
 import anims
 import geo
 import texture
-from anim_quadrupedes import animations
+import anim_quadrupedes
+import anim_volants
+import anim_cocatrix
 
-DRAGONS = ('terre', 'lumiere', 'fleur', 'tarasque')
+DRAGONS = ('terre', 'lumiere', 'fleur', 'tarasque', 'nocturne', 'lent', 'epaule', 'longdragon', 'phenix', 'cocatrix')
+
+
+def animations(m, nom):
+    if nom == 'cocatrix':
+        return anim_cocatrix.animations(m)
+    return (anim_volants if nom in anim_volants.ESPECES else anim_quadrupedes).animations(m, nom)
 
 
 def exporter(m, W, H, chemin, sans):
