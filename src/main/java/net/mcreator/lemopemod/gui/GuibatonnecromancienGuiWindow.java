@@ -18,7 +18,7 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 	private static final String[] PLACE = {"haut", "droite", "bas", "gauche"};
 
 	public GuibatonnecromancienGuiWindow(GuibatonnecromancienGui.GuiContainerMod container, PlayerInventory inventory, ITextComponent text) {
-		super(container, inventory, text, Theme.NECROMANCIE, "Grimoire du Bâton", 182, 189);
+		super(container, inventory, text, Theme.NECROMANCIE, "Grimoire du Bâton", 182, 196);
 		for (int i = 0; i < 4; i++)
 			hint(GuibatonnecromancienGui.CASE_ROUE[i], "Roue des sorts : emplacement " + (i + 1) + " (" + PLACE[i] + ")");
 		net.mcreator.lemopemod.sort.RoueSorts.envoyer(net.mcreator.lemopemod.sort.RoueSorts.DEMANDE);
@@ -27,6 +27,7 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 	@Override
 	protected void addWidgets() {
 		button(GuibatonnecromancienGui.BOUTON_LIER, 116, 70, 60, "Lier", LemopeButton.Style.PRINCIPAL);
+		button(GuibatonnecromancienGui.BOUTON_FORGER, 116, 10, 60, "Forger", LemopeButton.Style.PRINCIPAL).tooltip = "Composer ton propre sort avec des glyphes";
 	}
 
 	@Override
@@ -43,14 +44,12 @@ public class GuibatonnecromancienGuiWindow extends LemopeScreen<Guibatonnecroman
 
 	@Override
 	protected void drawForeground(MatrixStack ms, int mouseX, int mouseY) {
-		LemopeUI.smallCentered(ms, font, "roue des sorts (R)", 72, 4, theme.muted);
 		LemopeUI.smallCentered(ms, font, "pose tes livres", 146, 30, theme.muted);
 		LemopeUI.smallCentered(ms, font, "puis Lier", 146, 40, theme.muted);
-		LemopeUI.smallCentered(ms, font, "pas besoin du bâton", 146, 52, theme.text);
+		LemopeUI.smallCentered(ms, font, "sans le bâton", 146, 52, theme.text);
 		int actif = net.mcreator.lemopemod.sort.client.RoueSortsClient.actif;
 		LemopeUI.smallCentered(ms, font, "✦", 72, 45, theme.accent);
-		int[] roue = net.mcreator.lemopemod.sort.client.RoueSortsClient.roue;
-		String a = net.mcreator.lemopemod.sort.RoueSorts.nom(roue[Math.floorMod(actif, roue.length)]);
-		LemopeUI.smallCentered(ms, font, "actif : " + a, 72, 88, theme.accent);
+		String a = net.mcreator.lemopemod.sort.client.RoueSortsClient.nom(actif);
+		LemopeUI.smallCentered(ms, font, "roue (R), actif : " + a, 91, 87, theme.accent);
 	}
 }

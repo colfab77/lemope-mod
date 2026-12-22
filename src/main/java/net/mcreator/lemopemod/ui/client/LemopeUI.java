@@ -62,18 +62,23 @@ public final class LemopeUI extends AbstractGui {
 			outline(ms, x - 1, y - 1, 20, 20, (t.accent & 0x00FFFFFF) | 0x55000000);
 	}
 
-	/** Une case de l'inventaire du joueur (toujours le meme style neutre). */
-	public static void invSlot(MatrixStack ms, int x, int y) {
-		rect(ms, x, y, 18, 18, 0xFF3A3A40);
-		rect(ms, x, y, 17, 17, 0xFF000000);
-		rect(ms, x + 1, y + 1, 16, 16, Theme.INV_CASE);
+	/** Une case de l'inventaire du joueur : creusee dans le bloc, plus sobre que les cases de la machine. */
+	public static void invSlot(MatrixStack ms, int x, int y, Theme t) {
+		int fond = invFond(t);
+		rect(ms, x, y, 18, 18, mix(fond, 0xFFFFFFFF, 0.14f));
+		rect(ms, x, y, 17, 17, mix(fond, 0xFF000000, 0.6f));
+		rect(ms, x + 1, y + 1, 16, 16, t == Theme.TORTUES ? t.slotBg : mix(fond, 0xFF000000, 0.35f));
+	}
+
+	/** Le fond du bloc "Inventaire", a la couleur de l'univers. */
+	private static int invFond(Theme t) {
+		return t == Theme.TORTUES ? mix(t.bgBottom, 0xFF000000, 0.1f) : mix(t.bgBottom, t.slotEdge, 0.18f);
 	}
 
 	/** Le bloc sombre "Inventaire" qui entoure les cases du joueur. */
-	public static void invBlock(MatrixStack ms, int x, int y, int w, int h) {
-		rect(ms, x, y, w, h, 0xFF000000);
-		rect(ms, x + 1, y + 1, w - 2, h - 2, Theme.INV_BORD);
-		rect(ms, x + 2, y + 2, w - 4, h - 4, Theme.INV_FOND);
+	public static void invBlock(MatrixStack ms, int x, int y, int w, int h, Theme t) {
+		int fond = invFond(t);
+		Decor.plaque(ms, x, y, w, h, t.slotEdge, mix(fond, 0xFFFFFFFF, 0.05f), fond);
 	}
 
 	/** Barre de progression avec reflet (haut clair, milieu, bas sombre). */

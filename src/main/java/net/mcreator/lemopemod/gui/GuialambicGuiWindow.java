@@ -18,7 +18,7 @@ public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainer
 	private LemopeButton distiller;
 
 	public GuialambicGuiWindow(GuialambicGui.GuiContainerMod container, PlayerInventory inventory, ITextComponent text) {
-		super(container, inventory, text, Theme.ALCHIMIE, "Alambic", 182, 189);
+		super(container, inventory, text, Theme.ALCHIMIE, "Alambic", 182, 197);
 		hint(0, "Ingrédient (plante, fruit, grain...)");
 		hint(1, "Contenant (fiole, bouteille, bol...)");
 		hint(2, "Résultat");
@@ -67,9 +67,9 @@ public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainer
 	protected void drawForeground(MatrixStack ms, int mouseX, int mouseY) {
 		LemopeUI.smallCentered(ms, font, "ingrédients", 33, 72, theme.muted);
 		LemopeUI.smallCentered(ms, font, "résultats", 122, 55, theme.muted);
-		LemopeUI.smallCentered(ms, font, container.hasFire() ? "feu allumé" : "pas de feu", 62, 54, container.hasFire() ? theme.accent : theme.muted);
+		LemopeUI.smallCentered(ms, font, container.hasFire() ? "allumé" : "sans feu", 65, 54, container.hasFire() ? theme.accent : theme.muted);
 		// audit du 13 decembre : les recettes (JSON) se lisent maintenant dans l'alambic
-		LemopeUI.smallCentered(ms, font, recetteVisible(), 91, 86, theme.muted);
+		LemopeUI.smallCentered(ms, font, recetteVisible(), 91, 85, theme.muted);
 	}
 
 	/** Ce que donne l'ingredient pose (avec quel contenant), ou ce qu'on peut y mettre. */

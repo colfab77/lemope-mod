@@ -1811,6 +1811,23 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
   `outils/blocs_peuples/fabriquer.py`. Escaliers, dalles, barrières, portillons, tapis et panneau shoji vérifiés.
 
+## La forge des sorts de nécromancie (21 décembre)
+- À l'**autel nécromancien**, nouveau bouton **Forger** : on compose son propre sort avec des **glyphes**, sur 5 cases.
+  Un sort = 1 forme (Orbe, Toucher, Cercle, Soi) + 1 ou 2 effets (Os, Sang, Âme, Malédiction, Chaînes, Relève) + des rites
+  (Puissance, Étendue, Durée, Écho, Fourche, Hâte). L'écran montre le prix en mana, la recharge et ce que fait le sort.
+- Un livre vierge devient un **Grimoire forgé**, avec le nom qu'on lui donne. Il se lie à la roue (touche R) comme les autres.
+  Remis dans la forge, il peut être regravé sans autre livre.
+- **16 glyphes**. Orbe et Os sont connus dès le départ, 10 se fabriquent (cendre d'os, sang de terre, une pièce et un
+  ingrédient), 4 tombent des boss : Chaînes (Reine), Relève (Géant), Écho (Empereur), Fourche (Dragon Squelette).
+  Clic droit pour apprendre un glyphe. Il reste connu après la mort.
+- **Recharge courte** après un sort de ce moteur : une demi-seconde, plus 1 seconde par tranche de 200 mana.
+- Les **6 livres de combat** (malédiction, emprisonnement, armée d'os, drain de vie, zone de dégâts, transmutation) passent
+  par le même moteur, au même prix en mana : cercles runiques, pics d'os, chaînes et rubans de sang à la place des anciens
+  blocs à effet. Ils ne blessent plus le lanceur ni ses invocations. L'armée d'os se bat pour toi (avant, elle attaquait aussi
+  le joueur). Accroupi, la transmutation change toujours le bloc visé.
+- Les squelettes levés par un sort durent 30 secondes (50 avec Durée), 4 au plus, et ne comptent pas dans la limite de 5 invocations.
+- Guide : 5 pages dans le chapitre Nécromancie. Commandes (op) : `/necro glyphes` (tout apprendre), `/necro oublier`.
+
 ## Bébé pingouin retiré (21 décembre)
 - Le bébé pingouin n'apparaît plus : plus d'apparition naturelle, son œuf n'est plus dans l'onglet créatures, et les
   œufs de pingouin font maintenant éclore un **pingouin adulte**. La créature reste déclarée dans le code pour ne pas
@@ -1834,6 +1851,19 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
   or, lapis, minerais du mod...), avec la distance et la direction (« 6 blocs sous toi, au nord-est ») et des
   étincelles vertes sur le bloc. Un même filon n'est signalé qu'une fois.
 
+## Cinq grands serpents (22 décembre)
+
+Nouvelles créatures rares de la dimension du mod (jamais dans l'Overworld), avec leurs œufs d'apparition dans l'onglet
+des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent/`.
+- **Serpent à sonnette d'Égypte** (Dunes sans fin, Désert de Braises Blanches) : souffle de sable brûlant qui aveugle, morsure venimeuse.
+- **Serpent à plumes** (forêt de bambou, Sanctuaire Verdoyant) : il vole, paisible ; bourrasque qui repousse et soulève.
+- **Basilic** (Terres de Sécheresse, Lac de la Désolation) : le seul qui attaque à vue. Son regard pétrifie ceux qui le
+  regardent : il faut détourner les yeux.
+- **Serpent des glaces** (Montblizard, Vallée du Blizzard, Givrelame), à plumes bleues ou rouges : souffle de givre qui ralentit.
+- **Grand serpent des glaces à collerette** (Givrelame) : il ouvre sa collerette et lance une vague de froid autour de lui.
+- Les serpents au sol non agressifs préviennent d'abord (ils se dressent et sifflent) ; ils attaquent si on reste collé
+  à eux plus de quelques secondes, ou si on les frappe.
+
 ## Armure de givrelithe et Oricron (22 décembre)
 
 - **Armure de givrelithe** : nouveau modèle (acier noir gelé, éclats de glace, fourrure de yéti, heaume à cornes, cape qui se
@@ -1856,3 +1886,28 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 - **Elle reprend après une interruption** : un combat, une esquive ou une réparation ne lui fait plus oublier son
   travail. Elle dit « Je reprends où j'en étais » et y retourne.
 - **Moins distraite** : un bloc entamé passe avant le reste (sauf un danger ou un combat).
+
+## Vampires (lot 2) : une cour plus sombre, ses espions et ses montures
+
+- **Les 7 nobles enrichis**, dans un style plus « hard fantasy » : Sanguina porte un sceptre et des épaulières à pointes, Lyssandra une dague rituelle, Vermilia un grimoire qui flotte, Maximilien sa chaîne de chambellan et une rapière, Mordred sa bourse et sa chaîne de montre, Ravena des chauves-souris brodées sur la cape, Lilispera un éventail. Broderies en rinceaux, armures filigranées, runes qui luisent.
+- **La canne de Mordred** est maintenant droite dans sa main.
+- **Vladislav Sombreflamme** (ministre des Ombres et des Espions, 1,90 m) : *Voile d'ombre*, il disparaît dans une nuée de chauves-souris, t'aveugle et te fait briller (on te voit à travers les murs).
+- **Varlock Cœur-de-Nuit** (maître vampire, 1,85 m, épée runique) : *Lame de sang*, il bondit sur toi, entaille et boit.
+- **Le Chuchoteur des Ombres** : le grand-duc géant de Lilispera, une monture (onglet des dragons, trois blocs de haut). Hululement qui glace et fait briller, coup d'ailes qui aveugle, piqué serres en avant ; son cavalier voit la nuit.
+- **Nocturn, le dragon de Sanguina** : grande wyverne noire aux membranes violettes déchirées. Monture (onglet des dragons) : brume de sang qui ronge et le soigne, coup d'ailes qui aveugle, pluie de sang en vol. Il se soigne la nuit et ne s'en prend pas aux vampires.
+- **Sombrevol** : grande chauve-souris de monte à selle de cuir. Cri qui assourdit, morsure en piqué, et son cavalier voit dans le noir. Mange des fruits.
+- Visages refaits sur le modèle d'Aetheria : grands yeux qui s'allument, fard sombre, menton, chevelures en volume. Tous les nobles ont maintenant la taille d'Aetheria ou un peu plus.
+- Sombrevol agrandi (une vraie monture, environ 9 blocs d'envergure ailes ouvertes).
+- Aucun bâtiment : le château viendra plus tard.
+
+## Toutes les autres fenêtres remises au goût du jour (retour du 22 décembre)
+
+- **Sept nouveaux cadres ouvragés**, un par univers : nécromancie (os et or), tortues (jade), alchimie (cuivre), fennecs (laiton),
+  Vide (nuit étoilée), Forge-Noire (bronze) et herboristerie (feuillage). Boutiques, coffres, alambics, ruche, fumoir, enclume,
+  autels, pierres du Vide, journal de quêtes, dialogues et herbier les utilisent.
+- **Menus des invocations refaits** : la créature en 3D, les cinq ordres en cartes avec leur explication, et pour la troupe
+  des cartes à cocher. « Renvoyer » demande une confirmation.
+- **L'inventaire** prend la couleur de la fenêtre au lieu d'un bloc gris.
+- **Coffres d'or et de mithril** : plus larges et moins hauts, ils dépassaient de l'écran. Leur contenu ne bouge pas.
+- **Plan du champ** et **marché des tortues** : plus compacts, le titre n'est plus coupé.
+- Textes qui se chevauchaient corrigés (alambic, marchand fennec), offres trop chères plus lisibles.

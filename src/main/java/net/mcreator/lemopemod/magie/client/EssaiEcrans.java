@@ -21,9 +21,11 @@ import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.Minecraft;
-import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.quete.client.JournalScreen;
+import net.mcreator.lemopemod.invocation.client.ChampScreen;
+import net.mcreator.lemopemod.invocation.TotemEntity;
+import net.mcreator.lemopemod.invocation.ChampReseau;
 import net.mcreator.lemopemod.quete.QuetesServeur;
 import net.mcreator.lemopemod.procedures.PreocedureouvertureGUItributtortueProcedure;
 import net.mcreator.lemopemod.procedures.ProcedureaffichagerecompencetributdestortueProcedure;
@@ -80,14 +82,15 @@ public final class EssaiEcrans {
 		ETAPES.add(new Etape(nom, null, r));
 	}
 
-	/** Pose un bloc devant le joueur et clique dessus. */
+	private static int blocs;
+
+	/** Pose un bloc autour du joueur (chacun sa place, des le debut : le client doit le connaitre avant d'ouvrir), puis clique dessus. */
 	private static void bloc(String id) {
-		serveur(id, (p, w) -> {
-			BlockPos pos = new BlockPos(0, 100, 3);
-			Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("lemopemodv2", id));
-			w.setBlockState(pos, b.getDefaultState(), 3);
-			w.getBlockState(pos).onBlockActivated(w, p, Hand.MAIN_HAND, new BlockRayTraceResult(Vector3d.copyCentered(pos), Direction.UP, pos, false));
-		});
+		BlockPos pos = new BlockPos(blocs % 9 - 4, 100, -2 - blocs / 9);
+		blocs++;
+		EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), "setblock " + pos.getX() + " 100 " + pos.getZ() + " lemopemodv2:" + id);
+		serveur(id, (p, w) -> w.getBlockState(pos).onBlockActivated(w, p, Hand.MAIN_HAND,
+				new BlockRayTraceResult(Vector3d.copyCentered(pos), Direction.UP, pos, false)));
 	}
 
 	/** Met un objet en main et fait clic droit. */
@@ -151,6 +154,23 @@ public final class EssaiEcrans {
 		bloc("enclume_runique");
 		bloc("autel_sylve");
 		bloc("autelnecromancien");
+		bloc("coffre_fer");
+		bloc("coffre_or");
+		bloc("coffre_mithril");
+		bloc("coffre_guilde");
+		serveur("ossuaire", (p, w) -> ((MobEntity) creature(p, w, "coffreentitesquelettique", -3, 4)).processInitialInteract(p, Hand.MAIN_HAND));
+		client("champ", () -> {
+			ChampReseau.Champ c = new ChampReseau.Champ();
+			c.ouvrir = true;
+			for (int i = 0; i < c.etats.length; i++) {
+				c.etats[i] = i % 9 < 2 ? ChampReseau.HERBE : i % 3 == 0 ? ChampReseau.MURE : i % 3 == 1 ? ChampReseau.POUSSE : ChampReseau.TERRE;
+				c.ages[i] = (byte) (i % 3 == 0 ? 100 : 50);
+				c.plans[i] = i % 9 == 8 ? TotemEntity.LAISSER_VIDE : "minecraft:wheat_seeds";
+				c.objets[i] = i % 9 < 2 || i % 3 == 2 ? "" : "minecraft:wheat_seeds";
+			}
+			c.stock.put("minecraft:wheat_seeds", 42);
+			ChampScreen.recevoir(c);
+		});
 		objet("voidestone");
 		objet("voidestonet_2");
 		objet("sac_des_liens");

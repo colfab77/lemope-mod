@@ -185,7 +185,7 @@ public class GroupeScreen extends Screen {
 			if (oui)
 				Decor.halo(ms, cx + CW / 2, cy + 30, 30, 0x70CCAA00);
 			Decor.creature(m, cx + 3, cy + 3, CW - 6, 50, 1f, mx, my);
-			LemopeUI.textCentered(ms, font, LemopeUI.couper(font, m.getDisplayName().getString(), CW - 6), cx + CW / 2, cy + 54, oui ? 0xFFFFFFFF : T.muted);
+			LemopeUI.smallCentered(ms, font, LemopeUI.couper(font, m.getDisplayName().getString(), (CW - 6) * 4 / 3), cx + CW / 2, cy + 55, oui ? 0xFFFFFFFF : T.muted);
 			LemopeUI.bar(ms, cx + 6, cy + 67, CW - 12, 3, m.getHealth() / Math.max(1f, m.getMaxHealth()), 0xFFFF8080, 0xFFC22A2A, 0xFF601010, 0xFF150808);
 			if (oui)
 				Decor.iconeOmbre(ms, Decor.Icone.COCHE, cx + CW - 14, cy + 4, 10, Theme.OR_CLAIR);

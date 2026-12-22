@@ -16,12 +16,14 @@ NOM = 'dragon_wyverne'
 ECHELLE = 0.62
 
 
-def build(selle_visible=True):
-    matieres.palette('orage')
+def build(selle_visible=True, palette='orage', nom=None, echelle=None):
+    nom = nom or NOM
+    ECHELLE = echelle or globals()['ECHELLE']
+    matieres.palette(palette)
     matieres.BRAISE[0] = 0.07
     matieres.PLAQUES_LUMINEUSES[0] = False
     matieres.LUEUR_PLUMES[0] = 0.0
-    m = Model(NOM)
+    m = Model(nom)
     m.bone('root', None, [0, 0, 0])
     c = feu.corps(m)
     feu.ailes(m, c)

@@ -124,7 +124,7 @@ public class EmpereurCommerceScreen<M extends EmpereurCommerce.Menu> extends Lem
 		for (int i = 0; i < list.size(); i++) {
 			if (!abordable(list.get(i))) {
 				int cx = GX + (i % COLS) * PAS_X, cy = GY + (i / COLS) * PAS_Y;
-				LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, 0x990A0405);
+				LemopeUI.rect(ms, cx + 1, cy + 1, CW - 2, CH - 2, 0x500A0405);
 			}
 		}
 		LemopeUI.text(ms, font, "Ta bourse :", 40, 186, theme.muted);

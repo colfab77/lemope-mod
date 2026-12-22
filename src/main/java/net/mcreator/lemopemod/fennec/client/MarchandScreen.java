@@ -156,14 +156,14 @@ public class MarchandScreen extends LemopeScreen<MarchandCommerce.Menu> {
 			LemopeUI.small(ms, font, "Enclos vide : ses trappeurs sont en chasse.", LX, LY + lignes() * (LH + 1) + 2, theme.muted);
 		// vente
 		LemopeUI.textCentered(ms, font, "Lui vendre", 218, 30, theme.text);
-		LemopeUI.smallCentered(ms, font, "une bête en cage", 218, 40, theme.muted);
+		LemopeUI.smallCentered(ms, font, "bête en cage", 218, 40, theme.muted);
 		ItemStack s = container.stackIn(0);
 		if (!s.isEmpty()) {
 			int p = MarchandCommerce.prixAchat(container.cours(), MarchandCommerce.especeEnCage(s), ami());
 			LemopeUI.textCentered(ms, font, p + " émeraudes", 218, 74, Theme.OR_CLAIR);
 		}
 		// cours du jour
-		LemopeUI.text(ms, font, "Cours du jour", 186, 116, theme.muted);
+		LemopeUI.small(ms, font, "Cours du jour", 186, 117, theme.muted);
 		CompoundNBT c = container.cours();
 		int y = 126;
 		for (String[] e : ESPECES) {

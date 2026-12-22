@@ -39,7 +39,7 @@ import java.util.ArrayList;
 @OnlyIn(Dist.CLIENT)
 public class ChampScreen extends Screen {
 	private static final Theme T = Theme.NECROMANCIE;
-	private static final int W = 372, H = 250, C = 20, N = TotemEntity.COTE, COLS = 8, LIGNES = 5;
+	private static final int W = 372, H = 224, C = 18, N = TotemEntity.COTE, COLS = 8, LIGNES = 4;
 	private static final int FOND_RIEN = 0xFF26221E, FOND_TERRE = 0xFF5A3A1E, FOND_HERBE = 0xFF3E6E2C, FOND_BLOQUE = 0xFF4A4A52;
 
 	private ChampReseau.Champ champ;
@@ -100,11 +100,11 @@ public class ChampScreen extends Screen {
 		addButton(new LemopeButton(rx, y0 + 68, 78, 14, "Croisement auto", LemopeButton.Style.SECONDAIRE, T,
 				b -> damier()));
 		addButton(new LemopeButton(rx + 82, y0 + 68, 78, 14, "Sur tuteur", LemopeButton.Style.SECONDAIRE, T, b -> surTuteur()));
-		invoquer = addButton(new LemopeButton(rx, y0 + 196, 78, 16, "Invoquer", LemopeButton.Style.PRINCIPAL, T,
+		invoquer = addButton(new LemopeButton(rx, y0 + 176, 78, 16, "Invoquer", LemopeButton.Style.PRINCIPAL, T,
 				b -> ChampReseau.envoyerAction(champ.totem, ChampReseau.INVOQUER)));
-		addButton(new LemopeButton(rx + 82, y0 + 196, 78, 16, "Réserve", LemopeButton.Style.OR, T,
+		addButton(new LemopeButton(rx + 82, y0 + 176, 78, 16, "Réserve", LemopeButton.Style.OR, T,
 				b -> ChampReseau.envoyerAction(champ.totem, ChampReseau.RESERVE)));
-		renvoyer = addButton(new LemopeButton(rx, y0 + 214, 78, 16, "Renvoyer", LemopeButton.Style.DANGER, T, b -> {
+		renvoyer = addButton(new LemopeButton(rx, y0 + 194, 78, 16, "Renvoyer", LemopeButton.Style.DANGER, T, b -> {
 			if (confirmerRenvoi > 0) {
 				ChampReseau.envoyerAction(champ.totem, ChampReseau.RENVOYER);
 				closeScreen();
@@ -113,7 +113,7 @@ public class ChampScreen extends Screen {
 				textes();
 			}
 		}));
-		addButton(new LemopeButton(rx + 82, y0 + 214, 78, 16, "Fermer", LemopeButton.Style.SECONDAIRE, T, b -> closeScreen()));
+		addButton(new LemopeButton(rx + 82, y0 + 194, 78, 16, "Fermer", LemopeButton.Style.SECONDAIRE, T, b -> closeScreen()));
 		textes();
 	}
 
@@ -400,7 +400,7 @@ public class ChampScreen extends Screen {
 	public void render(MatrixStack ms, int mx, int my, float pt) {
 		renderBackground(ms);
 		LemopeUI.panel(ms, x0, y0, W, H, T);
-		LemopeUI.titlePlate(ms, font, x0 + W / 2, y0 - 4, "Plan du champ du squelette fermier", T);
+		LemopeUI.titlePlate(ms, font, x0 + W / 2, y0 - 7, "Plan du champ du squelette fermier", T);
 		int gx = x0 + 12, gy = y0 + 28;
 		LemopeUI.small(ms, font, "Nord en haut  •  le totem est au centre", gx, gy - 9, T.muted);
 		LemopeUI.rect(ms, gx - 2, gy - 2, N * C + 4, N * C + 4, 0xFF000000);
@@ -440,13 +440,13 @@ public class ChampScreen extends Screen {
 		Integer nt = champ.stock.get("lemopemodv2:tuteur");
 		if (nt != null)
 			tuteurs = nt;
-		LemopeUI.small(ms, font, "Tuteurs en réserve : " + tuteurs + "  (2 par croisement, 1 sur tuteur)", rx, py + LIGNES * 18 + 4, T.muted);
+		LemopeUI.small(ms, font, "Tuteurs en réserve : " + tuteurs + "  (2 par croisement, 1 sur tuteur)", rx, py + LIGNES * 18 + 3, T.muted);
 		int nb = selection().length;
-		LemopeUI.small(ms, font, nb + (nb > 1 ? " cases choisies" : " case choisie"), rx, y0 + 186, T.accent);
+		LemopeUI.small(ms, font, nb + (nb > 1 ? " cases choisies" : " case choisie"), rx, y0 + 168, T.accent);
 		if (messageTemps > 0)
-			LemopeUI.small(ms, font, message, x0 + 12, y0 + H - 22, 0xFFFFFFFF);
+			LemopeUI.small(ms, font, message, x0 + 12, y0 + H - 12, 0xFFFFFFFF);
 		else
-			LemopeUI.small(ms, font, "Clic, glisser = rectangle • Ctrl / clic droit = ajouter • Maj = étendre • Ctrl+A = tout", x0 + 12, y0 + H - 22,
+			LemopeUI.small(ms, font, "Clic, glisser = rectangle • Ctrl / clic droit = ajouter • Maj = étendre • Ctrl+A = tout", x0 + 12, y0 + H - 12,
 					T.muted);
 		super.render(ms, mx, my, pt);
 		// bulles d'aide
@@ -535,7 +535,7 @@ public class ChampScreen extends Screen {
 				LemopeUI.rect(ms, x + 2, y + k, C - 4, 1, 0xFF472C15);
 		Item it = item(champ.objets[i]);
 		if (it != null)
-			itemRenderer.renderItemAndEffectIntoGUI(new ItemStack(it), x + 2, y + 2);
+			itemRenderer.renderItemAndEffectIntoGUI(new ItemStack(it), x + 1, y + 1);
 		if (e == ChampReseau.POUSSE)
 			LemopeUI.rect(ms, x + 2, y + C - 3, Math.max(1, (C - 4) * champ.ages[i] / 100), 1, 0xFF7CFC50);
 		if (e == ChampReseau.MURE)

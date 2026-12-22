@@ -20,11 +20,12 @@ public enum Coffre {
 	}
 
 	public int colonnes() {
-		return taille == 108 ? 12 : 9;
+		// 6 lignes au plus, pour que la fenetre tienne sur tous les ecrans
+		return taille <= 54 ? 9 : (taille + 5) / 6;
 	}
 
 	public int lignes() {
-		return taille / colonnes();
+		return (taille + colonnes() - 1) / colonnes();
 	}
 
 	/** Le coffre suivant avec un kit d'amelioration (null si aucun). */

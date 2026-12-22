@@ -123,36 +123,6 @@ public class BatonnecromancienLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUn
 								new AbstractMap.SimpleEntry<>("entity", entity))
 						.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien == 10
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 100) {
-				ProceduremananecromanciensortmaledictionProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien == 11
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 100) {
-				ProceduremananecromanciensortemprisonnementProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien == 12
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 150) {
-				ProceduremananecromanciensortsqueletteaggressifProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien == 13
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 100) {
-				ProceduremananecromancienlivredrenagedevieProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien == 14
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 150) {
-				ProceduremananecromancienzonededegatProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
 			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien == 15
 					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien >= 800) {
 				ProceduremananecromanciensortepeesquelettiqueProcedure
@@ -244,36 +214,6 @@ public class BatonnecromancienLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUn
 								new AbstractMap.SimpleEntry<>("entity", entity))
 						.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 10
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 100) {
-				ProceduremananecromanciensortmaledictionProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 11
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 100) {
-				ProceduremananecromanciensortemprisonnementProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 12
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 150) {
-				ProceduremananecromanciensortsqueletteaggressifProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 13
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 100) {
-				ProceduremananecromancienlivredrenagedevieProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 14
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 150) {
-				ProceduremananecromancienzonededegatProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
 			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 15
 					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien >= 800) {
 				ProceduremananecromanciensortepeesquelettiqueProcedure
@@ -283,12 +223,6 @@ public class BatonnecromancienLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUn
 			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 16
 					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien >= 800) {
 				ProceduremananecromanciensortarmureProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 17
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien >= 300) {
-				ProceduremananecromanciensortdetransmutationProcedure
 						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
 								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 			}
