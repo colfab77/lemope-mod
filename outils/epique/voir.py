@@ -12,6 +12,9 @@ from rendu import render
 import puffle
 import escargot
 import phenix
+import loup
+import hippo2
+import abominotouffe
 
 FOND = (56, 62, 74)
 POLICE = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
@@ -134,6 +137,57 @@ def main(d, quoi):
             ('Cigogne-phenix (en vol)', vue(m, ph, [], 40, -26, T, t, J)), ('profil', vue(m, ph, [], 90, -6, T, t)),
             ('vue de dessus', vue(m, ph, [], 150, -62, T, t)), ('buste', vue(m, ph, ['traine', 'aile', 'cuisse', 'queue'], 42, -4, T, t))], 2)
         print(sum(len(b.cubes) for b in m.bones), t[0].shape)
+
+    if 'loup' in quoi or 'volf' in quoi:
+        for nom, volf, e, robes in (('loup', False, 1.35, ('neige', 'argent', 'creme', 'nuit', 'aurore')), ('volf', True, 1.8, ('', '_roux', '_acier', '_cendre', '_sang'))):
+            if nom not in quoi:
+                continue
+            robes = [('volf' if volf else 'licorne_') + r for r in robes]
+            m = loup.build(volf)
+            matieres_epique.robe(robes[0])
+            t = peint(m)
+            mesure(m, None, ('rien',), e)
+            T = (640, 560)
+            J = joueur([22 if not volf else 30, 0, -14], 1 / e)
+            crie = {'machoire': (-44, 0, 0, 0, 0, 0), 'tete': (14, 0, 0, 0, 0, 0)}
+            volp = {}
+            if volf:
+                sexe(volp, 'aile', (0, 0, 50, 0, 0, 0)); sexe(volp, 'aile2', (0, 0, 14, 0, 0, 0)); sexe(volp, 'aile3', (0, 0, 8, 0, 0, 0))
+            titre = 'Volf' if volf else 'Loup a corne'
+            cases = [(titre, vue(m, volp, [], 38, -8, T, t, J)), ('profil', vue(m, volp, [], 90, -3, T, t)),
+                     ('face' if not volf else 'vue de dessus', vue(m, volp, [], 0 if not volf else 205, -4 if not volf else -48, T, t)),
+                     ('gueule ouverte', vue(m, crie, ['aile'], 55, -4, T, t))]
+            for r in robes[1:]:
+                matieres_epique.robe(r)
+                cases.append((r.split('_')[-1] + (' (rare)' if r == robes[-1] else ''), vue(m, volp, [], 40, -8, T, peint(m))))
+            planche(d + ('/volf.png' if volf else '/loup_a_corne.png'), cases, 4)
+            print(sum(len(b.cubes) for b in m.bones), t[0].shape)
+    if 'hippo' in quoi:
+        m = hippo2.build(); t = peint(m); T = (760, 560)
+        mesure(m, None, ('rien',), 1.3)
+        ouvre = {'machoire': (-34, 0, 0, 0, 0, 0), 'tete': (16, 0, 0, 0, 0, 0)}
+        enfoui = {'corps': (0, 0, 0, 0, -34.6, 0)}
+        planche(d + '/hippo_des_sables.png', [
+            ('Hippo des sables', vue(m, None, [], 38, -10, T, t, joueur([34, 0, -40], 1 / 1.3))), ('profil', vue(m, None, [], 90, -3, T, t)),
+            ('face', vue(m, None, [], 0, -4, T, t)), ('gueule ouverte', vue(m, ouvre, [], 40, -4, T, t)),
+            ('dos', vue(m, None, [], 215, -24, T, t)), ('embusque sous le sable', vue(m, enfoui, ['epaule', 'cuisse', 'machoire', 'queue'], 30, -14, T, t, sable()))], 3)
+        print(sum(len(b.cubes) for b in m.bones), t[0].shape)
+    if 'abomino' in quoi:
+        m = abominotouffe.build(); t = peint(m); T = (640, 560)
+        mesure(m, None, ('rien',), 1.0)
+        n = abominotouffe.build(True); u = peint(n)
+        planche(d + '/abominotouffe.png', [
+            ('Abominotouffe', vue(m, None, [], 36, -12, T, t, joueur([34, 0, -14]))), ('profil', vue(m, None, [], 90, -3, T, t)),
+            ('face', vue(m, None, [], 0, -4, T, t)), ('tondue', vue(n, None, [], 36, -12, T, u)), ('tondue, profil', vue(n, None, [], 90, -3, T, u)),
+            ('dos', vue(m, None, [], 215, -20, T, t))], 3)
+        print(sum(len(b.cubes) for b in m.bones), t[0].shape)
+
+
+def sable():
+    m = Model('sable')
+    m.bone('root', None, [0, 0, 0])
+    m.cube('root', [-30, -44, -76], [60, 44, 112], 'e_gres')
+    return m
 
 
 if __name__ == '__main__':

@@ -5,6 +5,7 @@ Chaque matiere e_<nom> est decrite dans MATIERES par (type, couleurs...). Types 
   et ocelle (oeil de paon au bout) ;
 - duvet : plumage du corps en ecailles ; metal ; corne (anneaux) ; bec ; peau (grain, veines) ;
 - glace (facettes, coeur clair) ; lueur (lumineux) ; coquille (stries de croissance) ; rune (coquille gravee lumineuse) ;
+- poil (fourrure en meches), meche (touffe decoupee en pointes), laine (boucles), glyphe (signe lumineux sur fond vide) ;
 - poche (membrane eclairee de l'interieur) ; bois ; cuir ; oeil.
 """
 import numpy as np
@@ -53,6 +54,27 @@ MATIERES = {
     'e_bec_rouge': ('bec', (206, 44, 30), (112, 16, 20)),
     'e_patte_rouge': ('peau', (196, 60, 40), (120, 26, 24)),
     'e_soleil': ('lueur', (255, 190, 60), (255, 250, 200)),
+    # ---------------------------------------------------------------- hippo des sables
+    'e_cuir_sable': ('peau', (164, 126, 84), (112, 80, 52)),
+    'e_cuir_ventre': ('peau', (206, 172, 128), (166, 128, 88)),
+    'e_cuir_dos': ('peau', (122, 88, 62), (82, 56, 42)),
+    'e_plaque': ('carapace', (104, 84, 74), (56, 42, 42), (222, 186, 124)),
+    'e_gres': ('pierre', (220, 186, 124), (166, 128, 78)),
+    'e_gres_rune': ('pierre', (212, 176, 114), (255, 176, 50), 'rune'),
+    'e_ivoire_dent': ('corne', (238, 228, 200), (166, 138, 96)),
+    'e_gueule': ('peau', (150, 26, 34), (86, 10, 24)),
+    'e_langue': ('peau', (206, 78, 84), (160, 44, 58)),
+    'e_braise': ('lueur', (255, 130, 30), (255, 226, 120)),
+    # ---------------------------------------------------------------- abominotouffe
+    'e_laine': ('laine', (240, 240, 244), (184, 190, 208)),
+    'e_meche_laine': ('meche', (246, 246, 250), (218, 222, 234), (172, 182, 206)),
+    'e_frange': ('frange', (246, 246, 250), (180, 188, 208)),
+    'e_tatouage': ('tatouage', (150, 40, 34), (150, 40, 34)),
+    'e_oeil_braise': ('oeil', (255, 170, 30), (20, 8, 6)),
+    'e_peau_rose': ('peau', (214, 178, 168), (180, 134, 130)),
+    'e_laque': ('corne', (166, 48, 34), (92, 22, 24)),
+    'e_laque_sombre': ('bois', (62, 26, 24), (36, 14, 16)),
+    'e_vide': ('peau', (16, 12, 18), (6, 4, 8)),
     # ---------------------------------------------------------------- communs
     'e_lueur': ('lueur', (90, 220, 255), (230, 255, 255)),
     'e_oeil_or': ('oeil', (255, 190, 40), (20, 12, 16)),
@@ -60,6 +82,40 @@ MATIERES = {
     'e_noir': ('peau', (22, 20, 28), (12, 10, 16)),
     'e_griffe': ('corne', (54, 48, 58), (24, 20, 28)),
 }
+# ------------------------------------------------------------------ robes des loups (matieres w_...), changees par robe()
+#        dos, flanc, ventre, bout des meches, corne (deux tons), lueur des yeux et des signes
+ROBES = {
+    'licorne_neige': ((150, 166, 192), (212, 222, 234), (244, 247, 251), (255, 255, 255), (126, 196, 240), (226, 250, 255), (96, 226, 255)),
+    'licorne_argent': ((62, 68, 82), (124, 132, 148), (206, 212, 222), (232, 236, 244), (150, 176, 220), (240, 246, 255), (170, 210, 255)),
+    'licorne_creme': ((140, 98, 62), (206, 172, 124), (246, 232, 204), (255, 246, 226), (236, 170, 70), (255, 238, 170), (255, 196, 80)),
+    'licorne_nuit': ((20, 24, 48), (44, 54, 92), (104, 122, 176), (150, 176, 232), (90, 90, 220), (190, 220, 255), (120, 150, 255)),
+    'licorne_aurore': ((62, 34, 112), (52, 132, 150), (176, 244, 224), (255, 170, 236), (226, 90, 210), (255, 220, 250), (255, 110, 230)),
+    'volf': ((24, 26, 36), (58, 62, 78), (124, 130, 150), (156, 164, 186), (70, 60, 66), (150, 130, 126), (255, 60, 40)),
+    'volf_roux': ((66, 26, 16), (132, 62, 32), (206, 140, 84), (236, 182, 120), (60, 44, 40), (170, 140, 110), (255, 176, 40)),
+    'volf_acier': ((60, 70, 88), (112, 124, 146), (184, 194, 212), (220, 228, 240), (54, 60, 74), (150, 166, 190), (90, 220, 255)),
+    'volf_cendre': ((130, 126, 124), (198, 194, 190), (236, 232, 228), (252, 250, 248), (58, 50, 52), (140, 126, 122), (255, 90, 50)),
+    'volf_sang': ((36, 4, 10), (104, 14, 24), (176, 44, 44), (240, 96, 60), (24, 16, 22), (110, 60, 60), (255, 220, 70)),
+}
+
+
+def _fonce(c, k):
+    return tuple(int(x * k) for x in c)
+
+
+def robe(nom):
+    dos, flanc, ventre, bout, corne, corne2, lueur = ROBES[nom]
+    MATIERES.update({
+        'w_dos': ('poil', dos, _fonce(dos, 0.6)), 'w_flanc': ('poil', flanc, _fonce(flanc, 0.72)), 'w_ventre': ('poil', ventre, _fonce(ventre, 0.8)),
+        'w_m_dos': ('meche', _fonce(dos, 0.85), dos, flanc), 'w_m_flanc': ('meche', dos, flanc, ventre), 'w_m_ventre': ('meche', flanc, ventre, bout),
+        'w_pl_dos': ('plume', _fonce(dos, 0.8), dos, flanc), 'w_pl_flanc': ('plume', dos, flanc, ventre), 'w_pl_bout': ('plume', _fonce(dos, 0.5), _fonce(dos, 0.8), lueur),
+        'w_corne': ('corne', corne2, corne), 'w_lame': ('glace', corne, corne2), 'w_lueur': ('lueur', lueur, tuple(min(255, x + 90) for x in lueur)),
+        'w_glyphe': ('glyphe', lueur, tuple(min(255, x + 70) for x in lueur)), 'w_oeil': ('oeil', lueur, (12, 10, 18)),
+        'w_nez': ('peau', (26, 24, 32), (14, 12, 18)), 'w_griffe': ('corne', (60, 56, 66), (22, 20, 28)), 'w_croc': ('corne', (244, 236, 214), (190, 170, 130)),
+        'w_gueule': ('peau', (150, 34, 48), (92, 14, 30)),
+    })
+
+
+robe('licorne_neige')
 for _n, _d in MATIERES.items():
     texture.PAL[_n] = _d[1]
 _suivant = texture.paint_face
@@ -139,6 +195,59 @@ def paint_face(img, glow, c, f, u, v, w, h):
         col = np.where(((ry == 0) & (np.abs(cx) < 1))[..., None], np.minimum(col * 1.05 + 4, 255), col)
         if side:
             col = _mix(col, b, np.clip(gy - 0.45, 0, 1) * 0.7)
+    elif typ == 'poil':
+        dec = noise2(w, 1, c.seed * 5 + 3, 1.2)[0]
+        brin = (xx + (yy + (dec[xx] * 9).astype(int)) // 6) % 3
+        col = np.broadcast_to(a, (h, w, 3)) * (0.95 + 0.035 * brin)[..., None] * (1 + (n - 0.5) * 0.07)[..., None]
+        bas = ((yy + (dec[xx] * 9).astype(int)) % 6) == 5
+        col = np.where(bas[..., None], col * 0.72 + b * 0.28, col)
+        if side:
+            col = _mix(col, b, np.clip(gy - 0.4, 0, 1) * 0.8)
+        elif f == 'down':
+            col = col * 0.85
+    elif typ == 'meche':                                             # touffe : base pleine, trois pointes
+        bout = np.array(d[3], float)
+        mw, ml = (w, h) if f in ('up', 'down') else (h, w)
+        k = rng.uniform(-0.25, 0.25)
+        dents = np.max([1.0 - np.abs(s - q) * 2.3 * (0.8 + 0.4 * r_) for q, r_ in ((-0.62, 0.9), (k * 0.6, 0.0), (0.62, 0.7))], 0)
+        lim = 0.52 + 0.5 * np.clip(dents, 0, 1) * (1 - 0.22 * np.abs(s))
+        alpha = np.where((t <= lim) & (np.abs(s) <= 0.72 + t * 1.4), 255.0, 0.0)
+        col = _mix(np.broadcast_to(a, (h, w, 3)), b, np.clip(t * 1.3, 0, 1))
+        col = _mix(col, bout, np.clip((t - 0.62 + grain * 0.1) * 4, 0, 1))
+        brin = ((s * mw * 0.5 + 40 + t * 2).astype(int) % 3) == 0
+        col = np.where(brin[..., None], col * 0.87, col) * (1 + grain * 0.06)[..., None]
+        col = np.where(((lim - t) * ml < 1.4)[..., None], col * 0.84, col)
+    elif typ == 'frange':                                            # rideau de laine : meches verticales, bas dechiquete
+        dec = noise2(w, 1, c.seed * 5 + 3, 1.6)[0]
+        meche_ = (xx + c.seed) % 5
+        long_ = 1.0 - 0.32 * dec[xx // 2 * 2 % w] - 0.12 * (meche_ == 4)
+        alpha = np.where(gy <= long_, 255.0, 0.0)
+        col = _mix(np.broadcast_to(a, (h, w, 3)), b, np.clip(gy * 1.2 - 0.3, 0, 1))
+        col = np.where((meche_ == 4)[..., None], col * 0.84, col) * (1 + grain * 0.05)[..., None]
+        col = np.where(((meche_ == 1) & (yy % 5 < 3))[..., None], np.minimum(col * 1.05, 255), col)
+    elif typ == 'tatouage':                                          # spirale carree peinte, comme ses cornes
+        X, Y = xx * 13 // w, yy * 13 // h
+        r = np.maximum(np.abs(X - 6), np.abs(Y - 6))
+        m = (r % 2 == 0) & ~((X == 6) & (Y > 6) & (r % 4 == 0)) | ((r % 2 == 1) & (X == 7) & (Y > 6))
+        col = np.array(np.broadcast_to(a, (h, w, 3)), float)
+        alpha = np.where(m, 255.0, 0.0)
+    elif typ == 'laine':
+        q = noise2(w, h, c.seed * 9 + 4, 2.4)
+        boucle = (np.hypot((xx % 5) - 2, ((yy + (xx // 5) * 2) % 5) - 2) + q * 1.4).astype(int) % 3
+        col = np.broadcast_to(a, (h, w, 3)) * (0.96 + 0.06 * q)[..., None]
+        col = np.where((boucle == 2)[..., None], col * 0.8 + b * 0.2, col)
+        if side:
+            col = _mix(col, b, np.clip(gy - 0.5, 0, 1) * 0.7)
+    elif typ == 'glyphe':                                            # signe grave : cercle, croissant ou eclair selon la graine
+        X, Y = (xx + 0.5) / w * 2 - 1, (yy + 0.5) / h * 2 - 1
+        r = np.hypot(X, Y)
+        e_ = 2.2 / max(4, min(w, h))
+        z = c.seed % 3 if c.uvkey is None else c.uvkey[1] % 3
+        m = (np.abs(r - 0.8) < e_) & (Y < 0.55 if z != 1 else X > -0.4)
+        m |= (np.abs(np.abs(X) + np.abs(Y) - 0.4) < e_) if z == 0 else ((np.abs(X) < e_ * 0.7) & (np.abs(Y) < 0.95)) if z == 1 else (np.abs(Y - np.abs(X) * 0.8) < e_)
+        col = np.where((r < 0.5)[..., None], b, np.broadcast_to(a, (h, w, 3)))
+        alpha = np.where(m, 255.0, 0.0)
+        lum = m
     elif typ == 'metal':
         diag = np.clip(1 - np.abs(((xx / max(1, w) + gy) * 0.8 - 0.55)) * 3.5, 0, 1)
         col = _mix(np.broadcast_to(a, (h, w, 3)) * (1.06 - gy * 0.3)[..., None], b, diag * 0.7)
@@ -204,6 +313,38 @@ def paint_face(img, glow, c, f, u, v, w, h):
         col = np.where(veines[..., None], a * 0.55, col)
         glow[v:v + h, u:u + w, :3] = np.clip(col * 0.4, 0, 255)
         glow[v:v + h, u:u + w, 3] = 255
+    elif typ == 'carapace':                                          # plaque de corne : cernes concentriques, arete claire, sable incruste
+        sable_ = np.array(d[3], float)
+        r = np.maximum(np.abs((xx + 0.5) / w * 2 - 1), np.abs((yy + 0.5) / h * 2 - 1)) + (n - 0.5) * 0.35
+        cerne = (r * min(w, h) * 0.5).astype(int) % 3 == 0
+        col = _mix(np.broadcast_to(a, (h, w, 3)) * 1.18, b, np.clip(r, 0, 1) * 0.75)
+        col = np.where(cerne[..., None], col * 0.84, col)
+        col = np.where((bord == 0)[..., None], np.minimum(np.broadcast_to(a, (h, w, 3)) * 1.45, 255), col)
+        depot = noise2(w, h, c.seed * 9 + 5, 4) > (0.62 if f == 'up' else 0.74)
+        col = np.where(depot[..., None], col * 0.4 + sable_ * 0.6, col)
+    elif typ == 'pierre':
+        col = np.broadcast_to(a, (h, w, 3)) * (0.9 + 0.22 * n + grain * 0.08)[..., None]
+        lit = ((yy + (n * 3).astype(int)) % 6) == 0
+        sombre = b if len(d) < 4 else np.array([158, 120, 72.0])
+        col = np.where((lit & side)[..., None], sombre, col)
+        col = np.where((bord == 0)[..., None], col * 0.8, col)
+        if len(d) > 3 and max(w, h) >= 10 and min(w, h) >= 6:                # hieroglyphes lumineux en colonne
+            cx = w // 2
+            m = np.zeros((h, w), bool)
+            for y0 in range(3, h - 4, 6):
+                g = rng.rand(4, 3) > 0.42
+                g[:, 1] = True
+                m[y0:y0 + 4, cx - 1:cx + 2] = g
+            if w > h:                                                 # piece longue : la colonne suit la longueur
+                m[:] = False
+                cy = h // 2
+                for x0 in range(3, w - 4, 6):
+                    g = rng.rand(3, 4) > 0.42
+                    g[1] = True
+                    m[cy - 1:cy + 2, x0:x0 + 4] = g
+            m &= bord > 0
+            col = np.where(m[..., None], b, col)
+            lum = m
     elif typ in ('bois', 'cuir'):
         col = np.broadcast_to(a, (h, w, 3)) * (1 + (n - 0.5) * 0.25)[..., None]
         if typ == 'bois':
@@ -212,8 +353,8 @@ def paint_face(img, glow, c, f, u, v, w, h):
         else:
             col = np.where((bord == 0)[..., None], b, col)
     elif typ == 'oeil':
-        col = np.array(np.broadcast_to(a, (h, w, 3)))
         fente = np.abs(xx - (w - 1) / 2) < max(0.6, w * 0.13)
+        col = np.array(np.broadcast_to(a, (h, w, 3)))
         col = np.where(fente[..., None], b, col)
         lum = ~fente
     col = np.clip(col, 0, 255)
