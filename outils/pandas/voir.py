@@ -131,16 +131,20 @@ def film(d, spec, n=6):
     qui, nom = spec.split('/')
     if qui == 'tigre':
         (m, t), e, A = tigre_peint(False), EC, anim_pandas.tigre(EC)
+    elif qui == 'feu':
+        (m, t), e, A = tigre_peint(True), EC, anim_pandas.tigre_feu(EC)
     else:
         (m, t), e, A = cree(qui), panda.RANGS[qui][2], anim_pandas.pandas(qui)
     L, cases = A[nom]['animation_length'], []
     P = [anims.pose(A[nom], L * i / (n - 1)) for i in range(n)]
     P = [{k: v[:3] + tuple(x / e for x in v[3:]) for k, v in p.items()} for p in P]         # les positions du fichier sont a l'echelle du jeu
-    cach = ('harnais',) if qui == 'tigre' else ()
+    cach = ('harnais',) if qui == 'tigre' else ('harnais_',) if qui == 'feu' else ()
+    jo = joueur([0, 0, 0])
+    cav = [(jo, peint(jo), {'corps': (0,) * 6}, 1.0, [0, 34.8 * EC - 12, 3.4 * EC], ())] if qui == 'feu' else []   # un joueur pose sur la selle
     pts = np.array([[x * e for x in v] for p in P for q in geo.world_quads(m, p) for v in q[0]])
     for yaw, pitch in ((35, -8), (90, -3)):
         c = pts @ view_matrix(yaw, pitch).T
-        cases += [('%s %.2f' % (nom, L * i / (n - 1)), scene([(m, t, p, e, [0, 0, 0], cach)], yaw, pitch, (330, 400), (c.min(0), c.max(0)), 1)) for i, p in enumerate(P)]
+        cases += [('%s %.2f' % (nom, L * i / (n - 1)), scene([(m, t, p, e, [0, 0, 0], cach)] + cav, yaw, pitch, (330, 400), (c.min(0), c.max(0)), 1)) for i, p in enumerate(P)]
     planche('%s/anim_%s_%s.png' % (d, qui, nom), cases, n)
 
 

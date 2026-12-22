@@ -296,48 +296,48 @@ public class LemopeBossBestiaire {
 	}
 
 	// ================================================================== briques communes
-	private static void preparer(LivingEntity e, ServerWorld sw, String anim, int arret, String titre, String texte, String son, float ton) {
+	static void preparer(LivingEntity e, ServerWorld sw, String anim, int arret, String titre, String texte, String son, float ton) {
 		LemopeBossMMO.jouer(e, anim);
 		LemopeBossMMO.immobiliser(e, arret);
 		LemopeBossMMO.notifAutour(e, 32, titre, texte);
 		LemopeBossMMO.son(sw, e.getPosX(), e.getPosY(), e.getPosZ(), son, 2.5F, ton);
 	}
 
-	private static double angle(LivingEntity e, LivingEntity c) {
+	static double angle(LivingEntity e, LivingEntity c) {
 		return Math.atan2(c.getPosZ() - e.getPosZ(), c.getPosX() - e.getPosX());
 	}
 
 	/** Premiere zone sur le joueur, les suivantes autour de lui. */
-	private static double ecart(LivingEntity e, int i, double largeur) {
+	static double ecart(LivingEntity e, int i, double largeur) {
 		return i == 0 ? 0 : (e.getRNG().nextDouble() - 0.5) * largeur;
 	}
 
-	private static void effet(PlayerEntity p, Effect effet, int ticks, int niveau) {
+	static void effet(PlayerEntity p, Effect effet, int ticks, int niveau) {
 		p.addPotionEffect(new EffectInstance(effet, ticks, niveau));
 	}
 
-	private static boolean proche(PlayerEntity p, double x, double z, double rayon) {
+	static boolean proche(PlayerEntity p, double x, double z, double rayon) {
 		double dx = p.getPosX() - x, dz = p.getPosZ() - z;
 		return dx * dx + dz * dz <= rayon * rayon;
 	}
 
-	private static void lancer(PlayerEntity p, double x, double y, double z) {
+	static void lancer(PlayerEntity p, double x, double y, double z) {
 		p.addVelocity(x, y, z);
 		p.velocityChanged = true;
 	}
 
-	private static void repousser(LivingEntity e, PlayerEntity p, double force, double haut) {
+	static void repousser(LivingEntity e, PlayerEntity p, double force, double haut) {
 		Vector3d d = new Vector3d(p.getPosX() - e.getPosX(), 0, p.getPosZ() - e.getPosZ()).normalize();
 		lancer(p, d.x * force, haut, d.z * force);
 	}
 
-	private static void fracas(ServerWorld sw, double x, double y, double z, IParticleData eclats) {
+	static void fracas(ServerWorld sw, double x, double y, double z, IParticleData eclats) {
 		LemopeBossMMO.son(sw, x, y, z, "entity.generic.explode", 2, 0.6F);
 		sw.spawnParticle(ParticleTypes.EXPLOSION, x, y + 0.5, z, 2, 0.8, 0.2, 0.8, 0);
 		sw.spawnParticle(eclats, x, y + 0.4, z, 45, 1.6, 0.4, 1.6, 0.2);
 	}
 
-	private static boolean libre(ServerWorld sw, double x, double y, double z, int hauteur) {
+	static boolean libre(ServerWorld sw, double x, double y, double z, int hauteur) {
 		BlockPos p = new BlockPos(x, y, z);
 		for (int h = 0; h < hauteur; h++)
 			if (sw.getBlockState(p.up(h)).getMaterial().blocksMovement())
@@ -346,7 +346,7 @@ public class LemopeBossBestiaire {
 	}
 
 	/** Eventail devant la bete, annonce puis frappe d'un coup. */
-	private static int balayage(LivingEntity e, LivingEntity c, ServerWorld sw, String anim, String titre, String texte, double demi, double portee, int impact,
+	static int balayage(LivingEntity e, LivingEntity c, ServerWorld sw, String anim, String titre, String texte, double demi, double portee, int impact,
 			float degats, IParticleData marque, Consumer<PlayerEntity> plus) {
 		preparer(e, sw, anim, impact + 6, titre, texte, "entity.ravager.attack", 0.5F);
 		double a = angle(e, c), x = e.getPosX(), y = e.getPosY(), z = e.getPosZ(), rad = Math.toRadians(demi);
@@ -367,7 +367,7 @@ public class LemopeBossBestiaire {
 		return 65;
 	}
 
-	private static void eventail(ServerWorld sw, IParticleData marque, double x, double y, double z, double a, double rad, double portee) {
+	static void eventail(ServerWorld sw, IParticleData marque, double x, double y, double z, double a, double rad, double portee) {
 		for (int s = -1; s <= 1; s += 2)
 			for (double d = 2; d < portee; d += 1.5)
 				sw.spawnParticle(marque, x + Math.cos(a + s * rad) * d, y + 0.1, z + Math.sin(a + s * rad) * d, 1, 0, 0, 0, 0);
@@ -376,7 +376,7 @@ public class LemopeBossBestiaire {
 	}
 
 	/** Souffle continu dans un cone : l'annonce, puis six passages. */
-	private static int souffle(LivingEntity e, LivingEntity c, ServerWorld sw, String titre, String texte, double portee, IParticleData marque, IParticleData jet,
+	static int souffle(LivingEntity e, LivingEntity c, ServerWorld sw, String titre, String texte, double portee, IParticleData marque, IParticleData jet,
 			IParticleData eclats, float degats, Consumer<PlayerEntity> plus) {
 		preparer(e, sw, "breath", 46, titre, texte, "entity.ravager.roar", 0.7F);
 		double a = angle(e, c), x = e.getPosX(), y = e.getPosY(), z = e.getPosZ(), haut = e.getHeight() * 0.7;
@@ -402,7 +402,7 @@ public class LemopeBossBestiaire {
 	}
 
 	/** Anneaux a sauter. */
-	private static int onde(LivingEntity e, ServerWorld sw, String anim, String titre, String texte, int debut, int anneaux, float degats, IParticleData marque,
+	static int onde(LivingEntity e, ServerWorld sw, String anim, String titre, String texte, int debut, int anneaux, float degats, IParticleData marque,
 			IParticleData eclats) {
 		preparer(e, sw, anim, 32, titre, texte, "entity.ravager.roar", 0.5F);
 		double x = e.getPosX(), y = e.getPosY(), z = e.getPosZ();
@@ -429,7 +429,7 @@ public class LemopeBossBestiaire {
 	}
 
 	/** Saut en cloche jusqu'au cercle annonce (16 blocs au plus). */
-	private static int bond(LivingEntity e, LivingEntity c, ServerWorld sw, String titre, String texte, double hauteur, int depart, int arrivee, double rayon,
+	static int bond(LivingEntity e, LivingEntity c, ServerWorld sw, String titre, String texte, double hauteur, int depart, int arrivee, double rayon,
 			float degats, IParticleData marque, IParticleData eclats, Consumer<PlayerEntity> plus) {
 		preparer(e, sw, "leap", 38, titre, texte, "entity.ravager.roar", 0.8F);
 		double x0 = e.getPosX(), y0 = e.getPosY(), z0 = e.getPosZ(), dx = c.getPosX() - x0, dz = c.getPosZ() - z0;
@@ -465,7 +465,7 @@ public class LemopeBossBestiaire {
 	}
 
 	/** Ruee en ligne droite : la ligne est annoncee pendant une seconde. mur : s'il percute un mur, il est sonne trois secondes. */
-	private static int ruee(LivingEntity e, LivingEntity c, ServerWorld sw, String titre, String texte, float degats, IParticleData marque, boolean mur) {
+	static int ruee(LivingEntity e, LivingEntity c, ServerWorld sw, String titre, String texte, float degats, IParticleData marque, boolean mur) {
 		preparer(e, sw, "charge", 20, titre, texte, "entity.ravager.roar", 1.0F);
 		double a = angle(e, c), vx = Math.cos(a), vz = Math.sin(a), x = e.getPosX(), y = e.getPosY(), z = e.getPosZ();
 		double demi = e.getWidth() / 2 + 0.6;
@@ -506,7 +506,7 @@ public class LemopeBossBestiaire {
 	}
 
 	/** Des renforts surgissent autour, et visent aussitot la meme cible (max en vie autour du boss). */
-	private static void renforts(LivingEntity e, LivingEntity c, ServerWorld sw, String id, int nombre, int max) {
+	static void renforts(LivingEntity e, LivingEntity c, ServerWorld sw, String id, int nombre, int max) {
 		EntityType<?> type = EntityType.byKey(id).orElse(null);
 		if (type == null)
 			return;

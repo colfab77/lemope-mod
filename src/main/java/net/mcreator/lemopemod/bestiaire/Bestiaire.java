@@ -162,7 +162,7 @@ public class Bestiaire extends Lemopemodv2ModElements.ModElement {
 	 * Un boss de zone nait avec le terrain, jamais ensuite, et seulement dans certains carres de 64 blocs (un carre de 128 sur deux) :
 	 * on n'en croise pas deux de la meme espece cote a cote.
 	 */
-	private static boolean placeDeBoss(EntityType<?> t, SpawnReason raison, BlockPos p) {
+	public static boolean placeDeBoss(EntityType<?> t, SpawnReason raison, BlockPos p) {
 		if (raison != SpawnReason.CHUNK_GENERATION)
 			return false;
 		if ((p.getX() & 127) >= 64 || (p.getZ() & 127) >= 64)

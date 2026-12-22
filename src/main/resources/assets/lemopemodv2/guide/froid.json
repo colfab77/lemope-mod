@@ -75,6 +75,11 @@
       "mob": "fenrir"
     },
     {
+      "titre": "L'autre Yéti",
+      "texte": "Un œil, une corne, de longs doigts. Il t'observe de loin au Mont Blizzard. Ne t'approche pas.",
+      "mob": "yeti_corne"
+    },
+    {
       "titre": "Le Décharné",
       "texte": "Il chasse la nuit dans la neige. Il s'y enfonce et ressort dans ton dos. Il craint le feu.",
       "mob": "decharne"

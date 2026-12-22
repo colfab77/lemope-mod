@@ -352,6 +352,19 @@ def paint_face(img, glow, c, f, u, v, w, h):
             col = np.where(fil[..., None], b, col)
         else:
             col = np.where((bord == 0)[..., None], b, col)
+    elif typ == 'iris':                                              # grand oeil rond : cerne, fibres, pupille en amande, reflet
+        fonce_ = np.array(d[3], float)
+        X, Y = (xx + 0.5) / w * 2 - 1, (yy + 0.5) / h * 2 - 1
+        r, ang = np.hypot(X, Y), np.arctan2(Y, X)
+        fibre = 0.5 + 0.5 * np.sin(ang * 11 + c.seed)
+        col = _mix(np.broadcast_to(b, (h, w, 3)), a, np.clip(r * 1.5 - 0.35 + fibre * 0.22, 0, 1))
+        col = np.where((r > 0.84)[..., None], a * 0.45, col)
+        pup = (X / 0.24) ** 2 + (Y / 0.70) ** 2 < 1
+        col = np.where(pup[..., None], fonce_, col)
+        reflet = (np.abs(X + 0.36) < 0.13) & (np.abs(Y + 0.40) < 0.13)
+        col = np.where(reflet[..., None], 255.0, col)
+        alpha = np.where(r <= 1.02, 255.0, 0.0)
+        lum = (r <= 0.84) & ~pup
     elif typ == 'oeil':
         fente = np.abs(xx - (w - 1) / 2) < max(0.6, w * 0.13)
         col = np.array(np.broadcast_to(a, (h, w, 3)))

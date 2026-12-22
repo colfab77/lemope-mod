@@ -2093,8 +2093,124 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
   coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
 
+## Le tigre aux ailes de feu (22 décembre)
+
+Seconde monture du peuple des pandas, dans la forêt de bambou. Œuf dans l'onglet « Peuple des pandas ».
+
+- **Il vole** : Espace pour décoller et monter, Ctrl pour descendre, et il va où tu regardes. Au sol, il court comme le tigre blanc.
+- **Souffle de feu** : touche R sur son dos (toutes les 4 secondes). Il brûle les ennemis devant lui, jamais les blocs, ni tes familiers.
+- **Il ne craint pas le feu**, et son cavalier non plus tant qu'il est sur son dos. Pas de dégâts de chute.
+- **Encore plus rare** que le tigre blanc, et plus difficile à apprivoiser (une chance sur quinze par morceau de viande). Un général sur huit en monte un.
+
+## Géants vikings et trolls (22 décembre)
+
+Six créatures nouvelles, dans la dimension du mod seulement. Œufs dans l'onglet des créatures, nouveau chapitre « Géants et trolls » dans le guide.
+
+- **Géants vikings** (Montblizard, vallée du blizzard, Givrelame) : ils laissent les joueurs tranquilles et attaquent les trolls. Si on en
+  frappe un, tous ceux du coin arrivent. On peut dormir près d'eux.
+  - **Jarl** (400 points de vie, barre de vie en combat, rare) : coup de hache, balayage, onde runique qui projette et ralentit.
+  - **Guerrière au bouclier** : charge à la lance ; de face, son bouclier arrête la moitié des dégâts quand elle n'attaque pas.
+  - **Berserker à l'ancre** : sous 40 % de vie, il devient plus rapide, plus fort et plus résistant.
+- **Trolls**, la nuit. Au soleil ils se changent en **pierre** (dégâts divisés par cinq, sauf à la pioche) et se réveillent à l'ombre ou à la nuit.
+  - **Troll moussu** (Froidhiver, Sanctuaire verdoyant) : se soigne tout seul, sauf s'il brûle.
+  - **Troll à deux têtes** (Givrelame, vallée du blizzard) : ses têtes se disputent ; son marteau projette tout le monde en l'air.
+  - **Troll passeur** (lacs) : il réclame un péage. Clic droit avec une pièce, une pépite ou un lingot d'or, ou une émeraude : un jour de paix et
+    un petit cadeau. Si on reste devant lui sans payer pendant 15 secondes, il attaque ; si on s'éloigne, il laisse partir.
+
 ## Roues des sorts refaites (22 décembre)
 
 - **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
   Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
 - **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
+
+## Les seigneurs vampires, maîtres des Exsangues (22 décembre)
+
+Cinq vampires gothiques à l'ancienne, rivaux de la cour d'Arkhangrad (ils s'attaquent à vue). La nuit, dans la Valse Macabre et au Lac de
+la Désolation, rares, avec un ou deux Rampants. Clic droit : une révérence et une réplique. Ils n'attaquent jamais un joueur en premier, et
+tant qu'ils sont en paix leurs Exsangues non plus. Frapper le seigneur ou l'une de ses bêtes les lance tous. Le soleil les affaiblit.
+
+- **Le Vicomte** (200 PV) : fente, moulinet, et un coup de chapeau pour réapparaître dans ton dos. Laisse parfois sa **canne-épée** (clic
+  droit : une fente qui transperce).
+- **Le Comte** (240 PV) : s'enfonce dans son ombre et ressort derrière toi, longues griffes, cercles de peste.
+- **Le Duc** (320 PV) : ligne de pals qui jaillit du sol, charge, grand coup de lance, ordre qui renforce ses bêtes.
+- **La Marquise** (220 PV) : baiser qui boit le sang à distance, valse funèbre, charme qui attire.
+- **Boss : le Maître** (900 PV, naît avec le terrain) : piliers de sang, nuée de chauves-souris, disparition, et un regard qu'il ne faut pas
+  croiser. Laisse toujours son **médaillon** (clic droit : tu files jusqu'à 12 blocs, invisible 4 secondes).
+
+## Les Exsangues, la seconde espèce de vampires (22 décembre)
+
+Des vampires bestiaux, à l'opposé de la cour d'Arkhangrad. Ils vivent dans la Valse Macabre, au Lac de la Désolation et (sauf la Pleureuse
+et le boss) à Froidhiver. Chaque morsure les soigne, le feu les blesse davantage. Œufs dans l'onglet des créatures, chapitre dans le guide.
+
+- **Le Rampant** : goule aveugle en meute. Il sent sa proie à travers les murs mais la perd dans l'eau. Affamé (ventre noir), il court et
+  bondit ; après trois morsures (ventre rouge), il est soigné et lent pendant une minute. Le soleil le brûle.
+- **Le Veilleur pendu** : dort au plafond, drapé dans ses ailes ; on passe dessous accroupi. Réveillé, il tourne en vol, pique sur sa proie
+  (cercle au sol), puis se bat à terre : claquement d'ailes, cri qui aveugle. Un piqué raté le laisse sonné.
+- **La Pleureuse** : prêtresse flottante à quatre bras. Sanglot qui attire, larmes de sang, et un rituel qui soigne les siens et appelle des
+  Rampants : assez de dégâts pendant ce temps le brisent.
+- **Boss : le Premier-Né** (850 PV) : griffes, écrasement, bond, ruée, flot de sang, lames de sang, appel des Rampants. À mi-vie, il
+  s'arrache le pieu du cœur et ses ailes s'ouvrent. Il laisse toujours ce **pieu** : une arme qui rend de la vie et transperce les
+  morts-vivants et les vampires.
+
+## Un deuxième « Yéti », à un œil et une corne (22 décembre)
+
+- Les aventuriers l'appellent Yéti comme l'autre, mais c'est une créature différente : debout, 4,5 blocs de haut (6 avec la corne), long poil
+  sombre, un seul œil, une corne, des mains immenses. Quatre pelages : brun (le plus courant), nuit, cendre, roux.
+- Rare et toujours seul, au **Mont Blizzard**, de jour comme de nuit. Il **observe le joueur de loin** et change de poste autour de lui.
+  Il attaque à moins de 9 blocs (5 si on marche accroupi) ou si on le frappe ; il hurle d'abord. Il abandonne à 48 blocs.
+- 160 PV. Coups de griffes à gauche et à droite, et **saisie** : il soulève sa proie et la jette (s'accroupir pour se dégager).
+- Butin : fourrure de yéti, givrelithe, os, et les flèches plantées dans son dos. Œuf d'apparition dans l'onglet Créatures.
+- Modèle : `outils/epique/yeti_corne.py`, planche : `outils/epique/voir_yeti.py`. Code : `nord/YetiCorneEntity.java`.
+
+## Le peuple d'Égypte (22 décembre)
+
+Six créatures nouvelles dans le Désert de braises blanches et les Dunes sans fin (dimension du mod). Deux camps se font la guerre :
+
+- **Les vivants** (hommes-serpents) préviennent avant d'attaquer. **Garde naja** : khépesh, bouclier de face, morsure venimeuse.
+  **Prêtresse du Soleil** : boules de feu, soigne les siens. Le serpent à sonnette est leur allié.
+- **Les morts** attaquent à vue et craignent le feu. **Soldat momie** en troupe, **Gardien du Tombeau** derrière son sarcophage
+  (le contourner, ou frapper pendant ses attaques), **Hiérophante des Âmes** (rare) : traits d'âme, appel des soldats, nova.
+- **Sphinx-scorpion**, boss très rare du Désert de braises blanches (8 blocs) : pinces, dard, onde de sable à sauter, rayon d'âme.
+- Œufs d'apparition dans l'onglet « Peuple d'Égypte », chapitre dans le guide, butin pour chacun.
+
+## Cactus vivants et plantes carnivores (22 décembre)
+
+Sept nouvelles créatures, seulement dans la dimension du mod. Œufs dans l'onglet des créatures, chapitre « Plantes vivantes » dans le guide.
+
+- **Cactus** (Dunes sans fin, Terres de Sécheresse, Désert de Braises Blanches) : paisibles, ils chassent zombies et squelettes. En frapper un
+  fait réagir tous les autres. Une fiole ou un seau d'eau : ils font un cadeau (toutes les 5 minutes).
+  - **Guerrier** : coup de lance. **Chamane** : soigne les siens et fait sortir des épines du sol (le sol tremble avant).
+  - **Colosse saguaro** : 180 points de vie, son bras s'abat devant lui.
+- **Plantes carnivores** (Lac de la Désolation, Sanctuaire Verdoyant), enracinées :
+  - **Dionée à trois gueules** : elle mord ce qui approche à moins de 5 blocs.
+  - **Népenthès-gouffre** : ses vrilles tirent la proie, il l'avale et la digère. Le frapper de l'intérieur le force à recracher.
+  - **Rossolis** : ses gouttes collent, elle s'enroule ; les flèches y restent prises.
+  - **Rafflésia-leurre** : son fruit attire les animaux, ses pétales se referment sur qui marche dessus.
+  - De la viande les calme deux minutes. Le feu et la hache leur font plus mal.
+
+## Le peuple des grenouilles (22 décembre)
+
+Peuple frère des lézards : eux ont le soleil, l'or et les plumes ; ici la lune, la nacre et les plantes d'eau. Surtout au Lac de la Désolation,
+un peu aux Lacs de cratère volcanique (dimension du mod seulement). Ils préviennent avant d'attaquer, s'entraident, nagent vite et bondissent.
+Lézards et grenouilles sont en paix entre eux ; l'hydre épargne les deux. Trois robes par rang, nouvel onglet créatif, pages dans le guide.
+
+- **Saute-Joncs** : harpon à corde qui attrape et tire vers lui, grands bonds.
+- **Lame-Venin** : saute par-dessus toi et frappe dans le dos, deux serpes empoisonnées.
+- **Chevalier-Libellule** : longue lance, bouclier de nacre, deux fois sur trois sur une libellule. Il plane.
+- **Rempart** (crapaud) : protégé devant (bouclier) et derrière (coquille). On le frappe de côté, ou juste après son coup d'ancre.
+- **Chamane des Brumes** (crapaud) : nuage qui empoisonne et ralentit ; il soigne les siens.
+- **Reine-Lune** : le chef. Trident, pluie de rayons de lune (un cercle prévient au sol), cri qui protège les siens, garde appelée à la moitié de sa vie.
+- **Libellule des Brumes** : monture volante, quatre robes. Viande, puis selle, puis coffre (harnais de guerre). Espace pour monter, Ctrl pour
+  descendre, surplace quand on ne touche à rien. En combat elle plonge, mord et repart.
+- Leurs coups de près partent après un petit élan : on peut reculer à temps.
+
+## Gobelins, hobgobelins et Forêt des Spores (22 décembre)
+
+- **Nouveau biome, la Forêt des Spores** (dimension du mod) : sol de mycélium, champignons géants jusqu'à 18 blocs, certains
+  luisants, spores dans l'air. Dans un monde déjà joué, elle apparaît dans les zones pas encore visitées.
+- **Le clan de la Main Rouge** : larbin (lâche seul, voleur), rôdeur (archer), égorgeur (bond et poison), chamane (boule verte qu'on
+  esquive, soins), légionnaire hobgobelin (mur de boucliers), broyeur (marteau qui brise la garde), chef de guerre (cri qui enrage le clan).
+- **Camps** : palissade, tentes, tour de guet, cage, et une tanière au trésor sous un tertre. Un camp sur quatre est royal.
+- **Boss : le Roi des gobelins** (380 PV) : hachoir, balayage, bond et séisme à sauter, larbins en renfort.
+- **Oreille de gobelin** : preuve de chasse pour trois nouvelles affiches de la guilde (rangs E, D et B).
+- Un chapitre du guide et un onglet créatif. Un objet volé est toujours rendu à la mort du larbin ; `mobGriefing` coupe le vol.

@@ -204,6 +204,16 @@
             "weirdness": 0.579,
             "offset": 0.203
           }
+        },
+        {
+          "biome": "lemopemodv2:foret_des_spores",
+          "parameters": {
+            "temperature": 0.28,
+            "humidity": 0.33,
+            "altitude": 0.15,
+            "weirdness": 0.15,
+            "offset": 0
+          }
         }
       ]
     },
