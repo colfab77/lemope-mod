@@ -2066,6 +2066,8 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - **Le Kraken**, boss de 900 PV : fouet, étreinte (20 dégâts pour qu'il lâche), encre, et tourbillon sous la moitié de sa vie. Il coule les barques.
   Il ne quitte pas sa fosse, n'attaque que ceux qui sont dans l'eau ou en barque, et un kraken vaincu ne revient jamais dans la même fosse.
   Butin : cœur de la mer, trident, orichalque, diamants, nautiles, encre, prismarine.
+- **Il nage vraiment** (retour de test) : des rondes au fond quand il est seul ; en combat il frappe trois fois, replonge et tourne autour de toi.
+  Trop frappé de près, il crache son encre, te repousse et s'enfuit. Sa zone touchable a la taille de son corps, et ses coups bousculent aussi ta monture.
 - L'océan n'apparaît que dans les zones de la dimension qui ne sont pas encore explorées.
 
 ## Le peuple des pandas et le grand tigre blanc (22 décembre)

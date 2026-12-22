@@ -58,6 +58,7 @@ import java.util.List;
 
 /**
  * Le Kraken, boss de la fosse du lagon. Il derive sans chemin (il est trop grand pour en chercher un) et ne quitte jamais sa fosse.
+ * Sans proie il fait des rondes au fond. En combat il remonte frapper, puis replonge et tourne autour de sa proie hors de portee.
  * Attaques annoncees : fouet, etreinte, encre, et le tourbillon a mi-vie. Il coule les barques qui passent au-dessus de lui.
  * L'entree en scene, la musique et la fureur sont dans LemopeBoss ; les temps d'impact suivent outils/ocean/anim_ocean.py.
  */
@@ -71,6 +72,8 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 	private static final int DUREE_MORT = 60;
 	/** Rayon de sa fosse, hauteur de sa gueule et de son corps, en blocs. */
 	private static final double TERRITOIRE = 56, GUEULE = 5.8, CORPS = 19;
+	/** Part de sa vie perdue d'affilee avant de prendre la fuite, et pour qu'il lache sa prise. */
+	private static final float SEUIL_FUITE = 0.05F, SEUIL_LACHE = 0.015F;
 	private static final RedstoneParticleData DANGER = new RedstoneParticleData(1.0F, 0.2F, 0.2F, 2.5F);
 
 	private final AnimationFactory factory = new AnimationFactory(this);
@@ -79,6 +82,11 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 	private int attaque = -1, temps, pause = 60, nombre, auSec;
 	private LivingEntity prise;
 	private float vieAvantPrise;
+	/** Ticks de plongee restants, attaques depuis la remontee, et degats recus depuis la remontee. */
+	private int plongee, serie, sens = 1;
+	private float encaisse;
+	private BlockPos ronde;
+	private int finRonde;
 
 	public KrakenEntity(EntityType<? extends KrakenEntity> type, World world) {
 		super(type, world);
@@ -138,6 +146,10 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 		int[] m = nbt.getIntArray("Maison");
 		if (m.length == 3)
 			this.maison = new BlockPos(m[0], m[1], m[2]);
+	}
+
+	public boolean nage() {
+		return this.dataManager.get(NAGE);
 	}
 
 	// ------------------------------------------------------------------ vie dans l'eau
@@ -237,28 +249,84 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 		this.barre.setVisible(cible != null);
 		boolean nage = false;
 		if (this.attaque < 0) {
-			if (cible != null) {
+			if (cible == null)
+				nage = patrouiller();
+			else if (this.plongee > 0) {
+				this.plongee--;
+				tourner(cible);
+				nage = true;
+			} else {
 				double h = horizontale(cible);
 				regarder(cible.getPosX(), cible.getPosZ(), 5F);
 				double y = Math.max(this.maison.getY(), cible.getPosY() - GUEULE);
 				if (h > 9 || Math.abs(y - this.getPosY()) > 3)
-					deriver(h > 9 ? cible.getPosX() : this.getPosX(), y, h > 9 ? cible.getPosZ() : this.getPosZ(), h > 20 ? 0.035 : 0.02);
-				nage = h > 22;
-			} else {
-				double d = this.getDistanceSq(this.maison.getX() + 0.5, this.maison.getY(), this.maison.getZ() + 0.5);
-				if (d > 9) {
-					regarder(this.maison.getX(), this.maison.getZ(), 3F);
-					deriver(this.maison.getX() + 0.5, this.maison.getY(), this.maison.getZ() + 0.5, 0.02);
-				} else if (this.ticksExisted % 100 == 0 && this.getHealth() < this.getMaxHealth())
-					this.heal(10F);                                       // personne : il se soigne dans son nid
-				nage = d > 200;
+					deriver(h > 9 ? cible.getPosX() : this.getPosX(), y, h > 9 ? cible.getPosZ() : this.getPosZ(), h > 16 ? 0.05 : 0.03);
+				nage = h > 16;
 			}
 		}
 		this.dataManager.set(NAGE, nage);
 		if (this.attaque >= 0)
 			attaquer(cible);
-		else if (cible != null && --this.pause <= 0)
-			choisir(cible);
+		else if (cible != null && this.plongee <= 0) {
+			if (this.encaisse >= this.getMaxHealth() * SEUIL_FUITE)                             // trop frappe de pres : il crache son encre et s'enfuit
+				commencer(ENCRE, "§fIl crache son encre et plonge !");
+			else if (--this.pause <= 0)
+				choisir(cible);
+		}
+	}
+
+	/** Personne en vue : il nage d'un point a l'autre de sa fosse, pres du fond, et se soigne. */
+	private boolean patrouiller() {
+		this.plongee = 0;
+		this.serie = 0;
+		this.encaisse = 0;
+		if (this.ticksExisted % 100 == 0 && this.getHealth() < this.getMaxHealth())
+			this.heal(10F);
+		if (this.ronde == null || --this.finRonde <= 0 || this.ronde.distanceSq(this.getPosition()) < 16) {
+			this.finRonde = 300;
+			this.ronde = this.maison;
+			for (int essai = 0; essai < 8; essai++) {
+				double a = this.rand.nextDouble() * Math.PI * 2, d = 12 + this.rand.nextInt(26);
+				BlockPos p = this.maison.add(Math.cos(a) * d, this.rand.nextInt(6), Math.sin(a) * d);
+				if (degage(p)) {
+					this.ronde = p;
+					break;
+				}
+			}
+			if (this.ronde == this.maison && this.maison.distanceSq(this.getPosition()) < 16)
+				return false;
+		}
+		regarder(this.ronde.getX(), this.ronde.getZ(), 2F);
+		deriver(this.ronde.getX() + 0.5, this.ronde.getY(), this.ronde.getZ() + 0.5, 0.015);
+		return true;
+	}
+
+	/** Assez d'eau pour tout son corps autour de ce point. */
+	private boolean degage(BlockPos p) {
+		if (!this.world.isBlockLoaded(p))
+			return false;
+		for (int[] c : new int[][]{{0, 0}, {5, 0}, {-5, 0}, {0, 5}, {0, -5}})
+			if (!eau(p.getX() + c[0], p.getY() + 1, p.getZ() + c[1]) || !eau(p.getX() + c[0], p.getY() + CORPS * 0.8, p.getZ() + c[1]))
+				return false;
+		return true;
+	}
+
+	private void plonger() {
+		this.plongee = fureur() ? 90 : 130;
+		this.serie = 0;
+		this.encaisse = 0;
+		this.sens = this.rand.nextBoolean() ? 1 : -1;
+		this.playSound(SoundEvents.ENTITY_DOLPHIN_SPLASH, 4F, 0.4F);
+	}
+
+	/** Il tourne autour de sa proie, au fond, trop loin pour une epee. */
+	private void tourner(LivingEntity cible) {
+		double a = Math.atan2(this.getPosZ() - cible.getPosZ(), this.getPosX() - cible.getPosX()) + this.sens * 0.6;
+		double x = cible.getPosX() + Math.cos(a) * 20, z = cible.getPosZ() + Math.sin(a) * 20;
+		if (loinDeChezLui(x, z, TERRITOIRE) || this.collidedHorizontally)
+			this.sens = -this.sens;
+		regarder(x, z, 6F);
+		deriver(x, Math.max(this.maison.getY(), cible.getPosY() - 24), z, 0.04);
 	}
 
 	private boolean loinDeChezLui(double x, double z, double rayon) {
@@ -332,8 +400,9 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 	}
 
 	private static void pousser(LivingEntity e, Vector3d v) {
-		e.setMotion(v);
-		e.velocityChanged = true;
+		Entity porteur = e.getLowestRidingEntity();                      // a cheval sur un hippocampe, c'est lui qu'il faut bousculer
+		porteur.setMotion(v);
+		porteur.velocityChanged = true;
 	}
 
 	private void attaquer(@Nullable LivingEntity cible) {
@@ -341,18 +410,19 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 		boolean f = fureur();
 		switch (this.attaque) {
 			case FOUET :
+				double haut = cible == null ? GUEULE : MathHelper.clamp(cible.getPosY() - this.getPosY(), GUEULE - 3, GUEULE + 13);
 				if (t < 16 && t % 4 == 0)                               // l'eventail de danger, devant lui
 					for (int k = -2; k <= 2; k++) {
 						double a = Math.toRadians(this.rotationYaw + k * 14);
 						for (int d = 5; d <= 15; d += 2)
-							particules(DANGER, new Vector3d(this.getPosX() - Math.sin(a) * d, this.getPosY() + GUEULE, this.getPosZ() + Math.cos(a) * d), 1, 0.1);
+							particules(DANGER, new Vector3d(this.getPosX() - Math.sin(a) * d, this.getPosY() + haut, this.getPosZ() + Math.cos(a) * d), 1, 0.1);
 					}
 				if (t == 18) {
 					this.playSound(SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 4F, 0.4F);
 					Vector3d face = devant(1, 0).subtract(this.getPositionVec());
 					for (LivingEntity e : proies(16)) {
 						Vector3d v = new Vector3d(e.getPosX() - this.getPosX(), 0, e.getPosZ() - this.getPosZ()).normalize();
-						if (v.dotProduct(face) < 0.8 || Math.abs(e.getPosY() - this.getPosY() - GUEULE) > 9)
+						if (v.dotProduct(face) < 0.8 || Math.abs(e.getPosY() - this.getPosY() - GUEULE) > 14)
 							continue;
 						e.attackEntityFrom(DamageSource.causeMobDamage(this), f ? 18F : 14F);
 						pousser(e, new Vector3d(v.x * 1.2, -0.5, v.z * 1.2));
@@ -371,6 +441,8 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 						e.addPotionEffect(new EffectInstance(Effects.BLINDNESS, f ? 120 : 80, 0));
 						e.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 100, 1));
 						e.attackEntityFrom(DamageSource.causeMobDamage(this), 5F);
+						Vector3d v = new Vector3d(e.getPosX() - this.getPosX(), 0, e.getPosZ() - this.getPosZ()).normalize();
+						pousser(e, new Vector3d(v.x * 1.5, 0.2, v.z * 1.5));
 					}
 				}
 				break;
@@ -380,9 +452,12 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 				break;
 		}
 		if (t >= DUREES[this.attaque]) {
+			boolean fuit = this.encaisse >= this.getMaxHealth() * SEUIL_FUITE;
 			this.attaque = -1;
 			this.prise = null;
-			this.pause = f ? 35 : 60;
+			this.pause = f ? 25 : 40;
+			if (++this.serie >= 3 || fuit)
+				plonger();
 		}
 	}
 
@@ -394,7 +469,7 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 		}
 		if (t == 14) {
 			for (LivingEntity e : proies(18))
-				if ((this.prise == null || horizontale(e) < horizontale(this.prise)) && Math.abs(e.getPosY() - this.getPosY() - GUEULE) < 12)
+				if ((this.prise == null || horizontale(e) < horizontale(this.prise)) && Math.abs(e.getPosY() - this.getPosY() - GUEULE) < 15)
 					this.prise = e;
 			this.vieAvantPrise = this.getHealth();
 			if (this.prise != null)
@@ -402,7 +477,7 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 		}
 		if (this.prise == null || t > 52)
 			return;
-		if (!this.prise.isAlive() || this.vieAvantPrise - this.getHealth() >= 20F) {
+		if (!this.prise.isAlive() || this.vieAvantPrise - this.getHealth() >= this.getMaxHealth() * SEUIL_LACHE) {
 			if (this.prise.isAlive()) {                                   // assez blesse : il lache
 				Vector3d v = this.prise.getPositionVec().subtract(this.getPositionVec()).normalize();
 				pousser(this.prise, new Vector3d(v.x, 0.3, v.z));
@@ -437,7 +512,7 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 			v = v.normalize();
 			// on peut s'en sortir en nageant : il tire moins fort de loin
 			double force = 0.13 * (1 - d / 26);
-			pousser(e, e.getMotion().scale(0.8).add(v.x * force - v.z * force * 0.9, 0, v.z * force + v.x * force * 0.9));
+			pousser(e, e.getLowestRidingEntity().getMotion().scale(0.8).add(v.x * force - v.z * force * 0.9, 0, v.z * force + v.x * force * 0.9));
 			if (t % 20 == 0 && d < 8)
 				e.attackEntityFrom(DamageSource.causeMobDamage(this), 5F);
 		}
@@ -451,7 +526,11 @@ public class KrakenEntity extends MonsterEntity implements IAnimatable {
 		Entity qui = source.getTrueSource();
 		if (source.isProjectile() && qui != null && this.getDistance(qui) > 26)
 			degats *= 0.3F;                                               // ses plaques arretent les fleches tirees de trop loin
-		return super.attackEntityFrom(source, degats);
+		float avant = this.getHealth();
+		boolean touche = super.attackEntityFrom(source, degats);
+		if (touche && this.plongee <= 0)
+			this.encaisse += avant - this.getHealth();
+		return touche;
 	}
 
 	@Override
