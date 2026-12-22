@@ -115,14 +115,15 @@ def queue(m, feu):
 
 def harnais(m):
     """Selle de soie rouge sur armure lamellaire, poitrail, lanternes, etendard."""
-    b = 'harnais'
+    b, g = 'harnais', 'harnais_guerre'                                 # la selle seule ; le reste vient avec le harnais de guerre
     m.bone(b, 'corps', [0, 30, 0])
+    m.bone(g, 'corps', [0, 30, 0])
     m.cube(b, [-7.4, 31.8, -5.2], [14.8, 1.4, 17], 'p_soie_rouge')
     for s in (1, -1):
         m.mirror_group('hs')
         panda.bloc(m, b, s, 7.8, 17.4, -4.8, 0.9, 15.4, 16.2, 'p_soie_rouge', pivot=P(s, 7.6, 32.6, 0), rotation=[0, 0, s * 9])
         for r in range(3):
-            panda.bloc(m, b, s, 8.7 + r * 0.45, 26.4 - r * 3.6, -3.6, 0.9, 4.6, 13.8, 'p_lames_noir', pivot=P(s, 7.6, 32.6, 0), rotation=[0, 0, s * 9])
+            panda.bloc(m, g, s, 8.7 + r * 0.45, 26.4 - r * 3.6, -3.6, 0.9, 4.6, 13.8, 'p_lames_noir', pivot=P(s, 7.6, 32.6, 0), rotation=[0, 0, s * 9])
         m.segment(b, P(s, 9.6, 27, 3.4), [s * 0.12, -1, 0], 9, 0.7, 1.4, 't_harnais')                    # etrier
         m.cube(b, [s * 11.0 - 1.4, 16.4, 0.8], [2.8, 0.8, 5.2], 'p_or')
         m.mirror_group(None)
@@ -131,8 +132,8 @@ def harnais(m):
     m.cube(b, [-5.6, 34.2, 8.4], [11.2, 5.4, 2.0], 'p_laque', pivot=[0, 34, 9], rotation=[16, 0, 0])
     m.cube(b, [-1.6, 36.6, -6.0], [3.2, 3.2, 1.2], 'p_or', pivot=[0, 38.2, -5.4], rotation=[-14, 0, 45])
     for s in (1, -1):                                                  # deux perches de bambou a lanterne, derriere la selle
-        p = m.horn(b, P(s, 5.6, 33.4, 11), [s * 0.5, 1, 0.45], 17, 1.7, 'p_bambou', bend=(s * 0.12, -0.24, 0.1), parts=5)
-        panda.lanterne(m, b, [p[0], p[1] - 7.2, p[2]], 1.25)
+        p = m.horn(g, P(s, 5.6, 33.4, 11), [s * 0.5, 1, 0.45], 17, 1.7, 'p_bambou', bend=(s * 0.12, -0.24, 0.1), parts=5)
+        panda.lanterne(m, g, [p[0], p[1] - 7.2, p[2]], 1.25)
     # poitrail : pans lamellaires en eventail, medaillon de jade, glands
     c = 'harnais_cou'
     m.bone(c, 'corps', [0, 26, -14])

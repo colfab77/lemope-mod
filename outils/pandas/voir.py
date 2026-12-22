@@ -1,4 +1,4 @@
-"""Planches d'apercu du peuple panda : python3 outils/pandas/voir.py DOSSIER [RANG...|tigre|cavalier|peuple]   (depuis la racine)"""
+"""Planches d'apercu du peuple panda : python3 outils/pandas/voir.py DOSSIER [RANG...|tigre|cavalier|peuple|anim:RANG/geste|anim:tigre/geste]   (depuis la racine)"""
 import os
 import sys
 import numpy as np
@@ -9,6 +9,7 @@ import matieres_pandas as MP
 import geo
 import panda
 import tigre
+import anim_pandas
 from rendu import render, view_matrix
 import importlib.util
 _s = importlib.util.spec_from_file_location('voir_epique', os.path.join(chemins.ICI, '..', 'epique', 'voir.py'))
@@ -23,7 +24,7 @@ def doux(g):
     return g
 
 
-def scene(elements, yaw, pitch, taille):
+def scene(elements, yaw, pitch, taille, fit=None, ss=2):
     """elements : [(modele, texture, pose, echelle, position, os caches)]"""
     q, T, G = [], [], []
     for i, (m, tex, pose, e, pos, caches) in enumerate(elements):
@@ -39,7 +40,7 @@ def scene(elements, yaw, pitch, taille):
                 q.append(([[x * e + p for x, p in zip(pt, pos)] for pt in v], uv, i))
         T.append(tex[0])
         G.append(doux(tex[1]))
-    return render(q, T, taille, yaw, pitch, glow_textures=G, bg=FOND)[0]
+    return render(q, T, taille, yaw, pitch, glow_textures=G, bg=FOND, fit=fit, ss=ss)[0]
 
 
 def cree(rang):
@@ -124,14 +125,35 @@ def peuple(d):
     planche(d + '/peuple_panda.png', [('Le peuple panda, à la même échelle (à droite : un joueur)', scene(E + [J(x - 6)], 14, -7, (2000, 720)))], 1)
 
 
+def film(d, spec, n=6):
+    """anim:RANG/nom ou anim:tigre/nom : n images, trois quarts et profil."""
+    import anims
+    qui, nom = spec.split('/')
+    if qui == 'tigre':
+        (m, t), e, A = tigre_peint(False), EC, anim_pandas.tigre(EC)
+    else:
+        (m, t), e, A = cree(qui), panda.RANGS[qui][2], anim_pandas.pandas(qui)
+    L, cases = A[nom]['animation_length'], []
+    P = [anims.pose(A[nom], L * i / (n - 1)) for i in range(n)]
+    P = [{k: v[:3] + tuple(x / e for x in v[3:]) for k, v in p.items()} for p in P]         # les positions du fichier sont a l'echelle du jeu
+    cach = ('harnais',) if qui == 'tigre' else ()
+    pts = np.array([[x * e for x in v] for p in P for q in geo.world_quads(m, p) for v in q[0]])
+    for yaw, pitch in ((35, -8), (90, -3)):
+        c = pts @ view_matrix(yaw, pitch).T
+        cases += [('%s %.2f' % (nom, L * i / (n - 1)), scene([(m, t, p, e, [0, 0, 0], cach)], yaw, pitch, (330, 400), (c.min(0), c.max(0)), 1)) for i, p in enumerate(P)]
+    planche('%s/anim_%s_%s.png' % (d, qui, nom), cases, n)
+
+
 def tache(a):
     d, q = a
+    if q.startswith('anim:'):
+        return film(d, q[5:])
     {'tigre': pl_tigre, 'feu': pl_feu, 'cavalier': cavalier, 'peuple': peuple}[q](d) if q not in panda.RANGS else rang(a)
 
 
 if __name__ == '__main__':
     d, quoi = sys.argv[1], sys.argv[2:]
     os.makedirs(d, exist_ok=True)
-    L = [(d, r) for r in ('peuple', 'tigre', 'cavalier', 'feu') + tuple(panda.RANGS) if r in quoi or not quoi]
+    L = [(d, r) for r in ('peuple', 'tigre', 'cavalier', 'feu') + tuple(panda.RANGS) if r in quoi or not quoi] + [(d, q) for q in quoi if q.startswith('anim:')]
     with Pool(4) as p:
         p.map(tache, L, 1)

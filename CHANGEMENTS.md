@@ -2054,3 +2054,18 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - **Cocatrix** (terres de sécheresse, lac de désolation) : un peu plus petit que le joueur, compagnon sans selle. Regard qui pétrifie, queue
   venimeuse, chante au lever du jour. Mange graines, araignées, lapin, carotte dorée.
 - Un dragon apprivoisé n'empêche plus les dragons sauvages d'apparaître autour de lui.
+
+## Le peuple des pandas et le grand tigre blanc (22 décembre)
+
+Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet « Peuple des pandas », nouveau chapitre dans le guide.
+
+- **Paisibles** : ils n'attaquent jamais un joueur les premiers et chassent les monstres autour d'eux. Si on en frappe un, tous ceux
+  qui sont autour réagissent. On peut dormir près d'eux.
+- **Sentinelle de bambou** : longue lance ; à plusieurs, elles se couvrent et encaissent 40 % de moins.
+- **Lutteur de jade** : trois coups de suite, le dernier projette tous les ennemis autour.
+- **Maître du thé** : soigne les siens, brûle et ralentit les ennemis. Clic droit à main vide : il offre un thé (régénération et cœurs
+  en plus), une fois toutes les 5 minutes.
+- **Éclaireuse rousse** : panda roux archère ; coup de pied si l'ennemi est trop près.
+- **Général de la forêt** : toujours sur un tigre blanc harnaché, large coup de lame, cri qui donne force et vitesse aux siens.
+- **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
+  coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
