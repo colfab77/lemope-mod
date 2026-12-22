@@ -266,6 +266,55 @@ jobs:
                   cmd('execute if entity @e[type=lemopemodv2:' + g + ']')
               cmd('execute as @e[type=lemopemodv2:gobelin_soldat] run data get entity @s Pos')
               cmd(ou + 'forceload remove all')
+          # le peuple des feuilles et le clan des champignons : chacun contre un vindicateur, puis les deux chefs l'un contre l'autre
+          cmd('forceload add 64 288 271 319')
+          time.sleep(3)
+          feuilles = ['feuille_' + g for g in ('lancier', 'duelliste', 'tireur', 'mage', 'reine')] + ['champignon_' + g for g in ('trouffion', 'piquier', 'grenadier', 'brute', 'chamane', 'chef')]
+          for i, g in enumerate(feuilles):
+              x = 66 + i * 18
+              cmd('fill %d 199 290 %d 199 316 minecraft:stone' % (x, x + 14))
+              cmd('fill %d 200 289 %d 209 317 minecraft:barrier hollow' % (x - 1, x + 15))
+              cmd('fill %d 200 290 %d 208 316 minecraft:air' % (x, x + 14))
+              cmd('summon lemopemodv2:%s %d 200 297' % (g, x + 6))
+              if g not in ('feuille_reine', 'champignon_brute', 'champignon_chef'):
+                  cmd('effect give @e[type=lemopemodv2:' + g + '] minecraft:resistance 60 3')
+              cmd('summon minecraft:vindicator %d 200 304 {Johnny:1b,PersistenceRequired:1b,Attributes:[{Name:"generic.max_health",Base:200}],Health:200f,Tags:["feu%d"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}]}' % (x + 6, i))
+          time.sleep(30)
+          for i, g in enumerate(feuilles):
+              cmd('data get entity @e[type=lemopemodv2:' + g + ',limit=1] Health')
+              cmd('data get entity @e[tag=feu%d,limit=1] Health' % i)
+              cmd('loot spawn 66 201 300 loot lemopemodv2:entities/' + g)
+          for g in feuilles:
+              cmd('kill @e[type=lemopemodv2:' + g + ']')
+          for i in range(len(feuilles)):
+              cmd('kill @e[tag=feu%d]' % i)
+          time.sleep(3)
+          cmd('summon lemopemodv2:feuille_reine 73 200 295')
+          cmd('summon lemopemodv2:champignon_chef 73 200 310')
+          betes = ['feuillage_' + b for b in ('moineau', 'scolopendre', 'araignee', 'colibri')]
+          for i, b in enumerate(betes):
+              cmd('summon lemopemodv2:%s %d 200 303 {Selle:1b}' % (b, 91 + i * 18))
+          time.sleep(25)
+          for g in ['feuille_reine', 'champignon_chef'] + betes:
+              cmd('data get entity @e[type=lemopemodv2:' + g + ',limit=1] Health')
+          cmd('execute as @e[type=lemopemodv2:feuillage_colibri] run data get entity @s Pos')
+          for g in feuilles + betes:
+              cmd('kill @e[type=lemopemodv2:' + g + ']')
+          time.sleep(3)
+          cmd('kill @e[type=item]')
+          # leurs pays : on genere un carre de 16 x 16 troncons du Jardin des Geants et de la Foret des Spores, et on compte les habitants
+          import re
+          ou = 'execute in lemopemodv2:arcanum_mortem run '
+          for biome, qui in (('jardin_des_geants', feuilles[:5] + betes), ('foret_des_spores', feuilles[5:])):
+              s.sendall(pkt(2, 2, ou + 'locatebiome lemopemodv2:' + biome)); r = lire(s); print('> ' + biome + ' =>', r, flush=True)
+              m = re.search(r'\[(-?\d+), [^,]+, (-?\d+)\]', r)
+              if m:
+                  x, z = int(m.group(1)), int(m.group(2))
+                  cmd(ou + 'forceload add %d %d %d %d' % (x - 120, z - 120, x + 119, z + 119))
+                  time.sleep(60)
+                  for g in qui:
+                      cmd('execute if entity @e[type=lemopemodv2:' + g + ']')
+                  cmd(ou + 'forceload remove all')
           # magie elementaire : un faux joueur lance les 90 sorts, puis on laisse vivre les entites des sorts
           cmd('forceload add -16 -16 16 16')
           cmd('fill -8 200 -8 8 200 12 minecraft:grass_block')

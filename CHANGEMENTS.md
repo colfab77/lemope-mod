@@ -2077,3 +2077,16 @@ Très rares, dans la dimension du mod. Vaincues, elles laissent leur œuf ; en c
 - **Boss : le Roi des gobelins** (380 PV) : hachoir, balayage, bond et séisme à sauter, larbins en renfort.
 - **Oreille de gobelin** : preuve de chasse pour trois nouvelles affiches de la guilde (rangs E, D et B).
 - Un chapitre du guide et un onglet créatif. Un objet volé est toujours rendu à la mort du larbin ; `mobGriefing` coupe le vol.
+
+## Peuple des feuilles, clan des champignons et Jardin des Géants (22 décembre)
+
+- **Nouveau biome, le Jardin des Géants** (dimension du mod) : marguerites hautes comme des arbres, tulipes et clochettes qui luisent,
+  brins d'herbe, trèfles, fraises et pastèques géantes. Dans un monde déjà joué, il apparaît dans les zones pas encore visitées.
+- **Le peuple des feuilles**, noble et paisible : garde-lance, duelliste, tireur à la sarbacane, mage de la vie. Ils chassent les
+  monstres ; si on en frappe un, tous répondent. Le mage soigne les voyageurs et offre une sève de vie (toutes les 5 minutes).
+- **La Reine-Fleur** (une cité sur trois) échange 8 chapeaux moisis contre un pétale royal. Attaquée, c'est un boss (360 PV).
+- **Montures** : moineau géant (il vole), scolopendre (rapide, franchit deux blocs), araignée-loup (grimpe aux murs).
+  Le **colibri géant**, libre, laisse une plume contre une fleur, du sucre ou du miel.
+- **Le clan des champignons** (Forêt des Spores), hostile et ennemi des feuilles et des gobelins : trouffion, piquier, grenadier, brute,
+  chamane. **Boss : le Maréchal des Moisissures** (420 PV), dans un bastion sur deux.
+- Deux affiches de la guilde (rangs D et B), un chapitre du guide, un onglet créatif. Modèles : `outils/feuilles/`.
