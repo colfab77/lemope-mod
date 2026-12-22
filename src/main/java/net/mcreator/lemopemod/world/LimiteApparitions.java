@@ -7,6 +7,7 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.MobEntity;
 
@@ -22,6 +23,11 @@ public final class LimiteApparitions {
 	private LimiteApparitions() {
 	}
 
+	/** Les betes apprivoisees ne comptent pas : on peut croiser un sauvage pres de chez soi. */
+	private static boolean apprivoise(MobEntity x) {
+		return x instanceof TameableEntity && ((TameableEntity) x).isTamed();
+	}
+
 	@SubscribeEvent
 	public static void surApparition(LivingSpawnEvent.CheckSpawn e) {
 		if (e.getSpawnReason() != SpawnReason.NATURAL || !(e.getEntityLiving() instanceof MobEntity))
@@ -31,7 +37,7 @@ public final class LimiteApparitions {
 		if (id == null || !"lemopemodv2".equals(id.getNamespace()) || !m.isNoDespawnRequired())
 			return;
 		AxisAlignedBB autour = new AxisAlignedBB(e.getX(), e.getY(), e.getZ(), e.getX(), e.getY(), e.getZ()).grow(RAYON);
-		if (!m.world.getEntitiesWithinAABB(m.getClass(), autour, x -> x != m && x.getType() == m.getType()).isEmpty())
+		if (!m.world.getEntitiesWithinAABB(m.getClass(), autour, x -> x != m && x.getType() == m.getType() && !apprivoise(x)).isEmpty())
 			e.setResult(Event.Result.DENY);
 	}
 }
