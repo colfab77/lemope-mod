@@ -67,7 +67,7 @@ public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainer
 	protected void drawForeground(MatrixStack ms, int mouseX, int mouseY) {
 		LemopeUI.smallCentered(ms, font, "ingrédients", 33, 72, theme.muted);
 		LemopeUI.smallCentered(ms, font, "résultats", 122, 55, theme.muted);
-		LemopeUI.smallCentered(ms, font, container.hasFire() ? "allumé" : "sans feu", 65, 54, container.hasFire() ? theme.accent : theme.muted);
+		LemopeUI.smallCentered(ms, font, container.hasFire() ? "allumé" : "sans feu", 68, 54, container.hasFire() ? theme.accent : theme.muted);
 		// audit du 13 decembre : les recettes (JSON) se lisent maintenant dans l'alambic
 		LemopeUI.smallCentered(ms, font, recetteVisible(), 91, 85, theme.muted);
 	}

@@ -39,7 +39,7 @@ public class EnclumeMenu extends LemopeMenu {
 		filtered(OBJET, 26, 30, s -> Runes.categorie(s) != null);
 		filtered(RUNE, 80, 30, s -> s.getItem() instanceof Runes.RuneItem);
 		filtered(RENFORT, 134, 30, EnclumeMenu::renfort);
-		playerInventory(inv, 8, 124);
+		playerInventory(inv, 8, 130);
 		data.set(2, -1);
 		trackIntArray(data);
 	}

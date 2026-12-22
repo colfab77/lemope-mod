@@ -93,13 +93,10 @@ public final class EssaiEcrans {
 				new BlockRayTraceResult(Vector3d.copyCentered(pos), Direction.UP, pos, false)));
 	}
 
-	/** Met un objet en main et fait clic droit. */
+	/** Met un objet en main, puis fait clic droit a l'etape suivante (le client doit deja le voir en main). */
 	private static void objet(String id) {
-		serveur(id, (p, w) -> {
-			ItemStack s = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("lemopemodv2", id)));
-			p.setHeldItem(Hand.MAIN_HAND, s);
-			s.useItemRightClick(w, p, Hand.MAIN_HAND);
-		});
+		serveur(null, (p, w) -> p.setHeldItem(Hand.MAIN_HAND, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("lemopemodv2", id)))));
+		serveur(id, (p, w) -> p.getHeldItemMainhand().useItemRightClick(w, p, Hand.MAIN_HAND));
 	}
 
 	private static Entity creature(ServerPlayerEntity p, ServerWorld w, String id, double x, double z) {

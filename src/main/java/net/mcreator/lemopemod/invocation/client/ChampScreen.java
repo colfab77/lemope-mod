@@ -77,7 +77,7 @@ public class ChampScreen extends Screen {
 	@Override
 	protected void init() {
 		x0 = (width - W) / 2;
-		y0 = (height - H) / 2;
+		y0 = Math.max((height - H) / 2, Math.min(11, height - H - 3));
 		// les graines connues : d'abord celles qu'on a en réserve, puis les autres par nom
 		if (graines.isEmpty()) {
 			for (Item it : ForgeRegistries.ITEMS.getValues())
@@ -313,7 +313,7 @@ public class ChampScreen extends Screen {
 	}
 
 	private int graineSous(double mx, double my) {
-		int px = x0 + 200, py = y0 + 98;
+		int px = x0 + 200, py = y0 + 94;
 		if (mx < px || my < py || mx >= px + COLS * 18 || my >= py + LIGNES * 18)
 			return -1;
 		int i = (defile + (int) ((my - py) / 18)) * COLS + (int) ((mx - px) / 18);
@@ -410,8 +410,8 @@ public class ChampScreen extends Screen {
 		int rx = x0 + 200;
 		String statut = champ.statut > 0 ? "§bRetour du fermier dans " + champ.statut + " s" : champ.statut == 0 ? "§aLe fermier est au travail" : "§cPas de fermier : invoque-le";
 		LemopeUI.text(ms, font, statut, rx, y0 + 22, T.text);
-		LemopeUI.small(ms, font, "Graines (clic = sur les cases choisies)", rx, y0 + 88, T.muted);
-		int px = rx, py = y0 + 98;
+		LemopeUI.small(ms, font, "Graines (clic = sur les cases choisies)", rx, y0 + 86, T.muted);
+		int px = rx, py = y0 + 94;
 		LemopeUI.rect(ms, px - 1, py - 1, COLS * 18 + 2, LIGNES * 18 + 2, 0xFF000000);
 		for (int l = 0; l < LIGNES; l++)
 			for (int k = 0; k < COLS; k++) {
@@ -440,7 +440,7 @@ public class ChampScreen extends Screen {
 		Integer nt = champ.stock.get("lemopemodv2:tuteur");
 		if (nt != null)
 			tuteurs = nt;
-		LemopeUI.small(ms, font, "Tuteurs en réserve : " + tuteurs + "  (2 par croisement, 1 sur tuteur)", rx, py + LIGNES * 18 + 3, T.muted);
+		LemopeUI.small(ms, font, "Tuteurs : " + tuteurs, rx + 100, y0 + 168, T.muted);
 		int nb = selection().length;
 		LemopeUI.small(ms, font, nb + (nb > 1 ? " cases choisies" : " case choisie"), rx, y0 + 168, T.accent);
 		if (messageTemps > 0)
@@ -453,6 +453,9 @@ public class ChampScreen extends Screen {
 		int c = caseSous(mx, my);
 		if (c >= 0)
 			bulle(ms, aideCase(c), mx, my);
+		if (mx >= x0 + 300 && mx < x0 + 360 && my >= y0 + 166 && my < y0 + 175)
+			bulle(ms, java.util.Arrays.<ITextComponent>asList(new StringTextComponent("Tuteurs dans la réserve"),
+					new StringTextComponent("§72 par croisement, 1 par case « sur tuteur »")), mx, my);
 		int g = graineSous(mx, my);
 		if (g >= 0) {
 			List<ITextComponent> l = new ArrayList<>();

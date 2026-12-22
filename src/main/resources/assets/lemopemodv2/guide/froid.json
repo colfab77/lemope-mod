@@ -87,7 +87,7 @@
     },
     {
       "titre": "Abominotouffe",
-      "texte": "Une boule de poils. Sa laine est précieuse.",
+      "texte": "Grosse vache des neiges aux cornes en spirale. Des cisailles donnent sa laine.",
       "mob": "abominotouffeb",
       "butin": [
         "laineabominotouffe"
@@ -100,16 +100,23 @@
     },
     {
       "titre": "Polar Puffle",
+      "texte": "Grand pélican des glaces. Offre-lui du poisson : il rend parfois un trésor.",
       "mob": "polarpuffle"
     },
     {
       "titre": "Escargot polaire",
+      "texte": "Fleur de givre pour l'apprivoiser, puis une selle et un coffre. Sa bave empêche de glisser.",
       "mob": "escargotpolaire"
     },
     {
-      "titre": "Louplicorn",
-      "texte": "Un loup-licorne des neiges.",
+      "titre": "Loup à corne",
+      "texte": "Grand loup des neiges à corne de cristal, en petite meute. Cinq pelages, dont un rare.",
       "mob": "louplicorn"
+    },
+    {
+      "titre": "Volf",
+      "texte": "Loup ailé légendaire qui a brisé ses chaînes. 300 PV : viens équipé.",
+      "mob": "volf"
     },
     {
       "titre": "Glacies",

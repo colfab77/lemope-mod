@@ -77,6 +77,9 @@ public class LemopeButton extends Button {
 				plein ? LemopeUI.mix(bg, 0xFFFFFFFF, 0.1f) : bg, shade);
 		String label = getMessage().getString();
 		int ty = y + (height - 8) / 2;
-		font.drawString(ms, label, x + (width - font.getStringWidth(label)) / 2f, ty, txt);
+		if (font.getStringWidth(label) > width - 6) // trop long : en petit
+			LemopeUI.smallCentered(ms, font, label, x + width / 2, ty + 1, txt);
+		else
+			font.drawString(ms, label, x + (width - font.getStringWidth(label)) / 2f, ty, txt);
 	}
 }

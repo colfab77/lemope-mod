@@ -40,7 +40,7 @@ def pas_sommaire(n):
     if n <= 11: return 14
     if n == 12: return 12
     if n == 13: return 11
-    return max(9, min(11, 138 // (n - 1)))
+    return max(8, min(11, 138 // (n - 1)))
 
 
 erreurs = 0
