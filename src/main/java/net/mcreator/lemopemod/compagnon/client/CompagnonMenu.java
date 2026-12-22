@@ -3,174 +3,207 @@ package net.mcreator.lemopemod.compagnon.client;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
-import net.minecraft.util.text.StringTextComponent;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.client.gui.widget.button.Button;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Entity;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.ui.client.Theme;
+import net.mcreator.lemopemod.ui.client.LemopeUI;
+import net.mcreator.lemopemod.ui.client.EcranCreature;
+import net.mcreator.lemopemod.ui.client.Decor;
+import net.mcreator.lemopemod.ui.client.BoutonDecor;
 import net.mcreator.lemopemod.compagnon.CompagnonModule;
 import net.mcreator.lemopemod.compagnon.Compagnon;
+import net.mcreator.lemopemod.compagnon.Cerveau;
+
+import java.util.List;
+import java.util.ArrayList;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 /**
- * Menu du collier Ligavox : l'etat d'un compagnon, ses 4 attitudes (avec une ligne d'explication) et ses actions.
+ * Menu du collier Ligavox. Onglet « Ordres » : attitude, ce qu'il fait en ce moment, actions.
+ * Onglet « Aptitudes » : les points a placer.
  */
 @OnlyIn(Dist.CLIENT)
-public class CompagnonMenu extends Screen {
+public class CompagnonMenu extends EcranCreature {
+	private static final Decor.Icone[] IC_ORDRES = {Decor.Icone.BOUCLIER, Decor.Icone.EPEES, Decor.Icone.BOUSSOLE, Decor.Icone.FANION};
+	private static final String[] MOTS = {"Prudente", "Équilibrée", "Autonome", "Tenir"};
+	private static final Decor.Icone[] IC_APTITUDES = {Decor.Icone.COEUR, Decor.Icone.POING, Decor.Icone.BOUCLIER, Decor.Icone.ECLAIR};
+	private static final int[] COULEURS_APTITUDES = {0xFFFF6A6A, 0xFFFFA84A, 0xFF7FB4FF, 0xFFFFE05A};
+	/** Une icone par intention du cerveau (voir Cerveau.NOMS_INTENTION). */
+	private static final Decor.Icone[] IC_INTENTION = {Decor.Icone.RESTER, Decor.Icone.BOTTE, Decor.Icone.EPEES, Decor.Icone.ROUAGE, Decor.Icone.ECLAIR,
+			Decor.Icone.FANION, Decor.Icone.HACHE, Decor.Icone.PIOCHE, Decor.Icone.BLE, Decor.Icone.MAIN, Decor.Icone.COFFRE, Decor.Icone.SOLEIL,
+			Decor.Icone.CUBE, Decor.Icone.CIBLE, Decor.Icone.BOUSSOLE};
 	private final int entite;
-	private int ordre, tenues;
-	private boolean armure, tache;
-	private String nom, infos, aptitudes = "0";
-	/** false : attitudes et actions ; true : page des aptitudes. */
+	private CompoundNBT d;
+	/** false : ordres ; true : aptitudes. */
 	private boolean page;
-	private final Button[] plus = new Button[Compagnon.APTITUDES.length];
-	private final Button[] boutons = new Button[Compagnon.ORDRES.length];
-	private Button tenue, retirer, annuler;
+	private final BoutonDecor[] attitudes = new BoutonDecor[Compagnon.ORDRES.length];
 	private int rafraichir;
 
-	private CompagnonMenu(int entite, int ordre, String nom, String infos, int tenues, boolean armure, boolean tache, String aptitudes) {
-		super(new StringTextComponent(nom));
+	private CompagnonMenu(int entite, CompoundNBT d) {
+		super(d.getString("nom"), Theme.COMPAGNON);
 		this.entite = entite;
-		maj(ordre, nom, infos, tenues, armure, tache, aptitudes);
+		this.d = d;
 	}
 
-	private void maj(int ordre, String nom, String infos, int tenues, boolean armure, boolean tache, String aptitudes) {
-		this.aptitudes = aptitudes;
-		this.ordre = ordre;
-		this.nom = nom;
-		this.infos = infos;
-		this.tenues = tenues;
-		this.armure = armure;
-		this.tache = tache;
-	}
-
-	public static void recevoir(int entite, int ordre, String nom, String infos, int tenues, boolean armure, boolean tache, String aptitudes) {
+	public static void recevoir(int entite, CompoundNBT d) {
 		Minecraft mc = Minecraft.getInstance();
+		if (d == null)
+			return;
 		if (mc.currentScreen instanceof CompagnonMenu && ((CompagnonMenu) mc.currentScreen).entite == entite) {
 			CompagnonMenu m = (CompagnonMenu) mc.currentScreen;
-			m.maj(ordre, nom, infos, tenues, armure, tache, aptitudes);
-			m.textes();
-		} else
-			mc.displayGuiScreen(new CompagnonMenu(entite, ordre, nom, infos, tenues, armure, tache, aptitudes));
-	}
-
-	private int haut() {
-		return this.height / 2 - 120;
-	}
-
-	/** Valeur n de « points;rang0;rang1;... » (0 = points). */
-	private int apt(int n) {
-		String[] t = this.aptitudes.split(";");
-		try {
-			return n < t.length ? Integer.parseInt(t[n]) : 0;
-		} catch (NumberFormatException e) {
-			return 0;
+			m.d = d;
+			m.init(mc, m.width, m.height);
+		} else {
+			CompagnonMenu m = new CompagnonMenu(entite, d);
+			m.page = mc.currentScreen instanceof CompagnonMenu && ((CompagnonMenu) mc.currentScreen).page;
+			mc.displayGuiScreen(m);
 		}
 	}
 
-	private void changerPage() {
-		this.page = !this.page;
-		this.init(this.minecraft, this.width, this.height);
+	private int rang(int i) {
+		int[] a = d.getIntArray("aptitudes");
+		return i < a.length ? a[i] : 0;
+	}
+
+	// ------------------------------------------------------------ creature
+
+	@Override
+	protected LivingEntity cible() {
+		Entity e = this.minecraft == null || this.minecraft.world == null ? null : this.minecraft.world.getEntityByID(this.entite);
+		return e instanceof LivingEntity ? (LivingEntity) e : null;
 	}
 
 	@Override
-	protected void init() {
-		int x = this.width / 2;
-		int y = haut() + 60;
-		if (this.page) {
-			for (int i = 0; i < plus.length; i++) {
-				final int n = i;
-				plus[i] = this.addButton(new Button(x + 104, y + i * 24, 50, 20, new StringTextComponent("+1"),
-						b -> CompagnonModule.ordonner(this.entite, Compagnon.APTITUDE + n)));
-			}
-			this.addButton(new Button(x - 154, y + 4 * 24 + 10, 152, 20, new StringTextComponent("< Retour"), b -> changerPage()));
-			this.addButton(new Button(x + 2, y + 4 * 24 + 10, 152, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
-			textes();
-			return;
-		}
-		for (int i = 0; i < boutons.length; i++) {
-			final int n = i;
-			int col = i % 2, lig = i / 2;
-			boutons[i] = this.addButton(new Button(x - 154 + col * 156, y + lig * 22, 152, 20, StringTextComponent.EMPTY,
-					b -> CompagnonModule.ordonner(this.entite, n)));
-		}
-		int bas = y + 2 * 22 + 18;
-		this.addButton(new Button(x - 154, bas, 152, 20, new StringTextComponent("Viens ici !"), b -> CompagnonModule.ordonner(this.entite, Compagnon.VIENS)));
-		this.addButton(new Button(x + 2, bas, 152, 20, new StringTextComponent("Ouvrir son sac"), b -> CompagnonModule.ordonner(this.entite, Compagnon.SAC)));
-		this.tenue = this.addButton(new Button(x - 154, bas + 22, 152, 20, new StringTextComponent("Changer de tenue"),
-				b -> CompagnonModule.ordonner(this.entite, Compagnon.TENUE_SUIVANTE)));
-		this.retirer = this.addButton(new Button(x + 2, bas + 22, 152, 20, new StringTextComponent("Retirer son armure"),
-				b -> CompagnonModule.ordonner(this.entite, Compagnon.RETIRER_ARMURE)));
-		this.annuler = this.addButton(new Button(x - 154, bas + 44, 152, 20, new StringTextComponent("Annuler la tâche"),
-				b -> CompagnonModule.ordonner(this.entite, Compagnon.ANNULER_TACHE)));
-		this.addButton(new Button(x + 2, bas + 44, 74, 20, new StringTextComponent("Aptitudes"), b -> changerPage()));
-		this.addButton(new Button(x + 80, bas + 44, 74, 20, new StringTextComponent("Fermer"), b -> this.closeScreen()));
-		textes();
-	}
-
-	private void textes() {
-		for (int i = 0; i < plus.length; i++)
-			if (plus[i] != null)
-				plus[i].active = apt(0) > 0 && apt(i + 1) < Compagnon.RANG_MAX;
-		for (int i = 0; i < boutons.length; i++)
-			if (boutons[i] != null)
-				boutons[i].setMessage(new StringTextComponent((i == this.ordre ? TextFormatting.GOLD + "> " : "") + Compagnon.ORDRES[i]));
-		if (this.tenue != null)
-			this.tenue.active = this.tenues > 1 && !this.armure;
-		if (this.retirer != null)
-			this.retirer.active = this.armure;
-		if (this.annuler != null)
-			this.annuler.active = this.tache;
+	protected List<LivingEntity> toutes() {
+		List<LivingEntity> l = new ArrayList<>();
+		for (Entity e : this.minecraft.world.getAllEntities())
+			if (e instanceof Compagnon && e.isAlive() && ((Compagnon) e).isTamed() && ((Compagnon) e).isOwner(this.minecraft.player))
+				l.add((LivingEntity) e);
+		l.sort((a, b) -> Integer.compare(a.getEntityId(), b.getEntityId()));
+		return l;
 	}
 
 	@Override
-	public void render(MatrixStack ms, int mx, int my, float pt) {
-		this.renderBackground(ms);
-		int x = this.width / 2;
-		int y = haut();
-		drawCenteredString(ms, this.font, TextFormatting.GOLD + this.nom + TextFormatting.GRAY + " - Ligavox", x, y, 0xFFFFFF);
-		String[] l = this.infos.split("\n");
-		for (int i = 0; i < l.length && i < 4 && !this.page; i++)
-			drawCenteredString(ms, this.font, l[i], x, y + 12 + i * 10, 0xD8D8D8);
+	protected void ouvrirAutre(LivingEntity e) {
+		CompagnonModule.demander(e.getEntityId());
+	}
+
+	@Override
+	protected String conseil() {
+		return "Ligavox : clic droit sur un arbre, un filon, un champ ou un coffre.";
+	}
+
+	// ------------------------------------------------------------ boutons
+
+	private void onglet(int bx, int w, Decor.Icone ic, String mot, boolean aptitudes) {
+		BoutonDecor b = action(bx, 15, w, ic, mot, "", false, () -> {
+			this.page = aptitudes;
+			this.init(this.minecraft, this.width, this.height);
+		});
+		b.choisie = this.page == aptitudes;
+	}
+
+	private void ordonner(int action) {
+		CompagnonModule.ordonner(this.entite, action);
+	}
+
+	@Override
+	protected void boutons() {
+		int points = d.getInt("points");
+		onglet(DX, 84, Decor.Icone.FANION, "Ordres", false);
+		onglet(DX + 88, 122, Decor.Icone.ETOILE, points > 0 ? "Aptitudes (+" + points + ")" : "Aptitudes", true);
 		if (this.page) {
-			super.render(ms, mx, my, pt);
-			int py = haut() + 60;
-			drawCenteredString(ms, this.font, TextFormatting.GOLD + "Points à placer : " + apt(0) + TextFormatting.DARK_GRAY
-					+ "  (1 par niveau, + noyaux d'aptitude des boss)", x, py - 14, 0xFFFFFF);
 			for (int i = 0; i < Compagnon.APTITUDES.length; i++) {
-				int r = apt(i + 1);
-				StringBuilder barre = new StringBuilder();
-				for (int k = 0; k < Compagnon.RANG_MAX; k++)
-					barre.append(k < r ? TextFormatting.AQUA + "\u25A0" : TextFormatting.DARK_GRAY + "\u25A1");
-				this.font.drawStringWithShadow(ms, TextFormatting.WHITE + Compagnon.APTITUDES[i] + " " + r + "/" + Compagnon.RANG_MAX, x - 154, py + i * 24 + 1,
-						0xFFFFFF);
-				this.font.drawStringWithShadow(ms, barre.toString(), x - 40, py + i * 24 + 1, 0xFFFFFF);
-				this.font.drawStringWithShadow(ms, TextFormatting.GRAY + Compagnon.AIDE_APTITUDES[i], x - 154, py + i * 24 + 11, 0xFFFFFF);
+				final int n = i;
+				BoutonDecor b = action(DX + DW - 27, 60 + i * 31, 20, Decor.Icone.PLUS, "", "", points > 0, () -> ordonner(Compagnon.APTITUDE + n));
+				b.active = points > 0 && rang(i) < Compagnon.RANG_MAX;
 			}
 			return;
 		}
-		super.render(ms, mx, my, pt);
-		// explication de l'attitude survolee (sinon de l'attitude en cours)
-		int a = this.ordre;
-		for (int i = 0; i < boutons.length; i++)
-			if (boutons[i] != null && boutons[i].isHovered())
-				a = i;
-		if (a >= 0 && a < Compagnon.AIDE_ORDRES.length)
-			drawCenteredString(ms, this.font, TextFormatting.YELLOW + Compagnon.AIDE_ORDRES[a], x, haut() + 60 + 2 * 22 + 4, 0xFFFFFF);
-		drawCenteredString(ms, this.font, TextFormatting.DARK_GRAY + "Vise un arbre, un filon, un champ, un coffre ou une créature et fais clic droit.", x,
-				haut() + 60 + 2 * 22 + 18 + 3 * 22 + 6, 0xFFFFFF);
+		for (int i = 0; i < attitudes.length; i++) {
+			final int n = i;
+			attitudes[i] = carte(DX + i * 61, 38, 57, IC_ORDRES[i], MOTS[i], Compagnon.AIDE_ORDRES[i] + ".", t.accent, () -> ordonner(n));
+			attitudes[i].choisie = i == d.getInt("ordre");
+		}
+		if (d.contains("tache"))
+			action(DX + DW - 70, 114, 64, Decor.Icone.CROIX, "Annuler", "Annule sa tâche et celles en attente.", false, () -> ordonner(Compagnon.ANNULER_TACHE));
+		action(DX, 143, 118, Decor.Icone.COR, "Viens ici !", "Revient tout de suite près de toi.", true, () -> ordonner(Compagnon.VIENS));
+		action(DX + 122, 143, 118, Decor.Icone.SAC, "Son sac", "Ouvre son sac (rempli à " + d.getInt("sac") + " %).", false, () -> ordonner(Compagnon.SAC));
+		boolean armure = d.getBoolean("armure");
+		action(DX, 164, 118, Decor.Icone.TENUE, "Autre tenue", armure ? "Retire d'abord son armure pour changer de tenue." : "Porte : " + d.getString("tenue") + ".",
+				false, () -> ordonner(Compagnon.TENUE_SUIVANTE)).active = d.getInt("tenues") > 1 && !armure;
+		action(DX + 122, 164, 118, Decor.Icone.PLASTRON, "Ôter l'armure", armure ? "Te rend l'armure portée." : "Aucune armure portée.", false,
+				() -> ordonner(Compagnon.RETIRER_ARMURE)).active = armure;
+	}
+
+	// ------------------------------------------------------------ dessin
+
+	@Override
+	protected void ordres(MatrixStack ms, int mx, int my) {
+		if (this.page) {
+			aptitudes(ms);
+			return;
+		}
+		explication(ms, 80, Compagnon.AIDE_ORDRES[Math.max(0, Math.min(3, d.getInt("ordre")))] + ".");
+		// ce qu'elle fait en ce moment
+		int by = y + 109, i = Math.max(0, Math.min(IC_INTENTION.length - 1, d.getInt("intention")));
+		boolean tache = d.contains("tache");
+		Decor.encart(ms, x + DX, by, DW, 30, t);
+		Decor.iconeOmbre(ms, IC_INTENTION[i], x + DX + 7, by + 7, 16, 0xFF000000 | Cerveau.COULEURS[i]);
+		String fait = Cerveau.NOMS_INTENTION[i].replace("vous ", "te ");
+		font.drawStringWithShadow(ms, "En ce moment : " + fait, x + DX + 29, by + (tache ? 5 : 11), t.text);
+		if (tache) {
+			String s = d.getString("tache");
+			int n = d.getInt("attente");
+			if (n > 0)
+				s = "(+" + n + ") " + s;
+			int max = DW - 29 - 76;
+			font.drawStringWithShadow(ms, LemopeUI.couper(font, s, max), x + DX + 29, by + 17, t.accent);
+		}
+	}
+
+	private void aptitudes(MatrixStack ms) {
+		int points = d.getInt("points");
+		String s = points > 0 ? points + (points > 1 ? " points à placer" : " point à placer") : "Gagne un niveau ou un noyau de boss";
+		Decor.rubrique(ms, font, Decor.Icone.ETOILE, s, x + DX, y + 41, DW, points > 0 ? Theme.OR_CLAIR : t.muted);
+		for (int i = 0; i < Compagnon.APTITUDES.length; i++) {
+			int by = y + 55 + i * 31, r = rang(i), c = COULEURS_APTITUDES[i];
+			Decor.encart(ms, x + DX, by, DW, 28, t);
+			Decor.halo(ms, x + DX + 16, by + 14, 14, (c & 0x00FFFFFF) | 0x70000000);
+			Decor.iconeOmbre(ms, IC_APTITUDES[i], x + DX + 8, by + 6, 16, c);
+			font.drawStringWithShadow(ms, Compagnon.APTITUDES[i], x + DX + 32, by + 5, 0xFFFFFFFF);
+			font.drawStringWithShadow(ms, Compagnon.AIDE_APTITUDES[i], x + DX + 32, by + 16, t.muted);
+			for (int k = 0; k < Compagnon.RANG_MAX; k++) {
+				int px = x + DX + 98 + k * 9;
+				LemopeUI.rect(ms, px, by + 5, 7, 7, 0xFF000000);
+				LemopeUI.rect(ms, px + 1, by + 6, 5, 5, k < r ? c : 0xFF24302E);
+				if (k < r)
+					LemopeUI.rect(ms, px + 1, by + 6, 5, 1, LemopeUI.mix(c, 0xFFFFFFFF, 0.5f));
+			}
+			LemopeUI.textRight(ms, font, r + "/" + Compagnon.RANG_MAX, x + DX + DW - 32, by + 16, t.muted);
+		}
+	}
+
+	@Override
+	protected void etat(MatrixStack ms, int gx, int gy, int gw) {
+		Decor.jauge(ms, font, gx, gy, gw, d.getInt("vie") / (double) Math.max(1, d.getInt("vieMax")), 0xFFC22A2A,
+				d.getInt("vie") + " / " + d.getInt("vieMax") + " PV");
+		boolean max = !d.contains("xpMax");
+		Decor.jauge(ms, font, gx, gy + 14, gw, max ? 1 : d.getInt("xp") / (double) Math.max(1, d.getInt("xpMax")), 0xFF2E9A78,
+				"Niveau " + d.getInt("niveau") + (max ? " (max)" : ""));
+		int ly = gy + 30;
+		List<String> l = LemopeUI.wrap(font, "Observé : " + d.getString("observe"), gw);
+		for (int i = 0; i < l.size() && i < 3; i++)
+			font.drawStringWithShadow(ms, l.get(i), gx, ly + i * 10, t.muted);
 	}
 
 	@Override
 	public void tick() {
 		if (++this.rafraichir % 20 == 0)
 			CompagnonModule.demander(this.entite);
-	}
-
-	@Override
-	public boolean isPauseScreen() {
-		return false;
 	}
 }
