@@ -466,7 +466,7 @@ public class BeteBossEntity extends MonsterEntity implements IAnimatable {
 	@Override
 	public void registerControllers(AnimationData data) {
 		data.addAnimationController(new AnimationController<>(this, "mouvement", 6, this::mouvement));
-		data.addAnimationController(new AnimationController<>(this, "geste", 3, this::geste));
+		data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 3, this::geste));
 	}
 
 	@Override

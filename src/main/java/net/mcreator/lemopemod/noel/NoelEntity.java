@@ -499,7 +499,7 @@ public class NoelEntity extends MonsterEntity implements IAnimatable, IRangedAtt
 	@Override
 	public void registerControllers(AnimationData data) {
 		data.addAnimationController(new AnimationController<>(this, "mouvement", 4, this::mouvement));
-		data.addAnimationController(new AnimationController<>(this, "attaque", 2, this::attaque));
+		data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 2, this::attaque));
 		data.addAnimationController(new AnimationController<>(this, "special", 2, this::special));
 	}
 

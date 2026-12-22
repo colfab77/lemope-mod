@@ -281,7 +281,7 @@ public class GrandyetiEntity extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public void registerControllers(AnimationData data) {
 			data.addAnimationController(new AnimationController<>(this, "movement", 5, this::movementPredicate));
-			data.addAnimationController(new AnimationController<>(this, "attacking", 2, this::attackingPredicate));
+			data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 2, this::attackingPredicate));
 			data.addAnimationController(new AnimationController<>(this, "procedure", 2, this::procedurePredicate));
 		}
 

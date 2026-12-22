@@ -433,6 +433,8 @@ public class CoffreentitesquelettiqueEntity extends Lemopemodv2ModElements.ModEl
 		}
 
 		private <E extends IAnimatable> PlayState attackingPredicate(AnimationEvent<E> event) {
+			if (this.dead || this.getHealth() <= 0)
+				return PlayState.STOP;
 			if (getSwingProgress(event.getPartialTick()) > 0f && !this.swinging) {
 				this.swinging = true;
 				this.lastSwing = world.getGameTime();
@@ -463,7 +465,7 @@ public class CoffreentitesquelettiqueEntity extends Lemopemodv2ModElements.ModEl
 		@Override
 		public void registerControllers(AnimationData data) {
 			data.addAnimationController(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-			data.addAnimationController(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
+			data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 4, this::attackingPredicate));
 			data.addAnimationController(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
 		}
 

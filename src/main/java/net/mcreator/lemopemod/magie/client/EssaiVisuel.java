@@ -63,6 +63,14 @@ public final class EssaiVisuel {
 			log("essai visuel des dragons");
 			return;
 		}
+		if ("attaques".equals(liste)) {
+			// un mob de chaque famille frappe : l'animation d'attaque se voit-elle ?
+			MinecraftForge.EVENT_BUS.register(EssaiAttaques.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des attaques");
+			return;
+		}
 		if ("lezards".equals(liste)) {
 			// le peuple des lezards, ses montures et l'hydre
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.lezard.EssaiLezards.class);
