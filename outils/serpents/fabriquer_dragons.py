@@ -7,6 +7,7 @@ import importlib
 import os
 import sys
 import chemins_serpents
+import matieres_serpents
 from PIL import Image
 import anims
 import geo
@@ -14,13 +15,16 @@ import texture
 import anim_quadrupedes
 import anim_volants
 import anim_cocatrix
+import anim_sombrevol
 
-DRAGONS = ('terre', 'lumiere', 'fleur', 'tarasque', 'nocturne', 'lent', 'epaule', 'longdragon', 'phenix', 'cocatrix')
+DRAGONS = ('terre', 'lumiere', 'fleur', 'tarasque', 'nocturne', 'lent', 'epaule', 'longdragon', 'phenix', 'cocatrix', 'sombrevol')
 
 
 def animations(m, nom):
     if nom == 'cocatrix':
         return anim_cocatrix.animations(m)
+    if nom == 'sombrevol':
+        return anim_sombrevol.animations(m)
     return (anim_volants if nom in anim_volants.ESPECES else anim_quadrupedes).animations(m, nom)
 
 
@@ -39,10 +43,15 @@ def fabriquer(nom):
     mod = importlib.import_module(nom)
     m = mod.build()
     W, H, pl = texture.pack(m, 1024)
-    img, glow = texture.paint(m, W, H, pl)
     dossier = os.path.join(A, 'textures/entities/dragons')
-    Image.fromarray(img, 'RGBA').save(os.path.join(dossier, mod.NOM + '.png'))
-    Image.fromarray(glow, 'RGBA').save(os.path.join(dossier, mod.NOM + '_glow.png'))
+    # robes de couleurs differentes sur le meme modele : nom.png, nom_p1.png...
+    for i in range(len(getattr(mod, 'ROBES', (None,)))):
+        if i:
+            matieres_serpents.palette(mod.robe(i))
+        img, glow = texture.paint(m, W, H, pl)
+        suf = '_p%d' % i if i else ''
+        Image.fromarray(img, 'RGBA').save(os.path.join(dossier, mod.NOM + suf + '.png'))
+        Image.fromarray(glow, 'RGBA').save(os.path.join(dossier, mod.NOM + suf + '_glow.png'))
     exporter(m, W, H, os.path.join(A, 'geo/%s.geo.json' % mod.NOM), 'sans_selle')
     exporter(m, W, H, os.path.join(A, 'geo/%s_sauvage.geo.json' % mod.NOM), 'selle')
     anims.export(animations(m, nom), os.path.join(A, 'animations/%s.animation.json' % mod.NOM))

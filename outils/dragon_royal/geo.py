@@ -158,16 +158,18 @@ def bone_transforms(model, pose=None):
             return T[b.name]
         rx, ry, rz = b.rotation
         px = py = pz = 0
+        ech = (1, 1, 1)
         if b.name in pose:
             p = pose[b.name]
             rx, ry, rz = rx + p[0], ry + p[1], rz + p[2]
             px, py, pz = p[3], p[4], p[5]
+            ech = p[6:9] if len(p) > 6 else ech
         M = rot_matrix(rx, ry, rz)
         piv = b.pivot
         parent = get(model.by_name[b.parent]) if b.parent else None
 
-        def f(v, M=M, piv=piv, parent=parent, off=(px, py, pz)):
-            w = matvec(M, [v[0] - piv[0], v[1] - piv[1], v[2] - piv[2]])
+        def f(v, M=M, piv=piv, parent=parent, off=(px, py, pz), ech=ech):
+            w = matvec(M, [(v[k] - piv[k]) * ech[k] for k in range(3)])
             w = [w[0] + piv[0] + off[0], w[1] + piv[1] + off[1], w[2] + piv[2] + off[2]]
             return parent(w) if parent else w
         T[b.name] = f
