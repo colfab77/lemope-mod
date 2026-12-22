@@ -134,10 +134,10 @@ public class Fabuleux extends Lemopemodv2ModElements.ModElement {
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
 			event.put(griffon, creer(100, 0.32, 9, 6, 32, 0.5));
-			event.put(loup_garou, creer(90, 0.3, 8, 4, 32, 0.4));
+			event.put(loup_garou, creer(130, 0.3, 9, 6, 32, 0.4));
 			event.put(bucheron, creer(24, 0.26, 2, 0, 16, 0));
-			event.put(minotaure, creer(180, 0.25, 12, 8, 28, 0.9));
-			event.put(mimique, creer(60, 0.3, 9, 8, 24, 0.5));
+			event.put(minotaure, creer(260, 0.25, 13, 10, 28, 0.9));
+			event.put(mimique, creer(80, 0.3, 9, 10, 24, 0.5));
 		}
 	}
 }

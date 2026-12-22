@@ -54,6 +54,8 @@ def poutre(m, b, p, d, L, w, h, mat, haut=(0, 1, 0), **kw):
     ex, ey, ez = repere(d, haut)
     ry = -math.asin(max(-1, min(1, ex[2])))
     rot = [math.degrees(math.atan2(ey[2], ez[2])), math.degrees(ry), math.degrees(math.atan2(ex[1], ex[0]))]
+    if abs(ex[2]) > 0.99999:                                          # largeur pile le long de z : le calcul general ne sait plus tourner
+        rot = [math.degrees(math.atan2(-ez[1], ey[1])), math.degrees(ry), 0]
     m.cube(b, [p[0] - w / 2, p[1] - h / 2, p[2]], [w, h, L], mat, pivot=list(p), rotation=rot, **kw)
     return plus(p, (L, ez))
 
