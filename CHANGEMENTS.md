@@ -2081,3 +2081,9 @@ Un nouveau peuple dans la forêt de bambou (Sōkōno Mori). Œufs dans l'onglet 
 - **Général de la forêt** : toujours sur un tigre blanc harnaché, large coup de lame, cri qui donne force et vitesse aux siens.
 - **Grand tigre blanc** : monture très rare. Sauvage, il s'apprivoise avec de la viande (une chance sur neuf par morceau), puis selle, puis
   coffre (harnais de guerre et 9 cases). Celui du général n'est prenable que lorsqu'il n'y a plus de panda autour.
+
+## Roues des sorts refaites (22 décembre)
+
+- **Roue de la magie (Z)** : cercles de runes à la couleur du sort visé, cases de métal, médaillon au centre avec le sort, son rang et son prix.
+  Un sort trop cher pour ta réserve est grisé. Les touches 1 à 9 et 0 choisissent directement une case.
+- **Roue du nécromancien (R)** : même style, en rouge sang, avec les noms à côté des cases.
