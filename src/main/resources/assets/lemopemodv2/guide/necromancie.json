@@ -447,8 +447,108 @@
     },
     {
       "titre": "Autel nécromancien",
-      "texte": "Le cœur de ton repaire.",
+      "texte": "Range tes livres dans la roue (touche R), ou forge tes propres sorts.",
       "craft": "autelnecromancien"
+    },
+    {
+      "titre": "La forge des sorts",
+      "texte": [
+        "À l'autel, bouton §6Forger§r. Un sort, c'est :",
+        "- 1 forme",
+        "- 1 ou 2 effets",
+        "- des rites (5 cases)",
+        "",
+        "Pose un livre vierge, donne un nom, forge. Puis lie ton grimoire à la roue."
+      ],
+      "objets": [
+        "grimoire_forge",
+        "livrenecromancievierge"
+      ]
+    },
+    {
+      "titre": "Les formes",
+      "texte": "Clic droit sur un glyphe pour l'apprendre. Tu connais déjà Orbe et Os.",
+      "butin": [
+        {
+          "objet": "glyphe_necro_orbe",
+          "texte": "Orbe : droit devant"
+        },
+        {
+          "objet": "glyphe_necro_toucher",
+          "texte": "Toucher : de près"
+        },
+        {
+          "objet": "glyphe_necro_cercle",
+          "texte": "Cercle : au sol"
+        },
+        {
+          "objet": "glyphe_necro_soi",
+          "texte": "Soi : sur toi"
+        }
+      ]
+    },
+    {
+      "titre": "Les effets",
+      "butin": [
+        {
+          "objet": "glyphe_necro_os",
+          "texte": "Os : pics d'os"
+        },
+        {
+          "objet": "glyphe_necro_sang",
+          "texte": "Sang : vole la vie"
+        },
+        {
+          "objet": "glyphe_necro_ame",
+          "texte": "Âme : fait fuir"
+        },
+        {
+          "objet": "glyphe_necro_malediction",
+          "texte": "Malédiction"
+        },
+        {
+          "objet": "glyphe_necro_chaines",
+          "texte": "Chaînes : la Reine"
+        },
+        {
+          "objet": "glyphe_necro_releve",
+          "texte": "Relève : le Géant"
+        }
+      ]
+    },
+    {
+      "titre": "Les rites",
+      "butin": [
+        {
+          "objet": "glyphe_necro_puissance",
+          "texte": "Puissance"
+        },
+        {
+          "objet": "glyphe_necro_etendue",
+          "texte": "Étendue"
+        },
+        {
+          "objet": "glyphe_necro_duree",
+          "texte": "Durée"
+        },
+        {
+          "objet": "glyphe_necro_hate",
+          "texte": "Hâte : recharge"
+        },
+        {
+          "objet": "glyphe_necro_echo",
+          "texte": "Écho : l'Empereur"
+        },
+        {
+          "objet": "glyphe_necro_fourche",
+          "texte": "Fourche : le Dragon"
+        }
+      ]
+    },
+    {
+      "titre": "Fabriquer un glyphe",
+      "texte": "Cendre d'os, sang de terre, une pièce, et un ingrédient propre à chacun.",
+      "craft": "glyphe_necro_sang"
     },
     {
       "titre": "Pierres tombales",

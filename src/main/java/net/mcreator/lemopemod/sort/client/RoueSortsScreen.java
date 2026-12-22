@@ -79,21 +79,29 @@ public class RoueSortsScreen extends Screen {
 			if (act)
 				fill(ms, x - t + 3, y + t - 5, x + t - 3, y + t - 3, OR);
 			int id = RoueSortsClient.roue[i];
-			String tex = id > 0 && id < ICONES.length ? ICONES[id] : null;
+			String tex = id >= RoueSorts.FORGE ? "livre_forge" : id > 0 && id < ICONES.length ? ICONES[id] : null;
 			if (tex != null) {
 				RenderSystem.color4f(1, 1, 1, 1);
 				minecraft.getTextureManager().bindTexture(new ResourceLocation("lemopemodv2", "textures/screens/" + tex + ".png"));
 				blit(ms, x - 12, y - 14, 0, 0, 24, 24, 24, 24);
+				if (id >= RoueSorts.FORGE && RoueSortsClient.forges[i] != null)
+					glyphe(ms, RoueSortsClient.forges[i], x + 2, y);
 			}
-			String nom = RoueSorts.nom(id);
+			String nom = RoueSortsClient.nom(i);
 			int ny = DIR[i][1] > 0 ? y + t + 4 : DIR[i][1] < 0 ? y - t - 12 : y + t + 4;
 			drawCenteredString(ms, font, (sel ? "§6§l" : "§7") + nom, x, ny, 0xFFFFFF);
 		}
-		String centre = vise >= 0 ? RoueSorts.nom(RoueSortsClient.roue[vise]) : "Sort " + (RoueSortsClient.actif + 1);
+		String centre = vise >= 0 ? RoueSortsClient.nom(vise) : "Sort " + (RoueSortsClient.actif + 1);
 		drawCenteredString(ms, font, "§4§l✦", cx, cy - 4, 0xFFFFFF);
 		drawCenteredString(ms, font, "§6" + centre, cx, cy + r + t + 18, 0xFFFFFF);
 		drawCenteredString(ms, font, "§8Vise un sort et relâche R. Emplacement vide : lie un livre à l'autel.", cx, height - 30, 0xFFFFFF);
 		super.render(ms, mx, my, pt);
+	}
+
+	/** Le premier effet d'un sort forgé, en petit sur son livre. */
+	private void glyphe(MatrixStack ms, net.mcreator.lemopemod.sort.forge.Recette r, int x, int y) {
+		minecraft.getTextureManager().bindTexture(new ResourceLocation("lemopemodv2", "textures/items/" + r.effet(0).objet() + ".png"));
+		blit(ms, x, y, 0, 0, 12, 12, 12, 12);
 	}
 
 	private void cadre(MatrixStack ms, int x, int y, int w, int h, boolean sel) {

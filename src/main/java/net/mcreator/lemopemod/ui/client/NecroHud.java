@@ -143,6 +143,8 @@ public final class NecroHud {
 	}
 
 	private static String sort(int id) {
+		if (id >= net.mcreator.lemopemod.sort.RoueSorts.FORGE)
+			return "livre_forge";
 		return id > 0 && id < SORTS.length ? SORTS[id] : null;
 	}
 
