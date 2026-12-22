@@ -1,6 +1,23 @@
 {
   "replace": false,
   "values": [
+    "lemopemodv2:minerai_etain",
+    "lemopemodv2:minerai_argent",
+    "lemopemodv2:minerai_orichalque",
+    "lemopemodv2:minerai_platine",
+    "lemopemodv2:minerai_lihrium",
+    "lemopemodv2:minerai_ferrocendre",
+    "lemopemodv2:minerai_ithildin",
+    "lemopemodv2:minerai_mithril",
+    "lemopemodv2:minerai_iridium",
+    "lemopemodv2:minerai_adamantium",
+    "lemopemodv2:minerai_oricron",
+    "lemopemodv2:minerai_saphir",
+    "lemopemodv2:minerai_sombrelite",
+    "lemopemodv2:minerai_pierre_runique",
+    "lemopemodv2:minerai_pyrocharbon",
+    "lemopemodv2:minerai_ambrefeu",
+    "lemopemodv2:minerai_soufre",
     "lemopemodv2:minerai_aetherium"
   ]
 }
