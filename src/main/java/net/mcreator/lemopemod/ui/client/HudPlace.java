@@ -113,9 +113,9 @@ public final class HudPlace {
 		return x < 2 ? new int[]{2, lh - 30 - 40} : new int[]{x, y};
 	});
 	/** Nécromancie : à droite de la barre d'objets (ou au-dessus de la faim si la fenêtre est étroite). */
-	public static final Element NECRO = ajouter("necro", "Nécromancie (mana)", 78, 44, (lw, lh) -> {
-		int x = lw / 2 + 98, y = lh - 44 - 2;
-		return x + 78 > lw - 2 ? new int[]{lw - 78 - 2, lh - 52 - 44} : new int[]{x, y};
+	public static final Element NECRO = ajouter("necro", "Nécromancie (mana)", 78, 54, (lw, lh) -> {
+		int x = lw / 2 + 98, y = lh - 54 - 2;
+		return x + 78 > lw - 2 ? new int[]{lw - 78 - 2, lh - 52 - 54} : new int[]{x, y};
 	});
 	/** Compteur de la dague de sacrifice : sous le viseur. */
 	public static final Element SACRIFICES = ajouter("sacrifices", "Sacrifices (dague)", 90, 9,

@@ -2,6 +2,7 @@ package net.mcreator.lemopemod.noel;
 
 import java.util.List;
 import java.util.Random;
+import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
@@ -13,7 +14,6 @@ import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -21,8 +21,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.world.gen.Heightmap;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.world.BiomeLoadingEvent;
@@ -63,13 +61,7 @@ public class ClanNoel extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		onglet = new ItemGroup("tabclan_noel") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(grandCadeau);
-			}
-		};
+		onglet = Onglets.GRAND_NORD;
 		cadeau = new CadeauObjet("cadeau_noel", false);
 		grandCadeau = new CadeauObjet("grand_cadeau_noel", true);
 		grelot = new GrelotTraineau();

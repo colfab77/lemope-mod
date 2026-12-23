@@ -34,13 +34,16 @@ import net.mcreator.lemopemod.dragon.DragonTouches;
 /**
  * La Libellule des Brumes, monture volante du peuple des grenouilles. Elle vole d'elle-meme (pas de recherche de chemin :
  * un point a rejoindre et des virages doux), se pose de temps en temps, et en combat plonge sur sa proie puis s'eloigne.
- * Montee par le joueur : Espace pour monter, Ctrl pour descendre, elle va ou il regarde ; immobile, elle fait du surplace.
+ * Montee par le joueur : Espace pour monter, Ctrl pour descendre, elle va ou il regarde et accelere en ligne droite ; sans touche,
+ * elle s'arrete net et fait du surplace.
  */
 public class MontureLibellule extends MontureLezard implements PeupleGrenouille {
 	private static final DataParameter<Boolean> VOL = EntityDataManager.createKey(MontureLibellule.class, DataSerializers.BOOLEAN);
 	private static final int APPROCHE = 0, PLONGE = 1, ELOIGNE = 2;
 	private int enLAir, phase, dureePhase, dureeBut, pause = 60;
 	private Vector3d but;
+	/** Montee par le joueur : 0 au depart, 1 lancee a pleine vitesse. */
+	private double elan;
 
 	public MontureLibellule(EntityType<? extends MonsterEntity> type, World world) {
 		super(type, world);
@@ -156,7 +159,7 @@ public class MontureLibellule extends MontureLezard implements PeupleGrenouille 
 				return;
 			}
 			if (d > 7)
-				aller(maitre.getPositionVec().add(0, 2.6, 0), MathHelper.clamp(d * 0.04, 0.2, 0.75), null);
+				aller(maitre.getPositionVec().add(0, 2.6, 0), MathHelper.clamp(d * 0.06, 0.25, 1.2), null);
 			else
 				sePoser();
 			return;
@@ -287,22 +290,25 @@ public class MontureLibellule extends MontureLezard implements PeupleGrenouille 
 			this.setMotion(Vector3d.ZERO);
 			return;
 		}
-		float avant = c.moveForward * (c.moveForward < 0 ? 0.5F : 1F), cote = c.moveStrafing * 0.7F;
+		float avant = c.moveForward * (c.moveForward < 0 ? 0.7F : 1F), cote = c.moveStrafing * 0.9F;
 		boolean monter = this.world.isRemote && DragonTouches.monter(), descendre = this.world.isRemote && DragonTouches.descendre();
 		if (this.isOnGround() && !monter) {
 			this.setNoGravity(false);
+			this.elan = 0;
 			marcher(avant, cote);
 			return;
 		}
 		this.setNoGravity(true);
 		this.fallDistance = 0;
-		double vitesse = c.isSprinting() ? 1.25 : 0.85;
-		double vy = monter ? 0.5 : descendre ? -0.55 : avant > 0 ? c.getLookVec().y * vitesse * avant : 0;
+		this.elan = avant > 0 && !this.collidedHorizontally ? Math.min(1, this.elan + 0.04) : Math.max(0, this.elan - 0.15);
+		double vitesse = 1.2 + 0.5 * this.elan;
+		double vy = monter ? 0.85 : descendre ? -0.9 : avant > 0 ? c.getLookVec().y * vitesse * avant : 0;
 		float yaw = this.rotationYaw * ((float) Math.PI / 180F);
 		double fx = -MathHelper.sin(yaw), fz = MathHelper.cos(yaw);
 		double vx = (fx * avant + fz * cote) * vitesse, vz = (fz * avant - fx * cote) * vitesse;
 		Vector3d m = this.getMotion();
-		this.setMotion(m.x * 0.7 + vx * 0.3, m.y * 0.6 + vy * 0.4, m.z * 0.7 + vz * 0.3);
+		double garde = 0.52; // part de l'elan gardee : plus c'est bas, plus elle repond vite
+		this.setMotion(m.x * garde + vx * (1 - garde), m.y * garde + vy * (1 - garde), m.z * garde + vz * (1 - garde));
 		this.move(MoverType.SELF, this.getMotion());
 	}
 
@@ -310,7 +316,7 @@ public class MontureLibellule extends MontureLezard implements PeupleGrenouille 
 	private void marcher(float avant, float cote) {
 		Vector3d m = this.getMotion();
 		float yaw = this.rotationYaw * ((float) Math.PI / 180F);
-		double s = this.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.22;
+		double s = this.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.32;
 		double vx = (-MathHelper.sin(yaw) * avant + MathHelper.cos(yaw) * cote) * s, vz = (MathHelper.cos(yaw) * avant + MathHelper.sin(yaw) * cote) * s;
 		this.setMotion(m.x * 0.6 + vx, m.y - 0.08, m.z * 0.6 + vz);
 		this.move(MoverType.SELF, this.getMotion());

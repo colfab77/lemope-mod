@@ -39,6 +39,7 @@ import net.minecraft.entity.Entity;
 import net.mcreator.lemopemod.rat.RatTribuEntity;
 import net.mcreator.lemopemod.outils.MeleeSur;
 import net.mcreator.lemopemod.lezard.HommeLezard;
+import net.mcreator.lemopemod.feuille.Champignon;
 
 import javax.annotation.Nullable;
 
@@ -69,12 +70,20 @@ public abstract class Gobelin extends RatTribuEntity {
 	}
 
 	// ------------------------------------------------------------------ clan
+	/** Part des coups des champignons qui blesse un gobelin : sans cela leur guerre viderait les camps avant l'arrivee du joueur. */
+	private static final float GUERRE_DES_CLANS = 0.35F;
+
+	/** La garnison d'un camp : elle garde son poste et ne part pas en guerre, et les champignons la laissent tranquille. */
+	public boolean garnison() {
+		return sauvage() && this.isNoDespawnRequired();
+	}
+
 	/** En guerre contre le clan des champignons, qui leur dispute la Foret des Spores. */
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-		this.targetSelector.addGoal(3, new net.minecraft.entity.ai.goal.NearestAttackableTargetGoal<>(this, net.mcreator.lemopemod.feuille.Champignon.class, 10, true, false,
-				e -> sauvage()));
+		this.targetSelector.addGoal(3, new net.minecraft.entity.ai.goal.NearestAttackableTargetGoal<>(this, Champignon.class, 10, true, false,
+				e -> sauvage() && !garnison()));
 	}
 
 	@Override
@@ -91,13 +100,15 @@ public abstract class Gobelin extends RatTribuEntity {
 		if (memeCamp(agresseur) || agresseur instanceof PlayerEntity && (((PlayerEntity) agresseur).isCreative() || agresseur.isSpectator()))
 			return;
 		for (Gobelin g : autour(rayon))
-			if (peutAider(g, agresseur))
+			if (peutAider(g, agresseur) && !(agresseur instanceof Champignon && g.garnison()))
 				aider(g, agresseur);
 	}
 
 	/** Venu aider au loin, il se retourne contre celui qui le frappe de plus pres. */
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
+		if (sauvage() && source.getTrueSource() instanceof Champignon && ((Champignon) source.getTrueSource()).sauvage())
+			amount *= GUERRE_DES_CLANS;
 		boolean ok = super.attackEntityFrom(source, amount);
 		if (ok)
 			HommeLezard.riposter(this, source);

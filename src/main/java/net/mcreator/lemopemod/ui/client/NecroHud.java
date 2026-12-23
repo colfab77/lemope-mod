@@ -11,10 +11,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.item.RobenecromancienItem;
+import net.mcreator.lemopemod.invocation.client.GroupeScreen;
 import net.mcreator.lemopemod.item.DaguetortueItem;
 import net.mcreator.lemopemod.item.BouteildemananecromancienItem;
 import net.mcreator.lemopemod.item.Batonnecromancien1Item;
@@ -29,14 +31,14 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 /**
  * HUD du necromancien (remplace les 2 anciens overlays et leurs 56 petites procedures).
  *
- * Un petit cadre (78 x 44) a droite de la barre d'objets par defaut (deplacable, voir HudPlace), visible quand on tient le baton ou la fiole de mana :
+ * Un petit cadre (78 x 54 avec le baton, 78 x 44 avec la fiole seule) a droite de la barre d'objets par defaut (deplacable, voir HudPlace), visible quand on tient le baton ou la fiole de mana :
  * mana exact et barre continue, le sort actif de la roue (R pour changer), les pieces d'armure
- * squelettique portees et l'amulette de mana. Le compteur de la dague de sacrifice s'affiche sous le viseur.
+ * squelettique portees, l'amulette de mana et, baton en main, la touche des ordres de groupe. Le compteur de la dague de sacrifice s'affiche sous le viseur.
  */
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(modid = "lemopemodv2", value = Dist.CLIENT)
 public final class NecroHud {
-	private static final int W = 78, H = 44;
+	private static final int W = 78, H = 44, LIGNE = 10;
 
 	private static final String[] SORTS = {null, "livre_squelette_t1", "livre_squelette_t2", "livre_squelette_t3", "livre_dragon_squelettique",
 			"livre_monture_squelettique", "livre_char_squelettique", "livre_loup_squelettique", "livre_fermier_squelettique",
@@ -75,7 +77,8 @@ public final class NecroHud {
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
 		if ((tient(p, Batonnecromancien1Item.block) || tient(p, BouteildemananecromancienItem.block)) && HudPlace.debut(ms, HudPlace.NECRO, w, h)) {
-			dessinerMana(ms, mc, p, v, 0, 0);
+			boolean baton = tient(p, Batonnecromancien1Item.block);
+			dessinerMana(ms, mc, p, v, 0, baton ? 0 : LIGNE, baton);
 			HudPlace.fin(ms);
 		}
 		if (p.getHeldItemMainhand().getItem() == DaguetortueItem.block && HudPlace.debut(ms, HudPlace.SACRIFICES, w, h)) {
@@ -87,12 +90,15 @@ public final class NecroHud {
 		RenderSystem.color4f(1, 1, 1, 1);
 	}
 
-	private static void dessinerMana(MatrixStack ms, Minecraft mc, PlayerEntity p, Lemopemodv2ModVariables.PlayerVariables v, int x, int y) {
+	private static void dessinerMana(MatrixStack ms, Minecraft mc, PlayerEntity p, Lemopemodv2ModVariables.PlayerVariables v, int x, int y, boolean baton) {
 		Theme t = Theme.NECROMANCIE;
 		FontRenderer f = mc.fontRenderer;
-		LemopeUI.rect(ms, x, y, W, H, 0xFF000000);
-		LemopeUI.rect(ms, x + 1, y + 1, W - 2, H - 2, t.frameDark);
-		LemopeUI.rect(ms, x + 2, y + 2, W - 4, H - 4, 0xE0100404);
+		int haut = baton ? H + LIGNE : H;
+		LemopeUI.rect(ms, x, y, W, haut, 0xFF000000);
+		LemopeUI.rect(ms, x + 1, y + 1, W - 2, haut - 2, t.frameDark);
+		LemopeUI.rect(ms, x + 2, y + 2, W - 4, haut - 4, 0xE0100404);
+		if (baton)
+			ligneOrdres(ms, f, t, x, y + H - 1);
 		// mana
 		double mana = v.mana_necromancien;
 		LemopeUI.small(ms, f, "MANA", x + 4, y + 4, t.accent);
@@ -136,6 +142,19 @@ public final class NecroHud {
 		LemopeUI.rect(ms, x + 66, y + 21, 8, 17, 0xFF0A0405);
 		if (amu)
 			icone(ms, mc, "amulette_de_mana_necromencien", x + 66, y + 25, 8);
+	}
+
+	/** La touche qui ouvre les ordres de groupe (G, sauf si le joueur l'a changee). */
+	private static void ligneOrdres(MatrixStack ms, FontRenderer f, Theme t, int x, int y) {
+		KeyBinding k = GroupeScreen.touche;
+		if (k == null)
+			return;
+		String touche = k.isInvalid() ? "?" : k.func_238171_j_().getString().toUpperCase();
+		if (touche.length() > 6)
+			touche = touche.substring(0, 6);
+		LemopeUI.rect(ms, x + 4, y, W - 8, 1, t.frameDark);
+		LemopeUI.small(ms, f, touche, x + 5, y + 3, t.text);
+		LemopeUI.small(ms, f, "Ordres", x + 5 + Math.round(f.getStringWidth(touche + " ") * 0.75f), y + 3, t.accent);
 	}
 
 	private static Item piece(Item casque, Item plastron, Item jambieres, Item bottes, int i) {

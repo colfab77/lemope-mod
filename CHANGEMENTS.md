@@ -2365,3 +2365,55 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Il bluffe** : si un joueur approche debout, il se dresse, montre les crocs et rugit, puis s'enfuit si on ne recule pas. Il ne mord jamais.
   Accroupi, ou avec une fleur de givre, du blé ou une cisaille en main, on l'approche sans l'inquiéter. Les bêtes qui le chassent renoncent quand il rugit.
 - La tonte, la repousse et l'élevage n'ont pas changé. Les petits des grandes bêtes du Nord sont enfin dessinés plus petits que les adultes.
+
+## Menu créatif rangé (23 décembre)
+
+- **20 onglets au lieu de 30**, sur deux pages pleines après celle de Minecraft.
+- **Page 1, les objets** : Aventure et guilde, Blocs de construction, Décoration et rangement, Plantes et agriculture, Cuisine (avec boissons
+  et remèdes), Minerais et matériaux, Armes et armures, Magie (avec glyphes et runes), Nécromancie, Pierres magiques et Aetheria.
+- **Page 2, les peuples et les créatures** : Forêt, Eaux, Désert, Grand Nord, Royaumes et clans, Vampires, Squelettes et chevaliers, Dragons et
+  serpents, Créatures sauvages, et **Tous les boss** (une copie de leurs œufs, dans l'ordre du voyage, pour les tester vite).
+- Dans chaque onglet, les objets sont **triés par famille**. Les objets du mod perdus dans les onglets de Minecraft (sushis, pancartes,
+  guide) ont rejoint les nôtres.
+- Le guide n'est plus répété dans tous les onglets : il est le premier objet de « Aventure et guilde ».
+
+## Lézards, pandas, gobelins, libellule, nécromancie (retours du 22 décembre)
+
+- **Lézards** : environ 3 à 4 fois plus solides et 2 à 3 fois plus forts, au niveau des déserts comme leur hydre. Jaguar 34 → 130 PV
+  et 7 → 17 de dégâts, Gardien 80 → 300 et 12 → 24, Empereur 130 → 480 et 12 → 25, montures sauvages comprises.
+- **Grenouilles** : au même niveau que les lézards, leur peuple frère. Lame 34 → 120 PV et 6 → 16 de dégâts, Rempart 120 → 340 et 13 → 24,
+  Reine 140 → 480 et 12 → 25, libellule sauvage comprise.
+- **Pandas** : au niveau des neiges. Sentinelle 48 → 130 PV et 8 → 17 de dégâts, Lutteur 100 → 260 et 10 → 20, Général 130 → 480 et
+  12 → 24, tigres sauvages compris. Ils n'attaquent toujours pas les premiers.
+- Pour ces trois peuples, une part des coups traverse l'armure. Ceux déjà nés en profitent. Apprivoisées, leurs montures gardent leurs valeurs.
+  Les chiffres sont dans `equilibre/Puissance.java`.
+- **Gobelins contre champignons** : la garnison d'un camp garde son poste et les champignons ne la chassent plus. Dehors, les bandes se
+  battent encore, mais un champignon blesse trois fois moins un gobelin, et son clan n'accourt plus pour un simple duel.
+- **Libellule des Brumes** : 17 → 24 blocs par seconde, puis 34 en ligne droite. Elle tourne, freine, monte et descend plus vite.
+- **Bâton de nécromancien** : le cadre de mana montre la touche des ordres de groupe (G, ou celle que tu as choisie).
+
+## Fennecs : la chasse et le marchand (23 décembre)
+
+- **Trappeurs** : leurs coups ne blessaient pas les bêtes sauvages du désert (le jeu les croyait du même camp), donc aucun
+  lézard, gerboise, scorpion ou scarabée n'arrivait en cage. Ils les affaiblissent et les capturent maintenant pour de bon.
+- **Yacks** : ils font partie des proies et se vendent chez le marchand. Pisteurs et éclaireurs signalent aussi le bétail.
+- **La relève du marchand** : s'il meurt, le fennec le plus proche (64 blocs) devient marchand et garde ses bêtes et ses prix.
+  S'il ne reste personne, ses bêtes tombent au sol dans leurs cages, pendant un jour de jeu.
+- **Clan déjà sans marchand** : dès qu'un trappeur a une bête à vendre, un autre fennec du clan devient marchand.
+## Vampires (lot 4) : la nouvelle cour d'Arkhangrad, à comparer
+Les 9 nobles existent maintenant en **deux versions**, pour que tu puisses comparer en jeu. L'ancienne ne change pas.
+La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », avec « (nouvelle version) » dans le nom.
+- **Plus grands**, à la taille des seigneurs vampires : 2,3 à 2,6 blocs, et Sanguina 3 blocs.
+- **Robes et capes refaites** : velours, brocart, capes doublées avec un galon, dentelle, hauts cols. Couleurs de la cour :
+  argent, blanc, violet et cramoisi, des gants au lieu de griffes, et le croissant d'argent comme emblème.
+- L'ombrelle de Lilispera est plus grande que sur la planche : une vraie ombrelle au-dessus de sa tête.
+- **Nouveaux pouvoirs** :
+  - Sanguina, *Décret royal* : les ennemis à 8 blocs sont ralentis et affaiblis, la cour prend Force et Régénération, et deux gardes
+    de la Légion des Ombres arrivent (squelettes en cotte de mailles, 30 secondes, ils ne laissent rien tomber).
+  - Maximilien, *Protocole* : il se met en garde (Résistance III) et donne un bouclier d'Absorption à toute la cour.
+  - Vermilia, *Grimoire* : une salve d'ombre violette (7 dégâts), puis un cercle runique qui cloue la cible sur place.
+  - Lyssandra, *Rituel* : ses lames frappent la cible (7) et ceux autour (4), et le sang versé soigne la cour.
+  - Mordred, *Dette de sang* : la cible perd ses effets positifs, il prend un bouclier, et ses coups de canne soignent davantage.
+  - Ravena, *Nuée* : les chauves-souris aveuglent et mordent, puis elle reparaît dans le dos de sa cible.
+  - Lilispera, *Charme* : tous les monstres à 10 blocs oublient le combat ; son ombrelle arrête 7 flèches sur 10.
+  - Vladislav et Varlock gardent leurs pouvoirs, mais frappent plus fort et ont plus de vie.
