@@ -26,6 +26,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.ResourceLocation;
 
 import net.mcreator.lemopemod.invocation.Invocations;
+import net.mcreator.lemopemod.rat.RatTribuEntity;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -103,6 +104,14 @@ public final class Puissance {
 		sbire(Etape.NEIGE, "troll_deux_tetes", 650, 23);
 		sbire(Etape.NEIGE, "yeti_corne", 450, 20);
 		sbire(Etape.NEIGE, "decharne", 480, 20);
+		// les pandas : ils n'attaquent pas les premiers, mais qui les provoque doit le regretter
+		sbire(Etape.NEIGE, "panda_sentinelle", 130, 17);
+		sbire(Etape.NEIGE, "panda_lutteur", 260, 20);
+		sbire(Etape.NEIGE, "panda_maitre_the", 110, 14);
+		sbire(Etape.NEIGE, "panda_eclaireuse", 80, 11);
+		sbire(Etape.NEIGE, "panda_general", 480, 24);
+		sbire(Etape.NEIGE, "tigre_blanc", 260, 20);
+		sbire(Etape.NEIGE, "tigre_feu", 380, 23);
 
 		// ---- Deserts
 		boss(Etape.DESERT, "taureau_celeste", 1900, 32);
@@ -118,6 +127,15 @@ public final class Puissance {
 		sbire(Etape.DESERT, "egypte_garde", 160, 18);
 		sbire(Etape.DESERT, "egypte_pretresse", 110, 15);
 		sbire(Etape.DESERT, "egypte_soldat", 70, 13);
+		// les lezards : le peuple de l'hydre du marais, donc de la meme etape qu'elle
+		sbire(Etape.DESERT, "lezard_eclaireur", 75, 11);
+		sbire(Etape.DESERT, "lezard_jaguar", 130, 17);
+		sbire(Etape.DESERT, "lezard_aigle", 110, 16);
+		sbire(Etape.DESERT, "lezard_gardien", 300, 24);
+		sbire(Etape.DESERT, "lezard_pretre", 110, 14);
+		sbire(Etape.DESERT, "lezard_empereur", 480, 25);
+		sbire(Etape.DESERT, "lezard_de_guerre", 160, 16);
+		sbire(Etape.DESERT, "crapaud_tonnerre", 240, 19);
 
 		// ---- Legendes : rares, un palier a elles seules (sauvages seulement)
 		boss(Etape.SOMMET, "kraken", 2600, 36);
@@ -136,11 +154,15 @@ public final class Puissance {
 		return id == null || !"lemopemodv2".equals(id.getNamespace()) ? "" : id.getPath();
 	}
 
+	private static boolean apprivoise(Entity e) {
+		return e instanceof TameableEntity && ((TameableEntity) e).isTamed() || e instanceof RatTribuEntity && !((RatTribuEntity) e).sauvage();
+	}
+
 	private static Profil profil(Entity e) {
 		if (!(e instanceof LivingEntity))
 			return null;
 		Profil p = PROFILS.get(nom(e));
-		return p == null || e instanceof TameableEntity && ((TameableEntity) e).isTamed() || Invocations.estAmi(e) ? null : p;
+		return p == null || apprivoise(e) || Invocations.estAmi(e) ? null : p;
 	}
 
 	private static double solidite(Profil p, LivingEntity e) {
@@ -217,7 +239,7 @@ public final class Puissance {
 		if (attaquant != null) {
 			double f = force(attaquant, (LivingEntity) qui);
 			// les compagnons du joueur n'ont pas ses armures : ils ne prennent que la moitie de la hausse
-			if (victime instanceof TameableEntity && ((TameableEntity) victime).isTamed())
+			if (apprivoise(victime))
 				f = (1 + f) / 2;
 			d *= f;
 		}

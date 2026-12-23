@@ -2350,3 +2350,16 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Sa réserve** : la première ligne de son sac (9 cases) est à elle. Outils, torches, blocs que tu y mets ne sont
   jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
 - **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.
+
+## Lézards, pandas, gobelins, libellule, nécromancie (retours du 22 décembre)
+
+- **Lézards** : environ 3 à 4 fois plus solides et 2 à 3 fois plus forts, au niveau des déserts comme leur hydre. Jaguar 34 → 130 PV
+  et 7 → 17 de dégâts, Gardien 80 → 300 et 12 → 24, Empereur 130 → 480 et 12 → 25, montures sauvages comprises.
+- **Pandas** : au niveau des neiges. Sentinelle 48 → 130 PV et 8 → 17 de dégâts, Lutteur 100 → 260 et 10 → 20, Général 130 → 480 et
+  12 → 24, tigres sauvages compris. Ils n'attaquent toujours pas les premiers.
+- Pour ces deux peuples, une part des coups traverse l'armure. Ceux déjà nés en profitent. Apprivoisées, leurs montures gardent leurs valeurs.
+  Les chiffres sont dans `equilibre/Puissance.java`.
+- **Gobelins contre champignons** : la garnison d'un camp garde son poste et les champignons ne la chassent plus. Dehors, les bandes se
+  battent encore, mais un champignon blesse trois fois moins un gobelin, et son clan n'accourt plus pour un simple duel.
+- **Libellule des Brumes** : 17 → 24 blocs par seconde, puis 34 en ligne droite. Elle tourne, freine, monte et descend plus vite.
+- **Bâton de nécromancien** : le cadre de mana montre la touche des ordres de groupe (G, ou celle que tu as choisie).
