@@ -317,6 +317,7 @@ jobs:
           # la cour d'Arkhangrad : les 9 nobles vampires, le grand-duc de Vladislav et les montures de la cour
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera', 'vladislav', 'varlock']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
+              cmd('summon lemopemodv2:arkhangrad_' + v + ' 12 120 10')
           # l'Ordre du Serment Brise : le Chevalier Maudit arrive avec ses trois suivants, et son butin
           cmd('forceload add 0 0 31 31')
           time.sleep(3)
@@ -346,6 +347,7 @@ jobs:
           time.sleep(5)
           for v in ['sanguina', 'lilispera', 'vladislav', 'varlock']:
               cmd('data get entity @e[type=lemopemodv2:vampire_' + v + ',limit=1] Health')
+              cmd('data get entity @e[type=lemopemodv2:arkhangrad_' + v + ',limit=1] Health')
           # agriculture : les cultures, leur TileEntity (qualites) et leurs recoltes
           # (sans joueur, le serveur ne fait pas de ticks aleatoires : la pousse et le croisement se testent en jeu)
           for c in ['forceload add 0 0', 'fill -1 199 -1 3 199 3 minecraft:stone', 'fill -1 200 -1 3 200 3 minecraft:farmland[moisture=7]',
@@ -397,6 +399,23 @@ jobs:
           cmd('data get entity @e[type=lemopemodv2:pinguin,limit=1] Faim')
           cmd('kill @e[type=lemopemodv2:pinguin]')
           cmd('fill 28 202 28 34 204 34 minecraft:air')
+          # deux abominotouffes apprivoises et amoureux font un petit ; un mini yeti et un loup de compagnie se chargent
+          m = '{Owner:[I;1,2,3,4],InLove:600}'
+          cmd('summon lemopemodv2:abominotouffeb 29 202 30 ' + m)
+          cmd('summon lemopemodv2:abominotouffea 32 202 30 ' + m)
+          cmd('summon lemopemodv2:louplicorn 26 202 26 {Owner:[I;1,2,3,4]}')
+          time.sleep(12)
+          cmd('data get entity @e[type=lemopemodv2:abominotouffepet,limit=1] Owner')
+          cmd('attribute @e[type=lemopemodv2:louplicorn,limit=1] minecraft:generic.max_health get')
+          for b in ['abominotouffea', 'abominotouffeb', 'abominotouffepet', 'louplicorn']:
+              cmd('kill @e[type=lemopemodv2:' + b + ']')
+          # le yack de givre : adulte tondu et petit, charges et vivants
+          cmd('summon lemopemodv2:yack 29 202 30 {Tondu:1b}')
+          cmd('summon lemopemodv2:yack 32 202 30 {Age:-24000}')
+          time.sleep(6)
+          cmd('data get entity @e[type=lemopemodv2:yack,limit=1] Tondu')
+          cmd('execute if entity @e[type=lemopemodv2:yack]')
+          cmd('kill @e[type=lemopemodv2:yack]')
           # l'hippo des sables, au calme sur du sable, doit s'enfouir (Enfoui: 1b), puis jaillir quand on le frappe
           cmd('fill 24 200 24 36 200 36 minecraft:sandstone')
           cmd('fill 24 201 24 36 201 36 minecraft:sand')

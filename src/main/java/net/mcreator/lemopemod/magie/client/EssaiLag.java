@@ -98,6 +98,19 @@ public final class EssaiLag {
 				EssaiVisuel.log(String.format(java.util.Locale.ROOT, "LAG %s vers %d, dessin %s : %.1f images/s, %d cubes par image", biome, sens * 90,
 						k == 79 ? "allege" : "complet", images / ((System.nanoTime() - debut) / 1e9), (RenduLeger.Etat.dessines - cubes) / Math.max(1, images)));
 		}
+		// deux betes de pres, dessin complet puis allege : elles doivent etre identiques
+		if (n == 1) {
+			if (t == DUREE - 58) {
+				EssaiVisuel.cmd(s, "execute as @p at @s run summon lemopemodv2:louplicorn ~-2 ~1 ~5 {NoAI:1b,NoGravity:1b,Rotation:[180f,0f]}");
+				EssaiVisuel.cmd(s, "execute as @p at @s run summon lemopemodv2:kobold_chef ~2 ~1 ~5 {NoAI:1b,NoGravity:1b,Rotation:[180f,0f]}");
+				mc.player.rotationYaw = 0;
+				mc.gameSettings.hideGUI = true;
+			}
+			if (t == DUREE - 30 || t == DUREE - 14)
+				RenduLeger.Etat.actif = t == DUREE - 14;
+			if (t == DUREE - 18 || t == DUREE - 2)
+				EssaiVisuel.capture(mc, t == DUREE - 18 ? "pres_1_complet_a" : "pres_2_allege_a");
+		}
 		if (t == DUREE - 60)
 			EssaiVisuel.capture(mc, "lag_" + biome + "_a");
 	}

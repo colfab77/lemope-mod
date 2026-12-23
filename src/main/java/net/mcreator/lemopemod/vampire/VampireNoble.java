@@ -34,7 +34,7 @@ import net.minecraft.network.IPacket;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.passive.BatEntity;
-import net.minecraft.entity.monster.SkeletonEntity;
+import net.minecraft.entity.monster.AbstractSkeletonEntity;
 import net.minecraft.entity.monster.MonsterEntity;
 import net.minecraft.entity.ai.goal.WaterAvoidingRandomWalkingGoal;
 import net.minecraft.entity.ai.goal.SwimGoal;
@@ -43,6 +43,9 @@ import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.LookAtGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.inventory.EquipmentSlotType;
+import net.minecraft.item.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ILivingEntityData;
@@ -84,7 +87,7 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 	private int recharge = 60;
 	private int sortDans = -1;
 	private int parleDans = 0;
-	private final List<SkeletonEntity> invoques = new ArrayList<>();
+	private final List<AbstractSkeletonEntity> invoques = new ArrayList<>();
 	private final List<Integer> finInvoques = new ArrayList<>();
 
 	protected VampireNoble(EntityType<? extends MonsterEntity> type, World world) {
@@ -97,6 +100,11 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 
 	public String nom() {
 		return NOMS[qui()];
+	}
+
+	/** La nouvelle version (planche v6, plus grande, avec ses nouveaux pouvoirs) ; l'ancienne reste en jeu pour comparer. */
+	public boolean nouveau() {
+		return false;
 	}
 
 	static String titre(int q) {
@@ -219,6 +227,11 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 		Entity src = source.getTrueSource();
 		if (src instanceof VampireNoble || estInvoque(src))
 			return false;
+		if (nouveau() && qui() == LILISPERA && source.isProjectile() && this.rand.nextFloat() < 0.7F) {
+			// son ombrelle detourne les fleches
+			this.world.playSound(null, this.getPosition(), SoundEvents.ITEM_SHIELD_BLOCK, SoundCategory.HOSTILE, 1.0F, 1.2F);
+			return false;
+		}
 		boolean ok = super.attackEntityFrom(source, amount);
 		if (ok && src instanceof LivingEntity && !this.world.isRemote)
 			appelerLaCour((LivingEntity) src);
@@ -244,7 +257,7 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 	public boolean attackEntityAsMob(Entity cible) {
 		boolean ok = super.attackEntityAsMob(cible);
 		if (ok) {
-			this.heal(2.0F);
+			this.heal(nouveau() && qui() == MORDRED ? 5.0F : 2.0F);
 			if (this.world instanceof ServerWorld)
 				((ServerWorld) this.world).spawnParticle(SANG, cible.getPosX(), cible.getPosYHeight(0.6), cible.getPosZ(), 8, 0.2, 0.3, 0.2, 0.0);
 		}
@@ -287,6 +300,8 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 
 	private void lancer(LivingEntity cible) {
 		ServerWorld sw = (ServerWorld) this.world;
+		if (nouveau() && lancerNouveau(sw, cible))
+			return;
 		switch (qui()) {
 			case LILISPERA : {
 				cible.addPotionEffect(new EffectInstance(Effects.NAUSEA, 140, 0));
@@ -393,6 +408,113 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 		}
 	}
 
+	/** Les pouvoirs de la nouvelle cour (Vladislav et Varlock gardent les leurs : ils frappent plus fort, voir CourVampire). */
+	private boolean lancerNouveau(ServerWorld sw, LivingEntity cible) {
+		switch (qui()) {
+			case SANGUINA : {
+				// Decret royal : les ennemis proches plient, la cour se redresse, deux gardes de la Legion des Ombres repondent
+				for (LivingEntity e : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(8, 3, 8), this::ennemi)) {
+					e.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 120, 1));
+					e.addPotionEffect(new EffectInstance(Effects.WEAKNESS, 120, 1));
+					sw.spawnParticle(SANG, e.getPosX(), e.getPosYHeight(0.8), e.getPosZ(), 10, 0.3, 0.4, 0.3, 0.0);
+				}
+				for (VampireNoble v : this.world.getEntitiesWithinAABB(VampireNoble.class, this.getBoundingBox().grow(16, 6, 16))) {
+					v.addPotionEffect(new EffectInstance(Effects.STRENGTH, 200, 0));
+					v.addPotionEffect(new EffectInstance(Effects.REGENERATION, 100, 0));
+				}
+				if (this.invoques.size() < 4)
+					for (int i = 0; i < 2; i++)
+						relever(sw, cible, true);
+				for (int i = 0; i < 48; i++) {
+					double a = i * Math.PI * 2 / 48;
+					sw.spawnParticle(ParticleTypes.END_ROD, this.getPosX() + Math.cos(a) * 7.5, this.getPosY() + 0.3, this.getPosZ() + Math.sin(a) * 7.5, 1, 0, 0.05, 0, 0.0);
+				}
+				son(SoundEvents.ENTITY_EVOKER_PREPARE_SUMMON);
+				return true;
+			}
+			case MAXIMILIEN : {
+				// Protocole : il se met en garde (il pare presque tout) et un bouclier d'argent couvre la cour
+				this.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 80, 2, false, false));
+				for (VampireNoble v : this.world.getEntitiesWithinAABB(VampireNoble.class, this.getBoundingBox().grow(16, 6, 16))) {
+					v.addPotionEffect(new EffectInstance(Effects.ABSORPTION, 300, 1));
+					sw.spawnParticle(ParticleTypes.ENCHANTED_HIT, v.getPosX(), v.getPosYHeight(0.6), v.getPosZ(), 14, 0.4, 0.6, 0.4, 0.1);
+				}
+				son(SoundEvents.ITEM_ARMOR_EQUIP_CHAIN);
+				return true;
+			}
+			case VERMILIA : {
+				// Grimoire : une salve d'ombre violette, puis un cercle runique qui cloue la cible sur place
+				cible.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, this), 7.0F);
+				cible.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 60, 6));
+				cible.addPotionEffect(new EffectInstance(Effects.BLINDNESS, 40, 0));
+				Vector3d a = this.getPositionVec().add(0, this.getHeight() * 0.7, 0), b = cible.getPositionVec().add(0, cible.getHeight() * 0.5, 0);
+				for (int i = 0; i <= 16; i++) {
+					Vector3d p = a.add(b.subtract(a).scale(i / 16.0));
+					sw.spawnParticle(ParticleTypes.WITCH, p.x, p.y, p.z, 3, 0.08, 0.08, 0.08, 0.0);
+				}
+				for (int i = 0; i < 32; i++) {
+					double g = i * Math.PI * 2 / 32;
+					sw.spawnParticle(ParticleTypes.PORTAL, cible.getPosX() + Math.cos(g) * 1.6, cible.getPosY() + 0.1, cible.getPosZ() + Math.sin(g) * 1.6, 2, 0, 0, 0, 0.0);
+				}
+				son(SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL);
+				return true;
+			}
+			case LYSSANDRA : {
+				// Rituel : ses lames d'or s'abattent sur la cible et autour d'elle, le sang verse soigne la cour
+				float bu = 0;
+				for (LivingEntity e : this.world.getEntitiesWithinAABB(LivingEntity.class, cible.getBoundingBox().grow(3, 2, 3), this::ennemi)) {
+					if (e.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, this), e == cible ? 7.0F : 4.0F))
+						bu += 2.0F;
+					sw.spawnParticle(ParticleTypes.CRIT, e.getPosX(), e.getPosYHeight(0.8), e.getPosZ(), 14, 0.3, 0.6, 0.3, 0.2);
+				}
+				for (VampireNoble v : this.world.getEntitiesWithinAABB(VampireNoble.class, this.getBoundingBox().grow(10, 4, 10))) {
+					v.heal(4.0F + bu);
+					sw.spawnParticle(SANG, v.getPosX(), v.getPosYHeight(1.0), v.getPosZ(), 8, 0.3, 0.3, 0.3, 0.0);
+				}
+				filDeSang(sw, cible);
+				son(SoundEvents.ENTITY_EVOKER_CAST_SPELL);
+				return true;
+			}
+			case MORDRED : {
+				// Dette de sang : la cible perd ses bienfaits, il prend un bouclier (et ses coups de canne boivent davantage)
+				List<EffectInstance> effets = new ArrayList<>(cible.getActivePotionEffects());
+				for (EffectInstance ef : effets)
+					if (ef.getPotion().isBeneficial())
+						cible.removePotionEffect(ef.getPotion());
+				cible.addPotionEffect(new EffectInstance(Effects.WEAKNESS, 120, 0));
+				this.addPotionEffect(new EffectInstance(Effects.ABSORPTION, 200, 2));
+				filDeSang(sw, cible);
+				sw.spawnParticle(ParticleTypes.ENCHANT, this.getPosX(), this.getPosYHeight(0.8), this.getPosZ(), 30, 0.5, 0.6, 0.5, 0.4);
+				son(SoundEvents.ENTITY_EVOKER_CAST_SPELL);
+				return true;
+			}
+			case RAVENA : {
+				// Nuee : les chauves-souris aveuglent et mordent avant qu'elle ne reparaisse dans le dos de sa cible
+				cible.addPotionEffect(new EffectInstance(Effects.BLINDNESS, 60, 0));
+				cible.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, this), 4.0F);
+				nuee(sw, cible);
+				return true;
+			}
+			case LILISPERA : {
+				// Charme : tout s'apaise autour d'elle, les monstres oublient le combat
+				for (MobEntity m : this.world.getEntitiesWithinAABB(MobEntity.class, this.getBoundingBox().grow(10, 4, 10), x -> !(x instanceof VampireNoble))) {
+					m.setAttackTarget(null);
+					m.setRevengeTarget(null);
+					m.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 100, 1));
+					sw.spawnParticle(ParticleTypes.HEART, m.getPosX(), m.getPosYHeight(1.0), m.getPosZ(), 3, 0.3, 0.2, 0.3, 0.0);
+				}
+				cible.addPotionEffect(new EffectInstance(Effects.NAUSEA, 140, 0));
+				cible.addPotionEffect(new EffectInstance(Effects.WEAKNESS, 140, 1));
+				cible.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 100, 1));
+				sw.spawnParticle(ParticleTypes.HEART, cible.getPosX(), cible.getPosYHeight(1.0), cible.getPosZ(), 8, 0.4, 0.3, 0.4, 0.0);
+				son(SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL);
+				return true;
+			}
+			default :
+				return false;
+		}
+	}
+
 	private boolean ennemi(LivingEntity e) {
 		if (e == this || e instanceof VampireNoble || estInvoque(e) || !e.isAlive())
 			return false;
@@ -417,13 +539,26 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 
 	/** Vermilia releve un squelette (il tombe en poussiere au bout de 30 secondes). */
 	private void relever(ServerWorld sw, LivingEntity cible, int i) {
-		SkeletonEntity s = EntityType.SKELETON.create(sw);
+		relever(sw, cible, false);
+	}
+
+	/** Un serviteur invoque (squelette de Vermilia, garde de la Legion pour Sanguina) : il disparait au bout de 30 secondes. */
+	private void relever(ServerWorld sw, LivingEntity cible, boolean garde) {
+		AbstractSkeletonEntity s = EntityType.SKELETON.create(sw);
 		if (s == null)
 			return;
 		double a = this.rand.nextDouble() * Math.PI * 2;
 		double x = this.getPosX() + Math.cos(a) * 2, z = this.getPosZ() + Math.sin(a) * 2;
 		s.setLocationAndAngles(x, this.getPosY(), z, this.rotationYaw, 0);
 		s.onInitialSpawn(sw, sw.getDifficultyForLocation(s.getPosition()), SpawnReason.MOB_SUMMONED, null, null);
+		if (garde) {
+			// garde de la Legion des Ombres : epee et cotte de mailles, qu'il ne lache pas en tombant
+			s.setItemStackToSlot(EquipmentSlotType.MAINHAND, new ItemStack(Items.IRON_SWORD));
+			s.setItemStackToSlot(EquipmentSlotType.HEAD, new ItemStack(Items.CHAINMAIL_HELMET));
+			s.setItemStackToSlot(EquipmentSlotType.CHEST, new ItemStack(Items.CHAINMAIL_CHESTPLATE));
+			for (EquipmentSlotType e : EquipmentSlotType.values())
+				s.setDropChance(e, 0.0F);
+		}
 		s.getPersistentData().putBoolean(MARQUE_INVOQUE, true);
 		s.setAttackTarget(cible);
 		sw.addEntity(s);
@@ -434,7 +569,7 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 
 	private void finDesInvoques() {
 		for (int i = this.invoques.size() - 1; i >= 0; i--) {
-			SkeletonEntity s = this.invoques.get(i);
+			AbstractSkeletonEntity s = this.invoques.get(i);
 			if (!s.isAlive() || this.ticksExisted >= this.finInvoques.get(i) || !this.isAlive()) {
 				if (s.isAlive()) {
 					((ServerWorld) this.world).spawnParticle(ParticleTypes.SOUL, s.getPosX(), s.getPosYHeight(0.5), s.getPosZ(), 12, 0.3, 0.5, 0.3, 0.02);
@@ -574,6 +709,27 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 	}
 
 	// ================================================================== les neuf
+	/** La nouvelle version d'un noble (modele arkhangrad_<nom>, nouveaux pouvoirs). */
+	public static class Neuf extends VampireNoble {
+		private final int q;
+
+		public Neuf(EntityType<? extends MonsterEntity> t, World w, int q) {
+			super(t, w);
+			this.q = q;
+			this.experienceValue = q == SANGUINA ? 120 : 50;
+		}
+
+		@Override
+		public int qui() {
+			return this.q;
+		}
+
+		@Override
+		public boolean nouveau() {
+			return true;
+		}
+	}
+
 	public static class Lilispera extends VampireNoble {
 		public Lilispera(EntityType<? extends MonsterEntity> t, World w) {
 			super(t, w);

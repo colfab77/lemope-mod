@@ -130,8 +130,9 @@
     {
       "titre": "Mode d'emploi",
       "texte": [
-        "§lLaine§r : tonds-le avec des cisailles.",
-        "§lCompagnon§r : donne-lui une Fleur de givre, un petit Abominotouffe naît. Accroupi + clic droit pour l'adopter."
+        "§lFleur de givre§r : elle l'apprivoise. Donnée à deux adultes, un petit naît ; six de plus et il grandit.",
+        "§lMain vide§r : monter sur l'adulte. Accroupi : il te suit ou reste.",
+        "§lCisailles§r : sa laine, qui repousse."
       ]
     },
     {

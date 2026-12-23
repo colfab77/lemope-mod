@@ -179,6 +179,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"pillard_* fumecorbeau_spawn_egg plume_augure");
 	public static final Onglet VAMPIRES = new Onglet("lemope_vampires", "medaillon_du_maitre", //
 			"vampire_*", //
+			"arkhangrad_*", //
 			"seigneur_* exsangue_* medaillon_du_maitre");
 	public static final Onglet SQUELETTES = new Onglet("lemope_squelettes", "tetededragonsquelettique", //
 			"empereurdessquelettespassif_spawn_egg reinedessquelettes_spawn_egg geantsquelette_spawn_egg trexsquelettique_spawn_egg dragonsquelette_spawn_egg", //

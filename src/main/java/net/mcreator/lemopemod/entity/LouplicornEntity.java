@@ -25,6 +25,8 @@ import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.world.World;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Hand;
 import net.minecraft.util.DamageSource;
@@ -43,11 +45,13 @@ import net.minecraft.entity.ai.goal.RandomWalkingGoal;
 import net.minecraft.entity.ai.goal.OwnerHurtTargetGoal;
 import net.minecraft.entity.ai.goal.OwnerHurtByTargetGoal;
 import net.minecraft.entity.ai.goal.NearestAttackableTargetGoal;
-import net.minecraft.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.entity.monster.CreeperEntity;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
+import net.minecraft.entity.ai.goal.LookAtGoal;
+import net.minecraft.entity.ai.goal.Goal;
+import net.minecraft.entity.ai.goal.BreedGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
 import net.minecraft.entity.ai.goal.FollowOwnerGoal;
-import net.minecraft.entity.ai.goal.FollowMobGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.SpawnReason;
@@ -62,16 +66,9 @@ import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.entity.AgeableEntity;
 
 import net.mcreator.lemopemod.itemgroup.ClanKoboldsItemGroup;
-import net.mcreator.lemopemod.procedures.ProceduretickapprivoisersneakProcedure;
-import net.mcreator.lemopemod.procedures.ProcedureentiteapprivoisebougepasProcedure;
 import net.mcreator.lemopemod.kobold.KoboldEntity;
-import net.mcreator.lemopemod.procedures.LouplicornQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-import java.util.stream.Stream;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.AbstractMap;
 
 @Lemopemodv2ModElements.ModElement.Tag
 public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
@@ -163,6 +160,12 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			this.updateArmSwingProgress();
 			if (!this.world.isRemote() && this.isSprinting() != (this.getAttackTarget() != null))
 				this.setSprinting(this.getAttackTarget() != null); // galop quand il chasse
+			if (!this.world.isRemote() && this.isTamed()) {
+				if (this.isSneaking() != this.couche())
+					this.setSneaking(this.couche());
+				if (this.ticksExisted % 60 == 0 && this.getAttackTarget() == null)
+					this.heal(1);
+			}
 			if (!this.world.isRemote() && this.getAttackTarget() instanceof PlayerEntity && this.getRevengeTarget() == null && !this.isTamed()
 					&& !this.deFenrir() && !this.isBeingRidden() && this.montrePoisson((PlayerEntity) this.getAttackTarget()))
 				this.setAttackTarget(null); // un poisson tendu le calme
@@ -200,134 +203,86 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			return NetworkHooks.getEntitySpawningPacket(this);
 		}
 
+		/** Couche sur ordre de son maitre (clic droit). */
+		public boolean couche() {
+			return this.getPersistentData().getBoolean("mob_accroupi");
+		}
+
+		private void coucher(boolean c) {
+			this.getPersistentData().putBoolean("mob_accroupi", c);
+			this.setSneaking(c);
+			if (c) {
+				this.navigator.clearPath();
+				this.setAttackTarget(null);
+			}
+		}
+
 		@Override
 		protected void registerGoals() {
-			super.registerGoals();
-			this.goalSelector.addGoal(5, new RandomWalkingGoal(this, 1) {
-				@Override
-				public boolean shouldExecute() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldExecute()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+			this.goalSelector.addGoal(0, new SwimGoal(this));
+			this.goalSelector.addGoal(1, new Goal() {
+				{
+					this.setMutexFlags(java.util.EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP));
 				}
 
 				@Override
-				public boolean shouldContinueExecuting() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldContinueExecuting()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
-			});
-			this.goalSelector.addGoal(6, new FollowMobGoal(this, (float) 1, 10, 5) {
-				@Override
 				public boolean shouldExecute() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldExecute()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
-
-				@Override
-				public boolean shouldContinueExecuting() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldContinueExecuting()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
+					return CustomEntity.this.isTamed() && CustomEntity.this.couche();
 				}
 			});
-			this.goalSelector.addGoal(2, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, true) {
+			this.goalSelector.addGoal(2, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.3, true) {
 				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
 					return 3.4 * 3.4; // la gueule est loin devant le centre du corps
 				}
 			});
-			this.targetSelector.addGoal(4, new HurtByTargetGoal(this).setCallsForHelp());
+			this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.3, 8F, 3F, false));
+			this.goalSelector.addGoal(4, new BreedGoal(this, 1));
+			this.goalSelector.addGoal(5, new RandomWalkingGoal(this, 1));
+			this.goalSelector.addGoal(6, new LookAtGoal(this, PlayerEntity.class, 8F));
+			this.goalSelector.addGoal(7, new LookRandomlyGoal(this));
+			this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this) {
+				@Override
+				public boolean shouldExecute() {
+					return !CustomEntity.this.couche() && super.shouldExecute();
+				}
+			});
+			this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this) {
+				@Override
+				public boolean shouldExecute() {
+					return !CustomEntity.this.couche() && super.shouldExecute();
+				}
+			});
+			this.targetSelector.addGoal(3, new HurtByTargetGoal(this).setCallsForHelp());
+			this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<MobEntity>(this, MobEntity.class, 5, true, false, this::menaceLeMaitre));
 			this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<PlayerEntity>(this, PlayerEntity.class, 10, true, false, this::chasse));
-			this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1, (float) 10, (float) 2, false) {
-				@Override
-				public boolean shouldExecute() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldExecute()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
+		}
 
-				@Override
-				public boolean shouldContinueExecuting() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldContinueExecuting()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
-			});
-			this.targetSelector.addGoal(1, new OwnerHurtTargetGoal(this) {
-				@Override
-				public boolean shouldExecute() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldExecute()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
+		/** Un monstre s'en prend a son maitre (ou a lui) : il n'attend pas le premier coup. */
+		private boolean menaceLeMaitre(LivingEntity e) {
+			if (!this.isTamed() || this.couche() || !(e instanceof MobEntity))
+				return false;
+			LivingEntity vise = ((MobEntity) e).getAttackTarget();
+			return vise != null && (vise == this || vise == this.getOwner()) && this.shouldAttackEntity(e, vise);
+		}
 
-				@Override
-				public boolean shouldContinueExecuting() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldContinueExecuting()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
-			});
-			this.targetSelector.addGoal(2, new OwnerHurtByTargetGoal(this) {
-				@Override
-				public boolean shouldExecute() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldExecute()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
+		/** Ni les creepers, ni les compagnons de son maitre. */
+		@Override
+		public boolean shouldAttackEntity(LivingEntity cible, LivingEntity maitre) {
+			if (cible instanceof CreeperEntity)
+				return false;
+			return !(cible instanceof TameableEntity) || !((TameableEntity) cible).isTamed() || ((TameableEntity) cible).getOwner() != this.getOwner();
+		}
 
-				@Override
-				public boolean shouldContinueExecuting() {
-					double x = CustomEntity.this.getPosX();
-					double y = CustomEntity.this.getPosY();
-					double z = CustomEntity.this.getPosZ();
-					Entity entity = CustomEntity.this;
-					return super.shouldContinueExecuting()
-							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
-									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				}
-			});
-			this.goalSelector.addGoal(9, new LookRandomlyGoal(this));
-			this.goalSelector.addGoal(1, new SwimGoal(this));
+		/** Apprivoise, il est mieux nourri : deux fois plus de vie, et il mord plus fort. */
+		@Override
+		public void setTamed(boolean tamed) {
+			super.setTamed(tamed);
+			this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(tamed ? 80 : 40);
+			this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(tamed ? 10 : 6);
+			this.getAttribute(Attributes.ARMOR).setBaseValue(tamed ? 8 : 0);
+			if (tamed)
+				this.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(24);
 		}
 
 		@Override
@@ -357,73 +312,60 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public boolean attackEntityFrom(DamageSource source, float amount) {
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
-			Entity sourceentity = source.getTrueSource();
-
-			ProceduretickapprivoisersneakProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z), new AbstractMap.SimpleEntry<>("entity", entity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 			if (source == DamageSource.FALL)
 				return false;
+			if (!this.world.isRemote() && this.couche() && source.getTrueSource() instanceof LivingEntity)
+				this.coucher(false); // il se releve pour se defendre
 			return super.attackEntityFrom(source, amount);
 		}
 
-		@Override
-		public ActionResultType func_230254_b_(PlayerEntity sourceentity, Hand hand) {
-			ItemStack itemstack = sourceentity.getHeldItem(hand);
-			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
-			Item item = itemstack.getItem();
-			if (itemstack.getItem() instanceof SpawnEggItem) {
-				retval = super.func_230254_b_(sourceentity, hand);
-			} else if (this.world.isRemote()) {
-				retval = (this.isTamed() && this.isOwner(sourceentity) || this.isBreedingItem(itemstack))
-						? ActionResultType.func_233537_a_(this.world.isRemote())
-						: ActionResultType.PASS;
-			} else {
-				if (this.isTamed()) {
-					if (this.isOwner(sourceentity)) {
-						if (item.isFood() && this.isBreedingItem(itemstack) && this.getHealth() < this.getMaxHealth()) {
-							this.consumeItemFromStack(sourceentity, itemstack);
-							this.heal((float) item.getFood().getHealing());
-							retval = ActionResultType.func_233537_a_(this.world.isRemote());
-						} else if (this.isBreedingItem(itemstack) && this.getHealth() < this.getMaxHealth()) {
-							this.consumeItemFromStack(sourceentity, itemstack);
-							this.heal(4);
-							retval = ActionResultType.func_233537_a_(this.world.isRemote());
-						} else {
-							retval = super.func_230254_b_(sourceentity, hand);
-						}
-					}
-				} else if (this.isBreedingItem(itemstack) && !this.deFenrir()) {
-					this.consumeItemFromStack(sourceentity, itemstack);
-					if (this.rand.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, sourceentity)) {
-						this.setTamedBy(sourceentity);
-						this.setAttackTarget(null);
-						this.world.setEntityState(this, (byte) 7);
-					} else {
-						this.world.setEntityState(this, (byte) 6);
-					}
-					this.enablePersistence();
-					retval = ActionResultType.func_233537_a_(this.world.isRemote());
-				} else {
-					retval = super.func_230254_b_(sourceentity, hand);
-					if (retval == ActionResultType.SUCCESS || retval == ActionResultType.CONSUME)
-						this.enablePersistence();
-				}
-			}
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
+		private static boolean viande(ItemStack s) {
+			return s.isFood() && s.getItem().getFood().isMeat();
+		}
 
-			LouplicornQuandLeJoueurFaitUnClicDroitSurLentiteProcedure
-					.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-							.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			return retval;
+		@Override
+		public ActionResultType func_230254_b_(PlayerEntity p, Hand main) {
+			ItemStack s = p.getHeldItem(main);
+			boolean client = this.world.isRemote();
+			if (!this.isTamed()) {
+				if (!this.isBreedingItem(s) || this.deFenrir())
+					return super.func_230254_b_(p, main);
+				if (!client) {
+					this.consumeItemFromStack(p, s);
+					this.enablePersistence();
+					if (this.rand.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, p)) {
+						this.setTamedBy(p);
+						this.setHealth(this.getMaxHealth());
+						this.setRevengeTarget(null);
+						this.setAttackTarget(null);
+						this.coucher(false);
+						this.world.setEntityState(this, (byte) 7);
+						dire(p, "Il est à toi : il te suit et se bat pour toi. Clic droit : couché ou debout. Viande ou poisson : le soigner.");
+					} else
+						this.world.setEntityState(this, (byte) 6);
+				}
+				return ActionResultType.func_233537_a_(client);
+			}
+			if (!this.isOwner(p) || main != Hand.MAIN_HAND)
+				return super.func_230254_b_(p, main);
+			if ((viande(s) || this.isBreedingItem(s)) && this.getHealth() < this.getMaxHealth()) {
+				if (!client) {
+					this.heal(s.getItem().getFood().getHealing() * 2);
+					this.consumeItemFromStack(p, s);
+				}
+				return ActionResultType.func_233537_a_(client);
+			}
+			if (this.isBreedingItem(s))
+				return super.func_230254_b_(p, main);
+			if (!client) {
+				this.coucher(!this.couche());
+				dire(p, this.couche() ? "Il se couche et t'attend ici." : "Il te suit.");
+			}
+			return ActionResultType.func_233537_a_(client);
+		}
+
+		private static void dire(PlayerEntity p, String texte) {
+			p.sendStatusMessage(new StringTextComponent(TextFormatting.AQUA + texte), true);
 		}
 
 		@Override
@@ -431,6 +373,11 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			CustomEntity retval = (CustomEntity) entity.create(serverWorld);
 			retval.onInitialSpawn(serverWorld, serverWorld.getDifficultyForLocation(new BlockPos(retval.getPosition())), SpawnReason.BREEDING,
 					(ILivingEntityData) null, (CompoundNBT) null);
+			if (this.isTamed() && this.getOwnerId() != null) {
+				retval.setTamed(true);
+				retval.setOwnerId(this.getOwnerId());
+				retval.enablePersistence();
+			}
 			return retval;
 		}
 
