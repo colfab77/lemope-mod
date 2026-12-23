@@ -34,6 +34,12 @@ public class VampireRendu extends GeoEntityRenderer<VampireNoble> {
 		this(manager, new Modele(nom), ombre);
 	}
 
+	/** La nouvelle cour : arkhangrad_<nom> (modele, animations et texture a part). */
+	static VampireRendu neuf(EntityRendererManager manager, String nom, float ombre) {
+		return new VampireRendu(manager, new Modele("geo/arkhangrad_" + nom + ".geo.json", "animations/arkhangrad_" + nom + ".animation.json",
+				"textures/entities/vampires/arkhangrad_" + nom), ombre);
+	}
+
 	private VampireRendu(EntityRendererManager manager, Modele modele, float ombre) {
 		super(manager, modele);
 		this.modele = modele;
@@ -56,10 +62,14 @@ public class VampireRendu extends GeoEntityRenderer<VampireNoble> {
 		private final ResourceLocation geo, anim, texture, lueur;
 
 		Modele(String nom) {
-			this.geo = new ResourceLocation("lemopemodv2", "geo/vampire_" + nom + ".geo.json");
-			this.anim = new ResourceLocation("lemopemodv2", "animations/vampire.animation.json");
-			this.texture = new ResourceLocation("lemopemodv2", "textures/entities/vampires/vampire_" + nom + ".png");
-			this.lueur = new ResourceLocation("lemopemodv2", "textures/entities/vampires/vampire_" + nom + "_glow.png");
+			this("geo/vampire_" + nom + ".geo.json", "animations/vampire.animation.json", "textures/entities/vampires/vampire_" + nom);
+		}
+
+		Modele(String geo, String anim, String texture) {
+			this.geo = new ResourceLocation("lemopemodv2", geo);
+			this.anim = new ResourceLocation("lemopemodv2", anim);
+			this.texture = new ResourceLocation("lemopemodv2", texture + ".png");
+			this.lueur = new ResourceLocation("lemopemodv2", texture + "_glow.png");
 		}
 
 		@Override
@@ -122,6 +132,15 @@ public class VampireRendu extends GeoEntityRenderer<VampireNoble> {
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.maximilien, m -> new VampireRendu(m, "maximilien", 0.5F));
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vladislav, m -> new VampireRendu(m, "vladislav", 0.5F));
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.varlock, m -> new VampireRendu(m, "varlock", 0.6F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.sanguina2, m -> neuf(m, "sanguina", 0.8F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.maximilien2, m -> neuf(m, "maximilien", 0.6F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vermilia2, m -> neuf(m, "vermilia", 0.7F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.lyssandra2, m -> neuf(m, "lyssandra", 0.7F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.mordred2, m -> neuf(m, "mordred", 0.6F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.ravena2, m -> neuf(m, "ravena", 0.7F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.lilispera2, m -> neuf(m, "lilispera", 0.7F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vladislav2, m -> neuf(m, "vladislav", 0.6F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.varlock2, m -> neuf(m, "varlock", 0.7F));
 		}
 	}
 }

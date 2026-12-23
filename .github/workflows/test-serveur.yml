@@ -317,6 +317,7 @@ jobs:
           # la cour d'Arkhangrad : les 9 nobles vampires, le grand-duc de Vladislav et les montures de la cour
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera', 'vladislav', 'varlock']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
+              cmd('summon lemopemodv2:arkhangrad_' + v + ' 12 120 10')
           # l'Ordre du Serment Brise : le Chevalier Maudit arrive avec ses trois suivants, et son butin
           cmd('forceload add 0 0 31 31')
           time.sleep(3)
@@ -346,6 +347,7 @@ jobs:
           time.sleep(5)
           for v in ['sanguina', 'lilispera', 'vladislav', 'varlock']:
               cmd('data get entity @e[type=lemopemodv2:vampire_' + v + ',limit=1] Health')
+              cmd('data get entity @e[type=lemopemodv2:arkhangrad_' + v + ',limit=1] Health')
           # agriculture : les cultures, leur TileEntity (qualites) et leurs recoltes
           # (sans joueur, le serveur ne fait pas de ticks aleatoires : la pousse et le croisement se testent en jeu)
           for c in ['forceload add 0 0', 'fill -1 199 -1 3 199 3 minecraft:stone', 'fill -1 200 -1 3 200 3 minecraft:farmland[moisture=7]',

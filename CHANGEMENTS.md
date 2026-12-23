@@ -2385,3 +2385,20 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **La relève du marchand** : s'il meurt, le fennec le plus proche (64 blocs) devient marchand et garde ses bêtes et ses prix.
   S'il ne reste personne, ses bêtes tombent au sol dans leurs cages, pendant un jour de jeu.
 - **Clan déjà sans marchand** : dès qu'un trappeur a une bête à vendre, un autre fennec du clan devient marchand.
+## Vampires (lot 4) : la nouvelle cour d'Arkhangrad, à comparer
+Les 9 nobles existent maintenant en **deux versions**, pour que tu puisses comparer en jeu. L'ancienne ne change pas.
+La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », avec « (nouvelle version) » dans le nom.
+- **Plus grands**, à la taille des seigneurs vampires : 2,3 à 2,6 blocs, et Sanguina 3 blocs.
+- **Robes et capes refaites** : velours, brocart, capes doublées avec un galon, dentelle, hauts cols. Couleurs de la cour :
+  argent, blanc, violet et cramoisi, des gants au lieu de griffes, et le croissant d'argent comme emblème.
+- L'ombrelle de Lilispera est plus grande que sur la planche : une vraie ombrelle au-dessus de sa tête.
+- **Nouveaux pouvoirs** :
+  - Sanguina, *Décret royal* : les ennemis à 8 blocs sont ralentis et affaiblis, la cour prend Force et Régénération, et deux gardes
+    de la Légion des Ombres arrivent (squelettes en cotte de mailles, 30 secondes, ils ne laissent rien tomber).
+  - Maximilien, *Protocole* : il se met en garde (Résistance III) et donne un bouclier d'Absorption à toute la cour.
+  - Vermilia, *Grimoire* : une salve d'ombre violette (7 dégâts), puis un cercle runique qui cloue la cible sur place.
+  - Lyssandra, *Rituel* : ses lames frappent la cible (7) et ceux autour (4), et le sang versé soigne la cour.
+  - Mordred, *Dette de sang* : la cible perd ses effets positifs, il prend un bouclier, et ses coups de canne soignent davantage.
+  - Ravena, *Nuée* : les chauves-souris aveuglent et mordent, puis elle reparaît dans le dos de sa cible.
+  - Lilispera, *Charme* : tous les monstres à 10 blocs oublient le combat ; son ombrelle arrête 7 flèches sur 10.
+  - Vladislav et Varlock gardent leurs pouvoirs, mais frappent plus fort et ont plus de vie.
