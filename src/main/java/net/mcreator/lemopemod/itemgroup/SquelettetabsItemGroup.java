@@ -1,36 +1,11 @@
-
 package net.mcreator.lemopemod.itemgroup;
 
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroup;
 
-import net.mcreator.lemopemod.item.Pieceempereurdessquelettes2Item;
-import net.mcreator.lemopemod.Lemopemodv2ModElements;
+/** Ancien onglet, fondu dans Onglets.SQUELETTES. La vraie place de chaque objet est ecrite dans Onglets. */
+public final class SquelettetabsItemGroup {
+	public static final ItemGroup tab = Onglets.SQUELETTES;
 
-@Lemopemodv2ModElements.ModElement.Tag
-public class SquelettetabsItemGroup extends Lemopemodv2ModElements.ModElement {
-	public SquelettetabsItemGroup(Lemopemodv2ModElements instance) {
-		super(instance, 563);
+	private SquelettetabsItemGroup() {
 	}
-
-	@Override
-	public void initElements() {
-		tab = new ItemGroup("tabsquelettetabs") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(Pieceempereurdessquelettes2Item.block);
-			}
-
-			@OnlyIn(Dist.CLIENT)
-			public boolean hasSearchBar() {
-				return false;
-			}
-		};
-	}
-
-	public static ItemGroup tab;
 }

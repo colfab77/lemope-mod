@@ -1,33 +1,11 @@
 package net.mcreator.lemopemod.itemgroup;
 
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.item.SpawnEggItem;
-import net.minecraft.item.Items;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroup;
 
-import net.mcreator.lemopemod.legendes.DragonsLegendaires;
-import net.mcreator.lemopemod.Lemopemodv2ModElements;
+/** Ancien onglet, fondu dans Onglets.DRAGONS. La vraie place de chaque objet est ecrite dans Onglets. */
+public final class DragonsItemGroup {
+	public static final ItemGroup tab = Onglets.DRAGONS;
 
-/** Onglet creatif "Dragons" : dragons legendaires, Dromaxe, Wylkroms et le Baton du Dompteur. */
-@Lemopemodv2ModElements.ModElement.Tag
-public class DragonsItemGroup extends Lemopemodv2ModElements.ModElement {
-	public DragonsItemGroup(Lemopemodv2ModElements instance) {
-		super(instance, 935);
+	private DragonsItemGroup() {
 	}
-
-	@Override
-	public void initElements() {
-		tab = new ItemGroup("tabdragons") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(IconesOnglets.dragons != null ? IconesOnglets.dragons : Items.DRAGON_HEAD);
-			}
-		};
-	}
-
-	public static ItemGroup tab;
 }

@@ -6,14 +6,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.world.BiomeLoadingEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.item.SpawnEggItem;
-import net.minecraft.item.Items;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.Item;
 import net.minecraft.entity.monster.MonsterEntity;
@@ -24,6 +20,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 
+import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
@@ -59,13 +56,7 @@ public class PeupleEgypte extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		onglet = new ItemGroup("tabpeuple_egypte") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(Items.GOLDEN_HELMET);
-			}
-		};
+		onglet = Onglets.DESERT;
 		ajouter(garde, "egypte_garde", 0x683E20, 0xE8B038);
 		ajouter(pretresse, "egypte_pretresse", 0xE8DEC8, 0xFFA028);
 		ajouter(soldat, "egypte_soldat", 0xDECCA4, 0x32D6C2);
