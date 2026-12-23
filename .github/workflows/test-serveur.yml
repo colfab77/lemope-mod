@@ -207,7 +207,7 @@ jobs:
                   for k in range(25):
                       time.sleep(3)
                       data('@e[type=lemopemodv2:' + bete + ',limit=1] Health')
-                      if 'lemopemodv2:' + bete in data(stock + '[{Entite:{id:"lemopemodv2:' + bete + '"}}].Entite.id'):
+                      if 'entity data' in data(stock + '[{Entite:{id:"lemopemodv2:' + bete + '"}}].Entite.id'):
                           ok = True
                           break
                   resultat['capture ' + bete] = ok
@@ -217,7 +217,7 @@ jobs:
               time.sleep(4)
               apres = data('@e[type=lemopemodv2:fennec_marchand,limit=1] UUID')
               resultat['releve'] = 'entity data' in apres and apres != avant
-              resultat['stock garde'] = all('lemopemodv2:' + b in data(stock + '[{Entite:{id:"lemopemodv2:' + b + '"}}].Entite.id') for b in ('lezard_collerette', 'yack'))
+              resultat['stock garde'] = all('entity data' in data(stock + '[{Entite:{id:"lemopemodv2:' + b + '"}}].Entite.id') for b in ('lezard_collerette', 'yack'))
               resultat['un seul marchand, trappeur reste'] = 'count: 1' in (lambda: (s.sendall(pkt(2, 2, 'execute if entity @e[type=lemopemodv2:fennec_marchand]')), lire(s))[1])() and 'entity data' in data('@e[type=lemopemodv2:fennec_trappeur,limit=1] Health')
               # plus personne pour la releve : les cages tombent au sol
               cmd('kill @e[type=lemopemodv2:fennec_trappeur]')
