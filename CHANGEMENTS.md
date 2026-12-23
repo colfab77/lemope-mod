@@ -1478,25 +1478,21 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - **Niveaux** (jusqu'à 30) : elle gagne de l'expérience en combattant et en travaillant : plus de vie et de dégâts.
 - **Voyage** : quand tu montes sur un dragon ou une monture, elle se replie dans le Ligavox et réapparaît quand tu poses le pied à terre.
 - Tout le code est un socle commun (`compagnon/`) prévu pour les futurs compagnons de la guilde : voir `COMPAGNONS.md`.
-
 ## Arc de la Sylve : jauge en petit anneau (retour du 13 décembre au soir)
 
 - La barre sous le viseur est remplacée par un **petit anneau** (11 pixels) placé **à droite de la barre d'objets**, loin de la visée. Il se remplit dans le sens des aiguilles d'une montre, pâlit quand l'arc est plein et devient rouge quand il ne reste plus de quoi tirer.
-
 ## Fermier squelette : croisement auto en damier (retour du 13 décembre au soir)
 
 - **Croisement auto** fonctionne maintenant en damier : on choisit des cases et une graine, puis le bouton. Une case sur deux devient un **tuteur croisé (O, bord rose)**, les autres des **parents (X, bord orange)** : |O|X|O| / |X|O|X| / |O|X|O|.
 - Les O donnent des pousses : le fermier les cueille entières (graines et qualités). Dès qu'il a une graine **meilleure** (vigueur + récolte + résistance) que la plante d'un X, il arrache ce X et le resème avec la meilleure graine. Le champ s'améliore tout seul.
 - Quand il sème une graine choisie, le fermier prend toujours celle qui a les meilleures qualités. Un second clic sur Croisement auto remet la graine simple.
 - Page « Croisement auto » ajoutée au guide (Compagnons).
-
 ## Elfes : le cercle des offrandes (retour du 13 décembre au soir)
 
 - L'autel n'est plus un bassin au sol : c'est une **vasque sur une colonne** de pierre moussue, au centre d'une **structure à motif** (comme le portail de l'End). Vu de dessus : 8 fleurs autour de l'autel, une couronne de briques moussues avec une brique sculptée au milieu de chaque côté, et une colonne de 2 bûches dans chaque coin. Le guide montre le plan en image.
 - Tant que le cercle n'est pas entier, l'autel fume et dit ce qui manque. Entier, des lueurs montent de la vasque.
 - On peut toujours jeter les offrandes (touche Q) dans la vasque ou les poser au clic droit (Maj = toute la pile).
 - Correction : le collecteur de sève avait perdu son clic droit (la fiole ne se remplissait plus). Il remarche.
-
 ## Textures refaites : laine verdoyante, portail d'ortie, bois de cerisier (retour du 13 décembre au soir)
 
 - **Laine verdoyante** : une vraie laine bouclée vert mousse, avec quelques brins d'herbe, au lieu d'un aplat vert.
@@ -1525,7 +1521,6 @@ d'un soleil, et des plumes de vol en métal précieux qui disent le rang. Œufs 
 - Les constructions ne sont pas touchées : il faut des feuilles poussées naturellement autour (pas posées à la main), donc les maisons en rondins et les colonnes de l'autel elfique restent debout.
 - Les grands arbres 2×2 (chêne noir, sapin géant) tombent quand les 4 bûches de la base sont coupées. Couper une branche fait tomber seulement la branche.
 - Les feuilles d'un arbre voisin qui se touchent restent en place. Marche aussi avec le cerisier, le cocotier, le bois de mort noire et les arbres fruitiers.
-
 ## Elfes : le cercle des offrandes s'éveille (retour du 16 décembre)
 
 - Quand le cercle est posé **à 100 %**, il s'éveille : les briques moussues deviennent de la **pierre de la Sylve** (pierre claire veinée d'une liane lumineuse), les briques sculptées de la **pierre sculptée de la Sylve** (feuille gravée qui luit, cadre d'or), et les bûches du **bois d'argent** (écorce claire, liane en spirale, cercles d'or). La vasque de l'autel prend la même pierre. Son de balise, gerbe de lueurs et message « Le cercle des offrandes s'éveille ».
@@ -1561,7 +1556,6 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
   Quand la tâche est finie, elle revient.
 - Le menu montre ce qu'elle fait en ce moment, sa tâche, et explique chaque attitude. Bouton « Annuler la tâche ».
 - Les anciens mondes sont convertis : suivre → Équilibrée, métiers et libre → Autonome, initiative → Équilibrée.
-
 ## Disposition du HUD : chaque HUD du mod se déplace (retour du 16 décembre)
 
 - Nouvelle touche **H** (réglable dans Options > Commandes) ou bouton **« HUD Lemope »** en haut à gauche du menu pause : ouvre l'écran « Disposition du HUD ».
@@ -1623,14 +1617,12 @@ une **IA à notes**. Quatre fois par seconde elle note chaque action possible et
 - **Elle continue de travailler 45 s** après que tu t'es arrêté (avant 15 s) en attitude Équilibrée.
 - **Plus de clic sur elle** : tout passe par le collier. Le clic sert seulement à lui donner un objet
   (pièce pour la réveiller, cuivre pour la réparer, son armure).
-
 ## Plantes au contact vérifiées, nouvelle icône du bâton papillon (retour du 16 décembre)
 
 - Plantes vérifiées : ortie (pique 1 fois toutes les 5 s, joueurs seulement), fleur de l'oubli (une téléportation + nausée), fleurs de la mort (déjà refaites) : elles marchent.
 - **Pissenlit (2e stade)** : il ne poussait que quand on marchait dedans, presque à chaque pas, avec 150 aigrettes projetées partout. Il pousse maintenant tout seul comme les autres plantes, avec un petit nuage d'aigrettes.
 - **Pic de glace** : ne détruit plus les objets posés dessus ; il ne blesse que les créatures.
 - **Bâton papillon** : nouvelle icône (bois de chitine violet, bague d'or, papillon bleu aux ailes claires et gemme), aux couleurs de l'armure papillon.
-
 ## Cercle des offrandes : plus de farm, un portail, des textures plus douces (second retour du 16 décembre)
 
 - **Plus de farm** : dès qu'il manque un bloc (ou qu'on casse l'autel), **tous** les blocs éveillés redeviennent ceux d'origine (même essence de bois, même fleur). Un bloc éveillé cassé rend le bloc d'origine, jamais lui-même. Ces blocs ne sont plus dans l'onglet des elfes.
@@ -1719,7 +1711,6 @@ Après trois essais, versions validées (générées par `outils/grand_nord/fabr
   effets d'armures et de robe, pomme macabre, potion playa, autres rochers médicaux.
 - **Elfes** : confirmé, ils n'apparaissent plus dans le monde normal depuis la PR #164.
 - **Minuteurs MCreator** : vérifié, il n'en reste plus (les 22 derniers sont passés sur `Differe` le 19 décembre).
-
 ## Vampires (lot 1) : la cour d'Arkhangrad
 
 - **7 nobles vampires** du roman de Brunelia, modelés d'après leurs portraits, aux tailles de leur fiche : **Sanguina** (Reine des Vampires et Régente), **Maximilien de Bloodworth** (chambellan), **Duchesse Vermilia Noctivagant** (Arts obscurs), **Lyssandra Voilesang** (Rituels et Sacrifices), **Comte Mordred Noir-de-Nocturn** (Finances sombres), **Comtesse Ravena Mortefaille**, **Lady Lilispera** (diplomate, avec son ombrelle). Yeux lumineux, robes et capes en cloche.
@@ -1805,7 +1796,6 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 
 - En attitude **Autonome**, elle peut s'éloigner jusqu'à **60 blocs** de toi (avant 20) : elle cherche du travail
   autour d'elle, ramasse le butin et chasse dans cette zone. Au-delà, elle revient (et se téléporte au-delà de 72 blocs).
-
 ## Murets des blocs des peuples sans texture (21 décembre)
 - Les 4 murets (briques naines, roche de nid, briques de neige, grès des dunes) s'affichaient sans texture : leur
   fichier d'état utilisait les noms de Minecraft 1.17 (`north_wall`) au lieu de ceux de la 1.16 (`north`). Corrigé dans
@@ -1832,7 +1822,6 @@ planche envoyée (chaque case réduite en 16×16). Ils se fabriquent avec des ma
 - Le bébé pingouin n'apparaît plus : plus d'apparition naturelle, son œuf n'est plus dans l'onglet créatures, et les
   œufs de pingouin font maintenant éclore un **pingouin adulte**. La créature reste déclarée dans le code pour ne pas
   abîmer les mondes existants, ce qui permet de la remettre facilement si besoin.
-
 ## Cercle des offrandes : nouvelle pierre sculptée (retour du 21 décembre)
 
 - La pierre sculptée du cercle éveillé (à la place des briques sculptées) n'a plus la tache sombre du nœud : c'est un panneau de pierre claire sculpté d'une **fougère elfique en relief**, avec un cadre à biseau, quatre clous d'or vieilli et un peu de mousse. Les cercles déjà construits prennent la nouvelle texture tout seuls.
@@ -1941,7 +1930,6 @@ des dragons. Modèles et animations : `outils/serpents/`, code : paquet `serpent
   morceau de celle d'un suivant ; Parjure 20 %.
 - **Armure du guerrier nécromancien** : nouveau modèle d'os et d'or, âmes vertes lumineuses. Même protection.
 - Tout est écrit par `python3 outils/chevaliers/fabriquer.py`.
-
 ## Vampires (lot 2) : une cour plus sombre, ses espions et ses montures
 
 - **Les 7 nobles enrichis**, dans un style plus « hard fantasy » : Sanguina porte un sceptre et des épaulières à pointes, Lyssandra une dague rituelle, Vermilia un grimoire qui flotte, Maximilien sa chaîne de chambellan et une rapière, Mordred sa bourse et sa chaîne de montre, Ravena des chauves-souris brodées sur la cape, Lilispera un éventail. Broderies en rinceaux, armures filigranées, runes qui luisent.
@@ -2412,15 +2400,6 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **La relève du marchand** : s'il meurt, le fennec le plus proche (64 blocs) devient marchand et garde ses bêtes et ses prix.
   S'il ne reste personne, ses bêtes tombent au sol dans leurs cages, pendant un jour de jeu.
 - **Clan déjà sans marchand** : dès qu'un trappeur a une bête à vendre, un autre fennec du clan devient marchand.
-
-## Lags dans la neige (23 décembre)
-
-- **Dessin des créatures allégé** : leurs parties lumineuses faisaient redessiner toute la bête une deuxième fois. Seuls les morceaux qui
-  brillent le sont maintenant, et de loin les détails trop petits pour se voir sont sautés. Vaut pour toutes les créatures GeckoLib du mod.
-- **Moins d'hostiles à la fois** dans Arcanum Mortem : 45 autour du joueur au lieu de 70, et 12 au plus de la même espèce (il y avait plus de
-  40 pingouins d'un coup dans la neige).
-- Loups à corne, vautours et Apz sauvages disparaissent quand on est loin, comme les autres. Ceux du joueur restent.
-
 ## Vampires (lot 4) : la nouvelle cour d'Arkhangrad, à comparer
 Les 9 nobles existent maintenant en **deux versions**, pour que tu puisses comparer en jeu. L'ancienne ne change pas.
 La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », avec « (nouvelle version) » dans le nom.
@@ -2438,3 +2417,11 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   - Ravena, *Nuée* : les chauves-souris aveuglent et mordent, puis elle reparaît dans le dos de sa cible.
   - Lilispera, *Charme* : tous les monstres à 10 blocs oublient le combat ; son ombrelle arrête 7 flèches sur 10.
   - Vladislav et Varlock gardent leurs pouvoirs, mais frappent plus fort et ont plus de vie.
+
+## Lags dans la neige (23 décembre)
+
+- **Dessin des créatures allégé** : leurs parties lumineuses faisaient redessiner toute la bête une deuxième fois. Seuls les morceaux qui
+  brillent le sont maintenant, et de loin les détails trop petits pour se voir sont sautés. Vaut pour toutes les créatures GeckoLib du mod.
+- **Moins d'hostiles à la fois** dans Arcanum Mortem : 45 autour du joueur au lieu de 70, et 12 au plus de la même espèce (il y avait plus de
+  40 pingouins d'un coup dans la neige).
+- Loups à corne, vautours et Apz sauvages disparaissent quand on est loin, comme les autres. Ceux du joueur restent.
