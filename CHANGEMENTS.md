@@ -2357,7 +2357,7 @@ La nouvelle a ses œufs juste après dans l'onglet « Cour d'Arkhangrad », avec
 - **Plus grands**, à la taille des seigneurs vampires : 2,3 à 2,6 blocs, et Sanguina 3 blocs.
 - **Robes et capes refaites** : velours, brocart, capes doublées avec un galon, dentelle, hauts cols. Couleurs de la cour :
   argent, blanc, violet et cramoisi, des gants au lieu de griffes, et le croissant d'argent comme emblème.
-- L'ombrelle de Lilispera est plus petite que sur la planche.
+- L'ombrelle de Lilispera est plus grande que sur la planche : une vraie ombrelle au-dessus de sa tête.
 - **Nouveaux pouvoirs** :
   - Sanguina, *Décret royal* : les ennemis à 8 blocs sont ralentis et affaiblis, la cour prend Force et Régénération, et deux gardes
     de la Légion des Ombres arrivent (squelettes en cotte de mailles, 30 secondes, ils ne laissent rien tomber).

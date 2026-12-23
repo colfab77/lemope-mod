@@ -218,14 +218,14 @@ def lilispera():
     drape(a, 'cape', 40, 320, 10, 4.0, 28, 7.0, 19.5, 'cape', 1.2)
     # ombrelle ouverte, posee sur l'epaule
     x, A = -e, 'arme'
-    a.bloc(A, (x, 19.0, -0.4), (0.5, 16, 0.5), 'bois_s')
+    a.bloc(A, (x, 25.0, -0.4), (0.6, 28, 0.6), 'bois_s')
     a.bloc(A, (x, 11.4, -0.4), (0.9, 1.2, 0.9), 'or')
-    o = [x, 28.6, -0.4]
-    pts = [[x + math.sin(math.radians(g)) * 5.8, 26.0, -0.4 + math.cos(math.radians(g)) * 5.8] for g in range(0, 360, 45)]
+    o = [x, 42.0, -0.4]
+    pts = [[x + math.sin(math.radians(g)) * 10.0, 38.4, -0.4 + math.cos(math.radians(g)) * 10.0] for g in range(0, 360, 30)]
     for q, z in zip(pts, pts[1:] + pts[:1]):
         a.toile(A, [o, q, entre(entre(q, z, 0.5), o, 0.08), z], 'ombrelle', veines=o, libre=(1, 2))
         a.membre(A, [o, q], [(0.25, 0.25), (0.2, 0.2)], 'or')
-    a.bloc(A, (x, 29.1, -0.4), (0.6, 1.2, 0.6), 'or')
+    a.bloc(A, (x, 42.6, -0.4), (0.7, 1.4, 0.7), 'or')
     return a.m
 
 
