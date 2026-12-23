@@ -18,7 +18,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 
 /** Rendu du ver des sables : 4 peaux + lueurs, mis a l'echelle de sa taille (jeune, adulte, ancien). */
 @OnlyIn(Dist.CLIENT)
-public class VerRendu extends GeoEntityRenderer<VerDesSables> {
+public class VerRendu extends GeoEntityRenderer<VerDesSables> implements net.mcreator.lemopemod.client.RenduLeger<VerDesSables> {
 	static final ResourceLocation GEO = new ResourceLocation("lemopemodv2", "geo/ver_des_sables.geo.json");
 	static final ResourceLocation ANIM = new ResourceLocation("lemopemodv2", "animations/ver_des_sables.animation.json");
 	static final ResourceLocation[] TEX = new ResourceLocation[4], LUEUR = new ResourceLocation[4];
@@ -85,7 +85,7 @@ public class VerRendu extends GeoEntityRenderer<VerDesSables> {
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, VerDesSables e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(LUEUR[e.getPeau()]);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(LUEUR[e.getPeau()]);
 			this.getRenderer().render(this.getEntityModel().getModel(GEO), e, partialTicks, type, stack, buffer, buffer.getBuffer(type), 15728640,
 					OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

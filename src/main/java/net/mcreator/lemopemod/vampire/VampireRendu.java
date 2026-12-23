@@ -27,7 +27,7 @@ import java.util.List;
 
 /** Rendu des nobles vampires : un modele et une texture par noble, plus un calque lumineux (yeux, rubis). */
 @OnlyIn(Dist.CLIENT)
-public class VampireRendu extends GeoEntityRenderer<VampireNoble> {
+public class VampireRendu extends GeoEntityRenderer<VampireNoble> implements net.mcreator.lemopemod.client.RenduLeger<VampireNoble> {
 	private final Modele modele;
 
 	public VampireRendu(EntityRendererManager manager, String nom, float ombre) {
@@ -103,7 +103,7 @@ public class VampireRendu extends GeoEntityRenderer<VampireNoble> {
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, VampireNoble e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.modele.lueur);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.modele.lueur);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,
 					buffer.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

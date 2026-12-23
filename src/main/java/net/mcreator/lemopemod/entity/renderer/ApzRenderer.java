@@ -21,7 +21,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class ApzRenderer extends GeoEntityRenderer<ApzEntity.CustomEntity> {
+public class ApzRenderer extends GeoEntityRenderer<ApzEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<ApzEntity.CustomEntity> {
     @Override
     public ResourceLocation getEntityTexture(ApzEntity.CustomEntity entity) {
         return new ResourceLocation("lemopemodv2","textures/entities/" + ((entity.getPersistentData().getString("Papillon"))) + ".png");

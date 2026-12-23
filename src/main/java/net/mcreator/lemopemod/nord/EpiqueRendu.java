@@ -43,7 +43,7 @@ import java.util.List;
  * Le suffixe choisit une variante du modele (l'escargot : nu, selle, selle et coffre).
  */
 @OnlyIn(Dist.CLIENT)
-public class EpiqueRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
+public class EpiqueRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> implements net.mcreator.lemopemod.client.RenduLeger<T> {
 	private final Modele<T> modele;
 
 	public EpiqueRendu(EntityRendererManager manager, String nom, float ombre, float regard, Function<T, String> suffixe) {
@@ -140,7 +140,7 @@ public class EpiqueRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, T e, float limbSwing, float limbSwingAmount, float partialTicks,
 				float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.modele.lueur(e));
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.modele.lueur(e));
 			rendu.render(rendu.modele.getModel(rendu.modele.getModelLocation(e)), e, partialTicks, type, stack, buffer, buffer.getBuffer(type),
 					15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

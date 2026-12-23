@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class OeufpapillonRenderer extends GeoEntityRenderer<OeufpapillonEntity.CustomEntity> {
+public class OeufpapillonRenderer extends GeoEntityRenderer<OeufpapillonEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<OeufpapillonEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(OeufpapillonEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_oeuf_papillon.png");
@@ -40,7 +40,7 @@ public class OeufpapillonRenderer extends GeoEntityRenderer<OeufpapillonEntity.C
 	@Override
 	public RenderType getRenderType(OeufpapillonEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

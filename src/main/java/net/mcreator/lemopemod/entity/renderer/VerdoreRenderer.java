@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class VerdoreRenderer extends GeoEntityRenderer<VerdoreEntity.CustomEntity> {
+public class VerdoreRenderer extends GeoEntityRenderer<VerdoreEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<VerdoreEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(VerdoreEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_verdore.png");
@@ -40,7 +40,7 @@ public class VerdoreRenderer extends GeoEntityRenderer<VerdoreEntity.CustomEntit
 	@Override
 	public RenderType getRenderType(VerdoreEntity.CustomEntity animatable, float partialTicks, MatrixStack stack, IRenderTypeBuffer renderTypeBuffer,
 			IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

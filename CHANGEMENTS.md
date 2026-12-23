@@ -2385,3 +2385,11 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **La relève du marchand** : s'il meurt, le fennec le plus proche (64 blocs) devient marchand et garde ses bêtes et ses prix.
   S'il ne reste personne, ses bêtes tombent au sol dans leurs cages, pendant un jour de jeu.
 - **Clan déjà sans marchand** : dès qu'un trappeur a une bête à vendre, un autre fennec du clan devient marchand.
+
+## Lags dans la neige (23 décembre)
+
+- **Dessin des créatures allégé** : leurs parties lumineuses faisaient redessiner toute la bête une deuxième fois. Seuls les morceaux qui
+  brillent le sont maintenant, et de loin les détails trop petits pour se voir sont sautés. Vaut pour toutes les créatures GeckoLib du mod.
+- **Moins d'hostiles à la fois** dans Arcanum Mortem : 45 autour du joueur au lieu de 70, et 12 au plus de la même espèce (il y avait plus de
+  40 pingouins d'un coup dans la neige).
+- Loups à corne, vautours et Apz sauvages disparaissent quand on est loin, comme les autres. Ceux du joueur restent.

@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class CharWylkromsRenderer extends GeoEntityRenderer<CharWylkromsEntity.CustomEntity> {
+public class CharWylkromsRenderer extends GeoEntityRenderer<CharWylkromsEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<CharWylkromsEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(CharWylkromsEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_char_wylkroms.png");
@@ -40,7 +40,7 @@ public class CharWylkromsRenderer extends GeoEntityRenderer<CharWylkromsEntity.C
 	@Override
 	public RenderType getRenderType(CharWylkromsEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

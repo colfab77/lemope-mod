@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class CoffreentitesquelettiqueRenderer extends GeoEntityRenderer<CoffreentitesquelettiqueEntity.CustomEntity> {
+public class CoffreentitesquelettiqueRenderer extends GeoEntityRenderer<CoffreentitesquelettiqueEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<CoffreentitesquelettiqueEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(CoffreentitesquelettiqueEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_chest_invocation.png");
@@ -41,7 +41,7 @@ public class CoffreentitesquelettiqueRenderer extends GeoEntityRenderer<Coffreen
 	@Override
 	public RenderType getRenderType(CoffreentitesquelettiqueEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

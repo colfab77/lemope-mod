@@ -20,7 +20,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 
 /** Rendu du Yack : modele avec toison ou tondu ; le petit est le meme modele en plus petit. */
 @OnlyIn(Dist.CLIENT)
-public class YackRendu extends GeoEntityRenderer<YackEntity> {
+public class YackRendu extends GeoEntityRenderer<YackEntity> implements net.mcreator.lemopemod.client.RenduLeger<YackEntity> {
 	public YackRendu(EntityRendererManager manager) {
 		super(manager, new Modele());
 		this.shadowSize = 1.1F;

@@ -32,7 +32,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
  * Hors combat les rapieres sont au fourreau ; en combat elles passent en main. Hors service, plus aucune lueur.
  */
 @OnlyIn(Dist.CLIENT)
-public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
+public class AetheriaRendu extends GeoEntityRenderer<Aetheria> implements net.mcreator.lemopemod.client.RenduLeger<Aetheria> {
 	private static final ResourceLocation[] TEXTURES = new ResourceLocation[3];
 	private static final ResourceLocation[] LUEURS = new ResourceLocation[3];
 	private static final String[] ARMURE = {"armure_torse", "armure_bras_l", "armure_bras_r", "armure_avbras_l", "armure_avbras_r",
@@ -135,7 +135,7 @@ public class AetheriaRendu extends GeoEntityRenderer<Aetheria> {
 				float ageInTicks, float netHeadYaw, float headPitch) {
 			if (e.inerte() || e.enVoyage())
 				return;
-			RenderType type = RenderType.getEyes(LUEURS[texture(e)]);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(LUEURS[texture(e)]);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,
 					buffer.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

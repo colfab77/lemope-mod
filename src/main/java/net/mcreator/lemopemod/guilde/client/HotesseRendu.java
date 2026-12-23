@@ -26,7 +26,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
  * La tete suit le regard ; l'os 'arme' (main droite) est vide et cache.
  */
 @OnlyIn(Dist.CLIENT)
-public class HotesseRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
+public class HotesseRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> implements net.mcreator.lemopemod.client.RenduLeger<T> {
 	private final ResourceLocation texture;
 
 	public HotesseRendu(EntityRendererManager manager, String nom) {

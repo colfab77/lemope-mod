@@ -29,7 +29,7 @@ import java.util.List;
 
 /** Rendu des Grues de lumiere : une texture par plumage + calque lumineux (yeux, gemmes, halos). */
 @OnlyIn(Dist.CLIENT)
-public class GrueRendu extends GeoEntityRenderer<RatTribuEntity> {
+public class GrueRendu extends GeoEntityRenderer<RatTribuEntity> implements net.mcreator.lemopemod.client.RenduLeger<RatTribuEntity> {
 	private final ResourceLocation lueur;
 	private final Modele modele;
 
@@ -108,7 +108,7 @@ public class GrueRendu extends GeoEntityRenderer<RatTribuEntity> {
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, RatTribuEntity e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.lueur);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.lueur);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,
 					buffer.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

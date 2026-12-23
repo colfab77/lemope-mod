@@ -16,6 +16,8 @@ import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.client.RenduLeger;
+
 import java.util.TreeMap;
 import java.util.Map;
 
@@ -31,7 +33,7 @@ public final class EssaiLag {
 	private static final String[] BIOMES = {"sanctuaire_verdoyant", "les_dunes_sans_fin", "froidhiver", "montblizard", "valleedu_blizzard", "givrelame"};
 	private static final int DUREE = 2400, NUIT = 1500;
 	private static int tic = -100, images;
-	private static long debut;
+	private static long debut, cubes;
 
 	@SubscribeEvent
 	public static void onImage(TickEvent.RenderTickEvent e) {
@@ -50,6 +52,8 @@ public final class EssaiLag {
 		tic++;
 		if (tic == -90) {
 			mc.gameSettings.renderDistanceChunks = 10;
+			mc.gameSettings.framerateLimit = 260;
+			mc.getMainWindow().setFramerateLimit(260);
 			for (String c : new String[]{"gamerule sendCommandFeedback false", "gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "difficulty normal",
 					"gamemode creative @a", "weather clear"})
 				EssaiVisuel.cmd(s, c);
@@ -79,6 +83,20 @@ public final class EssaiLag {
 			double ips = images / ((System.nanoTime() - debut) / 1e9);
 			EssaiVisuel.cmd(s, "debug stop");
 			s.execute(() -> noter(s, quand, ips));
+		}
+		// le meme endroit, vu dans quatre directions, sans puis avec le dessin allege
+		if (t >= NUIT + 100 && t < NUIT + 420) {
+			int k = (t - NUIT - 100) % 80, sens = (t - NUIT - 100) / 80;
+			mc.player.rotationYaw = sens * 90;
+			if (k == 0 || k == 40) {
+				RenduLeger.Etat.actif = k == 40;
+				images = 0;
+				cubes = RenduLeger.Etat.dessines;
+				debut = System.nanoTime();
+			}
+			if (k == 39 || k == 79)
+				EssaiVisuel.log(String.format(java.util.Locale.ROOT, "LAG %s vers %d, dessin %s : %.1f images/s, %d cubes par image", biome, sens * 90,
+						k == 79 ? "allege" : "complet", images / ((System.nanoTime() - debut) / 1e9), (RenduLeger.Etat.dessines - cubes) / Math.max(1, images)));
 		}
 		if (t == DUREE - 60)
 			EssaiVisuel.capture(mc, "lag_" + biome + "_a");

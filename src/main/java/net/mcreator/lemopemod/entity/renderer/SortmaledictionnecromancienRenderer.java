@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class SortmaledictionnecromancienRenderer extends GeoEntityRenderer<SortmaledictionnecromancienEntity.CustomEntity> {
+public class SortmaledictionnecromancienRenderer extends GeoEntityRenderer<SortmaledictionnecromancienEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<SortmaledictionnecromancienEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(SortmaledictionnecromancienEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_sort_necromancien.png");

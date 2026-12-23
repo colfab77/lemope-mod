@@ -24,7 +24,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 
 /** Rendu du Dragon Squelette Royal : sert au boss (taille 1) et a la monture (taille selon l'age). */
 @OnlyIn(Dist.CLIENT)
-public class DragonsqueletteroyalRenderer<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
+public class DragonsqueletteroyalRenderer<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> implements net.mcreator.lemopemod.client.RenduLeger<T> {
 	public static final ResourceLocation TEXTURE = new ResourceLocation("lemopemodv2", "textures/entities/dragon_squelette_royal.png");
 	public static final ResourceLocation LUEUR = new ResourceLocation("lemopemodv2", "textures/entities/dragon_squelette_royal_glow.png");
 	/** Le boss : os jaunis et ames rouges, pour ne pas le confondre avec ton dragon. */
@@ -84,7 +84,7 @@ public class DragonsqueletteroyalRenderer<T extends LivingEntity & IAnimatable> 
 		@Override
 		public void render(MatrixStack matrixStackIn, IRenderTypeBuffer bufferIn, int packedLightIn, T entity, float limbSwing,
 				float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(this.texture);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(this.texture);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(entity)), entity, partialTicks, type,
 					matrixStackIn, bufferIn, bufferIn.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

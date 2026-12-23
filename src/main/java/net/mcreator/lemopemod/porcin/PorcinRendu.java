@@ -33,7 +33,7 @@ import java.util.List;
  * calque lumineux (yeux de braise, cristaux de givre). Les betes passent par le rendu des montures (selle, coffres).
  */
 @OnlyIn(Dist.CLIENT)
-public class PorcinRendu extends GeoEntityRenderer<RatTribuEntity> {
+public class PorcinRendu extends GeoEntityRenderer<RatTribuEntity> implements net.mcreator.lemopemod.client.RenduLeger<RatTribuEntity> {
 	private final Modele modele;
 
 	public PorcinRendu(EntityRendererManager manager, String nom, float ombre) {
@@ -119,7 +119,7 @@ public class PorcinRendu extends GeoEntityRenderer<RatTribuEntity> {
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, RatTribuEntity e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.modele.lueurs[config(e)]);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.modele.lueurs[config(e)]);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,
 					buffer.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

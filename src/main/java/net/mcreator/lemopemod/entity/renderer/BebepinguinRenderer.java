@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class BebepinguinRenderer extends GeoEntityRenderer<BebepinguinEntity.CustomEntity> {
+public class BebepinguinRenderer extends GeoEntityRenderer<BebepinguinEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<BebepinguinEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(BebepinguinEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_bebe_pinguin.png");
@@ -40,7 +40,7 @@ public class BebepinguinRenderer extends GeoEntityRenderer<BebepinguinEntity.Cus
 	@Override
 	public RenderType getRenderType(BebepinguinEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

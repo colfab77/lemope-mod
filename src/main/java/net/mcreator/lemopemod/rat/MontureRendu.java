@@ -39,7 +39,7 @@ import java.util.List;
  * Modeles faits par outils/belbe/fabriquer.py.
  */
 @OnlyIn(Dist.CLIENT)
-public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
+public class MontureRendu extends GeoEntityRenderer<MontureTribu> implements net.mcreator.lemopemod.client.RenduLeger<MontureTribu> {
 	private final Modele modele;
 
 	public MontureRendu(EntityRendererManager manager, String dossier, String nom, int pelages, float ombre) {
@@ -151,7 +151,7 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> {
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, MontureTribu e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.modele.lueurs[rendu.modele.indice(e)]);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.modele.lueurs[rendu.modele.indice(e)]);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,
 					buffer.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

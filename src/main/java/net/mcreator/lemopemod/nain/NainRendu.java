@@ -29,7 +29,7 @@ import java.util.List;
 
 /** Rendu des nains : une texture par pelage + calque lumineux (runes, braises, lanterne, gemmes). */
 @OnlyIn(Dist.CLIENT)
-public class NainRendu extends GeoEntityRenderer<RatTribuEntity> {
+public class NainRendu extends GeoEntityRenderer<RatTribuEntity> implements net.mcreator.lemopemod.client.RenduLeger<RatTribuEntity> {
 	private final ResourceLocation lueur;
 	private final Modele modele;
 
@@ -108,7 +108,7 @@ public class NainRendu extends GeoEntityRenderer<RatTribuEntity> {
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, RatTribuEntity e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.lueur);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.lueur);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, stack, buffer,
 					buffer.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class VagabonsqueletteRenderer extends GeoEntityRenderer<VagabonsqueletteEntity.CustomEntity> {
+public class VagabonsqueletteRenderer extends GeoEntityRenderer<VagabonsqueletteEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<VagabonsqueletteEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(VagabonsqueletteEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_vagabon_squelette.png");
@@ -40,7 +40,7 @@ public class VagabonsqueletteRenderer extends GeoEntityRenderer<Vagabonsquelette
 	@Override
 	public RenderType getRenderType(VagabonsqueletteEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

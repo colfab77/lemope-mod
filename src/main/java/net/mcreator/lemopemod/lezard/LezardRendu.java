@@ -34,7 +34,7 @@ import java.util.List;
 
 /** Rendu des hommes-lezards, de l'hydre, des gobelins et des pandas : une texture et une lueur par robe, la tete suit le regard. */
 @OnlyIn(Dist.CLIENT)
-public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
+public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> implements net.mcreator.lemopemod.client.RenduLeger<T> {
 	private final Modele<T> modele;
 
 	public LezardRendu(EntityRendererManager manager, String nom, String anim, int robes, ToIntFunction<T> robe, float ombre, String... regard) {
@@ -146,7 +146,7 @@ public class LezardRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, T e, float limbSwing, float limbSwingAmount, float partialTicks,
 				float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(this.rendu.modele.lueurs[this.rendu.modele.indice(e)]);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(this.rendu.modele.lueurs[this.rendu.modele.indice(e)]);
 			this.rendu.render(this.rendu.modele.getModel(this.rendu.modele.getModelLocation(e)), e, partialTicks, type, stack, buffer, buffer.getBuffer(type),
 					15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

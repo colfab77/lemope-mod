@@ -25,7 +25,7 @@ import java.util.List;
 
 /** Rendu des chevaliers corrompus (outils/chevaliers/fabriquer.py) : un modele par chevalier et un calque lumineux. */
 @OnlyIn(Dist.CLIENT)
-public class ChevalierRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
+public class ChevalierRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> implements net.mcreator.lemopemod.client.RenduLeger<T> {
 	private final Modele<T> modele;
 
 	public ChevalierRendu(EntityRendererManager manager, String nom, float ombre) {
@@ -107,7 +107,7 @@ public class ChevalierRendu<T extends LivingEntity & IAnimatable> extends GeoEnt
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, T e, float limbSwing, float limbSwingAmount, float partialTicks,
 				float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.modele.lueur);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.modele.lueur);
 			rendu.render(rendu.modele.getModel(rendu.modele.getModelLocation(e)), e, partialTicks, type, stack, buffer, buffer.getBuffer(type), 15728640,
 					OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}
