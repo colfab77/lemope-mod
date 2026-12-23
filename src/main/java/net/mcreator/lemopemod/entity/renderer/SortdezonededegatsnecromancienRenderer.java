@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class SortdezonededegatsnecromancienRenderer extends GeoEntityRenderer<SortdezonededegatsnecromancienEntity.CustomEntity> {
+public class SortdezonededegatsnecromancienRenderer extends GeoEntityRenderer<SortdezonededegatsnecromancienEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<SortdezonededegatsnecromancienEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(SortdezonededegatsnecromancienEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_sort_degat.png");

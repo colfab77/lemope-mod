@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class CharsquelettiqueRenderer extends GeoEntityRenderer<CharsquelettiqueEntity.CustomEntity> {
+public class CharsquelettiqueRenderer extends GeoEntityRenderer<CharsquelettiqueEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<CharsquelettiqueEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(CharsquelettiqueEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_char_squelettique.png");
@@ -40,7 +40,7 @@ public class CharsquelettiqueRenderer extends GeoEntityRenderer<Charsquelettique
 	@Override
 	public RenderType getRenderType(CharsquelettiqueEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

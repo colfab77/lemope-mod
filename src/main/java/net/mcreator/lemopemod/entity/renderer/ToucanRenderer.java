@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class ToucanRenderer extends GeoEntityRenderer<ToucanEntity.CustomEntity> {
+public class ToucanRenderer extends GeoEntityRenderer<ToucanEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<ToucanEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(ToucanEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_toucan.png");
@@ -40,7 +40,7 @@ public class ToucanRenderer extends GeoEntityRenderer<ToucanEntity.CustomEntity>
 	@Override
 	public RenderType getRenderType(ToucanEntity.CustomEntity animatable, float partialTicks, MatrixStack stack, IRenderTypeBuffer renderTypeBuffer,
 			IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

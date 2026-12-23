@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class ZoneemprisonementnecromancienRenderer extends GeoEntityRenderer<ZoneemprisonementnecromancienEntity.CustomEntity> {
+public class ZoneemprisonementnecromancienRenderer extends GeoEntityRenderer<ZoneemprisonementnecromancienEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<ZoneemprisonementnecromancienEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(ZoneemprisonementnecromancienEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_sort_emprisonement.png");

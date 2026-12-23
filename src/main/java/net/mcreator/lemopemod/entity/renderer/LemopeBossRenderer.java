@@ -21,7 +21,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 
 /** Rendu des nouveaux boss squelettes : texture + calque lumineux (yeux, braises, rubis). */
 @OnlyIn(Dist.CLIENT)
-public class LemopeBossRenderer<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
+public class LemopeBossRenderer<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> implements net.mcreator.lemopemod.client.RenduLeger<T> {
 	private final ResourceLocation texture, lueur;
 
 	public LemopeBossRenderer(EntityRendererManager renderManager, String nom, float ombre) {
@@ -64,7 +64,7 @@ public class LemopeBossRenderer<T extends LivingEntity & IAnimatable> extends Ge
 		@Override
 		public void render(MatrixStack matrixStackIn, IRenderTypeBuffer bufferIn, int packedLightIn, T entity, float limbSwing,
 				float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.getLueur(entity));
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.getLueur(entity));
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(entity)), entity, partialTicks, type,
 					matrixStackIn, bufferIn, bufferIn.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

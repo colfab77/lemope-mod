@@ -27,7 +27,7 @@ import software.bernie.geckolib3.renderers.geo.GeoLayerRenderer;
 
 /** Rendu commun du clan de Noel : un modele par creature, une texture (teintes des lutins) et un calque lumineux. */
 @OnlyIn(Dist.CLIENT)
-public class NoelRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> {
+public class NoelRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRenderer<T> implements net.mcreator.lemopemod.client.RenduLeger<T> {
 	private final Modele<T> modele;
 
 	public NoelRendu(EntityRendererManager manager, String nom, String animation, Function<T, String> texture, float ombre) {
@@ -118,7 +118,7 @@ public class NoelRendu<T extends LivingEntity & IAnimatable> extends GeoEntityRe
 		@Override
 		public void render(MatrixStack stack, IRenderTypeBuffer buffer, int light, T e, float limbSwing, float limbSwingAmount, float partialTicks,
 				float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(rendu.modele.lueur(e));
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(rendu.modele.lueur(e));
 			rendu.render(rendu.modele.getModel(rendu.modele.getModelLocation(e)), e, partialTicks, type, stack, buffer, buffer.getBuffer(type), 15728640,
 					OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

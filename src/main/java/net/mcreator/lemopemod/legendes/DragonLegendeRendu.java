@@ -148,7 +148,7 @@ public class DragonLegendeRendu {
 	}
 
 	@OnlyIn(Dist.CLIENT)
-	public static class Rendu<T extends DragonLegendaire> extends GeoEntityRenderer<T> {
+	public static class Rendu<T extends DragonLegendaire> extends GeoEntityRenderer<T> implements net.mcreator.lemopemod.client.RenduLeger<T> {
 		private final ResourceLocation[] textures;
 		private final float ombre, echelle;
 
@@ -245,7 +245,7 @@ public class DragonLegendeRendu {
 		@Override
 		public void render(MatrixStack ms, IRenderTypeBuffer buffers, int light, T e, float limbSwing, float limbSwingAmount, float partialTicks,
 				float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(this.textures[Math.floorMod(e.getPelage(), this.textures.length)]);
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(this.textures[Math.floorMod(e.getPelage(), this.textures.length)]);
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, ms, buffers,
 					buffers.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class ArachnobulbeRenderer extends GeoEntityRenderer<ArachnobulbeEntity.CustomEntity> {
+public class ArachnobulbeRenderer extends GeoEntityRenderer<ArachnobulbeEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<ArachnobulbeEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(ArachnobulbeEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_arachnobulbe.png");
@@ -40,7 +40,7 @@ public class ArachnobulbeRenderer extends GeoEntityRenderer<ArachnobulbeEntity.C
 	@Override
 	public RenderType getRenderType(ArachnobulbeEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

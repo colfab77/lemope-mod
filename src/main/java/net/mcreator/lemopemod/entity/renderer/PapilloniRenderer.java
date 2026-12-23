@@ -23,7 +23,7 @@ import net.minecraft.entity.Entity;
 
 
 @OnlyIn(Dist.CLIENT)
-public class PapilloniRenderer extends GeoEntityRenderer<PapilloniEntity.CustomEntity> {
+public class PapilloniRenderer extends GeoEntityRenderer<PapilloniEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<PapilloniEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(PapilloniEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/" + (new StringTextComponent((entity.getPersistentData().getString("Papillon"))) + ".png"));

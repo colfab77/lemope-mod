@@ -47,7 +47,7 @@ public class OeufDragonRendu {
 	}
 
 	@OnlyIn(Dist.CLIENT)
-	public static class Rendu extends GeoEntityRenderer<OeufDragonEntite> {
+	public static class Rendu extends GeoEntityRenderer<OeufDragonEntite> implements net.mcreator.lemopemod.client.RenduLeger<OeufDragonEntite> {
 		public Rendu(EntityRendererManager m) {
 			super(m, new Modele());
 			this.shadowSize = 0.3F;

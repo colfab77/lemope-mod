@@ -150,6 +150,12 @@ public class VautourEntity extends Lemopemodv2ModElements.ModElement {
 			this.navigator = new FlyingPathNavigator(this, this.world);
 		}
 
+		/** Les sauvages s'en vont quand on est loin (sinon ils s'accumulent) ; ceux du joueur restent. */
+		@Override
+		public boolean canDespawn(double distance) {
+			return !this.isTamed() && !this.isBeingRidden() && !this.getLeashed() && distance > 96 * 96;
+		}
+
 		@Override
 		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
 			return net.mcreator.lemopemod.outils.Cadrage.large(this);

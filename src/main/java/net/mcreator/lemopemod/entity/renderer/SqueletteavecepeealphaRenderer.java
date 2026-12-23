@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class SqueletteavecepeealphaRenderer extends GeoEntityRenderer<SqueletteavecepeealphaEntity.CustomEntity> {
+public class SqueletteavecepeealphaRenderer extends GeoEntityRenderer<SqueletteavecepeealphaEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<SqueletteavecepeealphaEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(SqueletteavecepeealphaEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_mini_squelette_2_epee.png");
@@ -41,7 +41,7 @@ public class SqueletteavecepeealphaRenderer extends GeoEntityRenderer<Squelettea
 	@Override
 	public RenderType getRenderType(SqueletteavecepeealphaEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

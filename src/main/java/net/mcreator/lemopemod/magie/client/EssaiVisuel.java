@@ -178,6 +178,14 @@ public final class EssaiVisuel {
 			log("essai visuel du bestiaire");
 			return;
 		}
+		if ("lag".equals(liste)) {
+			// temps de calcul et creatures par biome
+			MinecraftForge.EVENT_BUS.register(EssaiLag.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des lags");
+			return;
+		}
 		if ("ocean".equals(liste)) {
 			// le lagon, les sirenes et le kraken
 			MinecraftForge.EVENT_BUS.register(EssaiOcean.class);

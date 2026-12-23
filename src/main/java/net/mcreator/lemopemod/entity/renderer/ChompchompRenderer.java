@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class ChompchompRenderer extends GeoEntityRenderer<ChompchompEntity.CustomEntity> {
+public class ChompchompRenderer extends GeoEntityRenderer<ChompchompEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<ChompchompEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(ChompchompEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_chompchomp.png");
@@ -40,7 +40,7 @@ public class ChompchompRenderer extends GeoEntityRenderer<ChompchompEntity.Custo
 	@Override
 	public RenderType getRenderType(ChompchompEntity.CustomEntity animatable, float partialTicks, MatrixStack stack,
 			IRenderTypeBuffer renderTypeBuffer, IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

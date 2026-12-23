@@ -2417,3 +2417,11 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   - Ravena, *Nuée* : les chauves-souris aveuglent et mordent, puis elle reparaît dans le dos de sa cible.
   - Lilispera, *Charme* : tous les monstres à 10 blocs oublient le combat ; son ombrelle arrête 7 flèches sur 10.
   - Vladislav et Varlock gardent leurs pouvoirs, mais frappent plus fort et ont plus de vie.
+
+## Lags dans la neige (23 décembre)
+
+- **Dessin des créatures allégé** : leurs parties lumineuses faisaient redessiner toute la bête une deuxième fois. Seuls les morceaux qui
+  brillent le sont maintenant, et de loin les détails trop petits pour se voir sont sautés. Vaut pour toutes les créatures GeckoLib du mod.
+- **Moins d'hostiles à la fois** dans Arcanum Mortem : 45 autour du joueur au lieu de 70, et 12 au plus de la même espèce (il y avait plus de
+  40 pingouins d'un coup dans la neige).
+- Loups à corne, vautours et Apz sauvages disparaissent quand on est loin, comme les autres. Ceux du joueur restent.

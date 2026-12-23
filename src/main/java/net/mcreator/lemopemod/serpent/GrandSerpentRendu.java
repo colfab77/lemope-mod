@@ -28,7 +28,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 
 /** Rendu des grands serpents : le cou et la tete suivent le regard, yeux et joyaux luisent dans le noir. */
 @OnlyIn(Dist.CLIENT)
-public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> {
+public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> implements net.mcreator.lemopemod.client.RenduLeger<GrandSerpentEntity> {
 	public GrandSerpentRendu(EntityRendererManager m, Espece e) {
 		super(m, new Modele(e));
 		this.shadowSize = e.largeur * 0.8F;
@@ -121,7 +121,7 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> {
 		@Override
 		public void render(MatrixStack ms, IRenderTypeBuffer buffers, int light, GrandSerpentEntity e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-			RenderType type = RenderType.getEyes(texture(e, "_glow"));
+			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(texture(e, "_glow"));
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, ms, buffers,
 					buffers.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		}

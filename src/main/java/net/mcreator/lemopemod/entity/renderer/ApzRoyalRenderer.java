@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class ApzRoyalRenderer extends GeoEntityRenderer<ApzRoyalEntity.CustomEntity> {
+public class ApzRoyalRenderer extends GeoEntityRenderer<ApzRoyalEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<ApzRoyalEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(ApzRoyalEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_apz_royal.png");
@@ -40,7 +40,7 @@ public class ApzRoyalRenderer extends GeoEntityRenderer<ApzRoyalEntity.CustomEnt
 	@Override
 	public RenderType getRenderType(ApzRoyalEntity.CustomEntity animatable, float partialTicks, MatrixStack stack, IRenderTypeBuffer renderTypeBuffer,
 			IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override

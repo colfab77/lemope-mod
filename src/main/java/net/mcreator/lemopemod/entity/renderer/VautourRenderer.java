@@ -19,7 +19,7 @@ import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
-public class VautourRenderer extends GeoEntityRenderer<VautourEntity.CustomEntity> {
+public class VautourRenderer extends GeoEntityRenderer<VautourEntity.CustomEntity> implements net.mcreator.lemopemod.client.RenduLeger<VautourEntity.CustomEntity> {
 	@Override
 	public ResourceLocation getEntityTexture(VautourEntity.CustomEntity entity) {
 		return new ResourceLocation("lemopemodv2:textures/entities/texture_vautour.png");
@@ -40,7 +40,7 @@ public class VautourRenderer extends GeoEntityRenderer<VautourEntity.CustomEntit
 	@Override
 	public RenderType getRenderType(VautourEntity.CustomEntity animatable, float partialTicks, MatrixStack stack, IRenderTypeBuffer renderTypeBuffer,
 			IVertexBuilder vertexBuilder, int packedLightIn, ResourceLocation textureLocation) {
-		return RenderType.getEntityTranslucent(getTextureLocation(animatable));
+		return RenderType.getEntityCutoutNoCull(getTextureLocation(animatable));
 	}
 
 	@Override
