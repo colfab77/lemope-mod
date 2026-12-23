@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       seulement:
-        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « meteo » = la pluie dans la dimension ; « puissance » = le point de depart et les degats des boss ; « terrain » = creer du terrain dans chaque biome de la dimension"
+        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « meteo » = la pluie dans la dimension ; « puissance » = le point de depart et les degats des boss, des lezards et des pandas ; « terrain » = creer du terrain dans chaque biome de la dimension"
         required: false
         default: ""
   push:
@@ -81,6 +81,21 @@ jobs:
                   cmd('kill @e[type=lemopemodv2:' + g + ']')
               time.sleep(3)
               cmd('kill @e[type=item]')
+              # la guerre des clans : la garnison (qui reste a vie) n'est pas chassee par les champignons, une bande errante se bat sans fondre
+              cmd('kill @e[type=minecraft:vindicator]')  # ceux de l'epreuve d'avant frappent tout le monde
+              time.sleep(2)
+              for i, (nbt, tag) in enumerate((('PersistenceRequired:1b,', 'garnison'), ('', 'bande'))):
+                  x = 66 + i * 62
+                  for g in ('soldat', 'soldat', 'rodeur', 'larbin', 'larbin', 'larbin'):
+                      cmd('summon lemopemodv2:gobelin_%s %d 200 295 {%sTags:["%s"]}' % (g, x + 6, nbt, tag))
+                  for g in ('trouffion', 'trouffion', 'trouffion', 'piquier'):
+                      cmd('summon lemopemodv2:champignon_%s %d 200 310 {Tags:["champi%d"]}' % (g, x + 6, i))
+              for k in range(6):
+                  time.sleep(5)
+                  for t in ('garnison', 'champi0', 'bande', 'champi1'):
+                      s.sendall(pkt(2, 2, 'execute if entity @e[tag=%s]' % t)); print('CLANS', (k + 1) * 5, 's', t, lire(s), flush=True)
+              for t in ('garnison', 'champi0', 'bande', 'champi1'):
+                  cmd('kill @e[tag=%s]' % t)
               # leur foret : on la cherche, on genere un carre de 16 x 16 troncons, et on compte la garnison des camps
               import re
               ou = 'execute in lemopemodv2:arcanum_mortem run '
@@ -185,6 +200,20 @@ jobs:
                   time.sleep(2)
                   cmd('data get entity @e[type=lemopemodv2:fenrir,limit=1] Health')
                   cmd('data get entity @e[tag=proie,limit=1] Health')
+              # lezards et pandas : un coup de 10 (magie) les entame peu, et leurs propres coups font mal
+              cmd('kill @e[type=lemopemodv2:fenrir]')
+              for g in ('lezard_jaguar', 'lezard_gardien', 'panda_lutteur', 'panda_sentinelle'):
+                  cmd('kill @e[tag=proie]')
+                  time.sleep(2)
+                  cmd('summon lemopemodv2:%s 78 200 82 {Tags:["essai"]}' % g)
+                  cmd('summon minecraft:vindicator 81 200 82 {Johnny:1b,PersistenceRequired:1b,Tags:["proie"],HandItems:[{id:"minecraft:iron_axe",Count:1b},{}],Attributes:[{Name:"minecraft:generic.max_health",Base:900}],Health:900f}')
+                  for k in range(5):
+                      time.sleep(3)
+                      vies = []
+                      for t in ('essai', 'proie'):
+                          s.sendall(pkt(2, 2, 'data get entity @e[tag=%s,limit=1] Health' % t)); vies.append(lire(s).split(': ')[-1])
+                      print('FORCE', g, 'vie', vies[0], '| proie', vies[1], flush=True)
+                  cmd('kill @e[tag=essai]')
           if os.environ.get('SEULEMENT') == 'puissance':
               puissance()
               cmd('stop')
