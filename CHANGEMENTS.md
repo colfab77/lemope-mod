@@ -2387,7 +2387,7 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Clan déjà sans marchand** : dès qu'un trappeur a une bête à vendre, un autre fennec du clan devient marchand.
 ## Vampires (lot 4) : la nouvelle cour d'Arkhangrad, à comparer
 Les 9 nobles existent maintenant en **deux versions**, pour que tu puisses comparer en jeu. L'ancienne ne change pas.
-La nouvelle a ses œufs juste après dans l'onglet « Cour d'Arkhangrad », avec « (nouvelle version) » dans le nom.
+La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », avec « (nouvelle version) » dans le nom.
 - **Plus grands**, à la taille des seigneurs vampires : 2,3 à 2,6 blocs, et Sanguina 3 blocs.
 - **Robes et capes refaites** : velours, brocart, capes doublées avec un galon, dentelle, hauts cols. Couleurs de la cour :
   argent, blanc, violet et cramoisi, des gants au lieu de griffes, et le croissant d'argent comme emblème.
