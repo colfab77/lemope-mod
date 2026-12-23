@@ -2351,6 +2351,21 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
   jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
 - **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.
 
+## Loup à corne, Abominotouffe, mini yétis (retour de test du 23 décembre)
+- **Loup à corne apprivoisé** : chaque clic droit, même le poisson qui l'apprivoisait, le couchait ou le relevait sans le dire ; couché, il ne
+  faisait plus rien. Il suit maintenant son maître, le défend, attaque sa cible et les monstres qui le visent. 80 PV, 10 de dégâts, soigné
+  par la viande et le poisson, et il guérit seul. Clic droit : couché ou debout, avec un message.
+- **Abominotouffe** : vrai animal d'élevage. La fleur de givre l'apprivoise ; donnée à deux adultes, un petit naît, déjà au joueur. Six
+  fleurs font grandir le petit. L'adulte se monte à main vide, saute haut et amortit les chutes. Tondu ou non, il garde son maître et son nom.
+- **Mini yétis** : agressifs de base.
+
+## Nouveau Yack de givre (23 décembre)
+- **Nouveau modèle** à la place de l'ancien yack, d'après l'image du propriétaire : énorme bosse d'épaules, tête basse de grand félin à sabres,
+  deux longues cornes de givre, griffes de givre, queue aussi longue que le corps. Version tondue et petit compris.
+- **Il bluffe** : si un joueur approche debout, il se dresse, montre les crocs et rugit, puis s'enfuit si on ne recule pas. Il ne mord jamais.
+  Accroupi, ou avec une fleur de givre, du blé ou une cisaille en main, on l'approche sans l'inquiéter. Les bêtes qui le chassent renoncent quand il rugit.
+- La tonte, la repousse et l'élevage n'ont pas changé. Les petits des grandes bêtes du Nord sont enfin dessinés plus petits que les adultes.
+
 ## Menu créatif rangé (23 décembre)
 
 - **20 onglets au lieu de 30**, sur deux pages pleines après celle de Minecraft.

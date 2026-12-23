@@ -11,10 +11,12 @@ import software.bernie.geckolib3.core.IAnimatable;
 
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
+import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ActionResultType;
+import net.minecraft.particles.ParticleTypes;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.DataParameter;
@@ -25,6 +27,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.item.ItemEntity;
+import net.minecraft.entity.ai.RandomPositionGenerator;
+import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.ai.goal.WaterAvoidingRandomWalkingGoal;
 import net.minecraft.entity.ai.goal.TemptGoal;
 import net.minecraft.entity.ai.goal.SwimGoal;
@@ -34,18 +38,28 @@ import net.minecraft.entity.ai.goal.LookAtGoal;
 import net.minecraft.entity.ai.goal.FollowParentGoal;
 import net.minecraft.entity.ai.goal.EatGrassGoal;
 import net.minecraft.entity.ai.goal.BreedGoal;
+import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.AgeableEntity;
 
 import net.mcreator.lemopemod.block.LaineabominotouffeBlock;
 import net.mcreator.lemopemod.block.FleuredegivreBlock;
 
+import javax.annotation.Nullable;
+
+import java.util.EnumSet;
+
 /**
- * Yack : grosse bete laineuse des terres gelees. A la cisaille il perd sa toison (2 a 4 blocs de laine) ;
+ * Yack de givre : une proie qui se fait passer pour un predateur.  Si on l'approche sans precaution, il se dresse, montre les crocs
+ * et rugit ; si l'intrus reste, il s'enfuit : tout etait du bluff.  Il ne mord jamais.  A la cisaille il perd sa toison (2 a 4 blocs de laine) ;
  * elle repousse quand il broute, ou d'elle-meme au bout d'un moment. Se reproduit avec la fleur de givre.
  */
 public class YackEntity extends AnimalEntity implements IAnimatable {
 	private static final DataParameter<Boolean> TONDU = EntityDataManager.createKey(YackEntity.class, DataSerializers.BOOLEAN);
+	/** Vrai pendant le grand bluff (pour l'animation « menace »). */
+	private static final DataParameter<Boolean> MENACE = EntityDataManager.createKey(YackEntity.class, DataSerializers.BOOLEAN);
+	private int reposBluff;
 	private final AnimationFactory factory = new AnimationFactory(this);
 
 	public YackEntity(EntityType<? extends AnimalEntity> type, World world) {
@@ -57,6 +71,7 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 	protected void registerData() {
 		super.registerData();
 		this.dataManager.register(TONDU, false);
+		this.dataManager.register(MENACE, false);
 	}
 
 	public boolean estTondu() {
@@ -70,9 +85,10 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new SwimGoal(this));
-		this.goalSelector.addGoal(1, new PanicGoal(this, 1.4));
+		this.goalSelector.addGoal(1, new PanicGoal(this, 1.8));
 		this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
 		this.goalSelector.addGoal(3, new TemptGoal(this, 1.1, Ingredient.fromItems(FleuredegivreBlock.block.asItem(), Items.WHEAT), false));
+		this.goalSelector.addGoal(3, new Bluff());
 		this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
 		this.goalSelector.addGoal(5, new EatGrassGoal(this));
 		this.goalSelector.addGoal(6, new WaterAvoidingRandomWalkingGoal(this, 1.0));
@@ -120,6 +136,8 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 	@Override
 	public void livingTick() {
 		super.livingTick();
+		if (this.reposBluff > 0)
+			this.reposBluff--;
 		// la toison repousse aussi d'elle-meme (environ 10 minutes en moyenne), meme sans herbe a brouter (neige)
 		if (!this.world.isRemote() && this.estTondu() && this.rand.nextInt(12000) == 0)
 			this.setTondu(false);
@@ -139,33 +157,111 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 
 	@Override
 	protected net.minecraft.util.SoundEvent getAmbientSound() {
-		return SoundEvents.ENTITY_COW_AMBIENT;
+		return SoundEvents.ENTITY_RAVAGER_AMBIENT;
 	}
 
 	@Override
 	protected net.minecraft.util.SoundEvent getHurtSound(net.minecraft.util.DamageSource source) {
-		return SoundEvents.ENTITY_COW_HURT;
+		return SoundEvents.ENTITY_POLAR_BEAR_HURT;
 	}
 
 	@Override
 	protected net.minecraft.util.SoundEvent getDeathSound() {
-		return SoundEvents.ENTITY_COW_DEATH;
+		return SoundEvents.ENTITY_POLAR_BEAR_DEATH;
 	}
 
 	@Override
 	protected float getSoundVolume() {
-		return 1.4F;
+		return 0.9F;
+	}
+
+	/** Ce qui l'inquiete : un joueur qui approche debout et sans fleur ni ble, ou une bete qui le chasse. */
+	@Nullable
+	private LivingEntity intrus() {
+		LivingEntity proche = null;
+		for (LivingEntity e : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(9, 4, 9), this::inquiete))
+			if (proche == null || this.getDistanceSq(e) < this.getDistanceSq(proche))
+				proche = e;
+		return proche;
+	}
+
+	private boolean inquiete(LivingEntity e) {
+		if (e == this || !e.isAlive() || !this.canEntityBeSeen(e))
+			return false;
+		if (e instanceof PlayerEntity)
+			return !((PlayerEntity) e).isCreative() && !e.isSpectator() && !e.isSneaking() && !this.isBreedingItem(e.getHeldItemMainhand())
+					&& !this.isBreedingItem(e.getHeldItemOffhand()) && e.getHeldItemMainhand().getItem() != Items.SHEARS;
+		return e instanceof MobEntity && ((MobEntity) e).getAttackTarget() == this;
+	}
+
+	/** Le grand bluff : il fait face, se dresse et rugit (les betes qui le chassent renoncent), puis detale si on ne recule pas. */
+	private class Bluff extends Goal {
+		private LivingEntity cible;
+		private int temps;
+
+		Bluff() {
+			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			if (isChild() || isInLove() || reposBluff > 0 || ticksExisted % 10 != 0)
+				return false;
+			this.cible = intrus();
+			return this.cible != null;
+		}
+
+		@Override
+		public boolean shouldContinueExecuting() {
+			return this.temps < 50 && this.cible.isAlive();
+		}
+
+		@Override
+		public void startExecuting() {
+			this.temps = 0;
+			getNavigator().clearPath();
+			dataManager.set(MENACE, true);
+		}
+
+		@Override
+		public void tick() {
+			this.temps++;
+			getLookController().setLookPositionWithEntity(this.cible, 30.0F, 30.0F);
+			faceEntity(this.cible, 20.0F, 20.0F);
+			renderYawOffset = rotationYaw;
+			if (this.temps != 12)
+				return;
+			playSound(SoundEvents.ENTITY_RAVAGER_ROAR, 1.6F, 0.75F);
+			((ServerWorld) world).spawnParticle(ParticleTypes.ITEM_SNOWBALL, getPosX(), getPosYHeight(0.7), getPosZ(), 40, 1.4, 0.8, 1.4, 0.05);
+			for (MobEntity m : world.getEntitiesWithinAABB(MobEntity.class, getBoundingBox().grow(10, 5, 10), x -> x.getAttackTarget() == YackEntity.this)) {
+				m.setAttackTarget(null);
+				m.applyKnockback(0.8F, getPosX() - m.getPosX(), getPosZ() - m.getPosZ());
+			}
+		}
+
+		@Override
+		public void resetTask() {
+			dataManager.set(MENACE, false);
+			reposBluff = 400;
+			if (!this.cible.isAlive() || getDistanceSq(this.cible) > 49)
+				return;
+			Vector3d loin = RandomPositionGenerator.findRandomTargetBlockAwayFrom(YackEntity.this, 18, 7, this.cible.getPositionVec());
+			if (loin != null)
+				getNavigator().tryMoveToXYZ(loin.x, loin.y, loin.z, 1.8);
+		}
 	}
 
 	private <E extends IAnimatable> PlayState mouvement(AnimationEvent<E> event) {
 		String nom = "idle";
 		if (this.getHealth() <= 0)
 			nom = "death";
+		else if (this.dataManager.get(MENACE))
+			nom = "menace";
 		else if (this.isInWater())
 			nom = "swim";
 		else if (event.isMoving())
 			nom = this.getMotion().lengthSquared() > 0.02 ? "run" : "walk";
-		event.getController().setAnimation(new AnimationBuilder().addAnimation(nom, nom.equals("death") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME : EDefaultLoopTypes.LOOP));
+		event.getController().setAnimation(new AnimationBuilder().addAnimation(nom, nom.equals("death") || nom.equals("menace") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME : EDefaultLoopTypes.LOOP));
 		return PlayState.CONTINUE;
 	}
 

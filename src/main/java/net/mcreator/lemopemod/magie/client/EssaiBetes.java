@@ -71,6 +71,14 @@ public final class EssaiBetes {
 			{1500, new String[]{VIDE, "fill -5 100 5 6 103 10 minecraft:air",
 					"summon lemopemodv2:pinguin -2 100 5 {NoAI:1b,Rotation:[215f,0f],HandItems:[{id:\"minecraft:cod\",Count:1b},{}]}",
 					"summon lemopemodv2:louplicorn 3 100 8 {NoAI:1b,Rotation:[215f,0f],Passengers:[{id:\"lemopemodv2:kobold_chasseur\",NoAI:1b,Rotation:[215f,0f]}]}"}, "b25_cadeau_kobold"},
+			{1560, new String[]{VIDE, "gamemode creative @a", place(0.5, 101, -1.5, 0, 5), "summon lemopemodv2:abominotouffeb 0.5 100 7 {NoAI:1b,Rotation:[215f,0f],Passengers:[{id:\"minecraft:zombie\",NoAI:1b,Rotation:[215f,0f]}]}"}, "b26_abominotouffe_monte"},
+			// le yack de givre : avec sa toison, tondu et petit ; puis le grand bluff devant un joueur en survie, et la fuite
+			{1620, new String[]{VIDE, pose("yack", 0.5, 8)}, "b27_yack"},
+			{1680, new String[]{VIDE, "summon lemopemodv2:yack -3 100 9 {NoAI:1b,Tondu:1b,Rotation:[215f,0f]}", "summon lemopemodv2:yack 4 100 7 {NoAI:1b,Age:-24000,Rotation:[215f,0f]}"}, "b28_yack_tondu_petit"},
+			{1740, new String[]{VIDE, "gamemode survival @a", "summon lemopemodv2:yack 0.5 100 7 {Rotation:[180f,0f]}"}, null},
+			{1725, new String[]{}, "b29_yack_bluff1"},
+			{1740, new String[]{}, "b30_yack_bluff2"},
+			{1800, new String[]{}, "b31_yack_fuite"},
 	};
 
 	@SubscribeEvent
@@ -98,7 +106,7 @@ public final class EssaiBetes {
 				EssaiVisuel.capture(mc, et[2] + "_a");
 			}
 		}
-		if (tic == 1600) {
+		if (tic == 1860) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

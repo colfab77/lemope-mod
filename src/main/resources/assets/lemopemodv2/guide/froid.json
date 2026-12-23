@@ -108,6 +108,11 @@
       "mob": "escargotpolaire"
     },
     {
+      "titre": "Yack de givre",
+      "texte": "Une proie déguisée en fauve. Il se dresse et rugit, mais c'est du bluff : il finit par fuir. Accroupi, ou une fleur de givre en main, tu l'approches sans l'inquiéter. La cisaille donne sa laine.",
+      "mob": "yack"
+    },
+    {
       "titre": "Loup à corne",
       "texte": "Grand loup des neiges à corne de cristal, en meute. Il attaque à vue : tends-lui du poisson pour le calmer, puis l'apprivoiser.",
       "mob": "louplicorn"

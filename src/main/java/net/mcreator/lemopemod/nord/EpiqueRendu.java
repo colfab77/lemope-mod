@@ -62,6 +62,16 @@ public class EpiqueRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 		this.addLayer(new Lueur<>(this));
 	}
 
+	/** Un petit est la meme bete, moitie moins grande (l'agrandissement vaut aussi pour le calque lumineux). */
+	@Override
+	public void render(T e, float yaw, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffer, int light) {
+		stack.push();
+		if (e.isChild())
+			stack.scale(0.5F, 0.5F, 0.5F);
+		super.render(e, yaw, partialTicks, stack, buffer, light);
+		stack.pop();
+	}
+
 	@Override
 	public ResourceLocation getEntityTexture(T e) {
 		return modele.getTextureLocation(e);
@@ -164,6 +174,8 @@ public class EpiqueRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 					m -> new EpiqueRendu<VolfEntity.CustomEntity>(m, "volf", 2.0F, 0.4F, e -> "", Robes::suffixe));
 			RenderingRegistry.registerEntityRenderingHandler(YetisCorne.yeti_corne,
 					m -> new EpiqueRendu<YetiCorneEntity>(m, "yeti_corne", 1.3F, 0.6F, e -> "", Robes::yeti));
+			RenderingRegistry.registerEntityRenderingHandler(Yacks.yack,
+					m -> new EpiqueRendu<YackEntity>(m, "yack_givre", 1.6F, 0.4F, e -> e.estTondu() ? "_tondu" : "", e -> e.estTondu() ? "_tondu" : ""));
 			RenderingRegistry.registerEntityRenderingHandler(HippodesableEntity.entity,
 					m -> new EpiqueRendu<HippodesableEntity.CustomEntity>(m, "hippodesable", 2.2F, 0.25F, e -> ""));
 			RenderingRegistry.registerEntityRenderingHandler(AbominotouffeaEntity.entity,

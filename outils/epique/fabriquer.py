@@ -1,6 +1,6 @@
 """Fabrique les grandes betes « epiques » en jeu : modeles, textures (et calque lumineux), animations.
 
-    python3 outils/epique/fabriquer.py [betes|yeti]     (depuis la racine ; « betes » : loup, Volf, hippo, abominotouffe et yeti ; « yeti » : le yeti cyclope seul)
+    python3 outils/epique/fabriquer.py [betes|yeti|yack]     (depuis la racine ; « betes » : loup, Volf, hippo, abominotouffe et yeti ; « yeti » : le yeti cyclope seul)
 """
 import os
 import sys
@@ -19,6 +19,7 @@ import loup
 import hippo2
 import abominotouffe
 import yeti_corne
+import yack2
 import anim_yeti_corne
 import anim_epique as AE
 import anim_betes as AB
@@ -83,17 +84,26 @@ def betes():
     exporter(abominotouffe.build(True), 'abominotouffe_tondu', 1.0, AB.abomino(1.0), (5, 4))
 
 
+def yack():
+    exporter(yack2.build(), 'yack_givre', 1.0, yack2.animations(1.0), (12, 6))
+    exporter(yack2.build(tondu=True), 'yack_givre_tondu', 1.0, None, (12, 6))
+
+
 def yeti():
     exporter(yeti_corne.build(), 'yeti_corne', 1.0, anim_yeti_corne.yeti(1.0), (8, 9), robes=(('', 'brun'), ('_1', 'nuit'), ('_2', 'cendre'), ('_3', 'roux')),
              teindre=yeti_corne.pelage)
 
 
 def main():
+    if 'yack' in sys.argv:
+        yack()
+        return
     if 'yeti' in sys.argv:
         yeti()
         return
     betes()
     yeti()
+    yack()
     if 'betes' in sys.argv:
         return
     bave()
