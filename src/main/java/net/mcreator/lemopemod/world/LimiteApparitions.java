@@ -5,6 +5,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
@@ -55,6 +56,15 @@ public final class LimiteApparitions {
 			hostiles++;
 			COMPTE.merge(x.getType(), 1, Integer::sum);
 		});
+	}
+
+	/** Entre deux comptes, chaque hostile qui arrive est ajoute : des centaines de troncons essaient dans la meme seconde. */
+	@SubscribeEvent
+	public static void surArrivee(EntityJoinWorldEvent e) {
+		if (e.getWorld().isRemote || e.getWorld().getDimensionKey() != DIMENSION || e.getEntity().getType().getClassification() != EntityClassification.MONSTER)
+			return;
+		hostiles++;
+		COMPTE.merge(e.getEntity().getType(), 1, Integer::sum);
 	}
 
 	/** Avant de creer la bete (la creer pour la refuser couterait cher) : pas trop d'hostiles, ni douze fois la meme espece. */

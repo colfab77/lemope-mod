@@ -73,7 +73,7 @@ public final class EssaiLag {
 		}
 		if (t == NUIT)
 			EssaiVisuel.cmd(s, "time set 18000");
-		if (t == NUIT - 500 || t == DUREE - 500) {
+		if (t == NUIT - 500 || t == DUREE - 460) {
 			images = 0;
 			debut = System.nanoTime();
 			EssaiVisuel.cmd(s, "debug start");
