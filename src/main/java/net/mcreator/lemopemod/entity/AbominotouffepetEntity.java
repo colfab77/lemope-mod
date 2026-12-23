@@ -21,6 +21,8 @@ import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Hand;
 import net.minecraft.util.DamageSource;
@@ -51,7 +53,8 @@ import net.minecraft.entity.AgeableEntity;
 import net.mcreator.lemopemod.itemgroup.ClanKoboldsItemGroup;
 import net.mcreator.lemopemod.procedures.ProceduretickapprivoisersneakProcedure;
 import net.mcreator.lemopemod.procedures.ProcedureentiteapprivoisebougepasProcedure;
-import net.mcreator.lemopemod.procedures.AbominotouffepetQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
+import net.mcreator.lemopemod.nord.AbominoAdulte;
+import net.mcreator.lemopemod.block.FleuredegivreBlock;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
@@ -205,58 +208,61 @@ public class AbominotouffepetEntity extends Lemopemodv2ModElements.ModElement {
 			return (net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.polar_bear.death"));
 		}
 
-		@Override
-		public ActionResultType func_230254_b_(PlayerEntity sourceentity, Hand hand) {
-			ItemStack itemstack = sourceentity.getHeldItem(hand);
-			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
-			Item item = itemstack.getItem();
-			if (itemstack.getItem() instanceof SpawnEggItem) {
-				retval = super.func_230254_b_(sourceentity, hand);
-			} else if (this.world.isRemote()) {
-				retval = (this.isTamed() && this.isOwner(sourceentity) || this.isBreedingItem(itemstack))
-						? ActionResultType.func_233537_a_(this.world.isRemote())
-						: ActionResultType.PASS;
-			} else {
-				if (this.isTamed()) {
-					if (this.isOwner(sourceentity)) {
-						if (item.isFood() && this.isBreedingItem(itemstack) && this.getHealth() < this.getMaxHealth()) {
-							this.consumeItemFromStack(sourceentity, itemstack);
-							this.heal((float) item.getFood().getHealing());
-							retval = ActionResultType.func_233537_a_(this.world.isRemote());
-						} else if (this.isBreedingItem(itemstack) && this.getHealth() < this.getMaxHealth()) {
-							this.consumeItemFromStack(sourceentity, itemstack);
-							this.heal(4);
-							retval = ActionResultType.func_233537_a_(this.world.isRemote());
-						} else {
-							retval = super.func_230254_b_(sourceentity, hand);
-						}
-					}
-				} else if (this.isBreedingItem(itemstack)) {
-					this.consumeItemFromStack(sourceentity, itemstack);
-					if (this.rand.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, sourceentity)) {
-						this.setTamedBy(sourceentity);
-						this.world.setEntityState(this, (byte) 7);
-					} else {
-						this.world.setEntityState(this, (byte) 6);
-					}
-					this.enablePersistence();
-					retval = ActionResultType.func_233537_a_(this.world.isRemote());
-				} else {
-					retval = super.func_230254_b_(sourceentity, hand);
-					if (retval == ActionResultType.SUCCESS || retval == ActionResultType.CONSUME)
-						this.enablePersistence();
-				}
-			}
-			double x = this.getPosX();
-			double y = this.getPosY();
-			double z = this.getPosZ();
-			Entity entity = this;
+		/** Fleurs de givre qu'il faut encore lui donner pour qu'il devienne adulte. */
+		private int fleurs = 6;
 
-			AbominotouffepetQuandLeJoueurFaitUnClicDroitSurLentiteProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity),
-							new AbstractMap.SimpleEntry<>("sourceentity", sourceentity))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			return retval;
+		@Override
+		public void writeAdditional(CompoundNBT nbt) {
+			super.writeAdditional(nbt);
+			nbt.putInt("Fleurs", this.fleurs);
+		}
+
+		@Override
+		public void readAdditional(CompoundNBT nbt) {
+			super.readAdditional(nbt);
+			if (nbt.contains("Fleurs"))
+				this.fleurs = nbt.getInt("Fleurs");
+		}
+
+		/** Il reste petit tant qu'on ne le nourrit pas : pas de croissance toute seule. */
+		@Override
+		public boolean isChild() {
+			return false;
+		}
+
+		/** Clic droit : l'adopter, puis le faire asseoir ou suivre. Fleur de givre : il grandit. */
+		@Override
+		public ActionResultType func_230254_b_(PlayerEntity p, Hand main) {
+			if (main != Hand.MAIN_HAND)
+				return ActionResultType.PASS;
+			if (this.isTamed() && !this.isOwner(p))
+				return ActionResultType.PASS;
+			if (this.world.isRemote())
+				return ActionResultType.SUCCESS;
+			ItemStack s = p.getHeldItem(main);
+			String texte;
+			if (!this.isTamed()) {
+				this.setTamedBy(p);
+				this.enablePersistence();
+				this.world.setEntityState(this, (byte) 7);
+				texte = "Il est à toi ! Six fleurs de givre en feront un adulte.";
+			} else if (s.getItem() == FleuredegivreBlock.block.asItem()) {
+				this.consumeItemFromStack(p, s);
+				this.world.setEntityState(this, (byte) 7);
+				if (--this.fleurs <= 0) {
+					AbominoAdulte.grandir(this);
+					texte = "Ton petit Abominotouffe est adulte ! Main vide : monter.";
+				} else
+					texte = "Encore " + this.fleurs + " fleur" + (this.fleurs > 1 ? "s" : "") + " de givre et il sera adulte.";
+			} else {
+				boolean assis = !this.getPersistentData().getBoolean("mob_accroupi");
+				this.getPersistentData().putBoolean("mob_accroupi", assis);
+				this.setSneaking(assis);
+				this.navigator.clearPath();
+				texte = assis ? "Il t'attend ici." : "Il te suit.";
+			}
+			p.sendStatusMessage(new StringTextComponent(TextFormatting.AQUA + texte), true);
+			return ActionResultType.CONSUME;
 		}
 
 		@Override

@@ -71,6 +71,7 @@ public final class EssaiBetes {
 			{1500, new String[]{VIDE, "fill -5 100 5 6 103 10 minecraft:air",
 					"summon lemopemodv2:pinguin -2 100 5 {NoAI:1b,Rotation:[215f,0f],HandItems:[{id:\"minecraft:cod\",Count:1b},{}]}",
 					"summon lemopemodv2:louplicorn 3 100 8 {NoAI:1b,Rotation:[215f,0f],Passengers:[{id:\"lemopemodv2:kobold_chasseur\",NoAI:1b,Rotation:[215f,0f]}]}"}, "b25_cadeau_kobold"},
+			{1560, new String[]{VIDE, "gamemode creative @a", place(0.5, 101, -1.5, 0, 5), "summon lemopemodv2:abominotouffeb 0.5 100 7 {NoAI:1b,Rotation:[215f,0f],Passengers:[{id:\"minecraft:zombie\",NoAI:1b,Rotation:[215f,0f]}]}"}, "b26_abominotouffe_monte"},
 	};
 
 	@SubscribeEvent
@@ -98,7 +99,7 @@ public final class EssaiBetes {
 				EssaiVisuel.capture(mc, et[2] + "_a");
 			}
 		}
-		if (tic == 1600) {
+		if (tic == 1660) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

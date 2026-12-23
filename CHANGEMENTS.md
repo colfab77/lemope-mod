@@ -2350,3 +2350,11 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Sa réserve** : la première ligne de son sac (9 cases) est à elle. Outils, torches, blocs que tu y mets ne sont
   jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
 - **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.
+
+## Loup à corne, Abominotouffe, mini yétis (retour de test du 23 décembre)
+- **Loup à corne apprivoisé** : chaque clic droit, même le poisson qui l'apprivoisait, le couchait ou le relevait sans le dire ; couché, il ne
+  faisait plus rien. Il suit maintenant son maître, le défend, attaque sa cible et les monstres qui le visent. 80 PV, 10 de dégâts, soigné
+  par la viande et le poisson, et il guérit seul. Clic droit : couché ou debout, avec un message.
+- **Abominotouffe** : vrai animal d'élevage. La fleur de givre l'apprivoise ; donnée à deux adultes, un petit naît, déjà au joueur. Six
+  fleurs font grandir le petit. L'adulte se monte à main vide, saute haut et amortit les chutes. Tondu ou non, il garde son maître et son nom.
+- **Mini yétis** : agressifs de base.

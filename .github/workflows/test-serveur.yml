@@ -320,6 +320,16 @@ jobs:
           cmd('data get entity @e[type=lemopemodv2:pinguin,limit=1] Faim')
           cmd('kill @e[type=lemopemodv2:pinguin]')
           cmd('fill 28 202 28 34 204 34 minecraft:air')
+          # deux abominotouffes apprivoises et amoureux font un petit ; un mini yeti et un loup de compagnie se chargent
+          m = '{Owner:[I;1,2,3,4],InLove:600}'
+          cmd('summon lemopemodv2:abominotouffeb 29 202 30 ' + m)
+          cmd('summon lemopemodv2:abominotouffea 32 202 30 ' + m)
+          cmd('summon lemopemodv2:louplicorn 26 202 26 {Owner:[I;1,2,3,4]}')
+          time.sleep(12)
+          cmd('data get entity @e[type=lemopemodv2:abominotouffepet,limit=1] Owner')
+          cmd('attribute @e[type=lemopemodv2:louplicorn,limit=1] minecraft:generic.max_health get')
+          for b in ['abominotouffea', 'abominotouffeb', 'abominotouffepet', 'louplicorn']:
+              cmd('kill @e[type=lemopemodv2:' + b + ']')
           # l'hippo des sables, au calme sur du sable, doit s'enfouir (Enfoui: 1b), puis jaillir quand on le frappe
           cmd('fill 24 200 24 36 200 36 minecraft:sandstone')
           cmd('fill 24 201 24 36 201 36 minecraft:sand')
