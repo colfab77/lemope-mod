@@ -56,6 +56,7 @@ jobs:
           sleep 10
           grep -A40 "Minecraft Crash Report\|Rendering entity in world" client.log | head -120 || true
           grep -n "ESSAI\|Exception\|ERROR\]" client.log | grep -v "BiomeGenerationSettings\|recettepoussepalmier\|deleted_mod_element\|JigsawPattern" | head -150
+          for f in $(ls -tr run/debug/profile-results-*.txt 2>/dev/null); do echo "=== PROFIL $f"; awk '/^\[[0-9]+\]/ { p = $NF; sub(/.*\//, "", p); sub(/%/, "", p); if (p + 0 >= 0.7) print substr($0, 1, 120) }' "$f" | head -90; done
           ls run/screenshots | head -300
       - name: Captures dans le journal
         if: always()
