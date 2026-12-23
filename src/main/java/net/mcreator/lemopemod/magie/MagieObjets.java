@@ -57,6 +57,7 @@ import net.minecraft.block.AbstractBlock;
 import net.mcreator.lemopemod.agriculture.Recettes;
 import net.mcreator.lemopemod.agriculture.Potager;
 import net.mcreator.lemopemod.agriculture.Agriculture;
+import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import javax.annotation.Nullable;
@@ -107,13 +108,7 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		tab = new ItemGroup("tabmagieelementaire") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(grimoireArcanes != null ? grimoireArcanes : Items.BOOK);
-			}
-		};
+		tab = Onglets.MAGIE;
 		elements.blocks.add(() -> lueurBloc = new LueurBlock().setRegistryName("lueur_magique"));
 		elements.items.add(() -> grimoireArcanes = reg("grimoire_arcanes", new GrimoireArcanesItem()));
 		for (Element e : Element.values())

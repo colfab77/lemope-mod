@@ -38,6 +38,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.ui.LemopeMenu;
+import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import javax.annotation.Nullable;
@@ -78,13 +79,7 @@ public class Stockage extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		tab = new ItemGroup("tabstockage") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return tiroirsBlocs.isEmpty() ? new ItemStack(net.minecraft.item.Items.CHEST) : new ItemStack(tiroirsBlocs.get(0));
-			}
-		};
+		tab = Onglets.DECORATION;
 		String[] noms = {"tiroir_simple", "tiroir_double", "tiroir_quadruple"};
 		int[] cases = {1, 2, 4};
 		for (int i = 0; i < 3; i++) {

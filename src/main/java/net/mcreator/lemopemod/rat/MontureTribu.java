@@ -157,6 +157,13 @@ public class MontureTribu extends RatTribuEntity {
 		return new String[]{"Me suivre", "Me suivre (de près)", "Rester ici", "Se promener"};
 	}
 
+	/** Une bete sauvage est du meme camp que les fennecs sauvages, mais le trappeur qui la chasse la blesse bien. */
+	@Override
+	protected boolean chassePar(@Nullable net.minecraft.entity.Entity frappeur) {
+		return frappeur instanceof net.mcreator.lemopemod.fennec.FennecsClasses.Trappeur
+				&& ((net.mcreator.lemopemod.fennec.FennecsClasses.Trappeur) frappeur).chasse(this);
+	}
+
 	/** Les Belbes sauvages voisins viennent aider (pas les rats). */
 	@Override
 	protected void appelerLaTribu(LivingEntity agresseur) {
@@ -164,7 +171,7 @@ public class MontureTribu extends RatTribuEntity {
 			return;
 		List<MontureTribu> autour = this.world.getEntitiesWithinAABB(MontureTribu.class, this.getBoundingBox().grow(14, 6, 14));
 		for (MontureTribu b : autour)
-			if (b != this && b.sauvage() && b.getAttackTarget() == null && b.agressionPossible())
+			if (b != this && b.sauvage() && b.getAttackTarget() == null && b.agressionPossible() && !b.memeCamp(agresseur))
 				b.setAttackTarget(agresseur);
 	}
 

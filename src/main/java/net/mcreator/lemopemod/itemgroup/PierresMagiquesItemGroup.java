@@ -1,36 +1,11 @@
-
 package net.mcreator.lemopemod.itemgroup;
 
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroup;
 
-import net.mcreator.lemopemod.item.HouseStoneItem;
-import net.mcreator.lemopemod.Lemopemodv2ModElements;
+/** Ancien onglet, fondu dans Onglets.COMPAGNONS. La vraie place de chaque objet est ecrite dans Onglets. */
+public final class PierresMagiquesItemGroup {
+	public static final ItemGroup tab = Onglets.COMPAGNONS;
 
-@Lemopemodv2ModElements.ModElement.Tag
-public class PierresMagiquesItemGroup extends Lemopemodv2ModElements.ModElement {
-	public PierresMagiquesItemGroup(Lemopemodv2ModElements instance) {
-		super(instance, 1095);
+	private PierresMagiquesItemGroup() {
 	}
-
-	@Override
-	public void initElements() {
-		tab = new ItemGroup("tabpierres_magiques") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(HouseStoneItem.block);
-			}
-
-			@OnlyIn(Dist.CLIENT)
-			public boolean hasSearchBar() {
-				return false;
-			}
-		};
-	}
-
-	public static ItemGroup tab;
 }
