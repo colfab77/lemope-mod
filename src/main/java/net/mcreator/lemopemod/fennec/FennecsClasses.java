@@ -141,7 +141,7 @@ public class FennecsClasses {
 			}
 			// 3. une proie : il appelle les chasseurs
 			if (this.rand.nextInt(3) == 0)
-				for (Entity e : this.world.getEntitiesWithinAABB(MontureTribu.class, this.getBoundingBox().grow(40, 10, 40), FennecEntity::proie)) {
+				for (Entity e : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(40, 10, 40), FennecEntity::proie)) {
 					if (Pisteur.montrerLaPiste(this, (LivingEntity) e))
 						signal(sw);
 					break;
@@ -248,7 +248,7 @@ public class FennecsClasses {
 			if (this.world.isRemote)
 				return;
 			if (sauvage() && !estCache() && this.getAttackTarget() == null && this.ticksExisted % 120 == 33)
-				for (Entity e : this.world.getEntitiesWithinAABB(MontureTribu.class, this.getBoundingBox().grow(32, 8, 32), FennecEntity::proie)) {
+				for (Entity e : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(32, 8, 32), FennecEntity::proie)) {
 					if (montrerLaPiste(this, (LivingEntity) e)) {
 						this.world.setEntityState(this, ANIM_SORT);
 						this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_FOX_SNIFF, SoundCategory.HOSTILE, 1.5F, 1.0F);
@@ -332,6 +332,11 @@ public class FennecsClasses {
 
 		boolean libre() {
 			return this.proie == null && this.prise == null && this.getAttackTarget() == null && !estCache();
+		}
+
+		/** Est-ce la bete qu'il est en train de chasser ? */
+		public boolean chasse(Entity e) {
+			return e != null && e == this.proie;
 		}
 
 		void chasser(LivingEntity p) {
@@ -460,7 +465,9 @@ public class FennecsClasses {
 					for (Marchand x : this.world.getEntitiesWithinAABB(Marchand.class, this.getBoundingBox().grow(64, 16, 64), x -> x.sauvage()))
 						if (m == null || x.getDistanceSq(this) < m.getDistanceSq(this))
 							m = x;
-					if (m == null || this.livraison > 1200)
+					if (m == null)
+						sansMarchand();
+					else if (this.livraison > 1200)
 						livrer(m);
 					else if (this.getDistanceSq(m) < 3.5 * 3.5)
 						livrer(m);
@@ -476,6 +483,20 @@ public class FennecsClasses {
 						cible = e;
 				if (cible != null)
 					chasser(cible);
+			}
+		}
+
+		/**
+		 * Plus de marchand dans le clan : une monture va tout de suite a un fennec a pied ; pour une bete a vendre (lezard,
+		 * yack, mouton...), un autre fennec devient marchand au bout de dix secondes. Seul au desert, il garde sa prise en cage.
+		 */
+		private void sansMarchand() {
+			if (this.priseMonture && !"lemopemodv2:lezard_collerette".equals(this.prise.getString("id")))
+				livrer(null);
+			else if (this.livraison > 200) {
+				FennecEntity f = Marchand.successeur(this);
+				if (f != null)
+					Marchand.nommer(f);
 			}
 		}
 
@@ -622,6 +643,91 @@ public class FennecsClasses {
 		boolean stockerToujours(CompoundNBT bete, String nom) {
 			mettreEnVente(bete, nom);
 			return true;
+		}
+
+		// ------------------------------------------------------------------ la releve : le clan n'est jamais longtemps sans marchand
+		/** Le fennec du clan le plus proche qui peut devenir marchand (un trappeur seulement s'il n'y a personne d'autre). */
+		@Nullable
+		static FennecEntity successeur(FennecEntity autour) {
+			FennecEntity choix = null;
+			for (FennecEntity f : autour.world.getEntitiesWithinAABB(FennecEntity.class, autour.getBoundingBox().grow(64, 16, 64),
+					f -> f != autour && f.isAlive() && f.sauvage() && !(f instanceof Marchand) && !(f instanceof Chef) && !(f instanceof Pirate))) {
+				boolean trappeur = f instanceof Trappeur;
+				if (choix == null || (choix instanceof Trappeur) && !trappeur
+						|| (choix instanceof Trappeur) == trappeur && f.getDistanceSq(autour) < choix.getDistanceSq(autour))
+					choix = f;
+			}
+			return choix;
+		}
+
+		/** Ce fennec change de metier : il devient marchand (meme pelage, meme nom, meme butin, meme monture). */
+		@Nullable
+		static Marchand nommer(FennecEntity f) {
+			ServerWorld sw = (ServerWorld) f.world;
+			Marchand m = FennecsClan.marchand.create(sw);
+			if (m == null)
+				return null;
+			CompoundNBT d = f.writeWithoutTypeId(new CompoundNBT());
+			d.remove("UUID");
+			d.remove("Passengers");
+			d.remove("Attributes"); // il prend la force et la vie d'un marchand
+			d.remove("Cache");
+			m.read(d);
+			// un trappeur promu met aussi en vente la bete qu'il portait
+			CompoundNBT prise = f instanceof Trappeur ? ((Trappeur) f).prise : null;
+			String nom = f instanceof Trappeur ? ((Trappeur) f).nomPrise : "";
+			Entity monture = f.getRidingEntity();
+			f.stopRiding();
+			f.remove();
+			if (!sw.addEntity(m))
+				return null;
+			if (monture != null && monture.isAlive())
+				m.startRiding(monture, true);
+			if (prise != null)
+				m.mettreEnVente(prise, nom);
+			sw.spawnParticle(ParticleTypes.POOF, m.getPosX(), m.getPosY() + 0.8, m.getPosZ(), 16, 0.3, 0.5, 0.3, 0.02);
+			sw.playSound(null, m.getPosition(), SoundEvents.ENTITY_VILLAGER_CELEBRATE, SoundCategory.NEUTRAL, 1.2F, 1.5F);
+			return m;
+		}
+
+		/**
+		 * A sa mort, un autre marchand proche, ou a defaut un fennec du clan, reprend son enclos et ses prix. S'il n'y a plus
+		 * personne (ou plus de place dans l'enclos), les betes restent au sol dans leurs cages, un jour entier.
+		 */
+		@Override
+		public void onDeath(DamageSource source) {
+			boolean premiere = !this.dead;
+			super.onDeath(source);
+			if (!premiere || !this.dead || this.world.isRemote || !sauvage() || source == DamageSource.OUT_OF_WORLD)
+				return;
+			Marchand heritier = null;
+			for (Marchand x : this.world.getEntitiesWithinAABB(Marchand.class, this.getBoundingBox().grow(64, 16, 64),
+					x -> x != this && x.isAlive() && x.sauvage()))
+				if (heritier == null || x.getDistanceSq(this) < heritier.getDistanceSq(this))
+					heritier = x;
+			if (heritier == null) {
+				FennecEntity f = successeur(this);
+				heritier = f == null ? null : nommer(f);
+				if (heritier != null) {
+					heritier.cours.merge(this.cours);
+					heritier.jour = this.jour;
+					if (membreCaravane())
+						heritier.rejoindreCaravane();
+				}
+			}
+			for (int i = 0; i < this.stock.size(); i++) {
+				CompoundNBT bete = this.stock.getCompound(i).copy();
+				if (heritier != null && heritier.stock.size() < ENCLOS) {
+					heritier.stock.add(bete);
+					continue;
+				}
+				ItemStack c = new ItemStack(FennecsClan.cagePleine);
+				c.getOrCreateChildTag("Bete").merge(bete);
+				net.minecraft.entity.item.ItemEntity objet = this.entityDropItem(c);
+				if (objet != null)
+					objet.lifespan = 24000;
+			}
+			this.stock.clear();
 		}
 
 		private void mettreEnVente(CompoundNBT bete, String nom) {

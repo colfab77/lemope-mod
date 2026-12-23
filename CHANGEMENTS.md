@@ -2350,3 +2350,12 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Sa réserve** : la première ligne de son sac (9 cases) est à elle. Outils, torches, blocs que tu y mets ne sont
   jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
 - **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.
+
+## Fennecs : la chasse et le marchand (23 décembre)
+
+- **Trappeurs** : leurs coups ne blessaient pas les bêtes sauvages du désert (le jeu les croyait du même camp), donc aucun
+  lézard, gerboise, scorpion ou scarabée n'arrivait en cage. Ils les affaiblissent et les capturent maintenant pour de bon.
+- **Yacks** : ils font partie des proies et se vendent chez le marchand. Pisteurs et éclaireurs signalent aussi le bétail.
+- **La relève du marchand** : s'il meurt, le fennec le plus proche (64 blocs) devient marchand et garde ses bêtes et ses prix.
+  S'il ne reste personne, ses bêtes tombent au sol dans leurs cages, pendant un jour de jeu.
+- **Clan déjà sans marchand** : dès qu'un trappeur a une bête à vendre, un autre fennec du clan devient marchand.
