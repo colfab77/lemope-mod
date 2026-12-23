@@ -25,8 +25,17 @@ for _k, _v in ME.MATIERES.items():
         texture.PAL[_k] = _v[1]
 
 
-def build():
+def build(tondu=False):
     m = Model('yack_givre')
+    long_ = globals()['plume']
+
+    def plume(m, b, p, d, L, larg, mat, roll=0.0, droit=False):
+        """Tondu : il ne reste que la criniere rase, la barbe et le bout de la queue ; le manteau n'est plus qu'un duvet court."""
+        if tondu and b not in ('tete', 'machoire', 'queue4'):
+            if b == 'corps' and p[1] < 38:
+                return
+            L, larg = L * 0.42, larg * 0.8
+        long_(m, b, p, d, L, larg, mat, roll, droit)
     m.bone('root', None, [0, 0, 0])
     c = 'corps'
     m.bone(c, 'root', [0, 26, 4])
@@ -191,6 +200,45 @@ def build():
               'e_y_m_dos' if k % 2 else 'e_y_m_clair', roll=-math.degrees(a))
     plume(m, 'queue4', [0, 21, 76], [0, 0.62, 1], 23, 7, 'e_y_m_dos', droit=True)
     return m
+
+
+def animations(e):
+    """Au calme il flaire le sol ; « menace » : le grand bluff, dresse, gueule ouverte, queue fouettante."""
+    import anim_betes as AB
+    from anim_epique import a, onde
+    queue = lambda L, ry, rx=0, c=1: {'queue%d' % (k + 1): {'rot': onde(L, (rx, 0, 0), (1.5, ry * (0.7 + 0.25 * k), 0), 0.14 * k, n=16, cycles=c)} for k in range(4)}
+    A = {}
+    A['idle'] = a(8.0, True, dict(queue(8, 7, 0, 2), **{
+        'corps': {'rot': onde(8, (0, 0, 0), (0.6, 0, 0), cycles=3, n=24), 'pos': onde(8, (0, 0, 0), (0, 0.25, 0), cycles=3, n=24)},
+        'cou': {'rot': {0: (0, 0, 0), 1.6: (4, 10, 0), 3.0: (4, 10, 0), 4.2: (-9, -4, 0), 6.4: (-9, 4, 0), 8: (0, 0, 0)}},
+        'tete': {'rot': {0: (0, 0, 0), 1.6: (0, 10, 0), 3.0: (0, 10, 5), 4.2: (-4, -8, 0), 4.7: (0, -4, 0), 5.2: (-4, 2, 0), 5.7: (0, 6, 0), 6.4: (-4, 6, 0), 8: (0, 0, 0)}},
+        'oreille': {'rot': {0: (0, 0, 0), 2.0: (0, 0, 0), 2.1: (0, 0, 20), 2.3: (0, 0, 0), 8: (0, 0, 0)}, 'rot_r': {0: (0, 0, 0), 5.0: (0, 0, 0), 5.1: (0, 0, -20), 5.3: (0, 0, 0), 8: (0, 0, 0)}},
+    }), None, e)
+    A['walk'] = a(1.6, True, dict(AB.pas(1.6, 20, 18, 0.8), **dict(queue(1.6, 6), **{                   # epaules qui roulent, comme un felin qui rode
+        'corps': {'rot': onde(1.6, (0, 0, 0), (0.8, 1.2, 2.2)), 'pos': onde(1.6, (0, 0, 0), (0, 0.4, 0), cycles=2, n=12)},
+        'cou': {'rot': onde(1.6, (-2, 0, 0), (2, 0, -2.2), 0.1)}, 'tete': {'rot': onde(1.6, (2, 0, 0), (-2, 0, 0), 0.1)}})), None, e)
+    A['run'] = a(0.8, True, dict(AB.pas(0.8, 38, 36, 1.2), **dict(queue(0.8, 8, -4), **{
+        'corps': {'rot': onde(0.8, (0, 0, 0), (4, 0, 1.4)), 'pos': onde(0.8, (0, 0.6, 0), (0, 1.4, 0), cycles=2, n=12)},
+        'cou': {'rot': onde(0.8, (4, 0, 0), (-4, 0, 0))}, 'oreille': {'rot': (16, 0, 0)}})), None, e)
+    A['swim'] = a(1.4, True, dict(AB.pas(1.4, 30, 30, 1.2), **dict(queue(1.4, 10), corps={'pos': onde(1.4, (0, -4, 0), (0, 0.5, 0))}, cou={'rot': (18, 0, 0)}, tete={'rot': (-12, 0, 0)})), None, e)
+    tremble = lambda rx: {round(0.6 + 0.1 * k, 2): (rx, 0, 2.0 if k % 2 else -2.0) for k in range(15)}
+    haut = lambda k: -20 if k == 0 else -8                             # la queue se dresse malgre le corps cabre
+    fouet = {'queue%d' % (k + 1): {'rot': {0: (0, 0, 0), 0.4: (haut(k), 0, 0), 0.8: (haut(k), 14 + 3 * k, 0), 1.2: (haut(k), -14 - 3 * k, 0), 1.6: (haut(k), 14 + 3 * k, 0),
+                                                 2.0: (haut(k), -10, 0), 2.5: (0, 0, 0)}} for k in range(4)}
+    A['menace'] = a(2.5, False, dict(fouet, **{
+        'corps': {'rot': {0: (0, 0, 0), 0.25: (-4, 0, 0), 0.55: (9, 0, 0), 2.0: (9, 0, 0), 2.5: (0, 0, 0)}, 'pos': {0: (0, 0, 0), 0.25: (0, -1.5, 2), 0.55: (0, 1.5, -2), 2.0: (0, 1.5, -2), 2.5: (0, 0, 0)}},
+        'cou': {'rot': {0: (0, 0, 0), 0.25: (-10, 0, 0), 0.55: (14, 0, 0), 2.0: (14, 0, 0), 2.5: (0, 0, 0)}},
+        'tete': {'rot': {0: (0, 0, 0), 0.25: (-6, 0, 0), **tremble(-4), 2.5: (0, 0, 0)}},
+        'machoire': {'rot': {0: (0, 0, 0), 0.4: (-6, 0, 0), 0.6: (-42, 0, 0), 2.0: (-38, 0, 0), 2.3: (0, 0, 0), 2.5: (0, 0, 0)}},
+        'oreille': {'rot': {0: (0, 0, 0), 0.3: (22, 0, -10), 2.1: (22, 0, -10), 2.5: (0, 0, 0)}, 'rot_r': {0: (0, 0, 0), 0.3: (22, 0, 10), 2.1: (22, 0, 10), 2.5: (0, 0, 0)}},
+        'epaule': {'rot': {0: (0, 0, 0), 0.55: (-9, 0, 0), 2.0: (-9, 0, 0), 2.5: (0, 0, 0)}}, 'cuisse': {'rot': {0: (0, 0, 0), 0.55: (-9, 0, 0), 2.0: (-9, 0, 0), 2.5: (0, 0, 0)}},
+    }), None, e)
+    A['death'] = a(1.0, 'hold', {
+        'corps': {'rot': {0: (0, 0, 0), 0.7: (0, 0, 84), 1.0: (0, 0, 82)}, 'pos': {0: (0, 0, 0), 0.7: (0, -13, 0), 1.0: (0, -13, 0)}},
+        'epaule': {'rot': {0: (0, 0, 0), 0.7: (20, 0, 0), 1.0: (20, 0, 0)}}, 'cuisse': {'rot': {0: (0, 0, 0), 0.7: (-18, 0, 0), 1.0: (-18, 0, 0)}},
+        'machoire': {'rot': {0: (0, 0, 0), 1.0: (-20, 0, 0)}},
+    }, None, e)
+    return A
 
 
 def planche(f):

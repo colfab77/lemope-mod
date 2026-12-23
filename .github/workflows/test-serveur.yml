@@ -330,6 +330,13 @@ jobs:
           cmd('attribute @e[type=lemopemodv2:louplicorn,limit=1] minecraft:generic.max_health get')
           for b in ['abominotouffea', 'abominotouffeb', 'abominotouffepet', 'louplicorn']:
               cmd('kill @e[type=lemopemodv2:' + b + ']')
+          # le yack de givre : adulte tondu et petit, charges et vivants
+          cmd('summon lemopemodv2:yack 29 202 30 {Tondu:1b}')
+          cmd('summon lemopemodv2:yack 32 202 30 {Age:-24000}')
+          time.sleep(6)
+          cmd('data get entity @e[type=lemopemodv2:yack,limit=1] Tondu')
+          cmd('execute if entity @e[type=lemopemodv2:yack]')
+          cmd('kill @e[type=lemopemodv2:yack]')
           # l'hippo des sables, au calme sur du sable, doit s'enfouir (Enfoui: 1b), puis jaillir quand on le frappe
           cmd('fill 24 200 24 36 200 36 minecraft:sandstone')
           cmd('fill 24 201 24 36 201 36 minecraft:sand')

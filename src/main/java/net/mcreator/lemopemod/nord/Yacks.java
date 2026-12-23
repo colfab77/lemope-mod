@@ -22,14 +22,14 @@ import net.minecraft.block.material.Material;
 import net.mcreator.lemopemod.itemgroup.ClanKoboldsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-/** Le Yack des terres gelees (ancien modele « abominotouffe » version 3) : se tond a la cisaille, sa toison repousse. */
+/** Le Yack de givre des terres gelees (modele : outils/epique/yack2.py) : une proie deguisee en predateur, qui se tond a la cisaille. */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Yacks extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<YackEntity> yack = construire();
 
 	private static EntityType<YackEntity> construire() {
 		EntityType<YackEntity> t = EntityType.Builder.<YackEntity>create(YackEntity::new, EntityClassification.CREATURE)
-				.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(2.0F, 2.8F).build("yack");
+				.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).size(2.4F, 2.9F).build("yack");
 		t.setRegistryName("yack");
 		return t;
 	}
@@ -70,7 +70,7 @@ public class Yacks extends Lemopemodv2ModElements.ModElement {
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
 			event.put(yack, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.2)
-					.createMutableAttribute(Attributes.MAX_HEALTH, 40).createMutableAttribute(Attributes.ARMOR, 2)
+					.createMutableAttribute(Attributes.MAX_HEALTH, 50).createMutableAttribute(Attributes.ARMOR, 2)
 					.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 0.6).createMutableAttribute(Attributes.ATTACK_DAMAGE, 6).create());
 		}
 	}

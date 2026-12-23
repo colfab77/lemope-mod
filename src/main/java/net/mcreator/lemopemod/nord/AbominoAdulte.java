@@ -225,7 +225,7 @@ public abstract class AbominoAdulte extends TameableEntity {
 	/** On s'enfonce un peu dans la laine. */
 	@Override
 	public double getMountedYOffset() {
-		return tondu() ? 2.35 : 2.5;
+		return tondu() ? 2.1 : 2.25;
 	}
 
 	@Override
