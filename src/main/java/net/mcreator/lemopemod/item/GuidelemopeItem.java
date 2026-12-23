@@ -50,20 +50,6 @@ public class GuidelemopeItem extends Lemopemodv2ModElements.ModElement {
 			setRegistryName("guide_lemope");
 		}
 
-		/** Le guide apparait dans tous les onglets du mod (et dans Divers), pour etre facile a trouver. */
-		@Override
-		public java.util.Collection<ItemGroup> getCreativeTabs() {
-			java.util.List<ItemGroup> tabs = new java.util.ArrayList<>();
-			tabs.add(ItemGroup.MISC);
-			tabs.add(net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup.tab);
-			tabs.add(net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup.tab);
-			tabs.add(net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup.tab);
-			tabs.add(net.mcreator.lemopemod.itemgroup.PierresMagiquesItemGroup.tab);
-			tabs.add(net.mcreator.lemopemod.itemgroup.CreaturesItemGroup.tab);
-			tabs.add(net.mcreator.lemopemod.itemgroup.EquipementItemGroup.tab);
-			return tabs;
-		}
-
 		@Override
 		public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity entity, Hand hand) {
 			ItemStack stack = entity.getHeldItem(hand);

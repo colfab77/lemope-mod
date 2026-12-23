@@ -1,6 +1,7 @@
 package net.mcreator.lemopemod.magie.client;
 
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -11,19 +12,23 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Direction;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemGroup;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
+import net.minecraft.client.gui.screen.inventory.CreativeScreen;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.quete.client.JournalScreen;
 import net.mcreator.lemopemod.invocation.client.ChampScreen;
+import net.mcreator.lemopemod.itemgroup.Onglet;
 import net.mcreator.lemopemod.invocation.TotemEntity;
 import net.mcreator.lemopemod.invocation.ChampReseau;
 import net.mcreator.lemopemod.magie.Sort;
@@ -161,7 +166,30 @@ public final class EssaiEcrans {
 		});
 	}
 
+	/** -Dlemope.essai.sorts=creatif : les onglets du mod dans le menu creatif, et la liste des objets que personne n'a ranges. */
+	private static void creatif() {
+		Minecraft mc = Minecraft.getInstance();
+		EssaiVisuel.cmd(mc.getIntegratedServer(), "gamemode creative @a");
+		for (ItemGroup g : ItemGroup.GROUPS) {
+			if (!(g instanceof Onglet))
+				continue;
+			NonNullList<ItemStack> objets = NonNullList.create();
+			g.fill(objets);
+			EssaiVisuel.log("onglet " + g.getIndex() + " " + g.getPath() + " : " + objets.size() + " objets, non ranges : " + ((Onglet) g).nonRanges(objets));
+			client("creatif_" + g.getPath(), () -> {
+				// l'onglet et la page que le menu ouvre en premier
+				ObfuscationReflectionHelper.setPrivateValue(CreativeScreen.class, null, g.getIndex(), "field_147058_w");
+				ObfuscationReflectionHelper.setPrivateValue(CreativeScreen.class, null, g.getTabPage(), "tabPage");
+				mc.displayGuiScreen(new CreativeScreen(mc.player));
+			});
+		}
+	}
+
 	private static void preparer() {
+		if ("creatif".equals(System.getProperty("lemope.essai.sorts"))) {
+			creatif();
+			return;
+		}
 		if ("livres".equals(System.getProperty("lemope.essai.sorts"))) {
 			livres();
 			return;

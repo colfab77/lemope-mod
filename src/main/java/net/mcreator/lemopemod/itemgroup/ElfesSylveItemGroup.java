@@ -1,31 +1,11 @@
 package net.mcreator.lemopemod.itemgroup;
 
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.item.Items;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroup;
 
-import net.mcreator.lemopemod.Lemopemodv2ModElements;
+/** Ancien onglet, fondu dans Onglets.FORET. La vraie place de chaque objet est ecrite dans Onglets. */
+public final class ElfesSylveItemGroup {
+	public static final ItemGroup tab = Onglets.FORET;
 
-/** Onglet creatif des elfes de la Sylve et de leurs biches. */
-@Lemopemodv2ModElements.ModElement.Tag
-public class ElfesSylveItemGroup extends Lemopemodv2ModElements.ModElement {
-	public ElfesSylveItemGroup(Lemopemodv2ModElements instance) {
-		super(instance, 1109);
+	private ElfesSylveItemGroup() {
 	}
-
-	@Override
-	public void initElements() {
-		tab = new ItemGroup("tabelfes_sylve") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(IconesOnglets.elfes != null ? IconesOnglets.elfes : Items.OAK_SAPLING);
-			}
-		};
-	}
-
-	public static ItemGroup tab;
 }
