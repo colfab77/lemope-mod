@@ -136,6 +136,14 @@ public final class Puissance {
 		sbire(Etape.DESERT, "lezard_empereur", 480, 25);
 		sbire(Etape.DESERT, "lezard_de_guerre", 160, 16);
 		sbire(Etape.DESERT, "crapaud_tonnerre", 240, 19);
+		// les grenouilles : leur peuple frere, au meme niveau
+		sbire(Etape.DESERT, "grenouille_sauteur", 90, 12);
+		sbire(Etape.DESERT, "grenouille_lame", 120, 16);
+		sbire(Etape.DESERT, "grenouille_chevalier", 170, 18);
+		sbire(Etape.DESERT, "grenouille_rempart", 340, 24);
+		sbire(Etape.DESERT, "grenouille_chamane", 120, 14);
+		sbire(Etape.DESERT, "grenouille_reine", 480, 25);
+		sbire(Etape.DESERT, "libellule_des_brumes", 160, 16);
 
 		// ---- Legendes : rares, un palier a elles seules (sauvages seulement)
 		boss(Etape.SOMMET, "kraken", 2600, 36);
