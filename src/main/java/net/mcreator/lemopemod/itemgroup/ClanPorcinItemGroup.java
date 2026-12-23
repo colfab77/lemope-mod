@@ -1,31 +1,11 @@
 package net.mcreator.lemopemod.itemgroup;
 
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.item.Items;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroup;
 
-import net.mcreator.lemopemod.Lemopemodv2ModElements;
+/** Ancien onglet, fondu dans Onglets.ROYAUMES. La vraie place de chaque objet est ecrite dans Onglets. */
+public final class ClanPorcinItemGroup {
+	public static final ItemGroup tab = Onglets.ROYAUMES;
 
-/** Onglet creatif du clan porcin : leurs oeufs d apparition (troupes, sanglier de guerre, mastodonte, traineau). */
-@Lemopemodv2ModElements.ModElement.Tag
-public class ClanPorcinItemGroup extends Lemopemodv2ModElements.ModElement {
-	public ClanPorcinItemGroup(Lemopemodv2ModElements instance) {
-		super(instance, 1101);
+	private ClanPorcinItemGroup() {
 	}
-
-	@Override
-	public void initElements() {
-		tab = new ItemGroup("tabclan_porcin") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(IconesOnglets.porcins != null ? IconesOnglets.porcins : Items.PORKCHOP);
-			}
-		};
-	}
-
-	public static ItemGroup tab;
 }

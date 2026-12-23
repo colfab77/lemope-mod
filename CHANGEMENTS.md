@@ -2350,3 +2350,14 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Sa réserve** : la première ligne de son sac (9 cases) est à elle. Outils, torches, blocs que tu y mets ne sont
   jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
 - **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.
+
+## Menu créatif rangé (23 décembre)
+
+- **20 onglets au lieu de 30**, sur deux pages pleines après celle de Minecraft.
+- **Page 1, les objets** : Aventure et guilde, Blocs de construction, Décoration et rangement, Plantes et agriculture, Cuisine (avec boissons
+  et remèdes), Minerais et matériaux, Armes et armures, Magie (avec glyphes et runes), Nécromancie, Pierres magiques et Aetheria.
+- **Page 2, les peuples et les créatures** : Forêt, Eaux, Désert, Grand Nord, Royaumes et clans, Vampires, Squelettes et chevaliers, Dragons et
+  serpents, Créatures sauvages, et **Tous les boss** (une copie de leurs œufs, dans l'ordre du voyage, pour les tester vite).
+- Dans chaque onglet, les objets sont **triés par famille**. Les objets du mod perdus dans les onglets de Minecraft (sushis, pancartes,
+  guide) ont rejoint les nôtres.
+- Le guide n'est plus répété dans tous les onglets : il est le premier objet de « Aventure et guilde ».

@@ -27,6 +27,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.Block;
 
+import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.Random;
@@ -66,14 +67,7 @@ public class Agriculture extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		tab = new ItemGroup("tabagriculture") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				Item t = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.util.ResourceLocation("lemopemodv2", "tomate"));
-				return new ItemStack(t != null ? t : Items.WHEAT);
-			}
-		};
+		tab = Onglets.AGRICULTURE;
 		// --- blocs : les cultures et le tuteur
 		for (Espece e : Espece.values())
 			elements.blocks.add(() -> {
