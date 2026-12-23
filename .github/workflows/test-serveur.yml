@@ -82,6 +82,8 @@ jobs:
               time.sleep(3)
               cmd('kill @e[type=item]')
               # la guerre des clans : la garnison (qui reste a vie) n'est pas chassee par les champignons, une bande errante se bat sans fondre
+              cmd('kill @e[type=minecraft:vindicator]')  # ceux de l'epreuve d'avant frappent tout le monde
+              time.sleep(2)
               for i, (nbt, tag) in enumerate((('PersistenceRequired:1b,', 'garnison'), ('', 'bande'))):
                   x = 66 + i * 62
                   for g in ('soldat', 'soldat', 'rodeur', 'larbin', 'larbin', 'larbin'):
