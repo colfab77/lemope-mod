@@ -51,7 +51,13 @@ public abstract class Champignon extends Combattant {
 	}
 
 	private boolean rival(LivingEntity e) {
-		return sauvage() && (e instanceof Gobelin || Feuillu.feuillage(e) && ((RatTribuEntity) e).sauvage());
+		return sauvage() && (e instanceof Gobelin && !((Gobelin) e).garnison() || Feuillu.feuillage(e) && ((RatTribuEntity) e).sauvage());
+	}
+
+	/** Un duel avec un gobelin reste un duel : tout le clan n'accourt pas. */
+	@Override
+	protected void appeler(LivingEntity agresseur, double rayon) {
+		super.appeler(agresseur, agresseur instanceof Gobelin && ((Gobelin) agresseur).sauvage() ? 0 : rayon);
 	}
 
 	@Override

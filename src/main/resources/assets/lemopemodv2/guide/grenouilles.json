@@ -64,7 +64,7 @@
    "titre": "Libellule des Brumes",
    "texte": [
     "Monture volante : viande, selle, coffre.",
-    "Espace pour monter, Ctrl pour descendre.",
+    "Espace : monter. Ctrl : descendre. Tout droit, elle accélère.",
     "Sellée, elle est à eux : éloigne-les."
    ],
    "mob": "libellule_des_brumes"
