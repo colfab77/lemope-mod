@@ -450,12 +450,17 @@ public abstract class RatTribuEntity extends MonsterEntity implements IAnimatabl
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float amount) {
 		Entity src = source.getTrueSource();
-		if (memeCamp(src) && !(src instanceof PlayerEntity && ((PlayerEntity) src).isSecondaryUseActive()))
+		if (memeCamp(src) && !chassePar(src) && !(src instanceof PlayerEntity && ((PlayerEntity) src).isSecondaryUseActive()))
 			return false; // pas de tirs amis (le maitre peut quand meme frapper sa monture en etant accroupi)
 		boolean ok = super.attackEntityFrom(source, amount);
 		if (ok && src instanceof LivingEntity && !this.world.isRemote && sauvage())
 			appelerLaTribu((LivingEntity) src);
 		return ok;
+	}
+
+	/** Ce frappeur est-il en train de chasser cette bete ? Ses coups portent alors, meme entre deux « sauvages ». */
+	protected boolean chassePar(@Nullable Entity frappeur) {
+		return false;
 	}
 
 	/** Toute la tribu autour se retourne contre celui qui frappe un des siens. */

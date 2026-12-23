@@ -344,7 +344,7 @@ public abstract class FennecEntity extends RatTribuEntity {
 	}
 
 	/** Betes du mod (pas des monstres, pas des peuples) que le trappeur emporte aussi. */
-	private static final java.util.Set<String> BETES_DU_MOD = new java.util.HashSet<>(java.util.Arrays.asList("mouton_verdoyant", "moutonverdoyant_tondu",
+	private static final java.util.Set<String> BETES_DU_MOD = new java.util.HashSet<>(java.util.Arrays.asList("mouton_verdoyant", "moutonverdoyant_tondu", "yack",
 			"pinguin", "bebepinguin", "toucan", "polarpuffle", "papillongeantbleuselle", "papillongeantvertselle", "papillongeantnoirselle",
 			"papillongeantvioletselle"));
 

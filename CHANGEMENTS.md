@@ -2376,3 +2376,12 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
   battent encore, mais un champignon blesse trois fois moins un gobelin, et son clan n'accourt plus pour un simple duel.
 - **Libellule des Brumes** : 17 → 24 blocs par seconde, puis 34 en ligne droite. Elle tourne, freine, monte et descend plus vite.
 - **Bâton de nécromancien** : le cadre de mana montre la touche des ordres de groupe (G, ou celle que tu as choisie).
+
+## Fennecs : la chasse et le marchand (23 décembre)
+
+- **Trappeurs** : leurs coups ne blessaient pas les bêtes sauvages du désert (le jeu les croyait du même camp), donc aucun
+  lézard, gerboise, scorpion ou scarabée n'arrivait en cage. Ils les affaiblissent et les capturent maintenant pour de bon.
+- **Yacks** : ils font partie des proies et se vendent chez le marchand. Pisteurs et éclaireurs signalent aussi le bétail.
+- **La relève du marchand** : s'il meurt, le fennec le plus proche (64 blocs) devient marchand et garde ses bêtes et ses prix.
+  S'il ne reste personne, ses bêtes tombent au sol dans leurs cages, pendant un jour de jeu.
+- **Clan déjà sans marchand** : dès qu'un trappeur a une bête à vendre, un autre fennec du clan devient marchand.
