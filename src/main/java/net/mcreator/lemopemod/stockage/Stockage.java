@@ -79,7 +79,7 @@ public class Stockage extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		tab = Onglets.DECORATION;
+		tab = Onglets.AVENTURE;
 		String[] noms = {"tiroir_simple", "tiroir_double", "tiroir_quadruple"};
 		int[] cases = {1, 2, 4};
 		for (int i = 0; i < 3; i++) {

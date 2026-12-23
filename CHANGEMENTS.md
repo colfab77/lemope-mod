@@ -2425,3 +2425,11 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Moins d'hostiles à la fois** dans Arcanum Mortem : 45 autour du joueur au lieu de 70, et 12 au plus de la même espèce (il y avait plus de
   40 pingouins d'un coup dans la neige).
 - Loups à corne, vautours et Apz sauvages disparaissent quand on est loin, comme les autres. Ceux du joueur restent.
+
+## Menu créatif : retour au classement par biome et par peuple (23 décembre)
+
+- **Un onglet par biome, avec tout ce qui en vient** : créatures, blocs, plantes, repas, armes et armures ensemble.
+- **Page 1, dans l'ordre du voyage** : Tortues, Valse Macabre et nécromancie, Désert, Grand Nord, Rats, Marais et océan, Jardin des Géants et
+  Spores, Elfes, Nains, Orient.
+- **Page 2** : Peuples sans biome (félins, grues, flamboyants, porcins, corbeaux), Vampires, Dragons, Créatures et chevaliers, Tous les boss,
+  puis ce qui est commun à tout le mod : Aventure et coffres, Agriculture, Cuisine, Minerais, Magie.
