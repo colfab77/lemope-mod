@@ -413,7 +413,6 @@ def main():
     etiquette('items/ingots/platinum', [MOD + ':lingot_platine'])
     etiquette('items/gems/sapphire', [MOD + ':saphir'])
 
-    noms['itemGroup.tabminerais'] = 'Minerais et métaux'
     chemin = A + '/lang/en_us.json'
     with open(chemin, encoding='utf-8') as f:
         lang = json.load(f)

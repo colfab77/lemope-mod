@@ -3,12 +3,8 @@ package net.mcreator.lemopemod.vampire;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.item.SpawnEggItem;
-import net.minecraft.item.Items;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.Item;
 import net.minecraft.entity.monster.MonsterEntity;
@@ -18,6 +14,7 @@ import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntityClassification;
 
+import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /**
@@ -69,13 +66,7 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		onglet = new ItemGroup("tabcour_vampire") {
-			@OnlyIn(Dist.CLIENT)
-			@Override
-			public ItemStack createIcon() {
-				return new ItemStack(Items.WITHER_ROSE);
-			}
-		};
+		onglet = Onglets.VAMPIRES;
 		ajouter(sanguina, "vampire_sanguina", 0x2A1E30, 0xC0182A);
 		ajouter(maximilien, "vampire_maximilien", 0x1E1E22, 0xC8CAD4);
 		ajouter(vermilia, "vampire_vermilia", 0x1A1820, 0x8C5CB0);

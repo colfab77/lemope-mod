@@ -271,7 +271,7 @@ def langue():
     p = os.path.join(A, 'lang/en_us.json')
     with open(p, encoding='utf-8') as f:
         d = json.load(f)
-    n = {'itemGroup.tabstockage': 'Stockage', 'block.lemopemodv2.tiroir_simple': 'Tiroir simple', 'block.lemopemodv2.tiroir_double': 'Tiroir double',
+    n = {'block.lemopemodv2.tiroir_simple': 'Tiroir simple', 'block.lemopemodv2.tiroir_double': 'Tiroir double',
          'block.lemopemodv2.tiroir_quadruple': 'Tiroir quadruple', 'block.lemopemodv2.controleur_tiroirs': 'Contrôleur de tiroirs',
          'item.lemopemodv2.amelioration_fer': 'Amélioration de fer (×2)', 'item.lemopemodv2.amelioration_or': "Amélioration d'or (×4)",
          'item.lemopemodv2.amelioration_diamant': 'Amélioration de diamant (×8)', 'item.lemopemodv2.amelioration_mithril': 'Amélioration de mithril (×16)',
