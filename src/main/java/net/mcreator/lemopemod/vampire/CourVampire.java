@@ -38,7 +38,22 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<VampireNoble.Vladislav> vladislav = type("vampire_vladislav", VampireNoble.Vladislav::new, 0.6F, 2.05F);
 	public static final EntityType<VampireNoble.Varlock> varlock = type("vampire_varlock", VampireNoble.Varlock::new, 0.7F, 2.0F);
 
+	// la nouvelle cour (planche v6 : plus grande, robes et capes refaites, nouveaux pouvoirs), a cote de l'ancienne pour comparer
+	public static final EntityType<VampireNoble.Neuf> sanguina2 = neuf("arkhangrad_sanguina", VampireNoble.SANGUINA, 0.8F, 2.9F);
+	public static final EntityType<VampireNoble.Neuf> maximilien2 = neuf("arkhangrad_maximilien", VampireNoble.MAXIMILIEN, 0.7F, 2.5F);
+	public static final EntityType<VampireNoble.Neuf> vermilia2 = neuf("arkhangrad_vermilia", VampireNoble.VERMILIA, 0.7F, 2.3F);
+	public static final EntityType<VampireNoble.Neuf> lyssandra2 = neuf("arkhangrad_lyssandra", VampireNoble.LYSSANDRA, 0.7F, 2.35F);
+	public static final EntityType<VampireNoble.Neuf> mordred2 = neuf("arkhangrad_mordred", VampireNoble.MORDRED, 0.7F, 2.35F);
+	public static final EntityType<VampireNoble.Neuf> ravena2 = neuf("arkhangrad_ravena", VampireNoble.RAVENA, 0.7F, 2.3F);
+	public static final EntityType<VampireNoble.Neuf> lilispera2 = neuf("arkhangrad_lilispera", VampireNoble.LILISPERA, 0.8F, 2.3F);
+	public static final EntityType<VampireNoble.Neuf> vladislav2 = neuf("arkhangrad_vladislav", VampireNoble.VLADISLAV, 0.7F, 2.55F);
+	public static final EntityType<VampireNoble.Neuf> varlock2 = neuf("arkhangrad_varlock", VampireNoble.VARLOCK, 0.8F, 2.55F);
+
 	public static ItemGroup onglet;
+
+	private static EntityType<VampireNoble.Neuf> neuf(String nom, int q, float l, float h) {
+		return type(nom, (t, w) -> new VampireNoble.Neuf(t, w, q), l, h);
+	}
 
 	private static <T extends MonsterEntity> EntityType<T> type(String nom, EntityType.IFactory<T> f, float l, float h) {
 		EntityType<T> t = EntityType.Builder.create(f, EntityClassification.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
@@ -70,6 +85,15 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 		ajouter(lilispera, "vampire_lilispera", 0x1E1A20, 0xB0B0B8);
 		ajouter(vladislav, "vampire_vladislav", 0x1A1A1E, 0xE0141E);
 		ajouter(varlock, "vampire_varlock", 0x1E1E22, 0x781220);
+		ajouter(sanguina2, "arkhangrad_sanguina", 0x3A1E50, 0xCCCCD8);
+		ajouter(maximilien2, "arkhangrad_maximilien", 0x1E1E24, 0xD6B050);
+		ajouter(vermilia2, "arkhangrad_vermilia", 0x1A1820, 0xE2E4EC);
+		ajouter(lyssandra2, "arkhangrad_lyssandra", 0x9C1820, 0xE6BA56);
+		ajouter(ravena2, "arkhangrad_ravena", 0x1E1A28, 0xA01822);
+		ajouter(mordred2, "arkhangrad_mordred", 0x1C1A20, 0x5A3882);
+		ajouter(lilispera2, "arkhangrad_lilispera", 0x241C24, 0xC4C2CC);
+		ajouter(vladislav2, "arkhangrad_vladislav", 0x161618, 0xBEC2CE);
+		ajouter(varlock2, "arkhangrad_varlock", 0x2E2E38, 0xF02832);
 	}
 
 	private void ajouter(EntityType<?> t, String nom, int c1, int c2) {
@@ -95,6 +119,15 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 			event.put(lilispera, base(110, 6).create());
 			event.put(vladislav, base(170, 8).createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.32).create());
 			event.put(varlock, base(200, 11).createMutableAttribute(Attributes.ARMOR, 12).create());
+			event.put(sanguina2, base(340, 11).createMutableAttribute(Attributes.ARMOR, 12).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1.0).create());
+			event.put(maximilien2, base(200, 9).createMutableAttribute(Attributes.ARMOR, 10).create());
+			event.put(vermilia2, base(170, 7).create());
+			event.put(lyssandra2, base(170, 8).create());
+			event.put(mordred2, base(180, 9).create());
+			event.put(ravena2, base(165, 10).createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.34).create());
+			event.put(lilispera2, base(130, 6).create());
+			event.put(vladislav2, base(190, 10).createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.33).create());
+			event.put(varlock2, base(230, 13).createMutableAttribute(Attributes.ARMOR, 14).create());
 		}
 	}
 }

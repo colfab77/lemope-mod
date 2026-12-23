@@ -18,6 +18,8 @@ import peintre_sang
 import anim_exsangues
 import anim_seigneurs
 import seigneurs
+import arkhangrad
+import anim_arkhangrad
 
 A = chemins_bestiaire.ASSETS
 # nom en jeu -> (module, bornes du modele, {suffixe: palette}, echelle)
@@ -52,9 +54,28 @@ def seigneur(qui):
     return '%-12s %3d os %4d cubes  texture %dx%d' % (qui, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H)
 
 
+def noble(qui):
+    """La nouvelle cour d'Arkhangrad (arkhangrad.py) : a cote de l'ancienne (outils/vampires), pour comparer en jeu."""
+    m = {n: f for n, _, f in arkhangrad.TOUS}[qui]()
+    W, H, pl = dense2.pack(m, W=512, D=3)
+    img, gl = peintre_sang.peindre(m, W, H, pl, arkhangrad.PALS[qui], 3)
+    gl[gl[..., 3] == 0] = 0
+    for fin, im in (('', img), ('_glow', gl)):
+        Image.fromarray(im, 'RGBA').save(os.path.join(A, 'textures/entities/vampires/arkhangrad_%s%s.png' % (qui, fin)), optimize=True)
+    agrandir(m, arkhangrad.ECHELLES.get(qui, 1.0))
+    geo.export_geo(m, W, H, os.path.join(A, 'geo/arkhangrad_%s.geo.json' % qui), bounds=(4, 4))
+    anims.export(anim_arkhangrad.build(qui, {b.name for b in m.bones}), os.path.join(A, 'animations/arkhangrad_%s.animation.json' % qui))
+    return '%-12s %3d os %4d cubes  texture %dx%d' % (qui, len(m.bones), sum(len(b.cubes) for b in m.bones), W, H)
+
+
+NOBLES = [n for n, _, _ in arkhangrad.TOUS]
+
+
 def un(nom):
     if nom in anim_seigneurs.TOUTES:
         return seigneur(nom)
+    if nom in NOBLES:
+        return noble(nom)
     mod, bornes, robes, k = LISTE[nom]
     mod = importlib.import_module(mod)
     m = mod.build()
@@ -98,7 +119,7 @@ def icone(nom, dessin):
 
 
 if __name__ == '__main__':
-    noms = sys.argv[1:] or list(LISTE) + list(anim_seigneurs.TOUTES)
+    noms = sys.argv[1:] or list(LISTE) + list(anim_seigneurs.TOUTES) + NOBLES
     with multiprocessing.Pool(4) as pool:
         for ligne in pool.imap(un, noms, 1):
             print(ligne)

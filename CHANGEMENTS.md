@@ -2350,3 +2350,21 @@ Un peuple de voleurs volants, dans Arcanum Mortem seulement. Œufs dans l'onglet
 - **Sa réserve** : la première ligne de son sac (9 cases) est à elle. Outils, torches, blocs que tu y mets ne sont
   jamais rendus ni rangés au coffre ; elle s'en sert (le meilleur outil est pris d'office).
 - **Minerais** : elle ne les signale plus qu'en grotte ou en mine (jamais à la surface), et seulement à 6 blocs autour d'elle.
+
+## Vampires (lot 4) : la nouvelle cour d'Arkhangrad, à comparer
+Les 9 nobles existent maintenant en **deux versions**, pour que tu puisses comparer en jeu. L'ancienne ne change pas.
+La nouvelle a ses œufs juste après dans l'onglet « Cour d'Arkhangrad », avec « (nouvelle version) » dans le nom.
+- **Plus grands**, à la taille des seigneurs vampires : 2,3 à 2,6 blocs, et Sanguina 3 blocs.
+- **Robes et capes refaites** : velours, brocart, capes doublées avec un galon, dentelle, hauts cols. Couleurs de la cour :
+  argent, blanc, violet et cramoisi, des gants au lieu de griffes, et le croissant d'argent comme emblème.
+- L'ombrelle de Lilispera est plus petite que sur la planche.
+- **Nouveaux pouvoirs** :
+  - Sanguina, *Décret royal* : les ennemis à 8 blocs sont ralentis et affaiblis, la cour prend Force et Régénération, et deux gardes
+    de la Légion des Ombres arrivent (squelettes en cotte de mailles, 30 secondes, ils ne laissent rien tomber).
+  - Maximilien, *Protocole* : il se met en garde (Résistance III) et donne un bouclier d'Absorption à toute la cour.
+  - Vermilia, *Grimoire* : une salve d'ombre violette (7 dégâts), puis un cercle runique qui cloue la cible sur place.
+  - Lyssandra, *Rituel* : ses lames frappent la cible (7) et ceux autour (4), et le sang versé soigne la cour.
+  - Mordred, *Dette de sang* : la cible perd ses effets positifs, il prend un bouclier, et ses coups de canne soignent davantage.
+  - Ravena, *Nuée* : les chauves-souris aveuglent et mordent, puis elle reparaît dans le dos de sa cible.
+  - Lilispera, *Charme* : tous les monstres à 10 blocs oublient le combat ; son ombrelle arrête 7 flèches sur 10.
+  - Vladislav et Varlock gardent leurs pouvoirs, mais frappent plus fort et ont plus de vie.

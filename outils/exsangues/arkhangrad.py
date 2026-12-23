@@ -218,14 +218,14 @@ def lilispera():
     drape(a, 'cape', 40, 320, 10, 4.0, 28, 7.0, 19.5, 'cape', 1.2)
     # ombrelle ouverte, posee sur l'epaule
     x, A = -e, 'arme'
-    a.bloc(A, (x, 18.0, -0.4), (0.5, 14, 0.5), 'bois_s')
+    a.bloc(A, (x, 17.0, -0.4), (0.5, 12, 0.5), 'bois_s')
     a.bloc(A, (x, 11.4, -0.4), (0.9, 1.2, 0.9), 'or')
-    o = [x, 25.4, -0.4]
-    pts = [[x + math.sin(math.radians(g)) * 7.5, 22.6, -0.4 + math.cos(math.radians(g)) * 7.5] for g in range(0, 360, 45)]
+    o = [x, 24.0, -0.4]
+    pts = [[x + math.sin(math.radians(g)) * 4.6, 22.2, -0.4 + math.cos(math.radians(g)) * 4.6] for g in range(0, 360, 45)]
     for q, z in zip(pts, pts[1:] + pts[:1]):
         a.toile(A, [o, q, entre(entre(q, z, 0.5), o, 0.08), z], 'ombrelle', veines=o, libre=(1, 2))
         a.membre(A, [o, q], [(0.25, 0.25), (0.2, 0.2)], 'or')
-    a.bloc(A, (x, 25.9, -0.4), (0.6, 1.2, 0.6), 'or')
+    a.bloc(A, (x, 24.5, -0.4), (0.6, 1.2, 0.6), 'or')
     return a.m
 
 
@@ -463,3 +463,8 @@ def vues():
     for n, t, m in M:
         o.append(('', m, PALS[n], D_, None, BUSTE + ('aureole', 'grimoire'), 20, -3))
     return o, (440, 640), 9
+
+
+# taille en jeu (le modele brut fait 2,35 blocs, comme les seigneurs)
+ECHELLES = {'sanguina': 1.10, 'vladislav': 1.10, 'varlock': 1.08, 'maximilien': 1.06}
+FEMMES = ('sanguina', 'lilispera', 'lyssandra', 'vermilia', 'ravena')
