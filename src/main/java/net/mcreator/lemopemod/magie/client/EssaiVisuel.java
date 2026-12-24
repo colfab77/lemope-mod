@@ -194,6 +194,14 @@ public final class EssaiVisuel {
 			log("essai visuel de l'ocean");
 			return;
 		}
+		if ("confort".equals(liste)) {
+			// pierre tombale, tri des coffres et portes doubles
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.confort.client.EssaiConfort.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du confort");
+			return;
+		}
 		if ("necro".equals(liste)) {
 			// la forge de nécromancie : ses formes, ses effets et son écran
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.sort.forge.client.EssaiNecro.class);

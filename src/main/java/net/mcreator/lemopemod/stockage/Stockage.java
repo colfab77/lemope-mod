@@ -46,7 +46,6 @@ import javax.annotation.Nullable;
 import java.util.Map;
 import java.util.List;
 import java.util.EnumMap;
-import java.util.Comparator;
 import java.util.ArrayList;
 
 import io.netty.buffer.Unpooled;
@@ -216,29 +215,7 @@ public class Stockage extends Lemopemodv2ModElements.ModElement {
 		@Override
 		public void onButton(ServerPlayerEntity player, int bouton) {
 			if (bouton == 0)
-				trier();
-		}
-
-		/** Regroupe les piles et range par nom d'objet. */
-		private void trier() {
-			List<ItemStack> tout = new ArrayList<>();
-			for (int i = 0; i < coffre.taille; i++) {
-				ItemStack s = internal.extractItem(i, 64, false);
-				if (s.isEmpty())
-					continue;
-				for (ItemStack t : tout)
-					if (!s.isEmpty() && ItemStack.areItemsEqual(t, s) && ItemStack.areItemStackTagsEqual(t, s) && t.getCount() < t.getMaxStackSize()) {
-						int n = Math.min(s.getCount(), t.getMaxStackSize() - t.getCount());
-						t.grow(n);
-						s.shrink(n);
-					}
-				if (!s.isEmpty())
-					tout.add(s);
-			}
-			tout.sort(Comparator.comparing((ItemStack s) -> String.valueOf(s.getItem().getRegistryName())).thenComparing(s -> -s.getCount()));
-			int i = 0;
-			for (ItemStack s : tout)
-				internal.insertItem(i++, s, false);
+				trierCases();
 		}
 	}
 

@@ -1,0 +1,203 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "lemopemodv2:blocks/tombe/stele",
+    "stele": "lemopemodv2:blocks/tombe/stele",
+    "socle": "lemopemodv2:blocks/tombe/socle",
+    "terre": "lemopemodv2:blocks/tombe/terre"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socle"
+        },
+        "south": {
+          "texture": "#socle"
+        },
+        "east": {
+          "texture": "#socle"
+        },
+        "west": {
+          "texture": "#socle"
+        },
+        "up": {
+          "texture": "#socle"
+        },
+        "down": {
+          "texture": "#socle"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        2
+      ],
+      "to": [
+        13,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#terre"
+        },
+        "south": {
+          "texture": "#terre"
+        },
+        "east": {
+          "texture": "#terre"
+        },
+        "west": {
+          "texture": "#terre"
+        },
+        "up": {
+          "texture": "#terre"
+        },
+        "down": {
+          "texture": "#terre"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        2,
+        9.5
+      ],
+      "to": [
+        14.5,
+        3.5,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socle"
+        },
+        "south": {
+          "texture": "#socle"
+        },
+        "east": {
+          "texture": "#socle"
+        },
+        "west": {
+          "texture": "#socle"
+        },
+        "up": {
+          "texture": "#socle"
+        },
+        "down": {
+          "texture": "#socle"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        3.5,
+        10
+      ],
+      "to": [
+        14,
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stele"
+        },
+        "south": {
+          "texture": "#stele"
+        },
+        "east": {
+          "texture": "#stele"
+        },
+        "west": {
+          "texture": "#stele"
+        },
+        "up": {
+          "texture": "#stele"
+        },
+        "down": {
+          "texture": "#stele"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        13,
+        10
+      ],
+      "to": [
+        13,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stele"
+        },
+        "south": {
+          "texture": "#stele"
+        },
+        "east": {
+          "texture": "#stele"
+        },
+        "west": {
+          "texture": "#stele"
+        },
+        "up": {
+          "texture": "#stele"
+        },
+        "down": {
+          "texture": "#stele"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        14,
+        10
+      ],
+      "to": [
+        11,
+        15,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stele"
+        },
+        "south": {
+          "texture": "#stele"
+        },
+        "east": {
+          "texture": "#stele"
+        },
+        "west": {
+          "texture": "#stele"
+        },
+        "up": {
+          "texture": "#stele"
+        },
+        "down": {
+          "texture": "#stele"
+        }
+      }
+    }
+  ]
+}

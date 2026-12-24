@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       sorts:
-        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « livres » pour le grimoire et les guides, « creatif » pour les onglets du menu créatif, « crafts » pour le guide des crafts, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « ocean » pour le lagon, les sirenes et le kraken, « betes » pour les grandes betes, « fabuleux » pour le griffon, le loup-garou, le minotaure et la mimique, « lezards » pour le peuple des lézards et l'hydre, « egypte » pour le peuple d'Égypte et le sphinx-scorpion, « pandas » pour le peuple des pandas et le tigre blanc, « geants » pour les géants vikings et les trolls, « plantes » pour les cactus et les plantes carnivores, « exsangues » pour les vampires Exsangues, « grenouilles » pour le peuple des grenouilles et la libellule, « gobelins » pour les gobelins, leur camp et leur forêt, « seigneurs » pour les seigneurs vampires, « corbeaux » pour les corbeaux pillards, « attaques » pour les coups d'un mob de chaque famille, « feuilles » pour le peuple des feuilles et les champignons"
+        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « confort » pour la tombe, le tri et les portes doubles, « livres » pour le grimoire et les guides, « creatif » pour les onglets du menu créatif, « crafts » pour le guide des crafts, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « ocean » pour le lagon, les sirenes et le kraken, « betes » pour les grandes betes, « fabuleux » pour le griffon, le loup-garou, le minotaure et la mimique, « lezards » pour le peuple des lézards et l'hydre, « egypte » pour le peuple d'Égypte et le sphinx-scorpion, « pandas » pour le peuple des pandas et le tigre blanc, « geants » pour les géants vikings et les trolls, « plantes » pour les cactus et les plantes carnivores, « exsangues » pour les vampires Exsangues, « grenouilles » pour le peuple des grenouilles et la libellule, « gobelins » pour les gobelins, leur camp et leur forêt, « seigneurs » pour les seigneurs vampires, « corbeaux » pour les corbeaux pillards, « attaques » pour les coups d'un mob de chaque famille, « feuilles » pour le peuple des feuilles et les champignons"
         required: false
         default: ''
 
@@ -69,7 +69,7 @@ jobs:
           for a in fichiers:
               autres = [a.replace('_a.png', '_b.png'), a.replace('_a.png', '_c.png')]
               ims = [Image.open(x).convert('RGB') for x in [a] + autres if os.path.exists(x)]
-              w = 1280 if '${{ github.event.inputs.sorts }}' in ('menus', 'ecrans', 'livres', 'creatif', 'crafts') else (400 if len(ims) > 1 else 800)
+              w = 1280 if '${{ github.event.inputs.sorts }}' in ('menus', 'ecrans', 'livres', 'creatif', 'crafts', 'confort') else (400 if len(ims) > 1 else 800)
               ims = [i.resize((w, int(i.height * w / i.width))) for i in ims]
               out = Image.new('RGB', (w * len(ims), ims[0].height))
               for k, i in enumerate(ims):
