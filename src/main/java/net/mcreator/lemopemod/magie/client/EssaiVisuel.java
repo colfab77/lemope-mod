@@ -210,6 +210,14 @@ public final class EssaiVisuel {
 			log("essai visuel de la necromancie");
 			return;
 		}
+		if ("givrelithe".equals(liste)) {
+			// l'epee, les outils et le minerai de givrelithe
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.chevalier.client.EssaiGivrelithe.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de la givrelithe");
+			return;
+		}
 		if ("chevaliers".equals(liste)) {
 			// les chevaliers corrompus : mobs, armures et armes
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.chevalier.client.EssaiChevaliers.class);

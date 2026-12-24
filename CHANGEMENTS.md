@@ -2497,3 +2497,10 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - Les cages à monstres marchent toujours, et un monstre né plus loin peut entrer à pied : garder une porte.
 - La pierre runique de garde (24 blocs) suit la même règle qu'avant. En solo, ses zones ne restent plus en mémoire en changeant de monde.
 - **Guide de cuisine** : page « Une cave sans monstres », et la lumière exacte pour affiner le fromage (7 ou moins, sinon deux fois plus lent).
+
+## Épée et outils de givrelithe (24 décembre)
+
+- **Épée, hache, pioche, pelle et houe de givrelithe** : nouveaux modèles en acier sombre, argent et glace, avec une lueur qui se voit la nuit.
+  Dégâts, solidité, pouvoirs et recettes ne changent pas.
+- Elles ont enfin un nom français (« Épée de givrelithe » au lieu de « Givrelithethinks Sword »).
+- Les anciens modèles restent dans le mod pour comparer : `/give @p lemopemodv2:givrelithethinks_sword{CustomModelData:1}`.
