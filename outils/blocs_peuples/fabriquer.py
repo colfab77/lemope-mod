@@ -366,8 +366,7 @@ def textures():
         im.save(T + n + '.png')
         faites[n] = im
     bord_shoji(faites['papier_shoji']).save(T + 'papier_shoji_bord.png')
-    # le minerai de givrelithe garde son nom de texture
-    tuile('givrelithe').save(T + 'minerais_givrelithe.png')
+    # le minerai de givrelithe est dessine par outils/givrelithe_armes/minerai.py
     return faites
 
 

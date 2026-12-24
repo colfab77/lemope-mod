@@ -11,6 +11,7 @@ import net.minecraft.item.AxeItem;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
+import net.mcreator.lemopemod.chevalier.ObjetsChevaliers;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 @Lemopemodv2ModElements.ModElement.Tag
@@ -48,7 +49,7 @@ public class GivrelithethinksAxeItem extends Lemopemodv2ModElements.ModElement {
 			public Ingredient getRepairMaterial() {
 				return Ingredient.fromStacks(new ItemStack(GivrelitheitemItem.block));
 			}
-		}, 1, -3f, new Item.Properties().group(EquipementItemGroup.tab)) {
+		}, 1, -3f, ObjetsChevaliers.enPieces(new Item.Properties().group(EquipementItemGroup.tab))) {
 		}.setRegistryName("givrelithethinks_axe"));
 	}
 }

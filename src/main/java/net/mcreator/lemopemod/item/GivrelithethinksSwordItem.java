@@ -23,6 +23,7 @@ import net.mcreator.lemopemod.procedures.GivrelithethinksSwordQuandUneEntiteViva
 import net.mcreator.lemopemod.procedures.GivrelithethinksSwordEvenementAuClicDroitDansLairProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
+import net.mcreator.lemopemod.chevalier.ObjetsChevaliers;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
@@ -65,7 +66,7 @@ public class GivrelithethinksSwordItem extends Lemopemodv2ModElements.ModElement
 			public Ingredient getRepairMaterial() {
 				return Ingredient.fromStacks(new ItemStack(GivrelitheitemItem.block));
 			}
-		}, 3, -2.4f, new Item.Properties().group(EquipementItemGroup.tab)) {
+		}, 3, -2.4f, ObjetsChevaliers.enPieces(new Item.Properties().group(EquipementItemGroup.tab))) {
 			@Override
 			public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity entity, Hand hand) {
 				ActionResult<ItemStack> retval = super.onItemRightClick(world, entity, hand);
