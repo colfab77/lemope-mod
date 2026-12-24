@@ -1,6 +1,9 @@
 """Minerai (16x16) et cristal (32x32) de givrelithe, assortis aux armes.
 
-    python3 outils/givrelithe_armes/minerai.py SORTIE.png     planche a montrer
+    python3 outils/givrelithe_armes/minerai.py                ecrit les deux textures dans le mod
+    python3 outils/givrelithe_armes/minerai.py SORTIE.png     planche a montrer (avant = textures en place)
+
+Choix du proprietaire (24 decembre) : le prisme seul ; la grappe n'est pas utilisee.
 """
 import math
 import os
@@ -188,4 +191,8 @@ def planche(sortie):
 
 
 if __name__ == '__main__':
-    planche(sys.argv[1])
+    if len(sys.argv) > 1:
+        planche(sys.argv[1])
+    else:
+        bloc().save(os.path.join(ASSETS, 'textures/blocks/minerais_givrelithe.png'))
+        cristal_seul().save(os.path.join(ASSETS, 'textures/items/givrelitheitem.png'))

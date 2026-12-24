@@ -2504,3 +2504,4 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   Dégâts, solidité, pouvoirs et recettes ne changent pas.
 - Elles ont enfin un nom français (« Épée de givrelithe » au lieu de « Givrelithethinks Sword »).
 - Les anciens modèles restent dans le mod pour comparer : `/give @p lemopemodv2:givrelithethinks_sword{CustomModelData:1}`.
+- **Minerai et cristal de givrelithe** redessinés : des prismes de glace pris dans la pierre, et un prisme taillé avec la veine lumineuse de l'épée.
