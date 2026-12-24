@@ -63,6 +63,24 @@
       "mob": "empereurdessquelettespassif"
     },
     {
+      "titre": "Ta tombe",
+      "texte": [
+        "Quand tu meurs, une §lpierre tombale§r se dresse sur place et garde tes objets et ton expérience, sans limite de temps.",
+        "",
+        "Les coordonnées s'écrivent dans le chat à ton retour. La commande §l/tombe§r les redonne.",
+        "",
+        "§lClic droit§r sur ta tombe : tu reprends tout."
+      ]
+    },
+    {
+      "titre": "Coffres et portes",
+      "texte": [
+        "§lTrier§r : ce bouton, dans tous les coffres, regroupe les piles et range les objets par nom.",
+        "",
+        "§lPortes doubles§r : ouvre un battant à la main, l'autre suit. Les portes en fer gardent leur redstone."
+      ]
+    },
+    {
       "titre": "Le Guide",
       "texte": "Perdu ton livre ? Refais-le avec un livre et un os.",
       "craft": "guide_lemope"

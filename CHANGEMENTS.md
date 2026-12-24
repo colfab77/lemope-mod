@@ -2433,3 +2433,16 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   Spores, Elfes, Nains, Orient.
 - **Page 2** : Peuples sans biome (félins, grues, flamboyants, porcins, corbeaux), Vampires, Dragons, Créatures et chevaliers, Tous les boss,
   puis ce qui est commun à tout le mod : Aventure et coffres, Agriculture, Cuisine, Minerais, Magie.
+
+## Confort : pierre tombale, tri des coffres, portes doubles (24 décembre)
+
+- **Pierre tombale** : à la mort, une tombe se dresse sur place et garde les objets et l'expérience, sans limite de temps. Le nom, les
+  coordonnées et le jour sont gravés dessus. Au retour, le chat donne les coordonnées, le monde, la distance et la direction ; la
+  commande `/tombe` les redonne pour toutes les tombes encore debout.
+  - Clic droit sur sa tombe : chaque objet revient à sa place dans l'inventaire, armure comprise, puis la tombe s'efface. Ce qui ne tient
+    pas reste dedans. Seul son propriétaire peut l'ouvrir, et rien ne la casse en survie.
+  - Mort dans le vide ou dans la lave : la tombe va au dernier endroit où l'on a posé le pied. Dans l'eau ou en l'air, elle descend au sol.
+- **Bouton « Trier »** dans tous les coffres : coffres simples et doubles, tonneaux, coffre de l'Ender, boîtes de Shulker, wagonnets,
+  carrosses, coffre squelettique et sac du compagnon (dont la réserve reste à part), en plus des coffres du mod qui l'avaient déjà.
+- **Portes doubles** : ouvrir ou fermer un battant à la main fait suivre l'autre, pour toutes les portes en bois. Les portes en fer et
+  la redstone ne changent pas.

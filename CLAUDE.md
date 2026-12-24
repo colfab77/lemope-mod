@@ -30,6 +30,7 @@ Code : `src/main/java/net/mcreator/lemopemod/`
 - `gobelin/` : clan des gobelins, Forêt des Spores (biome) et camps construits par code (`CampGobelins.java`).
 - `feuille/` : peuple des feuilles et clan des champignons, leurs montures, Jardin des Géants (`JardinGeants.java`), cités et bastions (`Batisseur.java`). Modèles : `outils/feuilles/`.
 - `legendes/` et `serpent/` : dragons légendaires et grands serpents. **Avant de créer ou refaire un dragon, lire `outils/serpents/RECETTE.md`.**
+- `confort/` : pierre tombale (`Tombe.java`), bouton « Trier » (`Tri.java`, à réutiliser pour tout nouveau coffre), portes doubles. Captures : `-f 'inputs[sorts]=confort'`.
 - `equilibre/` : puissance des boss et ordre des étapes (`Etape.java`, `Puissance.java`), barre de boss (`BarreBoss.java`, à utiliser au lieu de ServerBossInfo), masque de clairvoyance.
 - `nord/` : bêtes du Grand Nord et rendu commun des grandes bêtes épiques (`EpiqueRendu.java`, modèles dans `outils/epique/`).
 - À la racine : `Lemopemodv2Mod.java` (point d'entrée), `Lemopemodv2ModElements.java` (enregistrement des éléments, annotation `@Lemopemodv2ModElements.ModElement.Tag`), `Lemopemodv2ModVariables.java` (variables joueur et monde), `LemopeBoss*.java` (boss).

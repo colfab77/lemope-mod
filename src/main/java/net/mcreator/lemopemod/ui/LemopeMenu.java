@@ -24,6 +24,8 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.Entity;
 
+import net.mcreator.lemopemod.confort.Tri;
+
 import java.util.function.Supplier;
 import java.util.function.Predicate;
 import java.util.Map;
@@ -202,6 +204,11 @@ public abstract class LemopeMenu extends Container implements Supplier<Map<Integ
 		if (checkDistanceToPos)
 			return player.getDistanceSq(x + 0.5, y + 0.5, z + 0.5) <= 64;
 		return true;
+	}
+
+	/** Pour les fenetres de coffre : trie les cases de la fenetre, sans toucher a l'inventaire du joueur. */
+	protected void trierCases() {
+		Tri.trier(this.inventorySlots.subList(0, customCount));
 	}
 
 	/** Appele uniquement sur le serveur quand le joueur clique un bouton de l'ecran. */
