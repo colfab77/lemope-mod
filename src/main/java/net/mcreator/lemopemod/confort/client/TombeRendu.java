@@ -49,7 +49,7 @@ public class TombeRendu extends TileEntityRenderer<TombeTE> {
 		ms.push();
 		ms.translate(0, haut, 0);
 		ms.scale(e, -e, e);
-		f.renderString(t, -l / 2f, 0, 0xFF26262C, false, ms.getLast().getMatrix(), buf, false, 0, lumiere);
+		f.renderString(t, -l / 2f, 0, 0xFFFFF2D0, false, ms.getLast().getMatrix(), buf, false, 0, lumiere);
 		ms.pop();
 	}
 }

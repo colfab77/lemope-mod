@@ -19,7 +19,7 @@ def texture(nom, teintes, poids, graine, mousse=0.0, bas=False):
         for x in range(16):
             c = r.choices(teintes, poids)[0]
             # la mousse monte du sol, plus rare vers le haut
-            if r.random() < mousse * ((y / 15) ** 3 if bas else 1):
+            if r.random() < mousse * ((y / 15) ** 7 if bas else 1):
                 c = r.choice(MOUSSE)
             im.putpixel((x, y), c)
     d = A + 'textures/blocks/tombe/'
@@ -38,7 +38,7 @@ def ecrire(chemin, d):
         f.write('\n')
 
 
-texture('stele', PIERRE, (0, 1, 4, 5, 1), 3, 0.9, True)
+texture('stele', PIERRE, (2, 5, 4, 1, 0), 3, 0.9, True)
 texture('socle', PIERRE, (2, 5, 4, 1, 0), 5, 0.18)
 texture('terre', TERRE, (2, 4, 4, 1), 7, 0.10)
 ecrire('models/block/tombe.json', {

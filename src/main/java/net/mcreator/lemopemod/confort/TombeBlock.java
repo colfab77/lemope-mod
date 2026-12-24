@@ -121,11 +121,11 @@ public class TombeBlock extends Block implements IWaterLoggable {
 		super.onReplaced(s, w, pos, nouveau, moving);
 	}
 
-	/** De petites ames bleues, pour la reperer de loin. */
+	/** De petites ames bleues au-dessus de la stele (pas devant l'inscription), pour la reperer de loin. */
 	@Override
 	public void animateTick(BlockState s, World w, BlockPos p, Random r) {
-		if (r.nextInt(3) == 0)
-			w.addParticle(ParticleTypes.SOUL_FIRE_FLAME, p.getX() + 0.15 + r.nextDouble() * 0.7, p.getY() + 0.3 + r.nextDouble() * 0.9,
+		if (r.nextInt(4) == 0)
+			w.addParticle(ParticleTypes.SOUL_FIRE_FLAME, p.getX() + 0.15 + r.nextDouble() * 0.7, p.getY() + 0.95 + r.nextDouble() * 0.3,
 					p.getZ() + 0.15 + r.nextDouble() * 0.7, 0, 0.02, 0);
 	}
 }
