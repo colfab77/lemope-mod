@@ -999,6 +999,11 @@ public class GuideScreen extends Screen {
 
 	// ---------------------------------------------------------------- souris et clavier
 
+	/** L'objet sous la souris, pour le guide des crafts (touches R et U). Rien là où on tape une recherche. */
+	public ItemStack objetSurvole() {
+		return chapitre == ACCUEIL || chapitre == RECHERCHE ? ItemStack.EMPTY : survolObjet;
+	}
+
 	@Override
 	public boolean mouseClicked(double mx, double my, int bouton) {
 		mx /= k;

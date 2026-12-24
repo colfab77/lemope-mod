@@ -2466,6 +2466,16 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   moisissure blanche, puis 3 jours en cave sur l'étagère d'affinage.
 - Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.
 
+## Guide des crafts intégré (24 décembre)
+
+- **Touche K** : un guide qui montre tous les objets, avec une recherche et des rayons (un par onglet du menu créatif, les machines, et
+  « Faisable avec mon sac »). Il s'ouvre aussi avec le petit bouton de l'inventaire, de l'établi et des machines du mod.
+- **Sur un objet survolé** dans un inventaire : **R** montre comment l'obtenir, **U** à quoi il sert.
+- « Obtenir » : crafts, fours, toutes les machines du mod, cultures, croisements, marchands, butins (avec la chance), coffres, quêtes, et un
+  conseil pour ce qui ne se fabrique pas. « Utiliser » : tous les crafts où il entre.
+- **Bouton « Placer »** : depuis l'établi ou l'inventaire, il range les ingrédients dans la grille.
+- Un mode d'emploi en images pour chaque machine, et 8 petits tutos (portail, fromage, bière, potion, abeilles, runes...).
+
 ## Veilleuse de cuivre : une cave sans monstres (24 décembre)
 
 - **Nouveau bloc, la veilleuse de cuivre** : une lanterne de cuivre entourée de 4 feuilles d'ortie. Aucun monstre n'apparaît tout seul à
