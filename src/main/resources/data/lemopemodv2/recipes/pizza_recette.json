@@ -16,9 +16,14 @@
     {
       "item": "minecraft:brown_mushroom"
     },
-    {
-      "item": "minecraft:milk_bucket"
-    }
+    [
+      {
+        "tag": "lemopemodv2:fromages"
+      },
+      {
+        "item": "minecraft:milk_bucket"
+      }
+    ]
   ],
   "result": {
     "item": "lemopemodv2:pizza",

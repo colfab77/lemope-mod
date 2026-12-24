@@ -1,18 +1,15 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "01"
-  ],
-  "key": {
-    "0": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "lemopemodv2:noixdecocoouverte"
     },
-    "1": {
+    {
       "item": "minecraft:oak_sapling"
     }
-  },
+  ],
   "result": {
-    "item": "lemopemodv2:deleted_mod_element",
+    "item": "lemopemodv2:poussepalmier",
     "count": 1
   }
 }

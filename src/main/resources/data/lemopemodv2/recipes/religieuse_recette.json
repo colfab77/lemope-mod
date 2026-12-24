@@ -10,9 +10,14 @@
     {
       "item": "minecraft:cocoa_beans"
     },
-    {
-      "item": "minecraft:milk_bucket"
-    }
+    [
+      {
+        "item": "lemopemodv2:creme"
+      },
+      {
+        "item": "minecraft:milk_bucket"
+      }
+    ]
   ],
   "result": {
     "item": "lemopemodv2:religieuse",
