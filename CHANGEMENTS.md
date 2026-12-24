@@ -2462,6 +2462,8 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Dalle de Sombreos** : 6 par craft au lieu de 1. **Roue et lanterne en bois** : toutes les bûches, pas seulement le chêne.
 - **Ancien alambic** : il accepte les mêmes sources de chaleur que les autres machines (feu, feu de camp allumé, lave, magma, four allumé).
   Le guide montrait la mauvaise recette du saké (c'est du riz, pas la graine).
+- **Camembert** : le raccourci de l'établi (2 seaux de lait + champignon) est retiré. Il se fait comme les autres fromages : fromage frais +
+  moisissure blanche, puis 3 jours en cave sur l'étagère d'affinage.
 - Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.
 
 ## Veilleuse de cuivre : une cave sans monstres (24 décembre)
