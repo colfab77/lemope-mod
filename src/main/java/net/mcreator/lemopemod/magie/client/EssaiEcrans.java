@@ -159,13 +159,12 @@ public final class EssaiEcrans {
 		EssaiVisuel.cmd(mc.getIntegratedServer(), "execute as @a run bestiaire vider");
 		for (String v : new String[]{"accueil_livre", "bestiaire/rats", "bestiaire/rats:2"})
 			livre("bestiaire", "Bestiaire", v);
-		serveur(null, (p, w) -> {
+		// les regarder suffit : l'annonce, puis la fiche
+		ETAPES.add(new Etape("decouverte", (p, w) -> {
 			for (String id : new String[]{"rat_soldat", "vampire_sanguina"})
 				creature(p, w, id, id.charAt(0) == 'r' ? 1 : -1, 5);
-		});
-		client("decouverte", () -> {
-		});
-		client("decouverte_annonce", () -> mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen("")));
+		}, () -> mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen(""))));
+		livre("bestiaire", "Bestiaire", "bestiaire/rats");
 		serveur(null, (p, w) -> w.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, p.getBoundingBox().grow(16), e -> e != p)
 				.forEach(e -> e.attackEntityFrom(net.minecraft.util.DamageSource.causePlayerDamage(p), 5000F)));
 		for (String v : new String[]{"bestiaire/rats", "bestiaire/vampires", "peuples"})

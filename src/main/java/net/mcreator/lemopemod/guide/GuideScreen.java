@@ -62,6 +62,8 @@ public class GuideScreen extends Screen {
 	// On garde la position du lecteur quand il referme le livre
 	// (une position et un cache par livre : le guide de Lemope, le livre de cuisine...)
 	private static final Map<String, int[]> positions = new HashMap<>();
+	/** Les chapitres de ces positions : { ouvert, dernier lu }. Dans le bestiaire, leur rang change quand un peuple caché se dévoile. */
+	private static final Map<String, String[]> chapitresGardes = new HashMap<>();
 	private static final Map<String, GuideData> caches = new HashMap<>();
 
 	private final Livre L;
@@ -140,13 +142,24 @@ public class GuideScreen extends Screen {
 		GuideLu.ouvrir(livre, data);
 		int[] pos = positions.get(livre);
 		if (pos != null) {
-			dernierChapitre = pos[2] < data.chapitres.size() ? pos[2] : -1;
+			String[] ids = chapitresGardes.get(livre);
+			if (pos[0] >= 0)
+				pos[0] = rangDe(ids[0]);
+			dernierChapitre = rangDe(ids[1]);
 			dernierePage = pos[3];
 		}
 		this.chapitre = pos == null || !existe(pos[0]) ? ACCUEIL : pos[0];
 		this.page = pos == null ? 0 : pos[1];
 		corrigerPage();
 		montrerOnglets();
+	}
+
+	/** Le rang d'un chapitre, ou ACCUEIL (-1) s'il n'y est pas. */
+	private int rangDe(String id) {
+		for (int i = 0; i < data.chapitres.size(); i++)
+			if (data.chapitres.get(i).id.equals(id))
+				return i;
+		return ACCUEIL;
 	}
 
 	/** Ouvre le livre à un endroit précis : "accueil", une catégorie, un chapitre, ou "?mot" pour une recherche (essai visuel). */
@@ -217,6 +230,8 @@ public class GuideScreen extends Screen {
 			GuideLu.lire(livre, data.chapitres.get(chapitre));
 		}
 		positions.put(livre, new int[]{chapitre == RECHERCHE ? ACCUEIL : chapitre, page, dernierChapitre, dernierePage});
+		chapitresGardes.put(livre, new String[]{chapitre >= 0 ? data.chapitres.get(chapitre).id : null,
+				dernierChapitre >= 0 ? data.chapitres.get(dernierChapitre).id : null});
 	}
 
 	private void aller(int c, int p, boolean memoriser) {
