@@ -2520,3 +2520,9 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - Elles ont enfin un nom français (« Épée de givrelithe » au lieu de « Givrelithethinks Sword »).
 - Les anciens modèles restent dans le mod pour comparer : `/give @p lemopemodv2:givrelithethinks_sword{CustomModelData:1}`.
 - **Minerai et cristal de givrelithe** redessinés : des prismes de glace pris dans la pierre, et un prisme taillé avec la veine lumineuse de l'épée.
+
+## Étain dans l'Overworld et refonte du bronze (24 décembre)
+
+- **L'étain revient dans l'Overworld**, à côté du cuivre, et reste dans la dimension. Le bronze se fait donc de nouveau avant le portail.
+- **Refonte** : un outil, une arme ou une pièce d'armure en bronze, même usé, donne 1 **pépite de bronze** au four ou au haut fourneau
+  (comme le fer de Minecraft). 9 pépites = 1 lingot. L'armure de dame de cuivre rend 1 lingot de cuivre.

@@ -99,6 +99,7 @@ public class Cuivre extends Lemopemodv2ModElements.ModElement {
 		}
 		// bronze
 		elements.items.add(() -> new Item(p()).setRegistryName("lingot_bronze"));
+		elements.items.add(() -> new Item(p()).setRegistryName("pepite_bronze"));
 		elements.blocks.add(() -> blocBronze = new Simple(metal(4f), null).setRegistryName("bloc_bronze"));
 		elements.items.add(() -> new BlockItem(blocBronze, p()).setRegistryName("bloc_bronze"));
 		elements.items.add(() -> new SwordItem(BRONZE, 3, -2.4f, p()).setRegistryName("epee_bronze"));

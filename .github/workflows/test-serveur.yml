@@ -297,7 +297,7 @@ jobs:
                       print('TERRAIN', biome, a, b, 'OK' if not reste else 'INCOMPLET', flush=True)
                       cmd(ou + 'run forceload remove all')
               print('TERRAIN FINI', flush=True)
-          # les minerais du mod : dans l'Overworld seulement le cuivre, dans la dimension tous
+          # les minerais du mod : dans l'Overworld seulement le cuivre et l'etain, dans la dimension tous
           def minerais():
               import re
               ids = ['cuivreblock', 'sangtereore'] + ['minerai_' + m for m in ('etain', 'argent', 'orichalque', 'platine', 'lihrium', 'ferrocendre', 'ithildin',
@@ -332,7 +332,7 @@ jobs:
                                           total[o] += int(n.group(1))
                       cmd(ou + 'forceload remove all')
                   print('MINERAIS', monde, 'pierre', pierre, total, flush=True)
-                  attendus = {'cuivreblock'} if 'overworld' in monde else set(ids)
+                  attendus = {'cuivreblock', 'minerai_etain'} if 'overworld' in monde else set(ids)
                   if pierre < 100000 or {o for o in ids if total[o]} != attendus:
                       ok = False
                       print('MINERAIS', monde, 'ECART', {o for o in ids if total[o]} ^ attendus, flush=True)
