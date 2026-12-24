@@ -68,26 +68,27 @@ public class MineraisNains extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public enum Ou {
-		SURFACE, NETHER, END
+		/** la dimension du mod seulement (jamais l'Overworld) */
+		ARCANUM, NETHER, END
 	}
 
 	public enum Minerai {
 		// id, nom, sorte, outil (0 bois, 1 pierre, 2 fer, 3 diamant, 4 netherite), durete, lumiere, monde, hauteur max, taille du filon, filons par chunk, biomes, usage
-		ETAIN("etain", "Étain", Sorte.METAL, 1, 3F, 0, Ou.SURFACE, 64, 9, 10, null, "Métal commun et tendre. Alliages, outils des nains."),
-		ARGENT("argent", "Argent", Sorte.METAL, 2, 3F, 0, Ou.SURFACE, 40, 8, 5, null, "Redouté des loups-garous et des vampires."),
-		ORICHALQUE("orichalque", "Orichalque", Sorte.METAL, 2, 3.5F, 0, Ou.SURFACE, 48, 6, 3, null, "Métal doré des anciens. Aussi dans le futur monde grec."),
-		PLATINE("platine", "Platine", Sorte.METAL, 2, 4F, 0, Ou.SURFACE, 24, 5, 3, null, "Métal précieux et inaltérable. Bijoux, commerce, runes."),
-		LIHRIUM("lihrium", "Lihrium", Sorte.METAL, 2, 3.5F, 0, Ou.SURFACE, 40, 6, 4, "eau", "Métal turquoise, sous les mers et les rivières. Ne rouille jamais."),
-		FERROCENDRE("ferrocendre", "Ferrocendre", Sorte.METAL, 3, 5F, 0, Ou.SURFACE, 16, 6, 4, null, "Fer noir des profondeurs, près de la lave. Armes lourdes, enclume runique."),
-		ITHILDIN("ithildin", "Ithildin", Sorte.METAL, 3, 4.5F, 4, Ou.SURFACE, 100, 4, 3, "montagne", "Argent-de-lune des montagnes. Brille sous la lune."),
-		MITHRIL("mithril", "Mithril", Sorte.METAL, 3, 5F, 0, Ou.SURFACE, 20, 4, 2, null, "Seuls les nains savent le travailler. Léger et presque indestructible."),
-		IRIDIUM("iridium", "Iridium", Sorte.METAL, 3, 6F, 0, Ou.SURFACE, 16, 3, 1, null, "Métal rare et irisé, très dense."),
-		ADAMANTIUM("adamantium", "Adamantium", Sorte.METAL, 4, 8F, 0, Ou.SURFACE, 12, 3, 1, null, "Le métal le plus dur du monde. Pioche en netherite requise."),
-		ORICRON("oricron", "Oricron", Sorte.METAL, 4, 8F, 0, Ou.SURFACE, 14, 3, 1, null, "Métal rouge sang veiné d'émeraude. Lame et lance d'Oricron. Pioche en netherite requise."),
-		SAPHIR("saphir", "Saphir", Sorte.GEMME, 2, 3F, 0, Ou.SURFACE, 30, 3, 2, null, "Gemme bleue. Magie de l'eau et de la glace, joaillerie."),
-		SOMBRELITE("sombrelite", "Sombrelite", Sorte.GEMME, 3, 5F, 0, Ou.SURFACE, 10, 4, 2, null, "Cristal noir du fond du monde. Magie de l'ombre."),
-		PIERRE_RUNIQUE("pierre_runique", "Pierre-runique", Sorte.GEMME, 2, 3.5F, 3, Ou.SURFACE, 40, 8, 3, null, "Base de toutes les runes des nains (enclume runique)."),
-		PYROCHARBON("pyrocharbon", "Pyrocharbon", Sorte.GEMME, 1, 3F, 0, Ou.SURFACE, 32, 10, 5, null, "Combustible : brûle 4 fois plus longtemps que le charbon."),
+		ETAIN("etain", "Étain", Sorte.METAL, 1, 3F, 0, Ou.ARCANUM, 64, 9, 10, null, "Métal commun et tendre. Alliages, outils des nains."),
+		ARGENT("argent", "Argent", Sorte.METAL, 2, 3F, 0, Ou.ARCANUM, 40, 8, 5, null, "Redouté des loups-garous et des vampires."),
+		ORICHALQUE("orichalque", "Orichalque", Sorte.METAL, 2, 3.5F, 0, Ou.ARCANUM, 48, 6, 3, null, "Métal doré des anciens. Aussi dans le futur monde grec."),
+		PLATINE("platine", "Platine", Sorte.METAL, 2, 4F, 0, Ou.ARCANUM, 24, 5, 3, null, "Métal précieux et inaltérable. Bijoux, commerce, runes."),
+		LIHRIUM("lihrium", "Lihrium", Sorte.METAL, 2, 3.5F, 0, Ou.ARCANUM, 40, 6, 4, "eau", "Métal turquoise, sous les mers et les rivières. Ne rouille jamais."),
+		FERROCENDRE("ferrocendre", "Ferrocendre", Sorte.METAL, 3, 5F, 0, Ou.ARCANUM, 16, 6, 4, null, "Fer noir des profondeurs, près de la lave. Armes lourdes, enclume runique."),
+		ITHILDIN("ithildin", "Ithildin", Sorte.METAL, 3, 4.5F, 4, Ou.ARCANUM, 100, 4, 3, "montagne", "Argent-de-lune des montagnes. Brille sous la lune."),
+		MITHRIL("mithril", "Mithril", Sorte.METAL, 3, 5F, 0, Ou.ARCANUM, 20, 4, 2, null, "Seuls les nains savent le travailler. Léger et presque indestructible."),
+		IRIDIUM("iridium", "Iridium", Sorte.METAL, 3, 6F, 0, Ou.ARCANUM, 16, 3, 1, null, "Métal rare et irisé, très dense."),
+		ADAMANTIUM("adamantium", "Adamantium", Sorte.METAL, 4, 8F, 0, Ou.ARCANUM, 12, 3, 1, null, "Le métal le plus dur du monde. Pioche en netherite requise."),
+		ORICRON("oricron", "Oricron", Sorte.METAL, 4, 8F, 0, Ou.ARCANUM, 14, 3, 1, null, "Métal rouge sang veiné d'émeraude. Lame et lance d'Oricron. Pioche en netherite requise."),
+		SAPHIR("saphir", "Saphir", Sorte.GEMME, 2, 3F, 0, Ou.ARCANUM, 30, 3, 2, null, "Gemme bleue. Magie de l'eau et de la glace, joaillerie."),
+		SOMBRELITE("sombrelite", "Sombrelite", Sorte.GEMME, 3, 5F, 0, Ou.ARCANUM, 10, 4, 2, null, "Cristal noir du fond du monde. Magie de l'ombre."),
+		PIERRE_RUNIQUE("pierre_runique", "Pierre-runique", Sorte.GEMME, 2, 3.5F, 3, Ou.ARCANUM, 40, 8, 3, null, "Base de toutes les runes des nains (enclume runique)."),
+		PYROCHARBON("pyrocharbon", "Pyrocharbon", Sorte.GEMME, 1, 3F, 0, Ou.ARCANUM, 32, 10, 5, null, "Combustible : brûle 4 fois plus longtemps que le charbon."),
 		AMBREFEU("ambrefeu", "Ambrefeu", Sorte.GEMME, 2, 3F, 6, Ou.NETHER, 120, 5, 6, null, "Gemme de feu du Nether. Cœur des runes de feu, carburant de forge."),
 		SOUFRE("soufre", "Soufre", Sorte.GEMME, 0, 2F, 0, Ou.NETHER, 120, 10, 8, null, "Avec du charbon : poudre à canon. Plus tard : dynamite des nains."),
 		AETHERIUM("aetherium", "Aetherium", Sorte.GEMME, 3, 5F, 7, Ou.END, 80, 5, 5, null, "Cristal céleste de l'End. Magie la plus haute.");
@@ -251,8 +252,8 @@ public class MineraisNains extends Lemopemodv2ModElements.ModElement {
 				ok = c == Biome.Category.NETHER;
 			else if (m.ou == Ou.END)
 				ok = c == Biome.Category.THEEND;
-			else if (c == Biome.Category.NETHER || c == Biome.Category.THEEND)
-				ok = false;
+			else if (event.getName() == null || !"lemopemodv2".equals(event.getName().getNamespace()))
+				ok = false; // les biomes du mod n'existent que dans Arcanum Mortem
 			else if ("eau".equals(m.biomes))
 				ok = c == Biome.Category.OCEAN || c == Biome.Category.RIVER || c == Biome.Category.BEACH || c == Biome.Category.SWAMP;
 			else if ("montagne".equals(m.biomes))
