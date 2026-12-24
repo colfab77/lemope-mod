@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " O ",
+    "OLO",
+    " O "
+  ],
+  "key": {
+    "O": {
+      "item": "lemopemodv2:feuilleortie"
+    },
+    "L": {
+      "item": "lemopemodv2:lanterne_cuivre"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:veilleuse_cuivre",
+    "count": 1
+  }
+}
