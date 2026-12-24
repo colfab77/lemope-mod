@@ -111,7 +111,7 @@ public class SeveElfes extends Lemopemodv2ModElements.ModElement {
 	}
 
 	/** La seve que donne la buche (chene par defaut, aussi pour les bois du mod). */
-	static Item seveDe(BlockState buche) {
+	public static Item seveDe(BlockState buche) {
 		String n = buche.getBlock().getRegistryName() == null ? "" : buche.getBlock().getRegistryName().getPath();
 		for (String[] b : BOIS)
 			if (n.contains(b[0]))

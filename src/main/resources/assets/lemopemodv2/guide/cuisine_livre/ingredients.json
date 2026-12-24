@@ -168,7 +168,8 @@
     },
     {
       "titre": "Beurre",
-      "craft": "beurre"
+      "craft": "beurre",
+      "texte": "Deux seaux de lait, ou une crème de la baratte."
     },
     {
       "titre": "Céréales",

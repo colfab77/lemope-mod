@@ -42,6 +42,7 @@ Code : `src/main/java/net/mcreator/lemopemod/`
   - **Nouvel élément** : à la fin de `magie/Element.java`, blason dans `outils/livres/sorts.py`, petite icône `screens/magie/<id>.png`, cercle `entities/magie/cercle_<id>.png`.
   - **Nouveau chapitre du guide** : un fichier `guide/<id>.json` avec sa `"categorie"`, et son nom dans `guide/livre.json` (où sont aussi les rubriques).
   - **Nouveau mob** : sa fiche dans `guide/bestiaire/<peuple>.json` (pas dans le Guide de Lemope). `"mob"` (et `"aussi"` pour ses variantes), `"lieu"` pour l'indice, `"suite": true` pour une 2e page, `"cache": true` s'il n'apparaît pas encore tout seul. `verifier_guide.py` signale les mobs sans fiche. La découverte est dans `guide/Decouvertes.java`.
+- **Guide des crafts** (touche K, R et U) : `crafts/` (`Catalogue.java` lit les recettes et les tables des machines, `client/CraftsScreen.java` l'écran). Une recette de plus y apparaît toute seule. Nouvelle machine : une valeur dans `Lieu.java`, sa lecture dans `Catalogue.java`, son tuto dans `assets/lemopemodv2/crafts/tutos.json`. Objet qui ne se fabrique pas : une ligne dans `crafts/conseils.json`. Vérifier avec `python3 outils/verifier_conseils.py`. Captures : `-f 'inputs[sorts]=crafts'`.
 - Les moteurs de rendu GeckoLib s'appellent `…Rendu.java` (exemple : `rat/RatRendu.java`).
 
 Ressources : `src/main/resources/`
