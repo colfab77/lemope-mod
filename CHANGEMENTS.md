@@ -2434,6 +2434,17 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Page 2** : Peuples sans biome (félins, grues, flamboyants, porcins, corbeaux), Vampires, Dragons, Créatures et chevaliers, Tous les boss,
   puis ce qui est commun à tout le mod : Aventure et coffres, Agriculture, Cuisine, Minerais, Magie.
 
+## Minerais réservés à la dimension, portail au cuivre (24 décembre)
+
+- **Les minerais du mod quittent l'Overworld** : sang de terre, étain, argent, mithril et tous les autres ne se trouvent plus que dans
+  Arcanum Mortem, dans les mêmes quantités. Ambrefeu et soufre restent au Nether, aetherium dans l'End.
+- **Le cuivre reste aussi dans l'Overworld** : il faut en trouver avant d'entrer dans la dimension.
+- **Portail** : le cadre de 6 blocs d'ortie ne change pas, il s'ouvre avec un clic droit du **lingot de cuivre** (avant : sang de terre).
+  Les portails déjà ouverts marchent toujours.
+- **Cristal d'ombre** : seulement en minant dans la dimension, et environ 3 fois plus rare (1 pierre sur 400 au lieu de 120). Les cristaux
+  de nuée, de roche-mère et d'aube ne sortent plus non plus de la roche de l'Overworld. Les coffres et les créatures en donnent toujours.
+- Les morceaux de monde déjà visités gardent leurs minerais.
+
 ## Vérification de tous les crafts (24 décembre)
 
 - **Bloc d'ortie** : 4 fibres au lieu de 9, et l'ortie sauvage donne maintenant 1 ou 2 feuilles en plus de la graine (avant, seulement la

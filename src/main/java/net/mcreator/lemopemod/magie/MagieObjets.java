@@ -557,7 +557,7 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 			event.getDrops().add(new ItemEntity(e.world, e.getPosX(), e.getPosY() + 0.5, e.getPosZ(), s));
 	}
 
-	/** Les cristaux se trouvent en minant, selon le lieu. */
+	/** Les cristaux se trouvent en minant, selon le lieu. Ceux de la roche (nuee, roche-mere, ombre, aube) : pas dans l'Overworld. */
 	@SubscribeEvent
 	public void minage(BlockEvent.BreakEvent event) {
 		PlayerEntity p = event.getPlayer();
@@ -568,18 +568,19 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 		Block b = event.getState().getBlock();
 		Biome.Category cat = w.getBiome(pos).getCategory();
 		Random r = w.rand;
-		boolean pierre = b == Blocks.STONE || b == Blocks.ANDESITE || b == Blocks.DIORITE || b == Blocks.GRANITE;
+		boolean overworld = w.getDimensionKey() == World.OVERWORLD;
+		boolean pierre = !overworld && (b == Blocks.STONE || b == Blocks.ANDESITE || b == Blocks.DIORITE || b == Blocks.GRANITE);
 		Element el = null;
 		if ((b == Blocks.SAND || b == Blocks.GRAVEL || b == Blocks.CLAY || b == Blocks.PRISMARINE || b == Blocks.SEA_LANTERN)
 				&& (cat == Biome.Category.OCEAN || cat == Biome.Category.RIVER || cat == Biome.Category.BEACH) && r.nextInt(35) == 0)
 			el = Element.EAU;
 		else if (pierre && pos.getY() >= 110 && r.nextInt(30) == 0)
 			el = Element.AIR;
-		else if ((pierre && pos.getY() < 20 && r.nextInt(150) == 0) || (b == Blocks.DIAMOND_ORE || b == Blocks.EMERALD_ORE) && r.nextInt(4) == 0)
+		else if ((pierre && pos.getY() < 20 && r.nextInt(150) == 0) || !overworld && (b == Blocks.DIAMOND_ORE || b == Blocks.EMERALD_ORE) && r.nextInt(4) == 0)
 			el = Element.TERRE;
 		else if ((b == Blocks.NETHERRACK || b == Blocks.MAGMA_BLOCK || b == Blocks.BASALT || b == Blocks.BLACKSTONE) && r.nextInt(70) == 0)
 			el = Element.FEU;
-		else if (pierre && w.getLight(pos) == 0 && !w.canSeeSky(pos.up()) && r.nextInt(120) == 0)
+		else if (pierre && w.getLight(pos) == 0 && !w.canSeeSky(pos.up()) && r.nextInt(400) == 0)
 			el = Element.OBSCUR;
 		else if (b == Blocks.GLOWSTONE && r.nextInt(6) == 0 || pierre && w.isDaytime() && w.canSeeSky(pos.up()) && pos.getY() > 90 && r.nextInt(35) == 0)
 			el = Element.LUMIERE;

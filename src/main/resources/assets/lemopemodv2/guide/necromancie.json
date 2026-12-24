@@ -29,7 +29,8 @@
         "La base de toute la nécromancie. On l'obtient :",
         "- quand un mob meurt près d'une §cFleur de la mort§r",
         "- en capturant une Âme dans une fiole",
-        "- sur les boss"
+        "- sur les boss",
+        "- en minant, dans Arcanum Mortem"
       ],
       "objets": [
         "sangtereitem",
@@ -548,11 +549,11 @@
       "texte": [
         "La dimension des morts.",
         "",
-        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit en bas avec du §cSang de terre§r."
+        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit en bas avec un §6lingot de cuivre§r."
       ],
       "objets": [
         "blockortie",
-        "sangtereitem"
+        "coopperingot"
       ]
     },
     {
