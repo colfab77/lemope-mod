@@ -18,7 +18,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 /**
- * Les livres ouverts du mod (Guide de Lemope, livre de cuisine, Grimoire des Arcanes) : couverture, pages, onglets, médaillon,
+ * Les livres ouverts du mod (Guide de Lemope, livre de cuisine, bestiaire, livre de la guilde, Grimoire des Arcanes) : couverture, pages, onglets, médaillon,
  * cases, fleurons et cercle de runes. Les images viennent de outils/livres/fabriquer.py (garder les positions d'accord).
  * Toutes les coordonnées partent du coin de la couverture (W x H).
  */
@@ -26,6 +26,8 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 public enum Livre {
 	GUIDE("guide", 0xFF33231A, 0xFF7A1F26, 0xFF84694A, 0xFF24548A, 0x6A4422),
 	CUISINE("cuisine", 0xFF33231A, 0xFF8A3A1A, 0xFF8A6A48, 0xFF24548A, 0x7A3E22),
+	BESTIAIRE("bestiaire", 0xFF33231A, 0xFF7A3A12, 0xFF84694A, 0xFF24548A, 0x6A4422), //
+	GUILDE("guilde", 0xFF2A2430, 0xFF24407A, 0xFF7C6A52, 0xFF24548A, 0x5A4A2A), //
 	GRIMOIRE("grimoire", 0xFFE9E2F6, 0xFFF0D58A, 0xFF9C93BE, 0xFF8FC8FF, 0xD9B45E);
 
 	/** Taille de la couverture, largeur utile d'une page, début du texte de chaque page, haut et bas du texte. */

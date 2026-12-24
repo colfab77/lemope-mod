@@ -1,0 +1,67 @@
+{
+  "titre": "Coffres et tiroirs",
+  "couleur": "#8A5A30",
+  "icone": "tiroir_simple",
+  "categorie": "vie",
+  "pages": [
+    {
+      "titre": "Les tiroirs",
+      "texte": "Une case = un seul objet, mais beaucoup : 8 piles (simple), 4 (double), 2 (quadruple). Le tiroir prend la couleur du bois utilisé.",
+      "craft": "tiroir_simple",
+      "ancres": [
+        "tiroir_double",
+        "tiroir_quadruple"
+      ]
+    },
+    {
+      "titre": "Se servir",
+      "texte": [
+        "Clic droit : ranger ce que tu tiens.",
+        "Double clic droit : tous les mêmes.",
+        "Clic gauche : prendre une pile (accroupi : un seul)."
+      ]
+    },
+    {
+      "titre": "Améliorations",
+      "texte": "Clic droit sur un tiroir. Fer ×2, or ×4, diamant ×8, mithril ×16. Verrou : garde l'objet même vide. Vide-tout : détruit le surplus. Fermier : le squelette fermier y prend ses graines (totem à 12 blocs).",
+      "objets": [
+        "amelioration_fer",
+        "amelioration_or",
+        "amelioration_diamant",
+        "amelioration_mithril",
+        "amelioration_verrou",
+        "amelioration_vide_tout"
+      ]
+    },
+    {
+      "titre": "Contrôleur",
+      "texte": "Colle-le aux tiroirs. Clic droit : range l'objet tenu au bon endroit. Double clic : tout ton inventaire.",
+      "craft": "controleur_tiroirs"
+    },
+    {
+      "titre": "Coffres",
+      "texte": "Cuivre 36, fer 54, or 81, mithril 108 cases (résiste aux explosions). Bouton « Trier » dans chacun.",
+      "objets": [
+        "coffre_cuivre",
+        "coffre_fer",
+        "coffre_or",
+        "coffre_mithril"
+      ]
+    },
+    {
+      "titre": "Kits",
+      "texte": "Clic droit sur un coffre avec un kit : il devient le coffre suivant, sans le vider. Le kit de cuivre va sur un coffre simple.",
+      "craft": "kit_coffre_cuivre",
+      "ancres": [
+        "kit_coffre_fer",
+        "kit_coffre_or",
+        "kit_coffre_mithril"
+      ]
+    },
+    {
+      "titre": "Coffre de guilde",
+      "texte": "Tous les coffres de guilde du monde partagent le même contenu : pratique entre amis.",
+      "craft": "coffre_guilde"
+    }
+  ]
+}

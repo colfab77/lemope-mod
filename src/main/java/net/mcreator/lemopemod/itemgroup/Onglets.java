@@ -213,7 +213,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 		}
 	};
 	public static final Onglet AVENTURE = new Onglet("lemope_aventure", "guide_lemope", //
-			"guide_lemope livre_cuisine herbier masque_clairvoyance carte_aventurier tableau_quetes hotel_de_ville", //
+			"guide_lemope livre_bestiaire livre_cuisine livre_guilde herbier masque_clairvoyance carte_aventurier tableau_quetes hotel_de_ville", //
 			"maitresse_guilde_spawn_egg veloria_spawn_egg piece_cuivre piece_argent piece_or piece_mithril orbe_des_liens", //
 			"orbe_des_liens_pleine sac_des_liens", //
 			// rangement

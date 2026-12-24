@@ -1,0 +1,89 @@
+{
+  "titre": "Le peuple des pandas",
+  "couleur": "#3F8F4E",
+  "icone": "icone_pandas",
+  "categorie": "peuples",
+  "lieu": "la forêt de bambou",
+  "pages": [
+    {
+      "titre": "Le peuple des pandas",
+      "texte": [
+        "Ils chassent les monstres, pas les voyageurs.",
+        "Frappe l'un d'eux, et ils viennent tous !"
+      ],
+      "index": true
+    },
+    {
+      "titre": "Sentinelle de bambou",
+      "texte": [
+        "Sa lance frappe de loin.",
+        "Côte à côte, les sentinelles se couvrent : elles encaissent bien moins."
+      ],
+      "mob": "panda_sentinelle"
+    },
+    {
+      "titre": "Lutteur de jade",
+      "texte": [
+        "Droite, gauche, puis les deux poings au sol : l'onde de jade fait s'envoler ses ennemis."
+      ],
+      "mob": "panda_lutteur"
+    },
+    {
+      "titre": "Maître du thé",
+      "texte": [
+        "Clic droit à main vide : un thé qui soigne (toutes les 5 min).",
+        "En combat, sa vapeur brûle et soigne les siens."
+      ],
+      "mob": "panda_maitre_the"
+    },
+    {
+      "titre": "Éclaireuse rousse",
+      "texte": [
+        "Panda roux, rapide et précise à l'arc. Trop près, elle te repousse d'un coup de pied."
+      ],
+      "mob": "panda_eclaireuse"
+    },
+    {
+      "titre": "Général de la forêt",
+      "texte": [
+        "Le chef, toujours sur un tigre blanc. Sa lame balaie large, son cri rend les siens plus forts."
+      ],
+      "mob": "panda_general"
+    },
+    {
+      "titre": "Grand tigre blanc",
+      "texte": [
+        "Très rare. Donne-lui de la viande, beaucoup de viande !",
+        "Puis selle, et coffre pour le harnais de guerre."
+      ],
+      "mob": "tigre_blanc"
+    },
+    {
+      "titre": "Monter le tigre",
+      "texte": [
+        "Sprint : il court de plus en plus vite.",
+        "Espace : grand bond.",
+        "Son rugissement affaiblit tes ennemis."
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Tigre aux ailes de feu",
+      "texte": [
+        "Le plus rare de tous. Un général sur huit en monte un.",
+        "Viande (encore plus !), selle, puis coffre."
+      ],
+      "mob": "tigre_feu"
+    },
+    {
+      "titre": "Voler avec lui",
+      "texte": [
+        "Espace : décoller et monter. Ctrl : descendre.",
+        "En vol, il va où tu regardes.",
+        "R : souffle de feu.",
+        "Sur son dos, tu ne crains pas le feu."
+      ],
+      "suite": true
+    }
+  ]
+}

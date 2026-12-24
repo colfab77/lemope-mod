@@ -1,0 +1,53 @@
+{
+  "titre": "Les quêtes",
+  "couleur": "#A8222E",
+  "icone": "tableau_quetes",
+  "pages": [
+    {
+      "titre": "Les quêtes",
+      "texte": [
+        "Certains habitants ont besoin d'un héros.",
+        "",
+        "§lAccroupi + clic droit§r sur un PNJ : il te parle.",
+        "§lTouche J§r : ton journal de quêtes.",
+        "",
+        "Le clic droit normal ouvre son commerce."
+      ]
+    },
+    {
+      "titre": "Le tableau des quêtes",
+      "texte": "Clic droit sur le tableau : les affiches, du rang §7F§r au rang §dSS+§r.\nTu peux prendre celles de ton rang et du rang au-dessus.\nRends-les à la maîtresse de guilde.",
+      "objets": [
+        "tableau_quetes"
+      ]
+    },
+    {
+      "titre": "Quêtes des tortues",
+      "texte": [
+        "Les guerriers tortues se méfient des étrangers. Prouve ta valeur, chasse les Tribulons, et la Reine t'accordera audience."
+      ]
+    },
+    {
+      "titre": "Quêtes des morts",
+      "texte": [
+        "L'Empereur des Squelettes cherche un héritier. Sers-le bien et il te confiera l'héritage du nécromancien."
+      ]
+    },
+    {
+      "titre": "Quêtes des Piquants",
+      "texte": [
+        "Accroupi + clic droit pour leur parler.",
+        "",
+        "Commence par un guerrier : le clan a soif. Le chamane et le Vieux Géant te parleront ensuite.",
+        "",
+        "La ronde de nuit et l'offrande au soleil reviennent chaque jour."
+      ]
+    },
+    {
+      "titre": "Oreilles de gobelin",
+      "texte": [
+        "Garde-les : la Grande Guilde paie pour cette preuve de chasse."
+      ]
+    }
+  ]
+}

@@ -32,6 +32,10 @@ import com.google.gson.JsonArray;
  * livre.json donne la liste des chapitres, et les categories du livre ("categories" : id, titre, icone, couleur, texte ; facultatif).
  * Chaque chapitre est un fichier <id>.json avec un titre, une couleur, une icone, une "categorie" et des pages.
  * Un chapitre sans categorie connue va tout seul dans la categorie « Autres ».
+ *
+ * En plus, dans le bestiaire : une page avec un "mob" ne se lit qu'une fois la creature decouverte ("aussi" : ses variantes),
+ * et les pages "suite" se devoilent avec elle. "lieu" (chapitre ou page) : l'indice montre avant. "cache" (chapitre ou page) : rien ne
+ * se voit avant la rencontre (creatures qui n'apparaissent pas encore toutes seules). "index" : la liste des creatures du chapitre.
  */
 @OnlyIn(Dist.CLIENT)
 public class GuideData {
@@ -63,8 +67,14 @@ public class GuideData {
 		public String mob;
 		public List<String> galerie = new ArrayList<>();
 		public float tailleMob = 1F;
+		/** hauteur du cadre de la creature (moins de 64 pour laisser la place au texte) */
+		public int boite = 64;
 		public String image;
 		public boolean sommaire;
+		/** Bestiaire : les creatures qui devoilent la page (vide : toujours lisible), la suite d'une fiche, l'indice, la liste du chapitre. */
+		public List<String> cles = new ArrayList<>();
+		public boolean suite, cache, index;
+		public String lieu;
 	}
 
 	/** Un groupe de chapitres : un onglet a gauche du livre. Ses chapitres se suivent dans la liste, de debut a debut + nombre. */
@@ -78,6 +88,8 @@ public class GuideData {
 		/** rang dans categories (-1 : livre sans categories) */
 		public int categorie = -1;
 		private String nomCategorie;
+		private boolean cache;
+		private String lieu;
 		public String id;
 		public String titre;
 		public int couleur = 0xFF7A5230;
@@ -106,13 +118,22 @@ public class GuideData {
 
 	/** livre : le fichier guide/<livre>.json qui liste les chapitres (ex. "livre", "livre_cuisine"). */
 	public static GuideData charger(String nomLivre) {
+		return charger(nomLivre, false);
+	}
+
+	/** entier : garder aussi ce que le joueur n'a pas encore le droit de voir (bestiaire). */
+	static GuideData charger(String nomLivre, boolean entier) {
 		GuideData data = new GuideData();
 		try {
 			JsonObject livre = lireJson("guide/" + nomLivre + ".json");
 			for (JsonElement e : livre.getAsJsonArray("chapitres")) {
 				String id = e.getAsString();
 				try {
-					data.chapitres.add(lireChapitre(id));
+					Chapitre c = lireChapitre(id);
+					if (GuideScreen.BESTIAIRE.equals(nomLivre))
+						serrures(c, entier);
+					if (!c.pages.isEmpty())
+						data.chapitres.add(c);
 				} catch (Exception ex) {
 					Lemopemodv2Mod.LOGGER.error("Guide : chapitre illisible " + id, ex);
 				}
@@ -134,6 +155,45 @@ public class GuideData {
 			}
 		}
 		return data;
+	}
+
+	/** Bestiaire : quelle creature ouvre chaque page, et ce qui reste tout a fait cache. */
+	private static void serrures(Chapitre c, boolean entier) {
+		List<Page> gardees = new ArrayList<>();
+		List<String> cles = new ArrayList<>();
+		boolean cache = false, une = false;
+		String lieu = null;
+		for (Page p : c.pages) {
+			if (p.suite) {
+				p.cles = cles;
+				p.cache = cache;
+				p.lieu = lieu;
+			} else if (p.mob != null) {
+				p.cles.add(0, p.mob.substring(p.mob.indexOf(':') + 1));
+				if (p.lieu == null)
+					p.lieu = c.lieu;
+				cles = p.cles;
+				cache = p.cache;
+				lieu = p.lieu;
+			}
+			boolean connue = DecouvertesClient.connue(p);
+			une |= connue && !p.cles.isEmpty();
+			if (entier || connue || !p.cache)
+				gardees.add(p);
+		}
+		c.pages = entier || une || !c.cache ? gardees : new ArrayList<>();
+	}
+
+	/** Les fiches d'un chapitre du bestiaire : { decouvertes, toutes }. */
+	static int[] fiches(Chapitre c) {
+		int[] n = new int[2];
+		for (Page p : c.pages)
+			if (p.mob != null && !p.suite) {
+				n[1]++;
+				if (DecouvertesClient.connue(p))
+					n[0]++;
+			}
+		return n;
 	}
 
 	/** Range les chapitres par categorie (en gardant leur ordre dans chacune). */
@@ -199,6 +259,10 @@ public class GuideData {
 		return e.getAsString();
 	}
 
+	private static boolean vrai(JsonObject o, String cle) {
+		return o.has(cle) && o.get(cle).getAsBoolean();
+	}
+
 	private static List<String> liste(JsonObject o, String cle) {
 		List<String> l = new ArrayList<>();
 		if (o.has(cle)) {
@@ -229,6 +293,8 @@ public class GuideData {
 			c.couleur = couleur(o);
 		c.nomCategorie = texte(o, "categorie");
 		c.icone = complet(texte(o, "icone"));
+		c.lieu = texte(o, "lieu");
+		c.cache = vrai(o, "cache");
 		JsonArray pages = o.getAsJsonArray("pages");
 		for (JsonElement pe : pages) {
 			JsonObject po = pe.getAsJsonObject();
@@ -243,8 +309,17 @@ public class GuideData {
 			p.mob = complet(texte(po, "mob"));
 			if (po.has("taille"))
 				p.tailleMob = po.get("taille").getAsFloat();
+			if (po.has("boite"))
+				p.boite = po.get("boite").getAsInt();
 			p.image = texte(po, "image");
-			p.sommaire = po.has("sommaire") && po.get("sommaire").getAsBoolean();
+			p.sommaire = vrai(po, "sommaire");
+			p.index = vrai(po, "index");
+			p.suite = vrai(po, "suite");
+			p.cache = vrai(po, "cache");
+			p.lieu = texte(po, "lieu");
+			if (po.has("aussi"))
+				for (JsonElement x : po.getAsJsonArray("aussi"))
+					p.cles.add(x.getAsString());
 			if (po.has("sousmenu")) {
 				for (JsonElement se : po.getAsJsonArray("sousmenu")) {
 					JsonObject so = se.getAsJsonObject();

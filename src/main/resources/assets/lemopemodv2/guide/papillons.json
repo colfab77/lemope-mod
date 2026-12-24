@@ -9,87 +9,6 @@
       "texte": [
         "Grands comme des chevaux, ils planent sur le Sanctuaire Verdoyant.",
         "Dompte-les et le ciel est à toi."
-      ],
-      "mob": "papillongeantbleu",
-      "taille": 0.8
-    },
-    {
-      "titre": "Les variantes",
-      "texte": "Quatre espèces, quatre pouvoirs. Touche une ligne pour voir la fiche.",
-      "sousmenu": [
-        {
-          "titre": "Papillon bleu",
-          "vers": 4
-        },
-        {
-          "titre": "Papillon vert",
-          "vers": 5
-        },
-        {
-          "titre": "Papillon noir",
-          "vers": 6
-        },
-        {
-          "titre": "Papillon violet",
-          "vers": 7
-        },
-        {
-          "titre": "Reine des papillons",
-          "vers": 8
-        }
-      ]
-    },
-    {
-      "titre": "Catalogue : bleu et vert",
-      "texte": [
-        "§bBleu§r : givre. Rafale glacée.",
-        "§aVert§r : vie. Soigne et fait fleurir."
-      ],
-      "galerie": [
-        "papillongeantbleu",
-        "papillongeantvert"
-      ],
-      "taille": 0.8
-    },
-    {
-      "titre": "Catalogue : noir et violet",
-      "texte": [
-        "§8Noir§r : cendres. Nuée qui flétrit.",
-        "§5Violet§r : arcane. Grand bond."
-      ],
-      "galerie": [
-        "papillongeantnoir",
-        "papillongeantviolet"
-      ],
-      "taille": 0.8
-    },
-    {
-      "titre": "Papillon bleu",
-      "texte": "Pouvoir (touche R sur la monture) : §bRafale de givre§r. Un cône de glace devant toi qui blesse et ralentit.",
-      "mob": "papillongeantbleu"
-    },
-    {
-      "titre": "Papillon vert",
-      "texte": "Pouvoir : §aPollen de vie§r. Soigne toi, ta monture et les joueurs proches, et fait fleurir le sol.",
-      "mob": "papillongeantvert"
-    },
-    {
-      "titre": "Papillon noir",
-      "texte": "Pouvoir : §8Nuée de cendres§r. Aveugle, empoisonne et flétrit les ennemis autour de toi.",
-      "mob": "papillongeantnoir"
-    },
-    {
-      "titre": "Papillon violet",
-      "texte": "Pouvoir : §5Ruée arcanique§r. Un grand bond dans la direction du regard, chute amortie.",
-      "mob": "papillongeantviolet"
-    },
-    {
-      "titre": "Reine des papillons",
-      "texte": "Un papillon géant enragé.",
-      "mob": "papillongeantboss",
-      "butin": [
-        "batonpapillon",
-        "armurepapillon_chestplate"
       ]
     },
     {
@@ -107,9 +26,7 @@
       "texte": [
         "Tiens une §lfleur d'iris§r et fais clic droit sur un papillon sauvage.",
         "Une chance sur trois par fleur : s'il hésite, recommence."
-      ],
-      "mob": "papillongeantbleu",
-      "taille": 0.8
+      ]
     },
     {
       "titre": "Les monter",
@@ -119,9 +36,7 @@
       ],
       "objets": [
         "minecraft:saddle"
-      ],
-      "mob": "papillongeantvioletselle",
-      "taille": 0.7
+      ]
     },
     {
       "titre": "Bâton du Papillonnier",

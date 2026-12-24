@@ -1,0 +1,94 @@
+{
+  "titre": "Le peuple des feuilles",
+  "couleur": "#4E9A34",
+  "icone": "icone_feuilles",
+  "categorie": "peuples",
+  "lieu": "le Jardin des Géants",
+  "pages": [
+    {
+      "titre": "Le peuple des feuilles",
+      "texte": "Grands, nobles et polis. Ils n'attaquent jamais les premiers. Mais frappe l'un d'eux, et tous répondent.",
+      "index": true
+    },
+    {
+      "titre": "Garde-lance",
+      "texte": [
+        "Son bouclier-feuille pare de face, sa lance frappe de loin.",
+        "Parfois il monte une araignée-loup."
+      ],
+      "mob": "feuille_lancier"
+    },
+    {
+      "titre": "Duelliste",
+      "texte": [
+        "Une fente éclair, puis un revers.",
+        "Elle chevauche la scolopendre."
+      ],
+      "mob": "feuille_duelliste"
+    },
+    {
+      "titre": "Tireur",
+      "texte": [
+        "Ses fléchettes de sarbacane ralentissent et affaiblissent."
+      ],
+      "mob": "feuille_tireur"
+    },
+    {
+      "titre": "Mage de la vie",
+      "texte": [
+        "Il soigne les siens, et toi aussi si tu es blessé près de lui.",
+        "Clic droit à main vide : il t'offre une sève de vie (toutes les 5 minutes)."
+      ],
+      "mob": "feuille_mage",
+      "boite": 50
+    },
+    {
+      "titre": "La Reine-Fleur",
+      "texte": [
+        "Elle tient sa cour dans une cité sur trois.",
+        "Apporte-lui 8 chapeaux moisis : elle t'offre un pétale royal."
+      ],
+      "mob": "feuille_reine"
+    },
+    {
+      "titre": "Défier la reine",
+      "texte": [
+        "Attaquée, elle devient un boss (900 PV).",
+        "Un cercle rose au sol annonce ses épines : sors-en vite !"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Le moineau géant",
+      "texte": [
+        "Donne-lui des graines pour l'apprivoiser, puis une selle.",
+        "Espace : décoller. En vol, il va où tu regardes."
+      ],
+      "mob": "feuillage_moineau"
+    },
+    {
+      "titre": "La scolopendre",
+      "texte": [
+        "Viande ou œil d'araignée pour l'apprivoiser, puis une selle.",
+        "Très rapide, elle franchit deux blocs sans sauter."
+      ],
+      "mob": "feuillage_scolopendre"
+    },
+    {
+      "titre": "L'araignée-loup",
+      "texte": [
+        "Même nourriture que la scolopendre.",
+        "Elle grimpe aux murs et ne craint pas les chutes."
+      ],
+      "mob": "feuillage_araignee"
+    },
+    {
+      "titre": "Le colibri géant",
+      "texte": [
+        "Une fleur, du sucre ou du miel : il est apprivoisé et te suit.",
+        "Régale-le pour ses plumes : léger et rapide pendant 45 s."
+      ],
+      "mob": "feuillage_colibri"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "titre": "Les Flakes",
+  "couleur": "#B8D8F0",
+  "icone": "minecraft:snowball",
+  "categorie": "peuples",
+  "lieu": "Froidhiver",
+  "pages": [
+    {
+      "titre": "Les Flakes",
+      "texte": "De petits êtres des neiges, très craintifs.",
+      "index": true
+    },
+    {
+      "titre": "Les Flakes",
+      "texte": "Très craintifs : ils se cachent sous leur chapeau. Tiens une pomme, ils viendront.",
+      "mob": "villageoisflake"
+    },
+    {
+      "titre": "Le chef des Flakes",
+      "texte": "Sa bande le suit partout. Offre-lui une pomme d'or : chacun te fera un cadeau.",
+      "mob": "roiflake"
+    }
+  ]
+}

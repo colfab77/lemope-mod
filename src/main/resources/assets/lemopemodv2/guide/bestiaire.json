@@ -1,0 +1,72 @@
+{
+  "categories": [
+    {
+      "id": "peuples",
+      "titre": "Les peuples",
+      "icone": "piecetortue",
+      "couleur": "#2E8B6A",
+      "texte": "Ceux qui parlent, bâtissent et se vengent."
+    },
+    {
+      "id": "betes",
+      "titre": "Les bêtes",
+      "icone": "minecraft:saddle",
+      "couleur": "#3C8CB4",
+      "texte": "À dompter, à monter, ou à fuir."
+    },
+    {
+      "id": "morts",
+      "titre": "Les morts",
+      "icone": "minecraft:bone",
+      "couleur": "#6A3FA0",
+      "texte": "Ils ne dorment jamais."
+    },
+    {
+      "id": "legendes",
+      "titre": "Les légendes",
+      "icone": "oeuf_dragon_feu",
+      "couleur": "#B03A2E",
+      "texte": "Dragons et grands serpents. Bonne chance."
+    }
+  ],
+  "chapitres": [
+    "bestiaire/tortues",
+    "bestiaire/rats",
+    "bestiaire/fennecs",
+    "bestiaire/egypte",
+    "bestiaire/piquants",
+    "bestiaire/lezards",
+    "bestiaire/grenouilles",
+    "bestiaire/pandas",
+    "bestiaire/geants",
+    "bestiaire/kobolds",
+    "bestiaire/noel",
+    "bestiaire/flakes",
+    "bestiaire/gobelins",
+    "bestiaire/feuilles",
+    "bestiaire/champignons",
+    "bestiaire/corbeaux",
+    "bestiaire/exsangues",
+    "bestiaire/nains",
+    "bestiaire/elfes",
+    "bestiaire/felins",
+    "bestiaire/grues",
+    "bestiaire/flamboyants",
+    "bestiaire/porcins",
+    "bestiaire/vampires",
+    "bestiaire/sanctuaire",
+    "bestiaire/neiges",
+    "bestiaire/deserts",
+    "bestiaire/papillons",
+    "bestiaire/plantes",
+    "bestiaire/ocean",
+    "bestiaire/fabuleux",
+    "bestiaire/elementaires",
+    "bestiaire/squelettes",
+    "bestiaire/boss_morts",
+    "bestiaire/chevaliers",
+    "bestiaire/dragons",
+    "bestiaire/dragons_anciens",
+    "bestiaire/serpents"
+  ]
+}

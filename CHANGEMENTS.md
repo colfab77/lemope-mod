@@ -2479,6 +2479,21 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   moisissure blanche, puis 3 jours en cave sur l'étagère d'affinage.
 - Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.
 
+## Bestiaire à découvrir, livre de la guilde et guide allégé (24 décembre)
+
+- **Bestiaire** (livre + cuir + plume) : 290 fiches, rangées en peuples, bêtes, morts et légendes. Au début, chaque créature n'est qu'une
+  ombre « ? ? ? » avec l'endroit où la chercher. Regarde-la d'assez près, parle-lui ou affronte-la : sa fiche se remplit (portrait, vie,
+  attaque, armure, points faibles, nourriture, butin) et une annonce s'affiche en haut à droite.
+- La découverte marche **même sans le livre sur soi**, se garde après la mort, et chaque joueur a la sienne. La fiche compte aussi tes victoires
+  (celles de tes bêtes apprivoisées comptent pour toi).
+- Les créatures déguisées (mimique, hippo des sables, cadeau piégé) ne se dévoilent qu'une fois le piège déclenché.
+- Environ 100 créatures n'avaient aucune page : fennecs, kobolds, nains, elfes, félins, grues, flamboyants, porcins, dragons, serpents...
+  Les peuples qui n'apparaissent pas encore tout seuls restent cachés, et ne comptent pas dans le total, tant que tu n'en as pas croisé un.
+- **Livre de la guilde** (livre + papier + lingot de cuivre) : la Grande Guilde, ses quêtes, ses rangs, ta cité.
+- **Guide de Lemope allégé** : plus de fiches de créatures ni de recettes de cuisine en double. Nouveau chapitre « Les livres à fabriquer »,
+  qui recommande les autres livres, et « Les peuples du monde », qui dit en quelques pages qui vit où. Les coffres et tiroirs ont leur chapitre.
+- Pour les essais : `/bestiaire tout` remplit tout, `/bestiaire vider` recommence à zéro.
+
 ## Guide des crafts intégré (24 décembre)
 
 - **Touche K** : un guide qui montre tous les objets, avec une recherche et des rayons (un par onglet du menu créatif, les machines, et

@@ -25,51 +25,11 @@
       ]
     },
     {
-      "titre": "Mouton verdoyant",
-      "texte": "La proie favorite de l'Igrogne. Tonds-le pour sa laine d'herbe.",
-      "mob": "mouton_verdoyant"
-    },
-    {
-      "titre": "Igrogne",
-      "texte": "Le tigre du Sanctuaire, super-prédateur. Il chasse les moutons verdoyants. Ne lui tourne jamais le dos.",
-      "mob": "igrogne"
-    },
-    {
-      "titre": "Beezdardar",
-      "texte": "L'autre super-prédateur. Son dard ne pardonne pas.",
-      "mob": "beezdardar"
-    },
-    {
-      "titre": "ChompChomp",
-      "texte": "Un prédateur caché : rien que des mâchoires. Il attend sous les feuilles.",
-      "mob": "chompchomp"
-    },
-    {
-      "titre": "Arachnobulbe",
-      "texte": "Prédateur caché lui aussi. Il ressemble à une plante... jusqu'à ce qu'il bouge.",
-      "mob": "arachnobulbe"
-    },
-    {
-      "titre": "Petits habitants",
-      "texte": "Champi, Verdore et Toucan peuplent la jungle.",
-      "mob": "toucan"
-    },
-    {
-      "titre": "APZ, le familier",
-      "texte": [
-        "Le seul ami possible du Sanctuaire.",
-        "Voir le chapitre §9Compagnons§r pour l'apprivoiser."
-      ],
-      "mob": "apz"
-    },
-    {
       "titre": "La Tribu des Tortues",
       "texte": [
         "Au Sanctuaire Verdoyant vit un fier peuple.",
         "Gagne sa confiance et la Reine te sacrera héros."
-      ],
-      "mob": "tortuereine",
-      "taille": 0.9
+      ]
     },
     {
       "titre": "Leurs villages",
@@ -101,8 +61,7 @@
     },
     {
       "titre": "Tortue marchande",
-      "texte": "Donne-lui une pièce tortue : elle te rend graines, riz, cuivre ou fleurs.",
-      "mob": "tortuepethabile"
+      "texte": "Donne-lui une pièce tortue : elle te rend graines, riz, cuivre ou fleurs."
     },
     {
       "titre": "La Tablette ancienne",
@@ -142,16 +101,6 @@
       ]
     },
     {
-      "titre": "Les guerriers",
-      "texte": "Ils gardent les villages. Attaque une tortue... et toute la tribu se retourne contre toi.",
-      "mob": "tortuewarrior_2passif"
-    },
-    {
-      "titre": "Tortue Géante",
-      "texte": "150 PV. Calme... tant qu'on ne la provoque pas.",
-      "mob": "tortuegeant"
-    },
-    {
       "titre": "Artisanat tortue",
       "texte": "Vases, poteries, tambours et lanternes.",
       "objets": [
@@ -180,16 +129,6 @@
         "rochemedicaldespeed",
         "rochemedicalresistanceaufeu"
       ]
-    },
-    {
-      "titre": "Tribulon",
-      "texte": "Les ennemis jurés des tortues. En abattre fait monter ta réputation. Frapper une tortue la fait baisser !",
-      "mob": "tribulon"
-    },
-    {
-      "titre": "Camp tribulon",
-      "texte": "Leurs camps se cachent près des villages.",
-      "image": "lemopemodv2:textures/guide/camp_tribulon.png"
     }
   ]
 }

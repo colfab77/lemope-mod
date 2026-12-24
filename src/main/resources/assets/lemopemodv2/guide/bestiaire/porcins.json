@@ -1,0 +1,94 @@
+{
+  "titre": "Le clan porcin et les Hures",
+  "couleur": "#8A4A4A",
+  "icone": "icone_porcins",
+  "categorie": "peuples",
+  "cache": true,
+  "pages": [
+    {
+      "titre": "Le clan porcin et les Hures",
+      "texte": "Hommes-sangliers du grand froid. Ils chargent dès que tu approches à 20 blocs.",
+      "index": true
+    },
+    {
+      "titre": "Fendeur",
+      "texte": "Énorme hache de guerre à deux têtes.",
+      "mob": "porcin_fendeur"
+    },
+    {
+      "titre": "Harponneur des glaces",
+      "texte": "Son harpon barbelé fait très mal et ralentit fort.",
+      "mob": "porcin_harponneur"
+    },
+    {
+      "titre": "Groin-Sorcier",
+      "texte": "Éclats de glace pour toi, soins pour les siens.",
+      "mob": "porcin_chaman"
+    },
+    {
+      "titre": "Sonneur de cor",
+      "texte": "Quand il sonne, tout le clan devient plus fort et plus rapide.",
+      "mob": "porcin_sonneur"
+    },
+    {
+      "titre": "Général à pointes",
+      "texte": "Un coup sur trois fait une onde de choc.",
+      "mob": "porcin_general"
+    },
+    {
+      "titre": "Le Grand Verrat",
+      "texte": "Le chef. Un coup sur deux fait une onde de choc.",
+      "mob": "porcin_chef"
+    },
+    {
+      "titre": "Sanglier de guerre",
+      "texte": "Grand comme un rhinocéros. Viande pour l'apprivoiser. Au galop, il embroche ce qui est devant.",
+      "mob": "sanglier_guerre"
+    },
+    {
+      "titre": "Mastodonte de guerre",
+      "texte": "Il porte une tour à 3 places. Blé ou foin pour l'apprivoiser.",
+      "mob": "mastodonte"
+    },
+    {
+      "titre": "Hure brute",
+      "texte": "Une Hure, plus monstrueuse encore. Hache à barbe ou deux tranchoirs.",
+      "mob": "hure_brute"
+    },
+    {
+      "titre": "Hure traqueur",
+      "texte": "Il lance des javelots ou des haches.",
+      "mob": "hure_traqueur"
+    },
+    {
+      "titre": "Hure sorcier du feu",
+      "texte": "Il te brûle et soigne les siens. Vise-le en premier.",
+      "mob": "hure_sorcier"
+    },
+    {
+      "titre": "Hure tambour",
+      "texte": "Son tambour donne force et vitesse au clan.",
+      "mob": "hure_tambour"
+    },
+    {
+      "titre": "Hure massacreur",
+      "texte": "Armure à pointes, fléau ou masse géante. Gare à l'onde de choc.",
+      "mob": "hure_massacreur"
+    },
+    {
+      "titre": "Seigneur Hure",
+      "texte": "Le maître des Hures, couronné de cornes et d'un crâne.",
+      "mob": "hure_seigneur"
+    },
+    {
+      "titre": "Verrat monstre",
+      "texte": "Défenses en crochet et plaques d'os sur l'échine. Monture de guerre.",
+      "mob": "verrat_monstre"
+    },
+    {
+      "titre": "Mammouth de guerre",
+      "texte": "Doubles défenses, yeux rouges. Il peut porter une plateforme de guerre.",
+      "mob": "mammouth_guerre"
+    }
+  ]
+}
