@@ -99,6 +99,7 @@ def main():
     cases = [(modele(A, 'block/' + n, 220), l) for n, l in [
         ('cuivre_taille', 'Cuivre taillé'), ('cuivre_taille_terni', '... terni'), ('cuivre_taille_oxyde', '... oxydé'),
         ('cuivre_taille_vert', '... vert-de-gris'), ('lanterne_cuivre', 'Lanterne de cuivre'), ('lanterne_cuivre_pendue', 'Lanterne (pendue)'),
+        ('veilleuse_cuivre', 'Veilleuse de cuivre'), ('veilleuse_cuivre_pendue', 'Veilleuse (pendue)'),
         ('cloche_cuivre', 'Cloche de cuivre'), ('paratonnerre', 'Paratonnerre'), ('gouttiere_cuivre', 'Gouttière de cuivre'),
         ('bloc_bronze', 'Bloc de bronze')]]
     planche(cases, os.path.join(sortie, 'cuivre_nouveaux_blocs.png'), 4, 220, 'Nouveaux blocs de cuivre')

@@ -2462,6 +2462,8 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Dalle de Sombreos** : 6 par craft au lieu de 1. **Roue et lanterne en bois** : toutes les bûches, pas seulement le chêne.
 - **Ancien alambic** : il accepte les mêmes sources de chaleur que les autres machines (feu, feu de camp allumé, lave, magma, four allumé).
   Le guide montrait la mauvaise recette du saké (c'est du riz, pas la graine).
+- **Camembert** : le raccourci de l'établi (2 seaux de lait + champignon) est retiré. Il se fait comme les autres fromages : fromage frais +
+  moisissure blanche, puis 3 jours en cave sur l'étagère d'affinage.
 - Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.
 
 ## Guide des crafts intégré (24 décembre)
@@ -2473,3 +2475,12 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   conseil pour ce qui ne se fabrique pas. « Utiliser » : tous les crafts où il entre.
 - **Bouton « Placer »** : depuis l'établi ou l'inventaire, il range les ingrédients dans la grille.
 - Un mode d'emploi en images pour chaque machine, et 8 petits tutos (portail, fromage, bière, potion, abeilles, runes...).
+
+## Veilleuse de cuivre : une cave sans monstres (24 décembre)
+
+- **Nouveau bloc, la veilleuse de cuivre** : une lanterne de cuivre entourée de 4 feuilles d'ortie. Aucun monstre n'apparaît tout seul à
+  16 blocs autour (dessus et dessous compris). Se pose ou se suspend ; pour une grande cave, en mettre plusieurs.
+- **Faible lumière (5)** : les champignons (12 au plus) et le fromage (7 au plus) s'y plaisent.
+- Les cages à monstres marchent toujours, et un monstre né plus loin peut entrer à pied : garder une porte.
+- La pierre runique de garde (24 blocs) suit la même règle qu'avant. En solo, ses zones ne restent plus en mémoire en changeant de monde.
+- **Guide de cuisine** : page « Une cave sans monstres », et la lumière exacte pour affiner le fromage (7 ou moins, sinon deux fois plus lent).
