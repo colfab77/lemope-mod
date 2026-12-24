@@ -2446,3 +2446,44 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   carrosses, coffre squelettique et sac du compagnon (dont la réserve reste à part), en plus des coffres du mod qui l'avaient déjà.
 - **Portes doubles** : ouvrir ou fermer un battant à la main fait suivre l'autre, pour toutes les portes en bois. Les portes en fer et
   la redstone ne changent pas.
+
+## Minerais réservés à la dimension, portail au cuivre (24 décembre)
+
+- **Les minerais du mod quittent l'Overworld** : sang de terre, étain, argent, mithril et tous les autres ne se trouvent plus que dans
+  Arcanum Mortem, dans les mêmes quantités. Ambrefeu et soufre restent au Nether, aetherium dans l'End.
+- **Le cuivre reste aussi dans l'Overworld** : il faut en trouver avant d'entrer dans la dimension.
+- **Portail** : le cadre de 6 blocs d'ortie ne change pas, il s'ouvre avec un clic droit du **lingot de cuivre** (avant : sang de terre).
+  Les portails déjà ouverts marchent toujours.
+- **Cristal d'ombre** : seulement en minant dans la dimension, et environ 3 fois plus rare (1 pierre sur 400 au lieu de 120). Les cristaux
+  de nuée, de roche-mère et d'aube ne sortent plus non plus de la roche de l'Overworld. Les coffres et les créatures en donnent toujours.
+- Les morceaux de monde déjà visités gardent leurs minerais.
+
+## Vérification de tous les crafts (24 décembre)
+
+- **Bloc d'ortie** : 4 fibres au lieu de 9, et l'ortie sauvage donne maintenant 1 ou 2 feuilles en plus de la graine (avant, seulement la
+  graine : il fallait des heures de culture). 3 feuilles = 3 fibres, sans changement.
+- **Bois du mod** : les planches, dalles, barrières et bûches de cerisier, de cocotier et de bois mort noir n'étaient pas reconnues comme du
+  bois. Elles marchent maintenant partout où un craft demande du bois (moule à fromage, baratte, étagère, tiroirs, coffres, outils, bâtons...).
+  Les anciennes recettes en double (outils et coffre en cocotier) sont donc retirées : celles de Minecraft suffisent.
+- **Livre de recettes** de l'établi (le petit livre vert) : tous les crafts du mod y sont, dès la connexion. Avant, aucun n'y était.
+- **Craft perdu retrouvé** : pousse de palmier (noix de coco ouverte + pousse de chêne). **Nouveau** : pousse du grand cerisier (feuilles de
+  cerisier prises aux cisailles + pousse de chêne).
+- **Crème** : elle sert enfin. Morilles à la crème (crème au lieu du lait), coupe de glace et religieuse (crème ou lait), beurre (1 crème).
+  Pizza et croque-monsieur acceptent un fromage à la place du lait.
+- **Crafts qui se gênaient** (un seul des deux marchait) : dalle de neige (3 blocs de neige, un au-dessus de l'autre), pierre de Sombreos
+  compacte (4 pierres de Sombreos), sucre (2 betteraves sucrières donnent 4 sucres ; 1 seule donne des graines).
+- **Dalle de Sombreos** : 6 par craft au lieu de 1. **Roue et lanterne en bois** : toutes les bûches, pas seulement le chêne.
+- **Ancien alambic** : il accepte les mêmes sources de chaleur que les autres machines (feu, feu de camp allumé, lave, magma, four allumé).
+  Le guide montrait la mauvaise recette du saké (c'est du riz, pas la graine).
+- **Camembert** : le raccourci de l'établi (2 seaux de lait + champignon) est retiré. Il se fait comme les autres fromages : fromage frais +
+  moisissure blanche, puis 3 jours en cave sur l'étagère d'affinage.
+- Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.
+
+## Veilleuse de cuivre : une cave sans monstres (24 décembre)
+
+- **Nouveau bloc, la veilleuse de cuivre** : une lanterne de cuivre entourée de 4 feuilles d'ortie. Aucun monstre n'apparaît tout seul à
+  16 blocs autour (dessus et dessous compris). Se pose ou se suspend ; pour une grande cave, en mettre plusieurs.
+- **Faible lumière (5)** : les champignons (12 au plus) et le fromage (7 au plus) s'y plaisent.
+- Les cages à monstres marchent toujours, et un monstre né plus loin peut entrer à pied : garder une porte.
+- La pierre runique de garde (24 blocs) suit la même règle qu'avant. En solo, ses zones ne restent plus en mémoire en changeant de monde.
+- **Guide de cuisine** : page « Une cave sans monstres », et la lumière exacte pour affiner le fromage (7 ou moins, sinon deux fois plus lent).

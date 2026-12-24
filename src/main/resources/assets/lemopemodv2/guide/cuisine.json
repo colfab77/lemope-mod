@@ -59,7 +59,7 @@
     },
     {
       "titre": "Beurre",
-      "texte": "Deux seaux de lait.",
+      "texte": "Deux seaux de lait, ou une crème de la baratte.",
       "craft": "beurre"
     },
     {
@@ -232,7 +232,7 @@
           "fibredecoco"
         ],
         [
-          "rizseed",
+          "riz",
           "minecraft:glass_bottle",
           "->",
           "sake"
@@ -335,6 +335,14 @@
       "titre": "Bûche de culture",
       "texte": "Bûche + fumier. Clic droit avec un champignon, à l'ombre : il repousse sans fin. Du fumier accélère.",
       "craft": "buche_culture"
+    },
+    {
+      "titre": "Une cave sans monstres",
+      "texte": "§lVeilleuse de cuivre§r : aucun monstre n'apparaît à 16 blocs. Sa lumière est faible : champignons et fromages s'y plaisent.",
+      "craft": "veilleuse_cuivre",
+      "ancres": [
+        "veilleuse_cuivre"
+      ]
     },
     {
       "titre": "Le séchoir",
@@ -511,7 +519,7 @@
     },
     {
       "titre": "L'affinage",
-      "texte": "En cave (sous terre, sombre, au frais) sur l'étagère. Au chaud ou au soleil : moisi !",
+      "texte": "En cave (sous terre, au frais, lumière 7 ou moins) sur l'étagère. Plus clair : deux fois plus lent. Au chaud ou au soleil : moisi !",
       "craft": "etagere_affinage"
     },
     {

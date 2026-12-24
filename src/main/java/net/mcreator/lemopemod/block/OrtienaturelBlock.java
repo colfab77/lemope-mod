@@ -55,7 +55,6 @@ import java.util.Random;
 import java.util.Map;
 import java.util.List;
 import java.util.HashMap;
-import java.util.Collections;
 import java.util.AbstractMap;
 
 @Lemopemodv2ModElements.ModElement.Tag
@@ -152,7 +151,9 @@ public class OrtienaturelBlock extends Lemopemodv2ModElements.ModElement {
 			List<ItemStack> dropsOriginal = super.getDrops(state, builder);
 			if (!dropsOriginal.isEmpty())
 				return dropsOriginal;
-			return Collections.singletonList(new ItemStack(OrtieseedItem.block));
+			// une graine, et des feuilles : sans elles, le bloc d'ortie (cadre du portail) demandait des heures de culture
+			return java.util.Arrays.asList(new ItemStack(OrtieseedItem.block),
+					new ItemStack(net.mcreator.lemopemod.item.FeuilleortieItem.block, 1 + builder.getWorld().rand.nextInt(2)));
 		}
 
 		@Override

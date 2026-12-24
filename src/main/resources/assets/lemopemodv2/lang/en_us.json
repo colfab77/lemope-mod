@@ -602,7 +602,7 @@
   "block.lemopemodv2.irisblanche": "Iris blanche",
   "item.lemopemodv2.papillongeantviolet_spawn_egg": "Papillon géant violet sauvage (œuf d'apparition)",
   "item.lemopemodv2.daguetortue": "Dague Des Tortues",
-  "block.lemopemodv2.blockortie": "Block d'ortie",
+  "block.lemopemodv2.blockortie": "Bloc d'ortie",
   "item.lemopemodv2.livresortemprisonementnecromanciedistance": "Livresortemprisonementnecromanciedistance",
   "block.lemopemodv2.cocotier_pressure_plate": "Cocotier Pressure Plate",
   "entity.lemopemodv2.squeletteavecepee": "Squelette Avec Epée",
@@ -624,7 +624,7 @@
   "item.lemopemodv2.mandragoreseed": "Graine de mandragore",
   "item.lemopemodv2.livresortdrenagedevienecromancien": "Livre de drenage de vie",
   "item.lemopemodv2.armuresquelette_chestplate": "Plastron Squelettique",
-  "block.lemopemodv2.bierre": "Bierre",
+  "block.lemopemodv2.bierre": "Bière",
   "effect.effect_guerrier_necromancien": "Effect guerrier necromancien",
   "item.lemopemodv2.armuresquelette_boots": "Bottes Squelettique",
   "item.lemopemodv2.item_pain_au_choco": "Pain Au Choco",
@@ -1913,5 +1913,6 @@
   "item.lemopemodv2.oeuf_dragon_serpent_glace": "Œuf de Serpent des glaces",
   "item.lemopemodv2.oeuf_dragon_serpent_collerette": "Œuf de Serpent des glaces à collerette",
   "subtitles.lemopemodv2.sonnette_serpent": "Une queue de serpent vibre",
-  "item.lemopemodv2.masque_clairvoyance": "Masque de clairvoyance"
+  "item.lemopemodv2.masque_clairvoyance": "Masque de clairvoyance",
+  "block.lemopemodv2.veilleuse_cuivre": "Veilleuse de cuivre"
 }

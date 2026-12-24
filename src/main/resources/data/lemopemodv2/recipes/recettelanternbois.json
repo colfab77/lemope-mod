@@ -7,7 +7,7 @@
   ],
   "key": {
     "0": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     },
     "1": {
       "item": "minecraft:torch"

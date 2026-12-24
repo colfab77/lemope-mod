@@ -46,10 +46,9 @@ public class GuialambicGui extends Lemopemodv2ModElements.ModElement {
 				ProcedurealambicProcedure.executeProcedure(deps(player));
 		}
 
-		/** Vrai s'il y a un feu ou un feu de camp sous l'alambic (affiche dans l'ecran). */
+		/** Vrai s'il y a de la chaleur (feu, feu de camp allume, lave...) sous l'alambic (affiche dans l'ecran). */
 		public boolean hasFire() {
-			net.minecraft.block.Block b = world.getBlockState(new net.minecraft.util.math.BlockPos(x, y - 1, z)).getBlock();
-			return b == net.minecraft.block.Blocks.FIRE || b == net.minecraft.block.Blocks.CAMPFIRE;
+			return net.mcreator.lemopemod.agriculture.Recettes.chaud(world, new net.minecraft.util.math.BlockPos(x, y, z));
 		}
 	}
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "lemopemodv2:block/veilleuse_cuivre"
+    },
+    "hanging=true": {
+      "model": "lemopemodv2:block/veilleuse_cuivre_pendue"
+    }
+  }
+}

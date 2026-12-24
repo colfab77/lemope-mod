@@ -7,14 +7,14 @@
     {
       "titre": "Minerais et métaux",
       "texte": [
-        "Sous la pierre dorment des métaux que seuls les nains connaissaient.",
+        "Les métaux des nains dorment sous la pierre d'§lArcanum Mortem§r. Dans l'Overworld, il n'y a que le cuivre.",
         "",
         "Fonds le métal brut au four pour faire des lingots. 9 lingots ou gemmes = 1 bloc."
       ]
     },
     {
       "titre": "Le cuivre",
-      "texte": "Minerai commun, peu profond. Fonds-le au four.\nSert aux alambics, au chaudron à fromage, aux coffres, aux pièces des tortues... et à tout ce qui suit.",
+      "texte": "Commun et peu profond, même dans l'Overworld. Fonds-le au four.\n§lUn lingot ouvre le portail§r d'Arcanum Mortem.\nSert aux alambics, au chaudron à fromage, aux coffres, aux pièces des tortues... et à tout ce qui suit.",
       "ancres": [
         "coopperingot"
       ],
@@ -88,7 +88,7 @@
     },
     {
       "titre": "Métaux communs",
-      "texte": "§lÉtain§r : partout, peu profond.\n§lArgent§r : sous y 40, contre loups-garous et vampires.\n§lOrichalque§r : sous y 48.\n§lPlatine§r : sous y 24.",
+      "texte": "§lÉtain§r : peu profond.\n§lArgent§r : sous y 40, contre loups-garous et vampires.\n§lOrichalque§r : sous y 48.\n§lPlatine§r : sous y 24.",
       "objets": [
         "lingot_etain",
         "lingot_argent",
@@ -98,7 +98,7 @@
     },
     {
       "titre": "Métaux rares",
-      "texte": "§lFerrocendre§r : sous y 16.\n§lIthildin§r : montagnes et taïgas, il brille.\n§lLihrium§r : sous les mers et rivières.\n§lIridium§r : sous y 16, très rare.",
+      "texte": "§lFerrocendre§r : sous y 16.\n§lIthildin§r : dans les neiges, il brille.\n§lLihrium§r : sous les mers.\n§lIridium§r : sous y 16, très rare.",
       "objets": [
         "lingot_ferrocendre",
         "lingot_ithildin",

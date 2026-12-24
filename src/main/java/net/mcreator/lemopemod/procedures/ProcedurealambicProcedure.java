@@ -13,8 +13,6 @@ import net.minecraft.inventory.container.Slot;
 import net.minecraft.inventory.container.Container;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
@@ -132,8 +130,7 @@ public class ProcedurealambicProcedure {
 		if (world == null || !(entity instanceof ServerPlayerEntity) || ox == null || oy == null || oz == null)
 			return;
 		BlockPos pos = new BlockPos(((Number) ox).doubleValue(), ((Number) oy).doubleValue(), ((Number) oz).doubleValue());
-		Block feu = world.getBlockState(pos.down()).getBlock();
-		if (feu != Blocks.FIRE && feu != Blocks.CAMPFIRE)
+		if (!net.mcreator.lemopemod.agriculture.Recettes.chaud(world, pos)) // meme chaleur que les autres machines
 			return;
 		Container c = ((ServerPlayerEntity) entity).openContainer;
 		if (!(c instanceof Supplier) || !(((Supplier<?>) c).get() instanceof Map))

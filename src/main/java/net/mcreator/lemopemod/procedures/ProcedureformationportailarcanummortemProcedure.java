@@ -15,7 +15,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.block.BlockState;
 
-import net.mcreator.lemopemod.item.SangtereitemItem;
+import net.mcreator.lemopemod.item.CoopperingotItem;
 import net.mcreator.lemopemod.block.BlocportailarcanummortemBlock;
 import net.mcreator.lemopemod.block.BlockortieBlock;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
@@ -81,7 +81,7 @@ public class ProcedureformationportailarcanummortemProcedure {
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
 		Entity entity = (Entity) dependencies.get("entity");
-		if (((entity instanceof LivingEntity) ? ((LivingEntity) entity).getHeldItemMainhand() : ItemStack.EMPTY).getItem() == SangtereitemItem.block
+		if (((entity instanceof LivingEntity) ? ((LivingEntity) entity).getHeldItemMainhand() : ItemStack.EMPTY).getItem() == CoopperingotItem.block
 				&& (world.getBlockState(new BlockPos(x, y, z))).getBlock() == BlockortieBlock.block
 				&& (world.getBlockState(new BlockPos(x + 1, y + 1, z))).getBlock() == BlockortieBlock.block
 				&& (world.getBlockState(new BlockPos(x - 1, y + 1, z))).getBlock() == BlockortieBlock.block
@@ -91,7 +91,7 @@ public class ProcedureformationportailarcanummortemProcedure {
 			world.setBlockState(new BlockPos(x, y + 1, z), BlocportailarcanummortemBlock.block.getDefaultState(), 3);
 			world.setBlockState(new BlockPos(x, y + 2, z), BlocportailarcanummortemBlock.block.getDefaultState(), 3);
 		}
-		if (((entity instanceof LivingEntity) ? ((LivingEntity) entity).getHeldItemMainhand() : ItemStack.EMPTY).getItem() == SangtereitemItem.block
+		if (((entity instanceof LivingEntity) ? ((LivingEntity) entity).getHeldItemMainhand() : ItemStack.EMPTY).getItem() == CoopperingotItem.block
 				&& (world.getBlockState(new BlockPos(x, y, z))).getBlock() == BlockortieBlock.block
 				&& (world.getBlockState(new BlockPos(x, y + 1, z + 1))).getBlock() == BlockortieBlock.block
 				&& (world.getBlockState(new BlockPos(x, y + 1, z - 1))).getBlock() == BlockortieBlock.block

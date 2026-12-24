@@ -36,7 +36,7 @@ public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainer
 		super.tick();
 		boolean feu = container.hasFire();
 		distiller.active = feu;
-		distiller.tooltip = feu ? null : "Il faut un feu ou un feu de camp sous l'alambic";
+		distiller.tooltip = feu ? null : "Il faut de la chaleur sous l'alambic : feu, feu de camp, lave, magma ou four allumé";
 	}
 
 	@Override

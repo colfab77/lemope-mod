@@ -7,9 +7,14 @@
     {
       "item": "minecraft:cooked_porkchop"
     },
-    {
-      "item": "minecraft:milk_bucket"
-    }
+    [
+      {
+        "tag": "lemopemodv2:fromages"
+      },
+      {
+        "item": "minecraft:milk_bucket"
+      }
+    ]
   ],
   "result": {
     "item": "lemopemodv2:croque_monsieur",

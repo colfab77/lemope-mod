@@ -19,6 +19,7 @@
 - Économiser les minutes : ouvrir la PR seulement quand la série est prête (chaque push sur une PR relance la compilation). Lancer `test-serveur.yml` à la main sur la branche (même commande `dispatches`) seulement si le changement touche les boss, les entités ou le démarrage du serveur.
 - Après un push : attendre ces vérifications, lire les journaux en cas d'échec, corriger, puis fusionner.
 - Le guide en jeu se vérifie avec `python3 outils/verifier_guide.py`, depuis la racine.
+- Les recettes se vérifient avec `python3 outils/verifier_crafts.py` (objets inconnus, crafts qui se gênent, machines, guide), à lancer après tout ajout de craft. Un bois du mod doit être dans les étiquettes `minecraft:planks`, `logs_that_burn`, `wooden_slabs`...
 
 ## Où trouver quoi
 Code : `src/main/java/net/mcreator/lemopemod/`

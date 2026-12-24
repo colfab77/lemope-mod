@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       seulement:
-        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « fennecs » = la chasse des trappeurs et la releve du marchand ; « meteo » = la pluie dans la dimension ; « puissance » = le point de depart et les degats des boss, des lezards et des pandas ; « terrain » = creer du terrain dans chaque biome de la dimension"
+        description: "Vide = tout ; « gobelins » ou « feuilles » = seulement leur combat et leur pays ; « fennecs » = la chasse des trappeurs et la releve du marchand ; « meteo » = la pluie dans la dimension ; « puissance » = le point de depart et les degats des boss, des lezards et des pandas ; « terrain » = creer du terrain dans chaque biome de la dimension ; « minerais » = compter les minerais du mod dans l'Overworld et dans la dimension"
         required: false
         default: ""
   push:
@@ -297,6 +297,50 @@ jobs:
                       print('TERRAIN', biome, a, b, 'OK' if not reste else 'INCOMPLET', flush=True)
                       cmd(ou + 'run forceload remove all')
               print('TERRAIN FINI', flush=True)
+          # les minerais du mod : dans l'Overworld seulement le cuivre, dans la dimension tous
+          def minerais():
+              import re
+              ids = ['cuivreblock', 'sangtereore'] + ['minerai_' + m for m in ('etain', 'argent', 'orichalque', 'platine', 'lihrium', 'ferrocendre', 'ithildin',
+                     'mithril', 'iridium', 'adamantium', 'oricron', 'saphir', 'sombrelite', 'pierre_runique', 'pyrocharbon')]
+              ok = True
+              for monde, biomes in (('minecraft:overworld', ('minecraft:plains', 'minecraft:ocean', 'minecraft:taiga')),
+                                    ('lemopemodv2:arcanum_mortem', ('lemopemodv2:valse_macabre', 'lemopemodv2:lagon_sirenes', 'lemopemodv2:montblizard'))):
+                  ou = 'execute in %s run ' % monde
+                  total = dict.fromkeys(ids, 0)
+                  pierre = 0
+                  for biome in biomes:
+                      s.sendall(pkt(2, 2, ou + 'locatebiome ' + biome)); r = lire(s)
+                      m = re.search(r'\[(-?\d+), [^,]+, (-?\d+)\]', r)
+                      if not m:
+                          print('MINERAIS', biome, 'INTROUVABLE', r, flush=True)
+                          ok = False
+                          continue
+                      x, z = int(m.group(1)) // 16 * 16 - 64, int(m.group(2)) // 16 * 16 - 64
+                      cmd(ou + 'forceload add %d %d %d %d' % (x, z, x + 127, z + 127))
+                      time.sleep(40)
+                      for i in range(0, 128, 32):
+                          for j in range(0, 128, 32):
+                              for y in (1, 33, 65):
+                                  zone = 'fill %d %d %d %d %d %d ' % (x + i, y, z + j, x + i + 31, y + 31, z + j + 31)
+                                  for o in ids + ['pierre']:
+                                      c = zone + ('minecraft:stone replace lemopemodv2:' + o if o != 'pierre' else 'minecraft:andesite replace minecraft:stone')
+                                      s.sendall(pkt(2, 2, ou + c)); r = lire(s)
+                                      n = re.search(r'filled (\d+)', r)
+                                      if n and o == 'pierre':
+                                          pierre += int(n.group(1))
+                                      elif n:
+                                          total[o] += int(n.group(1))
+                      cmd(ou + 'forceload remove all')
+                  print('MINERAIS', monde, 'pierre', pierre, total, flush=True)
+                  attendus = {'cuivreblock'} if 'overworld' in monde else set(ids)
+                  if pierre < 100000 or {o for o in ids if total[o]} != attendus:
+                      ok = False
+                      print('MINERAIS', monde, 'ECART', {o for o in ids if total[o]} ^ attendus, flush=True)
+              print('MINERAIS', 'BONS' if ok else 'FAUX', flush=True)
+          if os.environ.get('SEULEMENT') == 'minerais':
+              minerais()
+              cmd('stop')
+              sys.exit()
           if os.environ.get('SEULEMENT') == 'terrain':
               terrain()
               cmd('stop')
@@ -367,6 +411,10 @@ jobs:
                     'setblock 9 200 9 minecraft:grass_block', 'setblock 9 201 9 lemopemodv2:pousse_cerisier',
                     'execute if block 9 201 9 lemopemodv2:pousse_cerisier',
                     'setblock 10 201 10 lemopemodv2:feuilles_oranger[fruit=3,persistent=true]', 'loot spawn 0 203 0 mine 10 201 10']:
+              cmd(c)
+          # la veilleuse de cuivre se pose et se recupere
+          for c in ['setblock 12 201 12 lemopemodv2:veilleuse_cuivre', 'execute if block 12 201 12 lemopemodv2:veilleuse_cuivre',
+                    'loot spawn 0 203 0 mine 12 201 12']:
               cmd(c)
           # squelette fermier : son totem fantome, il beche son champ, et il revient apres sa mort
           for c in ['forceload add 16 16 47 47', 'fill 24 199 24 36 199 36 minecraft:stone', 'fill 24 200 24 36 200 36 minecraft:grass_block',
@@ -834,6 +882,7 @@ jobs:
           echo "=== MAGIE ==="
           grep -n "MAGIE_ESSAI\|lemope-magie" serveur.log | head -20
           if grep -n -A12 "out of bound\|This crash report has been saved" serveur.log | head -60 | grep .; then echo "Le serveur a plante"; exit 1; fi
+          if [ "$SEULEMENT" = minerais ] && ! grep -q "MINERAIS BONS" rcon.log; then echo "Les minerais ne sont pas dans le bon monde"; exit 1; fi
           if [ "$SEULEMENT" = terrain ] && ! grep -q "TERRAIN FINI" rcon.log; then echo "L'essai de terrain n'est pas alle au bout"; exit 1; fi
       - uses: actions/upload-artifact@v6
         if: always()
