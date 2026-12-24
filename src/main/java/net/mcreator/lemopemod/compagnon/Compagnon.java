@@ -41,7 +41,6 @@ import net.minecraft.inventory.InventoryHelper;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.container.SimpleNamedContainerProvider;
 import net.minecraft.inventory.container.ContainerType;
-import net.minecraft.inventory.container.ChestContainer;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.passive.TameableEntity;
@@ -1208,7 +1207,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				break;
 			case SAC :
 				this.butinNeuf = false;
-				joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> new ChestContainer(ContainerType.GENERIC_9X3, id, inv, this.sac, 3),
+				joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> new net.mcreator.lemopemod.confort.Tri.SacMenu(ContainerType.GENERIC_9X3, id, inv, this.sac, 3, 9),
 						new StringTextComponent("Sac de " + nom() + " (1re ligne : sa réserve, elle la garde)")));
 				this.world.playSound(null, getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, SoundCategory.NEUTRAL, 0.8F, 1.2F);
 				dire("sac");

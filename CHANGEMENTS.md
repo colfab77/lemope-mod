@@ -2434,6 +2434,19 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Page 2** : Peuples sans biome (félins, grues, flamboyants, porcins, corbeaux), Vampires, Dragons, Créatures et chevaliers, Tous les boss,
   puis ce qui est commun à tout le mod : Aventure et coffres, Agriculture, Cuisine, Minerais, Magie.
 
+## Confort : pierre tombale, tri des coffres, portes doubles (24 décembre)
+
+- **Pierre tombale** : à la mort, une tombe se dresse sur place et garde les objets et l'expérience, sans limite de temps. Le nom, les
+  coordonnées et le jour sont gravés dessus. Au retour, le chat donne les coordonnées, le monde, la distance et la direction ; la
+  commande `/tombe` les redonne pour toutes les tombes encore debout.
+  - Clic droit sur sa tombe : chaque objet revient à sa place dans l'inventaire, armure comprise, puis la tombe s'efface. Ce qui ne tient
+    pas reste dedans. Seul son propriétaire peut l'ouvrir, et rien ne la casse en survie.
+  - Mort dans le vide ou dans la lave : la tombe va au dernier endroit où l'on a posé le pied. Dans l'eau ou en l'air, elle descend au sol.
+- **Bouton « Trier »** dans tous les coffres : coffres simples et doubles, tonneaux, coffre de l'Ender, boîtes de Shulker, wagonnets,
+  carrosses, coffre squelettique et sac du compagnon (dont la réserve reste à part), en plus des coffres du mod qui l'avaient déjà.
+- **Portes doubles** : ouvrir ou fermer un battant à la main fait suivre l'autre, pour toutes les portes en bois. Les portes en fer et
+  la redstone ne changent pas.
+
 ## Minerais réservés à la dimension, portail au cuivre (24 décembre)
 
 - **Les minerais du mod quittent l'Overworld** : sang de terre, étain, argent, mithril et tous les autres ne se trouvent plus que dans
@@ -2462,4 +2475,25 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Dalle de Sombreos** : 6 par craft au lieu de 1. **Roue et lanterne en bois** : toutes les bûches, pas seulement le chêne.
 - **Ancien alambic** : il accepte les mêmes sources de chaleur que les autres machines (feu, feu de camp allumé, lave, magma, four allumé).
   Le guide montrait la mauvaise recette du saké (c'est du riz, pas la graine).
+- **Camembert** : le raccourci de l'établi (2 seaux de lait + champignon) est retiré. Il se fait comme les autres fromages : fromage frais +
+  moisissure blanche, puis 3 jours en cave sur l'étagère d'affinage.
 - Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.
+
+## Guide des crafts intégré (24 décembre)
+
+- **Touche K** : un guide qui montre tous les objets, avec une recherche et des rayons (un par onglet du menu créatif, les machines, et
+  « Faisable avec mon sac »). Il s'ouvre aussi avec le petit bouton de l'inventaire, de l'établi et des machines du mod.
+- **Sur un objet survolé** dans un inventaire : **R** montre comment l'obtenir, **U** à quoi il sert.
+- « Obtenir » : crafts, fours, toutes les machines du mod, cultures, croisements, marchands, butins (avec la chance), coffres, quêtes, et un
+  conseil pour ce qui ne se fabrique pas. « Utiliser » : tous les crafts où il entre.
+- **Bouton « Placer »** : depuis l'établi ou l'inventaire, il range les ingrédients dans la grille.
+- Un mode d'emploi en images pour chaque machine, et 8 petits tutos (portail, fromage, bière, potion, abeilles, runes...).
+
+## Veilleuse de cuivre : une cave sans monstres (24 décembre)
+
+- **Nouveau bloc, la veilleuse de cuivre** : une lanterne de cuivre entourée de 4 feuilles d'ortie. Aucun monstre n'apparaît tout seul à
+  16 blocs autour (dessus et dessous compris). Se pose ou se suspend ; pour une grande cave, en mettre plusieurs.
+- **Faible lumière (5)** : les champignons (12 au plus) et le fromage (7 au plus) s'y plaisent.
+- Les cages à monstres marchent toujours, et un monstre né plus loin peut entrer à pied : garder une porte.
+- La pierre runique de garde (24 blocs) suit la même règle qu'avant. En solo, ses zones ne restent plus en mémoire en changeant de monde.
+- **Guide de cuisine** : page « Une cave sans monstres », et la lumière exacte pour affiner le fromage (7 ou moins, sinon deux fois plus lent).

@@ -31,6 +31,7 @@ Code : `src/main/java/net/mcreator/lemopemod/`
 - `gobelin/` : clan des gobelins, Forêt des Spores (biome) et camps construits par code (`CampGobelins.java`).
 - `feuille/` : peuple des feuilles et clan des champignons, leurs montures, Jardin des Géants (`JardinGeants.java`), cités et bastions (`Batisseur.java`). Modèles : `outils/feuilles/`.
 - `legendes/` et `serpent/` : dragons légendaires et grands serpents. **Avant de créer ou refaire un dragon, lire `outils/serpents/RECETTE.md`.**
+- `confort/` : pierre tombale (`Tombe.java`), bouton « Trier » (`Tri.java`, à réutiliser pour tout nouveau coffre), portes doubles. Captures : `-f 'inputs[sorts]=confort'`.
 - `equilibre/` : puissance des boss et ordre des étapes (`Etape.java`, `Puissance.java`), barre de boss (`BarreBoss.java`, à utiliser au lieu de ServerBossInfo), masque de clairvoyance.
 - `nord/` : bêtes du Grand Nord et rendu commun des grandes bêtes épiques (`EpiqueRendu.java`, modèles dans `outils/epique/`).
 - À la racine : `Lemopemodv2Mod.java` (point d'entrée), `Lemopemodv2ModElements.java` (enregistrement des éléments, annotation `@Lemopemodv2ModElements.ModElement.Tag`), `Lemopemodv2ModVariables.java` (variables joueur et monde), `LemopeBoss*.java` (boss).
@@ -41,6 +42,7 @@ Code : `src/main/java/net/mcreator/lemopemod/`
   - **Nouveau sort** : à la fin de `magie/Sort.java`, avec son rang ; son icône dans `outils/livres/sorts.py` (sinon il prend le blason de l'élément).
   - **Nouvel élément** : à la fin de `magie/Element.java`, blason dans `outils/livres/sorts.py`, petite icône `screens/magie/<id>.png`, cercle `entities/magie/cercle_<id>.png`.
   - **Nouveau chapitre du guide** : un fichier `guide/<id>.json` avec sa `"categorie"`, et son nom dans `guide/livre.json` (où sont aussi les rubriques).
+- **Guide des crafts** (touche K, R et U) : `crafts/` (`Catalogue.java` lit les recettes et les tables des machines, `client/CraftsScreen.java` l'écran). Une recette de plus y apparaît toute seule. Nouvelle machine : une valeur dans `Lieu.java`, sa lecture dans `Catalogue.java`, son tuto dans `assets/lemopemodv2/crafts/tutos.json`. Objet qui ne se fabrique pas : une ligne dans `crafts/conseils.json`. Vérifier avec `python3 outils/verifier_conseils.py`. Captures : `-f 'inputs[sorts]=crafts'`.
 - Les moteurs de rendu GeckoLib s'appellent `…Rendu.java` (exemple : `rat/RatRendu.java`).
 
 Ressources : `src/main/resources/`

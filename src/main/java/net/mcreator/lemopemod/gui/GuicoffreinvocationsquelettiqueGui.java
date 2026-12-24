@@ -6,6 +6,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.inventory.container.ContainerType;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.client.gui.ScreenManager;
 
@@ -34,6 +35,12 @@ public class GuicoffreinvocationsquelettiqueGui extends Lemopemodv2ModElements.M
 				for (int col = 0; col < 6; col++)
 					slot(row * 6 + col, 38 + col * 18, 20 + row * 18);
 			playerInventory(inv, 11, 102);
+		}
+
+		@Override
+		public void onButton(ServerPlayerEntity player, int bouton) {
+			if (bouton == 0)
+				trierCases();
 		}
 	}
 }

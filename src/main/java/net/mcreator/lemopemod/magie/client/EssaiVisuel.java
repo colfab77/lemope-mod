@@ -39,7 +39,7 @@ public final class EssaiVisuel {
 		if (!"1".equals(System.getProperty("lemope.essai")))
 			return;
 		String liste = System.getProperty("lemope.essai.sorts", "");
-		if ("menus".equals(liste) || "ecrans".equals(liste) || "livres".equals(liste) || "creatif".equals(liste)) {
+		if ("menus".equals(liste) || "ecrans".equals(liste) || "livres".equals(liste) || "creatif".equals(liste) || "crafts".equals(liste)) {
 			// essai des grands menus (dresseur, compagnon, guilde), ou de toutes les autres fenetres, au lieu des sorts
 			MinecraftForge.EVENT_BUS.register("menus".equals(liste) ? EssaiMenus.class : EssaiEcrans.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
@@ -192,6 +192,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel de l'ocean");
+			return;
+		}
+		if ("confort".equals(liste)) {
+			// pierre tombale, tri des coffres et portes doubles
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.confort.client.EssaiConfort.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du confort");
 			return;
 		}
 		if ("necro".equals(liste)) {

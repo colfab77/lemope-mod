@@ -1075,6 +1075,9 @@
   "key.lemopemodv2.lancer_sort": "Lancer le sort",
   "key.lemopemodv2.sort_suivant": "Sort suivant de la roue",
   "key.lemopemodv2.sort_precedent": "Sort précédent de la roue",
+  "key.lemopemodv2.guide_crafts": "Guide des crafts",
+  "key.lemopemodv2.crafts_obtenir": "Guide des crafts : obtenir l'objet survolé",
+  "key.lemopemodv2.crafts_utiliser": "Guide des crafts : utiliser l'objet survolé",
   "key.lemopemodv2.disposition_hud": "Disposition du HUD (déplacer les HUD du mod)",
   "entity.lemopemodv2.sort_elementaire": "Sort",
   "block.lemopemodv2.lueur_magique": "Lueur magique",
@@ -1321,6 +1324,7 @@
   "item.lemopemodv2.viande_dragon_fumee": "Viande de dragon fumée",
   "item.lemopemodv2.ration_voyage": "Ration de voyage",
   "block.lemopemodv2.fumoir": "Fumoir",
+  "block.lemopemodv2.tombe": "Pierre tombale",
   "block.lemopemodv2.tiroir_simple": "Tiroir simple",
   "block.lemopemodv2.tiroir_double": "Tiroir double",
   "block.lemopemodv2.tiroir_quadruple": "Tiroir quadruple",
@@ -1912,5 +1916,6 @@
   "item.lemopemodv2.oeuf_dragon_serpent_glace": "Œuf de Serpent des glaces",
   "item.lemopemodv2.oeuf_dragon_serpent_collerette": "Œuf de Serpent des glaces à collerette",
   "subtitles.lemopemodv2.sonnette_serpent": "Une queue de serpent vibre",
-  "item.lemopemodv2.masque_clairvoyance": "Masque de clairvoyance"
+  "item.lemopemodv2.masque_clairvoyance": "Masque de clairvoyance",
+  "block.lemopemodv2.veilleuse_cuivre": "Veilleuse de cuivre"
 }
