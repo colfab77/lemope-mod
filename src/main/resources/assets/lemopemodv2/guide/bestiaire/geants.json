@@ -1,0 +1,66 @@
+{
+  "titre": "Géants et trolls",
+  "couleur": "#4A6E9A",
+  "icone": "minecraft:iron_axe",
+  "categorie": "peuples",
+  "lieu": "Montblizard, Givrelame et la Vallée du Blizzard",
+  "pages": [
+    {
+      "titre": "Géants et trolls",
+      "texte": "Les géants laissent passer les voyageurs et chassent les trolls. En frapper un, c'est les fâcher tous !",
+      "index": true
+    },
+    {
+      "titre": "Jarl des géants",
+      "texte": [
+        "Le chef, rare et immense. Sa hache runique frappe le sol : saute ou recule avant l'onde bleue !"
+      ],
+      "mob": "geant_jarl"
+    },
+    {
+      "titre": "Guerrière au bouclier",
+      "texte": [
+        "De face, son bouclier arrête la moitié des coups. Contourne-la, ou frappe pendant qu'elle attaque."
+      ],
+      "mob": "geant_guerriere"
+    },
+    {
+      "titre": "Berserker",
+      "texte": [
+        "Il se bat avec une ancre. Presque vaincu, il devient fou : plus rapide et plus fort."
+      ],
+      "mob": "geant_berserker"
+    },
+    {
+      "titre": "Troll moussu",
+      "texte": [
+        "Forêts de Froidhiver et Sanctuaire verdoyant, la nuit.",
+        "Il se soigne tout seul, sauf s'il brûle."
+      ],
+      "mob": "troll_moussu"
+    },
+    {
+      "titre": "Troll à deux têtes",
+      "texte": [
+        "Givrelame et vallée du blizzard, la nuit. Ses deux têtes se disputent, son marteau fait trembler le sol."
+      ],
+      "mob": "troll_deux_tetes"
+    },
+    {
+      "titre": "Troll passeur",
+      "texte": [
+        "Près des lacs, la nuit. Clic droit avec une pièce ou une pépite d'or : une journée de paix, et un cadeau.",
+        "Sinon, éloigne-toi vite !"
+      ],
+      "mob": "troll_passeur"
+    },
+    {
+      "titre": "Trolls et soleil",
+      "texte": [
+        "Au soleil, un troll se change en pierre. À la nuit, ou à l'ombre, il se réveille !",
+        "Seule une pioche entame bien la pierre."
+      ],
+      "suite": true
+    }
+  ]
+}

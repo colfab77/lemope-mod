@@ -1,0 +1,40 @@
+{
+  "titre": "Clan des Piquants",
+  "couleur": "#4E8F4A",
+  "icone": "minecraft:cactus",
+  "categorie": "peuples",
+  "lieu": "les déserts",
+  "pages": [
+    {
+      "titre": "Clan des Piquants",
+      "texte": [
+        "Des cactus qui marchent, parlent et chassent les morts-vivants.",
+        "Eau et troc : voir le Guide de Lemope."
+      ],
+      "index": true
+    },
+    {
+      "titre": "Piquant guerrier",
+      "texte": [
+        "Il ne t'attaque pas : il chasse les zombies et les squelettes.",
+        "Frappe un cactus, et tous arrivent !"
+      ],
+      "mob": "piquant_guerrier"
+    },
+    {
+      "titre": "Piquant chamane",
+      "texte": [
+        "Il soigne les siens. Quand le sol tremble sous tes pieds, bouge : ses épines vont sortir."
+      ],
+      "mob": "piquant_chamane"
+    },
+    {
+      "titre": "Colosse saguaro",
+      "texte": [
+        "Le vieux géant. Son bras s'abat devant lui : passe derrière."
+      ],
+      "mob": "colosse_saguaro",
+      "taille": 0.7
+    }
+  ]
+}

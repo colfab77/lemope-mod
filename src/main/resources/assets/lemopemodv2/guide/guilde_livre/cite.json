@@ -1,0 +1,18 @@
+{
+  "titre": "Ta cité",
+  "couleur": "#3C8CB4",
+  "icone": "hotel_de_ville",
+  "pages": [
+    {
+      "titre": "Ta cité",
+      "texte": "Au rang E, l'affiche « Fonder sa cité » donne l'§lhôtel de ville§r.\nPose-le dans Arcanum Mortem : il crée ton territoire.\nUne cité par joueur.",
+      "objets": [
+        "hotel_de_ville"
+      ]
+    },
+    {
+      "titre": "Le territoire",
+      "texte": "Personne d'autre ne peut y casser ni y poser de blocs.\nClic droit sur l'hôtel de ville : voir les frontières, passer à l'âge suivant avec des pièces.\n6 âges : Fondation, Village, Bourg, Ville, Royaume, Empire."
+    }
+  ]
+}

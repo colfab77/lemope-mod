@@ -1,0 +1,140 @@
+{
+  "titre": "Le peuple des Rats",
+  "couleur": "#8A6A4A",
+  "icone": "icone_rats",
+  "categorie": "peuples",
+  "lieu": "les Terres de Sécheresse",
+  "pages": [
+    {
+      "titre": "Le peuple des Rats",
+      "texte": [
+        "Une tribu des Terres de Sécheresse.",
+        "Frappe un rat : tous arrivent."
+      ],
+      "index": true
+    },
+    {
+      "titre": "Rat soldat",
+      "texte": [
+        "Épée ébréchée et bouclier rond.",
+        "",
+        "Il pare les coups qui viennent de face. Prends-le à revers !"
+      ],
+      "mob": "rat_soldat"
+    },
+    {
+      "titre": "Rat assassin",
+      "texte": [
+        "Il se cache (petite fumée) et frappe dans le dos."
+      ],
+      "mob": "rat_assassin"
+    },
+    {
+      "titre": "Rat chaman",
+      "texte": [
+        "Potions de poison et de lenteur. Soigne la tribu."
+      ],
+      "mob": "rat_chaman"
+    },
+    {
+      "titre": "Rat mousquetaire",
+      "texte": [
+        "Il vise longtemps (la mèche fume) : à couvert !"
+      ],
+      "mob": "rat_mousquetaire"
+    },
+    {
+      "titre": "Rat chef de guerre",
+      "texte": [
+        "Naginata qui frappe de loin, cri de guerre."
+      ],
+      "mob": "rat_chef"
+    },
+    {
+      "titre": "Rat général",
+      "texte": [
+        "Marteau de guerre : son coup étourdit.",
+        "Il harangue la tribu. Parfois balafré ou borgne."
+      ],
+      "mob": "rat_general"
+    },
+    {
+      "titre": "Rat géant de monte",
+      "texte": [
+        "Peut laisser un Raton de monte : ta monture !"
+      ],
+      "mob": "rat_monture",
+      "objets": [
+        "raton_de_monte"
+      ]
+    },
+    {
+      "titre": "Vautour messager",
+      "texte": [
+        "Monté par un tireur. Il pique sur sa proie."
+      ],
+      "mob": "vautour_guerre"
+    },
+    {
+      "titre": "Ton vautour messager",
+      "texte": [
+        "Il laisse parfois un Œuf de vautour messager.",
+        "",
+        "Clic droit : monter. Espace / Ctrl : monter, descendre.",
+        "Accroupi + clic droit : son coffre."
+      ],
+      "objets": [
+        "oeuf_vautour_guerre",
+        "batondragon"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Grand vautour de guerre",
+      "texte": [
+        "Rapace du désert, cornu, aux grandes serres.",
+        "Il porte 2 à 5 rats."
+      ],
+      "mob": "grand_vautour"
+    },
+    {
+      "titre": "Ses nacelles",
+      "texte": [
+        "Tour : guetteur. Fort : général.",
+        "Logistique : barils largués.",
+        "Militaire : balistes.",
+        "Les rats en combinent jusqu'à 2."
+      ],
+      "suite": true
+    },
+    {
+      "titre": "En combat",
+      "texte": [
+        "Tant qu'il a un pilote, il tourne en l'air et l'équipage tire.",
+        "",
+        "Il pique pour t'emporter : accroupis-toi pour lui échapper (gare à la chute) !"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Sans pilote",
+      "texte": [
+        "Tue le pilote (sur la selle, au cou) : il se pose et se bat au sol."
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Ton grand vautour",
+      "texte": [
+        "Œuf rare. Planche + clic droit : change de nacelles (ou toutes réunies !).",
+        "Accroupi + clic droit : coffre.",
+        "Tes amis montent dessus."
+      ],
+      "objets": [
+        "oeuf_grand_vautour",
+        "batondragon"
+      ],
+      "suite": true
+    }
+  ]
+}

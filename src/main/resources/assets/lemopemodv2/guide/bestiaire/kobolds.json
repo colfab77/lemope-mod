@@ -1,0 +1,58 @@
+{
+  "titre": "Le clan des kobolds",
+  "couleur": "#7FA6C8",
+  "icone": "icone_kobolds",
+  "categorie": "peuples",
+  "lieu": "Froidhiver, Givrelame, Montblizard et la Vallée du Blizzard",
+  "pages": [
+    {
+      "titre": "Le clan des kobolds",
+      "texte": "Ils servent le plus fort. Qui porte le Cœur du Grand Yéti n'est jamais attaqué le premier : clic droit avec, et le clan te suit.",
+      "index": true
+    },
+    {
+      "titre": "Chasseur des neiges",
+      "texte": "Capuche en tête de loup. Ses javelots d'os ralentissent.",
+      "mob": "kobold_chasseur"
+    },
+    {
+      "titre": "Croc-de-Givre",
+      "texte": "Hache taillée dans une omoplate. Son bouclier de peau pare souvent.",
+      "mob": "kobold_guerrier"
+    },
+    {
+      "titre": "Chaman du Givre",
+      "texte": "Ses éclats de givre blessent, et il soigne le clan. Vise-le en premier !",
+      "mob": "kobold_chaman"
+    },
+    {
+      "titre": "Maître-Crocs",
+      "texte": "Le dresseur. Il se bat au fouet, toujours en selle sur un smilodon.",
+      "mob": "kobold_dresseur"
+    },
+    {
+      "titre": "Écraseur",
+      "texte": "Une brute en armure. Sa massue en défense de mammouth t'envoie voler.",
+      "mob": "kobold_ecraseur"
+    },
+    {
+      "titre": "Chef de Meute",
+      "texte": "Rare. Crâne de smilodon en casque, hache double à lames de glace.",
+      "mob": "kobold_chef"
+    },
+    {
+      "titre": "Smilodon féroce",
+      "texte": [
+        "La monture du clan. Sauvage, il attaque. La viande l'apprivoise, mais il en faut beaucoup.",
+        "Sprint : il galope. Espace : grand bond."
+      ],
+      "mob": "smilodon_feroce",
+      "boite": 50
+    },
+    {
+      "titre": "Smilodon des glaciers",
+      "texte": "L'ancien smilodon, bien plus rare que l'autre. Il s'apprivoise et se monte pareil.",
+      "mob": "smilodon_kobold"
+    }
+  ]
+}

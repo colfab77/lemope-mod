@@ -1,0 +1,50 @@
+{
+  "titre": "Les Grues de lumière",
+  "couleur": "#E8C860",
+  "icone": "icone_grues",
+  "categorie": "peuples",
+  "cache": true,
+  "pages": [
+    {
+      "titre": "Les Grues de lumière",
+      "texte": "Nobles échassiers, neutres envers toi. Ils chassent les morts-vivants. Leurs plumes de métal disent leur rang.",
+      "index": true
+    },
+    {
+      "titre": "Lancier de Cuivre",
+      "texte": "Un héron à la longue lance.",
+      "mob": "grue_heron_lancier"
+    },
+    {
+      "titre": "Scribe de Cuivre",
+      "texte": "Un ibis. Son trait de lumière blesse, et il soigne les siens.",
+      "mob": "grue_ibis_scribe"
+    },
+    {
+      "titre": "Gardien d'Argent",
+      "texte": "Une cigogne. Écu au soleil et glaive.",
+      "mob": "grue_cigogne_gardien"
+    },
+    {
+      "titre": "Oracle d'Argent",
+      "texte": "Un flamant. Il lance des lances solaires et protège les siens d'une égide dorée.",
+      "mob": "grue_flamant_oracle"
+    },
+    {
+      "titre": "Paladin d'Or",
+      "texte": "Une grue royale. Chaque coup de sa grande épée fait un éclat de soleil.",
+      "mob": "grue_paladin"
+    },
+    {
+      "titre": "Souverain de l'Aube",
+      "texte": "Le maître de la colonie. Il appelle une colonne de lumière et soigne tous les siens.",
+      "mob": "grue_souverain"
+    },
+    {
+      "titre": "Cigogne-phénix d'or",
+      "texte": "Immense : environ 80 blocs d'envergure ! Elle tourne haut dans le ciel.",
+      "mob": "cigogne_phenix",
+      "cache": true
+    }
+  ]
+}

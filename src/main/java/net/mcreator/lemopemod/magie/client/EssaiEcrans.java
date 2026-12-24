@@ -151,9 +151,28 @@ public final class EssaiEcrans {
 			mc.displayGuiScreen(new net.mcreator.lemopemod.sort.client.RoueSortsScreen());
 			org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getMainWindow().getHandle(), 860, 350);
 		});
-		for (String v : new String[]{"accueil_livre", "peuples", "debut", "accueil", "tortues", "necromancie", "necromancie:6", "minerais:2", "papillons", "betes",
-				"terres:14", "?tort"})
+		for (String v : new String[]{"accueil_livre", "peuples", "debut", "livres", "livres:2", "accueil:2", "tortues", "necromancie:6", "peuples:2", "?tort"})
 			livre("livre", "Guide de Lemope", v);
+		for (String v : new String[]{"accueil_livre", "guilde_livre/quetes"})
+			livre("livre_guilde", "Livre de la guilde", v);
+		// le bestiaire : vide, apres une rencontre et une victoire, puis rempli
+		EssaiVisuel.cmd(mc.getIntegratedServer(), "execute as @a run bestiaire vider");
+		for (String v : new String[]{"accueil_livre", "bestiaire/rats", "bestiaire/rats:2"})
+			livre("bestiaire", "Bestiaire", v);
+		serveur(null, (p, w) -> {
+			for (String id : new String[]{"rat_soldat", "vampire_sanguina"})
+				creature(p, w, id, id.charAt(0) == 'r' ? 1 : -1, 5);
+		});
+		client("decouverte", () -> {
+		});
+		client("decouverte_annonce", () -> mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen("")));
+		serveur(null, (p, w) -> w.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, p.getBoundingBox().grow(16), e -> e != p)
+				.forEach(e -> e.attackEntityFrom(net.minecraft.util.DamageSource.causePlayerDamage(p), 5000F)));
+		for (String v : new String[]{"bestiaire/rats", "bestiaire/vampires", "peuples"})
+			livre("bestiaire", "Bestiaire", v);
+		serveur(null, (p, w) -> EssaiVisuel.cmd(w.getServer(), "execute as @a run bestiaire tout"));
+		for (String v : new String[]{"accueil_livre", "bestiaire/porcins", "bestiaire/dragons:4", "bestiaire/boss_morts:2", "bestiaire/sanctuaire:10", "?dragon"})
+			livre("bestiaire", "Bestiaire", v);
 		for (String v : new String[]{"accueil_livre", "cuisine_livre/machines", "cuisine_livre/plats", "cuisine_livre/plats:4", "?pain"})
 			livre("livre_cuisine", "Livre de cuisine", v);
 	}

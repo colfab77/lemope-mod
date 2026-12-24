@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:book" },
+    { "item": "minecraft:leather" },
+    { "item": "minecraft:feather" }
+  ],
+  "result": { "item": "lemopemodv2:livre_bestiaire", "count": 1 }
+}

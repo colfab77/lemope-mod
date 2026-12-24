@@ -66,6 +66,16 @@
       ]
     },
     {
+      "titre": "Fromage frais",
+      "texte": "Caillé + moule à fromage (le moule est rendu). Ajoute de la moisissure blanche ou un champignon des profondeurs pour d'autres fromages.",
+      "craft": "fromage_frais",
+      "ancres": [
+        "moule_fromage",
+        "camembert_jeune",
+        "bleu_jeune"
+      ]
+    },
+    {
       "titre": "Fromages jeunes",
       "texte": "Avant l'affinage, change le goût :",
       "recettes": [

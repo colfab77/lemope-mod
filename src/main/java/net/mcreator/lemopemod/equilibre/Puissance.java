@@ -192,6 +192,20 @@ public final class Puissance {
 		return Math.max(1, f * p.etape.corrigerCoup());
 	}
 
+	/** La vraie vie d'une creature : celle de Minecraft (1024 au plus) et ce qu'elle encaisse en plus. Pour le bestiaire. */
+	public static double vie(LivingEntity e) {
+		Profil p = profil(e);
+		return e.getMaxHealth() * (p == null ? 1 : solidite(p, e));
+	}
+
+	/** Les degats de sa morsure, une fois regles (0 : elle n'attaque pas). Pour le bestiaire. */
+	public static double coup(LivingEntity e) {
+		if (e.getAttribute(Attributes.ATTACK_DAMAGE) == null)
+			return 0;
+		Profil p = profil(e);
+		return e.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() * (p == null ? 1 : force(p, e));
+	}
+
 	// ------------------------------------------------------------------ armures
 	/** Le niveau d'une piece d'armure : 2 = armure du deuxieme pays, 3 = du troisieme... Un demi-point = la meilleure de son pays. */
 	public static double niveau(ItemStack pile) {

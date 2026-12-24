@@ -36,13 +36,19 @@ def ok_item(i):
     return i.startswith('minecraft:') or i.split(':')[-1] in items
 
 
+LIVRES = ('livre', 'livre_cuisine', 'livre_guilde', 'bestiaire')
+# creatures sans fiche dans le bestiaire, expres : objets, sorts, vehicules, essais, ou deja dans le Guide
+SANS_FICHE = set('''aetheria maitresse_guilde veloria cadopet char_a_voile char_pirate noel_traineau traineau_guerre grenouille_harpon oeuf_dragon oeufpapillon
+sort_elementaire sort_necromancie sortdezonededegatsnecromancien sortgenerateurdesqueletteultraagressifnecromancien sortmaledictionnecromancien
+zoneemprisonementnecromancien squelettepacifie tortuepets totem_fermier'''.split())
+fiches = set()
 erreurs = 0
 # un fichier de chapitre oublie dans la liste ne se voit pas en jeu
-listes = [c for l in ('livre', 'livre_cuisine') for c in json.load(open(R + '/guide/%s.json' % l, encoding='utf-8'))['chapitres']]
+listes = [c for l in LIVRES for c in json.load(open(R + '/guide/%s.json' % l, encoding='utf-8'))['chapitres']]
 for f in glob.glob(R + '/guide/**/*.json', recursive=True):
     ch = os.path.relpath(f, R + '/guide')[:-5].replace(os.sep, '/')
-    if not ch.startswith('livre') and ch not in listes: print(ch, 'n\'est dans aucun livre'); erreurs += 1
-for nom_livre in ('livre', 'livre_cuisine'):  # le Guide de Lemope et le livre de cuisine
+    if ch not in LIVRES and ch not in listes: print(ch, 'n\'est dans aucun livre'); erreurs += 1
+for nom_livre in LIVRES:
     livre = json.load(open(R + '/guide/%s.json' % nom_livre, encoding='utf-8'))
     cats = [k['id'] for k in livre.get('categories', [])]
     for k in livre.get('categories', []):
@@ -58,8 +64,15 @@ for nom_livre in ('livre', 'livre_cuisine'):  # le Guide de Lemope et le livre d
             if p.get('sommaire'): h += 140
             if p.get('sousmenu'): h += 4 + 15 * len(p['sousmenu'])
             if p.get('mob'):
-                h += 68
+                h += p.get('boite', 64) + 4
+                if nom_livre == 'bestiaire':
+                    h += 13
+                    for m in [p['mob'].split(':')[-1]] + p.get('aussi', []):
+                        if m not in mobs: print(ch, n, 'mob inconnu', m); erreurs += 1
+                        if m in fiches: print(ch, n, 'deux fiches pour', m); erreurs += 1
+                        fiches.add(m)
                 if p['mob'].split(':')[-1] not in mobs: print(ch, n, 'mob inconnu', p['mob']); erreurs += 1
+            if p.get('index'): h += 9 * ((sum('mob' in q and not q.get('suite') for q in c['pages']) + 1) // 2) + 2
             if p.get('image') and not os.path.exists(R + '/' + p['image'].split(':')[-1]):
                 print(ch, n, 'image manquante (cadre vide en jeu) :', p['image'])
             if p.get('image'):
@@ -86,5 +99,6 @@ for nom_livre in ('livre', 'livre_cuisine'):  # le Guide de Lemope et le livre d
             if p.get('apres'): h += 10 * len(couper(txt(p['apres']))) + 5
             if h > HAUT:
                 print('%s page %d (%s) trop longue : %d / %d px' % (ch, n, p.get('titre'), h, HAUT)); erreurs += 1
+for m in sorted(mobs - fiches - SANS_FICHE): print('bestiaire : pas de fiche pour', m); erreurs += 1
 print('OK' if not erreurs else '%d probleme(s)' % erreurs)
 sys.exit(1 if erreurs else 0)

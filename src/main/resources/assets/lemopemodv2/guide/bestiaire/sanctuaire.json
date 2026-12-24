@@ -1,0 +1,83 @@
+{
+  "titre": "Bêtes du Sanctuaire",
+  "couleur": "#2E8B6A",
+  "icone": "oeufapz",
+  "categorie": "betes",
+  "lieu": "le Sanctuaire Verdoyant",
+  "pages": [
+    {
+      "titre": "Bêtes du Sanctuaire",
+      "texte": "Manger ou être mangé : les prédateurs chassent les proies... et parfois toi.",
+      "index": true
+    },
+    {
+      "titre": "Mouton verdoyant",
+      "texte": "La proie favorite de l'Igrogne. Tonds-le pour sa laine d'herbe.",
+      "mob": "mouton_verdoyant",
+      "aussi": [
+        "moutonverdoyant_tondu"
+      ]
+    },
+    {
+      "titre": "Igrogne",
+      "texte": "Le tigre du Sanctuaire, super-prédateur. Il chasse les moutons verdoyants. Ne lui tourne jamais le dos.",
+      "mob": "igrogne"
+    },
+    {
+      "titre": "Beezdardar",
+      "texte": "L'autre super-prédateur. Son dard ne pardonne pas.",
+      "mob": "beezdardar"
+    },
+    {
+      "titre": "ChompChomp",
+      "texte": "Un prédateur caché : rien que des mâchoires. Il attend sous les feuilles.",
+      "mob": "chompchomp"
+    },
+    {
+      "titre": "Arachnobulbe",
+      "texte": "Prédateur caché lui aussi. Il ressemble à une plante... jusqu'à ce qu'il bouge.",
+      "mob": "arachnobulbe"
+    },
+    {
+      "titre": "Toucan",
+      "texte": "Un oiseau coloré de la jungle, proie des prédateurs.",
+      "mob": "toucan"
+    },
+    {
+      "titre": "Champi",
+      "texte": "Un petit habitant paisible de la jungle.",
+      "mob": "champi"
+    },
+    {
+      "titre": "Verdore",
+      "texte": "Un petit habitant de la jungle.",
+      "mob": "verdore"
+    },
+    {
+      "titre": "Papillon",
+      "texte": "Un petit papillon, au Sanctuaire et en Orient.",
+      "mob": "papilloni"
+    },
+    {
+      "titre": "APZ",
+      "texte": [
+        "Un ami possible.",
+        "§lApprivoiser§r : salade de picenlit (1 chance sur 3).",
+        "§lAssis§r : accroupi + bâton.",
+        "§lŒufs§r : salade quand il est assis."
+      ],
+      "mob": "apz",
+      "boite": 50
+    },
+    {
+      "titre": "APZ Royal",
+      "texte": "Donne le casque du Roi des squelettes à ton APZ : il devient royal, bien plus fort.",
+      "mob": "apz_royal"
+    },
+    {
+      "titre": "Belbe bleu",
+      "texte": "Sauvage, il se laisse monter par tout le monde. Apprivoisé avec de la viande, seulement par son maître.",
+      "mob": "monturesquelettiquenonsquelettique"
+    }
+  ]
+}

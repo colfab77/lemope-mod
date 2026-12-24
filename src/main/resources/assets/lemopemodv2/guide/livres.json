@@ -1,0 +1,75 @@
+{
+  "titre": "Les livres à fabriquer",
+  "couleur": "#A8222E",
+  "icone": "minecraft:bookshelf",
+  "categorie": "debut",
+  "pages": [
+    {
+      "titre": "Les livres à fabriquer",
+      "texte": [
+        "Ce guide va à l'essentiel. Pour le reste, chaque sujet a son livre.",
+        "",
+        "Fabrique-les au fil du voyage : bestiaire, cuisine, guilde, herbier, grimoire."
+      ],
+      "objets": [
+        "livre_bestiaire",
+        "livre_cuisine",
+        "livre_guilde",
+        "herbier",
+        "grimoire_arcanes"
+      ]
+    },
+    {
+      "titre": "Guide des crafts",
+      "texte": [
+        "Pas un objet : une touche !",
+        "",
+        "§lTouche K§r : tous les crafts, avec de petits tutos. Un bouton l'ouvre aussi dans l'inventaire.",
+        "",
+        "Souris sur un objet :",
+        "§lR§r : comment l'obtenir.",
+        "§lU§r : à quoi il sert."
+      ]
+    },
+    {
+      "titre": "Bestiaire",
+      "texte": "Chaque créature croisée y gagne sa page : vie, force, points faibles, nourriture.",
+      "craft": "livre_bestiaire",
+      "ancres": [
+        "livre_bestiaire"
+      ]
+    },
+    {
+      "titre": "Livre de cuisine",
+      "texte": "Ingrédients, machines, plats, fromages et boissons.",
+      "craft": "livre_cuisine",
+      "ancres": [
+        "livre_cuisine"
+      ]
+    },
+    {
+      "titre": "Livre de la guilde",
+      "texte": "La Grande Guilde, ses quêtes, ses rangs, et comment fonder ta cité.",
+      "craft": "livre_guilde",
+      "ancres": [
+        "livre_guilde"
+      ]
+    },
+    {
+      "titre": "Herbier",
+      "texte": "Chaque plante ramassée y est notée.",
+      "craft": "herbier",
+      "ancres": [
+        "herbier"
+      ]
+    },
+    {
+      "titre": "Grimoire des Arcanes",
+      "texte": "Les 9 éléments et leurs sorts. Garde-le sur toi pour lancer un sort.",
+      "craft": "grimoire_arcanes",
+      "ancres": [
+        "grimoire_arcanes"
+      ]
+    }
+  ]
+}

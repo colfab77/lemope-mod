@@ -2,16 +2,19 @@
   "titre": "Les Exsangues et leurs seigneurs",
   "couleur": "#6E1420",
   "icone": "pieu_premier_ne",
-  "categorie": "betes",
+  "categorie": "peuples",
+  "lieu": "la Valse Macabre, le Lac de la Désolation et Froidhiver",
   "pages": [
     {
-      "titre": "Les Exsangues",
-      "texte": "Des vampires sans cour ni manières : la faim, et rien d'autre.\nValse Macabre, Lac de la Désolation, Froidhiver.\nChaque morsure les soigne. Le feu les blesse davantage."
+      "titre": "Les Exsangues et leurs seigneurs",
+      "texte": "Vampires sans cour : la faim, et rien d'autre. Chaque morsure les soigne, le feu les blesse davantage.",
+      "index": true
     },
     {
       "titre": "Le Rampant",
       "texte": "Aveugle, il te sent à travers les murs. Entre dans l'eau et il te perd.\nVentre noir : affamé et rapide. Ventre rouge : repu et lent.\nLe soleil le brûle.",
-      "mob": "exsangue_rampant"
+      "mob": "exsangue_rampant",
+      "boite": 50
     },
     {
       "titre": "Le Veilleur pendu",
@@ -33,11 +36,8 @@
       "texte": "Le Premier-Né laisse toujours son pieu.\nIl te rend un demi-cœur par coup et transperce les morts-vivants et les vampires.",
       "butin": [
         "pieu_premier_ne"
-      ]
-    },
-    {
-      "titre": "Les seigneurs",
-      "texte": "Ils commandent aux Exsangues et détestent Arkhangrad. La nuit, Valse Macabre et Lac de la Désolation.\nPolis : clic droit pour leur parler. En paix, ils retiennent leurs bêtes. Frappe-les, ou l'une d'elles, et tout le monde attaque."
+      ],
+      "suite": true
     },
     {
       "titre": "Le Vicomte",
@@ -45,7 +45,8 @@
       "mob": "seigneur_vicomte",
       "butin": [
         "canne_epee"
-      ]
+      ],
+      "boite": 50
     },
     {
       "titre": "Le Comte",
@@ -68,7 +69,8 @@
       "mob": "seigneur_maitre",
       "butin": [
         "medaillon_du_maitre"
-      ]
+      ],
+      "boite": 50
     }
   ]
 }

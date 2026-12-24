@@ -1,0 +1,58 @@
+{
+  "titre": "Le clan des champignons",
+  "couleur": "#A0522D",
+  "icone": "minecraft:red_mushroom",
+  "categorie": "peuples",
+  "lieu": "la Forêt des Spores",
+  "pages": [
+    {
+      "titre": "Le clan des champignons",
+      "texte": "Sales et brutaux, ils attaquent à vue. En guerre contre les feuilles et les gobelins : profites-en !",
+      "index": true
+    },
+    {
+      "titre": "Trouffion",
+      "texte": "Le simple soldat du clan. Il attaque à vue, et rarement seul.",
+      "mob": "champignon_trouffion"
+    },
+    {
+      "titre": "Piquier",
+      "texte": [
+        "Sa pique te tient à distance et te fait tomber de ta monture."
+      ],
+      "mob": "champignon_piquier"
+    },
+    {
+      "titre": "Grenadier",
+      "texte": [
+        "Ses vesses-de-loup éclatent en nuage empoisonné.",
+        "Il en lâche un dernier en mourant : recule."
+      ],
+      "mob": "champignon_grenadier"
+    },
+    {
+      "titre": "Brute cèpe",
+      "texte": [
+        "Son tronc clouté brise ta garde.",
+        "Lente : frappe-la après son coup."
+      ],
+      "mob": "champignon_brute"
+    },
+    {
+      "titre": "Chamane mycène",
+      "texte": [
+        "Ses spores bleues font tourner la tête.",
+        "Il soigne et accélère le clan : vise-le en premier."
+      ],
+      "mob": "champignon_chamane"
+    },
+    {
+      "titre": "Le Maréchal",
+      "texte": [
+        "Boss d'un bastion sur deux, 950 PV.",
+        "Il lève sa hache, puis tout tremble : saute, et sors du nuage !"
+      ],
+      "mob": "champignon_chef"
+    }
+  ]
+}

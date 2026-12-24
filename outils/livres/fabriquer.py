@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Fabrique les livres du mod : le Guide de Lemope, le livre de cuisine et le Grimoire des Arcanes.
-Usage, depuis la racine : python3 outils/livres/fabriquer.py [guide|cuisine|grimoire]
+"""Fabrique les livres du mod : le Guide de Lemope, le livre de cuisine, le bestiaire, le livre de la guilde et le Grimoire des Arcanes.
+Usage, depuis la racine : python3 outils/livres/fabriquer.py [guide|cuisine|bestiaire|guilde|grimoire]
+Les icônes du bestiaire et du livre de la guilde (objets) : outils/livres/icones.py.
 Sorties : assets/lemopemodv2/textures/screens/livres/<nom>.png (1024x512, soit 512x256 unites d'interface, 2 pixels par unite).
 Le livre ouvert occupe 392x232 unites ; les pieces detachees (onglets, medaillon, case, fleurons) sont a droite, a partir de x=400.
 Les positions sont relues par ui/client/Livre.java : garder les deux d'accord."""
@@ -24,6 +25,8 @@ LIVRES = {
     #            cuir      clair     metal     sombre    gemme     papier    encre     ruban
     "guide":    (0x2F4A3E, 0xFFE9A0, 0xC9983C, 0x5E3E12, 0x2FB58A, 0xEBDDB8, 0x6A4422, 0xA8222E),
     "cuisine":  (0x7A2E1E, 0xFFD6A8, 0xC27C46, 0x55290F, 0xF2B22A, 0xF1E4C4, 0x7A3E22, 0x4F7A2E),
+    "bestiaire": (0x5A3A1E, 0xF2D8A0, 0xB08A4A, 0x4A3012, 0xC8481E, 0xEBDDB8, 0x6A4422, 0x2E6A4A),
+    "guilde":   (0x1F3358, 0xFFE9A0, 0xD0A040, 0x5E3E12, 0x3C8CE0, 0xEFE4C8, 0x5A4A2A, 0xA8222E),
     "grimoire": (0x1E1638, 0xFFF0B8, 0xCDA24A, 0x54380F, 0x9A5CFF, 0x1A1732, 0xD9B45E, 0x6A3AD0),
 }
 

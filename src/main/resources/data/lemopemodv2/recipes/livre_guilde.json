@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:book" },
+    { "item": "minecraft:paper" },
+    { "item": "lemopemodv2:coopperingot" }
+  ],
+  "result": { "item": "lemopemodv2:livre_guilde", "count": 1 }
+}

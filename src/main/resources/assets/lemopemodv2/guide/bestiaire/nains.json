@@ -1,0 +1,44 @@
+{
+  "titre": "Le clan de Forge-Noire",
+  "couleur": "#8A4A20",
+  "icone": "icone_nains",
+  "categorie": "peuples",
+  "cache": true,
+  "pages": [
+    {
+      "titre": "Le clan de Forge-Noire",
+      "texte": "Des nains en fer noirci, aux runes de braise. Ils n'attaquent jamais les premiers. Alcool, meule ou morilles : ils paient en or.",
+      "index": true
+    },
+    {
+      "titre": "Fouisseur",
+      "texte": "Pioche de guerre, lanterne au front et sac de minerai luisant.",
+      "mob": "nain_mineur"
+    },
+    {
+      "titre": "Gardien de pierre",
+      "texte": "Armure runique, marteau et grand bouclier rond.",
+      "mob": "nain_gardien"
+    },
+    {
+      "titre": "Arbalétrier",
+      "texte": "Les carreaux de son arbalète lourde te repoussent.",
+      "mob": "nain_arbaletrier"
+    },
+    {
+      "titre": "Runiste de la terre",
+      "texte": "Des crocs de pierre jaillissent sous toi et te ralentissent. Il protège le clan : vise-le en premier.",
+      "mob": "nain_runiste"
+    },
+    {
+      "titre": "Brasseur de guerre",
+      "texte": "Il boit et fait boire : force pour les siens, nausée pour toi.",
+      "mob": "nain_brasseur"
+    },
+    {
+      "titre": "Le Thane",
+      "texte": "Le roi de Forge-Noire. Un coup sur trois fait jaillir la pierre autour de sa cible.",
+      "mob": "nain_roi"
+    }
+  ]
+}

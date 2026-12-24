@@ -1,5 +1,7 @@
 package net.mcreator.lemopemod.guide;
 
+import org.lwjgl.opengl.GL11;
+
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
@@ -13,6 +15,7 @@ import net.minecraft.item.crafting.ShapedRecipe;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.AbstractCookingRecipe;
+import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
@@ -38,7 +41,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 /**
- * L'écran des livres du mod (Guide de Lemope, livre de cuisine) : un livre ouvert sur deux pages.
+ * L'écran des livres du mod (Guide de Lemope, livre de cuisine, bestiaire, livre de la guilde) : un livre ouvert sur deux pages.
  * Onglets de gauche : l'accueil, la recherche, puis les catégories. Onglets de droite : les chapitres de la catégorie ouverte.
  * Tout le contenu vient des fichiers JSON (voir GuideData) : une catégorie ou un chapitre de plus trouve sa place tout seul,
  * et les onglets défilent quand il y en a trop. Les pages d'accueil, de catégorie et de recherche se fabriquent toutes seules.
@@ -53,6 +56,9 @@ public class GuideScreen extends Screen {
 	private static final int ACCUEIL = -1, RECHERCHE = -2, CATEGORIE = -10;
 	private static final int CARTE = 26, RESULTAT = 18, RESULTATS = 8;
 
+	static final String BESTIAIRE = "bestiaire";
+	private static final ResourceLocation ICONES = new ResourceLocation("textures/gui/icons.png");
+
 	// On garde la position du lecteur quand il referme le livre
 	// (une position et un cache par livre : le guide de Lemope, le livre de cuisine...)
 	private static final Map<String, int[]> positions = new HashMap<>();
@@ -61,7 +67,8 @@ public class GuideScreen extends Screen {
 	private final Livre L;
 	private final int ENCRE, TITRE, GRIS, LIEN;
 	private final GuideData data;
-	private final String livre;
+	private final String livre, objetLivre;
+	private final boolean bestiaire;
 	private int chapitre, page; // chapitre : un chapitre (0 et plus) ou une des vues ; page = premiere page (gauche) de la double page
 	private int dernierChapitre = -1, dernierePage;
 	private final Deque<int[]> historique = new ArrayDeque<>();
@@ -110,7 +117,8 @@ public class GuideScreen extends Screen {
 	public static void ouvrir(String livre, String titre) {
 		// Les fichiers sont lus une fois ; Maj + clic droit avec le livre les relit (pratique pour ecrire le guide)
 		GuideData d = caches.get(livre);
-		if (d == null || Screen.hasShiftDown()) {
+		// (le bestiaire se relit toujours : ses pages dépendent de ce que le joueur a découvert)
+		if (d == null || BESTIAIRE.equals(livre) || Screen.hasShiftDown()) {
 			d = GuideData.charger(livre);
 			caches.put(livre, d);
 		}
@@ -121,7 +129,10 @@ public class GuideScreen extends Screen {
 		super(new StringTextComponent(titre));
 		this.data = data;
 		this.livre = livre;
-		this.L = "livre_cuisine".equals(livre) ? Livre.CUISINE : Livre.GUIDE;
+		this.bestiaire = BESTIAIRE.equals(livre);
+		boolean cuisine = "livre_cuisine".equals(livre), guilde = "livre_guilde".equals(livre);
+		this.L = cuisine ? Livre.CUISINE : guilde ? Livre.GUILDE : bestiaire ? Livre.BESTIAIRE : Livre.GUIDE;
+		this.objetLivre = GuideData.complet(cuisine || guilde ? livre : bestiaire ? "livre_bestiaire" : "guide_lemope");
 		ENCRE = L.encre;
 		TITRE = L.titre;
 		GRIS = L.pale;
@@ -497,15 +508,29 @@ public class GuideScreen extends Screen {
 	private void carteChapitre(MatrixStack ms, int ci, int x, int y, int h, int mx, int my) {
 		GuideData.Chapitre c = data.chapitres.get(ci);
 		boolean n = GuideLu.nouveau(livre, c);
-		carte(ms, x, y, h, GuideData.pile(c.icone), c.titre, c.pages.size() + " pages" + (n ? " · Nouveau" : ""), c.couleur, n, mx, my,
+		int[] f = GuideData.fiches(c);
+		String sous = bestiaire ? f[0] + " / " + f[1] + (f[1] > 1 ? " créatures" : " créature") : c.pages.size() + " pages";
+		carte(ms, x, y, h, GuideData.pile(c.icone), c.titre, sous + (n ? " · Nouveau" : ""), c.couleur, n, mx, my,
 				() -> aller(ci, 0, true));
 	}
 
 	private void carteCategorie(MatrixStack ms, int i, int x, int y, int h, int mx, int my) {
 		GuideData.Categorie c = data.categories.get(i);
 		int n = nouveaux(c);
-		carte(ms, x, y, h, GuideData.pile(c.icone), c.titre, c.nombre + (c.nombre > 1 ? " chapitres" : " chapitre") + (n > 0 ? " · " + n + " à lire" : ""),
-				c.couleur, n > 0, mx, my, () -> aller(CATEGORIE - i, 0, true));
+		int[] f = fiches(c.debut, c.nombre);
+		String sous = bestiaire ? f[0] + " / " + f[1] + " créatures" : c.nombre + (c.nombre > 1 ? " chapitres" : " chapitre");
+		carte(ms, x, y, h, GuideData.pile(c.icone), c.titre, sous + (n > 0 ? " · " + n + " à lire" : ""), c.couleur, n > 0, mx, my, () -> aller(CATEGORIE - i, 0, true));
+	}
+
+	/** Bestiaire : { découvertes, toutes } pour une suite de chapitres. */
+	private int[] fiches(int debut, int nombre) {
+		int[] n = new int[2];
+		for (int i = debut; i < debut + nombre; i++) {
+			int[] f = GuideData.fiches(data.chapitres.get(i));
+			n[0] += f[0];
+			n[1] += f[1];
+		}
+		return n;
 	}
 
 	private void champ(MatrixStack ms, int x, int y, boolean actif, int mx, int my) {
@@ -532,9 +557,17 @@ public class GuideScreen extends Screen {
 	private void accueil(MatrixStack ms, int x1, int x2, int y, int mx, int my) {
 		int cx = x1 + PAGE_W / 2;
 		grandTitre(ms, title.getString(), x1, y);
-		L.cercle(ms, cx, y + 66, 38, Livre.tour(4), 0x70000000 | L.filet);
-		L.medaillon(ms, cx, y + 66, 52);
-		icone(GuideData.pile("livre_cuisine".equals(livre) ? GuideData.complet("livre_cuisine") : GuideData.complet("guide_lemope")), cx - 14, y + 52, 28);
+		int milieu = y + (bestiaire ? 55 : 66), rayon = bestiaire ? 32 : 38;
+		L.cercle(ms, cx, milieu, rayon, Livre.tour(4), 0x70000000 | L.filet);
+		L.medaillon(ms, cx, milieu, bestiaire ? 46 : 52);
+		icone(GuideData.pile(objetLivre), cx - (bestiaire ? 12 : 14), milieu - (bestiaire ? 12 : 14), bestiaire ? 24 : 28);
+		if (bestiaire) {
+			int[] f = fiches(0, data.chapitres.size());
+			Livre.centre(ms, font, f[0] + " / " + f[1] + " créatures découvertes", cx, y + 89, 0.9F, PAGE_W, ENCRE);
+			LemopeUI.rect(ms, x1 + 16, y + 100, PAGE_W - 32, 5, 0xFF000000 | L.filet);
+			LemopeUI.rect(ms, x1 + 17, y + 101, PAGE_W - 34, 3, 0xFFE2D2A6);
+			LemopeUI.rect(ms, x1 + 17, y + 101, (PAGE_W - 34) * f[0] / Math.max(1, f[1]), 3, 0xFF3F8F4E);
+		}
 		champ(ms, x1, y + 111, false, mx, my);
 		if (dernierChapitre >= 0) {
 			GuideData.Chapitre c = data.chapitres.get(dernierChapitre);
@@ -607,8 +640,9 @@ public class GuideScreen extends Screen {
 
 	private void dessinerPage(MatrixStack ms, GuideData.Chapitre c, GuideData.Page p, int x, int y, int mx, int my) {
 		int bas = top + Livre.BAS;
+		boolean connue = DecouvertesClient.connue(p);
 		if (p.titre != null) {
-			for (String l : couper(p.titre, PAGE_W)) {
+			for (String l : couper(connue ? p.titre : "? ? ?", PAGE_W)) {
 				Livre.centre(ms, font, l, x + PAGE_W / 2F, y, 1F, PAGE_W, TITRE);
 				y += 10;
 			}
@@ -618,6 +652,10 @@ public class GuideScreen extends Screen {
 				LemopeUI.rect(ms, x + PAGE_W / 2 - 2 + i, y + 1 - i, 5 - 2 * i, 1 + 2 * i, c.couleur);
 			y += 5;
 		}
+		if (!connue) {
+			pageInconnue(ms, p, x, y, bas, mx, my);
+			return;
+		}
 		// la premiere page d'un chapitre commence par une grande lettre
 		y = p == c.pages.get(0) && lettrine(p.texte) ? texteLettrine(ms, p.texte, x, y, bas, c.couleur) : texte(ms, p.texte, x, y, bas);
 		if (p.sommaire)
@@ -626,6 +664,10 @@ public class GuideScreen extends Screen {
 			y = sousMenu(ms, p.sousmenu, x, y, mx, my);
 		if (p.mob != null)
 			y = mob(ms, p, x, y, mx, my);
+		if (bestiaire && p.mob != null)
+			y = forces(ms, p, x, y);
+		if (p.index)
+			y = index(ms, c, x, y, bas, mx, my);
 		if (!p.galerie.isEmpty())
 			y = galerie(ms, p.galerie, p.tailleMob, x, y, mx, my);
 		if (p.image != null) {
@@ -833,10 +875,87 @@ public class GuideScreen extends Screen {
 	}
 
 	private int mob(MatrixStack ms, GuideData.Page p, int x, int y, int mx, int my) {
-		int boite = 64;
+		int boite = p.boite;
 		vitrine(ms, x, y, PAGE_W, boite);
 		mobDans(p.mob, p.tailleMob, x, y, PAGE_W, boite, mx, my);
 		return y + boite + 4;
+	}
+
+	/** Bestiaire, creature pas encore decouverte : son ombre, et ou la chercher. */
+	private void pageInconnue(MatrixStack ms, GuideData.Page p, int x, int y, int bas, int mx, int my) {
+		if (p.suite) {
+			texte(ms, "Cette page se remplira en même temps que celle d'avant.", x, y, bas);
+			return;
+		}
+		vitrine(ms, x, y, PAGE_W, 64);
+		LivingEntity e = tourne ? null : creature(p.mob);
+		if (e != null) {
+			// on dessine la creature sans couleur, juste sa profondeur, puis une encre sombre partout ou elle se trouve
+			RenderSystem.colorMask(false, false, false, false);
+			dessinerMob(p.mob, e, p.tailleMob, x, y, PAGE_W, 64, x + PAGE_W / 2, y + 32);
+			RenderSystem.colorMask(true, true, true, true);
+			RenderSystem.enableDepthTest();
+			RenderSystem.depthFunc(GL11.GL_GREATER);
+			ms.push();
+			ms.translate(0, 0, 1);
+			LemopeUI.rect(ms, x + 1, y + 1, PAGE_W - 2, 62, 0xFF2A2018);
+			ms.pop();
+			RenderSystem.depthFunc(GL11.GL_LEQUAL);
+		}
+		y = texte(ms, "Pas encore découverte.", x, y + 70, bas);
+		if (p.lieu != null)
+			y = texte(ms, "§lOù chercher§r : " + p.lieu + ".", x, y, bas);
+		texte(ms, "Regarde-la de près, ou affronte-la : sa page se remplira.", x, y, bas);
+	}
+
+	/** Bestiaire : vie, attaque, armure et victoires, sous le portrait. */
+	private int forces(MatrixStack ms, GuideData.Page p, int x, int y) {
+		int v = DecouvertesClient.valeur(p, "v"), a = DecouvertesClient.valeur(p, "a"), d = DecouvertesClient.valeur(p, "d"), k = DecouvertesClient.valeur(p, "k");
+		int cx = x + 1;
+		if (v > 0) {
+			cx = force(ms, 52, 0, v, cx, y);
+			if (a > 0) {
+				icone(new ItemStack(Items.IRON_SWORD), cx, y - 1, 10);
+				font.drawString(ms, "" + a, cx + 12, y, ENCRE);
+				cx += 17 + font.getStringWidth("" + a);
+			}
+			if (d > 0)
+				force(ms, 34, 9, d, cx, y);
+		}
+		String t = k > 0 ? "Vaincues : " + k : "Jamais vaincue";
+		Livre.texte(ms, font, t, x + PAGE_W - 1 - font.getStringWidth(t) * 0.75F, y + 1, 0.75F, GRIS);
+		return y + 13;
+	}
+
+	private int force(MatrixStack ms, int u, int v, int n, int x, int y) {
+		RenderSystem.color4f(1F, 1F, 1F, 1F);
+		minecraft.getTextureManager().bindTexture(ICONES);
+		if (v == 0)
+			AbstractGui.blit(ms, x, y, 16F, 0F, 9, 9, 256, 256); // le contour du coeur
+		AbstractGui.blit(ms, x, y, (float) u, (float) v, 9, 9, 256, 256);
+		font.drawString(ms, "" + n, x + 11, y, ENCRE);
+		return x + 16 + font.getStringWidth("" + n);
+	}
+
+	/** Bestiaire : toutes les creatures du chapitre, sur deux colonnes ; un clic ouvre la fiche. */
+	private int index(MatrixStack ms, GuideData.Chapitre c, int x, int y, int bas, int mx, int my) {
+		List<Integer> l = new ArrayList<>();
+		for (int i = 0; i < c.pages.size(); i++)
+			if (c.pages.get(i).mob != null && !c.pages.get(i).suite)
+				l.add(i);
+		int lignes = (l.size() + 1) / 2, h = Math.min(12, (bas - y) / Math.max(1, lignes)), w = PAGE_W / 2;
+		for (int i = 0; i < l.size(); i++) {
+			int n = l.get(i), px = x + i / lignes * w, py = y + i % lignes * h;
+			boolean connue = DecouvertesClient.connue(c.pages.get(n));
+			Zone z = new Zone(px, py, w - 2, h, () -> aller(chapitre, n, true));
+			zones.add(z);
+			boolean dessus = z.dedans(mx, my);
+			LemopeUI.rect(ms, px, py + 2, 3, 3, connue ? c.couleur : 0x60000000 | L.filet);
+			String t = connue ? c.pages.get(n).titre : "? ? ?";
+			float e = Math.min(0.8F, (w - 9) / (float) font.getStringWidth(t));
+			Livre.texte(ms, font, t, px + 6, py + (0.8F - e) * 4, e, dessus ? LIEN : connue ? ENCRE : GRIS);
+		}
+		return y + lignes * h + 2;
 	}
 
 	/** Galerie : plusieurs creatures cote a cote, deux par ligne. */
@@ -856,6 +975,15 @@ public class GuideScreen extends Screen {
 	}
 
 	private void mobDans(String id, float echelle, int x, int y, int w, int boite, int mx, int my) {
+		LivingEntity e = tourne ? null : creature(id);
+		if (e == null)
+			return;
+		dessinerMob(id, e, echelle, x, y, w, boite, mx, my);
+		if (mx >= x && my >= y && mx < x + w && my < y + boite)
+			survolTexte = e.getDisplayName().getString();
+	}
+
+	private LivingEntity creature(String id) {
 		LivingEntity e = mobs.get(id);
 		if (e == null && !mobs.containsKey(id)) {
 			try {
@@ -867,19 +995,19 @@ public class GuideScreen extends Screen {
 			}
 			mobs.put(id, e);
 		}
-		if (e != null && !tourne) {
-			float taille = Math.max(e.getHeight(), e.getWidth() * 0.9F);
-			int scale = (int) Math.max(4, Math.min(34, (boite - 10) / taille * echelle));
-			int cx = x + w / 2, cy = y + boite - 5;
-			try {
-				e.ticksExisted = minecraft.player != null ? minecraft.player.ticksExisted : 0;
-				InventoryScreen.drawEntityOnScreen(cx, cy, scale, cx - mx, cy - boite / 2 - my, e);
-			} catch (Throwable t) {
-				mobs.put(id, null);
-				Lemopemodv2Mod.LOGGER.warn("Guide : rendu impossible pour " + id, t);
-			}
-			if (mx >= x && my >= y && mx < x + w && my < y + boite)
-				survolTexte = e.getDisplayName().getString();
+		return e;
+	}
+
+	private void dessinerMob(String id, LivingEntity e, float echelle, int x, int y, int w, int boite, int mx, int my) {
+		float taille = Math.max(e.getHeight(), e.getWidth() * 0.9F);
+		int scale = (int) Math.max(4, Math.min(34, (boite - 10) / taille * echelle));
+		int cx = x + w / 2, cy = y + boite - 5;
+		try {
+			e.ticksExisted = minecraft.player != null ? minecraft.player.ticksExisted : 0;
+			InventoryScreen.drawEntityOnScreen(cx, cy, scale, cx - mx, cy - boite / 2 - my, e);
+		} catch (Throwable t) {
+			mobs.put(id, null);
+			Lemopemodv2Mod.LOGGER.warn("Guide : rendu impossible pour " + id, t);
 		}
 	}
 

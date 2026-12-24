@@ -1,0 +1,119 @@
+{
+  "titre": "Bêtes des neiges",
+  "couleur": "#6FA8D6",
+  "icone": "givrelitheitem",
+  "categorie": "betes",
+  "lieu": "les terres de neige",
+  "pages": [
+    {
+      "titre": "Bêtes des neiges",
+      "texte": "Des terres de glace où seuls les plus forts survivent.",
+      "index": true
+    },
+    {
+      "titre": "Mini Yéti",
+      "texte": "Petit mais costaud.",
+      "mob": "miniyeti"
+    },
+    {
+      "titre": "Boss : le Grand Yéti",
+      "texte": "1500 PV. Ses coups sont marqués au sol : sors des cercles, saute les ondes.",
+      "mob": "grandyeti"
+    },
+    {
+      "titre": "Tempête blanche",
+      "texte": [
+        "Sous 40 % de vie, le Grand Yéti appelle le blizzard.",
+        "",
+        "Cours dans un des trois cercles bleus avant la fin, sinon le froid te glace.",
+        "",
+        "Il appelle aussi de petits yétis (3 au plus)."
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Antre du Grand Yéti",
+      "image": "lemopemodv2:textures/guide/antre_grand_yeti.png",
+      "butin": [
+        "coeur_yeti",
+        "givrelitheitem",
+        "laineabominotouffe"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Boss : Fenrir",
+      "texte": "1600 PV, à Givrelame. Il bondit, charge, souffle le givre. Son hurlement appelle la meute.",
+      "mob": "fenrir"
+    },
+    {
+      "titre": "L'autre Yéti",
+      "texte": "Un œil, une corne, de longs doigts. Il t'observe de loin au Mont Blizzard. Ne t'approche pas.",
+      "mob": "yeti_corne"
+    },
+    {
+      "titre": "Le Décharné",
+      "texte": "Il chasse la nuit dans la neige. Il s'y enfonce et ressort dans ton dos. Il craint le feu.",
+      "mob": "decharne"
+    },
+    {
+      "titre": "Abominotouffe",
+      "texte": [
+        "Grosse vache des neiges. Fleur de givre : elle t'adopte. Deux adultes nourris : un petit.",
+        "Main vide : monter. Cisailles : sa laine."
+      ],
+      "mob": "abominotouffeb",
+      "aussi": [
+        "abominotouffea",
+        "abominotouffepet"
+      ],
+      "boite": 50
+    },
+    {
+      "titre": "Pingouin",
+      "texte": "Il plonge pour pêcher. Nourris-le de poisson : il t'adopte et te rapporte poissons, cailloux et trésors de la mer.",
+      "mob": "pinguin",
+      "aussi": [
+        "bebepinguin"
+      ]
+    },
+    {
+      "titre": "Polar Puffle",
+      "texte": "Grand pélican des glaces. Offre-lui du poisson : il rend parfois un trésor.",
+      "mob": "polarpuffle"
+    },
+    {
+      "titre": "Escargot polaire",
+      "texte": "Fleur de givre pour l'apprivoiser, puis une selle et un coffre. Sa bave empêche de glisser.",
+      "mob": "escargotpolaire"
+    },
+    {
+      "titre": "Yack de givre",
+      "texte": "Une proie déguisée en fauve. Il se dresse et rugit, mais c'est du bluff : il finit par fuir. Accroupi, ou une fleur de givre en main, tu l'approches sans l'inquiéter. La cisaille donne sa laine.",
+      "mob": "yack",
+      "boite": 50
+    },
+    {
+      "titre": "Loup à corne",
+      "texte": [
+        "En meute, il attaque à vue. Du poisson cru le calme, puis l'apprivoise.",
+        "Clic droit : il se couche et reste sur place."
+      ],
+      "mob": "louplicorn"
+    },
+    {
+      "titre": "Volf",
+      "texte": "Loup ailé légendaire. 900 PV.",
+      "mob": "volf",
+      "butin": [
+        "givrelitheitem",
+        "minecraft:diamond"
+      ]
+    },
+    {
+      "titre": "Glacies",
+      "mob": "glacies",
+      "texte": "Un cousin des Tribulons, endurci par le froid. Les tortues te demanderont peut-être de les chasser."
+    }
+  ]
+}
