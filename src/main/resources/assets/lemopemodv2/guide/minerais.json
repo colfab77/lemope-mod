@@ -7,7 +7,7 @@
     {
       "titre": "Minerais et métaux",
       "texte": [
-        "Les métaux des nains dorment sous la pierre d'§lArcanum Mortem§r. Dans l'Overworld, il n'y a que le cuivre.",
+        "Les métaux des nains dorment sous la pierre d'§lArcanum Mortem§r. Dans l'Overworld, il n'y a que le cuivre et l'étain.",
         "",
         "Fonds le métal brut au four pour faire des lingots. 9 lingots ou gemmes = 1 bloc."
       ]
@@ -26,12 +26,13 @@
     },
     {
       "titre": "Le bronze",
-      "texte": "§l3 cuivre + 1 étain§r à l'établi = 4 lingots de bronze.\nOutils et armure entre la pierre et le fer : ils extraient le fer, durent plus et s'enchantent bien.",
+      "texte": "§l3 cuivre + 1 étain§r à l'établi = 4 lingots de bronze.\nOutils et armure entre la pierre et le fer : ils extraient le fer, durent plus et s'enchantent bien.\nAu four, un vieil équipement rend une §lpépite§r (9 = 1 lingot).",
       "ancres": [
         "lingot_bronze"
       ],
       "objets": [
         "lingot_bronze",
+        "pepite_bronze",
         "pioche_bronze",
         "epee_bronze",
         "plastron_bronze"
@@ -88,7 +89,7 @@
     },
     {
       "titre": "Métaux communs",
-      "texte": "§lÉtain§r : peu profond.\n§lArgent§r : sous y 40, contre loups-garous et vampires.\n§lOrichalque§r : sous y 48.\n§lPlatine§r : sous y 24.",
+      "texte": "§lÉtain§r : peu profond, même dans l'Overworld.\n§lArgent§r : sous y 40, contre loups-garous et vampires.\n§lOrichalque§r : sous y 48.\n§lPlatine§r : sous y 24.",
       "objets": [
         "lingot_etain",
         "lingot_argent",

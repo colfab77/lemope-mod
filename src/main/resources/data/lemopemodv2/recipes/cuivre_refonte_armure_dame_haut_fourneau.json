@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": [
+    {
+      "item": "lemopemodv2:armure_dame_cuivre"
+    }
+  ],
+  "result": "lemopemodv2:coopperingot",
+  "experience": 0.1,
+  "cookingtime": 100
+}

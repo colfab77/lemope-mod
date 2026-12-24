@@ -69,12 +69,14 @@ public class MineraisNains extends Lemopemodv2ModElements.ModElement {
 
 	public enum Ou {
 		/** la dimension du mod seulement (jamais l'Overworld) */
-		ARCANUM, NETHER, END
+		ARCANUM,
+		/** la dimension du mod et l'Overworld */
+		PARTOUT, NETHER, END
 	}
 
 	public enum Minerai {
 		// id, nom, sorte, outil (0 bois, 1 pierre, 2 fer, 3 diamant, 4 netherite), durete, lumiere, monde, hauteur max, taille du filon, filons par chunk, biomes, usage
-		ETAIN("etain", "Étain", Sorte.METAL, 1, 3F, 0, Ou.ARCANUM, 64, 9, 10, null, "Métal commun et tendre. Alliages, outils des nains."),
+		ETAIN("etain", "Étain", Sorte.METAL, 1, 3F, 0, Ou.PARTOUT, 64, 9, 10, null, "Métal commun et tendre. Alliages, outils des nains."),
 		ARGENT("argent", "Argent", Sorte.METAL, 2, 3F, 0, Ou.ARCANUM, 40, 8, 5, null, "Redouté des loups-garous et des vampires."),
 		ORICHALQUE("orichalque", "Orichalque", Sorte.METAL, 2, 3.5F, 0, Ou.ARCANUM, 48, 6, 3, null, "Métal doré des anciens. Aussi dans le futur monde grec."),
 		PLATINE("platine", "Platine", Sorte.METAL, 2, 4F, 0, Ou.ARCANUM, 24, 5, 3, null, "Métal précieux et inaltérable. Bijoux, commerce, runes."),
@@ -252,6 +254,8 @@ public class MineraisNains extends Lemopemodv2ModElements.ModElement {
 				ok = c == Biome.Category.NETHER;
 			else if (m.ou == Ou.END)
 				ok = c == Biome.Category.THEEND;
+			else if (m.ou == Ou.PARTOUT)
+				ok = c != Biome.Category.NETHER && c != Biome.Category.THEEND;
 			else if (event.getName() == null || !"lemopemodv2".equals(event.getName().getNamespace()))
 				ok = false; // les biomes du mod n'existent que dans Arcanum Mortem
 			else if ("eau".equals(m.biomes))

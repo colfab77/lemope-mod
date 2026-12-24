@@ -258,7 +258,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"elixir_* gouttes_belladone philtre_vie");
 	public static final Onglet MINERAIS = new Onglet("lemope_minerais", "lingot_mithril", //
 			"cuivreblock minerai_* *_brut saphir sombrelite soufre pyrocharbon ambrefeu aetherium", //
-			"coopperingot lingot_bronze lingot_* bloc_etain bloc_argent bloc_platine bloc_mithril bloc_orichalque bloc_oricron bloc_* blockdecuivre", //
+			"coopperingot lingot_bronze pepite_bronze lingot_* bloc_etain bloc_argent bloc_platine bloc_mithril bloc_orichalque bloc_oricron bloc_* blockdecuivre", //
 			"epee_bronze pioche_bronze hache_bronze pelle_bronze houe_bronze casque_bronze plastron_bronze jambieres_bronze bottes_bronze", //
 			"cuivre_taille* gouttiere_cuivre lanterne_cuivre veilleuse_cuivre cloche_cuivre paratonnerre");
 	public static final Onglet MAGIE = new Onglet("lemope_magie", "grimoire_arcanes", //
