@@ -1,12 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "BB",
-    "BB"
+    "SS",
+    "SS"
   ],
   "key": {
-    "B": {
-      "item": "minecraft:blackstone"
+    "S": {
+      "item": "lemopemodv2:blackstone"
     }
   },
   "result": {

@@ -2433,3 +2433,22 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   Spores, Elfes, Nains, Orient.
 - **Page 2** : Peuples sans biome (félins, grues, flamboyants, porcins, corbeaux), Vampires, Dragons, Créatures et chevaliers, Tous les boss,
   puis ce qui est commun à tout le mod : Aventure et coffres, Agriculture, Cuisine, Minerais, Magie.
+
+## Vérification de tous les crafts (24 décembre)
+
+- **Bloc d'ortie** : 4 fibres au lieu de 9, et l'ortie sauvage donne maintenant 1 ou 2 feuilles en plus de la graine (avant, seulement la
+  graine : il fallait des heures de culture). 3 feuilles = 3 fibres, sans changement.
+- **Bois du mod** : les planches, dalles, barrières et bûches de cerisier, de cocotier et de bois mort noir n'étaient pas reconnues comme du
+  bois. Elles marchent maintenant partout où un craft demande du bois (moule à fromage, baratte, étagère, tiroirs, coffres, outils, bâtons...).
+  Les anciennes recettes en double (outils et coffre en cocotier) sont donc retirées : celles de Minecraft suffisent.
+- **Livre de recettes** de l'établi (le petit livre vert) : tous les crafts du mod y sont, dès la connexion. Avant, aucun n'y était.
+- **Craft perdu retrouvé** : pousse de palmier (noix de coco ouverte + pousse de chêne). **Nouveau** : pousse du grand cerisier (feuilles de
+  cerisier prises aux cisailles + pousse de chêne).
+- **Crème** : elle sert enfin. Morilles à la crème (crème au lieu du lait), coupe de glace et religieuse (crème ou lait), beurre (1 crème).
+  Pizza et croque-monsieur acceptent un fromage à la place du lait.
+- **Crafts qui se gênaient** (un seul des deux marchait) : dalle de neige (3 blocs de neige, un au-dessus de l'autre), pierre de Sombreos
+  compacte (4 pierres de Sombreos), sucre (2 betteraves sucrières donnent 4 sucres ; 1 seule donne des graines).
+- **Dalle de Sombreos** : 6 par craft au lieu de 1. **Roue et lanterne en bois** : toutes les bûches, pas seulement le chêne.
+- **Ancien alambic** : il accepte les mêmes sources de chaleur que les autres machines (feu, feu de camp allumé, lave, magma, four allumé).
+  Le guide montrait la mauvaise recette du saké (c'est du riz, pas la graine).
+- Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.

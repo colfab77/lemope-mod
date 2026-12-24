@@ -1,5 +1,5 @@
 {
-  "_aide": "Recettes de l'ancien alambic (saké, soupes, potions). Case 1 = ingrédient, case 2 = contenant (ou rien si \"contenant\" est absent ; \"pas_contenant\" = tout sauf cet objet). Le résultat va dans la 1re case de sortie, le bonus (au hasard) dans la 2e. Il faut un feu ou un feu de camp sous l'alambic. On peut ajouter des recettes dans config/lemope_alambic/*.json (même format).",
+  "_aide": "Recettes de l'ancien alambic (saké, soupes, potions). Case 1 = ingrédient, case 2 = contenant (ou rien si \"contenant\" est absent ; \"pas_contenant\" = tout sauf cet objet). Le résultat va dans la 1re case de sortie, le bonus (au hasard) dans la 2e. Il faut de la chaleur sous l'alambic (feu, feu de camp allumé, lave, magma, four allumé). On peut ajouter des recettes dans config/lemope_alambic/*.json (même format).",
   "recettes": [
     {"ingredient": ["minecraft:bamboo"], "contenant": "lemopemodv2:noixdecocoouverte", "resultat": "lemopemodv2:noixdecocoboisson", "bonus": "lemopemodv2:fibredecoco", "bonus_min": 0, "bonus_max": 1},
     {"ingredient": ["lemopemodv2:fleuredelunefruit"], "contenant": "minecraft:glass_bottle", "resultat": "lemopemodv2:potiondefleurdelune"},

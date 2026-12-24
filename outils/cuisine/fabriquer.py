@@ -323,7 +323,8 @@ def etiquette(nom, valeurs):
 def recettes():
     for esp, (recolte, *_r) in RACINES.items():
         sf('graine_' + esp, [recolte], 'graine_' + esp, 2 if esp != 'raifort' else 1)
-    sf('sucre_betterave', ['betterave_sucriere'], 'minecraft:sugar', 2)
+    sf('sucre_betterave', ['betterave_sucriere', 'betterave_sucriere'], 'minecraft:sugar', 4)  # 1 seule = des graines
+    sf('beurre_creme', ['creme'], 'beurre')
     sf('buche_culture', ['#minecraft:logs', 'fumier'], 'buche_culture')
     af('sechoir', ['SSS', 'P P'], {'S': 'minecraft:stick', 'P': '#minecraft:planks'}, 'sechoir')
     for c in ORDRE[:6]:
@@ -333,7 +334,7 @@ def recettes():
     sf('omelette_champignons', ['minecraft:egg', 'minecraft:egg', '#champignons_comestibles'], 'omelette_champignons')
     sf('fricassee_girolles', ['#girolle_tous', '#girolle_tous', 'gousse_ail', 'minecraft:bowl'], 'fricassee_girolles')
     sf('soupe_pied_mouton', ['#pied_mouton_tous', '#pied_mouton_tous', 'panais', 'minecraft:bowl'], 'soupe_pied_mouton')
-    sf('morilles_creme', ['#morille_tous', '#morille_tous', 'minecraft:milk_bucket', 'minecraft:bowl'], 'morilles_creme')
+    sf('morilles_creme', ['#morille_tous', '#morille_tous', 'creme', 'minecraft:bowl'], 'morilles_creme')
     sf('plat_noir', ['#trompette_mort_tous', '#trompette_mort_tous', 'minecraft:bone_meal', 'minecraft:bowl'], 'plat_noir')
     sf('soupe_hiver', ['panais', 'panais', 'navet', 'oignon', 'minecraft:bowl'], 'soupe_hiver')
     sf('puree_topinambour', ['topinambour', 'topinambour', 'topinambour', 'minecraft:bowl'], 'puree_topinambour')

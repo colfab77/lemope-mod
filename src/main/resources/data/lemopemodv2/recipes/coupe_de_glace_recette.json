@@ -10,9 +10,14 @@
     {
       "item": "minecraft:sugar"
     },
-    {
-      "item": "minecraft:milk_bucket"
-    },
+    [
+      {
+        "item": "lemopemodv2:creme"
+      },
+      {
+        "item": "minecraft:milk_bucket"
+      }
+    ],
     {
       "item": "minecraft:bowl"
     }

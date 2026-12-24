@@ -1,10 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "III"
+    "S",
+    "S",
+    "S"
   ],
   "key": {
-    "I": {
+    "S": {
       "item": "minecraft:snow_block"
     }
   },
