@@ -2463,3 +2463,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Ancien alambic** : il accepte les mêmes sources de chaleur que les autres machines (feu, feu de camp allumé, lave, magma, four allumé).
   Le guide montrait la mauvaise recette du saké (c'est du riz, pas la graine).
 - Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.
+
+## Guide des crafts intégré (24 décembre)
+
+- **Touche K** : un guide qui montre tous les objets, avec une recherche et des rayons (un par onglet du menu créatif, les machines, et
+  « Faisable avec mon sac »). Il s'ouvre aussi avec le petit bouton de l'inventaire, de l'établi et des machines du mod.
+- **Sur un objet survolé** dans un inventaire : **R** montre comment l'obtenir, **U** à quoi il sert.
+- « Obtenir » : crafts, fours, toutes les machines du mod, cultures, croisements, marchands, butins (avec la chance), coffres, quêtes, et un
+  conseil pour ce qui ne se fabrique pas. « Utiliser » : tous les crafts où il entre.
+- **Bouton « Placer »** : depuis l'établi ou l'inventaire, il range les ingrédients dans la grille.
+- Un mode d'emploi en images pour chaque machine, et 8 petits tutos (portail, fromage, bière, potion, abeilles, runes...).

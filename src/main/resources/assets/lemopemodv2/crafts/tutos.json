@@ -442,6 +442,29 @@
  },
  "parcours": [
   {
+   "titre": "Ouvrir la dimension",
+   "icone": "coopperingot",
+   "resume": "Arcanum Mortem : les biomes, les peuples et les minerais du mod.",
+   "etapes": [
+    [
+     "feuilleortie",
+     "Cueille des orties. À l'établi : les feuilles donnent des fibres, et 4 fibres un bloc. Il en faut 6."
+    ],
+    [
+     "blockortie",
+     "Pose-les en losange : 1 en bas, 2 de chaque côté, 1 en haut."
+    ],
+    [
+     "cuivreblock",
+     "Mine du cuivre et fonds-le au four."
+    ],
+    [
+     "coopperingot",
+     "Clic droit en bas du cadre avec un lingot de cuivre."
+    ]
+   ]
+  },
+  {
    "titre": "Mon premier fromage",
    "icone": "fromage_frais",
    "resume": "Du lait au fromage affiné.",
