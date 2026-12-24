@@ -117,7 +117,6 @@ public class Runes extends Lemopemodv2ModElements.ModElement {
 		super(instance, 9391);
 		enclumeMenu = LemopeMenu.register("enclume_runique_menu", EnclumeMenu::new);
 		MinecraftForge.EVENT_BUS.register(new EffetsRunes());
-		MinecraftForge.EVENT_BUS.register(new PierreRuneBlock.Apparitions());
 	}
 
 	@Override
