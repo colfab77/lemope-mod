@@ -57,7 +57,7 @@ public class LeDesertdeBraisesBlanchesBiome extends Lemopemodv2ModElements.ModEl
 		public void registerBiomes(RegistryEvent.Register<Biome> event) {
 			if (biome == null) {
 				BiomeAmbience effects = new BiomeAmbience.Builder().setFogColor(-16724995).setWaterColor(4159204).setWaterFogColor(329011)
-						.withSkyColor(-16724995).withFoliageColor(10387789).withGrassColor(-1849958).setMoodSound(new net.minecraft.world.biome.MoodSoundAmbience((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.cave")), 6000, 8, 2.0D)).setMusic(new net.minecraft.client.audio.BackgroundMusicSelector((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("music.game")), 12000, 24000, false)).setParticle(new net.minecraft.world.biome.ParticleEffectAmbience(net.minecraft.particles.ParticleTypes.WHITE_ASH, 0.01F)).build();
+						.withSkyColor(-16724995).withFoliageColor(10387789).withGrassColor(-1849958).setMoodSound(new net.minecraft.world.biome.MoodSoundAmbience((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.cave")), 6000, 8, 2.0D)).setMusic(net.mcreator.lemopemod.musique.MusiquesMod.biome("biome_braises_blanches")).setParticle(new net.minecraft.world.biome.ParticleEffectAmbience(net.minecraft.particles.ParticleTypes.WHITE_ASH, 0.01F)).build();
 				BiomeGenerationSettings.Builder biomeGenerationSettings = new BiomeGenerationSettings.Builder()
 						.withSurfaceBuilder(SurfaceBuilder.DEFAULT.func_242929_a(new SurfaceBuilderConfig(SableblancBlock.block.getDefaultState(),
 								GresblancBlock.block.getDefaultState(), GresblancBlock.block.getDefaultState())));
