@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": [
+    {
+      "item": "lemopemodv2:epee_bronze"
+    },
+    {
+      "item": "lemopemodv2:pioche_bronze"
+    },
+    {
+      "item": "lemopemodv2:hache_bronze"
+    },
+    {
+      "item": "lemopemodv2:pelle_bronze"
+    },
+    {
+      "item": "lemopemodv2:houe_bronze"
+    },
+    {
+      "item": "lemopemodv2:casque_bronze"
+    },
+    {
+      "item": "lemopemodv2:plastron_bronze"
+    },
+    {
+      "item": "lemopemodv2:jambieres_bronze"
+    },
+    {
+      "item": "lemopemodv2:bottes_bronze"
+    }
+  ],
+  "result": "lemopemodv2:pepite_bronze",
+  "experience": 0.1,
+  "cookingtime": 200
+}
