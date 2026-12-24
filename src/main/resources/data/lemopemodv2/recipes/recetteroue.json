@@ -7,31 +7,31 @@
   ],
   "key": {
     "0": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     },
     "1": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     },
     "2": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     },
     "3": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     },
     "4": {
       "item": "minecraft:iron_block"
     },
     "5": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     },
     "6": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     },
     "7": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     },
     "8": {
-      "item": "minecraft:oak_log"
+      "tag": "minecraft:logs"
     }
   },
   "result": {
