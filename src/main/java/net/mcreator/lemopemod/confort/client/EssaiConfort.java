@@ -20,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.block.DoorBlock;
 
 import net.mcreator.lemopemod.magie.client.EssaiVisuel;
+import net.mcreator.lemopemod.confort.TombeBlock;
 import net.mcreator.lemopemod.confort.Tombe;
 
 import java.util.function.Consumer;
@@ -111,9 +112,12 @@ public final class EssaiConfort {
 		BlockPos[] t = new BlockPos[1];
 		serveur(5, p -> {
 			t[0] = tombe(p, ou);
-			verdict("tombe " + nom, t[0] != null && (attendue == null || t[0].withinDistance(attendue, 3)), t[0] + ", inventaire vide : " + inventaire(p).isEmpty());
-			if (t[0] != null)
-				p.connection.setPlayerLocation(t[0].getX() + 0.5, t[0].getY() + 0.2, t[0].getZ() + 2.4, 180, 25);
+			verdict("tombe " + nom, t[0] != null && (attendue == null || t[0].equals(attendue)), t[0] + ", inventaire vide : " + inventaire(p).isEmpty());
+			if (t[0] != null) { // devant la stele, pour lire l'inscription
+				Direction f = p.world.getBlockState(t[0]).get(TombeBlock.FACING);
+				p.connection.setPlayerLocation(t[0].getX() + 0.5 + f.getXOffset() * 1.6, t[0].getY(), t[0].getZ() + 0.5 + f.getZOffset() * 1.6,
+						f.getOpposite().getHorizontalAngle(), 38);
+			}
 		});
 		a(25, () -> {
 		});

@@ -220,7 +220,9 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 		BlockPos mieux = null;
 		double note = Double.MAX_VALUE;
 		for (BlockPos q : BlockPos.getAllInBoxMutable(d.add(-RAYON, -RAYON, -RAYON), d.add(RAYON, RAYON, RAYON))) {
-			double n = q.distanceSq(d);
+			// pas BlockPos.distanceSq, qui mesure depuis le centre et decale la tombe d'un bloc
+			int dx = q.getX() - d.getX(), dy = q.getY() - d.getY(), dz = q.getZ() - d.getZ();
+			double n = dx * dx + dy * dy + dz * dz;
 			if (n >= note || !libre(w, q))
 				continue;
 			if (lave(w, q))
@@ -259,7 +261,7 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 		ServerPlayerEntity p = (ServerPlayerEntity) e.getPlayer();
 		Lieu l = Registre.de((ServerWorld) p.world).nouvelle(p.getUniqueID());
 		if (l != null)
-			dire(p, TextFormatting.GOLD + "Ta tombe t'attend : " + situation(p, l) + TextFormatting.DARK_GRAY + " (/tombe pour revoir l'endroit)");
+			dire(p, TextFormatting.GOLD + "Ta tombe t'attend : " + situation(p, l) + TextFormatting.GRAY + " (/tombe pour revoir l'endroit)");
 	}
 
 	@SubscribeEvent
