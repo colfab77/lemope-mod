@@ -170,7 +170,7 @@ public final class EssaiEcrans {
 				.forEach(e -> e.attackEntityFrom(net.minecraft.util.DamageSource.causePlayerDamage(p), 5000F)));
 		for (String v : new String[]{"bestiaire/rats", "bestiaire/vampires", "peuples"})
 			livre("bestiaire", "Bestiaire", v);
-		serveur(null, (p, w) -> EssaiVisuel.cmd(w.getServer(), "execute as @a run bestiaire tout"));
+		serveur(null, (p, w) -> EssaiVisuel.cmd(mc.getIntegratedServer(), "execute as @a run bestiaire tout"));
 		for (String v : new String[]{"accueil_livre", "bestiaire/porcins", "bestiaire/dragons:4", "bestiaire/boss_morts:2", "bestiaire/sanctuaire:10", "?dragon"})
 			livre("bestiaire", "Bestiaire", v);
 		for (String v : new String[]{"accueil_livre", "cuisine_livre/machines", "cuisine_livre/plats", "cuisine_livre/plats:4", "?pain"})
