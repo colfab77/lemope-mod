@@ -144,7 +144,7 @@ for lieu, ing, res in machines:
 faire = collections.defaultdict(list)
 for ing, res in [(c.ingredients, c.resultat) for c in crafts] + [(i, r) for _, i, r in machines]:
     faire[res].append(ing)
-AUTRES = {'camenbert', 'leather'}  # etagere d'affinage et sechoir : non compares
+AUTRES = {'leather'}  # sechoir : non compare
 for f in sorted(glob.glob(A + '/guide/**/*.json', recursive=True)):
     for n, p in enumerate(json.load(open(f, encoding='utf-8')).get('pages', []), 1):
         for l in p.get('recettes', []):
