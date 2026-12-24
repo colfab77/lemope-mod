@@ -1,0 +1,49 @@
+{
+  "titre": "Plantes carnivores",
+  "couleur": "#4E8F4A",
+  "icone": "minecraft:lily_pad",
+  "categorie": "betes",
+  "lieu": "le marais et le Sanctuaire Verdoyant",
+  "pages": [
+    {
+      "titre": "Plantes carnivores",
+      "texte": [
+        "Enracinées, elles ne te suivent pas.",
+        "La viande les calme deux minutes. Le feu et la hache leur font plus mal."
+      ],
+      "index": true
+    },
+    {
+      "titre": "Dionée à trois gueules",
+      "texte": [
+        "Elle se tourne vers toi et mord. Reste à plus de 5 blocs."
+      ],
+      "mob": "dionee",
+      "taille": 0.7
+    },
+    {
+      "titre": "Népenthès-gouffre",
+      "texte": [
+        "Ses vrilles t'attrapent et il t'avale ! Frappe-le de l'intérieur : il te recrache."
+      ],
+      "mob": "nepenthes",
+      "taille": 0.7
+    },
+    {
+      "titre": "Rossolis",
+      "texte": [
+        "Ses gouttes collent : on n'avance presque plus. Les flèches y restent prises."
+      ],
+      "mob": "rossolis",
+      "taille": 0.7
+    },
+    {
+      "titre": "Rafflésia-leurre",
+      "texte": [
+        "Son fruit brille et attire les bêtes. Ne marche pas sur ses pétales."
+      ],
+      "mob": "rafflesia",
+      "taille": 0.6
+    }
+  ]
+}

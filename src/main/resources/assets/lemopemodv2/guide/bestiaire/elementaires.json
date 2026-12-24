@@ -1,0 +1,64 @@
+{
+  "titre": "Élémentaires",
+  "couleur": "#E07A2E",
+  "icone": "essence_feu",
+  "categorie": "betes",
+  "cache": true,
+  "pages": [
+    {
+      "titre": "Élémentaires",
+      "texte": "Les esprits des éléments.",
+      "index": true
+    },
+    {
+      "titre": "Feu",
+      "mob": "elementairedefeu",
+      "texte": "L'esprit du feu."
+    },
+    {
+      "titre": "Eau",
+      "mob": "elementaireeau",
+      "texte": "L'esprit de l'eau."
+    },
+    {
+      "titre": "Terre",
+      "mob": "elementairedeterre",
+      "texte": "L'esprit de la terre."
+    },
+    {
+      "titre": "Air",
+      "mob": "elementairedair",
+      "texte": "L'esprit de l'air."
+    },
+    {
+      "titre": "Bois",
+      "mob": "elementairedebois",
+      "texte": "L'esprit du bois."
+    },
+    {
+      "titre": "Acier",
+      "mob": "elemetaireacier",
+      "texte": "L'esprit de l'acier."
+    },
+    {
+      "titre": "Temps",
+      "mob": "elementairedetemps",
+      "texte": "L'esprit du temps."
+    },
+    {
+      "titre": "Ténèbres",
+      "mob": "elementairedetenebre",
+      "texte": "L'esprit des ténèbres."
+    },
+    {
+      "titre": "Mort",
+      "mob": "elementairedemort",
+      "texte": "L'esprit de la mort."
+    },
+    {
+      "titre": "Spectre",
+      "mob": "elementairedespectresecondversion",
+      "texte": "L'esprit des spectres."
+    }
+  ]
+}

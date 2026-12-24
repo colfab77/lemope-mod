@@ -1,0 +1,64 @@
+{
+  "titre": "Dragons légendaires",
+  "couleur": "#7A1F26",
+  "icone": "oeuf_dragon_feu",
+  "categorie": "legendes",
+  "cache": true,
+  "pages": [
+    {
+      "titre": "Dragons légendaires",
+      "texte": "Des géants que personne n'a encore vus vivre en liberté.",
+      "index": true
+    },
+    {
+      "titre": "Dragon de Feu",
+      "texte": "Torrent de flammes, pluie de braises et coup d'ailes enflammé. Mange viande cuite et blaze.",
+      "mob": "dragon_feu"
+    },
+    {
+      "titre": "Dragon de Glace",
+      "texte": "Souffle de givre, onde de froid et grêle en vol. Mange poisson cru et glace.",
+      "mob": "dragon_glace"
+    },
+    {
+      "titre": "Dragon d'Acier",
+      "texte": "Ses ailes-lames tranchent tout sur leur passage. Mange viande crue et fer.",
+      "mob": "dragon_acier"
+    },
+    {
+      "titre": "Dragon de la Jungle",
+      "texte": "Il grimpe aux murs, se rend invisible et t'attrape avec sa langue. Mange melon, baies, volaille.",
+      "mob": "dragon_jungle"
+    },
+    {
+      "titre": "Dragon d'Eau",
+      "texte": "Lent à terre, très rapide sous l'eau : son cavalier y respire. Mange poissons et algues.",
+      "mob": "dragon_eau"
+    },
+    {
+      "titre": "Dragon des Dunes",
+      "texte": "Sans pattes, quatre ailes. Son souffle de sable aveugle et repousse. Mange lapin et or.",
+      "mob": "dragon_sable"
+    },
+    {
+      "titre": "Dragon de Sable",
+      "texte": "Seigneur doré des déserts, il ne se pose jamais. Son rayon d'or brûle. Il adore l'or.",
+      "mob": "dragon_dore"
+    },
+    {
+      "titre": "Simoun",
+      "texte": "Dragon-rapace couvert de plumes. Vent brûlant et plumes tranchantes. Mange lapin, cactus, or.",
+      "mob": "dragon_simoun"
+    },
+    {
+      "titre": "Vouivre",
+      "texte": "Serpent ailé au venin mortel : ses nappes toxiques restent au sol. Mange œil d'araignée, volaille.",
+      "mob": "dragon_vouivre"
+    },
+    {
+      "titre": "Wyverne d'orage",
+      "texte": "La plus rapide en vol. Elle fait tomber la foudre. Mange poisson, volaille, redstone.",
+      "mob": "dragon_wyverne"
+    }
+  ]
+}

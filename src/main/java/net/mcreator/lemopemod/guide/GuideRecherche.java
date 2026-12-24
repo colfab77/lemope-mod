@@ -35,6 +35,8 @@ class GuideRecherche {
 			GuideData.Chapitre ch = data.chapitres.get(c);
 			for (int n = 0; n < ch.pages.size(); n++) {
 				GuideData.Page p = ch.pages.get(n);
+				if (!DecouvertesClient.connue(p))
+					continue;
 				Fiche f = new Fiche();
 				f.chapitre = c;
 				f.page = n;

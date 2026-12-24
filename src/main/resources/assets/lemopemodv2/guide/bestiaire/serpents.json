@@ -1,0 +1,56 @@
+{
+  "titre": "Grands serpents",
+  "couleur": "#3E7A4A",
+  "icone": "oeuf_dragon_basilic",
+  "categorie": "legendes",
+  "lieu": "les terres d'Arcanum Mortem",
+  "pages": [
+    {
+      "titre": "Grands serpents",
+      "texte": "Très rares. Ils se dressent et sifflent pour te prévenir : éloigne-toi. Vaincus, ils laissent leur œuf.",
+      "index": true
+    },
+    {
+      "titre": "Serpent à sonnette",
+      "texte": "Souffle de sable brûlant qui aveugle, morsure venimeuse. L'allié des hommes-serpents d'Égypte.",
+      "mob": "serpent_sonnette",
+      "lieu": "les Dunes Sans Fin et le Désert de Braises Blanches"
+    },
+    {
+      "titre": "Serpent à plumes",
+      "texte": "Il vole, paisible. Fâché, sa bourrasque te soulève et te repousse.",
+      "mob": "serpent_plumes",
+      "lieu": "la forêt de bambou et le Sanctuaire"
+    },
+    {
+      "titre": "Basilic",
+      "texte": "Le seul qui attaque à vue. Son regard pétrifie : détourne les yeux !",
+      "mob": "basilic",
+      "lieu": "les Terres de Sécheresse et le Lac de la Désolation"
+    },
+    {
+      "titre": "Serpent des glaces",
+      "texte": "À plumes bleues ou rouges. Son souffle de givre ralentit.",
+      "mob": "serpent_glace",
+      "lieu": "Montblizard, Givrelame et la Vallée du Blizzard"
+    },
+    {
+      "titre": "Serpent à collerette",
+      "texte": "Il ouvre sa collerette et lance une vague de froid autour de lui.",
+      "mob": "serpent_collerette",
+      "lieu": "Givrelame"
+    },
+    {
+      "titre": "Son œuf",
+      "texte": "Le petit te suit et te défend. Viande : il grandit et guérit. Clic main vide : il attend ou te suit.",
+      "suite": true,
+      "objets": [
+        "oeuf_dragon_serpent_sonnette",
+        "oeuf_dragon_serpent_plumes",
+        "oeuf_dragon_basilic",
+        "oeuf_dragon_serpent_glace",
+        "oeuf_dragon_serpent_collerette"
+      ]
+    }
+  ]
+}

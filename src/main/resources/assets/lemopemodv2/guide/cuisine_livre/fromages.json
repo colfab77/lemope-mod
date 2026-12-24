@@ -66,6 +66,16 @@
       ]
     },
     {
+      "titre": "Fromage frais",
+      "texte": "Caillé + moule à fromage (le moule est rendu). Ajoute de la moisissure blanche ou un champignon des profondeurs pour d'autres fromages.",
+      "craft": "fromage_frais",
+      "ancres": [
+        "moule_fromage",
+        "camembert_jeune",
+        "bleu_jeune"
+      ]
+    },
+    {
       "titre": "Fromages jeunes",
       "texte": "Avant l'affinage, change le goût :",
       "recettes": [
@@ -96,7 +106,7 @@
     },
     {
       "titre": "5. L'affinage",
-      "texte": "Sur l'étagère, en cave (sous terre, sombre, au frais).",
+      "texte": "Sur l'étagère, en cave (sous terre, au frais, lumière 7 ou moins).",
       "recettes": [
         [
           "fromage_frais",
@@ -154,6 +164,14 @@
       "texte": "Au fumoir : fromage frais, tomme ou brebis deviennent du fromage fumé. Il ne rassit pas.",
       "objets": [
         "fromage_fume"
+      ]
+    },
+    {
+      "titre": "Une cave sans monstres",
+      "texte": "§lVeilleuse de cuivre§r : aucun monstre n'apparaît à 16 blocs. Sa lumière est faible : champignons et fromages s'y plaisent.",
+      "craft": "veilleuse_cuivre",
+      "ancres": [
+        "veilleuse_cuivre"
       ]
     }
   ]

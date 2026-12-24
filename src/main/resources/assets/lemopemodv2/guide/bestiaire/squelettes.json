@@ -1,0 +1,97 @@
+{
+  "titre": "Les morts qui marchent",
+  "couleur": "#5A3C6E",
+  "icone": "minecraft:bone",
+  "categorie": "morts",
+  "lieu": "la Valse Macabre et Arcanum Mortem",
+  "pages": [
+    {
+      "titre": "Les morts qui marchent",
+      "texte": "Ils rôdent jour et nuit. Certains peuvent te servir, si tu connais la nécromancie.",
+      "index": true
+    },
+    {
+      "titre": "Squelette vagabond",
+      "texte": "Il erre dans la Valse Macabre et attaque de près.",
+      "mob": "vagabonsquelette"
+    },
+    {
+      "titre": "Squelette à épée",
+      "texte": "Le soldat de base.",
+      "mob": "squeletteavecepee"
+    },
+    {
+      "titre": "Squelette Alpha",
+      "texte": "Le chef des soldats. Il frappe plus fort.",
+      "mob": "squeletteavecepeealpha"
+    },
+    {
+      "titre": "Squelette rampant",
+      "texte": "Il se traîne vers toi sans bruit.",
+      "mob": "squeletterampant"
+    },
+    {
+      "titre": "Mini Squelette bombe",
+      "texte": "Il explose. Garde tes distances.",
+      "mob": "minisquelettebombe"
+    },
+    {
+      "titre": "Chevalier squelettique",
+      "texte": "Un cavalier des morts.",
+      "mob": "chevaliersquelettique",
+      "butin": [
+        "lancesquelettique",
+        "livrenecromanciemonturesquelettique",
+        "ossanctifier"
+      ],
+      "boite": 50
+    },
+    {
+      "titre": "Mini Squelette",
+      "texte": "Petit et agressif... ou ton premier soldat, si tu l'invoques avec un livre.",
+      "mob": "minisquelettephase_3",
+      "aussi": [
+        "minisquelettephase_1",
+        "minisquelettephase_2",
+        "minisqueletteagressif",
+        "minisquelettesortilegeultraagressif"
+      ]
+    },
+    {
+      "titre": "Loup squelettique",
+      "texte": "Rapide et fidèle.",
+      "mob": "loupssquelettique",
+      "lieu": "un livre de nécromancie"
+    },
+    {
+      "titre": "Monture squelettique",
+      "texte": "Une monture qui ne se fatigue jamais.",
+      "mob": "monturesquelletique",
+      "lieu": "un livre de nécromancie"
+    },
+    {
+      "titre": "Char squelettique",
+      "texte": "Invoque-le, puis clic droit pour monter. Le char fonce droit devant.",
+      "mob": "charsquelettique",
+      "lieu": "un livre de nécromancie"
+    },
+    {
+      "titre": "Fermier squelette",
+      "texte": "Il cultive ton champ pour toi. Son totem : voir le Guide de Lemope.",
+      "mob": "minisquelettefermier",
+      "lieu": "un livre de nécromancie"
+    },
+    {
+      "titre": "Coffre Squelettique",
+      "texte": "Un coffre qui te suit et porte ton butin.",
+      "mob": "coffreentitesquelettique",
+      "lieu": "un livre de nécromancie"
+    },
+    {
+      "titre": "Dragon des Os",
+      "texte": "Le sort ultime : un dragon à toi. Son livre tombe du Dragon Squelette.",
+      "mob": "dragonsquelettiqueinvocation",
+      "lieu": "un livre de nécromancie"
+    }
+  ]
+}

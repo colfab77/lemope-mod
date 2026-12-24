@@ -9,9 +9,8 @@
       "texte": [
         "Un héros ne voyage jamais seul.",
         "",
-        "Familiers, montures, serviteurs : voici comment les obtenir."
-      ],
-      "mob": "apz_royal"
+        "Familiers, montures, serviteurs. Ce que mange chacun est écrit dans sa page du Bestiaire."
+      ]
     },
     {
       "titre": "Commandes",
@@ -57,121 +56,6 @@
       ]
     },
     {
-      "titre": "APZ",
-      "mob": "apz",
-      "objets": [
-        "saladepicenlie",
-        "minecraft:stick",
-        "oeufapz"
-      ]
-    },
-    {
-      "titre": "Mode d'emploi",
-      "texte": [
-        "§lApprivoiser§r : Salade de picenlit (1 chance sur 3).",
-        "§lRester assis§r : accroupi + bâton.",
-        "§lŒufs§r : nourris-le de salade quand il est assis (1 chance sur 5)."
-      ]
-    },
-    {
-      "titre": "APZ Royal",
-      "mob": "apz_royal",
-      "objets": [
-        "armureroidessquelette_helmet"
-      ]
-    },
-    {
-      "titre": "Mode d'emploi",
-      "texte": [
-        "Pose une couronne sur ton APZ : donne-lui le §6casque du Roi des squelettes§r. Il devient APZ Royal, bien plus fort (80 PV)."
-      ]
-    },
-    {
-      "titre": "Papillon géant",
-      "mob": "papillongeantvert",
-      "objets": [
-        "irisrose",
-        "irisbleu",
-        "irisjaune",
-        "irisviolette"
-      ]
-    },
-    {
-      "titre": "Mode d'emploi",
-      "texte": [
-        "§lApprivoiser§r : offre-lui des iris, n'importe quelle couleur (1 chance sur 10)."
-      ]
-    },
-    {
-      "titre": "Monter un papillon",
-      "mob": "papillongeantvioletselle",
-      "objets": [
-        "minecraft:saddle",
-        "minecraft:stick"
-      ]
-    },
-    {
-      "titre": "Mode d'emploi",
-      "texte": [
-        "Papillon apprivoisé + §lselle§r : clic droit, il devient ta monture.",
-        "§lVoler§r : il suit ton regard, avance avec la touche Avancer.",
-        "§lAssis§r : accroupi + bâton."
-      ]
-    },
-    {
-      "titre": "Abominotouffe",
-      "mob": "abominotouffepet",
-      "objets": [
-        "minecraft:shears",
-        "fleuredegivre",
-        "laineabominotouffe"
-      ]
-    },
-    {
-      "titre": "Mode d'emploi",
-      "texte": [
-        "§lFleur de givre§r : elle l'apprivoise. Donnée à deux adultes, un petit naît ; six de plus et il grandit.",
-        "§lMain vide§r : monter sur l'adulte. Accroupi : il te suit ou reste.",
-        "§lCisailles§r : sa laine, qui repousse."
-      ]
-    },
-    {
-      "titre": "Loup à corne",
-      "mob": "louplicorn",
-      "objets": [
-        "minecraft:cod"
-      ]
-    },
-    {
-      "titre": "Mode d'emploi",
-      "texte": "§lApprivoiser§r : du poisson cru (morue). Clic droit : il se couche et reste sur place."
-    },
-    {
-      "titre": "Vautour",
-      "mob": "vautour",
-      "objets": [
-        "minecraft:rotten_flesh"
-      ]
-    },
-    {
-      "titre": "Mode d'emploi",
-      "texte": "§lApprivoiser§r : de la chair putréfiée. Il niche dans les déserts."
-    },
-    {
-      "titre": "Monture squelettique",
-      "mob": "monturesquelettiquenonsquelettique",
-      "objets": [
-        "livrenecromanciemonturesquelettique"
-      ]
-    },
-    {
-      "titre": "Mode d'emploi",
-      "texte": [
-        "Une monture sauvage du Sanctuaire : clic droit pour l'enfourcher.",
-        "Le nécromancien peut aussi l'invoquer avec son livre."
-      ]
-    },
-    {
       "titre": "Serviteurs des morts",
       "texte": [
         "Mini Squelettes, Loups, Fermier, Coffre, Char et Dragon des os s'invoquent avec les livres de nécromancie.",
@@ -192,8 +76,7 @@
         "Un crâne fantôme flotte au centre du champ.",
         "Si le fermier meurt, il revient 5 s après.",
         "Accroupi + coup : détruire le totem."
-      ],
-      "mob": "minisquelettefermier"
+      ]
     },
     {
       "titre": "Plan du champ",
@@ -210,100 +93,12 @@
       ]
     },
     {
-      "titre": "Char squelettique",
-      "texte": "Invoque-le, puis clic droit pour monter. Le char fonce droit devant.",
-      "mob": "charsquelettique"
-    },
-    {
-      "titre": "Dragon des Os",
-      "texte": "Le sommet de la nécromancie : un dragon d'os à toi. Son livre tombe du Dragon Squelette.",
-      "mob": "dragonsquelettiqueinvocation"
-    },
-    {
-      "titre": "Griffon",
-      "texte": "Rare : Sanctuaire verdoyant, Mont Blizzard, royaume du Dieu Dragon. Nourris-le de lapin ou de viande crue.",
-      "mob": "griffon"
-    },
-    {
-      "titre": "Monter un griffon",
-      "texte": [
-        "Une selle, puis clic à main vide. Espace : saute, puis s'envole. Ctrl : descend.",
-        "§lClic gauche§r : bec, ou serres en vol.",
-        "§lClic droit ou R§r : son cri repousse et affaiblit.",
-        "§lV§r : coup d'ailes."
-      ]
-    },
-    {
       "titre": "Œufs de dragons",
-      "mob": "dragon_feu",
       "objets": [
         "oeuf_dragon_feu",
         "oeuf_dragon_glace",
         "oeuf_dragon_acier",
         "oeuf_dragon_eau"
-      ]
-    },
-    {
-      "titre": "Dragons à pattes",
-      "texte": [
-        "§lTerre§r : terres sèches et cratères. Avance pioche en main : il creuse.",
-        "§lLumière§r : royaume du Dieu Dragon.",
-        "§lFleur§r : forêt des pétales, vole lentement. §lTarasque§r : lacs de désolation. Tends-lui de la viande."
-      ],
-      "objets": [
-        "oeuf_dragon_terre",
-        "oeuf_dragon_lumiere",
-        "oeuf_dragon_fleur",
-        "oeuf_dragon_tarasque"
-      ]
-    },
-    {
-      "titre": "Nocturne et Lent",
-      "texte": [
-        "Ils s'apprivoisent en les nourrissant (clic avec un autre objet : ils te disent quoi).",
-        "§lNocturne§r : dort le jour. V : vous disparaissez.",
-        "§lLent§r : porte 27 cases (V, ou accroupi + clic)."
-      ],
-      "objets": [
-        "oeuf_dragon_nuit",
-        "oeuf_dragon_lent"
-      ]
-    },
-    {
-      "titre": "Long et Phénix",
-      "texte": [
-        "Toujours en vol : dis-leur de rester pour qu'ils se posent.",
-        "§lDragon long§r : V appelle ou chasse la pluie.",
-        "§lPhénix§r : il renaît une fois par jour. V soigne."
-      ],
-      "objets": [
-        "oeuf_dragon_long",
-        "oeuf_dragon_phenix"
-      ]
-    },
-    {
-      "titre": "Petits compagnons",
-      "texte": [
-        "§lDragonnet§r : clic main vide, il saute sur ton épaule. V : il redescend. Il te défend et amortit tes chutes.",
-        "§lCocatrix§r : son regard pétrifie, sa queue empoisonne."
-      ],
-      "objets": [
-        "oeuf_dragon_dragonnet",
-        "oeuf_dragon_cocatrix"
-      ]
-    },
-    {
-      "titre": "Grands serpents",
-      "texte": [
-        "Très rares. Vaincu, un sauvage laisse son §6œuf§r.",
-        "Le petit te suit et te défend. Viande : il grandit et guérit. Clic main vide : il attend ou te suit."
-      ],
-      "objets": [
-        "oeuf_dragon_serpent_sonnette",
-        "oeuf_dragon_serpent_plumes",
-        "oeuf_dragon_basilic",
-        "oeuf_dragon_serpent_glace",
-        "oeuf_dragon_serpent_collerette"
       ]
     },
     {
