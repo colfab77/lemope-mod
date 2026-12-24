@@ -110,6 +110,7 @@ public class CuivreblockBlock extends Lemopemodv2ModElements.ModElement {
 				public boolean generate(ISeedReader world, ChunkGenerator generator, Random rand, BlockPos pos, OreFeatureConfig config) {
 					RegistryKey<World> dimensionType = world.getWorld().getDimensionKey();
 					boolean dimensionCriteria = false;
+					// le seul minerai du mod garde dans l'Overworld : il ouvre le portail de la dimension
 					if (dimensionType == World.OVERWORLD)
 						dimensionCriteria = true;
 					if (dimensionType == RegistryKey.getOrCreateKey(Registry.WORLD_KEY, new ResourceLocation("lemopemodv2:arcanum_mortem")))
