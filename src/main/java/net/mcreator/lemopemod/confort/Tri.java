@@ -2,6 +2,7 @@ package net.mcreator.lemopemod.confort;
 
 import net.minecraftforge.fml.network.NetworkEvent;
 
+import net.minecraft.world.World;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.inventory.container.ShulkerBoxContainer;
@@ -13,6 +14,8 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 
+import net.mcreator.lemopemod.ui.LemopeMenu;
+import net.mcreator.lemopemod.cuisine.Conservation;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
@@ -33,21 +36,23 @@ public class Tri extends Lemopemodv2ModElements.ModElement {
 		elements.addNetworkMessage(Message.class, Message::encode, Message::new, Message::handle);
 	}
 
-	/** Les fenetres de Minecraft qui recoivent le bouton. */
+	/** Les fenetres de coffre, de Minecraft ou du mod, qui recoivent les boutons et la recherche. */
 	public static boolean triable(Container c) {
-		return c instanceof ChestContainer || c instanceof ShulkerBoxContainer;
+		return c instanceof ChestContainer || c instanceof ShulkerBoxContainer || c instanceof LemopeMenu && ((LemopeMenu) c).estCoffre();
 	}
 
-	/** Cote joueur : demande au serveur de trier la fenetre ouverte. */
-	public static void demander(Container c) {
-		Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Message(c.windowId));
+	/** Cote joueur : demande au serveur de trier le coffre ouvert, ou l'inventaire du joueur. */
+	public static void demander(Container c, boolean joueur) {
+		Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Message(c.windowId, joueur));
 	}
 
 	/** Regroupe les piles et range par nom d'objet, dans les cases donnees. */
-	public static void trier(List<Slot> cases) {
-		List<ItemStack> tout = new ArrayList<>();
-		for (Slot c : cases) {
-			ItemStack s = c.getStack().copy();
+	public static void trier(List<Slot> cases, World w) {
+		List<ItemStack> piles = new ArrayList<>(), tout = new ArrayList<>();
+		for (Slot c : cases)
+			piles.add(c.getStack().copy());
+		Conservation.regrouper(piles, w);
+		for (ItemStack s : piles) {
 			for (ItemStack t : tout)
 				if (!s.isEmpty() && t.getCount() < t.getMaxStackSize() && ItemStack.areItemsEqual(t, s) && ItemStack.areItemStackTagsEqual(t, s)) {
 					int n = Math.min(s.getCount(), t.getMaxStackSize() - t.getCount());
@@ -75,17 +80,21 @@ public class Tri extends Lemopemodv2ModElements.ModElement {
 
 	public static class Message {
 		private final int fenetre;
+		private final boolean joueur;
 
-		public Message(int fenetre) {
+		public Message(int fenetre, boolean joueur) {
 			this.fenetre = fenetre;
+			this.joueur = joueur;
 		}
 
 		public Message(PacketBuffer b) {
 			this.fenetre = b.readVarInt();
+			this.joueur = b.readBoolean();
 		}
 
 		public static void encode(Message m, PacketBuffer b) {
 			b.writeVarInt(m.fenetre);
+			b.writeBoolean(m.joueur);
 		}
 
 		public static void handle(Message m, Supplier<NetworkEvent.Context> ctx) {
@@ -95,12 +104,15 @@ public class Tri extends Lemopemodv2ModElements.ModElement {
 				if (p == null || p.isSpectator())
 					return;
 				Container ouvert = p.openContainer;
-				if (ouvert.windowId != m.fenetre || !triable(ouvert) || !ouvert.canInteractWith(p))
+				if (ouvert.windowId != m.fenetre || !m.joueur && !triable(ouvert) || !ouvert.canInteractWith(p))
 					return;
-				List<Slot> cases = ouvert.inventorySlots.stream().filter(s -> !(s.inventory instanceof PlayerInventory)).collect(Collectors.toList());
-				int reserve = ouvert instanceof SacMenu ? ((SacMenu) ouvert).reserve : 0;
-				trier(cases.subList(0, reserve));
-				trier(cases.subList(reserve, cases.size()));
+				// l'inventaire du joueur : les trois lignes, jamais la barre rapide (0 a 8), l'armure ni la main gauche
+				List<Slot> cases = ouvert.inventorySlots.stream().filter(s -> s.inventory instanceof PlayerInventory
+						? m.joueur && s.getSlotIndex() >= 9 && s.getSlotIndex() < 36
+						: !m.joueur).collect(Collectors.toList());
+				int reserve = !m.joueur && ouvert instanceof SacMenu ? ((SacMenu) ouvert).reserve : 0;
+				trier(cases.subList(0, reserve), p.world);
+				trier(cases.subList(reserve, cases.size()), p.world);
 				ouvert.detectAndSendChanges();
 			});
 			c.setPacketHandled(true);
