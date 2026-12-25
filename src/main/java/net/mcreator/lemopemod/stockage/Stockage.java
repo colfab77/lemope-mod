@@ -52,7 +52,7 @@ import io.netty.buffer.Unpooled;
 
 /**
  * Le stockage maison (plan du 7 decembre) : tiroirs (1, 2, 4 cases, couleur du bois), ameliorations, controleur,
- * coffres de cuivre / fer / or / mithril, kits d'amelioration, coffre de guilde, garde-manger, bouton « Trier ».
+ * coffres de cuivre / fer / or / mithril, kits d'amelioration, coffre de guilde, garde-manger, tri au clic molette.
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Stockage extends Lemopemodv2ModElements.ModElement {

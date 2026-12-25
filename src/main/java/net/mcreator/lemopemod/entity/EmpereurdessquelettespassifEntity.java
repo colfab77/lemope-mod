@@ -232,7 +232,11 @@ public class EmpereurdessquelettespassifEntity extends Lemopemodv2ModElements.Mo
 			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
 			// la fenetre de commerce (la procedure ci-dessous recoit l'Empereur et non le joueur : elle ne peut pas l'ouvrir)
 			if (sourceentity instanceof ServerPlayerEntity) {
-				if (net.mcreator.lemopemod.procedures.EmpereurColere.rancune(sourceentity)) {
+				if (net.mcreator.lemopemod.tortue.SaufConduit.aMontrer(sourceentity)) {
+					// il porte le sceau de la reine des tortues : l'Empereur lui parle avant de commercer
+					net.mcreator.lemopemod.quete.QuetesServeur.parler((ServerPlayerEntity) sourceentity, this);
+				} else if (net.mcreator.lemopemod.procedures.EmpereurColere.rancune(sourceentity)
+						&& !net.mcreator.lemopemod.tortue.SaufConduit.racheter(sourceentity)) {
 					net.mcreator.lemopemod.procedures.EmpereurColere.refuser(sourceentity);
 				} else {
 					net.mcreator.lemopemod.invocation.ConseilsEmpereur.donner(sourceentity);

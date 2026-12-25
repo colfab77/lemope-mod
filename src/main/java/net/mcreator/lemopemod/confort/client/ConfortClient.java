@@ -12,6 +12,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.inventory.container.Slot;
 import net.minecraft.inventory.container.Container;
@@ -21,7 +22,7 @@ import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.gui.screen.inventory.InventoryScreen;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.audio.SimpleSound;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.ui.client.LemopeScreen;
@@ -81,31 +82,68 @@ public final class ConfortClient {
 				return;
 			ContainerScreen<?> g = (ContainerScreen<?>) e.getGui();
 			Container c = g.getContainer();
-			if (g instanceof InventoryScreen) {
-				// sous la case de resultat de la petite grille, la seule place libre
-				e.addWidget(new Bouton(g, 133, 47, 36, "Trier", "Trier ton inventaire (pas la barre rapide)", c, true));
+			boolean coffre = Tri.triable(c);
+			if (!coffre && !(g instanceof InventoryScreen))
+				return;
+			int[] r = reperes(c);
+			if (r == null)
+				return;
+			if (!coffre) {
+				bouton(e, g, PlaceBoutons.INVENTAIRE, r, true);
 				return;
 			}
-			if (!Tri.triable(c))
-				return;
-			int droite = 0, haut = Integer.MAX_VALUE, bord = 0, premier = Integer.MAX_VALUE;
-			for (Slot s : c.inventorySlots)
-				if (s.inventory instanceof PlayerInventory) {
-					droite = Math.max(droite, s.xPos + 17);
-					haut = Math.min(haut, s.yPos);
-				} else {
-					bord = Math.max(bord, s.xPos + 17);
-					premier = Math.min(premier, s.yPos);
-				}
-			if (haut == Integer.MAX_VALUE || premier == Integer.MAX_VALUE)
-				return;
-			// au-dessus de l'inventaire du joueur, a droite : un bouton pour ce qui est au-dessus, un pour ce qui est en dessous
-			e.addWidget(new Bouton(g, droite - 83, haut - 13, 41, "Trier ↑", "Trier le coffre", c, false));
-			e.addWidget(new Bouton(g, droite - 41, haut - 13, 41, "Trier ↓", "Trier ton inventaire (pas la barre rapide)", c, true));
+			bouton(e, g, PlaceBoutons.COFFRE, r, false);
+			bouton(e, g, PlaceBoutons.SAC, r, true);
 			String ecrit = recherche != null && recherche.fenetre == g ? recherche.getText() : ""; // la fenetre du jeu a change de taille
-			recherche = new Recherche(g, bord - 68, premier - 13);
+			recherche = null;
+			if (!PlaceBoutons.CHERCHER.visible())
+				return;
+			int[] p = PlaceBoutons.CHERCHER.place(PlaceBoutons.CHERCHER.origine(r[0], r[1], r[2], r[3]), g.getXSize(), g.getYSize());
+			recherche = new Recherche(g, p[0], p[1]);
 			recherche.setText(ecrit);
 			e.addWidget(recherche);
+		}
+
+		private static void bouton(GuiScreenEvent.InitGuiEvent.Post e, ContainerScreen<?> g, PlaceBoutons b, int[] r, boolean joueur) {
+			if (b.visible()) {
+				int[] p = b.place(b.origine(r[0], r[1], r[2], r[3]), g.getXSize(), g.getYSize());
+				e.addWidget(new Bouton(g, p[0], p[1], b.nom, joueur));
+			}
+		}
+
+		/** Fin a droite et haut des cases du coffre, puis de l'inventaire du joueur ; null si l'un des deux manque. */
+		private static int[] reperes(Container c) {
+			int[] r = {0, Integer.MAX_VALUE, 0, Integer.MAX_VALUE};
+			for (Slot s : c.inventorySlots) {
+				if (s.inventory instanceof PlayerInventory && s.getSlotIndex() >= 36)
+					continue; // armure et main gauche
+				int i = s.inventory instanceof PlayerInventory ? 2 : 0;
+				r[i] = Math.max(r[i], s.xPos + 17);
+				r[i + 1] = Math.min(r[i + 1], s.yPos);
+			}
+			return r[1] == Integer.MAX_VALUE || r[3] == Integer.MAX_VALUE ? null : r;
+		}
+
+		/** Clic molette : trie le coffre ou l'inventaire, selon l'endroit vise. En creatif, sur un objet, Minecraft garde sa copie. */
+		@SubscribeEvent
+		public static void molette(GuiScreenEvent.MouseClickedEvent.Pre e) {
+			Minecraft mc = Minecraft.getInstance();
+			if (e.getButton() != 2 || !(e.getGui() instanceof ContainerScreen) || mc.player == null || !mc.player.inventory.getItemStack().isEmpty())
+				return;
+			ContainerScreen<?> g = (ContainerScreen<?>) e.getGui();
+			Container c = g.getContainer();
+			boolean coffre = Tri.triable(c);
+			double x = e.getMouseX() - g.getGuiLeft(), y = e.getMouseY() - g.getGuiTop();
+			if (!coffre && !(g instanceof InventoryScreen) || x < 0 || y < 0 || x >= g.getXSize() || y >= g.getYSize())
+				return;
+			if (mc.player.abilities.isCreativeMode)
+				for (Slot s : c.inventorySlots)
+					if (s.getHasStack() && x >= s.xPos - 1 && x < s.xPos + 17 && y >= s.yPos - 1 && y < s.yPos + 17)
+						return;
+			int[] r = reperes(c);
+			Tri.demander(c, !coffre || r != null && y >= r[3] - 13);
+			mc.getSoundHandler().play(SimpleSound.master(SoundEvents.UI_BUTTON_CLICK, 1));
+			e.setCanceled(true);
 		}
 
 		/** Pendant qu'on ecrit, les lettres vont a la recherche : E ne ferme pas le coffre, les chiffres ne deplacent rien. */
@@ -178,18 +216,27 @@ public final class ConfortClient {
 		}
 	}
 
-	/** Un petit bouton gris, dans le style des coffres de Minecraft, ou sombre dans les fenetres du mod. */
+	/** Le dessin du bouton de tri : trois traits de plus en plus courts, sans cadre tant qu'on ne le vise pas. */
+	static void icone(MatrixStack ms, int x, int y, boolean sombre, boolean vise) {
+		if (vise)
+			Screen.fill(ms, x, y, x + 9, y + 9, sombre ? 0xFF5A3E26 : 0xFFF0F0F0);
+		int c = vise ? sombre ? 0xFFFFE0A0 : 0xFF303030 : sombre ? 0xFF9A7A50 : 0xFF707070;
+		for (int i = 0; i < 3; i++)
+			Screen.fill(ms, x + 1, y + 1 + i * 3, x + 8 - i * 2, y + 2 + i * 3, c);
+	}
+
+	/** Le petit bouton de tri. */
 	@OnlyIn(Dist.CLIENT)
 	private static class Bouton extends Button {
 		private final ContainerScreen<?> fenetre;
 		private final int dx;
 		private final String aide;
 
-		Bouton(ContainerScreen<?> g, int dx, int dy, int w, String nom, String aide, Container c, boolean joueur) {
-			super(g.getGuiLeft() + dx, g.getGuiTop() + dy, w, 11, new StringTextComponent(nom), b -> Tri.demander(c, joueur));
+		Bouton(ContainerScreen<?> g, int dx, int dy, String nom, boolean joueur) {
+			super(g.getGuiLeft() + dx, g.getGuiTop() + dy, 9, 9, new StringTextComponent(nom), b -> Tri.demander(g.getContainer(), joueur));
 			this.fenetre = g;
 			this.dx = dx;
-			this.aide = aide;
+			this.aide = nom + " (ou clic molette)";
 		}
 
 		@Override
@@ -200,18 +247,7 @@ public final class ConfortClient {
 
 		@Override
 		public void renderButton(MatrixStack ms, int sx, int sy, float pt) {
-			FontRenderer f = Minecraft.getInstance().fontRenderer;
-			boolean vise = isHovered(), sombre = fenetre instanceof LemopeScreen;
-			fill(ms, x, y, x + width, y + height, vise ? 0xFFFFFFFF : sombre ? 0xFF7A5230 : 0xFF555555);
-			if (sombre)
-				fill(ms, x + 1, y + 1, x + width - 1, y + height - 1, vise ? 0xFF4A3220 : 0xFF2A1C12);
-			else {
-				fill(ms, x + 1, y + 1, x + width - 1, y + height - 1, 0xFFDDDDDD);
-				fill(ms, x + 2, y + 2, x + width - 1, y + height - 1, 0xFF8B8B8B);
-				fill(ms, x + 2, y + 2, x + width - 2, y + height - 2, vise ? 0xFFB4BEDC : 0xFFB6B6B6);
-			}
-			String t = getMessage().getString();
-			f.drawString(ms, t, x + (width - f.getStringWidth(t)) / 2f, y + 2, sombre ? 0xFFD8C4A0 : 0xFF303030);
+			icone(ms, x, y, fenetre instanceof LemopeScreen, isHovered());
 		}
 	}
 }
