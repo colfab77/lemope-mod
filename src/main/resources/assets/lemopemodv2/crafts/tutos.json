@@ -141,7 +141,7 @@
     ],
     [
      "alambic",
-     "Clique sur Distiller. Un petit bonus sort parfois."
+     "Il distille tout seul, en 10 secondes. Un petit bonus sort parfois."
     ]
    ]
   },
@@ -443,7 +443,7 @@
  "parcours": [
   {
    "titre": "Ouvrir la dimension",
-   "icone": "coopperingot",
+   "icone": "cle_arcanum",
    "resume": "Arcanum Mortem : les biomes, les peuples et les minerais du mod.",
    "etapes": [
     [
@@ -456,11 +456,11 @@
     ],
     [
      "cuivreblock",
-     "Mine du cuivre et fonds-le au four."
+     "Mine du cuivre, de l'étain et du fer, et fonds-les au four."
     ],
     [
-     "coopperingot",
-     "Clic droit en bas du cadre avec un lingot de cuivre."
+     "cle_arcanum",
+     "Forge la clé d'Arcanum (elle ne s'use pas), puis clic droit sur le cadre."
     ]
    ]
   },
