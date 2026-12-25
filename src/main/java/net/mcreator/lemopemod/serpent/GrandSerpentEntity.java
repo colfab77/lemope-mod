@@ -822,9 +822,13 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		float a = this.renderYawOffset * ((float) Math.PI / 180F);
 		// la selle depasse la boite du serpent : devant un mur, le cavalier recule au lieu d'entrer dans la pierre
 		double y = this.getPosY() + this.getMountedYOffset() + passager.getYOffset();
-		while (d > 0 && !this.world.hasNoCollisions(passager, passager.getSize(passager.getPose()).func_242285_a(this.getPosX() - MathHelper.sin(a) * d, y + 0.1,
-				this.getPosZ() + MathHelper.cos(a) * d)))
+		double r = passager.getWidth() / 2, h = passager.getHeight();
+		while (d > 0) {
+			double x = this.getPosX() - MathHelper.sin(a) * d, z = this.getPosZ() + MathHelper.cos(a) * d;
+			if (this.world.hasNoCollisions(passager, new AxisAlignedBB(x - r, y + 0.1, z - r, x + r, y + h, z + r)))
+				break;
 			d -= 0.4;
+		}
 		d = Math.max(0, d);
 		passager.setPosition(this.getPosX() - MathHelper.sin(a) * d, this.getPosY() + this.getMountedYOffset() + passager.getYOffset(), this.getPosZ() + MathHelper.cos(a) * d);
 	}

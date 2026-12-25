@@ -226,6 +226,14 @@ public final class EssaiVisuel {
 			log("essai visuel des objets pratiques");
 			return;
 		}
+		if ("sanctuaire".equals(liste)) {
+			// les Griffes d'Igrogne et l'Aiguillon de Beezdardar
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSanctuaire.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des armes du sanctuaire");
+			return;
+		}
 		if ("necro".equals(liste)) {
 			// la forge de nécromancie : ses formes, ses effets et son écran
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.sort.forge.client.EssaiNecro.class);
