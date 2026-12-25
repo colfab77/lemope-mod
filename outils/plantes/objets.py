@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Icones 16x16 des objets du clan des Piquants. Usage : python3 outils/plantes/objets.py (depuis la racine)."""
+"""Icones 16x16 des objets du clan des Piquants, et robe doree du cactus gardien. Usage : python3 outils/plantes/objets.py (depuis la racine)."""
+import colorsys
+import shutil
+
 from PIL import Image
 
 DEST = 'src/main/resources/assets/lemopemodv2/textures/items/%s.png'
@@ -41,6 +44,39 @@ dmdk............
 mdk.............
 dk..............
 """
+BOUTURE = """
+................
+.......kk.......
+......kjjk......
+.....kjbbjk.....
+......kjjk......
+.....nnvvnn.....
+.nn.nvbvvbvn....
+nvvnnvvvvvfn.nn.
+nvbnnvbvvbfnnvfn
+nvvvvvvvvvfnnvfn
+.nffnvbvvbfvvfn.
+..nnnvvvvvfffn..
+....nvbvvbfnn...
+....dmmmmmmd....
+.....dmmmmd.....
+......dddd......
+"""
+ROBE = 'src/main/resources/assets/lemopemodv2/textures/entities/texture_piquant_guerrier%s.png'
+
+
+def dorer():
+    """Le gardien est un guerrier dont les roses et les rouges (fleur, tissus) passent a l'or."""
+    im = Image.open(ROBE % '').convert('RGBA')
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            t, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+            if a and s > 0.3 and (t > 0.86 or t < 0.045):
+                px[x, y] = tuple(round(c * 255) for c in colorsys.hsv_to_rgb(0.125, min(1, s * 1.1), min(1, v * 1.08))) + (a,)
+    im.save(ROBE % '_gardien')
+    shutil.copy(ROBE % '_glow', ROBE % '_gardien_glow')
 
 
 def peindre(nom, dessin):
@@ -55,3 +91,5 @@ def peindre(nom, dessin):
 
 peindre('fleur_de_saguaro', FLEUR)
 peindre('lance_de_piquant', LANCE)
+peindre('bouture_de_piquant', BOUTURE)
+dorer()
