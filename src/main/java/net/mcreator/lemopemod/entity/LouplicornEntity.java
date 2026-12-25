@@ -131,6 +131,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 		public String animationprocedure = "empty";
 		private boolean swinging;
 		private long lastSwing;
+		private boolean faisaitJour;
 
 		public CustomEntity(FMLPlayMessages.SpawnEntity packet, World world) {
 			this(entity, world);
@@ -166,9 +167,11 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 				if (this.ticksExisted % 60 == 0 && this.getAttackTarget() == null)
 					this.heal(1);
 			}
+			boolean aube = !this.faisaitJour && this.world.isDaytime();
+			this.faisaitJour = this.world.isDaytime();
 			if (!this.world.isRemote() && this.getAttackTarget() instanceof PlayerEntity && this.getRevengeTarget() == null && !this.isTamed()
-					&& !this.deFenrir() && !this.isBeingRidden() && this.montrePoisson((PlayerEntity) this.getAttackTarget()))
-				this.setAttackTarget(null); // un poisson tendu le calme
+					&& !this.deFenrir() && !this.isBeingRidden() && (aube || this.montrePoisson((PlayerEntity) this.getAttackTarget())))
+				this.setAttackTarget(null); // le lever du jour ou un poisson tendu le calme
 		}
 
 		/** Appele par le hurlement de Fenrir : il se bat a ses cotes et ne s'apprivoise pas. */
@@ -182,14 +185,17 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			return this.isBreedingItem(p.getHeldItemMainhand()) || this.isBreedingItem(p.getHeldItemOffhand());
 		}
 
-		/** Sauvage, il attaque les joueurs a vue ; sauf celui qui lui tend un poisson, ou que son cavalier kobold respecte. */
+		/**
+		 * Sauvage, il attaque les joueurs la nuit, sauf celui qui lui tend un poisson.
+		 * Monte par un kobold, il suit l'humeur de son cavalier ; appele par Fenrir, il attaque toujours.
+		 */
 		private boolean chasse(LivingEntity e) {
 			if (this.isTamed() || !(e instanceof PlayerEntity) || this.world.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL)
 				return false;
 			for (Entity c : this.getPassengers())
 				if (c instanceof KoboldEntity)
 					return ((KoboldEntity) c).sauvage() && !KoboldEntity.porteLeCoeur(e);
-			return this.deFenrir() || !this.montrePoisson((PlayerEntity) e);
+			return this.deFenrir() || !this.world.isDaytime() && !this.montrePoisson((PlayerEntity) e);
 		}
 
 		/** Un cavalier kobold s'assied sur son dos. */

@@ -58,6 +58,8 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 	public static Item fleur;
 	/** La lance des guerriers : ses epines ralentissent la cible. Se repare avec du cactus. */
 	public static Item lance;
+	/** Donnee par le chamane a un frere des epines : elle devient un cactus gardien. */
+	public static Item bouture;
 	/** Sept lignes au plus : c'est la place dans la fenetre. */
 	public static List<Offre> OFFRES;
 
@@ -83,11 +85,14 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 				return avec.getItem() == Items.CACTUS;
 			}
 		}.setRegistryName("lance_de_piquant");
-		OFFRES = Arrays.asList(offre(Items.BONE_MEAL, 6, MIN, Items.CACTUS, 8), offre(Items.ROTTEN_FLESH, 16, MIN, Items.GOLD_NUGGET, 6),
+		bouture = new BoutureObjet();
+		OFFRES = Arrays.asList(offre(Items.ROTTEN_FLESH, 16, MIN, Items.GOLD_NUGGET, 6),
 				offre(Items.HONEY_BOTTLE, 1, MIN, fleur, 2), new Offre(Items.GOLD_INGOT, 3, 3, () -> potion(Potions.LONG_FIRE_RESISTANCE)),
-				offre(Items.EMERALD, 6, AMI, Items.SADDLE, 1), offre(Items.EMERALD, 12, AMI, lance, 1), offre(Items.DIAMOND, 1, FRERE, Items.GOLDEN_APPLE, 2));
+				offre(Items.EMERALD, 6, AMI, Items.SADDLE, 1), offre(Items.EMERALD, 12, AMI, lance, 1), offre(Items.DIAMOND, 1, FRERE, Items.GOLDEN_APPLE, 2),
+				offre(Items.DIAMOND, 4, FRERE, bouture, 1));
 		elements.items.add(() -> fleur);
 		elements.items.add(() -> lance);
+		elements.items.add(() -> bouture);
 		net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClanPiquants::ecran);
 	}
 
@@ -116,6 +121,16 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 		if (!titre(avant).equals(titre(apres)))
 			p.sendStatusMessage(new StringTextComponent((apres > avant ? TextFormatting.GREEN : TextFormatting.RED) + "Clan des Piquants : tu es maintenant « "
 					+ titre(apres) + " »."), false);
+	}
+
+	/** La premiere bouture est un cadeau du chamane, une seule fois par joueur ; les suivantes se troquent. */
+	public static void offrirBouture(ServerPlayerEntity p) {
+		if (amitie(p) < FRERE || donnees(p).getBoolean("PiquantsBouture"))
+			return;
+		donnees(p).putBoolean("PiquantsBouture", true);
+		ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(bouture));
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Le chamane : " + TextFormatting.WHITE
+				+ "« Frère, prends cette bouture. Plante-la chez toi, donne-lui de l'eau, et elle gardera ta maison. »"), false);
 	}
 
 	public static boolean ennemi(PlayerEntity p) {

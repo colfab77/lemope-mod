@@ -59,7 +59,7 @@ public class GrainefleureetoileLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurU
 		if (((world.getBlockState(new BlockPos(x, y, z))).getBlock() == Blocks.GRASS_BLOCK
 				|| (world.getBlockState(new BlockPos(x, y, z))).getBlock() == Blocks.DIRT)
 				&& ((world.getBlockState(new BlockPos(x, y + 1, z))).getBlock() == Blocks.AIR
-						|| (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock() == Blocks.VOID_AIR || true)) {
+						|| (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock() == Blocks.VOID_AIR)) {
 			if (!(new Object() {
 				public boolean checkGamemode(Entity _ent) {
 					if (_ent instanceof ServerPlayerEntity) {

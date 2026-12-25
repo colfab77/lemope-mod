@@ -12,7 +12,6 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraft.block.FarmlandBlock;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
 import net.minecraft.block.Block;
 
 import java.util.ArrayList;
@@ -34,13 +33,19 @@ public final class Cultures {
 	private Cultures() {
 	}
 
-	private static final Pattern PHASE = Pattern.compile("^(.*)phase_(\\d+)$");
+	private static final Pattern PHASE = Pattern.compile("^(.*)(?:phase|stage)_(\\d+)$");
 	/** nom de la plante -> blocs de ses phases, dans l'ordre. */
 	private static Map<String, List<Block>> familles;
 	/** graine (nom d'objet) -> premier bloc de la plante. */
 	private static final String[][] GRAINES = {{"rizseed", "rizphase_0"}, {"mandragoreseed", "mandragorephase_0"}, {"menthegraine", "menthephase_0"},
 			{"ortieseed", "ortiephase_0"}, {"chevrefeilleseed", "chevrefeillephase_0"}, {"fleuredeluneseed", "fleuredelunephase_0"},
-			{"grainefleureetoile", "fleureetoilephase_0"}, {"grainedefleurededragon", "platedudragonphase_0"}, {"grainepicenlie", "picenliphase_0"}};
+			{"grainefleureetoile", "fleureetoilephase_0"}, {"grainedefleurededragon", "platedudragonphase_0"}, {"grainepicenlie", "picenliphase_0"},
+			{"saladeseed", "saladestage_0"}, {"gingembre", "gingembrephase_0"}};
+
+	/** Le pissenlit s'ecrit « picenliphase_0 » puis « piceliphase_1 » et « piceliphase_2 » : c'est la meme plante. */
+	private static String plante(Matcher m) {
+		return "piceli".equals(m.group(1)) ? "picenli" : m.group(1);
+	}
 
 	private static Map<String, List<Block>> familles() {
 		if (familles == null) {
@@ -52,7 +57,7 @@ public final class Cultures {
 					continue;
 				Matcher mt = PHASE.matcher(id.getPath());
 				if (mt.matches())
-					tmp.computeIfAbsent(mt.group(1), k -> new HashMap<>()).put(Integer.parseInt(mt.group(2)), b);
+					tmp.computeIfAbsent(plante(mt), k -> new HashMap<>()).put(Integer.parseInt(mt.group(2)), b);
 			}
 			for (Map.Entry<String, Map<Integer, Block>> e : tmp.entrySet()) {
 				List<Integer> cles = new ArrayList<>(e.getValue().keySet());
@@ -72,7 +77,7 @@ public final class Cultures {
 		if (id == null)
 			return null;
 		Matcher mt = PHASE.matcher(id.getPath());
-		return mt.matches() ? familles().get(mt.group(1)) : null;
+		return mt.matches() ? familles().get(plante(mt)) : null;
 	}
 
 	/** Cette plante du mod est-elle une culture a phases ? */
@@ -95,7 +100,7 @@ public final class Cultures {
 
 	/** Plantes mures qu'on recolte en les cassant (les autres se recoltent par clic droit). */
 	private static final java.util.Set<String> RECOLTABLES = new java.util.HashSet<>(java.util.Arrays.asList("chevrefeillephase_2",
-			"fleuredelunephase_2", "gingembrephase_2", "mandragorephase_2", "menthephase_1", "ortiephase_2", "platedudragonphase_1", "rizphase_3"));
+			"fleuredelunephase_2", "gingembrephase_2", "mandragorephase_2", "menthephase_1", "ortiephase_2", "platedudragonphase_1", "rizphase_3", "saladestage_2", "piceliphase_2"));
 
 	public static boolean recoltable(BlockState s) {
 		ResourceLocation id = s.getBlock().getRegistryName();
@@ -123,9 +128,12 @@ public final class Cultures {
 
 	/** Appele a chaque tick aleatoire d'une plante : vrai quand elle a le droit d'avancer d'une phase. */
 	public static boolean pousse(IWorld w, BlockPos p) {
+		// du semis a la recolte : environ 14 minutes, quel que soit le nombre de phases (avant : de 3 a 14 minutes selon la plante)
 		BlockState sol = w.getBlockState(p.down());
-		boolean humide = sol.getBlock() == Blocks.FARMLAND && sol.get(FarmlandBlock.MOISTURE) > 0;
-		return w.getRandom().nextInt(humide ? 3 : 6) == 0;
+		boolean seche = sol.getBlock() instanceof FarmlandBlock && sol.get(FarmlandBlock.MOISTURE) == 0;
+		List<Block> l = famille(w.getBlockState(p).getBlock());
+		int etapes = l == null ? 2 : Math.max(1, l.size() - 1);
+		return w.getRandom().nextFloat() < 0.081f * etapes * (seche ? 0.55f : 1f);
 	}
 
 	/** La poudre d'os fait avancer une culture du mod d'une phase. */

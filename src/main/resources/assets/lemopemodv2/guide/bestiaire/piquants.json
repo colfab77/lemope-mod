@@ -35,6 +35,13 @@
       ],
       "mob": "colosse_saguaro",
       "taille": 0.7
+    },
+    {
+      "titre": "Cactus gardien",
+      "texte": [
+        "Né d'une bouture du chamane, il monte la garde autour de ta maison. Il ne frappe jamais son jardinier."
+      ],
+      "mob": "gardien_piquant"
     }
   ]
 }

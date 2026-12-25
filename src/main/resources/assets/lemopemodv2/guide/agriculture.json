@@ -51,6 +51,14 @@
       "craft": "tuteur"
     },
     {
+      "titre": "Toutes les graines",
+      "texte": [
+        "Blé, carotte, patate, betterave, salade, menthe, ortie, riz, mandragore...",
+        "",
+        "Sur un tuteur simple, elles gagnent aussi des qualités et se cueillent au clic droit."
+      ]
+    },
+    {
       "titre": "Le croisement",
       "texte": [
         "Mets un tuteur croisé entre deux plantes mûres. Une pousse finit par y naître.",
@@ -225,6 +233,14 @@
       ]
     },
     {
+      "titre": "Nourrir les bêtes",
+      "texte": [
+        "Poules : graines, riz, avoine, orge. Vaches et moutons : avoine, orge, navet, chou.",
+        "Cochons : légumes. Lapins : salade, chou, pissenlit.",
+        "Mouton verdoyant : salade, menthe, avoine, blé."
+      ]
+    },
+    {
       "titre": "Terreau fertile",
       "texte": "Terre + compost. À la houe : toujours humide, pousse 1,5 fois plus vite.",
       "craft": "terreau"
@@ -242,6 +258,17 @@
       "titre": "Ruche d'herboriste",
       "texte": "Mets une reine et un mâle : la colonie travaille. La fenêtre dit ce qui va ou pas.",
       "craft": "ruche_herboriste"
+    },
+    {
+      "titre": "Ruches et potager",
+      "texte": [
+        "Dans 5 blocs, la ruche fait pousser cultures et vergers, et aide les tuteurs croisés.",
+        "",
+        "Le pollen : clic droit sur une plante semée au tuteur, une qualité peut monter."
+      ],
+      "objets": [
+        "pollen_ruche"
+      ]
     },
     {
       "titre": "Une bonne ruche",
