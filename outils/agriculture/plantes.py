@@ -563,28 +563,47 @@ def menthe(s):
 
 
 def picenli(s):
-    """Pissenlit : rosette dentelee, fleur jaune, puis boule de graines blanche. 3 stades."""
+    """Pissenlit : rosette de feuilles dentelees, puis fleurs jaunes ebouriffees et un bouton, puis boules de graines a aigrettes. 3 stades."""
     t = toile()
-    V = ramp('#5aa53a')
-    tampon(t, 7, 15, 'dentelee', -1, V)
-    tampon(t, 9, 15, 'dentelee', 1, V)
+    V = ramp('#4f9a34', ecart=0.22)
+    F = ramp('#6aa84a')
+    # rosette : quatre feuilles couchees, en dents de lion
+    for pts in (((7, 15), (5, 13), (2, 12), (0, 13)), ((8, 15), (10, 13), (13, 12), (15, 13)), ((7, 15), (6, 13), (4, 10)), ((8, 15), (9, 13), (11, 10))):
+        l = t.ligne(pts, lambda i, n: V[1 if i < n / 3 else 2 if i < 2 * n / 3 else 3])
+        for k, (x, y) in enumerate(l[1:-1]):
+            if k % 2 == 0:
+                t.put(x, y + 1, V[1])
+            elif y - 1 > 8:
+                t.put(x, y - 1, V[3])
     if s == 0:
+        t.put(7, 13, V[3]); t.put(8, 12, V[4]); t.put(8, 13, V[2]); t.put(7, 14, V[2])
         return t
-    T = ramp('#7aa84a')
-    t.ligne([(8, 14), (8, 7)], T[2])
-    t.ligne([(5, 14), (4, 9)], T[2])
+    t.ligne([(8, 14), (8, 6)], lambda i, n: F[2 if i % 3 else 3])
+    t.ligne([(6, 14), (4, 9)], F[2])
     if s == 1:
-        j = ramp('#ffd02a', ecart=0.18)
-        for (x, y) in ((8, 5), (4, 7)):
-            t.forme(ellipse(x, y, 1.6, 1.6), j)
-            t.put(x, y, j[1])
+        J = ramp('#ffc81e', ecart=0.16)
+        for (x, y, r) in ((8, 4, 3), (4, 8, 2)):
+            t.forme(ellipse(x, y, r, r - 0.6), J)
+            for dx in range(-r, r + 1, 2):  # petales ebouriffes
+                t.put(x + dx, y - r + (abs(dx) + 1) // 2, J[4])
+                t.put(x + dx, y + r - 1 - abs(dx) // 2, J[1])
+            t.put(x, y, J[0]); t.put(x - 1, y, J[1]); t.put(x, y - 1, J[4])
+            t.put(x, y + r, F[1])
+        t.ligne([(10, 14), (12, 10)], F[2])  # un bouton encore ferme
+        t.forme([(12, 9), (12, 8), (13, 9)], F)
+        t.put(12, 7, J[3])
         return t
-    bl = ramp('#eef0e8', ecart=0.1)
-    for (x, y) in ((8, 4), (4, 7)):
-        pts = ellipse(x, y, 2.4, 2.4)
-        t.forme(pts, bl)
-        t.put(x, y, ramp('#b0a878')[2])
-    t.put(12, 3, bl[3]); t.put(13, 2, bl[4])
+    B = ramp('#e8ecec', ecart=0.12)
+    G = ramp('#8a7448')
+    for (x, y, r) in ((8, 4, 4), (4, 8, 3)):
+        for (a, b) in ellipse(x, y, r, r):
+            d = max(abs(a - x), abs(b - y))
+            if (a + b) % 2 == 0 or d < r - 1:  # aigrettes : le bord est en pointilles
+                t.put(a, b, B[4 if b < y else 3 if d else 2])
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1)):
+            t.put(x + dx, y + dy, G[2 if dx or dy else 1])
+    for (x, y) in ((13, 5), (15, 2)):  # deux graines qui s'envolent
+        t.put(x, y, B[4]); t.put(x - 1, y - 1, B[3]); t.put(x, y + 1, G[2])
     return t
 
 

@@ -57,13 +57,16 @@ public class GraineItem extends Item {
 
 	/** Seme la graine (sans la retirer de la pile). Vrai si la plante a ete posee. */
 	public static boolean planter(World w, BlockPos pos, Direction face, ItemStack graine) {
-		if (!(graine.getItem() instanceof GraineItem) || !peutPlanter(w, pos, face))
-			return false;
-		Espece e = ((GraineItem) graine.getItem()).espece;
-		if (e.bloc() == null)
+		Espece e = Espece.parGraine(graine.getItem());
+		if (e == null || e.bloc() == null || !peutPlanter(w, pos, face))
 			return false;
 		boolean tuteur = w.getBlockState(pos).getBlock() instanceof TuteurBlock;
 		BlockPos cible = tuteur ? pos : pos.up();
+		if (!tuteur && e.blocVanille() != null && Stats.de(graine).total() <= 3) { // graine ordinaire de Minecraft, a plat : sa culture normale
+			w.setBlockState(cible, e.blocVanille().getDefaultState(), 3);
+			w.playSound(null, cible, SoundEvents.ITEM_CROP_PLANT, SoundCategory.BLOCKS, 1f, 1f);
+			return true;
+		}
 		w.setBlockState(cible, e.bloc().getDefaultState().with(PlanteBlock.TUTEUR, tuteur), 3);
 		TileEntity te = w.getTileEntity(cible);
 		if (te instanceof PlanteTE) {
@@ -76,12 +79,16 @@ public class GraineItem extends Item {
 
 	@Override
 	public void addInformation(ItemStack stack, @Nullable World world, List<ITextComponent> tooltip, ITooltipFlag flag) {
+		qualites(stack, tooltip);
+		if (espece.palier > 1)
+			tooltip.add(new StringTextComponent(TextFormatting.LIGHT_PURPLE + (espece.palier == 3 ? "Plante rare (croisement)" : "Plante hybride (croisement)")));
+	}
+
+	public static void qualites(ItemStack stack, List<ITextComponent> tooltip) {
 		Stats st = Stats.de(stack);
 		tooltip.add(new StringTextComponent(TextFormatting.GREEN + "Vigueur " + barre(st.vigueur)));
 		tooltip.add(new StringTextComponent(TextFormatting.GOLD + "Récolte " + barre(st.recolte)));
 		tooltip.add(new StringTextComponent(TextFormatting.AQUA + "Résistance " + barre(st.resistance)));
-		if (espece.palier > 1)
-			tooltip.add(new StringTextComponent(TextFormatting.LIGHT_PURPLE + (espece.palier == 3 ? "Plante rare (croisement)" : "Plante hybride (croisement)")));
 	}
 
 	static String barre(int v) {

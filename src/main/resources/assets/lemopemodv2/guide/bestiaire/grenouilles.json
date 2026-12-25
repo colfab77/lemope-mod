@@ -39,19 +39,19 @@
     },
     {
       "titre": "Rempart",
-      "texte": [
-        "Bouclier devant, coquille derrière. Frappe-le de côté !",
-        "Ou juste après son coup d'ancre : sa garde est baissée."
-      ],
-      "mob": "grenouille_rempart"
+      "texte": "Bouclier devant, coquille derrière.",
+      "mob": "grenouille_rempart",
+      "faible": "frappe-le de côté, ou juste après son coup d'ancre : sa garde est baissée.",
+      "boite": 56
     },
     {
       "titre": "Chamane des Brumes",
       "texte": [
         "Sa brume verte empoisonne et ralentit : sors-en vite.",
-        "Il soigne les siens. Vise-le en premier !"
+        "Il soigne les siens."
       ],
-      "mob": "grenouille_chamane"
+      "mob": "grenouille_chamane",
+      "faible": "vise-le en premier."
     },
     {
       "titre": "Reine-Lune",

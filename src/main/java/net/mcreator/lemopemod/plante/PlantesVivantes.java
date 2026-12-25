@@ -36,6 +36,17 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<PlanteCarnivore> dionee = plante(Espece.DIONEE), nepenthes = plante(Espece.NEPENTHES), rossolis = plante(Espece.ROSSOLIS),
 			rafflesia = plante(Espece.RAFFLESIA);
 
+	/** Le cactus gardien : il ne nait que d'une bouture. */
+	public static final EntityType<GardienPiquant> gardien = gardien();
+
+	private static EntityType<GardienPiquant> gardien() {
+		EntityType<GardienPiquant> t = EntityType.Builder.<GardienPiquant>create(GardienPiquant::new, EntityClassification.CREATURE)
+				.setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).size(Rang.GARDIEN.largeur, Rang.GARDIEN.hauteur)
+				.build(Rang.GARDIEN.nom);
+		t.setRegistryName(Rang.GARDIEN.nom);
+		return t;
+	}
+
 	private static EntityType<CactusEntity> cactus(Rang r) {
 		EntityType<CactusEntity> t = EntityType.Builder.<CactusEntity>create((type, w) -> new CactusEntity(type, w, r), EntityClassification.CREATURE)
 				.setShouldReceiveVelocityUpdates(true).setTrackingRange(80).setUpdateInterval(3).size(r.largeur, r.hauteur).build(r.nom);
@@ -61,6 +72,7 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 		creature(colosse, 0x2C5C3E, 0xFAF0D6);
 		creature(guerrier, 0x5CAC6A, 0xF25C8E);
 		creature(chamane, 0x3E8070, 0xFF3C82);
+		creature(gardien, 0x5CAC6A, 0xFFD24A);
 		creature(dionee, 0x46A034, 0xCE2042);
 		creature(nepenthes, 0xDEA03C, 0x801C42);
 		creature(rossolis, 0xA0383C, 0x6EE8FF);
@@ -151,7 +163,7 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 20).createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, recul);
 		}
 
-		private static void cactus(EntityAttributeCreationEvent event, EntityType<CactusEntity> t, Rang r) {
+		private static void cactus(EntityAttributeCreationEvent event, EntityType<? extends CactusEntity> t, Rang r) {
 			event.put(t, base(r.vitesse, r.vie, r.armure, r.degats, r == Rang.COLOSSE ? 1 : 0.2).create());
 		}
 
@@ -164,6 +176,7 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 			cactus(event, colosse, Rang.COLOSSE);
 			cactus(event, guerrier, Rang.GUERRIER);
 			cactus(event, chamane, Rang.CHAMANE);
+			cactus(event, gardien, Rang.GARDIEN);
 			plante(event, dionee, Espece.DIONEE);
 			plante(event, nepenthes, Espece.NEPENTHES);
 			plante(event, rossolis, Espece.ROSSOLIS);

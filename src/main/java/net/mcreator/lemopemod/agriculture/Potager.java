@@ -248,7 +248,9 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 			return;
 		LootPool.Builder b = LootPool.builder().name("lemope_agriculture").rolls(RandomValueRange.of(0, 3));
 		for (Espece e : Espece.values())
-			if (e.palier == 1)
+			if (e.ancienne)
+				continue;
+			else if (e.palier == 1)
 				ajout(b, "graine_" + e.id, 10);
 			else
 				ajout(b, "graine_" + e.id, 2);

@@ -6,17 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lemopemodv2:gemdelafleurededragon",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "name": "lemopemodv2:grainedefleurededragon"
         }
       ]
     },
@@ -25,14 +15,29 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lemopemodv2:grainedefleurededragon",
-          "weight": 1,
+          "name": "lemopemodv2:grainedefleurededragon"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:gemdelafleurededragon",
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "min": 1,
-                "max": 2
+                "max": 2,
+                "type": "minecraft:uniform"
               }
             }
           ]

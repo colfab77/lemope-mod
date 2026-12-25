@@ -29,8 +29,12 @@ import net.minecraft.block.CropsBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 
+import net.mcreator.lemopemod.outils.Cultures;
+
 import javax.annotation.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -312,8 +316,12 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 			c.setDamage(c.getDamage() + 1);
 			inv.setStackInSlot(i, c.getDamage() >= c.getMaxDamage() ? ItemStack.EMPTY : c);
 		}
-		if (e.pollinise())
-			polliniser(r, e == Insecte.BOURDON ? 4 : 2);
+		if (e.pollinise()) {
+			polliniser(r, e == Insecte.BOURDON ? 8 : 5);
+			croiser(r);
+			if (r.nextFloat() < 0.15f * Math.min(2, f))
+				ranger(objet("pollen_ruche"));
+		}
 		if (e.pollinise() && r.nextFloat() < 0.08f)
 			essaimer(r);
 		// la reine vieillit
@@ -355,11 +363,35 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 		world.playSound(null, pos, SoundEvents.BLOCK_BEEHIVE_EXIT, SoundCategory.BLOCKS, 1f, 1f);
 	}
 
-	/** Les insectes font pousser les cultures voisines. */
+	/** Les insectes portent le pollen d'une plante a l'autre : un tuteur croise voisin a une chance de plus de donner une pousse. */
+	private void croiser(Random r) {
+		List<BlockPos> l = new ArrayList<>();
+		for (BlockPos p : BlockPos.getAllInBoxMutable(pos.add(-RAYON, -2, -RAYON), pos.add(RAYON, 2, RAYON))) {
+			BlockState s = world.getBlockState(p);
+			if (s.getBlock() instanceof TuteurBlock && s.get(TuteurBlock.CROISE))
+				l.add(p.toImmutable());
+		}
+		if (l.isEmpty() || r.nextFloat() > 0.6f)
+			return;
+		BlockPos p = l.get(r.nextInt(l.size()));
+		if (Croisements.essayer(world, p, r))
+			((ServerWorld) world).spawnParticle(ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5, p.getY() + 0.4, p.getZ() + 0.5, 10, 0.3, 0.2, 0.3, 0.02);
+	}
+
+	/** Les insectes font pousser les cultures voisines (celles de Minecraft et du mod) et les fruits des vergers. */
 	private void polliniser(Random r, int essais) {
 		for (int i = 0; i < essais; i++) {
 			BlockPos p = pos.add(r.nextInt(2 * RAYON + 1) - RAYON, r.nextInt(5) - 2, r.nextInt(2 * RAYON + 1) - RAYON);
 			BlockState s = world.getBlockState(p);
+			if (s.getBlock() instanceof FeuillesFruitierBlock && s.get(FeuillesFruitierBlock.FRUIT) < 3) {
+				world.setBlockState(p, s.with(FeuillesFruitierBlock.FRUIT, s.get(FeuillesFruitierBlock.FRUIT) + 1), 2);
+				continue;
+			}
+			if (Cultures.prochaine(s.getBlock()) != null) { // les plantes a phases du mod (menthe, ortie, riz...)
+				world.setBlockState(p, Cultures.prochaine(s.getBlock()).getDefaultState(), 3);
+				((ServerWorld) world).spawnParticle(ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0);
+				continue;
+			}
 			if (!(s.getBlock() instanceof IGrowable) || s.getBlock() instanceof RucheBlock)
 				continue;
 			boolean culture = s.getBlock() instanceof CropsBlock || s.getBlock() instanceof StemBlock || s.getBlock() instanceof SweetBerryBushBlock;

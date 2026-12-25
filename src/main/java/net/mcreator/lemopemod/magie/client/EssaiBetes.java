@@ -79,6 +79,10 @@ public final class EssaiBetes {
 			{1725, new String[]{}, "b29_yack_bluff1"},
 			{1740, new String[]{}, "b30_yack_bluff2"},
 			{1800, new String[]{}, "b31_yack_fuite"},
+			// un loup a corne sauvage devant un joueur en survie : le jour il l'ignore, la nuit il l'attaque
+			{1860, new String[]{VIDE, "gamemode survival @a", "time set 6000", "effect clear @a", "effect give @a minecraft:instant_health 1 9", place(0.5, 101, -1.5, 0, 5), "summon lemopemodv2:louplicorn 0.5 100 7 {Rotation:[180f,0f]}"}, null},
+			{1960, new String[]{}, "b32_loup_jour"},
+			{2010, new String[]{VIDE, "time set 18000", "effect give @a minecraft:night_vision 60 0 true", "summon lemopemodv2:louplicorn 0.5 100 7 {Rotation:[180f,0f]}"}, "b33_loup_nuit"},
 	};
 
 	@SubscribeEvent
@@ -106,7 +110,7 @@ public final class EssaiBetes {
 				EssaiVisuel.capture(mc, et[2] + "_a");
 			}
 		}
-		if (tic == 1860) {
+		if (tic == 2080) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

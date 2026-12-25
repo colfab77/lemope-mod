@@ -27,7 +27,7 @@
       "titre": "Le Faucheur",
       "texte": "Suivant du Chevalier Maudit.",
       "mob": "soldierknightfauchard",
-      "objets": [
+      "butin": [
         "fauchard",
         "armure_faucheur_helmet"
       ]
@@ -36,7 +36,7 @@
       "titre": "Le Briseur",
       "texte": "Suivant du Chevalier Maudit.",
       "mob": "soldierknighthammer",
-      "objets": [
+      "butin": [
         "knighthammerdroned",
         "armure_briseur_helmet"
       ]
@@ -45,7 +45,7 @@
       "titre": "Le Porte-Serment",
       "texte": "Suivant du Chevalier Maudit.",
       "mob": "soldierknightsword",
-      "objets": [
+      "butin": [
         "knightsworddroned",
         "ecu_serment"
       ]

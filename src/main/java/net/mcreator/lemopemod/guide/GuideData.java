@@ -36,6 +36,8 @@ import com.google.gson.JsonArray;
  * En plus, dans le bestiaire : une page avec un "mob" ne se lit qu'une fois la creature decouverte ("aussi" : ses variantes),
  * et les pages "suite" se devoilent avec elle. "lieu" (chapitre ou page) : l'indice montre avant. "cache" (chapitre ou page) : rien ne
  * se voit avant la rencontre (creatures qui n'apparaissent pas encore toutes seules). "index" : la liste des creatures du chapitre.
+ * Seulement apres une premiere victoire : "faible" (le point faible), "gain" (le butin, en phrase), "butin" (en objets), et toute la page si
+ * elle est marquee "victoire". Une creature qu'on ne combat pas n'a rien de tout ca : sa fiche s'ouvre d'un coup.
  */
 @OnlyIn(Dist.CLIENT)
 public class GuideData {
@@ -73,7 +75,8 @@ public class GuideData {
 		public boolean sommaire;
 		/** Bestiaire : les creatures qui devoilent la page (vide : toujours lisible), la suite d'une fiche, l'indice, la liste du chapitre. */
 		public List<String> cles = new ArrayList<>();
-		public boolean suite, cache, index;
+		public boolean suite, cache, index, victoire;
+		public String faible, gain;
 		public String lieu;
 	}
 
@@ -165,7 +168,8 @@ public class GuideData {
 		String lieu = null;
 		for (Page p : c.pages) {
 			if (p.suite) {
-				p.cles = cles;
+				// "aussi" sur une suite : d'autres creatures l'ouvrent
+				p.cles.addAll(0, cles);
 				p.cache = cache;
 				p.lieu = lieu;
 			} else if (p.mob != null) {
@@ -316,6 +320,9 @@ public class GuideData {
 			p.index = vrai(po, "index");
 			p.suite = vrai(po, "suite");
 			p.cache = vrai(po, "cache");
+			p.victoire = vrai(po, "victoire");
+			p.faible = texte(po, "faible");
+			p.gain = texte(po, "gain");
 			p.lieu = texte(po, "lieu");
 			if (po.has("aussi"))
 				for (JsonElement x : po.getAsJsonArray("aussi"))

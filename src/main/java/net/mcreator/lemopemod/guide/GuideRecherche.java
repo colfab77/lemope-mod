@@ -35,20 +35,23 @@ class GuideRecherche {
 			GuideData.Chapitre ch = data.chapitres.get(c);
 			for (int n = 0; n < ch.pages.size(); n++) {
 				GuideData.Page p = ch.pages.get(n);
-				if (!DecouvertesClient.connue(p))
+				boolean vaincue = DecouvertesClient.vaincue(p);
+				if (!DecouvertesClient.connue(p) || p.victoire && !vaincue)
 					continue;
 				Fiche f = new Fiche();
 				f.chapitre = c;
 				f.page = n;
 				f.titre = p.titre != null ? p.titre : ch.titre;
-				f.texte = simple((p.texte == null ? "" : p.texte) + " " + (p.apres == null ? "" : p.apres));
+				f.texte = simple((p.texte == null ? "" : p.texte) + " " + (p.apres == null ? "" : p.apres)
+						+ " " + (p.faible == null || !vaincue ? "" : p.faible) + " " + (p.gain == null || !vaincue ? "" : p.gain));
 				objet(f, p.craft);
 				for (String o : p.ancres)
 					objet(f, o);
 				for (String o : p.objets)
 					objet(f, o);
-				for (GuideData.Butin b : p.butin)
-					objet(f, b.objet);
+				if (vaincue)
+					for (GuideData.Butin b : p.butin)
+						objet(f, b.objet);
 				for (List<String> l : p.recettes)
 					for (String o : l)
 						if (!o.equals("->"))

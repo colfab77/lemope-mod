@@ -225,8 +225,8 @@ public final class Puissance {
 		ResourceLocation id = i.getRegistryName();
 		if (id != null && "lemopemodv2".equals(id.getNamespace())) {
 			String n = id.getPath();
-			if (n.startsWith("armure_oricron"))
-				return Etape.DESERT.rang() + 0.5;
+			if (n.startsWith("armure_oricron")) // materiau legendaire de la fin du jeu
+				return Etape.SOMMET.rang();
 			if (n.startsWith("givrelithearmure"))
 				return Etape.NEIGE.rang() + 0.5;
 			if (n.startsWith("armureroidessquelette") || n.startsWith("armureguerriernecomancien"))

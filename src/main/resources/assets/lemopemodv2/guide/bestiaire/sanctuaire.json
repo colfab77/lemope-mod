@@ -12,7 +12,7 @@
     },
     {
       "titre": "Mouton verdoyant",
-      "texte": "La proie favorite de l'Igrogne. Tonds-le pour sa laine d'herbe.",
+      "texte": "La proie favorite de l'Igrogne. Tonds-le pour sa laine d'herbe. Salade, menthe, avoine, blé ou pissenlit : deux adultes nourris font un petit.",
       "mob": "mouton_verdoyant",
       "aussi": [
         "moutonverdoyant_tondu"
@@ -28,11 +28,13 @@
     },
     {
       "titre": "Beezdardar",
-      "texte": "L'autre super-prédateur. Son dard ne pardonne pas : on en fait une épée.",
+      "texte": "L'autre super-prédateur. Son dard ne pardonne pas.",
       "mob": "beezdardar",
       "butin": [
         "dard_beezdardar"
-      ]
+      ],
+      "gain": "on fait une épée de son dard.",
+      "boite": 56
     },
     {
       "titre": "ChompChomp",

@@ -20,27 +20,21 @@
     },
     {
       "titre": "Prêtresse du Soleil",
-      "texte": [
-        "Vivante. Ses boules de feu brûlent, sa lumière soigne les siens.",
-        "Vise-la en premier !"
-      ],
-      "mob": "egypte_pretresse"
+      "texte": "Vivante. Ses boules de feu brûlent, sa lumière soigne les siens.",
+      "mob": "egypte_pretresse",
+      "faible": "vise-la en premier."
     },
     {
       "titre": "Soldat momie",
-      "texte": [
-        "Mort. Il attaque à vue, en petite troupe.",
-        "Comme tous les morts, il craint le feu."
-      ],
-      "mob": "egypte_soldat"
+      "texte": "Mort. Il attaque à vue, en petite troupe.",
+      "mob": "egypte_soldat",
+      "faible": "comme tous les morts, il craint le feu."
     },
     {
       "titre": "Gardien du Tombeau",
-      "texte": [
-        "Mort. Son sarcophage arrête presque tout : passe derrière,",
-        "ou frappe pendant qu'il attaque."
-      ],
-      "mob": "egypte_gardien"
+      "texte": "Mort. Son sarcophage arrête presque tout.",
+      "mob": "egypte_gardien",
+      "faible": "passe derrière, ou frappe pendant qu'il attaque."
     },
     {
       "titre": "Hiérophante des Âmes",

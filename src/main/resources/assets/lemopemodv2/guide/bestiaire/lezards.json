@@ -45,11 +45,9 @@
     },
     {
       "titre": "Prêtre du Soleil",
-      "texte": [
-        "Son rayon brûle, sa lumière soigne les siens.",
-        "Vise-le en premier !"
-      ],
-      "mob": "lezard_pretre"
+      "texte": "Son rayon brûle, sa lumière soigne les siens.",
+      "mob": "lezard_pretre",
+      "faible": "vise-le en premier."
     },
     {
       "titre": "Empereur-Serpent",
@@ -78,18 +76,21 @@
       "titre": "Hydre du Marais",
       "texte": [
         "Boss rare du Lac de la Désolation.",
-        "Ses blessures se referment : seul le feu l'en empêche (10 s)."
+        "Ses blessures se referment."
       ],
-      "mob": "hydre_du_marais"
+      "mob": "hydre_du_marais",
+      "faible": "seul le feu l'empêche de se soigner (10 s).",
+      "boite": 56
     },
     {
       "titre": "Combattre l'hydre",
       "texte": [
-        "Trois morsures de suite, puis une pause : frappe là.",
+        "Trois morsures de suite, puis une pause.",
         "Souffle d'acide : passe sur le côté.",
         "Derrière elle : gare à la queue !"
       ],
-      "suite": true
+      "suite": true,
+      "faible": "frappe pendant la pause, après trois morsures."
     }
   ]
 }
