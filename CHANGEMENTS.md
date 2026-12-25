@@ -2526,3 +2526,17 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **L'étain revient dans l'Overworld**, à côté du cuivre, et reste dans la dimension. Le bronze se fait donc de nouveau avant le portail.
 - **Refonte** : un outil, une arme ou une pièce d'armure en bronze, même usé, donne 1 **pépite de bronze** au four ou au haut fourneau
   (comme le fer de Minecraft). 9 pépites = 1 lingot. L'armure de dame de cuivre rend 1 lingot de cuivre.
+
+## Tortues : villages vivants, nouvelles quêtes et lotus (25 décembre)
+
+- **Plus de blocage** : quand un habitant d'un village tortue meurt, un autre arrive (un toutes les 5 minutes environ, la Reine d'abord), aussi dans
+  les mondes déjà commencés. Une quête de tortue n'est plus perdue si son donneur meurt : une autre tortue du même métier la termine.
+- **La Reine** ne peut plus être achevée par un monstre, seulement par un joueur. Les tortues se soignent seules hors combat.
+- **Les tortues rentrent chez elles** : elles ne partent plus se promener dans la Valse Macabre.
+- **Trois nouveaux habitants** : la jardinière, la chamane et la bergère.
+- **21 nouvelles quêtes**, dont 12 qui reviennent. Les dialogues parlent de la plaine en fleurs, plus de plage. La Reine demande des Tribulons au lieu
+  des Glacies ; les Glacies ne viennent que bien plus tard, après la Valse Macabre.
+- **Dague des tortues** : les sacrifices sont gardés après la mort. À 100, elle devient La Reine des Os (compteur à l'écran).
+- **Fleurs** : la poudre d'os fait pousser une fleur identique à côté ; sur l'herbe du Sanctuaire, des fleurs au hasard. Le lotus s'étend seul près de l'eau.
+- **Lotus** : nouveau modèle en 3D et nouvelle icône. **Salade** acceptée en offrande (2 points).
+- **Dromaxe** apprivoisé et sellé chez la Reine : 6 pièces de la Reine, rang Gardien.

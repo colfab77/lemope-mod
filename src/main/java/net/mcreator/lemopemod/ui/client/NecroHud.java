@@ -82,7 +82,7 @@ public final class NecroHud {
 			HudPlace.fin(ms);
 		}
 		if (p.getHeldItemMainhand().getItem() == DaguetortueItem.block && HudPlace.debut(ms, HudPlace.SACRIFICES, w, h)) {
-			String t = "Sacrifices : " + (int) v.sacrifice_lance;
+			String t = "Sacrifices : " + (int) v.sacrifice_lance + " / " + net.mcreator.lemopemod.procedures.ProceduresacrificelancesquelettiqueProcedure.SACRIFICES;
 			FontRenderer f = mc.fontRenderer;
 			f.drawStringWithShadow(ms, t, HudPlace.SACRIFICES.w / 2f - f.getStringWidth(t) / 2f, 0, 0xFFE07070);
 			HudPlace.fin(ms);

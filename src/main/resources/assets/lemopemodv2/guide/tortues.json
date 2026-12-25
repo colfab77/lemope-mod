@@ -7,7 +7,7 @@
     {
       "titre": "Sanctuaire Verdoyant",
       "texte": [
-        "Une jungle chaude et luxuriante.",
+        "Une grande plaine chaude, couverte de fleurs.",
         "",
         "La vie y suit une loi simple : manger ou être mangé. Et au milieu de tout ça vit un peuple fier, les tortues."
       ],
@@ -35,6 +35,26 @@
       "titre": "Leurs villages",
       "texte": "Palmiers, tambours, marché et labo.",
       "image": "lemopemodv2:textures/guide/village_tortue.png"
+    },
+    {
+      "titre": "Les habitants",
+      "texte": [
+        "Marchande, guerriers, jardinière, chamane, bergère, Géante et Reine : tous ont des quêtes.",
+        "",
+        "Un habitant est mort ? Un autre arrive au village en quelques minutes, si tu restes dans le coin. Ta quête n'est pas perdue."
+      ]
+    },
+    {
+      "titre": "Faire repousser les fleurs",
+      "texte": [
+        "Poudre d'os sur une fleur : une autre pareille pousse souvent à côté.",
+        "Sur l'herbe du Sanctuaire : des fleurs au hasard.",
+        "",
+        "Le lotus refuse la poudre d'os. Plante-le près de l'eau : il s'étend seul, lentement."
+      ],
+      "objets": [
+        "fleuredelotus"
+      ]
     },
     {
       "titre": "Le marché",
@@ -76,6 +96,10 @@
       ]
     },
     {
+      "titre": "Les petites offrandes",
+      "texte": "La salade marche aussi : 2 points pièce, soit 128 par pile. Une fleur rare vaut bien plus."
+    },
+    {
       "titre": "Tes rangs",
       "texte": [
         "La tablette montre ta progression.",
@@ -101,6 +125,10 @@
       ]
     },
     {
+      "titre": "Un dromaxe de la Reine",
+      "texte": "Au rang de Gardien (5 000), la Reine te vend un dromaxe apprivoisé et sellé, contre 6 pièces de la Reine."
+    },
+    {
       "titre": "Artisanat tortue",
       "texte": "Vases, poteries, tambours et lanternes.",
       "objets": [
@@ -108,6 +136,16 @@
         "vasetortuepetit",
         "poterietributtortuereine",
         "lanternbois",
+        "daguetortue"
+      ]
+    },
+    {
+      "titre": "La dague des tortues",
+      "texte": [
+        "Chaque sacrifice compte, même après ta mort.",
+        "À 100 sacrifices, elle devient §6La Reine des Os§r. Le compteur s'affiche à l'écran."
+      ],
+      "objets": [
         "daguetortue"
       ]
     },

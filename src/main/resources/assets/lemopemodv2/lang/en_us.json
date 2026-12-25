@@ -511,7 +511,7 @@
   "entity.lemopemodv2.chevaliersquelettique": "Chevalier Squelettique",
   "block.lemopemodv2.cerisier_leaves": "Cerisier Leaves",
   "item.lemopemodv2.sangtereitem": "Sangtereitem",
-  "block.lemopemodv2.fleuredelotus": "Fleure de lotus",
+  "block.lemopemodv2.fleuredelotus": "Fleur de lotus",
   "item.lemopemodv2.saladedeplantain": "Salade de plantain",
   "item.lemopemodv2.lamedoublefauxnecromancie": "Les Jumelles Trancheuses",
   "block.lemopemodv2.neigegele": "Neigegele",
@@ -1922,5 +1922,11 @@
   "subtitles.lemopemodv2.sonnette_serpent": "Une queue de serpent vibre",
   "item.lemopemodv2.masque_clairvoyance": "Masque de clairvoyance",
   "block.lemopemodv2.veilleuse_cuivre": "Veilleuse de cuivre",
-  "item.lemopemodv2.pepite_bronze": "Pépite de bronze"
+  "item.lemopemodv2.pepite_bronze": "Pépite de bronze",
+  "entity.lemopemodv2.tortue_jardiniere": "Tortue jardinière",
+  "item.lemopemodv2.tortue_jardiniere_spawn_egg": "Œuf d'apparition : Tortue jardinière",
+  "entity.lemopemodv2.tortue_chamane": "Tortue chamane",
+  "item.lemopemodv2.tortue_chamane_spawn_egg": "Œuf d'apparition : Tortue chamane",
+  "entity.lemopemodv2.tortue_bergere": "Tortue bergère",
+  "item.lemopemodv2.tortue_bergere_spawn_egg": "Œuf d'apparition : Tortue bergère"
 }

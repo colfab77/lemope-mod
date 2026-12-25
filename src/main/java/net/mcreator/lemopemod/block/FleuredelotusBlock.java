@@ -119,7 +119,7 @@ public class FleuredelotusBlock extends Lemopemodv2ModElements.ModElement {
 	public static class BlockCustomFlower extends FlowerBlock {
 		public BlockCustomFlower() {
 			super(Effects.SPEED, 100, Block.Properties.create(Material.PLANTS).doesNotBlockMovement().sound(SoundType.PLANT)
-					.hardnessAndResistance(0f, 0f).setLightLevel(s -> 0));
+					.hardnessAndResistance(0f, 0f).setLightLevel(s -> 0).tickRandomly());
 			setRegistryName("fleuredelotus");
 		}
 
@@ -134,6 +134,17 @@ public class FleuredelotusBlock extends Lemopemodv2ModElements.ModElement {
 			if (!dropsOriginal.isEmpty())
 				return dropsOriginal;
 			return Collections.singletonList(new ItemStack(this, 1));
+		}
+
+		@Override
+		public void randomTick(BlockState state, net.minecraft.world.server.ServerWorld world, BlockPos pos, Random random) {
+			net.mcreator.lemopemod.tortue.FleursSanctuaire.lotus(world, pos, random);
+		}
+
+		/** Ses feuilles couvrent tout le bloc : pas de decalage au hasard. */
+		@Override
+		public Block.OffsetType getOffsetType() {
+			return Block.OffsetType.NONE;
 		}
 
 		@Override

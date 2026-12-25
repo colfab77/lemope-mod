@@ -53,6 +53,8 @@ public final class TortueCommerce {
 	public static final class Offre {
 		public final IItemProvider prix, objet;
 		public final int nbPrix, nbObjet;
+		/** Rang minimum pour cette offre (en plus de celui de l'onglet), -1 = aucun. */
+		public int rang = -1;
 
 		Offre(int nbPrix, IItemProvider prix, int nbObjet, IItemProvider objet) {
 			this.prix = prix;
@@ -61,11 +63,24 @@ public final class TortueCommerce {
 			this.nbObjet = nbObjet;
 		}
 
+		Offre rang(int rang) {
+			this.rang = rang;
+			return this;
+		}
+
+		/** Le Dromaxe est livre vivant, apprivoise et selle (son oeuf ne sert que d'image). */
+		public boolean dromaxe() {
+			return objet.asItem() == DROMAXE.get();
+		}
+
 		public ItemStack objetStack() {
-			return new ItemStack(objet, nbObjet);
+			ItemStack s = new ItemStack(objet, nbObjet);
+			return dromaxe() ? s.setDisplayName(new StringTextComponent("Dromaxe apprivoisé et sellé")) : s;
 		}
 	}
 
+	private static final java.util.function.Supplier<Item> DROMAXE = () -> net.minecraftforge.registries.ForgeRegistries.ITEMS
+			.getValue(new net.minecraft.util.ResourceLocation("lemopemodv2", "dromaxe_spawn_egg"));
 	private static List<List<Offre>> offres;
 
 	private static Offre o(int nbPrix, IItemProvider prix, int nbObjet, IItemProvider objet) {
@@ -89,7 +104,8 @@ public final class TortueCommerce {
 							o(1, pr, 1, PoterietributtortuereineBlock.block), o(2, pr, 1, Statuewarriortortue1Block.block),
 							o(2, pr, 1, Statuewarriortortue2Block.block), o(2, pr, 3, TigedorfruitItem.block),
 							o(3, pr, 1, ElexirederesurectionItem.block), o(5, pr, 1, AmulettemananecromancienItem.block),
-							o(6, pr, 1, Items.CONDUIT), o(3, pr, 1, net.mcreator.lemopemod.item.BoussoleArenesItem.block)),
+							o(6, pr, 1, Items.CONDUIT), o(3, pr, 1, net.mcreator.lemopemod.item.BoussoleArenesItem.block),
+							o(6, pr, 1, DROMAXE.get()).rang(2)),
 					Arrays.asList( // Change
 							o(16, pt, 1, pr), o(1, pr, 12, pt), o(5, pt, 1, Items.EMERALD), o(1, Items.EMERALD, 4, pt),
 							o(3, pr, 1, PieceempereurdessquelettesItem.block)));
@@ -126,6 +142,23 @@ public final class TortueCommerce {
 		return ReputationTortue.rang(Lemopemodv2ModVariables.pv(p).nv_tortue) >= RANG_MIN[onglet];
 	}
 
+	public static boolean offrePermise(PlayerEntity p, int onglet, Offre o) {
+		return ReputationTortue.rang(Lemopemodv2ModVariables.pv(p).nv_tortue) >= Math.max(RANG_MIN[onglet], o.rang);
+	}
+
+	/** Un Dromaxe apprivoise et selle arrive a cote du joueur. */
+	private static boolean livrerDromaxe(ServerPlayerEntity player) {
+		net.minecraft.entity.Entity e = net.mcreator.lemopemod.entity.DromaxeEntity.entity.create(player.world);
+		if (!(e instanceof net.mcreator.lemopemod.rat.MontureTribu))
+			return false;
+		net.mcreator.lemopemod.rat.MontureTribu d = (net.mcreator.lemopemod.rat.MontureTribu) e;
+		d.setLocationAndAngles(player.getPosX(), player.getPosY(), player.getPosZ(), player.rotationYaw, 0);
+		d.onInitialSpawn(player.getServerWorld(), player.world.getDifficultyForLocation(player.getPosition()), net.minecraft.entity.SpawnReason.EVENT, null, null);
+		d.apprivoiser(player);
+		d.poserSelle(false);
+		return player.world.addEntity(d);
+	}
+
 	static void acheter(ServerPlayerEntity player, int boutique, int onglet, int index) {
 		if (boutique == MARCHAND && onglet != 0)
 			return;
@@ -137,6 +170,10 @@ public final class TortueCommerce {
 			return;
 		}
 		Offre offre = offres().get(onglet).get(index);
+		if (!offrePermise(player, onglet, offre)) {
+			player.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Il faut le rang « " + ReputationTortue.RANGS[offre.rang] + " »."), true);
+			return;
+		}
 		Item prix = offre.prix.asItem();
 		int n = prix(player, offre);
 		if (compter(player, prix) < n) {
@@ -144,8 +181,13 @@ public final class TortueCommerce {
 					TextFormatting.RED + "Il te manque de quoi payer : " + n + " × " + new ItemStack(prix).getDisplayName().getString()), false);
 			return;
 		}
+		if (offre.dromaxe()) {
+			if (!livrerDromaxe(player))
+				return;
+			player.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Ton Dromaxe t'attend, déjà sellé. Clic droit à main vide pour le monter."), false);
+		} else
+			ItemHandlerHelper.giveItemToPlayer(player, offre.objetStack());
 		retirer(player, prix, n);
-		ItemHandlerHelper.giveItemToPlayer(player, offre.objetStack());
 		player.container.detectAndSendChanges();
 		player.openContainer.detectAndSendChanges();
 		player.world.playSound(null, player.getPosX(), player.getPosY(), player.getPosZ(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL,
