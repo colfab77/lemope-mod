@@ -319,7 +319,7 @@ public final class OutilsItems {
 					te.markDirty();
 				}
 				if (((PlanteBlock) s.getBlock()).peutPousser(w, pos, s))
-					w.setBlockState(pos, s.with(PlanteBlock.AGE, s.get(PlanteBlock.AGE) + 1), 2);
+					w.setBlockState(pos, s.with(PlanteBlock.STADE, s.get(PlanteBlock.STADE) + 1), 2);
 				((ServerWorld) w).spawnParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0);
 				if (ctx.getPlayer() == null || !ctx.getPlayer().abilities.isCreativeMode)
 					ctx.getItem().shrink(1);

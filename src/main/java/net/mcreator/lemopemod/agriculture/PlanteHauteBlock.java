@@ -53,7 +53,7 @@ public class PlanteHauteBlock extends PlanteBlock {
 
 	@Override
 	public VoxelShape getShape(BlockState state, IBlockReader w, BlockPos pos, ISelectionContext ctx) {
-		return (haut(state) ? HAUT : BAS)[state.get(AGE)];
+		return (haut(state) ? HAUT : BAS)[state.get(STADE)];
 	}
 
 	@Override
@@ -72,15 +72,15 @@ public class PlanteHauteBlock extends PlanteBlock {
 		if (!haut(state))
 			return super.isValidPosition(state, w, pos);
 		BlockState bas = w.getBlockState(pos.down());
-		return bas.getBlock() == this && !haut(bas) && bas.get(AGE) >= 2;
+		return bas.getBlock() == this && !haut(bas) && bas.get(STADE) >= 2;
 	}
 
 	/** Pour passer au 3e stade il faut de la place au-dessus. */
 	@Override
 	public boolean peutPousser(IBlockReader w, BlockPos pos, BlockState state) {
-		if (haut(state) || state.get(AGE) >= 3)
+		if (haut(state) || state.get(STADE) >= 3)
 			return false;
-		if (state.get(AGE) == 1) {
+		if (state.get(STADE) == 1) {
 			BlockState dessus = w.getBlockState(pos.up());
 			return dessus.isAir() || dessus.getBlock() == this;
 		}
@@ -96,8 +96,8 @@ public class PlanteHauteBlock extends PlanteBlock {
 		BlockPos h = pos.up();
 		BlockState dessus = w.getBlockState(h);
 		boolean hautPresent = dessus.getBlock() == this && haut(dessus);
-		if (state.get(AGE) >= 2) {
-			BlockState voulu = getDefaultState().with(MOITIE, DoubleBlockHalf.UPPER).with(AGE, state.get(AGE));
+		if (state.get(STADE) >= 2) {
+			BlockState voulu = getDefaultState().with(MOITIE, DoubleBlockHalf.UPPER).with(STADE, state.get(STADE));
 			if ((hautPresent || dessus.isAir()) && dessus != voulu)
 				w.setBlockState(h, voulu, 3);
 		} else if (hautPresent)
@@ -109,7 +109,7 @@ public class PlanteHauteBlock extends PlanteBlock {
 		if (haut(state))
 			return;
 		// le haut a ete detruit (explosion...) : il repousse
-		if (state.get(AGE) >= 2 && w.isAirBlock(pos.up())) {
+		if (state.get(STADE) >= 2 && w.isAirBlock(pos.up())) {
 			onBlockAdded(state, w, pos, state, false);
 			return;
 		}
