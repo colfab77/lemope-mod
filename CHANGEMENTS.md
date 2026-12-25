@@ -2745,3 +2745,12 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   coup ou une chute, jusqu'à 5 cœurs. Le feu les brûle toutes. Accroupi + clic droit avec des cisailles : un bloc de laine par couche.
 - **Le faux mouton** : accroupi sans bouger 2 secondes, on ressemble à un mouton verdoyant et les monstres nous oublient, sauf les boss.
 - **Le berger** : les moutons verdoyants suivent celui qui porte la tenue. Complète, elle laisse de nouveau entendre les sons du jeu.
+
+## Un pouvoir pour chaque enfant du chef (25 décembre)
+
+- **Le choix** : à 25 d'amitié, un clic droit sur le Vieux Géant (ou le chamane) ouvre un écran avec les trois enfants. Tu choisis lequel tu emmènes ; les deux autres suivent par le troc. Fermer l'écran ne fait rien perdre.
+- Les joueurs qui avaient déjà reçu une bouture ont droit au choix, eux aussi.
+- **Dauphin de laine, soigneur** : rend un cœur toutes les 3 secondes aux joueurs, aux animaux apprivoisés et aux cactus. 160 PV au lieu de 120.
+- **Prince de lune, veilleur de nuit** : éclaire comme une torche la nuit et sous un toit, et les monstres n'apparaissent plus autour de son poste. Ses coups ralentissent.
+- **Infante de corail, jardinière** : les cultures poussent deux fois plus vite, la terre reste humide et ne se tasse plus sous les pas. Elle frappe à 18 au lieu de 12.
+- **Le pouvoir grandit avec eux** : rien pour une pousse, puis 4, 8 et 12 blocs.

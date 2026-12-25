@@ -10,6 +10,7 @@ import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.client.settings.PointOfView;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.ui.LemopeMenu;
 import net.mcreator.lemopemod.magie.client.EssaiVisuel;
 
 import java.util.List;
@@ -137,10 +138,16 @@ public final class EssaiPlantes {
 			fin += 50;
 		}
 		scene(PointOfView.FIRST_PERSON, "gamemode survival @a", "clear @a", mob("colosse_saguaro", 6.5, 0.5, "{NoAI:1b}"));
-		a(20, () -> joueur((p, c) -> {
+		a(10, () -> joueur((p, c) -> {
 			ClanPiquants.amitie(p, 50);
-			for (int i = 0; i < 2; i++) // la bouture n'est offerte qu'une fois
-				c.processInitialInteract(p, net.minecraft.util.Hand.MAIN_HAND);
+			c.processInitialInteract(p, net.minecraft.util.Hand.MAIN_HAND);
+		}));
+		film("choix", 40);
+		fin += 40;
+		a(20, () -> joueur((p, c) -> {
+			LemopeMenu menu = (LemopeMenu) p.openContainer;
+			menu.onButton(p, 0);
+			menu.onButton(p, 1); // un seul choix
 			EssaiVisuel.log("boutures recues " + ClanPiquants.compter(p, ClanPiquants.bouture));
 			c.remove();
 			net.minecraft.util.math.BlockPos sol = new net.minecraft.util.math.BlockPos(0, 99, 4);
@@ -171,6 +178,31 @@ public final class EssaiPlantes {
 					EssaiVisuel.log("cisailles : bouture " + s.getTag() + ", gardien parti " + !c.isAlive());
 		}));
 		fin += 160;
+		// les pouvoirs : soin, lueur dans la nuit, cultures
+		scene(PointOfView.FIRST_PERSON, mob("gardien_piquant", 0.5, 4.5, gardien(24000, Enfant.LAINE).replace("NoAI:1b,", "")));
+		a(10, () -> joueur((p, c) -> p.setHealth(4)));
+		a(150, () -> joueur((p, c) -> EssaiVisuel.log("soin : joueur a " + p.getHealth() + ", dauphin " + c.getMaxHealth() + " PV")));
+		fin += 155;
+		scene(PointOfView.FIRST_PERSON, "gamemode creative @a", "time set 18000", mob("gardien_piquant", 0.5, 5.5, gardien(24000, Enfant.LUNE).replace("NoAI:1b,", "")));
+		film("nuit_prince", 60);
+		a(62, () -> joueur((p, c) -> {
+			EssaiVisuel.log("lumiere au pied du prince " + p.world.getLightFor(net.minecraft.world.LightType.BLOCK, c.getPosition()));
+			c.remove();
+		}));
+		a(130, () -> joueurSeul(p -> EssaiVisuel.log("lumiere apres son depart " + p.world.getLightFor(net.minecraft.world.LightType.BLOCK, new net.minecraft.util.math.BlockPos(0, 100, 5)))));
+		fin += 135;
+		scene(PointOfView.FIRST_PERSON, "time set 6000", "gamerule randomTickSpeed 0", "fill -6 99 2 6 99 12 minecraft:farmland", "fill -6 100 2 6 100 12 minecraft:wheat",
+				mob("gardien_piquant", 0.5, 7.5, gardien(24000, Enfant.CORAIL)));
+		a(300, () -> joueurSeul(p -> {
+			int total = 0;
+			for (net.minecraft.util.math.BlockPos b : net.minecraft.util.math.BlockPos.getAllInBoxMutable(-6, 100, 2, 6, 100, 12))
+				total += p.world.getBlockState(b).getBlock() == net.minecraft.block.Blocks.WHEAT ? p.world.getBlockState(b).get(net.minecraft.block.CropsBlock.AGE) : 0;
+			EssaiVisuel.log("ble pousse de " + total + " etapes ; champ garde " + GardienPiquant.cultureGardee(p.world, new net.minecraft.util.math.BlockPos(3, 99, 5)) + ", loin "
+					+ GardienPiquant.cultureGardee(p.world, new net.minecraft.util.math.BlockPos(20, 99, 5)));
+		}));
+		film("champ_infante", 301);
+		a(305, () -> cmds("fill -6 100 2 6 100 12 minecraft:air", "fill -6 99 2 6 99 12 minecraft:grass_block"));
+		fin += 310;
 		// le troc du chamane donne ensuite le frere, puis la soeur
 		scene(PointOfView.FIRST_PERSON, "clear @a", "give @a minecraft:diamond 8", mob("piquant_chamane", 0.5, 4.5, "{NoAI:1b}"));
 		for (int k = 0; k < 2; k++) {
@@ -182,13 +214,18 @@ public final class EssaiPlantes {
 						EssaiVisuel.log("troc : " + s.getDisplayName().getString());
 			}));
 		}
-		a(90, () -> EssaiVisuel.capture(Minecraft.getInstance(), "90_troc"));
+		film("troc", 90);
 		a(95, () -> joueur((p, c) -> p.closeScreen()));
 		fin += 100;
 	}
 
 	private static String gardien(int croissance, Enfant enfant) {
 		return "{NoAI:1b,Rotation:[205f,0f],Croissance:" + croissance + ",Enfant:" + enfant.ordinal() + "}";
+	}
+
+	private static void joueurSeul(java.util.function.Consumer<ServerPlayerEntity> fait) {
+		IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+		s.execute(() -> fait.accept(s.getPlayerList().getPlayers().get(0)));
 	}
 
 	/** Sur le serveur, avec le joueur et le premier cactus trouve. */

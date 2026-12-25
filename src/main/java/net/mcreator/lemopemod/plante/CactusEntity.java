@@ -227,13 +227,19 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		return (float) this.rang.degats;
 	}
 
+	/** Un coup d'arme vient de porter. */
+	protected void touche(LivingEntity cible) {
+	}
+
 	private void porter() {
 		DamageSource source = DamageSource.causeMobDamage(this);
 		float degats = coup();
 		if (this.rang == Rang.GUERRIER || this.rang == Rang.GARDIEN) {
 			this.recharge = 12;
-			if (this.vise != null && this.vise.isAlive() && this.getDistanceSq(this.vise) < 9 && this.vise.attackEntityFrom(source, degats))
+			if (this.vise != null && this.vise.isAlive() && this.getDistanceSq(this.vise) < 9 && this.vise.attackEntityFrom(source, degats)) {
 				this.playSound(SoundEvents.ENTITY_PLAYER_ATTACK_STRONG, 1F, 1.2F);
+				touche(this.vise);
+			}
 			return;
 		}
 		boolean colosse = this.rang == Rang.COLOSSE;
@@ -394,11 +400,10 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		if (joueur instanceof ServerPlayerEntity) {
 			if (ClanPiquants.ennemi(joueur))
 				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Le clan des Piquants se méfie de toi. Offre-leur de l'eau."), true);
-			else if (this.rang == Rang.CHAMANE) {
-				ClanPiquants.offrirBouture((ServerPlayerEntity) joueur, false);
+			else if ((this.rang == Rang.CHAMANE || this.rang == Rang.COLOSSE) && ClanPiquants.attendEnfant(joueur))
+				ChoixEnfant.ouvrir((ServerPlayerEntity) joueur, this);
+			else if (this.rang == Rang.CHAMANE)
 				ClanPiquants.ouvrir((ServerPlayerEntity) joueur, this);
-			} else if (this.rang == Rang.COLOSSE && ClanPiquants.attendBouture(joueur))
-				ClanPiquants.offrirBouture((ServerPlayerEntity) joueur, true);
 			else
 				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Accroupi + clic droit pour lui parler. Le chamane fait du troc."), true);
 		}
