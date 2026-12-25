@@ -275,7 +275,7 @@ public class DragonBossIA {
 				}
 			}
 		}
-		if ((t > (phase2() ? 180 : 260) || dist > 28 || c.getPosY() - d.getPosY() > 6 || bloque >= 2) && actionT <= 0 && souffleT <= 0) {
+		if ((t > (phase2() ? 280 : 380) || dist > 28 || c.getPosY() - d.getPosY() > 6 || bloque >= 2) && actionT <= 0 && souffleT <= 0) {
 			bloque = 0;
 			changer(Etat.DECOLLE);
 		}
@@ -343,7 +343,7 @@ public class DragonBossIA {
 			if (recharge <= 0)
 				recharge = phase2() ? 50 : 70;
 		}
-		if (volDuree > (phase2() ? 420 : 320) && souffleT <= 0) {
+		if (volDuree > (phase2() ? 280 : 220) && souffleT <= 0) {
 			dejaCache = false;
 			LemopeBossMMO.notifAutour(d, 48, TITRE, "§dIl fond vers le sol !");
 			changer(Etat.ATTERRIT);

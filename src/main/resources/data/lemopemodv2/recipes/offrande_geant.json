@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OGO",
+    "PCP",
+    "OGO"
+  ],
+  "key": {
+    "O": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "P": {
+      "item": "lemopemodv2:pieceempereurdessquelettes"
+    },
+    "C": {
+      "item": "lemopemodv2:cranedecrystalnecromancien"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:offrande_geant",
+    "count": 1
+  }
+}

@@ -190,6 +190,15 @@
           "looting_multiplier": 0.02
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:cranedecrystalnecromancien"
+        }
+      ]
     }
   ]
 }

@@ -2550,3 +2550,12 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 ## Crash du maïs (25 décembre)
 - Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
+
+## Rappeler les seigneurs des morts (25 décembre)
+
+- **Trois offrandes** (Géant, Reine, Dragon squelette) : clic droit au sol, n'importe où à ciel ouvert, et le boss arrive après 5 secondes. Un seul de
+  chaque espèce à 128 blocs. Code : `invocation/Offrandes.java`, icônes : `outils/offrandes/fabriquer.py`.
+- **Géant squelette** : son arène a un autel qui demande 9 crânes de cristal, ce que rien n'expliquait, et seul l'Empereur les vendait. Ils se fabriquent
+  maintenant (4 sangtère et un crâne de squelette en donnent 3), le mage en laisse un, les chevaliers parfois (15 %), une page du bestiaire montre comment faire, et cliquer un crâne dit
+  combien il en manque.
+- **Dragon squelette** : il reste plus longtemps au sol (19 s au lieu de 13) et moins en l'air (11 s au lieu de 16). Sa vie et ses coups ne changent pas.
