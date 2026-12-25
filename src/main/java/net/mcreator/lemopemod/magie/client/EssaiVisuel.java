@@ -218,6 +218,14 @@ public final class EssaiVisuel {
 			log("essai visuel des objets pratiques");
 			return;
 		}
+		if ("apparitions".equals(liste)) {
+			// a quelle distance du joueur les monstres apparaissent
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.world.client.EssaiApparitions.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("mesure des apparitions");
+			return;
+		}
 		if ("sanctuaire".equals(liste)) {
 			// les Griffes d'Igrogne et l'Aiguillon de Beezdardar
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSanctuaire.class);

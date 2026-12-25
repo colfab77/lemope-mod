@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       sorts:
-        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « confort » pour la tombe, le tri et les portes doubles, « pratique » pour la clé du portail, l'alambic, la corde, les torches et les lits, « sanctuaire » pour les Griffes d'Igrogne et l'Aiguillon, « livres » pour le grimoire et les guides, « creatif » pour les onglets du menu créatif, « crafts » pour le guide des crafts, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « givrelithe » pour les armes, les outils et le minerai de givrelithe, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « ocean » pour le lagon, les sirenes et le kraken, « betes » pour les grandes betes, « fabuleux » pour le griffon, le loup-garou, le minotaure et la mimique, « lezards » pour le peuple des lézards et l'hydre, « egypte » pour le peuple d'Égypte et le sphinx-scorpion, « pandas » pour le peuple des pandas et le tigre blanc, « geants » pour les géants vikings et les trolls, « cultures » pour l'agriculture, les cocotiers et la mandragore, « plantes » pour les cactus et les plantes carnivores, « exsangues » pour les vampires Exsangues, « grenouilles » pour le peuple des grenouilles et la libellule, « gobelins » pour les gobelins, leur camp et leur forêt, « seigneurs » pour les seigneurs vampires, « corbeaux » pour les corbeaux pillards, « attaques » pour les coups d'un mob de chaque famille, « feuilles » pour le peuple des feuilles et les champignons"
+        description: "Sorts a essayer (separes par des virgules), vide = tous, « guilde » pour la Grande Guilde, « menus » pour les grands menus, « ecrans » pour les autres fenetres, « confort » pour la tombe, le tri et les portes doubles, « pratique » pour la clé du portail, l'alambic, la corde, les torches et les lits, « apparitions » pour mesurer où les monstres apparaissent (avec et sans le mod), « sanctuaire » pour les Griffes d'Igrogne et l'Aiguillon, « livres » pour le grimoire et les guides, « creatif » pour les onglets du menu créatif, « crafts » pour le guide des crafts, « necro » pour la forge de nécromancie, « noel » pour le clan de Noel, « chevaliers » pour les chevaliers corrompus, « givrelithe » pour les armes, les outils et le minerai de givrelithe, « dragons » pour les dragons a pattes et les serpents, « bestiaire » pour les betes, « ocean » pour le lagon, les sirenes et le kraken, « betes » pour les grandes betes, « fabuleux » pour le griffon, le loup-garou, le minotaure et la mimique, « lezards » pour le peuple des lézards et l'hydre, « egypte » pour le peuple d'Égypte et le sphinx-scorpion, « pandas » pour le peuple des pandas et le tigre blanc, « geants » pour les géants vikings et les trolls, « cultures » pour l'agriculture, les cocotiers et la mandragore, « plantes » pour les cactus et les plantes carnivores, « exsangues » pour les vampires Exsangues, « grenouilles » pour le peuple des grenouilles et la libellule, « gobelins » pour les gobelins, leur camp et leur forêt, « seigneurs » pour les seigneurs vampires, « corbeaux » pour les corbeaux pillards, « attaques » pour les coups d'un mob de chaque famille, « feuilles » pour le peuple des feuilles et les champignons"
         required: false
         default: ''
 
@@ -30,11 +30,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri > /dev/null
           pip install pillow > /dev/null
+      - name: Mesurer les apparitions dans Minecraft sans mod
+        if: ${{ github.event.inputs.sorts == 'apparitions' }}
+        run: bash outils/apparitions/vanilla.sh
       - name: Créer le monde avec un serveur
         run: |
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          printf 'online-mode=false\nlevel-seed=1\nlevel-type=flat\nspawn-protection=0\nview-distance=4\n' > run/server.properties
+          printf 'online-mode=false\nlevel-seed=1\nlevel-type=${{ github.event.inputs.sorts == 'apparitions' && 'default' || 'flat' }}\nspawn-protection=0\nview-distance=4\n' > run/server.properties
           (gradle runServer --no-daemon > serveur.log 2>&1 &)
           for i in $(seq 1 240); do grep -q 'Done (' serveur.log && break; grep -q 'BUILD FAILED' serveur.log && break; sleep 3; done
           grep -q 'Done (' serveur.log || { tail -80 serveur.log; exit 1; }
