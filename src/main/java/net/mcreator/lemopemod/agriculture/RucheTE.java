@@ -61,8 +61,10 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 		PLUIE("Abritées de la pluie", "Elles ne sortent pas sous la pluie. Un toit au-dessus de la ruche les protège."),
 		ENTREE("L'entrée est bouchée", "Laisse un bloc d'air devant la face de la ruche."),
 		FAIM("Pas assez de nourriture", "Plante plus de fleurs (ou de feuillages) de la bonne sorte dans un rayon de 5 blocs."),
-		PLEIN("Ruche pleine", "Récupère les produits."),
-		TRAVAIL("Au travail !", "La colonie butine et produit.");
+		PLEIN("Tout est plein", "Récupère les produits."),
+		TRAVAIL("Au travail !", "La colonie butine et produit."),
+		VA_INSECTARIUM("Il lui faut un insectarium", "Papillons, vers à soie et lucioles vivent dans un insectarium. Reprends-les et change-les de maison."),
+		VA_RUCHE("Il lui faut une ruche", "Les abeilles et les bourdons vivent dans une ruche d'herboriste.");
 
 		public final String nom, aide;
 
@@ -198,20 +200,39 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 			observer();
 		Etat e = evaluer();
 		etat = e.ordinal();
+		montrer();
 		if (e != Etat.TRAVAIL)
 			return;
 		progres += 20;
 		Random r = world.rand;
-		if (r.nextInt(3) == 0) {
+		if (!vitre() && r.nextInt(3) == 0) {
 			Direction face = getBlockState().get(RucheBlock.FACING);
 			BlockPos devant = pos.offset(face);
-			((ServerWorld) world).spawnParticle(InsecteItem.espece(inv.getStackInSlot(REINE)).type == Insecte.Type.LUCIOLE ? ParticleTypes.END_ROD
-					: ParticleTypes.FALLING_NECTAR, devant.getX() + 0.5, devant.getY() + 0.4, devant.getZ() + 0.5, 2, 0.4, 0.3, 0.4, 0.002);
+			((ServerWorld) world).spawnParticle(ParticleTypes.FALLING_NECTAR, devant.getX() + 0.5, devant.getY() + 0.4, devant.getZ() + 0.5, 2, 0.4, 0.3, 0.4, 0.002);
 		}
 		if (progres >= CYCLE) {
 			progres = 0;
 			cycle(r);
 		}
+	}
+
+	/** Est-ce l'insectarium (et pas la ruche) ? */
+	private boolean vitre() {
+		return getBlockState().getBlock() instanceof InsectariumBlock;
+	}
+
+	/** Les insectes de l'insectarium se voient derriere la vitre. */
+	private void montrer() {
+		BlockState s = getBlockState();
+		if (!(s.getBlock() instanceof InsectariumBlock))
+			return;
+		int h = InsectariumBlock.habitant(InsecteItem.espece(inv.getStackInSlot(REINE)));
+		if (s.get(InsectariumBlock.HABITANT) != h)
+			world.setBlockState(pos, s.with(InsectariumBlock.HABITANT, h), 3);
+	}
+
+	private void bruit(net.minecraft.util.SoundEvent ruche, float volume) {
+		world.playSound(null, pos, vitre() ? SoundEvents.BLOCK_GRASS_STEP : ruche, SoundCategory.BLOCKS, volume, 1f);
 	}
 
 	/** Regarde autour : fleurs, climat, ruches voisines. */
@@ -236,6 +257,8 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 		multiplicateur = 0;
 		if (e == null)
 			return Etat.PAS_REINE;
+		if (vitre() != (InsectariumBlock.habitant(e) > 0))
+			return vitre() ? Etat.VA_RUCHE : Etat.VA_INSECTARIUM;
 		if (!fecondee(reine)) {
 			ItemStack male = inv.getStackInSlot(MALE);
 			Insecte m = InsecteItem.espece(male);
@@ -248,7 +271,7 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 			male.shrink(1);
 			inv.setStackInSlot(MALE, male);
 			inv.setStackInSlot(REINE, reine);
-			world.playSound(null, pos, SoundEvents.BLOCK_BEEHIVE_WORK, SoundCategory.BLOCKS, 1f, 1f);
+			bruit(SoundEvents.BLOCK_BEEHIVE_WORK, 1f);
 		}
 		nourriture = e.nourriture(releve);
 		int tol = InsecteItem.tol(reine);
@@ -261,10 +284,10 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 			return Etat.NUIT;
 		if (e.activite == Insecte.Activite.NUIT && jour)
 			return Etat.JOUR;
-		if (world.isRaining() && world.isRainingAt(pos.up()) && !InsecteItem.pluie(reine))
+		if (!vitre() && world.isRaining() && world.isRainingAt(pos.up()) && !InsecteItem.pluie(reine))
 			return Etat.PLUIE;
 		BlockPos devant = pos.offset(getBlockState().get(RucheBlock.FACING));
-		if (!world.getBlockState(devant).getCollisionShape(world, devant).isEmpty())
+		if (!vitre() && !world.getBlockState(devant).getCollisionShape(world, devant).isEmpty())
 			return Etat.ENTREE;
 		if (nourriture < e.besoin)
 			return Etat.FAIM;
@@ -331,7 +354,7 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 		else
 			inv.setStackInSlot(REINE, reine);
 		majBloc();
-		world.playSound(null, pos, SoundEvents.BLOCK_BEEHIVE_WORK, SoundCategory.BLOCKS, 0.5f, 1f);
+		bruit(SoundEvents.BLOCK_BEEHIVE_WORK, 0.5f);
 	}
 
 	private static ItemStack objet(String id) {
@@ -356,11 +379,11 @@ public class RucheTE extends TileEntity implements ITickableTileEntity {
 			ranger(InsecteItem.enfant(Apiculture.male, r.nextBoolean() ? fille : Insecte.enfant(e, m, releve, r), reine, pere, r));
 		if (fille != e && fille != m)
 			for (PlayerEntity j : world.getEntitiesWithinAABB(PlayerEntity.class, new net.minecraft.util.math.AxisAlignedBB(pos).grow(24))) {
-				j.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Une nouvelle espèce est née dans la ruche : " + fille.nom + " !"),
+				j.sendStatusMessage(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Une nouvelle espèce est née : " + fille.nom + " !"),
 						false);
 				Herbier.decouvreInsecte(j, fille);
 			}
-		world.playSound(null, pos, SoundEvents.BLOCK_BEEHIVE_EXIT, SoundCategory.BLOCKS, 1f, 1f);
+		bruit(SoundEvents.BLOCK_BEEHIVE_EXIT, 1f);
 	}
 
 	/** Les insectes portent le pollen d'une plante a l'autre : un tuteur croise voisin a une chance de plus de donner une pousse. */

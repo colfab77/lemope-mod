@@ -26,6 +26,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.AbstractGui;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.plante.GardienPiquant;
 import net.mcreator.lemopemod.ui.client.Livre;
 import net.mcreator.lemopemod.ui.client.LemopeUI;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
@@ -1022,6 +1023,8 @@ public class GuideScreen extends Screen {
 			try {
 				EntityType<?> type = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(id));
 				Entity ent = type == null ? null : type.create(minecraft.world);
+				if (ent instanceof GardienPiquant)
+					((GardienPiquant) ent).enVitrine();
 				e = ent instanceof LivingEntity ? (LivingEntity) ent : null;
 			} catch (Throwable t) {
 				Lemopemodv2Mod.LOGGER.warn("Guide : impossible d'afficher " + id, t);

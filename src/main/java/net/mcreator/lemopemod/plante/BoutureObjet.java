@@ -23,11 +23,16 @@ import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 
 import java.util.List;
 
-/** La bouture de Piquant : plantee sur un sol, elle devient un cactus gardien. */
+/** La bouture de Piquant, un enfant du Vieux Geant (Enfant) : plantee sur un sol, elle devient un cactus gardien. */
 public class BoutureObjet extends Item {
 	public BoutureObjet() {
 		super(new Item.Properties().group(CreaturesItemGroup.tab).maxStackSize(16));
 		setRegistryName("bouture_de_piquant");
+	}
+
+	@Override
+	public String getTranslationKey(ItemStack s) {
+		return super.getTranslationKey(s) + "." + Enfant.de(s).id;
 	}
 
 	@Override
@@ -43,11 +48,11 @@ public class BoutureObjet extends Item {
 		ItemStack s = c.getItem();
 		GardienPiquant g = PlantesVivantes.gardien.create(monde);
 		g.setLocationAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, joueur.rotationYaw + 180, 0);
-		g.planter(joueur, s.hasTag() ? s.getTag().getInt("Croissance") : 0);
+		g.planter(joueur, s.hasTag() ? s.getTag().getInt("Croissance") : 0, Enfant.de(s));
 		monde.addEntity(g);
 		monde.playSound(null, p, SoundEvents.BLOCK_GRASS_PLACE, SoundCategory.NEUTRAL, 1F, 0.8F);
 		((ServerWorld) monde).spawnParticle(net.minecraft.particles.ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5, p.getY() + 0.4, p.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0);
-		joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Il prend racine. Donne-lui de l'eau pour qu'il grandisse."), true);
+		joueur.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + Enfant.de(s).il + " prend racine. Donne-lui de l'eau pour grandir."), true);
 		if (!joueur.abilities.isCreativeMode)
 			s.shrink(1);
 		return ActionResultType.CONSUME;
@@ -57,9 +62,9 @@ public class BoutureObjet extends Item {
 	@OnlyIn(Dist.CLIENT)
 	public void addInformation(ItemStack s, World monde, List<ITextComponent> lignes, ITooltipFlag drapeau) {
 		int c = s.hasTag() ? s.getTag().getInt("Croissance") : 0;
-		lignes.add(new StringTextComponent(TextFormatting.GRAY + "Plante-la chez toi, puis arrose-la :"));
-		lignes.add(new StringTextComponent(TextFormatting.GRAY + "elle devient un cactus gardien."));
+		lignes.add(new StringTextComponent(TextFormatting.GRAY + "Un enfant du Vieux Géant. Plante-le chez toi, arrose-le :"));
+		lignes.add(new StringTextComponent(TextFormatting.GRAY + "il gardera ta maison comme tu as gardé les siens."));
 		if (c > 0)
-			lignes.add(new StringTextComponent(TextFormatting.GREEN + "Déjà grandie à " + c * 100 / GardienPiquant.ADULTE + " %"));
+			lignes.add(new StringTextComponent(TextFormatting.GREEN + "A déjà grandi à " + c * 100 / GardienPiquant.ADULTE + " %"));
 	}
 }

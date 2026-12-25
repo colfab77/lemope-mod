@@ -2697,6 +2697,22 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   - **À collerette** : il gèle aussi l'eau et la lave. V : un blizzard tourne autour de lui et renvoie les projectiles à leur tireur.
 - Les pouvoirs de zone épargnent les animaux tranquilles et les peuples paisibles.
 
+## Insectarium (25 décembre)
+
+- **Nouveau bloc, l'insectarium** (5 verres, une fleur, 3 planches) : la maison vitrée des papillons, vers à soie et lucioles. On les voit derrière la
+  vitre, les lucioles éclairent, et la pluie ne les gêne pas.
+- **La ruche est réservée aux abeilles et aux bourdons.** Un papillon, un ver à soie ou une luciole déjà dans une ruche s'arrête de travailler mais n'est
+  pas perdu : la fenêtre dit de le changer de maison.
+
+## Les trois enfants du chef (25 décembre)
+
+- **Trois nouveaux cactus gardiens** remplacent le guerrier doré : le dauphin de laine, le prince de lune et l'infante de corail. Chacun change de modèle aux quatre âges : bouton fermé, première fleur, bijoux, puis couronne et arme d'adulte.
+- **L'histoire** : à 25 d'amitié, le Vieux Géant (ou le chamane en son nom) confie son fils aîné, le dauphin de laine, à celui qui a apporté l'eau. Le troc à 4 diamants donne ensuite le prince de lune, puis l'infante de corail.
+- **Chacun a son icône et son nom.** Coupé aux cisailles ou tué, il redonne sa propre bouture.
+- Ils sautillent quand on les arrose ou qu'on cueille leurs fleurs.
+- Les gardiens déjà plantés et les boutures déjà reçues deviennent des dauphins de laine.
+- Force, vie et garde ne changent pas. Modèles : `outils/plantes/heritiers.py`.
+
 
 ## Tortues : un métier pour la jardinière, la chamane et la bergère (25 décembre)
 
@@ -2722,6 +2738,12 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
   Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
 
+## Piles des aliments (25 décembre)
+
+- **Plats en bol, soupes, salades, café et potions de fleurs** : ils s'empilent tous par 16 (avant : 1, 5 ou 10). On en mange un, le bol vide revient
+  dans l'inventaire.
+- Graines, récoltes, fruits et baies de goji étaient déjà à 64. Deux piles d'âges différents restent séparées, à cause de la fraîcheur.
+
 ## Griffes d'Igrogne et nouvel Aiguillon (25 décembre)
 
 - **Griffes d'Igrogne** (4 crocs, 1 cuir, 1 racine de tige d'or) : au clic droit, un bond qui plaque la proie (6 secondes de repos). Une proie touchée
@@ -2731,3 +2753,22 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Arc d'os du Géant** : arme en volume (le crâne du Géant, deux côtes, une corde de sang) qui se tend vraiment et montre sa flèche.
 - Les Griffes et l'Aiguillon épargnent les tortues. Code : `tortue/ArmesSanctuaire.java`, modèles : `outils/butins_sanctuaire/armes.py`, essai : `sorts=sanctuaire`.
 - **Pièces de l'Empereur** aussi sur le T-Rex, la Reine et le Dragon.
+
+## Des objets plus solides (25 décembre)
+
+Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 ; une armure en netherite a un facteur de 37.
+- **Tortues** : dague 250 → 1 200 (il faut 100 sacrifices pour l'éveiller, elle pouvait casser avant), armes du sanctuaire 500 → 1 000.
+- **Valse Macabre** : épée squelettique 1 200 → 1 800, Charognarde 1 700 → 2 200, galop macabre 750 → 2 000,
+  Jumelles 2 000 → 2 600, Reine des Os 3 000 → 4 000, arc d'os 600 → 1 000.
+- **Chevaliers** : épée 500 → 1 800, fauchard 400 → 1 800, marteau 300 → 2 200, Parjure 1 800 → 3 000, écu 700 → 1 400.
+- **Givrelithe** 2 800 → 3 500, **oricron** 3 000 → 5 000, lance de piquant 700 → 1 200, faucille 250 → 500, filet 96 → 200, bronze 200 → 240.
+- **Armures** (facteur) : papillon 25 → 40, tête de dragon 30 → 50, os de base 40 → 45, Faucheur 26 → 45, Porte-Serment 30 → 50, Briseur 34 → 55,
+  Chevalier Maudit 40 → 65, givrelithe 80 → 150, oricron 80 → 200, bronze 11 → 14.
+
+## Tenue de berger en laine verdoyante (25 décembre)
+
+- **Trois nouvelles pièces** à porter avec le casque de laine : pèlerine, pantalon et bottes-sabots (laine verdoyante, cuir, cuivre). Elles protègent peu.
+- **La toison pousse** : 60 blocs de marche dans l'herbe donnent une couche (5 au plus), visible sur la tenue, avec des fleurs. Chaque couche absorbe un
+  coup ou une chute, jusqu'à 5 cœurs. Le feu les brûle toutes. Accroupi + clic droit avec des cisailles : un bloc de laine par couche.
+- **Le faux mouton** : accroupi sans bouger 2 secondes, on ressemble à un mouton verdoyant et les monstres nous oublient, sauf les boss.
+- **Le berger** : les moutons verdoyants suivent celui qui porte la tenue. Complète, elle laisse de nouveau entendre les sons du jeu.

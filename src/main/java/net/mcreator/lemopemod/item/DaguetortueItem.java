@@ -24,7 +24,7 @@ public class DaguetortueItem extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> new SwordItem(new IItemTier() {
 			public int getMaxUses() {
-				return 250;
+				return 1200;
 			}
 
 			public float getEfficiency() {

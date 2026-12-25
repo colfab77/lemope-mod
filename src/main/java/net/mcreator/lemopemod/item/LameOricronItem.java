@@ -26,7 +26,7 @@ public class LameOricronItem extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> new SwordItem(new IItemTier() {
 			public int getMaxUses() {
-				return 3000;
+				return 5000;
 			}
 
 			public float getEfficiency() {

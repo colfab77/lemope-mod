@@ -109,7 +109,7 @@ public class CasquelaineverdoyanteItem extends Lemopemodv2ModElements.ModElement
 			public void addInformation(ItemStack stack, @Nullable World world, List<ITextComponent> tooltip, ITooltipFlag flag) {
 				tooltip.add(new StringTextComponent(TextFormatting.GREEN + "Tissé dans la laine du Mouton verdoyant"));
 				tooltip.add(new StringTextComponent(TextFormatting.GRAY + "Protège du hurlement de la mandragore"));
-				tooltip.add(new StringTextComponent(TextFormatting.GRAY + "Étouffe tous les sons du jeu"));
+				tooltip.add(new StringTextComponent(TextFormatting.GRAY + "Étouffe tous les sons du jeu, sauf avec la tenue de berger"));
 			}
 		}.setRegistryName("casque_laine_verdoyante_helmet"));
 	}
@@ -127,7 +127,7 @@ public class CasquelaineverdoyanteItem extends Lemopemodv2ModElements.ModElement
 			if (event.getSound() == null || helmet == null)
 				return;
 			PlayerEntity joueur = Minecraft.getInstance().player;
-			if (joueur == null || !porte(joueur))
+			if (joueur == null || !porte(joueur) || net.mcreator.lemopemod.pratique.TenueLaine.complete(joueur)) // la tenue entiere laisse entendre
 				return;
 			SoundCategory c = event.getSound().getCategory();
 			if (c != SoundCategory.MASTER)

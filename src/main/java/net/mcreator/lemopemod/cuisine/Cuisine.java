@@ -33,7 +33,6 @@ import net.minecraft.tileentity.TileEntityType;
 import net.minecraft.potion.Effects;
 import net.minecraft.potion.EffectInstance;
 import net.minecraft.particles.ParticleTypes;
-import net.minecraft.item.SoupItem;
 import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
@@ -149,18 +148,18 @@ public class Cuisine extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> nom(new Info(p().food(f(2, 0.3f)), "Se répand tout seul si on ne le récolte pas"), "topinambour"));
 		elements.items.add(() -> nom(new Info(p(), "Rare : croisement radis + ail"), "racine_raifort"));
 		// --- plats
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(f(8, 0.8f))), "poelee_cepes"));
+		elements.items.add(() -> nom(new BolItem(p().food(f(8, 0.8f))), "poelee_cepes"));
 		elements.items.add(() -> nom(new Item(p().food(f(7, 0.7f))), "omelette_champignons"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(8).saturation(0.8f)
+		elements.items.add(() -> nom(new BolItem(p().food(new Food.Builder().hunger(8).saturation(0.8f)
 				.effect(() -> fx(Effects.SPEED, 90, 0), 1f).build())), "fricassee_girolles"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(9).saturation(0.9f)
+		elements.items.add(() -> nom(new BolItem(p().food(new Food.Builder().hunger(9).saturation(0.9f)
 				.effect(() -> fx(Effects.RESISTANCE, 90, 0), 1f).build())), "soupe_pied_mouton"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(10).saturation(1f)
+		elements.items.add(() -> nom(new BolItem(p().food(new Food.Builder().hunger(10).saturation(1f)
 				.effect(() -> fx(Effects.REGENERATION, 10, 0), 1f).build())), "morilles_creme"));
-		elements.items.add(() -> new PlatNoir(p().maxStackSize(1).food(f(6, 0.6f))));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(9).saturation(0.8f)
+		elements.items.add(() -> new PlatNoir(p().food(f(6, 0.6f))));
+		elements.items.add(() -> nom(new BolItem(p().food(new Food.Builder().hunger(9).saturation(0.8f)
 				.effect(() -> fx(Effects.RESISTANCE, 120, 0), 1f).effect(() -> fx(Effects.REGENERATION, 15, 0), 1f).build())), "soupe_hiver"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(f(7, 0.7f))), "puree_topinambour"));
+		elements.items.add(() -> nom(new BolItem(p().food(f(7, 0.7f))), "puree_topinambour"));
 		// --- fumoir (lot 2)
 		elements.blocks.add(() -> fumoir = new FumoirBlock());
 		elements.items.add(() -> nom(new BlockItem(fumoir, p()), "fumoir"));
@@ -274,7 +273,7 @@ public class Cuisine extends Lemopemodv2ModElements.ModElement {
 	}
 
 	/** Plat noir aux trompettes de la mort : rend du mana de necromancien. */
-	public static class PlatNoir extends SoupItem {
+	public static class PlatNoir extends BolItem {
 		public PlatNoir(Item.Properties p) {
 			super(p);
 			setRegistryName("plat_noir");

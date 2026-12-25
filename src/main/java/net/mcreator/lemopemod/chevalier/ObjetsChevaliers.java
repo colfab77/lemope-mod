@@ -65,10 +65,10 @@ public class ObjetsChevaliers extends Lemopemodv2ModElements.ModElement {
 
 	/** Les quatre armures. protection : bottes, jambieres, plastron, casque (l'ordre du jeu). */
 	public enum Armure implements IArmorMaterial {
-		FAUCHEUR("armure_faucheur", 26, new int[]{2, 5, 6, 3}, 1.0F, 0.0F, "Armure complète : rapidité"),
-		BRISEUR("armure_briseur", 34, new int[]{3, 6, 8, 3}, 2.0F, 0.1F, "Armure complète : force"),
-		PORTE_SERMENT("armure_porte_serment", 30, new int[]{3, 6, 7, 3}, 1.5F, 0.05F, "Armure complète : résistance"),
-		MAUDIT("armure_maudit", 40, new int[]{4, 7, 9, 4}, 3.0F, 0.1F, "Armure complète : force, et qui te frappe se flétrit");
+		FAUCHEUR("armure_faucheur", 45, new int[]{2, 5, 6, 3}, 1.0F, 0.0F, "Armure complète : rapidité"),
+		BRISEUR("armure_briseur", 55, new int[]{3, 6, 8, 3}, 2.0F, 0.1F, "Armure complète : force"),
+		PORTE_SERMENT("armure_porte_serment", 50, new int[]{3, 6, 7, 3}, 1.5F, 0.05F, "Armure complète : résistance"),
+		MAUDIT("armure_maudit", 65, new int[]{4, 7, 9, 4}, 3.0F, 0.1F, "Armure complète : force, et qui te frappe se flétrit");
 
 		private static final int[] USURE = {13, 15, 16, 11};
 		final String nom, pouvoir;
@@ -193,7 +193,7 @@ public class ObjetsChevaliers extends Lemopemodv2ModElements.ModElement {
 		private static final IItemTier LAME = new IItemTier() {
 			@Override
 			public int getMaxUses() {
-				return 1800;
+				return 3000;
 			}
 
 			@Override
@@ -243,7 +243,7 @@ public class ObjetsChevaliers extends Lemopemodv2ModElements.ModElement {
 
 	public static class Ecu extends ShieldItem {
 		Ecu() {
-			super(enPieces(new Item.Properties().maxDamage(700).group(EquipementItemGroup.tab)));
+			super(enPieces(new Item.Properties().maxDamage(1400).group(EquipementItemGroup.tab)));
 		}
 
 		@Override
