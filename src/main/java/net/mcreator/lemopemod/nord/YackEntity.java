@@ -98,7 +98,8 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 
 	@Override
 	public boolean isBreedingItem(ItemStack stack) {
-		return stack.getItem() == FleuredegivreBlock.block.asItem() || stack.getItem() == Items.WHEAT;
+		return stack.getItem() == FleuredegivreBlock.block.asItem() || stack.getItem() == Items.WHEAT
+				|| net.mcreator.lemopemod.agriculture.Nourriture.aime("yack", stack);
 	}
 
 	@Override

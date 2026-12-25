@@ -671,8 +671,16 @@ public class GuideScreen extends Screen {
 			pageInconnue(ms, p, x, y, bas, mx, my);
 			return;
 		}
+		// points faibles et butin : apres une premiere victoire
+		boolean vaincue = DecouvertesClient.vaincue(p);
+		if (p.victoire && !vaincue) {
+			texte(ms, "Cette page se remplira après ta première victoire.", x, y, bas);
+			return;
+		}
 		// la premiere page d'un chapitre commence par une grande lettre
 		y = p == c.pages.get(0) && lettrine(p.texte) ? texteLettrine(ms, p.texte, x, y, bas, c.couleur) : texte(ms, p.texte, x, y, bas);
+		y = secret(ms, "Point faible", p.faible, vaincue, x, y, bas);
+		y = secret(ms, "Butin", p.gain, vaincue, x, y, bas);
 		if (p.sommaire)
 			y = sommaire(ms, x, y, mx, my);
 		if (!p.sousmenu.isEmpty())
@@ -703,7 +711,7 @@ public class GuideScreen extends Screen {
 		if (!p.objets.isEmpty())
 			y = rangee(ms, p.objets, x, y + 2, mx, my);
 		if (!p.butin.isEmpty())
-			y = butin(ms, p.butin, x, y + 2, bas, mx, my);
+			y = vaincue ? butin(ms, p.butin, x, y + 2, bas, mx, my) : p.gain != null ? y : secret(ms, "Butin", "", false, x, y + 2, bas);
 		texte(ms, p.apres, x, y + 2, bas);
 	}
 
@@ -717,6 +725,16 @@ public class GuideScreen extends Screen {
 			y += 10;
 		}
 		return y + 3;
+	}
+
+	/** Bestiaire : une ligne qui ne se lit qu'apres avoir battu la creature. */
+	private int secret(MatrixStack ms, String nom, String t, boolean vaincue, int x, int y, int bas) {
+		if (t == null)
+			return y;
+		if (vaincue)
+			return texte(ms, "§l" + nom + "§r : " + t, x, y, bas);
+		Livre.texte(ms, font, nom + " : à découvrir en la battant.", x, y + 1, 0.75F, GRIS);
+		return y + 12;
 	}
 
 	private static boolean lettrine(String t) {

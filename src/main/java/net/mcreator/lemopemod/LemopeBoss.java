@@ -101,7 +101,7 @@ public class LemopeBoss {
 		BOSS.get("empereurdessquelettes").musique = "lemopemodv2:boss_empereur";
 		BOSS.get("grandyeti").musique = "lemopemodv2:boss_yeti";
 		BOSS.put("seigneur_maitre", new Boss("Le Maître", "Il régnait déjà avant Arkhangrad", null, "entity.wither.ambient"));
-		BOSS.get("papillongeantboss").musique = "music.nether.warped_forest";
+		BOSS.get("papillongeantboss").musique = "lemopemodv2:boss_papillon";
 	}
 
 	private static Boss boss(Entity e) {
@@ -190,7 +190,9 @@ public class LemopeBoss {
 			case "lemopemodv2:boss_empereur" :
 				return 2688;
 			case "lemopemodv2:boss_reine" :
-				return 2432;
+				return 2946;
+			case "lemopemodv2:boss_papillon" :
+				return 2960;
 			case "lemopemodv2:boss_bete" :
 				return 2344;
 			case "lemopemodv2:boss_yeti" :
@@ -208,8 +210,13 @@ public class LemopeBoss {
 			return;
 		long t = e.world.getGameTime();
 		long fin = e.getPersistentData().getLong("lemope_musique_fin");
-		if (t < fin)
+		if (t < fin) {
+			// la musique du biome ne doit pas se lancer par-dessus celle du combat
+			if (e.ticksExisted % 40 == 0)
+				for (ServerPlayerEntity p : joueursProches(e, 40))
+					p.connection.sendPacket(new SStopSoundPacket(null, SoundCategory.MUSIC));
 			return;
+		}
 		List<ServerPlayerEntity> proches = joueursProches(e, 40);
 		if (proches.isEmpty())
 			return;

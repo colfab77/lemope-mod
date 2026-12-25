@@ -94,10 +94,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"egypte_* sphinx_scorpion_spawn_egg taureau_celeste_spawn_egg hippodesable_spawn_egg vautour_spawn_egg nid_vautour_vide", //
 			"nid_vautour_plein", //
 			// clan des piquants
-			"piquant_* colosse_saguaro_spawn_egg fleur_de_saguaro lance_de_piquant", //
-			// oricron
-			"lame_oricron lame_oricron_ancien lanceoricron lanceoricron_ancien armure_oricron_helmet armure_oricron_chestplate", //
-			"armure_oricron_leggings armure_oricron_boots armure_oricron_2_*", //
+			"piquant_* colosse_saguaro_spawn_egg fleur_de_saguaro lance_de_piquant bouture_de_piquant gardien_piquant_spawn_egg", //
 			// blocs
 			"sableblanc gresblanc gres_dunes_taille* toile_tente_fennec* tapis_fennec*");
 	/** Les biomes de neige. */
@@ -176,7 +173,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"pillard_* fumecorbeau_spawn_egg plume_augure");
 	/** Arkhangrad et les Exsangues. */
 	public static final Onglet VAMPIRES = new Onglet("lemope_vampires", "medaillon_du_maitre", //
-			"vampire_* arkhangrad_* seigneur_* exsangue_* medaillon_du_maitre canne_epee pieu_premier_ne");
+			"arkhangrad_* seigneur_* exsangue_* medaillon_du_maitre canne_epee pieu_premier_ne");
 	/** Les dragons, leurs oeufs et leurs blocs. */
 	public static final Onglet DRAGONS = new Onglet("lemope_dragons", "icone_dragons", //
 			"batondragon dragon_*_spawn_egg tarasque_spawn_egg cocatrix_spawn_egg phenix_spawn_egg dragonnet_spawn_egg", //
@@ -237,7 +234,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// champignons
 			"cepe girolle morille pied_mouton trompette_mort faux_cepe champignon_profondeurs", //
 			// abeilles et papillons
-			"ruche_herboriste filet_insectes insecte_reine insecte_male cadre_* rayon_* cire_abeille gelee_royale ecaille_papillon cocon_soie poussiere_luciole");
+			"ruche_herboriste filet_insectes insecte_reine insecte_male cadre_* rayon_* cire_abeille gelee_royale ecaille_papillon cocon_soie poussiere_luciole pollen_ruche");
 	public static final Onglet CUISINE = new Onglet("lemope_cuisine", "pain_ail", //
 			// machines
 			"atelier_cuisine fumoir sechoir baratte chaudron_fromage moule_fromage etagere_affinage garde_manger alambic_herboriste chaudron_herboriste cuve_brassage tonneau_garde alambic_cuivre", //
@@ -262,7 +259,10 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"cuivreblock minerai_* *_brut saphir sombrelite soufre pyrocharbon ambrefeu aetherium", //
 			"coopperingot lingot_bronze pepite_bronze lingot_* bloc_etain bloc_argent bloc_platine bloc_mithril bloc_orichalque bloc_oricron bloc_* blockdecuivre", //
 			"epee_bronze pioche_bronze hache_bronze pelle_bronze houe_bronze casque_bronze plastron_bronze jambieres_bronze bottes_bronze", //
-			"cuivre_taille* gouttiere_cuivre lanterne_cuivre veilleuse_cuivre cloche_cuivre paratonnerre");
+			"cuivre_taille* gouttiere_cuivre lanterne_cuivre veilleuse_cuivre cloche_cuivre paratonnerre", //
+			// oricron : le materiau legendaire de la fin du jeu, il n'appartient a aucun biome
+			"lame_oricron lame_oricron_ancien lanceoricron lanceoricron_ancien armure_oricron_helmet armure_oricron_chestplate", //
+			"armure_oricron_leggings armure_oricron_boots armure_oricron_2_*");
 	public static final Onglet MAGIE = new Onglet("lemope_magie", "grimoire_arcanes", //
 			"grimoire_arcanes grimoire_feu grimoire_eau grimoire_terre grimoire_air grimoire_glace grimoire_foudre grimoire_plante grimoire_lumiere grimoire_obscur", //
 			"parchemin_ancien_* parchemin_* page_legendaire cristal_* essence_*", //

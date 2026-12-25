@@ -40,6 +40,8 @@ public class Herbier extends Item {
 	public static final Map<String, String> ICONES = new LinkedHashMap<>();
 	static {
 		for (Espece e : Espece.values()) {
+			if (e.ancienne)
+				continue;
 			PLANTES.add(e.nom);
 			OBJETS.put("graine_" + e.id, e.nom);
 			OBJETS.put(e.recolte, e.nom);
@@ -151,7 +153,7 @@ public class Herbier extends Item {
 	public static List<String> fiche(String plante) {
 		List<String> l = new ArrayList<>();
 		for (Espece e : Espece.values()) {
-			if (!e.nom.equals(plante))
+			if (e.ancienne || !e.nom.equals(plante))
 				continue;
 			l.add("§2Culture" + (e.haute ? " haute (2 blocs, tuteur)" : ""));
 			if (e.palier == 1)
@@ -180,7 +182,7 @@ public class Herbier extends Item {
 		String icone = ICONES.get(plante);
 		if (icone != null)
 			ajoutUsages(l, icone);
-		l.add("Se croise avec les nouvelles plantes (voir les croisements).");
+		l.add("Sème-la sur un tuteur : ses qualités s'améliorent et elle se croise.");
 		return l;
 	}
 

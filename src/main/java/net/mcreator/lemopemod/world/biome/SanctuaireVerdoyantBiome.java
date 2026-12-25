@@ -53,7 +53,7 @@ public class SanctuaireVerdoyantBiome extends Lemopemodv2ModElements.ModElement 
 		public void registerBiomes(RegistryEvent.Register<Biome> event) {
 			if (biome == null) {
 				BiomeAmbience effects = new BiomeAmbience.Builder().setFogColor(12638463).setWaterColor(-16724788).setWaterFogColor(329011)
-						.withSkyColor(7972607).withFoliageColor(-13369600).withGrassColor(-16724992).setMoodSound(new net.minecraft.world.biome.MoodSoundAmbience((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.cave")), 6000, 8, 2.0D)).setMusic(new net.minecraft.client.audio.BackgroundMusicSelector((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("music.creative")), 12000, 24000, false)).build();
+						.withSkyColor(7972607).withFoliageColor(-13369600).withGrassColor(-16724992).setMoodSound(new net.minecraft.world.biome.MoodSoundAmbience((net.minecraft.util.SoundEvent) ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.cave")), 6000, 8, 2.0D)).setMusic(net.mcreator.lemopemod.musique.MusiquesMod.biome("biome_sanctuaire_verdoyant")).build();
 				BiomeGenerationSettings.Builder biomeGenerationSettings = new BiomeGenerationSettings.Builder()
 						.withSurfaceBuilder(SurfaceBuilder.DEFAULT.func_242929_a(new SurfaceBuilderConfig(Blocks.GRASS_BLOCK.getDefaultState(),
 								Blocks.DIRT.getDefaultState(), Blocks.DIRT.getDefaultState())));

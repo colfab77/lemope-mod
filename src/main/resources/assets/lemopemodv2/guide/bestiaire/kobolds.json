@@ -22,8 +22,9 @@
     },
     {
       "titre": "Chaman du Givre",
-      "texte": "Ses éclats de givre blessent, et il soigne le clan. Vise-le en premier !",
-      "mob": "kobold_chaman"
+      "texte": "Ses éclats de givre blessent, et il soigne le clan.",
+      "mob": "kobold_chaman",
+      "faible": "vise-le en premier."
     },
     {
       "titre": "Maître-Crocs",

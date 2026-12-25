@@ -127,6 +127,51 @@ public final class EssaiPlantes {
 		}));
 		a(90, () -> joueur((p, c) -> EssaiVisuel.log("cactus calme : cible " + c.getAttackTarget() + ", amitie " + ClanPiquants.amitie(p))));
 		fin += 100;
+		// le gardien : ses quatre tailles, puis une bouture recue du chamane, plantee, arrosee, et un zombie
+		scene(PointOfView.FIRST_PERSON, mob("gardien_piquant", 3.5, 4.5, gardien(0)), mob("gardien_piquant", 1.7, 4.5, gardien(8000)),
+				mob("gardien_piquant", -0.3, 4.5, gardien(16000)), mob("gardien_piquant", -2.5, 4.5, gardien(24000)));
+		film("gardien_tailles", 45);
+		fin += 50;
+		scene(PointOfView.FIRST_PERSON, "gamemode survival @a", "clear @a", mob("piquant_chamane", 6.5, 0.5, "{NoAI:1b}"));
+		a(20, () -> joueur((p, c) -> {
+			ClanPiquants.amitie(p, 50);
+			for (int i = 0; i < 2; i++) // la bouture n'est offerte qu'une fois
+				c.processInitialInteract(p, net.minecraft.util.Hand.MAIN_HAND);
+			p.closeScreen();
+			EssaiVisuel.log("boutures recues " + ClanPiquants.compter(p, ClanPiquants.bouture));
+			c.remove();
+			net.minecraft.util.math.BlockPos sol = new net.minecraft.util.math.BlockPos(0, 99, 4);
+			p.getHeldItemMainhand().onItemUse(new net.minecraft.item.ItemUseContext(p, net.minecraft.util.Hand.MAIN_HAND, new net.minecraft.util.math.BlockRayTraceResult(
+					net.minecraft.util.math.vector.Vector3d.copyCentered(sol), net.minecraft.util.Direction.UP, sol, false)));
+		}));
+		a(30, () -> joueur((p, c) -> {
+			EssaiVisuel.log("plante : " + c.getType().getRegistryName() + " vie " + c.getMaxHealth() + ", largeur " + c.getWidth());
+			for (int i = 0; i < 4; i++) {
+				p.setHeldItem(net.minecraft.util.Hand.MAIN_HAND, new net.minecraft.item.ItemStack(net.minecraft.item.Items.WATER_BUCKET));
+				c.processInitialInteract(p, net.minecraft.util.Hand.MAIN_HAND);
+			}
+			p.inventory.clear();
+			EssaiVisuel.log("arrose : vie " + c.getHealth() + "/" + c.getMaxHealth() + ", largeur " + c.getWidth());
+			boolean blesse = c.attackEntityFrom(net.minecraft.util.DamageSource.causePlayerDamage(p), 5);
+			EssaiVisuel.log("son jardinier peut le blesser : " + blesse);
+		}));
+		a(32, () -> cmds("difficulty normal", mob("minecraft:husk", -3.5, 6.5, "{}"), mob("lemopemodv2:tortuewarrior_1passif", 4.5, 6.5, "{Tags:[\"paisible\"]}")));
+		film("gardien_combat", 45, 55, 65);
+		a(150, () -> joueur((p, c) -> {
+			EssaiVisuel.log("husks restants " + p.world.getEntitiesWithinAABB(net.minecraft.entity.monster.HuskEntity.class, p.getBoundingBox().grow(30)).size() + ", cible "
+					+ c.getAttackTarget() + ", tortues "
+					+ p.world.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, p.getBoundingBox().grow(30), e -> e.getTags().contains("paisible")).size());
+			p.setHeldItem(net.minecraft.util.Hand.MAIN_HAND, new net.minecraft.item.ItemStack(net.minecraft.item.Items.SHEARS));
+			c.processInitialInteract(p, net.minecraft.util.Hand.MAIN_HAND);
+			for (net.minecraft.item.ItemStack s : p.inventory.mainInventory)
+				if (s.getItem() == ClanPiquants.bouture)
+					EssaiVisuel.log("cisailles : bouture " + s.getTag() + ", gardien parti " + !c.isAlive());
+		}));
+		fin += 160;
+	}
+
+	private static String gardien(int croissance) {
+		return "{NoAI:1b,Rotation:[205f,0f],Croissance:" + croissance + "}";
 	}
 
 	/** Sur le serveur, avec le joueur et le premier cactus trouve. */
