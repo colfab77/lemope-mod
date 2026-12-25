@@ -1465,7 +1465,7 @@
   "aide.lemopemodv2.chaudron_fromage.3": "2. Verse le lait, ajoute la présure.",
   "aide.lemopemodv2.chaudron_fromage.4": "3. Main vide : 2 caillés, à mettre au moule.",
   "aide.lemopemodv2.alambic.1": "Le premier alambic.",
-  "aide.lemopemodv2.alambic.2": "Pose l'ingrédient et le récipient, puis allume.",
+  "aide.lemopemodv2.alambic.2": "Sur un feu, il distille tout seul : mets l'ingrédient et le récipient.",
   "aide.lemopemodv2.alambic.3": "Recettes : livre de cuisine, chapitre Machines.",
   "aide.lemopemodv2.baratte.1": "Clic droit avec un seau de lait,",
   "aide.lemopemodv2.baratte.2": "puis 5 clics droits main vide : de la crème.",
@@ -1922,5 +1922,10 @@
   "subtitles.lemopemodv2.sonnette_serpent": "Une queue de serpent vibre",
   "item.lemopemodv2.masque_clairvoyance": "Masque de clairvoyance",
   "block.lemopemodv2.veilleuse_cuivre": "Veilleuse de cuivre",
-  "item.lemopemodv2.pepite_bronze": "Pépite de bronze"
+  "item.lemopemodv2.pepite_bronze": "Pépite de bronze",
+  "item.lemopemodv2.cle_arcanum": "Clé d'Arcanum",
+  "item.lemopemodv2.corde_remontee": "Corde de remontée",
+  "item.lemopemodv2.poseur_torches": "Poseur de torches",
+  "block.lemopemodv2.lit_verdoyant": "Lit de laine verdoyante",
+  "block.lemopemodv2.lit_abominotouffe": "Lit d'Abominotouffe"
 }

@@ -422,10 +422,6 @@ def main(sortie):
         c = carte_armure(nom, 'protection totale %s  ·  %s' % (prot, obt), q, imgs)
         c.save(os.path.join(sortie, 'armure_%s.png' % fichier.replace('Item', '').lower()))
         cartes.append(c)
-    q, imgs = armure_vanilla(os.path.join(ASSETS, 'textures/models/armor/casque_laine_verdoyante_layer_1.png'))
-    c = carte_armure('Casque de laine verdoyante', 'protection 2  ·  recette', q, imgs)
-    c.save(os.path.join(sortie, 'armure_casquelaineverdoyante.png'))
-    cartes.append(c)
     for i in range(0, len(cartes), 6):
         grille(cartes[i:i + 6], 2, 'Armures actuelles (%d/%d)' % (i // 6 + 1, (len(cartes) + 5) // 6)).save(
             os.path.join(sortie, 'planche_armures_%d.png' % (i // 6 + 1)))

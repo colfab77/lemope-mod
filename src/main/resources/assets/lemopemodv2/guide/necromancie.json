@@ -604,11 +604,11 @@
       "texte": [
         "La dimension des morts.",
         "",
-        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit en bas avec un §6lingot de cuivre§r."
+        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit dessus avec la §6clé d'Arcanum§r."
       ],
       "objets": [
         "blockortie",
-        "coopperingot"
+        "cle_arcanum"
       ]
     },
     {
