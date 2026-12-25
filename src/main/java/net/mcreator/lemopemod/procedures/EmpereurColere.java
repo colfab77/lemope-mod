@@ -59,6 +59,11 @@ public final class EmpereurColere {
 		boss.setAttackTarget(p);
 	}
 
+	/** L'Empereur oublie sa colere contre ce joueur (le sceau de la reine des tortues). */
+	public static void pardonner(PlayerEntity p) {
+		persistant(p).remove(TAG);
+	}
+
 	/** Message quand l'Empereur refuse de commercer. */
 	public static void refuser(PlayerEntity p) {
 		long reste = (persistant(p).getLong(TAG) - p.world.getGameTime()) / 24000L + 1;

@@ -1,6 +1,8 @@
 {
  "_aide": "Textes du guide des crafts : où trouver ce qui ne se fabrique pas (obtenir), usages sans craft (utiliser), objets techniques hors de la liste (caches). Une clé peut contenir plusieurs objets séparés par des espaces, avec une étoile. Vérifier avec python3 outils/verifier_conseils.py.",
  "obtenir": {
+  "sauf_conduit": "La Reine des Tortues le confie, dans sa quête « Le sauf-conduit ». Il faut avoir abattu l'Igrogne et vu la Valse Macabre pour elle.",
+  "lettre_empereur": "L'Empereur des Squelettes la donne à qui lui montre le sauf-conduit de la Reine.",
   "epeesqueletiquelegendaire": "L'Empereur la vend, à prix d'or. On dit aussi qu'une petite dague sans valeur la cache...",
   "minerai_*": "Se mine à la pioche dans Arcanum Mortem, la dimension du mod. Le chapitre Minerais du guide dit où creuser et avec quelle pioche.",
   "cuivreblock": "Commun et peu profond, dans l'Overworld et dans Arcanum Mortem. Fonds-le au four pour faire des lingots.",

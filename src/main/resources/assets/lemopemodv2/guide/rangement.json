@@ -40,7 +40,7 @@
     },
     {
       "titre": "Coffres",
-      "texte": "Cuivre 36, fer 54, or 81, mithril 108 cases (résiste aux explosions). Bouton « Trier » dans chacun.",
+      "texte": "Cuivre 36, fer 54, or 81, mithril 108 cases (résiste aux explosions). Clic molette pour trier.",
       "objets": [
         "coffre_cuivre",
         "coffre_fer",

@@ -40,7 +40,7 @@ public class BoussoleArenesItem extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new ItemCustom());
 	}
 
-	private static String direction(BlockPos de, BlockPos vers) {
+	public static String direction(BlockPos de, BlockPos vers) {
 		double dx = vers.getX() - de.getX(), dz = vers.getZ() - de.getZ();
 		double a = Math.toDegrees(Math.atan2(dx, -dz));
 		String[] d = {"nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"};
@@ -52,7 +52,7 @@ public class BoussoleArenesItem extends Lemopemodv2ModElements.ModElement {
 	}
 
 	/** Le biome Valse macabre le plus proche : on cherche par anneaux de plus en plus grands (rapide si il est pres). */
-	private static BlockPos biomeProche(ServerWorld sw, BlockPos centre) {
+	public static BlockPos valseProche(ServerWorld sw, BlockPos centre) {
 		net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation("lemopemodv2", "valse_macabre");
 		final int pas = 48, max = 4000 / pas;
 		for (int r = 0; r <= max; r++) {
@@ -107,7 +107,7 @@ public class BoussoleArenesItem extends Lemopemodv2ModElements.ModElement {
 							+ " : inconnue pour l'instant. La boussole retient chaque arène dès qu'elle apparaît dans le monde ; essaie de suivre le biome Valse macabre (maj + clic droit)."),
 							false);
 			} else {
-				cible = biomeProche(sw, ici);
+				cible = valseProche(sw, ici);
 				if (cible == null)
 					p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Aucun biome Valse macabre trouvé à moins de 4000 blocs."), false);
 			}
