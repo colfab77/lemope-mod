@@ -1,7 +1,7 @@
 """Les deux armures d'oricron, refaites. LES COULEURS SONT CELLES DU PROPRIETAIRE, relevees sur ses anciennes textures :
 rouge brique, sable, taupe, ardoise, blanc bleute, emeraude, mauve. Pas de lave, pas de flammes, pas d'or vif (son choix).
 
-- 'croisee' : armure 1. Rouge et sable, deux grands ornements de heaume « a la chevalier teutonique », plumet.
+- 'croisee' : armure 1 (en jeu). Rouge et sable, deux grands ornements de heaume « a la chevalier teutonique », plumet.
 - 'garde'   : armure 2 (en jeu). Rouge et ardoise, haute crete en lame, longue criniere, cape.
 
 Reprend le moteur de outils/givrelithe_oricron/armure.py (boites ModelRenderer, atlas, miroir).

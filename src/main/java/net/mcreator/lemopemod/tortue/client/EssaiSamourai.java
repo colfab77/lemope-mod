@@ -117,6 +117,18 @@ public final class EssaiSamourai {
 		cmds(30, "fill -3 100 9 3 103 9 minecraft:stone", poser("minecraft:husk", "cache", "0.5 100 12.5", true));
 		vue(10, PointOfView.THIRD_PERSON_FRONT);
 		photo("04_cimier_ferme");
+		// --- la seve du lotus : soin, faim, et coups des morts reduits
+		serveur(130, p -> {
+			p.setHealth(8);
+			p.getFoodStats().setFoodLevel(10);
+		});
+		serveur(5, p -> verdict("la tenue soigne", p.getHealth() >= 9, p.getHealth()));
+		serveur(5, p -> verdict("la faim revient", p.getFoodStats().getFoodLevel() > 10, p.getFoodStats().getFoodLevel()));
+		serveur(5, p -> {
+			p.setHealth(20);
+			p.attackEntityFrom(DamageSource.causeMobDamage(mob(p, "cache")), 10);
+			verdict("un mort blesse moins", p.getHealth() < 20 && 20 - p.getHealth() < 3, 20 - p.getHealth());
+		});
 		cmds(5, "fill -3 100 9 3 103 9 minecraft:air");
 		// --- l'abri : un archer tire, un zombie attaque
 		neuf(null);
