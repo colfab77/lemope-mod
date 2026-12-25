@@ -63,6 +63,14 @@ public final class EssaiVisuel {
 			log("essai visuel des dragons");
 			return;
 		}
+		if ("serpents".equals(liste)) {
+			// les grands serpents montes : selle, place du cavalier, pouvoirs et capacites
+			MinecraftForge.EVENT_BUS.register(EssaiSerpents.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des serpents montes");
+			return;
+		}
 		if ("attaques".equals(liste)) {
 			// un mob de chaque famille frappe : l'animation d'attaque se voit-elle ?
 			MinecraftForge.EVENT_BUS.register(EssaiAttaques.class);
@@ -210,8 +218,9 @@ public final class EssaiVisuel {
 			log("essai visuel du confort");
 			return;
 		}
-		if ("pratique".equals(liste)) {
+		if ("pratique".equals(liste) || "tenue".equals(liste)) {
 			// la cle du portail, l'alambic, la corde, les torches, les lits et le casque de laine
+			net.mcreator.lemopemod.pratique.client.EssaiPratique.tenue = "tenue".equals(liste);
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.pratique.client.EssaiPratique.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;

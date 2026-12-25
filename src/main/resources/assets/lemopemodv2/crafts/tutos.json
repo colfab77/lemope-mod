@@ -332,7 +332,7 @@
    ]
   },
   "ruche": {
-   "resume": "Miels, cire, gelée royale, soie...",
+   "resume": "Miels, cire, gelée royale, pollen...",
    "etapes": [
     [
      "filet_insectes",
@@ -349,6 +349,27 @@
     [
      "rayon_fleurs",
      "Récolte les rayons. Rayon + bouteille vide : du miel."
+    ]
+   ]
+  },
+  "insectarium": {
+   "resume": "Soie, écailles de papillon, poussière de luciole.",
+   "etapes": [
+    [
+     "filet_insectes",
+     "Attrape une femelle et un mâle : papillons, vers à soie ou lucioles (la nuit)."
+    ],
+    [
+     "insecte_reine",
+     "Mets-les dans l'insectarium. Tu les vois derrière la vitre."
+    ],
+    [
+     "minecraft:dandelion",
+     "Beaucoup de fleurs (ou de feuilles pour les vers à soie) à moins de 5 blocs."
+    ],
+    [
+     "cocon_soie",
+     "Reviens chercher les produits."
     ]
    ]
   },

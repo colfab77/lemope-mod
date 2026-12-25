@@ -75,7 +75,7 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 		// ici et non en statique : l'onglet creatif doit deja exister
 		fleur = new Item(new Item.Properties().group(CreaturesItemGroup.tab).food(new Food.Builder().hunger(4).saturation(0.6F).setAlwaysEdible()
 				.effect(() -> new EffectInstance(Effects.REGENERATION, 100, 1), 1F).build())).setRegistryName("fleur_de_saguaro");
-		lance = new SwordItem(ItemTier.IRON, 5, -2.6F, new Item.Properties().group(CreaturesItemGroup.tab).maxDamage(700)) {
+		lance = new SwordItem(ItemTier.IRON, 5, -2.6F, new Item.Properties().group(CreaturesItemGroup.tab).maxDamage(1200)) {
 			@Override
 			public boolean hitEntity(ItemStack s, LivingEntity cible, LivingEntity qui) {
 				cible.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 50, 1));

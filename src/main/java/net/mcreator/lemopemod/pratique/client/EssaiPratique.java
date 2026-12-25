@@ -20,6 +20,7 @@ import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 import net.minecraft.block.Blocks;
 
+import net.mcreator.lemopemod.pratique.TenueLaine;
 import net.mcreator.lemopemod.portail.PortailArcanum;
 import net.mcreator.lemopemod.magie.client.EssaiVisuel;
 import net.mcreator.lemopemod.block.BlocportailarcanummortemBlock;
@@ -99,6 +100,90 @@ public final class EssaiPratique {
 	private static boolean portail(World w, int x, int z) {
 		return w.getBlockState(new BlockPos(x, 101, z)).getBlock() == BlocportailarcanummortemBlock.block
 				&& w.getBlockState(new BlockPos(x, 102, z)).getBlock() == BlocportailarcanummortemBlock.block;
+	}
+
+	/** -Dlemope.essai.sorts=tenue : la tenue de berger seulement. */
+	public static boolean tenue;
+
+	private static void bouton(int attendre, KeyBinding k, boolean appuye) {
+		a(attendre, () -> KeyBinding.setKeyBindState(k.getKey(), appuye));
+	}
+
+	private static void preparerTenue() {
+		net.minecraft.client.GameSettings g = Minecraft.getInstance().gameSettings;
+		cmds(20, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
+				"gamerule doWeatherCycle false", "difficulty normal", "time set 6000", "weather clear", "gamemode survival @a",
+				"fill -10 99 -30 10 99 60 minecraft:grass_block", "fill -10 100 -30 10 106 60 minecraft:air", "kill @e[type=!minecraft:player]", "clear @a",
+				"tp @a 0.5 100 0.5 0 5", "replaceitem entity @a armor.head lemopemodv2:casque_laine_verdoyante_helmet",
+				"replaceitem entity @a armor.chest lemopemodv2:tenue_laine_chestplate", "replaceitem entity @a armor.legs lemopemodv2:tenue_laine_leggings",
+				"replaceitem entity @a armor.feet lemopemodv2:tenue_laine_boots");
+		vue(15, PointOfView.THIRD_PERSON_FRONT);
+		photo("01_courte");
+		cmds(15, "replaceitem entity @a armor.chest lemopemodv2:tenue_laine_chestplate{toison:5}");
+		photo("02_pleine");
+		vue(15, PointOfView.THIRD_PERSON_BACK);
+		photo("03_pleine_dos");
+		// marcher dans l'herbe
+		cmds(10, "tp @a 0.5 100 -28.5 0 5", "replaceitem entity @a armor.chest lemopemodv2:tenue_laine_chestplate");
+		bouton(330, g.keyBindForward, true);
+		photo("04_marche");
+		bouton(10, g.keyBindForward, false);
+		serveur(5, p -> verdict("la toison pousse", TenueLaine.toison(p) == 1, TenueLaine.toison(p) + " en " + p.getPosition()));
+		// les coups
+		cmds(10, "tp @a 0.5 100 0.5 0 5", "replaceitem entity @a armor.chest lemopemodv2:tenue_laine_chestplate{toison:3}", "effect give @a minecraft:instant_health 1 5");
+		serveur(30, p -> {
+			float vie = p.getHealth();
+			p.attackEntityFrom(net.minecraft.util.DamageSource.FALL, 8);
+			verdict("une couche absorbe", p.getHealth() == vie && TenueLaine.toison(p) == 2, p.getHealth() + " / " + vie + ", couches " + TenueLaine.toison(p));
+		});
+		serveur(40, p -> {
+			p.attackEntityFrom(net.minecraft.util.DamageSource.IN_FIRE, 1);
+			verdict("le feu brule tout", TenueLaine.toison(p) == 0, TenueLaine.toison(p));
+		});
+		// se tondre
+		cmds(10, "replaceitem entity @a armor.chest lemopemodv2:tenue_laine_chestplate{toison:4}", "replaceitem entity @a weapon.mainhand minecraft:shears");
+		bouton(8, g.keyBindSneak, true);
+		touche(3, true);
+		touche(40, false);
+		bouton(20, g.keyBindSneak, false);
+		serveur(5, p -> verdict("se tondre", TenueLaine.toison(p) == 0
+				&& p.inventory.hasItemStack(new net.minecraft.item.ItemStack(net.mcreator.lemopemod.block.LaineverdoyanteBlock.block)), inventaire(p)));
+		// le berger
+		cmds(100, "clear @a minecraft:shears", "summon lemopemodv2:mouton_verdoyant 0 100 11", "summon lemopemodv2:mouton_verdoyant 3 100 11");
+		serveur(5, p -> verdict("les moutons suivent", p.world.getEntitiesWithinAABB(net.mcreator.lemopemod.entity.MoutonVerdoyantEntity.CustomEntity.class,
+				p.getBoundingBox().grow(5.5)).size() == 2, ""));
+		vue(5, PointOfView.THIRD_PERSON_FRONT);
+		photo("05_troupeau");
+		// le faux mouton : un zombie le poursuit, puis l'oublie
+		cmds(5, "time set 18000", "kill @e[type=lemopemodv2:mouton_verdoyant]", "effect give @a minecraft:night_vision 600", "summon minecraft:zombie 0 100 14 {Attributes:[{Name:\"generic.movement_speed\",Base:0.0}]}");
+		a(60, () -> {
+		});
+		serveur(5, p -> verdict("le zombie voit le joueur", vise(p), ""));
+		bouton(60, g.keyBindSneak, true);
+		serveur(20, p -> verdict("le zombie oublie le mouton", TenueLaine.mouton(p) && !vise(p), TenueLaine.mouton(p)));
+		photo("06_mouton");
+		vue(10, PointOfView.THIRD_PERSON_BACK);
+		photo("07_mouton_dos");
+		bouton(60, g.keyBindSneak, false);
+		serveur(5, p -> verdict("il le revoit apres", !TenueLaine.mouton(p) && vise(p), ""));
+		cmds(10, "kill @e[type=minecraft:zombie]", "time set 6000", "effect clear @a", "give @a lemopemodv2:tenue_laine_chestplate", "give @a lemopemodv2:tenue_laine_leggings",
+				"give @a lemopemodv2:tenue_laine_boots");
+		photo("08_icones");
+	}
+
+	private static String inventaire(ServerPlayerEntity p) {
+		StringBuilder b = new StringBuilder();
+		for (int i = 0; i < 36; i++)
+			if (!p.inventory.getStackInSlot(i).isEmpty())
+				b.append(p.inventory.getStackInSlot(i)).append(' ');
+		return b.toString();
+	}
+
+	private static boolean vise(ServerPlayerEntity p) {
+		for (net.minecraft.entity.monster.ZombieEntity z : p.world.getEntitiesWithinAABB(net.minecraft.entity.monster.ZombieEntity.class, p.getBoundingBox().grow(30)))
+			if (z.getAttackTarget() == p)
+				return true;
+		return false;
 	}
 
 	private static void preparer() {
@@ -215,7 +300,10 @@ public final class EssaiPratique {
 		if (e.phase != TickEvent.Phase.END || mc.player == null || mc.world == null || mc.getIntegratedServer() == null)
 			return;
 		if (++tic == 0)
-			preparer();
+			if (tenue)
+				preparerTenue();
+			else
+				preparer();
 		for (Action x : ACTIONS)
 			if (x.quand == tic)
 				x.fait.run();

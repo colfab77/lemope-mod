@@ -52,7 +52,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"brochettedesaumon soupeortie soupedepicenlie saladesalade saladedeplantain saladepicenlie caffetdepicenlie noixdecocoboisson", //
 			"medicamentalamenthe essencedeplantain potiondefleurdelune potiondefleursdeloublie", //
 			// equipement et monnaie
-			"daguetortue ecaille_cuivre coeur_lotus samourai_tortue_* griffes_igrogne aiguillon_beezdardar dard_beezdardar croc_igrogne aile_reine_papillon batonpapillon batonpapillonnier armurepapillon_* sacochepapillon chapeau*_helmet casque_laine_verdoyante_helmet", //
+			"daguetortue ecaille_cuivre coeur_lotus samourai_tortue_* griffes_igrogne aiguillon_beezdardar dard_beezdardar croc_igrogne aile_reine_papillon batonpapillon batonpapillonnier armurepapillon_* sacochepapillon chapeau*_helmet casque_laine_verdoyante_helmet tenue_laine_*", //
 			"piecetortue piecedelareinetortue");
 	/** La Valse Macabre : squelettes, sangtere, Sombreos et necromancie. */
 	public static final Onglet VALSE = new Onglet("lemope_valse", "tetededragonsquelettique", //
@@ -234,7 +234,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// champignons
 			"cepe girolle morille pied_mouton trompette_mort faux_cepe champignon_profondeurs", //
 			// abeilles et papillons
-			"ruche_herboriste filet_insectes insecte_reine insecte_male cadre_* rayon_* cire_abeille gelee_royale ecaille_papillon cocon_soie poussiere_luciole pollen_ruche");
+			"ruche_herboriste insectarium filet_insectes insecte_reine insecte_male cadre_* rayon_* cire_abeille gelee_royale ecaille_papillon cocon_soie poussiere_luciole pollen_ruche");
 	public static final Onglet CUISINE = new Onglet("lemope_cuisine", "pain_ail", //
 			// machines
 			"atelier_cuisine fumoir sechoir baratte chaudron_fromage moule_fromage etagere_affinage garde_manger alambic_herboriste chaudron_herboriste cuve_brassage tonneau_garde alambic_cuivre", //

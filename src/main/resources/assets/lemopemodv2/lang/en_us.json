@@ -85,7 +85,8 @@
   "key.lemopemodv2.fairemonterentityvolante": "Faire monter entity volante",
   "key.lemopemodv2.journal_quetes": "Journal de quêtes",
   "key.lemopemodv2.souffle_dragon": "Souffle du dragon (quand on le monte)",
-  "key.lemopemodv2.capacite_dragon": "Capacité du dragon (quand on le monte) / faire descendre le dragonnet",
+  "block.lemopemodv2.route_de_givre": "Route de givre",
+  "key.lemopemodv2.capacite_dragon": "Capacité du dragon ou du serpent (quand on le monte) / faire descendre le dragonnet",
   "key.lemopemodv2.roue_sorts": "Roue des sorts (sort suivant)",
   "key.lemopemodv2.ordres_invocations": "Ordres de groupe des invocations (bâton en main)",
   "item.lemopemodv2.soldierknightfauchard_spawn_egg": "Oeuf d'apparition : Le Faucheur",
@@ -1058,6 +1059,8 @@
   "item.lemopemodv2.essence_ombre": "Essence d'ombre",
   "item.lemopemodv2.terreau": "Terreau fertile",
   "item.lemopemodv2.ruche_herboriste": "Ruche d'herboriste",
+  "item.lemopemodv2.insectarium": "Insectarium",
+  "block.lemopemodv2.insectarium": "Insectarium",
   "item.lemopemodv2.chaudron_herboriste": "Chaudron d'herboriste",
   "item.lemopemodv2.alambic_herboriste": "Alambic d'herboriste",
   "block.lemopemodv2.terreau": "Terreau fertile",
@@ -1975,5 +1978,8 @@
   "item.lemopemodv2.corde_remontee": "Grappin de remontée",
   "item.lemopemodv2.poseur_torches": "Poseur de torches",
   "block.lemopemodv2.lit_verdoyant": "Lit de laine verdoyante",
-  "block.lemopemodv2.lit_abominotouffe": "Lit d'Abominotouffe"
+  "block.lemopemodv2.lit_abominotouffe": "Lit d'Abominotouffe",
+  "item.lemopemodv2.tenue_laine_chestplate": "Pèlerine de berger verdoyant",
+  "item.lemopemodv2.tenue_laine_leggings": "Pantalon de berger verdoyant",
+  "item.lemopemodv2.tenue_laine_boots": "Bottes-sabots de berger verdoyant"
 }

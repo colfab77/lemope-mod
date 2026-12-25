@@ -24,7 +24,7 @@ public class Epeesquelettique4Item extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> new SwordItem(new IItemTier() {
 			public int getMaxUses() {
-				return 1700;
+				return 2200;
 			}
 
 			public float getEfficiency() {
