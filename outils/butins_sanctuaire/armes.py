@@ -173,6 +173,75 @@ def aiguillon():
     return a.m
 
 
+def lance():
+    """Le Beezdardar en lance-dards : une hampe de racine doree, l'abdomen raye en tete, quatre ailes, et le dard pret a partir."""
+    a = armes.Forge('lance')
+    # hampe nervuree, ligaturee a la prise
+    y, k = -17.0, 0
+    while y < 9.5:
+        e = 1.0 + 0.10 * math.sin(k * 1.3)
+        a.cube(-e / 2, y, -e / 2, e, 1.6, e, 't_racine', rot=(0, 45 * (k % 2), 0), piv=(0, y, 0))
+        y += 1.5
+        k += 1
+    for i in range(5):
+        a.bloc(-2.6 + i * 1.1, 0.7, 1.35, 'b_noir')
+    for y in (-3.4, 3.2, 8.2):
+        a.bloc(y, 0.7, 1.75, 't_or')
+    # talon : goutte de venin dans des griffes d'or
+    a.bloc(-17.6, 0.9, 1.6, 't_or')
+    a.bloc(-19.2, 1.8, 1.25, 'b_venin')
+    for s in (-1, 1):
+        pointe(a, (-17.4, s * 0.8), s * 152, 3.6, 0.7, 't_or', n=5, courbe=s * 70, plat=0.8, fin=0.2)
+    # deux dards de rechange sangles sur la hampe
+    for s in (-1, 1):
+        pointe(a, (3.9, s * 1.15), s * 5, 4.8, 0.95, 'b_dard', n=5, courbe=-s * 8, plat=0.7, fin=0.12)
+        a.cube(-0.6, 4.6, s * 1.0 - 0.6, 1.2, 0.5, 1.2, 'b_noir')
+    # l'abdomen raye, en tete
+    for i, (y, s, h) in enumerate(((9.0, 2.4, 0.8), (9.7, 3.4, 1.0), (10.6, 4.2, 1.1), (11.6, 4.3, 1.1), (12.6, 3.7, 1.0), (13.5, 2.8, 0.9))):
+        m = ('b_noir', 'b_jaune')[i % 2]
+        a.cube(-s * 0.36, y, -s / 2, s * 0.72, h, s, m)
+        a.cube(-s * 0.25, y + 0.05, -s * 0.6, s * 0.5, h - 0.1, s * 1.2, m)
+        a.cube(-s * 0.43, y + 0.1, -s * 0.3, s * 0.86, h - 0.2, s * 0.6, m)
+    for s in (-1, 1):
+        a.cube(s * 1.8 - 0.2, 10.6, -0.95, 0.4, 1.9, 1.9, 't_or', rot=(45, 0, 0))
+        a.cube(s * 2.0 - 0.25, 10.9, -0.65, 0.5, 1.3, 1.3, 'b_venin', rot=(45, 0, 0))
+        for ang, L, y, l in ((128, 8.6, 11.6, 2.6), (104, 6.6, 10.4, 2.0)):       # ailes rabattues vers la main, comme en vol
+            pointe(a, (y, s * 1.8), s * ang, L, l, 'b_aile', n=6, courbe=s * 16, plat=0.09, fin=0.35)
+            pointe(a, (y, s * 1.8), s * (ang + 6), L * 0.98, 0.42, 'b_noir', n=6, courbe=s * 16, plat=0.9, fin=0.4)
+        # les mandibules tiennent le dard
+        pointe(a, (13.6, s * 1.1), s * 46, 6.2, 1.1, 'b_noir', n=8, courbe=-s * 84, plat=0.8, fin=0.14)
+    # le dard, large et barbele
+    y, n, L = 14.0, 11, 15.0
+    for k in range(n):
+        t = k / (n - 1)
+        l = (1.9 + 1.2 * math.sin(min(1, t * 2.4) * math.pi)) * (1 - t) ** 0.62 + 0.26
+        h = L / n
+        a.cube(-0.34 * (1 - t * 0.6), y, -l / 2, 0.68 * (1 - t * 0.6), h * 1.08, l, 'b_dard', etage=(k, n))
+        a.cube(-0.55 * (1 - t * 0.7), y, -l * 0.2, 1.1 * (1 - t * 0.7), h * 1.08, l * 0.4, 'b_venin' if k < 7 else 'b_dard', etage=(k, n))
+        if 1 < k < n - 2:
+            for s in (-1, 1):
+                pointe(a, (y + h * 0.8, s * l * 0.42), s * 138, 1.7 * (1 - t * 0.6), 0.8 * (1 - t * 0.5), 'b_barbe', n=3, courbe=s * -26, plat=0.5, fin=0.2)
+        y += h
+    return a.m
+
+
+def dard():
+    """Le dard lance : pointe vers le haut du dessin, deux petites ailes au bout."""
+    a = armes.Forge('dard')
+    n, L, y = 8, 9.0, -3.0
+    for k in range(n):
+        t = k / (n - 1)
+        e = 1.5 * (1 - t) ** 0.7 + 0.2
+        a.cube(-e / 2, y, -e / 2, e, L / n * 1.08, e, 'b_dard', etage=(k, n))
+        a.cube(-e * 0.6, y, -e * 0.2, e * 1.2, L / n * 1.08, e * 0.4, 'b_venin' if k < 5 else 'b_dard', etage=(k, n))
+        y += L / n
+    a.bloc(-4.0, 1.1, 1.9, 'b_jaune')
+    a.bloc(-4.9, 1.0, 1.4, 'b_noir')
+    for s in (-1, 1):
+        pointe(a, (-3.6, s * 0.7), s * 140, 4.2, 1.5, 'b_aile', n=4, plat=0.1, fin=0.4)
+    return a.m
+
+
 IMAGES_ARC = 6
 
 
@@ -273,9 +342,10 @@ def ecrire():
 def planche(sortie):
     from PIL import Image, ImageDraw
     import planche as P
-    vues = (("Aiguillon de Beezdardar", aiguillon, ((90, 0), (40, 0))), ("Arc du Geant", arc, ((90, 0), (90, 1), (45, 0.6))),
+    vues = (("Lance-dard de Beezdardar", lance, ((90, 0), (45, 0))), ("Le dard tiré", dard, ((90, 0),)), ("L'épée validée", aiguillon, ((90, 0),)))
+    vues = vues if '--lance' in sys.argv else (("Aiguillon de Beezdardar", aiguillon, ((90, 0), (40, 0))), ("Arc du Geant", arc, ((90, 0), (90, 1), (45, 0.6))),
             ("Griffes d'Igrogne", griffes, ((90, 0),)))
-    out = Image.new('RGB', (2640, 1000), P.FOND)
+    out = Image.new('RGB', (440 * sum(len(v[2]) for v in vues), 1000), P.FOND)
     d = ImageDraw.Draw(out)
     x = 0
     for t, f, l in vues:

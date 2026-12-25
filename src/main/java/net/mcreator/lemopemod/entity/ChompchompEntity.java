@@ -54,7 +54,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 public class ChompchompEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(0.4f, 0.7999999999999999f)).build("chompchomp").setRegistryName("chompchomp");
+			.size(0.6f, 0.9f)).build("chompchomp").setRegistryName("chompchomp");
 
 	public ChompchompEntity(Lemopemodv2ModElements instance) {
 		super(instance, 149);

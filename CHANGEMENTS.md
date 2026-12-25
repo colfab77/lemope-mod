@@ -2815,6 +2815,18 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Verdoyant, trois au plus dans le même coin.
 - En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.
 
+## Griffes et Aiguillon à la hauteur, et des os sur tous les squelettes (25 décembre)
+
+- **Griffes d'Igrogne** : 10 de dégâts au lieu de 6 (une épée en diamant fait 8), bond à 14 au lieu de 8. Chaque coup lacère aussi les ennemis
+  à 2 blocs de la cible (60 % des dégâts) : les Chompchomps attaquent par quatre. Une proie tuée rend un cœur en plus du bond.
+  Un coup bien chargé passe toujours : les griffes frappent plus vite que le répit que Minecraft laisse à une cible blessée.
+- **Aiguillon de Beezdardar** : 10 de dégâts au lieu de 7, 5 par dard au lieu de 3 (25 pour cinq dards).
+- **Chompchomp et Arachnobulbe** plus faciles à toucher : leur zone de touche suit enfin leur corps. Leurs coups et leur vie ne changent pas.
+- **Des os sur les squelettes qui n'en donnaient pas** : Géant (8 à 16, et 3 à 6 os sanctifiés), Reine (6 à 12), T-Rex et dragons (10 à 20),
+  Empereur (8 à 16, et 6 à 10 sanctifiés), Chevalier Maudit (4 à 8) ; au moins un os garanti sur les petits squelettes et les loups squelettes.
+- **Monstres qui apparaissent sur le joueur** : mesuré avec et sans le mod, aucune différence (rien à moins de 24 blocs). Mesure : `sorts=apparitions`.
+- Code : `tortue/ArmesSanctuaire.java` ; vrais combats de contrôle dans l'essai `sorts=sanctuaire`.
+
 ## Invocations de nécromancie plus libres (25 décembre)
 
 - Soldats squelettes, loup squelettique, dragon et coffre : ils ne sont téléportés vers toi qu'à **44 blocs**, au lieu de 12.

@@ -37,6 +37,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Entity;
 import net.minecraft.client.util.ITooltipFlag;
 
 import net.mcreator.lemopemod.magie.Ctx;
@@ -60,7 +61,10 @@ public final class ArmesSanctuaire {
 	/** Cible : dards plantes, par qui, jusqu'a quand. */
 	private static final String DARDS = "lemope_dards", DARDS_DE = "lemope_dards_de", DARDS_FIN = "lemope_dards_fin";
 	private static final int REPOS_BOND = 120, TRAQUE = 200, DARDS_MAX = 5;
-	private static final float COUP_BOND = 8, DOS = 1.5F, PAR_DARD = 3, HAUTEUR_AMORTIE = 10;
+	private static final float COUP_BOND = 14, DOS = 1.5F, PAR_DARD = 5, LACERE = 0.6F, SOIN = 2, HAUTEUR_AMORTIE = 10;
+
+	/** Les griffes sont en train de lacerer les voisins de la cible (evite que la laceration en declenche une autre). */
+	private static boolean lacere;
 
 	private ArmesSanctuaire() {
 	}
@@ -103,8 +107,16 @@ public final class ArmesSanctuaire {
 	// ================================================================== les Griffes d'Igrogne
 	static class Griffes extends SwordItem {
 		Griffes() {
-			super(ItemTier.IRON, 3, -1.8F, proprietes());
+			super(ItemTier.IRON, 7, -1.8F, proprietes()); // 10 de degats
 			setRegistryName("griffes_igrogne");
+		}
+
+		/** Les griffes frappent plus vite que le repit que Minecraft laisse a une cible blessee : un coup bien charge passe toujours. */
+		@Override
+		public boolean onLeftClickEntity(ItemStack pile, PlayerEntity j, Entity cible) {
+			if (!j.world.isRemote && j.getCooledAttackStrength(0.5F) > 0.9F)
+				cible.hurtResistantTime = Math.min(cible.hurtResistantTime, 10);
+			return false;
 		}
 
 		@Override
@@ -136,8 +148,9 @@ public final class ArmesSanctuaire {
 		@OnlyIn(Dist.CLIENT)
 		public void addInformation(ItemStack pile, @Nullable World world, List<ITextComponent> lignes, ITooltipFlag drapeau) {
 			lignes.add(new StringTextComponent(TextFormatting.GOLD + "Clic droit : bondis et plaque ta proie."));
+			lignes.add(new StringTextComponent(TextFormatting.GOLD + "Chaque coup lacère aussi les ennemis autour."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Une proie touchée brille à travers les murs."));
-			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Tue-la : ton bond revient aussitôt."));
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Tue-la : bond prêt et un cœur rendu."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "+50 % de dégâts dans le dos."));
 		}
 	}
@@ -198,11 +211,12 @@ public final class ArmesSanctuaire {
 	@SubscribeEvent
 	public static void dansLeDos(LivingHurtEvent e) {
 		LivingEntity v = e.getEntityLiving();
-		if (v.world.isRemote || !(e.getSource().getImmediateSource() instanceof PlayerEntity) || e.getSource().isMagicDamage())
+		if (lacere || v.world.isRemote || !(e.getSource().getImmediateSource() instanceof PlayerEntity) || e.getSource().isMagicDamage())
 			return;
 		PlayerEntity j = (PlayerEntity) e.getSource().getImmediateSource();
 		if (!(j.getHeldItemMainhand().getItem() instanceof Griffes))
 			return;
+		lacerer(j, v, e.getAmount() * LACERE);
 		Vector3d vers = new Vector3d(v.getPosX() - j.getPosX(), 0, v.getPosZ() - j.getPosZ()).normalize();
 		float a = v.renderYawOffset * ((float) Math.PI / 180F);
 		if (vers.x * -MathHelper.sin(a) + vers.z * MathHelper.cos(a) < 0.4)
@@ -210,6 +224,20 @@ public final class ArmesSanctuaire {
 		e.setAmount(e.getAmount() * DOS);
 		particules(v, ParticleTypes.CRIT, 12, 0.3, 0.3);
 		son(v, SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, 1F, 0.8F);
+	}
+
+	/** Les petites betes attaquent en meute : le coup de griffes prend aussi celles qui entourent la cible. */
+	private static void lacerer(PlayerEntity j, LivingEntity cible, float coup) {
+		lacere = true;
+		try {
+			for (LivingEntity x : j.world.getEntitiesWithinAABB(LivingEntity.class, cible.getBoundingBox().grow(2, 0.5, 2),
+					x -> x != cible && x.getDistanceSq(j) < 16 && ennemi(j, x))) {
+				if (x.attackEntityFrom(DamageSource.causePlayerDamage(j), coup))
+					particules(x, ParticleTypes.SWEEP_ATTACK, 1, 0.1, 0);
+			}
+		} finally {
+			lacere = false;
+		}
 	}
 
 	@SubscribeEvent
@@ -222,6 +250,7 @@ public final class ArmesSanctuaire {
 		if (!(arme instanceof Griffes) || !encore(v, PROIE, PROIE_FIN, j) && !j.getPersistentData().contains(BOND))
 			return;
 		j.getCooldownTracker().removeCooldown(arme);
+		j.heal(SOIN);
 		son(j, SoundEvents.ENTITY_RAVAGER_ROAR, 0.4F, 2F);
 		j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Proie abattue : ton bond est prêt !"), true);
 	}
@@ -229,7 +258,7 @@ public final class ArmesSanctuaire {
 	// ================================================================== l'Aiguillon de Beezdardar
 	static class Aiguillon extends SwordItem {
 		Aiguillon() {
-			super(ItemTier.IRON, 4, -2.2F, proprietes());
+			super(ItemTier.IRON, 7, -2.2F, proprietes()); // 10 de degats
 			setRegistryName("aiguillon_beezdardar");
 		}
 
