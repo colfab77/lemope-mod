@@ -52,13 +52,15 @@ import io.netty.buffer.Unpooled;
 public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 	public static final int ENNEMI = -5, AMI = 10, FRERE = 25, MIN = -20, MAX = 50;
 	private static final String CLE = "PiquantsAmitie";
+	/** Combien d'enfants du chef le joueur a deja recus. */
+	private static final String ENFANTS = "PiquantsEnfants";
 	private static ContainerType<Menu> type = null;
 
 	/** Une fleur qui soigne ; se recolte aupres du clan (troc, quetes). */
 	public static Item fleur;
 	/** La lance des guerriers : ses epines ralentissent la cible. Se repare avec du cactus. */
 	public static Item lance;
-	/** Donnee par le chamane a un frere des epines : elle devient un cactus gardien. */
+	/** Un enfant du Vieux Geant, confie a un frere des epines : elle devient un cactus gardien. */
 	public static Item bouture;
 	/** Sept lignes au plus : c'est la place dans la fenetre. */
 	public static List<Offre> OFFRES;
@@ -89,7 +91,7 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 		OFFRES = Arrays.asList(offre(Items.ROTTEN_FLESH, 16, MIN, Items.GOLD_NUGGET, 6),
 				offre(Items.HONEY_BOTTLE, 1, MIN, fleur, 2), new Offre(Items.GOLD_INGOT, 3, 3, () -> potion(Potions.LONG_FIRE_RESISTANCE)),
 				offre(Items.EMERALD, 6, AMI, Items.SADDLE, 1), offre(Items.EMERALD, 12, AMI, lance, 1), offre(Items.DIAMOND, 1, FRERE, Items.GOLDEN_APPLE, 2),
-				offre(Items.DIAMOND, 4, FRERE, bouture, 1));
+				new Offre(Items.DIAMOND, 4, FRERE, Enfant.LUNE::bouture));
 		elements.items.add(() -> fleur);
 		elements.items.add(() -> lance);
 		elements.items.add(() -> bouture);
@@ -132,14 +134,24 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 			"« C'est son enfant. Il veut pour lui une terre où l'eau ne manque pas : la tienne. »",
 			"« Plante-le près de ta maison et donne-lui à boire. Un jour, c'est lui qui te gardera. »"};
 
-	/** L'enfant du chef est confie une seule fois par joueur ; les autres boutures se troquent. */
+	/** Les freres et soeurs suivent l'aine par le troc, chacun son tour : le prochain a partir. */
+	private static Enfant prochain(PlayerEntity p) {
+		return Enfant.de(Math.max(1, donnees(p).getInt(ENFANTS)));
+	}
+
+	private static void dire(PlayerEntity p, String qui, String ligne) {
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + qui + TextFormatting.WHITE + ligne), false);
+	}
+
+	/** L'aine du chef est confie une seule fois par joueur ; les autres boutures se troquent. */
 	public static void offrirBouture(ServerPlayerEntity p, boolean chef) {
 		if (!attendBouture(p))
 			return;
 		donnees(p).putBoolean("PiquantsBouture", true);
-		ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(bouture));
+		donnees(p).putInt(ENFANTS, 1);
+		ItemHandlerHelper.giveItemToPlayer(p, Enfant.LAINE.bouture());
 		for (String ligne : chef ? CONFIE_CHEF : CONFIE_CHAMANE)
-			p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + (chef ? "Le Vieux Géant : " : "Le chamane : ") + TextFormatting.WHITE + ligne), false);
+			dire(p, chef ? "Le Vieux Géant : " : "Le chamane : ", ligne);
 	}
 
 	/** Frere des epines, et pas encore d'enfant confie. */
@@ -190,7 +202,7 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 	}
 
 	public static void ouvrir(ServerPlayerEntity p, CactusEntity c) {
-		int id = c.getEntityId(), amitie = amitie(p);
+		int id = c.getEntityId(), amitie = amitie(p), enfant = prochain(p).ordinal();
 		NetworkHooks.openGui(p, new INamedContainerProvider() {
 			@Override
 			public ITextComponent getDisplayName() {
@@ -200,27 +212,37 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 			@Override
 			public Container createMenu(int w, PlayerInventory inv, PlayerEntity pl) {
 				PacketBuffer b = new PacketBuffer(Unpooled.buffer());
-				ecrire(b, c, id, amitie);
+				ecrire(b, c, id, amitie, enfant);
 				return new Menu(w, inv, b);
 			}
-		}, b -> ecrire(b, c, id, amitie));
+		}, b -> ecrire(b, c, id, amitie, enfant));
 	}
 
-	private static void ecrire(PacketBuffer b, CactusEntity c, int id, int amitie) {
+	private static void ecrire(PacketBuffer b, CactusEntity c, int id, int amitie, int enfant) {
 		b.writeBlockPos(c.getPosition());
 		b.writeVarInt(id);
 		b.writeInt(amitie);
+		b.writeVarInt(enfant);
 	}
 
 	public static class Menu extends LemopeMenu {
 		private final int chamane;
 		public final int amitie;
+		/** L'enfant du chef propose cette fois. */
+		private final Enfant enfant;
 
 		public Menu(int id, PlayerInventory inv, PacketBuffer extra) {
 			super(type, id, inv, extra, 1, false);
 			this.chamane = extra.readVarInt();
 			this.amitie = extra.readInt();
+			this.enfant = Enfant.de(extra.readVarInt());
 			playerInventory(inv, 8, 144);
+		}
+
+		/** Ce que donne une offre ; pour la bouture, c'est l'enfant dont c'est le tour. */
+		public ItemStack recoit(Offre o) {
+			ItemStack s = o.recoit();
+			return s.getItem() == bouture ? this.enfant.bouture() : s;
 		}
 
 		@Override
@@ -246,8 +268,15 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 				}
 			if (o.donne == Items.HONEY_BOTTLE)
 				ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(Items.GLASS_BOTTLE, o.nombre));
-			ItemHandlerHelper.giveItemToPlayer(player, o.recoit());
+			ItemHandlerHelper.giveItemToPlayer(player, recoit(o));
 			player.world.playSound(null, e.getPosition(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL, 1F, 0.7F);
+			if (o.recoit().getItem() == bouture) {
+				int deja = Math.max(1, donnees(player).getInt(ENFANTS));
+				donnees(player).putInt(ENFANTS, deja + 1);
+				if (deja < Enfant.values().length)
+					dire(player, "Le chamane : ", this.enfant.adieu);
+				ouvrir(player, (CactusEntity) e); // la fenetre montre le suivant
+			}
 		}
 	}
 }

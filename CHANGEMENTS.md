@@ -2682,3 +2682,12 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
+
+## Les trois enfants du chef (25 décembre)
+
+- **Trois nouveaux cactus gardiens** remplacent le guerrier doré : le dauphin de laine, le prince de lune et l'infante de corail. Chacun change de modèle aux quatre âges : bouton fermé, première fleur, bijoux, puis couronne et arme d'adulte.
+- **L'histoire** : à 25 d'amitié, le Vieux Géant (ou le chamane en son nom) confie son fils aîné, le dauphin de laine, à celui qui a apporté l'eau. Le troc à 4 diamants donne ensuite le prince de lune, puis l'infante de corail.
+- **Chacun a son icône et son nom.** Coupé aux cisailles ou tué, il redonne sa propre bouture.
+- Ils sautillent quand on les arrose ou qu'on cueille leurs fleurs.
+- Les gardiens déjà plantés et les boutures déjà reçues deviennent des dauphins de laine.
+- Force, vie et garde ne changent pas. Modèles : `outils/plantes/heritiers.py`.

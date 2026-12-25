@@ -92,6 +92,8 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 	/** Ticks entre deux cadeaux contre de l'eau (3 minutes). */
 	private static final int MERCI = 3600;
 	private static final byte COUP = 70, SOIN = 71;
+	/** Le gardien sautille quand on s'occupe de lui. */
+	protected static final byte JOIE = 72;
 	private static final Item[] CADEAUX = {Items.CACTUS, Items.PINK_DYE, Items.SWEET_BERRIES, Items.GOLD_NUGGET, Items.HONEY_BOTTLE};
 
 	private final AnimationFactory factory = new AnimationFactory(this);
@@ -434,6 +436,8 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 			this.action.lancer("attack", this.rang == Rang.COLOSSE ? 26 : this.rang == Rang.CHAMANE ? 24 : 16, this.ticksExisted);
 		else if (id == SOIN)
 			this.action.lancer("soin", 28, this.ticksExisted);
+		else if (id == JOIE)
+			this.action.lancer("joie", 24, this.ticksExisted);
 		else
 			super.handleStatusUpdate(id);
 	}
