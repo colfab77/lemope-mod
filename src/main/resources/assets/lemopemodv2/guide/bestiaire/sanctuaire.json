@@ -12,7 +12,7 @@
     },
     {
       "titre": "Mouton verdoyant",
-      "texte": "La proie favorite de l'Igrogne. Tonds-le pour sa laine d'herbe.",
+      "texte": "La proie favorite de l'Igrogne. Tonds-le pour sa laine d'herbe. Salade, menthe, avoine, blé ou pissenlit : deux adultes nourris font un petit.",
       "mob": "mouton_verdoyant",
       "aussi": [
         "moutonverdoyant_tondu"

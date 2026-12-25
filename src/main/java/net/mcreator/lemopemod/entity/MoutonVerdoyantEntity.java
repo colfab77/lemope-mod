@@ -29,14 +29,19 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.network.IPacket;
+import net.minecraft.world.server.ServerWorld;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.entity.projectile.PotionEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.goal.RandomWalkingGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
+import net.minecraft.entity.ai.goal.TemptGoal;
+import net.minecraft.entity.ai.goal.FollowParentGoal;
+import net.minecraft.entity.ai.goal.BreedGoal;
 import net.minecraft.entity.ai.goal.EatGrassGoal;
 import net.minecraft.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
@@ -46,14 +51,13 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.CreatureEntity;
+import net.minecraft.entity.AgeableEntity;
 import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.entity.AreaEffectCloudEntity;
 import net.minecraft.block.BlockState;
 
 import net.mcreator.lemopemod.procedures.MoutonVerdoyantQuandLentiteMeurtProcedure;
 import net.mcreator.lemopemod.procedures.MoutonVerdoyantQuandLeJoueurFaitUnClicDroitSurLentiteProcedure;
-import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.itemgroup.CreaturesItemGroup;
 import net.mcreator.lemopemod.entity.renderer.MoutonVerdoyantRenderer;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
@@ -99,6 +103,26 @@ public class MoutonVerdoyantEntity extends Lemopemodv2ModElements.ModElement {
 				Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, MobEntity::canSpawnOn);
 	}
 
+	private static final String AGE = "lemope_age";
+
+	/** Tondre ou faire repousser la laine change la creature : son nom, sa vie et son elevage suivent. */
+	public static void transmettre(Entity avant, Entity apres) {
+		if (!(avant instanceof MobEntity) || !(apres instanceof MobEntity))
+			return;
+		MobEntity a = (MobEntity) avant, b = (MobEntity) apres;
+		if (a.hasCustomName()) {
+			b.setCustomName(a.getCustomName());
+			b.setCustomNameVisible(a.isCustomNameVisible());
+		}
+		b.setHealth(a.getHealth());
+		// un mouton tondu par un joueur est un mouton d'elevage : il ne disparait plus
+		b.enablePersistence();
+		if (a instanceof CustomEntity)
+			b.getPersistentData().putInt(AGE, ((CustomEntity) a).getGrowingAge());
+		else if (b instanceof CustomEntity)
+			((CustomEntity) b).setGrowingAge(Math.max(0, a.getPersistentData().getInt(AGE)));
+	}
+
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
@@ -112,7 +136,7 @@ public class MoutonVerdoyantEntity extends Lemopemodv2ModElements.ModElement {
 		}
 	}
 
-	public static class CustomEntity extends CreatureEntity implements IAnimatable {
+	public static class CustomEntity extends AnimalEntity implements IAnimatable {
 		private AnimationFactory factory = new AnimationFactory(this);
 		public String animationprocedure = "empty";
 		private boolean swinging;
@@ -147,11 +171,32 @@ public class MoutonVerdoyantEntity extends Lemopemodv2ModElements.ModElement {
 		@Override
 		protected void registerGoals() {
 			super.registerGoals();
-			this.goalSelector.addGoal(1, new RandomWalkingGoal(this, 1));
+			this.goalSelector.addGoal(1, new BreedGoal(this, 1.0));
+			this.goalSelector.addGoal(1, new TemptGoal(this, 1.1, net.mcreator.lemopemod.agriculture.Nourriture.tentation("verdoyant"), false));
+			this.goalSelector.addGoal(1, new FollowParentGoal(this, 1.1));
+			this.goalSelector.addGoal(2, new RandomWalkingGoal(this, 1));
 			this.goalSelector.addGoal(2, new EatGrassGoal(this));
 			this.goalSelector.addGoal(3, new AvoidEntityGoal(this, IgrogneEntity.CustomEntity.class, (float) 6, 1, 1.2));
 			this.goalSelector.addGoal(4, new LookRandomlyGoal(this));
 			this.goalSelector.addGoal(5, new SwimGoal(this));
+		}
+
+		@Override
+		public boolean isBreedingItem(ItemStack s) {
+			return net.mcreator.lemopemod.agriculture.Nourriture.aime("verdoyant", s);
+		}
+
+		@Override
+		public AgeableEntity func_241840_a(ServerWorld monde, AgeableEntity autre) {
+			CustomEntity petit = new CustomEntity((EntityType<CustomEntity>) entity, monde);
+			petit.enablePersistence();
+			return petit;
+		}
+
+		/** Un mouton sauvage peut disparaitre au loin ; nourri, tondu ou ne en elevage, il reste. */
+		@Override
+		public boolean canDespawn(double distance) {
+			return !this.isChild();
 		}
 
 		@Override
@@ -208,7 +253,14 @@ public class MoutonVerdoyantEntity extends Lemopemodv2ModElements.ModElement {
 		public ActionResultType func_230254_b_(PlayerEntity sourceentity, Hand hand) {
 			ItemStack itemstack = sourceentity.getHeldItem(hand);
 			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
-			super.func_230254_b_(sourceentity, hand);
+			ActionResultType repas = super.func_230254_b_(sourceentity, hand);
+			if (repas.isSuccessOrConsume()) {
+				if (!this.world.isRemote)
+					this.enablePersistence();
+				return repas;
+			}
+			if (this.isChild())
+				return ActionResultType.PASS; // on ne tond pas un agneau
 			double x = this.getPosX();
 			double y = this.getPosY();
 			double z = this.getPosZ();

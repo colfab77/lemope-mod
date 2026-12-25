@@ -158,7 +158,8 @@ public class PlanteBlock extends CropsBlock {
 	/** Clic droit sur une plante mure : on cueille la recolte et elle repart du premier stade. */
 	@Override
 	public ActionResultType onBlockActivated(BlockState state, World w, BlockPos pos, PlayerEntity joueur, Hand main, BlockRayTraceResult hit) {
-		if (state.get(STADE) < 3 || joueur.getHeldItem(main).getItem() == Items.BONE_MEAL)
+		if (state.get(STADE) < 3 || joueur.getHeldItem(main).getItem() == Items.BONE_MEAL
+				|| joueur.getHeldItem(main).getItem() instanceof PollenItem)
 			return ActionResultType.PASS;
 		if (!w.isRemote) {
 			for (ItemStack it : recolte(stats(w, pos), w.rand, false))

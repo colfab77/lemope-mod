@@ -15,6 +15,7 @@ import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.Entity;
 
 import net.mcreator.lemopemod.entity.MoutonverdoyantTonduEntity;
+import net.mcreator.lemopemod.entity.MoutonVerdoyantEntity;
 import net.mcreator.lemopemod.block.LaineverdoyanteBlock;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
@@ -81,6 +82,7 @@ public class MoutonVerdoyantQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 				if (entityToSpawn instanceof MobEntity)
 					((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
+				MoutonVerdoyantEntity.transmettre(entity, entityToSpawn);
 				world.addEntity(entityToSpawn);
 			}
 			for (int index0 = 0; index0 < (int) (MathHelper.nextDouble(java.util.concurrent.ThreadLocalRandom.current(), 1, 4)); index0++) {

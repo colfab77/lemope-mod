@@ -57,7 +57,26 @@ def culture(nom, textures, modele):
     ecrire_json(os.path.join(A, 'blockstates/culture_%s.json' % nom), {'multipart': parts})
 
 
+def objets_pissenlit():
+    """Les objets du pissenlit : memes dessins que la plante, et une graine a aigrettes bien visible."""
+    from pixel import Toile, ramp
+    for s in range(3):
+        ecrire_json(os.path.join(A, 'models/item/%s.json' % ['picenliphase_0', 'piceliphase_1', 'piceliphase_2'][s]),
+                    {'parent': 'item/generated', 'textures': {'layer0': 'lemopemodv2:blocks/cultures/picenli_%d' % s}})
+    t = Toile()
+    B, G = ramp('#e8ecec', ecart=0.12), ramp('#8a6a34')
+    for (x, y) in ((4, 4), (11, 3), (8, 9)):
+        t.ligne([(x, y + 1), (x, y + 4)], B[1])
+        t.ligne([(x, y + 4), (x, y + 5)], G[2])
+        t.put(x, y + 5, G[1])
+        for (dx, dy) in ((-2, -1), (-1, 0), (0, -1), (1, 0), (2, -1), (0, 0), (-1, -2), (1, -2)):
+            t.put(x + dx, y + dy, B[4 if dy < 0 else 2])
+    t.contour()
+    t.image().save(os.path.join(A, 'textures/items/graine_picenli.png'))
+
+
 def main():
+    objets_pissenlit()
     noms = {}
     for nom, t in VANILLE.items():
         culture(nom, ['minecraft:block/' + x for x in t], 'crop')

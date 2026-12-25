@@ -15,6 +15,9 @@ import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import net.mcreator.lemopemod.block.NoixdecocoblocBlock;
+import net.mcreator.lemopemod.block.CocotierLogBlock;
+import net.mcreator.lemopemod.block.CocotierLeavesBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -60,13 +63,20 @@ public final class Abattage {
 	}
 
 	static boolean estFeuille(BlockState s) {
-		return s.getBlock() instanceof LeavesBlock || s.isIn(BlockTags.LEAVES);
+		return s.getBlock() instanceof LeavesBlock || s.isIn(BlockTags.LEAVES) || estPalme(s);
+	}
+
+	/** Palmes et noix du cocotier : ce ne sont pas de vraies feuilles de Minecraft, et elles se touchent aussi en diagonale. */
+	static boolean estPalme(BlockState s) {
+		return s.getBlock() == CocotierLeavesBlock.block || s.getBlock() == NoixdecocoblocBlock.block;
 	}
 
 	/** Feuille poussee naturellement (pas posee a la main). */
 	static boolean estFeuilleNaturelle(BlockState s) {
 		if (!estFeuille(s))
 			return false;
+		if (s.getBlock() == CocotierLeavesBlock.block)
+			return !s.get(CocotierLeavesBlock.CustomBlock.POSEE);
 		return !s.hasProperty(LeavesBlock.PERSISTENT) || !s.get(LeavesBlock.PERSISTENT);
 	}
 
@@ -167,7 +177,7 @@ public final class Abattage {
 		ArrayDeque<BlockPos> file = new ArrayDeque<>();
 		Set<BlockPos> autresBuches = new HashSet<>();
 		for (BlockPos p : morceau)
-			for (BlockPos q : voisins(p))
+			for (BlockPos q : voisins(sw, p))
 				if (!dist.containsKey(q) && sw.isBlockLoaded(q) && estFeuilleNaturelle(sw.getBlockState(q))) {
 					dist.put(q, 1);
 					file.add(q);
@@ -177,7 +187,7 @@ public final class Abattage {
 		while (!file.isEmpty() && dist.size() < MAX_FEUILLES) {
 			BlockPos p = file.poll();
 			int d = dist.get(p);
-			for (BlockPos q : voisins(p)) {
+			for (BlockPos q : voisins(sw, p)) {
 				if (dist.containsKey(q) || tronc.contains(q) || !sw.isBlockLoaded(q))
 					continue;
 				BlockState s = sw.getBlockState(q);
@@ -193,7 +203,7 @@ public final class Abattage {
 		Map<BlockPos, Integer> tenues = new HashMap<>();
 		ArrayDeque<BlockPos> f2 = new ArrayDeque<>();
 		for (BlockPos b : autresBuches)
-			for (BlockPos q : voisins(b))
+			for (BlockPos q : voisins(sw, b))
 				if (dist.containsKey(q) && !tenues.containsKey(q)) {
 					tenues.put(q, 1);
 					f2.add(q);
@@ -203,7 +213,7 @@ public final class Abattage {
 			int d = tenues.get(p);
 			if (d >= 6)
 				continue;
-			for (BlockPos q : voisins(p))
+			for (BlockPos q : voisins(sw, p))
 				if (dist.containsKey(q) && !tenues.containsKey(q)) {
 					tenues.put(q, d + 1);
 					f2.add(q);
@@ -216,7 +226,18 @@ public final class Abattage {
 		return res;
 	}
 
-	private static BlockPos[] voisins(BlockPos p) {
+	private static BlockPos[] voisins(ServerWorld sw, BlockPos p) {
+		BlockState s = sw.getBlockState(p);
+		if (estPalme(s) || s.getBlock() == CocotierLogBlock.block) { // cocotier : les 26 voisins
+			BlockPos[] l = new BlockPos[26];
+			int n = 0;
+			for (int dx = -1; dx <= 1; dx++)
+				for (int dy = -1; dy <= 1; dy++)
+					for (int dz = -1; dz <= 1; dz++)
+						if (dx != 0 || dy != 0 || dz != 0)
+							l[n++] = p.add(dx, dy, dz);
+			return l;
+		}
 		return new BlockPos[] { p.up(), p.down(), p.north(), p.south(), p.east(), p.west() };
 	}
 

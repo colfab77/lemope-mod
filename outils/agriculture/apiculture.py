@@ -123,6 +123,17 @@ def poussiere():
     return fini(t)
 
 
+def pollen():
+    """Un petit tas de pollen dore, avec quelques grains autour."""
+    t = Toile()
+    P = ramp('#f6c62a', ecart=0.2)
+    t.forme(ellipse(8, 11, 5.5, 3), P)
+    t.forme(ellipse(8, 9, 3, 2.4), P)
+    for (x, y, n) in ((6, 9, 4), (9, 8, 4), (11, 11, 3), (5, 12, 1), (8, 12, 1), (3, 6, 3), (12, 5, 4), (7, 4, 3), (13, 8, 2)):
+        t.put(x, y, P[n])
+    return fini(t)
+
+
 def gelee():
     t = Toile()
     G = ramp('#d8eef4', ecart=0.12)
@@ -139,7 +150,7 @@ MIELS = {'miel_sanctuaire': ('#5ae08a', '#2e8a4a'), 'miel_givre': ('#bfe8ff', '#
 
 OBJETS = {'filet_insectes': filet, 'cadre_ruche': lambda: cadre('#9a6a3a', '#d8b070'), 'cadre_cire': lambda: cadre('#9a6a3a', '#f2d36a'),
           'cadre_royal': lambda: cadre('#d9a93a', '#fff2c8'), 'cire_abeille': cire, 'ecaille_papillon': ecaille, 'cocon_soie': cocon,
-          'poussiere_luciole': poussiere, 'gelee_royale': gelee}
+          'poussiere_luciole': poussiere, 'gelee_royale': gelee, 'pollen_ruche': pollen}
 for k, v in RAYONS.items():
     OBJETS[k] = (lambda c: lambda: rayon(c))(v)
 for k, (c, cv) in MIELS.items():

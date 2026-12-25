@@ -105,6 +105,14 @@ public final class EssaiVisuel {
 			log("essai visuel des geants");
 			return;
 		}
+		if ("cultures".equals(liste)) {
+			// l'agriculture : semis, croisements, animaux, cocotiers, mandragore
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.agriculture.client.EssaiCultures.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai des cultures");
+			return;
+		}
 		if ("plantes".equals(liste)) {
 			// les cactus vivants et les plantes carnivores
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.plante.EssaiPlantes.class);
