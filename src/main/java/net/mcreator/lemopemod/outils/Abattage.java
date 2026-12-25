@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import net.minecraftforge.common.ToolType;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -25,7 +24,6 @@ import net.minecraft.block.LeavesBlock;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Hand;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvents;
@@ -35,6 +33,8 @@ import net.minecraft.world.server.ServerWorld;
 /**
  * Abattage des arbres : quand un joueur coupe une buche et que le reste du tronc ne touche plus le sol,
  * l'arbre se defait de bas en haut (buches puis feuilles), et tout tombe au pied de l'arbre.
+ *
+ * La hache ne s'use que pour les buches coupees a la main : ce qui tombe tout seul ne compte pas (choix du proprietaire).
  *
  * Garde-fous :
  * - accroupi (Maj), on coupe une seule buche comme avant ;
@@ -91,19 +91,18 @@ public final class Abattage {
 			return;
 		final ServerWorld sw = (ServerWorld) event.getWorld();
 		final BlockPos coupe = event.getPos().toImmutable();
-		final ItemStack outil = joueur.getHeldItemMainhand();
 		// Un tick plus tard : la buche coupee a disparu (si un autre mod n'a pas annule la coupe).
 		Differe.plusTard(sw, 1, new Runnable() {
 			@Override
 			public void run() {
 				if (estBuche(sw.getBlockState(coupe)))
 					return;
-				abattre(sw, coupe, joueur, outil);
+				abattre(sw, coupe, joueur);
 			}
 		});
 	}
 
-	private static void abattre(ServerWorld sw, BlockPos coupe, PlayerEntity joueur, ItemStack outil) {
+	private static void abattre(ServerWorld sw, BlockPos coupe, PlayerEntity joueur) {
 		Set<BlockPos> vus = new HashSet<>();
 		for (int dx = -1; dx <= 1; dx++)
 			for (int dy = -1; dy <= 1; dy++)
@@ -117,7 +116,7 @@ public final class Abattage {
 					List<BlockPos> feuilles = feuillesQuiTombent(sw, morceau);
 					if (feuilles == null)
 						continue; // pas de feuilles naturelles : une construction, on n'y touche pas
-					faireTomber(sw, coupe, morceau, feuilles, joueur, outil);
+					faireTomber(sw, coupe, morceau, feuilles, joueur);
 				}
 	}
 
@@ -241,10 +240,8 @@ public final class Abattage {
 		return new BlockPos[] { p.up(), p.down(), p.north(), p.south(), p.east(), p.west() };
 	}
 
-	private static void faireTomber(final ServerWorld sw, final BlockPos coupe, List<BlockPos> morceau, List<BlockPos> feuilles, final PlayerEntity joueur,
-			final ItemStack outil) {
+	private static void faireTomber(final ServerWorld sw, final BlockPos coupe, List<BlockPos> morceau, List<BlockPos> feuilles, final PlayerEntity joueur) {
 		final boolean creatif = joueur.abilities.isCreativeMode;
-		final boolean hache = !outil.isEmpty() && outil.getItem().getToolTypes(outil).contains(ToolType.AXE);
 		sw.playSound(null, coupe, SoundEvents.BLOCK_WOOD_BREAK, SoundCategory.BLOCKS, 1.2f, 0.5f);
 
 		// Buches : de bas en haut, une couche par tick.
@@ -261,11 +258,8 @@ public final class Abattage {
 					if (!estBuche(s))
 						return;
 					casser(sw, p, s, coupe, creatif);
-					if (!creatif) {
+					if (!creatif)
 						joueur.addExhaustion(0.005f);
-						if (hache && !outil.isEmpty())
-							outil.damageItem(1, joueur, j -> j.sendBreakAnimation(Hand.MAIN_HAND));
-					}
 				}
 			});
 		}

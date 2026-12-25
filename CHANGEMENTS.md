@@ -2549,3 +2549,14 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Cocotier** : textures nettes, tronc penché sans trou, bien posé au sol. La hache abat l'arbre entier, noix comprises. Poudre d'os sur la pousse.
 - **Ruches** : dans 5 blocs, elles font aussi pousser les plantes du mod et les fruits des vergers, et aident les tuteurs croisés.
   Nouveau **pollen de ruche** : clic droit sur une plante à qualités, une qualité peut monter.
+
+## Givrelithe plus forte (25 décembre)
+
+- **Outils de givrelithe** : solidité 2 800 (la pioche en avait 1 164, la netherite en a 2 031). Ils creusent 2,5 fois plus vite les blocs de
+  Minecraft (pierre, fer, obsidienne...). Vitesse normale sur les blocs du mod, et 30 % de moins sur les minerais les plus durs
+  (adamantium, oricron). L'épée passe aussi à 2 800.
+- **Épée de givrelithe, clic droit** : le pic lancé est remplacé par une fracture. Une ligne de pics de glace jaillit du sol sur 10 blocs, blesse
+  et ralentit tous les monstres touchés, puis fond. Recharge de 5 secondes. Les animaux et les tortues paisibles ne sont pas touchés.
+- **Armure de givrelithe complète** : le cœur du yéti bat en permanence. Force, Résistance, 3 cœurs de plus, et plus jamais ralenti.
+- **Arbres** : quand un arbre tombe, la hache ne s'use que pour les bûches coupées à la main.
+- **Lame et lance d'Oricron** : les modèles d'origine reviennent, en attendant de nouveaux dessins.
