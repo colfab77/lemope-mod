@@ -54,7 +54,7 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 public class ArachnobulbeEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
 			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new)
-			.size(0.9f, 0.95f)).build("arachnobulbe").setRegistryName("arachnobulbe");
+			.size(0.7f, 0.95f)).build("arachnobulbe").setRegistryName("arachnobulbe");
 
 	public ArachnobulbeEntity(Lemopemodv2ModElements instance) {
 		super(instance, 153);

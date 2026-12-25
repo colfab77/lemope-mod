@@ -240,7 +240,8 @@ public final class EssaiSanctuaire {
 					+ " en " + duree / 20F + " s, vie " + p.getHealth());
 			p.world.getEntitiesWithinAABB(LivingEntity.class, p.getBoundingBox().grow(60), x -> x.getTags().contains("duel"))
 					.forEach(x -> EssaiVisuel.log("SANCTUAIRE RESTE " + x.getType().getRegistryName() + " vie " + x.getHealth() + " a " + x.getPositionVec()
-							+ " cible " + (((net.minecraft.entity.MobEntity) x).getAttackTarget() != null) + " age " + x.ticksExisted + " chemin " + !((net.minecraft.entity.MobEntity) x).getNavigator().noPath()));
+							+ " cible " + (((net.minecraft.entity.MobEntity) x).getAttackTarget() != null) + " age " + x.ticksExisted + " chemin " + !((net.minecraft.entity.MobEntity) x).getNavigator().noPath()
+							+ " pousse " + ((net.minecraft.entity.MobEntity) x).getMoveHelper().isUpdating() + " " + x.moveForward + " " + x.getMotion() + " sur " + x.world.getBlockState(x.getPosition()) + " " + x.getActivePotionEffects() + " fin"));
 		});
 		a(20, () -> {
 			if (Minecraft.getInstance().player.getHealth() <= 0)
