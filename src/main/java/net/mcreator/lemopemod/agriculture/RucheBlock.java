@@ -38,9 +38,18 @@ public class RucheBlock extends Block {
 	public static final IntegerProperty MIEL = IntegerProperty.create("miel", 0, 5);
 
 	public RucheBlock() {
-		super(Block.Properties.create(Material.WOOD).hardnessAndResistance(0.6f).sound(SoundType.WOOD));
+		this("ruche_herboriste", Block.Properties.create(Material.WOOD).hardnessAndResistance(0.6f).sound(SoundType.WOOD));
+	}
+
+	protected RucheBlock(String nom, Block.Properties p) {
+		super(p);
 		setDefaultState(stateContainer.getBaseState().with(FACING, Direction.NORTH).with(MIEL, 0));
-		setRegistryName("ruche_herboriste");
+		setRegistryName(nom);
+	}
+
+	/** Le titre de la fenetre. */
+	public String titre() {
+		return "Ruche";
 	}
 
 	@Override
@@ -66,7 +75,7 @@ public class RucheBlock extends Block {
 	@Override
 	public ActionResultType onBlockActivated(BlockState state, World w, BlockPos pos, PlayerEntity j, Hand main, BlockRayTraceResult hit) {
 		if (!w.isRemote && j instanceof ServerPlayerEntity && w.getTileEntity(pos) instanceof RucheTE)
-			LemopeMenu.open((ServerPlayerEntity) j, new StringTextComponent("Ruche"), pos, Apiculture.RucheMenu::new);
+			LemopeMenu.open((ServerPlayerEntity) j, new StringTextComponent(titre()), pos, Apiculture.RucheMenu::new);
 		return ActionResultType.func_233537_a_(w.isRemote);
 	}
 

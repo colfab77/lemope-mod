@@ -2683,6 +2683,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
 
+## Insectarium (25 décembre)
+
+- **Nouveau bloc, l'insectarium** (5 verres, une fleur, 3 planches) : la maison vitrée des papillons, vers à soie et lucioles. On les voit derrière la
+  vitre, les lucioles éclairent, et la pluie ne les gêne pas.
+- **La ruche est réservée aux abeilles et aux bourdons.** Un papillon, un ver à soie ou une luciole déjà dans une ruche s'arrête de travailler mais n'est
+  pas perdu : la fenêtre dit de le changer de maison.
+
 ## Les trois enfants du chef (25 décembre)
 
 - **Trois nouveaux cactus gardiens** remplacent le guerrier doré : le dauphin de laine, le prince de lune et l'infante de corail. Chacun change de modèle aux quatre âges : bouton fermé, première fleur, bijoux, puis couronne et arme d'adulte.
@@ -2716,6 +2723,12 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Nouveau modèle**, validé par le propriétaire et peint avec les couleurs de son ancien modèle (rouge brique, ardoise, taupe, émeraude, mauve) :
   heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
   Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
+
+## Piles des aliments (25 décembre)
+
+- **Plats en bol, soupes, salades, café et potions de fleurs** : ils s'empilent tous par 16 (avant : 1, 5 ou 10). On en mange un, le bol vide revient
+  dans l'inventaire.
+- Graines, récoltes, fruits et baies de goji étaient déjà à 64. Deux piles d'âges différents restent séparées, à cause de la fraîcheur.
 
 ## Griffes d'Igrogne et nouvel Aiguillon (25 décembre)
 

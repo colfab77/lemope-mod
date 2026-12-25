@@ -27,7 +27,6 @@ import net.minecraft.potion.EffectInstance;
 import net.minecraft.loot.RandomValueRange;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.ItemLootEntry;
-import net.minecraft.item.SoupItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.item.Food;
@@ -38,6 +37,7 @@ import net.minecraft.client.renderer.RenderTypeLookup;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.block.Block;
 
+import net.mcreator.lemopemod.cuisine.BolItem;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.Arrays;
@@ -49,7 +49,7 @@ import java.util.List;
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Potager extends Lemopemodv2ModElements.ModElement {
-	public static Block terreau, terreauLaboure, ruche, chaudron, alambic;
+	public static Block terreau, terreauLaboure, ruche, insectarium, chaudron, alambic;
 	public static TileEntityType<ChaudronBlock.TE> chaudronTE;
 	public static TileEntityType<AlambicHerboristeBlock.TE> alambicTE;
 	public static TileEntityType<RucheTE> rucheTE;
@@ -82,10 +82,12 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 		elements.blocks.add(() -> terreau = new TerreauBlock());
 		elements.blocks.add(() -> terreauLaboure = new TerreauLaboureBlock());
 		elements.blocks.add(() -> ruche = new RucheBlock());
+		elements.blocks.add(() -> insectarium = new InsectariumBlock());
 		elements.blocks.add(() -> chaudron = new ChaudronBlock());
 		elements.blocks.add(() -> alambic = new AlambicHerboristeBlock());
 		elements.items.add(() -> nom(new BlockItem(terreau, p()), "terreau"));
 		elements.items.add(() -> nom(new BlockItem(ruche, p()), "ruche_herboriste"));
+		elements.items.add(() -> nom(new BlockItem(insectarium, p()), "insectarium"));
 		elements.items.add(() -> nom(new BlockItem(chaudron, p()), "chaudron_herboriste"));
 		elements.items.add(() -> nom(new BlockItem(alambic, p()), "alambic_herboriste"));
 		// --- outils
@@ -117,16 +119,16 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 		// --- plats
 		elements.items.add(() -> nom(new Item(p().maxStackSize(16).food(f(6, 0.6f))), "confiture_fraise"));
 		elements.items.add(() -> nom(new Item(p().food(f(8, 0.6f))), "tarte_myrtille"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(f(8, 0.8f))), "soupe_oignon"));
+		elements.items.add(() -> nom(new BolItem(p().food(f(8, 0.8f))), "soupe_oignon"));
 		elements.items.add(() -> nom(new Item(p().food(f(7, 0.7f))), "pain_ail"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(f(7, 0.7f))), "soupe_chou"));
+		elements.items.add(() -> nom(new BolItem(p().food(f(7, 0.7f))), "soupe_chou"));
 		elements.items.add(() -> nom(new Item(p().food(new Food.Builder().hunger(4).saturation(0.3f).fastToEat().build())), "pop_corn"));
 		elements.items.add(() -> nom(new Item(p().food(f(6, 0.6f))), "pain_mais"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(11).saturation(0.9f)
+		elements.items.add(() -> nom(new BolItem(p().food(new Food.Builder().hunger(11).saturation(0.9f)
 				.effect(() -> fx(Effects.RESISTANCE, 60, 0), 1f).build())), "cassoulet"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(f(6, 0.6f))), "salade_radis"));
+		elements.items.add(() -> nom(new BolItem(p().food(f(6, 0.6f))), "salade_radis"));
 		elements.items.add(() -> nom(new Item(p().food(f(5, 0.6f))), "galette_orge"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(f(9, 0.8f))), "riz_saute"));
+		elements.items.add(() -> nom(new BolItem(p().food(f(9, 0.8f))), "riz_saute"));
 		elements.items.add(() -> nom(new Item(p()), "toile_lin"));
 		elements.items.add(() -> new BoissonItem("tisane_camomille", p(), "Régénération (30 s), apaise", () -> fx(Effects.REGENERATION, 30, 0)));
 		elements.items.add(() -> new BoissonItem("tasse_the", p(), "Célérité (2 min), Vitesse (1 min)", () -> fx(Effects.HASTE, 120, 0),
@@ -169,7 +171,7 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 			alambicTE = TileEntityType.Builder.create(AlambicHerboristeBlock.TE::new, alambic).build(null);
 			alambicTE.setRegistryName("alambic_herboriste");
 			event.getRegistry().register(alambicTE);
-			rucheTE = TileEntityType.Builder.create(RucheTE::new, ruche).build(null);
+			rucheTE = TileEntityType.Builder.create(RucheTE::new, ruche, insectarium).build(null);
 			rucheTE.setRegistryName("ruche_herboriste");
 			event.getRegistry().register(rucheTE);
 		}
@@ -178,6 +180,7 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void clientLoad(FMLClientSetupEvent event) {
+		RenderTypeLookup.setRenderLayer(insectarium, RenderType.getCutout());
 		RenderTypeLookup.setRenderLayer(alambic, RenderType.getCutout());
 		RenderTypeLookup.setRenderLayer(chaudron, RenderType.getCutout());
 	}

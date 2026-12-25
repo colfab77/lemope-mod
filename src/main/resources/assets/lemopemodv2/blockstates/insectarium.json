@@ -1,0 +1,63 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/insectarium"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/insectarium",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/insectarium",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/insectarium",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "habitant": "1"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/insectarium_papillons"
+      }
+    },
+    {
+      "when": {
+        "habitant": "2"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/insectarium_vers"
+      }
+    },
+    {
+      "when": {
+        "habitant": "3"
+      },
+      "apply": {
+        "model": "lemopemodv2:block/insectarium_lucioles"
+      }
+    }
+  ]
+}

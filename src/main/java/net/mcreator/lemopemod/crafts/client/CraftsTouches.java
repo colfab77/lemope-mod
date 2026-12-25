@@ -111,7 +111,7 @@ public final class CraftsTouches {
 				: s instanceof AlambicScreen ? Lieu.ALAMBIC_HERBORISTE
 						: s instanceof AlambicCuivreScreen ? Lieu.ALAMBIC_CUIVRE
 								: s instanceof FumoirScreen ? Lieu.FUMOIR
-										: s instanceof EnclumeScreen ? Lieu.ENCLUME : s instanceof RucheScreen ? Lieu.RUCHE : s instanceof AtelierScreen ? Lieu.ATELIER : null;
+										: s instanceof EnclumeScreen ? Lieu.ENCLUME : s instanceof RucheScreen ? "Insectarium".equals(s.getTitle().getString()) ? Lieu.INSECTARIUM : Lieu.RUCHE : s instanceof AtelierScreen ? Lieu.ATELIER : null;
 	}
 
 	@Mod.EventBusSubscriber(modid = "lemopemodv2", value = Dist.CLIENT)
