@@ -193,6 +193,18 @@ public final class EssaiSanctuaire {
 		photo("17_arc_lache");
 		a(20, () -> Minecraft.getInstance().displayGuiScreen(new InventoryScreen(Minecraft.getInstance().player)));
 		photo("11_inventaire");
+		// --- le Belbe bleu apparait en plein jour, sur l'herbe
+		a(5, () -> Minecraft.getInstance().displayGuiScreen(null));
+		cmds(40, "kill @e[type=!player]", "time set 6000");
+		serveur(5, p -> {
+			net.minecraft.entity.EntityType<?> t = net.mcreator.lemopemod.entity.MonturesquelettiquenonsquelettiqueEntity.entity;
+			net.minecraft.util.math.BlockPos ou = new net.minecraft.util.math.BlockPos(5, 100, 5);
+			net.minecraft.entity.MobEntity b = (net.minecraft.entity.MobEntity) t.create(p.world);
+			b.setPosition(5.5, 100, 5.5);
+			boolean place = net.minecraft.entity.EntitySpawnPlacementRegistry.canSpawnEntity(t, p.getServerWorld(), net.minecraft.entity.SpawnReason.NATURAL, ou,
+					p.getRNG());
+			verdict("le Belbe apparait de jour", place && b.canSpawn(p.world, net.minecraft.entity.SpawnReason.NATURAL), place);
+		});
 	}
 
 	@SubscribeEvent
