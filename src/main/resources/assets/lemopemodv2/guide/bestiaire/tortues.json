@@ -29,17 +29,17 @@
     },
     {
       "titre": "Tortue jardinière",
-      "texte": "Elle soigne les fleurs du village. Ses quêtes demandent des iris, de la poudre d'os et des légumes.",
+      "texte": "Elle vend fleurs, graines et poudre d'os, et plante des fleurs toute seule. Accroupi : ses quêtes.",
       "mob": "tortue_jardiniere"
     },
     {
       "titre": "Tortue chamane",
-      "texte": "Elle parle aux esprits et soigne les blessés. Elle cherche des plantes médicinales.",
+      "texte": "Elle vend un soin complet et des avalvivants. Près d'elle, tes blessures se referment. Accroupi : ses quêtes.",
       "mob": "tortue_chamane"
     },
     {
       "titre": "Tortue bergère",
-      "texte": "Elle garde les moutons verdoyants et t'apprend à les élever.",
+      "texte": "Elle vend des agneaux et achète ta laine. Près d'elle, les petits grandissent plus vite. Accroupi : ses quêtes.",
       "mob": "tortue_bergere"
     },
     {

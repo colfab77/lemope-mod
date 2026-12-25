@@ -39,22 +39,31 @@ import java.util.Arrays;
  * Commerce de la Tribu des Tortues.
  * - Les marchands tortues : le « Marché » (produits de la tribu et de la mer), payé en pièces tortue.
  * - La Reine : le Marché, plus « Trésors de la Reine » (rang Allié minimum) et « Change », payés en pièces de la Reine.
+ * - La jardinière, la chamane et la bergère : chacune sa boutique, un seul onglet.
  * La méfiance de la tribu (voir ComportementTortue) ajoute une surtaxe à chaque prix.
  */
 public final class TortueCommerce {
 	private TortueCommerce() {
 	}
 
-	public static final int MARCHAND = 0, REINE = 1;
-	public static final String[] ONGLETS = {"Marché", "Trésors de la Reine", "Change"};
+	public static final int MARCHAND = 0, REINE = 1, JARDINIERE = 2, CHAMANE = 3, BERGERE = 4;
+	public static final String[] TITRES = {"Marchand tortue", "La Reine des Tortues", "Tortue jardinière", "Tortue chamane", "Tortue bergère"};
+	public static final String[] ONGLETS = {"Marché", "Trésors de la Reine", "Change", "Fleurs", "Remèdes", "Troupeau"};
 	/** Rang minimum (index de ReputationTortue.RANGS, -1 = simple membre) pour acheter dans chaque onglet. */
-	public static final int[] RANG_MIN = {-1, 1, -1};
+	public static final int[] RANG_MIN = {-1, 1, -1, -1, -1, -1};
+
+	/** Le premier onglet d'une boutique (la Reine en a trois, les autres un seul). */
+	public static int premierOnglet(int boutique) {
+		return boutique <= REINE ? 0 : boutique + 1;
+	}
 
 	public static final class Offre {
 		public final IItemProvider prix, objet;
 		public final int nbPrix, nbObjet;
 		/** Rang minimum pour cette offre (en plus de celui de l'onglet), -1 = aucun. */
 		public int rang = -1;
+		/** Un service ou une creature au lieu d'un objet : son nom ; l'objet ne sert que d'image. */
+		public String service;
 
 		Offre(int nbPrix, IItemProvider prix, int nbObjet, IItemProvider objet) {
 			this.prix = prix;
@@ -68,19 +77,23 @@ public final class TortueCommerce {
 			return this;
 		}
 
-		/** Le Dromaxe est livre vivant, apprivoise et selle (son oeuf ne sert que d'image). */
-		public boolean dromaxe() {
-			return objet.asItem() == DROMAXE.get();
+		Offre service(String nom) {
+			this.service = nom;
+			return this;
 		}
 
 		public ItemStack objetStack() {
 			ItemStack s = new ItemStack(objet, nbObjet);
-			return dromaxe() ? s.setDisplayName(new StringTextComponent("Dromaxe apprivoisé et sellé")) : s;
+			return service != null ? s.setDisplayName(new StringTextComponent(service)) : s;
 		}
 	}
 
-	private static final java.util.function.Supplier<Item> DROMAXE = () -> net.minecraftforge.registries.ForgeRegistries.ITEMS
-			.getValue(new net.minecraft.util.ResourceLocation("lemopemodv2", "dromaxe_spawn_egg"));
+	private static final String DROMAXE = "Dromaxe apprivoisé et sellé", SOIN = "Soin complet, maintenant", AGNEAU = "Agneau verdoyant";
+
+	private static Item oeuf(String creature) {
+		return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.util.ResourceLocation("lemopemodv2", creature + "_spawn_egg"));
+	}
+
 	private static List<List<Offre>> offres;
 
 	private static Offre o(int nbPrix, IItemProvider prix, int nbObjet, IItemProvider objet) {
@@ -105,10 +118,26 @@ public final class TortueCommerce {
 							o(2, pr, 1, Statuewarriortortue2Block.block), o(2, pr, 3, TigedorfruitItem.block),
 							o(3, pr, 1, ElexirederesurectionItem.block), o(5, pr, 1, AmulettemananecromancienItem.block),
 							o(6, pr, 1, Items.CONDUIT), o(3, pr, 1, net.mcreator.lemopemod.item.BoussoleArenesItem.block),
-							o(6, pr, 1, DROMAXE.get()).rang(2)),
+							o(6, pr, 1, oeuf("dromaxe")).service(DROMAXE).rang(2)),
 					Arrays.asList( // Change
 							o(16, pt, 1, pr), o(1, pr, 12, pt), o(5, pt, 1, Items.EMERALD), o(1, Items.EMERALD, 4, pt),
-							o(3, pr, 1, PieceempereurdessquelettesItem.block)));
+							o(3, pr, 1, PieceempereurdessquelettesItem.block)),
+					Arrays.asList( // La jardiniere : de quoi fleurir et semer
+							o(2, pt, 8, Items.BONE_MEAL), o(1, pt, 2, IrisrougeBlock.block), o(1, pt, 2, IrisroseBlock.block), o(1, pt, 2, IrisbleuBlock.block),
+							o(1, pt, 2, IrisjauneBlock.block), o(1, pt, 2, IrisorangeBlock.block), o(1, pt, 2, IrisvioletteBlock.block),
+							o(1, pt, 2, IrisblancheBlock.block), o(1, pt, 2, IrisverteBlock.block), o(2, pt, 2, PlumbagobleuBlock.block),
+							o(2, pt, 2, Plumbagoviollet1Block.block), o(3, pt, 1, DentecielrougeBlock.block), o(3, pt, 1, Fleurerose1Block.block),
+							o(1, pt, 3, SaladeseedItem.block), o(1, pt, 3, OrtieseedItem.block), o(1, pt, 3, PlantainseedItem.block)),
+					Arrays.asList( // La chamane : soin, avalvivants et pierres
+							o(3, pt, 1, Items.HONEY_BOTTLE).service(SOIN), o(2, pt, 4, MenthefeuilleItem.block), o(2, pt, 2, EssencedeplantainItem.block),
+							o(4, pt, 1, AvalvivantjauneBlock.block), o(4, pt, 1, AvalvivantbleuBlock.block), o(4, pt, 1, AvalvivantvioletBlock.block),
+							o(4, pt, 1, AvalvivantrougeBlock.block), o(4, pt, 1, AvalvivantblancheBlock.block), o(4, pt, 1, AvalvivantnoirBlock.block),
+							o(12, pt, 1, RochemedicalsanterBlock.block).rang(0), o(12, pt, 1, RochemedicaldespeedBlock.block).rang(0),
+							o(12, pt, 1, RochemedicalforceBlock.block).rang(0), o(12, FeuilleortieItem.block, 1, pt)),
+					Arrays.asList( // La bergere : elle vend des agneaux et achete la laine
+							o(8, pt, 1, oeuf("mouton_verdoyant")).service(AGNEAU), o(8, LaineverdoyanteBlock.block, 2, pt), o(1, pt, 6, Items.WHEAT),
+							o(2, pt, 1, Items.SHEARS), o(2, pt, 1, Items.LEAD), o(1, pt, 4, Items.OAK_FENCE), o(2, pt, 1, Items.OAK_FENCE_GATE),
+							o(3, pt, 1, Items.BELL).rang(0)));
 		}
 		return offres;
 	}
@@ -159,8 +188,52 @@ public final class TortueCommerce {
 		return player.world.addEntity(d);
 	}
 
+	/** La chamane soigne tout de suite : vie pleine, mauvais effets partis. */
+	private static boolean soigner(ServerPlayerEntity player) {
+		boolean malade = false;
+		for (net.minecraft.potion.EffectInstance e : new java.util.ArrayList<>(player.getActivePotionEffects()))
+			if (e.getPotion().getEffectType() == net.minecraft.potion.EffectType.HARMFUL)
+				malade |= player.removePotionEffect(e.getPotion());
+		if (!malade && player.getHealth() >= player.getMaxHealth()) {
+			player.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Tu vas très bien ! Garde tes pièces."), true);
+			return false;
+		}
+		player.setHealth(player.getMaxHealth());
+		player.extinguish();
+		player.getServerWorld().spawnParticle(net.minecraft.particles.ParticleTypes.HEART, player.getPosX(), player.getPosY() + 1.2, player.getPosZ(), 10, 0.5, 0.5, 0.5, 0);
+		player.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "La chamane souffle sa fumée de lotus. Tu te sens neuf."), true);
+		return true;
+	}
+
+	/** Un agneau verdoyant arrive a cote du joueur ; il ne disparait pas. */
+	private static boolean livrerAgneau(ServerPlayerEntity player) {
+		net.minecraft.entity.Entity e = net.mcreator.lemopemod.entity.MoutonVerdoyantEntity.entity.create(player.world);
+		if (!(e instanceof net.minecraft.entity.AgeableEntity))
+			return false;
+		net.minecraft.entity.AgeableEntity a = (net.minecraft.entity.AgeableEntity) e;
+		a.setLocationAndAngles(player.getPosX(), player.getPosY(), player.getPosZ(), player.rotationYaw, 0);
+		a.setGrowingAge(-24000);
+		a.enablePersistence();
+		return player.world.addEntity(a);
+	}
+
+	private static boolean rendre(ServerPlayerEntity player, String service) {
+		if (SOIN.equals(service))
+			return soigner(player);
+		if (AGNEAU.equals(service)) {
+			if (!livrerAgneau(player))
+				return false;
+			player.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Ton agneau est là. Du blé dans la main, et il te suit."), false);
+			return true;
+		}
+		if (!livrerDromaxe(player))
+			return false;
+		player.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Ton Dromaxe t'attend, déjà sellé. Clic droit à main vide pour le monter."), false);
+		return true;
+	}
+
 	static void acheter(ServerPlayerEntity player, int boutique, int onglet, int index) {
-		if (boutique == MARCHAND && onglet != 0)
+		if (boutique != REINE ? onglet != premierOnglet(boutique) : onglet > 2)
 			return;
 		if (onglet < 0 || onglet >= offres().size() || index < 0 || index >= offres().get(onglet).size())
 			return;
@@ -181,10 +254,9 @@ public final class TortueCommerce {
 					TextFormatting.RED + "Il te manque de quoi payer : " + n + " × " + new ItemStack(prix).getDisplayName().getString()), false);
 			return;
 		}
-		if (offre.dromaxe()) {
-			if (!livrerDromaxe(player))
+		if (offre.service != null) {
+			if (!rendre(player, offre.service))
 				return;
-			player.sendStatusMessage(new StringTextComponent(TextFormatting.GREEN + "Ton Dromaxe t'attend, déjà sellé. Clic droit à main vide pour le monter."), false);
 		} else
 			ItemHandlerHelper.giveItemToPlayer(player, offre.objetStack());
 		retirer(player, prix, n);
@@ -238,7 +310,7 @@ public final class TortueCommerce {
 		NetworkHooks.openGui(p, new INamedContainerProvider() {
 			@Override
 			public ITextComponent getDisplayName() {
-				return new StringTextComponent(boutique == REINE ? "La Reine des Tortues" : "Marchand tortue");
+				return new StringTextComponent(TITRES[boutique]);
 			}
 
 			@Override

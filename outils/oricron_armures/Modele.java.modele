@@ -1,0 +1,43 @@
+
+	/**
+	 * Modele de l'armure d'oricron 2 (genere par outils/oricron_armures/fabriquer.py : ne pas retoucher a la main).
+	 */
+	public static class ModeleArmureOricron2 extends EntityModel<Entity> {
+		private static ModeleArmureOricron2 unique;
+%(champs)s
+		final ModelRenderer vide;
+
+		/** Un seul modele partage : l'armure est dessinee juste apres avoir ete posee. */
+		static ModeleArmureOricron2 get() {
+			if (unique == null)
+				unique = new ModeleArmureOricron2();
+			return unique;
+		}
+
+		public ModeleArmureOricron2() {
+			textureWidth = %(tw)d;
+			textureHeight = %(th)d;
+%(corps)s
+			vide = new ModelRenderer(this);
+		}
+
+		/** La cape se souleve quand on court. */
+		void animer(LivingEntity entity) {
+			float course = MathHelper.clamp(entity.limbSwingAmount, 0.0F, 1.0F);
+			capeM.rotateAngleX = %(cape)s + course * 0.6F + MathHelper.sin(entity.ticksExisted * 0.08F) * 0.02F;
+		}
+
+		@Override
+		public void render(MatrixStack matrixStack, IVertexBuilder buffer, int packedLight, int packedOverlay, float red, float green,
+				float blue, float alpha) {
+		}
+
+		public void setRotationAngle(ModelRenderer modelRenderer, float x, float y, float z) {
+			modelRenderer.rotateAngleX = x;
+			modelRenderer.rotateAngleY = y;
+			modelRenderer.rotateAngleZ = z;
+		}
+
+		public void setRotationAngles(Entity e, float f, float f1, float f2, float f3, float f4) {
+		}
+	}

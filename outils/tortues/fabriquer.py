@@ -120,10 +120,11 @@ def col_chamane(f, x, y, l, h, al):
     return hx('F2C84B') if f not in ('haut', 'bas') and y == h - 2 else nuance(hx('7B3FA0'), 1 + al.uniform(-.07, .07))
 
 
+# la carapace orange est la couleur de l'espece : elle ne change jamais (choix du proprietaire)
 TORTUES = {
-    'tortue_jardiniere': ({'tissu': '8FC7E8', 'carapace': '4FA84A', 'ceinture': '8A4B1E'}, [paille, paille_ruban, bouquet, osier, bouquet, None]),
-    'tortue_chamane': ({'tissu': 'A678C9', 'carapace': '3C8F9C', 'ceinture': 'C7962E'}, [coiffe, plumes, bois, lotus_baton, col_chamane]),
-    'tortue_bergere': ({'tissu': 'E9DFC0', 'carapace': 'B5733A', 'ceinture': '3F7A33'}, [laine, uni('F27AB8'), laine, bois, bois, bois]),
+    'tortue_jardiniere': ({'tissu': '8FC7E8', 'ceinture': '8A4B1E'}, [paille, paille_ruban, bouquet, osier, bouquet, None]),
+    'tortue_chamane': ({'tissu': 'A678C9', 'ceinture': 'C7962E'}, [coiffe, plumes, bois, lotus_baton, col_chamane]),
+    'tortue_bergere': ({'tissu': 'E9DFC0', 'ceinture': '3F7A33'}, [laine, uni('F27AB8'), laine, bois, bois, bois]),
 }
 
 
