@@ -97,7 +97,51 @@ public final class EssaiGivrelithe {
 			mc.displayGuiScreen(new InventoryScreen(mc.player));
 		if (tic == 460)
 			EssaiVisuel.capture(mc, "d1_inventaire_a");
-		if (tic == 480) {
+		if (tic == 465) {
+			// la vitesse de la pioche, l'armure complete, puis le clic droit de l'epee
+			mc.displayGuiScreen(null);
+			mc.gameSettings.hideGUI = true;
+			c(s, "gamemode creative @a", "effect clear @a", "fill -24 100 -24 24 109 24 minecraft:air", "kill @e[type=!minecraft:player]", "tp @a 0 100 -6 0 10",
+					"replaceitem entity @a weapon.mainhand lemopemodv2:givrelithethinks_pickaxe");
+			for (int i = 0; i < 4; i++)
+				c(s, "replaceitem entity @a armor." + new String[]{"head", "chest", "legs", "feet"}[i] + " lemopemodv2:givrelithearmure_armor_"
+						+ new String[]{"helmet", "chestplate", "leggings", "boots"}[i]);
+			for (int i = 0; i < 3; i++)
+				c(s, "summon minecraft:zombie 0 100 " + (-2 + i * 2) + " {NoAI:1b,Attributes:[{Name:\"generic.max_health\",Base:100}],Health:100f,"
+						+ "ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",Count:1b}]}");
+			c(s, "summon minecraft:cow 1 100 0 {NoAI:1b}");
+		}
+		if (tic == 490) {
+			for (String b : new String[]{"minecraft:stone", "minecraft:iron_ore", "minecraft:obsidian", "lemopemodv2:givrelithe", "lemopemodv2:minerai_mithril",
+					"lemopemodv2:minerai_adamantium"}) {
+				net.minecraft.block.BlockState e2 = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.util.ResourceLocation(b))
+						.getDefaultState();
+				EssaiVisuel.log("pioche " + b + " vitesse " + mc.player.getDigSpeed(e2, mc.player.getPosition()) + " part par tick "
+						+ e2.getPlayerRelativeBlockHardness(mc.player, mc.world, mc.player.getPosition()));
+			}
+			EssaiVisuel.log("armure complete : vie max " + mc.player.getMaxHealth() + ", effets " + mc.player.getActivePotionEffects());
+			c(s, "replaceitem entity @a weapon.mainhand lemopemodv2:givrelithethinks_sword");
+			// de haut et de cote, pour bien voir la ligne de pics
+			c(s, "setblock 1 101 -7 minecraft:stone_bricks", "tp @a 1.5 102 -7.5 10 25");
+		}
+		if (tic == 505)
+			s.execute(() -> {
+				net.minecraft.entity.player.ServerPlayerEntity j = s.getPlayerList().getPlayers().get(0);
+				j.getHeldItemMainhand().useItemRightClick(j.world, j, net.minecraft.util.Hand.MAIN_HAND);
+			});
+		if (tic == 511)
+			EssaiVisuel.capture(mc, "e1_fracture_a");
+		if (tic == 517)
+			EssaiVisuel.capture(mc, "e1_fracture_b");
+		if (tic == 523)
+			EssaiVisuel.capture(mc, "e1_fracture_c");
+		if (tic == 530)
+			s.execute(() -> s.getPlayerList().getPlayers().get(0).world
+					.getEntitiesWithinAABB(net.minecraft.entity.MobEntity.class, s.getPlayerList().getPlayers().get(0).getBoundingBox().grow(20))
+					.forEach(m -> EssaiVisuel.log("apres la fracture : " + m.getType().getRegistryName() + " vie " + m.getHealth())));
+		if (tic == 575)
+			EssaiVisuel.capture(mc, "e2_apres_a");
+		if (tic == 590) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

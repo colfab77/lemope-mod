@@ -15,6 +15,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.client.gui.widget.Widget;
+import net.minecraft.client.gui.widget.TextFieldWidget;
+import net.minecraft.client.gui.screen.inventory.InventoryScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.block.DoorBlock;
@@ -98,6 +100,27 @@ public final class EssaiConfort {
 		return b.toString();
 	}
 
+	/** Presse un bouton de la fenetre ouverte. */
+	private static boolean presser(String nom) {
+		Screen e = Minecraft.getInstance().currentScreen;
+		if (e != null)
+			for (Object w : e.getEventListeners())
+				if (w instanceof Button && ((Widget) w).getMessage().getString().equals(nom)) {
+					((Button) w).onPress();
+					return true;
+				}
+		return false;
+	}
+
+	private static TextFieldWidget champ() {
+		Screen e = Minecraft.getInstance().currentScreen;
+		if (e != null)
+			for (Object w : e.getEventListeners())
+				if (w instanceof TextFieldWidget)
+					return (TextFieldWidget) w;
+		return null;
+	}
+
 	private static BlockPos tombe(ServerPlayerEntity p, BlockPos autour) {
 		for (BlockPos q : BlockPos.getAllInBoxMutable(autour.add(-12, -12, -12), autour.add(12, 12, 12)))
 			if (p.world.getBlockState(q).getBlock() == Tombe.bloc)
@@ -113,6 +136,7 @@ public final class EssaiConfort {
 		serveur(5, p -> {
 			t[0] = tombe(p, ou);
 			verdict("tombe " + nom, t[0] != null && (attendue == null || t[0].equals(attendue)), t[0] + ", inventaire vide : " + inventaire(p).isEmpty());
+			verdict("boussole " + nom, t[0] != null && t[0].equals(Tombe.Boussole.pos), Tombe.Boussole.monde + " " + Tombe.Boussole.pos);
 			if (t[0] != null) { // devant la stele, pour lire l'inscription
 				Direction f = p.world.getBlockState(t[0]).get(TombeBlock.FACING);
 				p.connection.setPlayerLocation(t[0].getX() + 0.5 + f.getXOffset() * 1.6, t[0].getY(), t[0].getZ() + 0.5 + f.getZOffset() * 1.6,
@@ -128,6 +152,7 @@ public final class EssaiConfort {
 		});
 		serveur(5, p -> verdict("affaires " + nom, inventaire(p).equals(avant) && t[0] != null && p.world.isAirBlock(t[0]), inventaire(p) + "| avant " + avant
 				+ "| niveau " + p.experienceLevel));
+		a(1, () -> verdict("boussole eteinte " + nom, Tombe.Boussole.pos == null, Tombe.Boussole.pos));
 	}
 
 	private static void preparer() {
@@ -170,14 +195,21 @@ public final class EssaiConfort {
 				photo("coffre_" + nom + "_1");
 			a(15, () -> {
 				Screen e = Minecraft.getInstance().currentScreen;
-				boolean vu = false;
-				if (e != null)
-					for (Object w : e.getEventListeners())
-						if (w instanceof Button && ((Widget) w).getMessage().getString().equals("Trier")) {
-							((Button) w).onPress();
-							vu = true;
-						}
-				verdict("bouton " + nom, vu, e == null ? "aucune fenetre" : e.getClass().getSimpleName());
+				verdict("bouton " + nom, presser("Trier ↑"), e == null ? "aucune fenetre" : e.getClass().getSimpleName());
+			});
+			// la recherche, au vrai clavier : « e » s'ecrit et ne ferme pas le coffre
+			a(3, () -> {
+				Minecraft mc = Minecraft.getInstance();
+				Screen e = mc.currentScreen;
+				TextFieldWidget champ = champ();
+				if (champ == null)
+					return;
+				champ.mouseClicked(champ.x + 3, champ.y + 3, 0);
+				e.setListener(champ);
+				mc.keyboardListener.onKeyEvent(mc.getMainWindow().getHandle(), org.lwjgl.glfw.GLFW.GLFW_KEY_E, 0, 1, 0);
+				for (char lettre : "pLAnk".toCharArray())
+					e.charTyped(lettre, 0);
+				verdict("recherche " + nom, mc.currentScreen == e && champ.getText().equals("pLAnk"), champ.getText());
 			});
 			photo("coffre_" + nom + "_2");
 			serveur(5, p -> {
@@ -192,6 +224,22 @@ public final class EssaiConfort {
 			});
 			a(10, () -> Minecraft.getInstance().player.closeScreen());
 		}
+		// les aliments : quatre dates, dont deux depassees (jour 20), puis le tri de l'inventaire par son bouton
+		String pain = "minecraft:bread{lemope_date:";
+		cmds(130, "clear @a", "time set 486000", "replaceitem entity @a inventory.2 " + pain + "0L} 10", "replaceitem entity @a inventory.5 " + pain + "3L} 10",
+				"replaceitem entity @a inventory.9 " + pain + "9L} 10", "replaceitem entity @a inventory.12 " + pain + "15L} 10",
+				"replaceitem entity @a inventory.20 " + pain + "18L} 10", "replaceitem entity @a inventory.22 minecraft:bread 10",
+				"replaceitem entity @a inventory.25 minecraft:cobblestone 40", "replaceitem entity @a inventory.7 minecraft:cobblestone 40",
+				"replaceitem entity @a hotbar.4 minecraft:cobblestone 5");
+		serveur(5, p -> verdict("aliments regroupes", inventaire(p).equals("4=cobblestonex5 11=breadx30 16=cobblestonex40 21=breadx10 29=breadx20 34=cobblestonex40 "),
+				inventaire(p)));
+		a(10, () -> Minecraft.getInstance().displayGuiScreen(new InventoryScreen(Minecraft.getInstance().player)));
+		photo("inventaire_1");
+		a(15, () -> verdict("bouton inventaire", presser("Trier"), ""));
+		photo("inventaire_2");
+		serveur(5, p -> verdict("tri inventaire", inventaire(p).equals("4=cobblestonex5 9=breadx30 10=breadx30 11=cobblestonex64 12=cobblestonex16 "), inventaire(p)));
+		a(10, () -> Minecraft.getInstance().player.closeScreen());
+		cmds(5, "time set 6000", "clear @a");
 		// les portes : deux battants (le second prend les gonds opposes), puis une porte en fer double qui ne doit pas bouger
 		for (String bois : new String[]{"minecraft:oak_door", "lemopemodv2:porte_cerisier", "minecraft:iron_door"}) {
 			String d = "facing=south,half=";

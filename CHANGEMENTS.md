@@ -2548,6 +2548,17 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Crafts** : l'armure papillon (13 ailes, et pour chaque pièce : croc, dard, fleur de lotus, racine de tige d'or) et l'**Aiguillon de Beezdardar**, une épée qui empoisonne.
   Icônes : `outils/butins_sanctuaire/fabriquer.py`.
 
+## Confort, suite : boussole de la tombe, recherche et tri, aliments mieux rangés (25 décembre)
+
+- **Boussole de la tombe** : une flèche, la distance et la hauteur mènent à la tombe la plus récente, tant qu'elle n'est pas vidée. Elle se
+  déplace ou se cache comme les autres (touche H). `/tombe oublier` l'éteint pour les tombes actuelles.
+- **Recherche dans les coffres** : on écrit un nom, tout ce qui ne correspond pas s'assombrit, dans le coffre et dans l'inventaire. Sans
+  accents ni majuscules. Pour tous les coffres de Minecraft et du mod.
+- **Trier l'inventaire du joueur** : « Trier ↓ » dans les coffres, « Trier » dans l'inventaire. La barre rapide ne bouge pas.
+- **Aliments** : tous les rassis d'une même sorte s'empilent ensemble (avant, chaque ancienne date gardait sa pile), et ce qu'on ramasse rejoint
+  tout de suite la pile du même moment. « Trier » réunit aussi les piles fraîches si cela libère une case : elles prennent alors la date de la plus
+  ancienne (3 jours de moins au pire).
+
 ## Crash du maïs (25 décembre)
 - Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
 
@@ -2559,3 +2570,14 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   maintenant (4 sangtère et un crâne de squelette en donnent 3), le mage en laisse un, les chevaliers parfois (15 %), une page du bestiaire montre comment faire, et cliquer un crâne dit
   combien il en manque.
 - **Dragon squelette** : il reste plus longtemps au sol (19 s au lieu de 13) et moins en l'air (11 s au lieu de 16). Sa vie et ses coups ne changent pas.
+
+## Givrelithe plus forte (25 décembre)
+
+- **Outils de givrelithe** : solidité 2 800 (la pioche en avait 1 164, la netherite en a 2 031). Ils creusent 2,5 fois plus vite les blocs de
+  Minecraft (pierre, fer, obsidienne...). Vitesse normale sur les blocs du mod, et 30 % de moins sur les minerais les plus durs
+  (adamantium, oricron). L'épée passe aussi à 2 800.
+- **Épée de givrelithe, clic droit** : le pic lancé est remplacé par une fracture. Une ligne de pics de glace jaillit du sol sur 10 blocs, blesse
+  et ralentit tous les monstres touchés, puis fond. Recharge de 5 secondes. Les animaux et les tortues paisibles ne sont pas touchés.
+- **Armure de givrelithe complète** : le cœur du yéti bat en permanence. Force, Résistance, 3 cœurs de plus, et plus jamais ralenti.
+- **Arbres** : quand un arbre tombe, la hache ne s'use que pour les bûches coupées à la main.
+- **Lame et lance d'Oricron** : les modèles d'origine reviennent, en attendant de nouveaux dessins.
