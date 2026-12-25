@@ -41,7 +41,6 @@ import net.minecraft.entity.ai.goal.OwnerHurtByTargetGoal;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
-import net.minecraft.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.SpawnReason;
@@ -148,7 +147,7 @@ public class LoupssquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(4, new LookRandomlyGoal(this));
 			this.goalSelector.addGoal(5, new SwimGoal(this));
 			this.goalSelector.addGoal(6, new OwnerHurtTargetGoal(this));
-			this.goalSelector.addGoal(7, new FollowOwnerGoal(this, 1, (float) 10, (float) 2, false));
+			this.goalSelector.addGoal(7, new net.mcreator.lemopemod.invocation.GoalSuivre(this, net.mcreator.lemopemod.invocation.GoalSuivre.LIBRE, 5));
 			this.goalSelector.addGoal(8, new OwnerHurtByTargetGoal(this));
 		}
 

@@ -178,7 +178,7 @@ public final class EssaiNecro {
 			EssaiVisuel.capture(mc, "p6_autel_a");
 		if (t >= 150)
 			transmutation(mc, s, t - 150);
-		if (t == 480) {
+		if (t == 580) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
@@ -288,5 +288,23 @@ public final class EssaiNecro {
 		if (t == 262)
 			joueur(s, p -> EssaiVisuel.log("reine : vie du joueur " + p.getHealth() + ", zombies restants "
 					+ p.world.getEntitiesWithinAABB(net.minecraft.entity.monster.ZombieEntity.class, p.getBoundingBox().grow(20)).size()));
+		// les invocations libres : à 20 blocs il reste, à 32 il revient à pied, à 58 il est téléporté
+		if (t == 264)
+			for (String c : new String[]{"kill @e[type=!minecraft:player]", "fill -3 99 24 3 99 42 minecraft:grass_block", "tp @a 0 100 -20 0 5",
+					"summon lemopemodv2:minisquelettephase_1 0 100 0", "summon lemopemodv2:minisquelettephase_2 0 100 12",
+					"summon lemopemodv2:minisquelettephase_3 0 100 38"})
+				EssaiVisuel.cmd(s, c);
+		if (t == 268)
+			joueur(s, p -> soldats(p).forEach(x -> x.setTamedBy(p)));
+		if (t == 267 || t == 275 || t == 310 || t == 410)
+			joueur(s, p -> {
+				StringBuilder b = new StringBuilder("suivre " + t + " :");
+				soldats(p).forEach(x -> b.append(" ").append(x.getType().getRegistryName().getPath()).append("=").append((int) x.getDistance(p)));
+				EssaiVisuel.log(b.toString());
+			});
+	}
+
+	private static java.util.List<net.minecraft.entity.passive.TameableEntity> soldats(ServerPlayerEntity p) {
+		return p.world.getEntitiesWithinAABB(net.minecraft.entity.passive.TameableEntity.class, p.getBoundingBox().grow(80));
 	}
 }
