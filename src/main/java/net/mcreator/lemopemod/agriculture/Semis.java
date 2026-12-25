@@ -4,7 +4,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import net.minecraft.world.World;
 import net.minecraft.util.text.TextFormatting;
@@ -72,17 +71,5 @@ public final class Semis {
 	private static void finir(PlayerInteractEvent.RightClickBlock event, ActionResultType r) {
 		event.setCanceled(true);
 		event.setCancellationResult(r);
-	}
-
-	/** Les qualites d'une ancienne graine, affichees comme sur les nouvelles. */
-	@SubscribeEvent
-	public static void infos(ItemTooltipEvent event) {
-		ItemStack s = event.getItemStack();
-		if (s.isEmpty() || s.getItem() instanceof GraineItem || Espece.parGraine(s.getItem()) == null)
-			return;
-		if (Stats.de(s).total() > 3)
-			GraineItem.qualites(s, event.getToolTip());
-		else
-			event.getToolTip().add(new StringTextComponent(TextFormatting.DARK_GREEN + "Se sème aussi sur un tuteur."));
 	}
 }

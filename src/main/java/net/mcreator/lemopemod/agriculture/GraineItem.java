@@ -84,7 +84,7 @@ public class GraineItem extends Item {
 			tooltip.add(new StringTextComponent(TextFormatting.LIGHT_PURPLE + (espece.palier == 3 ? "Plante rare (croisement)" : "Plante hybride (croisement)")));
 	}
 
-	static void qualites(ItemStack stack, List<ITextComponent> tooltip) {
+	public static void qualites(ItemStack stack, List<ITextComponent> tooltip) {
 		Stats st = Stats.de(stack);
 		tooltip.add(new StringTextComponent(TextFormatting.GREEN + "Vigueur " + barre(st.vigueur)));
 		tooltip.add(new StringTextComponent(TextFormatting.GOLD + "Récolte " + barre(st.recolte)));
