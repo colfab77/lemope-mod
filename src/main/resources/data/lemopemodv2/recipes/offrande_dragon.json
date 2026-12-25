@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BSB",
+    "QCQ",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:blackboneblock"
+    },
+    "S": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "Q": {
+      "item": "lemopemodv2:pieceempereurdessquelettes_2"
+    },
+    "C": {
+      "item": "lemopemodv2:cranedecrystalnecromancien"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:offrande_dragon",
+    "count": 1
+  }
+}

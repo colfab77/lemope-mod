@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SOS",
+    "QFQ",
+    "SOS"
+  ],
+  "key": {
+    "S": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "O": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "Q": {
+      "item": "lemopemodv2:pieceempereurdessquelettes_2"
+    },
+    "F": {
+      "item": "lemopemodv2:fleursdelamort"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:offrande_reine",
+    "count": 1
+  }
+}

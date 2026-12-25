@@ -2527,6 +2527,41 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Refonte** : un outil, une arme ou une pièce d'armure en bronze, même usé, donne 1 **pépite de bronze** au four ou au haut fourneau
   (comme le fer de Minecraft). 9 pépites = 1 lingot. L'armure de dame de cuivre rend 1 lingot de cuivre.
 
+## Tortues : villages vivants, nouvelles quêtes et lotus (25 décembre)
+
+- **Plus de blocage** : quand un habitant d'un village tortue meurt, un autre arrive (un toutes les 5 minutes environ, la Reine d'abord), aussi dans
+  les mondes déjà commencés. Une quête de tortue n'est plus perdue si son donneur meurt : une autre tortue du même métier la termine.
+- **La Reine** ne peut plus être achevée par un monstre, seulement par un joueur. Les tortues se soignent seules hors combat.
+- **Les tortues rentrent chez elles** : elles ne partent plus se promener dans la Valse Macabre.
+- **Trois nouveaux habitants** : la jardinière, la chamane et la bergère.
+- **21 nouvelles quêtes**, dont 12 qui reviennent. Les dialogues parlent de la plaine en fleurs, plus de plage. La Reine demande des Tribulons au lieu
+  des Glacies ; les Glacies ne viennent que bien plus tard, après la Valse Macabre.
+- **Dague des tortues** : les sacrifices sont gardés après la mort. À 100, elle devient toujours La Reine des Os.
+- **Fleurs** : la poudre d'os fait pousser une fleur identique à côté ; sur l'herbe du Sanctuaire, des fleurs au hasard. Le lotus s'étend seul près de l'eau.
+- **Lotus** : nouveau modèle en 3D et nouvelle icône. Il coûte 25 pièces chez la Reine (4 avant). **Salade** acceptée en offrande (2 points).
+- **Dromaxe** apprivoisé et sellé chez la Reine : 6 pièces de la Reine, rang Gardien.
+
+## Monstres, raids et boss : retour de la grande partie en survie (25 décembre)
+
+- **Sanctuaire Verdoyant (tortues)** : plus de trolls, de griffons, de bûcheron, de serpents à plumes, de grandes plantes carnivores, ni d'autres
+  dragons que le Dragon Fleur, qui n'attaque que si on le frappe.
+- **Valse Macabre** : plus de vampires (ils restent au Lac de la Désolation et à Froidhiver). Les tortues en ont peur : elles n'y entrent plus et
+  celles qui s'y trouvent rentrent chez elles (`tortue/PeurValse.java`).
+- **Raid des corbeaux** : annoncé 15 secondes avant, avec un décompte. Sous un toit à la fin du décompte, on y échappe. Aucun raid avant d'avoir porté
+  une armure meilleure que le fer (la Plume d'augure marche toujours).
+- **Reine des papillons** : zone de touche de 2,6 × 2,2 blocs, à la hauteur de son corps (avant 1,5 × 1, sous elle). En fureur, son coup passait de 12 à
+  36 : il passe maintenant à 16. Même correction pour les autres boss réglés dans `Puissance.java`.
+- **Chompchomp et Arachnobulbe** : portée de 1,5 bloc au lieu de 2.
+- **Igrogne** 25 → 140 PV et coup de 9, **Beezdardar** 30 → 110 PV et coup de 8, un peu plus rares.
+- **Grand Yéti** 1500 → 1200 PV, coup 26 → 22. **Matriarche** 1300 → 900 PV, coup 22 → 17, venin moins fort.
+- **Butins** : Igrogne (croc, cuir, bœuf), Beezdardar (dard, rayon de miel, slime), Reine des papillons (2 ou 3 ailes à chaque fois, os sanctifié à la place
+  de la givrelithe, plus de pièces d'armure toutes faites). Squelettes de la Valse et mage : os, os sanctifié, sangtère, pièces de l'Empereur, expérience.
+- **Noyaux d'aptitude** : un seul par boss, et une fois sur quatre pour le mage et la Reine des papillons.
+- **Armure papillon** (choix du propriétaire) : le vol illimité reste, mais elle ne protège presque plus (10 points au lieu de 18, sans robustesse) et
+  l'armure complète retire 3 cœurs. Faite pour explorer et construire, plus pour les boss.
+- **Crafts** : l'armure papillon (13 ailes, et pour chaque pièce : croc, dard, fleur de lotus, racine de tige d'or) et l'**Aiguillon de Beezdardar**, une épée qui empoisonne.
+  Icônes : `outils/butins_sanctuaire/fabriquer.py`.
+
 ## Nécromancie : transmutation, Fleur de la mort, Reine des Os et bâton
 - **Sort de transmutation** : il ne faisait rien sur les blocs, sauf accroupi et tout près. Maintenant, sur un bloc, une vague change tout à 2 blocs (300 mana, rendu si rien ne change). Accroupi, il change le bloc visé (40 mana, pris seulement si le bloc change). Nouveaux blocs : planches, escaliers, dalles, barreaux, terre. Le cheval et le loup transmutés t'appartiennent ; les zombies deviennent des squelettes paisibles.
 - **Fleur de la mort** : nouveau modèle en volume. Elle noircit toute seule les 8 blocs autour, un toutes les 2 secondes. Une mort à 4 blocs noircit tout d'un coup et laisse du sang de terre 1 fois sur 6 (avant 1 sur 10). Elle a maintenant un craft.
@@ -2541,7 +2576,7 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 - **Clé d'Arcanum** : elle remplace le lingot de cuivre pour ouvrir le portail. 3 blocs de cuivre, 4 lingots d'étain, 1 bloc de fer et 1 bloc d'os.
   Clic droit sur n'importe quel bloc du cadre d'ortie ; un message dit ce qui manque. Elle ne s'use pas. Les portails déjà ouverts restent ouverts.
-- **Corde de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
+- **Grappin de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
 - **Poseur de torches** (ortie + cuivre + torche) : en marche dans le sac, il éclaire tout seul sous terre. Il range jusqu'à 512 torches.
 - **Lits de laine verdoyante et d'Abominotouffe** : les seuls où dormir en Arcanum Mortem. Les lits ordinaires n'y servent plus à rien.
 - **Ancien alambic automatique** : il distille tout seul sur un feu, 10 secondes par objet, avec une barre d'avancement. Plus de bouton. Les
@@ -2584,6 +2619,15 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Ruches** : dans 5 blocs, elles font aussi pousser les plantes du mod et les fruits des vergers, et aident les tuteurs croisés.
   Nouveau **pollen de ruche** : clic droit sur une plante à qualités, une qualité peut monter.
 
+## Rappeler les seigneurs des morts (25 décembre)
+
+- **Trois offrandes** (Géant, Reine, Dragon squelette) : clic droit au sol, n'importe où à ciel ouvert, et le boss arrive après 5 secondes. Un seul de
+  chaque espèce à 128 blocs. Code : `invocation/Offrandes.java`, icônes : `outils/offrandes/fabriquer.py`.
+- **Géant squelette** : son arène a un autel qui demande 9 crânes de cristal, ce que rien n'expliquait, et seul l'Empereur les vendait. Ils se fabriquent
+  maintenant (4 sangtère et un crâne de squelette en donnent 3), le mage en laisse un, les chevaliers parfois (15 %), une page du bestiaire montre comment faire, et cliquer un crâne dit
+  combien il en manque.
+- **Dragon squelette** : il reste plus longtemps au sol (19 s au lieu de 13) et moins en l'air (11 s au lieu de 16). Sa vie et ses coups ne changent pas.
+
 ## Givrelithe plus forte (25 décembre)
 
 - **Outils de givrelithe** : solidité 2 800 (la pioche en avait 1 164, la netherite en a 2 031). Ils creusent 2,5 fois plus vite les blocs de
@@ -2594,3 +2638,29 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Armure de givrelithe complète** : le cœur du yéti bat en permanence. Force, Résistance, 3 cœurs de plus, et plus jamais ralenti.
 - **Arbres** : quand un arbre tombe, la hache ne s'use que pour les bûches coupées à la main.
 - **Lame et lance d'Oricron** : les modèles d'origine reviennent, en attendant de nouveaux dessins.
+
+## De quoi battre le Dragon squelette (25 décembre)
+
+- **Arc d'os** : le Géant le laisse à chaque fois, avec des flèches. Plus fort qu'un arc ordinaire, et +30 % sur une créature en l'air.
+- **Talisman contre la flétrissure** : dans le sac, il arrête l'effet (souffle du dragon, crânes du mage...) et s'use, 80 fois.
+  Les deux sont dans `invocation/ArmesDesMorts.java`, icônes : `outils/offrandes/arc_talisman.py`.
+- **L'Empereur donne un conseil** quand on vient le voir (`invocation/ConseilsEmpereur.java`), dont la charge du dragon contre un mur.
+- **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
+- **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
+
+## L'oricron, matériau légendaire de fin de jeu (25 décembre)
+
+- **Menu créatif** : les armes et les armures d'oricron quittent l'onglet du Désert et rejoignent « Minerais », avec leur minerai et leur lingot.
+- **Butin des boss** : les boss des neiges ne lâchent plus d'oricron, mais du mithril. Seuls les boss des déserts et les plus grandes légendes en lâchent.
+- **Armure d'oricron** : elle compte maintenant comme une armure de la dernière étape, donc elle protège un peu mieux contre les plus grands boss.
+- **Guide** : la page Oricron le présente comme le matériau de la fin du jeu.
+
+## Premières musiques du propriétaire (25 décembre)
+
+- **Six biomes ont leur musique** : Sanctuaire Verdoyant, Valse Macabre, Dunes Sans Fin, Désert de Braises Blanches, Froidhiver, Montblizard.
+  Un morceau joue, puis 1 à 3 minutes de silence (au lieu de 10 à 20). Passer une frontière ne coupe pas le morceau en cours.
+- **Reine des squelettes** (combat et disque) et **Papillon géant** : nouvelles musiques.
+- **Grand Yéti** : sa musique existait mais n'était jamais déclarée, donc on n'entendait rien. Corrigé.
+- La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
+- Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
+- Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.

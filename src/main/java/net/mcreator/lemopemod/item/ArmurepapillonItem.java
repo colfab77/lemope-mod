@@ -6,7 +6,12 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
+import net.minecraft.world.World;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
@@ -28,6 +33,8 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
+import java.util.List;
+
 @Lemopemodv2ModElements.ModElement.Tag
 public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 	@ObjectHolder("lemopemodv2:armurepapillon_helmet")
@@ -43,6 +50,11 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 		super(instance, 137);
 	}
 
+	private static void infos(List<ITextComponent> lignes) {
+		lignes.add(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Armure complète : vol illimité"));
+		lignes.add(new StringTextComponent(TextFormatting.RED + "Armure complète : -3 cœurs"));
+	}
+
 	@Override
 	public void initElements() {
 		IArmorMaterial armormaterial = new IArmorMaterial() {
@@ -53,7 +65,7 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 
 			@Override
 			public int getDamageReductionAmount(EquipmentSlotType slot) {
-				return new int[]{3, 6, 7, 2}[slot.getIndex()];
+				return new int[]{1, 3, 4, 2}[slot.getIndex()]; // faite pour voler, pas pour encaisser
 			}
 
 			@Override
@@ -79,12 +91,12 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 
 			@Override
 			public float getToughness() {
-				return 3f;
+				return 0f;
 			}
 
 			@Override
 			public float getKnockbackResistance() {
-				return 0.1f;
+				return 0f;
 			}
 		};
 		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.HEAD, new Item.Properties().group(EquipementItemGroup.tab)) {
@@ -104,6 +116,12 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 			@Override
 			public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlotType slot, String type) {
 				return "lemopemodv2:textures/entities/texture_armure_papillon.png";
+			}
+
+			@Override
+			@OnlyIn(Dist.CLIENT)
+			public void addInformation(ItemStack pile, World world, List<ITextComponent> lignes, ITooltipFlag drapeau) {
+				infos(lignes);
 			}
 		}.setRegistryName("armurepapillon_helmet"));
 		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.CHEST, new Item.Properties().group(EquipementItemGroup.tab)) {
@@ -126,6 +144,12 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 			public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlotType slot, String type) {
 				return "lemopemodv2:textures/entities/texture_armure_papillon.png";
 			}
+
+			@Override
+			@OnlyIn(Dist.CLIENT)
+			public void addInformation(ItemStack pile, World world, List<ITextComponent> lignes, ITooltipFlag drapeau) {
+				infos(lignes);
+			}
 		}.setRegistryName("armurepapillon_chestplate"));
 		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.LEGS, new Item.Properties().group(EquipementItemGroup.tab)) {
 			@Override
@@ -146,6 +170,12 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 			public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlotType slot, String type) {
 				return "lemopemodv2:textures/entities/texture_armure_papillon.png";
 			}
+
+			@Override
+			@OnlyIn(Dist.CLIENT)
+			public void addInformation(ItemStack pile, World world, List<ITextComponent> lignes, ITooltipFlag drapeau) {
+				infos(lignes);
+			}
 		}.setRegistryName("armurepapillon_leggings"));
 		elements.items.add(() -> new ArmorItem(armormaterial, EquipmentSlotType.FEET, new Item.Properties().group(EquipementItemGroup.tab)) {
 			@Override
@@ -164,6 +194,12 @@ public class ArmurepapillonItem extends Lemopemodv2ModElements.ModElement {
 			@Override
 			public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlotType slot, String type) {
 				return "lemopemodv2:textures/entities/texture_armure_papillon.png";
+			}
+
+			@Override
+			@OnlyIn(Dist.CLIENT)
+			public void addInformation(ItemStack pile, World world, List<ITextComponent> lignes, ITooltipFlag drapeau) {
+				infos(lignes);
 			}
 		}.setRegistryName("armurepapillon_boots"));
 	}

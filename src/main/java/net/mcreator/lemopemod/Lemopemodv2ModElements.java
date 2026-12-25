@@ -71,6 +71,7 @@ public class Lemopemodv2ModElements {
 				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "boss_mage")));
 		sounds.put(new ResourceLocation("lemopemodv2", "sonnette_serpent"),
 				new net.minecraft.util.SoundEvent(new ResourceLocation("lemopemodv2", "sonnette_serpent")));
+		net.mcreator.lemopemod.musique.MusiquesMod.ajouter(sounds);
 		try {
 			ModFileScanData modFileInfo = ModList.get().getModFileById("lemopemodv2").getFile().getScanResult();
 			Set<ModFileScanData.AnnotationData> annotations = modFileInfo.getAnnotations();

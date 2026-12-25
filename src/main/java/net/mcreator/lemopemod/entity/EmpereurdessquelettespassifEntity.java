@@ -235,6 +235,7 @@ public class EmpereurdessquelettespassifEntity extends Lemopemodv2ModElements.Mo
 				if (net.mcreator.lemopemod.procedures.EmpereurColere.rancune(sourceentity)) {
 					net.mcreator.lemopemod.procedures.EmpereurColere.refuser(sourceentity);
 				} else {
+					net.mcreator.lemopemod.invocation.ConseilsEmpereur.donner(sourceentity);
 					final BlockPos posEmpereur = this.getPosition();
 					NetworkHooks.openGui((ServerPlayerEntity) sourceentity, new INamedContainerProvider() {
 						@Override

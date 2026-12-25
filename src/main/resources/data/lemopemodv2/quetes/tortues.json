@@ -11,8 +11,8 @@
       ],
       "dialogue_debut": [
         "Halte ! Ton odeur n'est pas d'ici... Tu es tombé du ciel, comme le disent les anciens contes ?",
-        "Les tiens ne marchent pas sur nos plages depuis des générations. La Tribu de Jade ne fait pas confiance aux inconnus.",
-        "Si tu viens en paix, prouve-le. Rapporte-moi 8 iris : chez nous, offrir des fleurs, c'est poser les armes."
+        "Les tiens n'ont pas foulé notre plaine en fleurs depuis des générations. La Tribu de Jade ne fait pas confiance aux inconnus.",
+        "Si tu viens en paix, prouve-le. Rapporte-moi 8 iris, ils poussent partout autour de nous : chez nous, offrir des fleurs, c'est poser les armes."
       ],
       "dialogue_attente": [
         "Toujours pas d'iris ? Les fleurs ne vont pas venir à toi, étranger."
@@ -54,7 +54,7 @@
       "titre": "La menace Tribulon",
       "faction": "tortues",
       "nom_pnj": "Guerrier Tortue",
-      "resume": "Les Tribulons, ennemis jurés des tortues, pillent les nids de la plage. Repousse-les.",
+      "resume": "Les Tribulons, ennemis jurés des tortues, piétinent la plaine et pillent les nids. Repousse-les.",
       "pnj": [
         "lemopemodv2:tortuewarrior_1passif"
       ],
@@ -62,9 +62,9 @@
         "tortues_1_etranger"
       ],
       "dialogue_debut": [
-        "Les Tribulons. Des brutes sans honneur qui volent nos œufs et brûlent nos totems.",
+        "Les Tribulons. Des brutes sans honneur qui volent nos œufs et arrachent nos fleurs.",
         "Nos guerriers sont braves, mais lents. Toi, tu as cette étrange force des gens d'ailleurs...",
-        "Abats 5 Tribulons. Fais-leur comprendre que la plage a un nouveau protecteur."
+        "Abats 5 Tribulons. Fais-leur comprendre que la plaine a un nouveau protecteur."
       ],
       "dialogue_attente": [
         "J'entends encore leurs tambours de guerre. Il en reste, étranger."
@@ -137,10 +137,10 @@
     },
     {
       "id": "tortues_4_glacies",
-      "titre": "Le froid qui vient du nord",
+      "titre": "Les tambours tribulons",
       "faction": "tortues",
       "nom_pnj": "Reine des Tortues",
-      "resume": "Les Glacies, cousins des Tribulons venus des terres gelées, menacent la tribu. La Reine compte sur toi.",
+      "resume": "Les Tribulons se rassemblent au bord de la plaine. La Reine te demande de briser leur troupe avant l'assaut, et de rapporter une fleur de lotus.",
       "pnj": [
         "lemopemodv2:reinetortueavecdress",
         "lemopemodv2:tortuereine"
@@ -149,23 +149,23 @@
         "tortues_3_audience"
       ],
       "dialogue_debut": [
-        "Il y a pire que les Tribulons. Leurs cousins du nord, les Glacies, ont le cœur aussi froid que leur peau.",
-        "Ils descendent vers nos côtes. Si les deux clans s'unissent, la tribu ne survivra pas à l'hiver.",
-        "Trouve les Glacies et brise leur avant-garde. Rapporte aussi une fleur de lotus : nos chamans en ont besoin pour bénir nos guerriers."
+        "Écoute... Au loin, derrière les herbes hautes. Ce sont leurs tambours.",
+        "Les Tribulons ne viennent plus par petits groupes. Ils se rassemblent, et c'est notre village qu'ils veulent.",
+        "Brise leur troupe avant l'assaut. Et rapporte une fleur de lotus : elle pousse, très rare, parmi les autres fleurs. Nos chamanes béniront nos guerriers avec elle."
       ],
       "dialogue_attente": [
-        "Le vent du nord se fait plus froid chaque jour. Hâte-toi."
+        "Les tambours battent encore. Hâte-toi."
       ],
       "dialogue_fin": [
-        "Tu reviens vivant, et le nord s'est tu. La tribu te doit beaucoup.",
+        "Plus un tambour. Rien que le vent dans les fleurs. La tribu te doit beaucoup.",
         "À partir d'aujourd'hui, tu n'es plus un étranger. Tu es l'un des nôtres."
       ],
       "objectifs": [
         {
           "type": "tuer",
-          "texte": "Vaincre des Glacies",
-          "cible": "lemopemodv2:glacies",
-          "nombre": 3
+          "texte": "Vaincre des Tribulons",
+          "cible": "lemopemodv2:tribulon",
+          "nombre": 12
         },
         {
           "type": "apporter",
@@ -247,7 +247,7 @@
       ],
       "dialogue_fin": [
         "Pas une égratignure... ou presque. Tu as l'étoffe d'un guerrier.",
-        "Garde ces pièces. Et si un jour tu veux faire des rondes sur la plage, reviens me voir."
+        "Garde ces pièces. Et si un jour tu veux faire des rondes dans la plaine, reviens me voir."
       ],
       "objectifs": [
         {
@@ -276,7 +276,7 @@
     },
     {
       "id": "tortues_guerrier_ronde",
-      "titre": "La ronde de la plage",
+      "titre": "La ronde de la plaine",
       "faction": "tortues",
       "nom_pnj": "Guerrier Tortue vétéran",
       "resume": "Chaque jour, une ronde contre les Tribulons qui rôdent près du village.",
@@ -289,7 +289,7 @@
       "repetable": true,
       "delai_jours": 1,
       "dialogue_debut": [
-        "La ronde du jour t'attend. Trois Tribulons de moins, et la plage dormira tranquille."
+        "La ronde du jour t'attend. Trois Tribulons de moins, et la plaine dormira tranquille."
       ],
       "dialogue_attente": [
         "Trois Tribulons. Je compte sur toi."
@@ -300,10 +300,9 @@
       "objectifs": [
         {
           "type": "tuer",
-          "texte": "Vaincre des Tribulons ou des Glacies",
+          "texte": "Vaincre des Tribulons",
           "cibles": [
-            "lemopemodv2:tribulon",
-            "lemopemodv2:glacies"
+            "lemopemodv2:tribulon"
           ],
           "nombre": 3
         }
@@ -324,7 +323,7 @@
       "titre": "La mémoire de l'ancienne",
       "faction": "tortues",
       "nom_pnj": "Tortue Géante",
-      "resume": "La Tortue Géante, la plus vieille de la tribu, a faim d'algues. En échange, elle raconte l'histoire du monde.",
+      "resume": "La Tortue Géante, la plus vieille de la tribu, a faim de fleurs. En échange, elle raconte l'histoire du monde.",
       "pnj": [
         "lemopemodv2:tortuegeant"
       ],
@@ -490,14 +489,14 @@
       "titre": "La laine des moutons verdoyants",
       "faction": "tortues",
       "nom_pnj": "Tortue marchande",
-      "resume": "La marchande tisse des couvertures pour l'hiver. Il lui faut de la laine.",
+      "resume": "La marchande tisse des couvertures pour les petits. Il lui faut de la laine.",
       "pnj": [
         "lemopemodv2:tortuepethabile"
       ],
       "repetable": true,
       "delai_jours": 1,
       "dialogue_debut": [
-        "L'hiver approche, et les petits ont froid la nuit.",
+        "Les nuits sont fraîches dans la plaine, et les petits dorment à la belle étoile.",
         "Tonds quelques moutons verdoyants et rapporte-moi 12 laines. Doucement, hein, on ne les blesse pas !"
       ],
       "dialogue_attente": [
@@ -645,7 +644,7 @@
         "Les hibiscus, petit. Rouges ou bleus, peu importe."
       ],
       "dialogue_fin": [
-        "Ah... l'odeur de ma jeunesse. Tiens, plante cette racine là où le soleil se couche sur l'eau."
+        "Ah... l'odeur de ma jeunesse. Tiens, plante cette racine là où les fleurs sont les plus hautes."
       ],
       "objectifs": [
         {
@@ -667,6 +666,1011 @@
         ],
         "xp": 80,
         "reputation_tortue": 120
+      }
+    },
+    {
+      "id": "tortues_jardin_arc",
+      "titre": "Un bouquet arc-en-ciel",
+      "faction": "tortues",
+      "nom_pnj": "Tortue jardinière",
+      "resume": "La jardinière veut réunir les huit couleurs d'iris de la plaine.",
+      "pnj": [
+        "lemopemodv2:tortue_jardiniere"
+      ],
+      "dialogue_debut": [
+        "Tu vois cette plaine ? Huit couleurs d'iris, et pas une qui ressemble à l'autre.",
+        "Une nuit de Tribulons, et mon massif n'est plus que boue. Rapporte-moi deux iris de chaque couleur, je le replanterai."
+      ],
+      "dialogue_attente": [
+        "Il m'en faut deux de chaque couleur. Ne triche pas, je les compte !"
+      ],
+      "dialogue_fin": [
+        "Regarde-moi ça... On dirait que l'arc-en-ciel s'est posé là.",
+        "Un secret de jardinière : un peu de poudre d'os au pied d'une fleur, et une sœur pousse souvent à côté."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Iris rouge",
+          "objet": "lemopemodv2:irisrouge",
+          "nombre": 2
+        },
+        {
+          "type": "apporter",
+          "texte": "Iris rose",
+          "objet": "lemopemodv2:irisrose",
+          "nombre": 2
+        },
+        {
+          "type": "apporter",
+          "texte": "Iris bleu",
+          "objet": "lemopemodv2:irisbleu",
+          "nombre": 2
+        },
+        {
+          "type": "apporter",
+          "texte": "Iris jaune",
+          "objet": "lemopemodv2:irisjaune",
+          "nombre": 2
+        },
+        {
+          "type": "apporter",
+          "texte": "Iris orange",
+          "objet": "lemopemodv2:irisorange",
+          "nombre": 2
+        },
+        {
+          "type": "apporter",
+          "texte": "Iris violette",
+          "objet": "lemopemodv2:irisviolette",
+          "nombre": 2
+        },
+        {
+          "type": "apporter",
+          "texte": "Iris blanche",
+          "objet": "lemopemodv2:irisblanche",
+          "nombre": 2
+        },
+        {
+          "type": "apporter",
+          "texte": "Iris verte",
+          "objet": "lemopemodv2:irisverte",
+          "nombre": 2
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 12
+          },
+          {
+            "id": "minecraft:bone_meal",
+            "nombre": 16
+          }
+        ],
+        "xp": 60,
+        "reputation_tortue": 100
+      }
+    },
+    {
+      "id": "tortues_jardin_poudre",
+      "titre": "De quoi nourrir la terre",
+      "faction": "tortues",
+      "nom_pnj": "Tortue jardinière",
+      "resume": "La plaine a été piétinée. La jardinière a besoin de poudre d'os.",
+      "pnj": [
+        "lemopemodv2:tortue_jardiniere"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Partout où les Tribulons passent, l'herbe reste nue.",
+        "Avec 16 poudres d'os, je peux refleurir tout un pré."
+      ],
+      "dialogue_attente": [
+        "Seize poudres d'os. La terre a faim."
+      ],
+      "dialogue_fin": [
+        "Parfait ! Dans quelques jours, on ne verra plus rien."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter de la poudre d'os",
+          "objet": "minecraft:bone_meal",
+          "nombre": 16
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 8
+          }
+        ],
+        "xp": 15,
+        "reputation_tortue": 35
+      }
+    },
+    {
+      "id": "tortues_jardin_panier",
+      "titre": "Le panier de la jardinière",
+      "faction": "tortues",
+      "nom_pnj": "Tortue jardinière",
+      "resume": "Un panier de légumes frais pour tout le village.",
+      "pnj": [
+        "lemopemodv2:tortue_jardiniere"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Mon potager ne suffit plus, avec tous ces petits à nourrir.",
+        "Des salades et du gingembre, et la soupe du soir est sauvée."
+      ],
+      "dialogue_attente": [
+        "Quatre salades, quatre gingembres. Le feu est déjà allumé !"
+      ],
+      "dialogue_fin": [
+        "Ça sent bon la terre. Merci pour les petits."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des salades",
+          "objet": "lemopemodv2:salade",
+          "nombre": 4
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter du gingembre",
+          "objet": "lemopemodv2:gingembre",
+          "nombre": 4
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 8
+          }
+        ],
+        "xp": 15,
+        "reputation_tortue": 35
+      }
+    },
+    {
+      "id": "tortues_jardin_hautes",
+      "titre": "Les mâchoires dans les fleurs",
+      "faction": "tortues",
+      "nom_pnj": "Tortue jardinière",
+      "resume": "Des prédateurs se cachent dans les massifs. Impossible de jardiner.",
+      "pnj": [
+        "lemopemodv2:tortue_jardiniere"
+      ],
+      "repetable": true,
+      "delai_jours": 2,
+      "dialogue_debut": [
+        "J'ai voulu arroser une fleur. La fleur a voulu me manger.",
+        "Des Chompchomps, en plein milieu de mes hibiscus ! Débarrasse-moi de quatre d'entre eux."
+      ],
+      "dialogue_attente": [
+        "Attention où tu mets les pieds. Certaines fleurs ont des dents."
+      ],
+      "dialogue_fin": [
+        "Je peux enfin reprendre mon arrosoir. Prends ces fleurs, elles sont sans dents, promis."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des Chompchomps",
+          "cible": "lemopemodv2:chompchomp",
+          "nombre": 4
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 10
+          },
+          {
+            "id": "lemopemodv2:hibiscusbleu",
+            "nombre": 2
+          },
+          {
+            "id": "lemopemodv2:hibiscusrouge",
+            "nombre": 2
+          }
+        ],
+        "xp": 40,
+        "reputation_tortue": 60
+      }
+    },
+    {
+      "id": "tortues_chamane_encens",
+      "titre": "L'encens des anciens",
+      "faction": "tortues",
+      "nom_pnj": "Tortue chamane",
+      "resume": "La chamane prépare l'encens qui protège le village.",
+      "pnj": [
+        "lemopemodv2:tortue_chamane"
+      ],
+      "dialogue_debut": [
+        "Les esprits de la plaine sont agités. Je dois brûler l'encens des anciens.",
+        "Des hibiscus pour la fumée, de la menthe pour l'appel. Apporte-les-moi."
+      ],
+      "dialogue_attente": [
+        "Les esprits patientent. Pas moi."
+      ],
+      "dialogue_fin": [
+        "Sens-tu ? La fumée monte droit. C'est bon signe.",
+        "Reviens me voir. Tes pas laissent une trace étrange dans mes rêves."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des hibiscus",
+          "objets": [
+            "lemopemodv2:hibiscusrouge",
+            "lemopemodv2:hibiscusbleu"
+          ],
+          "nombre": 4
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter des feuilles de menthe",
+          "objet": "lemopemodv2:menthefeuille",
+          "nombre": 6
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 10
+          }
+        ],
+        "xp": 40,
+        "reputation_tortue": 70
+      }
+    },
+    {
+      "id": "tortues_chamane_reve",
+      "titre": "Le rêve de la chamane",
+      "faction": "tortues",
+      "nom_pnj": "Tortue chamane",
+      "resume": "La chamane a fait un rêve qu'elle ne comprend pas. Seules les plus sages de la tribu sauront le lire.",
+      "pnj": [
+        "lemopemodv2:tortue_chamane"
+      ],
+      "requis": [
+        "tortues_chamane_encens"
+      ],
+      "dialogue_debut": [
+        "J'ai rêvé d'une salle de bal, et de danseurs qui n'avaient plus de visage.",
+        "Va raconter ce rêve à la Tortue Géante, puis à notre Reine. Reviens me dire ce qu'elles en pensent."
+      ],
+      "dialogue_attente": [
+        "As-tu parlé aux deux ? La Géante, et la Reine."
+      ],
+      "dialogue_fin": [
+        "Alors c'est bien ça. La Valse Macabre, au-delà de nos fleurs.",
+        "Un jour, tu iras. Mes rêves ne se trompent jamais. Prends ce fruit, garde-le pour ce jour-là."
+      ],
+      "objectifs": [
+        {
+          "type": "parler",
+          "texte": "Parler à la Tortue Géante",
+          "pnj": "lemopemodv2:tortuegeant",
+          "dialogue": [
+            "Des danseurs sans visage... Mmmh. Je les ai connus avec leur visage, petit.",
+            "Ils dansaient bien. Ils dansent toujours. Dis à la chamane que son rêve est un souvenir."
+          ]
+        },
+        {
+          "type": "parler",
+          "texte": "Parler à la Reine",
+          "pnj": [
+            "lemopemodv2:reinetortueavecdress",
+            "lemopemodv2:tortuereine"
+          ],
+          "dialogue": [
+            "Un bal ? Ma grand-mère interdisait qu'on en parle.",
+            "Nos guerriers ne franchissent pas cette frontière. Dis à la chamane de ne pas chercher plus loin... pour l'instant."
+          ]
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 8
+          },
+          {
+            "id": "lemopemodv2:tigedorfruit",
+            "nombre": 1
+          }
+        ],
+        "xp": 80,
+        "reputation_tortue": 120
+      }
+    },
+    {
+      "id": "tortues_chamane_remede",
+      "titre": "Le remède du soir",
+      "faction": "tortues",
+      "nom_pnj": "Tortue chamane",
+      "resume": "Beaucoup de blessés au village. La chamane manque de plantes.",
+      "pnj": [
+        "lemopemodv2:tortue_chamane"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Trop de guerriers rentrent en boitant. Mes pots sont vides.",
+        "Des orties, des feuilles de plantain, et ils marcheront demain."
+      ],
+      "dialogue_attente": [
+        "Des orties et du plantain. Mets des gants !"
+      ],
+      "dialogue_fin": [
+        "Bien cueilli. Cinq guerriers te devront leur nuit de sommeil."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des feuilles d'ortie",
+          "objet": "lemopemodv2:feuilleortie",
+          "nombre": 6
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter des feuilles de plantain",
+          "objet": "lemopemodv2:feuilleplantain",
+          "nombre": 4
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 9
+          }
+        ],
+        "xp": 20,
+        "reputation_tortue": 40
+      }
+    },
+    {
+      "id": "tortues_chamane_venin",
+      "titre": "Du venin, pour guérir",
+      "faction": "tortues",
+      "nom_pnj": "Tortue chamane",
+      "resume": "Pour soigner une morsure, il faut la bête qui a mordu.",
+      "pnj": [
+        "lemopemodv2:tortue_chamane"
+      ],
+      "repetable": true,
+      "delai_jours": 2,
+      "dialogue_debut": [
+        "Un petit a été mordu par une Arachnobulbe. Il s'en sortira.",
+        "Mais le prochain ? Abats-en quatre, je recueillerai leur venin sur ta lame."
+      ],
+      "dialogue_attente": [
+        "Quatre Arachnobulbes. Elles ressemblent à des plantes, ne l'oublie pas."
+      ],
+      "dialogue_fin": [
+        "Le poison d'aujourd'hui est le remède de demain."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des Arachnobulbes",
+          "cible": "lemopemodv2:arachnobulbe",
+          "nombre": 4
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 10
+          }
+        ],
+        "xp": 40,
+        "reputation_tortue": 60
+      }
+    },
+    {
+      "id": "tortues_bergere_troupeau",
+      "titre": "Un troupeau pour la tribu",
+      "faction": "tortues",
+      "nom_pnj": "Tortue bergère",
+      "resume": "La bergère t'apprend à élever les moutons verdoyants.",
+      "pnj": [
+        "lemopemodv2:tortue_bergere"
+      ],
+      "dialogue_debut": [
+        "Tu connais les moutons verdoyants ? De l'herbe et des fleurs leur poussent sur le dos !",
+        "Donne du blé ou de la salade à deux moutons, et ils te feront un agneau. Mais d'abord, aide-moi à remplir la mangeoire."
+      ],
+      "dialogue_attente": [
+        "Douze blés, et la mangeoire est pleine."
+      ],
+      "dialogue_fin": [
+        "Regarde-les manger ! Garde ces salades pour commencer ton propre troupeau.",
+        "Un mouton que tu as nourri ou tondu reste près de toi. Pense à l'enclos, l'Igrogne n'est jamais loin."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter du blé",
+          "objet": "minecraft:wheat",
+          "nombre": 12
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 8
+          },
+          {
+            "id": "lemopemodv2:salade",
+            "nombre": 6
+          }
+        ],
+        "xp": 40,
+        "reputation_tortue": 70
+      }
+    },
+    {
+      "id": "tortues_bergere_tonte",
+      "titre": "La grande tonte",
+      "faction": "tortues",
+      "nom_pnj": "Tortue bergère",
+      "resume": "La bergère n'a que deux bras, et le troupeau a trop chaud.",
+      "pnj": [
+        "lemopemodv2:tortue_bergere"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Ils ont tellement de laine qu'ils ne voient plus où ils vont.",
+        "Tonds, et rapporte-moi 10 laines verdoyantes."
+      ],
+      "dialogue_attente": [
+        "Dix laines. Et on leur parle gentiment en tondant."
+      ],
+      "dialogue_fin": [
+        "Ils sautent comme des agneaux ! Merci."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter de la laine verdoyante",
+          "objet": "lemopemodv2:laineverdoyante",
+          "nombre": 10
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 8
+          }
+        ],
+        "xp": 15,
+        "reputation_tortue": 35
+      }
+    },
+    {
+      "id": "tortues_bergere_igrogne",
+      "titre": "L'ombre sur le troupeau",
+      "faction": "tortues",
+      "nom_pnj": "Tortue bergère",
+      "resume": "Un Igrogne a pris goût au troupeau de la bergère.",
+      "pnj": [
+        "lemopemodv2:tortue_bergere"
+      ],
+      "requis": [
+        "tortues_bergere_troupeau"
+      ],
+      "repetable": true,
+      "delai_jours": 3,
+      "dialogue_debut": [
+        "Hier, ils étaient neuf. Ce matin, sept.",
+        "C'est un Igrogne. Il reviendra ce soir. S'il te plaît..."
+      ],
+      "dialogue_attente": [
+        "Je les ai rentrés. J'attends que tu l'arrêtes."
+      ],
+      "dialogue_fin": [
+        "Cette nuit, tout le monde dort. Même moi."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Abattre un Igrogne",
+          "cible": "lemopemodv2:igrogne",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 16
+          }
+        ],
+        "xp": 60,
+        "reputation_tortue": 100
+      }
+    },
+    {
+      "id": "tortues_garde_visite",
+      "titre": "Le tour du village",
+      "faction": "tortues",
+      "nom_pnj": "Garde du village",
+      "resume": "Un garde te propose de rencontrer les habitants du village.",
+      "pnj": [
+        "lemopemodv2:tortuewarrior_1",
+        "lemopemodv2:tortuewarrior_2",
+        "lemopemodv2:tortuewarrior_1passif"
+      ],
+      "dialogue_debut": [
+        "Tu restes un moment ? Alors fais comme tout le monde, va dire bonjour.",
+        "La marchande, puis la vieille Géante. Ensuite, reviens me voir."
+      ],
+      "dialogue_attente": [
+        "Tu n'as pas encore vu tout le monde."
+      ],
+      "dialogue_fin": [
+        "Voilà. Maintenant, si tu cries, quelqu'un saura qui tu es.",
+        "Regarde aussi la tablette du village : c'est là qu'on devient membre de la tribu."
+      ],
+      "objectifs": [
+        {
+          "type": "parler",
+          "texte": "Saluer la marchande",
+          "pnj": "lemopemodv2:tortuepethabile",
+          "dialogue": [
+            "Bonjour, bonjour ! Je vends de tout, sauf des soucis."
+          ]
+        },
+        {
+          "type": "parler",
+          "texte": "Saluer la Tortue Géante",
+          "pnj": "lemopemodv2:tortuegeant",
+          "dialogue": [
+            "Mmmh... Un visiteur poli. C'est rare. Je m'en souviendrai au moins cent ans."
+          ]
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 6
+          }
+        ],
+        "xp": 30,
+        "reputation_tortue": 50
+      }
+    },
+    {
+      "id": "tortues_garde_predateurs",
+      "titre": "Dormir tranquille",
+      "faction": "tortues",
+      "nom_pnj": "Garde du village",
+      "resume": "Les prédateurs cachés rôdent trop près des huttes.",
+      "pnj": [
+        "lemopemodv2:tortuewarrior_1",
+        "lemopemodv2:tortuewarrior_2",
+        "lemopemodv2:tortuewarrior_1passif"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Quand l'herbe bouge sans vent, ce n'est jamais bon signe.",
+        "Nettoie les abords du village. Cinq prédateurs, peu importe lesquels."
+      ],
+      "dialogue_attente": [
+        "Cinq. Chompchomps ou Arachnobulbes, ils mordent pareil."
+      ],
+      "dialogue_fin": [
+        "L'herbe ne bouge plus. Bon travail."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des prédateurs cachés",
+          "cibles": [
+            "lemopemodv2:chompchomp",
+            "lemopemodv2:arachnobulbe"
+          ],
+          "nombre": 5
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 9
+          }
+        ],
+        "xp": 30,
+        "reputation_tortue": 50
+      }
+    },
+    {
+      "id": "tortues_garde_frelon",
+      "titre": "Le bourdonnement",
+      "faction": "tortues",
+      "nom_pnj": "Garde du village",
+      "resume": "Un Beezdardar tourne au-dessus des toits.",
+      "pnj": [
+        "lemopemodv2:tortuewarrior_1",
+        "lemopemodv2:tortuewarrior_2",
+        "lemopemodv2:tortuewarrior_1passif"
+      ],
+      "repetable": true,
+      "delai_jours": 3,
+      "dialogue_debut": [
+        "Tu entends ? Ce bourdonnement grave... Personne n'ose plus monter sur les tours.",
+        "Abats ce Beezdardar."
+      ],
+      "dialogue_attente": [
+        "Il tourne encore là-haut."
+      ],
+      "dialogue_fin": [
+        "Le silence... J'avais oublié comme c'était beau."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Abattre un Beezdardar",
+          "cible": "lemopemodv2:beezdardar",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 16
+          }
+        ],
+        "xp": 60,
+        "reputation_tortue": 100
+      }
+    },
+    {
+      "id": "tortues_marchand_epuisette",
+      "titre": "Le miel du sanctuaire",
+      "faction": "tortues",
+      "nom_pnj": "Tortue marchande",
+      "resume": "La marchande rêve d'une étagère de miel.",
+      "pnj": [
+        "lemopemodv2:tortuepethabile"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Avec toutes ces fleurs, nos abeilles font le meilleur miel du monde !",
+        "Trois pots, de n'importe quelle ruche, et je te fais un bon prix."
+      ],
+      "dialogue_attente": [
+        "Trois pots de miel. Et n'en goûte pas en route !"
+      ],
+      "dialogue_fin": [
+        "Mmmh... Bon, j'en garde un pour moi. Voilà ta paie."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter du miel",
+          "objets": [
+            "lemopemodv2:miel_fleurs",
+            "lemopemodv2:miel_lavande",
+            "lemopemodv2:miel_sanctuaire",
+            "lemopemodv2:miel_arcanique",
+            "minecraft:honey_bottle"
+          ],
+          "nombre": 3
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 12
+          }
+        ],
+        "xp": 20,
+        "reputation_tortue": 40
+      }
+    },
+    {
+      "id": "tortues_marchand_riz",
+      "titre": "Une nuit de fête",
+      "faction": "tortues",
+      "nom_pnj": "Tortue marchande",
+      "resume": "Le village prépare une fête. Il faut du riz, beaucoup de riz.",
+      "pnj": [
+        "lemopemodv2:tortuepethabile"
+      ],
+      "repetable": true,
+      "delai_jours": 1,
+      "dialogue_debut": [
+        "Ce soir, tambours et danse ! Et pas une danse sans sushi.",
+        "Apporte-moi 12 riz."
+      ],
+      "dialogue_attente": [
+        "Douze riz, avant que les tambours commencent !"
+      ],
+      "dialogue_fin": [
+        "La fête est sauvée. Reste danser, si tu veux."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter du riz",
+          "objet": "lemopemodv2:riz",
+          "nombre": 12
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 8
+          }
+        ],
+        "xp": 15,
+        "reputation_tortue": 30
+      }
+    },
+    {
+      "id": "tortues_veteran_troupe",
+      "titre": "Plus nombreux que les fleurs",
+      "faction": "tortues",
+      "nom_pnj": "Guerrier Tortue vétéran",
+      "resume": "Le vétéran veut frapper un grand coup contre les Tribulons.",
+      "pnj": [
+        "lemopemodv2:tortuewarrior_2passif"
+      ],
+      "requis": [
+        "tortues_guerrier_epreuve"
+      ],
+      "repetable": true,
+      "delai_jours": 4,
+      "dialogue_debut": [
+        "Des rondes, toujours des rondes... Ça suffit. Cette fois, on frappe fort.",
+        "Quinze Tribulons. Prends ton temps, mais n'en laisse pas un derrière toi."
+      ],
+      "dialogue_attente": [
+        "Quinze. Je les compte aux tambours qui se taisent."
+      ],
+      "dialogue_fin": [
+        "De mon temps, on aurait fait une chanson. Tiens, je vais en faire une."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des Tribulons",
+          "cible": "lemopemodv2:tribulon",
+          "nombre": 15
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 25
+          }
+        ],
+        "xp": 100,
+        "reputation_tortue": 150
+      }
+    },
+    {
+      "id": "tortues_geant_couleurs",
+      "titre": "La couleur qu'on oublie",
+      "faction": "tortues",
+      "nom_pnj": "Tortue Géante",
+      "resume": "La Tortue Géante oublie les couleurs de son enfance.",
+      "pnj": [
+        "lemopemodv2:tortuegeant"
+      ],
+      "requis": [
+        "tortues_geant_memoire"
+      ],
+      "dialogue_debut": [
+        "Mes yeux fatiguent, petit. Le bleu du plumbago... Le rouge du denteciel... Je ne les vois plus bien.",
+        "Pose-les tout près de moi, que je les revoie."
+      ],
+      "dialogue_attente": [
+        "Des plumbagos, et des denteciels. Tout près, petit."
+      ],
+      "dialogue_fin": [
+        "Ah. Les voilà... Les fleurs sont revenues chaque année, sais-tu ? Même après les pires hivers du monde.",
+        "Nous ferons pareil."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter des plumbagos",
+          "objets": [
+            "lemopemodv2:plumbagobleu",
+            "lemopemodv2:plumbagoviollet_1",
+            "lemopemodv2:plumbagoviollet_2"
+          ],
+          "nombre": 6
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter des denteciels",
+          "objet": "lemopemodv2:dentecielrouge",
+          "nombre": 3
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 14
+          }
+        ],
+        "xp": 70,
+        "reputation_tortue": 120
+      }
+    },
+    {
+      "id": "tortues_reine_papillon",
+      "titre": "La reine des papillons",
+      "faction": "tortues",
+      "nom_pnj": "Reine des Tortues",
+      "resume": "Une autre reine règne sur la plaine : le papillon géant. Elle ne partage pas.",
+      "pnj": [
+        "lemopemodv2:reinetortueavecdress",
+        "lemopemodv2:tortuereine"
+      ],
+      "requis": [
+        "tortues_reine_dard"
+      ],
+      "dialogue_debut": [
+        "Il y a deux reines dans cette plaine. L'autre a des ailes.",
+        "Quand elle est en colère, sa poussière brûle les fleurs et ceux qui les gardent. Bats-la, et la plaine respirera.",
+        "Méfie-toi : blessée, elle frappe bien plus fort."
+      ],
+      "dialogue_attente": [
+        "Elle vole au-dessus des fleurs. Tu ne peux pas la manquer."
+      ],
+      "dialogue_fin": [
+        "Tu l'as vaincue... et les fleurs sont encore là. Je n'ai plus rien à t'apprendre sur ma plaine.",
+        "Va voir plus loin, à présent. Mais reviens."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre le papillon géant (boss)",
+          "cible": "lemopemodv2:papillongeantboss",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecetortue",
+            "nombre": 20
+          },
+          {
+            "id": "lemopemodv2:piecedelareinetortue",
+            "nombre": 2
+          }
+        ],
+        "xp": 300,
+        "reputation_tortue": 600
+      }
+    },
+    {
+      "id": "tortues_reine_valse",
+      "titre": "Au-delà des fleurs",
+      "faction": "tortues",
+      "nom_pnj": "Reine des Tortues",
+      "resume": "La Reine veut savoir ce qui se passe dans la Valse Macabre, à la frontière de la plaine.",
+      "pnj": [
+        "lemopemodv2:reinetortueavecdress",
+        "lemopemodv2:tortuereine"
+      ],
+      "requis": [
+        "tortues_reine_papillon"
+      ],
+      "dialogue_debut": [
+        "La chamane rêve de morts qui dansent. Mes guerriers, eux, voient des os au bord de nos fleurs.",
+        "Aucune tortue ne passera cette frontière. Toi, tu le peux. Va dans la Valse Macabre, et abats 8 squelettes.",
+        "Prépare-toi bien : là-bas, le danger est partout."
+      ],
+      "dialogue_attente": [
+        "Tu n'as pas à te presser. Reviens entier, c'est tout ce que je demande."
+      ],
+      "dialogue_fin": [
+        "Ils se relèvent, dis-tu ? Alors ils reviendront. Mais ils savent maintenant que la plaine est gardée.",
+        "Prends ces fruits de la Tige d'or. Tu en auras besoin là-bas plus que moi ici."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des squelettes de la Valse Macabre",
+          "cibles": [
+            "lemopemodv2:squeletteavecepee",
+            "lemopemodv2:squeletteavecepeealpha",
+            "lemopemodv2:squeletterampant",
+            "lemopemodv2:vagabonsquelette",
+            "lemopemodv2:chevaliersquelettique"
+          ],
+          "nombre": 8
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:tigedorfruit",
+            "nombre": 3
+          },
+          {
+            "id": "lemopemodv2:piecedelareinetortue",
+            "nombre": 1
+          }
+        ],
+        "xp": 250,
+        "reputation_tortue": 500
+      }
+    },
+    {
+      "id": "tortues_reine_froid",
+      "titre": "Le froid qui vient de loin",
+      "faction": "tortues",
+      "nom_pnj": "Reine des Tortues",
+      "resume": "Bien plus tard : les Glacies, cousins des Tribulons, vivent dans les terres gelées. La Reine veut les empêcher de s'unir.",
+      "pnj": [
+        "lemopemodv2:reinetortueavecdress",
+        "lemopemodv2:tortuereine"
+      ],
+      "requis": [
+        "tortues_reine_valse"
+      ],
+      "reputation_min": 5000,
+      "dialogue_debut": [
+        "Tu as vu bien des terres, maintenant. As-tu vu la neige ?",
+        "Les Tribulons ont des cousins là-bas : les Glacies. Si les deux clans s'unissent, notre plaine gèlera.",
+        "Rien ne presse. Couvre-toi, et quand tu passeras par les terres gelées, brise leur avant-garde."
+      ],
+      "dialogue_attente": [
+        "Les terres gelées sont loin. Prends ton temps, Élu."
+      ],
+      "dialogue_fin": [
+        "Le nord s'est tu. Ma plaine restera en fleurs, grâce à toi."
+      ],
+      "objectifs": [
+        {
+          "type": "tuer",
+          "texte": "Vaincre des Glacies",
+          "cible": "lemopemodv2:glacies",
+          "nombre": 5
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecedelareinetortue",
+            "nombre": 3
+          }
+        ],
+        "xp": 350,
+        "reputation_tortue": 800
       }
     }
   ]

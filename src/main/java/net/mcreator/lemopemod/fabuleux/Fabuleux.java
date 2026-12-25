@@ -89,10 +89,6 @@ public class Fabuleux extends Lemopemodv2ModElements.ModElement {
 		if (event.getName() == null || !"lemopemodv2".equals(event.getName().getNamespace()))
 			return;
 		switch (event.getName().getPath()) {
-			case "sanctuaire_verdoyant" :
-				ajouter(event, griffon, 2);
-				ajouter(event, bucheron, 2);
-				break;
 			case "ryujinno_okoku_kingdomofthe_dragon_god" :
 			case "montblizard" :
 				ajouter(event, griffon, 2);

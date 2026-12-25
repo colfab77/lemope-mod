@@ -47,11 +47,10 @@
     },
     {
       "titre": "Reine des papillons",
-      "texte": "Un papillon géant enragé.",
+      "texte": "500 PV, enragée.",
       "mob": "papillongeantboss",
       "butin": [
-        "batonpapillon",
-        "armurepapillon_chestplate"
+        "aile_reine_papillon"
       ]
     }
   ]

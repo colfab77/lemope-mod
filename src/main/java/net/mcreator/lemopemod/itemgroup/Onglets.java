@@ -52,10 +52,11 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"brochettedesaumon soupeortie soupedepicenlie saladesalade saladedeplantain saladepicenlie caffetdepicenlie noixdecocoboisson", //
 			"medicamentalamenthe essencedeplantain potiondefleurdelune potiondefleursdeloublie", //
 			// equipement et monnaie
-			"daguetortue batonpapillon batonpapillonnier armurepapillon_* sacochepapillon chapeau*_helmet casque_laine_verdoyante_helmet", //
+			"daguetortue aiguillon_beezdardar dard_beezdardar croc_igrogne aile_reine_papillon batonpapillon batonpapillonnier armurepapillon_* sacochepapillon chapeau*_helmet casque_laine_verdoyante_helmet", //
 			"piecetortue piecedelareinetortue");
 	/** La Valse Macabre : squelettes, sangtere, Sombreos et necromancie. */
 	public static final Onglet VALSE = new Onglet("lemope_valse", "tetededragonsquelettique", //
+			"arc_os talisman_fletrissure offrande_geant offrande_reine offrande_dragon", //
 			// creatures
 			"empereurdessquelettespassif_spawn_egg reinedessquelettes_spawn_egg geantsquelette_spawn_egg trexsquelettique_spawn_egg", //
 			"dragonsquelette_spawn_egg minisquelette* squelette* magesqueletique_spawn_egg vagabonsquelette_spawn_egg", //
@@ -94,9 +95,6 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"nid_vautour_plein", //
 			// clan des piquants
 			"piquant_* colosse_saguaro_spawn_egg fleur_de_saguaro lance_de_piquant", //
-			// oricron
-			"lame_oricron lame_oricron_ancien lanceoricron lanceoricron_ancien armure_oricron_helmet armure_oricron_chestplate", //
-			"armure_oricron_leggings armure_oricron_boots armure_oricron_2_*", //
 			// blocs
 			"sableblanc gresblanc gres_dunes_taille* toile_tente_fennec* tapis_fennec*");
 	/** Les biomes de neige. */
@@ -261,7 +259,10 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"cuivreblock minerai_* *_brut saphir sombrelite soufre pyrocharbon ambrefeu aetherium", //
 			"coopperingot lingot_bronze pepite_bronze lingot_* bloc_etain bloc_argent bloc_platine bloc_mithril bloc_orichalque bloc_oricron bloc_* blockdecuivre", //
 			"epee_bronze pioche_bronze hache_bronze pelle_bronze houe_bronze casque_bronze plastron_bronze jambieres_bronze bottes_bronze", //
-			"cuivre_taille* gouttiere_cuivre lanterne_cuivre veilleuse_cuivre cloche_cuivre paratonnerre");
+			"cuivre_taille* gouttiere_cuivre lanterne_cuivre veilleuse_cuivre cloche_cuivre paratonnerre", //
+			// oricron : le materiau legendaire de la fin du jeu, il n'appartient a aucun biome
+			"lame_oricron lame_oricron_ancien lanceoricron lanceoricron_ancien armure_oricron_helmet armure_oricron_chestplate", //
+			"armure_oricron_leggings armure_oricron_boots armure_oricron_2_*");
 	public static final Onglet MAGIE = new Onglet("lemope_magie", "grimoire_arcanes", //
 			"grimoire_arcanes grimoire_feu grimoire_eau grimoire_terre grimoire_air grimoire_glace grimoire_foudre grimoire_plante grimoire_lumiere grimoire_obscur", //
 			"parchemin_ancien_* parchemin_* page_legendaire cristal_* essence_*", //

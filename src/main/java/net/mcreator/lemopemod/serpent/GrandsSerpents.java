@@ -75,7 +75,6 @@ public class GrandsSerpents extends Lemopemodv2ModElements.ModElement {
 				ajouter(event, sonnette, 3);
 				break;
 			case "sokono_moriforetdebambou" :
-			case "sanctuaire_verdoyant" :
 				ajouter(event, plumes, 2);
 				break;
 			case "les_terres_de_secheresse" :

@@ -1,7 +1,465 @@
 {
-  "parent": "block/cross",
-  "textures": {
-    "cross": "lemopemodv2:blocks/fleure_de_lotus",
-    "particle": "lemopemodv2:blocks/fleure_de_lotus"
+ "parent": "block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "petale": "lemopemodv2:blocks/lotus_petale",
+  "bouton": "lemopemodv2:blocks/lotus_bouton",
+  "feuille": "lemopemodv2:blocks/lotus_feuille",
+  "particle": "lemopemodv2:blocks/lotus_petale"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.4,
+    0
+   ],
+   "to": [
+    16,
+    0.4,
+    16
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "texture": "#feuille",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#feuille",
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0.8,
+    7
+   ],
+   "to": [
+    13,
+    10.8,
+    7
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0.8,
+     7
+    ],
+    "axis": "x",
+    "angle": -45
+   }
+  },
+  {
+   "from": [
+    3,
+    0.8,
+    9
+   ],
+   "to": [
+    13,
+    10.8,
+    9
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0.8,
+     9
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7,
+    0.8,
+    3
+   ],
+   "to": [
+    7,
+    10.8,
+    13
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     7,
+     0.8,
+     8
+    ],
+    "axis": "z",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    9,
+    0.8,
+    3
+   ],
+   "to": [
+    9,
+    10.8,
+    13
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     9,
+     0.8,
+     8
+    ],
+    "axis": "z",
+    "angle": -45
+   }
+  },
+  {
+   "from": [
+    3.5,
+    1,
+    6.5
+   ],
+   "to": [
+    12.5,
+    11.5,
+    6.5
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     1,
+     6.5
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    3.5,
+    1,
+    9.5
+   ],
+   "to": [
+    12.5,
+    11.5,
+    9.5
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     1,
+     9.5
+    ],
+    "axis": "x",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    6.5,
+    1,
+    3.5
+   ],
+   "to": [
+    6.5,
+    11.5,
+    12.5
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     6.5,
+     1,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    9.5,
+    1,
+    3.5
+   ],
+   "to": [
+    9.5,
+    11.5,
+    12.5
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#petale",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     9.5,
+     1,
+     8
+    ],
+    "axis": "z",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    1,
+    0.5,
+    8
+   ],
+   "to": [
+    15,
+    14.5,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#bouton",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#bouton",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    8,
+    0.5,
+    1
+   ],
+   "to": [
+    8,
+    14.5,
+    15
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "texture": "#bouton",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#bouton",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
   }
+ ]
 }
