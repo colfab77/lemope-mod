@@ -224,7 +224,8 @@ public final class EssaiNecro {
 				}
 				EssaiVisuel.log("blocs noircis : " + noirs);
 				// accroupi : un seul bloc, puis un loup et un zombie
-				p.connection.setPlayerLocation(0.5, 100, 1.5, -25, 40);
+				p.world.setBlockState(new net.minecraft.util.math.BlockPos(9, 100, 3), net.minecraft.block.Blocks.BIRCH_LOG.getDefaultState());
+				p.connection.setPlayerLocation(9.5, 100, 1.5, 0, 40);
 				p.getPersistentData().putDouble("mana_necromancien", 800);
 				p.getCooldownTracker().removeCooldown(p.getHeldItemMainhand().getItem());
 			});
@@ -233,7 +234,7 @@ public final class EssaiNecro {
 				p.setSneaking(true);
 				p.getHeldItemMainhand().useItemRightClick(p.world, p, net.minecraft.util.Hand.MAIN_HAND);
 				p.setSneaking(false);
-				EssaiVisuel.log("accroupi : " + p.world.getBlockState(new net.minecraft.util.math.BlockPos(1, 100, 3)) + " mana "
+				EssaiVisuel.log("accroupi : " + p.world.getBlockState(new net.minecraft.util.math.BlockPos(9, 100, 3)) + " mana "
 						+ (int) p.getPersistentData().getDouble("mana_necromancien"));
 			});
 		if (t == 112)
@@ -259,15 +260,15 @@ public final class EssaiNecro {
 			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_FRONT);
 		}
 		if (t == 175)
-			EssaiVisuel.capture(mc, "q3_baton_dehors_a");
+			EssaiVisuel.capture(mc, "q3_baton_a");
 		if (t == 176)
 			mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
 		if (t == 185)
-			EssaiVisuel.capture(mc, "q3_baton_main_b");
+			EssaiVisuel.capture(mc, "q3_baton_b");
 		if (t == 186)
 			mc.displayGuiScreen(new net.minecraft.client.gui.screen.inventory.InventoryScreen(mc.player));
 		if (t == 196)
-			EssaiVisuel.capture(mc, "q3_baton_sac_c");
+			EssaiVisuel.capture(mc, "q3_baton_c");
 		// la Reine des Os
 		if (t == 200) {
 			mc.displayGuiScreen(null);
