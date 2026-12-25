@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=head": {
+      "model": "lemopemodv2:block/lit_abominotouffe_tete"
+    },
+    "facing=north,part=foot": {
+      "model": "lemopemodv2:block/lit_abominotouffe_pied"
+    },
+    "facing=east,part=head": {
+      "model": "lemopemodv2:block/lit_abominotouffe_tete",
+      "y": 90
+    },
+    "facing=east,part=foot": {
+      "model": "lemopemodv2:block/lit_abominotouffe_pied",
+      "y": 90
+    },
+    "facing=south,part=head": {
+      "model": "lemopemodv2:block/lit_abominotouffe_tete",
+      "y": 180
+    },
+    "facing=south,part=foot": {
+      "model": "lemopemodv2:block/lit_abominotouffe_pied",
+      "y": 180
+    },
+    "facing=west,part=head": {
+      "model": "lemopemodv2:block/lit_abominotouffe_tete",
+      "y": 270
+    },
+    "facing=west,part=foot": {
+      "model": "lemopemodv2:block/lit_abominotouffe_pied",
+      "y": 270
+    }
+  }
+}

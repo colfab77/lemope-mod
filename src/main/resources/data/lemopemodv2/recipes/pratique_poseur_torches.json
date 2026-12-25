@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FTF",
+    "CLC",
+    "FFF"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "F": {
+      "item": "lemopemodv2:fibreortie"
+    },
+    "T": {
+      "item": "minecraft:torch"
+    },
+    "L": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:poseur_torches",
+    "count": 1
+  }
+}

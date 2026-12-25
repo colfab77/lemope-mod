@@ -2526,3 +2526,16 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **L'étain revient dans l'Overworld**, à côté du cuivre, et reste dans la dimension. Le bronze se fait donc de nouveau avant le portail.
 - **Refonte** : un outil, une arme ou une pièce d'armure en bronze, même usé, donne 1 **pépite de bronze** au four ou au haut fourneau
   (comme le fer de Minecraft). 9 pépites = 1 lingot. L'armure de dame de cuivre rend 1 lingot de cuivre.
+
+## Clé du portail, objets pratiques et lits de la dimension (25 décembre)
+
+- **Clé d'Arcanum** : elle remplace le lingot de cuivre pour ouvrir le portail. 3 blocs de cuivre, 4 lingots d'étain, 1 bloc de fer et 1 bloc d'os.
+  Clic droit sur n'importe quel bloc du cadre d'ortie ; un message dit ce qui manque. Elle ne s'use pas. Les portails déjà ouverts restent ouverts.
+- **Corde de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
+- **Poseur de torches** (ortie + cuivre + torche) : en marche dans le sac, il éclaire tout seul sous terre. Il range jusqu'à 512 torches.
+- **Lits de laine verdoyante et d'Abominotouffe** : les seuls où dormir en Arcanum Mortem. Les lits ordinaires n'y servent plus à rien.
+- **Ancien alambic automatique** : il distille tout seul sur un feu, 10 secondes par objet, avec une barre d'avancement. Plus de bouton. Les
+  entonnoirs peuvent le remplir et le vider.
+- **Casque de laine verdoyante** : nouveau modèle (bonnet de laine fleurie, oreilles et cornes) au lieu du bloc blanc. Il se répare avec sa laine.
+- **Recettes** : selle (5 cuirs, 1 fil, 2 fers), argile (4 terres, 4 sables, 1 seau d'eau rendu = 4 blocs), bloc d'argile en 4 boules.
+- **Chair putréfiée** : au four, elle donne de la peau de lapin (4 = 1 cuir). Au séchoir, elle donnait déjà du cuir : c'est maintenant écrit.

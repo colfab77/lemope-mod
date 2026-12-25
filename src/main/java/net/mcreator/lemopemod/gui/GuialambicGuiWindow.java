@@ -9,14 +9,11 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.LemopeUI;
 import net.mcreator.lemopemod.ui.client.LemopeScreen;
-import net.mcreator.lemopemod.ui.client.LemopeButton;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 @OnlyIn(Dist.CLIENT)
 public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainerMod> {
-	private LemopeButton distiller;
-
 	public GuialambicGuiWindow(GuialambicGui.GuiContainerMod container, PlayerInventory inventory, ITextComponent text) {
 		super(container, inventory, text, Theme.ALCHIMIE, "Alambic", 182, 197);
 		hint(0, "Ingrédient (plante, fruit, grain...)");
@@ -24,19 +21,6 @@ public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainer
 		hint(2, "Résultat");
 		hint(3, "Sous-produit");
 		highlight(2);
-	}
-
-	@Override
-	protected void addWidgets() {
-		distiller = button(GuialambicGui.BOUTON_DISTILLER, 96, 64, 52, "Distiller", LemopeButton.Style.PRINCIPAL);
-	}
-
-	@Override
-	public void tick() {
-		super.tick();
-		boolean feu = container.hasFire();
-		distiller.active = feu;
-		distiller.tooltip = feu ? null : "Il faut de la chaleur sous l'alambic : feu, feu de camp, lave, magma ou four allumé";
 	}
 
 	@Override
@@ -55,6 +39,8 @@ public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainer
 		LemopeUI.rect(ms, 52, 26, 1, 34, d);
 		LemopeUI.rect(ms, 80, 43, 14, 2, theme.accent);
 		LemopeUI.rect(ms, 92, 41, 2, 6, theme.accent);
+		// avancement
+		LemopeUI.bar(ms, 97, 66, 50, 5, container.progres(), 0xFFFFE08A, theme.accent, 0xFF6E4220, 0xFF1C140E);
 		// flammes
 		int t = (int) (container.world.getGameTime() % 20);
 		for (int i = 0; i < 3; i++) {
@@ -69,7 +55,9 @@ public class GuialambicGuiWindow extends LemopeScreen<GuialambicGui.GuiContainer
 		LemopeUI.smallCentered(ms, font, "résultats", 122, 55, theme.muted);
 		LemopeUI.smallCentered(ms, font, container.hasFire() ? "allumé" : "sans feu", 68, 54, container.hasFire() ? theme.accent : theme.muted);
 		// audit du 13 decembre : les recettes (JSON) se lisent maintenant dans l'alambic
-		LemopeUI.smallCentered(ms, font, recetteVisible(), 91, 85, theme.muted);
+		boolean feu = container.hasFire();
+		LemopeUI.smallCentered(ms, font, feu ? recetteVisible() : "Il faut de la chaleur dessous : feu, feu de camp, lave, magma ou four allumé", 91, 85,
+				feu ? theme.muted : 0xFFFF8A6A);
 	}
 
 	/** Ce que donne l'ingredient pose (avec quel contenant), ou ce qu'on peut y mettre. */

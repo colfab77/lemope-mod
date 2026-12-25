@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TST",
+    "SES",
+    "TST"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:dirt"
+    },
+    "S": {
+      "tag": "minecraft:sand"
+    },
+    "E": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "item": "minecraft:clay",
+    "count": 4
+  }
+}
