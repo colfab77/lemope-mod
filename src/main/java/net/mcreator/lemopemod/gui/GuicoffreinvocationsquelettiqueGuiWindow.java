@@ -9,7 +9,6 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.LemopeUI;
 import net.mcreator.lemopemod.ui.client.LemopeScreen;
-import net.mcreator.lemopemod.ui.client.LemopeButton;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 
@@ -18,11 +17,6 @@ public class GuicoffreinvocationsquelettiqueGuiWindow extends LemopeScreen<Guico
 	public GuicoffreinvocationsquelettiqueGuiWindow(GuicoffreinvocationsquelettiqueGui.GuiContainerMod container, PlayerInventory inventory,
 			ITextComponent text) {
 		super(container, inventory, text, Theme.NECROMANCIE, "Ossuaire d'invocation", 182, 189);
-	}
-
-	@Override
-	protected void addWidgets() {
-		button(0, container.playerInvX + 119, container.playerInvY - 13, 42, 11, "Trier", LemopeButton.Style.SECONDAIRE);
 	}
 
 	@Override

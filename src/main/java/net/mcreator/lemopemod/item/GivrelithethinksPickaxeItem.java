@@ -11,6 +11,7 @@ import net.minecraft.item.IItemTier;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
+import net.mcreator.lemopemod.equilibre.Givrelithe;
 import net.mcreator.lemopemod.chevalier.ObjetsChevaliers;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -27,7 +28,7 @@ public class GivrelithethinksPickaxeItem extends Lemopemodv2ModElements.ModEleme
 	public void initElements() {
 		elements.items.add(() -> new PickaxeItem(new IItemTier() {
 			public int getMaxUses() {
-				return 1164;
+				return Givrelithe.SOLIDITE;
 			}
 
 			public float getEfficiency() {

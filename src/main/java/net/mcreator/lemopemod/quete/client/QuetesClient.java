@@ -20,12 +20,13 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.vector.Matrix4f;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.BlockPos;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.HudPlace;
+import net.mcreator.lemopemod.ui.client.BoussoleHud;
 import net.mcreator.lemopemod.quete.QuetesReseau;
 
 import java.util.HashSet;
@@ -89,7 +90,6 @@ public final class QuetesClient {
 	public static volatile Set<String> offres = new HashSet<>(), rendus = new HashSet<>(), rendusPnj = new HashSet<>();
 	/** Quete suivie par la boussole (choisie dans le journal). */
 	public static String suivie = "";
-	private static final String[] FLECHES = {"↑", "↗", "→", "↘", "↓", "↙", "←", "↖"};
 
 	/** La boussole de quete : fleche, nom du PNJ et distance, au-dessus de la barre d'objets. */
 	@SubscribeEvent
@@ -113,23 +113,10 @@ public final class QuetesClient {
 		int[] c = q.getIntArray("cible");
 		if (c.length != 3)
 			return;
-		double dx = c[0] + 0.5 - mc.player.getPosX(), dz = c[2] + 0.5 - mc.player.getPosZ();
-		double dist = Math.sqrt(dx * dx + dz * dz);
-		float cap = (float) Math.toDegrees(Math.atan2(-dx, dz));
-		float rel = MathHelper.wrapDegrees(cap - mc.player.rotationYaw);
-		String fleche = dist < 4 ? "✦" : FLECHES[Math.floorMod(Math.round(rel / 45f), 8)];
+		BlockPos but = new BlockPos(c[0], c[1], c[2]);
 		String nom = nomPnj(q);
-		String txt = fleche + "  " + (nom.isEmpty() ? q.getString("titre") : nom) + "  " + (int) dist + " m";
-		MatrixStack ms = e.getMatrixStack();
-		FontRenderer font = mc.fontRenderer;
-		if (!HudPlace.debut(ms, HudPlace.BOUSSOLE, e.getWindow().getScaledWidth(), e.getWindow().getScaledHeight()))
-			return;
-		int w = font.getStringWidth(txt) + 12;
-		int x = (HudPlace.BOUSSOLE.w - w) / 2, y = 0;
-		net.minecraft.client.gui.AbstractGui.fill(ms, x, y, x + w, y + 13, 0x90000000);
-		net.minecraft.client.gui.AbstractGui.fill(ms, x, y + 12, x + w, y + 13, Theme.OR);
-		font.drawStringWithShadow(ms, txt, x + 6, y + 3, 0xFFFFE08A);
-		HudPlace.fin(ms);
+		BoussoleHud.bandeau(e.getMatrixStack(), HudPlace.BOUSSOLE, e.getWindow(),
+				BoussoleHud.fleche(but) + "  " + (nom.isEmpty() ? q.getString("titre") : nom) + "  " + (int) BoussoleHud.distance(but) + " m", Theme.OR, 0xFFFFE08A);
 	}
 
 	/** La marque doree qui flotte au-dessus des PNJ : "!" quete a prendre, "?" quete a rendre. */
