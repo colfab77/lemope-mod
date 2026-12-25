@@ -2536,3 +2536,5 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Necro Stone** : clic droit simple (plus besoin de s'accroupir), épargne tes alliés, rend 50 de mana par ennemi.
 - **Bâton nécromancien** : nouveau modèle et nouvelle texture.
 - **Boss** : un boss attiré à plus de 64 blocs de chez lui se téléportait d'un coup à la fin du combat. Il ne le fait plus si un joueur est à moins de 64 blocs.
+## Crash du maïs (25 décembre)
+- Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
