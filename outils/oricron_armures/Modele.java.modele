@@ -21,10 +21,10 @@
 			vide = new ModelRenderer(this);
 		}
 
-		/** La cape se souleve quand on court. */
+		/** %(phrase)s */
 		void animer(LivingEntity entity) {
 			float course = MathHelper.clamp(entity.limbSwingAmount, 0.0F, 1.0F);
-			capeM.rotateAngleX = %(cape)s + course * 0.6F + MathHelper.sin(entity.ticksExisted * 0.08F) * 0.02F;
+			%(mobile)s.rotateAngleX = %(angle)s + course * %(course)s + MathHelper.sin(entity.ticksExisted * 0.08F) * %(souffle)s;
 		}
 
 		@Override

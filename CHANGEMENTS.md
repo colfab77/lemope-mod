@@ -2745,3 +2745,9 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   coup ou une chute, jusqu'à 5 cœurs. Le feu les brûle toutes. Accroupi + clic droit avec des cisailles : un bloc de laine par couche.
 - **Le faux mouton** : accroupi sans bouger 2 secondes, on ressemble à un mouton verdoyant et les monstres nous oublient, sauf les boss.
 - **Le berger** : les moutons verdoyants suivent celui qui porte la tenue. Complète, elle laisse de nouveau entendre les sons du jeu.
+
+## Armure d'oricron 1 refaite (25 décembre)
+- L'armure d'oricron 1 a son nouveau modèle, choisi par le propriétaire : ses deux grands ornements de heaume « à la chevalier teutonique », le plumet blanc et noir, le tissu blanc, et ses couleurs d'origine (rouge brique, sable, taupe, émeraude).
+- Le plumet se couche un peu quand on court. Nouvelles icônes d'inventaire.
+- Les chiffres (protection, solidité) ne changent pas.
+- Fabrication : `python3 outils/oricron_armures/fabriquer.py` (écrit les deux armures).

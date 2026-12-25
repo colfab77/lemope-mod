@@ -141,39 +141,44 @@ public final class EssaiGivrelithe {
 					.forEach(m -> EssaiVisuel.log("apres la fracture : " + m.getType().getRegistryName() + " vie " + m.getHealth())));
 		if (tic == 575)
 			EssaiVisuel.capture(mc, "e2_apres_a");
-		if (tic == 580) {
-			// l'armure d'oricron 2, de face et de dos sur des presentoirs
-			mc.gameSettings.hideGUI = true;
-			c(s, "kill @e[type=!minecraft:player]", "fill -24 100 -24 24 109 24 minecraft:air", "tp @a 0 100 0 0 0");
-			for (int k = 0; k < 3; k++) {
-				c(s, "summon minecraft:armor_stand " + (2 - k * 2) + " 100 3.4 {ShowArms:1b,Tags:[\"o" + k + "\"],Rotation:[" + (180 - k * 90) + "f,0f]}");
-				for (int i = 0; i < 4; i++)
-					c(s, "replaceitem entity @e[tag=o" + k + "] armor." + new String[]{"head", "chest", "legs", "feet"}[i] + " lemopemodv2:armure_oricron_2_"
-							+ new String[]{"helmet", "chestplate", "leggings", "boots"}[i],
-							"replaceitem entity @a armor." + new String[]{"head", "chest", "legs", "feet"}[i] + " lemopemodv2:armure_oricron_2_"
-									+ new String[]{"helmet", "chestplate", "leggings", "boots"}[i]);
+		// les deux armures d'oricron, sur des presentoirs, portees, puis dans l'inventaire
+		for (int n = 0; n < 2; n++) {
+			int t = 580 + n * 85;
+			String nom = n == 0 ? "f" : "g", armure = n == 0 ? "lemopemodv2:armure_oricron_2_" : "lemopemodv2:armure_oricron_";
+			if (tic == t) {
+				mc.displayGuiScreen(null);
+				mc.gameSettings.hideGUI = true;
+				c(s, "kill @e[type=!minecraft:player]", "fill -24 100 -24 24 109 24 minecraft:air", "tp @a 0 100 0 0 0");
+				for (int k = 0; k < 3; k++) {
+					c(s, "summon minecraft:armor_stand " + (2 - k * 2) + " 100 3.4 {ShowArms:1b,Tags:[\"" + nom + k + "\"],Rotation:[" + (180 - k * 90) + "f,0f]}");
+					for (int i = 0; i < 4; i++) {
+						String piece = " armor." + new String[]{"head", "chest", "legs", "feet"}[i] + " " + armure
+								+ new String[]{"helmet", "chestplate", "leggings", "boots"}[i];
+						c(s, "replaceitem entity @e[tag=" + nom + k + "]" + piece, "replaceitem entity @a" + piece);
+					}
+				}
 			}
+			if (tic == t + 30)
+				EssaiVisuel.capture(mc, nom + "1_oricron_a");
+			if (tic == t + 32) {
+				c(s, "kill @e[type=!minecraft:player]");
+				mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_FRONT);
+			}
+			if (tic == t + 45)
+				EssaiVisuel.capture(mc, nom + "2_porte_a");
+			if (tic == t + 46)
+				mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_BACK);
+			if (tic == t + 60)
+				EssaiVisuel.capture(mc, nom + "2_porte_b");
+			if (tic == t + 62) {
+				mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+				mc.gameSettings.hideGUI = false;
+				mc.displayGuiScreen(new InventoryScreen(mc.player));
+			}
+			if (tic == t + 75)
+				EssaiVisuel.capture(mc, nom + "3_inventaire_a");
 		}
-		if (tic == 610)
-			EssaiVisuel.capture(mc, "f1_oricron_a");
-		if (tic == 612) {
-			c(s, "kill @e[type=!minecraft:player]");
-			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_FRONT);
-		}
-		if (tic == 625)
-			EssaiVisuel.capture(mc, "f2_porte_a");
-		if (tic == 626)
-			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_BACK);
-		if (tic == 640)
-			EssaiVisuel.capture(mc, "f2_porte_b");
-		if (tic == 642) {
-			mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
-			mc.gameSettings.hideGUI = false;
-			mc.displayGuiScreen(new InventoryScreen(mc.player));
-		}
-		if (tic == 655)
-			EssaiVisuel.capture(mc, "f3_inventaire_a");
-		if (tic == 665) {
+		if (tic == 750) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
