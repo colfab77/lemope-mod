@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TST",
+    "OCO",
+    "SOS"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:string"
+    },
+    "S": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "O": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "C": {
+      "item": "lemopemodv2:cranedecrystalnecromancien"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:talisman_fletrissure",
+    "count": 1
+  }
+}
