@@ -268,7 +268,7 @@ def ecrire(chemin, d, serre=False):
         f.write('\n')
 
 
-def vue_a_la_main(prise, taille, rotation=(70, 0, -50)):
+def vue_a_la_main(prise, taille, rotation=(70, 0, -120)):
     """Vue de l'interieur : l'arme tient dans l'ecran, penchee vers l'avant et tournee pour montrer son plat.
     prise : le point du modele tenu dans la main (il tombe la ou Minecraft place la poignee d'une epee)."""
     v = (np.array(prise, float) / 16 - 0.5) * taille
