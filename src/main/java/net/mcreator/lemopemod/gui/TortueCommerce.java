@@ -129,7 +129,7 @@ public final class TortueCommerce {
 							o(2, pt, 2, Plumbagoviollet1Block.block), o(3, pt, 1, DentecielrougeBlock.block), o(3, pt, 1, Fleurerose1Block.block),
 							o(1, pt, 3, SaladeseedItem.block), o(1, pt, 3, OrtieseedItem.block), o(1, pt, 3, PlantainseedItem.block)),
 					Arrays.asList( // La chamane : soin, avalvivants et pierres
-							o(3, pt, 1, AvalvivantjauneBlock.block).service(SOIN), o(2, pt, 4, MenthefeuilleItem.block), o(2, pt, 2, EssencedeplantainItem.block),
+							o(3, pt, 1, Items.HONEY_BOTTLE).service(SOIN), o(2, pt, 4, MenthefeuilleItem.block), o(2, pt, 2, EssencedeplantainItem.block),
 							o(4, pt, 1, AvalvivantjauneBlock.block), o(4, pt, 1, AvalvivantbleuBlock.block), o(4, pt, 1, AvalvivantvioletBlock.block),
 							o(4, pt, 1, AvalvivantrougeBlock.block), o(4, pt, 1, AvalvivantblancheBlock.block), o(4, pt, 1, AvalvivantnoirBlock.block),
 							o(12, pt, 1, RochemedicalsanterBlock.block).rang(0), o(12, pt, 1, RochemedicaldespeedBlock.block).rang(0),
