@@ -13,6 +13,7 @@ import net.minecraft.client.gui.screen.inventory.InventoryScreen;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.client.settings.PointOfView;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.magie.client.EssaiVisuel;
@@ -74,6 +75,10 @@ public final class EssaiSanctuaire {
 		EssaiVisuel.log("SANCTUAIRE " + quoi + (ok ? " OK " : " ECHEC ") + detail);
 	}
 
+	private static void touche(int attendre, boolean appuyee) {
+		a(attendre, () -> KeyBinding.setKeyBindState(Minecraft.getInstance().gameSettings.keyBindUseItem.getKey(), appuyee));
+	}
+
 	private static void vue(int attendre, PointOfView v) {
 		a(attendre, () -> Minecraft.getInstance().gameSettings.setPointOfView(v));
 	}
@@ -121,7 +126,7 @@ public final class EssaiSanctuaire {
 		photo("02_griffes_joueur");
 		vue(10, PointOfView.FIRST_PERSON);
 		// --- le bond : un zombie a 6 blocs, une tortue sur le chemin
-		cmds(30, poser("minecraft:zombie", "proie", "0.5 100 6.5", 180), poser("lemopemodv2:tortuewarrior2", "tortue", "1.6 100 4", 180));
+		cmds(30, poser("minecraft:zombie", "proie", "0.5 100 6.5", 180), poser("lemopemodv2:tortuewarrior_2", "tortue", "1.6 100 4", 180));
 		photo("03_avant_bond");
 		serveur(1, p -> vieTortue = vie(p, "tortue"));
 		clicDroit(12);
@@ -168,6 +173,22 @@ public final class EssaiSanctuaire {
 		vue(15, PointOfView.THIRD_PERSON_FRONT);
 		photo("10_aiguillon_joueur");
 		vue(5, PointOfView.FIRST_PERSON);
+		// --- l'arc du Geant, au repos puis tendu
+		cmds(20, "kill @e[type=!player]", "replaceitem entity @a hotbar.2 lemopemodv2:arc_os", "give @a minecraft:arrow 16", "give @a lemopemodv2:talisman_fletrissure");
+		a(20, () -> Minecraft.getInstance().player.inventory.currentItem = 2);
+		photo("12_arc_main");
+		touche(10, true);
+		photo("13_arc_mi_tendu");
+		a(15, () -> {
+		});
+		photo("14_arc_tendu");
+		vue(10, PointOfView.THIRD_PERSON_FRONT);
+		photo("15_arc_joueur");
+		vue(10, PointOfView.THIRD_PERSON_BACK);
+		photo("16_arc_dos");
+		touche(5, false);
+		vue(10, PointOfView.FIRST_PERSON);
+		photo("17_arc_lache");
 		a(20, () -> Minecraft.getInstance().displayGuiScreen(new InventoryScreen(Minecraft.getInstance().player)));
 		photo("11_inventaire");
 	}

@@ -2643,7 +2643,7 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 - **Arc d'os** : le Géant le laisse à chaque fois, avec des flèches. Plus fort qu'un arc ordinaire, et +30 % sur une créature en l'air.
 - **Talisman contre la flétrissure** : dans le sac, il arrête l'effet (souffle du dragon, crânes du mage...) et s'use, 80 fois.
-  Les deux sont dans `invocation/ArmesDesMorts.java`, icônes : `outils/offrandes/arc_talisman.py`.
+  Les deux sont dans `invocation/ArmesDesMorts.java`, talisman : `outils/offrandes/talisman.py`.
 - **L'Empereur donne un conseil** quand on vient le voir (`invocation/ConseilsEmpereur.java`), dont la charge du dragon contre un mur.
 - **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
 - **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
@@ -2689,5 +2689,6 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   brille à travers les murs, et la tuer rend le bond aussitôt. +50 % de dégâts dans le dos.
 - **Aiguillon de Beezdardar** : nouveau modèle en volume. Au lieu d'empoisonner, chaque coup plante un dard (5 au plus) ; au clic droit, ils éclatent :
   3 dégâts par dard, moitié moins aux ennemis autour, à travers l'armure, squelettes compris. À 5 dards, la cible est paralysée 2 secondes (pas les boss).
-- Les deux épargnent les tortues. Code : `tortue/ArmesSanctuaire.java`, modèles : `outils/butins_sanctuaire/armes.py`, essai : `sorts=sanctuaire`.
+- **Arc d'os du Géant** : arme en volume (le crâne du Géant, deux côtes, une corde de sang) qui se tend vraiment et montre sa flèche.
+- Les Griffes et l'Aiguillon épargnent les tortues. Code : `tortue/ArmesSanctuaire.java`, modèles : `outils/butins_sanctuaire/armes.py`, essai : `sorts=sanctuaire`.
 - **Pièces de l'Empereur** aussi sur le T-Rex, la Reine et le Dragon.

@@ -54,7 +54,7 @@ import java.util.List;
 @Mod.EventBusSubscriber
 public final class ArmesSanctuaire {
 	/** Joueur : moment du bond (0 = au sol). */
-	private static final String BOND = "lemope_bond";
+	private static final String BOND = "lemope_bond", EN_L_AIR = "lemope_bond_air";
 	/** Cible : qui la traque, jusqu'a quand. */
 	private static final String PROIE = "lemope_proie", PROIE_FIN = "lemope_proie_fin";
 	/** Cible : dards plantes, par qui, jusqu'a quand. */
@@ -116,6 +116,7 @@ public final class ArmesSanctuaire {
 				j.velocityChanged = true;
 				j.fallDistance = 0;
 				j.getPersistentData().putLong(BOND, w.getGameTime());
+				j.getPersistentData().remove(EN_L_AIR);
 				j.getCooldownTracker().setCooldown(this, REPOS_BOND);
 				pile.damageItem(1, j, x -> x.sendBreakAnimation(main));
 				son(j, SoundEvents.ENTITY_RAVAGER_ROAR, 0.6F, 1.6F);
@@ -153,10 +154,13 @@ public final class ArmesSanctuaire {
 		if (e.phase != TickEvent.Phase.END || j.world.isRemote || !j.getPersistentData().contains(BOND))
 			return;
 		long age = j.world.getGameTime() - j.getPersistentData().getLong(BOND);
-		if (age < 0 || age > 5 && (j.isOnGround() || j.isInWater()) || age > 200) {
+		if (age < 0 || age > 200 || (j.isOnGround() || j.isInWater()) && (age > 20 || j.getPersistentData().getBoolean(EN_L_AIR))) {
 			j.getPersistentData().remove(BOND);
+			j.getPersistentData().remove(EN_L_AIR);
 			return;
 		}
+		if (!j.isOnGround())
+			j.getPersistentData().putBoolean(EN_L_AIR, true); // avec du reseau lent, le joueur decolle un peu apres le clic
 		if (age > 30 || !(j.getHeldItemMainhand().getItem() instanceof Griffes || j.getHeldItemOffhand().getItem() instanceof Griffes))
 			return;
 		for (LivingEntity x : j.world.getEntitiesWithinAABB(LivingEntity.class, j.getBoundingBox().grow(0.9), x -> ennemi(j, x))) {

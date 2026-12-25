@@ -1,8 +1,5 @@
 package net.mcreator.lemopemod.invocation;
 
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.living.PotionEvent;
@@ -17,13 +14,10 @@ import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.potion.Effects;
 import net.minecraft.item.Rarity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ItemModelsProperties;
 import net.minecraft.item.Item;
-import net.minecraft.item.IItemPropertyGetter;
 import net.minecraft.item.BowItem;
 import net.minecraft.entity.projectile.AbstractArrowEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -31,6 +25,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.client.util.ITooltipFlag;
 
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
+import net.mcreator.lemopemod.chevalier.ObjetsChevaliers;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import javax.annotation.Nullable;
@@ -39,13 +34,12 @@ import java.util.List;
 
 /**
  * De quoi affronter le Dragon squelette : l'arc d'os, laisse par le Geant (le dragon vole souvent), et le talisman qui arrete la
- * fletrissure de son souffle. Icones : outils/offrandes/arc_talisman.py.
+ * fletrissure de son souffle. Arc en volume : outils/butins_sanctuaire/armes.py, dessine par RenduPiece. Talisman : outils/offrandes/talisman.py.
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 	private static final String FLECHE_OS = "lemope_fleche_os";
 	private static final float EN_VOL = 1.3F;
-	private static BowItem arc;
 	private static Item talisman;
 
 	public ArmesDesMorts(Lemopemodv2ModElements instance) {
@@ -55,13 +49,13 @@ public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
-		elements.items.add(() -> arc = new ArcOs());
+		elements.items.add(ArcOs::new);
 		elements.items.add(() -> talisman = new Talisman());
 	}
 
 	private static class ArcOs extends BowItem {
 		ArcOs() {
-			super(new Item.Properties().group(SquelettetabsItemGroup.tab).maxDamage(600).rarity(Rarity.RARE));
+			super(ObjetsChevaliers.enPieces(new Item.Properties().group(SquelettetabsItemGroup.tab).maxDamage(600).rarity(Rarity.RARE)));
 			setRegistryName("arc_os");
 		}
 
@@ -116,27 +110,6 @@ public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 			e.setResult(Event.Result.DENY);
 			s.damageItem(1, j, x -> x.world.playSound(null, x.getPosition(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.PLAYERS, 1F, 0.8F));
 			return;
-		}
-	}
-
-	/** L'arc se tend comme un arc normal (ItemModelsProperties.registerProperty n'est pas public : reflexion, comme pour l'arc de la Sylve). */
-	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-	public static class Client {
-		private static void propriete(String nom, IItemPropertyGetter g) {
-			try {
-				ObfuscationReflectionHelper.findMethod(ItemModelsProperties.class, "func_239418_a_", Item.class, ResourceLocation.class,
-						IItemPropertyGetter.class).invoke(null, arc, new ResourceLocation(nom), g);
-			} catch (Exception ex) {
-				org.apache.logging.log4j.LogManager.getLogger().warn("Arc d'os : propriete " + nom + " non enregistree", ex);
-			}
-		}
-
-		@SubscribeEvent
-		public static void proprietes(FMLClientSetupEvent event) {
-			event.enqueueWork(() -> {
-				propriete("pull", (s, w, e) -> e == null || e.getActiveItemStack() != s ? 0F : (s.getUseDuration() - e.getItemInUseCount()) / 20F);
-				propriete("pulling", (s, w, e) -> e != null && e.isHandActive() && e.getActiveItemStack() == s ? 1F : 0F);
-			});
 		}
 	}
 }
