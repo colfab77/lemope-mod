@@ -2648,6 +2648,10 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
 - **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
 
+## Loups à corne sauvages : la nuit seulement (25 décembre)
+- Ils n'attaquent plus les joueurs que la nuit ; au lever du jour, la meute abandonne la chasse. Frappés, ils se défendent à toute heure.
+- Pas de changement pour ceux montés par un kobold sauvage, ni pour la meute appelée par Fenrir.
+
 ## Le cactus gardien (25 décembre)
 - **Bouture de piquant** : le chamane en offre une, une seule fois, à 25 d'amitié. Les suivantes se troquent contre 4 diamants (l'échange poudre d'os contre cactus laisse sa place).
 - **Plantée** sur un sol, elle devient un cactus gardien. Il grandit en un jour de jeu, ou plus vite avec de l'eau (12 fioles ou 4 seaux).
