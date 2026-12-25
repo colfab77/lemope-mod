@@ -147,6 +147,12 @@ public class MontureTribu extends RatTribuEntity {
 		return false;
 	}
 
+	/** En mode paisible, une monture apprivoisee reste avec son maitre. */
+	@Override
+	protected boolean isDespawnPeaceful() {
+		return sauvage() && super.isDespawnPeaceful();
+	}
+
 	@Override
 	public String nomFamilier() {
 		return "Ton Belbe";
@@ -547,6 +553,17 @@ public class MontureTribu extends RatTribuEntity {
 	public static class Libre extends MontureTribu {
 		public Libre(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
+		}
+
+		/** Une bete paisible : elle vit au soleil, et reste la en mode paisible. */
+		@Override
+		public float getBlockPathWeight(net.minecraft.util.math.BlockPos pos, net.minecraft.world.IWorldReader monde) {
+			return 0F;
+		}
+
+		@Override
+		protected boolean isDespawnPeaceful() {
+			return false;
 		}
 
 		@Override
