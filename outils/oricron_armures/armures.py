@@ -1,7 +1,8 @@
-"""Les deux armures d'oricron, refaites (dessins originaux, inspires des images du joueur).
+"""Les deux armures d'oricron, refaites. LES COULEURS SONT CELLES DU PROPRIETAIRE, relevees sur ses anciennes textures :
+rouge brique, sable, taupe, ardoise, blanc bleute, emeraude, mauve. Pas de lave, pas de flammes, pas d'or vif (son choix).
 
-- 'braise' : armure 1, le seigneur de braise. Lave craquelee, plaques rouges et or, deux grandes ailettes, plumet.
-- 'lame'   : armure 2, la garde noire. Laque rouge et acier noir, haute crete en lame, longue criniere, cape.
+- 'croisee' : armure 1. Rouge et sable, deux grands ornements de heaume « a la chevalier teutonique », plumet.
+- 'garde'   : armure 2 (en jeu). Rouge et ardoise, haute crete en lame, longue criniere, cape.
 
 Reprend le moteur de outils/givrelithe_oricron/armure.py (boites ModelRenderer, atlas, miroir).
 """
@@ -22,15 +23,15 @@ bruit, fbm = G.bruit, G.fbm
 F.TW, F.TH = 256, 128
 F.K = G.K = 2
 
-ROUGE_NOIR, ROUGE, ROUGE_VIF = (44, 8, 14), (128, 20, 26), (214, 62, 48)
-OR_OMBRE, OR, OR_VIF = (92, 58, 34), (204, 160, 100), (255, 236, 190)
-NOIR_OMBRE, NOIR, NOIR_CLAIR = (12, 12, 18), (38, 37, 48), (104, 104, 124)
-CHARBON, BRAISE, FEU, SOLEIL = (30, 10, 12), (196, 48, 14), (255, 134, 28), (255, 232, 140)
-IVOIRE_OMBRE, IVOIRE = (150, 140, 134), (244, 238, 226)
+ROUGE_NOIR, ROUGE, ROUGE_VIF = (74, 32, 36), (124, 54, 54), (152, 80, 76)
+SABLE_OMBRE, SABLE, SABLE_VIF = (176, 132, 96), (240, 190, 140), (254, 216, 176)
+TAUPE_OMBRE, TAUPE, TAUPE_VIF = (98, 84, 78), (155, 135, 125), (190, 172, 160)
+NOIR_OMBRE, NOIR, NOIR_CLAIR = (26, 26, 30), (50, 50, 58), (84, 90, 110)
+BLANC_OMBRE, BLANC = (150, 164, 172), (216, 226, 226)
 
 
 # ---------------------------------------------------------------- formes decoupees
-def decoupe(dessin, x0, y0, z0, ep, u=1.0, axe='z', corps='noir', bord='or', ep_bord=0.3):
+def decoupe(dessin, x0, y0, z0, ep, u=1.0, axe='z', corps='noir', bord='sable', ep_bord=0.3):
     """Transforme un dessin en lettres en boites : une vraie silhouette en volume, avec un lisere en relief.
     axe 'z' : le dessin est vu de face ; axe 'x' : vu de cote (la gauche du dessin est l'avant)."""
     g = [list(li.ljust(max(map(len, dessin)), '.')) for li in dessin]
@@ -81,19 +82,10 @@ def chaine(nom, pivot, segs, mat, incline=(0, 0)):
     return racine
 
 
-def pique(nom, pivot, rot, lo, la, mat='or'):
+def pique(nom, pivot, rot, lo, la, mat='sable'):
     p = Piece(nom, pivot, rot)
     p.boites = [(-la / 2, -lo * 0.5, -la / 2, la, lo * 0.5, la, mat), (-la * 0.32, -lo * 0.8, -la * 0.32, la * 0.64, lo * 0.3, la * 0.64, mat),
                 (-la * 0.16, -lo, -la * 0.16, la * 0.32, lo * 0.2, la * 0.32, mat)]
-    return p
-
-
-FLAMME = ['.....#', '#....#', '#...##', '##.###', '.#.##.', '.####.', '#####.', '.#####', '..####', '...##.']
-
-
-def flamme(nom, pivot, rot, u=0.7):
-    p = Piece(nom, pivot, rot)
-    p.boites = decoupe(FLAMME, -2.0, -10 * u, 0, 0.45, u, 'z', 'flamme', 'flamme', 0)
     return p
 
 
@@ -137,90 +129,100 @@ def bras_commun(st):
     return bras
 
 
-def cotes(metal, gemme):
-    """L'arete de poitrine : une colonne et des cotes en chevron, avec un joyau."""
-    base = plaque('areteM', (0, 0.6, -3.1), (0, 0, 0), (-0.45, 0.2, -0.55, 0.9, 7.0, 0.8, metal))
-    ps = []
-    for k, (y, lo, r) in enumerate([(0.5, 3.9, 0.50), (2.0, 3.6, 0.42), (3.5, 2.9, 0.34), (4.9, 2.1, 0.26)]):
-        c = plaque('cote%dD' % k, (-0.2, y + 0.6, -0.35), (0, 0.10, r), (-lo, -0.3, -0.3, lo, 0.62, 0.62, metal), (-lo - 0.3, -0.55, -0.4, 0.6, 1.1, 0.8, metal))
-        ps += [c, miroir(c, 'cote%dG' % k)]
-    j = plaque('joyauM', (0, 2.3, -0.8), (0, 0, math.pi / 4), (-1.15, -1.15, -0.3, 2.3, 2.3, 0.7, metal), (-0.75, -0.75, -0.65, 1.5, 1.5, 0.7, gemme))
-    base.enfants = ps + [j]
-    return base
+CROIX = ['..#####..', '...###...', '...###...', '#..###..#', '#########', '#########', '#..###..#', '...###...', '...###...', '...###...', '..#####..']
 
 
-# ---------------------------------------------------------------- armure 1 : le seigneur de braise
-AILETTE = [
-    '###.........',
-    '#####.......',
-    '.######.....',
-    '..######....',
-    '#..######...',
-    '###.######..',
-    '.#########..',
-    '...#######..',
-    '#...######..',
-    '###.######..',
-    '.#########..',
-    '...######...',
-    '....######..',
-    '.....#####..',
-    '......#####.',
-    '.......####.']
+def croix():
+    """La croix du plastron, avec un joyau au centre."""
+    p = plaque('croixM', (0, 0.9, -3.5), (0, 0, 0))
+    p.boites = decoupe(CROIX, -4.5 * 0.62, 0, 0, 0.5, 0.62, 'z', 'sable', 'sable', 0)
+    p.enfants = [plaque('joyauM', (0, 5.0 * 0.62, -0.3), (0, 0, math.pi / 4), (-1.15, -1.15, -0.3, 2.3, 2.3, 0.6, 'taupe'), (-0.75, -0.75, -0.6, 1.5, 1.5, 0.6, 'emeraude'))]
+    return p
 
 
-def braise():
-    st = {'bord': 'rouge_or', 'metal': 'or', 'fond': 'lave', 'greve': 'rouge_or', 'dome': 'dome'}
+# ---------------------------------------------------------------- armure 1 : la croisee
+# les deux grands ornements de l'ancien modele, au meme endroit et presque a la meme taille
+ORNEMENT = [
+    '########.......',
+    '###########....',
+    '.############..',
+    '...##########..',
+    '......#######..',
+    '.......######..',
+    '........####...',
+    '.##########....',
+    '.##########....',
+    '..#########....',
+    '.......####....',
+    '.......####....',
+    '...########....',
+    '...########....',
+    '....#######....',
+    '.......####....',
+    '.......####....',
+    '....#######....',
+    '....########...',
+    '.....########..',
+    '........#####..',
+    '.....########..',
+    '..##########...',
+    '.#########.....',
+    '.######........']
+
+
+def croisee():
+    st = {'bord': 'rouge_sable', 'metal': 'sable', 'fond': 'ecaille', 'greve': 'rouge_sable', 'dome': 'dome'}
     tete = Piece('armorHead', (0, 0, 0), boites=[
         (-4.5, -8.6, -4.5, 9.0, 3.2, 9.0, 'rouge'),
         (-4.5, -5.4, 0.0, 9.0, 5.2, 4.5, 'rouge'),
         (-4.3, -5.5, -4.3, 8.6, 5.3, 0.4, 'visiere'),
         (-3.6, -10.0, -3.4, 7.2, 1.5, 7.2, 'rouge'), (-2.5, -11.2, -2.3, 5.0, 1.3, 5.0, 'rouge'),
-        (-4.8, -6.3, -4.9, 9.6, 0.9, 9.7, 'or'),
-        (-0.5, -11.4, -3.4, 1.0, 2.0, 1.4, 'or'), (-0.5, -8.7, -4.95, 1.0, 5.6, 0.8, 'or'),
-        (-1.3, -8.3, -5.0, 2.6, 1.7, 0.7, 'or'), (-0.8, -8.0, -5.3, 1.6, 1.1, 0.6, 'emeraude'),
-        (-1.0, -14.2, -1.0, 2.0, 3.1, 2.0, 'or'), (-1.4, -13.0, -1.4, 2.8, 0.7, 2.8, 'or'), (-1.4, -14.8, -1.4, 2.8, 0.8, 2.8, 'or'),
+        (-4.8, -6.3, -4.9, 9.6, 0.9, 9.7, 'sable'),
+        (-0.5, -11.4, -3.4, 1.0, 2.0, 1.4, 'sable'), (-0.5, -8.7, -4.95, 1.0, 5.6, 0.8, 'sable'),
+        (-1.3, -8.3, -5.0, 2.6, 1.7, 0.7, 'sable'), (-0.8, -8.0, -5.3, 1.6, 1.1, 0.6, 'emeraude'),
+        (-1.0, -14.2, -1.0, 2.0, 3.1, 2.0, 'sable'), (-1.4, -13.0, -1.4, 2.8, 0.7, 2.8, 'sable'), (-1.4, -14.8, -1.4, 2.8, 0.8, 2.8, 'sable'),
     ])
-    joue = plaque('joueD', (-4.6, -5.4, -4.7), (0, 0, -0.07), (-0.2, 0, 0, 2.7, 3.6, 0.9, 'or'), (0.1, 3.4, 0.05, 1.7, 2.6, 0.8, 'or'),
-                  (-0.2, 0, 0.9, 0.8, 5.6, 4.2, 'rouge_or'))
-    sourc = [plaque('sourcil%dD' % k, (-1.0 - 1.0 * k, -8.5 + 0.25 * k, -4.75), (0, 0, -0.32 - 0.2 * k), (-0.2, -1.9 + 0.3 * k, -0.2, 0.42, 2.2 - 0.3 * k, 0.5, 'or'))
+    joue = plaque('joueD', (-4.6, -5.4, -4.7), (0, 0, -0.07), (-0.2, 0, 0, 2.7, 3.6, 0.9, 'sable'), (0.1, 3.4, 0.05, 1.7, 2.6, 0.8, 'sable'),
+                  (-0.2, 0, 0.9, 0.8, 5.6, 4.2, 'rouge_sable'))
+    sourc = [plaque('sourcil%dD' % k, (-1.0 - 1.0 * k, -8.5 + 0.25 * k, -4.75), (0, 0, -0.32 - 0.2 * k), (-0.2, -1.9 + 0.3 * k, -0.2, 0.42, 2.2 - 0.3 * k, 0.5, 'sable'))
              for k in range(3)]
-    ail = plaque('ailetteD', (-4.9, -4.8, 0.4), (0.05, 0.26, 0.06))
-    ail.boites = decoupe(AILETTE, -8.6, -9.6, 0, 1.0, 0.8, 'z', 'noir_grave', 'or')
-    moyeu = plaque('moyeuD', (-4.6, -4.6, 0.4), (0, 0, 0), (-1.5, -1.6, -1.6, 1.6, 3.2, 3.2, 'or'), (-1.9, -0.8, -0.8, 0.6, 1.6, 1.6, 'rubis'))
-    pend = plaque('pendantD', (-5.4, -3.0, 0.4), (0, 0, 0.1), (-0.2, 0, -0.2, 0.4, 1.6, 0.4, 'or'), (-0.6, 1.5, -0.6, 1.2, 1.4, 1.2, 'emeraude'))
+    # tenons, puis le grand ornement : plaque taupe bordee de sable
+    ail = plaque('ornementD', (-6.6, -5.0, 0.2), (0.0, 0.10, 0.0))
+    ail.boites = decoupe(ORNEMENT, -10.8, -17.4, 0, 1.0, 0.92, 'z', 'taupe_grave', 'sable', 0.6)
+    tenon = plaque('tenonD', (-4.6, -5.6, 0.2), (0, 0, 0), (-3.2, -0.6, -0.7, 3.2, 1.2, 1.4, 'sable'), (-3.2, 2.0, -0.6, 3.2, 0.9, 1.2, 'sable'))
+    moyeu = plaque('moyeuD', (-4.6, -4.6, 0.4), (0, 0, 0), (-1.5, -1.6, -1.6, 1.6, 3.2, 3.2, 'sable'), (-1.9, -0.8, -0.8, 0.6, 1.6, 1.6, 'rubis'))
     pl = [chaine('plumeM', (0, -14.6, 0.0), [(4.0, 2.4, 2.2, 1.05), (4.4, 3.2, 2.4, -0.62), (5.0, 3.0, 2.2, -0.72), (5.2, 2.4, 1.8, -0.55), (4.4, 1.4, 1.2, -0.25)], 'crin'),
           chaine('plumeD', (-0.7, -14.4, 0.2), [(3.8, 2.0, 2.2, 0.95), (4.2, 2.6, 2.3, -0.66), (4.8, 2.5, 2.0, -0.74), (4.8, 2.0, 1.6, -0.40), (3.6, 1.1, 1.0, 0.0)], 'crin', (-0.16, 0.12)),
           chaine('plumeNoireD', (-0.5, -13.9, 0.3), [(3.4, 2.0, 1.8, 0.70), (3.8, 2.4, 1.8, -0.62), (4.2, 2.2, 1.6, -0.70), (3.8, 1.4, 1.1, -0.28)], 'crinN', (-0.10, 0.05))]
     pl += [miroir(p, p.nom[:-1] + 'G') for p in pl[1:]]
-    tete.enfants = [joue, miroir(joue, 'joueG'), ail, miroir(ail, 'ailetteG'), moyeu, miroir(moyeu, 'moyeuG'), pend, miroir(pend, 'pendantG')]
+    tete.enfants = [joue, miroir(joue, 'joueG'), ail, miroir(ail, 'ornementG'), tenon, miroir(tenon, 'tenonG'), moyeu, miroir(moyeu, 'moyeuG')]
     for s in sourc:
         tete.enfants += [s, miroir(s, s.nom[:-1] + 'G')]
     tete.enfants += pl
 
     corps = Piece('armorBody', (0, 0, 0), boites=[
-        (-4.4, -0.2, -2.6, 8.8, 7.0, 5.2, 'lave'), (-4.15, 6.8, -2.4, 8.3, 4.0, 4.8, 'lave'),
+        (-4.4, -0.2, -2.6, 8.8, 7.0, 5.2, 'rouge_sable'), (-4.2, 6.7, -2.5, 8.4, 1.5, 5.0, 'lamelle'), (-4.1, 8.1, -2.4, 8.2, 2.6, 4.8, 'ecaille'),
     ])
-    pec = plaque('pecD', (-0.3, 0.7, -2.6), (0, 0.14, 0.05), (-3.9, 0, -0.5, 3.8, 3.6, 0.9, 'lave'))
-    col = plaque('colD', (-2.0, -0.2, 0.2), (0, 0, -0.42), (-3.9, -1.0, -3.7, 3.9, 0.9, 7.2, 'rouge_or'), (-4.3, -1.7, -3.9, 0.8, 1.8, 7.6, 'or'))
-    dos = plaque('dosM', (0, 0.2, 2.6), (0.05, 0, 0), (-3.9, 0, 0, 7.8, 5.2, 1.0, 'rouge_or'), (-2.7, 5.0, 0, 5.4, 2.0, 0.9, 'rouge_or'), (-1.3, 6.8, 0, 2.6, 1.6, 0.8, 'rouge_or'),
-                 (-0.6, 1.0, 0.8, 1.2, 1.2, 0.7, 'emeraude'), (-0.3, 2.6, 0.8, 0.6, 4.6, 0.5, 'or'), (-1.7, 3.6, 0.8, 3.4, 0.5, 0.5, 'or'), (-1.2, 5.0, 0.8, 2.4, 0.5, 0.5, 'or'))
-    corps.enfants = [pec, miroir(pec, 'pecG'), col, miroir(col, 'colG'), dos, cotes('or', 'emeraude')]
+    pec = plaque('pecD', (-0.3, 0.7, -2.6), (0, 0.14, 0.05), (-4.0, 0, -0.5, 4.0, 5.2, 0.9, 'rouge'))
+    col = plaque('colD', (-2.0, -0.2, 0.2), (0, 0, -0.42), (-3.9, -1.0, -3.7, 3.9, 0.9, 7.2, 'rouge_sable'), (-4.3, -1.7, -3.9, 0.8, 1.8, 7.6, 'sable'))
+    dos = plaque('dosM', (0, 0.2, 2.6), (0.05, 0, 0), (-3.9, 0, 0, 7.8, 5.2, 1.0, 'rouge_sable'), (-2.7, 5.0, 0, 5.4, 2.0, 0.9, 'rouge_sable'), (-1.3, 6.8, 0, 2.6, 1.6, 0.8, 'rouge_sable'),
+                 (-0.6, 1.0, 0.8, 1.2, 1.2, 0.7, 'emeraude'), (-0.3, 2.6, 0.8, 0.6, 4.6, 0.5, 'sable'), (-1.7, 3.6, 0.8, 3.4, 0.5, 0.5, 'sable'), (-1.2, 5.0, 0.8, 2.4, 0.5, 0.5, 'sable'))
+    corps.enfants = [pec, miroir(pec, 'pecG'), col, miroir(col, 'colG'), dos, croix()]
 
     bras = bras_commun(st)
-    ep = plaque('epauleD', (-0.4, -2.9, 0), (0, 0, -0.26), (-4.2, -0.9, -3.3, 5.2, 2.4, 6.6, 'rouge_or'), (-3.5, -1.5, -2.5, 3.9, 0.8, 5.0, 'dome'))
-    ep2 = plaque('epaule2D', (-2.6, -0.8, 0), (0, 0, -0.10), (-1.7, 0, -2.95, 2.4, 2.4, 5.9, 'rouge_or'))
-    ep3 = plaque('epaule3D', (-2.7, 1.5, 0), (0, 0, -0.02), (-1.3, 0, -2.7, 1.8, 1.9, 5.4, 'rouge_or'))
-    ep.enfants = [plaque('nervure%dD' % k, (-4.0, -0.9, -2.2 + 1.45 * k), (0, 0, -0.62), (-0.35, -2.0 + 0.35 * abs(k - 1.5), -0.3, 0.7, 2.4, 0.6, 'or')) for k in range(4)]
+    ep = plaque('epauleD', (-0.4, -2.9, 0), (0, 0, -0.26), (-4.2, -0.9, -3.3, 5.2, 2.4, 6.6, 'rouge_sable'), (-3.5, -1.5, -2.5, 3.9, 0.8, 5.0, 'dome'))
+    ep2 = plaque('epaule2D', (-2.6, -0.8, 0), (0, 0, -0.10), (-1.7, 0, -2.95, 2.4, 2.4, 5.9, 'rouge_sable'))
+    ep3 = plaque('epaule3D', (-2.7, 1.5, 0), (0, 0, -0.02), (-1.3, 0, -2.7, 1.8, 1.9, 5.4, 'rouge_sable'))
+    ep.enfants = [plaque('nervure%dD' % k, (-4.0, -0.9, -2.2 + 1.45 * k), (0, 0, -0.62), (-0.35, -2.0 + 0.35 * abs(k - 1.5), -0.3, 0.7, 2.4, 0.6, 'sable')) for k in range(4)]
     bras.enfants += [ep, ep2, ep3]
 
-    ceinture = Piece('armorBelt', (0, 0, 0), boites=[(-4.5, 9.9, -2.7, 9.0, 1.4, 5.4, 'cuir'), (-1.0, 9.6, -3.2, 2.0, 1.9, 0.7, 'or'), (-0.6, 10.0, -3.5, 1.2, 1.1, 0.5, 'rubis')])
-    boucle = plaque('boucleD', (-2.7, 10.6, -2.9), (0, 0, 0), (-0.95, -0.95, -0.3, 1.9, 1.9, 0.6, 'or'), (-0.55, -0.55, -0.55, 1.1, 1.1, 0.5, 'emeraude'),
-                    (-0.2, 0.9, -0.2, 0.4, 1.6, 0.3, 'or'), (-0.8, 1.5, -0.2, 1.6, 0.4, 0.3, 'or'), (-0.55, 2.4, -0.2, 1.1, 1.1, 0.3, 'or'))
+    ceinture = Piece('armorBelt', (0, 0, 0), boites=[(-4.5, 9.9, -2.7, 9.0, 1.4, 5.4, 'cuir'), (-1.0, 9.6, -3.2, 2.0, 1.9, 0.7, 'sable'), (-0.6, 10.0, -3.5, 1.2, 1.1, 0.5, 'rubis')])
+    boucle = plaque('boucleD', (-2.7, 10.6, -2.9), (0, 0, 0), (-0.95, -0.95, -0.3, 1.9, 1.9, 0.6, 'sable'), (-0.55, -0.55, -0.55, 1.1, 1.1, 0.5, 'emeraude'),
+                    (-0.2, 0.9, -0.2, 0.4, 1.6, 0.3, 'sable'), (-0.8, 1.5, -0.2, 1.6, 0.4, 0.3, 'sable'), (-0.55, 2.4, -0.2, 1.1, 1.1, 0.3, 'sable'))
     tab = plaque('tabardM', (0, 11.1, -3.15), (-0.08, 0, 0), (-2.1, 0, 0, 4.2, 11.0, 0, 'tabard'))
     tabd = plaque('tabarddosM', (0, 11.1, 2.8), (0.08, 0, 0), (-3.0, 0, 0, 6.0, 9.0, 0, 'tabard_uni'))
     ceinture.enfants = [boucle, miroir(boucle, 'boucleG'), tab, tabd]
-    st['botte'] = [flamme('feuD', (-2.4, 8.2, 0.6), (0, 0.5, -0.32), 0.62), flamme('feuBasD', (-2.2, 11.6, 2.4), (0, 1.0, -0.38), 0.5)]
+    st['botte'] = [pique('eperonD', (-0.1, 10.2, 2.4), (-1.75, 0, 0), 3.0, 1.1, 'sable')]
     jambe, botte = jambes_et_bottes(st)
     return assembler(tete, corps, bras, ceinture, jambe, botte)
 
@@ -251,15 +253,16 @@ def garde():
         (-4.5, -8.6, -4.5, 9.0, 3.4, 9.0, 'rouge'), (-4.5, -5.2, 0.0, 9.0, 5.0, 4.5, 'rouge'),
         (-4.3, -5.4, -4.3, 8.6, 5.2, 0.4, 'visiere'), (-3.7, -9.7, -3.6, 7.4, 1.2, 7.5, 'rouge'),
         (-0.8, -10.3, -4.0, 1.6, 0.8, 8.6, 'noir'), (-0.8, -9.4, 4.0, 1.6, 6.0, 0.9, 'noir'),
-        (-4.8, -6.2, -4.9, 9.6, 0.8, 9.7, 'or'),
-        (-0.55, -8.9, -5.0, 1.1, 6.6, 0.8, 'or'), (-1.2, -8.6, -5.1, 2.4, 2.0, 0.7, 'or'), (-0.75, -8.25, -5.45, 1.5, 1.3, 0.6, 'rubis'),
+        (-4.8, -6.2, -4.9, 9.6, 0.8, 9.7, 'taupe'),
+        (-0.55, -8.9, -5.0, 1.1, 6.6, 0.8, 'noir'), (-1.2, -8.6, -5.1, 2.4, 2.0, 0.7, 'noir'), (-0.75, -8.25, -5.45, 1.5, 1.3, 0.6, 'emeraude'),
         (-4.95, -5.0, 0.4, 0.6, 3.0, 3.0, 'noir'), (4.35, -5.0, 0.4, 0.6, 3.0, 3.0, 'noir'),
         (-5.2, -4.3, 1.1, 0.4, 1.6, 1.6, 'emeraude'), (4.8, -4.3, 1.1, 0.4, 1.6, 1.6, 'emeraude'),
     ])
     # garde-joues longs, en pointe, comme un casque antique
-    joue = plaque('joueD', (-4.6, -5.4, -4.75), (0, 0, -0.04), (-0.2, 0, 0, 3.3, 3.0, 0.9, 'ivoire_or'), (0.0, 2.9, 0, 2.7, 2.4, 0.85, 'ivoire_or'), (0.5, 5.2, 0, 1.7, 1.5, 0.8, 'ivoire_or'),
+    joue = plaque('joueD', (-4.6, -5.4, -4.75), (0, 0, -0.04), (-0.2, 0, 0, 3.3, 3.0, 0.9, 'taupe_noir'), (0.0, 2.9, 0, 2.7, 2.4, 0.85, 'taupe_noir'), (0.5, 5.2, 0, 1.7, 1.5, 0.8, 'taupe_noir'),
                   (-0.2, 0, 0.9, 0.8, 5.4, 4.0, 'rouge_noir'))
-    rayon = [plaque('diademe%dD' % k, (-1.3 - 1.0 * k, -6.2, -4.9), (0, 0, -0.18 - 0.17 * k), (-0.22, -2.6 + 0.45 * k, -0.2, 0.45, 2.7 - 0.45 * k, 0.5, 'or')) for k in range(3)]
+    joue.enfants = [plaque('clouHautD', (1.5, 1.3, -0.1), (0, 0, 0), (-0.45, -0.45, -0.3, 0.9, 0.9, 0.5, 'rubis')), plaque('clouBasD', (1.35, 5.0, -0.1), (0, 0, 0), (-0.45, -0.45, -0.3, 0.9, 0.9, 0.5, 'rubis'))]
+    rayon = [plaque('diademe%dD' % k, (-1.3 - 1.0 * k, -6.2, -4.9), (0, 0, -0.18 - 0.17 * k), (-0.22, -2.6 + 0.45 * k, -0.2, 0.45, 2.7 - 0.45 * k, 0.5, 'taupe')) for k in range(3)]
     crete = plaque('creteM', (0, -9.9, 0.2), (-0.10, 0, 0))
     crete.boites = decoupe(CRETE, -4.4, -12.3, 0, 1.5, 0.8, 'x', 'noir_grave', 'noir')
     cri = [chaine('criniereM', (0, -11.6, 4.4), [(3.4, 2.6, 2.2, -0.15), (4.6, 3.8, 2.3, -0.62), (5.4, 4.4, 2.1, -0.42), (5.2, 3.6, 1.6, -0.12), (3.4, 2.0, 1.0, 0.10)], 'crin'),
@@ -270,15 +273,15 @@ def garde():
         tete.enfants += [r, miroir(r, r.nom[:-1] + 'G')]
 
     corps = Piece('armorBody', (0, 0, 0), boites=[
-        (-4.4, -0.2, -2.6, 8.8, 7.0, 5.2, 'ecaille'), (-4.3, 6.6, -2.6, 8.6, 1.5, 5.2, 'lamelle'), (-4.2, 8.0, -2.5, 8.4, 1.4, 5.0, 'lamelle'), (-4.1, 9.3, -2.4, 8.2, 1.3, 4.8, 'lamelle'),
+        (-4.4, -0.2, -2.6, 8.8, 7.0, 5.2, 'ecaille'), (-4.3, 6.6, -2.6, 8.6, 1.5, 5.2, 'lamelle_noir'), (-4.2, 8.0, -2.5, 8.4, 1.4, 5.0, 'lamelle_noir'), (-4.1, 9.3, -2.4, 8.2, 1.3, 4.8, 'lamelle_noir'),
     ])
     pec = plaque('pecD', (-0.1, 0.4, -2.7), (0, 0.16, 0.06), (-4.2, 0, -0.7, 4.2, 5.0, 1.1, 'rouge_noir'))
     gorge = plaque('gorgeM', (0, -0.8, -2.7), (0.18, 0, 0), (-3.0, 0, -0.9, 6.0, 1.5, 1.2, 'noir'), (-2.0, 1.4, -0.9, 4.0, 1.0, 1.1, 'noir'))
-    serre = [plaque('griffe%dD' % k, (-0.4 - 0.3 * k, 3.2 + 1.2 * k, -3.7), (0, 0.1, 0.75 - 0.2 * k), (-3.2 + 0.5 * k, -0.3, -0.3, 3.2 - 0.5 * k, 0.6, 0.6, 'or')) for k in range(3)]
-    j = plaque('joyauM', (0, 3.0, -3.7), (0, 0, math.pi / 4), (-1.3, -1.3, -0.3, 2.6, 2.6, 0.8, 'or'), (-0.85, -0.85, -0.75, 1.7, 1.7, 0.7, 'emeraude'))
+    serre = [plaque('griffe%dD' % k, (-0.4 - 0.3 * k, 3.2 + 1.2 * k, -3.7), (0, 0.1, 0.75 - 0.2 * k), (-3.2 + 0.5 * k, -0.3, -0.3, 3.2 - 0.5 * k, 0.6, 0.6, 'taupe')) for k in range(3)]
+    j = plaque('joyauM', (0, 3.0, -3.7), (0, 0, math.pi / 4), (-1.3, -1.3, -0.3, 2.6, 2.6, 0.8, 'taupe'), (-0.85, -0.85, -0.75, 1.7, 1.7, 0.7, 'emeraude'))
     colD = plaque('colD', (-2.2, -0.4, 0.4), (0, 0, -0.30), (-2.6, -2.2, -3.4, 0.9, 3.0, 6.8, 'rouge_noir'))
     dos = plaque('dosM', (0, 0, 2.6), (0.03, 0, 0), (-4.0, 0, 0, 8.0, 4.0, 1.2, 'rouge_noir'), (-0.6, 0.6, 1.0, 1.2, 9.4, 0.7, 'noir'))
-    dos.enfants = [plaque('vertebre%dM' % k, (0, 1.4 + 1.9 * k, 1.5), (0.5, 0, 0), (-1.1 + 0.12 * k, -0.4, -0.2, 2.2 - 0.24 * k, 0.8, 0.9, 'or')) for k in range(5)]
+    dos.enfants = [plaque('vertebre%dM' % k, (0, 1.4 + 1.9 * k, 1.5), (0.5, 0, 0), (-1.1 + 0.12 * k, -0.4, -0.2, 2.2 - 0.24 * k, 0.8, 0.9, 'taupe')) for k in range(5)]
     cape = plaque('capeM', (0, 1.6, 4.4), (0.10, 0, 0), (-4.7, 0, 0, 9.4, 17.0, 0, 'cape'))
     corps.enfants = [pec, miroir(pec, 'pecG'), gorge, j, colD, miroir(colD, 'colG'), dos, cape]
     for s in serre:
@@ -309,7 +312,7 @@ def assembler(tete, corps, bras, ceinture, jambe, botte):
 
 # ---------------------------------------------------------------- matieres
 def metal(Q, t, ombre, base, vif, graine):
-    c = melange(base, ombre, np.clip(np.asarray(t) * 0.95, 0, 1))
+    c = melange(base, ombre, np.clip(np.asarray(t) * 0.8 - 0.1, 0, 1))
     c = melange(c, vif, np.clip(0.75 - np.asarray(t) * 3.0, 0, 0.75))
     return c * (0.90 + 0.18 * bruit(Q, 2.2, graine))[:, None]
 
@@ -317,20 +320,9 @@ def metal(Q, t, ombre, base, vif, graine):
 def laque(Q, t, graine=0):
     """Rouge verni : reflet en haut, ombre en bas, quelques rayures."""
     f = fbm(Q, 0.5, graine)
-    c = melange(ROUGE, ROUGE_NOIR, np.clip(t * 0.9 + 0.35 * (f - 0.5), 0, 1))
+    c = melange(ROUGE, ROUGE_NOIR, np.clip(t * 0.65 - 0.05 + 0.35 * (f - 0.5), 0, 1))
     c = melange(c, ROUGE_VIF, np.clip(0.62 - np.abs(t - 0.16) * 4.0, 0, 0.62))
     return c * (0.94 + 0.12 * bruit(Q, 2.0, graine + 1))[:, None]
-
-
-def lave(Q, graine=30):
-    f = fbm(Q, 0.42, graine)
-    c = melange(CHARBON, (84, 22, 20), np.clip(f * 1.2 - 0.1, 0, 1))
-    # fissures : une seule famille de lignes, fines et continues, qui rougeoient autour
-    d = np.abs(fbm(Q, 0.30, graine + 7) - 0.5)
-    c = melange(c, BRAISE, np.clip(1 - d / 0.060, 0, 1) * 0.75)
-    c[d < 0.020] = FEU
-    c[d < 0.006] = SOLEIL
-    return c
 
 
 def joyau(a, b, lw, lh, clair, fonce):
@@ -338,7 +330,7 @@ def joyau(a, b, lw, lh, clair, fonce):
     return melange(clair, fonce, np.clip(d * 1.7, 0, 1))
 
 
-# un embleme a nous : une goutte de feu dans un croissant
+# un embleme a nous : une goutte dans un croissant
 EMBLEME = ['...x...', '..xx...', '..xxx..', '.xx.xx.', '.x.x.x.', 'x..x..x', 'x.xxx.x', 'xx...xx', '.xxxxx.', '...x...', '..x.x..', '...x...']
 
 
@@ -359,114 +351,97 @@ def peindre_point(mat, P, n, Pg, a, b, lw, lh):
     if not vertical:
         t = np.full(N, 0.05 if n[0, 1] > 0 else 0.95)
     devant = n[0, 2] < -0.6
-    if mat in ('rouge', 'rouge_or', 'rouge_noir', 'dome', 'lamelle'):
+    if mat.startswith(('rouge', 'dome', 'lamelle')):
         rgb = laque(Q, t, 3)
         if mat == 'dome':
             d = np.hypot((a - lw * 0.4) / lw, (b - lh * 0.35) / lh)
-            rgb = melange(rgb, ROUGE_VIF, np.clip(0.7 - d * 2.2, 0, 0.7))
-        if mat == 'lamelle' and vertical:
-            rgb[b < 0.5] *= 0.45
+            rgb = melange(rgb, ROUGE_VIF, np.clip(0.8 - d * 2.2, 0, 0.8))
+        if mat.startswith('lamelle') and vertical:
+            rgb[b < 0.5] *= 0.55
             m = lh - b < 0.5
-            rgb[m] = metal(Q[m], np.full(m.sum(), 0.4), OR_OMBRE, OR, OR_VIF, 5)
-        if mat in ('rouge_or', 'rouge_noir') and lw > 1.4 and lh > 1.4:
+            cs = (TAUPE_OMBRE, TAUPE, TAUPE_VIF) if mat.endswith('noir') else (SABLE_OMBRE, SABLE, SABLE_VIF)
+            rgb[m] = metal(Q[m], np.full(m.sum(), 0.4), *cs, 5)
+        if mat in ('rouge_sable', 'rouge_noir') and lw > 1.4 and lh > 1.4:
             d = np.minimum(np.minimum(a, lw - a), np.minimum(b, lh - b))
             m = d < 0.5
-            cs = (OR_OMBRE, OR, OR_VIF) if mat == 'rouge_or' else (NOIR_OMBRE, NOIR, NOIR_CLAIR)
+            cs = (SABLE_OMBRE, SABLE, SABLE_VIF) if mat == 'rouge_sable' else (NOIR_OMBRE, NOIR, NOIR_CLAIR)
             rgb[m] = metal(Q[m], t[m], *cs, 5)
-            fil = (d >= 0.5) & (d < 1.0)
-            if mat == 'rouge_noir' and min(lw, lh) > 2.8:
-                rgb[fil] = melange(rgb[fil], OR, np.full(fil.sum(), 0.6))
-            else:
-                rgb[fil] *= 0.55
-    elif mat == 'or':
-        rgb = metal(Q, t, OR_OMBRE, OR, OR_VIF, 5)
+            rgb[(d >= 0.5) & (d < 1.0)] *= 0.72
+    elif mat == 'sable':
+        rgb = metal(Q, t, SABLE_OMBRE, SABLE, SABLE_VIF, 5)
+    elif mat in ('taupe', 'taupe_grave', 'taupe_noir'):
+        rgb = metal(Q, t * 0.8 if mat != 'taupe_grave' else 0.25 + 0.5 * fbm(Q, 0.4, 51), TAUPE_OMBRE, TAUPE, TAUPE_VIF, 6)
+        if mat == 'taupe_noir':
+            m = (np.minimum(a, lw - a) < 0.5) & vertical
+            rgb[m] = metal(Q[m], t[m], NOIR_OMBRE, NOIR, NOIR_CLAIR, 5)
     elif mat in ('noir', 'noir_grave'):
-        rgb = metal(Q, t * 0.8 if mat == 'noir' else 0.45 + 0.3 * fbm(Q, 0.5, 9), NOIR_OMBRE, NOIR, NOIR_CLAIR, 9)
-        if mat == 'noir_grave':
-            f = fbm(Q, 0.4, 51)
-            rgb = melange(rgb, (96, 30, 26), np.clip(f - 0.35, 0, 0.5))
-            v = np.abs(fbm(Q, 0.42, 88) - 0.5) < 0.022  # braises qui couvent dans le metal
-            rgb[v] = melange(np.tile(np.array(BRAISE, float), (v.sum(), 1)), FEU, np.full(v.sum(), 0.3))
-    elif mat == 'ivoire_or':
-        rgb = melange(IVOIRE, IVOIRE_OMBRE, np.clip(t * 0.9 + 0.3 * (fbm(Q, 0.8, 6) - 0.5), 0, 1))
-        m = np.minimum(a, lw - a) < 0.5
-        rgb[m] = metal(Q[m], t[m], OR_OMBRE, OR, OR_VIF, 5)
-    elif mat == 'lave':
-        rgb = lave(Q)
+        rgb = metal(Q, t * 0.8 if mat == 'noir' else 0.3 + 0.5 * fbm(Q, 0.5, 9), NOIR_OMBRE, NOIR, NOIR_CLAIR, 9)
     elif mat == 'ecaille':
         r = np.floor(b * 1.0).astype(int)
         u = (a + 0.5 * (r % 2)) % 1.0
-        rgb = melange((58, 16, 22), NOIR_OMBRE, np.clip((b % 1.0) * 0.9, 0, 1))
+        rgb = melange((104, 46, 48), ROUGE_NOIR, np.clip((b % 1.0) * 0.9, 0, 1))
         rgb[u < 0.5] *= 0.72
-        rgb[(b % 1.0 < 0.5) & (u >= 0.5)] = (104, 32, 34)
+        rgb[(b % 1.0 < 0.5) & (u >= 0.5)] = (140, 70, 70)
     elif mat == 'visiere':
-        rgb = np.tile(np.array((10, 5, 8), float), (N, 1)) * (0.8 + 0.5 * bruit(Q, 2, 3))[:, None]
+        rgb = np.tile(np.array((20, 18, 22), float), (N, 1)) * (0.8 + 0.5 * bruit(Q, 2, 3))[:, None]
         if devant:
             x, y = np.abs(Pg[:, 0]), Pg[:, 1]
             o = (x > 0.7) & (x < 2.6) & (y > -4.7) & (y < -3.4) & (y > -4.7 + 0.0 * x) & (y > -4.0 - (x - 0.7) * 0.45)
-            rgb[o] = FEU
-            rgb[o & (x < 1.8)] = SOLEIL
-            s = (y > -2.2) & (x < 1.6)
-            rgb[s] = melange(rgb[s], BRAISE, np.clip((y[s] + 2.2) * 0.35, 0, 0.7))
+            rgb[o] = (10, 140, 66)
+            rgb[o & (x < 1.8)] = (150, 240, 186)
+            s = (y > -2.4) & (np.floor(a * 2).astype(int) % 2 == 0)
+            rgb[s] = NOIR
     elif mat == 'emeraude':
-        rgb = joyau(a, b, lw, lh, (176, 255, 222), (4, 92, 84))
+        rgb = joyau(a, b, lw, lh, (96, 214, 138), (8, 104, 48))
     elif mat == 'rubis':
-        rgb = joyau(a, b, lw, lh, (255, 176, 226), (110, 14, 84))
+        rgb = joyau(a, b, lw, lh, (196, 128, 164), (104, 50, 82))
     elif mat == 'cuir':
         rgb = melange((26, 18, 22), (66, 42, 40), fbm(Q, 1.0, 3))
-        rgb[(b < 0.5) | (lh - b < 0.5)] = OR_OMBRE
+        rgb[(b < 0.5) | (lh - b < 0.5)] = NOIR_CLAIR
     elif mat.startswith('crin'):
         nr = mat[4] == 'N'
         meche = bruit(np.stack([Pg[:, 0] * 2.0, np.full(N, n[0, 1] * 3.0) + Pg[:, 1] * 0.12, Pg[:, 2] * 0.10], 1), 1.0, 15)
-        rgb = melange((134, 136, 156), (250, 250, 255), np.clip(meche * 1.7 - 0.25, 0, 1))
+        rgb = melange((166, 178, 186), (226, 234, 236), np.clip(meche * 1.7 - 0.25, 0, 1))
         if nr:
             rgb = melange((16, 15, 22), (74, 74, 92), np.clip(meche * 1.6 - 0.3, 0, 1))
         else:
-            rgb[meche < 0.24] = (62, 62, 78)
+            rgb[meche < 0.24] = (110, 114, 124)
         rgb *= 0.92 if vertical else 1.0
-    elif mat == 'flamme':
-        h = np.clip((-(P[:, 1]) - 0.2) / 6.4, 0, 1)
-        h = h + 0.18 * (fbm(Q, 0.7, 70) - 0.5)
-        rgb = melange(SOLEIL, FEU, np.clip(h * 2.4, 0, 1))
-        rgb = melange(rgb, BRAISE, np.clip(h * 2.4 - 0.9, 0, 1))
-        rgb = melange(rgb, (70, 10, 16), np.clip(h * 3.0 - 2.0, 0, 0.9))
     elif mat in ('tabard', 'tabard_uni', 'ruban', 'pan_rouge', 'cape'):
         pli = 0.5 + 0.5 * np.sin(a * (2.2 if lw < 5 else 1.7) + fbm(Q, 0.3, 61) * 3)
         if mat in ('pan_rouge', 'cape'):
-            rgb = melange((52, 8, 22), (138, 24, 40), pli * 0.9)
+            rgb = melange(ROUGE_NOIR, (140, 66, 64), pli * 0.9)
         else:
-            rgb = melange(IVOIRE_OMBRE, IVOIRE, 0.25 + 0.75 * pli)
+            rgb = melange(BLANC_OMBRE, BLANC, 0.25 + 0.75 * pli)
         rgb *= (1.03 - 0.18 * t)[:, None]
         if mat == 'tabard':
-            poser(rgb, a, b, lw / 2 - 1.75, 1.6, 0.5, EMBLEME, (30, 18, 26))
+            poser(rgb, a, b, lw / 2 - 1.75, 1.6, 0.5, EMBLEME, (40, 40, 40))
             c = np.abs(a - lw / 2) < 0.5
-            rgb[c & (b > 8.0) & (np.floor(b * 2).astype(int) % 2 == 0)] = (140, 24, 30)
+            rgb[c & (b > 8.0) & (np.floor(b * 2).astype(int) % 2 == 0)] = ROUGE
         if mat == 'cape':
-            poser(rgb, a, b, lw / 2 - 3.5, 3.0, 1.0, EMBLEME, OR)
+            poser(rgb, a, b, lw / 2 - 3.5, 3.0, 1.0, EMBLEME, TAUPE)
         bordure = np.minimum(a, lw - a) < 0.5
         if mat in ('tabard', 'pan_rouge', 'cape', 'tabard_uni'):
-            rgb[bordure] = melange(OR, OR_OMBRE, t[bordure])
+            rgb[bordure] = melange(SABLE, SABLE_OMBRE, t[bordure]) if mat.startswith('tabard') else melange(NOIR_CLAIR, NOIR, t[bordure])
         if mat == 'ruban':
             m = (np.floor(b * 1.0).astype(int) % 4 == 2) & (np.abs(a - lw / 2) < 0.4)
-            rgb[m] = (140, 24, 30)
-        # bas en queue d'hirondelle ou dechire et brule
+            rgb[m] = ROUGE
+        # bas en queue d'hirondelle ou dechire
         if mat == 'cape':
             fin = lh * (0.84 + 0.16 * bruit(np.stack([np.floor(a), 0 * a, 0 * a], 1), 0.9, 62))
         elif mat in ('tabard', 'tabard_uni'):
             fin = lh - 2.4 * (1 - np.abs(a - lw / 2) / max(lw / 2, 1e-6))
         else:
             fin = lh - 1.8 * np.abs(a - lw / 2) / max(lw / 2, 1e-6)
-        if mat != 'ruban':
-            feu = fin - b
-            rgb[feu < 1.5] = melange(rgb[feu < 1.5], (44, 14, 14), np.full((feu < 1.5).sum(), 0.7))
-            rgb[feu < 0.6] = FEU
+        ourlet = fin - b < 0.7
+        rgb[ourlet] = melange(rgb[ourlet], NOIR, np.full(ourlet.sum(), 0.75))
         alpha[b > fin] = 0
     else:
         raise ValueError(mat)
     return np.concatenate([np.clip(rgb, 0, 255), alpha[:, None]], 1)
 
 
-MODELES = {'braise': braise, 'lame': garde}
+MODELES = {'croisee': croisee, 'garde': garde}
 
 
 def construire(nom):

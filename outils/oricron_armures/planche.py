@@ -2,8 +2,10 @@
 
 Usage (depuis la racine) : python3 outils/oricron_armures/planche.py <dossier_sortie>
 """
+import io
 import os
 import re
+import subprocess
 import sys
 
 import numpy as np
@@ -19,12 +21,19 @@ GRIS = np.full((4, 4, 4), [70, 66, 78, 255], np.uint8)
 FOND, TITRE, TEXTE = (18, 16, 24), (255, 220, 160), (205, 196, 218)
 
 
+AVANT = '86eb7cb4'  # la derniere version du mod avec les anciennes armures
+
+
+def ancien(chemin):
+    return subprocess.check_output(['git', 'show', AVANT + ':' + os.path.relpath(chemin, A.RACINE)], cwd=A.RACINE)
+
+
 def en_jeu(fichier):
-    """Quads de l'armure telle qu'elle est dans le jeu (lit les classes Java et leurs textures)."""
-    src = open(os.path.join(A.ITEMS_JAVA, fichier + '.java'), encoding='utf-8').read()
+    """Quads de l'armure telle qu'elle etait dans le jeu (lit les classes Java et leurs textures)."""
+    src = ancien(os.path.join(A.ITEMS_JAVA, fichier + '.java')).decode('utf-8')
     q, imgs = [], []
     for bloc in re.split(r'elements\.items\.add', src)[1:]:
-        im = A.tex(os.path.join(A.ASSETS, 'textures/entities', re.search(r'textures/entities/(\w+)\.png', bloc).group(1) + '.png'))
+        im = np.array(Image.open(io.BytesIO(ancien(os.path.join(A.ASSETS, 'textures/entities', re.search(r'textures/entities/(\w+)\.png', bloc).group(1) + '.png')))).convert('RGBA'))
         imgs.append(im)
         for c, r in re.findall(r'new (Model\w+)\(\)\.(\w+);', bloc):
             s, jambe = src, {'Leftboots': 'LeftLeg', 'Rightboots': 'RightLeg'}.get(r)
@@ -40,8 +49,8 @@ def planche(sortie, numero, nom, fichier, titre, lignes):
     out = Image.new('RGB', (6 * L + 20, T + H + 30 + 34 * len(lignes)), FOND)
     d = ImageDraw.Draw(out)
     d.text((16, 10), titre, fill=TITRE, font=A.police(34))
-    d.text((16, 62), 'Dans le jeu aujourd\'hui', fill=TEXTE, font=A.police(26))
-    d.text((2 * L + 36, 62), 'Nouveau dessin proposé', fill=TEXTE, font=A.police(26))
+    d.text((16, 62), 'Ancien modèle', fill=TEXTE, font=A.police(26))
+    d.text((2 * L + 36, 62), 'Nouveau dessin', fill=TEXTE, font=A.police(26))
     q, im = en_jeu(fichier)
     m, tout, pos, img = O.construire(nom)
     n = O.F.quads(tout, pos, 0) + A.mannequin(1)
@@ -56,9 +65,10 @@ def planche(sortie, numero, nom, fichier, titre, lignes):
 if __name__ == '__main__':
     s = sys.argv[1] if len(sys.argv) > 1 else '/tmp/oricron_armures'
     os.makedirs(s, exist_ok=True)
-    planche(s, 1, 'braise', 'ArmureOricronItem', 'Oricron, armure 1 : le seigneur de braise',
-            ['Gardé : rouge et or, les deux ailettes du casque, le plumet blanc et noir, le tissu blanc, les émeraudes.',
-             'Nouveau : corps de lave craquelée, côtes dorées, épaulières à étages, flammes aux bottes, ailettes moins larges.'])
-    planche(s, 2, 'lame', 'ArmureOricron2Item', 'Oricron, armure 2 : la garde noire',
-            ['Gardé : rouge et acier noir, la haute crête en lame, la visière ivoire.',
-             'Nouveau : longue crinière blanche, épaulières relevées en pointe, mailles en écailles, cape avec un emblème à nous.'])
+    planche(s, 1, 'croisee', 'ArmureOricronItem', 'Oricron, armure 1, avec tes couleurs',
+            ['Gardé : tes deux grands ornements de heaume, à la même place et à la même taille, le plumet blanc et noir, le tissu blanc.',
+             'Couleurs prises sur ton ancien modèle : rouge brique, sable, taupe, blanc, émeraude, mauve. Plus de flammes ni de lave.',
+             'Nouveau : heaume fermé, croix et émeraude sur le plastron, épaulières à étages, mailles, éperons.'])
+    planche(s, 2, 'garde', 'ArmureOricron2Item', 'Oricron, armure 2, avec tes couleurs',
+            ['Même dessin que celui que tu as validé, repeint avec les couleurs de ton ancien modèle :',
+             'rouge brique, ardoise, taupe, émeraude, mauve. Plus de doré ni de braises.'])
