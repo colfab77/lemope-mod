@@ -2,5 +2,19 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "lemopemodv2:items/bouture_de_piquant"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "lemopemodv2:item/piquants/lune"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "lemopemodv2:item/piquants/corail"
+    }
+  ]
 }

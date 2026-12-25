@@ -8,6 +8,7 @@ import net.minecraft.world.IServerWorld;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.Hand;
@@ -42,7 +43,7 @@ import javax.annotation.Nullable;
 import java.util.UUID;
 
 /**
- * Le cactus gardien, ne d'une bouture offerte par le chamane. Il grandit en quatre tailles (l'eau l'aide), monte la garde autour
+ * Le cactus gardien, un des trois enfants du Vieux Geant (Enfant), confie au joueur en bouture. Il grandit en quatre tailles (l'eau l'aide), monte la garde autour
  * de l'endroit ou il a ete plante, et porte des fleurs de saguaro quand il est adulte. Les cisailles le remettent en bouture.
  */
 public class GardienPiquant extends CactusEntity {
@@ -51,9 +52,11 @@ public class GardienPiquant extends CactusEntity {
 	public static final int ADULTE = 3 * TAILLE;
 	/** Une fleur toutes les 10 minutes, trois au plus sur lui. */
 	private static final int FLEUR = 12000, FLEURS_MAX = 3;
-	private static final float[] ECHELLES = {0.4F, 0.6F, 0.85F, 1.2F};
+	private static final float[] ECHELLES = {0.5F, 0.68F, 0.88F, 1.15F};
 	private static final DataParameter<Integer> STADE = EntityDataManager.createKey(GardienPiquant.class, DataSerializers.VARINT);
+	private static final DataParameter<Integer> ENFANT = EntityDataManager.createKey(GardienPiquant.class, DataSerializers.VARINT);
 
+	private boolean vitrine;
 	private int croissance, seve, fleurs;
 	@Nullable
 	private UUID proprietaire;
@@ -67,14 +70,39 @@ public class GardienPiquant extends CactusEntity {
 	protected void registerData() {
 		super.registerData();
 		this.dataManager.register(STADE, 0);
+		this.dataManager.register(ENFANT, 0);
 	}
 
 	/** Plante par un joueur : il est a lui, et garde cet endroit. */
-	public void planter(PlayerEntity joueur, int croissance) {
+	public void planter(PlayerEntity joueur, int croissance, Enfant enfant) {
+		this.dataManager.set(ENFANT, enfant.ordinal());
 		this.proprietaire = joueur.getUniqueID();
 		habiter(this.getPosition());
 		grandir(croissance);
 		this.setHealth(this.getMaxHealth());
+	}
+
+	public Enfant enfant() {
+		return Enfant.de(this.vitrine ? this.ticksExisted / 80 : this.dataManager.get(ENFANT));
+	}
+
+	/** Pour la page du bestiaire : adulte, et les trois enfants tour a tour. */
+	public GardienPiquant enVitrine() {
+		this.vitrine = true;
+		this.dataManager.set(STADE, ECHELLES.length - 1);
+		return this;
+	}
+
+	/** S'il meurt, il laisse une bouture neuve de lui-meme (pas celle d'un autre enfant). */
+	@Override
+	protected void dropSpecialItems(DamageSource source, int butin, boolean parJoueur) {
+		super.dropSpecialItems(source, butin, parJoueur);
+		entityDropItem(enfant().bouture());
+	}
+
+	@Override
+	public ITextComponent getName() {
+		return hasCustomName() ? super.getName() : enfant().nom();
 	}
 
 	public int stade() {
@@ -190,16 +218,17 @@ public class GardienPiquant extends CactusEntity {
 		else if (this.fleurs > 0) {
 			ItemHandlerHelper.giveItemToPlayer(joueur, new ItemStack(ClanPiquants.fleur, this.fleurs));
 			this.fleurs = 0;
+			this.world.setEntityState(this, JOIE);
 		} else if (this.croissance < ADULTE)
-			dire(joueur, "Il grandit : " + this.croissance * 100 / ADULTE + " %. L'eau l'aide à pousser.");
+			dire(joueur, enfant().il + " grandit : " + this.croissance * 100 / ADULTE + " %. L'eau l'aide à pousser.");
 		else
-			dire(joueur, "Il monte la garde. Prochaine fleur dans " + ((FLEUR - this.seve) / 1200 + 1) + " min.");
+			dire(joueur, enfant().il + " monte la garde. Prochaine fleur dans " + ((FLEUR - this.seve) / 1200 + 1) + " min.");
 		return ActionResultType.CONSUME;
 	}
 
 	private void arroser(PlayerEntity joueur, ItemStack s, boolean seau) {
 		if (this.croissance >= ADULTE && this.getHealth() >= this.getMaxHealth()) {
-			dire(joueur, "Il n'a pas soif.");
+			dire(joueur, enfant().il + " n'a pas soif.");
 			return;
 		}
 		if (!joueur.abilities.isCreativeMode) {
@@ -208,16 +237,17 @@ public class GardienPiquant extends CactusEntity {
 		}
 		this.playSound(SoundEvents.ENTITY_GENERIC_DRINK, 1F, 1.2F);
 		joie(8);
+		this.world.setEntityState(this, JOIE);
 		this.heal(seau ? 40 : 15);
 		if (this.croissance < ADULTE) {
 			grandir(seau ? 6000 : 2000);
-			dire(joueur, this.croissance < ADULTE ? "Il grandit : " + this.croissance * 100 / ADULTE + " %." : "Il est adulte : il monte la garde !");
+			dire(joueur, this.croissance < ADULTE ? enfant().il + " grandit : " + this.croissance * 100 / ADULTE + " %." : enfant().il + " est adulte et monte la garde !");
 		}
 	}
 
 	/** Cisailles : il redevient une bouture, qui se souvient de sa taille. */
 	private void couper(PlayerEntity joueur, ItemStack cisailles) {
-		ItemStack b = new ItemStack(ClanPiquants.bouture);
+		ItemStack b = enfant().bouture();
 		if (this.croissance >= TAILLE)
 			b.getOrCreateTag().putInt("Croissance", this.croissance);
 		if (this.fleurs > 0)
@@ -236,8 +266,10 @@ public class GardienPiquant extends CactusEntity {
 	@Override
 	public ILivingEntityData onInitialSpawn(IServerWorld monde, DifficultyInstance difficulte, SpawnReason raison, @Nullable ILivingEntityData donnees,
 			@Nullable CompoundNBT nbt) {
-		if (raison == SpawnReason.SPAWN_EGG || raison == SpawnReason.DISPENSER)
-			grandir(ADULTE); // l'oeuf du mode creatif le donne adulte
+		if (raison == SpawnReason.SPAWN_EGG || raison == SpawnReason.DISPENSER) {
+			grandir(ADULTE); // l'oeuf du mode creatif le donne adulte, au hasard des trois
+			this.dataManager.set(ENFANT, this.rand.nextInt(Enfant.values().length));
+		}
 		return super.onInitialSpawn(monde, difficulte, raison, donnees, nbt);
 	}
 
@@ -245,6 +277,7 @@ public class GardienPiquant extends CactusEntity {
 	public void writeAdditional(CompoundNBT nbt) {
 		super.writeAdditional(nbt);
 		nbt.putInt("Croissance", this.croissance);
+		nbt.putInt("Enfant", enfant().ordinal());
 		nbt.putInt("Seve", this.seve);
 		nbt.putInt("Fleurs", this.fleurs);
 		if (this.proprietaire != null)
@@ -256,6 +289,7 @@ public class GardienPiquant extends CactusEntity {
 		super.readAdditional(nbt);
 		this.croissance = 0;
 		grandir(nbt.getInt("Croissance"));
+		this.dataManager.set(ENFANT, nbt.getInt("Enfant"));
 		this.seve = nbt.getInt("Seve");
 		this.fleurs = nbt.getInt("Fleurs");
 		this.proprietaire = nbt.hasUniqueId("Proprietaire") ? nbt.getUniqueId("Proprietaire") : null;

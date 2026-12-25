@@ -24,9 +24,9 @@ public final class PlantesRendu {
 		cactus(PlantesVivantes.colosse, "colosse_saguaro", 1.8F, 0F);
 		cactus(PlantesVivantes.guerrier, "piquant_guerrier", 0.6F, 0F);
 		cactus(PlantesVivantes.chamane, "piquant_chamane", 0.6F, 0.5F);
-		// le gardien est un guerrier dore, dessine a la taille de sa croissance
+		// le gardien est un des trois enfants du Vieux Geant : un modele par enfant et par age, dessine a la taille de sa croissance
 		RenderingRegistry.registerEntityRenderingHandler(PlantesVivantes.gardien,
-				m -> new EpiqueRendu<GardienPiquant>(m, "piquant_guerrier", 0.5F, 0F, e -> "", e -> "_gardien") {
+				m -> new EpiqueRendu<GardienPiquant>(m, "heritier", 0.5F, 0F, PlantesRendu::age, PlantesRendu::age) {
 					@Override
 					public void render(GardienPiquant e, float yaw, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffer, int light) {
 						stack.push();
@@ -40,6 +40,10 @@ public final class PlantesRendu {
 		plante(PlantesVivantes.nepenthes, "nepenthes", 1.6F);
 		plante(PlantesVivantes.rossolis, "rossolis", 1.4F);
 		plante(PlantesVivantes.rafflesia, "rafflesia", 0F);
+	}
+
+	private static String age(GardienPiquant e) {
+		return "_" + e.enfant().id + e.stade();
 	}
 
 	private static void cactus(EntityType<CactusEntity> t, String nom, float ombre, float regard) {

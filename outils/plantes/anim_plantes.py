@@ -65,6 +65,29 @@ def guerrier(e):
                                  'jambe': {'rot': cle(0, REPOS, 0.6, (50, 0, 0), 1.0, (50, 0, 0))}, 'lance': {'rot': cle(0, REPOS, 1.0, (0, 0, 40))}})}
 
 
+def heritier(e):
+    """Les enfants du chef, a tout age : ils se dandinent, sautillent quand on les arrose ('joie'), et chargent l'arme (ou la tete) en avant."""
+    def doux(L, k=1.0):
+        return {'tete': {'rot': onde(L, REPOS, (1.5 * k, 0, 2.5 * k), 0.15)}, 'cape': {'rot': onde(L, (3 * k, 0, 0), (3 * k, 0, 1), 0.25)},
+                'oreille_l': {'rot': onde(L, REPOS, (3, 0, 5 * k), 0.1)}, 'oreille_r': {'rot': onde(L, REPOS, (3, 0, -5 * k), 0.2)}}
+    armes = ('lance', 'sceptre', 'ombrelle')
+    estoc = {'rot': cle(0, REPOS, 0.12, (-70, 0, 0), 0.5, (-78, 0, 0), 0.8, REPOS)}
+    saut = cle(0, REPOS, 0.15, (0, -0.4, 0), 0.35, (0, 5, 0), 0.55, REPOS, 0.7, (0, -0.4, 0), 0.9, (0, 4, 0), 1.1, REPOS, 1.2, REPOS)
+    return {
+        'idle': a(3.6, True, dict(doux(3.6), corps={'rot': onde(3.6, REPOS, (1, 2, 1.5)), 'pos': onde(3.6, REPOS, (0, 0.2, 0))}, bras={'rot': onde(3.6, REPOS, (4, 0, 3), 0.2)})),
+        'walk': _marche(0.8, 34, (0, 0, 9), doux(0.8, 1.8)),
+        'attack': a(0.8, False, dict({n: estoc for n in armes},          # impact a 0,25 s
+            corps={'rot': cle(0, REPOS, 0.12, (8, -14, 0), 0.26, (-14, 18, 0), 0.5, (-10, 14, 0), 0.8, REPOS), 'pos': cle(0, REPOS, 0.12, (0, 0, 1.5), 0.26, (0, 0.5, -3), 0.8, REPOS)},
+            bras={'rot': (0, 0, 0), 'rot_r': cle(0, REPOS, 0.12, (-10, 0, 0), 0.26, (-6, 0, 0), 0.8, REPOS),
+                  'pos': REPOS, 'pos_r': cle(0, REPOS, 0.12, (0, 1, 3), 0.26, (0, 2, -5), 0.5, (0, 2, -4), 0.8, REPOS)})),
+        'joie': a(1.2, False, {
+            'root': {'pos': saut, 'rot': cle(0, REPOS, 0.35, (0, 0, 8), 0.55, REPOS, 0.9, (0, 0, -8), 1.2, REPOS)},
+            'bras': {'rot': cle(0, REPOS, 0.3, (20, 0, 50), 0.9, (20, 0, 50), 1.2, REPOS), 'rot_r': cle(0, REPOS, 0.3, (10, 0, -14), 0.9, (10, 0, -14), 1.2, REPOS)},
+            'tete': {'rot': cle(0, REPOS, 0.35, (6, 0, 0), 0.9, (6, 0, 0), 1.2, REPOS)}}),
+        'death': a(1.0, 'hold', {'corps': {'rot': cle(0, REPOS, 0.6, (-86, 0, 0), 1.0, (-82, 0, 0)), 'pos': cle(0, REPOS, 0.6, (0, 2, 0), 1.0, (0, 2, 0))},
+                                 'jambe': {'rot': cle(0, REPOS, 0.6, (50, 0, 0), 1.0, (50, 0, 0))}})}
+
+
 def chamane(e):
     ram = {'ramure%d' % k: {'rot': onde(4, REPOS, (3, 0, 2), k * 0.12)} for k in range(5)}
     return {

@@ -76,7 +76,7 @@ public class TrocPiquantsScreen extends LemopeScreen<ClanPiquants.Menu> {
 			ClanPiquants.Offre o = ClanPiquants.OFFRES.get(i);
 			int y = guiTop + LY + i * (LH + 1) - 1;
 			itemRenderer.renderItemAndEffectIntoGUI(new ItemStack(o.donne), guiLeft + LX + 2, y);
-			itemRenderer.renderItemAndEffectIntoGUI(o.recoit(), guiLeft + LX + 52, y);
+			itemRenderer.renderItemAndEffectIntoGUI(container.recoit(o), guiLeft + LX + 52, y);
 		}
 	}
 
@@ -85,7 +85,7 @@ public class TrocPiquantsScreen extends LemopeScreen<ClanPiquants.Menu> {
 		for (int i = 0; i < ClanPiquants.OFFRES.size(); i++) {
 			ClanPiquants.Offre o = ClanPiquants.OFFRES.get(i);
 			int y = LY + i * (LH + 1);
-			ItemStack r = o.recoit();
+			ItemStack r = container.recoit(o);
 			LemopeUI.text(ms, font, "x" + o.nombre, LX + 19, y + 3, !ouverte(o) ? theme.muted : manque(o) == 0 ? VERT : Theme.DANGER);
 			LemopeUI.text(ms, font, "→", LX + 41, y + 3, theme.muted);
 			String nom = ouverte(o) ? (r.getCount() > 1 ? r.getCount() + " " : "") + r.getDisplayName().getString() : o.amitie >= ClanPiquants.FRERE ? "Réservé aux frères" : o.amitie >= ClanPiquants.AMI ? "Réservé aux amis" : "Pas encore assez ami";

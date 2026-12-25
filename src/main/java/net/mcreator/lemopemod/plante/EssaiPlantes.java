@@ -127,17 +127,20 @@ public final class EssaiPlantes {
 		}));
 		a(90, () -> joueur((p, c) -> EssaiVisuel.log("cactus calme : cible " + c.getAttackTarget() + ", amitie " + ClanPiquants.amitie(p))));
 		fin += 100;
-		// le gardien : ses quatre tailles, puis une bouture recue du chamane, plantee, arrosee, et un zombie
-		scene(PointOfView.FIRST_PERSON, mob("gardien_piquant", 3.5, 4.5, gardien(0)), mob("gardien_piquant", 1.7, 4.5, gardien(8000)),
-				mob("gardien_piquant", -0.3, 4.5, gardien(16000)), mob("gardien_piquant", -2.5, 4.5, gardien(24000)));
-		film("gardien_tailles", 45);
-		fin += 50;
-		scene(PointOfView.FIRST_PERSON, "gamemode survival @a", "clear @a", mob("piquant_chamane", 6.5, 0.5, "{NoAI:1b}"));
+		// les trois enfants du chef a leurs quatre ages, puis une bouture recue du chef, plantee, arrosee, et un zombie
+		for (Enfant enfant : Enfant.values()) {
+			String[] l = new String[4];
+			for (int k = 0; k < 4; k++)
+				l[k] = mob("gardien_piquant", new double[]{3.3, 1.7, -0.1, -2.3}[k], 4.2, gardien(8000 * k, enfant));
+			scene(PointOfView.FIRST_PERSON, l);
+			film("enfant_" + enfant.id, 45);
+			fin += 50;
+		}
+		scene(PointOfView.FIRST_PERSON, "gamemode survival @a", "clear @a", mob("colosse_saguaro", 6.5, 0.5, "{NoAI:1b}"));
 		a(20, () -> joueur((p, c) -> {
 			ClanPiquants.amitie(p, 50);
 			for (int i = 0; i < 2; i++) // la bouture n'est offerte qu'une fois
 				c.processInitialInteract(p, net.minecraft.util.Hand.MAIN_HAND);
-			p.closeScreen();
 			EssaiVisuel.log("boutures recues " + ClanPiquants.compter(p, ClanPiquants.bouture));
 			c.remove();
 			net.minecraft.util.math.BlockPos sol = new net.minecraft.util.math.BlockPos(0, 99, 4);
@@ -168,10 +171,24 @@ public final class EssaiPlantes {
 					EssaiVisuel.log("cisailles : bouture " + s.getTag() + ", gardien parti " + !c.isAlive());
 		}));
 		fin += 160;
+		// le troc du chamane donne ensuite le frere, puis la soeur
+		scene(PointOfView.FIRST_PERSON, "clear @a", "give @a minecraft:diamond 8", mob("piquant_chamane", 0.5, 4.5, "{NoAI:1b}"));
+		for (int k = 0; k < 2; k++) {
+			a(20 + 40 * k, () -> joueur((p, c) -> ClanPiquants.ouvrir(p, c)));
+			a(35 + 40 * k, () -> joueur((p, c) -> {
+				((ClanPiquants.Menu) p.openContainer).onButton(p, ClanPiquants.OFFRES.size() - 1);
+				for (net.minecraft.item.ItemStack s : p.inventory.mainInventory)
+					if (s.getItem() == ClanPiquants.bouture)
+						EssaiVisuel.log("troc : " + s.getDisplayName().getString());
+			}));
+		}
+		a(90, () -> EssaiVisuel.capture(Minecraft.getInstance(), "90_troc"));
+		a(95, () -> joueur((p, c) -> p.closeScreen()));
+		fin += 100;
 	}
 
-	private static String gardien(int croissance) {
-		return "{NoAI:1b,Rotation:[205f,0f],Croissance:" + croissance + "}";
+	private static String gardien(int croissance, Enfant enfant) {
+		return "{NoAI:1b,Rotation:[205f,0f],Croissance:" + croissance + ",Enfant:" + enfant.ordinal() + "}";
 	}
 
 	/** Sur le serveur, avec le joueur et le premier cactus trouve. */

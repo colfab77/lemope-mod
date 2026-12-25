@@ -2643,7 +2643,7 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 - **Arc d'os** : le Géant le laisse à chaque fois, avec des flèches. Plus fort qu'un arc ordinaire, et +30 % sur une créature en l'air.
 - **Talisman contre la flétrissure** : dans le sac, il arrête l'effet (souffle du dragon, crânes du mage...) et s'use, 80 fois.
-  Les deux sont dans `invocation/ArmesDesMorts.java`, icônes : `outils/offrandes/arc_talisman.py`.
+  Les deux sont dans `invocation/ArmesDesMorts.java`, talisman : `outils/offrandes/talisman.py`.
 - **L'Empereur donne un conseil** quand on vient le voir (`invocation/ConseilsEmpereur.java`), dont la charge du dragon contre un mur.
 - **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
 - **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
@@ -2683,6 +2683,16 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
 
+## Les trois enfants du chef (25 décembre)
+
+- **Trois nouveaux cactus gardiens** remplacent le guerrier doré : le dauphin de laine, le prince de lune et l'infante de corail. Chacun change de modèle aux quatre âges : bouton fermé, première fleur, bijoux, puis couronne et arme d'adulte.
+- **L'histoire** : à 25 d'amitié, le Vieux Géant (ou le chamane en son nom) confie son fils aîné, le dauphin de laine, à celui qui a apporté l'eau. Le troc à 4 diamants donne ensuite le prince de lune, puis l'infante de corail.
+- **Chacun a son icône et son nom.** Coupé aux cisailles ou tué, il redonne sa propre bouture.
+- Ils sautillent quand on les arrose ou qu'on cueille leurs fleurs.
+- Les gardiens déjà plantés et les boutures déjà reçues deviennent des dauphins de laine.
+- Force, vie et garde ne changent pas. Modèles : `outils/plantes/heritiers.py`.
+
+
 ## Tortues : un métier pour la jardinière, la chamane et la bergère (25 décembre)
 
 - **Carapace orange** pour les trois, comme la marchande : c'est la couleur de l'espèce.
@@ -2693,17 +2703,29 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Bergère** : vend un agneau verdoyant vivant (8 pièces) et de quoi monter un enclos, achète la laine verdoyante (8 pour 2 pièces). Près d'elle,
   les agneaux grandissent deux fois plus vite.
 
+
 ## Vampires (lot 5) : la nouvelle cour d'Arkhangrad remplace l'ancienne
 - Il ne reste que les nouveaux nobles d'Arkhangrad (grands, robes et capes refaites, nouveaux pouvoirs). « (nouvelle version) » disparaît de leur nom.
 - **Mondes existants** : un ancien noble déjà présent devient le nouveau dès qu'il est chargé, au même endroit, avec ses blessures et son nom.
   Rien ne plante, et un ancien œuf gardé dans un coffre fait maintenant apparaître le nouveau noble.
 - Le bestiaire montre les nouveaux nobles et leurs nouveaux pouvoirs.
 
+
 ## Armure d'oricron 2 refaite (25 décembre)
 
 - **Nouveau modèle**, validé par le propriétaire et peint avec les couleurs de son ancien modèle (rouge brique, ardoise, taupe, émeraude, mauve) :
   heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
   Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
+
+## Griffes d'Igrogne et nouvel Aiguillon (25 décembre)
+
+- **Griffes d'Igrogne** (4 crocs, 1 cuir, 1 racine de tige d'or) : au clic droit, un bond qui plaque la proie (6 secondes de repos). Une proie touchée
+  brille à travers les murs, et la tuer rend le bond aussitôt. +50 % de dégâts dans le dos.
+- **Aiguillon de Beezdardar** : nouveau modèle en volume. Au lieu d'empoisonner, chaque coup plante un dard (5 au plus) ; au clic droit, ils éclatent :
+  3 dégâts par dard, moitié moins aux ennemis autour, à travers l'armure, squelettes compris. À 5 dards, la cible est paralysée 2 secondes (pas les boss).
+- **Arc d'os du Géant** : arme en volume (le crâne du Géant, deux côtes, une corde de sang) qui se tend vraiment et montre sa flèche.
+- Les Griffes et l'Aiguillon épargnent les tortues. Code : `tortue/ArmesSanctuaire.java`, modèles : `outils/butins_sanctuaire/armes.py`, essai : `sorts=sanctuaire`.
+- **Pièces de l'Empereur** aussi sur le T-Rex, la Reine et le Dragon.
 
 ## Tenue de berger en laine verdoyante (25 décembre)
 
