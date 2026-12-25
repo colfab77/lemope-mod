@@ -66,7 +66,7 @@ import java.util.AbstractMap;
 @Lemopemodv2ModElements.ModElement.Tag
 public class PapillongeantbossEntity extends Lemopemodv2ModElements.ModElement {
 	public static EntityType entity = (EntityType.Builder.<CustomEntity>create(CustomEntity::new, EntityClassification.MONSTER)
-			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(1.5f, 1f))
+			.setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(CustomEntity::new).size(2.6f, 2.2f))
 			.build("papillongeantboss").setRegistryName("papillongeantboss");
 
 	public PapillongeantbossEntity(Lemopemodv2ModElements instance) {
@@ -154,7 +154,7 @@ public class PapillongeantbossEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(1, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, true) {
 				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
-					return (double) (4.0 + entity.getWidth() * entity.getWidth());
+					return 6.5 + entity.getWidth() * entity.getWidth();
 				}
 			});
 			this.goalSelector.addGoal(2, new RandomWalkingGoal(this, 0.8, 20) {

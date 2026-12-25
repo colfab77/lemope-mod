@@ -86,7 +86,6 @@ public class GeantsEtTrolls extends Lemopemodv2ModElements.ModElement {
 				ajouter(event, Colosse.DEUX_TETES, 10);
 				break;
 			case "froidhiver" :
-			case "sanctuaire_verdoyant" :
 				ajouter(event, Colosse.MOUSSU, 16);
 				break;
 			case "le_lacdela_desolation" :

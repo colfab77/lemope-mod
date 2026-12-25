@@ -12,9 +12,9 @@
     },
     {
       "titre": "Griffon",
-      "texte": "Rare : Sanctuaire verdoyant, Mont Blizzard, royaume du Dieu Dragon. Nourris-le de lapin ou de viande crue.",
+      "texte": "Rare : Mont Blizzard, royaume du Dieu Dragon. Nourris-le de lapin ou de viande crue.",
       "mob": "griffon",
-      "lieu": "le Sanctuaire Verdoyant, Montblizard, le royaume du Dieu Dragon"
+      "lieu": "Montblizard, le royaume du Dieu Dragon"
     },
     {
       "titre": "Monter un griffon",
@@ -24,14 +24,14 @@
         "§lClic droit ou R§r : son cri repousse et affaiblit.",
         "§lV§r : coup d'ailes."
       ],
-      "lieu": "le Sanctuaire Verdoyant, Montblizard, le royaume du Dieu Dragon",
+      "lieu": "Montblizard, le royaume du Dieu Dragon",
       "suite": true
     },
     {
       "titre": "Le bûcheron",
       "texte": "Il vit seul, un fer brisé au poignet. Parle-lui : il compte les nuits avant la pleine lune.",
       "mob": "bucheron",
-      "lieu": "le Sanctuaire Verdoyant, la forêt de pétales, la Valse Macabre"
+      "lieu": "la forêt de pétales, la Valse Macabre"
     },
     {
       "titre": "Loup-garou",
@@ -80,7 +80,7 @@
     },
     {
       "titre": "Boss : la Matriarche",
-      "texte": "1300 PV. Venin, toiles et bonds. Elle laisse toujours un œuf.",
+      "texte": "900 PV. Venin, toiles et bonds. Elle laisse toujours un œuf.",
       "mob": "matriarche",
       "butin": [
         "oeuf_matriarche"

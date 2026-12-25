@@ -27,7 +27,7 @@
         "§lV§r : aube, soigne les alliés."
       ],
       "mob": "dragon_lumiere",
-      "lieu": "le royaume du Dieu Dragon et le Sanctuaire"
+      "lieu": "le royaume du Dieu Dragon"
     },
     {
       "titre": "Dragon Fleur",
@@ -55,7 +55,7 @@
         "§lV§r : vous disparaissez tous les deux."
       ],
       "mob": "dragon_nuit",
-      "lieu": "les bambous, le Sanctuaire et le Lac de la Désolation, la nuit"
+      "lieu": "les bambous et le Lac de la Désolation, la nuit"
     },
     {
       "titre": "Dragon Long d'Orient",
@@ -70,7 +70,7 @@
       "titre": "Petit Dragon Lent",
       "texte": "Il ne vole pas, mais sellé il porte 27 cases (V, ou accroupi + clic). Mange foin, pain, légumes.",
       "mob": "dragon_lent",
-      "lieu": "les Terres de Sécheresse, le Sanctuaire, la forêt de pétales"
+      "lieu": "les Terres de Sécheresse, la forêt de pétales"
     },
     {
       "titre": "Phénix",
@@ -85,7 +85,7 @@
       "titre": "Dragonnet d'épaule",
       "texte": "Clic main vide : il saute sur ton épaule. V : il redescend. Il te défend et amortit tes chutes. Mange émeraude, gâteau, baies.",
       "mob": "dragonnet",
-      "lieu": "la forêt de pétales, les bambous, le Sanctuaire"
+      "lieu": "la forêt de pétales, les bambous"
     },
     {
       "titre": "Cocatrix",

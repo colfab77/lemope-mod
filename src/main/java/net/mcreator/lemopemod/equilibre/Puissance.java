@@ -76,12 +76,16 @@ public final class Puissance {
 	}
 
 	static {
+		// ---- les tortues (premier pays) : on y arrive en fer
+		boss(Etape.TORTUES, "papillongeantboss", 500, 12);
+		sbire(Etape.TORTUES, "igrogne", 140, 9);
+		sbire(Etape.TORTUES, "beezdardar", 110, 8);
+
 		// ---- Valse Macabre : la lignee des squelettes et les vampires sont la reference, leurs chiffres ne changent pas
 		for (String nom : new String[]{"chevalierboss", "geantsquelette", "trexsquelettique", "dragonsquelette", "dragonsqueletteroyal",
 				"reinedessquelettes", "empereurdessquelettes", "exsangue_premier_ne", "seigneur_maitre"})
 			boss(Etape.VALSE, nom, 0, 0);
-		boss(Etape.VALSE, "matriarche", 1300, 22);
-		boss(Etape.VALSE, "papillongeantboss", 500, 12);
+		boss(Etape.VALSE, "matriarche", 900, 17);
 		boss(Etape.VALSE, "gobelin_roi", 900, 18);
 		boss(Etape.VALSE, "champignon_chef", 950, 18);
 		boss(Etape.VALSE, "feuille_reine", 900, 17);
@@ -93,7 +97,7 @@ public final class Puissance {
 		sbire(Etape.VALSE, "mimique", 180, 16);
 
 		// ---- Neiges
-		boss(Etape.NEIGE, "grandyeti", 1500, 26);
+		boss(Etape.NEIGE, "grandyeti", 1200, 22);
 		boss(Etape.NEIGE, "fenrir", 1600, 26);
 		boss(Etape.NEIGE, "geant_jarl", 1500, 28);
 		boss(Etape.NEIGE, "volf", 900, 22);
@@ -192,6 +196,12 @@ public final class Puissance {
 		return Math.max(1, f * p.etape.corrigerCoup());
 	}
 
+	/** Par combien ses degats sont multiplies (1 = comme a l'origine). */
+	public static double facteurCoup(LivingEntity e) {
+		Profil p = profil(e);
+		return p == null ? 1 : force(p, e);
+	}
+
 	/** La vraie vie d'une creature : celle de Minecraft (1024 au plus) et ce qu'elle encaisse en plus. Pour le bestiaire. */
 	public static double vie(LivingEntity e) {
 		Profil p = profil(e);
@@ -221,16 +231,17 @@ public final class Puissance {
 				return Etape.NEIGE.rang() + 0.5;
 			if (n.startsWith("armureroidessquelette") || n.startsWith("armureguerriernecomancien"))
 				return Etape.VALSE.rang() + 0.5;
-			if (n.startsWith("armuresquelette_") || n.startsWith("robenecromancien") || n.startsWith("tetedragon") || n.startsWith("armure_maudit")
-					|| n.startsWith("armurepapillon"))
+			if (n.startsWith("armuresquelette_") || n.startsWith("robenecromancien") || n.startsWith("tetedragon") || n.startsWith("armure_maudit"))
 				return Etape.VALSE.rang();
+			if (n.startsWith("armurepapillon")) // faite pour voler, pas pour se battre
+				return Etape.TORTUES.rang();
 		}
 		// Minecraft et autres mods : selon la robustesse (diamant 2, netherite 3)
 		float r = ((ArmorItem) i).getArmorMaterial().getToughness();
 		return r >= 8 ? 4 : r >= 5 ? 3 : r >= 3 ? 2 : r >= 2 ? 1.5 : 1;
 	}
 
-	private static double niveauPorte(LivingEntity e) {
+	public static double niveauPorte(LivingEntity e) {
 		double total = 0;
 		for (EquipmentSlotType place : EquipmentSlotType.values())
 			if (place.getSlotType() == EquipmentSlotType.Group.ARMOR)

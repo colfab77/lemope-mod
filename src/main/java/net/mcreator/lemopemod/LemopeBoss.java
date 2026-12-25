@@ -1,5 +1,10 @@
 package net.mcreator.lemopemod;
 
+import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.entity.ai.attributes.Attributes;
+import net.minecraft.entity.ai.attributes.ModifiableAttributeInstance;
+import net.mcreator.lemopemod.equilibre.Puissance;
+import java.util.UUID;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -216,6 +221,20 @@ public class LemopeBoss {
 		e.getPersistentData().putLong("lemope_musique_fin", t + duree(b));
 	}
 
+	private static final UUID FUREUR = UUID.fromString("5b0e6f0c-7c1d-4f5e-9a53-2f6f3f6f1c25");
+
+	/**
+	 * La force de la fureur. La potion ajoute 6 points AVANT la multiplication de Puissance : la reine des papillons passait ainsi de 12 a 36
+	 * et tuait d'un coup. Les boss regles par Puissance gagnent donc un tiers de force, les autres gardent la potion.
+	 */
+	private static void renforcer(LivingEntity e) {
+		ModifiableAttributeInstance coup = e.getAttribute(Attributes.ATTACK_DAMAGE);
+		if (coup == null || Puissance.facteurCoup(e) <= 1.01)
+			e.addPotionEffect(new EffectInstance(Effects.STRENGTH, 999999, 1, false, false));
+		else if (coup.getModifier(FUREUR) == null)
+			coup.applyPersistentModifier(new AttributeModifier(FUREUR, "fureur", 0.33, AttributeModifier.Operation.MULTIPLY_BASE));
+	}
+
 	/** Deuxieme phase : a mi-vie, le boss devient plus fort et appelle des serviteurs. */
 	@SubscribeEvent
 	public static void onBossHurt(LivingHurtEvent event) {
@@ -229,7 +248,7 @@ public class LemopeBoss {
 			return;
 		e.getPersistentData().putBoolean(TAG_PHASE2, true);
 		e.addPotionEffect(new EffectInstance(Effects.SPEED, 999999, 0, false, false));
-		e.addPotionEffect(new EffectInstance(Effects.STRENGTH, 999999, 1, false, false));
+		renforcer(e);
 		e.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 999999, 0, false, false));
 		for (ServerPlayerEntity p : joueursProches(e, 48))
 			titre(p, "§c" + b.titre, "§6Entre en fureur !");

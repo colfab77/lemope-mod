@@ -290,14 +290,14 @@ public class LemopeBossBestiaire {
 		}
 		if (dist <= 7) {
 			if (r < 65)
-				return balayage(e, c, sw, "bite", t, "§fMorsure : recule !", 45, 7, 12, p2 ? 17 : 13, VENIN, p -> effet(p, Effects.POISON, 120, 1));
+				return balayage(e, c, sw, "bite", t, "§fMorsure : recule !", 45, 7, 12, p2 ? 17 : 13, VENIN, p -> effet(p, Effects.POISON, 100, 0));
 			return souffle(e, c, sw, t, "§fJet de venin : sors du cône !", 11, VENIN, ParticleTypes.WITCH, ParticleTypes.ITEM_SLIME, p2 ? 4 : 3,
-					p -> effet(p, Effects.POISON, 100, 1));
+					p -> effet(p, Effects.POISON, 80, 0));
 		}
 		if (r < 75)
-			return bond(e, c, sw, t, "§fElle bondit : quitte le cercle !", 7, 12, 25, 4.2, p2 ? 18 : 14, VENIN, TOILE, p -> effet(p, Effects.POISON, 80, 1));
+			return bond(e, c, sw, t, "§fElle bondit : quitte le cercle !", 7, 12, 25, 4.2, p2 ? 18 : 14, VENIN, TOILE, p -> effet(p, Effects.POISON, 80, 0));
 		return souffle(e, c, sw, t, "§fJet de venin : sors du cône !", 11, VENIN, ParticleTypes.WITCH, ParticleTypes.ITEM_SLIME, p2 ? 4 : 3,
-				p -> effet(p, Effects.POISON, 100, 1));
+				p -> effet(p, Effects.POISON, 80, 0));
 	}
 
 	// ================================================================== briques communes

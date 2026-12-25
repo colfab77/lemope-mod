@@ -87,7 +87,6 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 				ajouter(event, colosse, 4, 1, 1);
 				break;
 			case "le_lacdela_desolation" :                                  // le marais
-			case "sanctuaire_verdoyant" :                                   // la jungle
 				ajouter(event, dionee, 4, 1, 1);
 				ajouter(event, nepenthes, 3, 1, 1);
 				ajouter(event, rossolis, 4, 1, 1);

@@ -2541,6 +2541,27 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Lotus** : nouveau modèle en 3D et nouvelle icône. **Salade** acceptée en offrande (2 points).
 - **Dromaxe** apprivoisé et sellé chez la Reine : 6 pièces de la Reine, rang Gardien.
 
+## Monstres, raids et boss : retour de la grande partie en survie (25 décembre)
+
+- **Sanctuaire Verdoyant (tortues)** : plus de trolls, de griffons, de bûcheron, de serpents à plumes, de grandes plantes carnivores, ni d'autres
+  dragons que le Dragon Fleur, qui n'attaque que si on le frappe.
+- **Valse Macabre** : plus de vampires (ils restent au Lac de la Désolation et à Froidhiver). Les tortues en ont peur : elles n'y entrent plus et
+  celles qui s'y trouvent rentrent chez elles (`tortue/PeurValse.java`).
+- **Raid des corbeaux** : annoncé 15 secondes avant, avec un décompte. Sous un toit à la fin du décompte, on y échappe. Aucun raid avant d'avoir porté
+  une armure meilleure que le fer (la Plume d'augure marche toujours).
+- **Reine des papillons** : zone de touche de 2,6 × 2,2 blocs, à la hauteur de son corps (avant 1,5 × 1, sous elle). En fureur, son coup passait de 12 à
+  36 : il passe maintenant à 16. Même correction pour les autres boss réglés dans `Puissance.java`.
+- **Chompchomp et Arachnobulbe** : portée de 1,5 bloc au lieu de 2.
+- **Igrogne** 25 → 140 PV et coup de 9, **Beezdardar** 30 → 110 PV et coup de 8, un peu plus rares.
+- **Grand Yéti** 1500 → 1200 PV, coup 26 → 22. **Matriarche** 1300 → 900 PV, coup 22 → 17, venin moins fort.
+- **Butins** : Igrogne (croc, cuir, bœuf), Beezdardar (dard, rayon de miel, slime), Reine des papillons (2 ou 3 ailes à chaque fois, os sanctifié à la place
+  de la givrelithe, plus de pièces d'armure toutes faites). Squelettes de la Valse et mage : os, os sanctifié, sangtère, pièces de l'Empereur, expérience.
+- **Noyaux d'aptitude** : un seul par boss, et une fois sur quatre pour le mage et la Reine des papillons.
+- **Armure papillon** (choix du propriétaire) : le vol illimité reste, mais elle ne protège presque plus (10 points au lieu de 18, sans robustesse) et
+  l'armure complète retire 3 cœurs. Faite pour explorer et construire, plus pour les boss.
+- **Crafts** : l'armure papillon (13 ailes, et pour chaque pièce : croc, dard, fleur de lotus, racine de tige d'or) et l'**Aiguillon de Beezdardar**, une épée qui empoisonne.
+  Icônes : `outils/butins_sanctuaire/fabriquer.py`.
+
 ## Nécromancie : transmutation, Fleur de la mort, Reine des Os et bâton
 - **Sort de transmutation** : il ne faisait rien sur les blocs, sauf accroupi et tout près. Maintenant, sur un bloc, une vague change tout à 2 blocs (300 mana, rendu si rien ne change). Accroupi, il change le bloc visé (40 mana, pris seulement si le bloc change). Nouveaux blocs : planches, escaliers, dalles, barreaux, terre. Le cheval et le loup transmutés t'appartiennent ; les zombies deviennent des squelettes paisibles.
 - **Fleur de la mort** : nouveau modèle en volume. Elle noircit toute seule les 8 blocs autour, un toutes les 2 secondes. Une mort à 4 blocs noircit tout d'un coup et laisse du sang de terre 1 fois sur 6 (avant 1 sur 10). Elle a maintenant un craft.
@@ -2577,6 +2598,15 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 ## Crash du maïs (25 décembre)
 - Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
+
+## Rappeler les seigneurs des morts (25 décembre)
+
+- **Trois offrandes** (Géant, Reine, Dragon squelette) : clic droit au sol, n'importe où à ciel ouvert, et le boss arrive après 5 secondes. Un seul de
+  chaque espèce à 128 blocs. Code : `invocation/Offrandes.java`, icônes : `outils/offrandes/fabriquer.py`.
+- **Géant squelette** : son arène a un autel qui demande 9 crânes de cristal, ce que rien n'expliquait, et seul l'Empereur les vendait. Ils se fabriquent
+  maintenant (4 sangtère et un crâne de squelette en donnent 3), le mage en laisse un, les chevaliers parfois (15 %), une page du bestiaire montre comment faire, et cliquer un crâne dit
+  combien il en manque.
+- **Dragon squelette** : il reste plus longtemps au sol (19 s au lieu de 13) et moins en l'air (11 s au lieu de 16). Sa vie et ses coups ne changent pas.
 
 ## Givrelithe plus forte (25 décembre)
 
