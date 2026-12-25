@@ -2815,7 +2815,6 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Verdoyant, trois au plus dans le même coin.
 - En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.
 
-<<<<<<< HEAD
 ## Griffes et Aiguillon à la hauteur, et des os sur tous les squelettes (25 décembre)
 
 - **Griffes d'Igrogne** : 10 de dégâts au lieu de 6 (une épée en diamant fait 8), bond à 14 au lieu de 8. Chaque coup lacère aussi les ennemis
@@ -2827,7 +2826,7 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Empereur (8 à 16, et 6 à 10 sanctifiés), Chevalier Maudit (4 à 8) ; au moins un os garanti sur les petits squelettes et les loups squelettes.
 - **Monstres qui apparaissent sur le joueur** : mesuré avec et sans le mod, aucune différence (rien à moins de 24 blocs). Mesure : `sorts=apparitions`.
 - Code : `tortue/ArmesSanctuaire.java` ; vrais combats de contrôle dans l'essai `sorts=sanctuaire`.
-=======
+
 ## Tri plus discret (25 décembre)
 
 - Les gros boutons « Trier » deviennent une petite icône de trois traits : une en haut du coffre, une au-dessus de l'inventaire.
@@ -2841,4 +2840,3 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Protection du diamant** (20 points, robustesse 3 par pièce) au lieu d'un peu plus que le fer.
 - **Tenue complète** : régénération permanente (environ un cœur toutes les 5 secondes), un point de faim rendu toutes les 5 secondes,
   et les coups des morts-vivants réduits de 20 %. Réglages dans `tortue/AbriLotus.java`.
->>>>>>> origin/main
