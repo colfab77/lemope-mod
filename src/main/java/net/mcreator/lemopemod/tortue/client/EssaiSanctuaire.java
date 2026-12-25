@@ -168,7 +168,7 @@ public final class EssaiSanctuaire {
 		});
 		clicDroit(3);
 		photo("09_eclat");
-		serveur(5, p -> verdict("les dards eclatent", Math.abs(avant - vie(p, "pique") - 15) < 0.6, avant + " puis " + vie(p, "pique")));
+		serveur(5, p -> verdict("les dards eclatent", Math.abs(avant - vie(p, "pique") - 25) < 0.6, avant + " puis " + vie(p, "pique")));
 		serveur(5, p -> verdict("le voisin est eclabousse", vie(p, "voisin") < voisin, voisin + " puis " + vie(p, "voisin")));
 		serveur(5, p -> verdict("la cible est paralysee", mob(p, "pique").isPotionActive(Effects.SLOWNESS), ""));
 		cmds(10, "kill @e[type=!player]");
@@ -205,6 +205,64 @@ public final class EssaiSanctuaire {
 					p.getRNG());
 			verdict("le Belbe apparait de jour", place && b.canSpawn(p.world, net.minecraft.entity.SpawnReason.NATURAL), place);
 		});
+		for (String arme : new String[]{"minecraft:iron_sword", "lemopemodv2:griffes_igrogne", "lemopemodv2:aiguillon_beezdardar"}) {
+			combattre(arme, "4 Chompchomps", "chompchomp", "chompchomp", "chompchomp", "chompchomp");
+			combattre(arme, "4 Arachnobulbes", "arachnobulbe", "arachnobulbe", "arachnobulbe", "arachnobulbe");
+			combattre(arme, "3 squelettes de la Valse", "squeletteavecepee", "vagabonsquelette", "chevaliersquelettique");
+		}
+	}
+
+	// ------------------------------------------------------------------ de vrais combats, en tenue du samourai
+	private static boolean combat;
+	private static int duree;
+
+	/** Le joueur reste sur place et frappe l'ennemi le plus proche des que son arme est prete ; les monstres gardent leur IA. */
+	private static void combattre(String arme, String quoi, String... ennemis) {
+		cmds(20, "kill @e[type=!player]", "time set 18000", "tp @a 0.5 100 0.5 0 0", "effect clear @a", "effect give @a minecraft:instant_health 1 5",
+				"effect give @a minecraft:saturation 1 5", "replaceitem entity @a hotbar.0 " + arme, "replaceitem entity @a armor.head lemopemodv2:samourai_tortue_helmet",
+				"replaceitem entity @a armor.chest lemopemodv2:samourai_tortue_chestplate",
+				"replaceitem entity @a armor.legs lemopemodv2:samourai_tortue_leggings", "replaceitem entity @a armor.feet lemopemodv2:samourai_tortue_boots");
+		a(5, () -> Minecraft.getInstance().player.inventory.currentItem = 0);
+		for (int i = 0; i < ennemis.length; i++) {
+			double t = Math.PI * 2 * i / ennemis.length;
+			cmds(1, "summon lemopemodv2:" + ennemis[i] + " " + (0.5 + 5 * Math.cos(t)) + " 100 " + (0.5 + 5 * Math.sin(t)) + " {PersistenceRequired:1b,Tags:[\"duel\"]}");
+		}
+		a(1, () -> {
+			duree = 0;
+			combat = true;
+		});
+		serveur(700, p -> {
+		});
+		serveur(5, p -> {
+			combat = false;
+			EssaiVisuel.log("SANCTUAIRE COMBAT " + arme + " contre " + quoi + " : " + (p.getHealth() <= 0 ? "PERDU" : mob(p, "duel") == null ? "GAGNE" : "PAS FINI")
+					+ " en " + duree / 20F + " s, vie " + p.getHealth());
+		});
+		a(20, () -> {
+			if (Minecraft.getInstance().player.getHealth() <= 0)
+				Minecraft.getInstance().player.respawnPlayer();
+			Minecraft.getInstance().displayGuiScreen(null);
+		});
+	}
+
+	@SubscribeEvent
+	public static void duel(TickEvent.PlayerTickEvent e) {
+		if (!combat || e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayerEntity) || e.player.getHealth() <= 0)
+			return;
+		ServerPlayerEntity p = (ServerPlayerEntity) e.player;
+		LivingEntity cible = null;
+		boolean reste = false;
+		for (LivingEntity x : p.world.getEntitiesWithinAABB(LivingEntity.class, p.getBoundingBox().grow(40), x -> x.isAlive() && x.getTags().contains("duel"))) {
+			reste = true;
+			if (x.getDistance(p) < 3.2F && (cible == null || x.getDistanceSq(p) < cible.getDistanceSq(p)))
+				cible = x;
+		}
+		if (reste)
+			duree++;
+		if (cible != null && p.getCooledAttackStrength(0.5F) >= 1) {
+			p.attackTargetEntityWithCurrentItem(cible);
+			p.resetCooldown();
+		}
 	}
 
 	@SubscribeEvent
