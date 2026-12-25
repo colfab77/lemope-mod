@@ -27,8 +27,10 @@
     },
     {
       "titre": "Runiste de la terre",
-      "texte": "Des crocs de pierre jaillissent sous toi et te ralentissent. Il protège le clan : vise-le en premier.",
-      "mob": "nain_runiste"
+      "texte": "Des crocs de pierre jaillissent sous toi et te ralentissent. Il protège le clan.",
+      "mob": "nain_runiste",
+      "faible": "vise-le en premier.",
+      "boite": 56
     },
     {
       "titre": "Brasseur de guerre",

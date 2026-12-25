@@ -35,9 +35,10 @@
     },
     {
       "titre": "Loup-garou",
-      "texte": "Les nuits de pleine lune. L'argent et l'or le brûlent. Au matin, il redevient un homme.",
+      "texte": "Les nuits de pleine lune. Au matin, il redevient un homme.",
       "mob": "loup_garou",
-      "lieu": "près du bûcheron, à la pleine lune"
+      "lieu": "près du bûcheron, à la pleine lune",
+      "faible": "l'argent et l'or le brûlent."
     },
     {
       "titre": "Le guérir",
@@ -51,13 +52,14 @@
     },
     {
       "titre": "Boss : Taureau Céleste",
-      "texte": "1900 PV, au désert de Braises. Attire sa charge contre un mur : il est sonné.",
+      "texte": "1900 PV, au désert de Braises.",
       "mob": "taureau_celeste",
-      "lieu": "le Désert de Braises Blanches"
+      "lieu": "le Désert de Braises Blanches",
+      "faible": "attire sa charge contre un mur : il est sonné."
     },
     {
       "titre": "Boss : Golem Ancien",
-      "texte": "1500 PV. Un gros rocher qui dort. La pioche le blesse mieux que l'épée.",
+      "texte": "1500 PV. Un gros rocher qui dort.",
       "mob": "golem_ancien",
       "butin": [
         "coeur_golem",
@@ -67,7 +69,8 @@
       "aussi": [
         "golem_monture"
       ],
-      "boite": 50
+      "boite": 46,
+      "faible": "la pioche."
     },
     {
       "titre": "Ton golem",
@@ -76,11 +79,12 @@
         "",
         "Une fois né, pas avant, pierre et minerais le font grandir plus vite. Adulte, clic droit à main vide pour monter."
       ],
-      "suite": true
+      "suite": true,
+      "victoire": true
     },
     {
       "titre": "Boss : la Matriarche",
-      "texte": "900 PV. Venin, toiles et bonds. Elle laisse toujours un œuf.",
+      "texte": "900 PV. Venin, toiles et bonds.",
       "mob": "matriarche",
       "butin": [
         "oeuf_matriarche"
@@ -88,7 +92,8 @@
       "lieu": "la Valse Macabre, la forêt de bambou, Froidhiver",
       "aussi": [
         "araignee_monture"
-      ]
+      ],
+      "gain": "elle laisse toujours un œuf."
     },
     {
       "titre": "Ton araignée",
@@ -97,13 +102,15 @@
         "",
         "Avec une selle, elle grimpe aux murs et ne craint aucune chute."
       ],
-      "suite": true
+      "suite": true,
+      "victoire": true
     },
     {
       "titre": "Minotaure",
-      "texte": "Il gratte le sol, puis charge tout droit. Place-toi devant un mur : il s'assomme.",
+      "texte": "Il gratte le sol, puis charge tout droit.",
       "mob": "minotaure",
-      "cache": true
+      "cache": true,
+      "faible": "place-toi devant un mur : il s'assomme."
     },
     {
       "titre": "Mimique",

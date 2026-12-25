@@ -24,11 +24,9 @@
     },
     {
       "titre": "Harponneur",
-      "texte": [
-        "Il reste en selle. Son harpon te tire vers lui.",
-        "Un arc aide beaucoup."
-      ],
-      "mob": "pillard_harponneur"
+      "texte": "Il reste en selle. Son harpon te tire vers lui.",
+      "mob": "pillard_harponneur",
+      "faible": "un arc aide beaucoup."
     },
     {
       "titre": "Enfumeuse",
