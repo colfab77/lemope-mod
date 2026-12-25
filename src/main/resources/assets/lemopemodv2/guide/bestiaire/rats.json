@@ -17,10 +17,11 @@
       "titre": "Rat soldat",
       "texte": [
         "Épée ébréchée et bouclier rond.",
-        "",
-        "Il pare les coups qui viennent de face. Prends-le à revers !"
+        "Il pare les coups qui viennent de face."
       ],
-      "mob": "rat_soldat"
+      "mob": "rat_soldat",
+      "faible": "prends-le à revers !",
+      "boite": 56
     },
     {
       "titre": "Rat assassin",
@@ -60,11 +61,9 @@
     },
     {
       "titre": "Rat géant de monte",
-      "texte": [
-        "Peut laisser un Raton de monte : ta monture !"
-      ],
       "mob": "rat_monture",
-      "objets": [
+      "gain": "parfois un Raton de monte : ta monture !",
+      "butin": [
         "raton_de_monte"
       ]
     },
@@ -87,7 +86,8 @@
         "oeuf_vautour_guerre",
         "batondragon"
       ],
-      "suite": true
+      "suite": true,
+      "victoire": true
     },
     {
       "titre": "Grand vautour de guerre",
@@ -118,10 +118,9 @@
     },
     {
       "titre": "Sans pilote",
-      "texte": [
-        "Tue le pilote (sur la selle, au cou) : il se pose et se bat au sol."
-      ],
-      "suite": true
+      "texte": "Il est sur la selle, au cou du vautour.",
+      "suite": true,
+      "faible": "tue le pilote : le vautour se pose et se bat au sol."
     },
     {
       "titre": "Ton grand vautour",
@@ -134,7 +133,8 @@
         "oeuf_grand_vautour",
         "batondragon"
       ],
-      "suite": true
+      "suite": true,
+      "victoire": true
     }
   ]
 }

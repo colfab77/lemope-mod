@@ -32,19 +32,18 @@
     },
     {
       "titre": "Brute cèpe",
-      "texte": [
-        "Son tronc clouté brise ta garde.",
-        "Lente : frappe-la après son coup."
-      ],
-      "mob": "champignon_brute"
+      "texte": "Son tronc clouté brise ta garde.",
+      "mob": "champignon_brute",
+      "faible": "lente : frappe-la après son coup."
     },
     {
       "titre": "Chamane mycène",
       "texte": [
         "Ses spores bleues font tourner la tête.",
-        "Il soigne et accélère le clan : vise-le en premier."
+        "Il soigne et accélère le clan."
       ],
-      "mob": "champignon_chamane"
+      "mob": "champignon_chamane",
+      "faible": "vise-le en premier."
     },
     {
       "titre": "Le Maréchal",

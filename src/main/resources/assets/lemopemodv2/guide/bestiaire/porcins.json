@@ -62,8 +62,9 @@
     },
     {
       "titre": "Hure sorcier du feu",
-      "texte": "Il te brûle et soigne les siens. Vise-le en premier.",
-      "mob": "hure_sorcier"
+      "texte": "Il te brûle et soigne les siens.",
+      "mob": "hure_sorcier",
+      "faible": "vise-le en premier."
     },
     {
       "titre": "Hure tambour",

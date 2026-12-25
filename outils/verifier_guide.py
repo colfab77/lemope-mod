@@ -61,6 +61,9 @@ for nom_livre in LIVRES:
             h = 0
             if p.get('titre'): h += 10 * len(couper(p['titre'])) + 6
             if p.get('texte'): h += 10 * len(couper(txt(p['texte']), 23 if n == 1 else 0)) + 4
+            # apres une victoire : le point faible et le butin en phrase
+            for cle, mot in (('faible', 'Point faible'), ('gain', 'Butin')):
+                if p.get(cle): h += 10 * len(couper(mot + ' : ' + txt(p[cle]))) + 3 + 2  # le titre en gras est un peu plus large
             if p.get('sommaire'): h += 140
             if p.get('sousmenu'): h += 4 + 15 * len(p['sousmenu'])
             if p.get('mob'):

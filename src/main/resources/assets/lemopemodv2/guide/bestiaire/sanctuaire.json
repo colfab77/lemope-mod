@@ -20,7 +20,7 @@
     },
     {
       "titre": "Igrogne",
-      "texte": "Le tigre du Sanctuaire. Ne lui tourne jamais le dos. Ses crocs font des Griffes pour bondir.",
+      "texte": "Le tigre du Sanctuaire. Ne lui tourne jamais le dos !",
       "mob": "igrogne",
       "butin": [
         "croc_igrogne"
@@ -28,11 +28,13 @@
     },
     {
       "titre": "Beezdardar",
-      "texte": "L'autre super-prédateur. Son dard fait une épée : plante 5 dards, puis clic droit !",
+      "texte": "L'autre super-prédateur. Son dard fait une épée.",
       "mob": "beezdardar",
       "butin": [
         "dard_beezdardar"
-      ]
+      ],
+      "gain": "on fait une épée de son dard.",
+      "boite": 56
     },
     {
       "titre": "ChompChomp",

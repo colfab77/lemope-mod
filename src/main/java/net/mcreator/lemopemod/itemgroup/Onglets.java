@@ -94,7 +94,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"egypte_* sphinx_scorpion_spawn_egg taureau_celeste_spawn_egg hippodesable_spawn_egg vautour_spawn_egg nid_vautour_vide", //
 			"nid_vautour_plein", //
 			// clan des piquants
-			"piquant_* colosse_saguaro_spawn_egg fleur_de_saguaro lance_de_piquant", //
+			"piquant_* colosse_saguaro_spawn_egg fleur_de_saguaro lance_de_piquant bouture_de_piquant gardien_piquant_spawn_egg", //
 			// blocs
 			"sableblanc gresblanc gres_dunes_taille* toile_tente_fennec* tapis_fennec*");
 	/** Les biomes de neige. */
