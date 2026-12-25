@@ -1,0 +1,44 @@
+{
+  "titre": "Elfes de la Sylve",
+  "couleur": "#6FC24A",
+  "icone": "icone_elfes",
+  "categorie": "peuples",
+  "cache": true,
+  "pages": [
+    {
+      "titre": "Elfes de la Sylve",
+      "texte": "Ils chassent les monstres et ne t'attaquent jamais les premiers. Leur pelage suit les quatre saisons.",
+      "index": true
+    },
+    {
+      "titre": "Sentinelle des Sylves",
+      "texte": "Archère à l'arc de bois vivant.",
+      "mob": "elfe_sentinelle"
+    },
+    {
+      "titre": "Gardien des Ronces",
+      "texte": "Son écu d'écorce pare souvent, ses ronces empoisonnent.",
+      "mob": "elfe_gardien"
+    },
+    {
+      "titre": "Semeuse",
+      "texte": "Ses racines clouent au sol, et elle soigne les siens. En paix, elle fait pousser les cultures autour d'elle.",
+      "mob": "elfe_semeuse"
+    },
+    {
+      "titre": "Chevalier-Cerf",
+      "texte": "Heaume à bois de cerf et longue lance, toujours sur sa biche.",
+      "mob": "elfe_chevalier"
+    },
+    {
+      "titre": "La Dame de la Sylve",
+      "texte": "La souveraine. À mi-vie, deux Gardiens sortent du sol pour la défendre.",
+      "mob": "elfe_dame"
+    },
+    {
+      "titre": "Biche des Sylves",
+      "texte": "Fruits ou baies pour l'apprivoiser, jamais de viande. Puis selle et coffre. La blanche est rare.",
+      "mob": "biche_sylve"
+    }
+  ]
+}

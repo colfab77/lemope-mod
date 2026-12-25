@@ -1,0 +1,22 @@
+{
+  "parent": "lemopemodv2:block/veilleuse_cuivre",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ]
+    }
+  }
+}

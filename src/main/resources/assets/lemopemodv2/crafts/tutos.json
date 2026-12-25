@@ -1,0 +1,678 @@
+{
+ "_aide": "Modes d'emploi du guide des crafts. machines : un par lieu (crafts/Lieu.java, en minuscules). parcours : les petits tutos de l'accueil. Une étape = [objet en image, phrase courte].",
+ "machines": {
+  "etabli": {
+   "etapes": [
+    [
+     "minecraft:crafting_table",
+     "Pose l'établi et fais un clic droit."
+    ],
+    [
+     "minecraft:oak_planks",
+     "Mets les ingrédients comme sur l'image."
+    ],
+    [
+     "minecraft:crafting_table",
+     "Ouvre ce guide depuis l'établi : le bouton « Placer » range tout pour toi."
+    ]
+   ]
+  },
+  "atelier": {
+   "resume": "Tous les plats du mod se préparent ici.",
+   "etapes": [
+    [
+     "atelier_cuisine",
+     "Pose-le : il faut 2 x 2 blocs libres."
+    ],
+    [
+     "minecraft:bread",
+     "Clic droit, puis choisis un plat dans la liste."
+    ],
+    [
+     "minecraft:chest",
+     "Clique sur Cuisiner : il prend les ingrédients dans ton sac et dans les coffres à 5 blocs."
+    ]
+   ]
+  },
+  "four": {
+   "etapes": [
+    [
+     "minecraft:furnace",
+     "L'objet en haut."
+    ],
+    [
+     "minecraft:coal",
+     "Le combustible en bas. Le pyrocharbon brûle 4 fois plus longtemps."
+    ]
+   ]
+  },
+  "haut_fourneau": {
+   "etapes": [
+    [
+     "minecraft:blast_furnace",
+     "Comme le four, mais 2 fois plus vite pour les métaux."
+    ]
+   ]
+  },
+  "fumoir_minecraft": {
+   "etapes": [
+    [
+     "minecraft:smoker",
+     "Comme le four, mais 2 fois plus vite pour la nourriture."
+    ]
+   ]
+  },
+  "feu_de_camp": {
+   "etapes": [
+    [
+     "minecraft:campfire",
+     "Clic droit avec un aliment cru : il cuit tout seul, sans combustible."
+    ]
+   ]
+  },
+  "tailleur": {
+   "etapes": [
+    [
+     "minecraft:stonecutter",
+     "Mets un bloc, puis choisis la forme dans la liste."
+    ]
+   ]
+  },
+  "forgeron": {
+   "etapes": [
+    [
+     "minecraft:smithing_table",
+     "Mets l'objet, puis le lingot à côté."
+    ]
+   ]
+  },
+  "culture": {
+   "resume": "Des plantes qui repoussent toutes seules.",
+   "etapes": [
+    [
+     "minecraft:diamond_hoe",
+     "Laboure la terre, avec de l'eau à côté."
+    ],
+    [
+     "graine_avoine",
+     "Plante la graine et attends qu'elle soit mûre."
+    ],
+    [
+     "avoine",
+     "Clic droit pour cueillir : elle repousse. Casse-la pour reprendre la graine."
+    ],
+    [
+     "fumier",
+     "Un engrais la fait pousser plus vite."
+    ]
+   ]
+  },
+  "croisement": {
+   "resume": "Marie deux plantes pour en créer une nouvelle.",
+   "etapes": [
+    [
+     "tuteur",
+     "Pose un tuteur sur une terre labourée, puis un 2e dessus : il devient croisé."
+    ],
+    [
+     "graine_avoine",
+     "Plante les deux parents de chaque côté du tuteur."
+    ],
+    [
+     "loupe_herboriste",
+     "Quand ils sont mûrs, une pousse finit par naître. La loupe dit ce qu'il peut donner."
+    ]
+   ]
+  },
+  "alambic": {
+   "resume": "Le premier alambic : soupes, latex, potions simples.",
+   "etapes": [
+    [
+     "minecraft:campfire",
+     "Pose l'alambic sur un feu, de la lave ou du magma."
+    ],
+    [
+     "feuilleortie",
+     "Mets l'ingrédient dans la première case."
+    ],
+    [
+     "minecraft:glass_bottle",
+     "Mets le récipient demandé (bouteille, bol...) à côté."
+    ],
+    [
+     "alambic",
+     "Il distille tout seul, en 10 secondes. Un petit bonus sort parfois."
+    ]
+   ]
+  },
+  "alambic_herboriste": {
+   "resume": "Il tire des essences des plantes.",
+   "etapes": [
+    [
+     "minecraft:campfire",
+     "Pose-le sur un feu, de la lave ou du magma."
+    ],
+    [
+     "feuille_sauge",
+     "Mets des plantes : elles remplissent la cuve."
+    ],
+    [
+     "minecraft:glass_bottle",
+     "Mets des bouteilles vides : elles se remplissent d'essence."
+    ],
+    [
+     "essence_vie",
+     "Une seule essence à la fois dans la cuve."
+    ]
+   ]
+  },
+  "chaudron": {
+   "resume": "Potions, tisanes et élixirs : 3 doses à la fois.",
+   "etapes": [
+    [
+     "minecraft:campfire",
+     "Pose-le sur un feu."
+    ],
+    [
+     "minecraft:water_bucket",
+     "Remplis-le avec un seau d'eau."
+    ],
+    [
+     "brin_lavande",
+     "Jette les 3 ingrédients dedans."
+    ],
+    [
+     "minecraft:glass_bottle",
+     "Clic droit avec 3 bouteilles vides."
+    ]
+   ]
+  },
+  "baratte": {
+   "resume": "De la crème, ou du beurre.",
+   "etapes": [
+    [
+     "minecraft:milk_bucket",
+     "Clic droit avec un seau de lait."
+    ],
+    [
+     "baratte",
+     "5 clics droits main vide : la crème est prête."
+    ],
+    [
+     "creme",
+     "Prends la crème avec une bouteille vide."
+    ],
+    [
+     "beurre",
+     "Ou donne un tour de plus : du beurre."
+    ]
+   ]
+  },
+  "chaudron_fromage": {
+   "resume": "Il fait le caillé, la base des fromages.",
+   "etapes": [
+    [
+     "minecraft:campfire",
+     "Pose-le sur un feu."
+    ],
+    [
+     "minecraft:milk_bucket",
+     "Verse le lait."
+    ],
+    [
+     "presure",
+     "Ajoute la présure."
+    ],
+    [
+     "caille",
+     "Main vide : prends 2 caillés."
+    ]
+   ]
+  },
+  "etagere": {
+   "resume": "Elle affine 4 fromages jeunes.",
+   "etapes": [
+    [
+     "etagere_affinage",
+     "Pose-la dans une cave : sous terre, au sombre et au frais."
+    ],
+    [
+     "fromage_frais",
+     "Clic droit avec un fromage jeune."
+    ],
+    [
+     "tomme",
+     "Attends quelques jours, puis reprends-le main vide."
+    ],
+    [
+     "fromage_moisi",
+     "Au soleil ou trop chaud, il moisit !"
+    ]
+   ]
+  },
+  "sechoir": {
+   "resume": "Les aliments séchés ne rassissent plus.",
+   "etapes": [
+    [
+     "tomate",
+     "Clic droit pour poser jusqu'à 4 aliments."
+    ],
+    [
+     "sechoir",
+     "Attends 2 minutes. Plus vite au soleil ou au-dessus d'un feu, rien sous la pluie."
+    ]
+   ]
+  },
+  "fumoir": {
+   "resume": "Les aliments fumés nourrissent plus et ne rassissent jamais.",
+   "etapes": [
+    [
+     "minecraft:oak_log",
+     "Mets du bois en bas (bûches ou planches)."
+    ],
+    [
+     "minecraft:porkchop",
+     "Mets jusqu'à 4 aliments crus et attends 2 minutes."
+    ],
+    [
+     "cerisier_log",
+     "Le bois compte : le cerisier donne Régénération, le cocotier Respiration."
+    ]
+   ]
+  },
+  "cuve": {
+   "resume": "Bière, hydromel, cidre, vin.",
+   "etapes": [
+    [
+     "minecraft:water_bucket",
+     "Verse un seau d'eau."
+    ],
+    [
+     "orge",
+     "Ajoute les ingrédients un par un (clic droit)."
+    ],
+    [
+     "cuve_brassage",
+     "Laisse fermenter 5 minutes."
+    ],
+    [
+     "minecraft:glass_bottle",
+     "Remplis 3 bouteilles."
+    ]
+   ]
+  },
+  "alambic_cuivre": {
+   "resume": "Les alcools forts.",
+   "etapes": [
+    [
+     "minecraft:campfire",
+     "Pose-le sur un feu, avec 1 bloc libre au-dessus."
+    ],
+    [
+     "vin",
+     "Mets la boisson à distiller, et l'ajout s'il en faut un."
+    ],
+    [
+     "minecraft:glass_bottle",
+     "Mets des bouteilles vides : 30 secondes chacune."
+    ]
+   ]
+  },
+  "tonneau": {
+   "resume": "Il fait vieillir les boissons.",
+   "etapes": [
+    [
+     "biere_blonde",
+     "Mets jusqu'à 16 bouteilles de la même boisson."
+    ],
+    [
+     "tonneau_garde",
+     "Vieille après 3 jours de jeu, légendaire après 10 : l'effet est plus long, puis plus fort."
+    ]
+   ]
+  },
+  "ruche": {
+   "resume": "Miels, cire, gelée royale, soie...",
+   "etapes": [
+    [
+     "filet_insectes",
+     "Attrape une reine et un mâle : clic droit sur des fleurs ou des feuilles."
+    ],
+    [
+     "insecte_reine",
+     "Mets-les dans la ruche."
+    ],
+    [
+     "minecraft:dandelion",
+     "Plante beaucoup de fleurs à moins de 5 blocs. La fenêtre dit ce qui manque."
+    ],
+    [
+     "rayon_fleurs",
+     "Récolte les rayons. Rayon + bouteille vide : du miel."
+    ]
+   ]
+  },
+  "seve": {
+   "resume": "La sève des arbres : des boissons à effets.",
+   "etapes": [
+    [
+     "collecteur_seve",
+     "Accroche-le au tronc d'un arbre."
+    ],
+    [
+     "seve_chene",
+     "Attends qu'il se remplisse."
+    ],
+    [
+     "minecraft:glass_bottle",
+     "Clic droit avec une bouteille vide."
+    ]
+   ]
+  },
+  "enclume": {
+   "resume": "Elle grave des runes sur ton équipement.",
+   "etapes": [
+    [
+     "minecraft:diamond_sword",
+     "Pose une arme, un outil ou une armure."
+    ],
+    [
+     "lingot_ferrocendre",
+     "Renforce-le : 2 lingots de ferrocendre (2 runes) ou de mithril (3 runes)."
+    ],
+    [
+     "eclat_runique",
+     "Pose une rune."
+    ],
+    [
+     "enclume_runique",
+     "Frappe 3 fois au bon moment : plus tu vises juste, plus la rune est forte."
+    ]
+   ]
+  },
+  "autel": {
+   "resume": "Il forge les sorts de nécromancie.",
+   "etapes": [
+    [
+     "livrenecromancievierge",
+     "Pose un livre vierge."
+    ],
+    [
+     "glyphe_necro_orbe",
+     "Choisis 1 forme et 1 ou 2 effets."
+    ],
+    [
+     "grimoire_forge",
+     "Donne un nom et forge. Puis lie le grimoire à ta roue des sorts."
+    ]
+   ]
+  },
+  "fleur_mort": {
+   "resume": "Elle noircit les blocs posés autour d'elle.",
+   "etapes": [
+    [
+     "fleursdelamort",
+     "Pose-la au sol."
+    ],
+    [
+     "minecraft:stone",
+     "Pose jusqu'à 8 blocs autour, à la même hauteur."
+    ],
+    [
+     "blackstone",
+     "Un bloc noircit toutes les 2 secondes. Si un mob meurt à côté, tout noircit d'un coup."
+    ]
+   ]
+  },
+  "transmutation": {
+   "resume": "Le sort qui change les blocs et les bêtes en leur version morte.",
+   "etapes": [
+    [
+     "autelnecromancien",
+     "Pose le livre à l'autel pour le lier à ton bâton."
+    ],
+    [
+     "batonnecromancien_1",
+     "Clic droit sur un bloc : une vague change tout à 2 blocs (300 mana)."
+    ],
+    [
+     "blackstone",
+     "Accroupi : seulement le bloc visé (40 mana)."
+    ],
+    [
+     "minecraft:saddle",
+     "Sur une bête sauvage : le cheval et le loup deviennent squelettes, à ton service. Zombie ou villageois : squelette paisible."
+    ]
+   ]
+  },
+  "tortues": {
+   "etapes": [
+    [
+     "piecetortue",
+     "Parle au marchand d'un village de tortues, avec des pièces de tortue."
+    ]
+   ]
+  },
+  "reine": {
+   "etapes": [
+    [
+     "piecedelareinetortue",
+     "Gagne un bon rang chez les tortues, puis parle à la Reine."
+    ]
+   ]
+  },
+  "empereur": {
+   "etapes": [
+    [
+     "pieceempereurdessquelettes",
+     "Fais sa première quête, puis parle-lui avec ses pièces ou du sang de terre."
+    ]
+   ]
+  },
+  "piquants": {
+   "etapes": [
+    [
+     "fleur_de_saguaro",
+     "Deviens ami avec le clan des Piquants, puis parle à son chamane."
+    ]
+   ]
+  }
+ },
+ "parcours": [
+  {
+   "titre": "Ouvrir la dimension",
+   "icone": "cle_arcanum",
+   "resume": "Arcanum Mortem : les biomes, les peuples et les minerais du mod.",
+   "etapes": [
+    [
+     "feuilleortie",
+     "Cueille des orties. À l'établi : les feuilles donnent des fibres, et 4 fibres un bloc. Il en faut 6."
+    ],
+    [
+     "blockortie",
+     "Pose-les en losange : 1 en bas, 2 de chaque côté, 1 en haut."
+    ],
+    [
+     "cuivreblock",
+     "Mine du cuivre, de l'étain et du fer, et fonds-les au four."
+    ],
+    [
+     "cle_arcanum",
+     "Forge la clé d'Arcanum (elle ne s'use pas), puis clic droit sur le cadre."
+    ]
+   ]
+  },
+  {
+   "titre": "Mon premier fromage",
+   "icone": "fromage_frais",
+   "resume": "Du lait au fromage affiné.",
+   "etapes": [
+    [
+     "minecraft:milk_bucket",
+     "Prends un seau de lait sur une vache."
+    ],
+    [
+     "presure",
+     "Fabrique de la présure : 2 feuilles d'ortie et une bouteille vide."
+    ],
+    [
+     "chaudron_fromage",
+     "Chaudron à fromage sur un feu : verse le lait, puis la présure."
+    ],
+    [
+     "caille",
+     "Main vide, prends le caillé."
+    ],
+    [
+     "moule_fromage",
+     "À l'établi : caillé + moule. Le moule est rendu."
+    ],
+    [
+     "fromage_frais",
+     "Voilà un fromage frais, déjà bon à manger."
+    ],
+    [
+     "etagere_affinage",
+     "En cave, sur l'étagère : une tomme en 2 jours."
+    ]
+   ]
+  },
+  {
+   "titre": "Ma première bière",
+   "icone": "biere_blonde",
+   "etapes": [
+    [
+     "orge",
+     "Trouve de l'orge en arrachant les herbes hautes, et plante-la."
+    ],
+    [
+     "cone_houblon",
+     "Croise orge et chèvrefeuille au tuteur : du houblon."
+    ],
+    [
+     "cuve_brassage",
+     "Cuve : un seau d'eau, 2 orges, 1 houblon."
+    ],
+    [
+     "minecraft:glass_bottle",
+     "5 minutes plus tard, remplis 3 bouteilles."
+    ],
+    [
+     "tonneau_garde",
+     "Au tonneau, elle devient encore meilleure."
+    ]
+   ]
+  },
+  {
+   "titre": "Ma première potion",
+   "icone": "tisane_lavande",
+   "resume": "Une tisane de lavande, facile à faire.",
+   "etapes": [
+    [
+     "brin_lavande",
+     "Cultive de la lavande : graine dans les herbes, ou menthe + pissenlit au tuteur."
+    ],
+    [
+     "miel_fleurs",
+     "Trouve un miel de fleurs : une ruche d'herboriste, ou un coffre."
+    ],
+    [
+     "chaudron_herboriste",
+     "Chaudron d'herboriste sur un feu, avec un seau d'eau."
+    ],
+    [
+     "brin_lavande",
+     "Jette 2 lavandes et le miel dedans."
+    ],
+    [
+     "minecraft:glass_bottle",
+     "Clic droit avec 3 bouteilles vides."
+    ]
+   ]
+  },
+  {
+   "titre": "Créer une plante rare",
+   "icone": "tuteur",
+   "etapes": [
+    [
+     "minecraft:diamond_hoe",
+     "Laboure 3 blocs de terre en ligne."
+    ],
+    [
+     "graine_avoine",
+     "Plante les deux parents aux deux bouts."
+    ],
+    [
+     "tuteur",
+     "Au milieu : un tuteur, puis un 2e dessus."
+    ],
+    [
+     "loupe_herboriste",
+     "Attends qu'ils soient mûrs. La loupe dit ce qui peut naître."
+    ]
+   ]
+  },
+  {
+   "titre": "Mes premières abeilles",
+   "icone": "rayon_fleurs",
+   "etapes": [
+    [
+     "filet_insectes",
+     "Fabrique un filet à insectes."
+    ],
+    [
+     "insecte_reine",
+     "Clic droit sur des fleurs ou des feuilles, jusqu'à avoir une reine et un mâle."
+    ],
+    [
+     "ruche_herboriste",
+     "Mets-les dans la ruche, avec des fleurs autour."
+    ],
+    [
+     "rayon_fleurs",
+     "Prends les rayons et mets-les en bouteille à l'établi."
+    ]
+   ]
+  },
+  {
+   "titre": "Graver une rune",
+   "icone": "enclume_runique",
+   "etapes": [
+    [
+     "eclat_runique",
+     "Mine de la pierre-runique : elle donne des éclats runiques."
+    ],
+    [
+     "enclume_runique",
+     "Fabrique l'enclume runique."
+    ],
+    [
+     "eclat_runique",
+     "Fabrique une rune avec tes éclats."
+    ],
+    [
+     "minecraft:diamond_sword",
+     "Pose ton arme et la rune, puis frappe 3 fois au bon moment."
+    ]
+   ]
+  },
+  {
+   "titre": "Des vivres pour voyager",
+   "icone": "ration_voyage",
+   "etapes": [
+    [
+     "fumoir",
+     "Fume de la viande au fumoir, avec du bois."
+    ],
+    [
+     "minecraft:bread",
+     "Ajoute du pain et du fromage."
+    ],
+    [
+     "ration_voyage",
+     "La ration nourrit à fond et ne rassit jamais."
+    ]
+   ]
+  }
+ ]
+}

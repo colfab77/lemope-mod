@@ -159,12 +159,17 @@
       "texte": [
         "À la baratte (chapitre Machines).",
         "",
-        "Le beurre sert aux croissants et aux pâtisseries."
+        "Crème : morilles, glace, religieuse, ou beurre. Beurre : croissants."
       ],
       "objets": [
         "creme",
         "beurre"
       ]
+    },
+    {
+      "titre": "Beurre",
+      "craft": "beurre",
+      "texte": "Deux seaux de lait, ou une crème de la baratte."
     },
     {
       "titre": "Céréales",

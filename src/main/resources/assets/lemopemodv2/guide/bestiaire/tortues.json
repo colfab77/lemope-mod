@@ -1,0 +1,72 @@
+{
+  "titre": "La Tribu des Tortues",
+  "couleur": "#2E8B6A",
+  "icone": "piecetortue",
+  "categorie": "peuples",
+  "lieu": "le Sanctuaire Verdoyant",
+  "pages": [
+    {
+      "titre": "La Tribu des Tortues",
+      "texte": [
+        "Un fier peuple du Sanctuaire.",
+        "Frapper une tortue, c'est les fâcher toutes."
+      ],
+      "index": true
+    },
+    {
+      "titre": "Reine des Tortues",
+      "texte": "Elle règne sur la tribu. Gagne sa confiance : elle te sacrera héros. Un monstre ne peut pas l'achever.",
+      "mob": "tortuereine",
+      "taille": 0.9,
+      "aussi": [
+        "reinetortueavecdress"
+      ]
+    },
+    {
+      "titre": "Tortue marchande",
+      "texte": "Donne-lui une pièce tortue : elle te rend graines, riz, cuivre ou fleurs.",
+      "mob": "tortuepethabile"
+    },
+    {
+      "titre": "Tortue jardinière",
+      "texte": "Elle soigne les fleurs du village. Ses quêtes demandent des iris, de la poudre d'os et des légumes.",
+      "mob": "tortue_jardiniere"
+    },
+    {
+      "titre": "Tortue chamane",
+      "texte": "Elle parle aux esprits et soigne les blessés. Elle cherche des plantes médicinales.",
+      "mob": "tortue_chamane"
+    },
+    {
+      "titre": "Tortue bergère",
+      "texte": "Elle garde les moutons verdoyants et t'apprend à les élever.",
+      "mob": "tortue_bergere"
+    },
+    {
+      "titre": "Guerrier tortue",
+      "texte": "Il garde les villages. Attaque une tortue... et toute la tribu se retourne contre toi.",
+      "mob": "tortuewarrior_2passif",
+      "aussi": [
+        "tortuewarrior_1passif",
+        "tortuewarrior_1",
+        "tortuewarrior_2"
+      ]
+    },
+    {
+      "titre": "Tortue Géante",
+      "texte": "150 PV. Calme... tant qu'on ne la provoque pas.",
+      "mob": "tortuegeant"
+    },
+    {
+      "titre": "Tribulon",
+      "texte": "Les ennemis jurés des tortues. En abattre fait monter ta réputation. Frapper une tortue la fait baisser !",
+      "mob": "tribulon"
+    },
+    {
+      "titre": "Camp tribulon",
+      "texte": "Leurs camps se cachent près des villages.",
+      "image": "lemopemodv2:textures/guide/camp_tribulon.png",
+      "suite": true
+    }
+  ]
+}

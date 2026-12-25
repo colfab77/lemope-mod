@@ -13,41 +13,11 @@
       ]
     },
     {
-      "titre": "La Grande Guilde",
-      "texte": "Une salle hors du temps, seule dans sa dimension.\nParle à la §lmaîtresse de guilde§r pour t'inscrire.",
-      "mob": "lemopemodv2:maitresse_guilde"
-    },
-    {
-      "titre": "Le tableau des quêtes",
-      "texte": "Clic droit sur le tableau : les affiches, du rang §7F§r au rang §dSS+§r.\nTu peux prendre celles de ton rang et du rang au-dessus.\nRends-les à la maîtresse de guilde.",
-      "objets": [
-        "tableau_quetes"
-      ]
-    },
-    {
-      "titre": "Les rangs",
-      "texte": "§7F§r, §aE§r, §9D§r, §5C§r, §6B§r, §cA§r, §eS§r, §dSS+§r.\nLes quêtes de guilde donnent des points.\n§lE§r à 60 points, §lD§r à 200 points.\nLes rangs suivants viendront plus tard."
-    },
-    {
-      "titre": "Les pièces",
-      "texte": "Cuivre, argent, or, mithril.\n10 pièces = 1 pièce du métal suivant.\n§lClic droit§r : échanger 10 pièces.\n§lAccroupi§r : casser 1 pièce en 10.",
-      "objets": [
-        "piece_cuivre",
-        "piece_argent",
-        "piece_or",
-        "piece_mithril"
-      ]
-    },
-    {
-      "titre": "Ta cité",
-      "texte": "Au rang E, l'affiche « Fonder sa cité » donne l'§lhôtel de ville§r.\nPose-le dans Arcanum Mortem : il crée ton territoire.\nUne cité par joueur.",
-      "objets": [
-        "hotel_de_ville"
-      ]
-    },
-    {
-      "titre": "Le territoire",
-      "texte": "Personne d'autre ne peut y casser ni y poser de blocs.\nClic droit sur l'hôtel de ville : voir les frontières, passer à l'âge suivant avec des pièces.\n6 âges : Fondation, Village, Bourg, Ville, Royaume, Empire."
+      "titre": "Et ensuite ?",
+      "texte": [
+        "Quêtes, rangs, pièces, cité : tout est dans le §lLivre de la guilde§r."
+      ],
+      "craft": "livre_guilde"
     }
   ]
 }

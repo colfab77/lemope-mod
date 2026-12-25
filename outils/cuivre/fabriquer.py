@@ -127,6 +127,17 @@ def lingot(pal, patine=False):
     return contour(im, tuple(int(c * 0.45) for c in pal[0]) + (255,))
 
 
+PEPITE = [(6, 6, 3), (7, 6, 4), (8, 6, 4), (5, 7, 3), (6, 7, 5), (7, 7, 4), (8, 7, 3), (9, 7, 2), (5, 8, 3), (6, 8, 4), (7, 8, 3), (8, 8, 2),
+          (9, 8, 1), (10, 8, 1), (6, 9, 2), (7, 9, 2), (8, 9, 1), (9, 9, 1)]
+
+
+def pepite(pal):
+    im = nouv()
+    for x, y, c in PEPITE:
+        px(im, x, y, pal[c])
+    return contour(im, tuple(int(c * 0.45) for c in pal[0]) + (255,))
+
+
 def plaque(pal, rivets=True, seed=3):
     """Bloc de metal : grande plaque biseautee, quatre rivets, legere texture martelee."""
     rnd = random.Random(seed)
@@ -293,6 +304,19 @@ def couche_armure(src):
 
 # --------------------------------------------------------------------------- objets en cuivre
 
+def veilleuse():
+    """La lanterne, avec une petite flamme verte (le cuivre brule vert) dans une vitre sombre."""
+    im = lanterne()
+    for y in range(2, 9):
+        for x in range(1, 5):
+            px(im, x, y, (24, 52, 46) if y < 7 else (18, 40, 38))
+    for x, y, c in [(2, 3, (62, 150, 104)), (2, 4, (92, 206, 136)), (3, 4, (52, 132, 96)), (1, 5, (52, 132, 96)), (2, 5, (150, 240, 176)),
+                    (3, 5, (92, 206, 136)), (1, 6, (62, 150, 104)), (2, 6, (214, 255, 214)), (3, 6, (150, 240, 176)), (4, 6, (52, 132, 96)),
+                    (2, 7, (92, 206, 136)), (3, 7, (62, 150, 104))]:
+        px(im, x, y, c)
+    return im
+
+
 def lanterne():
     """Cote de la lanterne : cadre de cuivre, vitre ambree qui brille (rangee du haut : chapeau)."""
     im = nouv()
@@ -447,6 +471,7 @@ def fabriquer_textures():
     for n in range(4):
         sauver(taille_stade(n), 'blocks/cuivre/cuivre_taille_%d' % n)
     sauver(lingot(BRONZE), 'items/cuivre/lingot_bronze')
+    sauver(pepite(BRONZE), 'items/cuivre/pepite_bronze')
     sauver(plaque(BRONZE, seed=9), 'blocks/cuivre/bloc_bronze')
     for nom, src in [('pioche', 'givrelithe_pickaxe'), ('hache', 'givrelithe_axe'), ('pelle', 'givrelithe_shovel'), ('houe', 'givrelithe_hoe')]:
         sauver(recolorer(T + '/items/%s.png' % src, BRONZE, cyan), 'items/cuivre/%s_bronze' % nom)
@@ -458,6 +483,7 @@ def fabriquer_textures():
     sauver(couche_armure(T + '/models/armor/diamond__layer_1.png'), 'models/armor/bronze_layer_1')
     sauver(couche_armure(T + '/models/armor/diamond__layer_2.png'), 'models/armor/bronze_layer_2')
     sauver(lanterne(), 'blocks/cuivre/lanterne')
+    sauver(veilleuse(), 'blocks/cuivre/veilleuse')
     sauver(cloche_bois(), 'blocks/cuivre/cloche_bois')
     sauver(martele(CU, seed=8, rivets=False), 'blocks/cuivre/cuivre_lisse')
     # l'Alambic
@@ -555,9 +581,9 @@ def cube_tout(tex):
     return {'parent': 'block/cube_all', 'textures': {'all': tex}}
 
 
-def modele_lanterne(pendue):
+def modele_lanterne(pendue, texture='lanterne'):
     y = 1 if pendue else 0
-    t = M + ':blocks/cuivre/lanterne'
+    t = M + ':blocks/cuivre/' + texture
     e = [
         boite((5, y, 5), (11, y + 8, 11), 'l', uvs={'north': [0, 1, 6, 10], 'south': [0, 1, 6, 10], 'east': [0, 1, 6, 10], 'west': [0, 1, 6, 10],
                                                     'up': [6, 0, 12, 6], 'down': [6, 0, 12, 6]}),
@@ -623,16 +649,17 @@ def fabriquer_modeles():
     ecrire(mb + 'bloc_bronze.json', cube_tout(M + ':blocks/cuivre/bloc_bronze'))
     ecrire(bs + 'bloc_bronze.json', {'variants': {'': {'model': M + ':block/bloc_bronze'}}})
     ecrire(mi + 'bloc_bronze.json', {'parent': M + ':block/bloc_bronze'})
-    for nom in ['lingot_bronze', 'casque_bronze', 'plastron_bronze', 'jambieres_bronze', 'bottes_bronze']:
+    for nom in ['lingot_bronze', 'pepite_bronze', 'casque_bronze', 'plastron_bronze', 'jambieres_bronze', 'bottes_bronze']:
         ecrire(mi + nom + '.json', {'parent': 'item/generated', 'textures': {'layer0': M + ':items/cuivre/' + nom}})
     for nom in ['epee_bronze', 'pioche_bronze', 'hache_bronze', 'pelle_bronze', 'houe_bronze']:
         ecrire(mi + nom + '.json', {'parent': 'item/handheld', 'textures': {'layer0': M + ':items/cuivre/' + nom}})
-    # lanterne
-    ecrire(mb + 'lanterne_cuivre.json', modele_lanterne(False))
-    ecrire(mb + 'lanterne_cuivre_pendue.json', modele_lanterne(True))
-    ecrire(bs + 'lanterne_cuivre.json', {'variants': {'hanging=false': {'model': M + ':block/lanterne_cuivre'},
-                                                      'hanging=true': {'model': M + ':block/lanterne_cuivre_pendue'}}})
-    ecrire(mi + 'lanterne_cuivre.json', {'parent': M + ':block/lanterne_cuivre', 'display': gui(1.0, 1)})
+    # lanterne et veilleuse
+    for n in ('lanterne', 'veilleuse'):
+        ecrire(mb + n + '_cuivre.json', modele_lanterne(False, n))
+        ecrire(mb + n + '_cuivre_pendue.json', modele_lanterne(True, n))
+        ecrire(bs + n + '_cuivre.json', {'variants': {'hanging=false': {'model': M + ':block/' + n + '_cuivre'},
+                                                      'hanging=true': {'model': M + ':block/' + n + '_cuivre_pendue'}}})
+        ecrire(mi + n + '_cuivre.json', {'parent': M + ':block/' + n + '_cuivre', 'display': gui(1.0, 1)})
     # cloche
     ecrire(mb + 'cloche_cuivre.json', modele_cloche())
     ecrire(bs + 'cloche_cuivre.json', {'variants': {'facing=north': {'model': M + ':block/cloche_cuivre'},
@@ -674,11 +701,23 @@ def sans_forme(nom, ingr, resultat, n=1):
                                                      'result': dict(I(resultat), count=n)})
 
 
+def refonte(nom, objets, resultat):
+    # au four (200) ou au haut fourneau (100), comme l'equipement en fer de Minecraft
+    for suite, sorte, temps in (('', 'smelting', 200), ('_haut_fourneau', 'blasting', 100)):
+        ecrire(D + '/recipes/cuivre_' + nom + suite + '.json', {'type': 'minecraft:' + sorte, 'ingredient': [I(o) for o in objets],
+                                                                'result': I(resultat)['item'], 'experience': 0.1, 'cookingtime': temps})
+
+
 def fabriquer_recettes():
     C, B, S = 'coopperingot', 'lingot_bronze', 'minecraft:stick'
     sans_forme('bronze', [C, C, C, 'lingot_etain'], B, 4)
     forme('bloc_bronze', ['BBB', 'BBB', 'BBB'], {'B': B}, 'bloc_bronze')
     sans_forme('bronze_du_bloc', ['bloc_bronze'], B, 9)
+    sans_forme('pepites_bronze', [B], 'pepite_bronze', 9)
+    forme('bronze_des_pepites', ['PPP', 'PPP', 'PPP'], {'P': 'pepite_bronze'}, B)
+    refonte('refonte_bronze', [o + '_bronze' for o in ('epee', 'pioche', 'hache', 'pelle', 'houe', 'casque', 'plastron', 'jambieres', 'bottes')],
+            'pepite_bronze')
+    refonte('refonte_armure_dame', ['armure_dame_cuivre'], C)
     forme('epee_bronze', ['B', 'B', 'S'], {'B': B, 'S': S}, 'epee_bronze')
     forme('pioche_bronze', ['BBB', ' S ', ' S '], {'B': B, 'S': S}, 'pioche_bronze')
     forme('hache_bronze', ['BB', 'BS', ' S'], {'B': B, 'S': S}, 'hache_bronze')
@@ -690,6 +729,7 @@ def fabriquer_recettes():
     forme('bottes_bronze', ['B B', 'B B'], {'B': B}, 'bottes_bronze')
     forme('taille', ['CC', 'CC'], {'C': C}, 'cuivre_taille', 1)
     forme('lanterne', [' C ', 'CTC', ' C '], {'C': C, 'T': 'minecraft:torch'}, 'lanterne_cuivre')
+    forme('veilleuse', [' O ', 'OLO', ' O '], {'O': 'feuilleortie', 'L': 'lanterne_cuivre'}, 'veilleuse_cuivre')
     forme('cloche', ['SSS', 'SCS', 'C C'], {'C': C, 'S': S}, 'cloche_cuivre')
     forme('paratonnerre', ['C', 'C', 'C'], {'C': C}, 'paratonnerre')
     forme('gouttiere', ['C C', 'CCC'], {'C': C}, 'gouttiere_cuivre', 4)
@@ -700,6 +740,7 @@ def fabriquer_recettes():
 
 NOMS = {
     'item.lemopemodv2.lingot_bronze': 'Lingot de bronze',
+    'item.lemopemodv2.pepite_bronze': 'Pépite de bronze',
     'block.lemopemodv2.bloc_bronze': 'Bloc de bronze',
     'item.lemopemodv2.epee_bronze': 'Épée de bronze',
     'item.lemopemodv2.pioche_bronze': 'Pioche de bronze',
@@ -715,6 +756,7 @@ NOMS = {
     'block.lemopemodv2.cuivre_taille_oxyde': 'Cuivre taillé oxydé',
     'block.lemopemodv2.cuivre_taille_vert': 'Cuivre taillé vert-de-gris',
     'block.lemopemodv2.lanterne_cuivre': 'Lanterne de cuivre',
+    'block.lemopemodv2.veilleuse_cuivre': 'Veilleuse de cuivre',
     'block.lemopemodv2.cloche_cuivre': 'Cloche de cuivre',
     'block.lemopemodv2.paratonnerre': 'Paratonnerre',
     'block.lemopemodv2.gouttiere_cuivre': 'Gouttière de cuivre',

@@ -110,7 +110,7 @@ public class MinisqueletteagressifEntity extends Lemopemodv2ModElements.ModEleme
 
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
-			experienceValue = 0;
+			experienceValue = 5;
 			setNoAI(false);
 		}
 

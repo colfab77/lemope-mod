@@ -63,14 +63,14 @@ import java.util.Collections;
  * Le cuivre et le bronze (12 decembre 2026) :
  * - bronze (3 cuivre + 1 etain) : outils et armure entre la pierre et le fer ;
  * - cuivre taille qui verdit avec le temps (cire d'abeille pour le garder, hache pour le gratter) ;
- * - lanterne, cloche (fait briller les monstres proches), paratonnerre (attire la foudre, donne un signal de redstone),
+ * - lanterne, veilleuse (aucun monstre n'apparait autour, faible lumiere pour les caves), cloche (fait briller les monstres proches), paratonnerre (attire la foudre, donne un signal de redstone),
  * gouttiere fine (remplit chaudrons et cuves sous la pluie). La plaque de cuisson a ete retiree (retour du 16 decembre).
  * Textures, modeles et recettes : python3 outils/cuivre/fabriquer.py
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Cuivre extends Lemopemodv2ModElements.ModElement {
 	public static final Block[] tailles = new Block[4];
-	public static Block blocBronze, lanterne, cloche, paratonnerre, gouttiere;
+	public static Block blocBronze, lanterne, veilleuse, cloche, paratonnerre, gouttiere;
 	public static TileEntityType<ParatonnerreBlock.TE> paratonnerreTE;
 
 	public Cuivre(Lemopemodv2ModElements instance) {
@@ -99,6 +99,7 @@ public class Cuivre extends Lemopemodv2ModElements.ModElement {
 		}
 		// bronze
 		elements.items.add(() -> new Item(p()).setRegistryName("lingot_bronze"));
+		elements.items.add(() -> new Item(p()).setRegistryName("pepite_bronze"));
 		elements.blocks.add(() -> blocBronze = new Simple(metal(4f), null).setRegistryName("bloc_bronze"));
 		elements.items.add(() -> new BlockItem(blocBronze, p()).setRegistryName("bloc_bronze"));
 		elements.items.add(() -> new SwordItem(BRONZE, 3, -2.4f, p()).setRegistryName("epee_bronze"));
@@ -113,6 +114,9 @@ public class Cuivre extends Lemopemodv2ModElements.ModElement {
 		// objets en cuivre
 		elements.blocks.add(() -> lanterne = new Lanterne().setRegistryName("lanterne_cuivre"));
 		elements.items.add(() -> new InfoItem(lanterne, p(), "Éclaire fort. Se pose ou se suspend.", null).setRegistryName("lanterne_cuivre"));
+		elements.blocks.add(() -> veilleuse = new VeilleuseBlock().setRegistryName("veilleuse_cuivre"));
+		elements.items.add(() -> new InfoItem(veilleuse, p(), "Aucun monstre n'apparaît à " + VeilleuseBlock.RAYON + " blocs.",
+				"Faible lumière : parfaite pour les champignons et le fromage.").setRegistryName("veilleuse_cuivre"));
 		elements.blocks.add(() -> cloche = new ClocheBlock().setRegistryName("cloche_cuivre"));
 		elements.items.add(() -> new InfoItem(cloche, p(), "Clic droit ou signal de redstone : sonne l'alerte.",
 				"Les monstres à 32 blocs brillent 15 secondes.").setRegistryName("cloche_cuivre"));
@@ -127,7 +131,7 @@ public class Cuivre extends Lemopemodv2ModElements.ModElement {
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void clientLoad(FMLClientSetupEvent event) {
-		for (Block b : new Block[]{lanterne, cloche, paratonnerre, gouttiere})
+		for (Block b : new Block[]{lanterne, veilleuse, cloche, paratonnerre, gouttiere})
 			RenderTypeLookup.setRenderLayer(b, RenderType.getCutout());
 	}
 

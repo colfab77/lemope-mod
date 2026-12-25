@@ -26,17 +26,13 @@ import net.minecraft.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.passive.horse.HorseEntity;
-import net.minecraft.entity.passive.WolfEntity;
 import net.minecraft.entity.passive.TameableEntity;
-import net.minecraft.entity.merchant.villager.VillagerEntity;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 
 import net.mcreator.lemopemod.sort.RoueSorts;
 import net.mcreator.lemopemod.procedures.MananecromancienProcedure;
-import net.mcreator.lemopemod.procedures.LivresorttransmutationdistanceLorsqueLeProjectileToucheUnBlocProcedure;
 import net.mcreator.lemopemod.outils.Differe;
 import net.mcreator.lemopemod.magie.Ctx;
 import net.mcreator.lemopemod.item.Batonnecromancien1Item;
@@ -107,11 +103,15 @@ public final class SortsNecro {
 		int id = (int) net.mcreator.lemopemod.Lemopemodv2ModVariables.pv(p).spawn_necomancien2;
 		Ancien a = ANCIENS.get(id);
 		boolean forge = id >= RoueSorts.FORGE;
-		// accroupi, le livre de transmutation change le bloc visé : c'est l'ancienne procédure qui s'en charge
-		if (!forge && (a == null || id == 17 && p.isSneaking()))
+		if (!forge && a == null)
 			return false;
 		if (w.isRemote || !(p instanceof ServerPlayerEntity))
 			return true;
+		// accroupi, la transmutation ne change que le bloc visé
+		if (id == 17 && p.isSneaking()) {
+			Transmutation.precis((ServerPlayerEntity) p);
+			return true;
+		}
 		Recette r = forge ? RoueSorts.forge(p, id - RoueSorts.FORGE) : a.recette;
 		if (r == null) {
 			dire(p, TextFormatting.GRAY + "Cet emplacement est vide : lie un livre à l'autel.");
@@ -232,7 +232,7 @@ public final class SortsNecro {
 		LivingEntity cible = null;
 		double loin = Double.MAX_VALUE;
 		for (LivingEntity x : e.world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(avant, bout).grow(1.2),
-				x -> Ctx.ennemi(e.lanceur, x) || transmute && transmutable(x))) {
+				x -> Ctx.ennemi(e.lanceur, x) || transmute && Transmutation.transmutable(x))) {
 			AxisAlignedBB boite = x.getBoundingBox().grow(0.35);
 			if (!boite.contains(avant) && !boite.rayTrace(avant, bout).isPresent())
 				continue;
@@ -249,8 +249,16 @@ public final class SortsNecro {
 		SortNecroEntity.poser(e.lanceur, e.recette, SortNecroEntity.ECLAT, v, rayon, 14, null, Vector3d.ZERO);
 		son((ServerWorld) e.world, v, SoundEvents.PARTICLE_SOUL_ESCAPE, 1.5F, 0.8F);
 		if (transmute) {
-			if (cible != null)
-				transmuter(e.lanceur, cible);
+			if (cible != null && Transmutation.transmutable(cible))
+				Transmutation.transmuter(e.lanceur, cible);
+			else if (cible != null)
+				Ctx.blesser(e.lanceur, cible, 8);
+			else if (Transmutation.vague(e.lanceur, mur.getPos()) == 0) {
+				// rien à changer ici : le mana revient
+				if (!e.lanceur.abilities.isCreativeMode)
+					MananecromancienProcedure.ajouter(e.lanceur, ANCIENS.get(17).mana);
+				dire(e.lanceur, TextFormatting.GRAY + "Rien à transmuter ici : ton mana revient. La liste est dans le guide des crafts (touche K).");
+			}
 		} else {
 			if (cible != null)
 				frapper(e.lanceur, e.recette, cible, 1F);
@@ -415,28 +423,6 @@ public final class SortsNecro {
 		son(w, v, SoundEvents.ENTITY_EVOKER_CAST_SPELL, 1F, 0.6F);
 	}
 
-	// ================================================================ transmutation (ancien livre)
-
-	private static boolean transmutable(LivingEntity x) {
-		if (x instanceof TameableEntity && ((TameableEntity) x).isTamed() || x instanceof HorseEntity && ((HorseEntity) x).isTame())
-			return false;
-		return x.isAlive() && (x instanceof HorseEntity || x instanceof VillagerEntity || x instanceof WolfEntity);
-	}
-
-	private static void transmuter(ServerPlayerEntity p, LivingEntity x) {
-		if (!transmutable(x)) {
-			Ctx.blesser(p, x, 8);
-			return;
-		}
-		Map<String, Object> d = new HashMap<>();
-		d.put("world", x.world);
-		d.put("x", x.getPosX());
-		d.put("y", x.getPosY());
-		d.put("z", x.getPosZ());
-		d.put("entity", x);
-		LivresorttransmutationdistanceLorsqueLeProjectileToucheUnBlocProcedure.executeProcedure(d);
-	}
-
 	// ================================================================ la relève : squelettes temporaires
 
 	private static void lever(ServerPlayerEntity p, Vector3d v, Recette r) {
@@ -559,16 +545,16 @@ public final class SortsNecro {
 		return !x.isNonBoss() || LemopeBossIA.estBoss(x);
 	}
 
-	private static List<LivingEntity> ennemis(ServerPlayerEntity p, Vector3d c, double r) {
+	static List<LivingEntity> ennemis(ServerPlayerEntity p, Vector3d c, double r) {
 		return p.world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(c, c).grow(r),
 				x -> Ctx.ennemi(p, x) && x.getBoundingBox().getCenter().squareDistanceTo(c) <= (r + x.getWidth() / 2) * (r + x.getWidth() / 2));
 	}
 
-	private static void son(ServerWorld w, Vector3d v, SoundEvent s, float volume, float ton) {
+	static void son(ServerWorld w, Vector3d v, SoundEvent s, float volume, float ton) {
 		w.playSound(null, v.x, v.y, v.z, s, SoundCategory.PLAYERS, volume, ton);
 	}
 
-	private static void dire(PlayerEntity p, String texte) {
+	static void dire(PlayerEntity p, String texte) {
 		p.sendStatusMessage(new StringTextComponent(texte), true);
 	}
 }

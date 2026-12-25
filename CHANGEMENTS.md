@@ -2433,3 +2433,197 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   Spores, Elfes, Nains, Orient.
 - **Page 2** : Peuples sans biome (félins, grues, flamboyants, porcins, corbeaux), Vampires, Dragons, Créatures et chevaliers, Tous les boss,
   puis ce qui est commun à tout le mod : Aventure et coffres, Agriculture, Cuisine, Minerais, Magie.
+
+## Confort : pierre tombale, tri des coffres, portes doubles (24 décembre)
+
+- **Pierre tombale** : à la mort, une tombe se dresse sur place et garde les objets et l'expérience, sans limite de temps. Le nom, les
+  coordonnées et le jour sont gravés dessus. Au retour, le chat donne les coordonnées, le monde, la distance et la direction ; la
+  commande `/tombe` les redonne pour toutes les tombes encore debout.
+  - Clic droit sur sa tombe : chaque objet revient à sa place dans l'inventaire, armure comprise, puis la tombe s'efface. Ce qui ne tient
+    pas reste dedans. Seul son propriétaire peut l'ouvrir, et rien ne la casse en survie.
+  - Mort dans le vide ou dans la lave : la tombe va au dernier endroit où l'on a posé le pied. Dans l'eau ou en l'air, elle descend au sol.
+- **Bouton « Trier »** dans tous les coffres : coffres simples et doubles, tonneaux, coffre de l'Ender, boîtes de Shulker, wagonnets,
+  carrosses, coffre squelettique et sac du compagnon (dont la réserve reste à part), en plus des coffres du mod qui l'avaient déjà.
+- **Portes doubles** : ouvrir ou fermer un battant à la main fait suivre l'autre, pour toutes les portes en bois. Les portes en fer et
+  la redstone ne changent pas.
+
+## Minerais réservés à la dimension, portail au cuivre (24 décembre)
+
+- **Les minerais du mod quittent l'Overworld** : sang de terre, étain, argent, mithril et tous les autres ne se trouvent plus que dans
+  Arcanum Mortem, dans les mêmes quantités. Ambrefeu et soufre restent au Nether, aetherium dans l'End.
+- **Le cuivre reste aussi dans l'Overworld** : il faut en trouver avant d'entrer dans la dimension.
+- **Portail** : le cadre de 6 blocs d'ortie ne change pas, il s'ouvre avec un clic droit du **lingot de cuivre** (avant : sang de terre).
+  Les portails déjà ouverts marchent toujours.
+- **Cristal d'ombre** : seulement en minant dans la dimension, et environ 3 fois plus rare (1 pierre sur 400 au lieu de 120). Les cristaux
+  de nuée, de roche-mère et d'aube ne sortent plus non plus de la roche de l'Overworld. Les coffres et les créatures en donnent toujours.
+- Les morceaux de monde déjà visités gardent leurs minerais.
+
+## Vérification de tous les crafts (24 décembre)
+
+- **Bloc d'ortie** : 4 fibres au lieu de 9, et l'ortie sauvage donne maintenant 1 ou 2 feuilles en plus de la graine (avant, seulement la
+  graine : il fallait des heures de culture). 3 feuilles = 3 fibres, sans changement.
+- **Bois du mod** : les planches, dalles, barrières et bûches de cerisier, de cocotier et de bois mort noir n'étaient pas reconnues comme du
+  bois. Elles marchent maintenant partout où un craft demande du bois (moule à fromage, baratte, étagère, tiroirs, coffres, outils, bâtons...).
+  Les anciennes recettes en double (outils et coffre en cocotier) sont donc retirées : celles de Minecraft suffisent.
+- **Livre de recettes** de l'établi (le petit livre vert) : tous les crafts du mod y sont, dès la connexion. Avant, aucun n'y était.
+- **Craft perdu retrouvé** : pousse de palmier (noix de coco ouverte + pousse de chêne). **Nouveau** : pousse du grand cerisier (feuilles de
+  cerisier prises aux cisailles + pousse de chêne).
+- **Crème** : elle sert enfin. Morilles à la crème (crème au lieu du lait), coupe de glace et religieuse (crème ou lait), beurre (1 crème).
+  Pizza et croque-monsieur acceptent un fromage à la place du lait.
+- **Crafts qui se gênaient** (un seul des deux marchait) : dalle de neige (3 blocs de neige, un au-dessus de l'autre), pierre de Sombreos
+  compacte (4 pierres de Sombreos), sucre (2 betteraves sucrières donnent 4 sucres ; 1 seule donne des graines).
+- **Dalle de Sombreos** : 6 par craft au lieu de 1. **Roue et lanterne en bois** : toutes les bûches, pas seulement le chêne.
+- **Ancien alambic** : il accepte les mêmes sources de chaleur que les autres machines (feu, feu de camp allumé, lave, magma, four allumé).
+  Le guide montrait la mauvaise recette du saké (c'est du riz, pas la graine).
+- **Camembert** : le raccourci de l'établi (2 seaux de lait + champignon) est retiré. Il se fait comme les autres fromages : fromage frais +
+  moisissure blanche, puis 3 jours en cave sur l'étagère d'affinage.
+- Nouvel outil : `python3 outils/verifier_crafts.py` contrôle toutes les recettes d'un coup.
+
+## Bestiaire à découvrir, livre de la guilde et guide allégé (24 décembre)
+
+- **Bestiaire** (livre + cuir + plume) : 290 fiches, rangées en peuples, bêtes, morts et légendes. Au début, chaque créature n'est qu'une
+  ombre « ? ? ? » avec l'endroit où la chercher. Regarde-la d'assez près, parle-lui ou affronte-la : sa fiche se remplit (portrait, vie,
+  attaque, armure, points faibles, nourriture, butin) et une annonce s'affiche en haut à droite.
+- La découverte marche **même sans le livre sur soi**, se garde après la mort, et chaque joueur a la sienne. La fiche compte aussi tes victoires
+  (celles de tes bêtes apprivoisées comptent pour toi).
+- Les créatures déguisées (mimique, hippo des sables, cadeau piégé) ne se dévoilent qu'une fois le piège déclenché.
+- Environ 100 créatures n'avaient aucune page : fennecs, kobolds, nains, elfes, félins, grues, flamboyants, porcins, dragons, serpents...
+  Les peuples qui n'apparaissent pas encore tout seuls restent cachés, et ne comptent pas dans le total, tant que tu n'en as pas croisé un.
+- **Livre de la guilde** (livre + papier + lingot de cuivre) : la Grande Guilde, ses quêtes, ses rangs, ta cité.
+- **Guide de Lemope allégé** : plus de fiches de créatures ni de recettes de cuisine en double. Nouveau chapitre « Les livres à fabriquer »,
+  qui recommande les autres livres, et « Les peuples du monde », qui dit en quelques pages qui vit où. Les coffres et tiroirs ont leur chapitre.
+- Pour les essais : `/bestiaire tout` remplit tout, `/bestiaire vider` recommence à zéro.
+
+## Guide des crafts intégré (24 décembre)
+
+- **Touche K** : un guide qui montre tous les objets, avec une recherche et des rayons (un par onglet du menu créatif, les machines, et
+  « Faisable avec mon sac »). Il s'ouvre aussi avec le petit bouton de l'inventaire, de l'établi et des machines du mod.
+- **Sur un objet survolé** dans un inventaire : **R** montre comment l'obtenir, **U** à quoi il sert.
+- « Obtenir » : crafts, fours, toutes les machines du mod, cultures, croisements, marchands, butins (avec la chance), coffres, quêtes, et un
+  conseil pour ce qui ne se fabrique pas. « Utiliser » : tous les crafts où il entre.
+- **Bouton « Placer »** : depuis l'établi ou l'inventaire, il range les ingrédients dans la grille.
+- Un mode d'emploi en images pour chaque machine, et 8 petits tutos (portail, fromage, bière, potion, abeilles, runes...).
+
+## Veilleuse de cuivre : une cave sans monstres (24 décembre)
+
+- **Nouveau bloc, la veilleuse de cuivre** : une lanterne de cuivre entourée de 4 feuilles d'ortie. Aucun monstre n'apparaît tout seul à
+  16 blocs autour (dessus et dessous compris). Se pose ou se suspend ; pour une grande cave, en mettre plusieurs.
+- **Faible lumière (5)** : les champignons (12 au plus) et le fromage (7 au plus) s'y plaisent.
+- Les cages à monstres marchent toujours, et un monstre né plus loin peut entrer à pied : garder une porte.
+- La pierre runique de garde (24 blocs) suit la même règle qu'avant. En solo, ses zones ne restent plus en mémoire en changeant de monde.
+- **Guide de cuisine** : page « Une cave sans monstres », et la lumière exacte pour affiner le fromage (7 ou moins, sinon deux fois plus lent).
+
+## Épée et outils de givrelithe (24 décembre)
+
+- **Épée, hache, pioche, pelle et houe de givrelithe** : nouveaux modèles en acier sombre, argent et glace, avec une lueur qui se voit la nuit.
+  Dégâts, solidité, pouvoirs et recettes ne changent pas.
+- Elles ont enfin un nom français (« Épée de givrelithe » au lieu de « Givrelithethinks Sword »).
+- Les anciens modèles restent dans le mod pour comparer : `/give @p lemopemodv2:givrelithethinks_sword{CustomModelData:1}`.
+- **Minerai et cristal de givrelithe** redessinés : des prismes de glace pris dans la pierre, et un prisme taillé avec la veine lumineuse de l'épée.
+
+## Étain dans l'Overworld et refonte du bronze (24 décembre)
+
+- **L'étain revient dans l'Overworld**, à côté du cuivre, et reste dans la dimension. Le bronze se fait donc de nouveau avant le portail.
+- **Refonte** : un outil, une arme ou une pièce d'armure en bronze, même usé, donne 1 **pépite de bronze** au four ou au haut fourneau
+  (comme le fer de Minecraft). 9 pépites = 1 lingot. L'armure de dame de cuivre rend 1 lingot de cuivre.
+
+## Tortues : villages vivants, nouvelles quêtes et lotus (25 décembre)
+
+- **Plus de blocage** : quand un habitant d'un village tortue meurt, un autre arrive (un toutes les 5 minutes environ, la Reine d'abord), aussi dans
+  les mondes déjà commencés. Une quête de tortue n'est plus perdue si son donneur meurt : une autre tortue du même métier la termine.
+- **La Reine** ne peut plus être achevée par un monstre, seulement par un joueur. Les tortues se soignent seules hors combat.
+- **Les tortues rentrent chez elles** : elles ne partent plus se promener dans la Valse Macabre.
+- **Trois nouveaux habitants** : la jardinière, la chamane et la bergère.
+- **21 nouvelles quêtes**, dont 12 qui reviennent. Les dialogues parlent de la plaine en fleurs, plus de plage. La Reine demande des Tribulons au lieu
+  des Glacies ; les Glacies ne viennent que bien plus tard, après la Valse Macabre.
+- **Dague des tortues** : les sacrifices sont gardés après la mort. À 100, elle devient toujours La Reine des Os.
+- **Fleurs** : la poudre d'os fait pousser une fleur identique à côté ; sur l'herbe du Sanctuaire, des fleurs au hasard. Le lotus s'étend seul près de l'eau.
+- **Lotus** : nouveau modèle en 3D et nouvelle icône. Il coûte 25 pièces chez la Reine (4 avant). **Salade** acceptée en offrande (2 points).
+- **Dromaxe** apprivoisé et sellé chez la Reine : 6 pièces de la Reine, rang Gardien.
+
+## Monstres, raids et boss : retour de la grande partie en survie (25 décembre)
+
+- **Sanctuaire Verdoyant (tortues)** : plus de trolls, de griffons, de bûcheron, de serpents à plumes, de grandes plantes carnivores, ni d'autres
+  dragons que le Dragon Fleur, qui n'attaque que si on le frappe.
+- **Valse Macabre** : plus de vampires (ils restent au Lac de la Désolation et à Froidhiver). Les tortues en ont peur : elles n'y entrent plus et
+  celles qui s'y trouvent rentrent chez elles (`tortue/PeurValse.java`).
+- **Raid des corbeaux** : annoncé 15 secondes avant, avec un décompte. Sous un toit à la fin du décompte, on y échappe. Aucun raid avant d'avoir porté
+  une armure meilleure que le fer (la Plume d'augure marche toujours).
+- **Reine des papillons** : zone de touche de 2,6 × 2,2 blocs, à la hauteur de son corps (avant 1,5 × 1, sous elle). En fureur, son coup passait de 12 à
+  36 : il passe maintenant à 16. Même correction pour les autres boss réglés dans `Puissance.java`.
+- **Chompchomp et Arachnobulbe** : portée de 1,5 bloc au lieu de 2.
+- **Igrogne** 25 → 140 PV et coup de 9, **Beezdardar** 30 → 110 PV et coup de 8, un peu plus rares.
+- **Grand Yéti** 1500 → 1200 PV, coup 26 → 22. **Matriarche** 1300 → 900 PV, coup 22 → 17, venin moins fort.
+- **Butins** : Igrogne (croc, cuir, bœuf), Beezdardar (dard, rayon de miel, slime), Reine des papillons (2 ou 3 ailes à chaque fois, os sanctifié à la place
+  de la givrelithe, plus de pièces d'armure toutes faites). Squelettes de la Valse et mage : os, os sanctifié, sangtère, pièces de l'Empereur, expérience.
+- **Noyaux d'aptitude** : un seul par boss, et une fois sur quatre pour le mage et la Reine des papillons.
+- **Armure papillon** (choix du propriétaire) : le vol illimité reste, mais elle ne protège presque plus (10 points au lieu de 18, sans robustesse) et
+  l'armure complète retire 3 cœurs. Faite pour explorer et construire, plus pour les boss.
+- **Crafts** : l'armure papillon (13 ailes, et pour chaque pièce : croc, dard, fleur de lotus, racine de tige d'or) et l'**Aiguillon de Beezdardar**, une épée qui empoisonne.
+  Icônes : `outils/butins_sanctuaire/fabriquer.py`.
+
+## Nécromancie : transmutation, Fleur de la mort, Reine des Os et bâton
+- **Sort de transmutation** : il ne faisait rien sur les blocs, sauf accroupi et tout près. Maintenant, sur un bloc, une vague change tout à 2 blocs (300 mana, rendu si rien ne change). Accroupi, il change le bloc visé (40 mana, pris seulement si le bloc change). Nouveaux blocs : planches, escaliers, dalles, barreaux, terre. Le cheval et le loup transmutés t'appartiennent ; les zombies deviennent des squelettes paisibles.
+- **Fleur de la mort** : nouveau modèle en volume. Elle noircit toute seule les 8 blocs autour, un toutes les 2 secondes. Une mort à 4 blocs noircit tout d'un coup et laisse du sang de terre 1 fois sur 6 (avant 1 sur 10). Elle a maintenant un craft.
+- **Liste des transformations** dans le guide des crafts (touche K) : « Fleur de la mort » et « Sort de transmutation ».
+- **Sombreos** : 8 blocs par cendre d'os au lieu d'un ; 8 bois mort noir par os sanctifié, avec toutes les bûches de l'Overworld.
+- **Reine des Os** : son clic droit lance une vague de pics d'os qui soigne le joueur.
+- **Necro Stone** : clic droit simple (plus besoin de s'accroupir), épargne tes alliés, rend 50 de mana par ennemi.
+- **Bâton nécromancien** : nouveau modèle et nouvelle texture.
+- **Boss** : un boss attiré à plus de 64 blocs de chez lui se téléportait d'un coup à la fin du combat. Il ne le fait plus si un joueur est à moins de 64 blocs.
+
+## Clé du portail, objets pratiques et lits de la dimension (25 décembre)
+
+- **Clé d'Arcanum** : elle remplace le lingot de cuivre pour ouvrir le portail. 3 blocs de cuivre, 4 lingots d'étain, 1 bloc de fer et 1 bloc d'os.
+  Clic droit sur n'importe quel bloc du cadre d'ortie ; un message dit ce qui manque. Elle ne s'use pas. Les portails déjà ouverts restent ouverts.
+- **Corde de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
+- **Poseur de torches** (ortie + cuivre + torche) : en marche dans le sac, il éclaire tout seul sous terre. Il range jusqu'à 512 torches.
+- **Lits de laine verdoyante et d'Abominotouffe** : les seuls où dormir en Arcanum Mortem. Les lits ordinaires n'y servent plus à rien.
+- **Ancien alambic automatique** : il distille tout seul sur un feu, 10 secondes par objet, avec une barre d'avancement. Plus de bouton. Les
+  entonnoirs peuvent le remplir et le vider.
+- **Casque de laine verdoyante** : nouveau modèle (bonnet de laine fleurie, oreilles et cornes) au lieu du bloc blanc. Il se répare avec sa laine.
+- **Recettes** : selle (5 cuirs, 1 fil, 2 fers), argile (4 terres, 4 sables, 1 seau d'eau rendu = 4 blocs), bloc d'argile en 4 boules.
+- **Chair putréfiée** : au four, elle donne de la peau de lapin (4 = 1 cuir). Au séchoir, elle donnait déjà du cuir : c'est maintenant écrit.
+
+## Confort, suite : boussole de la tombe, recherche et tri, aliments mieux rangés (25 décembre)
+
+- **Boussole de la tombe** : une flèche, la distance et la hauteur mènent à la tombe la plus récente, tant qu'elle n'est pas vidée. Elle se
+  déplace ou se cache comme les autres (touche H). `/tombe oublier` l'éteint pour les tombes actuelles.
+- **Recherche dans les coffres** : on écrit un nom, tout ce qui ne correspond pas s'assombrit, dans le coffre et dans l'inventaire. Sans
+  accents ni majuscules. Pour tous les coffres de Minecraft et du mod.
+- **Trier l'inventaire du joueur** : « Trier ↓ » dans les coffres, « Trier » dans l'inventaire. La barre rapide ne bouge pas.
+- **Aliments** : tous les rassis d'une même sorte s'empilent ensemble (avant, chaque ancienne date gardait sa pile), et ce qu'on ramasse rejoint
+  tout de suite la pile du même moment. « Trier » réunit aussi les piles fraîches si cela libère une case : elles prennent alors la date de la plus
+  ancienne (3 jours de moins au pire).
+
+## Crash du maïs (25 décembre)
+- Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
+
+## Rappeler les seigneurs des morts (25 décembre)
+
+- **Trois offrandes** (Géant, Reine, Dragon squelette) : clic droit au sol, n'importe où à ciel ouvert, et le boss arrive après 5 secondes. Un seul de
+  chaque espèce à 128 blocs. Code : `invocation/Offrandes.java`, icônes : `outils/offrandes/fabriquer.py`.
+- **Géant squelette** : son arène a un autel qui demande 9 crânes de cristal, ce que rien n'expliquait, et seul l'Empereur les vendait. Ils se fabriquent
+  maintenant (4 sangtère et un crâne de squelette en donnent 3), le mage en laisse un, les chevaliers parfois (15 %), une page du bestiaire montre comment faire, et cliquer un crâne dit
+  combien il en manque.
+- **Dragon squelette** : il reste plus longtemps au sol (19 s au lieu de 13) et moins en l'air (11 s au lieu de 16). Sa vie et ses coups ne changent pas.
+
+## Givrelithe plus forte (25 décembre)
+
+- **Outils de givrelithe** : solidité 2 800 (la pioche en avait 1 164, la netherite en a 2 031). Ils creusent 2,5 fois plus vite les blocs de
+  Minecraft (pierre, fer, obsidienne...). Vitesse normale sur les blocs du mod, et 30 % de moins sur les minerais les plus durs
+  (adamantium, oricron). L'épée passe aussi à 2 800.
+- **Épée de givrelithe, clic droit** : le pic lancé est remplacé par une fracture. Une ligne de pics de glace jaillit du sol sur 10 blocs, blesse
+  et ralentit tous les monstres touchés, puis fond. Recharge de 5 secondes. Les animaux et les tortues paisibles ne sont pas touchés.
+- **Armure de givrelithe complète** : le cœur du yéti bat en permanence. Force, Résistance, 3 cœurs de plus, et plus jamais ralenti.
+- **Arbres** : quand un arbre tombe, la hache ne s'use que pour les bûches coupées à la main.
+- **Lame et lance d'Oricron** : les modèles d'origine reviennent, en attendant de nouveaux dessins.
+
+## De quoi battre le Dragon squelette (25 décembre)
+
+- **Arc d'os** : le Géant le laisse à chaque fois, avec des flèches. Plus fort qu'un arc ordinaire, et +30 % sur une créature en l'air.
+- **Talisman contre la flétrissure** : dans le sac, il arrête l'effet (souffle du dragon, crânes du mage...) et s'use, 80 fois.
+  Les deux sont dans `invocation/ArmesDesMorts.java`, icônes : `outils/offrandes/arc_talisman.py`.
+- **L'Empereur donne un conseil** quand on vient le voir (`invocation/ConseilsEmpereur.java`), dont la charge du dragon contre un mur.
+- **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
+- **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).

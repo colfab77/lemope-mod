@@ -1,0 +1,57 @@
+{
+  "titre": "Bêtes des déserts",
+  "couleur": "#D9A860",
+  "icone": "minecraft:sand",
+  "categorie": "betes",
+  "lieu": "les déserts",
+  "pages": [
+    {
+      "titre": "Bêtes des déserts",
+      "texte": "Sous le sable, quelque chose bouge toujours.",
+      "index": true
+    },
+    {
+      "titre": "Hippo des sables",
+      "texte": "Enfoui dans le sable, il ressemble à une petite ruine. Si elle a des yeux, recule.",
+      "mob": "hippodesable"
+    },
+    {
+      "titre": "Vautour",
+      "texte": [
+        "Il niche dans les déserts.",
+        "§lApprivoiser§r : de la chair putréfiée."
+      ],
+      "mob": "vautour"
+    },
+    {
+      "titre": "Nid de vautour",
+      "image": "lemopemodv2:textures/guide/nid_vautour.png",
+      "suite": true
+    },
+    {
+      "titre": "Scorpion géant",
+      "texte": "Viande pour l'apprivoiser. Sellé, il porte un coffre et deux cavaliers.",
+      "mob": "scorpion_fennec"
+    },
+    {
+      "titre": "Scarabée de bât",
+      "texte": "Lent mais très solide : les flèches ricochent. Il porte des charges énormes.",
+      "mob": "scarabee_bat"
+    },
+    {
+      "titre": "Gerboise de course",
+      "texte": "Elle sprinte et bondit très loin. Une fois sellée, une monture de messager.",
+      "mob": "gerboise_course"
+    },
+    {
+      "titre": "Lézard à collerette",
+      "texte": "Il siffle et ouvre sa collerette quand tu approches. Donne cuir et viande.",
+      "mob": "lezard_collerette"
+    },
+    {
+      "titre": "Ver des sables géant",
+      "texte": "Boss. Il file sous la dune, jaillit et replonge. Sous le sable, rien ne le blesse : frappe quand il sort !",
+      "mob": "ver_des_sables"
+    }
+  ]
+}

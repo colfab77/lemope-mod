@@ -17,41 +17,6 @@
       ]
     },
     {
-      "titre": "Père Noël",
-      "texte": "Carillon : onde de choc.\nPluie de cadeaux piégés.",
-      "mob": "noel_pere"
-    },
-    {
-      "titre": "Mère Noël",
-      "texte": "Étoile de givre : ralentit, et soigne les siens.",
-      "mob": "noel_mere"
-    },
-    {
-      "titre": "Père Fouettard",
-      "texte": "Son fouet de chaîne t'attrape de loin et te ramène.",
-      "mob": "noel_fouettard"
-    },
-    {
-      "titre": "Lutin garde",
-      "texte": "Hallebarde en sucre d'orge. Sa rondache pare de face.",
-      "mob": "noel_garde"
-    },
-    {
-      "titre": "Lutin artificier",
-      "texte": "Lance des cadeaux allumés.",
-      "mob": "noel_artificier"
-    },
-    {
-      "titre": "Lutin archer",
-      "texte": "Ses flèches de glace ralentissent.",
-      "mob": "noel_archer"
-    },
-    {
-      "titre": "Cadeau piégé",
-      "texte": "Un vrai cadeau ? Peut-être pas.\nDétruis-le avant qu'il explose.",
-      "mob": "noel_cadeau"
-    },
-    {
       "titre": "Le traîneau",
       "texte": "Grelot au sol : appelle le traîneau, 2 places.\nEspace : voler et monter.\nCtrl : descendre.\nUn coup : le ranger.",
       "objets": [

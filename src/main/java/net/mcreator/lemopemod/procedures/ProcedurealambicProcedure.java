@@ -3,24 +3,15 @@ package net.mcreator.lemopemod.procedures;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import net.minecraft.world.IWorld;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
-import net.minecraft.inventory.container.Slot;
-import net.minecraft.inventory.container.Container;
-import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.entity.Entity;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.Block;
+import net.minecraft.inventory.IInventory;
 
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
-import java.util.function.Supplier;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
 import java.nio.file.Path;
@@ -37,7 +28,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonArray;
 
 /**
- * L'ancien alambic (saké, soupes, potions) : bouton « Distiller » avec un feu dessous.
+ * L'ancien alambic (saké, soupes, potions). Il distille tout seul sur un feu (voir AlambicBlock) ; le bouton « Distiller » a disparu le 25 decembre.
  * Audit du 13 decembre : les 1 470 lignes generees par MCreator (une condition geante par recette) sont remplacees par
  * des recettes en JSON (data/lemopemodv2/alambic/recettes.json, plus config/lemope_alambic/*.json). Memes recettes,
  * memes bonus. Deux vieux bugs disparaissent : le cafe et l'essence de plantain ecrasaient ce qui etait deja dans la
@@ -125,37 +116,30 @@ public class ProcedurealambicProcedure {
 		return i == null || i == Items.AIR ? null : i;
 	}
 
-	public static void executeProcedure(Map<String, Object> dependencies) {
-		IWorld world = (IWorld) dependencies.get("world");
-		Entity entity = (Entity) dependencies.get("entity");
-		Object ox = dependencies.get("x"), oy = dependencies.get("y"), oz = dependencies.get("z");
-		if (world == null || !(entity instanceof ServerPlayerEntity) || ox == null || oy == null || oz == null)
-			return;
-		BlockPos pos = new BlockPos(((Number) ox).doubleValue(), ((Number) oy).doubleValue(), ((Number) oz).doubleValue());
-		Block feu = world.getBlockState(pos.down()).getBlock();
-		if (feu != Blocks.FIRE && feu != Blocks.CAMPFIRE)
-			return;
-		Container c = ((ServerPlayerEntity) entity).openContainer;
-		if (!(c instanceof Supplier) || !(((Supplier<?>) c).get() instanceof Map))
-			return;
-		Map<?, ?> cases = (Map<?, ?>) ((Supplier<?>) c).get();
-		Slot ing = net.mcreator.lemopemod.SlotSur.get(cases, 0), cont = net.mcreator.lemopemod.SlotSur.get(cases, 1);
-		Slot sortie = net.mcreator.lemopemod.SlotSur.get(cases, 2), sortie2 = net.mcreator.lemopemod.SlotSur.get(cases, 3);
-		for (Recette r : recettes()) {
-			if (!r.accepte(ing.getStack(), cont.getStack()) || !place(sortie.getStack(), r.resultat, 1))
-				continue;
-			int bonus = r.bonus == null ? 0 : r.bonusMin + ThreadLocalRandom.current().nextInt(Math.max(1, r.bonusMax - r.bonusMin + 1));
-			if (bonus > 0 && !place(sortie2.getStack(), r.bonus, bonus))
-				bonus = 0; // la case du bonus est pleine ou prise : on distille quand meme, sans bonus
-			ing.decrStackSize(1);
-			if (r.contenant != null)
-				cont.decrStackSize(1);
-			ajouter(sortie, r.resultat, 1);
-			if (bonus > 0)
-				ajouter(sortie2, r.bonus, bonus);
-			c.detectAndSendChanges();
-			return;
-		}
+	/** L'objet est-il l'ingredient (ou le contenant) d'au moins une recette ? */
+	public static boolean utile(ItemStack s, boolean contenant) {
+		for (Recette r : recettes())
+			if (contenant ? r.contenant != null && r.contenant == s.getItem() : r.ingredients.contains(s.getItem()))
+				return true;
+		return false;
+	}
+
+	/** La recette que l'alambic peut faire maintenant (il y a de la place pour le resultat), ou null. Cases : ingredient, contenant, resultat, bonus. */
+	public static Recette prete(IInventory inv) {
+		for (Recette r : recettes())
+			if (r.accepte(inv.getStackInSlot(0), inv.getStackInSlot(1)) && place(inv.getStackInSlot(2), r.resultat, 1))
+				return r;
+		return null;
+	}
+
+	public static void distiller(IInventory inv, Recette r) {
+		inv.decrStackSize(0, 1);
+		if (r.contenant != null)
+			inv.decrStackSize(1, 1);
+		ajouter(inv, 2, r.resultat, 1);
+		int bonus = r.bonus == null ? 0 : r.bonusMin + ThreadLocalRandom.current().nextInt(Math.max(1, r.bonusMax - r.bonusMin + 1));
+		if (bonus > 0 && place(inv.getStackInSlot(3), r.bonus, bonus)) // case du bonus pleine ou prise : on distille quand meme, sans bonus
+			ajouter(inv, 3, r.bonus, bonus);
 	}
 
 	/** La case peut-elle recevoir n objets de ce type ? */
@@ -163,13 +147,8 @@ public class ProcedurealambicProcedure {
 		return dans.isEmpty() || dans.getItem() == i && dans.getCount() + n <= dans.getMaxStackSize();
 	}
 
-	private static void ajouter(Slot s, Item i, int n) {
-		ItemStack st = s.getStack();
-		if (st.isEmpty())
-			s.putStack(new ItemStack(i, n));
-		else {
-			st.grow(n);
-			s.putStack(st);
-		}
+	private static void ajouter(IInventory inv, int case_, Item i, int n) {
+		ItemStack s = inv.getStackInSlot(case_);
+		inv.setInventorySlotContents(case_, new ItemStack(i, s.getCount() + n));
 	}
 }

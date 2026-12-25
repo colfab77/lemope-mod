@@ -1,0 +1,44 @@
+{
+  "titre": "Les Flamboyants",
+  "couleur": "#D8481E",
+  "icone": "icone_flamboyants",
+  "categorie": "peuples",
+  "cache": true,
+  "pages": [
+    {
+      "titre": "Les Flamboyants",
+      "texte": "Une troupe d'oiseaux de feu qui danse. Ils ne craignent pas le feu. Frapper l'un d'eux met toute la troupe contre toi.",
+      "index": true
+    },
+    {
+      "titre": "Danseuse de Braise",
+      "texte": "Elle tourne sur elle-même : ses éventails à lames touchent tout autour.",
+      "mob": "flamboyant_danseuse"
+    },
+    {
+      "titre": "Duelliste Coq-de-Roche",
+      "texte": "À la rapière, il se fend : gros dégâts, et il te repousse.",
+      "mob": "flamboyant_duelliste"
+    },
+    {
+      "titre": "Ménestrel aux Six Brins",
+      "texte": "Sa musique rend la troupe plus forte, et t'étourdit.",
+      "mob": "flamboyant_musicien"
+    },
+    {
+      "titre": "Voltigeuse aux Rubans",
+      "texte": "Ses rubans de feu t'enflamment.",
+      "mob": "flamboyant_voltigeuse"
+    },
+    {
+      "titre": "Charmeuse Masquée",
+      "texte": "Pétales de feu, et un charme qui ralentit et aveugle.",
+      "mob": "flamboyant_charmeuse"
+    },
+    {
+      "titre": "La Diva Écarlate",
+      "texte": "La cheffe. Un coup sur trois : un cercle de flammes autour d'elle.",
+      "mob": "flamboyant_diva"
+    }
+  ]
+}

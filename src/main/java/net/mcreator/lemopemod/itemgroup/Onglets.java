@@ -37,7 +37,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// blocs et decoration
 			"cocotier_log cocotier_wood cocotier_planks cocotier_stairs cocotier_slab cocotier_fence cocotier_fence_gate cocotier_*", //
 			"poussepalmier sabledecorail cobblestonecircle cobblestoneflowers cobblestonetree blocdefibredenoixdecoco blockortie", //
-			"laineverdoyante", //
+			"laineverdoyante lit_verdoyant", //
 			"lantern lanternbois vasepetitsanstortue vasetortuepetit poterietributtortuereine statuewarriortortue_* tambourtortue", //
 			"tabletteanciennedestortues supportatabletteancienne tabletteanciennetortueavecsupport rochemedical* alambic", //
 			// fleurs
@@ -52,10 +52,11 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"brochettedesaumon soupeortie soupedepicenlie saladesalade saladedeplantain saladepicenlie caffetdepicenlie noixdecocoboisson", //
 			"medicamentalamenthe essencedeplantain potiondefleurdelune potiondefleursdeloublie", //
 			// equipement et monnaie
-			"daguetortue batonpapillon batonpapillonnier armurepapillon_* sacochepapillon chapeau*_helmet casque_laine_verdoyante_helmet", //
+			"daguetortue aiguillon_beezdardar dard_beezdardar croc_igrogne aile_reine_papillon batonpapillon batonpapillonnier armurepapillon_* sacochepapillon chapeau*_helmet casque_laine_verdoyante_helmet", //
 			"piecetortue piecedelareinetortue");
 	/** La Valse Macabre : squelettes, sangtere, Sombreos et necromancie. */
 	public static final Onglet VALSE = new Onglet("lemope_valse", "tetededragonsquelettique", //
+			"arc_os talisman_fletrissure offrande_geant offrande_reine offrande_dragon", //
 			// creatures
 			"empereurdessquelettespassif_spawn_egg reinedessquelettes_spawn_egg geantsquelette_spawn_egg trexsquelettique_spawn_egg", //
 			"dragonsquelette_spawn_egg minisquelette* squelette* magesqueletique_spawn_egg vagabonsquelette_spawn_egg", //
@@ -114,7 +115,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"givrelithethinks_hoe givrelithearmure_armor_* pic_de_glace_lancer_distance_1", //
 			// blocs
 			"snowstairs snowslab brique_de_neige* neigepoudreuse neigegele icebrick icestairs iceslab packedicestairs packediceslab", //
-			"glace_ancienne* picdeglace fourrure_yeti* laineabominotouffe buche_sapin_neige bois_sapin_neige fleuredegivre");
+			"glace_ancienne* picdeglace fourrure_yeti* laineabominotouffe lit_abominotouffe buche_sapin_neige bois_sapin_neige fleuredegivre");
 	/** Les Terres de Secheresse. */
 	public static final Onglet RATS = new Onglet("lemope_rats", "icone_rats", //
 			"rat_* raton_de_monte vautour_guerre_spawn_egg oeuf_vautour_guerre grand_vautour_spawn_egg oeuf_grand_vautour guano_rat", //
@@ -213,7 +214,8 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 		}
 	};
 	public static final Onglet AVENTURE = new Onglet("lemope_aventure", "guide_lemope", //
-			"guide_lemope livre_cuisine herbier masque_clairvoyance carte_aventurier tableau_quetes hotel_de_ville", //
+			"cle_arcanum corde_remontee poseur_torches", //
+			"guide_lemope livre_bestiaire livre_cuisine livre_guilde herbier masque_clairvoyance carte_aventurier tableau_quetes hotel_de_ville", //
 			"maitresse_guilde_spawn_egg veloria_spawn_egg piece_cuivre piece_argent piece_or piece_mithril orbe_des_liens", //
 			"orbe_des_liens_pleine sac_des_liens", //
 			// rangement
@@ -258,9 +260,9 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"elixir_* gouttes_belladone philtre_vie");
 	public static final Onglet MINERAIS = new Onglet("lemope_minerais", "lingot_mithril", //
 			"cuivreblock minerai_* *_brut saphir sombrelite soufre pyrocharbon ambrefeu aetherium", //
-			"coopperingot lingot_bronze lingot_* bloc_etain bloc_argent bloc_platine bloc_mithril bloc_orichalque bloc_oricron bloc_* blockdecuivre", //
+			"coopperingot lingot_bronze pepite_bronze lingot_* bloc_etain bloc_argent bloc_platine bloc_mithril bloc_orichalque bloc_oricron bloc_* blockdecuivre", //
 			"epee_bronze pioche_bronze hache_bronze pelle_bronze houe_bronze casque_bronze plastron_bronze jambieres_bronze bottes_bronze", //
-			"cuivre_taille* gouttiere_cuivre lanterne_cuivre cloche_cuivre paratonnerre");
+			"cuivre_taille* gouttiere_cuivre lanterne_cuivre veilleuse_cuivre cloche_cuivre paratonnerre");
 	public static final Onglet MAGIE = new Onglet("lemope_magie", "grimoire_arcanes", //
 			"grimoire_arcanes grimoire_feu grimoire_eau grimoire_terre grimoire_air grimoire_glace grimoire_foudre grimoire_plante grimoire_lumiere grimoire_obscur", //
 			"parchemin_ancien_* parchemin_* page_legendaire cristal_* essence_*", //

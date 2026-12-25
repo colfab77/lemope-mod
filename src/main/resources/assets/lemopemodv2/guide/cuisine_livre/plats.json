@@ -105,7 +105,8 @@
         "camenbert",
         "sandwitch",
         "poulet",
-        "brochettedesaumon"
+        "brochettedesaumon",
+        "bierre"
       ]
     },
     {
@@ -223,6 +224,26 @@
         "saladedeplantain",
         "rizbolle"
       ]
+    },
+    {
+      "titre": "Soupe d'ortie",
+      "craft": "soupeortie"
+    },
+    {
+      "titre": "Brochette de saumon",
+      "craft": "brochettedesaumon"
+    },
+    {
+      "titre": "Salade",
+      "craft": "saladesalade",
+      "ancres": [
+        "saladeseed",
+        "salade"
+      ]
+    },
+    {
+      "titre": "Soupe de picenlit",
+      "craft": "soupedepicenlie"
     },
     {
       "titre": "Salade de pissenlit",

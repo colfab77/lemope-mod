@@ -1,0 +1,97 @@
+{
+  "titre": "Dragons sauvages",
+  "couleur": "#B03A2E",
+  "icone": "oeuf_dragon_terre",
+  "categorie": "legendes",
+  "lieu": "les terres d'Arcanum Mortem",
+  "pages": [
+    {
+      "titre": "Dragons sauvages",
+      "texte": "Très rares. Nourris-les pour les apprivoiser : un autre objet en main, ils disent quoi. Vaincus, ils laissent leur œuf.",
+      "index": true
+    },
+    {
+      "titre": "Dragon de Terre",
+      "texte": [
+        "Il retombe et soulève la terre devant lui. Mange des minerais.",
+        "§lPioche en main§r : il creuse.",
+        "§lV§r : peau de pierre."
+      ],
+      "mob": "dragon_terre",
+      "lieu": "les Terres de Sécheresse et les cratères"
+    },
+    {
+      "titre": "Dragon de Lumière",
+      "texte": [
+        "Son rayon de soleil est terrible pour les morts-vivants. Mange pommes et carottes dorées.",
+        "§lV§r : aube, soigne les alliés."
+      ],
+      "mob": "dragon_lumiere",
+      "lieu": "le royaume du Dieu Dragon"
+    },
+    {
+      "titre": "Dragon Fleur",
+      "texte": [
+        "Pollen toxique, et pétales qui soignent ses amis. Il vole lentement. Mange miel, baies, fleurs.",
+        "§lV§r : fait pousser les cultures."
+      ],
+      "mob": "dragon_fleur",
+      "lieu": "la forêt de pétales et le Sanctuaire"
+    },
+    {
+      "titre": "Tarasque",
+      "texte": [
+        "Elle attaque ceux qui approchent, sauf si tu tiens sa nourriture : viande, poisson, pain.",
+        "§lV§r : carapace, blesse qui la frappe."
+      ],
+      "mob": "tarasque",
+      "lieu": "le Lac de la Désolation et les cratères",
+      "boite": 50
+    },
+    {
+      "titre": "Petit Dragon Nocturne",
+      "texte": [
+        "Il dort le jour. Son souffle d'étoiles aveugle. Mange lapin, baies, chorus.",
+        "§lV§r : vous disparaissez tous les deux."
+      ],
+      "mob": "dragon_nuit",
+      "lieu": "les bambous et le Lac de la Désolation, la nuit"
+    },
+    {
+      "titre": "Dragon Long d'Orient",
+      "texte": [
+        "Il nage dans le ciel. Jet d'eau et de foudre. Mange poissons, prismarine, lapis.",
+        "§lV§r : appelle ou chasse la pluie."
+      ],
+      "mob": "dragon_long",
+      "lieu": "le royaume du Dieu Dragon et les bambous"
+    },
+    {
+      "titre": "Petit Dragon Lent",
+      "texte": "Il ne vole pas, mais sellé il porte 27 cases (V, ou accroupi + clic). Mange foin, pain, légumes.",
+      "mob": "dragon_lent",
+      "lieu": "les Terres de Sécheresse, la forêt de pétales"
+    },
+    {
+      "titre": "Phénix",
+      "texte": [
+        "Toujours en vol. Il renaît de ses cendres une fois par jour. Mange blaze, crème de magma.",
+        "§lV§r : ses larmes soignent."
+      ],
+      "mob": "phenix",
+      "lieu": "les cratères et le Désert de Braises Blanches"
+    },
+    {
+      "titre": "Dragonnet d'épaule",
+      "texte": "Clic main vide : il saute sur ton épaule. V : il redescend. Il te défend et amortit tes chutes. Mange émeraude, gâteau, baies.",
+      "mob": "dragonnet",
+      "lieu": "la forêt de pétales, les bambous"
+    },
+    {
+      "titre": "Cocatrix",
+      "texte": "Son regard pétrifie, sa queue empoisonne. Un bon compagnon, sans selle. Mange graines et araignées.",
+      "mob": "cocatrix",
+      "lieu": "les Terres de Sécheresse et le Lac de la Désolation"
+    }
+  ]
+}

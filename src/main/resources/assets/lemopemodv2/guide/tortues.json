@@ -7,7 +7,7 @@
     {
       "titre": "Sanctuaire Verdoyant",
       "texte": [
-        "Une jungle chaude et luxuriante.",
+        "Une grande plaine chaude, couverte de fleurs.",
         "",
         "La vie y suit une loi simple : manger ou être mangé. Et au milieu de tout ça vit un peuple fier, les tortues."
       ],
@@ -25,56 +25,36 @@
       ]
     },
     {
-      "titre": "Mouton verdoyant",
-      "texte": "La proie favorite de l'Igrogne. Tonds-le pour sa laine d'herbe.",
-      "mob": "mouton_verdoyant"
-    },
-    {
-      "titre": "Igrogne",
-      "texte": "Le tigre du Sanctuaire, super-prédateur. Il chasse les moutons verdoyants. Ne lui tourne jamais le dos.",
-      "mob": "igrogne"
-    },
-    {
-      "titre": "Beezdardar",
-      "texte": "L'autre super-prédateur. Son dard ne pardonne pas.",
-      "mob": "beezdardar"
-    },
-    {
-      "titre": "ChompChomp",
-      "texte": "Un prédateur caché : rien que des mâchoires. Il attend sous les feuilles.",
-      "mob": "chompchomp"
-    },
-    {
-      "titre": "Arachnobulbe",
-      "texte": "Prédateur caché lui aussi. Il ressemble à une plante... jusqu'à ce qu'il bouge.",
-      "mob": "arachnobulbe"
-    },
-    {
-      "titre": "Petits habitants",
-      "texte": "Champi, Verdore et Toucan peuplent la jungle.",
-      "mob": "toucan"
-    },
-    {
-      "titre": "APZ, le familier",
-      "texte": [
-        "Le seul ami possible du Sanctuaire.",
-        "Voir le chapitre §9Compagnons§r pour l'apprivoiser."
-      ],
-      "mob": "apz"
-    },
-    {
       "titre": "La Tribu des Tortues",
       "texte": [
         "Au Sanctuaire Verdoyant vit un fier peuple.",
         "Gagne sa confiance et la Reine te sacrera héros."
-      ],
-      "mob": "tortuereine",
-      "taille": 0.9
+      ]
     },
     {
       "titre": "Leurs villages",
       "texte": "Palmiers, tambours, marché et labo.",
       "image": "lemopemodv2:textures/guide/village_tortue.png"
+    },
+    {
+      "titre": "Les habitants",
+      "texte": [
+        "Marchande, guerriers, jardinière, chamane, bergère, Géante et Reine : tous ont des quêtes.",
+        "",
+        "Un habitant est mort ? Un autre arrive au village en quelques minutes, si tu restes dans le coin. Ta quête n'est pas perdue."
+      ]
+    },
+    {
+      "titre": "Faire repousser les fleurs",
+      "texte": [
+        "Poudre d'os sur une fleur : une autre pareille pousse souvent à côté.",
+        "Sur l'herbe du Sanctuaire : des fleurs au hasard.",
+        "",
+        "Le lotus refuse la poudre d'os. Plante-le près de l'eau : il s'étend seul, lentement."
+      ],
+      "objets": [
+        "fleuredelotus"
+      ]
     },
     {
       "titre": "Le marché",
@@ -101,8 +81,7 @@
     },
     {
       "titre": "Tortue marchande",
-      "texte": "Donne-lui une pièce tortue : elle te rend graines, riz, cuivre ou fleurs.",
-      "mob": "tortuepethabile"
+      "texte": "Donne-lui une pièce tortue : elle te rend graines, riz, cuivre ou fleurs."
     },
     {
       "titre": "La Tablette ancienne",
@@ -115,6 +94,10 @@
       "ancres": [
         "supportatabletteancienne"
       ]
+    },
+    {
+      "titre": "Les petites offrandes",
+      "texte": "La salade marche aussi : 2 points pièce, soit 128 par pile. Une fleur rare vaut bien plus."
     },
     {
       "titre": "Tes rangs",
@@ -142,14 +125,8 @@
       ]
     },
     {
-      "titre": "Les guerriers",
-      "texte": "Ils gardent les villages. Attaque une tortue... et toute la tribu se retourne contre toi.",
-      "mob": "tortuewarrior_2passif"
-    },
-    {
-      "titre": "Tortue Géante",
-      "texte": "150 PV. Calme... tant qu'on ne la provoque pas.",
-      "mob": "tortuegeant"
+      "titre": "Un dromaxe de la Reine",
+      "texte": "Au rang de Gardien (5 000), la Reine te vend un dromaxe apprivoisé et sellé, contre 6 pièces de la Reine."
     },
     {
       "titre": "Artisanat tortue",
@@ -159,6 +136,17 @@
         "vasetortuepetit",
         "poterietributtortuereine",
         "lanternbois",
+        "daguetortue"
+      ]
+    },
+    {
+      "titre": "La dague des tortues",
+      "texte": [
+        "Une dague ridicule : elle ne coupe presque rien.",
+        "",
+        "Pourtant, les anciennes jurent qu'elle compte ses victimes, et qu'elle n'oublie jamais. Même si tu meurs. Cent, disent-elles tout bas..."
+      ],
+      "objets": [
         "daguetortue"
       ]
     },
@@ -180,16 +168,6 @@
         "rochemedicaldespeed",
         "rochemedicalresistanceaufeu"
       ]
-    },
-    {
-      "titre": "Tribulon",
-      "texte": "Les ennemis jurés des tortues. En abattre fait monter ta réputation. Frapper une tortue la fait baisser !",
-      "mob": "tribulon"
-    },
-    {
-      "titre": "Camp tribulon",
-      "texte": "Leurs camps se cachent près des villages.",
-      "image": "lemopemodv2:textures/guide/camp_tribulon.png"
     }
   ]
 }

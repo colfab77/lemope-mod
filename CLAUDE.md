@@ -7,6 +7,7 @@
 - Créé à l'origine avec MCreator, maintenant écrit directement en code (plus de MCreator).
 - **GeckoLib 3** (obligatoire) pour les mobs animés.
 - **Java 8** : pas de `var`, de `record`, de `switch` en flèche, de `List.of`, de blocs de texte `"""`.
+- **Ne jamais donner à un champ le nom d'un champ de la classe Minecraft dont on hérite** (exemple : `AGE` dans un bloc qui étend `CropsBlock`) : ça marche en test, mais dans le `.jar` publié les sous-classes lisent le champ de Minecraft, et le jeu plante.
 - Mappings `snapshot 20201028-1.16.3` (noms MCP).
 - Le propriétaire (colfab77) n'est pas développeur : lui répondre en **français simple**. Claude a l'autonomie pour corriger, développer et fusionner. Ne demander que pour la vision du jeu et les tests en jeu.
 
@@ -19,6 +20,7 @@
 - Économiser les minutes : ouvrir la PR seulement quand la série est prête (chaque push sur une PR relance la compilation). Lancer `test-serveur.yml` à la main sur la branche (même commande `dispatches`) seulement si le changement touche les boss, les entités ou le démarrage du serveur.
 - Après un push : attendre ces vérifications, lire les journaux en cas d'échec, corriger, puis fusionner.
 - Le guide en jeu se vérifie avec `python3 outils/verifier_guide.py`, depuis la racine.
+- Les recettes se vérifient avec `python3 outils/verifier_crafts.py` (objets inconnus, crafts qui se gênent, machines, guide), à lancer après tout ajout de craft. Un bois du mod doit être dans les étiquettes `minecraft:planks`, `logs_that_burn`, `wooden_slabs`...
 
 ## Où trouver quoi
 Code : `src/main/java/net/mcreator/lemopemod/`
@@ -30,16 +32,20 @@ Code : `src/main/java/net/mcreator/lemopemod/`
 - `gobelin/` : clan des gobelins, Forêt des Spores (biome) et camps construits par code (`CampGobelins.java`).
 - `feuille/` : peuple des feuilles et clan des champignons, leurs montures, Jardin des Géants (`JardinGeants.java`), cités et bastions (`Batisseur.java`). Modèles : `outils/feuilles/`.
 - `legendes/` et `serpent/` : dragons légendaires et grands serpents. **Avant de créer ou refaire un dragon, lire `outils/serpents/RECETTE.md`.**
+- `confort/` : pierre tombale (`Tombe.java`), bouton « Trier » (`Tri.java`, à réutiliser pour tout nouveau coffre), portes doubles. Captures : `-f 'inputs[sorts]=confort'`.
+- `pratique/` : clé du portail, corde de remontée, poseur de torches, lits de la dimension (`outils/pratique/fabriquer.py`). Captures : `-f 'inputs[sorts]=pratique'`.
 - `equilibre/` : puissance des boss et ordre des étapes (`Etape.java`, `Puissance.java`), barre de boss (`BarreBoss.java`, à utiliser au lieu de ServerBossInfo), masque de clairvoyance.
 - `nord/` : bêtes du Grand Nord et rendu commun des grandes bêtes épiques (`EpiqueRendu.java`, modèles dans `outils/epique/`).
 - À la racine : `Lemopemodv2Mod.java` (point d'entrée), `Lemopemodv2ModElements.java` (enregistrement des éléments, annotation `@Lemopemodv2ModElements.ModElement.Tag`), `Lemopemodv2ModVariables.java` (variables joueur et monde), `LemopeBoss*.java` (boss).
 - **Menu créatif** : tout le rangement est dans `itemgroup/Onglets.java` (20 onglets : un par biome avec son peuple, dans l'ordre du voyage, puis les onglets communs ; ce qui vient d'un biome va dans son onglet, blocs et équipement compris : choix du propriétaire, ne pas trier par type d'objet). Un nouvel objet s'y écrit par son identifiant, à sa place ; les nouveaux boss aussi dans `BOSS`. **Ne pas créer d'autre onglet** (`new ItemGroup`). Les anciens `XxxItemGroup.tab` ne sont que des raccourcis vers ces onglets. Vérifier avec `python3 outils/verifier_onglets.py`. Captures : `-f 'inputs[sorts]=creatif'`.
 - HUD (dessin par-dessus le jeu) : tout nouveau HUD se déclare dans `ui/client/HudPlace.java` et se dessine entre `HudPlace.debut(...)` et `HudPlace.fin(...)`, pour que le joueur puisse le déplacer (touche H).
 - Grands menus : `ui/client/Decor.java` (cadres, icônes, sceaux), `BoutonDecor` et `EcranCreature` (menu commun des créatures). Captures : essai visuel avec `-f 'inputs[sorts]=menus'` (grands menus) ou `=ecrans` (toutes les autres fenêtres).
-- Livres (`ui/client/Livre.java`, images de `outils/livres/fabriquer.py`) : guide, cuisine, grimoire. Captures : `-f 'inputs[sorts]=livres'`.
+- Livres (`ui/client/Livre.java`, images de `outils/livres/fabriquer.py`) : guide, cuisine, bestiaire, guilde, grimoire. Captures : `-f 'inputs[sorts]=livres'`.
   - **Nouveau sort** : à la fin de `magie/Sort.java`, avec son rang ; son icône dans `outils/livres/sorts.py` (sinon il prend le blason de l'élément).
   - **Nouvel élément** : à la fin de `magie/Element.java`, blason dans `outils/livres/sorts.py`, petite icône `screens/magie/<id>.png`, cercle `entities/magie/cercle_<id>.png`.
   - **Nouveau chapitre du guide** : un fichier `guide/<id>.json` avec sa `"categorie"`, et son nom dans `guide/livre.json` (où sont aussi les rubriques).
+  - **Nouveau mob** : sa fiche dans `guide/bestiaire/<peuple>.json` (pas dans le Guide de Lemope). `"mob"` (et `"aussi"` pour ses variantes), `"lieu"` pour l'indice, `"suite": true` pour une 2e page, `"cache": true` s'il n'apparaît pas encore tout seul. `verifier_guide.py` signale les mobs sans fiche. La découverte est dans `guide/Decouvertes.java`.
+- **Guide des crafts** (touche K, R et U) : `crafts/` (`Catalogue.java` lit les recettes et les tables des machines, `client/CraftsScreen.java` l'écran). Une recette de plus y apparaît toute seule. Nouvelle machine : une valeur dans `Lieu.java`, sa lecture dans `Catalogue.java`, son tuto dans `assets/lemopemodv2/crafts/tutos.json`. Objet qui ne se fabrique pas : une ligne dans `crafts/conseils.json`. Vérifier avec `python3 outils/verifier_conseils.py`. Captures : `-f 'inputs[sorts]=crafts'`.
 - Les moteurs de rendu GeckoLib s'appellent `…Rendu.java` (exemple : `rat/RatRendu.java`).
 
 Ressources : `src/main/resources/`

@@ -1,0 +1,64 @@
+{
+  "titre": "Les deux cours félines",
+  "couleur": "#6A5A78",
+  "icone": "icone_felines",
+  "categorie": "peuples",
+  "cache": true,
+  "pages": [
+    {
+      "titre": "Les deux cours félines",
+      "texte": "Onyx et Albâtre se détestent. Frapper l'un d'eux fâche toute sa cour, pas l'autre.",
+      "index": true
+    },
+    {
+      "titre": "Garde de Suie",
+      "texte": "Cour d'Onyx. Tigre noir armé d'un couperet.",
+      "mob": "felin_onyx_garde"
+    },
+    {
+      "titre": "Rôdeuse d'Onyx",
+      "texte": "Cour d'Onyx. Panthère noire à l'arbalète lourde.",
+      "mob": "felin_onyx_rodeuse"
+    },
+    {
+      "titre": "Augure des Cendres",
+      "texte": "Cour d'Onyx. Lynx noir au manteau de plumes, avec un encensoir de braises.",
+      "mob": "felin_onyx_augure"
+    },
+    {
+      "titre": "Lame du Serment",
+      "texte": "Cour d'Onyx. La reine de guerre et son épée à deux mains.",
+      "mob": "felin_onyx_chevalier"
+    },
+    {
+      "titre": "Le Roi-Sombre",
+      "texte": "Le maître d'Onyx, vieux lion noir à la couronne d'épines de fer.",
+      "mob": "felin_onyx_roi"
+    },
+    {
+      "titre": "Hallebardier",
+      "texte": "Cour d'Albâtre. Tigre blanc, hallebarde et écu.",
+      "mob": "felin_albatre_hallebardier"
+    },
+    {
+      "titre": "Archère de l'Aube",
+      "texte": "Cour d'Albâtre. Guépard blanc au grand arc.",
+      "mob": "felin_albatre_archere"
+    },
+    {
+      "titre": "Oracle de Givre",
+      "texte": "Cour d'Albâtre. Panthère des neiges. Elle soigne les siens.",
+      "mob": "felin_albatre_oracle"
+    },
+    {
+      "titre": "Paladin d'Albâtre",
+      "texte": "Cour d'Albâtre. Lion blanc en armure d'argent.",
+      "mob": "felin_albatre_paladin"
+    },
+    {
+      "titre": "La Reine-Pâle",
+      "texte": "La souveraine d'Albâtre, lionne blanche à l'auréole d'argent.",
+      "mob": "felin_albatre_reine"
+    }
+  ]
+}

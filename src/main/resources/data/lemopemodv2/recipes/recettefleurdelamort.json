@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SOS",
+    "OFO",
+    "SOS"
+  ],
+  "key": {
+    "S": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "O": {
+      "item": "lemopemodv2:ossanctifier"
+    },
+    "F": {
+      "tag": "minecraft:small_flowers"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:fleursdelamort",
+    "count": 1
+  }
+}

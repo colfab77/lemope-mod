@@ -1,0 +1,138 @@
+{
+  "titre": "Les seigneurs des morts",
+  "couleur": "#3E2A52",
+  "icone": "tetedragonsquellettecasque_helmet",
+  "categorie": "morts",
+  "lieu": "leurs arènes, en Arcanum Mortem",
+  "pages": [
+    {
+      "titre": "Les seigneurs des morts",
+      "texte": "Six seigneurs, à vaincre dans l'ordre. À mi-vie, chacun devient enragé et appelle des serviteurs.",
+      "index": true
+    },
+    {
+      "titre": "Boss 1 : le Géant",
+      "texte": "500 PV. Le sol tremble à chacun de ses pas.",
+      "mob": "geantsquelette"
+    },
+    {
+      "titre": "Réveiller le Géant",
+      "texte": "Dans son arène, pose 9 crânes de cristal sur l'autel : 8 autour, puis 1 sur le pilier du milieu. Clique ce dernier et recule.",
+      "objets": [
+        "cranedecrystalnecromancien"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Arène du Géant",
+      "image": "lemopemodv2:textures/guide/zone_boss_geant_squelette.png",
+      "butin": [
+        "arc_os",
+        "pierre_de_vie",
+        "livreminionsquelette_t_2"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Boss 2 : le Mage",
+      "texte": "150 PV. Il lance ses sorts de loin et te flétrit : fonce sur lui.",
+      "mob": "magesqueletique"
+    },
+    {
+      "titre": "Boss 3 : le T-Rex",
+      "texte": "650 PV. Une bête préhistorique ramenée d'entre les morts.",
+      "mob": "trexsquelettique"
+    },
+    {
+      "titre": "Butin du T-Rex",
+      "butin": [
+        "pierre_du_temps",
+        "livresortdetransmutationnecromancien",
+        "bouteildemananecromancien",
+        "sangtereitem"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Raptor squelettique",
+      "texte": "L'éclaireur du T-Rex. S'il te colle, il crie ta position à son maître.",
+      "mob": "raptorsquelettique"
+    },
+    {
+      "titre": "Boss 4 : la Reine",
+      "texte": "1000 PV, armure lourde. Ses coups sont terribles.",
+      "mob": "reinedessquelettes"
+    },
+    {
+      "titre": "Arène de la Reine",
+      "image": "lemopemodv2:textures/guide/zone_combat_reine_squelette.png",
+      "butin": [
+        "pierre_invisibilite",
+        "livrenecromancienepeesquelettique",
+        "amulettemananecromancien"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Boss 5 : le Dragon",
+      "texte": "900 PV, os jaunis et âmes rouges. Il vole, plonge, t'attrape et fait exploser le sol.",
+      "mob": "dragonsquelette"
+    },
+    {
+      "titre": "Vaincre le Dragon",
+      "texte": "Il gratte le sol, puis charge : devant un mur, il s'assomme et souffre moitié plus. En vol, sors l'arc d'os.",
+      "objets": [
+        "arc_os",
+        "talisman_fletrissure"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Repaire du Dragon",
+      "image": "lemopemodv2:textures/guide/zone_dragon_squelettique.png",
+      "butin": [
+        "pierre_de_teleportation",
+        "livrenecromanciedragonsquelettique",
+        "tetedragonsquellettecasque_helmet",
+        "oeufdragonroyal"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Dragon Squelette Royal",
+      "texte": "Il naît de l'œuf du Dragon Squelette. Le tien t'obéit au Bâton du Dompteur.",
+      "mob": "dragonsqueletteroyal",
+      "aussi": [
+        "dragonroyalmonture"
+      ]
+    },
+    {
+      "titre": "Boss final : l'Empereur",
+      "texte": "1024 PV. Le maître de la mort. Celui qui le vainc prend sa couronne.",
+      "mob": "empereurdessquelettes",
+      "aussi": [
+        "empereurdessquelettespassif"
+      ]
+    },
+    {
+      "titre": "Château de l'Empereur",
+      "image": "lemopemodv2:textures/guide/zone_chateau_empereur_squelettique.png",
+      "butin": [
+        "god_stone",
+        "livresortnecromancienarmuresquelettique",
+        "epeesquelettique_4"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Les rappeler",
+      "texte": "Une offrande rappelle un boss vaincu, partout à ciel ouvert. Pas près de ta maison !",
+      "objets": [
+        "offrande_geant",
+        "offrande_reine",
+        "offrande_dragon"
+      ],
+      "suite": true
+    }
+  ]
+}

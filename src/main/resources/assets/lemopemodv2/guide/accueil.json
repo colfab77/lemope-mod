@@ -30,6 +30,15 @@
       ]
     },
     {
+      "titre": "Les créatures",
+      "texte": [
+        "Ce livre ne parle plus des créatures : elles ont le leur, le §lBestiaire§r.",
+        "",
+        "Croise une bête, et sa page se remplit. Même sans le livre sur toi."
+      ],
+      "craft": "livre_bestiaire"
+    },
+    {
       "titre": "Ta légende",
       "texte": [
         "Au début tu n'es rien. Mais chaque boss vaincu te rend plus fort.",
@@ -52,15 +61,31 @@
       "titre": "Quêtes des tortues",
       "texte": [
         "Les guerriers tortues se méfient des étrangers. Prouve ta valeur, chasse les Tribulons, et la Reine t'accordera audience."
-      ],
-      "mob": "tortuewarrior_1passif"
+      ]
     },
     {
       "titre": "Quêtes des morts",
       "texte": [
         "L'Empereur des Squelettes cherche un héritier. Sers-le bien et il te confiera l'héritage du nécromancien."
-      ],
-      "mob": "empereurdessquelettespassif"
+      ]
+    },
+    {
+      "titre": "Ta tombe",
+      "texte": [
+        "Quand tu meurs, une §lpierre tombale§r se dresse sur place et garde tes objets et ton expérience, sans limite de temps.",
+        "",
+        "Une §lboussole§r t'y mène. §l/tombe§r donne les coordonnées, §l/tombe oublier§r éteint la boussole.",
+        "",
+        "§lClic droit§r sur ta tombe : tu reprends tout."
+      ]
+    },
+    {
+      "titre": "Coffres et portes",
+      "texte": [
+        "§lTrier ↑§r range le coffre, §lTrier ↓§r ton inventaire (pas la barre rapide). §lChercher§r : écris un nom, le reste s'assombrit.",
+        "",
+        "§lPortes doubles§r : ouvre un battant à la main, l'autre suit. Les portes en fer gardent leur redstone."
+      ]
     },
     {
       "titre": "Le Guide",

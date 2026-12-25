@@ -1,0 +1,57 @@
+{
+  "titre": "Papillons géants",
+  "couleur": "#C46FA6",
+  "icone": "papillongeantbleu_spawn_egg",
+  "categorie": "betes",
+  "lieu": "le Sanctuaire Verdoyant",
+  "pages": [
+    {
+      "titre": "Papillons géants",
+      "texte": [
+        "Quatre espèces, quatre pouvoirs.",
+        "Pour les dompter : voir le Guide de Lemope."
+      ],
+      "index": true
+    },
+    {
+      "titre": "Papillon bleu",
+      "texte": "Pouvoir (touche R sur la monture) : §bRafale de givre§r. Un cône de glace devant toi qui blesse et ralentit.",
+      "mob": "papillongeantbleu",
+      "aussi": [
+        "papillongeantbleuselle"
+      ]
+    },
+    {
+      "titre": "Papillon vert",
+      "texte": "Pouvoir : §aPollen de vie§r. Soigne toi, ta monture et les joueurs proches, et fait fleurir le sol.",
+      "mob": "papillongeantvert",
+      "aussi": [
+        "papillongeantvertselle"
+      ]
+    },
+    {
+      "titre": "Papillon noir",
+      "texte": "Pouvoir : §8Nuée de cendres§r. Aveugle, empoisonne et flétrit les ennemis autour de toi.",
+      "mob": "papillongeantnoir",
+      "aussi": [
+        "papillongeantnoirselle"
+      ]
+    },
+    {
+      "titre": "Papillon violet",
+      "texte": "Pouvoir : §5Ruée arcanique§r. Un grand bond dans la direction du regard, chute amortie.",
+      "mob": "papillongeantviolet",
+      "aussi": [
+        "papillongeantvioletselle"
+      ]
+    },
+    {
+      "titre": "Reine des papillons",
+      "texte": "500 PV, enragée.",
+      "mob": "papillongeantboss",
+      "butin": [
+        "aile_reine_papillon"
+      ]
+    }
+  ]
+}

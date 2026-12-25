@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CRD",
+    "ALA"
+  ],
+  "key": {
+    "A": {
+      "item": "lemopemodv2:aile_reine_papillon"
+    },
+    "R": {
+      "item": "lemopemodv2:racinedetigedor"
+    },
+    "C": {
+      "item": "lemopemodv2:croc_igrogne"
+    },
+    "D": {
+      "item": "lemopemodv2:dard_beezdardar"
+    },
+    "L": {
+      "item": "lemopemodv2:fleuredelotus"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:armurepapillon_boots",
+    "count": 1
+  }
+}

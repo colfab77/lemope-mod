@@ -1,0 +1,136 @@
+{
+  "titre": "Bêtes fabuleuses",
+  "couleur": "#7A5AA0",
+  "icone": "coeur_golem",
+  "categorie": "betes",
+  "lieu": "les contrées lointaines",
+  "pages": [
+    {
+      "titre": "Bêtes fabuleuses",
+      "texte": "Rares, étranges, souvent mortelles.",
+      "index": true
+    },
+    {
+      "titre": "Griffon",
+      "texte": "Rare : Mont Blizzard, royaume du Dieu Dragon. Nourris-le de lapin ou de viande crue.",
+      "mob": "griffon",
+      "lieu": "Montblizard, le royaume du Dieu Dragon"
+    },
+    {
+      "titre": "Monter un griffon",
+      "texte": [
+        "Une selle, puis clic à main vide. Espace : saute, puis s'envole. Ctrl : descend.",
+        "§lClic gauche§r : bec, ou serres en vol.",
+        "§lClic droit ou R§r : son cri repousse et affaiblit.",
+        "§lV§r : coup d'ailes."
+      ],
+      "lieu": "Montblizard, le royaume du Dieu Dragon",
+      "suite": true
+    },
+    {
+      "titre": "Le bûcheron",
+      "texte": "Il vit seul, un fer brisé au poignet. Parle-lui : il compte les nuits avant la pleine lune.",
+      "mob": "bucheron",
+      "lieu": "la forêt de pétales, la Valse Macabre"
+    },
+    {
+      "titre": "Loup-garou",
+      "texte": "Les nuits de pleine lune. L'argent et l'or le brûlent. Au matin, il redevient un homme.",
+      "mob": "loup_garou",
+      "lieu": "près du bûcheron, à la pleine lune"
+    },
+    {
+      "titre": "Le guérir",
+      "texte": [
+        "Donne une §6pomme d'or§r au bûcheron avant la pleine lune : il est guéri pour toujours, et il te remercie."
+      ],
+      "objets": [
+        "minecraft:golden_apple"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Boss : Taureau Céleste",
+      "texte": "1900 PV, au désert de Braises. Attire sa charge contre un mur : il est sonné.",
+      "mob": "taureau_celeste",
+      "lieu": "le Désert de Braises Blanches"
+    },
+    {
+      "titre": "Boss : Golem Ancien",
+      "texte": "1500 PV. Un gros rocher qui dort. La pioche le blesse mieux que l'épée.",
+      "mob": "golem_ancien",
+      "butin": [
+        "coeur_golem",
+        "coeur_golem_sable"
+      ],
+      "lieu": "les Dunes Sans Fin, les Terres de Sécheresse, la forêt de bambou",
+      "aussi": [
+        "golem_monture"
+      ],
+      "boite": 50
+    },
+    {
+      "titre": "Ton golem",
+      "texte": [
+        "Pose son cœur au sol : un caillou pousse. Le golem en naît au bout de 6 minutes.",
+        "",
+        "Une fois né, pas avant, pierre et minerais le font grandir plus vite. Adulte, clic droit à main vide pour monter."
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Boss : la Matriarche",
+      "texte": "900 PV. Venin, toiles et bonds. Elle laisse toujours un œuf.",
+      "mob": "matriarche",
+      "butin": [
+        "oeuf_matriarche"
+      ],
+      "lieu": "la Valse Macabre, la forêt de bambou, Froidhiver",
+      "aussi": [
+        "araignee_monture"
+      ]
+    },
+    {
+      "titre": "Ton araignée",
+      "texte": [
+        "Pose l'œuf : elle naît en 4 minutes. Une fois née, la viande la fait grandir plus vite.",
+        "",
+        "Avec une selle, elle grimpe aux murs et ne craint aucune chute."
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Minotaure",
+      "texte": "Il gratte le sol, puis charge tout droit. Place-toi devant un mur : il s'assomme.",
+      "mob": "minotaure",
+      "cache": true
+    },
+    {
+      "titre": "Mimique",
+      "texte": "Un coffre qui t'épie dès que tu tournes le dos. Accroupi, tu passes sans la réveiller.",
+      "mob": "mimique",
+      "cache": true
+    },
+    {
+      "titre": "Dromaxe",
+      "texte": "Coureur du désert. Viande pour l'apprivoiser, puis une selle. En sprint, il accélère sans jamais se fatiguer.",
+      "mob": "dromaxe",
+      "cache": true,
+      "aussi": [
+        "dromaxe_squelettique",
+        "chevalier_dromaxe"
+      ]
+    },
+    {
+      "titre": "Wylkroms",
+      "texte": "Petit dragon à quatre pattes. Il porte une selle et des coffres.",
+      "mob": "wylkroms",
+      "cache": true,
+      "aussi": [
+        "wylkroms_squelettique",
+        "chevalier_wylkroms",
+        "char_wylkroms"
+      ]
+    }
+  ]
+}

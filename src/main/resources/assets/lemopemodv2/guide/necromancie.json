@@ -29,12 +29,55 @@
         "La base de toute la nécromancie. On l'obtient :",
         "- quand un mob meurt près d'une §cFleur de la mort§r",
         "- en capturant une Âme dans une fiole",
-        "- sur les boss"
+        "- sur les boss",
+        "- en minant, dans Arcanum Mortem"
       ],
       "objets": [
         "sangtereitem",
         "fleursdelamort",
         "sangtereore"
+      ]
+    },
+    {
+      "titre": "La Fleur de la mort",
+      "texte": [
+        "Entoure-la de 8 blocs : elle les noircit un par un.",
+        "",
+        "Un mob qui meurt tout près la nourrit, et laisse parfois du sang."
+      ],
+      "craft": "fleursdelamort"
+    },
+    {
+      "titre": "Ce qu'elle noircit",
+      "butin": [
+        {
+          "objet": "blackstone",
+          "texte": "Pierre"
+        },
+        {
+          "objet": "blackcobblestone",
+          "texte": "Pierre taillée"
+        },
+        {
+          "objet": "blackstonebricks",
+          "texte": "Briques de pierre"
+        },
+        {
+          "objet": "blackdeathlog",
+          "texte": "Bûches"
+        },
+        {
+          "objet": "blackdeathwood_planks",
+          "texte": "Planches"
+        },
+        {
+          "objet": "minecraft:soul_sand",
+          "texte": "Sable"
+        },
+        {
+          "objet": "minecraft:soul_soil",
+          "texte": "Terre"
+        }
       ]
     },
     {
@@ -47,7 +90,7 @@
     },
     {
       "titre": "Pierre de Sombreos",
-      "texte": "Pierre + cendre d'os. Sert pour bâtir, pour l'autel et les pièces.",
+      "texte": "8 pierres autour d'une cendre d'os. Sert pour bâtir, pour l'autel et les pièces.",
       "craft": "blackstone",
       "ancres": [
         "blackcobblestone",
@@ -56,7 +99,7 @@
     },
     {
       "titre": "Bois mort noir",
-      "texte": "Une bûche de chêne + un os sanctifié.",
+      "texte": "8 bûches autour d'un os sanctifié.",
       "craft": "blackdeathlog"
     },
     {
@@ -109,8 +152,7 @@
     },
     {
       "titre": "L'Empereur marchand",
-      "texte": "Clic droit : il vend contre §6Pièces§r ou §cSang§r. Frappe-le et il devient boss (3 jours de rancune).",
-      "mob": "empereurdessquelettespassif"
+      "texte": "Clic droit : il vend contre §6Pièces§r ou §cSang§r. Frappe-le et il devient boss (3 jours de rancune)."
     },
     {
       "titre": "Pièces de l'Empereur",
@@ -402,21 +444,6 @@
       ]
     },
     {
-      "titre": "Mini Squelette",
-      "texte": "Ton premier soldat.",
-      "mob": "minisquelettephase_3"
-    },
-    {
-      "titre": "Loup squelettique",
-      "texte": "Rapide et fidèle.",
-      "mob": "loupssquelettique"
-    },
-    {
-      "titre": "Monture squelettique",
-      "texte": "Une monture qui ne se fatigue jamais.",
-      "mob": "monturesquelletique"
-    },
-    {
       "titre": "Char squelettique",
       "texte": "Une cabine, une roue, un livre de monture : le char de guerre.",
       "craft": "livrenecromanciecharsquelettique",
@@ -424,11 +451,6 @@
         "cabinecharsquelettique",
         "roue"
       ]
-    },
-    {
-      "titre": "Dragon des Os",
-      "texte": "Le sort ultime : un dragon à toi. Son livre tombe du Dragon Squelette.",
-      "mob": "dragonsquelettiqueinvocation"
     },
     {
       "titre": "Sorts de combat",
@@ -444,6 +466,19 @@
         "livresortdezonededegatnecromancien",
         "livresortdetransmutationnecromancien",
         "livresortgenerateurdesqueletteultraagressif"
+      ]
+    },
+    {
+      "titre": "La transmutation",
+      "texte": [
+        "Sur un bloc : une vague noircit tout à 2 blocs (300 mana). Même liste que la Fleur de la mort.",
+        "Accroupi : seulement le bloc visé (40 mana).",
+        "Cheval : cheval squelette à toi",
+        "Loup : loup d'os à toi",
+        "Zombie ou villageois : squelette paisible"
+      ],
+      "objets": [
+        "livresortdetransmutationnecromancien"
       ]
     },
     {
@@ -569,11 +604,11 @@
       "texte": [
         "La dimension des morts.",
         "",
-        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit en bas avec du §cSang de terre§r."
+        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit dessus avec la §6clé d'Arcanum§r."
       ],
       "objets": [
         "blockortie",
-        "sangtereitem"
+        "cle_arcanum"
       ]
     },
     {
@@ -587,88 +622,15 @@
       "image": "lemopemodv2:textures/guide/crypte.png"
     },
     {
-      "titre": "Squelette à épée",
-      "texte": "Le soldat de base. Son chef, l'Alpha, frappe plus fort.",
-      "mob": "squeletteavecepee"
-    },
-    {
-      "titre": "Squelette rampant",
-      "texte": "Il se traîne vers toi sans bruit.",
-      "mob": "squeletterampant"
-    },
-    {
-      "titre": "Mini Squelette bombe",
-      "texte": "Il explose. Garde tes distances.",
-      "mob": "minisquelettebombe"
-    },
-    {
-      "titre": "Chevalier squelettique",
-      "texte": "Un cavalier des morts.",
-      "mob": "chevaliersquelettique",
-      "butin": [
-        "lancesquelettique",
-        "livrenecromanciemonturesquelettique",
-        "ossanctifier"
-      ]
-    },
-    {
       "titre": "Les Boss",
       "texte": [
         "Six seigneurs règnent sur les morts. À mi-vie, chacun devient enragé et appelle des serviteurs.",
-        "1. Mage Squelettique",
-        "2. Géant Squelette",
+        "1. Géant Squelette",
+        "2. Mage Squelettique",
         "3. T-Rex squelettique",
-        "4. Dragon Squelette",
-        "5. Reine des Squelettes",
+        "4. Reine des Squelettes",
+        "5. Dragon Squelette",
         "6. §4L'Empereur§r"
-      ]
-    },
-    {
-      "titre": "Boss 1 : le Mage",
-      "texte": "150 PV. Le premier gardien. Il lance ses sorts de loin : fonce sur lui.",
-      "mob": "magesqueletique"
-    },
-    {
-      "titre": "Boss 2 : le Géant",
-      "texte": "500 PV. Le sol tremble à chacun de ses pas.",
-      "mob": "geantsquelette"
-    },
-    {
-      "titre": "Arène du Géant",
-      "image": "lemopemodv2:textures/guide/zone_boss_geant_squelette.png",
-      "butin": [
-        "pierre_de_vie",
-        "livreminionsquelette_t_2",
-        "armuresquelette_chestplate"
-      ]
-    },
-    {
-      "titre": "Boss 3 : le T-Rex",
-      "texte": "650 PV. Une bête préhistorique ramenée d'entre les morts.",
-      "mob": "trexsquelettique"
-    },
-    {
-      "titre": "Butin du T-Rex",
-      "butin": [
-        "pierre_du_temps",
-        "livresortdetransmutationnecromancien",
-        "bouteildemananecromancien",
-        "sangtereitem"
-      ]
-    },
-    {
-      "titre": "Boss 4 : le Dragon",
-      "texte": "900 PV, os jaunis et âmes rouges. Il vole, plonge, t'attrape et fait exploser le sol.",
-      "mob": "dragonsquelette"
-    },
-    {
-      "titre": "Repaire du Dragon",
-      "image": "lemopemodv2:textures/guide/zone_dragon_squelettique.png",
-      "butin": [
-        "pierre_de_teleportation",
-        "livrenecromanciedragonsquelettique",
-        "tetedragonsquellettecasque_helmet",
-        "oeufdragonroyal"
       ]
     },
     {
@@ -727,34 +689,6 @@
         "Clic gauche : morsure",
         "Clic droit ou R : souffle",
         "Serveur : allow-flight=true."
-      ]
-    },
-    {
-      "titre": "Boss 5 : la Reine",
-      "texte": "1000 PV, armure lourde. Ses coups sont terribles.",
-      "mob": "reinedessquelettes"
-    },
-    {
-      "titre": "Arène de la Reine",
-      "image": "lemopemodv2:textures/guide/zone_combat_reine_squelette.png",
-      "butin": [
-        "pierre_invisibilite",
-        "livrenecromancienepeesquelettique",
-        "amulettemananecromancien"
-      ]
-    },
-    {
-      "titre": "Boss final : l'Empereur",
-      "texte": "1024 PV. Le maître de la mort. Celui qui le vainc prend sa couronne.",
-      "mob": "empereurdessquelettes"
-    },
-    {
-      "titre": "Château de l'Empereur",
-      "image": "lemopemodv2:textures/guide/zone_chateau_empereur_squelettique.png",
-      "butin": [
-        "god_stone",
-        "livresortnecromancienarmuresquelettique",
-        "epeesquelettique_4"
       ]
     },
     {

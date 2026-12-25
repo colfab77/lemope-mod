@@ -1,0 +1,54 @@
+{
+  "titre": "Les chevaliers du serment",
+  "couleur": "#5A6470",
+  "icone": "armure_maudit_chestplate",
+  "categorie": "morts",
+  "lieu": "un bloc d'invocation de chevalier",
+  "pages": [
+    {
+      "titre": "Les chevaliers du serment",
+      "texte": [
+        "Un chef maudit et ses trois suivants.",
+        "Chacun laisse son armure."
+      ],
+      "index": true
+    },
+    {
+      "titre": "Le Chevalier Maudit",
+      "texte": "300 PV, avec trois suivants. Saute quand sa lame frappe le sol, recule devant sa serre.",
+      "mob": "chevalierboss",
+      "taille": 0.7,
+      "objets": [
+        "spawnchevalierboss"
+      ],
+      "boite": 50
+    },
+    {
+      "titre": "Le Faucheur",
+      "texte": "Suivant du Chevalier Maudit.",
+      "mob": "soldierknightfauchard",
+      "objets": [
+        "fauchard",
+        "armure_faucheur_helmet"
+      ]
+    },
+    {
+      "titre": "Le Briseur",
+      "texte": "Suivant du Chevalier Maudit.",
+      "mob": "soldierknighthammer",
+      "objets": [
+        "knighthammerdroned",
+        "armure_briseur_helmet"
+      ]
+    },
+    {
+      "titre": "Le Porte-Serment",
+      "texte": "Suivant du Chevalier Maudit.",
+      "mob": "soldierknightsword",
+      "objets": [
+        "knightsworddroned",
+        "ecu_serment"
+      ]
+    }
+  ]
+}

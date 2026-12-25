@@ -204,6 +204,11 @@ public abstract class LemopeMenu extends Container implements Supplier<Map<Integ
 		return true;
 	}
 
+	/** Vrai pour un simple coffre : la fenetre recoit alors les boutons « Trier » et la recherche (voir confort/Tri). */
+	public boolean estCoffre() {
+		return false;
+	}
+
 	/** Appele uniquement sur le serveur quand le joueur clique un bouton de l'ecran. */
 	public void onButton(ServerPlayerEntity player, int buttonId) {
 	}

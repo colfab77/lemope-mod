@@ -354,7 +354,7 @@
     {
       "titre": "L'ancien alambic",
       "texte": [
-        "Le premier alambic. Pose l'ingrédient et le récipient, puis allume."
+        "Le premier alambic. Sur un feu, il distille tout seul : mets l'ingrédient et le récipient."
       ],
       "craft": "alambic"
     },
@@ -369,7 +369,7 @@
           "noixdecocoboisson"
         ],
         [
-          "rizseed",
+          "riz",
           "minecraft:glass_bottle",
           "->",
           "sake"

@@ -85,13 +85,6 @@ public class Exsangues extends Lemopemodv2ModElements.ModElement {
 		if (event.getName() == null || !"lemopemodv2".equals(event.getName().getNamespace()))
 			return;
 		switch (event.getName().getPath()) {
-			case "valse_macabre" :
-				monstre(event, rampant, 14, 2, 3);
-				monstre(event, veilleur, 8, 1, 1);
-				monstre(event, pleureuse, 3, 1, 1);
-				event.getSpawns().getSpawner(EntityClassification.CREATURE).add(new MobSpawnInfo.Spawners(premier_ne, 2, 1, 1));
-				seigneurs(event, 3);
-				break;
 			case "le_lacdela_desolation" :
 				monstre(event, rampant, 10, 2, 3);
 				monstre(event, veilleur, 6, 1, 1);

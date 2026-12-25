@@ -1,0 +1,47 @@
+{
+  "titre": "Le clan des fennecs",
+  "couleur": "#D8A050",
+  "icone": "cage_de_capture",
+  "categorie": "peuples",
+  "lieu": "le Désert de Braises Blanches et les Dunes Sans Fin",
+  "pages": [
+    {
+      "titre": "Le clan des fennecs",
+      "texte": [
+        "Nomades des dunes, neutres mais voleurs.",
+        "Porte peu de richesses, ou garde 5 émeraudes pour la rançon."
+      ],
+      "index": true
+    },
+    {
+      "titre": "Fennec éclaireur",
+      "texte": "Il voit de très loin et prévient le clan. Souvent sur une gerboise.",
+      "mob": "fennec_eclaireur"
+    },
+    {
+      "titre": "Fennec pisteur",
+      "texte": "Tapi dans le sable, seules ses oreilles dépassent. Il vole un objet et s'enfuit : bats-le pour le reprendre.",
+      "mob": "fennec_pisteur"
+    },
+    {
+      "titre": "Fennec trappeur",
+      "texte": "Il affaiblit les bêtes sauvages, les met en cage et les rapporte au marchand.",
+      "mob": "fennec_trappeur"
+    },
+    {
+      "titre": "Fennec marchand",
+      "texte": "Clic droit : il vend des cages et achète tes bêtes capturées. Il voyage avec un scarabée chargé.",
+      "mob": "fennec_marchand"
+    },
+    {
+      "titre": "Chef des fennecs",
+      "texte": "Il mène la caravane. Il peut arriver sur un scorpion géant.",
+      "mob": "fennec_chef"
+    },
+    {
+      "titre": "Pirate des sables",
+      "texte": "Lui n'est pas neutre ! À deux sur un char à voile, les pirates te harponnent, te tirent vers eux et te volent.",
+      "mob": "fennec_pirate"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "titre": "Les Exsangues et leurs seigneurs",
+  "couleur": "#6E1420",
+  "icone": "pieu_premier_ne",
+  "categorie": "peuples",
+  "lieu": "le Lac de la Désolation et Froidhiver",
+  "pages": [
+    {
+      "titre": "Les Exsangues et leurs seigneurs",
+      "texte": "Vampires sans cour : la faim, et rien d'autre. Chaque morsure les soigne, le feu les blesse davantage.",
+      "index": true
+    },
+    {
+      "titre": "Le Rampant",
+      "texte": "Aveugle, il te sent à travers les murs. Entre dans l'eau et il te perd.\nVentre noir : affamé et rapide. Ventre rouge : repu et lent.\nLe soleil le brûle.",
+      "mob": "exsangue_rampant",
+      "boite": 50
+    },
+    {
+      "titre": "Le Veilleur pendu",
+      "texte": "Il dort au plafond. Accroupi, tu passes dessous sans le réveiller.\nEn vol, il pique : quitte le cercle, il restera sonné.",
+      "mob": "exsangue_veilleur"
+    },
+    {
+      "titre": "La Pleureuse",
+      "texte": "Son sanglot t'attire, ses larmes jaillissent du sol.\nPendant son rituel, frappe fort : tu le brises.",
+      "mob": "exsangue_pleureuse"
+    },
+    {
+      "titre": "Boss : le Premier-Né",
+      "texte": "850 PV, rare. À mi-vie, il s'arrache le pieu du cœur et ses ailes s'ouvrent.\nContre un mur, sa ruée le sonne.",
+      "mob": "exsangue_premier_ne"
+    },
+    {
+      "titre": "Le pieu",
+      "texte": "Le Premier-Né laisse toujours son pieu.\nIl te rend un demi-cœur par coup et transperce les morts-vivants et les vampires.",
+      "butin": [
+        "pieu_premier_ne"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Le Vicomte",
+      "texte": "200 PV. Coup de chapeau : il disparaît, retourne-toi !\nParfois, il laisse sa canne-épée : clic droit pour une fente.",
+      "mob": "seigneur_vicomte",
+      "butin": [
+        "canne_epee"
+      ],
+      "boite": 50
+    },
+    {
+      "titre": "Le Comte",
+      "texte": "240 PV. Il s'enfonce dans son ombre et ressort derrière toi.\nSes cercles verts portent la peste.",
+      "mob": "seigneur_comte"
+    },
+    {
+      "titre": "Le Duc",
+      "texte": "320 PV. Des pals jaillissent en ligne : écarte-toi sur le côté.\nContre un mur, sa charge le sonne.",
+      "mob": "seigneur_duc"
+    },
+    {
+      "titre": "La Marquise",
+      "texte": "220 PV. Son baiser boit ton sang de loin : fuis, ou mets un mur entre vous.\nSors vite de ses cercles roses.",
+      "mob": "seigneur_marquise"
+    },
+    {
+      "titre": "Boss : le Maître",
+      "texte": "900 PV, très rare. Quand il lève la main, détourne les yeux !\nSon médaillon te fait filer au loin, invisible.",
+      "mob": "seigneur_maitre",
+      "butin": [
+        "medaillon_du_maitre"
+      ],
+      "boite": 50
+    }
+  ]
+}

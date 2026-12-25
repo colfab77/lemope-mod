@@ -16,14 +16,14 @@
     },
     {
       "id": "betes",
-      "titre": "Bêtes et compagnons",
+      "titre": "Compagnons et montures",
       "icone": "minecraft:saddle",
       "couleur": "#3C8CB4",
-      "texte": "À dompter, à monter, ou à fuir."
+      "texte": "Un héros ne voyage jamais seul."
     },
     {
       "id": "terres",
-      "titre": "Terres et boss",
+      "titre": "Terres et minerais",
       "icone": "lingot_mithril",
       "couleur": "#B08A4A",
       "texte": "Ce que cache le monde."
@@ -37,42 +37,33 @@
     },
     {
       "id": "vie",
-      "titre": "Champs et cuisine",
+      "titre": "Champs et maison",
       "icone": "item_croissant",
       "couleur": "#6FA83A",
-      "texte": "Semer, récolter, régaler."
+      "texte": "Semer, récolter, ranger."
     }
   ],
   "chapitres": [
     "accueil",
+    "pratique",
+    "livres",
     "guilde",
+    "peuples",
     "tortues",
-    "papillons",
-    "compagnons",
-    "elementaires",
-    "necromancie",
-    "terres",
-    "plantes_vivantes",
     "piquants",
-    "froid",
-    "rats",
-    "lezards",
-    "grenouilles",
-    "pandas",
-    "egypte",
-    "geants",
-    "gobelins",
-    "feuilles",
-    "corbeaux",
+    "elfes",
     "orient",
+    "noel",
+    "compagnons",
+    "papillons",
+    "terres",
+    "froid",
+    "minerais",
+    "necromancie",
+    "pierres",
+    "runes",
     "cuisine",
     "agriculture",
-    "pierres",
-    "minerais",
-    "runes",
-    "elfes",
-    "vampires",
-    "exsangues",
-    "noel"
+    "rangement"
   ]
 }

@@ -35,5 +35,10 @@ public class GuicoffreinvocationsquelettiqueGui extends Lemopemodv2ModElements.M
 					slot(row * 6 + col, 38 + col * 18, 20 + row * 18);
 			playerInventory(inv, 11, 102);
 		}
+
+		@Override
+		public boolean estCoffre() {
+			return true;
+		}
 	}
 }

@@ -5,7 +5,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
 import net.minecraft.world.World;
-import net.minecraft.world.IWorld;
 import net.minecraft.util.Hand;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -21,6 +20,9 @@ import java.util.Map;
 import java.util.HashMap;
 
 public class ProceduresacrificelancesquelettiqueProcedure {
+	/** Nombre de creatures a tuer avec la dague des tortues pour qu'elle devienne la Reine des Os. */
+	public static final int SACRIFICES = 100;
+
 	@Mod.EventBusSubscriber
 	private static class GlobalTrigger {
 		@SubscribeEvent
@@ -56,29 +58,17 @@ public class ProceduresacrificelancesquelettiqueProcedure {
 				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency sourceentity for procedure Proceduresacrificelancesquelettique!");
 			return;
 		}
-		IWorld world = (IWorld) dependencies.get("world");
-		Entity sourceentity = (Entity) dependencies.get("sourceentity");
-		if (((sourceentity instanceof LivingEntity) ? ((LivingEntity) sourceentity).getHeldItemMainhand() : ItemStack.EMPTY)
-				.getItem() == DaguetortueItem.block && Lemopemodv2ModVariables.pv(sourceentity).sacrifice_lance < 101) {
-			Lemopemodv2ModVariables.pv(sourceentity).sacrifice_lance = (sourceentity.getPersistentData().getDouble("sacrifice_lance"));
-			Lemopemodv2ModVariables.pv(sourceentity).syncPlayerVariables(sourceentity);
-			sourceentity.getPersistentData().putDouble("sacrifice_lance", (sourceentity.getPersistentData().getDouble("sacrifice_lance") + 1));
-			Lemopemodv2ModVariables.pv(sourceentity).sacrifice_lance = (sourceentity.getPersistentData().getDouble("sacrifice_lance"));
-			Lemopemodv2ModVariables.pv(sourceentity).syncPlayerVariables(sourceentity);
-			if (Lemopemodv2ModVariables.pv(sourceentity).sacrifice_lance == 100) {
-				Lemopemodv2ModVariables.pv(sourceentity).sacrifice_lance = (sourceentity.getPersistentData().getDouble("sacrifice_lance"));
-				Lemopemodv2ModVariables.pv(sourceentity).syncPlayerVariables(sourceentity);
-				sourceentity.getPersistentData().putDouble("sacrifice_lance", 0);
-				Lemopemodv2ModVariables.pv(sourceentity).sacrifice_lance = (sourceentity.getPersistentData().getDouble("sacrifice_lance"));
-				Lemopemodv2ModVariables.pv(sourceentity).syncPlayerVariables(sourceentity);
-				if (sourceentity instanceof LivingEntity) {
-					ItemStack _setstack = new ItemStack(EpeesqueletiquelegendaireItem.block);
-					_setstack.setCount((int) 1);
-					((LivingEntity) sourceentity).setHeldItem(Hand.MAIN_HAND, _setstack);
-					if (sourceentity instanceof ServerPlayerEntity)
-						((ServerPlayerEntity) sourceentity).inventory.markDirty();
-				}
-			}
+		Entity tueur = (Entity) dependencies.get("sourceentity");
+		if (!(tueur instanceof ServerPlayerEntity) || ((ServerPlayerEntity) tueur).getHeldItemMainhand().getItem() != DaguetortueItem.block)
+			return;
+		// le compte est garde avec les variables du joueur, qui survivent a la mort (avant, une 2e copie repartait de 0)
+		Lemopemodv2ModVariables.PlayerVariables vars = Lemopemodv2ModVariables.pv(tueur);
+		vars.sacrifice_lance++;
+		if (vars.sacrifice_lance >= SACRIFICES) {
+			vars.sacrifice_lance = 0;
+			((LivingEntity) tueur).setHeldItem(Hand.MAIN_HAND, new ItemStack(EpeesqueletiquelegendaireItem.block));
+			((ServerPlayerEntity) tueur).inventory.markDirty();
 		}
+		vars.syncPlayerVariables(tueur);
 	}
 }

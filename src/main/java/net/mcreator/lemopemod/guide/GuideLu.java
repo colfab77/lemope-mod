@@ -15,6 +15,7 @@ import java.io.Reader;
 /**
  * Ce que le joueur a déjà vu du guide (config/lemope_guide_lu.properties) : pour chaque chapitre, son nombre de pages à la dernière lecture.
  * Un chapitre ajouté ou agrandi par une mise à jour est donc marqué « Nouveau » jusqu'à ce qu'on l'ouvre.
+ * Dans le bestiaire, on compte les fiches découvertes : l'étoile dit qu'il y en a une de plus à lire.
  */
 @OnlyIn(Dist.CLIENT)
 final class GuideLu {
@@ -29,6 +30,10 @@ final class GuideLu {
 
 	private static String cle(String livre, GuideData.Chapitre c) {
 		return livre + "/" + c.id;
+	}
+
+	private static int taille(String livre, GuideData.Chapitre c) {
+		return GuideScreen.BESTIAIRE.equals(livre) ? GuideData.fiches(c)[0] : c.pages.size();
 	}
 
 	/** À l'ouverture d'un livre ; la toute première fois, rien n'est « nouveau ». */
@@ -46,20 +51,20 @@ final class GuideLu {
 			if (o.toString().startsWith(livre + "/"))
 				return;
 		for (GuideData.Chapitre c : data.chapitres)
-			lu.setProperty(cle(livre, c), "" + c.pages.size());
+			lu.setProperty(cle(livre, c), GuideScreen.BESTIAIRE.equals(livre) ? "0" : "" + c.pages.size());
 		garder();
 	}
 
 	static boolean nouveau(String livre, GuideData.Chapitre c) {
 		try {
-			return Integer.parseInt(lu.getProperty(cle(livre, c), "0")) < c.pages.size();
+			return Integer.parseInt(lu.getProperty(cle(livre, c), "0")) < taille(livre, c);
 		} catch (NumberFormatException ex) {
 			return false;
 		}
 	}
 
 	static void lire(String livre, GuideData.Chapitre c) {
-		String n = "" + c.pages.size();
+		String n = "" + taille(livre, c);
 		if (!n.equals(lu.setProperty(cle(livre, c), n)))
 			garder();
 	}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "PPP"
+  ],
+  "key": {
+    "L": {
+      "item": "lemopemodv2:laineabominotouffe"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:lit_abominotouffe",
+    "count": 1
+  }
+}

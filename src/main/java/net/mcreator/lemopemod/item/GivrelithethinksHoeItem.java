@@ -11,6 +11,8 @@ import net.minecraft.item.HoeItem;
 
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
+import net.mcreator.lemopemod.equilibre.Givrelithe;
+import net.mcreator.lemopemod.chevalier.ObjetsChevaliers;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 @Lemopemodv2ModElements.ModElement.Tag
@@ -26,7 +28,7 @@ public class GivrelithethinksHoeItem extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> new HoeItem(new IItemTier() {
 			public int getMaxUses() {
-				return 1164;
+				return Givrelithe.SOLIDITE;
 			}
 
 			public float getEfficiency() {
@@ -48,7 +50,7 @@ public class GivrelithethinksHoeItem extends Lemopemodv2ModElements.ModElement {
 			public Ingredient getRepairMaterial() {
 				return Ingredient.fromStacks(new ItemStack(GivrelitheitemItem.block));
 			}
-		}, 0, -3f, new Item.Properties().group(EquipementItemGroup.tab)) {
+		}, 0, -3f, ObjetsChevaliers.enPieces(new Item.Properties().group(EquipementItemGroup.tab))) {
 		}.setRegistryName("givrelithethinks_hoe"));
 	}
 }

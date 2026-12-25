@@ -1,0 +1,84 @@
+{
+  "titre": "Les peuples du monde",
+  "couleur": "#2E8B6A",
+  "icone": "icone_hommes_lezards",
+  "categorie": "peuples",
+  "pages": [
+    {
+      "titre": "Les peuples du monde",
+      "texte": [
+        "Chaque terre a ses habitants. Beaucoup sont neutres : §lfrappe l'un d'eux, et tous arrivent§r.",
+        "",
+        "Certains crient ou sifflent pour te prévenir : recule.",
+        "",
+        "Leurs fiches se remplissent dans le Bestiaire."
+      ]
+    },
+    {
+      "titre": "Dans les déserts",
+      "texte": [
+        "§lRats§r : Terres de Sécheresse.",
+        "§lFennecs§r : neutres, mais voleurs. Ils commercent.",
+        "§lÉgypte§r : les vivants préviennent, les morts attaquent.",
+        "§lPiquants§r : des cactus amicaux."
+      ],
+      "objets": [
+        "raton_de_monte",
+        "cage_de_capture",
+        "minecraft:cactus"
+      ]
+    },
+    {
+      "titre": "Dans les neiges",
+      "texte": [
+        "§lGéants§r : neutres, ennemis des trolls.",
+        "§lTrolls§r : la nuit. Le soleil les change en pierre.",
+        "§lKobolds§r : ils servent qui porte le Cœur du Grand Yéti.",
+        "§lFlakes§r : craintifs, ils aiment les pommes.",
+        "§lClan de Noël§r : neutre et généreux."
+      ]
+    },
+    {
+      "titre": "Marais et cratères",
+      "texte": [
+        "§lLézards§r et §lgrenouilles§r sont alliés. Ils crient avant d'attaquer : pars vite, ou affronte les deux peuples."
+      ],
+      "objets": [
+        "icone_hommes_lezards",
+        "icone_hommes_grenouilles"
+      ]
+    },
+    {
+      "titre": "Dans les forêts",
+      "texte": [
+        "§lPandas§r : forêt de bambou, ils chassent les monstres.",
+        "§lFeuilles§r : Jardin des Géants, nobles et polis.",
+        "§lGobelins§r et §lchampignons§r : Forêt des Spores. Ils se font la guerre, et te la font aussi."
+      ],
+      "objets": [
+        "icone_pandas",
+        "icone_feuilles",
+        "icone_gobelins"
+      ]
+    },
+    {
+      "titre": "Cités et camps",
+      "texte": [
+        "§lCités des feuilles§r : une haie fleurie, une fleur immense au fond.",
+        "§lCamps gobelins§r : une palissade et une tour. Au nord du feu, un escalier mène au trésor.",
+        "§lBastions§r : un donjon creusé dans un champignon colossal."
+      ]
+    },
+    {
+      "titre": "Dans la nuit",
+      "texte": [
+        "§lExsangues§r : des vampires affamés. Désolation, Froidhiver. Ils craignent le feu.",
+        "§lCorbeaux§r : des raids du ciel, environ un par heure. Ils volent ton sac."
+      ],
+      "objets": [
+        "pieu_premier_ne",
+        "icone_corbeaux"
+      ]
+    }
+  ]
+}

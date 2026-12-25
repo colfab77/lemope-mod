@@ -44,6 +44,8 @@ import net.mcreator.lemopemod.gui.TortueCommerce;
 import net.mcreator.lemopemod.gui.PierreDuTempsGui;
 import net.mcreator.lemopemod.fennec.MarchandCommerce;
 import net.mcreator.lemopemod.fennec.FennecsClasses;
+import net.mcreator.lemopemod.crafts.client.CraftsScreen;
+import net.mcreator.lemopemod.crafts.Lieu;
 import net.mcreator.lemopemod.agriculture.client.HerbierScreen;
 
 import java.util.Map;
@@ -151,9 +153,27 @@ public final class EssaiEcrans {
 			mc.displayGuiScreen(new net.mcreator.lemopemod.sort.client.RoueSortsScreen());
 			org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getMainWindow().getHandle(), 860, 350);
 		});
-		for (String v : new String[]{"accueil_livre", "peuples", "debut", "accueil", "tortues", "necromancie", "necromancie:6", "minerais:2", "papillons", "betes",
-				"terres:14", "?tort"})
+		for (String v : new String[]{"accueil_livre", "peuples", "debut", "livres", "livres:2", "accueil:2", "tortues", "necromancie:6", "peuples:2", "?tort"})
 			livre("livre", "Guide de Lemope", v);
+		for (String v : new String[]{"accueil_livre", "guilde_livre/quetes"})
+			livre("livre_guilde", "Livre de la guilde", v);
+		// le bestiaire : vide, apres une rencontre et une victoire, puis rempli
+		EssaiVisuel.cmd(mc.getIntegratedServer(), "execute as @a run bestiaire vider");
+		for (String v : new String[]{"accueil_livre", "bestiaire/rats", "bestiaire/rats:2"})
+			livre("bestiaire", "Bestiaire", v);
+		// les regarder suffit : l'annonce, puis la fiche
+		ETAPES.add(new Etape("decouverte", (p, w) -> {
+			for (String id : new String[]{"rat_soldat", "vampire_sanguina"})
+				creature(p, w, id, id.charAt(0) == 'r' ? 1 : -1, 5);
+		}, () -> mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen(""))));
+		livre("bestiaire", "Bestiaire", "bestiaire/rats");
+		serveur(null, (p, w) -> w.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, p.getBoundingBox().grow(16), e -> e != p)
+				.forEach(e -> e.attackEntityFrom(net.minecraft.util.DamageSource.causePlayerDamage(p), 5000F)));
+		for (String v : new String[]{"bestiaire/rats", "bestiaire/vampires", "peuples"})
+			livre("bestiaire", "Bestiaire", v);
+		serveur(null, (p, w) -> EssaiVisuel.cmd(mc.getIntegratedServer(), "execute as @a run bestiaire tout"));
+		for (String v : new String[]{"accueil_livre", "bestiaire/porcins", "bestiaire/dragons:4", "bestiaire/boss_morts:2", "bestiaire/sanctuaire:10", "?dragon"})
+			livre("bestiaire", "Bestiaire", v);
 		for (String v : new String[]{"accueil_livre", "cuisine_livre/machines", "cuisine_livre/plats", "cuisine_livre/plats:4", "?pain"})
 			livre("livre_cuisine", "Livre de cuisine", v);
 	}
@@ -185,7 +205,48 @@ public final class EssaiEcrans {
 		}
 	}
 
+	/** -Dlemope.essai.sorts=crafts : le guide des crafts, et les objets qu'on ne sait pas obtenir. */
+	private static void crafts() {
+		Minecraft mc = Minecraft.getInstance();
+		serveur(null, (p, w) -> {
+			for (String id : new String[]{"minecraft:oak_planks", "minecraft:stick", "minecraft:iron_ingot", "minecraft:string", "lemopemodv2:coopperingot"})
+				p.inventory.addItemStackToInventory(new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(id)), 32));
+		});
+		client("inventaire", () -> mc.displayGuiScreen(new net.minecraft.client.gui.screen.inventory.InventoryScreen(mc.player)));
+		client("accueil", () -> {
+			CraftsScreen.ouvrir(null);
+			List<String> perdus = CraftsScreen.sansSource();
+			EssaiVisuel.log("objets sans source : " + perdus.size() + " " + perdus);
+		});
+		for (int i = 0; i < 2; i++) {
+			final int n = i;
+			client("tuto_" + i, () -> {
+				CraftsScreen.preparer("", n);
+				CraftsScreen.ouvrir(null);
+			});
+		}
+		client("recherche", () -> {
+			CraftsScreen.preparer("epee", -1);
+			CraftsScreen.ouvrir(null);
+			CraftsScreen.preparer("", -1);
+		});
+		for (String id : new String[]{"paratonnerre", "fromage_frais", "essence_vie", "lingot_bronze", "tasse_the", "graine_sauge", "coeur_golem", "sake", "vin"})
+			client("obtenir_" + id, () -> CraftsScreen.ouvrir(null, Lieu.item(id), false));
+		for (String id : new String[]{"coopperingot", "feuille_sauge", "minecraft:milk_bucket"})
+			client("utiliser_" + id.replace("minecraft:", ""), () -> CraftsScreen.ouvrir(null, Lieu.item(id), true));
+		for (Lieu l : new Lieu[]{Lieu.CUVE, Lieu.ALAMBIC, Lieu.CROISEMENT, Lieu.EMPEREUR})
+			client("lieu_" + l.id(), () -> CraftsScreen.ouvrir(null, l));
+		client("depuis_inventaire",
+				() -> CraftsScreen.ouvrir(new net.minecraft.client.gui.screen.inventory.InventoryScreen(mc.player), Lieu.item("minecraft:crafting_table"), false));
+		bloc("alambic_cuivre");
+		bloc("atelier_cuisine");
+	}
+
 	private static void preparer() {
+		if ("crafts".equals(System.getProperty("lemope.essai.sorts"))) {
+			crafts();
+			return;
+		}
 		if ("creatif".equals(System.getProperty("lemope.essai.sorts"))) {
 			creatif();
 			return;
