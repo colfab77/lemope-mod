@@ -2815,6 +2815,16 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Verdoyant, trois au plus dans le même coin.
 - En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.
 
+## La découverte des lieux (25 décembre)
+
+- **Première entrée dans Arcanum Mortem** : une scène de 9 secondes. Dans le noir, une éclipse s'embrase, le nom de la dimension apparaît, puis l'éclipse
+  s'ouvre sur le monde. Le joueur est protégé pendant ce temps. S'accroupir : passer. Elle ne se joue qu'une fois par joueur.
+- **Première fois dans un biome** : son blason, son nom lettre par lettre, une petite phrase et le compte des lieux découverts (19 en tout), avec un son.
+- **Ensuite** : le nom seul, trois secondes, sans son, et pas plus d'une fois toutes les 2 minutes pour un même biome.
+- **La musique** baisse pendant ces sons puis remonte, et celle du biome commence juste après. Rien ne s'affiche pendant un combat de boss.
+- « Nom des lieux » se déplace, s'agrandit ou se cache avec la touche H. `/lieux vider` permet de tout redécouvrir.
+- Code : `decouverte/` ; images et sons : `outils/lieux/` ; essai : `sorts=decouverte`.
+
 ## Tri plus discret (25 décembre)
 
 - Les gros boutons « Trier » deviennent une petite icône de trois traits : une en haut du coffre, une au-dessus de l'inventaire.

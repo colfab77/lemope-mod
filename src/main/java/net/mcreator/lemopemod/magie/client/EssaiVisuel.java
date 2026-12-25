@@ -218,6 +218,14 @@ public final class EssaiVisuel {
 			log("essai visuel du confort");
 			return;
 		}
+		if ("decouverte".equals(liste)) {
+			// la premiere entree dans la dimension et les noms de biomes
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.decouverte.client.EssaiDecouverte.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de la decouverte des lieux");
+			return;
+		}
 		if ("pratique".equals(liste) || "tenue".equals(liste)) {
 			// la cle du portail, l'alambic, la corde, les torches, les lits et le casque de laine
 			net.mcreator.lemopemod.pratique.client.EssaiPratique.tenue = "tenue".equals(liste);

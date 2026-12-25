@@ -131,6 +131,9 @@ public final class HudPlace {
 	/** Boussole vers la tombe : juste au-dessus de celle des quetes. */
 	public static final Element TOMBE = ajouter("tombe", "Boussole de la tombe", 160, 13, (lw, lh) -> new int[]{lw / 2 - 80, lh - 89});
 
+	/** Nom du biome ou l'on entre (decouverte/) : en haut, au milieu. */
+	public static final Element LIEUX = ajouter("lieux", "Nom des lieux", 260, 84, (lw, lh) -> new int[]{(lw - 260) / 2, Math.max(16, lh * 11 / 100)});
+
 	public static KeyBinding touche;
 	private static boolean charge;
 
@@ -161,6 +164,12 @@ public final class HudPlace {
 		ms.translate(p[0], p[1], 0);
 		ms.scale(e.taille, e.taille, 1);
 		return true;
+	}
+
+	/** Vrai si le joueur a cache ce HUD. */
+	public static boolean cache(Element e) {
+		charger();
+		return e.cache;
 	}
 
 	public static void fin(MatrixStack ms) {
