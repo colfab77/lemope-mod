@@ -121,7 +121,8 @@ public final class EssaiGivrelithe {
 			}
 			EssaiVisuel.log("armure complete : vie max " + mc.player.getMaxHealth() + ", effets " + mc.player.getActivePotionEffects());
 			c(s, "replaceitem entity @a weapon.mainhand lemopemodv2:givrelithethinks_sword");
-			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_BACK);
+			// de haut et de cote, pour bien voir la ligne de pics
+			c(s, "setblock 1 101 -7 minecraft:stone_bricks", "tp @a 1.5 102 -7.5 10 25");
 		}
 		if (tic == 505)
 			s.execute(() -> {
@@ -132,6 +133,8 @@ public final class EssaiGivrelithe {
 			EssaiVisuel.capture(mc, "e1_fracture_a");
 		if (tic == 517)
 			EssaiVisuel.capture(mc, "e1_fracture_b");
+		if (tic == 523)
+			EssaiVisuel.capture(mc, "e1_fracture_c");
 		if (tic == 530)
 			s.execute(() -> s.getPlayerList().getPlayers().get(0).world
 					.getEntitiesWithinAABB(net.minecraft.entity.MobEntity.class, s.getPlayerList().getPlayers().get(0).getBoundingBox().grow(20))
