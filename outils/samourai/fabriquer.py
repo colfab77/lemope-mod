@@ -24,7 +24,7 @@ sp = iu.spec_from_file_location('papillon', os.path.join(R, 'outils/armure_papil
 F = iu.module_from_spec(sp)
 sp.loader.exec_module(F)
 Piece, bruit = F.Piece, F.bruit
-F.SANS_TRAIT = {'cara', 'pat_rond', 'petale', 'grand_bas', 'grand_haut'}
+F.SANS_TRAIT = {'cara', 'pat_rond', 'petale'}
 
 CU, CU_C, CU_S = (206, 112, 66), (250, 178, 124), (138, 66, 40)
 PAT, PAT_S = (96, 188, 160), (44, 118, 104)
@@ -60,29 +60,11 @@ def petale(P, n):
     return np.concatenate([c, np.where(ok, 255, 0)[:, None]], 1)
 
 
-def grand_petale(P, bas):
-    """Petale de l'abri : le bas est plein, le haut finit en pointe claire."""
-    h = (P[:, 1].max() - P[:, 1]) / max(1e-6, np.ptp(P[:, 1]))
-    x = np.abs(P[:, 0]) / 6.5
-    if bas:
-        ok = x <= 0.6 + 0.4 * np.sin(h * math.pi / 2) + 0.02
-        c = F.melange(LO_S, LO, 0.1 + h)
-    else:
-        ok = x <= np.sqrt(np.clip(1 - h ** 2, 0, 1)) + 0.02
-        c = F.melange(LO, LO_C, h * 1.1)
-    c = c * (0.92 + 0.14 * bruit(P, 1.2, 4))[:, None]
-    ner = np.abs((P[:, 0] * 0.42) % 1 - 0.5) < 0.09
-    c[ner] = c[ner] * 0.86
-    return np.concatenate([c, np.where(ok, 255, 0)[:, None]], 1)
-
-
 def peindre_point(mat, P, n, Pg):
     N = len(P)
     x, y = Pg[:, 0], Pg[:, 1]
     if mat == 'petale':
         return petale(P, n)
-    if mat in ('grand_bas', 'grand_haut'):
-        return grand_petale(P, mat == 'grand_bas')
     if mat == 'cu':
         b = plat(CU, P, Pg, CU_C)
     elif mat == 'cu_s':
@@ -179,11 +161,20 @@ def samourai():
 
 # ------------------------------------------------------------------ le lotus geant et le jardin
 def lotus_geant():
-    """Un petale en deux morceaux : memes boites que client/LotusRendu.java (texture 64 x 32)."""
-    F.TW, F.TH = 64, 32
-    bas = Piece('bas', (0, 0, 0), boites=[(-6.5, -20, -0.3, 13, 20, 0.6, 'grand_bas')])
-    haut = Piece('haut', (0, 0, 0), boites=[(-6.5, -22, -0.3, 13, 22, 0.6, 'grand_haut')])
-    return Image.fromarray(F.peindre([bas, haut], {id(bas.boites[0]): (0, 0), id(haut.boites[0]): (29, 0)}))
+    """Un grand petale pointu de 32 x 64, la pointe en haut : client/LotusRendu.java le courbe."""
+    y, x = np.mgrid[0:64, 0:32]
+    h, u = 1 - (y.ravel() + 0.5) / 64, (x.ravel() + 0.5) / 16 - 1  # h : 0 au pied, 1 a la pointe
+    P = np.stack([x.ravel(), y.ravel(), 0 * h], 1) / 3.0
+    large = np.where(h < 0.45, 0.62 + 0.38 * np.sin(h / 0.45 * math.pi / 2), np.clip(1 - (np.maximum(h - 0.45, 0) / 0.55) ** 2.1, 0, 1))
+    c = F.melange(LO_S, LO, 0.05 + 1.5 * h)
+    c = F.melange(c, LO_C, np.clip((h - 0.5) * 1.7, 0, 0.9))
+    c = c * (0.94 + 0.1 * bruit(P, 1.2, 4))[:, None]
+    ner = np.abs((u / np.maximum(large, 0.05) * 3.5) % 1 - 0.5) < 0.1  # nervures qui se rejoignent a la pointe
+    c[ner & (h < 0.9)] *= 0.88
+    bord = np.abs(u) > large - 0.13
+    c[bord] = F.melange(c[bord], LO_C, 0.45)
+    a = np.where(np.abs(u) <= large, 255, 0)
+    return Image.fromarray(np.clip(np.concatenate([c, a[:, None]], 1), 0, 255).reshape(64, 32, 4).astype(np.uint8))
 
 
 def jardin():

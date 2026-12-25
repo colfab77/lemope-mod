@@ -10,7 +10,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.model.ModelRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.RenderType;
@@ -31,16 +30,12 @@ public class LotusRendu extends EntityRenderer<LotusEntity> {
 	/** Une bande de carres de 16 : l'herbe, cinq iris, le lotus, puis les six avalvivants. */
 	private static final ResourceLocation PLANCHE = new ResourceLocation("lemopemodv2", "textures/entities/jardin_lotus.png");
 	private static final int CASES = 13, PETALES_PAR_RANG = 8;
-
-	private final ModelRenderer bas = new ModelRenderer(64, 32, 0, 0), haut = new ModelRenderer(64, 32, 29, 0);
+	/** Un petale est une bande courbe de 10 tranches sur 4. */
+	private static final int TRANCHES = 10, LARGEURS = 4;
 
 	public LotusRendu(EntityRendererManager m) {
 		super(m);
 		this.shadowSize = 0;
-		bas.addBox(-6.5F, -20, -0.3F, 13, 20, 0.6F, 0, false);
-		haut.addBox(-6.5F, -22, -0.3F, 13, 22, 0.6F, 0, false);
-		haut.setRotationPoint(0, -20, 0);
-		bas.addChild(haut);
 	}
 
 	public static void enregistrer() {
@@ -77,26 +72,39 @@ public class LotusRendu extends EntityRenderer<LotusEntity> {
 			IVertexBuilder b = buf.getBuffer(dedans ? RenderType.getEntityTranslucent(PETALES) : RenderType.getEntityCutoutNoCull(PETALES));
 			float f = e.fermeture(pt);
 			f = f * f * (3 - 2 * f);
-			ms.scale(-taille, -taille, taille);
-			ms.translate(0, -0.03, 0);
-			rang(ms, b, lum, f, 0, 6.5F, 1, 0.42F, dedans ? 0.45F : 1);
+			ms.scale(taille, taille, taille);
+			Matrix4f m = ms.getLast().getMatrix();
+			rang(b, m, lum, f, 0, 1, dedans ? 0.45F : 1);
 			if (!dedans)
-				rang(ms, b, lum, f, 0.5F, 9, 0.82F, 0.62F, 1);
+				rang(b, m, lum, f, 0.5F, 0.8F, 1);
 		}
 		ms.pop();
 	}
 
-	private void rang(MatrixStack ms, IVertexBuilder b, int lum, float f, float decalage, float rayon, float taille, float pied, float alpha) {
-		bas.rotateAngleX = MathHelper.lerp(f, 1.42F, pied);
-		haut.rotateAngleX = MathHelper.lerp(f, -0.25F, -0.62F - pied);
+	private static void rang(IVertexBuilder b, Matrix4f m, int lum, float f, float decalage, float taille, float alpha) {
 		for (int k = 0; k < PETALES_PAR_RANG; k++) {
-			ms.push();
-			ms.rotate(Vector3f.YP.rotation((float) (2 * Math.PI * (k + decalage) / PETALES_PAR_RANG)));
-			ms.translate(0, 0, -(rayon + 0.25F * (k % 2)) / 16);
-			ms.scale(taille, taille, taille);
-			bas.render(ms, b, lum, OverlayTexture.NO_OVERLAY, 1, 1, 1, alpha);
-			ms.pop();
+			float angle = (float) (2 * Math.PI * (k + decalage) / PETALES_PAR_RANG), ecart = 0.03F * (k % 2) + (taille < 1 ? 0.09F : 0);
+			for (int i = 0; i < TRANCHES; i++)
+				for (int j = 0; j < LARGEURS; j++) {
+					coin(b, m, angle, ecart, i, j, f, taille, alpha, lum);
+					coin(b, m, angle, ecart, i, j + 1, f, taille, alpha, lum);
+					coin(b, m, angle, ecart, i + 1, j + 1, f, taille, alpha, lum);
+					coin(b, m, angle, ecart, i + 1, j, f, taille, alpha, lum);
+				}
 		}
+	}
+
+	/** Un point d'un petale : entre le bouton (il epouse un ventre rond qui finit en pointe) et la fleur ouverte (il est couche au sol). */
+	private static void coin(IVertexBuilder b, Matrix4f m, float angle, float ecart, int i, int j, float f, float taille, float alpha, int lum) {
+		float s = i / (float) TRANCHES, u = 2F * j / LARGEURS - 1;
+		float ventre = 0.42F + 0.72F * MathHelper.sin((float) Math.PI * (float) Math.pow(s, 0.75)) - 0.36F * s;
+		float a = angle + u * (taille < 1 ? 0.45F : 0.56F), r = Math.max(0.03F, ventre) + ecart;
+		float fx = MathHelper.sin(a) * r, fy = 2.75F * s * taille, fz = MathHelper.cos(a) * r;
+		float loin = 0.3F + 2.6F * s * taille, cote = u * 0.62F * taille, sin = MathHelper.sin(angle), cos = MathHelper.cos(angle);
+		float ox = sin * loin + cos * cote, oz = cos * loin - sin * cote, oy = 0.06F + ecart + 0.75F * s * s + 0.12F * u * u;
+		float ombre = 1 - 0.2F * u * u - 0.12F * (1 - s);
+		b.pos(m, MathHelper.lerp(f, ox, fx), MathHelper.lerp(f, oy, fy), MathHelper.lerp(f, oz, fz)).color(ombre, ombre, ombre, alpha).tex((u + 1) / 2, 1 - s)
+				.overlay(OverlayTexture.NO_OVERLAY).lightmap(lum).normal(0, 1, 0).endVertex();
 	}
 
 	private static void jardin(LotusEntity e, float pt, MatrixStack ms, IRenderTypeBuffer buf, int lum) {
