@@ -53,6 +53,32 @@ jobs:
               s.sendall(pkt(2, 2, c))
               r = lire(s)
               print('>', c, '=>', r, flush=True)
+          # temporaire : les commandes du guide « salles d'Egypte »
+          if os.environ.get('SEULEMENT') == 'salle':
+              cmd('forceload add 96 96 159 127')
+              time.sleep(3)
+              ici = 'execute positioned 100.5 200 100.5 run '
+              for c in ['fill ~1 ~ ~1 ~11 ~6 ~11 smooth_sandstone hollow',
+                        'fill ~5 ~1 ~1 ~7 ~4 ~1 air',
+                        'fill ~5 ~1 ~11 ~7 ~4 ~11 air',
+                        'setblock ~ ~ ~ structure_block[mode=save]{mode:"SAVE",name:"lemope:pyramide_soldats_1",posX:1,posY:0,posZ:1,sizeX:11,sizeY:7,sizeZ:11,ignoreEntities:1b,showboundingbox:1b}']:
+                  assert len(c) < 250
+                  cmd(ici + c)
+              cmd('data get block 100 200 100')
+              cmd('setblock 99 200 100 redstone_block')
+              time.sleep(1)
+              cmd('setblock 130 200 100 structure_block[mode=load]{mode:"LOAD",name:"lemope:pyramide_soldats_1",posX:1,posY:0,posZ:1,ignoreEntities:1b}')
+              cmd('setblock 129 200 100 redstone_block')
+              time.sleep(1)
+              cmd('setblock 130 201 100 redstone_block')
+              time.sleep(1)
+              for x in (100, 130):
+                  for p, b in [('%d 200 101' % (x + 1), 'smooth_sandstone'), ('%d 206 111' % (x + 11), 'smooth_sandstone'), ('%d 201 101' % (x + 5), 'air'),
+                               ('%d 204 101' % (x + 7), 'air'), ('%d 205 101' % (x + 6), 'smooth_sandstone'), ('%d 201 101' % (x + 4), 'smooth_sandstone'),
+                               ('%d 201 101' % (x + 8), 'smooth_sandstone'), ('%d 204 111' % (x + 6), 'air'), ('%d 203 106' % (x + 6), 'air')]:
+                      cmd('execute if block %s minecraft:%s' % (p, b))
+              cmd('stop')
+              sys.exit()
           # le clan des gobelins : meme epreuve, chacun dans son enclos
           def gobelins():
               castes = ['gobelin_' + g for g in ('larbin', 'rodeur', 'egorgeur', 'chamane', 'soldat', 'broyeur', 'capitaine', 'roi')]
