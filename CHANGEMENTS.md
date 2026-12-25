@@ -2635,6 +2635,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Adulte** : 120 PV, une fleur de saguaro toutes les 10 minutes (3 au plus sur lui), à cueillir d'un clic droit.
 - **Cisailles** : il redevient une bouture qui garde sa taille. S'il meurt, il laisse une bouture neuve.
 
+## L'oricron, matériau légendaire de fin de jeu (25 décembre)
+
+- **Menu créatif** : les armes et les armures d'oricron quittent l'onglet du Désert et rejoignent « Minerais », avec leur minerai et leur lingot.
+- **Butin des boss** : les boss des neiges ne lâchent plus d'oricron, mais du mithril. Seuls les boss des déserts et les plus grandes légendes en lâchent.
+- **Armure d'oricron** : elle compte maintenant comme une armure de la dernière étape, donc elle protège un peu mieux contre les plus grands boss.
+- **Guide** : la page Oricron le présente comme le matériau de la fin du jeu.
+
 ## Premières musiques du propriétaire (25 décembre)
 
 - **Six biomes ont leur musique** : Sanctuaire Verdoyant, Valse Macabre, Dunes Sans Fin, Désert de Braises Blanches, Froidhiver, Montblizard.
