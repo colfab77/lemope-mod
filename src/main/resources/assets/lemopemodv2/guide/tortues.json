@@ -155,7 +155,9 @@
       "texte": [
         "Une tenue de cuivre et de lotus, pour traverser la Valse Macabre à pied.",
         "",
-        "§2Le cimier veille§r : il se ferme quand un mort est proche, même derrière un mur."
+        "§2Le cimier veille§r : il se ferme quand un mort est proche, même derrière un mur.",
+        "",
+        "§2Tenue complète§r : elle te soigne, calme ta faim, et les morts te blessent moins."
       ],
       "objets": [
         "samourai_tortue_helmet",
