@@ -2827,6 +2827,24 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Monstres qui apparaissent sur le joueur** : mesuré avec et sans le mod, aucune différence (rien à moins de 24 blocs). Mesure : `sorts=apparitions`.
 - Code : `tortue/ArmesSanctuaire.java` ; vrais combats de contrôle dans l'essai `sorts=sanctuaire`.
 
+## Invocations de nécromancie plus libres (25 décembre)
+
+- Soldats squelettes, loup squelettique, dragon et coffre : ils ne sont téléportés vers toi qu'à **44 blocs**, au lieu de 12.
+- Les soldats, le loup et le dragon vont où ils veulent jusqu'à 24 blocs (10 avant, 15 pour le dragon), puis reviennent à pied. En mode Passif, un soldat reste près de toi.
+- Ils se battent plus loin : le mode Attaque chasse à 32 blocs autour de toi (18 avant), le mode Escorte te défend à 24 blocs (16 avant).
+- Un soldat en Défense ou en « Reste ici » n'est plus jamais téléporté vers son maître.
+- Code : `invocation/GoalSuivre.java`.
+
+## La découverte des lieux (25 décembre)
+
+- **Première entrée dans Arcanum Mortem** : une scène de 9 secondes. Dans le noir, une éclipse s'embrase, le nom de la dimension apparaît, puis l'éclipse
+  s'ouvre sur le monde. Le joueur est protégé pendant ce temps. S'accroupir : passer. Elle ne se joue qu'une fois par joueur.
+- **Première fois dans un biome** : son blason, son nom lettre par lettre, une petite phrase et le compte des lieux découverts (19 en tout), avec un son.
+- **Ensuite** : le nom seul, trois secondes, sans son, et pas plus d'une fois toutes les 2 minutes pour un même biome.
+- **La musique** baisse pendant ces sons puis remonte, et celle du biome commence juste après. Rien ne s'affiche pendant un combat de boss.
+- « Nom des lieux » se déplace, s'agrandit ou se cache avec la touche H. `/lieux vider` permet de tout redécouvrir.
+- Code : `decouverte/` ; images et sons : `outils/lieux/` ; essai : `sorts=decouverte`.
+
 ## Tri plus discret (25 décembre)
 
 - Les gros boutons « Trier » deviennent une petite icône de trois traits : une en haut du coffre, une au-dessus de l'inventaire.
@@ -2840,3 +2858,15 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Protection du diamant** (20 points, robustesse 3 par pièce) au lieu d'un peu plus que le fer.
 - **Tenue complète** : régénération permanente (environ un cœur toutes les 5 secondes), un point de faim rendu toutes les 5 secondes,
   et les coups des morts-vivants réduits de 20 %. Réglages dans `tortue/AbriLotus.java`.
+
+## Le sauf-conduit de la reine des tortues (25 décembre)
+
+- **Nouvelle quête de la Reine** (après « Au-delà des fleurs » et la chasse à l'Igrogne) : porter son sceau à l'Empereur des Squelettes et rapporter
+  sa lettre. On découvre ainsi que l'Empereur peut devenir un allié. Récompense : 3 pièces de la Reine, 1 cœur de lotus, 800 de réputation.
+- **Une monture prêtée au choix**, Dromaxe ou Belbe bleu (clic droit avec le sceau). Revenue vivante près de la Reine, elle est au joueur. Morte, elle
+  n'est pas remplacée. Quête abandonnée, elle rentre au village. Ensuite, le sceau indique le château de l'Empereur, ou la Valse Macabre.
+- **L'Empereur reconnaît le sceau** : il oublie sa colère et donne 2 pièces à son effigie. Après la mission, le sceau rachète encore une colère, puis se brise.
+- **Son char pour le retour** : la lettre, dehors, appelle une fois le char squelettique (120 points de vie). La monture prêtée monte à bord avec le
+  joueur et ressort quand il descend. Le char repart, lettre rendue ; ce que contient son coffre tombe au sol.
+- **Belbe bleu** : 60 points de vie, armure 8, il encaisse la moitié des coups de son cavalier et rien ne les bouscule. Les anciens Belbes aussi.
+- Code : `tortue/SaufConduit.java`, `rat/CavalierDuBelbe.java` ; icônes : `outils/sauf_conduit/fabriquer.py` ; essai : `sorts=saufconduit`.

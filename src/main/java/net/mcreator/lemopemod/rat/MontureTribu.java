@@ -433,6 +433,8 @@ public class MontureTribu extends RatTribuEntity {
 		super.livingTick();
 		if (!this.world.isRemote && this.getControllingPassenger() instanceof PlayerEntity && this.getAttackTarget() != null)
 			this.setAttackTarget(null); // monte, il laisse le cavalier se battre
+		if (!this.world.isRemote && this.ticksExisted % 40 == 7)
+			net.mcreator.lemopemod.tortue.SaufConduit.suivreMonture(this);
 	}
 
 	/** Coureur lance a pleine vitesse : animation « sprint ». */
@@ -550,7 +552,10 @@ public class MontureTribu extends RatTribuEntity {
 	}
 
 	// ================================================================== Belbe bleu d'origine : se monte a cru (ni selle ni coffres), sans l'apprivoiser
+	/** Le plus solide : il prend pour lui la moitie des coups portes a son cavalier (voir {@link CavalierDuBelbe}). */
 	public static class Libre extends MontureTribu {
+		public static final double VIE = 60, ARMURE = 8;
+
 		public Libre(EntityType<? extends MonsterEntity> type, World world) {
 			super(type, world);
 		}
@@ -596,8 +601,15 @@ public class MontureTribu extends RatTribuEntity {
 		@Override
 		public void livingTick() {
 			super.livingTick();
-			if (!this.world.isRemote && this.ticksExisted % 40 == 5)
-				rendreEquipement();
+			if (this.world.isRemote || this.ticksExisted % 40 != 5)
+				return;
+			rendreEquipement();
+			// un Belbe d'avant ce reglage devient aussi solide que les autres
+			if (this.getAttribute(Attributes.MAX_HEALTH).getBaseValue() < VIE) {
+				this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(VIE);
+				this.getAttribute(Attributes.ARMOR).setBaseValue(ARMURE);
+				this.setHealth(this.getMaxHealth());
+			}
 		}
 
 		/** Assis a cru sur le dos (le dos du modele est en avant du centre de l'entite). */

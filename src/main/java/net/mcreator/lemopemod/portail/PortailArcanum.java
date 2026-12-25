@@ -23,6 +23,7 @@ import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.Entity;
 
+import net.mcreator.lemopemod.decouverte.Decouverte;
 import net.mcreator.lemopemod.block.BlocportailarcanummortemBlock;
 
 /**
@@ -113,13 +114,15 @@ public final class PortailArcanum {
 						.setChunk(null).setIgnoreEntities(false), cible.rand);
 		}
 		d.putBoolean(T_SORTIR, true);
-		p.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 200, 4));
+		p.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 200, 4, false, false));
 		p.connection.sendPacket(new SChangeGameStatePacket(SChangeGameStatePacket.field_241768_e_, 0));
 		p.teleport(cible, dest.getX() + 0.5, dest.getY(), dest.getZ() + 0.5, p.rotationYaw, p.rotationPitch);
 		p.connection.sendPacket(new SPlayerAbilitiesPacket(p.abilities));
 		for (EffectInstance e : p.getActivePotionEffects())
 			p.connection.sendPacket(new SPlayEntityEffectPacket(p.getEntityId(), e));
-		p.connection.sendPacket(new SPlaySoundEventPacket(1032, BlockPos.ZERO, 0, false));
+		// la toute premiere fois, la scene d'entree a son propre son
+		if (!versArcanum || !Decouverte.arriver(p))
+			p.connection.sendPacket(new SPlaySoundEventPacket(1032, BlockPos.ZERO, 0, false));
 		d.putLong(T_DERNIER, cible.getGameTime());
 	}
 

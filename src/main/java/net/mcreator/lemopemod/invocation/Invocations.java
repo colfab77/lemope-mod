@@ -64,11 +64,14 @@ public class Invocations {
 			"loupssquelettique", FERMIER, DRAGON, CARROSSE, CARROSSE_WYLKROMS, "wylkroms_squelettique", "dromaxe_squelettique", "coffreentitesquelettique", "squelettepacifie", "monturesquelletique",
 			"monturesquelettiquenonsquelettique", "empereurdessquelettespassif"));
 
+	/** Jusqu'où un soldat en mode Attaque chasse, autour de son maître. */
+	public static final int RAYON_ATTAQUE = 32;
+
 	public static final int ESCORTE = 0, DEFENSE = 1, ATTAQUE = 2, RESTER = 3, PASSIF = 4;
 	public static final String[] NOMS_SOLDAT = {"Escorte", "Défense", "Attaque", "Reste ici", "Passif"};
 	public static final String[] AIDE_SOLDAT = {"Te suit et tue tout monstre qui t'attaque ou te vise",
 			"Garde cet endroit : chasse les monstres qui approchent, puis revient à son poste",
-			"Chasse tous les monstres dans un rayon de 18 blocs autour de toi", "Ne bouge plus d'ici, frappe seulement ce qui vient au contact",
+			"Chasse tous les monstres dans un rayon de " + RAYON_ATTAQUE + " blocs autour de toi", "Ne bouge plus d'ici, frappe seulement ce qui vient au contact",
 			"Te suit sans jamais attaquer"};
 
 	public static final int D_EQUILIBRE = 0, D_MELEE = 1, D_SOUFFLE = 2, D_PASSIF = 3;
@@ -281,7 +284,7 @@ public class Invocations {
 		if (m == ESCORTE) { // seulement les monstres qui s'en prennent au maître
 			LivingEntity maitre = maitre(soldat);
 			return maitre != null && cible instanceof MobEntity && ((MobEntity) cible).getAttackTarget() == maitre
-					&& cible.getDistanceSq(maitre) < 16 * 16;
+					&& cible.getDistanceSq(maitre) < 24 * 24;
 		}
 		if (m == RESTER)
 			return cible.getDistanceSq(soldat) < 4 * 4;
@@ -290,7 +293,7 @@ public class Invocations {
 			return cible.getDistanceSq(d.getDouble(GARDE_X), d.getDouble(GARDE_Y), d.getDouble(GARDE_Z)) < 14 * 14;
 		}
 		LivingEntity maitre = maitre(soldat);
-		return maitre == null || cible.getDistanceSq(maitre) < 18 * 18;
+		return maitre == null || cible.getDistanceSq(maitre) < RAYON_ATTAQUE * RAYON_ATTAQUE;
 	}
 
 	/** Le joueur peut-il commander cette invocation ? Il faut en être le maître : une créature sauvage n'obéit à personne. */

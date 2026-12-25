@@ -35,7 +35,7 @@ public class GoalLaisse {
 					gz = mob.getPersistentData().getDouble(Invocations.GARDE_Z);
 			if (cible.getDistanceSq(gx, gy, gz) > 20 * 20)
 				oublier = true;
-		} else if (maitre != null && cible.getDistanceSq(maitre) > 24 * 24) {
+		} else if (maitre != null && cible.getDistanceSq(maitre) > 40 * 40) {
 			oublier = true;
 		}
 		if (oublier)

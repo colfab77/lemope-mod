@@ -129,6 +129,13 @@ public class CharsquelettiqueEntity extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
+		public void livingTick() {
+			super.livingTick();
+			if (!this.world.isRemote && this.ticksExisted % 10 == 0)
+				net.mcreator.lemopemod.tortue.SaufConduit.suivreChar(this);
+		}
+
+		@Override
 		public double getMountedYOffset() {
 			return super.getMountedYOffset() + -1.6;
 		}
