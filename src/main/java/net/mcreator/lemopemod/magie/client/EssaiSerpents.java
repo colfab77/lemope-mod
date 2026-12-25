@@ -78,12 +78,12 @@ public final class EssaiSerpents {
 	private static void essai(Minecraft mc, IntegratedServer s, String nom, int t) {
 		boolean vole = nom.equals("serpent_plumes"), glace = nom.equals("serpent_glace"), basilic = nom.equals("basilic");
 		if (t == 0) {
-			cmds(s, "kill @e[type=!minecraft:player]", "fill -14 98 -20 14 99 10 minecraft:sand", "fill -14 98 11 14 99 60 minecraft:sand",
+			cmds(s, "kill @e[type=!minecraft:player]", "fill -14 97 -20 14 98 60 minecraft:stone", "fill -14 99 -20 14 99 60 minecraft:sand",
 					"fill -14 100 -20 14 110 10 minecraft:air", "fill -14 100 11 14 110 60 minecraft:air", "tp @a 0.5 101 0.5 0 0",
 					"summon lemopemodv2:" + nom + " 0.5 100 3");
 			// le serpent des glaces part d'un bord : du vide, puis de la lave pour celui a collerette ; un mur pour le basilic
 			if (glace)
-				cmds(s, "fill -14 98 12 14 99 60 minecraft:air");
+				cmds(s, "fill -14 97 12 14 99 60 minecraft:air");
 			if (nom.equals("serpent_collerette"))
 				cmds(s, "fill -14 99 12 14 99 60 minecraft:lava");
 			if (basilic)
@@ -110,6 +110,8 @@ public final class EssaiSerpents {
 			capture(mc, nom + "_2_face");
 		if (t == 95)
 			capture(mc, nom + "_3_yeux");
+		if (t == 99)
+			etat(s, "immobile");
 		if (t == 100) {
 			cmds(s, "summon minecraft:zombie 2 100 12 {NoAI:1b,Health:20f}", "summon minecraft:zombie -2 100 11 {NoAI:1b,Health:20f}");
 			mc.player.rotationPitch = 20;
@@ -147,7 +149,7 @@ public final class EssaiSerpents {
 			etat(s, "fin");
 			capture(mc, nom + "_8_fin");
 		}
-		if (t == 410)
+		if (t == 330)
 			serpent(s, (j, g) -> j.stopRiding());
 	}
 }
