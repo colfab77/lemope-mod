@@ -2526,3 +2526,14 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **L'étain revient dans l'Overworld**, à côté du cuivre, et reste dans la dimension. Le bronze se fait donc de nouveau avant le portail.
 - **Refonte** : un outil, une arme ou une pièce d'armure en bronze, même usé, donne 1 **pépite de bronze** au four ou au haut fourneau
   (comme le fer de Minecraft). 9 pépites = 1 lingot. L'armure de dame de cuivre rend 1 lingot de cuivre.
+
+## Givrelithe plus forte (25 décembre)
+
+- **Outils de givrelithe** : solidité 2 800 (la pioche en avait 1 164, la netherite en a 2 031). Ils creusent 2,5 fois plus vite les blocs de
+  Minecraft (pierre, fer, obsidienne...). Vitesse normale sur les blocs du mod, et 30 % de moins sur les minerais les plus durs
+  (adamantium, oricron). L'épée passe aussi à 2 800.
+- **Épée de givrelithe, clic droit** : le pic lancé est remplacé par une fracture. Une ligne de pics de glace jaillit du sol sur 10 blocs, blesse
+  et ralentit tous les monstres touchés, puis fond. Recharge de 5 secondes. Les animaux et les tortues paisibles ne sont pas touchés.
+- **Armure de givrelithe complète** : le cœur du yéti bat en permanence. Force, Résistance, 3 cœurs de plus, et plus jamais ralenti.
+- **Arbres** : quand un arbre tombe, la hache ne s'use que pour les bûches coupées à la main.
+- **Lame et lance d'Oricron** : les modèles d'origine reviennent, en attendant de nouveaux dessins.

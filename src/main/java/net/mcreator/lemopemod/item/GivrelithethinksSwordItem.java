@@ -3,31 +3,34 @@ package net.mcreator.lemopemod.item;
 
 import net.minecraftforge.registries.ObjectHolder;
 
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
 import net.minecraft.world.World;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.Hand;
-import net.minecraft.util.Direction;
-import net.minecraft.util.ActionResultType;
 import net.minecraft.util.ActionResult;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.SwordItem;
-import net.minecraft.item.ItemUseContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.item.IItemTier;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.block.BlockState;
 
 import net.mcreator.lemopemod.procedures.GivrelithethinksSwordQuandUneEntiteVivanteEstFrappeeAvecLoutilProcedure;
-import net.mcreator.lemopemod.procedures.GivrelithethinksSwordEvenementAuClicDroitDansLairProcedure;
 import net.mcreator.lemopemod.itemgroup.MajbiomeItemGroup;
 import net.mcreator.lemopemod.itemgroup.EquipementItemGroup;
+import net.mcreator.lemopemod.equilibre.Givrelithe;
 import net.mcreator.lemopemod.chevalier.ObjetsChevaliers;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
 import java.util.Map;
+import java.util.List;
 import java.util.HashMap;
 import java.util.AbstractMap;
 
@@ -44,7 +47,7 @@ public class GivrelithethinksSwordItem extends Lemopemodv2ModElements.ModElement
 	public void initElements() {
 		elements.items.add(() -> new SwordItem(new IItemTier() {
 			public int getMaxUses() {
-				return 2500;
+				return Givrelithe.SOLIDITE;
 			}
 
 			public float getEfficiency() {
@@ -69,35 +72,18 @@ public class GivrelithethinksSwordItem extends Lemopemodv2ModElements.ModElement
 		}, 3, -2.4f, ObjetsChevaliers.enPieces(new Item.Properties().group(EquipementItemGroup.tab))) {
 			@Override
 			public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity entity, Hand hand) {
-				ActionResult<ItemStack> retval = super.onItemRightClick(world, entity, hand);
-				ItemStack itemstack = retval.getResult();
-				double x = entity.getPosX();
-				double y = entity.getPosY();
-				double z = entity.getPosZ();
-
-				GivrelithethinksSwordEvenementAuClicDroitDansLairProcedure.executeProcedure(
-						Stream.of(new AbstractMap.SimpleEntry<>("entity", entity), new AbstractMap.SimpleEntry<>("itemstack", itemstack))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				return retval;
+				ItemStack pile = entity.getHeldItem(hand);
+				if (entity instanceof ServerPlayerEntity) {
+					Givrelithe.fracture((ServerPlayerEntity) entity, pile);
+					pile.damageItem(2, entity, e -> e.sendBreakAnimation(hand));
+				}
+				return ActionResult.func_233538_a_(pile, world.isRemote);
 			}
 
 			@Override
-			public ActionResultType onItemUse(ItemUseContext context) {
-				ActionResultType retval = super.onItemUse(context);
-				World world = context.getWorld();
-				BlockPos pos = context.getPos();
-				PlayerEntity entity = context.getPlayer();
-				Direction direction = context.getFace();
-				BlockState blockstate = world.getBlockState(pos);
-				int x = pos.getX();
-				int y = pos.getY();
-				int z = pos.getZ();
-				ItemStack itemstack = context.getItem();
-
-				GivrelithethinksSwordEvenementAuClicDroitDansLairProcedure.executeProcedure(
-						Stream.of(new AbstractMap.SimpleEntry<>("entity", entity), new AbstractMap.SimpleEntry<>("itemstack", itemstack))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				return retval;
+			@OnlyIn(Dist.CLIENT)
+			public void addInformation(ItemStack pile, World world, List<ITextComponent> lignes, ITooltipFlag mode) {
+				lignes.add(new StringTextComponent("§bClic droit : une ligne de pics de glace jaillit du sol"));
 			}
 
 			@Override
