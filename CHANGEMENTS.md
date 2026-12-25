@@ -2776,6 +2776,8 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 ## Armure d'oricron 1 refaite (25 décembre)
 - L'armure d'oricron 1 a son nouveau modèle, choisi par le propriétaire : ses deux grands ornements de heaume « à la chevalier teutonique », le plumet blanc et noir, le tissu blanc, et ses couleurs d'origine (rouge brique, sable, taupe, émeraude).
 - Le plumet se couche un peu quand on court. Nouvelles icônes d'inventaire.
+- L'armure d'oricron 2 se fabrique enfin en survie : la même forme que l'armure 1, avec une teinture noire dans la case vide du haut. Avant, elle n'existait qu'en créatif.
+- Les deux armures ont chacune leur nom : « du croisé » (1) et « de la garde » (2). Avant, elles portaient le même. Nouvelle page « Armures d'oricron » dans le guide.
 - Les chiffres (protection, solidité) ne changent pas.
 - Fabrication : `python3 outils/oricron_armures/fabriquer.py` (écrit les deux armures).
 

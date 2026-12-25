@@ -138,6 +138,16 @@
       "craft": "lanceoricron"
     },
     {
+      "titre": "Armures d'oricron",
+      "texte": "Deux tenues aussi solides l'une que l'autre.\n§lLe croisé§r : la forme habituelle, tout en lingots d'oricron.\n§lLa garde§r : la même forme avec une teinture noire dans la case vide du haut.",
+      "objets": [
+        "armure_oricron_helmet",
+        "armure_oricron_chestplate",
+        "armure_oricron_2_helmet",
+        "armure_oricron_2_chestplate"
+      ]
+    },
+    {
       "titre": "Gemmes",
       "texte": "§lSaphir§r : sous y 30.\n§lSombrelite§r : tout au fond, sous y 10.\n§lAmbrefeu§r : dans le Nether.\n§lAetherium§r : dans l'End.",
       "objets": [
