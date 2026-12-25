@@ -110,7 +110,7 @@ public class SqueletteavecepeealphaEntity extends Lemopemodv2ModElements.ModElem
 
 		public CustomEntity(EntityType<CustomEntity> type, World world) {
 			super(type, world);
-			experienceValue = 0;
+			experienceValue = 5;
 			setNoAI(false);
 		}
 

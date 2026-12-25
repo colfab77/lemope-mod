@@ -133,10 +133,7 @@ public class DragonsLegendaires extends Lemopemodv2ModElements.ModElement {
 				ajouter(event, dragon_lumiere, 2);
 				break;
 			case "sanctuaire_verdoyant" :
-				ajouter(event, dragon_lent, 3);
-				ajouter(event, dragon_nuit, 2);
-				ajouter(event, dragonnet, 3);
-				ajouter(event, dragon_lumiere, 1);
+				// le seul grand visiteur du pays des tortues (choix du proprietaire) : paisible tant qu'on ne le frappe pas
 				ajouter(event, dragon_fleur, 2);
 				break;
 			case "hanabirano_hayashi_forestof_petals" :

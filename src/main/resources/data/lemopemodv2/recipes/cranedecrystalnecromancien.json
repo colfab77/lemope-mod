@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SKS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "lemopemodv2:sangtereitem"
+    },
+    "K": {
+      "item": "minecraft:skeleton_skull"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cranedecrystalnecromancien",
+    "count": 3
+  }
+}

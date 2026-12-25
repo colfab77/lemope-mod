@@ -60,7 +60,7 @@
     },
     {
       "titre": "Armure papillon",
-      "texte": "Casque + plastron : tu voles.\n§8Pièces rares sur la Reine des papillons.",
+      "texte": "Les quatre pièces : tu voles sans limite, mais tu perds 3 cœurs.\n§8Se fabrique (touche K). Évite les boss avec.",
       "ancres": [
         "armurepapillon_helmet",
         "armurepapillon_chestplate",

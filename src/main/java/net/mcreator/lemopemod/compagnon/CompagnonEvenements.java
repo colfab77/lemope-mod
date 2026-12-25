@@ -65,15 +65,17 @@ public class CompagnonEvenements {
 			c.maitrePose(i);
 	}
 
-	/** Les boss laissent un ou deux noyaux d'aptitude. */
+	/** Un vrai boss laisse un noyau d'aptitude ; ceux qu'on croise souvent (mage, reine des papillons), un sur quatre. */
 	@SubscribeEvent
 	public static void butinBoss(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
 		LivingEntity v = e.getEntityLiving();
 		if (v.world.isRemote || !net.mcreator.lemopemod.LemopeBossIA.estBoss(v) || NoyauAptitude.objet() == null)
 			return;
-		int n = 1 + (v.getRNG().nextFloat() < 0.5F ? 1 : 0);
+		String nom = v.getType().getRegistryName().getPath();
+		if ((nom.equals("magesqueletique") || nom.equals("papillongeantboss")) && v.getRNG().nextInt(4) != 0)
+			return;
 		e.getDrops().add(new net.minecraft.entity.item.ItemEntity(v.world, v.getPosX(), v.getPosY() + 0.5, v.getPosZ(),
-				new net.minecraft.item.ItemStack(NoyauAptitude.objet(), n)));
+				new net.minecraft.item.ItemStack(NoyauAptitude.objet())));
 	}
 
 	@SubscribeEvent

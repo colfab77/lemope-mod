@@ -21,6 +21,14 @@
       "mob": "geantsquelette"
     },
     {
+      "titre": "Réveiller le Géant",
+      "texte": "Dans son arène, pose 9 crânes de cristal sur l'autel : 8 autour, puis 1 sur le pilier du milieu. Clique ce dernier et recule.",
+      "objets": [
+        "cranedecrystalnecromancien"
+      ],
+      "suite": true
+    },
+    {
       "titre": "Arène du Géant",
       "image": "lemopemodv2:textures/guide/zone_boss_geant_squelette.png",
       "butin": [
@@ -104,6 +112,16 @@
         "god_stone",
         "livresortnecromancienarmuresquelettique",
         "epeesquelettique_4"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Les rappeler",
+      "texte": "Une offrande rappelle un boss vaincu, partout à ciel ouvert. Pas près de ta maison !",
+      "objets": [
+        "offrande_geant",
+        "offrande_reine",
+        "offrande_dragon"
       ],
       "suite": true
     }

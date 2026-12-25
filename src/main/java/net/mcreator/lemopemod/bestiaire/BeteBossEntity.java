@@ -261,7 +261,7 @@ public class BeteBossEntity extends MonsterEntity implements IAnimatable {
 		if (touche && cible instanceof LivingEntity) {
 			LivingEntity l = (LivingEntity) cible;
 			if (this.bete == Bete.MATRIARCHE)
-				l.addPotionEffect(new EffectInstance(Effects.POISON, 80, 1));
+				l.addPotionEffect(new EffectInstance(Effects.POISON, 60, 0));
 			else if (this.bete == Bete.DECHARNE)
 				l.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 60, 1));
 		}
