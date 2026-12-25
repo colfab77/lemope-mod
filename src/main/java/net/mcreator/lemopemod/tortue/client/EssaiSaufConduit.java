@@ -79,6 +79,10 @@ public final class EssaiSaufConduit {
 		return null;
 	}
 
+	private static String poser(String type, String nom, String ou, boolean fige) {
+		return "summon " + type + " " + ou + " {" + (fige ? "NoAI:1b," : "") + "PersistenceRequired:1b,Tags:[\"" + nom + "\"],Rotation:[180f,0f]}";
+	}
+
 	private static MontureTribu monture(ServerPlayerEntity p) {
 		for (MontureTribu m : p.world.getEntitiesWithinAABB(MontureTribu.class, p.getBoundingBox().grow(40)))
 			return m;
