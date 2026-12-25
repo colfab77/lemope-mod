@@ -198,5 +198,68 @@
         "stream": true
       }
     ]
+  },
+  "lieu_arcanum": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "lemopemodv2:lieu_arcanum",
+        "stream": true
+      }
+    ]
+  },
+  "lieu_nature": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "lemopemodv2:lieu_nature",
+        "stream": false
+      }
+    ]
+  },
+  "lieu_petales": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "lemopemodv2:lieu_petales",
+        "stream": false
+      }
+    ]
+  },
+  "lieu_gel": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "lemopemodv2:lieu_gel",
+        "stream": false
+      }
+    ]
+  },
+  "lieu_braise": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "lemopemodv2:lieu_braise",
+        "stream": false
+      }
+    ]
+  },
+  "lieu_mort": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "lemopemodv2:lieu_mort",
+        "stream": false
+      }
+    ]
+  },
+  "lieu_abysses": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "lemopemodv2:lieu_abysses",
+        "stream": false
+      }
+    ]
   }
 }
