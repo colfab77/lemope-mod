@@ -81,7 +81,8 @@ public class Agriculture extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> loupe = new LoupeItem(p()));
 		// --- graines
 		for (Espece e : Espece.values())
-			elements.items.add(() -> new GraineItem(e, p()));
+			if (!e.ancienne)
+				elements.items.add(() -> new GraineItem(e, p()));
 		// --- recoltes
 		elements.items.add(() -> new Item(p()).setRegistryName("avoine"));
 		elements.items.add(() -> new Item(p().food(nourriture(3, 0.4f))).setRegistryName("tomate"));
@@ -165,7 +166,7 @@ public class Agriculture extends Lemopemodv2ModElements.ModElement {
 		else {
 			List<Espece> l = new ArrayList<>();
 			for (Espece x : Espece.values())
-				if (x.palier == 1)
+				if (x.palier == 1 && !x.ancienne)
 					l.add(x);
 			choix = l.toArray(new Espece[0]);
 		}

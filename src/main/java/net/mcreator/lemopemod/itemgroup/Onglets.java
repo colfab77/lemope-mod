@@ -234,7 +234,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// champignons
 			"cepe girolle morille pied_mouton trompette_mort faux_cepe champignon_profondeurs", //
 			// abeilles et papillons
-			"ruche_herboriste filet_insectes insecte_reine insecte_male cadre_* rayon_* cire_abeille gelee_royale ecaille_papillon cocon_soie poussiere_luciole");
+			"ruche_herboriste filet_insectes insecte_reine insecte_male cadre_* rayon_* cire_abeille gelee_royale ecaille_papillon cocon_soie poussiere_luciole pollen_ruche");
 	public static final Onglet CUISINE = new Onglet("lemope_cuisine", "pain_ail", //
 			// machines
 			"atelier_cuisine fumoir sechoir baratte chaudron_fromage moule_fromage etagere_affinage garde_manger alambic_herboriste chaudron_herboriste cuve_brassage tonneau_garde alambic_cuivre", //

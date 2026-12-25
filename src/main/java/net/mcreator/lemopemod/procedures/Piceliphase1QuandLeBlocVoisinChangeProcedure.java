@@ -7,7 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.block.Blocks;
 
-import net.mcreator.lemopemod.block.Piceliphase2Block;
+import net.mcreator.lemopemod.item.GrainepicenlieItem;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.Map;
@@ -39,16 +39,15 @@ public class Piceliphase1QuandLeBlocVoisinChangeProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if ((world.getBlockState(new BlockPos(x, y - 1, z))).getBlock() == Blocks.GRASS_BLOCK
-				|| (world.getBlockState(new BlockPos(x, y - 1, z))).getBlock() == Blocks.PODZOL
-				|| (world.getBlockState(new BlockPos(x, y - 1, z))).getBlock() == Blocks.DIRT
-				|| (world.getBlockState(new BlockPos(x, y - 1, z))).getBlock() == Blocks.COARSE_DIRT || false) {
-			world.setBlockState(new BlockPos(x, y, z), Blocks.AIR.getDefaultState(), 3);
-			if (world instanceof World && !world.isRemote()) {
-				ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(Piceliphase2Block.block));
-				entityToSpawn.setPickupDelay((int) 10);
-				world.addEntity(entityToSpawn);
-			}
+		// avant, la condition etait a l'envers : la fleur s'arrachait des que la terre etait bonne
+		net.minecraft.block.Block sol = world.getBlockState(new BlockPos(x, y - 1, z)).getBlock();
+		if (sol == Blocks.GRASS_BLOCK || sol == Blocks.PODZOL || sol == Blocks.DIRT || sol == Blocks.COARSE_DIRT || sol == Blocks.FARMLAND)
+			return;
+		world.setBlockState(new BlockPos(x, y, z), Blocks.AIR.getDefaultState(), 3);
+		if (world instanceof World && !world.isRemote()) {
+			ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(GrainepicenlieItem.block));
+			entityToSpawn.setPickupDelay((int) 10);
+			world.addEntity(entityToSpawn);
 		}
 	}
 }

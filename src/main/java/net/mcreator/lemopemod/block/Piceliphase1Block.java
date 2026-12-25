@@ -25,7 +25,6 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.procedures.Piceliphase1QuandLeBlocVoisinChangeProcedure;
-import net.mcreator.lemopemod.procedures.Piceliphase1QuandLeBlocEstDetruitParUnJoueurProcedure;
 import net.mcreator.lemopemod.procedures.Piceliphase1MiseAJourDuTickProcedure;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
@@ -103,20 +102,6 @@ public class Piceliphase1Block extends Lemopemodv2ModElements.ModElement {
 					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
 							new AbstractMap.SimpleEntry<>("z", z))
 					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-		}
-
-		@Override
-		public boolean removedByPlayer(BlockState blockstate, World world, BlockPos pos, PlayerEntity entity, boolean willHarvest, FluidState fluid) {
-			boolean retval = super.removedByPlayer(blockstate, world, pos, entity, willHarvest, fluid);
-			int x = pos.getX();
-			int y = pos.getY();
-			int z = pos.getZ();
-
-			Piceliphase1QuandLeBlocEstDetruitParUnJoueurProcedure.executeProcedure(Stream
-					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
-							new AbstractMap.SimpleEntry<>("z", z))
-					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			return retval;
 		}
 
 		@Override

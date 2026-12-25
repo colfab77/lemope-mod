@@ -2599,6 +2599,26 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 ## Crash du maïs (25 décembre)
 - Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
 
+## Agriculture, animaux et ruches (25 décembre)
+
+- **Toutes les graines vont sur le tuteur** : blé, carotte, patate, betterave, salade, menthe, ortie, riz, mandragore, gingembre, chèvrefeuille,
+  pissenlit, fleurs de lune et d'étoile, plante du dragon. Elles gagnent des qualités, se croisent et se cueillent au clic droit.
+  Une graine de Minecraft semée à plat reste une culture normale.
+- **Graines toujours rendues** : une plante mûre du mod rend au moins 1 graine (parfois 2) et sa récolte. Avant, la salade et la menthe pouvaient n'en
+  rendre aucune. Une graine du mod ne remplace plus le bloc posé au-dessus de la terre.
+- **Temps de pousse remis au même niveau** : environ 14 minutes du semis à la récolte sur terre humide. Avec des qualités : de 15 à 8 minutes ;
+  hybrides 19, rares 26. Fleurs de lune et d'étoile : la nuit seulement.
+- **Mandragore** : un cri toutes les 5 secondes, de plus en plus fort. Sans protection, dégâts après 10 secondes (jamais mortels). Un casque de cuir ou
+  de laine verdoyante protège.
+- **Bûche de culture** : elle se couche dans le sens où on la pose. **Fumier** : nouveau craft (2 chairs putréfiées, blé, terre).
+- **Animaux** : poules, vaches, moutons, cochons, lapins, chevaux, abeilles et yacks mangent les plantes du mod, les suivent et font des petits avec.
+- **Élevage du mouton verdoyant** : salade, menthe, avoine, blé ou pissenlit. Deux adultes nourris font un petit.
+- **Pissenlit** : nouveaux dessins (rosette, fleur jaune, boule de graines), graine enfin visible. Le premier stade pousse, et la fleur ne s'arrache plus
+  toute seule quand un bloc bouge à côté.
+- **Cocotier** : textures nettes, tronc penché sans trou, bien posé au sol. La hache abat l'arbre entier, noix comprises. Poudre d'os sur la pousse.
+- **Ruches** : dans 5 blocs, elles font aussi pousser les plantes du mod et les fruits des vergers, et aident les tuteurs croisés.
+  Nouveau **pollen de ruche** : clic droit sur une plante à qualités, une qualité peut monter.
+
 ## Rappeler les seigneurs des morts (25 décembre)
 
 - **Trois offrandes** (Géant, Reine, Dragon squelette) : clic droit au sol, n'importe où à ciel ouvert, et le boss arrive après 5 secondes. Un seul de

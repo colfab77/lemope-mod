@@ -61,6 +61,7 @@ public class MoutonverdoyantTonduChaqueMiseAJourDeTickDeLentiteProcedure {
 				if (entityToSpawn instanceof MobEntity)
 					((MobEntity) entityToSpawn).onInitialSpawn((ServerWorld) world, world.getDifficultyForLocation(entityToSpawn.getPosition()),
 							SpawnReason.MOB_SUMMONED, (ILivingEntityData) null, (CompoundNBT) null);
+				MoutonVerdoyantEntity.transmettre(entity, entityToSpawn);
 				world.addEntity(entityToSpawn);
 			}
 		}

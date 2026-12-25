@@ -58,7 +58,7 @@ public class RacinedetigedorLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBl
 		Entity entity = (Entity) dependencies.get("entity");
 		if ((world.getBlockState(new BlockPos(x, y, z))).getBlock() == Blocks.GOLD_BLOCK
 				&& ((world.getBlockState(new BlockPos(x, y + 1, z))).getBlock() == Blocks.AIR
-						|| (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock() == Blocks.VOID_AIR || true)) {
+						|| (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock() == Blocks.VOID_AIR)) {
 			if (!(new Object() {
 				public boolean checkGamemode(Entity _ent) {
 					if (_ent instanceof ServerPlayerEntity) {

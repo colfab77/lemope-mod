@@ -89,13 +89,11 @@
     {
       "titre": "Le fumier",
       "texte": [
-        "Les montures (belbe, dromaxe, wylkroms...) en laissent environ toutes les 5 minutes.",
+        "Les montures en laissent environ toutes les 5 minutes.",
         "",
         "Il sert aussi d'engrais."
       ],
-      "objets": [
-        "fumier"
-      ]
+      "craft": "fumier"
     },
     {
       "titre": "Plantes-racines",

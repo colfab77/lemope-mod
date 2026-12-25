@@ -48,7 +48,7 @@ public class NenephareLorsDunClicDroitSurLeBlocProcedure {
 		if (((world.getBlockState(new BlockPos(x, y + 1, z))).getBlock() == Blocks.WATER
 				|| (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock() == Blocks.WATER)
 				&& ((world.getBlockState(new BlockPos(x, y + 2, z))).getBlock() == Blocks.AIR
-						|| (world.getBlockState(new BlockPos(x, y + 2, z))).getBlock() == Blocks.VOID_AIR || true)) {
+						|| (world.getBlockState(new BlockPos(x, y + 2, z))).getBlock() == Blocks.VOID_AIR)) {
 			if (entity instanceof PlayerEntity) {
 				ItemStack _stktoremove = new ItemStack(NenephareBlock.block);
 				((PlayerEntity) entity).inventory.func_234564_a_(p -> _stktoremove.getItem() == p.getItem(), (int) 1,

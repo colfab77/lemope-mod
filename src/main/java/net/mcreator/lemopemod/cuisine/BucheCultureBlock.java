@@ -1,5 +1,10 @@
 package net.mcreator.lemopemod.cuisine;
 
+import net.minecraft.item.BlockItemUseContext;
+import net.minecraft.state.EnumProperty;
+import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraft.util.Direction;
+import net.minecraft.util.Rotation;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
 import net.minecraft.world.IBlockReader;
@@ -39,22 +44,37 @@ public class BucheCultureBlock extends Block {
 	/** 0 = pas ensemencee, sinon numero du champignon + 1. */
 	public static final IntegerProperty TYPE = IntegerProperty.create("type", 0, 6);
 	public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 2);
-	private static final VoxelShape FORME = Block.makeCuboidShape(0, 0, 2, 16, 12, 14);
+	/** Sens de la buche couchee, selon le regard du joueur (comme une buche). */
+	public static final EnumProperty<Direction.Axis> AXE = BlockStateProperties.HORIZONTAL_AXIS;
+	private static final VoxelShape FORME = Block.makeCuboidShape(0, 0, 2, 16, 12, 14), FORME_Z = Block.makeCuboidShape(2, 0, 0, 14, 12, 16);
 
 	public BucheCultureBlock() {
 		super(Block.Properties.create(Material.WOOD).hardnessAndResistance(1.5f).sound(SoundType.WOOD).tickRandomly().notSolid());
-		setDefaultState(stateContainer.getBaseState().with(TYPE, 0).with(AGE, 0));
+		setDefaultState(stateContainer.getBaseState().with(TYPE, 0).with(AGE, 0).with(AXE, Direction.Axis.X));
 		setRegistryName("buche_culture");
 	}
 
 	@Override
 	protected void fillStateContainer(StateContainer.Builder<Block, BlockState> b) {
-		b.add(TYPE, AGE);
+		b.add(TYPE, AGE, AXE);
+	}
+
+	/** Le bout de la buche fait face au joueur quand il la pose. */
+	@Override
+	public BlockState getStateForPlacement(BlockItemUseContext ctx) {
+		return getDefaultState().with(AXE, ctx.getPlacementHorizontalFacing().getAxis());
+	}
+
+	@Override
+	public BlockState rotate(BlockState s, Rotation rot) {
+		return rot == Rotation.CLOCKWISE_90 || rot == Rotation.COUNTERCLOCKWISE_90
+				? s.with(AXE, s.get(AXE) == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X)
+				: s;
 	}
 
 	@Override
 	public VoxelShape getShape(BlockState state, IBlockReader w, BlockPos pos, ISelectionContext ctx) {
-		return FORME;
+		return state.get(AXE) == Direction.Axis.X ? FORME : FORME_Z;
 	}
 
 	public static Champignon champignon(BlockState s) {
