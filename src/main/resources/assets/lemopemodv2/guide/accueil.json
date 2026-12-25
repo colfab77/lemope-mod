@@ -82,7 +82,7 @@
     {
       "titre": "Coffres et portes",
       "texte": [
-        "§lTrier ↑§r range le coffre, §lTrier ↓§r ton inventaire (pas la barre rapide). §lChercher§r : écris un nom, le reste s'assombrit.",
+        "§lClic molette§r ou petit bouton aux trois traits : range le coffre ou ton inventaire (pas la barre rapide). §lChercher§r : le reste s'assombrit. Touche §lH§r pour placer ces boutons.",
         "",
         "§lPortes doubles§r : ouvre un battant à la main, l'autre suit. Les portes en fer gardent leur redstone."
       ]

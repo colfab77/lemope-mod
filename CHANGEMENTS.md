@@ -2815,6 +2815,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Verdoyant, trois au plus dans le même coin.
 - En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.
 
+## Tri plus discret (25 décembre)
+
+- Les gros boutons « Trier » deviennent une petite icône de trois traits : une en haut du coffre, une au-dessus de l'inventaire.
+- **Clic molette** : dans un coffre, il range la partie visée (coffre ou inventaire) ; dans l'inventaire, il range l'inventaire. La barre rapide
+  ne bouge toujours pas. En créatif, sur un objet, il garde son rôle de copie.
+- **Touche H, « Boutons des coffres »** : une page avec un coffre et un inventaire d'exemple pour déplacer, cacher ou remettre ces boutons et la
+  recherche. Les places valent pour tous les coffres (config/lemopemodv2-boutons.properties).
+
 ## Le samouraï des tortues protège mieux (25 décembre)
 
 - **Protection du diamant** (20 points, robustesse 3 par pièce) au lieu d'un peu plus que le fer.

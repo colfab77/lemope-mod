@@ -45,7 +45,7 @@ import java.util.ArrayList;
 
 /**
  * Coffres ameliores (cuivre 36, fer 54, or 81, mithril 108 : resiste aux explosions), coffre de guilde (le meme contenu
- * dans tous les coffres de guilde du monde) et garde-manger (la nourriture n'y rassit pas). Tous ont un bouton « Trier ».
+ * dans tous les coffres de guilde du monde) et garde-manger (la nourriture n'y rassit pas). Tous ont un tri au clic molette.
  */
 public class CoffreBlock extends Block {
 	public static final DirectionProperty FACING = HorizontalBlock.HORIZONTAL_FACING;
