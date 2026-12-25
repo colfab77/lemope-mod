@@ -89,6 +89,8 @@ public final class ReputationTortue {
 			return 7;
 		if (i == IrisvioletteBlock.block.asItem() || i == IrisblancheBlock.block.asItem() || i == IrisorangeBlock.block.asItem())
 			return 3;
+		if (i == net.mcreator.lemopemod.item.SaladeItem.block)
+			return 2;
 		if (i == IrisroseBlock.block.asItem() || i == IrisbleuBlock.block.asItem() || i == IrisjauneBlock.block.asItem()
 				|| i == IrisrougeBlock.block.asItem())
 			return 1;

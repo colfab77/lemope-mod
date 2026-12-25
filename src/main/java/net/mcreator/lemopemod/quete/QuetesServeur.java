@@ -132,7 +132,16 @@ public final class QuetesServeur {
 		if (!q.pnjRendu.isEmpty())
 			return true;
 		java.util.UUID u = donneur(p, q);
-		return u == null || u.equals(pnj.getUniqueID());
+		return u == null || u.equals(pnj.getUniqueID()) || disparu(p, q, u, pnj);
+	}
+
+	/** Chez les tortues, si le donneur n'est plus la ou on l'a laisse (disparu), une autre du meme village le remplace. */
+	private static boolean disparu(PlayerEntity p, Quete q, java.util.UUID u, Entity pnj) {
+		if (!"tortues".equals(q.faction) || !(p.world instanceof ServerWorld) || ((ServerWorld) p.world).getEntityByUuid(u) != null)
+			return false;
+		int[] pos = racine(p).getCompound("positions").getIntArray(q.id);
+		return pos.length == 3 && p.world.getDimensionKey().getLocation().toString().equals(racine(p).getCompound("dims").getString(q.id))
+				&& pnj.getDistanceSq(pos[0], pos[1], pos[2]) < 48 * 48;
 	}
 
 	public static String idDe(Entity e) {
@@ -240,7 +249,7 @@ public final class QuetesServeur {
 			synchroniser((ServerPlayerEntity) e.player);
 	}
 
-	/** Le PNJ qui attendait le joueur est mort : la quete est perdue. */
+	/** Le PNJ qui attendait le joueur est mort : la quete est perdue (sauf chez les tortues). */
 	@SubscribeEvent
 	public static void onMortPnj(LivingDeathEvent e) {
 		if (e.isCanceled() || e.getEntity().world.isRemote() || e.getEntity().getServer() == null)
@@ -252,7 +261,17 @@ public final class QuetesServeur {
 		for (ServerPlayerEntity p : e.getEntity().getServer().getPlayerList().getPlayers()) {
 			boolean change = false;
 			for (Quete q : quetesActives(p))
-				if (q.pnjRendu.isEmpty() && mort.equals(donneur(p, q))) {
+				if (!mort.equals(donneur(p, q)))
+					continue;
+				else if ("tortues".equals(q.faction)) {
+					// la tribu se souvient : la quete continue, une autre tortue du meme metier la recevra
+					racine(p).getCompound("donneurs").remove(q.id);
+					racine(p).getCompound("positions").remove(q.id);
+					change = true;
+					if (q.pnjRendu.isEmpty())
+						p.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "✝ " + e.getEntity().getDisplayName().getString().trim()
+								+ " est mort. Une autre tortue pareille pourra recevoir ta quête : " + q.titre), false);
+				} else if (q.pnjRendu.isEmpty()) {
 					actives(p).remove(q.id);
 					change = true;
 					p.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "✝ " + e.getEntity().getDisplayName().getString()
@@ -267,24 +286,22 @@ public final class QuetesServeur {
 	private static void cible(ServerPlayerEntity p, Quete q, CompoundNBT d) {
 		List<String> types = new ArrayList<>();
 		if (prete(p, q)) {
-			if (q.pnjRendu.isEmpty()) {
-				java.util.UUID u = donneur(p, q);
-				if (u != null) {
-					for (ServerWorld w : p.getServer().getWorlds()) {
-						Entity e = w.getEntityByUuid(u);
-						if (e != null) {
-							racine(p).getCompound("positions").putIntArray(q.id, new int[]{(int) e.getPosX(), (int) e.getPosY(), (int) e.getPosZ()});
-							racine(p).getCompound("dims").putString(q.id, w.getDimensionKey().getLocation().toString());
-							break;
-						}
+			java.util.UUID u = donneur(p, q);
+			if (q.pnjRendu.isEmpty() && u != null) {
+				for (ServerWorld w : p.getServer().getWorlds()) {
+					Entity e = w.getEntityByUuid(u);
+					if (e != null) {
+						racine(p).getCompound("positions").putIntArray(q.id, new int[]{(int) e.getPosX(), (int) e.getPosY(), (int) e.getPosZ()});
+						racine(p).getCompound("dims").putString(q.id, w.getDimensionKey().getLocation().toString());
+						break;
 					}
-					int[] pos = racine(p).getCompound("positions").getIntArray(q.id);
-					if (pos.length == 3) {
-						d.putIntArray("cible", pos);
-						d.putString("cibleDim", racine(p).getCompound("dims").getString(q.id));
-					}
-					return;
 				}
+				int[] pos = racine(p).getCompound("positions").getIntArray(q.id);
+				if (pos.length == 3) {
+					d.putIntArray("cible", pos);
+					d.putString("cibleDim", racine(p).getCompound("dims").getString(q.id));
+				}
+				return;
 			}
 			types.addAll(q.rendu());
 		} else {
@@ -621,6 +638,9 @@ public final class QuetesServeur {
 					racine(p).getCompound("donneurs").putUniqueId(q.id, pnj.getUniqueID());
 					racine(p).getCompound("positions").putIntArray(q.id, new int[]{(int) pnj.getPosX(), (int) pnj.getPosY(), (int) pnj.getPosZ()});
 					racine(p).getCompound("dims").putString(q.id, p.world.getDimensionKey().getLocation().toString());
+					// il attendra le joueur : il ne disparait plus quand on s'eloigne
+					if (pnj instanceof net.minecraft.entity.MobEntity)
+						((net.minecraft.entity.MobEntity) pnj).enablePersistence();
 					commencer(p, q);
 					// une quete sans objectif (accueil) est rendue tout de suite
 					if (q.objectifs.isEmpty() && bonReceveur(p, q, pnj))

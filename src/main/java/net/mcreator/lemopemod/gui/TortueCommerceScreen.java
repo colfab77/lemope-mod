@@ -82,7 +82,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 	}
 
 	private boolean abordable(TortueCommerce.Offre o) {
-		return permis() && TortueCommerce.compter(playerInventory.player, o.prix.asItem()) >= o.nbPrix + container.surtaxe;
+		return TortueCommerce.offrePermise(playerInventory.player, onglet, o) && TortueCommerce.compter(playerInventory.player, o.prix.asItem()) >= o.nbPrix + container.surtaxe;
 	}
 
 	@Override
@@ -159,7 +159,10 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 		TortueCommerce.Offre o = offres().get(i);
 		int cx = GX + (i % COLS) * PAS_X;
 		if (mouseX - guiLeft >= cx + 50) {
-			this.renderTooltip(ms, o.objetStack(), mouseX, mouseY);
+			if (o.dromaxe())
+				this.renderTooltip(ms, new StringTextComponent("Dromaxe apprivoisé et sellé (rang « " + ReputationTortue.RANGS[o.rang] + " »)"), mouseX, mouseY);
+			else
+				this.renderTooltip(ms, o.objetStack(), mouseX, mouseY);
 		} else {
 			int a = TortueCommerce.compter(playerInventory.player, o.prix.asItem());
 			String t = "Prix : " + (o.nbPrix + container.surtaxe) + " × " + new ItemStack(o.prix).getDisplayName().getString()

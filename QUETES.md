@@ -5,6 +5,8 @@ Les quêtes sont de simples fichiers texte (JSON). Pas besoin de programmer.
 ## En jeu
 - **Accroupi + clic droit** sur un PNJ (guerrier tortue, Reine, tortue marchande, Empereur des Squelettes…) pour lui parler.
   Le clic droit normal ouvre toujours son commerce.
+- Une quête de **tortue** n'est pas perdue si son donneur meurt : une autre tortue du même métier la reprend. Pour les autres peuples, elle est perdue.
+- PNJ tortues : `tortue_jardiniere`, `tortue_chamane`, `tortue_bergere` (dans `tortue/TortuesMetier.java`), en plus des guerriers, de la marchande, de la Géante et de la Reine.
 - Une marque dorée flotte au-dessus des PNJ : **!** = une quête à prendre, **?** = une quête à rendre (ou un PNJ à qui parler).
 - **Touche J** : le journal de quêtes (en cours / finies). Modifiable dans Options > Commandes.
 - Commandes (mode triche / op) :

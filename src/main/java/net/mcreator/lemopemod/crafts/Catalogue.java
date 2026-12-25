@@ -359,7 +359,8 @@ public final class Catalogue {
 		for (int k = 0; k < tortues.size(); k++)
 			for (TortueCommerce.Offre o : tortues.get(k))
 				ajouter(new Fiche(k == 1 ? Lieu.REINE : Lieu.TORTUES).avec(new ItemStack(o.prix, o.nbPrix)).donne(o.objetStack())
-						.note(k == 1 ? "Il faut un bon rang dans la tribu." : ""));
+						.note(o.rang >= 0 ? "Rang « " + net.mcreator.lemopemod.tortue.ReputationTortue.RANGS[o.rang] + " » dans la tribu."
+								: k == 1 ? "Il faut un bon rang dans la tribu." : ""));
 		for (List<EmpereurCommerce.Offre> l : EmpereurCommerce.offres())
 			for (EmpereurCommerce.Offre o : l)
 				ajouter(new Fiche(Lieu.EMPEREUR).avec(o.prixStack()).donne(o.objetStack()));
