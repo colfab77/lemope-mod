@@ -206,9 +206,10 @@ public final class EssaiSanctuaire {
 			verdict("le Belbe apparait de jour", place && b.canSpawn(p.world, net.minecraft.entity.SpawnReason.NATURAL), place);
 		});
 		for (String arme : new String[]{"minecraft:iron_sword", "lemopemodv2:griffes_igrogne", "lemopemodv2:aiguillon_beezdardar"}) {
-			combattre(arme, "4 Chompchomps", "chompchomp", "chompchomp", "chompchomp", "chompchomp");
+			combattre(arme, "8 Chompchomps", "chompchomp", "chompchomp", "chompchomp", "chompchomp", "chompchomp", "chompchomp", "chompchomp", "chompchomp");
 			combattre(arme, "4 Arachnobulbes", "arachnobulbe", "arachnobulbe", "arachnobulbe", "arachnobulbe");
-			combattre(arme, "3 squelettes de la Valse", "squeletteavecepee", "vagabonsquelette", "chevaliersquelettique");
+			combattre(arme, "une meute de la Valse", "squeletteavecepee", "squeletteavecepee", "squeletteavecepee", "squeletteavecepee", "squeletteavecepeealpha",
+					"squeletteavecepeealpha", "chevaliersquelettique", "chevaliersquelettique");
 		}
 	}
 
@@ -218,7 +219,7 @@ public final class EssaiSanctuaire {
 
 	/** Le joueur reste sur place et frappe l'ennemi le plus proche des que son arme est prete ; les monstres gardent leur IA. */
 	private static void combattre(String arme, String quoi, String... ennemis) {
-		cmds(20, "kill @e[type=!player]", "time set 18000", "tp @a 0.5 100 0.5 0 0", "effect clear @a", "effect give @a minecraft:instant_health 1 5",
+		cmds(20, "kill @e[type=!player]", "time set 18000", "difficulty hard", "tp @a 0.5 100 0.5 0 0", "effect clear @a", "effect give @a minecraft:instant_health 1 5",
 				"effect give @a minecraft:saturation 1 5", "replaceitem entity @a hotbar.0 " + arme, "replaceitem entity @a armor.head lemopemodv2:samourai_tortue_helmet",
 				"replaceitem entity @a armor.chest lemopemodv2:samourai_tortue_chestplate",
 				"replaceitem entity @a armor.legs lemopemodv2:samourai_tortue_leggings", "replaceitem entity @a armor.feet lemopemodv2:samourai_tortue_boots");
@@ -237,6 +238,8 @@ public final class EssaiSanctuaire {
 			combat = false;
 			EssaiVisuel.log("SANCTUAIRE COMBAT " + arme + " contre " + quoi + " : " + (p.getHealth() <= 0 ? "PERDU" : mob(p, "duel") == null ? "GAGNE" : "PAS FINI")
 					+ " en " + duree / 20F + " s, vie " + p.getHealth());
+			p.world.getEntitiesWithinAABB(LivingEntity.class, p.getBoundingBox().grow(60), x -> x.getTags().contains("duel"))
+					.forEach(x -> EssaiVisuel.log("SANCTUAIRE RESTE " + x.getType().getRegistryName() + " vie " + x.getHealth() + " a " + x.getPositionVec()));
 		});
 		a(20, () -> {
 			if (Minecraft.getInstance().player.getHealth() <= 0)

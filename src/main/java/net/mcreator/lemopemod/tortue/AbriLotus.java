@@ -6,6 +6,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
@@ -19,6 +20,8 @@ import net.minecraft.util.math.EntityRayTraceResult;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.DamageSource;
+import net.minecraft.potion.Effects;
+import net.minecraft.potion.EffectInstance;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.entity.projectile.ProjectileEntity;
@@ -82,6 +85,30 @@ public final class AbriLotus {
 		ABRIS.values().remove(l);
 		if (!l.isAlive())
 			JARDINS_NOIRS.remove(l);
+	}
+
+	// ------------------------------------------------------------------ la seve du lotus : tout le temps, en tenue complete
+	/** Ce qui reste des coups des morts-vivants. */
+	private static final float COUPS_DES_MORTS = 0.8F;
+
+	@SubscribeEvent
+	public static void seve(TickEvent.PlayerTickEvent event) {
+		PlayerEntity p = event.player;
+		if (event.phase != TickEvent.Phase.END || p.world.isRemote || p.ticksExisted % 20 != 0 || !p.isAlive() || p.isSpectator() || !Samourai.complete(p))
+			return;
+		// on attend la fin de l'effet pour le renouveler : le relancer plus tot remettrait sans cesse les soins a zero
+		EffectInstance e = p.getActivePotionEffect(Effects.REGENERATION);
+		if (e == null || e.getAmplifier() == 0 && e.getDuration() < 50)
+			p.addPotionEffect(new EffectInstance(Effects.REGENERATION, 260, 0, true, false, true));
+		if (p.ticksExisted % 100 == 0 && p.getFoodStats().needFood())
+			p.getFoodStats().addStats(1, 0.5F);
+	}
+
+	@SubscribeEvent
+	public static void coupDesMorts(LivingHurtEvent event) {
+		Entity qui = event.getSource().getTrueSource();
+		if (qui instanceof LivingEntity && event.getEntityLiving() instanceof PlayerEntity && mort((LivingEntity) qui) && Samourai.complete(event.getEntityLiving()))
+			event.setAmount(event.getAmount() * COUPS_DES_MORTS);
 	}
 
 	// ------------------------------------------------------------------ se refermer

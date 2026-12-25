@@ -2773,6 +2773,20 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Le faux mouton** : accroupi sans bouger 2 secondes, on ressemble à un mouton verdoyant et les monstres nous oublient, sauf les boss.
 - **Le berger** : les moutons verdoyants suivent celui qui porte la tenue. Complète, elle laisse de nouveau entendre les sons du jeu.
 
+## Armure d'oricron 1 refaite (25 décembre)
+- L'armure d'oricron 1 a son nouveau modèle, choisi par le propriétaire : ses deux grands ornements de heaume « à la chevalier teutonique », le plumet blanc et noir, le tissu blanc, et ses couleurs d'origine (rouge brique, sable, taupe, émeraude).
+- Le plumet se couche un peu quand on court. Nouvelles icônes d'inventaire.
+- L'armure d'oricron 2 se fabrique enfin en survie : la même forme que l'armure 1, avec une teinture noire dans la case vide du haut. Avant, elle n'existait qu'en créatif.
+- Les deux armures ont chacune leur nom : « du croisé » (1) et « de la garde » (2). Avant, elles portaient le même. Nouvelle page « Armures d'oricron » dans le guide.
+- Les chiffres (protection, solidité) ne changent pas.
+- Fabrication : `python3 outils/oricron_armures/fabriquer.py` (écrit les deux armures).
+
+## Épée et lance d'oricron refaites (25 décembre)
+- Nouveaux modèles validés sur image par le propriétaire, dans ses couleurs : lame rouge et sable à gorge gravée, émeraudes à facettes, crochets d'os, crinière blanche et noire sur la lance. La garde de l'épée est courte pour ne pas remonter sur la lame.
+- Vue à la première personne : les deux armes sont plus petites et mieux tournées, elles ne cachent plus le côté droit de l'écran.
+- Seul l'aspect change. Les anciens modèles restent dans le mod : `/give @p lemopemodv2:lame_oricron{CustomModelData:1}`.
+- Fabrication : `python3 outils/oricron_armures/armes.py`.
+
 ## Un pouvoir pour chaque enfant du chef (25 décembre)
 
 - **Le choix** : à 25 d'amitié, un clic droit sur le Vieux Géant (ou le chamane) ouvre un écran avec les trois enfants. Tu choisis lequel tu emmènes ; les deux autres suivent par le troc. Fermer l'écran ne fait rien perdre.
@@ -2801,6 +2815,7 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Verdoyant, trois au plus dans le même coin.
 - En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.
 
+<<<<<<< HEAD
 ## Griffes et Aiguillon à la hauteur, et des os sur tous les squelettes (25 décembre)
 
 - **Griffes d'Igrogne** : 10 de dégâts au lieu de 6 (une épée en diamant fait 8), bond à 14 au lieu de 8. Chaque coup lacère aussi les ennemis
@@ -2812,3 +2827,18 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Empereur (8 à 16, et 6 à 10 sanctifiés), Chevalier Maudit (4 à 8) ; au moins un os garanti sur les petits squelettes et les loups squelettes.
 - **Monstres qui apparaissent sur le joueur** : mesuré avec et sans le mod, aucune différence (rien à moins de 24 blocs). Mesure : `sorts=apparitions`.
 - Code : `tortue/ArmesSanctuaire.java` ; vrais combats de contrôle dans l'essai `sorts=sanctuaire`.
+=======
+## Tri plus discret (25 décembre)
+
+- Les gros boutons « Trier » deviennent une petite icône de trois traits : une en haut du coffre, une au-dessus de l'inventaire.
+- **Clic molette** : dans un coffre, il range la partie visée (coffre ou inventaire) ; dans l'inventaire, il range l'inventaire. La barre rapide
+  ne bouge toujours pas. En créatif, sur un objet, il garde son rôle de copie.
+- **Touche H, « Boutons des coffres »** : une page avec un coffre et un inventaire d'exemple pour déplacer, cacher ou remettre ces boutons et la
+  recherche. Les places valent pour tous les coffres (config/lemopemodv2-boutons.properties).
+
+## Le samouraï des tortues protège mieux (25 décembre)
+
+- **Protection du diamant** (20 points, robustesse 3 par pièce) au lieu d'un peu plus que le fer.
+- **Tenue complète** : régénération permanente (environ un cœur toutes les 5 secondes), un point de faim rendu toutes les 5 secondes,
+  et les coups des morts-vivants réduits de 20 %. Réglages dans `tortue/AbriLotus.java`.
+>>>>>>> origin/main
