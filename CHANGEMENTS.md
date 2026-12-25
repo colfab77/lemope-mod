@@ -2529,3 +2529,14 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 ## Crash du maïs (25 décembre)
 - Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
+
+## Givrelithe plus forte (25 décembre)
+
+- **Outils de givrelithe** : solidité 2 800 (la pioche en avait 1 164, la netherite en a 2 031). Ils creusent 2,5 fois plus vite les blocs de
+  Minecraft (pierre, fer, obsidienne...). Vitesse normale sur les blocs du mod, et 30 % de moins sur les minerais les plus durs
+  (adamantium, oricron). L'épée passe aussi à 2 800.
+- **Épée de givrelithe, clic droit** : le pic lancé est remplacé par une fracture. Une ligne de pics de glace jaillit du sol sur 10 blocs, blesse
+  et ralentit tous les monstres touchés, puis fond. Recharge de 5 secondes. Les animaux et les tortues paisibles ne sont pas touchés.
+- **Armure de givrelithe complète** : le cœur du yéti bat en permanence. Force, Résistance, 3 cœurs de plus, et plus jamais ralenti.
+- **Arbres** : quand un arbre tombe, la hache ne s'use que pour les bûches coupées à la main.
+- **Lame et lance d'Oricron** : les modèles d'origine reviennent, en attendant de nouveaux dessins.
