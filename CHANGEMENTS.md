@@ -2538,7 +2538,7 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   des Glacies ; les Glacies ne viennent que bien plus tard, après la Valse Macabre.
 - **Dague des tortues** : les sacrifices sont gardés après la mort. À 100, elle devient toujours La Reine des Os.
 - **Fleurs** : la poudre d'os fait pousser une fleur identique à côté ; sur l'herbe du Sanctuaire, des fleurs au hasard. Le lotus s'étend seul près de l'eau.
-- **Lotus** : nouveau modèle en 3D et nouvelle icône. **Salade** acceptée en offrande (2 points).
+- **Lotus** : nouveau modèle en 3D et nouvelle icône. Il coûte 25 pièces chez la Reine (4 avant). **Salade** acceptée en offrande (2 points).
 - **Dromaxe** apprivoisé et sellé chez la Reine : 6 pièces de la Reine, rang Gardien.
 
 ## Monstres, raids et boss : retour de la grande partie en survie (25 décembre)

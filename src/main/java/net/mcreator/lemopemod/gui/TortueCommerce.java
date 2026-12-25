@@ -93,7 +93,7 @@ public final class TortueCommerce {
 			offres = Arrays.asList(Arrays.asList( // Marche : la culture de la tribu, la mer et le jardin
 					o(2, pt, 2, Sushi1Item.block), o(2, pt, 2, Sushi2Item.block), o(3, pt, 2, Sushi3gingembreItem.block),
 					o(3, pt, 1, SakeItem.block), o(1, pt, 4, RizseedItem.block), o(2, pt, 3, GingembreItem.block),
-					o(1, pt, 3, MenthegraineItem.block), o(2, pt, 2, MandragoreseedItem.block), o(4, pt, 1, FleuredelotusBlock.block),
+					o(1, pt, 3, MenthegraineItem.block), o(2, pt, 2, MandragoreseedItem.block), o(25, pt, 1, FleuredelotusBlock.block),
 					o(2, pt, 2, HibiscusrougeBlock.block), o(2, pt, 2, HibiscusbleuBlock.block), o(3, pt, 1, ChapeaudepailleItem.helmet),
 					o(4, pt, 2, ZabutonredBlock.block), o(6, pt, 1, TambourtortueBlock.block), o(5, pt, 1, VasetortuepetitBlock.block),
 					o(1, pt, 8, Items.KELP), o(2, pt, 4, Items.SEA_PICKLE), o(3, pt, 2, Items.SCUTE), o(2, pt, 6, Items.COD),
