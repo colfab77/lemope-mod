@@ -473,6 +473,9 @@ public final class QuetesServeur {
 		CompoundNBT d = q == null ? new CompoundNBT() : decrire(p, q);
 		d.putInt("entite", pnj.getEntityId());
 		d.putInt("mode", mode);
+		// un personnage croise en chemin (ni donneur ni receveur) parle en son propre nom
+		if (q != null && !q.pnj.contains(idDe(pnj)) && !q.rendu().contains(idDe(pnj)))
+			d.putString("nom", pnj.getDisplayName().getString().trim());
 		if (q == null) {
 			d.putString("faction", pnj.getType().getRegistryName() != null && pnj.getType().getRegistryName().getPath().contains("squelet") ? "necromancie"
 					: pnj instanceof CactusEntity ? "piquants" : "tortues");
