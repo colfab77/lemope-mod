@@ -2536,9 +2536,7 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Trois nouveaux habitants** : la jardinière, la chamane et la bergère.
 - **21 nouvelles quêtes**, dont 12 qui reviennent. Les dialogues parlent de la plaine en fleurs, plus de plage. La Reine demande des Tribulons au lieu
   des Glacies ; les Glacies ne viennent que bien plus tard, après la Valse Macabre.
-- **Dague des tortues** : les sacrifices sont gardés après la mort. Elle reste nulle jusqu'à 100, puis devient la **Lame des Sacrifiés** (nouvelle arme,
-  8 + 3 de dégâts, rend un demi-cœur par victime). Garde-la sur toi quand la reine des squelettes meurt : elle devient La Reine des Os, avec ses
-  enchantements. La Reine des Os elle-même ne change pas.
+- **Dague des tortues** : les sacrifices sont gardés après la mort. À 100, elle devient toujours La Reine des Os.
 - **Fleurs** : la poudre d'os fait pousser une fleur identique à côté ; sur l'herbe du Sanctuaire, des fleurs au hasard. Le lotus s'étend seul près de l'eau.
 - **Lotus** : nouveau modèle en 3D et nouvelle icône. **Salade** acceptée en offrande (2 points).
 - **Dromaxe** apprivoisé et sellé chez la Reine : 6 pièces de la Reine, rang Gardien.
