@@ -2,6 +2,8 @@ package net.mcreator.lemopemod.confort.client;
 
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
@@ -12,15 +14,19 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Direction;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.inventory.container.Slot;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.client.gui.widget.Widget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.gui.screen.inventory.InventoryScreen;
+import net.minecraft.client.gui.screen.inventory.ContainerScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.block.DoorBlock;
 
+import net.mcreator.lemopemod.ui.client.EcranHud;
 import net.mcreator.lemopemod.magie.client.EssaiVisuel;
 import net.mcreator.lemopemod.confort.TombeBlock;
 import net.mcreator.lemopemod.confort.Tombe;
@@ -112,6 +118,19 @@ public final class EssaiConfort {
 		return false;
 	}
 
+	/** Un clic molette sur la case (colonne, ligne) du coffre ou de l'inventaire ; vrai si le tri l'a pris. */
+	private static boolean molette(boolean joueur, int colonne, int ligne) {
+		Screen e = Minecraft.getInstance().currentScreen;
+		if (!(e instanceof ContainerScreen))
+			return false;
+		ContainerScreen<?> g = (ContainerScreen<?>) e;
+		for (Slot s : g.getContainer().inventorySlots)
+			if (s.inventory instanceof PlayerInventory == joueur && s.getSlotIndex() == (joueur ? 9 : 0) + ligne * 9 + colonne)
+				return MinecraftForge.EVENT_BUS
+						.post(new GuiScreenEvent.MouseClickedEvent.Pre(e, g.getGuiLeft() + s.xPos + 8, g.getGuiTop() + s.yPos + 8, 2));
+		return false;
+	}
+
 	private static TextFieldWidget champ() {
 		Screen e = Minecraft.getInstance().currentScreen;
 		if (e != null)
@@ -195,7 +214,7 @@ public final class EssaiConfort {
 				photo("coffre_" + nom + "_1");
 			a(15, () -> {
 				Screen e = Minecraft.getInstance().currentScreen;
-				verdict("bouton " + nom, presser("Trier ↑"), e == null ? "aucune fenetre" : e.getClass().getSimpleName());
+				verdict("bouton " + nom, nom.equals("barrel") || nom.equals("coffre_fer") ? molette(false, 0, 0) : presser("Trier le coffre"), e == null ? "aucune fenetre" : e.getClass().getSimpleName());
 			});
 			// la recherche, au vrai clavier : « e » s'ecrit et ne ferme pas le coffre
 			a(3, () -> {
@@ -235,11 +254,52 @@ public final class EssaiConfort {
 				inventaire(p)));
 		a(10, () -> Minecraft.getInstance().displayGuiScreen(new InventoryScreen(Minecraft.getInstance().player)));
 		photo("inventaire_1");
-		a(15, () -> verdict("bouton inventaire", presser("Trier"), ""));
+		a(15, () -> verdict("bouton inventaire", presser("Trier ton inventaire"), ""));
 		photo("inventaire_2");
 		serveur(5, p -> verdict("tri inventaire", inventaire(p).equals("4=cobblestonex5 9=breadx30 10=breadx30 11=cobblestonex64 12=cobblestonex16 "), inventaire(p)));
 		a(10, () -> Minecraft.getInstance().player.closeScreen());
-		cmds(5, "time set 6000", "clear @a");
+		// le meme tri au clic molette
+		cmds(10, "clear @a", "replaceitem entity @a inventory.7 minecraft:cobblestone 40", "replaceitem entity @a inventory.20 minecraft:cobblestone 40",
+				"replaceitem entity @a hotbar.4 minecraft:cobblestone 5");
+		a(5, () -> Minecraft.getInstance().displayGuiScreen(new InventoryScreen(Minecraft.getInstance().player)));
+		a(15, () -> verdict("molette inventaire", molette(true, 0, 0), ""));
+		serveur(5, p -> verdict("tri molette", inventaire(p).equals("4=cobblestonex5 9=cobblestonex64 10=cobblestonex16 "), inventaire(p)));
+		a(10, () -> Minecraft.getInstance().player.closeScreen());
+		// en creatif, la molette copie l'objet vise et trie sur une case vide
+		cmds(15, "time set 6000", "clear @a", "gamemode creative @a", "setblock 10 100 2 minecraft:air", "setblock 10 100 2 minecraft:chest",
+				"replaceitem block 10 100 2 container.0 minecraft:apple 3");
+		a(15, () -> clic(COFFRE));
+		a(5, () -> verdict("molette creatif", !molette(false, 0, 0) && molette(false, 1, 0), "copie sur un objet, tri sur une case vide"));
+		a(10, () -> Minecraft.getInstance().player.closeScreen());
+		cmds(5, "gamemode survival @a");
+		// la page de reglage : deplacer un bouton, en cacher un autre, puis verifier dans un vrai coffre
+		a(10, () -> Minecraft.getInstance().displayGuiScreen(new EcranHud(null)));
+		photo("reglage_hud");
+		a(10, () -> verdict("page des boutons", presser("Boutons des coffres"), Minecraft.getInstance().currentScreen));
+		photo("reglage_coffre");
+		a(5, () -> {
+			Screen e = Minecraft.getInstance().currentScreen;
+			int x = (e.width - 176) / 2, y = Math.max(50, (e.height + 50 - 167) / 2);
+			e.mouseClicked(x + 164, y + 78, 0); // le tri de l'inventaire, 60 pixels a gauche
+			e.mouseDragged(x + 104, y + 78, 0, -60, 0);
+			e.mouseReleased(x + 104, y + 78, 0);
+			e.mouseClicked(x + 164, y + 11, 1); // le tri du coffre, cache
+			verdict("reglage", PlaceBoutons.SAC.dx == -60 && PlaceBoutons.SAC.dy == 0 && !PlaceBoutons.COFFRE.visible(), PlaceBoutons.SAC.dx + " " + PlaceBoutons.SAC.dy);
+		});
+		photo("reglage_coffre_change");
+		a(5, () -> presser("Voir l'inventaire"));
+		photo("reglage_inventaire");
+		a(10, () -> Minecraft.getInstance().displayGuiScreen(null));
+		a(15, () -> clic(COFFRE));
+		photo("coffre_regle");
+		a(5, () -> {
+			verdict("boutons regles", !presser("Trier le coffre") && presser("Trier ton inventaire"), "");
+			for (PlaceBoutons b : PlaceBoutons.values())
+				b.remettre();
+			PlaceBoutons.sauver();
+			Minecraft.getInstance().player.closeScreen();
+		});
+		cmds(5, "clear @a");
 		// les portes : deux battants (le second prend les gonds opposes), puis une porte en fer double qui ne doit pas bouger
 		for (String bois : new String[]{"minecraft:oak_door", "lemopemodv2:porte_cerisier", "minecraft:iron_door"}) {
 			String d = "facing=south,half=";
