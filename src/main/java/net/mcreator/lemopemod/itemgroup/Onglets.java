@@ -56,7 +56,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"piecetortue piecedelareinetortue");
 	/** La Valse Macabre : squelettes, sangtere, Sombreos et necromancie. */
 	public static final Onglet VALSE = new Onglet("lemope_valse", "tetededragonsquelettique", //
-			"offrande_geant offrande_reine offrande_dragon", //
+			"arc_os talisman_fletrissure offrande_geant offrande_reine offrande_dragon", //
 			// creatures
 			"empereurdessquelettespassif_spawn_egg reinedessquelettes_spawn_egg geantsquelette_spawn_egg trexsquelettique_spawn_egg", //
 			"dragonsquelette_spawn_egg minisquelette* squelette* magesqueletique_spawn_egg vagabonsquelette_spawn_egg", //

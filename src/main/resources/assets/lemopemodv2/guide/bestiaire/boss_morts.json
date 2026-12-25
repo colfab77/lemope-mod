@@ -11,12 +11,7 @@
       "index": true
     },
     {
-      "titre": "Boss 1 : le Mage",
-      "texte": "150 PV. Le premier gardien. Il lance ses sorts de loin : fonce sur lui.",
-      "mob": "magesqueletique"
-    },
-    {
-      "titre": "Boss 2 : le Géant",
+      "titre": "Boss 1 : le Géant",
       "texte": "500 PV. Le sol tremble à chacun de ses pas.",
       "mob": "geantsquelette"
     },
@@ -32,11 +27,16 @@
       "titre": "Arène du Géant",
       "image": "lemopemodv2:textures/guide/zone_boss_geant_squelette.png",
       "butin": [
+        "arc_os",
         "pierre_de_vie",
-        "livreminionsquelette_t_2",
-        "armuresquelette_chestplate"
+        "livreminionsquelette_t_2"
       ],
       "suite": true
+    },
+    {
+      "titre": "Boss 2 : le Mage",
+      "texte": "150 PV. Il lance ses sorts de loin et te flétrit : fonce sur lui.",
+      "mob": "magesqueletique"
     },
     {
       "titre": "Boss 3 : le T-Rex",
@@ -59,9 +59,33 @@
       "mob": "raptorsquelettique"
     },
     {
-      "titre": "Boss 4 : le Dragon",
+      "titre": "Boss 4 : la Reine",
+      "texte": "1000 PV, armure lourde. Ses coups sont terribles.",
+      "mob": "reinedessquelettes"
+    },
+    {
+      "titre": "Arène de la Reine",
+      "image": "lemopemodv2:textures/guide/zone_combat_reine_squelette.png",
+      "butin": [
+        "pierre_invisibilite",
+        "livrenecromancienepeesquelettique",
+        "amulettemananecromancien"
+      ],
+      "suite": true
+    },
+    {
+      "titre": "Boss 5 : le Dragon",
       "texte": "900 PV, os jaunis et âmes rouges. Il vole, plonge, t'attrape et fait exploser le sol.",
       "mob": "dragonsquelette"
+    },
+    {
+      "titre": "Vaincre le Dragon",
+      "texte": "Il gratte le sol, puis charge : devant un mur, il s'assomme et souffre moitié plus. En vol, sors l'arc d'os.",
+      "objets": [
+        "arc_os",
+        "talisman_fletrissure"
+      ],
+      "suite": true
     },
     {
       "titre": "Repaire du Dragon",
@@ -81,21 +105,6 @@
       "aussi": [
         "dragonroyalmonture"
       ]
-    },
-    {
-      "titre": "Boss 5 : la Reine",
-      "texte": "1000 PV, armure lourde. Ses coups sont terribles.",
-      "mob": "reinedessquelettes"
-    },
-    {
-      "titre": "Arène de la Reine",
-      "image": "lemopemodv2:textures/guide/zone_combat_reine_squelette.png",
-      "butin": [
-        "pierre_invisibilite",
-        "livrenecromancienepeesquelettique",
-        "amulettemananecromancien"
-      ],
-      "suite": true
     },
     {
       "titre": "Boss final : l'Empereur",
