@@ -33,8 +33,8 @@ public class LoupeItem extends Item {
 			if (!w.isRemote) {
 				PlanteBlock b = (PlanteBlock) s.getBlock();
 				Stats st = PlanteBlock.stats(w, pos);
-				dire(j, TextFormatting.GREEN + b.espece.nom + TextFormatting.GRAY + " - stade " + (s.get(PlanteBlock.AGE) + 1) + "/4"
-						+ (s.get(PlanteBlock.AGE) >= 3 ? TextFormatting.GOLD + " (mûre : clic droit pour cueillir)" : ""));
+				dire(j, TextFormatting.GREEN + b.espece.nom + TextFormatting.GRAY + " - stade " + (s.get(PlanteBlock.STADE) + 1) + "/4"
+						+ (s.get(PlanteBlock.STADE) >= 3 ? TextFormatting.GOLD + " (mûre : clic droit pour cueillir)" : ""));
 				dire(j, TextFormatting.GREEN + "Vigueur " + st.vigueur + TextFormatting.GOLD + "  Récolte " + st.recolte + TextFormatting.AQUA
 						+ "  Résistance " + st.resistance);
 			}

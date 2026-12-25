@@ -50,8 +50,7 @@
       "texte": "500 PV, enragée.",
       "mob": "papillongeantboss",
       "butin": [
-        "aile_reine_papillon",
-        "armurepapillon_chestplate"
+        "aile_reine_papillon"
       ]
     }
   ]

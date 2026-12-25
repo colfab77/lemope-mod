@@ -7,6 +7,7 @@
 - Créé à l'origine avec MCreator, maintenant écrit directement en code (plus de MCreator).
 - **GeckoLib 3** (obligatoire) pour les mobs animés.
 - **Java 8** : pas de `var`, de `record`, de `switch` en flèche, de `List.of`, de blocs de texte `"""`.
+- **Ne jamais donner à un champ le nom d'un champ de la classe Minecraft dont on hérite** (exemple : `AGE` dans un bloc qui étend `CropsBlock`) : ça marche en test, mais dans le `.jar` publié les sous-classes lisent le champ de Minecraft, et le jeu plante.
 - Mappings `snapshot 20201028-1.16.3` (noms MCP).
 - Le propriétaire (colfab77) n'est pas développeur : lui répondre en **français simple**. Claude a l'autonomie pour corriger, développer et fusionner. Ne demander que pour la vision du jeu et les tests en jeu.
 

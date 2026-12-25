@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "ARA",
-    "C D"
+    "ALA",
+    "CRD"
   ],
   "key": {
     "A": {
@@ -16,6 +16,9 @@
     },
     "D": {
       "item": "lemopemodv2:dard_beezdardar"
+    },
+    "L": {
+      "item": "lemopemodv2:fleuredelotus"
     }
   },
   "result": {

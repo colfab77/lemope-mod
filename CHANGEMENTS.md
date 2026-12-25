@@ -2540,8 +2540,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Chompchomp et Arachnobulbe** : portée de 1,5 bloc au lieu de 2.
 - **Igrogne** 25 → 140 PV et coup de 9, **Beezdardar** 30 → 110 PV et coup de 8, un peu plus rares.
 - **Grand Yéti** 1500 → 1200 PV, coup 26 → 22. **Matriarche** 1300 → 900 PV, coup 22 → 17, venin moins fort.
-- **Butins** : Igrogne (croc, cuir, bœuf), Beezdardar (dard, rayon de miel, slime), Reine des papillons (3 à 5 ailes à chaque fois, os sanctifié à la place
-  de la givrelithe, pièces d'armure toutes faites à 10 %). Squelettes de la Valse et mage : os, os sanctifié, sangtère, pièces de l'Empereur, expérience.
+- **Butins** : Igrogne (croc, cuir, bœuf), Beezdardar (dard, rayon de miel, slime), Reine des papillons (2 ou 3 ailes à chaque fois, os sanctifié à la place
+  de la givrelithe, plus de pièces d'armure toutes faites). Squelettes de la Valse et mage : os, os sanctifié, sangtère, pièces de l'Empereur, expérience.
 - **Noyaux d'aptitude** : un seul par boss, et une fois sur quatre pour le mage et la Reine des papillons.
-- **Crafts** : l'armure papillon (ailes, croc, dard, racine de tige d'or) et l'**Aiguillon de Beezdardar**, une épée qui empoisonne.
+- **Armure papillon** (choix du propriétaire) : le vol illimité reste, mais elle ne protège presque plus (10 points au lieu de 18, sans robustesse) et
+  l'armure complète retire 3 cœurs. Faite pour explorer et construire, plus pour les boss.
+- **Crafts** : l'armure papillon (13 ailes, et pour chaque pièce : croc, dard, fleur de lotus, racine de tige d'or) et l'**Aiguillon de Beezdardar**, une épée qui empoisonne.
   Icônes : `outils/butins_sanctuaire/fabriquer.py`.
+
+## Crash du maïs (25 décembre)
+- Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.

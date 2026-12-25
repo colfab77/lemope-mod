@@ -231,9 +231,10 @@ public final class Puissance {
 				return Etape.NEIGE.rang() + 0.5;
 			if (n.startsWith("armureroidessquelette") || n.startsWith("armureguerriernecomancien"))
 				return Etape.VALSE.rang() + 0.5;
-			if (n.startsWith("armuresquelette_") || n.startsWith("robenecromancien") || n.startsWith("tetedragon") || n.startsWith("armure_maudit")
-					|| n.startsWith("armurepapillon"))
+			if (n.startsWith("armuresquelette_") || n.startsWith("robenecromancien") || n.startsWith("tetedragon") || n.startsWith("armure_maudit"))
 				return Etape.VALSE.rang();
+			if (n.startsWith("armurepapillon")) // faite pour voler, pas pour se battre
+				return Etape.TORTUES.rang();
 		}
 		// Minecraft et autres mods : selon la robustesse (diamant 2, netherite 3)
 		float r = ((ArmorItem) i).getArmorMaterial().getToughness();

@@ -43,7 +43,7 @@ public final class RaidCorbeaux {
 	private static final int HEURE = 20 * 60 * 60, DUREE = 20 * 60 * 3, LOIN = 40, ANNONCE = 20 * 15;
 	/** Memoire du joueur : l'heure d'arrivee du raid annonce. */
 	private static final String ARRIVEE = "lemope_raid_arrivee";
-	/** Memoire gardee apres la mort : ce joueur a deja porte de quoi se defendre. Le fer vaut 1, le diamant 2, l'armure papillon 2. */
+	/** Memoire gardee apres la mort : ce joueur a deja porte de quoi se defendre. Le fer et l'armure papillon valent 1, le diamant 2. */
 	private static final String PRET = "lemope_raid_pret";
 	private static final double ARMURE_VOULUE = 1.5;
 

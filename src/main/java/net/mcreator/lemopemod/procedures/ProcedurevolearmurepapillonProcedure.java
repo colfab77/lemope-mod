@@ -18,6 +18,25 @@ import java.util.Map;
 import java.util.HashMap;
 
 public class ProcedurevolearmurepapillonProcedure {
+	private static final java.util.UUID FRAGILITE = java.util.UUID.fromString("0f6c6a52-3a0e-4c39-8d0f-61c2a6f0b7d4");
+	private static final double COEURS_PERDUS = 3;
+
+	/** Le prix du vol : l'armure complete retire trois coeurs. Rien n'est garde dans la sauvegarde, l'effet revient a chaque tick. */
+	private static void fragilite(PlayerEntity joueur, boolean portee) {
+		net.minecraft.entity.ai.attributes.ModifiableAttributeInstance vie = joueur
+				.getAttribute(net.minecraft.entity.ai.attributes.Attributes.MAX_HEALTH);
+		if (vie == null || portee == (vie.getModifier(FRAGILITE) != null))
+			return;
+		if (!portee) {
+			vie.removeModifier(FRAGILITE);
+			return;
+		}
+		vie.applyNonPersistentModifier(new net.minecraft.entity.ai.attributes.AttributeModifier(FRAGILITE, "armure papillon", -2 * COEURS_PERDUS,
+				net.minecraft.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+		if (joueur.getHealth() > joueur.getMaxHealth())
+			joueur.setHealth(joueur.getMaxHealth());
+	}
+
 	@Mod.EventBusSubscriber
 	private static class GlobalTrigger {
 		@SubscribeEvent
@@ -58,6 +77,7 @@ public class ProcedurevolearmurepapillonProcedure {
 			if (entity instanceof PlayerEntity) {
 				PlayerEntity joueur = (PlayerEntity) entity;
 				joueur.getPersistentData().putBoolean("lemope_vol_papillon", true);
+				fragilite(joueur, true);
 				if (!joueur.abilities.allowFlying) {
 					joueur.abilities.allowFlying = true;
 					joueur.sendPlayerAbilities();
@@ -67,6 +87,7 @@ public class ProcedurevolearmurepapillonProcedure {
 			// L'armure n'est plus complete : on retire le vol qu'elle avait donne (pas en creatif ni en spectateur).
 			PlayerEntity joueur = (PlayerEntity) entity;
 			joueur.getPersistentData().remove("lemope_vol_papillon");
+			fragilite(joueur, false);
 			if (!joueur.isCreative() && !joueur.isSpectator()) {
 				joueur.abilities.allowFlying = false;
 				joueur.abilities.isFlying = false;
