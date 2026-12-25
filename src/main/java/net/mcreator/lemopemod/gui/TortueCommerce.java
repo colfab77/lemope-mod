@@ -118,7 +118,7 @@ public final class TortueCommerce {
 							o(2, pr, 1, Statuewarriortortue2Block.block), o(2, pr, 3, TigedorfruitItem.block),
 							o(3, pr, 1, ElexirederesurectionItem.block), o(5, pr, 1, AmulettemananecromancienItem.block),
 							o(6, pr, 1, Items.CONDUIT), o(3, pr, 1, net.mcreator.lemopemod.item.BoussoleArenesItem.block),
-							o(6, pr, 1, oeuf("dromaxe")).service(DROMAXE).rang(2)),
+							o(2, pr, 1, net.mcreator.lemopemod.tortue.Samourai.coeur), o(6, pr, 1, oeuf("dromaxe")).service(DROMAXE).rang(2)),
 					Arrays.asList( // Change
 							o(16, pt, 1, pr), o(1, pr, 12, pt), o(5, pt, 1, Items.EMERALD), o(1, Items.EMERALD, 4, pt),
 							o(3, pr, 1, PieceempereurdessquelettesItem.block)),

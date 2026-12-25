@@ -235,6 +235,14 @@ public final class EssaiVisuel {
 			log("essai visuel des armes du sanctuaire");
 			return;
 		}
+		if ("samourai".equals(liste)) {
+			// la tenue du samourai des tortues : modele, abri du lotus et jardins
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSamourai.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du samourai des tortues");
+			return;
+		}
 		if ("necro".equals(liste)) {
 			// la forge de nécromancie : ses formes, ses effets et son écran
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.sort.forge.client.EssaiNecro.class);

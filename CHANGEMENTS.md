@@ -2772,3 +2772,16 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   coup ou une chute, jusqu'à 5 cœurs. Le feu les brûle toutes. Accroupi + clic droit avec des cisailles : un bloc de laine par couche.
 - **Le faux mouton** : accroupi sans bouger 2 secondes, on ressemble à un mouton verdoyant et les monstres nous oublient, sauf les boss.
 - **Le berger** : les moutons verdoyants suivent celui qui porte la tenue. Complète, elle laisse de nouveau entendre les sons du jeu.
+
+## Le samouraï des tortues (25 décembre)
+
+- **Nouvelle tenue de cuivre et de lotus**, silhouette choisie par le propriétaire. Protection un peu au-dessus du fer, réparée avec des écailles de cuivre.
+- **Deux pièces à préparer** : l'écaille de cuivre (4 lingots de cuivre, 1 pièce tortue) et le cœur de lotus (1 lotus, 2 avalvivants au choix,
+  1 racine de tige d'or, 1 miel du sanctuaire ; ou 2 pièces de la Reine chez elle, au rang Allié). Tenue complète : 15 écailles, 4 cœurs, 6 laines verdoyantes.
+- **La fleur qui veille** : le cimier du casque et un petit lotus près de la barre d'objets se ferment quand un mort est à moins de 16 blocs, même caché.
+- **L'abri du lotus** : accroupi une seconde sans bouger près d'un ennemi, un lotus géant se referme 5 secondes au plus. Rien ne blesse, les flèches
+  repartent vers le tireur, les monstres perdent la trace. Repos : 90 secondes. Avec un avalvivant en main gauche, il marche même sans ennemi.
+- **Le jardin** : en s'ouvrant, le lotus repousse les ennemis et fait fleurir le sol 20 secondes. Les morts n'y entrent pas, les boss si. Aucun bloc n'est changé.
+  Un avalvivant (main gauche ou barre d'objets) est dépensé pour changer le jardin : jaune soigne, bleu fait bondir, violet enracine, rouge brûle,
+  blanc fait briller les morts à travers les murs, noir relève pour 20 secondes les morts tués tout près (4 au plus).
+- Code : `tortue/Samourai.java`, `AbriLotus.java`, `LotusEntity.java` ; modèles et recettes : `outils/samourai/fabriquer.py` ; essai : `sorts=samourai`.

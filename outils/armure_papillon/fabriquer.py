@@ -27,6 +27,7 @@ from peinture import bruit, fbm  # noqa: E402
 
 K = 2           # pixels d'image par unite de modele
 TW, TH = 128, 64  # taille declaree dans le modele Java
+SANS_TRAIT = set()  # matieres sans contour entre les boites (formes rondes, voir outils/samourai)
 
 # ---------------------------------------------------------------- couleurs
 CHITINE = (46, 30, 88)
@@ -425,7 +426,7 @@ def peindre(pieces_racines, pos):
                     ng = np.repeat((M @ nrm)[None], len(Pl), 0) * np.array([1, -1, 1])
                     rgba = peindre_point(mat, Pl, ng, Pg)
                     # contour leger des faces des pieces pleines
-                    if rgba[:, 3].min() > 0:
+                    if rgba[:, 3].min() > 0 and mat not in SANS_TRAIT:
                         lw, lh = abs(ub - ua), abs(vb - va)
                         bord = np.minimum(np.minimum(s, 1 - s) * lw, np.minimum(t, 1 - t) * lh) < 0.5 / K + 1e-6
                         rgba[bord, :3] *= 0.82
