@@ -52,8 +52,8 @@ import java.util.UUID;
  */
 @Mod.EventBusSubscriber
 public final class Givrelithe {
-	/** Solidite commune des outils et de l'epee (netherite 2031, oricron 3000). */
-	public static final int SOLIDITE = 2800;
+	/** Solidite commune des outils et de l'epee (netherite 2031, oricron 5000). */
+	public static final int SOLIDITE = 3500;
 	private static final float VITE = 2.5F, DUR = 0.7F;
 	/** Fracture : longueur en blocs, degats, recharge en ticks. */
 	private static final int PORTEE = 10, RECHARGE = 100;

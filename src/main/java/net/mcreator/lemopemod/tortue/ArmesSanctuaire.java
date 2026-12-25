@@ -66,7 +66,7 @@ public final class ArmesSanctuaire {
 	}
 
 	private static Item.Properties proprietes() {
-		return ObjetsChevaliers.enPieces(new Item.Properties().group(TributdestortuetabsItemGroup.tab).rarity(Rarity.RARE).maxDamage(500));
+		return ObjetsChevaliers.enPieces(new Item.Properties().group(TributdestortuetabsItemGroup.tab).rarity(Rarity.RARE).maxDamage(1000));
 	}
 
 	/** Un vrai ennemi : jamais les tortues ni les betes paisibles tant qu'elles n'attaquent pas le joueur. */

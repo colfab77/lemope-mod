@@ -25,7 +25,7 @@ public class FauchardItem extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> new SwordItem(new IItemTier() {
 			public int getMaxUses() {
-				return 400;
+				return 1800;
 			}
 
 			public float getEfficiency() {

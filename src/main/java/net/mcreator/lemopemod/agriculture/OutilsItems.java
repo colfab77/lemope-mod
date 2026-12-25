@@ -43,7 +43,7 @@ public final class OutilsItems {
 	/** Faucille : clic droit, recolte toutes les plantes mures autour (3x3) et les laisse repousser. */
 	public static class Faucille extends Item {
 		public Faucille(Item.Properties p) {
-			super(p.maxDamage(250));
+			super(p.maxDamage(500));
 			setRegistryName("faucille");
 		}
 

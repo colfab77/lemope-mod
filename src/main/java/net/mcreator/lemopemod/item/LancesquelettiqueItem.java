@@ -24,7 +24,7 @@ public class LancesquelettiqueItem extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> new SwordItem(new IItemTier() {
 			public int getMaxUses() {
-				return 750;
+				return 2000;
 			}
 
 			public float getEfficiency() {
