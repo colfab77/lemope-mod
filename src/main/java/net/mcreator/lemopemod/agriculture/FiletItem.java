@@ -30,7 +30,7 @@ import java.util.List;
  */
 public class FiletItem extends Item {
 	public FiletItem(Item.Properties p) {
-		super(p.maxStackSize(1).maxDamage(96));
+		super(p.maxStackSize(1).maxDamage(200));
 		setRegistryName("filet_insectes");
 	}
 
