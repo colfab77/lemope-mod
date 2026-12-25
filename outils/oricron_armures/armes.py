@@ -268,14 +268,25 @@ def ecrire(chemin, d, serre=False):
         f.write('\n')
 
 
+def vue_a_la_main(prise, taille, rotation=(70, 0, -50)):
+    """Vue de l'interieur : l'arme tient dans l'ecran, penchee vers l'avant et tournee pour montrer son plat.
+    prise : le point du modele tenu dans la main (il tombe la ou Minecraft place la poignee d'une epee)."""
+    v = (np.array(prise, float) / 16 - 0.5) * taille
+    x, y, z = np.radians(rotation)
+    t = (np.array([0.07, -0.10, 0.07]) - A.rx(x) @ A.ry(y) @ A.rz(z) @ v) * 16
+    return {'rotation': list(rotation), 'translation': [round(float(k), 2) for k in t], 'scale': [taille] * 3}
+
+
 def poser():
-    """Ecrit les deux armes dans le mod. La tenue en main reste celle des anciens modeles (lance un peu plus longue)."""
-    for item, custom, tex, f in (('lame_oricron', 'lame_oricron', 'texture_lame_oricron', epee), ('lanceoricron', 'lance_oricron', 'texture_lance_oricrons', lance)):
+    """Ecrit les deux armes dans le mod. Vue de l'exterieur, la tenue reste celle des anciens modeles (lance un peu plus longue)."""
+    for item, custom, tex, f, vue in (('lame_oricron', 'lame_oricron', 'texture_lame_oricron', epee, vue_a_la_main((7.5, 1, 21.5), 0.5)),
+                                    ('lanceoricron', 'lance_oricron', 'texture_lance_oricrons', lance, vue_a_la_main((8.34, 1, 15.5), 0.6))):
         elements, img = f().construire()
         tenue = A.charger_json('custom/' + custom + '_ancien')['display']
         for v in tenue.values():
             if v.get('scale') == [1.5, 1.9, 1.3]:
                 v['scale'] = [1.5, 1.9, 1.5]
+        tenue['firstperson_righthand'] = tenue['firstperson_lefthand'] = vue
         ecrire('custom/' + custom + '.json', {'credit': 'outils/oricron_armures/armes.py', 'parent': 'block/block', 'texture_size': [TAILLE, TAILLE],
                                               'textures': {'0': 'lemopemodv2:blocks/' + tex}, 'elements': elements, 'display': tenue}, serre=True)
         Image.fromarray(img).save(os.path.join(A.ASSETS, 'textures/blocks', tex + '.png'))

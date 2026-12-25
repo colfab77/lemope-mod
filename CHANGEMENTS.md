@@ -2754,5 +2754,6 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 
 ## Épée et lance d'oricron refaites (25 décembre)
 - Nouveaux modèles validés sur image par le propriétaire, dans ses couleurs : lame rouge et sable à gorge gravée, émeraudes à facettes, crochets d'os, crinière blanche et noire sur la lance. La garde de l'épée est courte pour ne pas remonter sur la lame.
+- Vue à la première personne : les deux armes sont plus petites et mieux tournées, elles ne cachent plus le côté droit de l'écran.
 - Seul l'aspect change. Les anciens modèles restent dans le mod : `/give @p lemopemodv2:lame_oricron{CustomModelData:1}`.
 - Fabrication : `python3 outils/oricron_armures/armes.py`.
