@@ -175,9 +175,9 @@ public final class EssaiPratique {
 		photo("05_torches");
 		// --- les lits, dans la dimension
 		String d = "execute in lemopemodv2:arcanum_mortem run ";
-		cmds(150, d + "tp @a 1872 201 3760 0 20", d + "forceload add 1860 3750 1880 3780");
-		cmds(40, d + "fill 1864 199 3752 1880 199 3768 minecraft:grass_block", d + "fill 1864 200 3752 1880 206 3768 minecraft:air", d + "tp @a 1872.5 200 3760.5 0 25",
-				"clear @a");
+		cmds(150, "gamemode creative @a", "effect give @a minecraft:slow_falling 60", d + "tp @a 1872 201 3760 0 20", d + "forceload add 1860 3750 1880 3780");
+		cmds(40, d + "fill 1864 199 3752 1880 199 3768 minecraft:grass_block", d + "fill 1864 200 3752 1880 206 3768 minecraft:air", d + "tp @a 1872.5 200 3759.5 0 25",
+				"clear @a", "gamemode survival @a", "effect clear @a");
 		String[] lits = {"minecraft:red_bed", "lemopemodv2:lit_verdoyant", "lemopemodv2:lit_abominotouffe"};
 		for (int i = 0; i < 3; i++)
 			cmds(5, d + "setblock " + (1870 + i * 2) + " 200 3762 " + lits[i] + "[part=foot,facing=south]", d + "setblock " + (1870 + i * 2) + " 200 3763 " + lits[i] + "[part=head,facing=south]");

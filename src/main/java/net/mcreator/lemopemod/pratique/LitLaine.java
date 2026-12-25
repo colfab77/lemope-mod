@@ -64,7 +64,7 @@ public class LitLaine extends BedBlock {
 			e.setCanceled(true);
 			e.setCancellationResult(ActionResultType.SUCCESS);
 			if (e.getHand() == Hand.MAIN_HAND)
-				Pratique.dire(p, TextFormatting.DARK_PURPLE, "Les morts murmurent sous ce lit. Seule la laine d'ici les fait taire (mouton verdoyant ou Abominotouffe).");
+				Pratique.dire(p, TextFormatting.DARK_PURPLE, "Les morts murmurent... Il faut un lit en laine verdoyante ou d'Abominotouffe.");
 		}
 	}
 }
