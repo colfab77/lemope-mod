@@ -129,6 +129,30 @@
       "texte": "Au rang de Gardien (5 000), la Reine te vend un dromaxe apprivoisé et sellé, contre 6 pièces de la Reine."
     },
     {
+      "titre": "Le sauf-conduit",
+      "texte": [
+        "La Reine confie son sceau à qui a abattu l'Igrogne et vu la Valse Macabre pour elle.",
+        "",
+        "§2Clic droit§r : choisis une monture, prêtée. Ensuite, le sceau montre où trouver l'Empereur des Squelettes.",
+        "",
+        "Montre-lui le sceau : il devient un allié."
+      ],
+      "objets": [
+        "sauf_conduit",
+        "lettre_empereur"
+      ]
+    },
+    {
+      "titre": "Le retour chez la Reine",
+      "texte": [
+        "La lettre de l'Empereur, dehors : son char vient te chercher, une seule fois. Ta monture prêtée monte à bord avec toi.",
+        "",
+        "Rends la lettre à la Reine. Ta monture est revenue vivante ? Elle est à toi.",
+        "",
+        "Garde le sceau : si tu fâches l'Empereur, il rachète sa colère une fois."
+      ]
+    },
+    {
       "titre": "Artisanat tortue",
       "texte": "Vases, poteries, tambours et lanternes.",
       "objets": [

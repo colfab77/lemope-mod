@@ -400,6 +400,11 @@ public final class QuetesServeur {
 			ouvrir(p, pnj, null, INFO, Collections.singletonList("Tu as frappé les nôtres. Apporte de l'eau à nos racines, et nous parlerons."));
 			return;
 		}
+		List<String> replique = net.mcreator.lemopemod.tortue.SaufConduit.parler(p, pnj, id);
+		if (replique != null) {
+			ouvrir(p, pnj, null, INFO, replique);
+			return;
+		}
 		// 1. objectifs "aller parler a ..."
 		Quete parlee = null;
 		List<String> lignes = new ArrayList<>();
@@ -468,6 +473,9 @@ public final class QuetesServeur {
 		CompoundNBT d = q == null ? new CompoundNBT() : decrire(p, q);
 		d.putInt("entite", pnj.getEntityId());
 		d.putInt("mode", mode);
+		// un personnage croise en chemin (ni donneur ni receveur) parle en son propre nom
+		if (q != null && !q.pnj.contains(idDe(pnj)) && !q.rendu().contains(idDe(pnj)))
+			d.putString("nom", pnj.getDisplayName().getString().trim());
 		if (q == null) {
 			d.putString("faction", pnj.getType().getRegistryName() != null && pnj.getType().getRegistryName().getPath().contains("squelet") ? "necromancie"
 					: pnj instanceof CactusEntity ? "piquants" : "tortues");
@@ -670,6 +678,7 @@ public final class QuetesServeur {
 
 	private static void commencer(ServerPlayerEntity p, Quete q) {
 		setProgres(p, q, new int[q.objectifs.size()]);
+		net.mcreator.lemopemod.tortue.SaufConduit.commencer(p, q.id);
 		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Nouvelle quête : " + TextFormatting.YELLOW + q.titre), false);
 		p.world.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.PLAYERS, 1f, 1.2f);
 		synchroniser(p);

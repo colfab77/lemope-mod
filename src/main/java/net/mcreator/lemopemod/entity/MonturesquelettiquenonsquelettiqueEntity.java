@@ -70,7 +70,7 @@ public class MonturesquelettiquenonsquelettiqueEntity extends Lemopemodv2ModElem
 	private static class EntityAttributesRegisterHandler {
 		@SubscribeEvent
 		public void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
-			event.put(entity, MontureTribu.attributs(0.30, 40, 2, 6).create());
+			event.put(entity, MontureTribu.attributs(0.30, MontureTribu.Libre.VIE, MontureTribu.Libre.ARMURE, 6).create());
 		}
 	}
 
