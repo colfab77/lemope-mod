@@ -156,7 +156,8 @@ public class LemopeBossIA {
 		if (cible == null || !cible.isAlive()) {
 			if (e.getPosition().distanceSq(maison) > 24 * 24) {
 				boss.getNavigator().tryMoveToXYZ(maison.getX() + 0.5, maison.getY(), maison.getZ() + 0.5, 1.0);
-				if (e.getPosition().distanceSq(maison) > 64 * 64)
+				// trop loin pour marcher : il se téléporte, mais jamais sous les yeux d'un joueur (on croyait qu'il disparaissait)
+				if (e.getPosition().distanceSq(maison) > 64 * 64 && sw.getClosestPlayer(e, 64) == null)
 					e.setPositionAndUpdate(maison.getX() + 0.5, maison.getY(), maison.getZ() + 0.5);
 			}
 			if (e.getHealth() < e.getMaxHealth())

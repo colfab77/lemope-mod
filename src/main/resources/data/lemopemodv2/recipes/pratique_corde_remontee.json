@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "FCF",
+    "FFF"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "F": {
+      "item": "lemopemodv2:fibreortie"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:corde_remontee",
+    "count": 1
+  }
+}

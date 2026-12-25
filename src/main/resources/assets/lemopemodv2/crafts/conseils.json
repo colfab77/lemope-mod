@@ -119,7 +119,8 @@
   "cage_de_capture": "Utilise-la sur une bête pour l'attraper. Le marchand fennec achète les bêtes.",
   "piecetortue piecedelareinetortue pieceempereurdessquelettes pieceempereurdessquelettes_2": "Une monnaie : elle s'échange chez les marchands ci-dessous.",
   "meule_naine": "Pose-la : 8 parts. Les nains la rachètent cher.",
-  "coopperingot": "Un lingot ouvre le portail d'Arcanum Mortem : clic droit en bas du cadre en blocs d'ortie."
+  "cle_arcanum": "Clic droit sur un cadre de 6 blocs d'ortie : le portail d'Arcanum Mortem s'ouvre. Elle ne s'use pas.",
+  "minecraft:rotten_flesh": "Au séchoir, elle devient du cuir. Au four, de la peau de lapin (4 peaux = 1 cuir)."
  },
  "caches": [
   "*_spawn_egg icone_* *phase_0 *phase_1 *phase_2 *phase_3 saladestage_*",

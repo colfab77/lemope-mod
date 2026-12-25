@@ -20,11 +20,15 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
+import net.minecraft.client.renderer.entity.model.BipedModel;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
+import net.mcreator.lemopemod.chevalier.client.ModeleArmurePiece;
+import net.mcreator.lemopemod.block.LaineverdoyanteBlock;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import javax.annotation.Nullable;
@@ -68,7 +72,7 @@ public class CasquelaineverdoyanteItem extends Lemopemodv2ModElements.ModElement
 
 			@Override
 			public Ingredient getRepairMaterial() {
-				return Ingredient.EMPTY;
+				return Ingredient.fromItems(LaineverdoyanteBlock.block);
 			}
 
 			@OnlyIn(Dist.CLIENT)
@@ -88,6 +92,19 @@ public class CasquelaineverdoyanteItem extends Lemopemodv2ModElements.ModElement
 			}
 		};
 		elements.items.add(() -> new ArmorItem(materiau, EquipmentSlotType.HEAD, new Item.Properties().group(TributdestortuetabsItemGroup.tab)) {
+			/** Un bonnet de laine a cornes, dessine par outils/pratique/fabriquer.py. */
+			@Override
+			@OnlyIn(Dist.CLIENT)
+			@SuppressWarnings("unchecked")
+			public <A extends BipedModel<?>> A getArmorModel(LivingEntity porteur, ItemStack pile, EquipmentSlotType place, A defaut) {
+				return (A) ModeleArmurePiece.pour("casque_laine_verdoyante", place, porteur);
+			}
+
+			@Override
+			public String getArmorTexture(ItemStack pile, Entity e, EquipmentSlotType place, String type) {
+				return "lemopemodv2:textures/pieces/casque_laine_verdoyante.png";
+			}
+
 			@Override
 			public void addInformation(ItemStack stack, @Nullable World world, List<ITextComponent> tooltip, ITooltipFlag flag) {
 				tooltip.add(new StringTextComponent(TextFormatting.GREEN + "Tissé dans la laine du Mouton verdoyant"));

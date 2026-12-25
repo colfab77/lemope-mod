@@ -141,7 +141,7 @@
     ],
     [
      "alambic",
-     "Clique sur Distiller. Un petit bonus sort parfois."
+     "Il distille tout seul, en 10 secondes. Un petit bonus sort parfois."
     ]
    ]
   },
@@ -407,6 +407,44 @@
     ]
    ]
   },
+  "fleur_mort": {
+   "resume": "Elle noircit les blocs posés autour d'elle.",
+   "etapes": [
+    [
+     "fleursdelamort",
+     "Pose-la au sol."
+    ],
+    [
+     "minecraft:stone",
+     "Pose jusqu'à 8 blocs autour, à la même hauteur."
+    ],
+    [
+     "blackstone",
+     "Un bloc noircit toutes les 2 secondes. Si un mob meurt à côté, tout noircit d'un coup."
+    ]
+   ]
+  },
+  "transmutation": {
+   "resume": "Le sort qui change les blocs et les bêtes en leur version morte.",
+   "etapes": [
+    [
+     "autelnecromancien",
+     "Pose le livre à l'autel pour le lier à ton bâton."
+    ],
+    [
+     "batonnecromancien_1",
+     "Clic droit sur un bloc : une vague change tout à 2 blocs (300 mana)."
+    ],
+    [
+     "blackstone",
+     "Accroupi : seulement le bloc visé (40 mana)."
+    ],
+    [
+     "minecraft:saddle",
+     "Sur une bête sauvage : le cheval et le loup deviennent squelettes, à ton service. Zombie ou villageois : squelette paisible."
+    ]
+   ]
+  },
   "tortues": {
    "etapes": [
     [
@@ -443,7 +481,7 @@
  "parcours": [
   {
    "titre": "Ouvrir la dimension",
-   "icone": "coopperingot",
+   "icone": "cle_arcanum",
    "resume": "Arcanum Mortem : les biomes, les peuples et les minerais du mod.",
    "etapes": [
     [
@@ -456,11 +494,11 @@
     ],
     [
      "cuivreblock",
-     "Mine du cuivre et fonds-le au four."
+     "Mine du cuivre, de l'étain et du fer, et fonds-les au four."
     ],
     [
-     "coopperingot",
-     "Clic droit en bas du cadre avec un lingot de cuivre."
+     "cle_arcanum",
+     "Forge la clé d'Arcanum (elle ne s'use pas), puis clic droit sur le cadre."
     ]
    ]
   },

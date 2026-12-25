@@ -19,6 +19,7 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.entity.EntityType;
 import net.minecraft.block.Block;
 
+import net.mcreator.lemopemod.sort.forge.Transmutation;
 import net.mcreator.lemopemod.procedures.ProcedurealambicProcedure;
 import net.mcreator.lemopemod.plante.ClanPiquants;
 import net.mcreator.lemopemod.gui.TortueCommerce;
@@ -107,6 +108,7 @@ public final class Catalogue {
 		partie("boissons", this::boissons);
 		partie("cultures", this::cultures);
 		partie("seves", this::seves);
+		partie("transmutations", this::transmutations);
 		partie("marchands", this::marchands);
 		partie("butins", this::butins);
 		partie("quetes", this::quetes);
@@ -334,6 +336,22 @@ public final class Catalogue {
 		for (Map.Entry<Item, List<ItemStack>> e : m.entrySet())
 			ajouter(new Fiche(Lieu.SEVE).avec(e.getValue()).avec(new ItemStack(Items.GLASS_BOTTLE)).donne(new ItemStack(e.getKey()))
 					.note("Sur le tronc d'un arbre."));
+	}
+
+	/** La même liste pour la fleur et pour le sort : une fiche par bloc obtenu. */
+	private void transmutations() {
+		Map<Item, List<ItemStack>> m = new LinkedHashMap<>();
+		for (Map.Entry<Block, Block> e : Transmutation.blocs().entrySet())
+			m.computeIfAbsent(e.getValue().asItem(), x -> new ArrayList<>()).add(new ItemStack(e.getKey()));
+		for (Map.Entry<Item, List<ItemStack>> e : m.entrySet()) {
+			ajouter(new Fiche(Lieu.FLEUR_MORT).avec(e.getValue()).donne(new ItemStack(e.getKey())).note("Posé à côté de la fleur."));
+			ajouter(new Fiche(Lieu.TRANSMUTATION).avec(e.getValue()).donne(new ItemStack(e.getKey())).note("40 mana le bloc, 300 la vague."));
+		}
+		ajouter(new Fiche(Lieu.TRANSMUTATION).avec(new ItemStack(Items.PLAYER_HEAD)).donne(new ItemStack(Items.SKELETON_SKULL)).note("Accroupi, 300 mana."));
+		ajouter(new Fiche(Lieu.TRANSMUTATION).avec(new ItemStack(Items.SKELETON_SKULL)).donne(new ItemStack(Items.WITHER_SKELETON_SKULL))
+				.note("Accroupi, 300 mana, 1 fois sur 10."));
+		ajouter(new Fiche(Lieu.TRANSMUTATION).avec(new ItemStack(Items.SKELETON_SKULL)).donne(Lieu.pile("cranedecrystalnecromancien", 1))
+				.note("Accroupi, 300 mana, 1 fois sur 25."));
 	}
 
 	private void marchands() {

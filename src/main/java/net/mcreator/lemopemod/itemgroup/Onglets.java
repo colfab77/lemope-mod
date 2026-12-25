@@ -37,7 +37,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// blocs et decoration
 			"cocotier_log cocotier_wood cocotier_planks cocotier_stairs cocotier_slab cocotier_fence cocotier_fence_gate cocotier_*", //
 			"poussepalmier sabledecorail cobblestonecircle cobblestoneflowers cobblestonetree blocdefibredenoixdecoco blockortie", //
-			"laineverdoyante", //
+			"laineverdoyante lit_verdoyant", //
 			"lantern lanternbois vasepetitsanstortue vasetortuepetit poterietributtortuereine statuewarriortortue_* tambourtortue", //
 			"tabletteanciennedestortues supportatabletteancienne tabletteanciennetortueavecsupport rochemedical* alambic", //
 			// fleurs
@@ -114,7 +114,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"givrelithethinks_hoe givrelithearmure_armor_* pic_de_glace_lancer_distance_1", //
 			// blocs
 			"snowstairs snowslab brique_de_neige* neigepoudreuse neigegele icebrick icestairs iceslab packedicestairs packediceslab", //
-			"glace_ancienne* picdeglace fourrure_yeti* laineabominotouffe buche_sapin_neige bois_sapin_neige fleuredegivre");
+			"glace_ancienne* picdeglace fourrure_yeti* laineabominotouffe lit_abominotouffe buche_sapin_neige bois_sapin_neige fleuredegivre");
 	/** Les Terres de Secheresse. */
 	public static final Onglet RATS = new Onglet("lemope_rats", "icone_rats", //
 			"rat_* raton_de_monte vautour_guerre_spawn_egg oeuf_vautour_guerre grand_vautour_spawn_egg oeuf_grand_vautour guano_rat", //
@@ -213,6 +213,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 		}
 	};
 	public static final Onglet AVENTURE = new Onglet("lemope_aventure", "guide_lemope", //
+			"cle_arcanum corde_remontee poseur_torches", //
 			"guide_lemope livre_bestiaire livre_cuisine livre_guilde herbier masque_clairvoyance carte_aventurier tableau_quetes hotel_de_ville", //
 			"maitresse_guilde_spawn_egg veloria_spawn_egg piece_cuivre piece_argent piece_or piece_mithril orbe_des_liens", //
 			"orbe_des_liens_pleine sac_des_liens", //

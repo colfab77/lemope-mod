@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ECE",
+    "COC",
+    "EFE"
+  ],
+  "key": {
+    "E": {
+      "item": "lemopemodv2:lingot_etain"
+    },
+    "C": {
+      "item": "lemopemodv2:blockdecuivre"
+    },
+    "O": {
+      "item": "minecraft:bone_block"
+    },
+    "F": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:cle_arcanum",
+    "count": 1
+  }
+}

@@ -2541,6 +2541,29 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Lotus** : nouveau modèle en 3D et nouvelle icône. **Salade** acceptée en offrande (2 points).
 - **Dromaxe** apprivoisé et sellé chez la Reine : 6 pièces de la Reine, rang Gardien.
 
+## Nécromancie : transmutation, Fleur de la mort, Reine des Os et bâton
+- **Sort de transmutation** : il ne faisait rien sur les blocs, sauf accroupi et tout près. Maintenant, sur un bloc, une vague change tout à 2 blocs (300 mana, rendu si rien ne change). Accroupi, il change le bloc visé (40 mana, pris seulement si le bloc change). Nouveaux blocs : planches, escaliers, dalles, barreaux, terre. Le cheval et le loup transmutés t'appartiennent ; les zombies deviennent des squelettes paisibles.
+- **Fleur de la mort** : nouveau modèle en volume. Elle noircit toute seule les 8 blocs autour, un toutes les 2 secondes. Une mort à 4 blocs noircit tout d'un coup et laisse du sang de terre 1 fois sur 6 (avant 1 sur 10). Elle a maintenant un craft.
+- **Liste des transformations** dans le guide des crafts (touche K) : « Fleur de la mort » et « Sort de transmutation ».
+- **Sombreos** : 8 blocs par cendre d'os au lieu d'un ; 8 bois mort noir par os sanctifié, avec toutes les bûches de l'Overworld.
+- **Reine des Os** : son clic droit lance une vague de pics d'os qui soigne le joueur.
+- **Necro Stone** : clic droit simple (plus besoin de s'accroupir), épargne tes alliés, rend 50 de mana par ennemi.
+- **Bâton nécromancien** : nouveau modèle et nouvelle texture.
+- **Boss** : un boss attiré à plus de 64 blocs de chez lui se téléportait d'un coup à la fin du combat. Il ne le fait plus si un joueur est à moins de 64 blocs.
+
+## Clé du portail, objets pratiques et lits de la dimension (25 décembre)
+
+- **Clé d'Arcanum** : elle remplace le lingot de cuivre pour ouvrir le portail. 3 blocs de cuivre, 4 lingots d'étain, 1 bloc de fer et 1 bloc d'os.
+  Clic droit sur n'importe quel bloc du cadre d'ortie ; un message dit ce qui manque. Elle ne s'use pas. Les portails déjà ouverts restent ouverts.
+- **Corde de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
+- **Poseur de torches** (ortie + cuivre + torche) : en marche dans le sac, il éclaire tout seul sous terre. Il range jusqu'à 512 torches.
+- **Lits de laine verdoyante et d'Abominotouffe** : les seuls où dormir en Arcanum Mortem. Les lits ordinaires n'y servent plus à rien.
+- **Ancien alambic automatique** : il distille tout seul sur un feu, 10 secondes par objet, avec une barre d'avancement. Plus de bouton. Les
+  entonnoirs peuvent le remplir et le vider.
+- **Casque de laine verdoyante** : nouveau modèle (bonnet de laine fleurie, oreilles et cornes) au lieu du bloc blanc. Il se répare avec sa laine.
+- **Recettes** : selle (5 cuirs, 1 fil, 2 fers), argile (4 terres, 4 sables, 1 seau d'eau rendu = 4 blocs), bloc d'argile en 4 boules.
+- **Chair putréfiée** : au four, elle donne de la peau de lapin (4 = 1 cuir). Au séchoir, elle donnait déjà du cuir : c'est maintenant écrit.
+
 ## Confort, suite : boussole de la tombe, recherche et tri, aliments mieux rangés (25 décembre)
 
 - **Boussole de la tombe** : une flèche, la distance et la hauteur mènent à la tombe la plus récente, tant qu'elle n'est pas vidée. Elle se

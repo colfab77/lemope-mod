@@ -15,6 +15,7 @@ import net.minecraft.entity.player.PlayerEntity;
 
 import net.mcreator.lemopemod.procedures.BatonnecromancienLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUnBlocProcedure;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
+import net.mcreator.lemopemod.chevalier.ObjetsChevaliers;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.stream.Stream;
@@ -57,7 +58,7 @@ public class Batonnecromancien1Item extends Lemopemodv2ModElements.ModElement {
 			public Ingredient getRepairMaterial() {
 				return Ingredient.EMPTY;
 			}
-		}, 3, -3f, new Item.Properties().group(SquelettetabsItemGroup.tab)) {
+		}, 3, -3f, ObjetsChevaliers.enPieces(new Item.Properties().group(SquelettetabsItemGroup.tab))) {
 			@Override
 			public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity entity, Hand hand) {
 				ActionResult<ItemStack> retval = super.onItemRightClick(world, entity, hand);
