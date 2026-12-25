@@ -120,7 +120,7 @@ public class CordeRemontee extends Item {
 			return ActionResult.resultFail(s);
 		}
 		p.setActiveHand(main);
-		Pratique.dire(p, TextFormatting.GOLD, "Tu lances la corde... garde le clic droit.");
+		Pratique.dire(p, TextFormatting.GOLD, "Tu lances le grappin... garde le clic droit.");
 		return ActionResult.resultConsume(s);
 	}
 
@@ -141,7 +141,7 @@ public class CordeRemontee extends Item {
 		ServerPlayerEntity p = (ServerPlayerEntity) e;
 		BlockPos q = sortie(p);
 		if (q == null) {
-			Pratique.dire(p, TextFormatting.RED, "La corde n'accroche rien là-haut. Essaie un peu plus loin.");
+			Pratique.dire(p, TextFormatting.RED, "Le grappin n'accroche rien là-haut. Essaie un peu plus loin.");
 			return s;
 		}
 		ServerWorld sw = (ServerWorld) w;

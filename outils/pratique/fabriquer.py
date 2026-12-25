@@ -35,6 +35,7 @@ P = {'k': (52, 24, 18), 'c': (124, 58, 34), 'C': (170, 88, 50), 'o': (204, 120, 
      'n': (58, 60, 54), 't': (150, 154, 142), 'T': (206, 208, 192), 'I': (250, 250, 238),  # etain
      'f': (96, 98, 104), 'F': (150, 152, 158), 'L': (212, 214, 218),  # fer
      'v': (30, 92, 48), 'V': (72, 176, 84), 'g': (152, 244, 140),  # ortie
+     'H': (150, 108, 60), 'i': (196, 152, 92), 'J': (232, 200, 142),  # corde
      'e': (40, 46, 22), 'r': (74, 92, 40), 'R': (118, 146, 66), 'q': (166, 194, 100),  # fibre
      'b': (52, 34, 18), 'B': (92, 60, 32), 'p': (138, 98, 58), 'j': (176, 130, 80),  # bois et cuir
      'y': (255, 236, 150), 'Y': (255, 196, 72), 'x': (226, 110, 36), 'z': (70, 60, 56)}
@@ -58,22 +59,22 @@ kLFkFfk.........
 ..kLFk..........
 """
 CORDE = """
-.........kkkk...
-........kOWOok..
-.......kOk..kck.
-.......kok...kk.
-.......kCk......
-......eeCkk.....
-....eeqRrree....
-...eqRreerRre...
-..eqRe....eRre..
-..eRre....eqRe..
-..eqRe....eRre..
-..eRrreeeeqRre..
-...erRqRqRrre...
-....eerrrreRe...
-......eeee.eqe..
-............eRe.
+.......kk.......
+..kkk.kLFk.kkk..
+.kLLFkkLFkkLFFk.
+kLFkFFFLFFFFkFFk
+kFk.kkkLFkkk.kFk
+kLk...kLFk...kLk
+.k....kOok....k.
+.....bbJibbb....
+...bbJiJiHiibb..
+..bJiibbbbbiiHb.
+..bJib....bbiHb.
+..bHJibbbbbiiHb.
+..bbHJiJiHiiHbb.
+...bbHHiHiHHbiib
+....bbbbbbbbbHib
+.............bb.
 """
 POSEUR = """
 ......1.........
