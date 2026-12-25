@@ -2692,3 +2692,9 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   se soignent doucement hors combat.
 - **Bergère** : vend un agneau verdoyant vivant (8 pièces) et de quoi monter un enclos, achète la laine verdoyante (8 pour 2 pièces). Près d'elle,
   les agneaux grandissent deux fois plus vite.
+
+## Vampires (lot 5) : la nouvelle cour d'Arkhangrad remplace l'ancienne
+- Il ne reste que les nouveaux nobles d'Arkhangrad (grands, robes et capes refaites, nouveaux pouvoirs). « (nouvelle version) » disparaît de leur nom.
+- **Mondes existants** : un ancien noble déjà présent devient le nouveau dès qu'il est chargé, au même endroit, avec ses blessures et son nom.
+  Rien ne plante, et un ancien œuf gardé dans un coffre fait maintenant apparaître le nouveau noble.
+- Le bestiaire montre les nouveaux nobles et leurs nouveaux pouvoirs.
