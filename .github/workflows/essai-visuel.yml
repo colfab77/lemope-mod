@@ -17,9 +17,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+      # pas Temurin : Adoptium a mis son service hors ligne le 25 decembre et demande de suspendre les appels automatiques
       - uses: actions/setup-java@v5
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: '8'
       - uses: gradle/actions/setup-gradle@v5
         with:

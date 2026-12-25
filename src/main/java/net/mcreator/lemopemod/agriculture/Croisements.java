@@ -76,7 +76,7 @@ public final class Croisements {
 		BlockState s = w.getBlockState(p);
 		Block b = s.getBlock();
 		if (b instanceof PlanteBlock)
-			return s.get(PlanteBlock.AGE) >= 3 ? new Parent(((PlanteBlock) b).espece.id, PlanteBlock.stats(w, p)) : null;
+			return s.get(PlanteBlock.STADE) >= 3 ? new Parent(((PlanteBlock) b).espece.id, PlanteBlock.stats(w, p)) : null;
 		ResourceLocation id = b.getRegistryName();
 		if (id == null)
 			return null;
