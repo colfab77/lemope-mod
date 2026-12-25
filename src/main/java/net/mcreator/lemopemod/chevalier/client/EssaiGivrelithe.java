@@ -146,7 +146,7 @@ public final class EssaiGivrelithe {
 			int t = 580 + n * 85;
 			String nom = n == 0 ? "f" : "g", armure = n == 0 ? "lemopemodv2:armure_oricron_2_" : "lemopemodv2:armure_oricron_";
 			if (tic == t) {
-				mc.displayGuiScreen(null);
+				mc.player.closeScreen(); // ferme vraiment l'inventaire creatif, sinon l'armure portee ne se met pas a jour
 				mc.gameSettings.hideGUI = true;
 				c(s, "kill @e[type=!minecraft:player]", "fill -24 100 -24 24 109 24 minecraft:air", "tp @a 0 100 0 0 0");
 				for (int k = 0; k < 3; k++) {
