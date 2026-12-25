@@ -2,11 +2,11 @@ package net.mcreator.lemopemod.invocation;
 
 import net.minecraft.world.IWorldReader;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.pathfinding.WalkNodeProcessor;
-import net.minecraft.pathfinding.PathNodeType;
+import net.minecraft.util.Direction;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.block.material.Material;
 
 import java.util.EnumSet;
 
@@ -97,7 +97,9 @@ public class GoalSuivre extends Goal {
 	}
 
 	private boolean libre(IWorldReader monde, BlockPos p) {
-		return WalkNodeProcessor.getFloorNodeType(monde, p.toMutable()) == PathNodeType.WALKABLE
+		// un sol plein, ni eau, ni lave, ni feu, et la place de tenir debout
+		return monde.getBlockState(p.down()).isSolidSide(monde, p.down(), Direction.UP) && monde.getFluidState(p).isEmpty()
+				&& monde.getBlockState(p).getMaterial() != Material.FIRE
 				&& monde.hasNoCollisions(mob, mob.getBoundingBox().offset(p.subtract(mob.getPosition())));
 	}
 }
