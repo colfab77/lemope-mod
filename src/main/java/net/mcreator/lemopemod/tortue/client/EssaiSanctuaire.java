@@ -239,7 +239,8 @@ public final class EssaiSanctuaire {
 			EssaiVisuel.log("SANCTUAIRE COMBAT " + arme + " contre " + quoi + " : " + (p.getHealth() <= 0 ? "PERDU" : mob(p, "duel") == null ? "GAGNE" : "PAS FINI")
 					+ " en " + duree / 20F + " s, vie " + p.getHealth());
 			p.world.getEntitiesWithinAABB(LivingEntity.class, p.getBoundingBox().grow(60), x -> x.getTags().contains("duel"))
-					.forEach(x -> EssaiVisuel.log("SANCTUAIRE RESTE " + x.getType().getRegistryName() + " vie " + x.getHealth() + " a " + x.getPositionVec()));
+					.forEach(x -> EssaiVisuel.log("SANCTUAIRE RESTE " + x.getType().getRegistryName() + " vie " + x.getHealth() + " a " + x.getPositionVec()
+							+ " cible " + (((net.minecraft.entity.MobEntity) x).getAttackTarget() != null) + " age " + x.ticksExisted + " chemin " + !((net.minecraft.entity.MobEntity) x).getNavigator().noPath()));
 		});
 		a(20, () -> {
 			if (Minecraft.getInstance().player.getHealth() <= 0)
@@ -270,7 +271,7 @@ public final class EssaiSanctuaire {
 
 	@SubscribeEvent
 	public static void blessure(LivingDamageEvent e) {
-		if (e.getEntityLiving() instanceof ServerPlayerEntity)
+		if (!combat && e.getEntityLiving() instanceof ServerPlayerEntity)
 			EssaiVisuel.log("BLESSURE " + e.getSource().getDamageType() + " " + e.getAmount() + " chute " + e.getEntityLiving().fallDistance + " vie "
 					+ e.getEntityLiving().getHealth() + " " + e.getEntityLiving().getPersistentData());
 	}
