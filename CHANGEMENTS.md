@@ -2682,3 +2682,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
+
+## Tortues : un métier pour la jardinière, la chamane et la bergère (25 décembre)
+
+- **Carapace orange** pour les trois, comme la marchande : c'est la couleur de l'espèce.
+- Clic droit : leur boutique. Accroupi + clic droit : leurs quêtes, comme les autres habitants.
+- **Jardinière** : fleurs, graines et poudre d'os. Elle plante aussi une fleur près d'elle toutes les 2 minutes environ (14 au plus autour d'elle).
+- **Chamane** : soin complet pour 3 pièces (vie pleine, mauvais effets partis), avalvivants, roches de soin au rang Ami. Près d'elle, les blessés
+  se soignent doucement hors combat.
+- **Bergère** : vend un agneau verdoyant vivant (8 pièces) et de quoi monter un enclos, achète la laine verdoyante (8 pour 2 pièces). Près d'elle,
+  les agneaux grandissent deux fois plus vite.
