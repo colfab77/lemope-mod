@@ -55,7 +55,7 @@ public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 
 	private static class ArcOs extends BowItem {
 		ArcOs() {
-			super(ObjetsChevaliers.enPieces(new Item.Properties().group(SquelettetabsItemGroup.tab).maxDamage(600).rarity(Rarity.RARE)));
+			super(ObjetsChevaliers.enPieces(new Item.Properties().group(SquelettetabsItemGroup.tab).maxDamage(1000).rarity(Rarity.RARE)));
 			setRegistryName("arc_os");
 		}
 

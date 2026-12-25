@@ -42,7 +42,7 @@
     },
     {
       "titre": "Son œuf",
-      "texte": "Le petit te suit et te défend. Viande : il grandit et guérit. Clic main vide : il attend ou te suit.",
+      "texte": "Le petit te suit et te défend. Viande : il grandit et guérit. Accroupi, main vide : il attend ou te suit.",
       "suite": true,
       "objets": [
         "oeuf_dragon_serpent_sonnette",
@@ -51,6 +51,26 @@
         "oeuf_dragon_serpent_glace",
         "oeuf_dragon_serpent_collerette"
       ]
+    },
+    {
+      "titre": "Le monter",
+      "texte": "Adulte, pose-lui une selle, puis clic main vide.\n§lClic gauche§r : morsure. §lClic droit§r : son pouvoir, là où tu regardes. §lV§r : sa capacité unique.\nSeul un serpent né de son œuf se monte.",
+      "suite": true
+    },
+    {
+      "titre": "Leurs capacités",
+      "texte": "§lÀ sonnette§r : nage sous le sable, invisible, et surgit sous l'ennemi. File sur le sable.\n§lÀ plumes§r : vole et pique comme la foudre. Plus tu tombes de haut, plus ça frappe.",
+      "suite": true
+    },
+    {
+      "titre": "Leurs capacités",
+      "texte": "§lBasilic§r : grimpe aux parois. Son regard change en pierre, sa morsure la brise. V : sa mue attire les ennemis et éclate.",
+      "suite": true
+    },
+    {
+      "titre": "Leurs capacités",
+      "texte": "§lDes glaces§r : marche sur l'eau et la lave. V : une route de givre dans le vide.\n§lÀ collerette§r : de même. V : un blizzard qui renvoie les flèches.",
+      "suite": true
     }
   ]
 }

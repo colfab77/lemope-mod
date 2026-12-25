@@ -10,11 +10,14 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.Hand;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.potion.Potions;
+import net.minecraft.potion.Effects;
+import net.minecraft.potion.EffectInstance;
 import net.minecraft.potion.PotionUtils;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.network.datasync.EntityDataManager;
@@ -35,7 +38,14 @@ import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.EntityType;
+import net.minecraft.block.IGrowable;
+import net.minecraft.block.GrassBlock;
+import net.minecraft.block.FarmlandBlock;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.BlockState;
 
+import net.mcreator.lemopemod.world.ZonesSansMonstres;
+import net.mcreator.lemopemod.outils.Cultures;
 import net.mcreator.lemopemod.invocation.Invocations;
 
 import javax.annotation.Nullable;
@@ -57,6 +67,9 @@ public class GardienPiquant extends CactusEntity {
 	private static final DataParameter<Integer> ENFANT = EntityDataManager.createKey(GardienPiquant.class, DataSerializers.VARINT);
 
 	private boolean vitrine;
+	/** Prince de lune : le bloc d'air qui brille a sa tete, et le centre de la zone sans monstres. */
+	@Nullable
+	private BlockPos lueur, zone;
 	private int croissance, seve, fleurs;
 	@Nullable
 	private UUID proprietaire;
@@ -89,6 +102,16 @@ public class GardienPiquant extends CactusEntity {
 	/** Pour la page du bestiaire : adulte, et les trois enfants tour a tour. */
 	public GardienPiquant enVitrine() {
 		this.vitrine = true;
+		return adulte();
+	}
+
+	/** Pour l'ecran du choix : adulte, et toujours le meme enfant. */
+	public GardienPiquant enVitrine(Enfant e) {
+		this.dataManager.set(ENFANT, e.ordinal());
+		return adulte();
+	}
+
+	private GardienPiquant adulte() {
 		this.dataManager.set(STADE, ECHELLES.length - 1);
 		return this;
 	}
@@ -131,7 +154,7 @@ public class GardienPiquant extends CactusEntity {
 		this.croissance = Math.min(ADULTE, this.croissance + ticks);
 		this.dataManager.set(STADE, this.croissance / TAILLE);
 		float part = this.getHealth() / this.getMaxHealth();
-		this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.rang.vie * force());
+		this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.rang.vie * force() * (enfant() == Enfant.LAINE ? 4 / 3.0 : 1));
 		this.setHealth(part * this.getMaxHealth());
 		if (stade() > avant && this.ticksExisted > 0) {
 			this.playSound(SoundEvents.BLOCK_BAMBOO_PLACE, 1F, 0.8F);
@@ -146,7 +169,109 @@ public class GardienPiquant extends CactusEntity {
 
 	@Override
 	protected float coup() {
-		return super.coup() * force();
+		return super.coup() * force() * (enfant() == Enfant.CORAIL ? 1.5F : 1);
+	}
+
+	@Override
+	protected void touche(LivingEntity cible) {
+		if (enfant() == Enfant.LUNE)
+			cible.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 60, 1));
+	}
+
+	// ------------------------------------------------------------------ pouvoirs
+	/** Jusqu'ou porte son pouvoir : rien pour une pousse, puis 4, 8 et 12 blocs. */
+	public int rayon() {
+		return 4 * stade();
+	}
+
+	boolean eclaire() {
+		return this.isAlive() && enfant() == Enfant.LUNE && stade() > 0;
+	}
+
+	private void pouvoir() {
+		if (enfant() == Enfant.LUNE) {
+			if (this.ticksExisted % 10 == 0)
+				eclairer();
+			if (this.ticksExisted % 40 == 0)
+				proteger();
+		} else if (rayon() == 0)
+			return;
+		else if (enfant() == Enfant.CORAIL) {
+			if (this.ticksExisted % 20 == 0)
+				cultiver((ServerWorld) this.world);
+		} else if (this.ticksExisted % 60 == 0)
+			soigner();
+	}
+
+	/** Un coeur toutes les 3 secondes pour un adulte : joueurs, betes apprivoisees et cactus. */
+	private void soigner() {
+		for (LivingEntity e : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(rayon(), 5, rayon()), e -> e != this && e.isAlive()
+				&& e.getHealth() < e.getMaxHealth()
+				&& (e instanceof PlayerEntity || e instanceof CactusEntity || e instanceof TameableEntity && ((TameableEntity) e).isTamed()))) {
+			e.heal(0.5F * (stade() + 1));
+			((ServerWorld) this.world).spawnParticle(ParticleTypes.HEART, e.getPosX(), e.getPosY() + e.getHeight() + 0.2, e.getPosZ(), 1, 0.2, 0.1, 0.2, 0);
+		}
+	}
+
+	/** Une lueur suit sa tete, la nuit et a l'abri du soleil. */
+	private void eclairer() {
+		BlockPos p = new BlockPos(this.getPosX(), this.getPosYEye(), this.getPosZ());
+		boolean allume = eclaire() && !(this.world.isDaytime() && this.world.canSeeSky(p));
+		if (allume && p.equals(this.lueur) && this.world.getBlockState(p).getBlock() == PlantesVivantes.lueur)
+			return;
+		eteindre();
+		if (allume && this.world.getBlockState(p).getBlock() == Blocks.AIR) {
+			this.world.setBlockState(p, PlantesVivantes.lueur.getDefaultState(), 3);
+			this.lueur = p;
+		}
+	}
+
+	private void eteindre() {
+		if (this.lueur != null && this.world.getBlockState(this.lueur).getBlock() == PlantesVivantes.lueur)
+			this.world.setBlockState(this.lueur, Blocks.AIR.getDefaultState(), 3);
+		this.lueur = null;
+	}
+
+	/** Les monstres n'apparaissent plus autour de son poste. */
+	private void proteger() {
+		BlockPos p = this.getMaximumHomeDistance() > 0 ? this.getHomePosition() : this.getPosition();
+		if (this.zone != null && !this.zone.equals(p))
+			ZonesSansMonstres.retirer(this.world, this.zone);
+		this.zone = rayon() > 0 ? p : null;
+		if (this.zone != null)
+			ZonesSansMonstres.declarer(this.world, p, rayon());
+	}
+
+	@Override
+	public void onRemovedFromWorld() {
+		if (this.zone != null && !this.world.isRemote)
+			ZonesSansMonstres.retirer(this.world, this.zone);
+		this.zone = null;
+		super.onRemovedFromWorld();
+	}
+
+	/** Autant de pousses que le jeu en donne deja dans cette zone : les cultures vont deux fois plus vite. La terre reste humide. */
+	private void cultiver(ServerWorld w) {
+		int r = rayon(), l = 2 * r + 1, n = Math.max(1, l * l * 5 * 20 * 3 / 4096);
+		for (int i = 0; i < n; i++) {
+			BlockPos p = this.getPosition().add(this.rand.nextInt(l) - r, this.rand.nextInt(5) - 2, this.rand.nextInt(l) - r);
+			if (!w.isBlockLoaded(p))
+				continue;
+			BlockState b = w.getBlockState(p);
+			if (b.getBlock() instanceof FarmlandBlock) {
+				if (b.get(FarmlandBlock.MOISTURE) < 7)
+					w.setBlockState(p, b.with(FarmlandBlock.MOISTURE, 7), 2);
+			} else if (b.ticksRandomly() && (Cultures.estCulture(b) || b.getBlock() instanceof IGrowable && !(b.getBlock() instanceof GrassBlock))) {
+				b.randomTick(w, p, this.rand);
+				w.spawnParticle(ParticleTypes.HAPPY_VILLAGER, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 2, 0.3, 0.2, 0.3, 0);
+			}
+		}
+	}
+
+	/** Une infante a cote : la terre labouree ne se tasse plus sous les pas. */
+	static boolean cultureGardee(World w, BlockPos p) {
+		return !w.getEntitiesWithinAABB(GardienPiquant.class, new AxisAlignedBB(p).grow(12, 5, 12),
+				g -> g.enfant() == Enfant.CORAIL && g.getDistanceSq(p.getX() + 0.5, g.getPosY(), p.getZ() + 0.5) <= (g.rayon() + 0.5) * (g.rayon() + 0.5)).isEmpty();
 	}
 
 	private void joie(int n) {
@@ -186,6 +311,7 @@ public class GardienPiquant extends CactusEntity {
 				this.fleurs++;
 			}
 		}
+		pouvoir();
 		if (this.ticksExisted % 60 == 0 && this.fleurs > 0)
 			joie(3); // il y a quelque chose a cueillir
 		// apres un combat, il rentre a son poste
@@ -222,7 +348,7 @@ public class GardienPiquant extends CactusEntity {
 		} else if (this.croissance < ADULTE)
 			dire(joueur, enfant().il + " grandit : " + this.croissance * 100 / ADULTE + " %. L'eau l'aide à pousser.");
 		else
-			dire(joueur, enfant().il + " monte la garde. Prochaine fleur dans " + ((FLEUR - this.seve) / 1200 + 1) + " min.");
+			dire(joueur, enfant().role + ", " + rayon() + " blocs autour. Prochaine fleur dans " + ((FLEUR - this.seve) / 1200 + 1) + " min.");
 		return ActionResultType.CONSUME;
 	}
 
@@ -255,6 +381,7 @@ public class GardienPiquant extends CactusEntity {
 		cisailles.damageItem(1, joueur, j -> j.sendBreakAnimation(Hand.MAIN_HAND));
 		this.playSound(SoundEvents.ENTITY_SHEEP_SHEAR, 1F, 1F);
 		joie(12);
+		eteindre();
 		this.remove();
 		ItemHandlerHelper.giveItemToPlayer(joueur, b);
 	}
@@ -267,8 +394,8 @@ public class GardienPiquant extends CactusEntity {
 	public ILivingEntityData onInitialSpawn(IServerWorld monde, DifficultyInstance difficulte, SpawnReason raison, @Nullable ILivingEntityData donnees,
 			@Nullable CompoundNBT nbt) {
 		if (raison == SpawnReason.SPAWN_EGG || raison == SpawnReason.DISPENSER) {
-			grandir(ADULTE); // l'oeuf du mode creatif le donne adulte, au hasard des trois
-			this.dataManager.set(ENFANT, this.rand.nextInt(Enfant.values().length));
+			this.dataManager.set(ENFANT, this.rand.nextInt(Enfant.values().length)); // l'oeuf du mode creatif le donne adulte, au hasard des trois
+			grandir(ADULTE);
 		}
 		return super.onInitialSpawn(monde, difficulte, raison, donnees, nbt);
 	}
@@ -287,9 +414,9 @@ public class GardienPiquant extends CactusEntity {
 	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
+		this.dataManager.set(ENFANT, nbt.getInt("Enfant"));
 		this.croissance = 0;
 		grandir(nbt.getInt("Croissance"));
-		this.dataManager.set(ENFANT, nbt.getInt("Enfant"));
 		this.seve = nbt.getInt("Seve");
 		this.fleurs = nbt.getInt("Fleurs");
 		this.proprietaire = nbt.hasUniqueId("Proprietaire") ? nbt.getUniqueId("Proprietaire") : null;

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LCL",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "lemopemodv2:ecaille_cuivre"
+    },
+    "C": {
+      "item": "lemopemodv2:coeur_lotus"
+    },
+    "L": {
+      "item": "lemopemodv2:laineverdoyante"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:samourai_tortue_boots",
+    "count": 1
+  }
+}

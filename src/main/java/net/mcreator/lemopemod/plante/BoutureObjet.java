@@ -64,6 +64,8 @@ public class BoutureObjet extends Item {
 		int c = s.hasTag() ? s.getTag().getInt("Croissance") : 0;
 		lignes.add(new StringTextComponent(TextFormatting.GRAY + "Un enfant du Vieux Géant. Plante-le chez toi, arrose-le :"));
 		lignes.add(new StringTextComponent(TextFormatting.GRAY + "il gardera ta maison comme tu as gardé les siens."));
+		for (String l : Enfant.de(s).pouvoir.split("(?<=\\.) "))
+			lignes.add(new StringTextComponent(TextFormatting.GOLD + l));
 		if (c > 0)
 			lignes.add(new StringTextComponent(TextFormatting.GREEN + "A déjà grandi à " + c * 100 / GardienPiquant.ADULTE + " %"));
 	}

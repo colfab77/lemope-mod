@@ -10,17 +10,24 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.world.World;
+import net.minecraft.world.IServerWorld;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.item.Item;
 import net.minecraft.entity.monster.MonsterEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
+import net.minecraft.block.Blocks;
 
 import net.mcreator.lemopemod.rat.MontureTribu;
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
+
+import java.util.Random;
 
 /** Le Belbe bleu (oeufs de la tribu des tortues) : modele d'origine, variantes de couleur, apprivoisable (ni selle ni coffres). Voir rat/MontureTribu. */
 @Lemopemodv2ModElements.ModElement.Tag
@@ -51,7 +58,13 @@ public class MonturesquelettiquenonsquelettiqueEntity extends Lemopemodv2ModElem
 	@Override
 	public void init(FMLCommonSetupEvent event) {
 		EntitySpawnPlacementRegistry.register(entity, EntitySpawnPlacementRegistry.PlacementType.ON_GROUND, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
-				MonsterEntity::canMonsterSpawn);
+				MonturesquelettiquenonsquelettiqueEntity::enPleinJour);
+	}
+
+	/** Il broute au soleil, sur l'herbe. Comme il ne disparait jamais, pas plus de trois dans le meme coin. */
+	public static boolean enPleinJour(EntityType<? extends MonsterEntity> type, IServerWorld monde, SpawnReason raison, BlockPos pos, Random hasard) {
+		return monde.getBlockState(pos.down()).isIn(Blocks.GRASS_BLOCK) && monde.getLightSubtracted(pos, 0) > 8
+				&& monde.getEntitiesWithinAABB(CustomEntity.class, new AxisAlignedBB(pos).grow(64), x -> true).size() < 3;
 	}
 
 	private static class EntityAttributesRegisterHandler {

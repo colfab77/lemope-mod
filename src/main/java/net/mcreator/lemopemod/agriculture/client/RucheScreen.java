@@ -27,9 +27,12 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 public class RucheScreen extends LemopeScreen<Apiculture.RucheMenu> {
 	private static final int VERT = 0xFF7BD35A, ROUGE = 0xFFFF6A5A, JAUNE = 0xFFF2C84A;
 
+	private final boolean vitre;
+
 	public RucheScreen(Apiculture.RucheMenu menu, PlayerInventory inv, ITextComponent title) {
-		super(menu, inv, title, Theme.HERBIER, "Ruche", 196, 210);
-		hint(RucheTE.REINE, "Reine (ou femelle) : attrape-la au filet");
+		super(menu, inv, title, Theme.HERBIER, title.getString(), 196, 210);
+		vitre = "Insectarium".equals(title.getString());
+		hint(RucheTE.REINE, vitre ? "Femelle : attrape-la au filet" : "Reine : attrape-la au filet");
 		hint(RucheTE.MALE, "Mâle de la même famille");
 		for (int i = 0; i < RucheTE.NB_CADRES; i++)
 			hint(RucheTE.CADRE0 + i, "Cadre : + de production");
@@ -42,7 +45,7 @@ public class RucheScreen extends LemopeScreen<Apiculture.RucheMenu> {
 
 	@Override
 	protected void drawBackground(MatrixStack ms, int mouseX, int mouseY) {
-		LemopeUI.small(ms, font, "Reine", 9, 13, theme.muted);
+		LemopeUI.small(ms, font, vitre ? "Femelle" : "Reine", vitre ? 2 : 9, 13, theme.muted);
 		LemopeUI.small(ms, font, "Mâle", 11, 41, theme.muted);
 		LemopeUI.small(ms, font, "Cadres", 32, 9, theme.muted);
 		LemopeUI.small(ms, font, "Produits", 148, 9, theme.muted);
@@ -75,7 +78,7 @@ public class RucheScreen extends LemopeScreen<Apiculture.RucheMenu> {
 					okClimat && okHum ? VERT : ROUGE);
 			LemopeUI.small(ms, font, "Production " + d(7) + " %", x, y + 24, d(7) > 0 ? JAUNE : theme.muted);
 			if (d(8) > 0)
-				LemopeUI.small(ms, font, d(8) + " ruche(s) voisine(s)", x, y + 32, theme.muted);
+				LemopeUI.small(ms, font, "Voisines : " + d(8), x, y + 32, theme.muted);
 		}
 		// barres : travail en cours et vie de la reine
 		LemopeUI.small(ms, font, "Travail", 8, 92, theme.muted);
@@ -103,8 +106,8 @@ public class RucheScreen extends LemopeScreen<Apiculture.RucheMenu> {
 					n.append(n.length() == 0 ? "" : ", ").append(f.nom.toLowerCase());
 				l.add(new StringTextComponent("§aMange : " + n));
 				l.add(new StringTextComponent("§aFleurs dominantes : " + Fleurs.Famille.values()[Math.min(Fleurs.Famille.values().length - 1, d(9))].nom));
-				l.add(new StringTextComponent("§8Plus de fleurs différentes = plus de miel."));
-				l.add(new StringTextComponent("§8Trop de ruches proches = concurrence."));
+				l.add(new StringTextComponent("§8Plus de fleurs différentes = plus de produits."));
+				l.add(new StringTextComponent("§8Trop de ruches ou d'insectariums proches = concurrence."));
 			}
 			net.minecraftforge.fml.client.gui.GuiUtils.drawHoveringText(ms, l, mouseX, mouseY, width, height, 220, font);
 		} else if (isOver(mouseX, mouseY, 40, 99, 88, 10) && InsecteItem.espece(container.reine()) != null) {

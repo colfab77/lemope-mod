@@ -2683,6 +2683,27 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
 
+## Monter les grands serpents (25 décembre)
+
+- **Un serpent né de son œuf se monte une fois adulte** : selle, puis clic main vide. On est assis sur sa nuque. Les sauvages restent des gardiens.
+  Accroupi, main vide : il attend ou te suit. Cisailles accroupi : on reprend la selle.
+- **Commandes** : clic gauche, morsure ; clic droit ou R, son pouvoir là où on regarde ; V, sa capacité, une par serpent :
+  - **À sonnette** : il plonge sous le sable ou la terre avec toi. Rien ne vous voit ni ne vous touche, vous passez dans un trou d'un bloc, puis il
+    surgit et projette les ennemis en l'air. Très rapide sur le sable.
+  - **À plumes** : il vole. V : il pique du ciel comme la foudre ; plus il tombe de haut, plus le choc est fort.
+  - **Basilic** : il grimpe aux parois. Son regard change une proie en pierre, sa morsure la brise (dégâts triples). V : il laisse sa mue, qui
+    attire les ennemis puis éclate en venin ; il se soigne et vous perdez vos mauvais effets.
+  - **Des glaces** : il gèle l'eau et la lave sous lui. V : une route de givre qui monte ou descend dans le vide, là où tu regardes.
+  - **À collerette** : il gèle aussi l'eau et la lave. V : un blizzard tourne autour de lui et renvoie les projectiles à leur tireur.
+- Les pouvoirs de zone épargnent les animaux tranquilles et les peuples paisibles.
+
+## Insectarium (25 décembre)
+
+- **Nouveau bloc, l'insectarium** (5 verres, une fleur, 3 planches) : la maison vitrée des papillons, vers à soie et lucioles. On les voit derrière la
+  vitre, les lucioles éclairent, et la pluie ne les gêne pas.
+- **La ruche est réservée aux abeilles et aux bourdons.** Un papillon, un ver à soie ou une luciole déjà dans une ruche s'arrête de travailler mais n'est
+  pas perdu : la fenêtre dit de le changer de maison.
+
 ## Les trois enfants du chef (25 décembre)
 
 - **Trois nouveaux cactus gardiens** remplacent le guerrier doré : le dauphin de laine, le prince de lune et l'infante de corail. Chacun change de modèle aux quatre âges : bouton fermé, première fleur, bijoux, puis couronne et arme d'adulte.
@@ -2717,6 +2738,12 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
   Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
 
+## Piles des aliments (25 décembre)
+
+- **Plats en bol, soupes, salades, café et potions de fleurs** : ils s'empilent tous par 16 (avant : 1, 5 ou 10). On en mange un, le bol vide revient
+  dans l'inventaire.
+- Graines, récoltes, fruits et baies de goji étaient déjà à 64. Deux piles d'âges différents restent séparées, à cause de la fraîcheur.
+
 ## Griffes d'Igrogne et nouvel Aiguillon (25 décembre)
 
 - **Griffes d'Igrogne** (4 crocs, 1 cuir, 1 racine de tige d'or) : au clic droit, un bond qui plaque la proie (6 secondes de repos). Une proie touchée
@@ -2726,3 +2753,50 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Arc d'os du Géant** : arme en volume (le crâne du Géant, deux côtes, une corde de sang) qui se tend vraiment et montre sa flèche.
 - Les Griffes et l'Aiguillon épargnent les tortues. Code : `tortue/ArmesSanctuaire.java`, modèles : `outils/butins_sanctuaire/armes.py`, essai : `sorts=sanctuaire`.
 - **Pièces de l'Empereur** aussi sur le T-Rex, la Reine et le Dragon.
+
+## Des objets plus solides (25 décembre)
+
+Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 ; une armure en netherite a un facteur de 37.
+- **Tortues** : dague 250 → 1 200 (il faut 100 sacrifices pour l'éveiller, elle pouvait casser avant), armes du sanctuaire 500 → 1 000.
+- **Valse Macabre** : épée squelettique 1 200 → 1 800, Charognarde 1 700 → 2 200, galop macabre 750 → 2 000,
+  Jumelles 2 000 → 2 600, Reine des Os 3 000 → 4 000, arc d'os 600 → 1 000.
+- **Chevaliers** : épée 500 → 1 800, fauchard 400 → 1 800, marteau 300 → 2 200, Parjure 1 800 → 3 000, écu 700 → 1 400.
+- **Givrelithe** 2 800 → 3 500, **oricron** 3 000 → 5 000, lance de piquant 700 → 1 200, faucille 250 → 500, filet 96 → 200, bronze 200 → 240.
+- **Armures** (facteur) : papillon 25 → 40, tête de dragon 30 → 50, os de base 40 → 45, Faucheur 26 → 45, Porte-Serment 30 → 50, Briseur 34 → 55,
+  Chevalier Maudit 40 → 65, givrelithe 80 → 150, oricron 80 → 200, bronze 11 → 14.
+
+## Tenue de berger en laine verdoyante (25 décembre)
+
+- **Trois nouvelles pièces** à porter avec le casque de laine : pèlerine, pantalon et bottes-sabots (laine verdoyante, cuir, cuivre). Elles protègent peu.
+- **La toison pousse** : 60 blocs de marche dans l'herbe donnent une couche (5 au plus), visible sur la tenue, avec des fleurs. Chaque couche absorbe un
+  coup ou une chute, jusqu'à 5 cœurs. Le feu les brûle toutes. Accroupi + clic droit avec des cisailles : un bloc de laine par couche.
+- **Le faux mouton** : accroupi sans bouger 2 secondes, on ressemble à un mouton verdoyant et les monstres nous oublient, sauf les boss.
+- **Le berger** : les moutons verdoyants suivent celui qui porte la tenue. Complète, elle laisse de nouveau entendre les sons du jeu.
+
+## Un pouvoir pour chaque enfant du chef (25 décembre)
+
+- **Le choix** : à 25 d'amitié, un clic droit sur le Vieux Géant (ou le chamane) ouvre un écran avec les trois enfants. Tu choisis lequel tu emmènes ; les deux autres suivent par le troc. Fermer l'écran ne fait rien perdre.
+- Les joueurs qui avaient déjà reçu une bouture ont droit au choix, eux aussi.
+- **Dauphin de laine, soigneur** : rend un cœur toutes les 3 secondes aux joueurs, aux animaux apprivoisés et aux cactus. 160 PV au lieu de 120.
+- **Prince de lune, veilleur de nuit** : éclaire comme une torche la nuit et sous un toit, et les monstres n'apparaissent plus autour de son poste. Ses coups ralentissent.
+- **Infante de corail, jardinière** : les cultures poussent deux fois plus vite, la terre reste humide et ne se tasse plus sous les pas. Elle frappe à 18 au lieu de 12.
+- **Le pouvoir grandit avec eux** : rien pour une pousse, puis 4, 8 et 12 blocs.
+
+## Le samouraï des tortues (25 décembre)
+
+- **Nouvelle tenue de cuivre et de lotus**, silhouette choisie par le propriétaire. Protection un peu au-dessus du fer, réparée avec des écailles de cuivre.
+- **Deux pièces à préparer** : l'écaille de cuivre (4 lingots de cuivre, 1 pièce tortue) et le cœur de lotus (1 lotus, 2 avalvivants au choix,
+  1 racine de tige d'or, 1 miel du sanctuaire ; ou 2 pièces de la Reine chez elle, au rang Allié). Tenue complète : 15 écailles, 4 cœurs, 6 laines verdoyantes.
+- **La fleur qui veille** : le cimier du casque et un petit lotus près de la barre d'objets se ferment quand un mort est à moins de 16 blocs, même caché.
+- **L'abri du lotus** : accroupi une seconde sans bouger près d'un ennemi, un lotus géant se referme 5 secondes au plus. Rien ne blesse, les flèches
+  repartent vers le tireur, les monstres perdent la trace. Repos : 90 secondes. Avec un avalvivant en main gauche, il marche même sans ennemi.
+- **Le jardin** : en s'ouvrant, le lotus repousse les ennemis et fait fleurir le sol 20 secondes. Les morts n'y entrent pas, les boss si. Aucun bloc n'est changé.
+  Un avalvivant (main gauche ou barre d'objets) est dépensé pour changer le jardin : jaune soigne, bleu fait bondir, violet enracine, rouge brûle,
+  blanc fait briller les morts à travers les murs, noir relève pour 20 secondes les morts tués tout près (4 au plus).
+- Code : `tortue/Samourai.java`, `AbriLotus.java`, `LotusEntity.java` ; modèles et recettes : `outils/samourai/fabriquer.py` ; essai : `sorts=samourai`.
+
+## Le Belbe bleu se montre en plein jour (25 décembre)
+
+- Il n'apparaissait que dans le noir, comme un monstre : on pouvait ne jamais le croiser. Il apparaît maintenant de jour, sur l'herbe du Sanctuaire
+  Verdoyant, trois au plus dans le même coin.
+- En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.

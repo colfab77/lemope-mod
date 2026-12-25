@@ -36,7 +36,7 @@ public class MedicamentalamentheItem extends Lemopemodv2ModElements.ModElement {
 
 	public static class ItemCustom extends Item {
 		public ItemCustom() {
-			super(new Item.Properties().group(TributdestortuetabsItemGroup.tab).maxStackSize(10).rarity(Rarity.COMMON)
+			super(new Item.Properties().group(TributdestortuetabsItemGroup.tab).maxStackSize(16).rarity(Rarity.COMMON)
 					.food((new Food.Builder()).hunger(2).saturation(0.3f)
 
 							.build()));

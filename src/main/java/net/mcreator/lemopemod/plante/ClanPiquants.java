@@ -52,8 +52,8 @@ import io.netty.buffer.Unpooled;
 public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 	public static final int ENNEMI = -5, AMI = 10, FRERE = 25, MIN = -20, MAX = 50;
 	private static final String CLE = "PiquantsAmitie";
-	/** Combien d'enfants du chef le joueur a deja recus. */
-	private static final String ENFANTS = "PiquantsEnfants";
+	private static final String RECUS = "PiquantsRecus", CHOISI = "PiquantsChoix";
+	private static final int TOUS = 7;
 	private static ContainerType<Menu> type = null;
 
 	/** Une fleur qui soigne ; se recolte aupres du clan (troc, quetes). */
@@ -68,6 +68,7 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 	public ClanPiquants(Lemopemodv2ModElements instance) {
 		super(instance, 9543);
 		type = LemopeMenu.register("troc_piquants", Menu::new);
+		ChoixEnfant.declarer();
 	}
 
 	@Override
@@ -75,7 +76,7 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 		// ici et non en statique : l'onglet creatif doit deja exister
 		fleur = new Item(new Item.Properties().group(CreaturesItemGroup.tab).food(new Food.Builder().hunger(4).saturation(0.6F).setAlwaysEdible()
 				.effect(() -> new EffectInstance(Effects.REGENERATION, 100, 1), 1F).build())).setRegistryName("fleur_de_saguaro");
-		lance = new SwordItem(ItemTier.IRON, 5, -2.6F, new Item.Properties().group(CreaturesItemGroup.tab).maxDamage(700)) {
+		lance = new SwordItem(ItemTier.IRON, 5, -2.6F, new Item.Properties().group(CreaturesItemGroup.tab).maxDamage(1200)) {
 			@Override
 			public boolean hitEntity(ItemStack s, LivingEntity cible, LivingEntity qui) {
 				cible.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 50, 1));
@@ -100,7 +101,10 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 
 	@OnlyIn(Dist.CLIENT)
 	private static void ecran() {
-		DeferredWorkQueue.runLater(() -> ScreenManager.registerFactory(type, net.mcreator.lemopemod.plante.client.TrocPiquantsScreen::new));
+		DeferredWorkQueue.runLater(() -> {
+			ScreenManager.registerFactory(type, net.mcreator.lemopemod.plante.client.TrocPiquantsScreen::new);
+			ScreenManager.registerFactory(ChoixEnfant.type, net.mcreator.lemopemod.plante.client.ChoixEnfantScreen::new);
+		});
 	}
 
 	// ------------------------------------------------------------------ amitie
@@ -125,38 +129,44 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 					+ titre(apres) + " »."), false);
 	}
 
-	/** Le chef, un colosse, confie son enfant a celui qui a apporte l'eau, pour qu'il ait une vie meilleure. */
-	private static final String[] CONFIE_CHEF = {"« Porteur d'eau... Quand nos racines étaient sèches, tu es venu. »",
-			"« Voici mon enfant. Ici, il ne connaîtrait que la soif, et les morts dans le sable. »",
-			"« Emmène-le. Plante-le près de ta maison, donne-lui de l'eau, et il veillera sur toi comme tu as veillé sur nous. »"};
-	/** Le chamane parle au nom du chef, si le joueur le croise avant lui. */
-	private static final String[] CONFIE_CHAMANE = {"« Frère, le Vieux Géant m'a remis ce qu'il a de plus précieux. »",
-			"« C'est son enfant. Il veut pour lui une terre où l'eau ne manque pas : la tienne. »",
-			"« Plante-le près de ta maison et donne-lui à boire. Un jour, c'est lui qui te gardera. »"};
+	/** Les enfants du chef deja recus : un bit chacun. Avant ce choix, ils partaient dans l'ordre et seul leur nombre etait note. */
+	private static int recus(PlayerEntity p) {
+		CompoundNBT d = donnees(p);
+		if (d.contains(RECUS))
+			return d.getInt(RECUS);
+		return (1 << Math.min(3, Math.max(d.getInt("PiquantsEnfants"), d.getBoolean("PiquantsBouture") ? 1 : 0))) - 1;
+	}
 
-	/** Les freres et soeurs suivent l'aine par le troc, chacun son tour : le prochain a partir. */
+	/** Quand les trois sont partis, le tour recommence. */
+	private static void recu(PlayerEntity p, Enfant e) {
+		int r = recus(p);
+		donnees(p).putInt(RECUS, (r == TOUS ? 0 : r) | 1 << e.ordinal());
+	}
+
+	/** Le prochain a rejoindre les siens par le troc : le premier que le joueur n'a pas. */
 	private static Enfant prochain(PlayerEntity p) {
-		return Enfant.de(Math.max(1, donnees(p).getInt(ENFANTS)));
+		int r = recus(p);
+		return Enfant.de(r == TOUS ? 0 : Integer.numberOfTrailingZeros(~r));
 	}
 
 	private static void dire(PlayerEntity p, String qui, String ligne) {
 		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + qui + TextFormatting.WHITE + ligne), false);
 	}
 
-	/** L'aine du chef est confie une seule fois par joueur ; les autres boutures se troquent. */
-	public static void offrirBouture(ServerPlayerEntity p, boolean chef) {
-		if (!attendBouture(p))
-			return;
-		donnees(p).putBoolean("PiquantsBouture", true);
-		donnees(p).putInt(ENFANTS, 1);
-		ItemHandlerHelper.giveItemToPlayer(p, Enfant.LAINE.bouture());
-		for (String ligne : chef ? CONFIE_CHEF : CONFIE_CHAMANE)
-			dire(p, chef ? "Le Vieux Géant : " : "Le chamane : ", ligne);
+	/** Frere des epines, il n'a pas encore choisi son compagnon (ceux qui ont recu une bouture avant le choix peuvent choisir aussi). */
+	public static boolean attendEnfant(PlayerEntity p) {
+		return amitie(p) >= FRERE && !donnees(p).getBoolean(CHOISI);
 	}
 
-	/** Frere des epines, et pas encore d'enfant confie. */
-	public static boolean attendBouture(PlayerEntity p) {
-		return amitie(p) >= FRERE && !donnees(p).getBoolean("PiquantsBouture");
+	/** Le chef, un colosse, confie l'enfant choisi a celui qui a apporte l'eau, pour qu'il ait une vie meilleure. Une seule fois. */
+	static void confier(ServerPlayerEntity p, Enfant e, boolean chef) {
+		donnees(p).putBoolean(CHOISI, true);
+		recu(p, e);
+		ItemHandlerHelper.giveItemToPlayer(p, e.bouture());
+		String le = e.il.equals("Elle") ? "la" : "le";
+		dire(p, chef ? "Le Vieux Géant : " : "Le chamane : ", "« Plante-" + le + " près de ta maison et donne-lui de l'eau. " + e.il
+				+ " veillera sur toi comme tu as veillé sur nous. »");
+		p.world.playSound(null, p.getPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.NEUTRAL, 0.6F, 1.2F);
 	}
 
 	public static boolean ennemi(PlayerEntity p) {
@@ -271,10 +281,9 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 			ItemHandlerHelper.giveItemToPlayer(player, recoit(o));
 			player.world.playSound(null, e.getPosition(), SoundEvents.ENTITY_VILLAGER_YES, SoundCategory.NEUTRAL, 1F, 0.7F);
 			if (o.recoit().getItem() == bouture) {
-				int deja = Math.max(1, donnees(player).getInt(ENFANTS));
-				donnees(player).putInt(ENFANTS, deja + 1);
-				if (deja < Enfant.values().length)
+				if (recus(player) != TOUS)
 					dire(player, "Le chamane : ", this.enfant.adieu);
+				recu(player, this.enfant);
 				ouvrir(player, (CactusEntity) e); // la fenetre montre le suivant
 			}
 		}

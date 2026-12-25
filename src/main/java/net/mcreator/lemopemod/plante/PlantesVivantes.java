@@ -3,12 +3,14 @@ package net.mcreator.lemopemod.plante;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.BiomeLoadingEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.common.MinecraftForge;
 
 import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.biome.MobSpawnInfo;
+import net.minecraft.world.World;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -21,6 +23,7 @@ import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityClassification;
+import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.plante.PlanteCarnivore.Espece;
 import net.mcreator.lemopemod.plante.CactusEntity.Rang;
@@ -38,6 +41,9 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 
 	/** Le cactus gardien : il ne nait que d'une bouture. */
 	public static final EntityType<GardienPiquant> gardien = gardien();
+
+	/** L'air lumineux du prince de lune. */
+	public static Block lueur;
 
 	private static EntityType<GardienPiquant> gardien() {
 		EntityType<GardienPiquant> t = EntityType.Builder.<GardienPiquant>create(GardienPiquant::new, EntityClassification.CREATURE)
@@ -69,6 +75,7 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
+		elements.blocks.add(() -> lueur = new LueurDeLune());
 		creature(colosse, 0x2C5C3E, 0xFAF0D6);
 		creature(guerrier, 0x5CAC6A, 0xF25C8E);
 		creature(chamane, 0x3E8070, 0xFF3C82);
@@ -107,6 +114,13 @@ public class PlantesVivantes extends Lemopemodv2ModElements.ModElement {
 			default :
 				break;
 		}
+	}
+
+	/** L'infante de corail protege les champs. */
+	@SubscribeEvent
+	public void pietinement(BlockEvent.FarmlandTrampleEvent event) {
+		if (event.getWorld() instanceof World && GardienPiquant.cultureGardee((World) event.getWorld(), event.getPos()))
+			event.setCanceled(true);
 	}
 
 	private static void ajouter(BiomeLoadingEvent event, EntityType<?> t, int poids, int min, int max) {

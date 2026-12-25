@@ -66,11 +66,11 @@ public final class ArmesSanctuaire {
 	}
 
 	private static Item.Properties proprietes() {
-		return ObjetsChevaliers.enPieces(new Item.Properties().group(TributdestortuetabsItemGroup.tab).rarity(Rarity.RARE).maxDamage(500));
+		return ObjetsChevaliers.enPieces(new Item.Properties().group(TributdestortuetabsItemGroup.tab).rarity(Rarity.RARE).maxDamage(1000));
 	}
 
 	/** Un vrai ennemi : jamais les tortues ni les betes paisibles tant qu'elles n'attaquent pas le joueur. */
-	private static boolean ennemi(PlayerEntity j, LivingEntity x) {
+	static boolean ennemi(PlayerEntity j, LivingEntity x) {
 		if (!Ctx.ennemi(j, x))
 			return false;
 		if (x instanceof MobEntity && ((MobEntity) x).getAttackTarget() == j)
