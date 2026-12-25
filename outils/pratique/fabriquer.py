@@ -237,6 +237,7 @@ def lits():
 
 # =========================================================================== le casque de mouton verdoyant (format « pieces »)
 CORNE = [(58, 34, 20), (84, 50, 28), (110, 68, 40), (138, 92, 58)]
+CUIR_SOMBRE = (30, 24, 20)
 PEAU = [(150, 132, 118), (178, 160, 144), (200, 184, 168)]
 
 
@@ -312,38 +313,98 @@ def tourne(p, r, pv):
     return x + pv[0], y + pv[1], z + pv[2]
 
 
-def casque():
-    """Un point d'image par pixel de modele ; la moitie basse de l'image (la lueur) reste vide."""
-    L, H = 128, 128  # la partie utile est la moitie haute
-    im = Image.new('RGBA', (L, H * 2 // 2))
-    quads, cx, cy, ligne = [], 0, 0, 0
-    for a, b, peint, r, pv in cubes_casque():
-        lim = {'x0': a[0], 'x1': b[0], 'y0': a[1], 'y1': b[1], 'z0': a[2], 'z1': b[2]}
-        for n, coins in FACES.values():
-            c = [tuple(lim[k[i:i + 2]] for i in (0, 2, 4)) for k in coins.split()]
-            w = max(1, int(round(math.dist(c[0], c[1])))) if hasattr(math, 'dist') else 1
-            h = max(1, int(round(math.dist(c[0], c[3]))))
-            if cx + w + 1 > L:
-                cx, cy, ligne = 0, cy + ligne + 1, 0
-            assert cy + h < H // 2, 'image du casque trop petite'
-            for v in range(h):
-                for u in range(w):
-                    fu, fv = (u + 0.5) / w, (v + 0.5) / h
-                    q = [c[0][i] + (c[1][i] - c[0][i]) * fu + (c[3][i] - c[0][i]) * fv for i in range(3)]
-                    im.putpixel((cx + u, cy + v), tuple(peint(*[q[i] - n[i] * 0.3 for i in range(3)])) + (255,))
-            uv = [(cx, cy), (cx + w, cy), (cx + w, cy + h), (cx, cy + h)]
-            nn = tourne(n, r, (0, 0, 0))
-            f = [0] + [round(k, 4) for k in nn]
-            for p, (u, v) in zip(c, uv):
-                f += [round(k, 4) for k in tourne(p, r, pv)] + [round(u / L, 5), round(v / H, 5)]
-            quads.append(f)
-            cx, ligne = cx + w + 1, max(ligne, h)
-    nom = 'casque_laine_verdoyante'
+def pieces(nom, os_, pivots=None, L=256, H=256):
+    """Ecrit un modele « pieces » : un point d'image par pixel ; la moitie basse de l'image (la lueur) reste vide."""
+    im = Image.new('RGBA', (L, H))
+    sortie, cx, cy, ligne = {}, 0, 0, 0
+    for cle, cubes in os_.items():
+        ori = (pivots or {}).get(cle, (0, 0, 0))
+        quads = sortie.setdefault(cle, {'quads': []})['quads']
+        for a, b, peint, r, pv in cubes:
+            lim = {'x0': a[0], 'x1': b[0], 'y0': a[1], 'y1': b[1], 'z0': a[2], 'z1': b[2]}
+            for n, coins in FACES.values():
+                c = [tuple(lim[k[i:i + 2]] for i in (0, 2, 4)) for k in coins.split()]
+                w, h = max(1, int(round(math.dist(c[0], c[1])))), max(1, int(round(math.dist(c[0], c[3]))))
+                if cx + w + 1 > L:
+                    cx, cy, ligne = 0, cy + ligne + 1, 0
+                assert cy + h < H // 2, 'image trop petite : ' + nom
+                for v in range(h):
+                    for u in range(w):
+                        fu, fv = (u + 0.5) / w, (v + 0.5) / h
+                        q = [c[0][i] + (c[1][i] - c[0][i]) * fu + (c[3][i] - c[0][i]) * fv for i in range(3)]
+                        im.putpixel((cx + u, cy + v), tuple(peint(*[q[i] - n[i] * 0.3 for i in range(3)])) + (255,))
+                uv = [(cx, cy), (cx + w, cy), (cx + w, cy + h), (cx, cy + h)]
+                f = [0] + [round(k, 4) for k in tourne(n, r, (0, 0, 0))]
+                for p, (u, v) in zip(c, uv):
+                    f += [round(k - o, 4) for k, o in zip(tourne(p, r, pv), ori)] + [round(u / L, 5), round(v / H, 5)]
+                quads.append(f)
+                cx, ligne = cx + w + 1, max(ligne, h)
     os.makedirs(A + '/pieces', exist_ok=True)
     with open(A + '/pieces/%s.json' % nom, 'w', encoding='utf-8') as fi:
-        json.dump({'texture': M + 'textures/pieces/%s.png' % nom, 'os': {'armorHead': {'quads': quads}}}, fi, separators=(',', ':'))
+        json.dump({'texture': M + 'textures/pieces/%s.png' % nom, 'os': sortie}, fi, separators=(',', ':'))
     sauver(im, 'pieces/' + nom)
-    return quads, im
+    return sortie, im
+
+
+def casque():
+    s, im = pieces('casque_laine_verdoyante', {'armorHead': cubes_casque()}, None, 128, 128)
+    return s['armorHead']['quads'], im
+
+
+PELERINE = """
+................
+...33..kk..32...
+.g4433k77k3323..
+4433233kk323322.
+432323w3323g3321
+.32233232332321.
+.1.b2323g322b.1.
+...bB32332pBb...
+...bvBpppBvVb...
+...bvVcOkCVvb...
+...bvVcOckVvb...
+...bVvvkkvvVb...
+...bBpBcoBpBb...
+...bvVvccvVvb...
+....bbbbbbbb....
+................
+"""
+PANTALON = """
+................
+...bbbbbbbbbb...
+...bBpBcoBpBb...
+...bvVVccVVvb...
+...bvVVvvVVvb...
+...bvVvkkvVvb...
+...bvVvkkvVvb...
+...bVVvkkvVVb...
+...bVvvkkvvVb...
+...bXYXkkXYXb...
+...bYXYkkYXYb...
+...bXYYkkYYXb...
+...bYXXkkXXYb...
+...bbbbkkbbbb...
+................
+................
+"""
+BOTTES = """
+................
+................
+................
+..4433....3344..
+.433g32..23g334.
+.32w321..123w23.
+.123221..122321.
+..sSqs....sqSs..
+..sSqs....sqSs..
+..sSqss..ssqSs..
+.ssSqqs..sqqSss.
+.sSsSqs..sqSsSs.
+.sSsSqs..sqSsSs.
+.sssss....sssss.
+................
+................
+"""
 
 
 CASQUE = """
@@ -389,6 +450,10 @@ def recettes():
           M + 'poseur_torches')
     forme('pratique_lit_verdoyant', ['LLL', 'PPP'], {'L': M + 'laineverdoyante', 'P': '#minecraft:planks'}, M + 'lit_verdoyant')
     forme('pratique_lit_abominotouffe', ['LLL', 'PPP'], {'L': M + 'laineabominotouffe', 'P': '#minecraft:planks'}, M + 'lit_abominotouffe')
+    l, c = M + 'laineverdoyante', 'minecraft:leather'
+    forme('pratique_tenue_pelerine', ['L L', 'LFL', 'CLC'], {'L': l, 'C': c, 'F': cuivre}, M + 'tenue_laine_chestplate')
+    forme('pratique_tenue_pantalon', ['LFL', 'L L', 'C C'], {'L': l, 'C': c, 'F': cuivre}, M + 'tenue_laine_leggings')
+    forme('pratique_tenue_bottes', ['L L', 'C C'], {'L': l, 'C': c}, M + 'tenue_laine_boots')
     # l'argile sans chercher les rivieres : terre + sable + eau (le seau est rendu)
     forme('pratique_argile', ['TST', 'SES', 'TST'], {'T': 'minecraft:dirt', 'S': '#minecraft:sand', 'E': 'minecraft:water_bucket'}, 'minecraft:clay', 4)
     melanges('pratique_boules_argile', ['minecraft:clay'], 'minecraft:clay_ball', 4)
@@ -410,6 +475,13 @@ def tout():
     sauver(icone(CASQUE, v.items()), 'items/casque_laine_verdoyante')
     lits()
     casque()
+    laine_ = dict(v, k=CUIR_SOMBRE, v=(44, 74, 42), V=(60, 98, 56), c=(124, 58, 34), C=(170, 88, 50), o=(204, 120, 72), O=(252, 206, 158), X=CREME[0], Y=CREME[2],
+                  s=(34, 26, 24), S=(62, 50, 46), q=(86, 72, 64))
+    for piece, dessin in (('chestplate', PELERINE), ('leggings', PANTALON), ('boots', BOTTES)):
+        sauver(icone(dessin, laine_.items()), 'items/tenue_laine_' + piece)
+        objet('tenue_laine_' + piece, 'tenue_laine_' + piece)
+    import tenue
+    tenue.fabriquer()
     recettes()
 
 

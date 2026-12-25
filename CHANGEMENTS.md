@@ -2704,3 +2704,11 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Nouveau modèle**, validé par le propriétaire et peint avec les couleurs de son ancien modèle (rouge brique, ardoise, taupe, émeraude, mauve) :
   heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
   Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
+
+## Tenue de berger en laine verdoyante (25 décembre)
+
+- **Trois nouvelles pièces** à porter avec le casque de laine : pèlerine, pantalon et bottes-sabots (laine verdoyante, cuir, cuivre). Elles protègent peu.
+- **La toison pousse** : 60 blocs de marche dans l'herbe donnent une couche (5 au plus), visible sur la tenue, avec des fleurs. Chaque couche absorbe un
+  coup ou une chute, jusqu'à 5 cœurs. Le feu les brûle toutes. Accroupi + clic droit avec des cisailles : un bloc de laine par couche.
+- **Le faux mouton** : accroupi sans bouger 2 secondes, on ressemble à un mouton verdoyant et les monstres nous oublient, sauf les boss.
+- **Le berger** : les moutons verdoyants suivent celui qui porte la tenue. Complète, elle laisse de nouveau entendre les sons du jeu.

@@ -1,4 +1,4 @@
-"""Dessin de la tenue de voyage en laine verdoyante (proposition, rien en jeu). Usage : python3 outils/pratique/tenue.py sortie.png"""
+"""La tenue de berger en laine verdoyante. Appele par fabriquer.py ; apercu : python3 outils/pratique/tenue.py sortie.png"""
 import math
 import sys
 
@@ -33,48 +33,69 @@ def laine(x, y, z):
     return F.laine(x, min(y, -6) if y < 0 else -6 + (y % 3) * 0.6, z + y)
 
 
-def cubes(pleine):
-    """pleine : la toison a pousse (5 couches), sinon elle est courte."""
-    l = [((-4, -8, -4), (4, 0, 4), visage), ((-4, 0, -2), (4, 12, 2), grain(CREME[1:], 't'))]
-    l += [(a, b, p, r, pv) for a, b, p, r, pv in F.cubes_casque()]
-    e = 1.1 if pleine else 0
-    # gilet de mousse, ceinture et boucle, sangle en travers
-    l += [((-4.4, 0, -2.5), (-1.2, 10, 2.5), grain(MOUSSE, 'g')), ((1.2, 0, -2.5), (4.4, 10, 2.5), grain(MOUSSE, 'g')),
-          ((-4.4, 0, 2.0), (4.4, 10, 2.6), grain(MOUSSE, 'g')), ((-4.7, 9.2, -2.8), (4.7, 10.9, 2.8), grain(CUIR[:3], 'c')),
-          ((-1.2, 8.9, -3.3), (1.2, 11.2, -2.7), F.uni(CUIVRE[1])), ((-0.6, 9.5, -3.5), (0.6, 10.6, -3.2), F.uni(CUIR[0])),
-          ((-6, 5.4, -2.95), (6, 6.8, -2.5), grain(CUIR[1:], 's'), (0, 0, 40), (0, 6, 0)),
-          ((2.6, 10.2, -4.2), (4.9, 13.4, -2.6), grain(CUIR[1:], 'b')), ((2.4, 10, -4.4), (5.1, 11.3, -2.5), grain(CUIR[:2], 'b'))]
-    # pelerine de laine sur les epaules, fermee par une corne ; elle descend plus bas a droite
-    l += [((-5.2 - e, -0.7 - e / 2, -3.2 - e), (5.2 + e, 3.4, 3.4 + e), laine), ((-4.2, 3.2, -3.0 - e), (1.6, 5.4 + e, -2.4), laine),
-          ((-4.6, 3.2, 2.5), (4.6, 9, 3.4 + e), laine), ((-3.6, 8.8, 2.6), (3.0, 12.6 + e, 3.3 + e), laine), ((-2.2, 12.4, 2.7), (1.0, 15 + e, 3.2 + e), laine),
-          ((0.6, 1.2, -4.2 - e), (3.6, 2.4, -3.1 - e), F.corne, (0, 0, 18), (2, 2, 0)), ((0.2, 0.8, -4.0 - e), (1.2, 2.8, -3.1 - e), F.uni(CUIVRE[1]))]
+NIVEAUX = 5
+PIVOTS = {'armorBody': (0, 0, 0), 'armorBelt': (0, 0, 0), 'armorRightArm': (-5, 2, 0), 'armorLeftArm': (5, 2, 0), 'armorRightLeg': (-1.9, 12, 0),
+          'armorLeftLeg': (1.9, 12, 0), 'armorRightBoot': (-1.9, 12, 0), 'armorLeftBoot': (1.9, 12, 0)}
+
+
+def morceaux(n):
+    """Les cubes par partie du corps, pour une toison de n couches (0 a 5) : la laine gonfle et les fleurs sortent."""
+    e = 1.2 * n / NIVEAUX
+    # chemise, gilet de mousse et sangle en travers
+    corps = [((-4.3, -0.1, -2.3), (4.3, 12.1, 2.3), grain(CREME[1:], 't')),
+             ((-4.5, 0, -2.6), (-1.2, 10, 2.6), grain(MOUSSE, 'g')), ((1.2, 0, -2.6), (4.5, 10, 2.6), grain(MOUSSE, 'g')),
+             ((-4.5, 0, 2.1), (4.5, 10, 2.7), grain(MOUSSE, 'g')),
+             ((-6, 5.4, -3.0), (6, 6.8, -2.55), grain(CUIR[1:], 's'), (0, 0, 40), (0, 6, 0)),
+             ((2.6, 10.4, -4.3), (4.9, 13.6, -2.7), grain(CUIR[1:], 'b')), ((2.4, 10.2, -4.5), (5.1, 11.5, -2.6), grain(CUIR[:2], 'b'))]
+    # pelerine de laine, fermee par une corne ; elle descend plus bas derriere
+    corps += [((-5.2 - e, -0.7 - e / 2, -3.2 - e), (5.2 + e, 3.4, 3.4 + e), laine), ((-4.2, 3.2, -3.05 - e), (1.6, 5.4 + e, -2.45), laine),
+              ((-4.6, 3.2, 2.55), (4.6, 9, 3.45 + e), laine), ((-3.6, 8.8, 2.65), (3.0, 12.6 + e, 3.35 + e), laine), ((-2.2, 12.4, 2.75), (1.0, 15 + e, 3.25 + e), laine),
+              ((0.6, 1.2, -4.2 - e), (3.6, 2.4, -3.1 - e), F.corne, (0, 0, 18), (2, 2, 0)), ((0.2, 0.8, -4.0 - e), (1.2, 2.8, -3.1 - e), F.uni(CUIVRE[1]))]
     # clochette de cuivre
-    l += [((-1.4, 3.4, -4.4 - e), (0.6, 5.2, -2.9 - e), F.uni(CUIVRE[1])), ((-1.8, 4.8, -4.7 - e), (1.0, 5.6, -2.8 - e), F.uni(CUIVRE[2])),
-          ((-0.8, 5.5, -4.0 - e), (0.0, 6.2, -3.4 - e), F.uni(CUIR[0]))]
-    for s in (-1, 1):
-        def b(x0, y0, z0, x1, y1, z1, p):
-            a, c = sorted((s * x0, s * x1))
-            l.append(((a, y0, z0), (c, y1, z1), p))
-        b(4.05, 0, -2, 8, 10.4, 2, grain(CREME[1:], 't'))
-        b(4.05, 10.4, -2, 8, 12, 2, grain(PEAU, 'p'))
-        b(4.0, -1.0 - e / 2, -2.8 - e / 2, 8.8 + e, 3.0 + e, 2.8 + e / 2, laine)
-        b(3.95, 6.2, -2.35, 8.35, 8.6, 2.35, grain(CUIR[1:], 'm'))
-        b(3.9, 8.4 - e / 2, -2.7 - e / 2, 8.7 + e / 2, 10.3, 2.7 + e / 2, laine)
-        b(0.02, 12, -2, 4, 17.6, 2, grain(MOUSSE, 'j'))
-        b(-0.02 + 0.05, 17.2, -2.2, 4.2, 20.6, 2.2, bandes)
-        b(0.05, 20.4, -2.4, 4.4, 24, 2.4, grain(SABOT, 'q'))
-        b(0.4, 22, -3.6, 1.95, 24, -2.3, grain(SABOT, 'q'))
-        b(2.4, 22, -3.6, 4.0, 24, -2.3, grain(SABOT, 'q'))
-        b(0.0, 19.2 - e / 2, -2.8 - e / 2, 4.7 + e / 2, 21.0, 2.8 + e / 2, laine)
-    if pleine:  # touffes et fleurs qui ont pousse en route
-        for i, (x, y, z) in enumerate(((-7, -2.4, -1), (6.6, -2.2, 0.6), (-3.4, -0.6, -4.9), (4.2, 0.4, -4.9), (-2.6, 5, 4.8), (2.2, 2.4, 4.9), (-0.6, 9.4, 4.7), (-9.9, 1.2, 0), (9.9, 0.6, -1))):
-            c = F.FLEURS[i % 3]
-            l += [((x - 0.9, y - 0.9, z - 0.9), (x + 0.9, y + 0.9, z + 0.9), F.uni(c)),
-                  ((x - 0.4, y - 0.4, z - 1.05), (x + 0.4, y + 0.4, z + 1.05), F.uni((250, 210, 80) if i % 3 != 1 else (240, 150, 60)))]
-    return [c if len(c) == 5 else c + (None, None) for c in l]
+    corps += [((-1.4, 3.4, -4.4 - e), (0.6, 5.2, -2.9 - e), F.uni(CUIVRE[1])), ((-1.8, 4.8, -4.7 - e), (1.0, 5.6, -2.8 - e), F.uni(CUIVRE[2])),
+              ((-0.8, 5.5, -4.0 - e), (0.0, 6.2, -3.4 - e), F.uni(CUIR[0]))]
+    ceinture = [((-4.7, 10.2, -2.85), (4.7, 11.9, 2.85), grain(CUIR[:3], 'c')), ((-1.2, 9.9, -3.35), (1.2, 12.2, -2.75), F.uni(CUIVRE[1])),
+                ((-0.6, 10.5, -3.55), (0.6, 11.6, -3.25), F.uni(CUIR[0]))]
+    m = {'armorBody': corps, 'armorBelt': ceinture}
+    for s, cote in ((-1, 'Right'), (1, 'Left')):
+        def c(x0, y0, z0, x1, y1, z1, p):
+            a, b = sorted((s * x0, s * x1))
+            return (a, y0, z0), (b, y1, z1), p
+        m['armor%sArm' % cote] = [c(3.7, -0.3, -2.3, 8.3, 10.4, 2.3, grain(CREME[1:], 't')),
+                                  c(4.0, -1.0 - e / 2, -2.8 - e / 2, 8.8 + e, 3.0 + e, 2.8 + e / 2, laine),
+                                  c(3.65, 6.2, -2.55, 8.55, 8.6, 2.55, grain(CUIR[1:], 'm')),
+                                  c(3.5, 8.4 - e / 2, -2.8 - e / 2, 8.8 + e / 2, 10.5, 2.8 + e / 2, laine)]
+        m['armor%sLeg' % cote] = [c(-0.05, 11.9, -2.3, 4.3, 17.6, 2.3, grain(MOUSSE, 'j')), c(-0.04, 17.2, -2.45, 4.4, 20.6, 2.45, bandes)]
+        m['armor%sBoot' % cote] = [c(-0.03, 20.4, -2.6, 4.6, 24.1, 2.6, grain(SABOT, 'q')), c(0.4, 22, -3.8, 1.95, 24.1, -2.5, grain(SABOT, 'q')),
+                                   c(2.4, 22, -3.8, 4.0, 24.1, -2.5, grain(SABOT, 'q')),
+                                   c(-0.02, 19.2 - e / 2, -2.95 - e / 2, 4.85 + e / 2, 21.0, 2.95 + e / 2, laine)]
+    # les fleurs qui poussent en route : (partie, position), deux de plus par couche
+    fleurs = [('armorBody', -3.4, -0.6, -3.7 - e), ('armorLeftArm', 6.6, -1.6 - e / 2, 0.6), ('armorBody', -2.6, 5, 3.6 + e), ('armorRightArm', -7, -1.6 - e / 2, -1),
+              ('armorBody', 4.2, 0.4, -3.7 - e), ('armorBody', 2.2, 2.4, 3.7 + e), ('armorRightArm', -8.9 - e, 1.2, 0), ('armorBody', -0.6, 9.4, 3.5 + e),
+              ('armorLeftArm', 8.9 + e, 0.6, -1), ('armorBody', 3.4, 7.2, 3.6 + e)]
+    for i, (os_, x, y, z) in enumerate(fleurs[:2 * n]):
+        m[os_] += [((x - 0.9, y - 0.9, z - 0.9), (x + 0.9, y + 0.9, z + 0.9), F.uni(F.FLEURS[i % 3])),
+                   ((x - 0.4, y - 0.4, z - 1.05), (x + 0.4, y + 0.4, z + 1.05), F.uni((250, 210, 80) if i % 3 != 1 else (240, 150, 60)))]
+    return {k: [c if len(c) == 5 else c + (None, None) for c in v] for k, v in m.items()}
 
 
-def rendre(pleine, yaw, L=520, H=860, pitch=10):
+def cubes(n):
+    """La tenue complete sur un mannequin, pour l'apercu."""
+    l = [((-4, -8, -4), (4, 0, 4), visage, None, None), ((-4, 0, -2), (4, 12, 2), grain(PEAU, 'p'), None, None)]
+    l += [((a, 0, -2), (a + 4, 12, 2), grain(PEAU, 'p'), None, None) for a in (-8, 4)]
+    l += F.cubes_casque()
+    for v in morceaux(n).values():
+        l += v
+    return l
+
+
+def fabriquer():
+    """Les six etats de la toison, au format « pieces » (un par nombre de couches)."""
+    for n in range(NIVEAUX + 1):
+        F.pieces('tenue_laine_%d' % n, morceaux(n), PIVOTS)
+
+
+def rendre(n_couches, yaw, L=520, H=860, pitch=10):
     col = np.zeros((H, L, 3), np.uint8) + np.array((44, 50, 60), np.uint8)
     zb = np.full((H, L), 1e9)
     ya, pa, e = math.radians(yaw), math.radians(pitch), L / 24
@@ -84,7 +105,7 @@ def rendre(pleine, yaw, L=520, H=860, pitch=10):
         x, z = x * math.cos(ya) - z * math.sin(ya), x * math.sin(ya) + z * math.cos(ya)
         y, z = y * math.cos(pa) + z * math.sin(pa), z * math.cos(pa) - y * math.sin(pa)
         return np.array((L / 2 - x * e, H / 2 + y * e, z))
-    for a, b, peint, r, pv in cubes(pleine):
+    for a, b, peint, r, pv in cubes(n_couches):
         lim = {'x0': a[0], 'x1': b[0], 'y0': a[1], 'y1': b[1], 'z0': a[2], 'z1': b[2]}
         for n, coins in F.FACES.values():
             c = [tuple(lim[k[i:i + 2]] for i in (0, 2, 4)) for k in coins.split()]
@@ -114,7 +135,7 @@ def rendre(pleine, yaw, L=520, H=860, pitch=10):
 
 
 if __name__ == '__main__':
-    vues = [('Toison courte', False, 28), ('Toison pleine', True, 28), ('Toison pleine, de dos', True, 205)]
+    vues = [('Toison courte', 0, 28), ('Toison pleine (5 couches)', 5, 28), ('Toison pleine, de dos', 5, 205)]
     out = Image.new('RGB', (520 * 3, 930), (44, 50, 60))
     d = ImageDraw.Draw(out)
     f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 26)

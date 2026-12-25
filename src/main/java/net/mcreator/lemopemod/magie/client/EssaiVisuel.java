@@ -210,8 +210,9 @@ public final class EssaiVisuel {
 			log("essai visuel du confort");
 			return;
 		}
-		if ("pratique".equals(liste)) {
+		if ("pratique".equals(liste) || "tenue".equals(liste)) {
 			// la cle du portail, l'alambic, la corde, les torches, les lits et le casque de laine
+			net.mcreator.lemopemod.pratique.client.EssaiPratique.tenue = "tenue".equals(liste);
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.pratique.client.EssaiPratique.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
