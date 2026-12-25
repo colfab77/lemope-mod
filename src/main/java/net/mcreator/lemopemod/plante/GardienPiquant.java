@@ -60,6 +60,7 @@ public class GardienPiquant extends CactusEntity {
 
 	public GardienPiquant(EntityType<? extends GardienPiquant> type, World world) {
 		super(type, world, Rang.GARDIEN);
+		this.recalculateSize(); // la premiere taille ne declenche aucun changement de donnee
 	}
 
 	@Override
