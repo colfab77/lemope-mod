@@ -74,7 +74,7 @@ for f in ('gui/TortueCommerce.java', 'gui/EmpereurCommerce.java'):
         fin = {'helmet': '_helmet', 'body': '_chestplate', 'legs': '_leggings', 'boots': '_boots'}.get(champ, '')
         faits |= {i for i in classes.get(c, []) if i.endswith(fin)}
 faits |= set(re.findall(r'"(essence_\w+)"\);', lire(J + 'magie/MagieObjets.java')))
-faits |= {'fleur_de_saguaro', 'lance_de_piquant'}
+faits |= {'fleur_de_saguaro', 'lance_de_piquant', 'bouture_de_piquant'}
 
 # --- les textes
 cache = [m for l in conseils['caches'] for m in l.split()]

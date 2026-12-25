@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C C",
+    "CLC",
+    " R "
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:croc_igrogne"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "R": {
+      "item": "lemopemodv2:racinedetigedor"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:griffes_igrogne",
+    "count": 1
+  }
+}

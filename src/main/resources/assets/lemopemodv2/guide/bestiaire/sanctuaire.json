@@ -20,7 +20,7 @@
     },
     {
       "titre": "Igrogne",
-      "texte": "Le tigre du Sanctuaire. Il chasse les moutons. Ne lui tourne jamais le dos.",
+      "texte": "Le tigre du Sanctuaire. Ne lui tourne jamais le dos !",
       "mob": "igrogne",
       "butin": [
         "croc_igrogne"
@@ -28,7 +28,7 @@
     },
     {
       "titre": "Beezdardar",
-      "texte": "L'autre super-prédateur. Son dard ne pardonne pas.",
+      "texte": "L'autre super-prédateur. Son dard fait une épée.",
       "mob": "beezdardar",
       "butin": [
         "dard_beezdardar"

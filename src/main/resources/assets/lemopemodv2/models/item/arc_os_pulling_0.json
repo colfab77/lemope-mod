@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/bow",
-  "textures": {
-    "layer0": "lemopemodv2:items/arc_os_pulling_0"
-  }
-}
