@@ -163,7 +163,7 @@ public final class EssaiEcrans {
 			livre("bestiaire", "Bestiaire", v);
 		// les regarder suffit : l'annonce, puis la fiche
 		ETAPES.add(new Etape("decouverte", (p, w) -> {
-			for (String id : new String[]{"rat_soldat", "vampire_sanguina"})
+			for (String id : new String[]{"rat_soldat", "arkhangrad_sanguina"})
 				creature(p, w, id, id.charAt(0) == 'r' ? 1 : -1, 5);
 		}, () -> mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen(""))));
 		livre("bestiaire", "Bestiaire", "bestiaire/rats");

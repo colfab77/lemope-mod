@@ -176,7 +176,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"pillard_* fumecorbeau_spawn_egg plume_augure");
 	/** Arkhangrad et les Exsangues. */
 	public static final Onglet VAMPIRES = new Onglet("lemope_vampires", "medaillon_du_maitre", //
-			"vampire_* arkhangrad_* seigneur_* exsangue_* medaillon_du_maitre canne_epee pieu_premier_ne");
+			"arkhangrad_* seigneur_* exsangue_* medaillon_du_maitre canne_epee pieu_premier_ne");
 	/** Les dragons, leurs oeufs et leurs blocs. */
 	public static final Onglet DRAGONS = new Onglet("lemope_dragons", "icone_dragons", //
 			"batondragon dragon_*_spawn_egg tarasque_spawn_egg cocatrix_spawn_egg phenix_spawn_egg dragonnet_spawn_egg", //
