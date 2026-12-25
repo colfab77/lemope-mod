@@ -1,0 +1,7 @@
+{
+  "parent": "block/crop",
+  "textures": {
+    "crop": "minecraft:block/beetroots_stage0",
+    "particle": "minecraft:block/beetroots_stage0"
+  }
+}

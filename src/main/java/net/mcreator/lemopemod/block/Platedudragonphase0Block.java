@@ -60,7 +60,7 @@ public class Platedudragonphase0Block extends Lemopemodv2ModElements.ModElement 
 	public static class CustomBlock extends Block {
 		public CustomBlock() {
 			super(Block.Properties.create(Material.PLANTS).sound(SoundType.PLANT).hardnessAndResistance(0f, 0f).setLightLevel(s -> 0)
-					.doesNotBlockMovement().notSolid().setOpaque((bs, br, bp) -> false));
+					.doesNotBlockMovement().tickRandomly().notSolid().setOpaque((bs, br, bp) -> false));
 			setRegistryName("platedudragonphase_0");
 		}
 
@@ -93,7 +93,6 @@ public class Platedudragonphase0Block extends Lemopemodv2ModElements.ModElement 
 			int x = pos.getX();
 			int y = pos.getY();
 			int z = pos.getZ();
-			world.getPendingBlockTicks().scheduleTick(pos, this, 500);
 		}
 
 		@Override
@@ -123,7 +122,6 @@ public class Platedudragonphase0Block extends Lemopemodv2ModElements.ModElement 
 					.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("x", x), new AbstractMap.SimpleEntry<>("y", y),
 							new AbstractMap.SimpleEntry<>("z", z))
 					.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			world.getPendingBlockTicks().scheduleTick(pos, this, 500);
 		}
 	}
 }

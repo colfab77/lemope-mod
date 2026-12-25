@@ -1922,5 +1922,20 @@
   "subtitles.lemopemodv2.sonnette_serpent": "Une queue de serpent vibre",
   "item.lemopemodv2.masque_clairvoyance": "Masque de clairvoyance",
   "block.lemopemodv2.veilleuse_cuivre": "Veilleuse de cuivre",
-  "item.lemopemodv2.pepite_bronze": "Pépite de bronze"
+  "item.lemopemodv2.pepite_bronze": "Pépite de bronze",
+  "block.lemopemodv2.culture_ble": "Blé",
+  "block.lemopemodv2.culture_carotte": "Carotte",
+  "block.lemopemodv2.culture_patate": "Pomme de terre",
+  "block.lemopemodv2.culture_betterave": "Betterave",
+  "block.lemopemodv2.culture_ortie": "Ortie",
+  "block.lemopemodv2.culture_mandragore": "Mandragore",
+  "block.lemopemodv2.culture_menthe": "Menthe",
+  "block.lemopemodv2.culture_fleur_lune": "Fleur de lune",
+  "block.lemopemodv2.culture_fleur_etoile": "Fleur d'étoile",
+  "block.lemopemodv2.culture_plante_dragon": "Plante du dragon",
+  "block.lemopemodv2.culture_gingembre": "Gingembre",
+  "block.lemopemodv2.culture_riz": "Riz",
+  "block.lemopemodv2.culture_chevrefeuille": "Chèvrefeuille",
+  "block.lemopemodv2.culture_picenli": "Pissenlit",
+  "block.lemopemodv2.culture_salade": "Salade"
 }

@@ -106,16 +106,19 @@ public class PlanteBlock extends CropsBlock {
 	/** Pousse : plus vite sur une terre humide et avec une bonne vigueur ; les plantes rares poussent plus lentement. */
 	@Override
 	public void randomTick(BlockState state, ServerWorld w, BlockPos pos, Random r) {
-		if (!w.isAreaLoaded(pos, 1) || w.getLightSubtracted(pos, 0) < 9)
+		if (!w.isAreaLoaded(pos, 1) || (espece.nocturne() ? w.isDaytime() : w.getLightSubtracted(pos, 0) < 9))
 			return;
 		int age = state.get(STADE);
 		if (!peutPousser(w, pos, state) && !(espece == Espece.TOPINAMBOUR && age >= 3))
 			return;
 		BlockState sol = w.getBlockState(pos.down());
 		boolean humide = sol.getBlock() instanceof FarmlandBlock && sol.get(FarmlandBlock.MOISTURE) > 0;
-		float chance = (0.07f + 0.02f * stats(w, pos).vigueur) * (humide ? 1f : 0.55f) * (espece.palier == 1 ? 1f : espece.palier == 2 ? 0.8f : 0.6f);
+		// sur terre humide, du semis a la recolte : environ 15 min (vigueur 1) a 8 min (vigueur 10) ; hybride 19 min, rare 26 min
+		float chance = (0.2f + 0.02f * stats(w, pos).vigueur) * (humide ? 1f : 0.55f) * (espece.palier == 1 ? 1f : espece.palier == 2 ? 0.8f : 0.6f);
 		if (sol.getBlock() instanceof TerreauLaboureBlock)
 			chance *= 1.5f; // le terreau fertile fait pousser plus vite
+		if (espece.nocturne())
+			chance *= 2f; // elle ne pousse que la moitie du temps
 		if (espece == Espece.PANAIS) // le panais pousse lentement, mais aime le froid
 			chance *= w.getBiome(pos).getTemperature(pos) < 0.35f ? 1.1f : 0.5f;
 		if (espece == Espece.TOPINAMBOUR && age >= 3) {
@@ -175,6 +178,10 @@ public class PlanteBlock extends CropsBlock {
 				n++;
 		if (espece.produit() != null)
 			l.add(new ItemStack(espece.produit(), n));
+		if (espece == Espece.CHEVREFEUILLE)
+			l.add(Recettes.pile("feuille_chevrefeille", 1 + r.nextInt(3)));
+		if (!avecGraines && r.nextFloat() < 0.2f) // parfois une graine en plus quand on cueille
+			l.add(st.sur(new ItemStack(espece.graine())));
 		if (avecGraines) {
 			l.add(st.sur(new ItemStack(espece.graine())));
 			if (r.nextFloat() < 0.25f + st.recolte * 0.04f)
