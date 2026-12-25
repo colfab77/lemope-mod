@@ -258,8 +258,10 @@ def ecrire():
         C.ecrire('models/item/%s.json' % nom, d, indent=1)
     # l'arc : une piece par degre de tension (chevalier/client/RenduPiece choisit), tenu comme l'arc de Minecraft
     for i in range(IMAGES_ARC):
-        C.piece('arc_os' + ('_%d' % i if i else ''), arc(i / (IMAGES_ARC - 1)), C.en_main)
-    C.modele_objet('arc_os', arc(0), (0, 0.8, 0.42))
+        m = arc(i / (IMAGES_ARC - 1))
+        C.piece('arc_os' + ('_%d' % i if i else ''), m, C.en_main)
+        if i == 0:
+            C.modele_objet('arc_os', m, (0, 0.8, 0.42))
     with open(os.path.join(C.A, 'models/item/arc_os.json'), encoding='utf-8') as fh:
         d = json.load(fh)
     for vue, r, t, e in (('thirdperson_righthand', [-80, 260, -85], [-1, -2, 2.5], 0.62), ('thirdperson_lefthand', [-80, -280, 85], [-1, -2, 2.5], 0.62),

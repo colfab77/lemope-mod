@@ -25,14 +25,11 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 
 import java.util.List;
 
-/** Rendu des nobles vampires : un modele et une texture par noble, plus un calque lumineux (yeux, rubis). */
+/** Rendu des nobles d'Arkhangrad : un modele, des animations et une texture par noble, plus un calque lumineux (yeux, rubis).
+ * Les types de l'ancienne cour prennent le meme rendu (ils deviennent les nouveaux des leur premier tick). */
 @OnlyIn(Dist.CLIENT)
 public class VampireRendu extends GeoEntityRenderer<VampireNoble> implements net.mcreator.lemopemod.client.RenduLeger<VampireNoble> {
 	private final Modele modele;
-
-	public VampireRendu(EntityRendererManager manager, String nom, float ombre) {
-		this(manager, new Modele(nom), ombre);
-	}
 
 	/** La nouvelle cour : arkhangrad_<nom> (modele, animations et texture a part). */
 	static VampireRendu neuf(EntityRendererManager manager, String nom, float ombre) {
@@ -60,10 +57,6 @@ public class VampireRendu extends GeoEntityRenderer<VampireNoble> implements net
 
 	static class Modele extends AnimatedGeoModel<VampireNoble> {
 		private final ResourceLocation geo, anim, texture, lueur;
-
-		Modele(String nom) {
-			this("geo/vampire_" + nom + ".geo.json", "animations/vampire.animation.json", "textures/entities/vampires/vampire_" + nom);
-		}
 
 		Modele(String geo, String anim, String texture) {
 			this.geo = new ResourceLocation("lemopemodv2", geo);
@@ -123,15 +116,15 @@ public class VampireRendu extends GeoEntityRenderer<VampireNoble> implements net
 	public static class Enregistrement {
 		@SubscribeEvent
 		public static void rendus(final FMLClientSetupEvent event) {
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.lilispera, m -> new VampireRendu(m, "lilispera", 0.6F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.lyssandra, m -> new VampireRendu(m, "lyssandra", 0.5F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vermilia, m -> new VampireRendu(m, "vermilia", 0.6F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.sanguina, m -> new VampireRendu(m, "sanguina", 0.7F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.mordred, m -> new VampireRendu(m, "mordred", 0.5F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.ravena, m -> new VampireRendu(m, "ravena", 0.6F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.maximilien, m -> new VampireRendu(m, "maximilien", 0.5F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vladislav, m -> new VampireRendu(m, "vladislav", 0.5F));
-			RenderingRegistry.registerEntityRenderingHandler(CourVampire.varlock, m -> new VampireRendu(m, "varlock", 0.6F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.lilispera, m -> neuf(m, "lilispera", 0.6F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.lyssandra, m -> neuf(m, "lyssandra", 0.5F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vermilia, m -> neuf(m, "vermilia", 0.6F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.sanguina, m -> neuf(m, "sanguina", 0.7F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.mordred, m -> neuf(m, "mordred", 0.5F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.ravena, m -> neuf(m, "ravena", 0.6F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.maximilien, m -> neuf(m, "maximilien", 0.5F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vladislav, m -> neuf(m, "vladislav", 0.5F));
+			RenderingRegistry.registerEntityRenderingHandler(CourVampire.varlock, m -> neuf(m, "varlock", 0.6F));
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.sanguina2, m -> neuf(m, "sanguina", 0.8F));
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.maximilien2, m -> neuf(m, "maximilien", 0.6F));
 			RenderingRegistry.registerEntityRenderingHandler(CourVampire.vermilia2, m -> neuf(m, "vermilia", 0.7F));

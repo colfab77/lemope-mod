@@ -116,7 +116,7 @@ public final class EssaiSanctuaire {
 
 	private static void preparer() {
 		cmds(20, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
-				"gamerule doWeatherCycle false", "difficulty normal", "time set 18000", "weather clear", "gamemode survival @a",
+				"gamerule doWeatherCycle false", "difficulty normal", "time set 13500", "weather clear", "gamemode survival @a",
 				"fill -30 99 -30 30 99 30 minecraft:grass_block", "fill -30 100 -30 30 112 30 minecraft:air", "tp @a 0.5 100 0.5 0 0", "clear @a",
 				"effect give @a minecraft:night_vision 9999 0 true", "replaceitem entity @a hotbar.0 lemopemodv2:griffes_igrogne",
 				"replaceitem entity @a hotbar.1 lemopemodv2:aiguillon_beezdardar");
@@ -170,6 +170,7 @@ public final class EssaiSanctuaire {
 		serveur(5, p -> verdict("les dards eclatent", Math.abs(avant - vie(p, "pique") - 15) < 0.6, avant + " puis " + vie(p, "pique")));
 		serveur(5, p -> verdict("le voisin est eclabousse", vie(p, "voisin") < voisin, voisin + " puis " + vie(p, "voisin")));
 		serveur(5, p -> verdict("la cible est paralysee", mob(p, "pique").isPotionActive(Effects.SLOWNESS), ""));
+		cmds(10, "kill @e[type=!player]");
 		vue(15, PointOfView.THIRD_PERSON_FRONT);
 		photo("10_aiguillon_joueur");
 		vue(5, PointOfView.FIRST_PERSON);
