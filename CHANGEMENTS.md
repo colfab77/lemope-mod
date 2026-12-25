@@ -2526,3 +2526,22 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **L'étain revient dans l'Overworld**, à côté du cuivre, et reste dans la dimension. Le bronze se fait donc de nouveau avant le portail.
 - **Refonte** : un outil, une arme ou une pièce d'armure en bronze, même usé, donne 1 **pépite de bronze** au four ou au haut fourneau
   (comme le fer de Minecraft). 9 pépites = 1 lingot. L'armure de dame de cuivre rend 1 lingot de cuivre.
+
+## Monstres, raids et boss : retour de la grande partie en survie (25 décembre)
+
+- **Sanctuaire Verdoyant (tortues)** : plus de trolls, de griffons, de bûcheron, de serpents à plumes, de grandes plantes carnivores, ni d'autres
+  dragons que le Dragon Fleur, qui n'attaque que si on le frappe.
+- **Valse Macabre** : plus de vampires (ils restent au Lac de la Désolation et à Froidhiver). Les tortues en ont peur : elles n'y entrent plus et
+  celles qui s'y trouvent rentrent chez elles (`tortue/PeurValse.java`).
+- **Raid des corbeaux** : annoncé 15 secondes avant, avec un décompte. Sous un toit à la fin du décompte, on y échappe. Aucun raid avant d'avoir porté
+  une armure meilleure que le fer (la Plume d'augure marche toujours).
+- **Reine des papillons** : zone de touche de 2,6 × 2,2 blocs, à la hauteur de son corps (avant 1,5 × 1, sous elle). En fureur, son coup passait de 12 à
+  36 : il passe maintenant à 16. Même correction pour les autres boss réglés dans `Puissance.java`.
+- **Chompchomp et Arachnobulbe** : portée de 1,5 bloc au lieu de 2.
+- **Igrogne** 25 → 140 PV et coup de 9, **Beezdardar** 30 → 110 PV et coup de 8, un peu plus rares.
+- **Grand Yéti** 1500 → 1200 PV, coup 26 → 22. **Matriarche** 1300 → 900 PV, coup 22 → 17, venin moins fort.
+- **Butins** : Igrogne (croc, cuir, bœuf), Beezdardar (dard, rayon de miel, slime), Reine des papillons (3 à 5 ailes à chaque fois, os sanctifié à la place
+  de la givrelithe, pièces d'armure toutes faites à 10 %). Squelettes de la Valse et mage : os, os sanctifié, sangtère, pièces de l'Empereur, expérience.
+- **Noyaux d'aptitude** : un seul par boss, et une fois sur quatre pour le mage et la Reine des papillons.
+- **Crafts** : l'armure papillon (ailes, croc, dard, racine de tige d'or) et l'**Aiguillon de Beezdardar**, une épée qui empoisonne.
+  Icônes : `outils/butins_sanctuaire/fabriquer.py`.

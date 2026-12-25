@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ARA",
+    "C D",
+    "A A"
+  ],
+  "key": {
+    "A": {
+      "item": "lemopemodv2:aile_reine_papillon"
+    },
+    "R": {
+      "item": "lemopemodv2:racinedetigedor"
+    },
+    "C": {
+      "item": "lemopemodv2:croc_igrogne"
+    },
+    "D": {
+      "item": "lemopemodv2:dard_beezdardar"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:armurepapillon_leggings",
+    "count": 1
+  }
+}

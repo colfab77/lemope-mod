@@ -137,7 +137,7 @@ public class ArachnobulbeEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(1, new net.mcreator.lemopemod.outils.MeleeSur(this, 1.2, false) {
 				@Override
 				protected double getAttackReachSqr(LivingEntity entity) {
-					return (double) (4.0 + entity.getWidth() * entity.getWidth());
+					return 1.9 + entity.getWidth() * entity.getWidth(); // tout petit : il doit venir au contact
 				}
 			});
 			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, PlayerEntity.class, false, true));
