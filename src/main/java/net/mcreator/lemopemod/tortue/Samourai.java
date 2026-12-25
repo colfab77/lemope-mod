@@ -87,7 +87,7 @@ public class Samourai extends Lemopemodv2ModElements.ModElement {
 		return true;
 	}
 
-	/** Un peu mieux que le fer : la tenue vaut surtout par son pouvoir. */
+	/** Protege comme le diamant : de quoi tenir jusque dans la Valse Macabre. Le reste vient de la tenue complete ({@link AbriLotus}). */
 	private static final IArmorMaterial CUIVRE = new IArmorMaterial() {
 		@Override
 		public int getDurability(EquipmentSlotType place) {
@@ -96,7 +96,7 @@ public class Samourai extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public int getDamageReductionAmount(EquipmentSlotType place) {
-			return new int[]{2, 5, 6, 3}[place.getIndex()];
+			return new int[]{3, 6, 8, 3}[place.getIndex()];
 		}
 
 		@Override
@@ -121,7 +121,7 @@ public class Samourai extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public float getToughness() {
-			return 1F;
+			return 3F;
 		}
 
 		@Override
@@ -151,6 +151,8 @@ public class Samourai extends Lemopemodv2ModElements.ModElement {
 		@OnlyIn(Dist.CLIENT)
 		public void addInformation(ItemStack pile, @Nullable World monde, List<ITextComponent> lignes, ITooltipFlag f) {
 			lignes.add(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Tenue complète :"));
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Régénération, et la faim revient toute seule."));
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Les morts-vivants te blessent moins (-20 %)."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Le cimier se ferme quand un mort est proche."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Accroupi sans bouger : le lotus te protège,"));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "puis un jardin interdit aux morts fleurit."));
