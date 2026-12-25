@@ -77,7 +77,8 @@
     {
       "titre": "Boss 5 : le Dragon",
       "texte": "900 PV, os jaunis et âmes rouges. Il vole, plonge, t'attrape et fait exploser le sol.",
-      "mob": "dragonsquelette"
+      "mob": "dragonsquelette",
+      "taille": 0.65
     },
     {
       "titre": "Vaincre le Dragon",

@@ -2630,7 +2630,7 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 ## Bestiaire : les secrets se gagnent (25 décembre)
 
-- **Points faibles et butin** : ils ne s'affichent qu'après une première victoire, avec l'annonce « Bestiaire : secrets dévoilés ! ». Approcher
+- **Points faibles et butin** : ils ne s'affichent qu'après une première victoire, avec l'annonce « Bestiaire : secrets ! ». Approcher
   la créature remplit toujours le reste : portrait, vie, attaque, armure, et ses attaques à éviter.
 - **Alliés, marchands et animaux** : rien n'est caché, leur fiche s'ouvre d'un coup (nourriture, monture, échanges).
 - **À plusieurs** : la victoire compte pour tous ceux qui ont blessé la créature et sont encore près d'elle, pas seulement pour le dernier coup.

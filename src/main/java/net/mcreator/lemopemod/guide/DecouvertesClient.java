@@ -82,7 +82,7 @@ public final class DecouvertesClient {
 			if (neuve && !deja)
 				annoncer("Bestiaire : découverte !", fiche);
 			else if (!battue && vaincue(fiche) && SECRETS.contains(id))
-				annoncer("Bestiaire : secrets dévoilés !", fiche);
+				annoncer("Bestiaire : secrets !", fiche);
 		}
 	}
 }
