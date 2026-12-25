@@ -428,13 +428,13 @@ class Monture {
 		j.extinguish();
 	}
 
-	/** Sous le sable, le cavalier est hors d'atteinte. */
+	/** Sous le sable, le cavalier est hors d'atteinte ; il n'etouffe jamais dans un mur que longe son serpent. */
 	@Mod.EventBusSubscriber
 	public static class Protection {
 		@SubscribeEvent
 		public static void surAttaque(LivingAttackEvent e) {
 			if (e.getEntityLiving().getRidingEntity() instanceof GrandSerpentEntity && e.getSource() != DamageSource.OUT_OF_WORLD
-					&& ((GrandSerpentEntity) e.getEntityLiving().getRidingEntity()).getEtat() == PLONGE)
+					&& (e.getSource() == DamageSource.IN_WALL || ((GrandSerpentEntity) e.getEntityLiving().getRidingEntity()).getEtat() == PLONGE))
 				e.setCanceled(true);
 		}
 	}

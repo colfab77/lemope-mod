@@ -21,6 +21,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 
@@ -117,7 +119,7 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 				// le cou porte le cavalier : seule la tete suit son regard
 				IBone t = this.getAnimationProcessor().getBone("tete");
 				if (t != null)
-					t.setRotationX(t.getRotationX() + tangage * REGARD.length * 0.5F);
+					t.setRotationX(t.getRotationX() + tangage * REGARD.length * 0.5F - (parSesYeux(e) ? 0.45F : 0.0F));
 				return;
 			}
 			for (String n : REGARD) {
@@ -128,6 +130,12 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 				}
 			}
 		}
+	}
+
+	/** Vue du cavalier lui-meme : la tete se baisse un peu plus, pour que la crete ne cache pas la route. */
+	private static boolean parSesYeux(GrandSerpentEntity e) {
+		Minecraft mc = Minecraft.getInstance();
+		return mc.player != null && mc.player.getRidingEntity() == e && mc.gameSettings.getPointOfView() == PointOfView.FIRST_PERSON;
 	}
 
 	private static class Lueur extends GeoLayerRenderer<GrandSerpentEntity> {
