@@ -2599,6 +2599,26 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 ## Crash du maïs (25 décembre)
 - Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
 
+## Agriculture, animaux et ruches (25 décembre)
+
+- **Toutes les graines vont sur le tuteur** : blé, carotte, patate, betterave, salade, menthe, ortie, riz, mandragore, gingembre, chèvrefeuille,
+  pissenlit, fleurs de lune et d'étoile, plante du dragon. Elles gagnent des qualités, se croisent et se cueillent au clic droit.
+  Une graine de Minecraft semée à plat reste une culture normale.
+- **Graines toujours rendues** : une plante mûre du mod rend au moins 1 graine (parfois 2) et sa récolte. Avant, la salade et la menthe pouvaient n'en
+  rendre aucune. Une graine du mod ne remplace plus le bloc posé au-dessus de la terre.
+- **Temps de pousse remis au même niveau** : environ 14 minutes du semis à la récolte sur terre humide. Avec des qualités : de 15 à 8 minutes ;
+  hybrides 19, rares 26. Fleurs de lune et d'étoile : la nuit seulement.
+- **Mandragore** : un cri toutes les 5 secondes, de plus en plus fort. Sans protection, dégâts après 10 secondes (jamais mortels). Un casque de cuir ou
+  de laine verdoyante protège.
+- **Bûche de culture** : elle se couche dans le sens où on la pose. **Fumier** : nouveau craft (2 chairs putréfiées, blé, terre).
+- **Animaux** : poules, vaches, moutons, cochons, lapins, chevaux, abeilles et yacks mangent les plantes du mod, les suivent et font des petits avec.
+- **Élevage du mouton verdoyant** : salade, menthe, avoine, blé ou pissenlit. Deux adultes nourris font un petit.
+- **Pissenlit** : nouveaux dessins (rosette, fleur jaune, boule de graines), graine enfin visible. Le premier stade pousse, et la fleur ne s'arrache plus
+  toute seule quand un bloc bouge à côté.
+- **Cocotier** : textures nettes, tronc penché sans trou, bien posé au sol. La hache abat l'arbre entier, noix comprises. Poudre d'os sur la pousse.
+- **Ruches** : dans 5 blocs, elles font aussi pousser les plantes du mod et les fruits des vergers, et aident les tuteurs croisés.
+  Nouveau **pollen de ruche** : clic droit sur une plante à qualités, une qualité peut monter.
+
 ## Rappeler les seigneurs des morts (25 décembre)
 
 - **Trois offrandes** (Géant, Reine, Dragon squelette) : clic droit au sol, n'importe où à ciel ouvert, et le boss arrive après 5 secondes. Un seul de
@@ -2628,6 +2648,24 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
 - **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
 
+## Bestiaire : les secrets se gagnent (25 décembre)
+
+- **Points faibles et butin** : ils ne s'affichent qu'après une première victoire, avec l'annonce « Bestiaire : secrets ! ». Approcher
+  la créature remplit toujours le reste : portrait, vie, attaque, armure, et ses attaques à éviter.
+- **Alliés, marchands et animaux** : rien n'est caché, leur fiche s'ouvre d'un coup (nourriture, monture, échanges).
+- **À plusieurs** : la victoire compte pour tous ceux qui ont blessé la créature et sont encore près d'elle, pas seulement pour le dernier coup.
+
+## Loups à corne sauvages : la nuit seulement (25 décembre)
+- Ils n'attaquent plus les joueurs que la nuit ; au lever du jour, la meute abandonne la chasse. Frappés, ils se défendent à toute heure.
+- Pas de changement pour ceux montés par un kobold sauvage, ni pour la meute appelée par Fenrir.
+
+## Le cactus gardien (25 décembre)
+- **Bouture de piquant** : le chamane en offre une, une seule fois, à 25 d'amitié. Les suivantes se troquent contre 4 diamants (l'échange poudre d'os contre cactus laisse sa place).
+- **Plantée** sur un sol, elle devient un cactus gardien. Il grandit en un jour de jeu, ou plus vite avec de l'eau (12 fioles ou 4 seaux).
+- **Il garde** 12 blocs autour de lui : monstres ordinaires, et créatures du mod qui attaquent un joueur. Il laisse les creepers, les peuples paisibles et les invocations.
+- **Adulte** : 120 PV, une fleur de saguaro toutes les 10 minutes (3 au plus sur lui), à cueillir d'un clic droit.
+- **Cisailles** : il redevient une bouture qui garde sa taille. S'il meurt, il laisse une bouture neuve.
+
 ## L'oricron, matériau légendaire de fin de jeu (25 décembre)
 
 - **Menu créatif** : les armes et les armures d'oricron quittent l'onglet du Désert et rejoignent « Minerais », avec leur minerai et leur lingot.
@@ -2644,3 +2682,25 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
+
+## Tortues : un métier pour la jardinière, la chamane et la bergère (25 décembre)
+
+- **Carapace orange** pour les trois, comme la marchande : c'est la couleur de l'espèce.
+- Clic droit : leur boutique. Accroupi + clic droit : leurs quêtes, comme les autres habitants.
+- **Jardinière** : fleurs, graines et poudre d'os. Elle plante aussi une fleur près d'elle toutes les 2 minutes environ (14 au plus autour d'elle).
+- **Chamane** : soin complet pour 3 pièces (vie pleine, mauvais effets partis), avalvivants, roches de soin au rang Ami. Près d'elle, les blessés
+  se soignent doucement hors combat.
+- **Bergère** : vend un agneau verdoyant vivant (8 pièces) et de quoi monter un enclos, achète la laine verdoyante (8 pour 2 pièces). Près d'elle,
+  les agneaux grandissent deux fois plus vite.
+
+## Vampires (lot 5) : la nouvelle cour d'Arkhangrad remplace l'ancienne
+- Il ne reste que les nouveaux nobles d'Arkhangrad (grands, robes et capes refaites, nouveaux pouvoirs). « (nouvelle version) » disparaît de leur nom.
+- **Mondes existants** : un ancien noble déjà présent devient le nouveau dès qu'il est chargé, au même endroit, avec ses blessures et son nom.
+  Rien ne plante, et un ancien œuf gardé dans un coffre fait maintenant apparaître le nouveau noble.
+- Le bestiaire montre les nouveaux nobles et leurs nouveaux pouvoirs.
+
+## Armure d'oricron 2 refaite (25 décembre)
+
+- **Nouveau modèle**, validé par le propriétaire et peint avec les couleurs de son ancien modèle (rouge brique, ardoise, taupe, émeraude, mauve) :
+  heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
+  Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.

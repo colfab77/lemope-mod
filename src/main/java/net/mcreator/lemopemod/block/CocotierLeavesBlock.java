@@ -43,12 +43,20 @@ public class CocotierLeavesBlock extends Lemopemodv2ModElements.ModElement {
 				() -> new BlockItem(block, new Item.Properties().group(TributdestortuetabsItemGroup.tab)).setRegistryName(block.getRegistryName()));
 	}
 
+	@Override
+	@net.minecraftforge.api.distmarker.OnlyIn(net.minecraftforge.api.distmarker.Dist.CLIENT)
+	public void clientLoad(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
+		net.minecraft.client.renderer.RenderTypeLookup.setRenderLayer(block, net.minecraft.client.renderer.RenderType.getCutoutMipped());
+	}
+
 	public static class CustomBlock extends Block {
 		public static final DirectionProperty FACING = HorizontalBlock.HORIZONTAL_FACING;
+		/** Posee par un joueur : elle ne tombe pas quand on abat l'arbre. */
+		public static final net.minecraft.state.BooleanProperty POSEE = net.minecraft.state.BooleanProperty.create("posee");
 
 		public CustomBlock() {
-			super(Block.Properties.create(Material.LEAVES).sound(SoundType.PLANT).hardnessAndResistance(0.2f, 0.2f).setLightLevel(s -> 0));
-			this.setDefaultState(this.stateContainer.getBaseState().with(FACING, Direction.NORTH));
+			super(Block.Properties.create(Material.LEAVES).sound(SoundType.PLANT).hardnessAndResistance(0.2f, 0.2f).setLightLevel(s -> 0).notSolid());
+			this.setDefaultState(this.stateContainer.getBaseState().with(FACING, Direction.NORTH).with(POSEE, false));
 			setRegistryName("cocotier_leaves");
 		}
 
@@ -59,12 +67,12 @@ public class CocotierLeavesBlock extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		protected void fillStateContainer(StateContainer.Builder<Block, BlockState> builder) {
-			builder.add(FACING);
+			builder.add(FACING, POSEE);
 		}
 
 		@Override
 		public BlockState getStateForPlacement(BlockItemUseContext context) {
-			return this.getDefaultState().with(FACING, context.getPlacementHorizontalFacing().getOpposite());
+			return this.getDefaultState().with(FACING, context.getPlacementHorizontalFacing().getOpposite()).with(POSEE, true);
 		}
 
 		public BlockState rotate(BlockState state, Rotation rot) {
@@ -82,10 +90,11 @@ public class CocotierLeavesBlock extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public List<ItemStack> getDrops(BlockState state, LootContext.Builder builder) {
-			List<ItemStack> dropsOriginal = super.getDrops(state, builder);
-			if (!dropsOriginal.isEmpty())
-				return dropsOriginal;
-			return Collections.singletonList(new ItemStack(this, 1));
+			// comme les feuilles de Minecraft : entiere aux cisailles, sinon parfois une pousse de palmier
+			ItemStack outil = builder.get(net.minecraft.loot.LootParameters.TOOL);
+			if (state.get(POSEE) || outil != null && outil.getItem() == net.minecraft.item.Items.SHEARS)
+				return Collections.singletonList(new ItemStack(this, 1));
+			return builder.getWorld().rand.nextInt(20) == 0 ? Collections.singletonList(new ItemStack(PoussepalmierBlock.block)) : Collections.emptyList();
 		}
 	}
 }

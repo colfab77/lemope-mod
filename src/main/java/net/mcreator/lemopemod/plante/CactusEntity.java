@@ -51,6 +51,7 @@ import net.minecraft.entity.ai.goal.LookRandomlyGoal;
 import net.minecraft.entity.ai.goal.LookAtGoal;
 import net.minecraft.entity.ai.goal.HurtByTargetGoal;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.IRangedAttackMob;
@@ -71,7 +72,7 @@ import javax.annotation.Nullable;
 public class CactusEntity extends CreatureEntity implements IAnimatable, IRangedAttackMob {
 	public enum Rang {
 		COLOSSE("colosse_saguaro", 2.4F, 5.4F, 400, 18, 0.18, 10), GUERRIER("piquant_guerrier", 1.0F, 1.4F, 80, 9, 0.3, 8), CHAMANE("piquant_chamane", 1.0F, 2.3F,
-				90, 9, 0.27, 6);
+				90, 9, 0.27, 6), GARDIEN("gardien_piquant", 1.0F, 1.4F, 120, 12, 0.3, 10);
 
 		public final String nom;
 		public final float largeur, hauteur;
@@ -133,6 +134,10 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		this.goalSelector.addGoal(5, new LookAtGoal(this, PlayerEntity.class, 8F));
 		this.goalSelector.addGoal(6, new LookRandomlyGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this, CactusEntity.class).setCallsForHelp());
+		if (this.rang == Rang.GARDIEN) { // il ne garde que sa maison, et ne prend pas part aux disputes du clan
+			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, MobEntity.class, 10, true, false, GardienPiquant::menace));
+			return;
+		}
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, PlayerEntity.class, 10, true, false,
 				j -> j instanceof PlayerEntity && ClanPiquants.ennemi((PlayerEntity) j)));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, ZombieEntity.class, true));
@@ -174,9 +179,9 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 	}
 
 	/** Un cactus pose par un joueur (oeuf, distributeur) ou par une structure reste pres de chez lui : pratique pour peupler un village. */
-	private void habiter(BlockPos p) {
+	protected void habiter(BlockPos p) {
 		this.foyer = p;
-		this.setHomePosAndDistance(p, 20);
+		this.setHomePosAndDistance(p, this.rang == Rang.GARDIEN ? 12 : 20);
 	}
 
 	@Override
@@ -215,10 +220,15 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		((ServerWorld) this.world).spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, Blocks.CACTUS.getDefaultState()), x, y, z, n, large, 0.3, large, 0.1);
 	}
 
+	/** Les degats d'un coup. */
+	protected float coup() {
+		return (float) this.rang.degats;
+	}
+
 	private void porter() {
 		DamageSource source = DamageSource.causeMobDamage(this);
-		float degats = (float) this.rang.degats;
-		if (this.rang == Rang.GUERRIER) {
+		float degats = coup();
+		if (this.rang == Rang.GUERRIER || this.rang == Rang.GARDIEN) {
 			this.recharge = 12;
 			if (this.vise != null && this.vise.isAlive() && this.getDistanceSq(this.vise) < 9 && this.vise.attackEntityFrom(source, degats))
 				this.playSound(SoundEvents.ENTITY_PLAYER_ATTACK_STRONG, 1F, 1.2F);
@@ -310,7 +320,7 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 			return false;
 		boolean touche = super.attackEntityFrom(source, degats);
 		Entity qui = source.getImmediateSource(), auteur = source.getTrueSource();
-		if (touche && !this.world.isRemote && auteur instanceof PlayerEntity && !((PlayerEntity) auteur).abilities.isCreativeMode)
+		if (touche && !this.world.isRemote && this.rang != Rang.GARDIEN && auteur instanceof PlayerEntity && !((PlayerEntity) auteur).abilities.isCreativeMode)
 			ClanPiquants.amitie((PlayerEntity) auteur, this.getHealth() <= 0 ? -6 : -1);
 		// qui s'y frotte s'y pique : 40 % du coup revient a l'attaquant, a travers son armure (pas pour une fleche, ni pour un renvoi d'epines)
 		if (touche && !this.world.isRemote && qui instanceof LivingEntity && !(qui instanceof CactusEntity)
@@ -382,9 +392,10 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 		if (joueur instanceof ServerPlayerEntity) {
 			if (ClanPiquants.ennemi(joueur))
 				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Le clan des Piquants se méfie de toi. Offre-leur de l'eau."), true);
-			else if (this.rang == Rang.CHAMANE)
+			else if (this.rang == Rang.CHAMANE) {
+				ClanPiquants.offrirBouture((ServerPlayerEntity) joueur);
 				ClanPiquants.ouvrir((ServerPlayerEntity) joueur, this);
-			else
+			} else
 				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Accroupi + clic droit pour lui parler. Le chamane fait du troc."), true);
 		}
 		return ActionResultType.func_233537_a_(this.world.isRemote);

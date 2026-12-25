@@ -17,6 +17,17 @@ public class MoutonVerdoyantRenderer extends LemopeBossRenderer<MoutonVerdoyantE
 		super(renderManager, "mouton_verdoyant_v1", "mouton_verdoyant_v1", 0.6F);
 	}
 
+	/** Les agneaux sont deux fois plus petits. */
+	@Override
+	public void render(MoutonVerdoyantEntity.CustomEntity e, float lacet, float partiel, com.mojang.blaze3d.matrix.MatrixStack pile,
+			net.minecraft.client.renderer.IRenderTypeBuffer buffer, int lumiere) {
+		pile.push();
+		if (e.isChild())
+			pile.scale(0.5F, 0.5F, 0.5F);
+		super.render(e, lacet, partiel, pile, buffer, lumiere);
+		pile.pop();
+	}
+
 	public static class ModelRegisterHandler {
 		@SubscribeEvent
 		@OnlyIn(Dist.CLIENT)

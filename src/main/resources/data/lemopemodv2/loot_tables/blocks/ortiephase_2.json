@@ -6,17 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lemopemodv2:feuilleortie",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "name": "lemopemodv2:ortieseed"
         }
       ]
     },
@@ -25,14 +15,29 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lemopemodv2:ortieseed",
-          "weight": 1,
+          "name": "lemopemodv2:ortieseed"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:feuilleortie",
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "min": 1,
-                "max": 2
+                "max": 3,
+                "type": "minecraft:uniform"
               }
             }
           ]

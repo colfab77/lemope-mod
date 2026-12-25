@@ -53,8 +53,9 @@
     },
     {
       "titre": "Le Décharné",
-      "texte": "Il chasse la nuit dans la neige. Il s'y enfonce et ressort dans ton dos. Il craint le feu.",
-      "mob": "decharne"
+      "texte": "Il chasse la nuit dans la neige. Il s'y enfonce et ressort dans ton dos.",
+      "mob": "decharne",
+      "faible": "il craint le feu."
     },
     {
       "titre": "Abominotouffe",
@@ -96,7 +97,7 @@
     {
       "titre": "Loup à corne",
       "texte": [
-        "En meute, il attaque à vue. Du poisson cru le calme, puis l'apprivoise.",
+        "En meute, il chasse la nuit, jamais le jour. Du poisson cru le calme, puis l'apprivoise.",
         "Clic droit : il se couche et reste sur place."
       ],
       "mob": "louplicorn"

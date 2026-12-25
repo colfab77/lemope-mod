@@ -65,11 +65,11 @@ public final class Fleurs {
 			Espece e = ((PlanteBlock) b).espece;
 			if (e == Espece.LAVANDE)
 				return Famille.LAVANDE;
-			if (e == Espece.ORCHIDEE)
+			if (e == Espece.ORCHIDEE || e.nocturne())
 				return Famille.ARCANE;
 			if (e == Espece.LYS_GIVRE)
 				return Famille.GIVRE;
-			if (e == Espece.ROSE_DRAGON || e == Espece.PIMENT)
+			if (e == Espece.ROSE_DRAGON || e == Espece.PIMENT || e == Espece.PLANTE_DRAGON)
 				return Famille.DRAGON;
 			return Famille.COMMUNE;
 		}

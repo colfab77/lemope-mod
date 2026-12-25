@@ -1,67 +1,151 @@
 {
   "variants": {
-    "age=0,type=0": {
+    "age=0,axis=x,type=0": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=1,type=0": {
+    "age=0,axis=z,type=0": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=1,axis=x,type=0": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=2,type=0": {
+    "age=1,axis=z,type=0": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=2,axis=x,type=0": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=0,type=1": {
+    "age=2,axis=z,type=0": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=0,axis=x,type=1": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=1,type=1": {
+    "age=0,axis=z,type=1": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=1,axis=x,type=1": {
       "model": "lemopemodv2:block/buche_culture_cepe_1"
     },
-    "age=2,type=1": {
+    "age=1,axis=z,type=1": {
+      "model": "lemopemodv2:block/buche_culture_cepe_1",
+      "y": 90
+    },
+    "age=2,axis=x,type=1": {
       "model": "lemopemodv2:block/buche_culture_cepe_2"
     },
-    "age=0,type=2": {
+    "age=2,axis=z,type=1": {
+      "model": "lemopemodv2:block/buche_culture_cepe_2",
+      "y": 90
+    },
+    "age=0,axis=x,type=2": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=1,type=2": {
+    "age=0,axis=z,type=2": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=1,axis=x,type=2": {
       "model": "lemopemodv2:block/buche_culture_girolle_1"
     },
-    "age=2,type=2": {
+    "age=1,axis=z,type=2": {
+      "model": "lemopemodv2:block/buche_culture_girolle_1",
+      "y": 90
+    },
+    "age=2,axis=x,type=2": {
       "model": "lemopemodv2:block/buche_culture_girolle_2"
     },
-    "age=0,type=3": {
+    "age=2,axis=z,type=2": {
+      "model": "lemopemodv2:block/buche_culture_girolle_2",
+      "y": 90
+    },
+    "age=0,axis=x,type=3": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=1,type=3": {
+    "age=0,axis=z,type=3": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=1,axis=x,type=3": {
       "model": "lemopemodv2:block/buche_culture_morille_1"
     },
-    "age=2,type=3": {
+    "age=1,axis=z,type=3": {
+      "model": "lemopemodv2:block/buche_culture_morille_1",
+      "y": 90
+    },
+    "age=2,axis=x,type=3": {
       "model": "lemopemodv2:block/buche_culture_morille_2"
     },
-    "age=0,type=4": {
+    "age=2,axis=z,type=3": {
+      "model": "lemopemodv2:block/buche_culture_morille_2",
+      "y": 90
+    },
+    "age=0,axis=x,type=4": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=1,type=4": {
+    "age=0,axis=z,type=4": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=1,axis=x,type=4": {
       "model": "lemopemodv2:block/buche_culture_pied_mouton_1"
     },
-    "age=2,type=4": {
+    "age=1,axis=z,type=4": {
+      "model": "lemopemodv2:block/buche_culture_pied_mouton_1",
+      "y": 90
+    },
+    "age=2,axis=x,type=4": {
       "model": "lemopemodv2:block/buche_culture_pied_mouton_2"
     },
-    "age=0,type=5": {
+    "age=2,axis=z,type=4": {
+      "model": "lemopemodv2:block/buche_culture_pied_mouton_2",
+      "y": 90
+    },
+    "age=0,axis=x,type=5": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=1,type=5": {
+    "age=0,axis=z,type=5": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=1,axis=x,type=5": {
       "model": "lemopemodv2:block/buche_culture_champignon_profondeurs_1"
     },
-    "age=2,type=5": {
+    "age=1,axis=z,type=5": {
+      "model": "lemopemodv2:block/buche_culture_champignon_profondeurs_1",
+      "y": 90
+    },
+    "age=2,axis=x,type=5": {
       "model": "lemopemodv2:block/buche_culture_champignon_profondeurs_2"
     },
-    "age=0,type=6": {
+    "age=2,axis=z,type=5": {
+      "model": "lemopemodv2:block/buche_culture_champignon_profondeurs_2",
+      "y": 90
+    },
+    "age=0,axis=x,type=6": {
       "model": "lemopemodv2:block/buche_culture"
     },
-    "age=1,type=6": {
+    "age=0,axis=z,type=6": {
+      "model": "lemopemodv2:block/buche_culture",
+      "y": 90
+    },
+    "age=1,axis=x,type=6": {
       "model": "lemopemodv2:block/buche_culture_trompette_mort_1"
     },
-    "age=2,type=6": {
+    "age=1,axis=z,type=6": {
+      "model": "lemopemodv2:block/buche_culture_trompette_mort_1",
+      "y": 90
+    },
+    "age=2,axis=x,type=6": {
       "model": "lemopemodv2:block/buche_culture_trompette_mort_2"
+    },
+    "age=2,axis=z,type=6": {
+      "model": "lemopemodv2:block/buche_culture_trompette_mort_2",
+      "y": 90
     }
   }
 }

@@ -359,7 +359,7 @@ jobs:
           # elfes de la Sylve : chaque rang (le chevalier arrive sur sa biche)
           for elfe in ['elfe_sentinelle', 'elfe_gardien', 'elfe_semeuse', 'elfe_chevalier', 'elfe_dame', 'biche_sylve']:
               cmd('summon lemopemodv2:' + elfe + ' 20 120 20')
-          # la cour d'Arkhangrad : les 9 nobles vampires, le grand-duc de Vladislav et les montures de la cour
+          # la cour d'Arkhangrad : les 9 nobles (et les anciens, qui doivent devenir les nouveaux), et les montures de la cour
           for v in ['sanguina', 'maximilien', 'vermilia', 'lyssandra', 'mordred', 'ravena', 'lilispera', 'vladislav', 'varlock']:
               cmd('summon lemopemodv2:vampire_' + v + ' 10 120 10')
               cmd('summon lemopemodv2:arkhangrad_' + v + ' 12 120 10')
@@ -774,9 +774,11 @@ jobs:
           cmd('summon lemopemodv2:vampire_ravena 75 200 258')
           time.sleep(12)
           cmd('data get entity @e[type=lemopemodv2:seigneur_vicomte,limit=1] Health')
-          cmd('data get entity @e[type=lemopemodv2:vampire_ravena,limit=1] Health')
+          # l'ancienne Ravena (vampire_ravena) doit etre devenue la nouvelle (arkhangrad_ravena) : 0 ancienne, 1 nouvelle
+          cmd('execute if entity @e[type=lemopemodv2:vampire_ravena]')
+          cmd('data get entity @e[type=lemopemodv2:arkhangrad_ravena,limit=1] Health')
           cmd('kill @e[type=lemopemodv2:seigneur_vicomte]')
-          cmd('kill @e[type=lemopemodv2:vampire_ravena]')
+          cmd('kill @e[type=lemopemodv2:arkhangrad_ravena]')
           cmd('time set day')
           # le peuple d'Egypte dans les memes enclos ; dans le septieme, un vivant contre un mort, sans vindicateur
           cmd('kill @e[type=minecraft:vindicator]')
