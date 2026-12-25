@@ -393,9 +393,11 @@ public class CactusEntity extends CreatureEntity implements IAnimatable, IRanged
 			if (ClanPiquants.ennemi(joueur))
 				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Le clan des Piquants se méfie de toi. Offre-leur de l'eau."), true);
 			else if (this.rang == Rang.CHAMANE) {
-				ClanPiquants.offrirBouture((ServerPlayerEntity) joueur);
+				ClanPiquants.offrirBouture((ServerPlayerEntity) joueur, false);
 				ClanPiquants.ouvrir((ServerPlayerEntity) joueur, this);
-			} else
+			} else if (this.rang == Rang.COLOSSE && ClanPiquants.attendBouture(joueur))
+				ClanPiquants.offrirBouture((ServerPlayerEntity) joueur, true);
+			else
 				joueur.sendStatusMessage(new StringTextComponent(TextFormatting.YELLOW + "Accroupi + clic droit pour lui parler. Le chamane fait du troc."), true);
 		}
 		return ActionResultType.func_233537_a_(this.world.isRemote);

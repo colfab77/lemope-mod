@@ -123,14 +123,28 @@ public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
 					+ titre(apres) + " »."), false);
 	}
 
-	/** La premiere bouture est un cadeau du chamane, une seule fois par joueur ; les suivantes se troquent. */
-	public static void offrirBouture(ServerPlayerEntity p) {
-		if (amitie(p) < FRERE || donnees(p).getBoolean("PiquantsBouture"))
+	/** Le chef, un colosse, confie son enfant a celui qui a apporte l'eau, pour qu'il ait une vie meilleure. */
+	private static final String[] CONFIE_CHEF = {"« Porteur d'eau... Quand nos racines étaient sèches, tu es venu. »",
+			"« Voici mon enfant. Ici, il ne connaîtrait que la soif, et les morts dans le sable. »",
+			"« Emmène-le. Plante-le près de ta maison, donne-lui de l'eau, et il veillera sur toi comme tu as veillé sur nous. »"};
+	/** Le chamane parle au nom du chef, si le joueur le croise avant lui. */
+	private static final String[] CONFIE_CHAMANE = {"« Frère, le Vieux Géant m'a remis ce qu'il a de plus précieux. »",
+			"« C'est son enfant. Il veut pour lui une terre où l'eau ne manque pas : la tienne. »",
+			"« Plante-le près de ta maison et donne-lui à boire. Un jour, c'est lui qui te gardera. »"};
+
+	/** L'enfant du chef est confie une seule fois par joueur ; les autres boutures se troquent. */
+	public static void offrirBouture(ServerPlayerEntity p, boolean chef) {
+		if (!attendBouture(p))
 			return;
 		donnees(p).putBoolean("PiquantsBouture", true);
 		ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(bouture));
-		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Le chamane : " + TextFormatting.WHITE
-				+ "« Frère, prends cette bouture. Plante-la chez toi, donne-lui de l'eau, et elle gardera ta maison. »"), false);
+		for (String ligne : chef ? CONFIE_CHEF : CONFIE_CHAMANE)
+			p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + (chef ? "Le Vieux Géant : " : "Le chamane : ") + TextFormatting.WHITE + ligne), false);
+	}
+
+	/** Frere des epines, et pas encore d'enfant confie. */
+	public static boolean attendBouture(PlayerEntity p) {
+		return amitie(p) >= FRERE && !donnees(p).getBoolean("PiquantsBouture");
 	}
 
 	public static boolean ennemi(PlayerEntity p) {
