@@ -2634,3 +2634,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Butin des boss** : les boss des neiges ne lâchent plus d'oricron, mais du mithril. Seuls les boss des déserts et les plus grandes légendes en lâchent.
 - **Armure d'oricron** : elle compte maintenant comme une armure de la dernière étape, donc elle protège un peu mieux contre les plus grands boss.
 - **Guide** : la page Oricron le présente comme le matériau de la fin du jeu.
+
+## Premières musiques du propriétaire (25 décembre)
+
+- **Six biomes ont leur musique** : Sanctuaire Verdoyant, Valse Macabre, Dunes Sans Fin, Désert de Braises Blanches, Froidhiver, Montblizard.
+  Un morceau joue, puis 1 à 3 minutes de silence (au lieu de 10 à 20). Passer une frontière ne coupe pas le morceau en cours.
+- **Reine des squelettes** (combat et disque) et **Papillon géant** : nouvelles musiques.
+- **Grand Yéti** : sa musique existait mais n'était jamais déclarée, donc on n'entendait rien. Corrigé.
+- La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
+- Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
+- Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
