@@ -16,6 +16,12 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.world.World;
+import net.minecraft.particles.ParticleTypes;
+import net.minecraft.tileentity.ITickableTileEntity;
+import net.minecraft.util.IIntArray;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvents;
+import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.ITextComponent;
@@ -62,7 +68,9 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.itemgroup.TributdestortuetabsItemGroup;
+import net.mcreator.lemopemod.procedures.ProcedurealambicProcedure;
 import net.mcreator.lemopemod.gui.GuialambicGui;
+import net.mcreator.lemopemod.agriculture.Recettes;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import javax.annotation.Nullable;
@@ -250,7 +258,55 @@ public class AlambicBlock extends Lemopemodv2ModElements.ModElement {
 		}
 	}
 
-	public static class CustomTileEntity extends LockableLootTileEntity implements ISidedInventory {
+	public static class CustomTileEntity extends LockableLootTileEntity implements ISidedInventory, ITickableTileEntity {
+		/** 10 secondes par objet, deux fois moins sur une chaleur forte (comme les autres machines). */
+		public static final int DUREE = 200;
+		private int progres;
+		private ProcedurealambicProcedure.Recette enCours;
+		/** Pour la fenetre : avancement, duree, chaleur. */
+		public final IIntArray data = new IIntArray() {
+			@Override
+			public int get(int i) {
+				return i == 0 ? progres : i == 1 ? DUREE : world != null && Recettes.chaud(world, pos) ? 1 : 0;
+			}
+
+			@Override
+			public void set(int i, int v) {
+			}
+
+			@Override
+			public int size() {
+				return 3;
+			}
+		};
+
+		/** Il distille tout seul tant qu'il y a de la chaleur dessous, un ingredient, son contenant et de la place. */
+		@Override
+		public void tick() {
+			if (world == null || world.isRemote)
+				return;
+			ProcedurealambicProcedure.Recette r = stacks.get(0).isEmpty() ? null : ProcedurealambicProcedure.prete(this);
+			if (r != null && enCours != null && r != enCours)
+				progres = 0;
+			enCours = r;
+			if (r == null || !Recettes.chaud(world, pos)) {
+				if (progres > 0) {
+					progres = r == null ? 0 : Math.max(0, progres - 2);
+					markDirty();
+				}
+				return;
+			}
+			progres += Recettes.rapide(world, pos) ? 2 : 1;
+			if (progres % 40 < 2)
+				((ServerWorld) world).spawnParticle(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.4, pos.getZ() + 0.5, 1, 0.05, 0.05, 0.05, 0.01);
+			if (progres >= DUREE) {
+				progres = 0;
+				ProcedurealambicProcedure.distiller(this, r);
+				world.playSound(null, pos, SoundEvents.BLOCK_BREWING_STAND_BREW, SoundCategory.BLOCKS, 0.6f, 1f);
+			}
+			markDirty();
+		}
+
 		private NonNullList<ItemStack> stacks = NonNullList.<ItemStack>withSize(5, ItemStack.EMPTY);
 
 		protected CustomTileEntity() {
@@ -264,6 +320,7 @@ public class AlambicBlock extends Lemopemodv2ModElements.ModElement {
 				this.stacks = NonNullList.withSize(this.getSizeInventory(), ItemStack.EMPTY);
 			}
 			ItemStackHelper.loadAllItems(compound, this.stacks);
+			progres = compound.getInt("progres");
 		}
 
 		@Override
@@ -272,6 +329,7 @@ public class AlambicBlock extends Lemopemodv2ModElements.ModElement {
 			if (!this.checkLootAndWrite(compound)) {
 				ItemStackHelper.saveAllItems(compound, this.stacks);
 			}
+			compound.putInt("progres", progres);
 			return compound;
 		}
 
@@ -335,7 +393,7 @@ public class AlambicBlock extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public boolean isItemValidForSlot(int index, ItemStack stack) {
-			return true;
+			return index < 2 && ProcedurealambicProcedure.utile(stack, index == 1);
 		}
 
 		@Override
@@ -350,7 +408,7 @@ public class AlambicBlock extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public boolean canExtractItem(int index, ItemStack stack, Direction direction) {
-			return true;
+			return index >= 2; // un entonnoir ne reprend que les resultats
 		}
 
 		private final LazyOptional<? extends IItemHandler>[] handlers = SidedInvWrapper.create(this, Direction.values());

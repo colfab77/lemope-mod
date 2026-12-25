@@ -1,6 +1,16 @@
 
 package net.mcreator.lemopemod.item;
 
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.world.World;
+import javax.annotation.Nullable;
+import java.util.List;
+
 import net.minecraftforge.registries.ObjectHolder;
 
 import net.minecraft.item.Rarity;
@@ -39,6 +49,16 @@ public class LivresortdetransmutationnecromancienItem extends Lemopemodv2ModElem
 		@Override
 		public float getDestroySpeed(ItemStack par1ItemStack, BlockState par2Block) {
 			return 1F;
+		}
+
+		@Override
+		@OnlyIn(Dist.CLIENT)
+		public void addInformation(ItemStack pile, @Nullable World monde, List<ITextComponent> lignes, ITooltipFlag f) {
+			super.addInformation(pile, monde, lignes, f);
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Lie-le au bâton, à l'autel nécromancien."));
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Clic droit : une vague change les blocs et les bêtes (300 mana)."));
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Accroupi : change seulement le bloc visé (40 mana)."));
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "La liste est dans le guide des crafts (touche K)."));
 		}
 	}
 }
