@@ -6,7 +6,6 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.inventory.container.ContainerType;
-import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.client.gui.ScreenManager;
 
@@ -38,9 +37,8 @@ public class GuicoffreinvocationsquelettiqueGui extends Lemopemodv2ModElements.M
 		}
 
 		@Override
-		public void onButton(ServerPlayerEntity player, int bouton) {
-			if (bouton == 0)
-				trierCases();
+		public boolean estCoffre() {
+			return true;
 		}
 	}
 }

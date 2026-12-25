@@ -2526,3 +2526,14 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **L'étain revient dans l'Overworld**, à côté du cuivre, et reste dans la dimension. Le bronze se fait donc de nouveau avant le portail.
 - **Refonte** : un outil, une arme ou une pièce d'armure en bronze, même usé, donne 1 **pépite de bronze** au four ou au haut fourneau
   (comme le fer de Minecraft). 9 pépites = 1 lingot. L'armure de dame de cuivre rend 1 lingot de cuivre.
+
+## Confort, suite : boussole de la tombe, recherche et tri, aliments mieux rangés (25 décembre)
+
+- **Boussole de la tombe** : une flèche, la distance et la hauteur mènent à la tombe la plus récente, tant qu'elle n'est pas vidée. Elle se
+  déplace ou se cache comme les autres (touche H). `/tombe oublier` l'éteint pour les tombes actuelles.
+- **Recherche dans les coffres** : on écrit un nom, tout ce qui ne correspond pas s'assombrit, dans le coffre et dans l'inventaire. Sans
+  accents ni majuscules. Pour tous les coffres de Minecraft et du mod.
+- **Trier l'inventaire du joueur** : « Trier ↓ » dans les coffres, « Trier » dans l'inventaire. La barre rapide ne bouge pas.
+- **Aliments** : tous les rassis d'une même sorte s'empilent ensemble (avant, chaque ancienne date gardait sa pile), et ce qu'on ramasse rejoint
+  tout de suite la pile du même moment. « Trier » réunit aussi les piles fraîches si cela libère une case : elles prennent alors la date de la plus
+  ancienne (3 jours de moins au pire).
