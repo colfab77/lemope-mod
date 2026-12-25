@@ -53,8 +53,9 @@
     },
     {
       "titre": "Le Décharné",
-      "texte": "Il chasse la nuit dans la neige. Il s'y enfonce et ressort dans ton dos. Il craint le feu.",
-      "mob": "decharne"
+      "texte": "Il chasse la nuit dans la neige. Il s'y enfonce et ressort dans ton dos.",
+      "mob": "decharne",
+      "faible": "il craint le feu."
     },
     {
       "titre": "Abominotouffe",

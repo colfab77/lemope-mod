@@ -35,8 +35,9 @@
     },
     {
       "titre": "Boss 2 : le Mage",
-      "texte": "150 PV. Il lance ses sorts de loin et te flétrit : fonce sur lui.",
-      "mob": "magesqueletique"
+      "texte": "150 PV. Il lance ses sorts de loin et te flétrit.",
+      "mob": "magesqueletique",
+      "faible": "fonce sur lui."
     },
     {
       "titre": "Boss 3 : le T-Rex",
@@ -80,12 +81,13 @@
     },
     {
       "titre": "Vaincre le Dragon",
-      "texte": "Il gratte le sol, puis charge : devant un mur, il s'assomme et souffre moitié plus. En vol, sors l'arc d'os.",
+      "texte": "Il gratte le sol, puis charge. L'Empereur connaît sa faiblesse : va lui parler.",
       "objets": [
         "arc_os",
         "talisman_fletrissure"
       ],
-      "suite": true
+      "suite": true,
+      "faible": "devant un mur, il s'assomme et souffre moitié plus. En vol, sors l'arc d'os."
     },
     {
       "titre": "Repaire du Dragon",

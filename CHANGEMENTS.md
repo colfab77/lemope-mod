@@ -2627,3 +2627,10 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **L'Empereur donne un conseil** quand on vient le voir (`invocation/ConseilsEmpereur.java`), dont la charge du dragon contre un mur.
 - **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
 - **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
+
+## Bestiaire : les secrets se gagnent (25 décembre)
+
+- **Points faibles et butin** : ils ne s'affichent qu'après une première victoire, avec l'annonce « Bestiaire : secrets dévoilés ! ». Approcher
+  la créature remplit toujours le reste : portrait, vie, attaque, armure, et ses attaques à éviter.
+- **Alliés, marchands et animaux** : rien n'est caché, leur fiche s'ouvre d'un coup (nourriture, monture, échanges).
+- **À plusieurs** : la victoire compte pour tous ceux qui ont blessé la créature et sont encore près d'elle, pas seulement pour le dernier coup.

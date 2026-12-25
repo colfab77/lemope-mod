@@ -19,10 +19,9 @@
     },
     {
       "titre": "Guerrière au bouclier",
-      "texte": [
-        "De face, son bouclier arrête la moitié des coups. Contourne-la, ou frappe pendant qu'elle attaque."
-      ],
-      "mob": "geant_guerriere"
+      "texte": "De face, son bouclier arrête la moitié des coups.",
+      "mob": "geant_guerriere",
+      "faible": "contourne-la, ou frappe pendant qu'elle attaque."
     },
     {
       "titre": "Berserker",
@@ -35,9 +34,10 @@
       "titre": "Troll moussu",
       "texte": [
         "Forêts de Froidhiver, la nuit.",
-        "Il se soigne tout seul, sauf s'il brûle."
+        "Il se soigne tout seul."
       ],
-      "mob": "troll_moussu"
+      "mob": "troll_moussu",
+      "faible": "s'il brûle, il ne se soigne plus."
     },
     {
       "titre": "Troll à deux têtes",
@@ -56,11 +56,13 @@
     },
     {
       "titre": "Trolls et soleil",
-      "texte": [
-        "Au soleil, un troll se change en pierre. À la nuit, ou à l'ombre, il se réveille !",
-        "Seule une pioche entame bien la pierre."
-      ],
-      "suite": true
+      "texte": "Les trolls n'aiment pas la lumière du jour.",
+      "suite": true,
+      "faible": "au soleil, un troll se change en pierre. À la nuit, ou à l'ombre, il se réveille ! Seule une pioche entame bien la pierre.",
+      "aussi": [
+        "troll_moussu",
+        "troll_deux_tetes"
+      ]
     }
   ]
 }

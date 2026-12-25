@@ -12,24 +12,35 @@
     },
     {
       "titre": "Le Rampant",
-      "texte": "Aveugle, il te sent à travers les murs. Entre dans l'eau et il te perd.\nVentre noir : affamé et rapide. Ventre rouge : repu et lent.\nLe soleil le brûle.",
+      "texte": [
+        "Aveugle, il te sent à travers les murs. Entre dans l'eau et il te perd.",
+        "Ventre noir : affamé et rapide. Ventre rouge : repu et lent."
+      ],
       "mob": "exsangue_rampant",
-      "boite": 50
+      "boite": 46,
+      "faible": "le soleil."
     },
     {
       "titre": "Le Veilleur pendu",
-      "texte": "Il dort au plafond. Accroupi, tu passes dessous sans le réveiller.\nEn vol, il pique : quitte le cercle, il restera sonné.",
-      "mob": "exsangue_veilleur"
+      "texte": [
+        "Il dort au plafond. Accroupi, tu passes dessous sans le réveiller.",
+        "En vol, il pique : quitte le cercle."
+      ],
+      "mob": "exsangue_veilleur",
+      "faible": "s'il te rate, il est sonné.",
+      "boite": 46
     },
     {
       "titre": "La Pleureuse",
-      "texte": "Son sanglot t'attire, ses larmes jaillissent du sol.\nPendant son rituel, frappe fort : tu le brises.",
-      "mob": "exsangue_pleureuse"
+      "texte": "Son sanglot t'attire, ses larmes jaillissent du sol.",
+      "mob": "exsangue_pleureuse",
+      "faible": "pendant son rituel, frappe fort : tu le brises."
     },
     {
       "titre": "Boss : le Premier-Né",
-      "texte": "850 PV, rare. À mi-vie, il s'arrache le pieu du cœur et ses ailes s'ouvrent.\nContre un mur, sa ruée le sonne.",
-      "mob": "exsangue_premier_ne"
+      "texte": "850 PV, rare. À mi-vie, il s'arrache le pieu du cœur et ses ailes s'ouvrent.",
+      "mob": "exsangue_premier_ne",
+      "faible": "contre un mur, sa ruée le sonne."
     },
     {
       "titre": "Le pieu",
@@ -37,16 +48,18 @@
       "butin": [
         "pieu_premier_ne"
       ],
-      "suite": true
+      "suite": true,
+      "victoire": true
     },
     {
       "titre": "Le Vicomte",
-      "texte": "200 PV. Coup de chapeau : il disparaît, retourne-toi !\nParfois, il laisse sa canne-épée : clic droit pour une fente.",
+      "texte": "200 PV. Coup de chapeau : il disparaît, retourne-toi !",
       "mob": "seigneur_vicomte",
       "butin": [
         "canne_epee"
       ],
-      "boite": 50
+      "boite": 46,
+      "gain": "parfois sa canne-épée. Clic droit : une fente."
     },
     {
       "titre": "Le Comte",
@@ -55,8 +68,9 @@
     },
     {
       "titre": "Le Duc",
-      "texte": "320 PV. Des pals jaillissent en ligne : écarte-toi sur le côté.\nContre un mur, sa charge le sonne.",
-      "mob": "seigneur_duc"
+      "texte": "320 PV. Des pals jaillissent en ligne : écarte-toi sur le côté.",
+      "mob": "seigneur_duc",
+      "faible": "contre un mur, sa charge le sonne."
     },
     {
       "titre": "La Marquise",
@@ -65,12 +79,13 @@
     },
     {
       "titre": "Boss : le Maître",
-      "texte": "900 PV, très rare. Quand il lève la main, détourne les yeux !\nSon médaillon te fait filer au loin, invisible.",
+      "texte": "900 PV, très rare. Quand il lève la main, détourne les yeux !",
       "mob": "seigneur_maitre",
       "butin": [
         "medaillon_du_maitre"
       ],
-      "boite": 50
+      "boite": 46,
+      "gain": "son médaillon te fait filer au loin, invisible."
     }
   ]
 }

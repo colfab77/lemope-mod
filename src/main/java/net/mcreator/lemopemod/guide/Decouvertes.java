@@ -5,6 +5,7 @@ import net.minecraftforge.fml.network.PacketDistributor;
 import net.minecraftforge.fml.network.NetworkEvent;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -37,17 +38,21 @@ import java.util.function.Supplier;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.Arrays;
+import java.util.ArrayList;
 
 /**
  * Les créatures du mod que chaque joueur a découvertes, pour le bestiaire (guide/bestiaire.json).
  *
  * Une créature est découverte quand le joueur la regarde d'assez près, lui parle, la frappe ou se fait frapper par elle.
- * Gardé sur le joueur (survit à la mort), dans « lemope_bestiaire » : id -> { k : vaincues, v : vie, a : attaque, d : armure }.
+ * Ses points faibles et son butin ne se lisent qu'après une victoire, comptée à tous ceux qui l'ont blessée.
+ * Gardé sur le joueur (survit à la mort), dans « lemope_bestiaire » : id -> { k : vaincues, v : vie, a : attaque, d : armure, t : tout dévoilé }.
  * Essais : /bestiaire tout, /bestiaire vider.
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Decouvertes extends Lemopemodv2ModElements.ModElement {
 	private static final String CLE = "lemope_bestiaire";
+	/** Sur la créature : les joueurs qui l'ont blessée. */
+	private static final String ASSAILLANTS = "lemope_assaillants";
 	private static final double LOIN = 48;
 	/** Elles se font passer pour autre chose : les regarder ne suffit pas, il faut tomber dans le piège. */
 	private static final Set<String> DEGUISEES = new HashSet<>(Arrays.asList("mimique", "hippodesable", "noel_cadeau"));
@@ -137,26 +142,37 @@ public class Decouvertes extends Lemopemodv2ModElements.ModElement {
 	@SubscribeEvent
 	public void frapper(LivingDamageEvent event) {
 		LivingEntity victime = event.getEntityLiving();
-		Entity auteur = event.getSource().getTrueSource();
+		Entity auteur = maitre(event.getSource().getTrueSource());
 		if (victime.world.isRemote || auteur == null)
 			return;
-		if (auteur instanceof PlayerEntity)
-			noter((PlayerEntity) auteur, victime, false);
-		else if (victime instanceof PlayerEntity)
-			noter((PlayerEntity) victime, auteur, false);
+		if (auteur instanceof PlayerEntity && nom(victime) != null) {
+			CompoundNBT qui = victime.getPersistentData().getCompound(ASSAILLANTS);
+			qui.putBoolean(auteur.getCachedUniqueIdString(), true);
+			victime.getPersistentData().put(ASSAILLANTS, qui);
+			// les coups d'une bête comptent pour la victoire, mais ne font pas découvrir de loin
+			if (auteur == event.getSource().getTrueSource())
+				noter((PlayerEntity) auteur, victime, false);
+		}
+		if (victime instanceof PlayerEntity)
+			noter((PlayerEntity) victime, event.getSource().getTrueSource(), false);
 	}
 
-	@SubscribeEvent
+	/** Le coup d'une bête apprivoisée est celui de son maître. */
+	private static Entity maitre(Entity e) {
+		return e instanceof TameableEntity && ((TameableEntity) e).isTamed() ? ((TameableEntity) e).getOwner() : e;
+	}
+
+	/** En dernier : d'autres peuvent encore empêcher cette mort. */
+	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public void vaincre(LivingDeathEvent event) {
 		LivingEntity victime = event.getEntityLiving();
-		Entity auteur = event.getSource().getTrueSource();
-		if (victime.world.isRemote)
+		if (victime.world.isRemote || nom(victime) == null)
 			return;
-		// la victoire d'une bête apprivoisée est celle de son maître
-		if (auteur instanceof TameableEntity && ((TameableEntity) auteur).isTamed())
-			auteur = ((TameableEntity) auteur).getOwner();
-		if (auteur instanceof PlayerEntity)
-			noter((PlayerEntity) auteur, victime, true);
+		Entity auteur = maitre(event.getSource().getTrueSource());
+		CompoundNBT qui = victime.getPersistentData().getCompound(ASSAILLANTS);
+		for (PlayerEntity p : new ArrayList<>(victime.world.getPlayers()))
+			if (p == auteur || qui.contains(p.getCachedUniqueIdString()) && p.getDistanceSq(victime) < 96 * 96)
+				noter(p, victime, true);
 	}
 
 	@SubscribeEvent
@@ -177,8 +193,11 @@ public class Decouvertes extends Lemopemodv2ModElements.ModElement {
 		CompoundNBT d = donnees(p);
 		if (tout) {
 			for (ResourceLocation id : ForgeRegistries.ENTITIES.getKeys())
-				if ("lemopemodv2".equals(id.getNamespace()) && !d.contains(id.getPath()))
-					d.put(id.getPath(), new CompoundNBT());
+				if ("lemopemodv2".equals(id.getNamespace())) {
+					CompoundNBT m = d.getCompound(id.getPath());
+					m.putInt("t", 1);
+					d.put(id.getPath(), m);
+				}
 		} else
 			for (String id : new HashSet<>(d.keySet()))
 				d.remove(id);
