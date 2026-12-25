@@ -163,16 +163,19 @@ public final class EssaiEcrans {
 			livre("bestiaire", "Bestiaire", v);
 		// les regarder suffit : l'annonce, puis la fiche
 		ETAPES.add(new Etape("decouverte", (p, w) -> {
-			for (String id : new String[]{"rat_soldat", "vampire_sanguina"})
-				creature(p, w, id, id.charAt(0) == 'r' ? 1 : -1, 5);
+			for (String id : new String[]{"rat_soldat", "arkhangrad_sanguina", "golem_ancien"})
+				creature(p, w, id, id.charAt(0) == 'r' ? 1 : id.charAt(0) == 'g' ? 4 : -1, id.charAt(0) == 'g' ? 9 : 5);
 		}, () -> mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen(""))));
-		livre("bestiaire", "Bestiaire", "bestiaire/rats");
-		serveur(null, (p, w) -> w.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, p.getBoundingBox().grow(16), e -> e != p)
-				.forEach(e -> e.attackEntityFrom(net.minecraft.util.DamageSource.causePlayerDamage(p), 5000F)));
-		for (String v : new String[]{"bestiaire/rats", "bestiaire/vampires", "peuples"})
+		// points faibles et butin : caches, puis devoiles par la victoire
+		for (String v : new String[]{"bestiaire/rats", "bestiaire/fabuleux:4", "bestiaire/fabuleux:6"})
+			livre("bestiaire", "Bestiaire", v);
+		ETAPES.add(new Etape("victoire", (p, w) -> w.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, p.getBoundingBox().grow(16), e -> e != p)
+				.forEach(e -> e.attackEntityFrom(net.minecraft.util.DamageSource.causePlayerDamage(p).setDamageBypassesArmor(), 5000F)),
+				() -> mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen(""))));
+		for (String v : new String[]{"bestiaire/rats", "bestiaire/fabuleux:4", "bestiaire/fabuleux:6", "bestiaire/vampires", "peuples"})
 			livre("bestiaire", "Bestiaire", v);
 		serveur(null, (p, w) -> EssaiVisuel.cmd(mc.getIntegratedServer(), "execute as @a run bestiaire tout"));
-		for (String v : new String[]{"accueil_livre", "bestiaire/porcins", "bestiaire/dragons:4", "bestiaire/boss_morts:2", "bestiaire/sanctuaire:10", "?dragon"})
+		for (String v : new String[]{"accueil_livre", "bestiaire/porcins", "bestiaire/dragons:4", "bestiaire/boss_morts:2", "bestiaire/boss_morts:10", "bestiaire/exsangues", "bestiaire/chevaliers:2", "bestiaire/sanctuaire:10", "?dragon"})
 			livre("bestiaire", "Bestiaire", v);
 		for (String v : new String[]{"accueil_livre", "cuisine_livre/machines", "cuisine_livre/plats", "cuisine_livre/plats:4", "?pain"})
 			livre("livre_cuisine", "Livre de cuisine", v);
@@ -271,6 +274,10 @@ public final class EssaiEcrans {
 				.executeProcedure(deps(p, w, p)));
 		serveur("tortue_marchand", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "fennec_marchand", 3, 4), TortueCommerce.MARCHAND));
 		serveur("tortue_reine", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "fennec_marchand", 3, 4), TortueCommerce.REINE));
+		serveur("tortue_jardiniere", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "tortue_jardiniere", 3, 4), TortueCommerce.JARDINIERE));
+		serveur("tortue_chamane", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "tortue_chamane", 3, 4), TortueCommerce.CHAMANE));
+		serveur("tortue_bergere", (p, w) -> TortueCommerce.ouvrir(p, (MobEntity) creature(p, w, "tortue_bergere", 3, 4), TortueCommerce.BERGERE));
+		serveur("dialogue_chamane", (p, w) -> QuetesServeur.parler(p, creature(p, w, "tortue_chamane", 0, 4)));
 		serveur("fennec_marchand", (p, w) -> MarchandCommerce.ouvrir(p, (FennecsClasses.Marchand) creature(p, w, "fennec_marchand", 1, 4)));
 		serveur("troc_piquants", (p, w) -> {
 			net.mcreator.lemopemod.plante.ClanPiquants.amitie(p, 12);

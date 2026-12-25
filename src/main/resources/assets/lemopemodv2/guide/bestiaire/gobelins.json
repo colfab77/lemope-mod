@@ -40,17 +40,16 @@
       "titre": "Chamane",
       "texte": [
         "Sa boule verte affaiblit : fais un pas de côté.",
-        "Il soigne le clan. Vise-le en premier !"
+        "Il soigne le clan."
       ],
-      "mob": "gobelin_chamane"
+      "mob": "gobelin_chamane",
+      "faible": "vise-le en premier."
     },
     {
       "titre": "Légionnaire",
-      "texte": [
-        "Hobgobelin. Son bouclier pare de face, encore mieux en groupe.",
-        "Passe derrière lui."
-      ],
-      "mob": "gobelin_soldat"
+      "texte": "Hobgobelin. Son bouclier pare de face, encore mieux en groupe.",
+      "mob": "gobelin_soldat",
+      "faible": "passe derrière lui."
     },
     {
       "titre": "Broyeur",
@@ -88,7 +87,17 @@
       "texte": [
         "Garde-les : la Grande Guilde paie pour cette preuve de chasse."
       ],
-      "suite": true
+      "suite": true,
+      "victoire": true,
+      "aussi": [
+        "gobelin_larbin",
+        "gobelin_rodeur",
+        "gobelin_egorgeur",
+        "gobelin_chamane",
+        "gobelin_soldat",
+        "gobelin_broyeur",
+        "gobelin_capitaine"
+      ]
     }
   ]
 }

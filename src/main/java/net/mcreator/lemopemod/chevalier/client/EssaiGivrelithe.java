@@ -141,7 +141,39 @@ public final class EssaiGivrelithe {
 					.forEach(m -> EssaiVisuel.log("apres la fracture : " + m.getType().getRegistryName() + " vie " + m.getHealth())));
 		if (tic == 575)
 			EssaiVisuel.capture(mc, "e2_apres_a");
-		if (tic == 590) {
+		if (tic == 580) {
+			// l'armure d'oricron 2, de face et de dos sur des presentoirs
+			mc.gameSettings.hideGUI = true;
+			c(s, "kill @e[type=!minecraft:player]", "fill -24 100 -24 24 109 24 minecraft:air", "tp @a 0 100 0 0 0");
+			for (int k = 0; k < 3; k++) {
+				c(s, "summon minecraft:armor_stand " + (2 - k * 2) + " 100 3.4 {ShowArms:1b,Tags:[\"o" + k + "\"],Rotation:[" + (180 - k * 90) + "f,0f]}");
+				for (int i = 0; i < 4; i++)
+					c(s, "replaceitem entity @e[tag=o" + k + "] armor." + new String[]{"head", "chest", "legs", "feet"}[i] + " lemopemodv2:armure_oricron_2_"
+							+ new String[]{"helmet", "chestplate", "leggings", "boots"}[i],
+							"replaceitem entity @a armor." + new String[]{"head", "chest", "legs", "feet"}[i] + " lemopemodv2:armure_oricron_2_"
+									+ new String[]{"helmet", "chestplate", "leggings", "boots"}[i]);
+			}
+		}
+		if (tic == 610)
+			EssaiVisuel.capture(mc, "f1_oricron_a");
+		if (tic == 612) {
+			c(s, "kill @e[type=!minecraft:player]");
+			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_FRONT);
+		}
+		if (tic == 625)
+			EssaiVisuel.capture(mc, "f2_porte_a");
+		if (tic == 626)
+			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_BACK);
+		if (tic == 640)
+			EssaiVisuel.capture(mc, "f2_porte_b");
+		if (tic == 642) {
+			mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+			mc.gameSettings.hideGUI = false;
+			mc.displayGuiScreen(new InventoryScreen(mc.player));
+		}
+		if (tic == 655)
+			EssaiVisuel.capture(mc, "f3_inventaire_a");
+		if (tic == 665) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

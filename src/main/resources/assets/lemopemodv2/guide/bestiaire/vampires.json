@@ -1,7 +1,7 @@
 {
   "titre": "Cour d'Arkhangrad",
   "couleur": "#B0182A",
-  "icone": "vampire_sanguina_spawn_egg",
+  "icone": "arkhangrad_sanguina_spawn_egg",
   "categorie": "peuples",
   "cache": true,
   "pages": [
@@ -12,74 +12,74 @@
     },
     {
       "titre": "Sanguina",
-      "texte": "Reine et Régente.\nMarée de sang : saigne tout autour d'elle et soigne la cour.",
-      "mob": "vampire_sanguina",
+      "texte": "Reine et Régente.\nDécret royal : affaiblit et ralentit autour d'elle, renforce la cour, appelle deux gardes de la Légion.",
+      "mob": "arkhangrad_sanguina",
       "aussi": [
-        "arkhangrad_sanguina"
+        "vampire_sanguina"
       ]
     },
     {
       "titre": "Maximilien",
-      "texte": "Le chambellan.\nOrdre de la cour : force et résistance aux nobles.",
-      "mob": "vampire_maximilien",
+      "texte": "Le chambellan.\nProtocole : se met en garde et couvre la cour d'un bouclier d'argent.",
+      "mob": "arkhangrad_maximilien",
       "aussi": [
-        "arkhangrad_maximilien"
+        "vampire_maximilien"
       ]
     },
     {
       "titre": "Vermilia",
-      "texte": "Ministre des Arts obscurs.\nRelève deux squelettes et aveugle.",
-      "mob": "vampire_vermilia",
+      "texte": "Ministre des Arts obscurs.\nGrimoire : salve d'ombre, puis un cercle runique qui te cloue sur place.",
+      "mob": "arkhangrad_vermilia",
       "aussi": [
-        "arkhangrad_vermilia"
+        "vampire_vermilia"
       ]
     },
     {
       "titre": "Lyssandra",
-      "texte": "Rituels et Sacrifices.\nSaignée : flétrit et boit ton sang.",
-      "mob": "vampire_lyssandra",
+      "texte": "Rituels et Sacrifices.\nRituel : ses lames d'or frappent toi et tes voisins, le sang soigne la cour.",
+      "mob": "arkhangrad_lyssandra",
       "aussi": [
-        "arkhangrad_lyssandra"
+        "vampire_lyssandra"
       ]
     },
     {
       "titre": "Mordred",
-      "texte": "Finances sombres.\nDette de sang : faim et faiblesse.",
-      "mob": "vampire_mordred",
+      "texte": "Finances sombres.\nDette de sang : t'enlève tes effets positifs. Sa canne boit ta vie.",
+      "mob": "arkhangrad_mordred",
       "aussi": [
-        "arkhangrad_mordred"
+        "vampire_mordred"
       ]
     },
     {
       "titre": "Ravena",
-      "texte": "La comtesse.\nNuée de chauves-souris : surgit dans ton dos.",
-      "mob": "vampire_ravena",
+      "texte": "La comtesse.\nNuée : t'aveugle et te mord, puis surgit dans ton dos.",
+      "mob": "arkhangrad_ravena",
       "aussi": [
-        "arkhangrad_ravena"
+        "vampire_ravena"
       ]
     },
     {
       "titre": "Lilispera",
-      "texte": "La diplomate. Le soleil ne la gêne pas.\nCharme : la cible titube.",
-      "mob": "vampire_lilispera",
+      "texte": "La diplomate. Le soleil ne la gêne pas.\nCharme : les monstres autour oublient le combat. Son ombrelle arrête les flèches.",
+      "mob": "arkhangrad_lilispera",
       "aussi": [
-        "arkhangrad_lilispera"
+        "vampire_lilispera"
       ]
     },
     {
       "titre": "Vladislav",
       "texte": "Ombres et Espions.\nVoile d'ombre : disparaît dans une nuée de chauves-souris, t'aveugle et te marque.",
-      "mob": "vampire_vladislav",
+      "mob": "arkhangrad_vladislav",
       "aussi": [
-        "arkhangrad_vladislav"
+        "vampire_vladislav"
       ]
     },
     {
       "titre": "Varlock",
       "texte": "Maître vampire, élève de Vladislav.\nLame de sang : bondit sur toi et entaille.",
-      "mob": "vampire_varlock",
+      "mob": "arkhangrad_varlock",
       "aussi": [
-        "arkhangrad_varlock"
+        "vampire_varlock"
       ]
     },
     {

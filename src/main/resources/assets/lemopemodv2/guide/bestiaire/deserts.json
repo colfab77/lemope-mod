@@ -50,8 +50,9 @@
     },
     {
       "titre": "Ver des sables géant",
-      "texte": "Boss. Il file sous la dune, jaillit et replonge. Sous le sable, rien ne le blesse : frappe quand il sort !",
-      "mob": "ver_des_sables"
+      "texte": "Boss. Il file sous la dune, jaillit et replonge.",
+      "mob": "ver_des_sables",
+      "faible": "sous le sable, rien ne le blesse. Frappe quand il sort !"
     }
   ]
 }

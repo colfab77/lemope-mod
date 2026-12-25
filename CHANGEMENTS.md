@@ -2648,6 +2648,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
 - **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
 
+## Bestiaire : les secrets se gagnent (25 décembre)
+
+- **Points faibles et butin** : ils ne s'affichent qu'après une première victoire, avec l'annonce « Bestiaire : secrets ! ». Approcher
+  la créature remplit toujours le reste : portrait, vie, attaque, armure, et ses attaques à éviter.
+- **Alliés, marchands et animaux** : rien n'est caché, leur fiche s'ouvre d'un coup (nourriture, monture, échanges).
+- **À plusieurs** : la victoire compte pour tous ceux qui ont blessé la créature et sont encore près d'elle, pas seulement pour le dernier coup.
+
 ## Loups à corne sauvages : la nuit seulement (25 décembre)
 - Ils n'attaquent plus les joueurs que la nuit ; au lever du jour, la meute abandonne la chasse. Frappés, ils se défendent à toute heure.
 - Pas de changement pour ceux montés par un kobold sauvage, ni pour la meute appelée par Fenrir.
@@ -2689,3 +2696,25 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
   - **Des glaces** : il gèle l'eau et la lave sous lui. V : une route de givre qui monte ou descend dans le vide, là où tu regardes.
   - **À collerette** : il gèle aussi l'eau et la lave. V : un blizzard tourne autour de lui et renvoie les projectiles à leur tireur.
 - Les pouvoirs de zone épargnent les animaux tranquilles et les peuples paisibles.
+
+## Tortues : un métier pour la jardinière, la chamane et la bergère (25 décembre)
+
+- **Carapace orange** pour les trois, comme la marchande : c'est la couleur de l'espèce.
+- Clic droit : leur boutique. Accroupi + clic droit : leurs quêtes, comme les autres habitants.
+- **Jardinière** : fleurs, graines et poudre d'os. Elle plante aussi une fleur près d'elle toutes les 2 minutes environ (14 au plus autour d'elle).
+- **Chamane** : soin complet pour 3 pièces (vie pleine, mauvais effets partis), avalvivants, roches de soin au rang Ami. Près d'elle, les blessés
+  se soignent doucement hors combat.
+- **Bergère** : vend un agneau verdoyant vivant (8 pièces) et de quoi monter un enclos, achète la laine verdoyante (8 pour 2 pièces). Près d'elle,
+  les agneaux grandissent deux fois plus vite.
+
+## Vampires (lot 5) : la nouvelle cour d'Arkhangrad remplace l'ancienne
+- Il ne reste que les nouveaux nobles d'Arkhangrad (grands, robes et capes refaites, nouveaux pouvoirs). « (nouvelle version) » disparaît de leur nom.
+- **Mondes existants** : un ancien noble déjà présent devient le nouveau dès qu'il est chargé, au même endroit, avec ses blessures et son nom.
+  Rien ne plante, et un ancien œuf gardé dans un coffre fait maintenant apparaître le nouveau noble.
+- Le bestiaire montre les nouveaux nobles et leurs nouveaux pouvoirs.
+
+## Armure d'oricron 2 refaite (25 décembre)
+
+- **Nouveau modèle**, validé par le propriétaire et peint avec les couleurs de son ancien modèle (rouge brique, ardoise, taupe, émeraude, mauve) :
+  heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
+  Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
