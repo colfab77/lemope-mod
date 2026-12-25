@@ -37,6 +37,7 @@ public enum Lieu {
 	ALAMBIC_CUIVRE("alambic_cuivre", "Alambic de cuivre"), //
 	TONNEAU("tonneau_garde", "Tonneau de garde"), //
 	RUCHE("ruche_herboriste", "Ruche d'herboriste"), //
+	INSECTARIUM("insectarium", "Insectarium"), //
 	SEVE("collecteur_seve", "Collecteur de sève"), //
 	ENCLUME("enclume_runique", "Enclume runique"), //
 	AUTEL("autelnecromancien", "Autel nécromancien"), //

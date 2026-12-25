@@ -15,7 +15,6 @@ import net.minecraft.loot.conditions.RandomChance;
 import net.minecraft.loot.RandomValueRange;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.ItemLootEntry;
-import net.minecraft.item.SoupItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.Food;
 import net.minecraft.item.BlockItem;
@@ -23,6 +22,7 @@ import net.minecraft.client.renderer.RenderTypeLookup;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.block.Block;
 
+import net.mcreator.lemopemod.cuisine.BolItem;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.Arrays;
@@ -74,8 +74,8 @@ public class Vergers extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new BoissonItem("jus_orange", p(), "Vitesse (1 min)", () -> fx(Effects.SPEED, 60, 0)).nourrit(4));
 		elements.items.add(() -> new BoissonItem("limonade", p(), "Célérité (2 min)", () -> fx(Effects.HASTE, 120, 0)).nourrit(3));
 		elements.items.add(() -> nom(new Item(p().food(f(8, 0.6f))), "tarte_cerises"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(f(6, 0.6f))), "compote_poire"));
-		elements.items.add(() -> nom(new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(9).saturation(0.8f)
+		elements.items.add(() -> nom(new BolItem(p().food(f(6, 0.6f))), "compote_poire"));
+		elements.items.add(() -> nom(new BolItem(p().food(new Food.Builder().hunger(9).saturation(0.8f)
 				.effect(() -> fx(Effects.REGENERATION, 8, 0), 1f).build())), "salade_fruits"));
 		elements.items.add(() -> nom(new Item(p().food(f(7, 0.6f))), "peches_miel"));
 	}

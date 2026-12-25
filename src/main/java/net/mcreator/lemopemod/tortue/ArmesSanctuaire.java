@@ -70,7 +70,7 @@ public final class ArmesSanctuaire {
 	}
 
 	/** Un vrai ennemi : jamais les tortues ni les betes paisibles tant qu'elles n'attaquent pas le joueur. */
-	private static boolean ennemi(PlayerEntity j, LivingEntity x) {
+	static boolean ennemi(PlayerEntity j, LivingEntity x) {
 		if (!Ctx.ennemi(j, x))
 			return false;
 		if (x instanceof MobEntity && ((MobEntity) x).getAttackTarget() == j)
