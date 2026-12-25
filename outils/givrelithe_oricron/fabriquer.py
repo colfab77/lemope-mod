@@ -1,11 +1,9 @@
-"""Ecrit dans le mod l'armure de givrelithe et l'Oricron (armes, minerai, recettes).
+"""Ecrit dans le mod l'armure de givrelithe et l'Oricron (minerai, recettes).
 
 Usage (depuis la racine, apres outils/nains/minerais.py) :
     python3 outils/givrelithe_oricron/fabriquer.py
 
-Les anciens modeles des deux armes restent dans le mod (fichiers *_ancien) : on les voit en jeu avec
-    /give @p lemopemodv2:lame_oricron{CustomModelData:1}
-Pour revenir en arriere pour de bon : python3 outils/givrelithe_oricron/fabriquer.py --anciennes-armes
+Les deux armes d'oricron sont ecrites par outils/oricron_armures/armes.py.
 """
 import json
 import os
@@ -15,7 +13,6 @@ from PIL import Image
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
-import armes as W  # noqa: E402
 import armure as G  # noqa: E402
 import minerai as M  # noqa: E402
 import planche  # noqa: E402
@@ -97,21 +94,6 @@ def armure():
     ecrire(ch, r)
 
 
-def armes(anciennes=False):
-    for item, (_, custom, tex) in W.ARMES.items():
-        def modele(suffixe):
-            return {'parent': 'lemopemodv2:custom/' + custom + suffixe,
-                    'textures': {'0': 'lemopemodv2:blocks/' + tex + suffixe, 'particle': 'lemopemodv2:blocks/' + tex + suffixe}}
-        mod, img = W.construire(item)
-        ecrire(os.path.join(ASSETS, 'models/custom', custom + '.json'), mod, serre=True)
-        img.save(os.path.join(ASSETS, 'textures/blocks', tex + '.png'))
-        ecrire(os.path.join(ASSETS, 'models/item', item + '_ancien.json'), modele('_ancien'))
-        d = modele('_ancien' if anciennes else '')
-        if not anciennes:
-            d['overrides'] = [{'predicate': {'custom_model_data': 1}, 'model': 'lemopemodv2:item/' + item + '_ancien'}]
-        ecrire(os.path.join(ASSETS, 'models/item', item + '.json'), d)
-
-
 def oricron():
     for n, ic in M.construire().items():
         ic.save(os.path.join(ASSETS, 'textures', 'blocks' if n.startswith('minerai') else 'items', n + '.png'))
@@ -123,6 +105,5 @@ def oricron():
 
 if __name__ == '__main__':
     armure()
-    armes('--anciennes-armes' in sys.argv)
     oricron()
     print('ok')

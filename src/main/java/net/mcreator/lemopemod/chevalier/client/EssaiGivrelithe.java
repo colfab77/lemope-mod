@@ -145,12 +145,14 @@ public final class EssaiGivrelithe {
 		for (int n = 0; n < 2; n++) {
 			int t = 580 + n * 85;
 			String nom = n == 0 ? "f" : "g", armure = n == 0 ? "lemopemodv2:armure_oricron_2_" : "lemopemodv2:armure_oricron_";
+			String arme = " weapon.mainhand lemopemodv2:" + (n == 0 ? "lanceoricron" : "lame_oricron");
 			if (tic == t) {
 				mc.player.closeScreen(); // ferme vraiment l'inventaire creatif, sinon l'armure portee ne se met pas a jour
 				mc.gameSettings.hideGUI = true;
 				c(s, "kill @e[type=!minecraft:player]", "fill -24 100 -24 24 109 24 minecraft:air", "tp @a 0 100 0 0 0");
 				for (int k = 0; k < 3; k++) {
-					c(s, "summon minecraft:armor_stand " + (2 - k * 2) + " 100 3.4 {ShowArms:1b,Tags:[\"" + nom + k + "\"],Rotation:[" + (180 - k * 90) + "f,0f]}");
+					c(s, "summon minecraft:armor_stand " + (2 - k * 2) + " 100 3.4 {ShowArms:1b,Tags:[\"" + nom + k + "\"],Rotation:[" + (180 - k * 90) + "f,0f]}",
+							"replaceitem entity @e[tag=" + nom + k + "]" + arme, "replaceitem entity @a" + arme);
 					for (int i = 0; i < 4; i++) {
 						String piece = " armor." + new String[]{"head", "chest", "legs", "feet"}[i] + " " + armure
 								+ new String[]{"helmet", "chestplate", "leggings", "boots"}[i];
@@ -177,6 +179,10 @@ public final class EssaiGivrelithe {
 			}
 			if (tic == t + 75)
 				EssaiVisuel.capture(mc, nom + "3_inventaire_a");
+			if (tic == t + 76)
+				mc.player.closeScreen();
+			if (tic == t + 83)
+				EssaiVisuel.capture(mc, nom + "4_en_main_a");
 		}
 		if (tic == 750) {
 			EssaiVisuel.log("FIN");

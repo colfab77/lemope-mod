@@ -1,12 +1,15 @@
-"""Propositions d'epee et de lance d'oricron, assorties aux deux armures. RIEN N'EST ECRIT DANS LE MOD :
-le proprietaire veut voir les images avant de valider. En jeu, ce sont ses anciens modeles.
+"""Epee et lance d'oricron, assorties aux deux armures (validees par le proprietaire, avec une garde courte sur l'epee).
+Tout autre changement se montre d'abord en image. Ses anciens modeles restent dans le mod (fichiers *_ancien) :
+    /give @p lemopemodv2:lame_oricron{CustomModelData:1}
 
 Gardes de ses modeles : lame rouge a base en queue d'hirondelle, longue ame sable, emeraude, trois barreaux rouges a
 bouts noirs, garde d'os en crochets, poignee noire annelee ; pour la lance, le grand Y sable et l'emeraude suspendue.
 Couleurs relevees sur ses textures. Ni flammes ni or vif.
 
-Usage (depuis la racine) : python3 outils/oricron_armures/armes.py <dossier_sortie>
+Usage (depuis la racine) : python3 outils/oricron_armures/armes.py           ecrit les deux armes dans le mod
+                           python3 outils/oricron_armures/armes.py <dossier> dessine la planche avant / apres
 """
+import json
 import os
 import sys
 
@@ -160,15 +163,14 @@ def epee():
         a.losange(z, 1.9, 1.35, 'noir')
         a.boite(0.8, l, z - 0.42, z + 0.42, 0.9, 'rouge')
         a.boite(l - 0.1, l + 0.65, z - 0.6, z + 0.6, 1.25, 'noir')
-    # garde : deux grands crochets d'os tournes vers la lame
-    a.boite(0.6, 4.7, 15.6, 17.1, 1.4, 'os')
-    a.boite(3.75, 6.35, 14.55, 16.05, 1.36, 'os', 45)
-    a.boite(5.0, 6.5, 11.0, 14.9, 1.4, 'os')
-    a.boite(4.75, 6.1, 8.7, 11.6, 1.3, 'os', 22.5)
-    a.boite(4.0, 5.05, 7.3, 9.4, 1.1, 'os', 45)
+    # garde courte (choix du proprietaire) : les crochets s'arretent aux barreaux, sans remonter le long de la lame
+    a.boite(0.6, 3.7, 15.7, 17.0, 1.3, 'os')
+    a.boite(2.95, 5.2, 14.75, 15.95, 1.26, 'os', 45)
+    a.boite(4.0, 5.2, 12.9, 15.0, 1.3, 'os')
+    a.boite(3.75, 4.75, 11.4, 13.4, 1.15, 'os', 22.5)
     # les dents des ornements du heaume, de plus en plus courtes
-    for k in range(4):
-        a.boite(6.2, 8.3 - 0.4 * k, 10.9 + 1.1 * k, 11.45 + 1.1 * k, 0.75, 'sable', 22.5, (6.2, 11.2 + 1.1 * k))
+    for k in range(3):
+        a.boite(4.95, 6.4 - 0.35 * k, 12.9 + 0.95 * k, 13.35 + 0.95 * k, 0.7, 'sable', 22.5, (4.95, 13.1 + 0.95 * k))
     a.losange(16.4, 2.3, 2.1, 'sable')
     a.losange(16.4, 1.4, 2.6, 'emeraude')
     # poignee annelee, pommeau d'os et d'emeraude
@@ -242,25 +244,48 @@ def planche(sortie):
     L, H, T = 860, 330, 64
     out = Image.new('RGB', (2 * L + 10, T + 4 * (H + 46) + 130), (18, 16, 24))
     d = ImageDraw.Draw(out)
-    d.text((16, 12), "Armes d'oricron : à toi de choisir (rien n'est mis en jeu)", fill=(255, 220, 160), font=A.police(32))
+    d.text((16, 12), "Armes d'oricron, validées", fill=(255, 220, 160), font=A.police(32))
     y = T
     for item, nom, f in (('lame_oricron', 'Épée', epee), ('lanceoricron', 'Lance', lance)):
-        q, im = A.modele_json('item/' + item)
+        q, im = A.modele_json('item/' + item + '_ancien')
         elements, tex = f().construire()
         print(nom, len(elements), 'boites')
-        for titre, qq, ii in ((nom + ' : ton modèle, celui qui est en jeu', q, im), (nom + ' : nouvelle proposition', quads(elements), [tex])):
+        for titre, qq, ii in ((nom + ' : ton ancien modèle', q, im), (nom + ' : nouveau modèle', quads(elements), [tex])):
             d.text((16, y + 8), titre, fill=(205, 196, 218), font=A.police(25))
             for k, (yaw, pit) in enumerate([(0, 0), (32, 34)]):
                 out.paste(A.render(coucher(qq), ii, (L, H), yaw, pit, bg=A.fond_clair(L, H))[0], (k * (L + 10), y + 42))
             y += H + 46
-    for k, li in enumerate(["Gardé : la queue d'hirondelle, l'âme sable, l'émeraude, les trois barreaux, les crochets d'os, le Y de la lance, tes couleurs.",
+    for k, li in enumerate(["Gardé : la queue d'hirondelle, l'âme sable, l'émeraude, les trois barreaux, les crochets d'os (garde courte), le Y de la lance, tes couleurs.",
                             "Nouveau : le tranchant clair, la gorge gravée, les dents de l'ornement du heaume sur la garde, la crinière blanche et noire",
                             'sur la lance, et une émeraude au pommeau.']):
         d.text((16, y + 12 + k * 34), li, fill=(205, 196, 218), font=A.police(23))
     out.save(os.path.join(sortie, 'oricron_armes.png'))
 
 
+def ecrire(chemin, d, serre=False):
+    with open(os.path.join(A.ASSETS, 'models', chemin), 'w', encoding='utf-8') as f:
+        json.dump(d, f, ensure_ascii=False, **({'separators': (',', ':')} if serre else {'indent': 2}))
+        f.write('\n')
+
+
+def poser():
+    """Ecrit les deux armes dans le mod. La tenue en main reste celle des anciens modeles (lance un peu plus longue)."""
+    for item, custom, tex, f in (('lame_oricron', 'lame_oricron', 'texture_lame_oricron', epee), ('lanceoricron', 'lance_oricron', 'texture_lance_oricrons', lance)):
+        elements, img = f().construire()
+        tenue = A.charger_json('custom/' + custom + '_ancien')['display']
+        for v in tenue.values():
+            if v.get('scale') == [1.5, 1.9, 1.3]:
+                v['scale'] = [1.5, 1.9, 1.5]
+        ecrire('custom/' + custom + '.json', {'credit': 'outils/oricron_armures/armes.py', 'parent': 'block/block', 'texture_size': [TAILLE, TAILLE],
+                                              'textures': {'0': 'lemopemodv2:blocks/' + tex}, 'elements': elements, 'display': tenue}, serre=True)
+        Image.fromarray(img).save(os.path.join(A.ASSETS, 'textures/blocks', tex + '.png'))
+        ecrire('item/' + item + '.json', {'parent': 'lemopemodv2:custom/' + custom, 'textures': {k: 'lemopemodv2:blocks/' + tex for k in ('0', 'particle')},
+                                          'overrides': [{'predicate': {'custom_model_data': 1}, 'model': 'lemopemodv2:item/' + item + '_ancien'}]})
+
+
 if __name__ == '__main__':
-    s = sys.argv[1] if len(sys.argv) > 1 else '/tmp/oricron_armures'
-    os.makedirs(s, exist_ok=True)
-    planche(s)
+    if len(sys.argv) > 1:
+        os.makedirs(sys.argv[1], exist_ok=True)
+        planche(sys.argv[1])
+    else:
+        poser()
