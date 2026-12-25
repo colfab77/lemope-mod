@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "RFM",
+    " A "
+  ],
+  "key": {
+    "A": [
+      {
+        "item": "lemopemodv2:avalvivantjaune"
+      },
+      {
+        "item": "lemopemodv2:avalvivantbleu"
+      },
+      {
+        "item": "lemopemodv2:avalvivantviolet"
+      },
+      {
+        "item": "lemopemodv2:avalvivantrouge"
+      },
+      {
+        "item": "lemopemodv2:avalvivantblanche"
+      },
+      {
+        "item": "lemopemodv2:avalvivantnoir"
+      }
+    ],
+    "R": {
+      "item": "lemopemodv2:racinedetigedor"
+    },
+    "F": {
+      "item": "lemopemodv2:fleuredelotus"
+    },
+    "M": {
+      "item": "lemopemodv2:miel_sanctuaire"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:coeur_lotus",
+    "count": 1
+  }
+}

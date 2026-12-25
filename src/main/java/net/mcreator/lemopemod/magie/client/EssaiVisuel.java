@@ -63,6 +63,14 @@ public final class EssaiVisuel {
 			log("essai visuel des dragons");
 			return;
 		}
+		if ("serpents".equals(liste)) {
+			// les grands serpents montes : selle, place du cavalier, pouvoirs et capacites
+			MinecraftForge.EVENT_BUS.register(EssaiSerpents.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des serpents montes");
+			return;
+		}
 		if ("attaques".equals(liste)) {
 			// un mob de chaque famille frappe : l'animation d'attaque se voit-elle ?
 			MinecraftForge.EVENT_BUS.register(EssaiAttaques.class);
@@ -225,6 +233,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel des armes du sanctuaire");
+			return;
+		}
+		if ("samourai".equals(liste)) {
+			// la tenue du samourai des tortues : modele, abri du lotus et jardins
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSamourai.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du samourai des tortues");
 			return;
 		}
 		if ("necro".equals(liste)) {

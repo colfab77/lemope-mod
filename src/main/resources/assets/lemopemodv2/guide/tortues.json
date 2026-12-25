@@ -151,6 +151,58 @@
       ]
     },
     {
+      "titre": "Le samouraï des tortues",
+      "texte": [
+        "Une tenue de cuivre et de lotus, pour traverser la Valse Macabre à pied.",
+        "",
+        "§2Le cimier veille§r : il se ferme quand un mort est proche, même derrière un mur."
+      ],
+      "objets": [
+        "samourai_tortue_helmet",
+        "samourai_tortue_chestplate",
+        "samourai_tortue_leggings",
+        "samourai_tortue_boots",
+        "ecaille_cuivre",
+        "coeur_lotus"
+      ]
+    },
+    {
+      "titre": "L'abri du lotus",
+      "texte": [
+        "Tenue complète, un ennemi proche : reste accroupi sans bouger. Le lotus se referme 5 secondes et renvoie les flèches.",
+        "",
+        "Relève-toi : un jardin fleurit 20 secondes. Les morts n'y entrent pas. Les boss, si.",
+        "",
+        "Repos : 90 secondes."
+      ]
+    },
+    {
+      "titre": "Les jardins avalvivants",
+      "texte": [
+        "Un avalvivant en main gauche ou dans la barre change le jardin (1 fleur) :",
+        "§eJaune§r : il soigne. §9Bleu§r : grand bond.",
+        "§5Violet§r : racines. §cRouge§r : il brûle.",
+        "§7Blanc§r : les morts brillent. §8Noir§r : un mort tué tout près se bat pour toi."
+      ],
+      "objets": [
+        "avalvivantjaune",
+        "avalvivantbleu",
+        "avalvivantviolet",
+        "avalvivantrouge",
+        "avalvivantblanche",
+        "avalvivantnoir"
+      ]
+    },
+    {
+      "titre": "Écaille de cuivre",
+      "craft": "ecaille_cuivre"
+    },
+    {
+      "titre": "Cœur de lotus",
+      "craft": "coeur_lotus",
+      "apres": "N'importe quels avalvivants. La Reine en vend aussi, au rang Allié."
+    },
+    {
       "titre": "Le tambour",
       "craft": "tambourtortue",
       "apres": "Clic droit : la carapace s'ouvre. Joue avec la souris ou les touches G S D F H J K."

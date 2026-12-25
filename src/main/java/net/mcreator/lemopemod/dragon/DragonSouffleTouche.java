@@ -53,7 +53,8 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	public void onKeyInput(InputEvent.KeyInputEvent event) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && capacite != null
-				&& event.getKey() == capacite.getKey().getKeyCode() && mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire) {
+				&& event.getKey() == capacite.getKey().getKeyCode() && (mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire
+						|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.serpent.GrandSerpentEntity)) {
 			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(4));
 			return;
 		}
@@ -66,6 +67,7 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 		if (mc.currentScreen == null && mc.player != null && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == touche.getKey().getKeyCode()) {
 			if (mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture
 					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire
+					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.serpent.GrandSerpentEntity
 					|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.panda.TigreFeu)
 				Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(1));
 			else if (mc.player.getRidingEntity() != null && PapillonPouvoirs.espece(mc.player.getRidingEntity()) != null)
@@ -78,7 +80,8 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 	public void onClick(InputEvent.ClickInputEvent event) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || !(mc.player.getRidingEntity() instanceof DragonroyalmontureEntity.Monture
-				|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire))
+				|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire
+				|| mc.player.getRidingEntity() instanceof net.mcreator.lemopemod.serpent.GrandSerpentEntity))
 			return;
 		if (event.isAttack()) {
 			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Souffle(0));
@@ -118,6 +121,18 @@ public class DragonSouffleTouche extends Lemopemodv2ModElements.ModElement {
 					net.mcreator.lemopemod.legendes.Dragonnet petit = p == null ? null : net.mcreator.lemopemod.legendes.Dragonnet.surEpauleDe(p);
 					if (petit != null)
 						petit.descendre();
+					return;
+				}
+				if (p != null && p.getRidingEntity() instanceof net.mcreator.lemopemod.serpent.GrandSerpentEntity) {
+					net.mcreator.lemopemod.serpent.GrandSerpentEntity g = (net.mcreator.lemopemod.serpent.GrandSerpentEntity) p.getRidingEntity();
+					if (g.isOwner(p)) {
+						if (m.type == 0)
+							g.mordreMonte();
+						else if (m.type == 1)
+							g.pouvoirMonte();
+						else if (m.type == 4)
+							g.capaciteMonte(p);
+					}
 					return;
 				}
 				if (p != null && p.getRidingEntity() instanceof net.mcreator.lemopemod.legendes.DragonLegendaire) {

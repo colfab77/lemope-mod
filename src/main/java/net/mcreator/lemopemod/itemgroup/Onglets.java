@@ -52,7 +52,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"brochettedesaumon soupeortie soupedepicenlie saladesalade saladedeplantain saladepicenlie caffetdepicenlie noixdecocoboisson", //
 			"medicamentalamenthe essencedeplantain potiondefleurdelune potiondefleursdeloublie", //
 			// equipement et monnaie
-			"daguetortue griffes_igrogne aiguillon_beezdardar dard_beezdardar croc_igrogne aile_reine_papillon batonpapillon batonpapillonnier armurepapillon_* sacochepapillon chapeau*_helmet casque_laine_verdoyante_helmet tenue_laine_*", //
+			"daguetortue ecaille_cuivre coeur_lotus samourai_tortue_* griffes_igrogne aiguillon_beezdardar dard_beezdardar croc_igrogne aile_reine_papillon batonpapillon batonpapillonnier armurepapillon_* sacochepapillon chapeau*_helmet casque_laine_verdoyante_helmet tenue_laine_*", //
 			"piecetortue piecedelareinetortue");
 	/** La Valse Macabre : squelettes, sangtere, Sombreos et necromancie. */
 	public static final Onglet VALSE = new Onglet("lemope_valse", "tetededragonsquelettique", //

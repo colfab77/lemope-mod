@@ -59,7 +59,11 @@ import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.ModifiableAttributeInstance;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.item.Item;
+import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.merchant.villager.AbstractVillagerEntity;
+import net.minecraft.block.material.Material;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ActionResultType;
@@ -67,6 +71,7 @@ import net.minecraft.entity.AgeableEntity;
 
 import net.mcreator.lemopemod.legendes.OeufsDragons;
 import net.mcreator.lemopemod.legendes.DragonPattes;
+import net.mcreator.lemopemod.dragon.DragonTouches;
 
 import javax.annotation.Nullable;
 
@@ -78,6 +83,7 @@ import java.util.EnumSet;
  * Morsure au contact, et un pouvoir par espece (voir {@link #pouvoir}). Seul le basilic attaque a vue ;
  * les autres previennent (posture de menace) puis attaquent si on reste trop pres ou si on les frappe.
  * Vaincu, un sauvage laisse son oeuf : le petit qui en sort est apprivoise, grandit et defend son maitre.
+ * Adulte et selle, son maitre le monte : voir {@link Monture}.
  */
 public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 	private static final DataParameter<Integer> VARIANTE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.VARINT);
@@ -88,6 +94,9 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 	private static final DataParameter<Integer> AGE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.VARINT);
 	/** Rester sur place (ordre du maitre). */
 	private static final DataParameter<Boolean> RESTE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.BOOLEAN);
+	private static final DataParameter<Boolean> SELLE = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.BOOLEAN);
+	/** Capacite de monture en cours, voir {@link Monture}. */
+	private static final DataParameter<Integer> ETAT = EntityDataManager.createKey(GrandSerpentEntity.class, DataSerializers.VARINT);
 	/** Age adulte, en ticks (20 minutes ; la viande accelere). */
 	private static final int ADULTE = 24000;
 	private static final UUID CROISSANCE = UUID.fromString("5d0f0c52-7c0b-4e0e-9f0e-3a4a3c1d7b11");
@@ -100,6 +109,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 	private static final RedstoneParticleData ROUGE = new RedstoneParticleData(0.9F, 0.12F, 0.15F, 1.6F);
 
 	public final Espece espece;
+	final Monture monture = new Monture(this);
 	private final AnimationFactory factory = new AnimationFactory(this);
 	private int tempsAttaque;
 	private int reposMorsure;
@@ -154,6 +164,8 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		this.dataManager.register(MENACE, false);
 		this.dataManager.register(AGE, ADULTE);
 		this.dataManager.register(RESTE, false);
+		this.dataManager.register(SELLE, false);
+		this.dataManager.register(ETAT, 0);
 	}
 
 	// ------------------------------------------------------------------ compagnon : age, ordres, soins
@@ -189,13 +201,15 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 
 	@Override
 	public EntitySize getSize(Pose pose) {
+		if (this.getEtat() == Monture.PLONGE)
+			return EntitySize.fixed(0.9F, 0.9F);
 		return super.getSize(pose).scale(this.taille());
 	}
 
 	@Override
 	public void notifyDataManagerChange(DataParameter<?> cle) {
 		super.notifyDataManagerChange(cle);
-		if (AGE.equals(cle))
+		if (AGE.equals(cle) || ETAT.equals(cle))
 			this.recalculateSize();
 	}
 
@@ -203,7 +217,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		return this.dataManager.get(RESTE);
 	}
 
-	private static void dire(PlayerEntity j, String texte) {
+	static void dire(PlayerEntity j, String texte) {
 		j.sendStatusMessage(new StringTextComponent(texte), true);
 	}
 
@@ -232,6 +246,36 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 			}
 			return ActionResultType.func_233537_a_(this.world.isRemote);
 		}
+		if (s.getItem() == Items.SADDLE && !estSelle()) {
+			if (!this.world.isRemote) {
+				if (getAge() < ADULTE)
+					dire(joueur, "Trop petit pour une selle : il faut qu'il soit adulte (" + getAge() * 100 / ADULTE + " %).");
+				else {
+					if (!joueur.abilities.isCreativeMode)
+						s.shrink(1);
+					this.dataManager.set(SELLE, true);
+					this.playSound(SoundEvents.ENTITY_HORSE_SADDLE, 1.0F, 0.7F);
+					dire(joueur, "Ton serpent est sellé. Main vide : tu montes. Accroupi, main vide : il attend ou te suit.");
+				}
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
+		}
+		if (s.getItem() == Items.SHEARS && estSelle() && joueur.isSneaking()) {
+			if (!this.world.isRemote) {
+				this.dataManager.set(SELLE, false);
+				this.removePassengers();
+				this.entityDropItem(Items.SADDLE);
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
+		}
+		if (s.isEmpty() && main == Hand.MAIN_HAND && estSelle() && !joueur.isSneaking()) {
+			if (!this.world.isRemote && !this.isBeingRidden()) {
+				joueur.rotationYaw = this.rotationYaw;
+				this.dataManager.set(RESTE, false);
+				joueur.startRiding(this);
+			}
+			return ActionResultType.func_233537_a_(this.world.isRemote);
+		}
 		if (s.isEmpty() && main == Hand.MAIN_HAND) {
 			if (!this.world.isRemote) {
 				this.dataManager.set(RESTE, !reste());
@@ -245,8 +289,8 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 	}
 
 	/** Il epargne son maitre et ses autres betes. */
-	private boolean ami(LivingEntity c) {
-		return this.isTamed() && (this.isOwner(c) || c instanceof TameableEntity && ((TameableEntity) c).isTamed() && this.getOwnerId() != null
+	boolean ami(LivingEntity c) {
+		return this.isTamed() && (this.isOwner(c) || this.isPassenger(c) || c instanceof TameableEntity && ((TameableEntity) c).isTamed() && this.getOwnerId() != null
 				&& this.getOwnerId().equals(((TameableEntity) c).getOwnerId()));
 	}
 
@@ -258,6 +302,8 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 	@Override
 	public boolean attackEntityFrom(DamageSource source, float degats) {
 		Entity e = source.getTrueSource();
+		if (source != DamageSource.OUT_OF_WORLD && (this.getEtat() == Monture.PLONGE || this.getEtat() == Monture.MUE))
+			return false;
 		if (source == DamageSource.IN_WALL || e instanceof LivingEntity && ami((LivingEntity) e))
 			return false;
 		return super.attackEntityFrom(source, degats);
@@ -305,6 +351,8 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		nbt.putInt("Variante", this.getVariante());
 		nbt.putInt("AgeSerpent", this.getAge());
 		nbt.putBoolean("Reste", this.reste());
+		nbt.putBoolean("Selle", this.estSelle());
+		nbt.putBoolean("Mue", this.getEtat() == Monture.MUE);
 	}
 
 	@Override
@@ -313,6 +361,9 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		this.dataManager.set(VARIANTE, nbt.getInt("Variante"));
 		this.setAge(nbt.contains("AgeSerpent") ? nbt.getInt("AgeSerpent") : ADULTE);
 		this.dataManager.set(RESTE, nbt.getBoolean("Reste"));
+		this.dataManager.set(SELLE, nbt.getBoolean("Selle"));
+		if (nbt.getBoolean("Mue"))
+			this.setEtat(Monture.MUE);
 	}
 
 	// ------------------------------------------------------------------ vie de tous les jours
@@ -322,6 +373,13 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		super.livingTick();
 		if (this.world.isRemote() || this.getHealth() <= 0)
 			return;
+		this.monture.tick();
+		if (!this.isAlive() || this.getEtat() == Monture.MUE)
+			return;
+		if (this.isBeingRidden()) {
+			this.setAttackTarget(null);
+			this.fallDistance = 0;
+		}
 		if (this.reposMorsure > 0)
 			this.reposMorsure--;
 		if (this.reposPouvoir > 0)
@@ -381,10 +439,10 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		this.dataManager.set(ATTAQUE, attaque);
 		this.tempsAttaque = 0;
 		if (attaque == 1) {
-			this.reposMorsure = 30;
+			this.reposMorsure = this.isBeingRidden() ? 14 : 30;
 			this.playSound(SoundEvents.ENTITY_CAT_HISS, 1.4F, 0.6F);
 		} else {
-			this.reposPouvoir = 160 + this.rand.nextInt(80);
+			this.reposPouvoir = this.isBeingRidden() ? 120 : 160 + this.rand.nextInt(80);
 			this.playSound(this.espece == Espece.PLUMES ? SoundEvents.ENTITY_PHANTOM_AMBIENT : SoundEvents.ENTITY_RAVAGER_ROAR, 1.6F, 0.8F);
 		}
 	}
@@ -411,7 +469,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		return this.getDistance(c) - this.getWidth() / 2 - c.getWidth() / 2 < 3.2 + marge;
 	}
 
-	private void mordre(LivingEntity c) {
+	void mordre(LivingEntity c) {
 		if (!this.attackEntityAsMob(c))
 			return;
 		this.playSound(SoundEvents.ENTITY_EVOKER_FANGS_ATTACK, 1.2F, 0.8F);
@@ -432,7 +490,9 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 	}
 
 	/** Position de la gueule. */
-	private Vector3d bouche() {
+	Vector3d bouche() {
+		if (this.isBeingRidden())
+			return this.getPositionVec().add(Vector3d.fromPitchYaw(0, this.renderYawOffset).scale(this.espece.selleDevant + 2.6)).add(0, this.espece.selleHaut - 0.3, 0);
 		Vector3d avant = Vector3d.fromPitchYaw(0, this.renderYawOffset);
 		return this.getPositionVec().add(avant.scale(this.espece.boucheDevant * this.taille())).add(0, this.espece.boucheHaut * this.taille(), 0);
 	}
@@ -445,7 +505,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		switch (this.espece) {
 			case SONNETTE :
 				this.souffle(sw, t, 13, SABLE, ParticleTypes.FLAME, c -> {
-					if (c.attackEntityFrom(DamageSource.causeMobDamage(this), 5)) {
+					if (c.attackEntityFrom(DamageSource.causeMobDamage(this), degatsPouvoir(5))) {
 						c.setFire(3);
 						c.addPotionEffect(new EffectInstance(Effects.BLINDNESS, 60, 0));
 					}
@@ -453,7 +513,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 				break;
 			case PLUMES :
 				this.souffle(sw, t, 15, JADE, ParticleTypes.CLOUD, c -> {
-					if (c.attackEntityFrom(DamageSource.causeMobDamage(this), 5)) {
+					if (c.attackEntityFrom(DamageSource.causeMobDamage(this), degatsPouvoir(5))) {
 						Vector3d d = c.getPositionVec().subtract(this.getPositionVec()).normalize();
 						c.setMotion(d.x * 1.1, 0.75, d.z * 1.1);
 						c.velocityChanged = true;
@@ -465,7 +525,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 				break;
 			case GLACE :
 				this.souffle(sw, t, 13, GIVRE, ParticleTypes.ITEM_SNOWBALL, c -> {
-					if (c.attackEntityFrom(DamageSource.causeMobDamage(this), 5))
+					if (c.attackEntityFrom(DamageSource.causeMobDamage(this), degatsPouvoir(5)))
 						c.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 100, 2));
 				});
 				break;
@@ -480,19 +540,33 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 	}
 
 	/** Cible legitime d'une attaque de zone : la cible du moment, ou un joueur non creatif. */
-	private boolean vise(LivingEntity c) {
+	boolean vise(LivingEntity c) {
 		if (c == this || !c.isAlive() || ami(c) || c instanceof GrandSerpentEntity && c != this.getAttackTarget())
 			return false;
 		if (c instanceof PlayerEntity && (((PlayerEntity) c).isCreative() || c.isSpectator()))
 			return false;
+		if (this.isBeingRidden())
+			return !(c instanceof PlayerEntity) && !(c instanceof AbstractVillagerEntity) && !(c instanceof TameableEntity && ((TameableEntity) c).isTamed());
 		return c == this.getAttackTarget() || (this.isTamed() ? c instanceof IMob : c instanceof PlayerEntity);
+	}
+
+	/** Pour les pouvoirs de zone du cavalier : seulement ce qui est hostile. */
+	boolean viseZone(LivingEntity c) {
+		return c != this && c.isAlive() && !ami(c) && !(c instanceof PlayerEntity) && !(c instanceof TameableEntity && ((TameableEntity) c).isTamed())
+				&& (c instanceof IMob || c instanceof MobEntity && ((MobEntity) c).getAttackTarget() != null);
+	}
+
+	/** Degats du pouvoir : plus forts quand le maitre le dirige. */
+	private float degatsPouvoir(float seul) {
+		return this.isBeingRidden() ? seul * 2.2F : seul;
 	}
 
 	/** Souffle en cone depuis la gueule, vers la cible ; touche toutes les demi-secondes. */
 	private void souffle(ServerWorld sw, int t, double portee, IParticleData a, IParticleData b, Touche touche) {
 		Vector3d o = this.bouche();
 		LivingEntity cible = this.getAttackTarget();
-		Vector3d dir = cible != null ? cible.getPositionVec().add(0, cible.getHeight() * 0.5, 0).subtract(o).normalize()
+		Entity cavalier = this.getControllingPassenger();
+		Vector3d dir = cavalier != null ? cavalier.getLookVec() : cible != null ? cible.getPositionVec().add(0, cible.getHeight() * 0.5, 0).subtract(o).normalize()
 				: Vector3d.fromPitchYaw(15, this.renderYawOffset);
 		for (double d = 0.5; d < portee; d += 0.9) {
 			Vector3d p = o.add(dir.scale(d));
@@ -520,17 +594,22 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		sw.spawnParticle(VENIN, o.x, o.y + 0.6, o.z, 8, 0.6, 0.3, 0.6, 0);
 		if (t % 10 != 4)
 			return;
+		Entity cavalier = this.getControllingPassenger();
 		for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, this.getBoundingBox().grow(18))) {
 			if (!this.vise(c) || !this.canEntityBeSeen(c))
 				continue;
 			Vector3d yeux = c.getEyePosition(1.0F);
-			if (c.getLook(1.0F).dotProduct(o.subtract(yeux).normalize()) < 0.6)
+			// monte, il suffit que le cavalier regarde la proie
+			if (cavalier != null ? cavalier.getLookVec().dotProduct(yeux.subtract(cavalier.getEyePosition(1.0F)).normalize()) < 0.9
+					: c.getLook(1.0F).dotProduct(o.subtract(yeux).normalize()) < 0.6)
 				continue;
 			for (double k = 0; k <= 1; k += 0.08) {
 				Vector3d p = o.add(yeux.subtract(o).scale(k));
 				sw.spawnParticle(VENIN, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0);
 			}
-			if (c.attackEntityFrom(DamageSource.causeMobDamage(this).setDamageBypassesArmor(), 4)) {
+			if (cavalier != null)
+				Monture.petrifier(this, c);
+			if (c.attackEntityFrom(DamageSource.causeMobDamage(this).setDamageBypassesArmor(), degatsPouvoir(4))) {
 				c.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 70, 4));
 				c.addPotionEffect(new EffectInstance(Effects.MINING_FATIGUE, 100, 2));
 				this.world.playSound(null, c.getPosition(), SoundEvents.BLOCK_STONE_PLACE, this.getSoundCategory(), 1.5F, 0.6F);
@@ -551,9 +630,9 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		AxisAlignedBB zone = this.getBoundingBox().grow(r + 1, 2, r + 1);
 		for (LivingEntity c : this.world.getEntitiesWithinAABB(LivingEntity.class, zone)) {
 			double d = this.getDistance(c);
-			if (!this.vise(c) || d > r + 1 || d < r - 2.5)
+			if (!(this.isBeingRidden() ? this.viseZone(c) : this.vise(c)) || d > r + 1 || d < r - 2.5)
 				continue;
-			if (c.attackEntityFrom(DamageSource.causeMobDamage(this), 9)) {
+			if (c.attackEntityFrom(DamageSource.causeMobDamage(this), degatsPouvoir(9))) {
 				Vector3d v = c.getPositionVec().subtract(this.getPositionVec()).normalize();
 				c.setMotion(v.x * 0.9, 0.45, v.z * 0.9);
 				c.velocityChanged = true;
@@ -575,7 +654,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		@Override
 		public boolean shouldExecute() {
 			LivingEntity c = s.getAttackTarget();
-			return c != null && c.isAlive() && s.canAttack(c);
+			return !s.isBeingRidden() && c != null && c.isAlive() && s.canAttack(c);
 		}
 
 		@Override
@@ -622,7 +701,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		}
 
 		private boolean plusLoinQue(double d) {
-			LivingEntity m = s.isTamed() && !s.reste() && s.getAttackTarget() == null ? s.getOwner() : null;
+			LivingEntity m = s.isTamed() && !s.isBeingRidden() && !s.reste() && s.getAttackTarget() == null ? s.getOwner() : null;
 			return m != null && m.isAlive() && !m.isSpectator() && m.world == s.world && s.getDistance(m) > d;
 		}
 
@@ -669,8 +748,158 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		}
 	}
 
+	// ------------------------------------------------------------------ chevaucher
+
+	public boolean estSelle() {
+		return this.dataManager.get(SELLE);
+	}
+
+	/** Capacite en cours (0 = aucune), voir {@link Monture}. */
+	public int getEtat() {
+		return this.dataManager.get(ETAT);
+	}
+
+	void setEtat(int etat) {
+		this.dataManager.set(ETAT, etat);
+	}
+
+	/** Sous le sable, a-t-il la place de reprendre toute sa taille ? */
+	boolean aLaPlace() {
+		EntitySize t = super.getSize(Pose.STANDING).scale(this.taille());
+		double r = t.width / 2 - 0.05;
+		return this.world.hasNoCollisions(this, new AxisAlignedBB(this.getPosX() - r, this.getPosY() + 0.6, this.getPosZ() - r, this.getPosX() + r,
+				this.getPosY() + t.height, this.getPosZ() + r));
+	}
+
+	/** Clic gauche du cavalier. */
+	public void mordreMonte() {
+		if (this.getEtat() == Monture.PLONGE || this.getEtat() == Monture.PIQUE || this.reposMorsure > 0 || this.getAttaque() != 0)
+			return;
+		this.lancer(1);
+		this.monture.mordre();
+	}
+
+	/** Clic droit ou R du cavalier : le pouvoir de son espece, vers l'endroit qu'il regarde. */
+	public void pouvoirMonte() {
+		if (this.getEtat() == Monture.PLONGE || this.getEtat() == Monture.PIQUE || this.reposPouvoir > 0 || this.getAttaque() != 0)
+			return;
+		this.lancer(2);
+	}
+
+	/** Touche V du cavalier. */
+	public void capaciteMonte(PlayerEntity cavalier) {
+		this.monture.capacite(cavalier);
+	}
+
+	@Override
+	@Nullable
+	public Entity getControllingPassenger() {
+		return this.getPassengers().isEmpty() ? null : this.getPassengers().get(0);
+	}
+
+	@Override
+	public boolean canBeSteered() {
+		Entity e = this.getControllingPassenger();
+		return e instanceof PlayerEntity && this.isOwner((LivingEntity) e);
+	}
+
+	@Override
+	public boolean canBePushed() {
+		return !this.isBeingRidden() && this.getEtat() != Monture.MUE && super.canBePushed();
+	}
+
+	/** Sous le sable, la vue du cavalier passe au ras du sol. */
+	@Override
+	public double getMountedYOffset() {
+		return this.getEtat() == Monture.PLONGE ? -0.5 : this.espece.selleHaut * this.taille();
+	}
+
+	@Override
+	public void updatePassenger(Entity passager) {
+		if (!this.isPassenger(passager))
+			return;
+		double d = this.getEtat() == Monture.PLONGE ? 0 : this.espece.selleDevant * this.taille();
+		float a = this.renderYawOffset * ((float) Math.PI / 180F);
+		// la selle depasse la boite du serpent : devant un mur, le cavalier recule au lieu d'entrer dans la pierre
+		double y = this.getPosY() + this.getMountedYOffset() + passager.getYOffset();
+		double r = passager.getWidth() / 2, h = passager.getHeight();
+		while (d > 0) {
+			double x = this.getPosX() - MathHelper.sin(a) * d, z = this.getPosZ() + MathHelper.cos(a) * d;
+			if (this.world.hasNoCollisions(passager, new AxisAlignedBB(x - r, y + 0.1, z - r, x + r, y + h, z + r)))
+				break;
+			d -= 0.4;
+		}
+		d = Math.max(0, d);
+		passager.setPosition(this.getPosX() - MathHelper.sin(a) * d, this.getPosY() + this.getMountedYOffset() + passager.getYOffset(), this.getPosZ() + MathHelper.cos(a) * d);
+	}
+
+	@Override
+	protected void dropInventory() {
+		super.dropInventory();
+		if (this.estSelle())
+			this.entityDropItem(Items.SADDLE);
+	}
+
+	/** Chacun a son terrain : le sable pour le crotale, la neige et la glace pour les serpents du froid. */
+	private double allure() {
+		if (this.getEtat() == Monture.PLONGE)
+			return 1.9;
+		Material m = this.world.getBlockState(new BlockPos(this.getPosX(), this.getPosY() - 0.2, this.getPosZ())).getMaterial();
+		boolean froid = m == Material.SNOW_BLOCK || m == Material.SNOW || m == Material.ICE || m == Material.PACKED_ICE;
+		if (this.espece == Espece.SONNETTE && m == Material.SAND || (this.espece == Espece.GLACE || this.espece == Espece.COLLERETTE) && froid)
+			return 1.6;
+		return 1.1;
+	}
+
+	/** Dirige par le cavalier, dont le jeu calcule le mouvement. */
+	private void travelMonte(Vector3d mouvement) {
+		LivingEntity j = (LivingEntity) this.getControllingPassenger();
+		this.rotationYaw = j.rotationYaw;
+		this.prevRotationYaw = this.rotationYaw;
+		this.rotationPitch = j.rotationPitch * 0.5F;
+		this.setRotation(this.rotationYaw, this.rotationPitch);
+		this.renderYawOffset = this.rotationYaw;
+		this.rotationYawHead = this.rotationYaw;
+		if (!this.canPassengerSteer()) {
+			this.setMotion(Vector3d.ZERO);
+			this.func_233629_a_(this, false);
+			return;
+		}
+		float avant = j.moveForward < 0 ? j.moveForward * 0.4F : j.moveForward, cote = j.moveStrafing * 0.5F;
+		boolean monter = this.world.isRemote && DragonTouches.monter(), descendre = this.world.isRemote && DragonTouches.descendre();
+		this.fallDistance = 0;
+		if (this.espece.vole) {
+			Vector3d m = this.getMotion(), l = j.getLookVec();
+			if (this.getEtat() == Monture.PIQUE)
+				this.setMotion(l.x * 0.7, Math.max(-2.4, m.y - 0.35), l.z * 0.7);
+			else {
+				double v = 0.95, vy = monter ? 0.6 : descendre ? -0.7 : avant > 0 ? l.y * v * avant : 0;
+				float a = this.rotationYaw * ((float) Math.PI / 180F);
+				double fx = -MathHelper.sin(a), fz = MathHelper.cos(a);
+				this.setMotion(m.x * 0.7 + (fx * avant + fz * cote) * v * 0.3, m.y * 0.5 + vy * 0.5, m.z * 0.7 + (fz * avant - fx * cote) * v * 0.3);
+			}
+			this.move(MoverType.SELF, this.getMotion());
+			this.func_233629_a_(this, false);
+			return;
+		}
+		if (monter && this.onGround && this.getEtat() != Monture.PLONGE) {
+			Vector3d m = this.getMotion();
+			this.setMotion(m.x, 0.72, m.z);
+			this.isAirBorne = true;
+		}
+		this.setAIMoveSpeed((float) (this.getAttributeValue(Attributes.MOVEMENT_SPEED) * this.allure()));
+		super.travel(new Vector3d(cote, mouvement.y, avant));
+		// le basilic grimpe aux parois
+		if (this.espece == Espece.BASILIC && this.collidedHorizontally && avant > 0)
+			this.setMotion(this.getMotion().x, 0.38, this.getMotion().z);
+	}
+
 	@Override
 	public void travel(Vector3d mouvement) {
+		if (this.isAlive() && this.getHealth() > 0 && this.canBeSteered()) {
+			this.travelMonte(mouvement);
+			return;
+		}
 		if (!this.espece.vole || this.getHealth() <= 0) {
 			super.travel(mouvement);
 			return;
@@ -684,7 +913,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 
 	@Override
 	public boolean onLivingFall(float distance, float multiplicateur) {
-		return !this.espece.vole && super.onLivingFall(distance, multiplicateur);
+		return !this.espece.vole && !this.isTamed() && super.onLivingFall(distance, multiplicateur);
 	}
 
 	/** Vol tranquille : de point en point, 9 a 20 blocs au-dessus du sol. */
@@ -700,7 +929,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 
 		@Override
 		public boolean shouldExecute() {
-			return s.getAttackTarget() == null;
+			return s.getAttackTarget() == null && !s.isBeingRidden();
 		}
 
 		@Override
@@ -810,6 +1039,14 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 		return PlayState.CONTINUE;
 	}
 
+	/** Monte : le cou s'avance et ne bouge plus, pour que le cavalier reste sur la selle. */
+	private <E extends IAnimatable> PlayState cavalier(AnimationEvent<E> event) {
+		if (!this.isBeingRidden() || this.getHealth() <= 0)
+			return PlayState.STOP;
+		event.getController().setAnimation(new AnimationBuilder().addAnimation("monte", EDefaultLoopTypes.LOOP));
+		return PlayState.CONTINUE;
+	}
+
 	private <E extends IAnimatable> PlayState attaque(AnimationEvent<E> event) {
 		int a = this.getAttaque();
 		if (a == 0 || this.getHealth() <= 0) {
@@ -822,6 +1059,8 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 
 	@Override
 	public void registerControllers(AnimationData data) {
+		// « special » passe avant tous les autres controleurs : voir OrdreAnimations
+		data.addAnimationController(new AnimationController<>(this, "special", 4, this::cavalier));
 		data.addAnimationController(new AnimationController<>(this, "mouvement", 8, this::mouvement));
 		data.addAnimationController(new AnimationController<>(this, net.mcreator.lemopemod.outils.OrdreAnimations.ATTAQUE, 3, this::attaque));
 	}

@@ -40,7 +40,7 @@ LIVRES = ('livre', 'livre_cuisine', 'livre_guilde', 'bestiaire')
 # creatures sans fiche dans le bestiaire, expres : objets, sorts, vehicules, essais, ou deja dans le Guide
 SANS_FICHE = set('''aetheria maitresse_guilde veloria cadopet char_a_voile char_pirate noel_traineau traineau_guerre grenouille_harpon oeuf_dragon oeufpapillon
 sort_elementaire sort_necromancie sortdezonededegatsnecromancien sortgenerateurdesqueletteultraagressifnecromancien sortmaledictionnecromancien
-zoneemprisonementnecromancien squelettepacifie tortuepets totem_fermier'''.split())
+zoneemprisonementnecromancien squelettepacifie tortuepets totem_fermier lotus_abri'''.split())
 fiches = set()
 erreurs = 0
 # un fichier de chapitre oublie dans la liste ne se voit pas en jeu

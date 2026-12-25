@@ -2683,6 +2683,20 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
 
+## Monter les grands serpents (25 décembre)
+
+- **Un serpent né de son œuf se monte une fois adulte** : selle, puis clic main vide. On est assis sur sa nuque. Les sauvages restent des gardiens.
+  Accroupi, main vide : il attend ou te suit. Cisailles accroupi : on reprend la selle.
+- **Commandes** : clic gauche, morsure ; clic droit ou R, son pouvoir là où on regarde ; V, sa capacité, une par serpent :
+  - **À sonnette** : il plonge sous le sable ou la terre avec toi. Rien ne vous voit ni ne vous touche, vous passez dans un trou d'un bloc, puis il
+    surgit et projette les ennemis en l'air. Très rapide sur le sable.
+  - **À plumes** : il vole. V : il pique du ciel comme la foudre ; plus il tombe de haut, plus le choc est fort.
+  - **Basilic** : il grimpe aux parois. Son regard change une proie en pierre, sa morsure la brise (dégâts triples). V : il laisse sa mue, qui
+    attire les ennemis puis éclate en venin ; il se soigne et vous perdez vos mauvais effets.
+  - **Des glaces** : il gèle l'eau et la lave sous lui. V : une route de givre qui monte ou descend dans le vide, là où tu regardes.
+  - **À collerette** : il gèle aussi l'eau et la lave. V : un blizzard tourne autour de lui et renvoie les projectiles à leur tireur.
+- Les pouvoirs de zone épargnent les animaux tranquilles et les peuples paisibles.
+
 ## Insectarium (25 décembre)
 
 - **Nouveau bloc, l'insectarium** (5 verres, une fleur, 3 planches) : la maison vitrée des papillons, vers à soie et lucioles. On les voit derrière la
@@ -2767,3 +2781,16 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Prince de lune, veilleur de nuit** : éclaire comme une torche la nuit et sous un toit, et les monstres n'apparaissent plus autour de son poste. Ses coups ralentissent.
 - **Infante de corail, jardinière** : les cultures poussent deux fois plus vite, la terre reste humide et ne se tasse plus sous les pas. Elle frappe à 18 au lieu de 12.
 - **Le pouvoir grandit avec eux** : rien pour une pousse, puis 4, 8 et 12 blocs.
+
+## Le samouraï des tortues (25 décembre)
+
+- **Nouvelle tenue de cuivre et de lotus**, silhouette choisie par le propriétaire. Protection un peu au-dessus du fer, réparée avec des écailles de cuivre.
+- **Deux pièces à préparer** : l'écaille de cuivre (4 lingots de cuivre, 1 pièce tortue) et le cœur de lotus (1 lotus, 2 avalvivants au choix,
+  1 racine de tige d'or, 1 miel du sanctuaire ; ou 2 pièces de la Reine chez elle, au rang Allié). Tenue complète : 15 écailles, 4 cœurs, 6 laines verdoyantes.
+- **La fleur qui veille** : le cimier du casque et un petit lotus près de la barre d'objets se ferment quand un mort est à moins de 16 blocs, même caché.
+- **L'abri du lotus** : accroupi une seconde sans bouger près d'un ennemi, un lotus géant se referme 5 secondes au plus. Rien ne blesse, les flèches
+  repartent vers le tireur, les monstres perdent la trace. Repos : 90 secondes. Avec un avalvivant en main gauche, il marche même sans ennemi.
+- **Le jardin** : en s'ouvrant, le lotus repousse les ennemis et fait fleurir le sol 20 secondes. Les morts n'y entrent pas, les boss si. Aucun bloc n'est changé.
+  Un avalvivant (main gauche ou barre d'objets) est dépensé pour changer le jardin : jaune soigne, bleu fait bondir, violet enracine, rouge brûle,
+  blanc fait briller les morts à travers les murs, noir relève pour 20 secondes les morts tués tout près (4 au plus).
+- Code : `tortue/Samourai.java`, `AbriLotus.java`, `LotusEntity.java` ; modèles et recettes : `outils/samourai/fabriquer.py` ; essai : `sorts=samourai`.
