@@ -2726,3 +2726,16 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Arc d'os du Géant** : arme en volume (le crâne du Géant, deux côtes, une corde de sang) qui se tend vraiment et montre sa flèche.
 - Les Griffes et l'Aiguillon épargnent les tortues. Code : `tortue/ArmesSanctuaire.java`, modèles : `outils/butins_sanctuaire/armes.py`, essai : `sorts=sanctuaire`.
 - **Pièces de l'Empereur** aussi sur le T-Rex, la Reine et le Dragon.
+
+## Le samouraï des tortues (25 décembre)
+
+- **Nouvelle tenue de cuivre et de lotus**, silhouette choisie par le propriétaire. Protection un peu au-dessus du fer, réparée avec des écailles de cuivre.
+- **Deux pièces à préparer** : l'écaille de cuivre (4 lingots de cuivre, 1 pièce tortue) et le cœur de lotus (1 lotus, 2 avalvivants au choix,
+  1 racine de tige d'or, 1 miel du sanctuaire ; ou 2 pièces de la Reine chez elle, au rang Allié). Tenue complète : 15 écailles, 4 cœurs, 6 laines verdoyantes.
+- **La fleur qui veille** : le cimier du casque et un petit lotus près de la barre d'objets se ferment quand un mort est à moins de 16 blocs, même caché.
+- **L'abri du lotus** : accroupi une seconde sans bouger près d'un ennemi, un lotus géant se referme 5 secondes au plus. Rien ne blesse, les flèches
+  repartent vers le tireur, les monstres perdent la trace. Repos : 90 secondes. Avec un avalvivant en main gauche, il marche même sans ennemi.
+- **Le jardin** : en s'ouvrant, le lotus repousse les ennemis et fait fleurir le sol 20 secondes. Les morts n'y entrent pas, les boss si. Aucun bloc n'est changé.
+  Un avalvivant (main gauche ou barre d'objets) est dépensé pour changer le jardin : jaune soigne, bleu fait bondir, violet enracine, rouge brûle,
+  blanc fait briller les morts à travers les murs, noir relève pour 20 secondes les morts tués tout près (4 au plus).
+- Code : `tortue/Samourai.java`, `AbriLotus.java`, `LotusEntity.java` ; modèles et recettes : `outils/samourai/fabriquer.py` ; essai : `sorts=samourai`.

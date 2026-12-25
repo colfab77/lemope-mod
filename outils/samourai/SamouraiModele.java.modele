@@ -1,0 +1,85 @@
+package net.mcreator.lemopemod.tortue.client;
+
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.inventory.EquipmentSlotType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.client.renderer.model.ModelRenderer;
+import net.minecraft.client.renderer.entity.model.EntityModel;
+import net.minecraft.client.renderer.entity.model.BipedModel;
+
+import com.mojang.blaze3d.vertex.IVertexBuilder;
+import com.mojang.blaze3d.matrix.MatrixStack;
+
+import java.util.Map;
+import java.util.EnumMap;
+
+/** Modele de la tenue du samourai des tortues. Ecrit par outils/samourai/fabriquer.py : ne pas retoucher a la main. */
+@OnlyIn(Dist.CLIENT)
+public class SamouraiModele extends EntityModel<Entity> {
+	private static final float[] CIMIER = {0F, -0.5F, 0.5F, -1F, 1F};
+	private static SamouraiModele modele;
+	private static final Map<EquipmentSlotType, BipedModel<LivingEntity>> PIECES = new EnumMap<>(EquipmentSlotType.class);
+
+	// CHAMPS
+	private final ModelRenderer vide;
+
+	private SamouraiModele() {
+		textureWidth = 256;
+		textureHeight = 128;
+		// BOITES
+		vide = new ModelRenderer(this);
+	}
+
+	/** Le modele d'une piece ; la pose du porteur y est recopiee par le jeu juste avant le dessin. */
+	public static BipedModel<LivingEntity> pour(EquipmentSlotType place, LivingEntity porteur) {
+		if (modele == null)
+			modele = new SamouraiModele();
+		if (place == EquipmentSlotType.HEAD)
+			modele.cimier(FleurQuiVeille.ouverture(porteur));
+		return PIECES.computeIfAbsent(place, modele::habiller);
+	}
+
+	private BipedModel<LivingEntity> habiller(EquipmentSlotType place) {
+		BipedModel<LivingEntity> b = new BipedModel<>(1);
+		b.bipedHeadwear = vide;
+		if (place == EquipmentSlotType.HEAD)
+			b.bipedHead = armorHead;
+		else if (place == EquipmentSlotType.CHEST) {
+			b.bipedBody = armorBody;
+			b.bipedRightArm = armorRightArm;
+			b.bipedLeftArm = armorLeftArm;
+		} else if (place == EquipmentSlotType.LEGS) {
+			b.bipedBody = armorBelt;
+			b.bipedRightLeg = armorRightLeg;
+			b.bipedLeftLeg = armorLeftLeg;
+		} else {
+			b.bipedRightLeg = armorRightBoot;
+			b.bipedLeftLeg = armorLeftBoot;
+		}
+		return b;
+	}
+
+	/** Les petales du casque : en eventail quand tout va bien, serres en bouton quand un mort approche. */
+	private void cimier(float ouvert) {
+		ModelRenderer[] petales = {cimier0, cimier1, cimier2, cimier3, cimier4};
+		for (int i = 0; i < petales.length; i++)
+			petales[i].rotateAngleZ = CIMIER[i] * (0.14F + 0.86F * ouvert);
+	}
+
+	@Override
+	public void render(MatrixStack ms, IVertexBuilder b, int lumiere, int voile, float r, float v, float bl, float a) {
+	}
+
+	@Override
+	public void setRotationAngles(Entity e, float f, float f1, float f2, float f3, float f4) {
+	}
+
+	private static void setRotationAngle(ModelRenderer m, float x, float y, float z) {
+		m.rotateAngleX = x;
+		m.rotateAngleY = y;
+		m.rotateAngleZ = z;
+	}
+}

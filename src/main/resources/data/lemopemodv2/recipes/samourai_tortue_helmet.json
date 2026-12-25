@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ECE",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "lemopemodv2:ecaille_cuivre"
+    },
+    "C": {
+      "item": "lemopemodv2:coeur_lotus"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:samourai_tortue_helmet",
+    "count": 1
+  }
+}
