@@ -31,7 +31,7 @@ public final class EssaiAttaques {
 	/** Nom et distance ; un « ! » devant : il se bat pour de vrai contre un golem. */
 	private static final String[] MOBS = {"apz:5", "arachnobulbe:5", "igrogne:6", "volf:5", "louplicorn:6", "grandyeti:8", "miniyeti:4", "pinguin:4", "toucan:4",
 			"vautour:5", "beezdardar:5", "papillongeantbleu:7", "elementairedefeu:7", "squeletteavecepee:5", "empereurdessquelettes:9", "trexsquelettique:9",
-			"rat_soldat:5", "fennec_pirate:5", "noel_garde:5", "vampire_mordred:5", "fenrir:8", "!basilic:9"};
+			"rat_soldat:5", "fennec_pirate:5", "noel_garde:5", "arkhangrad_mordred:5", "fenrir:8", "!basilic:9"};
 	private static final int DEBUT = 120, PAS = 80, COUP = 40;
 	private static final int[] INSTANTS = {38, 44, 47, 50, 54, 60}, COMBAT = {20, 30, 40, 50, 60, 70};
 	private static int tic = -1;

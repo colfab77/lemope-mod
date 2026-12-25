@@ -17,6 +17,8 @@ import net.minecraft.entity.EntityClassification;
 import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
+import java.util.function.Supplier;
+
 /**
  * La cour d'Arkhangrad (peuple des vampires) : les neuf nobles du roman de Brunelia.
  * Leurs montures volantes (Nocturn, le Chuchoteur des Ombres, Sombrevol) sont avec les dragons legendaires (legendes/).
@@ -35,7 +37,8 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 	public static final EntityType<VampireNoble.Vladislav> vladislav = type("vampire_vladislav", VampireNoble.Vladislav::new, 0.6F, 2.05F);
 	public static final EntityType<VampireNoble.Varlock> varlock = type("vampire_varlock", VampireNoble.Varlock::new, 0.7F, 2.0F);
 
-	// la nouvelle cour (planche v6 : plus grande, robes et capes refaites, nouveaux pouvoirs), a cote de l'ancienne pour comparer
+	// la cour d'Arkhangrad (planche v6 : grande, robes et capes refaites, nouveaux pouvoirs) ; les types vampire_* ci-dessus sont l'ancienne
+	// cour, gardee seulement pour les mondes ou elle vit deja
 	public static final EntityType<VampireNoble.Neuf> sanguina2 = neuf("arkhangrad_sanguina", VampireNoble.SANGUINA, 0.8F, 2.9F);
 	public static final EntityType<VampireNoble.Neuf> maximilien2 = neuf("arkhangrad_maximilien", VampireNoble.MAXIMILIEN, 0.7F, 2.5F);
 	public static final EntityType<VampireNoble.Neuf> vermilia2 = neuf("arkhangrad_vermilia", VampireNoble.VERMILIA, 0.7F, 2.3F);
@@ -67,15 +70,16 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		onglet = Onglets.VAMPIRES;
-		ajouter(sanguina, "vampire_sanguina", 0x2A1E30, 0xC0182A);
-		ajouter(maximilien, "vampire_maximilien", 0x1E1E22, 0xC8CAD4);
-		ajouter(vermilia, "vampire_vermilia", 0x1A1820, 0x8C5CB0);
-		ajouter(lyssandra, "vampire_lyssandra", 0x96181E, 0xE2B854);
-		ajouter(ravena, "vampire_ravena", 0x1E1C20, 0xA01822);
-		ajouter(mordred, "vampire_mordred", 0x1A1820, 0x7A4EAA);
-		ajouter(lilispera, "vampire_lilispera", 0x1E1A20, 0xB0B0B8);
-		ajouter(vladislav, "vampire_vladislav", 0x1A1A1E, 0xE0141E);
-		ajouter(varlock, "vampire_varlock", 0x1E1E22, 0x781220);
+		// l'ancienne cour : plus d'oeufs dans le menu, et ceux qui vivent deja dans un monde deviennent les nouveaux (VampireNoble.convertir)
+		ancien(sanguina, () -> new SpawnEggItem(sanguina2, 0x3A1E50, 0xCCCCD8, new Item.Properties().group(null)).setRegistryName("vampire_sanguina_spawn_egg"));
+		ancien(maximilien, () -> new SpawnEggItem(maximilien2, 0x1E1E24, 0xD6B050, new Item.Properties().group(null)).setRegistryName("vampire_maximilien_spawn_egg"));
+		ancien(vermilia, () -> new SpawnEggItem(vermilia2, 0x1A1820, 0xE2E4EC, new Item.Properties().group(null)).setRegistryName("vampire_vermilia_spawn_egg"));
+		ancien(lyssandra, () -> new SpawnEggItem(lyssandra2, 0x9C1820, 0xE6BA56, new Item.Properties().group(null)).setRegistryName("vampire_lyssandra_spawn_egg"));
+		ancien(ravena, () -> new SpawnEggItem(ravena2, 0x1E1A28, 0xA01822, new Item.Properties().group(null)).setRegistryName("vampire_ravena_spawn_egg"));
+		ancien(mordred, () -> new SpawnEggItem(mordred2, 0x1C1A20, 0x5A3882, new Item.Properties().group(null)).setRegistryName("vampire_mordred_spawn_egg"));
+		ancien(lilispera, () -> new SpawnEggItem(lilispera2, 0x241C24, 0xC4C2CC, new Item.Properties().group(null)).setRegistryName("vampire_lilispera_spawn_egg"));
+		ancien(vladislav, () -> new SpawnEggItem(vladislav2, 0x161618, 0xBEC2CE, new Item.Properties().group(null)).setRegistryName("vampire_vladislav_spawn_egg"));
+		ancien(varlock, () -> new SpawnEggItem(varlock2, 0x2E2E38, 0xF02832, new Item.Properties().group(null)).setRegistryName("vampire_varlock_spawn_egg"));
 		ajouter(sanguina2, "arkhangrad_sanguina", 0x3A1E50, 0xCCCCD8);
 		ajouter(maximilien2, "arkhangrad_maximilien", 0x1E1E24, 0xD6B050);
 		ajouter(vermilia2, "arkhangrad_vermilia", 0x1A1820, 0xE2E4EC);
@@ -85,6 +89,35 @@ public class CourVampire extends Lemopemodv2ModElements.ModElement {
 		ajouter(lilispera2, "arkhangrad_lilispera", 0x241C24, 0xC4C2CC);
 		ajouter(vladislav2, "arkhangrad_vladislav", 0x161618, 0xBEC2CE);
 		ajouter(varlock2, "arkhangrad_varlock", 0x2E2E38, 0xF02832);
+	}
+
+	private void ancien(EntityType<?> t, Supplier<Item> oeuf) {
+		elements.entities.add(() -> t);
+		elements.items.add(oeuf);
+	}
+
+	/** Le noble d'Arkhangrad (nouvelle cour) qui remplace un ancien (indice dans VampireNoble.NOMS). */
+	static EntityType<VampireNoble.Neuf> nouveau(int q) {
+		switch (q) {
+			case VampireNoble.LILISPERA :
+				return lilispera2;
+			case VampireNoble.LYSSANDRA :
+				return lyssandra2;
+			case VampireNoble.VERMILIA :
+				return vermilia2;
+			case VampireNoble.SANGUINA :
+				return sanguina2;
+			case VampireNoble.MORDRED :
+				return mordred2;
+			case VampireNoble.RAVENA :
+				return ravena2;
+			case VampireNoble.VLADISLAV :
+				return vladislav2;
+			case VampireNoble.VARLOCK :
+				return varlock2;
+			default :
+				return maximilien2;
+		}
 	}
 
 	private void ajouter(EntityType<?> t, String nom, int c1, int c2) {

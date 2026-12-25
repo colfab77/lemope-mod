@@ -2682,3 +2682,8 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
+## Vampires (lot 5) : la nouvelle cour d'Arkhangrad remplace l'ancienne
+- Il ne reste que les nouveaux nobles d'Arkhangrad (grands, robes et capes refaites, nouveaux pouvoirs). « (nouvelle version) » disparaît de leur nom.
+- **Mondes existants** : un ancien noble déjà présent devient le nouveau dès qu'il est chargé, au même endroit, avec ses blessures et son nom.
+  Rien ne plante, et un ancien œuf gardé dans un coffre fait maintenant apparaître le nouveau noble.
+- Le bestiaire montre les nouveaux nobles et leurs nouveaux pouvoirs.
