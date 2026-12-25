@@ -2687,3 +2687,9 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Mondes existants** : un ancien noble déjà présent devient le nouveau dès qu'il est chargé, au même endroit, avec ses blessures et son nom.
   Rien ne plante, et un ancien œuf gardé dans un coffre fait maintenant apparaître le nouveau noble.
 - Le bestiaire montre les nouveaux nobles et leurs nouveaux pouvoirs.
+
+## Armure d'oricron 2 refaite (25 décembre)
+
+- **Nouveau modèle**, validé par le propriétaire et peint avec les couleurs de son ancien modèle (rouge brique, ardoise, taupe, émeraude, mauve) :
+  heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
+  Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
