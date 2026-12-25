@@ -16,7 +16,8 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 final class SceneArcanum {
 	static final float OUVERTURE = 5, RETOUR_HUD = 8.3F, DUREE = 9.2F;
 	private static final int AME = 0x6FF0DC;
-	private static final ResourceLocation COURONNE = Trait.image("couronne"), TROU = Trait.image("trou"), RUNES = Trait.image("runes"), TITRE = Trait.image("titre");
+	private static final ResourceLocation COURONNE = Trait.image("couronne"), TROU = Trait.image("trou"), RUNES = Trait.image("runes"), TITRE = Trait.image("titre"),
+			VOILE = Trait.image("voile");
 
 	private SceneArcanum() {
 	}
@@ -82,12 +83,14 @@ final class SceneArcanum {
 		// le titre se revele de gauche a droite
 		float fin = 1 - Trait.lisse(7.4F, 8.2F, t);
 		float w = Math.min(lw * 0.72F, 460), h = w / 8;
+		// un voile sombre, pour lire le titre par-dessus les runes et le paysage
+		Trait.image(ms, VOILE, cx - w * 0.62F, cy - h * 1.3F, w * 1.24F, h * 3.2F, 0, 0, 1, 1, 0xFFFFFF, Trait.lisse(2.2F, 3.4F, t) * fin);
 		int n = 64;
 		for (int i = 0; i < n; i++) {
 			float a = Trait.lisse(0, 0.5F, t - 2.4F - i * 0.014F);
 			Trait.image(ms, TITRE, cx - w / 2 + w * i / n, cy - h / 2 + (1 - a) * 3, w / n, h, i / (float) n, 0, (i + 1) / (float) n, 1, 0xFFFFFF, a * fin);
 		}
 		Trait.texte(ms, "Là où la mort garde ses secrets", cx, cy + h / 2 + 4, 1, 0xCFEFE8, Trait.lisse(3.5F, 4.2F, t) * fin);
-		Trait.texte(ms, "S'accroupir : passer", cx, lh - 14, 0.75F, 0x6A8A86, Trait.lisse(1, 1.6F, t) * (1 - Trait.lisse(4.4F, 4.9F, t)));
+		Trait.texte(ms, "S'accroupir : passer", lw - 52, lh - 14, 0.75F, 0x6A8A86, Trait.lisse(1, 1.6F, t) * (1 - Trait.lisse(4.4F, 4.9F, t)));
 	}
 }

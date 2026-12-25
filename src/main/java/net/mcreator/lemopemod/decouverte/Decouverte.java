@@ -88,7 +88,7 @@ public class Decouverte extends Lemopemodv2ModElements.ModElement {
 			return false;
 		d.putBoolean(MONDE, true);
 		// l'ecran est noir pendant 5 secondes : rien ne doit pouvoir le tuer
-		p.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 200, 4));
+		p.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 200, 4, false, false));
 		envoyer(p, ARCANUM, 0, 0);
 		return true;
 	}

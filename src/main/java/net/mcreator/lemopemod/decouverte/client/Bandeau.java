@@ -60,7 +60,7 @@ final class Bandeau {
 		Trait.image(ms, PLANCHE, CX - 25 - 100 * o, 15.5F, 100 * o, 11, u1, v0, u0, v1, l.vif, fin);
 		lettres(ms, l, t, fin);
 		Trait.texte(ms, l.phrase, CX, 65, 1, 0xE8E4EE, Trait.lisse(1.5F, 2.1F, t) * fin);
-		Trait.texte(ms, "Lieu découvert · " + n + " / " + Lieu.values().length, CX, 77, 0.75F, l.vif, Trait.lisse(2, 2.6F, t) * fin);
+		Trait.texte(ms, "Lieu découvert · " + n + " / " + Lieu.values().length, CX, 77, 0.75F, melange(l.vif, 0xFFFFFF, 0.55F), Trait.lisse(2, 2.6F, t) * fin);
 	}
 
 	/** Le titre, lettre par lettre : chacune monte a sa place, blanche, puis prend sa couleur. Un reflet passe ensuite. */

@@ -114,7 +114,7 @@ public final class PortailArcanum {
 						.setChunk(null).setIgnoreEntities(false), cible.rand);
 		}
 		d.putBoolean(T_SORTIR, true);
-		p.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 200, 4));
+		p.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 200, 4, false, false));
 		p.connection.sendPacket(new SChangeGameStatePacket(SChangeGameStatePacket.field_241768_e_, 0));
 		p.teleport(cible, dest.getX() + 0.5, dest.getY(), dest.getZ() + 0.5, p.rotationYaw, p.rotationPitch);
 		p.connection.sendPacket(new SPlayerAbilitiesPacket(p.abilities));
