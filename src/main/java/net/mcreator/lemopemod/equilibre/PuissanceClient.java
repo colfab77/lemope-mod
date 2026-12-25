@@ -22,6 +22,8 @@ public final class PuissanceClient {
 			Etape e = Etape.values()[Math.min((int) n, Etape.values().length) - 1];
 			event.getToolTip().add(new StringTextComponent("§7Puissance " + e.rang() + " : tient contre §f" + e.nom));
 		}
+		if (pile.getItem().getRegistryName() != null && pile.getItem().getRegistryName().getPath().startsWith("givrelithearmure_armor"))
+			event.getToolTip().add(new StringTextComponent("§bArmure complète : force et résistance du yéti, 3 cœurs, jamais ralenti"));
 		if (Clairvoyance.protege(pile))
 			event.getToolTip().add(new StringTextComponent("§bClairvoyance : ni cécité, ni nausée"));
 	}
