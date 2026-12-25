@@ -132,7 +132,7 @@ public abstract class AbominoAdulte extends TameableEntity {
 	// ------------------------------------------------------------------ elevage
 	@Override
 	public boolean isBreedingItem(ItemStack s) {
-		return s.getItem() == FleuredegivreBlock.block.asItem();
+		return s.getItem() == FleuredegivreBlock.block.asItem() || net.mcreator.lemopemod.agriculture.Nourriture.aime("abominotouffe", s);
 	}
 
 	@Override

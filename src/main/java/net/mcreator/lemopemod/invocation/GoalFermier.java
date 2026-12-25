@@ -48,6 +48,7 @@ import net.mcreator.lemopemod.agriculture.PlanteBlock;
 import net.mcreator.lemopemod.agriculture.Stats;
 import net.mcreator.lemopemod.agriculture.OutilsItems;
 import net.mcreator.lemopemod.agriculture.GraineItem;
+import net.mcreator.lemopemod.agriculture.Espece;
 import net.mcreator.lemopemod.agriculture.Agriculture;
 
 import javax.annotation.Nullable;
@@ -463,9 +464,9 @@ public class GoalFermier extends Goal {
 				String voulue = base(plan);
 				// la meilleure graine de l'espece voulue (qualites), pour que le champ s'ameliore tout seul
 				ItemStack graine = plan.isEmpty() ? trouver(sac, GoalFermier::estGraine) : meilleure(sac, voulue);
-				if (graine == null || surTuteurVoulu(plan) && !(graine.getItem() instanceof GraineItem))
+				if (graine == null || surTuteurVoulu(plan) && Espece.parGraine(graine.getItem()) == null)
 					break;
-				if (graine.getItem() instanceof GraineItem) {
+				if (Espece.parGraine(graine.getItem()) != null) {
 					if (!GraineItem.planter(w, p, Direction.UP, graine)) // garde les qualités de la graine
 						break;
 				} else {

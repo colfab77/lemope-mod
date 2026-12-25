@@ -124,7 +124,8 @@ def buche():
     for typ in range(7):
         for age in range(3):
             m = 'buche_culture' if typ == 0 or age == 0 else 'buche_culture_%s_%d' % (ORDRE[typ - 1], age)
-            v['age=%d,type=%d' % (age, typ)] = {'model': 'lemopemodv2:block/' + m}
+            v['age=%d,axis=x,type=%d' % (age, typ)] = {'model': 'lemopemodv2:block/' + m}
+            v['age=%d,axis=z,type=%d' % (age, typ)] = {'model': 'lemopemodv2:block/' + m, 'y': 90}
     w(os.path.join(A, 'blockstates/buche_culture.json'), {'variants': v})
     w(os.path.join(A, 'models/item/buche_culture.json'), {'parent': 'lemopemodv2:block/buche_culture_cepe_2'})
 
@@ -326,6 +327,7 @@ def recettes():
     sf('sucre_betterave', ['betterave_sucriere', 'betterave_sucriere'], 'minecraft:sugar', 4)  # 1 seule = des graines
     sf('beurre_creme', ['creme'], 'beurre')
     sf('buche_culture', ['#minecraft:logs', 'fumier'], 'buche_culture')
+    sf('fumier', ['minecraft:rotten_flesh', 'minecraft:rotten_flesh', 'minecraft:wheat', 'minecraft:dirt'], 'fumier', 2)
     af('sechoir', ['SSS', 'P P'], {'S': 'minecraft:stick', 'P': '#minecraft:planks'}, 'sechoir')
     for c in ORDRE[:6]:
         etiquette(c.replace('champignon_', '') + '_tous', [c, c + '_seche'])

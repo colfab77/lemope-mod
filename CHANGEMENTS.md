@@ -2576,7 +2576,7 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 - **Clé d'Arcanum** : elle remplace le lingot de cuivre pour ouvrir le portail. 3 blocs de cuivre, 4 lingots d'étain, 1 bloc de fer et 1 bloc d'os.
   Clic droit sur n'importe quel bloc du cadre d'ortie ; un message dit ce qui manque. Elle ne s'use pas. Les portails déjà ouverts restent ouverts.
-- **Corde de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
+- **Grappin de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
 - **Poseur de torches** (ortie + cuivre + torche) : en marche dans le sac, il éclaire tout seul sous terre. Il range jusqu'à 512 torches.
 - **Lits de laine verdoyante et d'Abominotouffe** : les seuls où dormir en Arcanum Mortem. Les lits ordinaires n'y servent plus à rien.
 - **Ancien alambic automatique** : il distille tout seul sur un feu, 10 secondes par objet, avec une barre d'avancement. Plus de bouton. Les
@@ -2598,6 +2598,26 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 ## Crash du maïs (25 décembre)
 - Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
+
+## Agriculture, animaux et ruches (25 décembre)
+
+- **Toutes les graines vont sur le tuteur** : blé, carotte, patate, betterave, salade, menthe, ortie, riz, mandragore, gingembre, chèvrefeuille,
+  pissenlit, fleurs de lune et d'étoile, plante du dragon. Elles gagnent des qualités, se croisent et se cueillent au clic droit.
+  Une graine de Minecraft semée à plat reste une culture normale.
+- **Graines toujours rendues** : une plante mûre du mod rend au moins 1 graine (parfois 2) et sa récolte. Avant, la salade et la menthe pouvaient n'en
+  rendre aucune. Une graine du mod ne remplace plus le bloc posé au-dessus de la terre.
+- **Temps de pousse remis au même niveau** : environ 14 minutes du semis à la récolte sur terre humide. Avec des qualités : de 15 à 8 minutes ;
+  hybrides 19, rares 26. Fleurs de lune et d'étoile : la nuit seulement.
+- **Mandragore** : un cri toutes les 5 secondes, de plus en plus fort. Sans protection, dégâts après 10 secondes (jamais mortels). Un casque de cuir ou
+  de laine verdoyante protège.
+- **Bûche de culture** : elle se couche dans le sens où on la pose. **Fumier** : nouveau craft (2 chairs putréfiées, blé, terre).
+- **Animaux** : poules, vaches, moutons, cochons, lapins, chevaux, abeilles et yacks mangent les plantes du mod, les suivent et font des petits avec.
+- **Élevage du mouton verdoyant** : salade, menthe, avoine, blé ou pissenlit. Deux adultes nourris font un petit.
+- **Pissenlit** : nouveaux dessins (rosette, fleur jaune, boule de graines), graine enfin visible. Le premier stade pousse, et la fleur ne s'arrache plus
+  toute seule quand un bloc bouge à côté.
+- **Cocotier** : textures nettes, tronc penché sans trou, bien posé au sol. La hache abat l'arbre entier, noix comprises. Poudre d'os sur la pousse.
+- **Ruches** : dans 5 blocs, elles font aussi pousser les plantes du mod et les fruits des vergers, et aident les tuteurs croisés.
+  Nouveau **pollen de ruche** : clic droit sur une plante à qualités, une qualité peut monter.
 
 ## Rappeler les seigneurs des morts (25 décembre)
 
@@ -2631,3 +2651,27 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 ## Loups à corne sauvages : la nuit seulement (25 décembre)
 - Ils n'attaquent plus les joueurs que la nuit ; au lever du jour, la meute abandonne la chasse. Frappés, ils se défendent à toute heure.
 - Pas de changement pour ceux montés par un kobold sauvage, ni pour la meute appelée par Fenrir.
+
+## Le cactus gardien (25 décembre)
+- **Bouture de piquant** : le chamane en offre une, une seule fois, à 25 d'amitié. Les suivantes se troquent contre 4 diamants (l'échange poudre d'os contre cactus laisse sa place).
+- **Plantée** sur un sol, elle devient un cactus gardien. Il grandit en un jour de jeu, ou plus vite avec de l'eau (12 fioles ou 4 seaux).
+- **Il garde** 12 blocs autour de lui : monstres ordinaires, et créatures du mod qui attaquent un joueur. Il laisse les creepers, les peuples paisibles et les invocations.
+- **Adulte** : 120 PV, une fleur de saguaro toutes les 10 minutes (3 au plus sur lui), à cueillir d'un clic droit.
+- **Cisailles** : il redevient une bouture qui garde sa taille. S'il meurt, il laisse une bouture neuve.
+
+## L'oricron, matériau légendaire de fin de jeu (25 décembre)
+
+- **Menu créatif** : les armes et les armures d'oricron quittent l'onglet du Désert et rejoignent « Minerais », avec leur minerai et leur lingot.
+- **Butin des boss** : les boss des neiges ne lâchent plus d'oricron, mais du mithril. Seuls les boss des déserts et les plus grandes légendes en lâchent.
+- **Armure d'oricron** : elle compte maintenant comme une armure de la dernière étape, donc elle protège un peu mieux contre les plus grands boss.
+- **Guide** : la page Oricron le présente comme le matériau de la fin du jeu.
+
+## Premières musiques du propriétaire (25 décembre)
+
+- **Six biomes ont leur musique** : Sanctuaire Verdoyant, Valse Macabre, Dunes Sans Fin, Désert de Braises Blanches, Froidhiver, Montblizard.
+  Un morceau joue, puis 1 à 3 minutes de silence (au lieu de 10 à 20). Passer une frontière ne coupe pas le morceau en cours.
+- **Reine des squelettes** (combat et disque) et **Papillon géant** : nouvelles musiques.
+- **Grand Yéti** : sa musique existait mais n'était jamais déclarée, donc on n'entendait rien. Corrigé.
+- La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
+- Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
+- Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.

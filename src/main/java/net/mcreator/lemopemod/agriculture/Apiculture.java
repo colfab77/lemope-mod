@@ -72,6 +72,7 @@ public class Apiculture extends Lemopemodv2ModElements.ModElement {
 		for (String[] r : RAYONS)
 			elements.items.add(() -> new Item(p()).setRegistryName(r[0]));
 		elements.items.add(() -> new Item(p()).setRegistryName("cire_abeille"));
+		elements.items.add(() -> new PollenItem(p()));
 		elements.items.add(() -> new Item(p()).setRegistryName("ecaille_papillon"));
 		elements.items.add(() -> new Item(p()).setRegistryName("cocon_soie"));
 		elements.items.add(() -> new Item(p()).setRegistryName("poussiere_luciole"));
