@@ -201,6 +201,49 @@ public final class EssaiCultures {
 		});
 		a(445, () -> cmds(vide(-3, 100, 2, 3, 102, 7, "minecraft:air")));
 		fin += 450;
+		// insectariums : papillons, vers a soie, lucioles (la nuit), un vide, et un papillon laisse dans une ruche
+		a(0, () -> cmds(vide(-4, 100, 5, 4, 100, 7, "minecraft:poppy"), vide(-4, 101, 6, 4, 102, 6, "minecraft:oak_leaves[persistent=true]"),
+				vide(-2, 100, 3, 2, 100, 3, "minecraft:oak_planks"), "setblock -2 101 3 lemopemodv2:insectarium[facing=north]",
+				"setblock -1 101 3 lemopemodv2:insectarium[facing=north]", "setblock 0 101 3 lemopemodv2:insectarium[facing=north]",
+				"setblock 1 101 3 lemopemodv2:insectarium[facing=north]", "setblock 2 101 3 lemopemodv2:ruche_herboriste", "tp @a 0.5 100.2 0.7 0 5"));
+		serveur(10, (p, w) -> {
+			String[] qui = {"papillon", "ver_soie", "luciole", null, "papillon"};
+			for (int i = 0; i < 5; i++) {
+				net.mcreator.lemopemod.agriculture.Insecte e = qui[i] == null ? null : net.mcreator.lemopemod.agriculture.Insecte.parId(qui[i]);
+				net.mcreator.lemopemod.agriculture.RucheTE t = (net.mcreator.lemopemod.agriculture.RucheTE) w.getTileEntity(new BlockPos(i - 2, 101, 3));
+				if (e == null)
+					continue;
+				t.inv.setStackInSlot(0, net.mcreator.lemopemod.agriculture.InsecteItem.creer(net.mcreator.lemopemod.agriculture.Apiculture.reine, e));
+				t.inv.setStackInSlot(1, net.mcreator.lemopemod.agriculture.InsecteItem.creer(net.mcreator.lemopemod.agriculture.Apiculture.male, e));
+			}
+		});
+		for (int k = 0; k < 6; k++)
+			serveur(60 + k * 20, (p, w) -> {
+				for (int i = 0; i < 5; i++)
+					((net.mcreator.lemopemod.agriculture.RucheTE) w.getTileEntity(new BlockPos(i - 2, 101, 3))).progres = 600;
+			});
+		photo(70, "insectariums");
+		a(100, () -> cmds("time set 18000"));
+		photo(170, "insectariums_nuit");
+		serveur(200, (p, w) -> {
+			for (int i = 0; i < 5; i++) {
+				net.mcreator.lemopemod.agriculture.RucheTE t = (net.mcreator.lemopemod.agriculture.RucheTE) w.getTileEntity(new BlockPos(i - 2, 101, 3));
+				StringBuilder l = new StringBuilder();
+				for (int j = 0; j < t.inv.getSlots(); j++)
+					if (!t.inv.getStackInSlot(j).isEmpty())
+						l.append(t.inv.getStackInSlot(j).getItem().getRegistryName().getPath()).append(" x").append(t.inv.getStackInSlot(j).getCount()).append(", ");
+				EssaiVisuel.log("maison " + w.getBlockState(new BlockPos(i - 2, 101, 3)) + " : "
+						+ net.mcreator.lemopemod.agriculture.RucheTE.Etat.values()[t.etat] + " ; " + l);
+			}
+			net.mcreator.lemopemod.ui.LemopeMenu.open(p, new net.minecraft.util.text.StringTextComponent("Insectarium"), new BlockPos(-2, 101, 3),
+					net.mcreator.lemopemod.agriculture.Apiculture.RucheMenu::new);
+		});
+		photo(230, "insectarium_fenetre");
+		a(240, () -> {
+			Minecraft.getInstance().player.closeScreen();
+			cmds("time set 6000", vide(-4, 100, 3, 4, 102, 7, "minecraft:air"));
+		});
+		fin += 250;
 		// cocotiers : quatre pousses, puis on coupe le pied du premier
 		a(0, () -> cmds("kill @e[type=!player]", "gamemode creative @a", "tp @a 0.5 102 -12.5 0 -5"));
 		serveur(10, (p, w) -> {

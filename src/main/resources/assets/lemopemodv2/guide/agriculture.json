@@ -260,6 +260,11 @@
       "craft": "ruche_herboriste"
     },
     {
+      "titre": "L'insectarium",
+      "texte": "La maison vitrée des papillons, vers à soie et lucioles. Une femelle, un mâle. Sans souci de pluie.",
+      "craft": "insectarium"
+    },
+    {
       "titre": "Ruches et potager",
       "texte": [
         "Dans 5 blocs, la ruche fait pousser cultures et vergers, et aide les tuteurs croisés.",
@@ -283,7 +288,7 @@
       "texte": [
         "Prés, forêt, neiges, désert, jungle, marais, sanctuaire verdoyant, Nether...",
         "",
-        "Bourdon, papillon, ver à soie, luciole aussi."
+        "Papillons, vers à soie et lucioles : dans un insectarium."
       ]
     },
     {

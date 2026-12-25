@@ -49,7 +49,7 @@ import java.util.List;
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Potager extends Lemopemodv2ModElements.ModElement {
-	public static Block terreau, terreauLaboure, ruche, chaudron, alambic;
+	public static Block terreau, terreauLaboure, ruche, insectarium, chaudron, alambic;
 	public static TileEntityType<ChaudronBlock.TE> chaudronTE;
 	public static TileEntityType<AlambicHerboristeBlock.TE> alambicTE;
 	public static TileEntityType<RucheTE> rucheTE;
@@ -82,10 +82,12 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 		elements.blocks.add(() -> terreau = new TerreauBlock());
 		elements.blocks.add(() -> terreauLaboure = new TerreauLaboureBlock());
 		elements.blocks.add(() -> ruche = new RucheBlock());
+		elements.blocks.add(() -> insectarium = new InsectariumBlock());
 		elements.blocks.add(() -> chaudron = new ChaudronBlock());
 		elements.blocks.add(() -> alambic = new AlambicHerboristeBlock());
 		elements.items.add(() -> nom(new BlockItem(terreau, p()), "terreau"));
 		elements.items.add(() -> nom(new BlockItem(ruche, p()), "ruche_herboriste"));
+		elements.items.add(() -> nom(new BlockItem(insectarium, p()), "insectarium"));
 		elements.items.add(() -> nom(new BlockItem(chaudron, p()), "chaudron_herboriste"));
 		elements.items.add(() -> nom(new BlockItem(alambic, p()), "alambic_herboriste"));
 		// --- outils
@@ -169,7 +171,7 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 			alambicTE = TileEntityType.Builder.create(AlambicHerboristeBlock.TE::new, alambic).build(null);
 			alambicTE.setRegistryName("alambic_herboriste");
 			event.getRegistry().register(alambicTE);
-			rucheTE = TileEntityType.Builder.create(RucheTE::new, ruche).build(null);
+			rucheTE = TileEntityType.Builder.create(RucheTE::new, ruche, insectarium).build(null);
 			rucheTE.setRegistryName("ruche_herboriste");
 			event.getRegistry().register(rucheTE);
 		}
@@ -178,6 +180,7 @@ public class Potager extends Lemopemodv2ModElements.ModElement {
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void clientLoad(FMLClientSetupEvent event) {
+		RenderTypeLookup.setRenderLayer(insectarium, RenderType.getCutout());
 		RenderTypeLookup.setRenderLayer(alambic, RenderType.getCutout());
 		RenderTypeLookup.setRenderLayer(chaudron, RenderType.getCutout());
 	}

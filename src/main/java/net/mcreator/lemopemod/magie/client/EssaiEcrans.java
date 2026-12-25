@@ -287,6 +287,7 @@ public final class EssaiEcrans {
 		bloc("alambic_cuivre");
 		bloc("alambic_herboriste");
 		bloc("ruche_herboriste");
+		bloc("insectarium");
 		bloc("fumoir");
 		bloc("atelier_cuisine");
 		bloc("enclume_runique");

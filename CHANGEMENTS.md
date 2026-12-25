@@ -2682,3 +2682,10 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
+
+## Insectarium (25 décembre)
+
+- **Nouveau bloc, l'insectarium** (5 verres, une fleur, 3 planches) : la maison vitrée des papillons, vers à soie et lucioles. On les voit derrière la
+  vitre, les lucioles éclairent, et la pluie ne les gêne pas.
+- **La ruche est réservée aux abeilles et aux bourdons.** Un papillon, un ver à soie ou une luciole déjà dans une ruche s'arrête de travailler mais n'est
+  pas perdu : la fenêtre dit de le changer de maison.
