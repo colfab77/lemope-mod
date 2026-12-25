@@ -11,7 +11,7 @@ import net.mcreator.lemopemod.ui.client.LemopeScreen;
 import net.mcreator.lemopemod.stockage.Stockage;
 import net.mcreator.lemopemod.stockage.Coffre;
 
-/** Fenetre des coffres du mod, avec le bouton « Trier ». */
+/** Fenetre des coffres du mod, avec le tri au clic molette. */
 @OnlyIn(Dist.CLIENT)
 public class CoffreScreen extends LemopeScreen<Stockage.CoffreMenu> {
 	public CoffreScreen(Stockage.CoffreMenu menu, PlayerInventory inv, ITextComponent title) {

@@ -8,6 +8,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.client.gui.screen.Screen;
 
+import net.mcreator.lemopemod.confort.client.EcranBoutons;
+
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 /**
@@ -31,12 +33,16 @@ public class EcranHud extends Screen {
 	protected void init() {
 		HudPlace.charger();
 		int cx = width / 2;
-		addButton(new LemopeButton(cx - 102, 34, 100, 16, "Tout remettre", LemopeButton.Style.DANGER, Theme.ALCHIMIE, b -> {
+		addButton(new LemopeButton(cx - 50, 34, 100, 16, "Tout remettre", LemopeButton.Style.DANGER, Theme.ALCHIMIE, b -> {
 			for (HudPlace.Element e : HudPlace.TOUS)
 				e.reinitialiser();
 			HudPlace.sauver();
 		}));
-		addButton(new LemopeButton(cx + 2, 34, 100, 16, "Terminé", LemopeButton.Style.PRINCIPAL, Theme.ALCHIMIE, b -> closeScreen()));
+		addButton(new LemopeButton(cx - 153, 34, 100, 16, "Boutons des coffres", LemopeButton.Style.SECONDAIRE, Theme.ALCHIMIE, b -> {
+			HudPlace.sauver();
+			minecraft.displayGuiScreen(new EcranBoutons(this));
+		}));
+		addButton(new LemopeButton(cx + 53, 34, 100, 16, "Terminé", LemopeButton.Style.PRINCIPAL, Theme.ALCHIMIE, b -> closeScreen()));
 	}
 
 	@Override

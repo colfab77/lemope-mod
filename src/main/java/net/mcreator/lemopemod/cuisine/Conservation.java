@@ -26,7 +26,7 @@ import java.util.ArrayList;
  * Ne bougent pas : aliments fumes, seches, rations, miels, boissons, et ce qui est range dans le garde-manger.
  * La date est arrondie par tranches de 3 jours pour que les aliments du meme moment s'empilent. Tous les aliments rassis portent
  * la meme date ({@link #PERDU}), et ce qu'on ramasse est date tout de suite : un aliment prend donc au plus trois sortes de piles,
- * et le bouton « Trier » reunit les piles fraiches quand cela libere une case.
+ * et le tri reunit les piles fraiches quand cela libere une case.
  */
 public class Conservation {
 	public static final String DATE = "lemope_date";
