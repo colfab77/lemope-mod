@@ -2537,3 +2537,6 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Aliments** : tous les rassis d'une même sorte s'empilent ensemble (avant, chaque ancienne date gardait sa pile), et ce qu'on ramasse rejoint
   tout de suite la pile du même moment. « Trier » réunit aussi les piles fraîches si cela libère une case : elles prennent alors la date de la plus
   ancienne (3 jours de moins au pire).
+
+## Crash du maïs (25 décembre)
+- Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
