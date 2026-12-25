@@ -2814,3 +2814,9 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Il n'apparaissait que dans le noir, comme un monstre : on pouvait ne jamais le croiser. Il apparaît maintenant de jour, sur l'herbe du Sanctuaire
   Verdoyant, trois au plus dans le même coin.
 - En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.
+
+## Le samouraï des tortues protège mieux (25 décembre)
+
+- **Protection du diamant** (20 points, robustesse 3 par pièce) au lieu d'un peu plus que le fer.
+- **Tenue complète** : régénération permanente (environ un cœur toutes les 5 secondes), un point de faim rendu toutes les 5 secondes,
+  et les coups des morts-vivants réduits de 20 %. Réglages dans `tortue/AbriLotus.java`.
