@@ -1,6 +1,7 @@
 package net.mcreator.lemopemod.tortue.client;
 
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
@@ -192,6 +193,13 @@ public final class EssaiSanctuaire {
 		photo("17_arc_lache");
 		a(20, () -> Minecraft.getInstance().displayGuiScreen(new InventoryScreen(Minecraft.getInstance().player)));
 		photo("11_inventaire");
+	}
+
+	@SubscribeEvent
+	public static void blessure(LivingDamageEvent e) {
+		if (e.getEntityLiving() instanceof ServerPlayerEntity)
+			EssaiVisuel.log("BLESSURE " + e.getSource().getDamageType() + " " + e.getAmount() + " chute " + e.getEntityLiving().fallDistance + " vie "
+					+ e.getEntityLiving().getHealth() + " " + e.getEntityLiving().getPersistentData());
 	}
 
 	@SubscribeEvent

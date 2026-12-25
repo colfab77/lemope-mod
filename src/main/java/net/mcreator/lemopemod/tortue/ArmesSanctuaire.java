@@ -154,13 +154,19 @@ public final class ArmesSanctuaire {
 		if (e.phase != TickEvent.Phase.END || j.world.isRemote || !j.getPersistentData().contains(BOND))
 			return;
 		long age = j.world.getGameTime() - j.getPersistentData().getLong(BOND);
-		if (age < 0 || age > 200 || (j.isOnGround() || j.isInWater()) && (age > 20 || j.getPersistentData().getBoolean(EN_L_AIR))) {
+		// avec du reseau lent, le joueur decolle un peu apres le clic ; au retour, la chute reste amortie quelques instants
+		int air = j.getPersistentData().getInt(EN_L_AIR);
+		if (!j.isOnGround() && !j.isInWater())
+			j.getPersistentData().putInt(EN_L_AIR, 5);
+		else if (air > 1)
+			j.getPersistentData().putInt(EN_L_AIR, air - 1);
+		else if (age > 20 || air == 1)
+			age = -1;
+		if (age < 0 || age > 200) {
 			j.getPersistentData().remove(BOND);
 			j.getPersistentData().remove(EN_L_AIR);
 			return;
 		}
-		if (!j.isOnGround())
-			j.getPersistentData().putBoolean(EN_L_AIR, true); // avec du reseau lent, le joueur decolle un peu apres le clic
 		if (age > 30 || !(j.getHeldItemMainhand().getItem() instanceof Griffes || j.getHeldItemOffhand().getItem() instanceof Griffes))
 			return;
 		for (LivingEntity x : j.world.getEntitiesWithinAABB(LivingEntity.class, j.getBoundingBox().grow(0.9), x -> ennemi(j, x))) {
