@@ -135,12 +135,6 @@ public class BatonnecromancienLorsqueVousCliquezAvecLeBoutonDroitDeLaSourisSurUn
 						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
 								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 			}
-			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien == 17
-					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien >= 300) {
-				LivresorttransmutationlorsshiftclicProcedure
-						.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("world", world), new AbstractMap.SimpleEntry<>("entity", entity))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-			}
 		} else {
 			if (Lemopemodv2ModVariables.pv(entity).spawn_necomancien2 == 1
 					&& Lemopemodv2ModVariables.pv(entity).mana_necromancien > 145) {

@@ -39,6 +39,48 @@
       ]
     },
     {
+      "titre": "La Fleur de la mort",
+      "texte": [
+        "Entoure-la de 8 blocs : elle les noircit un par un.",
+        "",
+        "Un mob qui meurt tout près la nourrit, et laisse parfois du sang."
+      ],
+      "craft": "fleursdelamort"
+    },
+    {
+      "titre": "Ce qu'elle noircit",
+      "butin": [
+        {
+          "objet": "blackstone",
+          "texte": "Pierre"
+        },
+        {
+          "objet": "blackcobblestone",
+          "texte": "Pierre taillée"
+        },
+        {
+          "objet": "blackstonebricks",
+          "texte": "Briques de pierre"
+        },
+        {
+          "objet": "blackdeathlog",
+          "texte": "Bûches"
+        },
+        {
+          "objet": "blackdeathwood_planks",
+          "texte": "Planches"
+        },
+        {
+          "objet": "minecraft:soul_sand",
+          "texte": "Sable"
+        },
+        {
+          "objet": "minecraft:soul_soil",
+          "texte": "Terre"
+        }
+      ]
+    },
+    {
       "titre": "Os sanctifié",
       "texte": "Un os gorgé de sang. Cuit au four, il donne la Cendre d'os.",
       "craft": "ossanctifier",
@@ -48,7 +90,7 @@
     },
     {
       "titre": "Pierre de Sombreos",
-      "texte": "Pierre + cendre d'os. Sert pour bâtir, pour l'autel et les pièces.",
+      "texte": "8 pierres autour d'une cendre d'os. Sert pour bâtir, pour l'autel et les pièces.",
       "craft": "blackstone",
       "ancres": [
         "blackcobblestone",
@@ -57,7 +99,7 @@
     },
     {
       "titre": "Bois mort noir",
-      "texte": "Une bûche de chêne + un os sanctifié.",
+      "texte": "8 bûches autour d'un os sanctifié.",
       "craft": "blackdeathlog"
     },
     {
@@ -427,6 +469,19 @@
       ]
     },
     {
+      "titre": "La transmutation",
+      "texte": [
+        "Sur un bloc : une vague noircit tout à 2 blocs (300 mana). Même liste que la Fleur de la mort.",
+        "Accroupi : seulement le bloc visé (40 mana).",
+        "Cheval : cheval squelette à toi",
+        "Loup : loup d'os à toi",
+        "Zombie ou villageois : squelette paisible"
+      ],
+      "objets": [
+        "livresortdetransmutationnecromancien"
+      ]
+    },
+    {
       "titre": "Autel nécromancien",
       "texte": "Range tes livres dans la roue (touche R), ou forge tes propres sorts.",
       "craft": "autelnecromancien"
@@ -549,11 +604,11 @@
       "texte": [
         "La dimension des morts.",
         "",
-        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit en bas avec un §6lingot de cuivre§r."
+        "Construis un cadre de 6 §2Blocs d'ortie§r en losange (1 en bas, 2 de chaque côté, 1 en haut). Clic droit dessus avec la §6clé d'Arcanum§r."
       ],
       "objets": [
         "blockortie",
-        "coopperingot"
+        "cle_arcanum"
       ]
     },
     {

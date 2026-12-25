@@ -14,7 +14,7 @@
     },
     {
       "titre": "Le cuivre",
-      "texte": "Commun et peu profond, même dans l'Overworld. Fonds-le au four.\n§lUn lingot ouvre le portail§r d'Arcanum Mortem.\nSert aux alambics, au chaudron à fromage, aux coffres, aux pièces des tortues... et à tout ce qui suit.",
+      "texte": "Commun et peu profond, même dans l'Overworld. Fonds-le au four.\nIl entre dans la §lclé d'Arcanum§r, qui ouvre le portail.\nSert aux alambics, au chaudron à fromage, aux coffres, aux pièces des tortues... et à tout ce qui suit.",
       "ancres": [
         "coopperingot"
       ],

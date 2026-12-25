@@ -1,31 +1,32 @@
 
 package net.mcreator.lemopemod.item;
 
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.client.util.ITooltipFlag;
+import javax.annotation.Nullable;
+import java.util.List;
+
 import net.minecraftforge.registries.ObjectHolder;
 
 import net.minecraft.world.World;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.Hand;
-import net.minecraft.util.Direction;
-import net.minecraft.util.ActionResultType;
 import net.minecraft.util.ActionResult;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.SwordItem;
-import net.minecraft.item.ItemUseContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.item.IItemTier;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.block.BlockState;
 
-import net.mcreator.lemopemod.procedures.EpeesqueletiquelegendaireEvenementAuClicDroitDansLairProcedure;
+import net.mcreator.lemopemod.sort.forge.MarcheReine;
 import net.mcreator.lemopemod.itemgroup.SquelettetabsItemGroup;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
-import java.util.stream.Stream;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.AbstractMap;
 
 @Lemopemodv2ModElements.ModElement.Tag
 public class EpeesqueletiquelegendaireItem extends Lemopemodv2ModElements.ModElement {
@@ -65,35 +66,22 @@ public class EpeesqueletiquelegendaireItem extends Lemopemodv2ModElements.ModEle
 		}, 3, -2.2f, new Item.Properties().group(SquelettetabsItemGroup.tab)) {
 			@Override
 			public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity entity, Hand hand) {
-				ActionResult<ItemStack> retval = super.onItemRightClick(world, entity, hand);
-				ItemStack itemstack = retval.getResult();
-				double x = entity.getPosX();
-				double y = entity.getPosY();
-				double z = entity.getPosZ();
-
-				EpeesqueletiquelegendaireEvenementAuClicDroitDansLairProcedure.executeProcedure(
-						Stream.of(new AbstractMap.SimpleEntry<>("entity", entity), new AbstractMap.SimpleEntry<>("itemstack", itemstack))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				return retval;
+				ItemStack itemstack = entity.getHeldItem(hand);
+				if (entity instanceof ServerPlayerEntity) {
+					if (!MarcheReine.lancer((ServerPlayerEntity) entity))
+						return ActionResult.resultFail(itemstack);
+					entity.getCooldownTracker().setCooldown(itemstack.getItem(), 100);
+					itemstack.damageItem(2, entity, e -> e.sendBreakAnimation(hand));
+				}
+				return ActionResult.resultSuccess(itemstack);
 			}
 
 			@Override
-			public ActionResultType onItemUse(ItemUseContext context) {
-				ActionResultType retval = super.onItemUse(context);
-				World world = context.getWorld();
-				BlockPos pos = context.getPos();
-				PlayerEntity entity = context.getPlayer();
-				Direction direction = context.getFace();
-				BlockState blockstate = world.getBlockState(pos);
-				int x = pos.getX();
-				int y = pos.getY();
-				int z = pos.getZ();
-				ItemStack itemstack = context.getItem();
-
-				EpeesqueletiquelegendaireEvenementAuClicDroitDansLairProcedure.executeProcedure(
-						Stream.of(new AbstractMap.SimpleEntry<>("entity", entity), new AbstractMap.SimpleEntry<>("itemstack", itemstack))
-								.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
-				return retval;
+			@OnlyIn(Dist.CLIENT)
+			public void addInformation(ItemStack pile, @Nullable World monde, List<ITextComponent> lignes, ITooltipFlag f) {
+				super.addInformation(pile, monde, lignes, f);
+				lignes.add(new StringTextComponent(TextFormatting.GRAY + "Clic droit : une vague de pics d'os court devant toi."));
+				lignes.add(new StringTextComponent(TextFormatting.GRAY + "Chaque ennemi touché te rend un cœur."));
 			}
 		}.setRegistryName("epeesqueletiquelegendaire"));
 	}

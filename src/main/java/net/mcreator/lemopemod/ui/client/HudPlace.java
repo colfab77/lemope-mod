@@ -125,6 +125,9 @@ public final class HudPlace {
 	/** Boussole de quête : au-dessus de la barre d'objets. */
 	public static final Element BOUSSOLE = ajouter("boussole", "Boussole de quête", 160, 13, (lw, lh) -> new int[]{lw / 2 - 80, lh - 74});
 
+	/** Boussole vers la tombe : juste au-dessus de celle des quetes. */
+	public static final Element TOMBE = ajouter("tombe", "Boussole de la tombe", 160, 13, (lw, lh) -> new int[]{lw / 2 - 80, lh - 89});
+
 	public static KeyBinding touche;
 	private static boolean charge;
 

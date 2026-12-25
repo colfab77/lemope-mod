@@ -85,7 +85,7 @@
     },
     {
       "titre": "Necro Stone",
-      "texte": "Inflige le Wither.\n§8Sur la Reine des Squelettes.",
+      "texte": "Clic droit : pourrit les ennemis à 7 blocs, et chacun te rend 50 de mana.\n§8Sur la Reine des Squelettes.",
       "ancres": [
         "necro_stone"
       ],

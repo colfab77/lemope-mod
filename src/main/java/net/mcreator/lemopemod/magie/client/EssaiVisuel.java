@@ -210,6 +210,14 @@ public final class EssaiVisuel {
 			log("essai visuel du confort");
 			return;
 		}
+		if ("pratique".equals(liste)) {
+			// la cle du portail, l'alambic, la corde, les torches, les lits et le casque de laine
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.pratique.client.EssaiPratique.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des objets pratiques");
+			return;
+		}
 		if ("necro".equals(liste)) {
 			// la forge de nécromancie : ses formes, ses effets et son écran
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.sort.forge.client.EssaiNecro.class);

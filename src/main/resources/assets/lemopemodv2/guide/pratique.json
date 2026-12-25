@@ -1,0 +1,53 @@
+{
+  "titre": "Objets pratiques",
+  "couleur": "#C0703C",
+  "icone": "poseur_torches",
+  "categorie": "debut",
+  "pages": [
+    {
+      "titre": "La clé d'Arcanum",
+      "texte": "Elle ouvre le portail d'Arcanum Mortem : clic droit sur un cadre de 6 blocs d'ortie. Elle ne s'use pas.",
+      "craft": "cle_arcanum"
+    },
+    {
+      "titre": "Corde de remontée",
+      "texte": "Sous terre, garde le clic droit 3 secondes : tu remontes à l'entrée de la grotte. Un coup reçu te fait lâcher.",
+      "craft": "corde_remontee"
+    },
+    {
+      "titre": "Poseur de torches",
+      "texte": "Clic droit : marche ou arrêt. Dans ton sac, il éclaire tout seul les coins sombres sous terre.\nAccroupi + clic droit : il range tes torches (512 au plus).",
+      "craft": "poseur_torches"
+    },
+    {
+      "titre": "Dormir en Arcanum",
+      "texte": "Là-bas, les lits ordinaires ne marchent pas. Il faut de la laine de mouton verdoyant...",
+      "craft": "lit_verdoyant"
+    },
+    {
+      "titre": "Le lit des neiges",
+      "texte": "... ou de la laine d'Abominotouffe. Ces lits marchent aussi dans l'Overworld.",
+      "craft": "lit_abominotouffe"
+    },
+    {
+      "titre": "La selle",
+      "texte": "Pour les chevaux, et beaucoup de montures du mod.",
+      "craft": "minecraft:saddle"
+    },
+    {
+      "titre": "Le cuir sans vache",
+      "texte": "La chair putréfiée devient du cuir au §lséchoir§r. Au four, elle donne de la peau de lapin : 4 peaux font 1 cuir.",
+      "objets": [
+        "minecraft:rotten_flesh",
+        "sechoir",
+        "minecraft:rabbit_hide",
+        "minecraft:leather"
+      ]
+    },
+    {
+      "titre": "L'argile sans rivière",
+      "texte": "Terre, sable et un seau d'eau (rendu) donnent 4 blocs d'argile. Un bloc rend 4 boules, à cuire en briques.",
+      "craft": "minecraft:clay"
+    }
+  ]
+}
