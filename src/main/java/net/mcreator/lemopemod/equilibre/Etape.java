@@ -8,7 +8,8 @@ public enum Etape {
 	TORTUES("les tortues", null, 1),
 	VALSE("la Valse Macabre", "lemopemodv2:ossanctifier", 2),
 	NEIGE("les neiges", "lemopemodv2:givrelitheitem", 3),
-	DESERT("les déserts", "lemopemodv2:lingot_oricron", 4),
+	DESERT("les déserts", "lemopemodv2:lingot_mithril", 4),
+	/** L'oricron est le materiau de la toute fin du jeu : seuls les boss des deserts et des legendes en lachent. */
 	SOMMET("les légendes", "lemopemodv2:lingot_oricron", 5);
 
 	private static final double[] VIE = {1, 1.6, 2.3, 3, 3.6}, COUP = {1, 1.8, 2.6, 3.1, 3.6};

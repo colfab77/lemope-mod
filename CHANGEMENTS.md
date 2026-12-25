@@ -2627,3 +2627,10 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **L'Empereur donne un conseil** quand on vient le voir (`invocation/ConseilsEmpereur.java`), dont la charge du dragon contre un mur.
 - **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
 - **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
+
+## L'oricron, matériau légendaire de fin de jeu (25 décembre)
+
+- **Menu créatif** : les armes et les armures d'oricron quittent l'onglet du Désert et rejoignent « Minerais », avec leur minerai et leur lingot.
+- **Butin des boss** : les boss des neiges ne lâchent plus d'oricron, mais du mithril. Seuls les boss des déserts et les plus grandes légendes en lâchent.
+- **Armure d'oricron** : elle compte maintenant comme une armure de la dernière étape, donc elle protège un peu mieux contre les plus grands boss.
+- **Guide** : la page Oricron le présente comme le matériau de la fin du jeu.
