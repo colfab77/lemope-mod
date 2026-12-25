@@ -37,9 +37,9 @@
       "taille": 0.7
     },
     {
-      "titre": "Cactus gardien",
+      "titre": "Les enfants du chef",
       "texte": [
-        "Né d'une bouture du chamane, il monte la garde autour de ta maison. Il ne frappe jamais son jardinier."
+        "Dauphin de laine, prince de lune, infante de corail : le Vieux Géant les confie à qui apporte l'eau. Ils gardent sa maison."
       ],
       "mob": "gardien_piquant"
     }
