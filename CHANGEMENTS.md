@@ -2539,3 +2539,5 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Casque de laine verdoyante** : nouveau modèle (bonnet de laine fleurie, oreilles et cornes) au lieu du bloc blanc. Il se répare avec sa laine.
 - **Recettes** : selle (5 cuirs, 1 fil, 2 fers), argile (4 terres, 4 sables, 1 seau d'eau rendu = 4 blocs), bloc d'argile en 4 boules.
 - **Chair putréfiée** : au four, elle donne de la peau de lapin (4 = 1 cuir). Au séchoir, elle donnait déjà du cuir : c'est maintenant écrit.
+## Crash du maïs (25 décembre)
+- Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.

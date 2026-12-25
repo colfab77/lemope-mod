@@ -7,6 +7,7 @@
 - Créé à l'origine avec MCreator, maintenant écrit directement en code (plus de MCreator).
 - **GeckoLib 3** (obligatoire) pour les mobs animés.
 - **Java 8** : pas de `var`, de `record`, de `switch` en flèche, de `List.of`, de blocs de texte `"""`.
+- **Ne jamais donner à un champ le nom d'un champ de la classe Minecraft dont on hérite** (exemple : `AGE` dans un bloc qui étend `CropsBlock`) : ça marche en test, mais dans le `.jar` publié les sous-classes lisent le champ de Minecraft, et le jeu plante.
 - Mappings `snapshot 20201028-1.16.3` (noms MCP).
 - Le propriétaire (colfab77) n'est pas développeur : lui répondre en **français simple**. Claude a l'autonomie pour corriger, développer et fusionner. Ne demander que pour la vision du jeu et les tests en jeu.
 
@@ -32,6 +33,7 @@ Code : `src/main/java/net/mcreator/lemopemod/`
 - `feuille/` : peuple des feuilles et clan des champignons, leurs montures, Jardin des Géants (`JardinGeants.java`), cités et bastions (`Batisseur.java`). Modèles : `outils/feuilles/`.
 - `legendes/` et `serpent/` : dragons légendaires et grands serpents. **Avant de créer ou refaire un dragon, lire `outils/serpents/RECETTE.md`.**
 - `confort/` : pierre tombale (`Tombe.java`), bouton « Trier » (`Tri.java`, à réutiliser pour tout nouveau coffre), portes doubles. Captures : `-f 'inputs[sorts]=confort'`.
+- `pratique/` : clé du portail, corde de remontée, poseur de torches, lits de la dimension (`outils/pratique/fabriquer.py`). Captures : `-f 'inputs[sorts]=pratique'`.
 - `equilibre/` : puissance des boss et ordre des étapes (`Etape.java`, `Puissance.java`), barre de boss (`BarreBoss.java`, à utiliser au lieu de ServerBossInfo), masque de clairvoyance.
 - `nord/` : bêtes du Grand Nord et rendu commun des grandes bêtes épiques (`EpiqueRendu.java`, modèles dans `outils/epique/`).
 - À la racine : `Lemopemodv2Mod.java` (point d'entrée), `Lemopemodv2ModElements.java` (enregistrement des éléments, annotation `@Lemopemodv2ModElements.ModElement.Tag`), `Lemopemodv2ModVariables.java` (variables joueur et monde), `LemopeBoss*.java` (boss).

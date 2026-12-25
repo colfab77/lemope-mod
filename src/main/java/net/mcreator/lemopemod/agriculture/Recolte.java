@@ -35,10 +35,10 @@ public final class Recolte {
 		Block b = s.getBlock();
 		List<ItemStack> l;
 		if (b instanceof PlanteBlock) {
-			if (s.get(PlanteBlock.AGE) < 3)
+			if (s.get(PlanteBlock.STADE) < 3)
 				return null;
 			l = ((PlanteBlock) b).recolte(PlanteBlock.stats(w, p), w.rand, false);
-			w.setBlockState(p, s.with(PlanteBlock.AGE, 0), 2);
+			w.setBlockState(p, s.with(PlanteBlock.STADE, 0), 2);
 		} else if (b instanceof CropsBlock && ((CropsBlock) b).isMaxAge(s)) {
 			l = new ArrayList<>(Block.getDrops(s, w, p, w.getTileEntity(p)));
 			ItemStack graine = b.getItem(w, p, s);

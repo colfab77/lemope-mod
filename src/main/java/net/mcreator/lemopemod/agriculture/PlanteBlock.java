@@ -33,22 +33,26 @@ import java.util.ArrayList;
 
 /** Une culture du mod : 4 stades, des qualites gardees par un TileEntity, recolte au clic droit quand elle est mure. */
 public class PlanteBlock extends CropsBlock {
-	public static final IntegerProperty AGE = BlockStateProperties.AGE_0_3;
+	/**
+	 * Ne pas l'appeler AGE : CropsBlock a deja un AGE (0 a 7), et dans le .jar publie les sous-classes (PlanteHauteBlock)
+	 * se retrouvaient a lire celui-la. Le jeu plantait des qu'on semait du mais, du haricot, du coton, du houblon ou de la vigne.
+	 */
+	public static final IntegerProperty STADE = BlockStateProperties.AGE_0_3;
 	/** La plante pousse sur un tuteur (apres un croisement ou plantee sur un tuteur simple). */
 	public static final BooleanProperty TUTEUR = BooleanProperty.create("tuteur");
 	public final Espece espece;
 
 	public PlanteBlock(Espece e) {
 		super(Block.Properties.create(Material.PLANTS).doesNotBlockMovement().tickRandomly().hardnessAndResistance(0f, 0f).sound(SoundType.CROP)
-				.setLightLevel(s -> s.get(AGE) == 3 ? e.lumiere : 0));
+				.setLightLevel(s -> s.get(STADE) == 3 ? e.lumiere : 0));
 		this.espece = e;
-		this.setDefaultState(this.stateContainer.getBaseState().with(AGE, 0).with(TUTEUR, false));
+		this.setDefaultState(this.stateContainer.getBaseState().with(STADE, 0).with(TUTEUR, false));
 		setRegistryName("culture_" + e.id);
 	}
 
 	@Override
 	protected void fillStateContainer(StateContainer.Builder<Block, BlockState> builder) {
-		builder.add(AGE, TUTEUR);
+		builder.add(STADE, TUTEUR);
 	}
 
 	/** Toute terre labouree convient (celle de Minecraft et le terreau fertile). */
@@ -59,7 +63,7 @@ public class PlanteBlock extends CropsBlock {
 
 	@Override
 	public IntegerProperty getAgeProperty() {
-		return AGE;
+		return STADE;
 	}
 
 	@Override
@@ -90,7 +94,7 @@ public class PlanteBlock extends CropsBlock {
 
 	/** La plante peut-elle passer au stade suivant ? (une grande plante a besoin de place au-dessus) */
 	public boolean peutPousser(IBlockReader w, BlockPos pos, BlockState state) {
-		return state.get(AGE) < 3;
+		return state.get(STADE) < 3;
 	}
 
 	public static Stats stats(IBlockReader w, BlockPos p) {
@@ -104,7 +108,7 @@ public class PlanteBlock extends CropsBlock {
 	public void randomTick(BlockState state, ServerWorld w, BlockPos pos, Random r) {
 		if (!w.isAreaLoaded(pos, 1) || w.getLightSubtracted(pos, 0) < 9)
 			return;
-		int age = state.get(AGE);
+		int age = state.get(STADE);
 		if (!peutPousser(w, pos, state) && !(espece == Espece.TOPINAMBOUR && age >= 3))
 			return;
 		BlockState sol = w.getBlockState(pos.down());
@@ -119,7 +123,7 @@ public class PlanteBlock extends CropsBlock {
 			return;
 		}
 		if (net.minecraftforge.common.ForgeHooks.onCropsGrowPre(w, pos, state, r.nextFloat() < chance)) {
-			w.setBlockState(pos, state.with(AGE, age + 1), 2);
+			w.setBlockState(pos, state.with(STADE, age + 1), 2);
 			net.minecraftforge.common.ForgeHooks.onCropsGrowPost(w, pos, state);
 		}
 	}
@@ -139,8 +143,8 @@ public class PlanteBlock extends CropsBlock {
 	public void grow(World w, BlockPos pos, BlockState state) {
 		if (!peutPousser(w, pos, state))
 			return;
-		int age = Math.min(3, state.get(AGE) + (espece.palier == 3 ? (w.rand.nextInt(2)) : 1));
-		w.setBlockState(pos, state.with(AGE, age), 2);
+		int age = Math.min(3, state.get(STADE) + (espece.palier == 3 ? (w.rand.nextInt(2)) : 1));
+		w.setBlockState(pos, state.with(STADE, age), 2);
 	}
 
 	@Override
@@ -151,12 +155,12 @@ public class PlanteBlock extends CropsBlock {
 	/** Clic droit sur une plante mure : on cueille la recolte et elle repart du premier stade. */
 	@Override
 	public ActionResultType onBlockActivated(BlockState state, World w, BlockPos pos, PlayerEntity joueur, Hand main, BlockRayTraceResult hit) {
-		if (state.get(AGE) < 3 || joueur.getHeldItem(main).getItem() == Items.BONE_MEAL)
+		if (state.get(STADE) < 3 || joueur.getHeldItem(main).getItem() == Items.BONE_MEAL)
 			return ActionResultType.PASS;
 		if (!w.isRemote) {
 			for (ItemStack it : recolte(stats(w, pos), w.rand, false))
 				spawnAsEntity(w, pos, it);
-			w.setBlockState(pos, state.with(AGE, 0), 2);
+			w.setBlockState(pos, state.with(STADE, 0), 2);
 			w.playSound(null, pos, SoundEvents.ITEM_CROP_PLANT, SoundCategory.BLOCKS, 1f, 1.2f);
 		}
 		return ActionResultType.func_233537_a_(w.isRemote);
@@ -184,7 +188,7 @@ public class PlanteBlock extends CropsBlock {
 		TileEntity te = builder.get(LootParameters.BLOCK_ENTITY);
 		Stats st = te instanceof PlanteTE ? ((PlanteTE) te).stats : Stats.SAUVAGE;
 		List<ItemStack> l;
-		if (state.get(AGE) >= 3)
+		if (state.get(STADE) >= 3)
 			l = recolte(st, builder.getWorld().rand, true);
 		else {
 			l = new ArrayList<>();

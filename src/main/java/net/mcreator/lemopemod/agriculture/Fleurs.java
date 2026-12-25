@@ -60,7 +60,7 @@ public final class Fleurs {
 		String nom = id.getPath();
 		boolean mod = "lemopemodv2".equals(id.getNamespace());
 		if (b instanceof PlanteBlock) {
-			if (s.get(PlanteBlock.AGE) < 2)
+			if (s.get(PlanteBlock.STADE) < 2)
 				return null;
 			Espece e = ((PlanteBlock) b).espece;
 			if (e == Espece.LAVANDE)
