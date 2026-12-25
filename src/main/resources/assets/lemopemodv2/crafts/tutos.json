@@ -407,6 +407,44 @@
     ]
    ]
   },
+  "fleur_mort": {
+   "resume": "Elle noircit les blocs posés autour d'elle.",
+   "etapes": [
+    [
+     "fleursdelamort",
+     "Pose-la au sol."
+    ],
+    [
+     "minecraft:stone",
+     "Pose jusqu'à 8 blocs autour, à la même hauteur."
+    ],
+    [
+     "blackstone",
+     "Un bloc noircit toutes les 2 secondes. Si un mob meurt à côté, tout noircit d'un coup."
+    ]
+   ]
+  },
+  "transmutation": {
+   "resume": "Le sort qui change les blocs et les bêtes en leur version morte.",
+   "etapes": [
+    [
+     "autelnecromancien",
+     "Pose le livre à l'autel pour le lier à ton bâton."
+    ],
+    [
+     "batonnecromancien_1",
+     "Clic droit sur un bloc : une vague change tout à 2 blocs (300 mana)."
+    ],
+    [
+     "blackstone",
+     "Accroupi : seulement le bloc visé (40 mana)."
+    ],
+    [
+     "minecraft:saddle",
+     "Sur une bête sauvage : le cheval et le loup deviennent squelettes, à ton service. Zombie ou villageois : squelette paisible."
+    ]
+   ]
+  },
   "tortues": {
    "etapes": [
     [

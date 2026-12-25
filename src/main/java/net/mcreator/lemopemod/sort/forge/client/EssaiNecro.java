@@ -176,9 +176,116 @@ public final class EssaiNecro {
 			});
 		if (t == 130)
 			EssaiVisuel.capture(mc, "p6_autel_a");
-		if (t == 150) {
+		if (t >= 150)
+			transmutation(mc, s, t - 150);
+		if (t == 480) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
+	}
+
+	/** La Fleur de la mort, la transmutation, le bâton vu de dehors et la vague de la Reine des Os. */
+	private static void transmutation(Minecraft mc, IntegratedServer s, int t) {
+		if (t == 0) {
+			mc.displayGuiScreen(null);
+			mc.gameSettings.hideGUI = true;
+			for (String c : new String[]{"kill @e[type=!minecraft:player]", "fill -8 100 -2 8 104 14 minecraft:air", "time set 6000", "tp @a 0 100 0 0 30",
+					"fill -4 100 2 -2 100 4 minecraft:stone_bricks", "setblock -4 100 2 minecraft:oak_log", "setblock -2 100 4 minecraft:cobblestone",
+					"setblock -3 100 3 lemopemodv2:fleursdelamort", "setblock 0 100 2 lemopemodv2:fleursdelamort",
+					"fill 2 99 3 7 99 9 minecraft:stone", "fill 3 100 7 6 101 7 minecraft:oak_planks", "setblock 1 100 3 minecraft:spruce_log[axis=x]"})
+				EssaiVisuel.cmd(s, c);
+		}
+		if (t == 12)
+			EssaiVisuel.capture(mc, "q1_fleur_a");
+		if (t == 60)
+			EssaiVisuel.capture(mc, "q1_fleur_b");
+		if (t == 62)
+			joueur(s, p -> {
+				net.mcreator.lemopemod.Lemopemodv2ModVariables.pv(p).spawn_necomancien2 = 17;
+				p.getPersistentData().putDouble("mana_necromancien", 800);
+				p.connection.setPlayerLocation(4.5, 100, 2.5, 0, 35);
+			});
+		if (t == 72)
+			joueur(s, p -> {
+				p.getHeldItemMainhand().useItemRightClick(p.world, p, net.minecraft.util.Hand.MAIN_HAND);
+				EssaiVisuel.log("vague : mana " + (int) p.getPersistentData().getDouble("mana_necromancien"));
+			});
+		if (t == 76)
+			EssaiVisuel.capture(mc, "q2_vague_a");
+		if (t == 100)
+			EssaiVisuel.capture(mc, "q2_vague_b");
+		if (t == 102)
+			joueur(s, p -> {
+				int noirs = 0;
+				for (net.minecraft.util.math.BlockPos q : net.minecraft.util.math.BlockPos.getAllInBoxMutable(-4, 99, 2, 7, 101, 9)) {
+					String id = String.valueOf(p.world.getBlockState(q).getBlock().getRegistryName());
+					if (id.startsWith("lemopemodv2:black"))
+						noirs++;
+				}
+				EssaiVisuel.log("blocs noircis : " + noirs);
+				// accroupi : un seul bloc, puis un loup et un zombie
+				p.connection.setPlayerLocation(0.5, 100, 1.5, -25, 40);
+				p.getPersistentData().putDouble("mana_necromancien", 800);
+				p.getCooldownTracker().removeCooldown(p.getHeldItemMainhand().getItem());
+			});
+		if (t == 110)
+			joueur(s, p -> {
+				p.setSneaking(true);
+				p.getHeldItemMainhand().useItemRightClick(p.world, p, net.minecraft.util.Hand.MAIN_HAND);
+				p.setSneaking(false);
+				EssaiVisuel.log("accroupi : " + p.world.getBlockState(new net.minecraft.util.math.BlockPos(1, 100, 3)) + " mana "
+						+ (int) p.getPersistentData().getDouble("mana_necromancien"));
+			});
+		if (t == 112)
+			for (String c : new String[]{"tp @a 0 100 -10 180 5", "summon minecraft:wolf 0 100 -15 {NoAI:1b}"})
+				EssaiVisuel.cmd(s, c);
+		if (t == 130)
+			joueur(s, p -> {
+				p.getCooldownTracker().removeCooldown(p.getHeldItemMainhand().getItem());
+				p.getPersistentData().putDouble("mana_necromancien", 800);
+				p.getHeldItemMainhand().useItemRightClick(p.world, p, net.minecraft.util.Hand.MAIN_HAND);
+			});
+		if (t == 150)
+			joueur(s, p -> {
+				for (net.minecraft.entity.LivingEntity x : p.world.getEntitiesWithinAABB(net.minecraft.entity.LivingEntity.class, p.getBoundingBox().grow(12)))
+					if (x != p)
+						EssaiVisuel.log("transmuté : " + x.getType().getRegistryName() + " à moi "
+								+ (x instanceof net.minecraft.entity.passive.TameableEntity && ((net.minecraft.entity.passive.TameableEntity) x).isOwner(p)));
+			});
+		// le bâton, vu de dehors et de l'intérieur
+		if (t == 155) {
+			EssaiVisuel.cmd(s, "kill @e[type=!minecraft:player]");
+			EssaiVisuel.cmd(s, "tp @a 0 100 -10 180 0");
+			mc.gameSettings.setPointOfView(PointOfView.THIRD_PERSON_FRONT);
+		}
+		if (t == 175)
+			EssaiVisuel.capture(mc, "q3_baton_dehors_a");
+		if (t == 176)
+			mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+		if (t == 185)
+			EssaiVisuel.capture(mc, "q3_baton_main_b");
+		if (t == 186)
+			mc.displayGuiScreen(new net.minecraft.client.gui.screen.inventory.InventoryScreen(mc.player));
+		if (t == 196)
+			EssaiVisuel.capture(mc, "q3_baton_sac_c");
+		// la Reine des Os
+		if (t == 200) {
+			mc.displayGuiScreen(null);
+			for (String c : new String[]{"tp @a 0 100 -10 180 15", "replaceitem entity @a weapon.mainhand lemopemodv2:epeesqueletiquelegendaire",
+					"summon minecraft:zombie 0 100 -14 {NoAI:1b,Health:20f}", "summon minecraft:zombie 0 100 -18 {NoAI:1b,Health:20f}"})
+				EssaiVisuel.cmd(s, c);
+		}
+		if (t == 230)
+			joueur(s, p -> {
+				p.setHealth(8);
+				EssaiVisuel.log("reine : " + p.getHeldItemMainhand().useItemRightClick(p.world, p, net.minecraft.util.Hand.MAIN_HAND).getType());
+			});
+		if (t == 236)
+			EssaiVisuel.capture(mc, "q4_reine_a");
+		if (t == 242)
+			EssaiVisuel.capture(mc, "q4_reine_b");
+		if (t == 262)
+			joueur(s, p -> EssaiVisuel.log("reine : vie du joueur " + p.getHealth() + ", zombies restants "
+					+ p.world.getEntitiesWithinAABB(net.minecraft.entity.monster.ZombieEntity.class, p.getBoundingBox().grow(20)).size()));
 	}
 }
