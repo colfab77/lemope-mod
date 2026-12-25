@@ -269,6 +269,10 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 		super.livingTick();
 		if (this.world.isRemote)
 			return;
+		if (!nouveau()) {
+			convertir();
+			return;
+		}
 		if (this.parleDans > 0)
 			this.parleDans--;
 		soleil();
@@ -284,6 +288,22 @@ public abstract class VampireNoble extends MonsterEntity implements IAnimatable 
 			this.world.setEntityState(this, ANIM_SORT);
 			this.world.playSound(null, this.getPosition(), SoundEvents.ENTITY_EVOKER_PREPARE_ATTACK, SoundCategory.HOSTILE, 1.0F, 0.8F);
 		}
+	}
+
+	/** Un noble de l'ancienne cour (monde cree avant le remplacement) devient le nouveau, au meme endroit, avec ses blessures et son nom. */
+	private void convertir() {
+		VampireNoble n = CourVampire.nouveau(qui()).create(this.world);
+		if (n == null)
+			return;
+		n.copyLocationAndAnglesFrom(this);
+		n.setHealth(n.getMaxHealth() * this.getHealth() / this.getMaxHealth());
+		if (this.hasCustomName()) {
+			n.setCustomName(this.getCustomName());
+			n.setCustomNameVisible(this.isCustomNameVisible());
+		}
+		n.enablePersistence();
+		this.world.addEntity(n);
+		this.remove();
 	}
 
 	/** A ciel ouvert en plein jour, un vampire faiblit (Lilispera est a l'abri sous son ombrelle). */

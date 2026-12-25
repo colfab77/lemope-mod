@@ -30,16 +30,19 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 @OnlyIn(Dist.CLIENT)
 public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiContainerMod> {
 	private static final int COLS = 3, CW = 78, CH = 21, GX = 7, GY = 32, PAS_X = 82, PAS_Y = 22;
+	private static final String[] INFOS = {"Pièces tortue : le marché. Pièces de la Reine : ses trésors.",
+			"Pièces tortue : le marché. Pièces de la Reine : ses trésors.", "Elle plante aussi des fleurs autour d'elle, toute seule.",
+			"Reste près d'elle : elle te soigne doucement, sans payer.", "Près d'elle, les agneaux grandissent deux fois plus vite."};
 	private int onglet = 0;
 	private LemopeButton[] onglets;
 
 	public TortueCommerceScreen(TortueCommerceGui.GuiContainerMod container, PlayerInventory inventory, ITextComponent text) {
-		super(container, inventory, text, Theme.TORTUES, container.boutique == TortueCommerce.REINE ? "La Reine des Tortues" : "Marchand tortue",
-				256, 226);
+		super(container, inventory, text, Theme.TORTUES, TortueCommerce.TITRES[container.boutique], 256, 226);
+		onglet = TortueCommerce.premierOnglet(container.boutique);
 	}
 
 	private int nbOnglets() {
-		return container.boutique == TortueCommerce.REINE ? TortueCommerce.ONGLETS.length : 1;
+		return container.boutique == TortueCommerce.REINE ? 3 : 1;
 	}
 
 	private List<TortueCommerce.Offre> offres() {
@@ -53,8 +56,8 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 		int[] x = {7, 62, 177};
 		int[] w = {52, 112, 72};
 		for (int i = 0; i < n; i++) {
-			final int o = i;
-			onglets[i] = new LemopeButton(guiLeft + x[i], guiTop + 12, w[i], 16, TortueCommerce.ONGLETS[i], LemopeButton.Style.ONGLET, theme, b -> {
+			final int o = TortueCommerce.premierOnglet(container.boutique) + i;
+			onglets[i] = new LemopeButton(guiLeft + x[i], guiTop + 12, w[i], 16, TortueCommerce.ONGLETS[o], LemopeButton.Style.ONGLET, theme, b -> {
 				onglet = o;
 				majOnglets();
 			});
@@ -65,7 +68,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 
 	private void majOnglets() {
 		for (int i = 0; i < onglets.length; i++)
-			onglets[i].style = i == onglet ? LemopeButton.Style.ONGLET_ACTIF : LemopeButton.Style.ONGLET;
+			onglets[i].style = TortueCommerce.premierOnglet(container.boutique) + i == onglet ? LemopeButton.Style.ONGLET_ACTIF : LemopeButton.Style.ONGLET;
 	}
 
 	private int carteSous(int mouseX, int mouseY) {
@@ -145,7 +148,7 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 		else if (sur > 0)
 			info = "La tribu se méfie de toi : +" + sur + " pièce(s) sur chaque prix.";
 		else
-			info = "Pièces tortue : le marché. Pièces de la Reine : ses trésors.";
+			info = INFOS[container.boutique];
 		LemopeUI.small(ms, font, info, 8, 189, sur > 0 || !permis() ? theme.accent : theme.muted);
 		LemopeUI.text(ms, font, "Ta bourse :", 8, 208, theme.muted);
 		LemopeUI.rect(ms, 7, 199, 242, 1, theme.slotEdge);
@@ -159,8 +162,9 @@ public class TortueCommerceScreen extends LemopeScreen<TortueCommerceGui.GuiCont
 		TortueCommerce.Offre o = offres().get(i);
 		int cx = GX + (i % COLS) * PAS_X;
 		if (mouseX - guiLeft >= cx + 50) {
-			if (o.dromaxe())
-				this.renderTooltip(ms, new StringTextComponent("Dromaxe apprivoisé et sellé (rang « " + ReputationTortue.RANGS[o.rang] + " »)"), mouseX, mouseY);
+			String rang = o.rang >= 0 ? " (rang « " + ReputationTortue.RANGS[o.rang] + " »)" : "";
+			if (o.service != null || !rang.isEmpty())
+				this.renderTooltip(ms, new StringTextComponent((o.service != null ? o.service : o.objetStack().getDisplayName().getString()) + rang), mouseX, mouseY);
 			else
 				this.renderTooltip(ms, o.objetStack(), mouseX, mouseY);
 		} else {

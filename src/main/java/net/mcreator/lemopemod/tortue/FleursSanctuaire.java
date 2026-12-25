@@ -63,6 +63,17 @@ public final class FleursSanctuaire {
 		return false;
 	}
 
+	/** La jardiniere plante une fleur pres d'elle, sauf s'il y en a deja beaucoup. */
+	static void jardiner(World w, BlockPos centre) {
+		int n = 0;
+		for (BlockPos p : BlockPos.getAllInBoxMutable(centre.add(-6, -2, -6), centre.add(6, 2, 6)))
+			if (!w.isBlockLoaded(p) || (renouvelable(w.getBlockState(p).getBlock()) && ++n >= 14))
+				return;
+		Block f = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("lemopemodv2", HERBE[w.rand.nextInt(HERBE.length)]));
+		if (f != null && f != Blocks.AIR && VillagesTortues.dansSanctuaire(w, centre))
+			semer(w, centre, f.getDefaultState(), 4);
+	}
+
 	@SubscribeEvent
 	public static void poudreDos(BonemealEvent event) {
 		World w = event.getWorld();

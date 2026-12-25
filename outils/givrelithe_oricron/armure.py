@@ -283,7 +283,9 @@ def peindre_point(mat, P, n, Pg, a, b, lw, lh):
     return np.concatenate([np.clip(rgb, 0, 255), alpha[:, None]], 1)
 
 
-def peindre(racines, pos):
+def peindre(racines, pos, point=None):
+    """point : la fonction qui peint les matieres (celles de la givrelithe par defaut)."""
+    point = point or peindre_point
     img = np.zeros((F.TH * K, F.TW * K, 4), np.uint8)
 
     def visite(p, parent):
@@ -313,7 +315,7 @@ def peindre(racines, pos):
                     # normale en repere local (Y vers le haut) : le dessin suit la piece, pas l'inclinaison
                     ng = np.repeat(nrm[None], len(Pl), 0) * np.array([1, -1, 1])
                     Pg = (M @ Pl.T).T + T
-                    r = peindre_point(mat, Pl, ng, Pg, s * lw, t * lh, lw, lh)
+                    r = point(mat, Pl, ng, Pg, s * lw, t * lh, lw, lh)
                     img[iy0:iy1, ix0:ix1] = r.reshape(iy1 - iy0, ix1 - ix0, 4).astype(np.uint8)
         for e in p.enfants:
             visite(e, (M, T))

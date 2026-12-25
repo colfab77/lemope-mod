@@ -2691,3 +2691,25 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - Ils sautillent quand on les arrose ou qu'on cueille leurs fleurs.
 - Les gardiens déjà plantés et les boutures déjà reçues deviennent des dauphins de laine.
 - Force, vie et garde ne changent pas. Modèles : `outils/plantes/heritiers.py`.
+
+## Tortues : un métier pour la jardinière, la chamane et la bergère (25 décembre)
+
+- **Carapace orange** pour les trois, comme la marchande : c'est la couleur de l'espèce.
+- Clic droit : leur boutique. Accroupi + clic droit : leurs quêtes, comme les autres habitants.
+- **Jardinière** : fleurs, graines et poudre d'os. Elle plante aussi une fleur près d'elle toutes les 2 minutes environ (14 au plus autour d'elle).
+- **Chamane** : soin complet pour 3 pièces (vie pleine, mauvais effets partis), avalvivants, roches de soin au rang Ami. Près d'elle, les blessés
+  se soignent doucement hors combat.
+- **Bergère** : vend un agneau verdoyant vivant (8 pièces) et de quoi monter un enclos, achète la laine verdoyante (8 pour 2 pièces). Près d'elle,
+  les agneaux grandissent deux fois plus vite.
+
+## Vampires (lot 5) : la nouvelle cour d'Arkhangrad remplace l'ancienne
+- Il ne reste que les nouveaux nobles d'Arkhangrad (grands, robes et capes refaites, nouveaux pouvoirs). « (nouvelle version) » disparaît de leur nom.
+- **Mondes existants** : un ancien noble déjà présent devient le nouveau dès qu'il est chargé, au même endroit, avec ses blessures et son nom.
+  Rien ne plante, et un ancien œuf gardé dans un coffre fait maintenant apparaître le nouveau noble.
+- Le bestiaire montre les nouveaux nobles et leurs nouveaux pouvoirs.
+
+## Armure d'oricron 2 refaite (25 décembre)
+
+- **Nouveau modèle**, validé par le propriétaire et peint avec les couleurs de son ancien modèle (rouge brique, ardoise, taupe, émeraude, mauve) :
+  heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
+  Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
