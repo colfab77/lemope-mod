@@ -1,15 +1,7 @@
 {
-  "parent": "lemopemodv2:custom/lance_oricron",
+  "parent": "lemopemodv2:custom/lance_oricron_ancien",
   "textures": {
-    "0": "lemopemodv2:blocks/texture_lance_oricrons",
-    "particle": "lemopemodv2:blocks/texture_lance_oricrons"
-  },
-  "overrides": [
-    {
-      "predicate": {
-        "custom_model_data": 1
-      },
-      "model": "lemopemodv2:item/lanceoricron_ancien"
-    }
-  ]
+    "0": "lemopemodv2:blocks/texture_lance_oricrons_ancien",
+    "particle": "lemopemodv2:blocks/texture_lance_oricrons_ancien"
+  }
 }
