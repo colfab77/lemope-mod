@@ -30,7 +30,7 @@ public enum GlypheNecro {
 	HATE(Type.RITE, "hate", "Hâte", 0, 1.2F, 0xCCAA00, "Le sort se recharge 2 fois plus vite.", "À fabriquer."),
 
 	/** Réservé au livre de transmutation : ne se forge pas. */
-	TRANSMUTATION(Type.SECRET, "transmutation", "Transmutation", 0, 1F, 0xFF7A2A, "Change une bête en mort-vivant.", "");
+	TRANSMUTATION(Type.SECRET, "transmutation", "Transmutation", 0, 1F, 0xFF7A2A, "Change les blocs et les bêtes en leur version morte.", "");
 
 	public enum Type {
 		FORME, EFFET, RITE, SECRET

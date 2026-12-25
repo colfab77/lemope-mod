@@ -40,6 +40,8 @@ public enum Lieu {
 	SEVE("collecteur_seve", "Collecteur de sève"), //
 	ENCLUME("enclume_runique", "Enclume runique"), //
 	AUTEL("autelnecromancien", "Autel nécromancien"), //
+	FLEUR_MORT("fleursdelamort", "Fleur de la mort"), //
+	TRANSMUTATION("livresortdetransmutationnecromancien", "Sort de transmutation"), //
 	TORTUES("piecetortue", "Marchand tortue"), //
 	REINE("piecedelareinetortue", "Reine des tortues"), //
 	EMPEREUR("pieceempereurdessquelettes", "Empereur des Squelettes"), //

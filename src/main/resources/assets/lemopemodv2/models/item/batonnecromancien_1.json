@@ -1,7 +1,136 @@
 {
-  "parent": "lemopemodv2:custom/baton_de_necromancien_restilage",
-  "textures": {
-    "0": "lemopemodv2:blocks/texture_baton_necromancien_restilage",
-    "particle": "lemopemodv2:items/texture_baton_necromancien_restilage"
+ "parent": "builtin/entity",
+ "gui_light": "front",
+ "textures": {
+  "particle": "lemopemodv2:items/chevaliers/particule"
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    8
+   ],
+   "translation": [
+    0,
+    0,
+    0.5
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -8
+   ],
+   "translation": [
+    0,
+    0,
+    0.5
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    20
+   ],
+   "translation": [
+    1.1,
+    2.6,
+    1.1
+   ],
+   "scale": [
+    0.42,
+    0.42,
+    0.42
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -20
+   ],
+   "translation": [
+    1.1,
+    2.6,
+    1.1
+   ],
+   "scale": [
+    0.42,
+    0.42,
+    0.42
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.42,
+    0.42,
+    0.42
+   ]
+  },
+  "gui": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    -2.49,
+    -2.18,
+    0
+   ],
+   "scale": [
+    0.594,
+    0.371,
+    0.594
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    45
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.38955,
+    0.38955,
+    0.38955
+   ]
   }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 1
+   },
+   "model": "lemopemodv2:custom/batonnecromancien_1_ancien"
+  }
+ ]
 }

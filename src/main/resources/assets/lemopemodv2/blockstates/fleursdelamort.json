@@ -1,7 +1,21 @@
 {
-  "variants": {
-    "": {
-      "model": "lemopemodv2:block/fleursdelamort"
-    }
-  }
+ "variants": {
+  "": [
+   {
+    "model": "lemopemodv2:block/fleursdelamort"
+   },
+   {
+    "model": "lemopemodv2:block/fleursdelamort",
+    "y": 90
+   },
+   {
+    "model": "lemopemodv2:block/fleursdelamort",
+    "y": 180
+   },
+   {
+    "model": "lemopemodv2:block/fleursdelamort",
+    "y": 270
+   }
+  ]
+ }
 }
