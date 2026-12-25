@@ -11,6 +11,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
@@ -36,6 +37,8 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 	}
 
 	static ResourceLocation texture(GrandSerpentEntity e, String suffixe) {
+		if (e.getEtat() == Monture.MUE)
+			return new ResourceLocation("lemopemodv2", "textures/entities/serpents/basilic_mue.png");
 		String variante = e.espece == Espece.GLACE && e.getVariante() == 1 ? "_rouge" : "";
 		return new ResourceLocation("lemopemodv2", "textures/entities/serpents/" + e.espece.nom + variante + suffixe + ".png");
 	}
@@ -43,6 +46,10 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 	/** Les petits sortis d'un oeuf : tout le modele a leur taille. */
 	@Override
 	public void render(GrandSerpentEntity e, float yaw, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffers, int light) {
+		if (e.getEtat() == Monture.PLONGE) {
+			this.shadowSize = 0;
+			return;
+		}
 		float s = e.taille();
 		this.shadowSize = e.espece.largeur * 0.5F * s;
 		stack.push();
@@ -59,7 +66,7 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 	@Override
 	public RenderType getRenderType(GrandSerpentEntity e, float partialTicks, MatrixStack stack, IRenderTypeBuffer buffers, IVertexBuilder vb, int light,
 			ResourceLocation tex) {
-		return RenderType.getEntityCutoutNoCull(tex);
+		return e.getEtat() == Monture.MUE ? RenderType.getEntityTranslucent(tex) : RenderType.getEntityCutoutNoCull(tex);
 	}
 
 	/** Le modele s'allonge deja au sol en mourant : pas de bascule sur le cote. */
@@ -96,6 +103,9 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		public void setCustomAnimations(GrandSerpentEntity e, int id, AnimationEvent event) {
 			super.setCustomAnimations(e, id, event);
+			IBone selle = this.getAnimationProcessor().getBone("selle");
+			if (selle != null)
+				selle.setHidden(!e.estSelle());
 			if (e.getHealth() <= 0)
 				return;
 			List<EntityModelData> extra = event.getExtraDataOfType(EntityModelData.class);
@@ -103,6 +113,13 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 				return;
 			float lacet = MathHelper.clamp(extra.get(0).netHeadYaw, -60F, 60F) * ((float) Math.PI / 180F) / REGARD.length;
 			float tangage = MathHelper.clamp(extra.get(0).headPitch, -30F, 40F) * ((float) Math.PI / 180F) / REGARD.length;
+			if (e.isBeingRidden()) {
+				// le cou porte le cavalier : seule la tete suit son regard
+				IBone t = this.getAnimationProcessor().getBone("tete");
+				if (t != null)
+					t.setRotationX(t.getRotationX() + tangage * REGARD.length * 0.5F);
+				return;
+			}
 			for (String n : REGARD) {
 				IBone b = this.getAnimationProcessor().getBone(n);
 				if (b != null) {
@@ -121,9 +138,21 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 		@Override
 		public void render(MatrixStack ms, IRenderTypeBuffer buffers, int light, GrandSerpentEntity e, float limbSwing, float limbSwingAmount,
 				float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+			if (e.getEtat() == Monture.MUE)
+				return;
 			RenderType type = net.mcreator.lemopemod.client.RenduLeger.lueur(texture(e, "_glow"));
 			this.getRenderer().render(this.getEntityModel().getModel(this.getEntityModel().getModelLocation(e)), e, partialTicks, type, ms, buffers,
 					buffers.getBuffer(type), 15728640, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
+		}
+	}
+
+	/** Le cavalier disparait sous le sable avec son serpent. */
+	@Mod.EventBusSubscriber(value = Dist.CLIENT)
+	public static class CavalierCache {
+		@SubscribeEvent
+		public static void rendu(RenderPlayerEvent.Pre e) {
+			if (e.getPlayer().getRidingEntity() instanceof GrandSerpentEntity && ((GrandSerpentEntity) e.getPlayer().getRidingEntity()).getEtat() == Monture.PLONGE)
+				e.setCanceled(true);
 		}
 	}
 

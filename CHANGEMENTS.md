@@ -2675,3 +2675,17 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
+
+## Monter les grands serpents (25 décembre)
+
+- **Un serpent né de son œuf se monte une fois adulte** : selle, puis clic main vide. On est assis sur sa nuque. Les sauvages restent des gardiens.
+  Accroupi, main vide : il attend ou te suit. Cisailles accroupi : on reprend la selle.
+- **Commandes** : clic gauche, morsure ; clic droit ou R, son pouvoir là où on regarde ; V, sa capacité, une par serpent :
+  - **À sonnette** : il plonge sous le sable ou la terre avec toi. Rien ne vous voit ni ne vous touche, vous passez dans un trou d'un bloc, puis il
+    surgit et projette les ennemis en l'air. Très rapide sur le sable.
+  - **À plumes** : il vole. V : il pique du ciel comme la foudre ; plus il tombe de haut, plus le choc est fort.
+  - **Basilic** : il grimpe aux parois. Son regard change une proie en pierre, sa morsure la brise (dégâts triples). V : il laisse sa mue, qui
+    attire les ennemis puis éclate en venin ; il se soigne et vous perdez vos mauvais effets.
+  - **Des glaces** : il gèle l'eau et la lave sous lui. V : une route de givre qui monte ou descend dans le vide, là où tu regardes.
+  - **À collerette** : il gèle aussi l'eau et la lave. V : un blizzard tourne autour de lui et renvoie les projectiles à leur tireur.
+- Les pouvoirs de zone épargnent les animaux tranquilles et les peuples paisibles.

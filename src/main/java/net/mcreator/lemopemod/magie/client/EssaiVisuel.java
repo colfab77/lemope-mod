@@ -63,6 +63,14 @@ public final class EssaiVisuel {
 			log("essai visuel des dragons");
 			return;
 		}
+		if ("serpents".equals(liste)) {
+			// les grands serpents montes : selle, place du cavalier, pouvoirs et capacites
+			MinecraftForge.EVENT_BUS.register(EssaiSerpents.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des serpents montes");
+			return;
+		}
 		if ("attaques".equals(liste)) {
 			// un mob de chaque famille frappe : l'animation d'attaque se voit-elle ?
 			MinecraftForge.EVENT_BUS.register(EssaiAttaques.class);
