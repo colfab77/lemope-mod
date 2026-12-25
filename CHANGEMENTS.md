@@ -2628,6 +2628,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Butin** pour les raptors, loups, dromaxes, wylkroms et chars squelettiques ; des flèches sur les squelettes ; des pièces de l'Empereur sur le Géant.
 - **Ordre des boss** dans le guide et le bestiaire : Géant, Mage, T-Rex, Reine, Dragon, puis l'Empereur (choix du propriétaire ; le yéti vient après).
 
+## Le cactus gardien (25 décembre)
+- **Bouture de piquant** : le chamane en offre une, une seule fois, à 25 d'amitié. Les suivantes se troquent contre 4 diamants (l'échange poudre d'os contre cactus laisse sa place).
+- **Plantée** sur un sol, elle devient un cactus gardien. Il grandit en un jour de jeu, ou plus vite avec de l'eau (12 fioles ou 4 seaux).
+- **Il garde** 12 blocs autour de lui : monstres ordinaires, et créatures du mod qui attaquent un joueur. Il laisse les creepers, les peuples paisibles et les invocations.
+- **Adulte** : 120 PV, une fleur de saguaro toutes les 10 minutes (3 au plus sur lui), à cueillir d'un clic droit.
+- **Cisailles** : il redevient une bouture qui garde sa taille. S'il meurt, il laisse une bouture neuve.
+
 ## L'oricron, matériau légendaire de fin de jeu (25 décembre)
 
 - **Menu créatif** : les armes et les armures d'oricron quittent l'onglet du Désert et rejoignent « Minerais », avec leur minerai et leur lingot.
