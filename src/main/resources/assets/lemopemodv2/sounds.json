@@ -126,5 +126,77 @@
         "stream": false
       }
     ]
+  },
+  "biome_sanctuaire_verdoyant": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lemopemodv2:biome_sanctuaire_verdoyant",
+        "stream": true
+      }
+    ]
+  },
+  "biome_valse_macabre": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lemopemodv2:biome_valse_macabre",
+        "stream": true
+      }
+    ]
+  },
+  "biome_dunes_sans_fin": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lemopemodv2:biome_dunes_sans_fin",
+        "stream": true
+      }
+    ]
+  },
+  "biome_braises_blanches": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lemopemodv2:biome_braises_blanches",
+        "stream": true
+      }
+    ]
+  },
+  "biome_froidhiver": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lemopemodv2:biome_froidhiver",
+        "stream": true
+      }
+    ]
+  },
+  "biome_montblizard": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lemopemodv2:biome_montblizard",
+        "stream": true
+      }
+    ]
+  },
+  "boss_igrogne": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "lemopemodv2:boss_igrogne",
+        "stream": true
+      }
+    ]
+  },
+  "boss_papillon": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "lemopemodv2:boss_papillon",
+        "stream": true
+      }
+    ]
   }
 }
