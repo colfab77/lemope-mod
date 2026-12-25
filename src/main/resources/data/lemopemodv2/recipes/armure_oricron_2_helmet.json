@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OOO",
+    "ONO"
+  ],
+  "key": {
+    "O": {
+      "item": "lemopemodv2:lingot_oricron"
+    },
+    "N": {
+      "item": "minecraft:black_dye"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:armure_oricron_2_helmet"
+  }
+}
