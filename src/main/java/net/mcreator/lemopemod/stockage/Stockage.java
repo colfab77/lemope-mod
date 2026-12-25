@@ -184,7 +184,7 @@ public class Stockage extends Lemopemodv2ModElements.ModElement {
 
 	// ------------------------------------------------------------------ fenetre des coffres
 
-	/** Fenetre commune a tous les coffres du mod, avec le bouton « Trier » (bouton 0). */
+	/** Fenetre commune a tous les coffres du mod, avec le tri et la recherche. */
 	public static class CoffreMenu extends LemopeMenu {
 		public final Coffre coffre;
 
@@ -213,9 +213,8 @@ public class Stockage extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
-		public void onButton(ServerPlayerEntity player, int bouton) {
-			if (bouton == 0)
-				trierCases();
+		public boolean estCoffre() {
+			return true;
 		}
 	}
 

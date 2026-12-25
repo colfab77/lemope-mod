@@ -1,6 +1,9 @@
 package net.mcreator.lemopemod.confort;
 
+import net.minecraftforge.fml.network.PacketDistributor;
+import net.minecraftforge.fml.network.NetworkEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -22,6 +25,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.tileentity.TileEntityType;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.network.PacketBuffer;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.item.ItemStack;
@@ -34,7 +38,9 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
+import net.mcreator.lemopemod.Lemopemodv2Mod;
 
+import java.util.function.Supplier;
 import java.util.UUID;
 import java.util.Map;
 import java.util.List;
@@ -44,7 +50,8 @@ import java.util.ArrayList;
 
 /**
  * La pierre tombale : a la mort d'un joueur, une tombe se dresse sur place et garde ses objets et son experience, sans limite de temps.
- * Les coordonnees sont gravees dessus, rappelees dans le chat au retour, et par la commande « /tombe ».
+ * Les coordonnees sont gravees dessus, rappelees dans le chat au retour, et par la commande « /tombe ». Une boussole y mene
+ * (« /tombe oublier » l'eteint pour les tombes actuelles).
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class Tombe extends Lemopemodv2ModElements.ModElement {
@@ -63,6 +70,7 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 		super(instance, 9800);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new EnregistrementTE());
 		MinecraftForge.EVENT_BUS.register(this);
+		elements.addNetworkMessage(Boussole.class, Boussole::encode, Boussole::new, Boussole::handle);
 	}
 
 	@Override
@@ -82,6 +90,8 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 	private static class Lieu {
 		final String monde;
 		final BlockPos pos;
+		/** Le joueur ne veut plus que la boussole la montre. */
+		boolean oubliee;
 
 		Lieu(World w, BlockPos pos) {
 			this(monde(w), pos);
@@ -97,7 +107,7 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 		return w.getDimensionKey().getLocation().toString();
 	}
 
-	private static String nomDuMonde(String monde) {
+	public static String nomDuMonde(String monde) {
 		switch (monde) {
 			case "minecraft:overworld" :
 				return "monde normal";
@@ -178,6 +188,7 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 				((TombeTE) t).remplir(p, contenu, xp == null ? 0 : xp);
 				e.getDrops().clear();
 				r.ajouter(p.getUniqueID(), new Lieu(w, ou));
+				guider(p);
 				return;
 			}
 		}
@@ -256,17 +267,84 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 
 	@SubscribeEvent
 	public void retour(PlayerEvent.PlayerRespawnEvent e) {
-		if (e.isEndConquered() || !joueur(e.getPlayer()))
+		if (!joueur(e.getPlayer()))
 			return;
 		ServerPlayerEntity p = (ServerPlayerEntity) e.getPlayer();
+		guider(p);
+		if (e.isEndConquered())
+			return;
 		Lieu l = Registre.de((ServerWorld) p.world).nouvelle(p.getUniqueID());
 		if (l != null)
 			dire(p, TextFormatting.GOLD + "Ta tombe t'attend : " + situation(p, l) + TextFormatting.GRAY + " (/tombe pour revoir l'endroit)");
 	}
 
 	@SubscribeEvent
+	public void connexion(PlayerEvent.PlayerLoggedInEvent e) {
+		if (joueur(e.getPlayer()))
+			guider((ServerPlayerEntity) e.getPlayer());
+	}
+
+	@SubscribeEvent
+	public void voyage(PlayerEvent.PlayerChangedDimensionEvent e) {
+		if (joueur(e.getPlayer()))
+			guider((ServerPlayerEntity) e.getPlayer());
+	}
+
+	/** Dit a la boussole du joueur ou aller : sa tombe la plus recente de ce monde, sinon celle d'un autre, sinon rien. */
+	private static void guider(ServerPlayerEntity p) {
+		Lieu but = null;
+		for (Lieu l : Registre.de((ServerWorld) p.world).tombes(p.getUniqueID()))
+			if (!l.oubliee && (but == null || l.monde.equals(monde(p.world)) || !but.monde.equals(monde(p.world))))
+				but = l;
+		Lieu l = but;
+		Lemopemodv2Mod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> p), new Boussole(l == null ? "" : l.monde, l == null ? BlockPos.ZERO : l.pos));
+	}
+
+	/** Serveur -> joueur : le but de la boussole (monde vide : aucun). Garde aussi, cote joueur, le dernier recu. */
+	public static class Boussole {
+		public static volatile String monde = "";
+		/** Null si aucune tombe n'attend. */
+		public static volatile BlockPos pos;
+		private final String m;
+		private final BlockPos p;
+
+		Boussole(String m, BlockPos p) {
+			this.m = m;
+			this.p = p;
+		}
+
+		public Boussole(PacketBuffer b) {
+			this(b.readString(200), b.readBlockPos());
+		}
+
+		public static void encode(Boussole x, PacketBuffer b) {
+			b.writeString(x.m, 200);
+			b.writeBlockPos(x.p);
+		}
+
+		public static void handle(Boussole x, Supplier<NetworkEvent.Context> ctx) {
+			ctx.get().enqueueWork(() -> {
+				if (ctx.get().getDirection().getReceptionSide() != LogicalSide.CLIENT)
+					return;
+				pos = null;
+				monde = x.m;
+				pos = x.m.isEmpty() ? null : x.p;
+			});
+			ctx.get().setPacketHandled(true);
+		}
+	}
+
+	@SubscribeEvent
 	public void commande(RegisterCommandsEvent e) {
-		e.getDispatcher().register(Commands.literal("tombe").executes(c -> {
+		e.getDispatcher().register(Commands.literal("tombe").then(Commands.literal("oublier").executes(c -> {
+			ServerPlayerEntity p = c.getSource().asPlayer();
+			Registre r = Registre.de((ServerWorld) p.world);
+			r.tombes(p.getUniqueID()).forEach(l -> l.oubliee = true);
+			r.markDirty();
+			guider(p);
+			dire(p, TextFormatting.GRAY + "La boussole ne montre plus tes tombes actuelles. Elles gardent tes affaires, et /tombe redonne leur place.");
+			return 1;
+		})).executes(c -> {
 			ServerPlayerEntity p = c.getSource().asPlayer();
 			List<Lieu> l = Registre.de((ServerWorld) p.world).tombes(p.getUniqueID());
 			dire(p, TextFormatting.GOLD + (l.isEmpty() ? "Tu n'as aucune tombe qui t'attend." : l.size() == 1 ? "Ta tombe :" : "Tes " + l.size() + " tombes, la plus récente en premier :"));
@@ -319,9 +397,14 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 				return;
 			Registre r = de((ServerWorld) w);
 			String monde = monde(w);
-			for (List<Lieu> l : r.tombes.values())
-				if (l.removeIf(x -> x.monde.equals(monde) && x.pos.equals(p)))
+			r.tombes.forEach((j, l) -> {
+				if (l.removeIf(x -> x.monde.equals(monde) && x.pos.equals(p))) {
 					r.markDirty();
+					ServerPlayerEntity mort = w.getServer().getPlayerList().getPlayerByUUID(j);
+					if (mort != null)
+						guider(mort);
+				}
+			});
 		}
 
 		@Override
@@ -330,7 +413,9 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 			ListNBT l = n.getList("tombes", 10);
 			for (int i = 0; i < l.size(); i++) {
 				CompoundNBT c = l.getCompound(i);
-				tombes.computeIfAbsent(c.getUniqueId("joueur"), k -> new ArrayList<>()).add(new Lieu(c.getString("monde"), BlockPos.fromLong(c.getLong("pos"))));
+				Lieu x = new Lieu(c.getString("monde"), BlockPos.fromLong(c.getLong("pos")));
+				x.oubliee = c.getBoolean("oubliee");
+				tombes.computeIfAbsent(c.getUniqueId("joueur"), k -> new ArrayList<>()).add(x);
 			}
 		}
 
@@ -342,6 +427,7 @@ public class Tombe extends Lemopemodv2ModElements.ModElement {
 				c.putUniqueId("joueur", j);
 				c.putString("monde", x.monde);
 				c.putLong("pos", x.pos.toLong());
+				c.putBoolean("oubliee", x.oubliee);
 				l.add(c);
 			}));
 			n.put("tombes", l);

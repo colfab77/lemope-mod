@@ -2536,10 +2536,34 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Trois nouveaux habitants** : la jardinière, la chamane et la bergère.
 - **21 nouvelles quêtes**, dont 12 qui reviennent. Les dialogues parlent de la plaine en fleurs, plus de plage. La Reine demande des Tribulons au lieu
   des Glacies ; les Glacies ne viennent que bien plus tard, après la Valse Macabre.
-- **Dague des tortues** : les sacrifices sont gardés après la mort. À 100, elle devient La Reine des Os (compteur à l'écran).
+- **Dague des tortues** : les sacrifices sont gardés après la mort. Elle reste nulle jusqu'à 100, puis devient la **Lame des Sacrifiés** (nouvelle arme,
+  8 + 3 de dégâts, rend un demi-cœur par victime). Garde-la sur toi quand la reine des squelettes meurt : elle devient La Reine des Os, avec ses
+  enchantements. La Reine des Os elle-même ne change pas.
 - **Fleurs** : la poudre d'os fait pousser une fleur identique à côté ; sur l'herbe du Sanctuaire, des fleurs au hasard. Le lotus s'étend seul près de l'eau.
 - **Lotus** : nouveau modèle en 3D et nouvelle icône. **Salade** acceptée en offrande (2 points).
 - **Dromaxe** apprivoisé et sellé chez la Reine : 6 pièces de la Reine, rang Gardien.
 
+## Confort, suite : boussole de la tombe, recherche et tri, aliments mieux rangés (25 décembre)
+
+- **Boussole de la tombe** : une flèche, la distance et la hauteur mènent à la tombe la plus récente, tant qu'elle n'est pas vidée. Elle se
+  déplace ou se cache comme les autres (touche H). `/tombe oublier` l'éteint pour les tombes actuelles.
+- **Recherche dans les coffres** : on écrit un nom, tout ce qui ne correspond pas s'assombrit, dans le coffre et dans l'inventaire. Sans
+  accents ni majuscules. Pour tous les coffres de Minecraft et du mod.
+- **Trier l'inventaire du joueur** : « Trier ↓ » dans les coffres, « Trier » dans l'inventaire. La barre rapide ne bouge pas.
+- **Aliments** : tous les rassis d'une même sorte s'empilent ensemble (avant, chaque ancienne date gardait sa pile), et ce qu'on ramasse rejoint
+  tout de suite la pile du même moment. « Trier » réunit aussi les piles fraîches si cela libère une case : elles prennent alors la date de la plus
+  ancienne (3 jours de moins au pire).
+
 ## Crash du maïs (25 décembre)
 - Semer du maïs faisait disparaître la graine puis planter le jeu. Pareil pour toutes les grandes plantes : haricot, coton, houblon et vigne. C'est corrigé, et les mondes touchés se rouvrent normalement.
+
+## Givrelithe plus forte (25 décembre)
+
+- **Outils de givrelithe** : solidité 2 800 (la pioche en avait 1 164, la netherite en a 2 031). Ils creusent 2,5 fois plus vite les blocs de
+  Minecraft (pierre, fer, obsidienne...). Vitesse normale sur les blocs du mod, et 30 % de moins sur les minerais les plus durs
+  (adamantium, oricron). L'épée passe aussi à 2 800.
+- **Épée de givrelithe, clic droit** : le pic lancé est remplacé par une fracture. Une ligne de pics de glace jaillit du sol sur 10 blocs, blesse
+  et ralentit tous les monstres touchés, puis fond. Recharge de 5 secondes. Les animaux et les tortues paisibles ne sont pas touchés.
+- **Armure de givrelithe complète** : le cœur du yéti bat en permanence. Force, Résistance, 3 cœurs de plus, et plus jamais ralenti.
+- **Arbres** : quand un arbre tombe, la hache ne s'use que pour les bûches coupées à la main.
+- **Lame et lance d'Oricron** : les modèles d'origine reviennent, en attendant de nouveaux dessins.

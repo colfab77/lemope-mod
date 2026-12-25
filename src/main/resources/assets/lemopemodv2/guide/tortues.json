@@ -142,8 +142,9 @@
     {
       "titre": "La dague des tortues",
       "texte": [
-        "Chaque sacrifice compte, même après ta mort.",
-        "À 100 sacrifices, elle devient §6La Reine des Os§r. Le compteur s'affiche à l'écran."
+        "Une dague ridicule : elle ne coupe presque rien.",
+        "",
+        "Pourtant, les anciennes jurent qu'elle compte ses victimes, et qu'elle n'oublie jamais. Même si tu meurs. Cent, disent-elles tout bas..."
       ],
       "objets": [
         "daguetortue"

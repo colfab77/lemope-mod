@@ -74,7 +74,7 @@
       "texte": [
         "Quand tu meurs, une §lpierre tombale§r se dresse sur place et garde tes objets et ton expérience, sans limite de temps.",
         "",
-        "Les coordonnées s'écrivent dans le chat à ton retour. La commande §l/tombe§r les redonne.",
+        "Une §lboussole§r t'y mène. §l/tombe§r donne les coordonnées, §l/tombe oublier§r éteint la boussole.",
         "",
         "§lClic droit§r sur ta tombe : tu reprends tout."
       ]
@@ -82,7 +82,7 @@
     {
       "titre": "Coffres et portes",
       "texte": [
-        "§lTrier§r : ce bouton, dans tous les coffres, regroupe les piles et range les objets par nom.",
+        "§lTrier ↑§r range le coffre, §lTrier ↓§r ton inventaire (pas la barre rapide). §lChercher§r : écris un nom, le reste s'assombrit.",
         "",
         "§lPortes doubles§r : ouvre un battant à la main, l'autre suit. Les portes en fer gardent leur redstone."
       ]
