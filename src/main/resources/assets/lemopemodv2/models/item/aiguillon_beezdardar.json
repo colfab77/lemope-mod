@@ -1,6 +1,128 @@
 {
-  "parent": "item/handheld",
-  "textures": {
-    "layer0": "lemopemodv2:items/aiguillon_beezdardar"
+ "parent": "builtin/entity",
+ "gui_light": "front",
+ "textures": {
+  "particle": "lemopemodv2:items/chevaliers/particule"
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    8
+   ],
+   "translation": [
+    0,
+    0,
+    0.5
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -8
+   ],
+   "translation": [
+    0,
+    0,
+    0.5
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    20
+   ],
+   "translation": [
+    1.1,
+    2.6,
+    1.1
+   ],
+   "scale": [
+    0.46,
+    0.46,
+    0.46
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -20
+   ],
+   "translation": [
+    1.1,
+    2.6,
+    1.1
+   ],
+   "scale": [
+    0.46,
+    0.46,
+    0.46
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.42,
+    0.42,
+    0.42
+   ]
+  },
+  "gui": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    -4.14,
+    -4.58,
+    0
+   ],
+   "scale": [
+    0.727,
+    0.727,
+    0.727
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    45
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.76335,
+    0.76335,
+    0.76335
+   ]
   }
+ }
 }

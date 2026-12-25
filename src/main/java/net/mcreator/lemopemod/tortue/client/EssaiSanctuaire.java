@@ -1,0 +1,190 @@
+package net.mcreator.lemopemod.tortue.client;
+
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+
+import net.minecraft.util.Hand;
+import net.minecraft.potion.Effects;
+import net.minecraft.entity.ai.attributes.Attributes;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.client.gui.screen.inventory.InventoryScreen;
+import net.minecraft.server.integrated.IntegratedServer;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.client.Minecraft;
+
+import net.mcreator.lemopemod.magie.client.EssaiVisuel;
+
+import java.util.function.Consumer;
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ * Essai des Griffes d'Igrogne et de l'Aiguillon de Beezdardar (-Dlemope.essai.sorts=sanctuaire, sur GitHub).
+ * Chaque verification s'ecrit « SANCTUAIRE ... OK » ou « ECHEC ».
+ */
+@OnlyIn(Dist.CLIENT)
+public final class EssaiSanctuaire {
+	private EssaiSanctuaire() {
+	}
+
+	private static class Action {
+		private final int quand;
+		private final Runnable fait;
+
+		Action(int quand, Runnable fait) {
+			this.quand = quand;
+			this.fait = fait;
+		}
+	}
+
+	private static final List<Action> ACTIONS = new ArrayList<>();
+	private static int tic = -1, fin = 60;
+	private static float vieTortue, face, avant, voisin;
+
+	private static void a(int attendre, Runnable fait) {
+		ACTIONS.add(new Action(fin, fait));
+		fin += attendre;
+	}
+
+	private static void cmds(int attendre, String... l) {
+		a(attendre, () -> {
+			for (String c : l)
+				EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), c);
+		});
+	}
+
+	private static void serveur(int attendre, Consumer<ServerPlayerEntity> fait) {
+		a(attendre, () -> {
+			IntegratedServer s = Minecraft.getInstance().getIntegratedServer();
+			s.execute(() -> fait.accept(s.getPlayerList().getPlayers().get(0)));
+		});
+	}
+
+	private static void photo(String nom) {
+		a(5, () -> {
+			Minecraft.getInstance().getToastGui().clear();
+			EssaiVisuel.capture(Minecraft.getInstance(), nom + "_a");
+		});
+	}
+
+	private static void verdict(String quoi, boolean ok, Object detail) {
+		EssaiVisuel.log("SANCTUAIRE " + quoi + (ok ? " OK " : " ECHEC ") + detail);
+	}
+
+	private static void vue(int attendre, PointOfView v) {
+		a(attendre, () -> Minecraft.getInstance().gameSettings.setPointOfView(v));
+	}
+
+	private static LivingEntity mob(ServerPlayerEntity p, String nom) {
+		for (LivingEntity x : p.world.getEntitiesWithinAABB(LivingEntity.class, p.getBoundingBox().grow(40), x -> x.getTags().contains(nom)))
+			return x;
+		return null;
+	}
+
+	private static float vie(ServerPlayerEntity p, String nom) {
+		LivingEntity x = mob(p, nom);
+		return x == null ? -1 : x.getHealth();
+	}
+
+	private static void frapper(int attendre, String nom) {
+		serveur(attendre, p -> {
+			p.world.getEntitiesWithinAABB(LivingEntity.class, p.getBoundingBox().grow(40), x -> x.getTags().contains(nom)).forEach(x -> {
+				x.hurtResistantTime = 0;
+				p.attackTargetEntityWithCurrentItem(x);
+			});
+		});
+	}
+
+	private static void clicDroit(int attendre) {
+		a(attendre, () -> {
+			Minecraft mc = Minecraft.getInstance();
+			mc.playerController.processRightClick(mc.player, mc.world, Hand.MAIN_HAND);
+		});
+	}
+
+	private static String poser(String type, String nom, String ou, int tourne) {
+		return "summon " + type + " " + ou + " {NoAI:1b,PersistenceRequired:1b,Tags:[\"" + nom + "\"],Rotation:[" + tourne + "f,0f]}";
+	}
+
+	private static void preparer() {
+		cmds(20, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
+				"gamerule doWeatherCycle false", "difficulty normal", "time set 18000", "weather clear", "gamemode survival @a",
+				"fill -30 99 -30 30 99 30 minecraft:grass_block", "fill -30 100 -30 30 112 30 minecraft:air", "tp @a 0.5 100 0.5 0 0", "clear @a",
+				"effect give @a minecraft:night_vision 9999 0 true", "replaceitem entity @a hotbar.0 lemopemodv2:griffes_igrogne",
+				"replaceitem entity @a hotbar.1 lemopemodv2:aiguillon_beezdardar");
+		a(10, () -> Minecraft.getInstance().player.inventory.currentItem = 0);
+		photo("01_griffes_main");
+		vue(10, PointOfView.THIRD_PERSON_FRONT);
+		photo("02_griffes_joueur");
+		vue(10, PointOfView.FIRST_PERSON);
+		// --- le bond : un zombie a 6 blocs, une tortue sur le chemin
+		cmds(30, poser("minecraft:zombie", "proie", "0.5 100 6.5", 180), poser("lemopemodv2:tortuewarrior2", "tortue", "1.6 100 4", 180));
+		photo("03_avant_bond");
+		serveur(1, p -> vieTortue = vie(p, "tortue"));
+		clicDroit(12);
+		photo("04_bond");
+		serveur(20, p -> verdict("le bond touche et plaque", vie(p, "proie") < 20 && mob(p, "proie").isPotionActive(Effects.SLOWNESS), vie(p, "proie") + " a " + p.getPositionVec()));
+		serveur(5, p -> verdict("la proie brille", mob(p, "proie").isPotionActive(Effects.GLOWING), ""));
+		serveur(5, p -> verdict("la tortue est epargnee", vieTortue > 0 && vie(p, "tortue") == vieTortue, vie(p, "tortue")));
+		serveur(5, p -> verdict("le bond se repose", p.getCooldownTracker().hasCooldown(p.getHeldItemMainhand().getItem()), ""));
+		photo("05_plaquee");
+		serveur(5, p -> mob(p, "proie").setHealth(1));
+		frapper(5, "proie");
+		serveur(5, p -> verdict("la proie tuee rend le bond", !p.getCooldownTracker().hasCooldown(p.getHeldItemMainhand().getItem()), ""));
+		// --- dans le dos : face, puis dos
+		cmds(30, "kill @e[type=!player]", "tp @a 0.5 100 0.5 0 0", poser("minecraft:husk", "face", "0.5 100 2.5", 180));
+		frapper(5, "face");
+		serveur(5, p -> face = 20 - vie(p, "face"));
+		cmds(30, "kill @e[type=!player]", poser("minecraft:husk", "dos", "0.5 100 2.5", 0));
+		frapper(5, "dos");
+		serveur(5, p -> verdict("plus fort dans le dos", 20 - vie(p, "dos") > face * 1.2 && face > 0, face + " puis " + (20 - vie(p, "dos"))));
+		// --- la chute apres un bond
+		cmds(30, "kill @e[type=!player]", "effect give @a minecraft:instant_health 1 5", "tp @a 0.5 100 0.5 0 -80");
+		clicDroit(60);
+		serveur(5, p -> verdict("retombe sans mal", p.getHealth() == p.getMaxHealth(), p.getHealth()));
+		// --- les dards
+		a(10, () -> Minecraft.getInstance().player.inventory.currentItem = 1);
+		cmds(30, "tp @a 0.5 100 0.5 0 0", "kill @e[type=!player]", poser("minecraft:wither_skeleton", "pique", "0.5 100 3", 180), poser("minecraft:husk", "voisin", "2.5 100 4", 180));
+		photo("06_aiguillon_main");
+		clicDroit(10);
+		photo("07_aucun_dard");
+		serveur(1, p -> mob(p, "pique").getAttribute(Attributes.MAX_HEALTH).setBaseValue(100));
+		serveur(5, p -> mob(p, "pique").setHealth(100));
+		for (int i = 0; i < 5; i++)
+			frapper(15, "pique");
+		photo("08_cinq_dards");
+		serveur(1, p -> {
+			avant = vie(p, "pique");
+			voisin = vie(p, "voisin");
+		});
+		clicDroit(3);
+		photo("09_eclat");
+		serveur(5, p -> verdict("les dards eclatent", Math.abs(avant - vie(p, "pique") - 15) < 0.6, avant + " puis " + vie(p, "pique")));
+		serveur(5, p -> verdict("le voisin est eclabousse", vie(p, "voisin") < voisin, voisin + " puis " + vie(p, "voisin")));
+		serveur(5, p -> verdict("la cible est paralysee", mob(p, "pique").isPotionActive(Effects.SLOWNESS), ""));
+		vue(15, PointOfView.THIRD_PERSON_FRONT);
+		photo("10_aiguillon_joueur");
+		vue(5, PointOfView.FIRST_PERSON);
+		a(20, () -> Minecraft.getInstance().displayGuiScreen(new InventoryScreen(Minecraft.getInstance().player)));
+		photo("11_inventaire");
+	}
+
+	@SubscribeEvent
+	public static void onTick(TickEvent.ClientTickEvent e) {
+		Minecraft mc = Minecraft.getInstance();
+		if (e.phase != TickEvent.Phase.END || mc.player == null || mc.world == null || mc.getIntegratedServer() == null)
+			return;
+		if (++tic == 0)
+			preparer();
+		for (Action x : ACTIONS)
+			if (x.quand == tic)
+				x.fait.run();
+		if (tic == fin + 20) {
+			EssaiVisuel.log("FIN");
+			mc.shutdown();
+		}
+	}
+}

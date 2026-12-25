@@ -2675,3 +2675,12 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
 - Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
 - Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
+
+## Griffes d'Igrogne et nouvel Aiguillon (25 décembre)
+
+- **Griffes d'Igrogne** (4 crocs, 1 cuir, 1 racine de tige d'or) : au clic droit, un bond qui plaque la proie (6 secondes de repos). Une proie touchée
+  brille à travers les murs, et la tuer rend le bond aussitôt. +50 % de dégâts dans le dos.
+- **Aiguillon de Beezdardar** : nouveau modèle en volume. Au lieu d'empoisonner, chaque coup plante un dard (5 au plus) ; au clic droit, ils éclatent :
+  3 dégâts par dard, moitié moins aux ennemis autour, à travers l'armure, squelettes compris. À 5 dards, la cible est paralysée 2 secondes (pas les boss).
+- Les deux épargnent les tortues. Code : `tortue/ArmesSanctuaire.java`, modèles : `outils/butins_sanctuaire/armes.py`, essai : `sorts=sanctuaire`.
+- **Pièces de l'Empereur** aussi sur le T-Rex, la Reine et le Dragon.
