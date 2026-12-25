@@ -40,7 +40,7 @@ public class LamedoublefauxnecromancieItem extends Lemopemodv2ModElements.ModEle
 	public void initElements() {
 		elements.items.add(() -> new SwordItem(new IItemTier() {
 			public int getMaxUses() {
-				return 2000;
+				return 2600;
 			}
 
 			public float getEfficiency() {

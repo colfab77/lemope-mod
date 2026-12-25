@@ -2727,6 +2727,17 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - Les Griffes et l'Aiguillon épargnent les tortues. Code : `tortue/ArmesSanctuaire.java`, modèles : `outils/butins_sanctuaire/armes.py`, essai : `sorts=sanctuaire`.
 - **Pièces de l'Empereur** aussi sur le T-Rex, la Reine et le Dragon.
 
+## Des objets plus solides (25 décembre)
+
+Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 ; une armure en netherite a un facteur de 37.
+- **Tortues** : dague 250 → 1 200 (il faut 100 sacrifices pour l'éveiller, elle pouvait casser avant), armes du sanctuaire 500 → 1 000.
+- **Valse Macabre** : épée squelettique 1 200 → 1 800, Charognarde 1 700 → 2 200, galop macabre 750 → 2 000,
+  Jumelles 2 000 → 2 600, Reine des Os 3 000 → 4 000, arc d'os 600 → 1 000.
+- **Chevaliers** : épée 500 → 1 800, fauchard 400 → 1 800, marteau 300 → 2 200, Parjure 1 800 → 3 000, écu 700 → 1 400.
+- **Givrelithe** 2 800 → 3 500, **oricron** 3 000 → 5 000, lance de piquant 700 → 1 200, faucille 250 → 500, filet 96 → 200, bronze 200 → 240.
+- **Armures** (facteur) : papillon 25 → 40, tête de dragon 30 → 50, os de base 40 → 45, Faucheur 26 → 45, Porte-Serment 30 → 50, Briseur 34 → 55,
+  Chevalier Maudit 40 → 65, givrelithe 80 → 150, oricron 80 → 200, bronze 11 → 14.
+
 ## Tenue de berger en laine verdoyante (25 décembre)
 
 - **Trois nouvelles pièces** à porter avec le casque de laine : pèlerine, pantalon et bottes-sabots (laine verdoyante, cuir, cuivre). Elles protègent peu.

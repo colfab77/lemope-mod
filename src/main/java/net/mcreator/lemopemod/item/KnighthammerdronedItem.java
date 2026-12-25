@@ -25,7 +25,7 @@ public class KnighthammerdronedItem extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.items.add(() -> new PickaxeItem(new IItemTier() {
 			public int getMaxUses() {
-				return 300;
+				return 2200;
 			}
 
 			public float getEfficiency() {
