@@ -190,6 +190,10 @@ def ecrire():
     chemin = os.path.join(C.A, 'models/item/%s.json' % NOM)
     with open(chemin, encoding='utf-8') as f:
         d = json.load(f)
+    # dans l'inventaire : plus epais que nature, sinon on ne voit qu'un trait
+    g = d['display']['gui']
+    e, k = g['scale'][1], 1.6
+    g['scale'] = [round(e * k, 3), e, round(e * k, 3)]
     d['overrides'] = [{'predicate': {'custom_model_data': 1}, 'model': 'lemopemodv2:custom/%s_ancien' % NOM}]
     C.ecrire('models/item/%s.json' % NOM, d, indent=1)
     C.ecrire('models/custom/%s_ancien.json' % NOM, ANCIEN, indent=1)
