@@ -14,7 +14,6 @@ import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntityType;
 import net.minecraft.potion.Effects;
 import net.minecraft.potion.EffectInstance;
-import net.minecraft.item.SoupItem;
 import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemGroup;
@@ -28,6 +27,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.itemgroup.Onglets;
+import net.mcreator.lemopemod.cuisine.BolItem;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import java.util.Random;
@@ -99,13 +99,13 @@ public class Agriculture extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new Item(p()).setRegistryName("petale_ecarlate"));
 		// --- plats
 		elements.items.add(() -> new Item(p().food(nourriture(6, 0.7f))).setRegistryName("pain_avoine"));
-		elements.items.add(() -> new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(7).saturation(0.8f)
+		elements.items.add(() -> new BolItem(p().food(new Food.Builder().hunger(7).saturation(0.8f)
 				.effect(() -> fx(Effects.REGENERATION, 5, 0), 1f).build())).setRegistryName("bouillie_avoine"));
-		elements.items.add(() -> new SoupItem(p().maxStackSize(1).food(nourriture(7, 0.7f))).setRegistryName("soupe_tomate"));
-		elements.items.add(() -> new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(9).saturation(0.8f)
+		elements.items.add(() -> new BolItem(p().food(nourriture(7, 0.7f))).setRegistryName("soupe_tomate"));
+		elements.items.add(() -> new BolItem(p().food(new Food.Builder().hunger(9).saturation(0.8f)
 				.effect(() -> fx(Effects.FIRE_RESISTANCE, 180, 0), 1f).effect(() -> fx(Effects.STRENGTH, 60, 0), 1f).build()))
 				.setRegistryName("chili_braise"));
-		elements.items.add(() -> new SoupItem(p().maxStackSize(1).food(new Food.Builder().hunger(8).saturation(0.8f)
+		elements.items.add(() -> new BolItem(p().food(new Food.Builder().hunger(8).saturation(0.8f)
 				.effect(() -> fx(Effects.NIGHT_VISION, 120, 0), 1f).build())).setRegistryName("soupe_courge"));
 		// --- tisanes et elixirs
 		elements.items.add(() -> new BoissonItem("tisane_lavande", p(), "Régénération (45 s)", () -> fx(Effects.REGENERATION, 45, 0)));
