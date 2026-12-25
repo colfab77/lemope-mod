@@ -52,7 +52,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
-import net.minecraft.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.SpawnReason;
@@ -156,7 +155,7 @@ public class CoffreentitesquelettiqueEntity extends Lemopemodv2ModElements.ModEl
 		@Override
 		protected void registerGoals() {
 			super.registerGoals();
-			this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1, (float) 10, (float) 2, false) {
+			this.goalSelector.addGoal(1, new net.mcreator.lemopemod.invocation.GoalSuivre(this, net.mcreator.lemopemod.invocation.GoalSuivre.PROCHE, 3) {
 				@Override
 				public boolean shouldExecute() {
 					double x = CustomEntity.this.getPosX();

@@ -2815,6 +2815,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Verdoyant, trois au plus dans le même coin.
 - En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.
 
+## Invocations de nécromancie plus libres (25 décembre)
+
+- Soldats squelettes, loup squelettique, dragon et coffre : ils ne sont téléportés vers toi qu'à **44 blocs**, au lieu de 12.
+- Les soldats, le loup et le dragon vont où ils veulent jusqu'à 24 blocs (10 avant, 15 pour le dragon), puis reviennent à pied. En mode Passif, un soldat reste près de toi.
+- Ils se battent plus loin : le mode Attaque chasse à 32 blocs autour de toi (18 avant), le mode Escorte te défend à 24 blocs (16 avant).
+- Un soldat en Défense ou en « Reste ici » n'est plus jamais téléporté vers son maître.
+- Code : `invocation/GoalSuivre.java`.
+
 ## La découverte des lieux (25 décembre)
 
 - **Première entrée dans Arcanum Mortem** : une scène de 9 secondes. Dans le noir, une éclipse s'embrase, le nom de la dimension apparaît, puis l'éclipse

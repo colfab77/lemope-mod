@@ -41,7 +41,6 @@ import net.minecraft.entity.ai.goal.OwnerHurtTargetGoal;
 import net.minecraft.entity.ai.goal.OwnerHurtByTargetGoal;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.ai.goal.LookRandomlyGoal;
-import net.minecraft.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.SpawnReason;
@@ -158,7 +157,7 @@ public class DragonsquelettiqueinvocationEntity extends Lemopemodv2ModElements.M
 			this.goalSelector.addGoal(3, new SwimGoal(this));
 			this.goalSelector.addGoal(4, new RandomWalkingGoal(this, 1));
 			this.goalSelector.addGoal(5, new OwnerHurtTargetGoal(this));
-			this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1, (float) 15, (float) 30, false));
+			this.goalSelector.addGoal(6, new net.mcreator.lemopemod.invocation.GoalSuivre(this, net.mcreator.lemopemod.invocation.GoalSuivre.LIBRE, 8));
 			this.goalSelector.addGoal(7, new OwnerHurtByTargetGoal(this));
 			this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.25, 20, 10) {
 				@Override
