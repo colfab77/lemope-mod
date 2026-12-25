@@ -2785,3 +2785,9 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   Un avalvivant (main gauche ou barre d'objets) est dépensé pour changer le jardin : jaune soigne, bleu fait bondir, violet enracine, rouge brûle,
   blanc fait briller les morts à travers les murs, noir relève pour 20 secondes les morts tués tout près (4 au plus).
 - Code : `tortue/Samourai.java`, `AbriLotus.java`, `LotusEntity.java` ; modèles et recettes : `outils/samourai/fabriquer.py` ; essai : `sorts=samourai`.
+
+## Le Belbe bleu se montre en plein jour (25 décembre)
+
+- Il n'apparaissait que dans le noir, comme un monstre : on pouvait ne jamais le croiser. Il apparaît maintenant de jour, sur l'herbe du Sanctuaire
+  Verdoyant, trois au plus dans le même coin.
+- En mode paisible, il ne disparaît plus, et les montures apprivoisées (Dromaxe, Wylkroms...) non plus.
