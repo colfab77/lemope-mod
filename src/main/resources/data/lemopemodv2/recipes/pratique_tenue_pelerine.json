@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L L",
+    "LFL",
+    "CLC"
+  ],
+  "key": {
+    "L": {
+      "item": "lemopemodv2:laineverdoyante"
+    },
+    "C": {
+      "item": "minecraft:leather"
+    },
+    "F": {
+      "item": "lemopemodv2:coopperingot"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:tenue_laine_chestplate",
+    "count": 1
+  }
+}

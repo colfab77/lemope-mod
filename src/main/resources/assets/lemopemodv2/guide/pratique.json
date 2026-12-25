@@ -30,6 +30,25 @@
       "craft": "lit_abominotouffe"
     },
     {
+      "titre": "La tenue de berger",
+      "texte": "Avec le casque de laine, elle est complète. Elle protège peu, mais marche dans l'herbe : §lta toison pousse§r. Chaque couche absorbe un coup ou une chute. Le feu la brûle.",
+      "craft": "tenue_laine_chestplate"
+    },
+    {
+      "titre": "Se faire mouton",
+      "texte": [
+        "Accroupi sans bouger 2 secondes : tu passes pour un mouton, et les monstres t'oublient. Pas les boss.",
+        "Les moutons verdoyants te suivent.",
+        "Accroupi + clic droit avec des cisailles : tu te tonds."
+      ],
+      "objets": [
+        "casque_laine_verdoyante_helmet",
+        "tenue_laine_chestplate",
+        "tenue_laine_leggings",
+        "tenue_laine_boots"
+      ]
+    },
+    {
       "titre": "La selle",
       "texte": "Pour les chevaux, et beaucoup de montures du mod.",
       "craft": "minecraft:saddle"

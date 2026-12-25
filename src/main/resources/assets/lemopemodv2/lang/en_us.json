@@ -1968,5 +1968,8 @@
   "item.lemopemodv2.corde_remontee": "Grappin de remontée",
   "item.lemopemodv2.poseur_torches": "Poseur de torches",
   "block.lemopemodv2.lit_verdoyant": "Lit de laine verdoyante",
-  "block.lemopemodv2.lit_abominotouffe": "Lit d'Abominotouffe"
+  "block.lemopemodv2.lit_abominotouffe": "Lit d'Abominotouffe",
+  "item.lemopemodv2.tenue_laine_chestplate": "Pèlerine de berger verdoyant",
+  "item.lemopemodv2.tenue_laine_leggings": "Pantalon de berger verdoyant",
+  "item.lemopemodv2.tenue_laine_boots": "Bottes-sabots de berger verdoyant"
 }

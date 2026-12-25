@@ -2737,3 +2737,11 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Givrelithe** 2 800 → 3 500, **oricron** 3 000 → 5 000, lance de piquant 700 → 1 200, faucille 250 → 500, filet 96 → 200, bronze 200 → 240.
 - **Armures** (facteur) : papillon 25 → 40, tête de dragon 30 → 50, os de base 40 → 45, Faucheur 26 → 45, Porte-Serment 30 → 50, Briseur 34 → 55,
   Chevalier Maudit 40 → 65, givrelithe 80 → 150, oricron 80 → 200, bronze 11 → 14.
+
+## Tenue de berger en laine verdoyante (25 décembre)
+
+- **Trois nouvelles pièces** à porter avec le casque de laine : pèlerine, pantalon et bottes-sabots (laine verdoyante, cuir, cuivre). Elles protègent peu.
+- **La toison pousse** : 60 blocs de marche dans l'herbe donnent une couche (5 au plus), visible sur la tenue, avec des fleurs. Chaque couche absorbe un
+  coup ou une chute, jusqu'à 5 cœurs. Le feu les brûle toutes. Accroupi + clic droit avec des cisailles : un bloc de laine par couche.
+- **Le faux mouton** : accroupi sans bouger 2 secondes, on ressemble à un mouton verdoyant et les monstres nous oublient, sauf les boss.
+- **Le berger** : les moutons verdoyants suivent celui qui porte la tenue. Complète, elle laisse de nouveau entendre les sons du jeu.
