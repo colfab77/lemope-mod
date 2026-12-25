@@ -15,7 +15,7 @@ from geo import matmul
 # module -> (montee absolue de chaque anneau du cou, inclinaison de la tete, anneau de la selle, largeur de l'assise, dessus du dos)
 MONTES = {
     'sonnette': ((14, 46, 72, 66, 34, 10, 2), -30, 6, 12, 8.4),
-    'quetzal': ((8, 26, 46, 40, 12, 2), -34, 5, 12, 8.6),
+    'quetzal': ((8, 26, 46, 40, 12, 2), -14, 5, 12, 8.6),
     'basilic': ((14, 42, 66, 58, 16, 2), -24, 5, 15, 14.5),
     'givre': ((16, 46, 70, 58, 16, 2), -16, 5, 12, 9.4),
     'givre_cobra': ((14, 40, 66, 78, 62, 28, 8, 0), -20, 7, 12, 9.2),

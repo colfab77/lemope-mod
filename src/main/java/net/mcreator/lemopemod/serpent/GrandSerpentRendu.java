@@ -119,7 +119,7 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 				// le cou porte le cavalier : seule la tete suit son regard
 				IBone t = this.getAnimationProcessor().getBone("tete");
 				if (t != null)
-					t.setRotationX(t.getRotationX() + tangage * REGARD.length * 0.5F - (parSesYeux(e) ? 0.45F : 0.0F));
+					t.setRotationX(t.getRotationX() + tangage * REGARD.length * 0.5F + (parSesYeux(e) ? degager(e.espece) : 0.0F));
 				return;
 			}
 			for (String n : REGARD) {
@@ -132,7 +132,11 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 		}
 	}
 
-	/** Vue du cavalier lui-meme : la tete se baisse un peu plus, pour que la crete ne cache pas la route. */
+	/** Par les yeux du cavalier, la tete s'incline un peu plus pour que ses cornes ou sa crete ne cachent pas la route. */
+	private static float degager(Espece e) {
+		return e == Espece.SONNETTE || e == Espece.BASILIC ? -0.45F : e == Espece.PLUMES ? 0.35F : 0.0F;
+	}
+
 	private static boolean parSesYeux(GrandSerpentEntity e) {
 		Minecraft mc = Minecraft.getInstance();
 		return mc.player != null && mc.player.getRidingEntity() == e && mc.gameSettings.getPointOfView() == PointOfView.FIRST_PERSON;
