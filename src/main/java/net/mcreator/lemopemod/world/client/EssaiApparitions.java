@@ -14,6 +14,7 @@ import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.World;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.server.integrated.IntegratedServer;
@@ -25,6 +26,7 @@ import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.Minecraft;
+import net.minecraft.block.Blocks;
 
 import net.mcreator.lemopemod.magie.client.EssaiVisuel;
 
@@ -49,7 +51,10 @@ public final class EssaiApparitions {
 	private static final List<Consumer<ServerPlayerEntity>> QUOI = new ArrayList<>();
 	private static int tic = -1, fin = 40;
 	private static boolean mesure, chasser;
-	private static BlockPos foret;
+	private static BlockPos foret, sol, grotte;
+	private static AxisAlignedBB maison;
+	private static int arrives, dedans;
+	private static final Map<Integer, Integer> GROUPES = new TreeMap<>();
 
 	private EssaiApparitions() {
 	}
@@ -67,6 +72,10 @@ public final class EssaiApparitions {
 		});
 	}
 
+	private static void aller(ServerPlayerEntity p, BlockPos b) {
+		p.teleport(p.getServerWorld(), b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 0, 0);
+	}
+
 	private static void vider(ServerPlayerEntity p) {
 		p.getServerWorld().getEntities().filter(x -> x instanceof IMob).forEach(Entity::remove);
 	}
@@ -75,6 +84,7 @@ public final class EssaiApparitions {
 		s(attendre, p -> {
 			vider(p);
 			MESURES.clear();
+			dedans = 0;
 			mesure = true;
 		});
 	}
@@ -89,6 +99,8 @@ public final class EssaiApparitions {
 				EssaiVisuel.log(String.format("APPARITIONS   %s : %d, au plus pres %.1f, milieu %.1f, a moins de 24 blocs : %d", m.getKey(), l.size(), l.get(0),
 						l.get(l.size() / 2), l.stream().filter(d -> d < 23.5).count()));
 			}
+			if (maison != null)
+				EssaiVisuel.log("APPARITIONS   dans la maison : " + dedans);
 			vider(p);
 		});
 	}
@@ -105,18 +117,54 @@ public final class EssaiApparitions {
 			p.teleport(w, foret.getX() + 0.5, 150, foret.getZ() + 0.5, 0, 0);
 			p.server.getCommandManager().handleCommand(p.server.getCommandSource(), "spreadplayers " + foret.getX() + " " + foret.getZ() + " 0 4 false @a");
 		});
-		s(400, p -> chasser = true);
+		s(300, p -> chasser = true);
+		s(20, p -> {
+			sol = p.world.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, p.getPosition().add(3, 0, 3));
+			aller(p, sol);
+		});
+		debut(1600);
+		bilan("nuit, foret, au sol");
+		// --- dans une grotte : le premier creux noir sous la foret
+		s(60, p -> {
+			grotte = null;
+			for (int r = 0; r < 60 && grotte == null; r++)
+				for (int dx = -r; dx <= r && grotte == null; dx++)
+					for (int dz = -r; dz <= r && grotte == null; dz++)
+						if (Math.max(Math.abs(dx), Math.abs(dz)) == r)
+							for (int y = 45; y > 11 && grotte == null; y--) {
+								BlockPos b = new BlockPos(sol.getX() + dx, y, sol.getZ() + dz);
+								if (p.world.isAirBlock(b) && p.world.isAirBlock(b.up()) && p.world.getBlockState(b.down()).isSolid() && p.world.getLight(b) == 0)
+									grotte = b;
+							}
+			if (grotte != null)
+				aller(p, grotte);
+		});
+		debut(3000);
+		bilan("dans une grotte noire");
+		cmds(20, "execute as @a at @s run fill ~-2 ~ ~-2 ~2 ~2 ~2 air", "execute as @a at @s run setblock ~ ~ ~5 spawner{SpawnData:{id:zombie},Delay:20,MinSpawnDelay:20,MaxSpawnDelay:40}");
+		debut(600);
+		bilan("grotte avec un generateur de monstres a 5 blocs");
+		cmds(5, "execute as @a at @s run setblock ~ ~ ~5 air");
+		// --- une maison de 11 x 11 en foret : noire puis eclairee ; joueur dedans, puis parti a 40 blocs
+		s(40, p -> {
+			String o = sol.getX() - 5 + " " + (sol.getY() - 1) + " " + (sol.getZ() - 5) + " " + (sol.getX() + 5) + " " + (sol.getY() + 4) + " " + (sol.getZ() + 5);
+			p.server.getCommandManager().handleCommand(p.server.getCommandSource(), "fill " + o + " oak_planks hollow");
+			aller(p, sol);
+			maison = new AxisAlignedBB(sol).grow(5, 4, 5);
+		});
+		debut(1800);
+		bilan("maison sans torche, joueur dedans");
+		s(40, p -> aller(p, p.world.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, sol.add(40, 0, 0))));
 		debut(3600);
-		bilan("nuit, sur les arbres");
-		s(100, p -> {
-			BlockPos sol = p.world.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, p.getPosition().add(3, 0, 3));
-			p.server.getCommandManager().handleCommand(p.server.getCommandSource(), "tp @a " + sol.getX() + ".5 " + sol.getY() + " " + sol.getZ() + ".5");
+		bilan("maison sans torche, joueur a 40 blocs");
+		s(40, p -> {
+			for (int x = -3; x <= 3; x += 6)
+				for (int z = -3; z <= 3; z += 6)
+					p.world.setBlockState(sol.add(x, 0, z), Blocks.TORCH.getDefaultState());
 		});
 		debut(3600);
-		bilan("nuit, au sol");
-		cmds(100, "time set 6000");
-		debut(3600);
-		bilan("plein jour, au sol");
+		bilan("maison avec 4 torches, joueur a 40 blocs");
+		s(20, p -> aller(p, sol.up(5)));
 		// --- les renforts : un zombie frappe en appelle un autre, en difficile
 		s(20, p -> chasser = false);
 		cmds(20, "difficulty hard", "time set 18000");
@@ -138,10 +186,16 @@ public final class EssaiApparitions {
 		debut(20);
 		for (int i = 0; i < 40; i++)
 			s(4, p -> {
-				for (int k = 0; k < 10; k++)
+				for (int k = 0; k < 10; k++) {
+					arrives = 0;
 					new PatrolSpawner().func_230253_a_(p.getServerWorld(), true, true);
+					if (arrives > 0)
+						GROUPES.merge(arrives, 1, Integer::sum);
+				}
 				vider(p);
 			});
+		s(1, p -> EssaiVisuel.log("APPARITIONS taille des patrouilles (nombre de pillards = combien de fois) : " + GROUPES + ", difficulte locale "
+				+ p.world.getDifficultyForLocation(p.getPosition()).getAdditionalDifficulty()));
 		bilan("patrouilles de pillards, hors de toute tour");
 	}
 
@@ -155,6 +209,9 @@ public final class EssaiApparitions {
 	public static void arrive(EntityJoinWorldEvent e) {
 		if (!mesure || e.getWorld().isRemote || e.isCanceled() || !(e.getEntity() instanceof IMob))
 			return;
+		arrives++;
+		if (maison != null && maison.contains(e.getEntity().getPositionVec()))
+			dedans++;
 		ServerPlayerEntity p = ((ServerWorld) e.getWorld()).getPlayers().get(0);
 		double d = Math.sqrt(p.getDistanceSq(e.getEntity()));
 		String qui = RAISONS.getOrDefault(e.getEntity().getUniqueID(), null) + " " + e.getEntity().getType().getRegistryName();

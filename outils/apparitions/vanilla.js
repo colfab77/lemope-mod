@@ -27,8 +27,21 @@ async function main () {
   await attendre(20)
   let mesures = []
   bot.on('entitySpawn', e => { if (HOSTILES.includes(e.name)) mesures.push([e.name, e.position.distanceTo(bot.entity.position)]) })
-  for (const [nom, heure] of [['nuit', 18000], ['plein jour', 6000]]) {
-    dire('time set ' + heure); vider(); await attendre(5); mesures = []
+  for (const [nom, heure] of [['nuit', 18000], ['grotte', 18000]]) {
+    dire('time set ' + heure)
+    if (nom === 'grotte') {
+      const o = bot.entity.position.floored(); let g = null
+      for (let r = 0; r < 60 && !g; r++) {
+        for (let x = -r; x <= r && !g; x++) for (let z = -r; z <= r && !g; z++) if (Math.max(Math.abs(x), Math.abs(z)) === r) {
+          for (let y = 45; y > 11 && !g; y--) {
+            const b = k => bot.blockAt(o.offset(x, y - o.y + k, z)); const a = b(0)
+            if (a && /air/.test(a.name) && /air/.test(b(1).name) && b(-1).boundingBox === 'block') g = a.position
+          }
+        }
+      }
+      dire(`tp Temoin ${g.x}.5 ${g.y} ${g.z}.5`); await attendre(5)
+    }
+    vider(); await attendre(5); mesures = []
     for (let i = 0; i < 18; i++) { await attendre(10); vider() }
     const d = mesures.map(x => x[1]).sort((a, b) => a - b)
     console.log('SANS MOD', nom, 'joueur', String(bot.entity.position), ':', d.length, 'monstres, au plus pres', d.length ? d[0].toFixed(1) : '-', 'milieu',
