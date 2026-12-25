@@ -2576,7 +2576,7 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 
 - **Clé d'Arcanum** : elle remplace le lingot de cuivre pour ouvrir le portail. 3 blocs de cuivre, 4 lingots d'étain, 1 bloc de fer et 1 bloc d'os.
   Clic droit sur n'importe quel bloc du cadre d'ortie ; un message dit ce qui manque. Elle ne s'use pas. Les portails déjà ouverts restent ouverts.
-- **Corde de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
+- **Grappin de remontée** (ortie + cuivre) : sous terre, 3 secondes de clic droit ramènent à l'entrée de la grotte. Un coup reçu la coupe. 24 usages.
 - **Poseur de torches** (ortie + cuivre + torche) : en marche dans le sac, il éclaire tout seul sous terre. Il range jusqu'à 512 torches.
 - **Lits de laine verdoyante et d'Abominotouffe** : les seuls où dormir en Arcanum Mortem. Les lits ordinaires n'y servent plus à rien.
 - **Ancien alambic automatique** : il distille tout seul sur un feu, 10 secondes par objet, avec une barre d'avancement. Plus de bouton. Les
@@ -2634,3 +2634,13 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Il garde** 12 blocs autour de lui : monstres ordinaires, et créatures du mod qui attaquent un joueur. Il laisse les creepers, les peuples paisibles et les invocations.
 - **Adulte** : 120 PV, une fleur de saguaro toutes les 10 minutes (3 au plus sur lui), à cueillir d'un clic droit.
 - **Cisailles** : il redevient une bouture qui garde sa taille. S'il meurt, il laisse une bouture neuve.
+
+## Premières musiques du propriétaire (25 décembre)
+
+- **Six biomes ont leur musique** : Sanctuaire Verdoyant, Valse Macabre, Dunes Sans Fin, Désert de Braises Blanches, Froidhiver, Montblizard.
+  Un morceau joue, puis 1 à 3 minutes de silence (au lieu de 10 à 20). Passer une frontière ne coupe pas le morceau en cours.
+- **Reine des squelettes** (combat et disque) et **Papillon géant** : nouvelles musiques.
+- **Grand Yéti** : sa musique existait mais n'était jamais déclarée, donc on n'entendait rien. Corrigé.
+- La musique du biome ne se lance plus par-dessus celle d'un combat de boss.
+- Un morceau pour Igrogne est prêt (`/playsound lemopemodv2:boss_igrogne record @s`), pas encore branché : ce n'est pas un boss dans le jeu.
+- Morceaux créés par le propriétaire avec une IA (Google Flow Music), nettoyés par `outils/musiques/preparer.py`. Code : `musique/MusiquesMod.java`.
