@@ -400,6 +400,11 @@ public final class QuetesServeur {
 			ouvrir(p, pnj, null, INFO, Collections.singletonList("Tu as frappé les nôtres. Apporte de l'eau à nos racines, et nous parlerons."));
 			return;
 		}
+		List<String> replique = net.mcreator.lemopemod.tortue.SaufConduit.parler(p, pnj, id);
+		if (replique != null) {
+			ouvrir(p, pnj, null, INFO, replique);
+			return;
+		}
 		// 1. objectifs "aller parler a ..."
 		Quete parlee = null;
 		List<String> lignes = new ArrayList<>();
@@ -670,6 +675,7 @@ public final class QuetesServeur {
 
 	private static void commencer(ServerPlayerEntity p, Quete q) {
 		setProgres(p, q, new int[q.objectifs.size()]);
+		net.mcreator.lemopemod.tortue.SaufConduit.commencer(p, q.id);
 		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Nouvelle quête : " + TextFormatting.YELLOW + q.titre), false);
 		p.world.playSound(null, p.getPosX(), p.getPosY(), p.getPosZ(), SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.PLAYERS, 1f, 1.2f);
 		synchroniser(p);

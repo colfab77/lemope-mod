@@ -235,6 +235,14 @@ public final class EssaiVisuel {
 			log("essai visuel des armes du sanctuaire");
 			return;
 		}
+		if ("saufconduit".equals(liste)) {
+			// la mission de la reine des tortues : sceau, monture pretee, Empereur, char et retour
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSaufConduit.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du sauf-conduit");
+			return;
+		}
 		if ("samourai".equals(liste)) {
 			// la tenue du samourai des tortues : modele, abri du lotus et jardins
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSamourai.class);

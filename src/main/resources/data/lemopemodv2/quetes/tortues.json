@@ -1630,6 +1630,68 @@
       }
     },
     {
+      "id": "tortues_reine_saufconduit",
+      "titre": "Le sauf-conduit",
+      "faction": "tortues",
+      "nom_pnj": "Reine des Tortues",
+      "resume": "La Reine veut la paix avec les morts. Porte son sceau à l'Empereur des Squelettes, dans son château de la Valse Macabre, et rapporte sa réponse.",
+      "pnj": [
+        "lemopemodv2:reinetortueavecdress",
+        "lemopemodv2:tortuereine"
+      ],
+      "requis": [
+        "tortues_reine_valse",
+        "tortues_chasse_igrogne"
+      ],
+      "dialogue_debut": [
+        "J'ai compté. Huit squelettes sont tombés, et la nuit suivante, ils étaient quinze. On ne gagne pas une guerre contre des morts.",
+        "Leur Empereur était un roi, autrefois. Ma grand-mère disait qu'il tenait parole. Il ne parlera pas à une tortue. À celui qui a abattu l'Igrogne, peut-être.",
+        "Prends mon sceau. Et choisis une monture dans mes écuries : je te la prête. Ramène-la vivante, et elle est à toi.",
+        "Ne lève pas la main sur lui. Montre le sceau, et laisse-le parler."
+      ],
+      "dialogue_attente": [
+        "Le sceau te montrera le chemin. Reviens avec sa réponse, et avec ma monture, si elle respire encore."
+      ],
+      "dialogue_fin": [
+        "Son écriture n'a pas tremblé en mille ans. « Que tes fleurs poussent. Les miens n'iront pas plus loin que la frontière. »",
+        "Tu as fait en une route ce que mes guerriers n'ont pas fait en cent ans. Et tu as gagné mieux qu'une trêve : lui, il se souviendra de toi.",
+        "Garde le sceau. Et si ma monture est revenue avec toi, elle a déjà choisi son maître."
+      ],
+      "objectifs": [
+        {
+          "type": "parler",
+          "texte": "Montrer le sceau à l'Empereur des Squelettes",
+          "pnj": "lemopemodv2:empereurdessquelettespassif",
+          "dialogue": [
+            "Ce sceau... Je le croyais perdu avec la dernière reine qui a osé me parler.",
+            "Elle veut la paix ? Alors elle est plus sage que tous les rois dont je porte les os. Tu n'as rien à craindre de moi, vivant. Tant que tu respectes ma main.",
+            "Porte-lui cette lettre. Dehors, brise la cire noire, et mon char te ramènera. Il n'attendra qu'une fois.",
+            "Et reviens. J'ai des livres que personne n'ouvre plus, et du travail pour qui n'a pas peur."
+          ]
+        },
+        {
+          "type": "apporter",
+          "texte": "Rapporter la lettre de l'Empereur",
+          "objet": "lemopemodv2:lettre_empereur",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "lemopemodv2:piecedelareinetortue",
+            "nombre": 3
+          },
+          {
+            "id": "lemopemodv2:coeur_lotus",
+            "nombre": 1
+          }
+        ],
+        "xp": 300,
+        "reputation_tortue": 800
+      }
+    },
+    {
       "id": "tortues_reine_froid",
       "titre": "Le froid qui vient de loin",
       "faction": "tortues",

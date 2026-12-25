@@ -2820,3 +2820,15 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Protection du diamant** (20 points, robustesse 3 par pièce) au lieu d'un peu plus que le fer.
 - **Tenue complète** : régénération permanente (environ un cœur toutes les 5 secondes), un point de faim rendu toutes les 5 secondes,
   et les coups des morts-vivants réduits de 20 %. Réglages dans `tortue/AbriLotus.java`.
+
+## Le sauf-conduit de la reine des tortues (25 décembre)
+
+- **Nouvelle quête de la Reine** (après « Au-delà des fleurs » et la chasse à l'Igrogne) : porter son sceau à l'Empereur des Squelettes et rapporter
+  sa lettre. On découvre ainsi que l'Empereur peut devenir un allié. Récompense : 3 pièces de la Reine, 1 cœur de lotus, 800 de réputation.
+- **Une monture prêtée au choix**, Dromaxe ou Belbe bleu (clic droit avec le sceau). Revenue vivante près de la Reine, elle est au joueur. Morte, elle
+  n'est pas remplacée. Quête abandonnée, elle rentre au village. Ensuite, le sceau indique le château de l'Empereur, ou la Valse Macabre.
+- **L'Empereur reconnaît le sceau** : il oublie sa colère et donne 2 pièces à son effigie. Après la mission, le sceau rachète encore une colère, puis se brise.
+- **Son char pour le retour** : la lettre, dehors, appelle une fois le char squelettique (120 points de vie). La monture prêtée monte à bord avec le
+  joueur et ressort quand il descend. Le char repart, lettre rendue ; ce que contient son coffre tombe au sol.
+- **Belbe bleu** : 60 points de vie, armure 8, il encaisse la moitié des coups de son cavalier et rien ne les bouscule. Les anciens Belbes aussi.
+- Code : `tortue/SaufConduit.java`, `rat/CavalierDuBelbe.java` ; icônes : `outils/sauf_conduit/fabriquer.py` ; essai : `sorts=saufconduit`.
