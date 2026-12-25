@@ -175,6 +175,14 @@ public final class EssaiCultures {
 		});
 		photo(205, "animaux");
 		fin += 215;
+		// un plat en bol mange dans une pile de 5
+		serveur(0, (p, w) -> {
+			p.setHeldItem(Hand.MAIN_HAND, Recettes.pile("soupe_tomate", 5));
+			ItemStack reste = p.getHeldItemMainhand().onItemUseFinish(w, p);
+			EssaiVisuel.log("soupe mangee : reste " + reste.getCount() + " " + reste.getItem().getRegistryName() + ", bols "
+					+ p.inventory.count(Items.BOWL) + ", pile max " + reste.getMaxStackSize());
+			p.setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
+		});
 		// une ruche en plein travail, avec un tuteur croise et deux plantes mures a cote : vingt cycles
 		a(0, () -> cmds("kill @e[type=!player]", vide(-3, 100, 3, 3, 100, 5, "minecraft:poppy"), "setblock 0 99 6 minecraft:farmland[moisture=7]",
 				"setblock -1 99 6 minecraft:farmland[moisture=7]", "setblock 1 99 6 minecraft:farmland[moisture=7]", "setblock 0 100 6 lemopemodv2:tuteur[croise=true]",

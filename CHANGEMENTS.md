@@ -2711,3 +2711,9 @@ La nouvelle a ses œufs juste après les anciens dans l'onglet « Vampires », a
 - **Nouveau modèle**, validé par le propriétaire et peint avec les couleurs de son ancien modèle (rouge brique, ardoise, taupe, émeraude, mauve) :
   heaume fermé, haute crête en lame, longue crinière, épaulières relevées, mailles, cape qui se soulève en courant. Icônes refaites aussi.
   Les chiffres ne changent pas. Outil : `outils/oricron_armures/fabriquer.py`.
+
+## Piles des aliments (25 décembre)
+
+- **Plats en bol, soupes, salades, café et potions de fleurs** : ils s'empilent tous par 16 (avant : 1, 5 ou 10). On en mange un, le bol vide revient
+  dans l'inventaire.
+- Graines, récoltes, fruits et baies de goji étaient déjà à 64. Deux piles d'âges différents restent séparées, à cause de la fraîcheur.

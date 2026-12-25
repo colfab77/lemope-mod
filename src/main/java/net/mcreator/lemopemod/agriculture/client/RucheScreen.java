@@ -45,7 +45,7 @@ public class RucheScreen extends LemopeScreen<Apiculture.RucheMenu> {
 
 	@Override
 	protected void drawBackground(MatrixStack ms, int mouseX, int mouseY) {
-		LemopeUI.small(ms, font, vitre ? "Femelle" : "Reine", vitre ? 5 : 9, 13, theme.muted);
+		LemopeUI.small(ms, font, vitre ? "Femelle" : "Reine", vitre ? 2 : 9, 13, theme.muted);
 		LemopeUI.small(ms, font, "Mâle", 11, 41, theme.muted);
 		LemopeUI.small(ms, font, "Cadres", 32, 9, theme.muted);
 		LemopeUI.small(ms, font, "Produits", 148, 9, theme.muted);
@@ -78,7 +78,7 @@ public class RucheScreen extends LemopeScreen<Apiculture.RucheMenu> {
 					okClimat && okHum ? VERT : ROUGE);
 			LemopeUI.small(ms, font, "Production " + d(7) + " %", x, y + 24, d(7) > 0 ? JAUNE : theme.muted);
 			if (d(8) > 0)
-				LemopeUI.small(ms, font, d(8) + " maison(s) voisine(s)", x, y + 32, theme.muted);
+				LemopeUI.small(ms, font, "Voisines : " + d(8), x, y + 32, theme.muted);
 		}
 		// barres : travail en cours et vie de la reine
 		LemopeUI.small(ms, font, "Travail", 8, 92, theme.muted);
