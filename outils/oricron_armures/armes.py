@@ -1,9 +1,9 @@
-"""Epee et lance d'oricron, assorties aux deux armures (validees par le proprietaire, avec une garde courte sur l'epee).
+"""Epee et lance d'oricron, assorties aux deux armures (validees par le proprietaire, avec une garde basse et etroite sur l'epee).
 Tout autre changement se montre d'abord en image. Ses anciens modeles restent dans le mod (fichiers *_ancien) :
     /give @p lemopemodv2:lame_oricron{CustomModelData:1}
 
 Gardes de ses modeles : lame rouge a base en queue d'hirondelle, longue ame sable, emeraude, trois barreaux rouges a
-bouts noirs, garde d'os en crochets, poignee noire annelee ; pour la lance, le grand Y sable et l'emeraude suspendue.
+bouts noirs, garde d'os, poignee noire annelee ; pour la lance, le grand Y sable et l'emeraude suspendue.
 Couleurs relevees sur ses textures. Ni flammes ni or vif.
 
 Usage (depuis la racine) : python3 outils/oricron_armures/armes.py           ecrit les deux armes dans le mod
@@ -163,14 +163,11 @@ def epee():
         a.losange(z, 1.9, 1.35, 'noir')
         a.boite(0.8, l, z - 0.42, z + 0.42, 0.9, 'rouge')
         a.boite(l - 0.1, l + 0.65, z - 0.6, z + 0.6, 1.25, 'noir')
-    # garde courte (choix du proprietaire) : les crochets s'arretent aux barreaux, sans remonter le long de la lame
-    a.boite(0.6, 3.7, 15.7, 17.0, 1.3, 'os')
-    a.boite(2.95, 5.2, 14.75, 15.95, 1.26, 'os', 45)
-    a.boite(4.0, 5.2, 12.9, 15.0, 1.3, 'os')
-    a.boite(3.75, 4.75, 11.4, 13.4, 1.15, 'os', 22.5)
-    # les dents des ornements du heaume, de plus en plus courtes
-    for k in range(3):
-        a.boite(4.95, 6.4 - 0.35 * k, 12.9 + 0.95 * k, 13.35 + 0.95 * k, 0.7, 'sable', 22.5, (4.95, 13.1 + 0.95 * k))
+    # garde basse et etroite (choix du proprietaire, deux fois demande) : une traverse d'os, le bout a peine releve,
+    # qui ne monte pas le long de la lame et ne depasse pas les barreaux
+    a.boite(0.6, 2.9, 15.85, 16.95, 1.25, 'os')
+    a.boite(2.45, 3.65, 15.35, 16.4, 1.2, 'os', 45)
+    a.boite(2.95, 3.45, 14.75, 15.5, 0.9, 'sable')
     a.losange(16.4, 2.3, 2.1, 'sable')
     a.losange(16.4, 1.4, 2.6, 'emeraude')
     # poignee annelee, pommeau d'os et d'emeraude
@@ -255,8 +252,8 @@ def planche(sortie):
             for k, (yaw, pit) in enumerate([(0, 0), (32, 34)]):
                 out.paste(A.render(coucher(qq), ii, (L, H), yaw, pit, bg=A.fond_clair(L, H))[0], (k * (L + 10), y + 42))
             y += H + 46
-    for k, li in enumerate(["Gardé : la queue d'hirondelle, l'âme sable, l'émeraude, les trois barreaux, les crochets d'os (garde courte), le Y de la lance, tes couleurs.",
-                            "Nouveau : le tranchant clair, la gorge gravée, les dents de l'ornement du heaume sur la garde, la crinière blanche et noire",
+    for k, li in enumerate(["Gardé : la queue d'hirondelle, l'âme sable, l'émeraude, les trois barreaux, le Y de la lance, tes couleurs.",
+                            "Nouveau : le tranchant clair, la gorge gravée, une garde d'os basse et étroite, la crinière blanche et noire",
                             'sur la lance, et une émeraude au pommeau.']):
         d.text((16, y + 12 + k * 34), li, fill=(205, 196, 218), font=A.police(23))
     out.save(os.path.join(sortie, 'oricron_armes.png'))

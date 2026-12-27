@@ -2870,3 +2870,6 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   joueur et ressort quand il descend. Le char repart, lettre rendue ; ce que contient son coffre tombe au sol.
 - **Belbe bleu** : 60 points de vie, armure 8, il encaisse la moitié des coups de son cavalier et rien ne les bouscule. Les anciens Belbes aussi.
 - Code : `tortue/SaufConduit.java`, `rat/CavalierDuBelbe.java` ; icônes : `outils/sauf_conduit/fabriquer.py` ; essai : `sorts=saufconduit`.
+
+## Épée d'oricron : garde basse et étroite (27 décembre)
+- La garde ne remonte plus le long de la lame et ne dépasse plus les barreaux : une simple traverse d'os, demi-largeur 4 au lieu de 6,5.
