@@ -52,8 +52,8 @@ public class ChainesOsRendu extends EntityRenderer<ChainesOs> {
 			return;
 		float px = (float) (MathHelper.lerp(pt, p.lastTickPosX, p.getPosX()) - e.getPosX()), py = (float) (MathHelper.lerp(pt, p.lastTickPosY, p.getPosY()) - e.getPosY()),
 				pz = (float) (MathHelper.lerp(pt, p.lastTickPosZ, p.getPosZ()) - e.getPosZ());
-		float sortie = Math.min(1, (e.ticksExisted + pt) / 5F), large = p.getWidth() / 2, rayon = large + 1.1F + 0.15F * large;
-		float taille = 1 + Math.min(1.2F, large * 0.3F);
+		float sortie = Math.min(1, (e.ticksExisted + pt) / 5F), large = p.getWidth() / 2, rayon = large + 1.1F + (large > 1.2F ? 1.1F * large : 0.15F * large); // les grandes betes ont des ailes qui depassent
+		float taille = 1 + Math.min(2F, large * 0.7F);
 		for (int k = 0; k < CHAINES; k++) {
 			float a = (float) (2 * Math.PI * (k + 0.25F) / CHAINES), cos = MathHelper.cos(a), sin = MathHelper.sin(a);
 			// la griffe, courbee vers la proie

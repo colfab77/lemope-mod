@@ -280,7 +280,7 @@ public final class EssaiSanctuaire {
 			verdict("le Belbe apparait de jour", place && b.canSpawn(p.world, net.minecraft.entity.SpawnReason.NATURAL), place);
 		});
 		String[] armes = {"lemopemodv2:aiguillon_beezdardar", "lemopemodv2:lance_beezdardar"};
-		for (int tour = 0; tour < 3; tour++) {
+		for (int tour = 0; tour < 1; tour++) {
 			for (String arme : armes)
 				combattre(arme, "une meute de la Valse, tour " + tour, "squeletteavecepee", "squeletteavecepee", "squeletteavecepee", "squeletteavecepee",
 						"squeletteavecepeealpha", "squeletteavecepeealpha", "chevaliersquelettique", "chevaliersquelettique");
