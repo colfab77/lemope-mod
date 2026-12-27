@@ -61,7 +61,7 @@ public final class ArmesSanctuaire {
 	/** Cible : dards plantes, par qui, jusqu'a quand. */
 	private static final String DARDS = "lemope_dards", DARDS_DE = "lemope_dards_de", DARDS_FIN = "lemope_dards_fin";
 	private static final int REPOS_BOND = 120, TRAQUE = 200, DARDS_MAX = 5;
-	private static final float COUP_BOND = 14, DOS = 1.5F, PAR_DARD = 5, LACERE = 0.6F, SOIN = 2, HAUTEUR_AMORTIE = 10;
+	private static final float COUP_BOND = 14, DOS = 1.5F, PAR_DARD = 5, VOISINS = 0.75F, LACERE = 0.6F, SOIN = 2, HAUTEUR_AMORTIE = 10;
 
 	/** Les griffes sont en train de lacerer les voisins de la cible (evite que la laceration en declenche une autre). */
 	private static boolean lacere;
@@ -369,7 +369,7 @@ public final class ArmesSanctuaire {
 		son(x, SoundEvents.ENTITY_BEE_STING, 1F, 1.6F);
 		for (LivingEntity y : x.world.getEntitiesWithinAABB(LivingEntity.class, x.getBoundingBox().grow(3), y -> y != x && ennemi(j, y))) {
 			y.hurtResistantTime = 0;
-			y.attackEntityFrom(venin, PAR_DARD * n / 2);
+			y.attackEntityFrom(venin, PAR_DARD * n * VOISINS);
 		}
 		if (n >= DARDS_MAX)
 			immobiliser(x);

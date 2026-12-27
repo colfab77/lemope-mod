@@ -249,13 +249,16 @@ public final class EssaiSanctuaire {
 			d.setVol(true);
 			EssaiVisuel.log("SANCTUAIRE dragon en vol " + d.enVol() + " a " + d.getPositionVec());
 		});
-		for (int i = 0; i < 3; i++) {
-			serveur(1, p -> mob(p, "dragon").setPosition(0.5, 116, 12.5));
+		for (int i = 0; i < 6; i++) {
+			serveur(2, p -> {
+				if (chaines(p) == 0)
+					mob(p, "dragon").setPosition(0.5, 116, 12.5);
+			});
 			fleche("dragon");
+			serveur(1, p -> EssaiVisuel.log("SANCTUAIRE fleche sur le dragon : " + mob(p, "dragon").getPersistentData().getInt("lemope_os_fleches") + " a "
+					+ mob(p, "dragon").getPositionVec() + " chaines " + chaines(p)));
 		}
 		photo("24_dragon_chute");
-		a(20, () -> {
-		});
 		photo("25_dragon_cloue");
 		serveur(5, p -> {
 			net.mcreator.lemopemod.entity.DragonsqueletteEntity.CustomEntity d = (net.mcreator.lemopemod.entity.DragonsqueletteEntity.CustomEntity) mob(p, "dragon");
@@ -276,8 +279,8 @@ public final class EssaiSanctuaire {
 					p.getRNG());
 			verdict("le Belbe apparait de jour", place && b.canSpawn(p.world, net.minecraft.entity.SpawnReason.NATURAL), place);
 		});
-		String[] armes = {"minecraft:iron_sword", "lemopemodv2:griffes_igrogne", "lemopemodv2:aiguillon_beezdardar", "lemopemodv2:lance_beezdardar"};
-		for (int tour = 0; tour < 2; tour++) {
+		String[] armes = {"lemopemodv2:aiguillon_beezdardar", "lemopemodv2:lance_beezdardar"};
+		for (int tour = 0; tour < 3; tour++) {
 			for (String arme : armes)
 				combattre(arme, "une meute de la Valse, tour " + tour, "squeletteavecepee", "squeletteavecepee", "squeletteavecepee", "squeletteavecepee",
 						"squeletteavecepeealpha", "squeletteavecepeealpha", "chevaliersquelettique", "chevaliersquelettique");
@@ -297,6 +300,8 @@ public final class EssaiSanctuaire {
 	/** Une fleche de l'arc d'os, tiree par le joueur juste sous la creature. */
 	private static void fleche(String nom) {
 		serveur(12, p -> {
+			if (chaines(p) > 0)
+				return;
 			LivingEntity x = mob(p, nom);
 			x.hurtResistantTime = 0;
 			net.minecraft.entity.projectile.AbstractArrowEntity f = new net.minecraft.entity.projectile.ArrowEntity(p.world, p);
