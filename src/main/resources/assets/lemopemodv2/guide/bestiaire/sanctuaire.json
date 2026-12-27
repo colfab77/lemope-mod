@@ -28,12 +28,12 @@
     },
     {
       "titre": "Beezdardar",
-      "texte": "L'autre super-prédateur. Son dard fait une épée.",
+      "texte": "L'autre super-prédateur. Son dard fait une épée ou une lance.",
       "mob": "beezdardar",
       "butin": [
         "dard_beezdardar"
       ],
-      "gain": "on fait une épée de son dard.",
+      "gain": "son dard fait une épée ou une lance.",
       "boite": 56
     },
     {
