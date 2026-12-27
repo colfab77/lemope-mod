@@ -67,6 +67,11 @@ public class Decouverte extends Lemopemodv2ModElements.ModElement {
 		return d;
 	}
 
+	/** Ce joueur est-il deja alle dans ce lieu ? */
+	public static boolean connait(PlayerEntity p, Lieu l) {
+		return donnees(p).getBoolean(l.id);
+	}
+
 	/** Combien de lieux ce joueur connait. */
 	public static int connus(PlayerEntity p) {
 		CompoundNBT d = donnees(p);

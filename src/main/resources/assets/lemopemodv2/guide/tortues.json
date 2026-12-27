@@ -220,6 +220,30 @@
       ]
     },
     {
+      "titre": "Le voyageur au lotus",
+      "texte": [
+        "La tenue des tortues qui partent loin. Elle protège peu, mais chaque pièce a son pouvoir, même seule.",
+        "",
+        "§2Cape§r : garde Espace en tombant, elle s'ouvre et tu planes."
+      ],
+      "objets": [
+        "voyageur_tortue_helmet",
+        "voyageur_tortue_chestplate",
+        "voyageur_tortue_leggings",
+        "voyageur_tortue_boots"
+      ]
+    },
+    {
+      "titre": "Partir à l'aventure",
+      "texte": [
+        "§2Chapeau§r : accroupi, regarde le ciel. Un pétale s'envole vers une terre que tu ne connais pas.",
+        "§2Bottes§r : des feuilles de lotus poussent sur l'eau sous tes pas. Accroupi : tu plonges.",
+        "§2Jambières§r : tu montes un bloc sans sauter.",
+        "",
+        "§2Les quatre§r : les monstres te voient de moins loin."
+      ]
+    },
+    {
       "titre": "Écaille de cuivre",
       "craft": "ecaille_cuivre"
     },
