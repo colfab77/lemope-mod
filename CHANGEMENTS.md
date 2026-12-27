@@ -2881,3 +2881,6 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   au sol, lui font 10 de dégâts et l'y retiennent 5 secondes (2 pour un boss), puis un répit de 10 secondes (25 pour un boss).
   Le Dragon squelette, lui, tombe assommé et subit moitié plus de dégâts. Sans effet sur l'Ender Dragon ni sur les bêtes apprivoisées.
 - Code : `tortue/ArmesSanctuaire.java`, `DardEntity.java` ; `invocation/ArmesDesMorts.java`, `ChainesOs.java` ; modèles : `outils/butins_sanctuaire/armes.py`.
+
+## Épée d'oricron : garde basse et étroite (27 décembre)
+- La garde ne remonte plus le long de la lame et ne dépasse plus les barreaux : une simple traverse d'os, demi-largeur 4 au lieu de 6,5.
