@@ -314,7 +314,7 @@ public class BlocsPeuples extends Lemopemodv2ModElements.ModElement {
 		}
 
 		@Override
-		public VoxelShape func_230335_e_(BlockState etat, IBlockReader w, BlockPos pos) {
+		public VoxelShape getCollisionShape(BlockState etat, IBlockReader w, BlockPos pos) {
 			return VoxelShapes.fullCube();
 		}
 	}
