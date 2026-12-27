@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:briques_givre_enneigees"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:briques_givre_enneigees_muret",
+    "count": 6
+  }
+}

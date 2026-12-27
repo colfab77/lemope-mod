@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:granit_givre"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:granit_givre_poli",
+    "count": 4
+  }
+}

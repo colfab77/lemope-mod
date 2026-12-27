@@ -63,7 +63,8 @@ public class Nidvautour1Structure {
 							j -= 1;
 							BlockState blockAt = world.getBlockState(new BlockPos(i, j, k));
 							boolean blockCriteria = false;
-							if (blockAt.getBlock() == Blocks.SAND)
+							boolean rouille = blockAt.getBlock() == net.mcreator.lemopemod.deco.BlocsPeuples.BLOCS.get("sable_rouille");
+							if (rouille || blockAt.getBlock() == Blocks.SAND)
 								blockCriteria = true;
 							if (blockAt.getBlock() == SableblancBlock.block)
 								blockCriteria = true;
@@ -76,7 +77,7 @@ public class Nidvautour1Structure {
 							int y = spawnTo.getY();
 							int z = spawnTo.getZ();
 							Template template = world.getWorld().getStructureTemplateManager()
-									.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "nid_vautour1"));
+									.getTemplateDefaulted(new ResourceLocation("lemopemodv2", rouille ? "nid_vautour1_rouille" : "nid_vautour1"));
 							if (template == null)
 								return false;
 							template.func_237144_a_(world, spawnTo,

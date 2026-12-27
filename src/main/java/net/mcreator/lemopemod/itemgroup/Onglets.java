@@ -37,7 +37,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// blocs et decoration
 			"cocotier_log cocotier_wood cocotier_planks cocotier_stairs cocotier_slab cocotier_fence cocotier_fence_gate cocotier_*", //
 			"poussepalmier sabledecorail cobblestonecircle cobblestoneflowers cobblestonetree blocdefibredenoixdecoco blockortie", //
-			"laineverdoyante lit_verdoyant", //
+			"laineverdoyante lit_verdoyant pave_petales*", //
 			"lantern lanternbois vasepetitsanstortue vasetortuepetit poterietributtortuereine statuewarriortortue_* tambourtortue", //
 			"tabletteanciennedestortues supportatabletteancienne tabletteanciennetortueavecsupport rochemedical* alambic", //
 			// fleurs
@@ -96,7 +96,10 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// clan des piquants
 			"piquant_* colosse_saguaro_spawn_egg fleur_de_saguaro lance_de_piquant bouture_de_piquant gardien_piquant_spawn_egg", //
 			// blocs
-			"sableblanc gresblanc gres_dunes_taille* toile_tente_fennec* tapis_fennec*");
+			"sable_dunes gres_dunes gres_dunes_escalier gres_dunes_dalle gres_dunes_muret gres_dunes_poli* briques_dunes* gres_dunes_taille*", //
+			"gres_dunes_soleil colonne_dunes roche_ambree* torchis_dunes* mosaique_oasis* mosaique_crepuscule* moucharabieh*", //
+			"verre_dunes* lampe_dunes toile_tente_fennec* tapis_fennec* herbe_dunes fleur_dunes", //
+			"sableblanc gresblanc briques_gres_blanc* gres_blanc_hieroglyphes");
 	/** Les biomes de neige. */
 	public static final Onglet GRAND_NORD = new Onglet("lemope_grand_nord", "icone_kobolds", //
 			// kobolds, yetis, geants
@@ -112,19 +115,29 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"givrelithethinks_hoe givrelithearmure_armor_* pic_de_glace_lancer_distance_1", //
 			// blocs
 			"snowstairs snowslab brique_de_neige* neigepoudreuse neigegele icebrick icestairs iceslab packedicestairs packediceslab", //
-			"glace_ancienne* picdeglace fourrure_yeti* laineabominotouffe lit_abominotouffe buche_sapin_neige bois_sapin_neige fleuredegivre");
+			"neige_scintillante neige_tassee* granit_givre granit_givre_escalier granit_givre_dalle granit_givre_muret granit_givre_poli*", //
+			"briques_givre briques_givre_* granit_givre_grave colonne_givre glace_ancienne* glace_cristal carreaux_glace*", //
+			"glace_prismatique* cristal_des_neiges* eclat_givre picdeglace lampe_givre", //
+			"buche_sapin_neige bois_sapin_neige planches_sapin_neige* feuilles_sapin_neige", //
+			"buche_bouleau_hiver bois_bouleau_hiver planches_bouleau_hiver* feuilles_bouleau_hiver", //
+			"fourrure_yeti* laineabominotouffe lit_abominotouffe herbe_gelee fleuredegivre");
 	/** Les Terres de Secheresse. */
 	public static final Onglet RATS = new Onglet("lemope_rats", "icone_rats", //
 			"rat_* raton_de_monte vautour_guerre_spawn_egg oeuf_vautour_guerre grand_vautour_spawn_egg oeuf_grand_vautour guano_rat", //
 			// blocs
-			"terre_craquelee_rouge* planches_recup planches_recup* tole_rouillee* caisse_poudre");
+			"sable_rouille gres_rouille gres_rouille_escalier gres_rouille_dalle gres_rouille_muret gres_rouille_poli* briques_rouille*", //
+			"gres_rouille_grave colonne_rouille roche_mesa* argile_ocre* argile_creme* terre_craquelee_rouge*", //
+			"buche_baobab_mort bois_baobab_mort planches_baobab_mort* planches_recup planches_recup* tole_rouillee* ferraille", //
+			"engrenages_rouilles* caisse_poudre lampe_ferraille herbe_rouille ronce_rouille");
 	/** Le Lac de la Desolation, le Lagon des sirenes et la Fosse du kraken. */
 	public static final Onglet MARAIS = new Onglet("lemope_marais", "icone_hommes_grenouilles", //
 			"grenouille_* libellule_des_brumes_spawn_egg lezard_* crapaud_tonnerre_spawn_egg hydre_du_marais_spawn_egg", //
 			// plantes carnivores
 			"dionee_spawn_egg nepenthes_spawn_egg rossolis_spawn_egg rafflesia_spawn_egg", //
 			// ocean
-			"sirene_* hippocampe_spawn_egg kraken_spawn_egg");
+			"sirene_* hippocampe_spawn_egg kraken_spawn_egg", //
+			// blocs
+			"briques_marais* briques_nacre*");
 	/** Le Jardin des Geants et la Foret des Spores. */
 	public static final Onglet JARDIN = new Onglet("lemope_jardin", "icone_feuilles", //
 			// feuilles
@@ -153,7 +166,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// blocs
 			"cerisier_log cerisier_wood cerisier_planks cerisier_stairs cerisier_slab cerisier_fence cerisier_fence_gate porte_cerisier", //
 			"cerisier_* cerisier_leaves poussecerisier particuledecerisier bambou_geant planches_bambou* papier_shoji* tuile_toit*", //
-			"gravier_ratisse*", //
+			"gravier_ratisse* laque_rouge*", //
 			// meubles et repas
 			"petitetablejaponnaise* zabuton* rizseed riz rizbolle riz_saute sushi_* sake");
 
@@ -179,7 +192,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"batondragon dragon_*_spawn_egg tarasque_spawn_egg cocatrix_spawn_egg phenix_spawn_egg dragonnet_spawn_egg", //
 			"chuchoteur_ombres_spawn_egg serpent_* basilic_spawn_egg wylkroms_spawn_egg dromaxe_spawn_egg oeuf_dragon_*", //
 			// blocs
-			"ecailles_dragon* roche_de_nid* os_geant paille_de_nid");
+			"ecailles_dragon* roche_de_nid* os_geant paille_de_nid basalte_braise briques_basalte*");
 	/** Les creatures de plusieurs biomes et les chevaliers corrompus. */
 	public static final Onglet CREATURES = new Onglet("lemope_creatures", "griffon_spawn_egg", //
 			"griffon_spawn_egg minotaure_spawn_egg loup_garou_spawn_egg bucheron_spawn_egg mimique_spawn_egg golem_ancien_spawn_egg", //

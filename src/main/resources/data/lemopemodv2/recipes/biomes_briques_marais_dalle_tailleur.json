@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:briques_marais"
+  },
+  "result": "lemopemodv2:briques_marais_dalle",
+  "count": 2
+}

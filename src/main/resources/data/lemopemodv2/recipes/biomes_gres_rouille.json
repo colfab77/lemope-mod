@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:sable_rouille"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:gres_rouille",
+    "count": 1
+  }
+}

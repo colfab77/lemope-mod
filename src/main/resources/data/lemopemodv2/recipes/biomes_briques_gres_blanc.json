@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:gresblanc"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:briques_gres_blanc",
+    "count": 4
+  }
+}

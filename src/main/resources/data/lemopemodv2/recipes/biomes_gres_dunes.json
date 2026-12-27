@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:sable_dunes"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:gres_dunes",
+    "count": 1
+  }
+}

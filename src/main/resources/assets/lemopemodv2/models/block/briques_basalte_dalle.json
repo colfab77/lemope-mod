@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/briques_basalte",
+    "top": "lemopemodv2:blocks/briques_basalte",
+    "side": "lemopemodv2:blocks/briques_basalte"
+  }
+}

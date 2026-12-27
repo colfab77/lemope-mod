@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "lemopemodv2:roche_mesa",
+    "lemopemodv2:argile_ocre",
+    "lemopemodv2:argile_creme",
+    "lemopemodv2:gres_rouille",
+    "lemopemodv2:gres_dunes",
+    "lemopemodv2:roche_ambree",
+    "lemopemodv2:granit_givre",
+    "lemopemodv2:gresblanc"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SB",
+    "BS"
+  ],
+  "key": {
+    "S": {
+      "item": "lemopemodv2:sable_dunes"
+    },
+    "B": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:torchis_dunes",
+    "count": 4
+  }
+}

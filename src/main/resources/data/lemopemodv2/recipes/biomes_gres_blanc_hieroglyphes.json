@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:briques_gres_blanc_dalle"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:gres_blanc_hieroglyphes",
+    "count": 1
+  }
+}

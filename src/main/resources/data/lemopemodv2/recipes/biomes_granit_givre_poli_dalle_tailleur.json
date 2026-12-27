@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:granit_givre_poli"
+  },
+  "result": "lemopemodv2:granit_givre_poli_dalle",
+  "count": 2
+}

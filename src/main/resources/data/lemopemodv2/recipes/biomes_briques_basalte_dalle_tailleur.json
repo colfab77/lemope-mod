@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:briques_basalte"
+  },
+  "result": "lemopemodv2:briques_basalte_dalle",
+  "count": 2
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:gres_dunes_poli"
+  },
+  "result": "lemopemodv2:gres_dunes_poli_dalle",
+  "count": 2
+}

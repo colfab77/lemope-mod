@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/roche_ambree",
+    "top": "lemopemodv2:blocks/roche_ambree",
+    "side": "lemopemodv2:blocks/roche_ambree"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/briques_givre_enneigees",
+    "top": "lemopemodv2:blocks/briques_givre_enneigees",
+    "side": "lemopemodv2:blocks/briques_givre_enneigees"
+  }
+}

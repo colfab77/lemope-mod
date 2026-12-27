@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TI",
+    "IT"
+  ],
+  "key": {
+    "T": {
+      "item": "lemopemodv2:tole_rouillee"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:ferraille",
+    "count": 2
+  }
+}

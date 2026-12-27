@@ -64,8 +64,6 @@ public class LesTerresDeSecheresseBiome extends Lemopemodv2ModElements.ModElemen
 								.withPlacement(Features.Placements.PATCH_PLACEMENT).func_242731_b(5));
 				DefaultBiomeFeatures.withCavesAndCanyons(biomeGenerationSettings);
 				DefaultBiomeFeatures.withOverworldOres(biomeGenerationSettings);
-				DefaultBiomeFeatures.withDesertDeadBushes(biomeGenerationSettings);
-				DefaultBiomeFeatures.withDesertWells(biomeGenerationSettings);
 				DefaultBiomeFeatures.withExtraGoldOre(biomeGenerationSettings);
 				MobSpawnInfo.Builder mobSpawnInfo = new MobSpawnInfo.Builder().isValidSpawnBiomeForPlayer();
 				biome = new Biome.Builder().precipitation(Biome.RainType.NONE).category(Biome.Category.DESERT).depth(0.5f).scale(0.1f).temperature(2f)

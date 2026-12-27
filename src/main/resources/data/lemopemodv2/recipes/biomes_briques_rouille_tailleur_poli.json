@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:gres_rouille_poli"
+  },
+  "result": "lemopemodv2:briques_rouille",
+  "count": 1
+}

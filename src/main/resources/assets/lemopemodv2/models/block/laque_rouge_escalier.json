@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/laque_rouge",
+    "top": "lemopemodv2:blocks/laque_rouge",
+    "side": "lemopemodv2:blocks/laque_rouge"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:neige_tassee"
+  },
+  "result": "lemopemodv2:neige_tassee_dalle",
+  "count": 2
+}

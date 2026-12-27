@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TCT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:stone_bricks"
+    },
+    "C": {
+      "item": "minecraft:nautilus_shell"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:briques_nacre",
+    "count": 8
+  }
+}

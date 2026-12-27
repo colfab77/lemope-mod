@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:granit_givre_poli"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:colonne_givre",
+    "count": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "lemopemodv2:blocks/gres_dunes",
+    "end": "lemopemodv2:blocks/gres_dunes_dessus"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/argile_creme",
+    "top": "lemopemodv2:blocks/argile_creme",
+    "side": "lemopemodv2:blocks/argile_creme"
+  }
+}

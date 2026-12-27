@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/granit_givre",
+    "top": "lemopemodv2:blocks/granit_givre",
+    "side": "lemopemodv2:blocks/granit_givre"
+  }
+}
