@@ -23,8 +23,8 @@ import java.util.Map;
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(value = Dist.CLIENT)
 public final class CapeDePetales {
-	/** Descente (blocs par tic) et vitesse vers l'avant : quatre blocs parcourus pour un perdu. */
-	private static final double DESCENTE = -0.11, AVANCE = 0.44;
+	/** Descente (blocs par tic) et poussee vers l'avant : l'air en freine une partie, on fait environ 0,44 bloc par tic, soit quatre pour un perdu. */
+	private static final double DESCENTE = -0.11, AVANCE = 0.68;
 	private static final RedstoneParticleData ROSE = new RedstoneParticleData(1F, 0.45F, 0.85F, 0.9F);
 
 	/** Pour chaque porteur : ouverture (0 a 1) et dernier tic compte. */
@@ -66,7 +66,7 @@ public final class CapeDePetales {
 			z += (MathHelper.cos(r) * AVANCE - z) * 0.14;
 		}
 		// une grande chute se freine en douceur
-		p.setMotion(x, m.y < DESCENTE ? m.y + (DESCENTE - m.y) * 0.35 : m.y, z);
+		p.setMotion(x, m.y < -0.35 ? m.y * 0.6 : Math.max(m.y, DESCENTE), z);
 		if (p.ticksExisted % 3 == 0)
 			p.world.addParticle(ROSE, p.getPosXRandom(1), p.getPosY() + 1.2, p.getPosZRandom(1), 0, 0, 0);
 	}
