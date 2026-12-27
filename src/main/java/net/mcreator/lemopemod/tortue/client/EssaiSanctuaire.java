@@ -211,6 +211,8 @@ public final class EssaiSanctuaire {
 		});
 		clicDroit(2);
 		photo("21_dard_en_vol");
+		a(15, () -> {
+		});
 		for (int i = 0; i < 4; i++)
 			clicDroit(20);
 		serveur(5, p -> {
@@ -239,7 +241,7 @@ public final class EssaiSanctuaire {
 		serveur(40, p -> verdict("la creature est clouee", mob(p, "vole").getPosY() < 100.3 && chaines(p) == 1, mob(p, "vole").getPositionVec()));
 		serveur(60, p -> verdict("elle l'est encore", mob(p, "vole").getPosY() < 100.3, mob(p, "vole").getPositionVec()));
 		serveur(5, p -> verdict("puis elle est liberee", chaines(p) == 0, chaines(p)));
-		cmds(20, "kill @e[type=!player]", "gamemode creative @a", "tp @a 0.5 100 -10.5 0 -5",
+		cmds(20, "kill @e[type=!player]", "effect give @a minecraft:resistance 60 4 true", "tp @a 0.5 100 -10.5 0 -5",
 				"summon lemopemodv2:dragonsquelette 0.5 116 12.5 {PersistenceRequired:1b,Tags:[\"dragon\"]}");
 		serveur(1, p -> {
 			net.mcreator.lemopemod.entity.DragonsqueletteEntity.CustomEntity d = (net.mcreator.lemopemod.entity.DragonsqueletteEntity.CustomEntity) mob(p, "dragon");
@@ -247,8 +249,10 @@ public final class EssaiSanctuaire {
 			d.setVol(true);
 			EssaiVisuel.log("SANCTUAIRE dragon en vol " + d.enVol() + " a " + d.getPositionVec());
 		});
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < 3; i++) {
+			serveur(1, p -> mob(p, "dragon").setPosition(0.5, 116, 12.5));
 			fleche("dragon");
+		}
 		photo("24_dragon_chute");
 		a(20, () -> {
 		});
@@ -259,7 +263,7 @@ public final class EssaiSanctuaire {
 		});
 		serveur(60, p -> verdict("il est assomme", ((net.mcreator.lemopemod.entity.DragonsqueletteEntity.CustomEntity) mob(p, "dragon")).ia.multiplicateurDegats() > 1, ""));
 		serveur(5, p -> verdict("le Dragon est libere", chaines(p) == 0, chaines(p)));
-		cmds(5, "gamemode survival @a");
+		cmds(5, "effect clear @a");
 		// --- le Belbe bleu apparait en plein jour, sur l'herbe
 		a(5, () -> Minecraft.getInstance().displayGuiScreen(null));
 		cmds(40, "kill @e[type=!player]", "time set 6000");
@@ -272,12 +276,18 @@ public final class EssaiSanctuaire {
 					p.getRNG());
 			verdict("le Belbe apparait de jour", place && b.canSpawn(p.world, net.minecraft.entity.SpawnReason.NATURAL), place);
 		});
-		for (String arme : new String[]{"lemopemodv2:aiguillon_beezdardar", "lemopemodv2:lance_beezdardar"}) {
-			combattre(arme, "8 Chompchomps", "chompchomp", "chompchomp", "chompchomp", "chompchomp", "chompchomp", "chompchomp", "chompchomp", "chompchomp");
-			combattre(arme, "4 Arachnobulbes", "arachnobulbe", "arachnobulbe", "arachnobulbe", "arachnobulbe");
-			combattre(arme, "une meute de la Valse", "squeletteavecepee", "squeletteavecepee", "squeletteavecepee", "squeletteavecepee", "squeletteavecepeealpha",
-					"squeletteavecepeealpha", "chevaliersquelettique", "chevaliersquelettique");
+		String[] armes = {"minecraft:iron_sword", "lemopemodv2:griffes_igrogne", "lemopemodv2:aiguillon_beezdardar", "lemopemodv2:lance_beezdardar"};
+		for (int tour = 0; tour < 2; tour++) {
+			for (String arme : armes)
+				combattre(arme, "une meute de la Valse, tour " + tour, "squeletteavecepee", "squeletteavecepee", "squeletteavecepee", "squeletteavecepee",
+						"squeletteavecepeealpha", "squeletteavecepeealpha", "chevaliersquelettique", "chevaliersquelettique");
+			cmds(20, "kill @a");
+			a(20, () -> {
+				Minecraft.getInstance().player.respawnPlayer();
+				Minecraft.getInstance().displayGuiScreen(null);
+			});
 		}
+
 	}
 
 	private static int chaines(ServerPlayerEntity p) {
@@ -300,7 +310,8 @@ public final class EssaiSanctuaire {
 
 	// ------------------------------------------------------------------ de vrais combats, en tenue du samourai
 	private static boolean combat;
-	private static int duree;
+	private static int duree, coups;
+	private static float recus;
 
 	/** Le joueur reste sur place et frappe l'ennemi le plus proche des que son arme est prete ; les monstres gardent leur IA. */
 	private static void combattre(String arme, String quoi, String... ennemis) {
@@ -315,6 +326,8 @@ public final class EssaiSanctuaire {
 		}
 		a(1, () -> {
 			duree = 0;
+			coups = 0;
+			recus = 0;
 			combat = true;
 		});
 		serveur(700, p -> {
@@ -322,7 +335,8 @@ public final class EssaiSanctuaire {
 		serveur(5, p -> {
 			combat = false;
 			EssaiVisuel.log("SANCTUAIRE COMBAT " + arme + " contre " + quoi + " : " + (p.getHealth() <= 0 ? "PERDU" : mob(p, "duel") == null ? "GAGNE" : "PAS FINI")
-					+ " en " + duree / 20F + " s, vie " + p.getHealth());
+					+ " en " + duree / 20F + " s, vie " + p.getHealth() + ", " + coups + " coups recus, " + recus + " degats, armure " + p.getTotalArmorValue() + ", a " + p.getPositionVec()
+					+ " effets " + p.getActivePotionEffects() + " fin");
 			p.world.getEntitiesWithinAABB(LivingEntity.class, p.getBoundingBox().grow(60), x -> x.getTags().contains("duel"))
 					.forEach(x -> EssaiVisuel.log("SANCTUAIRE RESTE " + x.getType().getRegistryName() + " vie " + x.getHealth() + " a " + x.getPositionVec()
 							+ " cible " + (((net.minecraft.entity.MobEntity) x).getAttackTarget() != null) + " age " + x.ticksExisted + " chemin " + !((net.minecraft.entity.MobEntity) x).getNavigator().noPath()
@@ -377,6 +391,10 @@ public final class EssaiSanctuaire {
 
 	@SubscribeEvent
 	public static void blessure(LivingDamageEvent e) {
+		if (combat && e.getEntityLiving() instanceof ServerPlayerEntity) {
+			coups++;
+			recus += e.getAmount();
+		}
 		if (!combat && e.getEntityLiving() instanceof ServerPlayerEntity)
 			EssaiVisuel.log("BLESSURE " + e.getSource().getDamageType() + " " + e.getAmount() + " chute " + e.getEntityLiving().fallDistance + " vie "
 					+ e.getEntityLiving().getHealth() + " " + e.getEntityLiving().getPersistentData());
