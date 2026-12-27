@@ -61,7 +61,7 @@ public class Picpetit1Structure {
 							j -= 1;
 							BlockState blockAt = world.getBlockState(new BlockPos(i, j, k));
 							boolean blockCriteria = false;
-							if (blockAt.getBlock() == Blocks.SNOW_BLOCK)
+							if (net.mcreator.lemopemod.deco.SolsBiomes.neige(blockAt))
 								blockCriteria = true;
 							if (!blockCriteria)
 								continue;

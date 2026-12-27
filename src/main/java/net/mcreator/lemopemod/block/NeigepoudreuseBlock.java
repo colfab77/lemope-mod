@@ -113,7 +113,7 @@ public class NeigepoudreuseBlock extends Lemopemodv2ModElements.ModElement {
 
 		public boolean test(BlockState blockAt, Random random) {
 			boolean blockCriteria = false;
-			if (blockAt.getBlock() == Blocks.SNOW_BLOCK)
+			if (net.mcreator.lemopemod.deco.SolsBiomes.neige(blockAt))
 				blockCriteria = true;
 			return blockCriteria;
 		}

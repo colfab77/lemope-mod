@@ -569,7 +569,8 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 		Biome.Category cat = w.getBiome(pos).getCategory();
 		Random r = w.rand;
 		boolean overworld = w.getDimensionKey() == World.OVERWORLD;
-		boolean pierre = !overworld && (b == Blocks.STONE || b == Blocks.ANDESITE || b == Blocks.DIORITE || b == Blocks.GRANITE);
+		boolean pierre = !overworld && (b == Blocks.STONE || b == Blocks.ANDESITE || b == Blocks.DIORITE || b == Blocks.GRANITE
+				|| event.getState().isIn(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD));
 		Element el = null;
 		if ((b == Blocks.SAND || b == Blocks.GRAVEL || b == Blocks.CLAY || b == Blocks.PRISMARINE || b == Blocks.SEA_LANTERN)
 				&& (cat == Biome.Category.OCEAN || cat == Biome.Category.RIVER || cat == Biome.Category.BEACH) && r.nextInt(35) == 0)
@@ -589,7 +590,8 @@ public class MagieObjets extends Lemopemodv2ModElements.ModElement {
 			el = Element.PLANTE;
 		else if (w.isThundering() && w.canSeeSky(pos.up()) && r.nextInt(40) == 0)
 			el = Element.FOUDRE;
-		else if ((b == Blocks.ICE || b == Blocks.PACKED_ICE || b == Blocks.BLUE_ICE || b == Blocks.SNOW_BLOCK) && !MagieMonde.estTemporaire(w, pos)
+		else if ((b == Blocks.ICE || b == Blocks.PACKED_ICE || b == Blocks.BLUE_ICE || event.getState().isIn(net.minecraft.tags.BlockTags.ICE)
+				|| net.mcreator.lemopemod.deco.SolsBiomes.neige(event.getState())) && !MagieMonde.estTemporaire(w, pos)
 				&& r.nextInt(25) == 0)
 			el = Element.GLACE;
 		if (el == null)

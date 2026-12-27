@@ -41,15 +41,7 @@ public class PicdeglaceMiseAJourDuTickProcedure {
 		double x = dependencies.get("x") instanceof Integer ? (int) dependencies.get("x") : (double) dependencies.get("x");
 		double y = dependencies.get("y") instanceof Integer ? (int) dependencies.get("y") : (double) dependencies.get("y");
 		double z = dependencies.get("z") instanceof Integer ? (int) dependencies.get("z") : (double) dependencies.get("z");
-		if (Blocks.ICE == (world.getBlockState(new BlockPos(x, y - 1, z))).getBlock()
-				|| Blocks.ICE == (world.getBlockState(new BlockPos(x, y - 2, z))).getBlock()
-				|| Blocks.ICE == (world.getBlockState(new BlockPos(x, y - 3, z))).getBlock()
-				|| Blocks.PACKED_ICE == (world.getBlockState(new BlockPos(x, y - 1, z))).getBlock()
-				|| Blocks.PACKED_ICE == (world.getBlockState(new BlockPos(x, y - 2, z))).getBlock()
-				|| Blocks.PACKED_ICE == (world.getBlockState(new BlockPos(x, y - 3, z))).getBlock()
-				|| Blocks.FROSTED_ICE == (world.getBlockState(new BlockPos(x, y - 1, z))).getBlock()
-				|| Blocks.FROSTED_ICE == (world.getBlockState(new BlockPos(x, y - 2, z))).getBlock()
-				|| Blocks.FROSTED_ICE == (world.getBlockState(new BlockPos(x, y - 3, z))).getBlock()) {
+		if (glace(world, x, y - 1, z) || glace(world, x, y - 2, z) || glace(world, x, y - 3, z)) {
 			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 600) == 1 && Blocks.AIR == (world.getBlockState(new BlockPos(x, y + 1, z))).getBlock()
 					&& !(Picdeglace2Block.block == (world.getBlockState(new BlockPos(x, y - 3, z))).getBlock())) {
 				{
@@ -82,5 +74,10 @@ public class PicdeglaceMiseAJourDuTickProcedure {
 				}
 			}
 		}
+	}
+
+	private static boolean glace(IWorld world, double x, double y, double z) {
+		BlockState s = world.getBlockState(new BlockPos(x, y, z));
+		return s.isIn(net.minecraft.tags.BlockTags.ICE);
 	}
 }

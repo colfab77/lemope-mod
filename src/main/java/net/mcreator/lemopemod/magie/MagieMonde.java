@@ -74,7 +74,7 @@ public final class MagieMonde {
 				|| b == Blocks.SAND || b == Blocks.RED_SAND || b == Blocks.GRAVEL || b == Blocks.SNOW_BLOCK || b == Blocks.NETHERRACK
 				|| b == Blocks.ANDESITE || b == Blocks.DIORITE || b == Blocks.GRANITE || b == Blocks.MYCELIUM || b == Blocks.CLAY
 				|| b == Blocks.TERRACOTTA || b == Blocks.SANDSTONE || b == Blocks.SOUL_SAND || b == Blocks.SOUL_SOIL || b == Blocks.FARMLAND
-				|| b == Blocks.GRASS_PATH;
+				|| b == Blocks.GRASS_PATH || net.mcreator.lemopemod.deco.SolsBiomes.naturel(s);
 	}
 
 	/** Pose un bloc pour un moment. Renvoie faux si la place n'est pas libre. */

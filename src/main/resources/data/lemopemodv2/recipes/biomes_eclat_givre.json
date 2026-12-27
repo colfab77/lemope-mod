@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:cristal_des_neiges"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:eclat_givre",
+    "count": 4
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "lemopemodv2:blocks/buche_bouleau_hiver",
+    "end": "lemopemodv2:blocks/buche_bouleau_hiver"
+  }
+}

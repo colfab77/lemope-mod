@@ -175,7 +175,7 @@ public class FleuredegivreBlock extends Lemopemodv2ModElements.ModElement {
 		public boolean isValidGround(BlockState state, IBlockReader worldIn, BlockPos pos) {
 			Block ground = state.getBlock();
 			return (ground == Blocks.ICE || ground == Blocks.PACKED_ICE || ground == Blocks.FROSTED_ICE || ground == Blocks.BLUE_ICE
-					|| ground == Blocks.SNOW_BLOCK
+					|| net.mcreator.lemopemod.deco.SolsBiomes.neige(state) || state.isIn(net.minecraft.tags.BlockTags.ICE)
 
 			)
 

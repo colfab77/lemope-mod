@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/gres_rouille_poli",
+    "top": "lemopemodv2:blocks/gres_rouille_poli",
+    "side": "lemopemodv2:blocks/gres_rouille_poli"
+  }
+}

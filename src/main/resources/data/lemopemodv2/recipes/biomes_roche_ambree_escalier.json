@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:roche_ambree"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:roche_ambree_escalier",
+    "count": 4
+  }
+}

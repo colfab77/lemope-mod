@@ -90,7 +90,7 @@ public class NeigegeleBlock extends Lemopemodv2ModElements.ModElement {
 
 		public boolean test(BlockState blockAt, Random random) {
 			boolean blockCriteria = false;
-			if (blockAt.getBlock() == Blocks.STONE)
+			if (blockAt.isIn(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD))
 				blockCriteria = true;
 			return blockCriteria;
 		}

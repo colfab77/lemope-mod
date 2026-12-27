@@ -1,6 +1,15 @@
 {
  "_aide": "Textes du guide des crafts : où trouver ce qui ne se fabrique pas (obtenir), usages sans craft (utiliser), objets techniques hors de la liste (caches). Une clé peut contenir plusieurs objets séparés par des espaces, avec une étoile. Vérifier avec python3 outils/verifier_conseils.py.",
  "obtenir": {
+  "sable_rouille": "Il couvre les Terres de Sécheresse, le pays des rats.",
+  "sable_dunes roche_ambree herbe_dunes fleur_dunes": "Dans les Dunes Sans Fin, le pays des fennecs.",
+  "herbe_rouille ronce_rouille": "Elles poussent dans les Terres de Sécheresse.",
+  "buche_baobab_mort": "Sur les grands baobabs blancs des Terres de Sécheresse.",
+  "neige_scintillante granit_givre": "Partout dans les biomes de neige de la dimension : la neige dessus, le granit dessous.",
+  "glace_cristal": "La surface gelée des eaux, dans les biomes de neige. Elle ne fond pas.",
+  "buche_bouleau_hiver feuilles_bouleau_hiver": "Sur les bouleaux d'hiver de Froidhiver. Les feuilles se prennent avec des cisailles.",
+  "feuilles_sapin_neige": "Sur les sapins enneigés de Froidhiver, avec des cisailles.",
+  "herbe_gelee": "Elle perce la neige, surtout à Froidhiver.",
   "sauf_conduit": "La Reine des Tortues le confie, dans sa quête « Le sauf-conduit ». Il faut avoir abattu l'Igrogne et vu la Valse Macabre pour elle.",
   "lettre_empereur": "L'Empereur des Squelettes la donne à qui lui montre le sauf-conduit de la Reine.",
   "epeesqueletiquelegendaire": "L'Empereur la vend, à prix d'or. On dit aussi qu'une petite dague sans valeur la cache...",

@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/pave_petales",
+    "top": "lemopemodv2:blocks/pave_petales",
+    "side": "lemopemodv2:blocks/pave_petales"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/briques_givre_enneigees",
+    "top": "lemopemodv2:blocks/briques_givre_enneigees",
+    "side": "lemopemodv2:blocks/briques_givre_enneigees"
+  }
+}

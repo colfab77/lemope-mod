@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:briques_gres_blanc"
+  },
+  "result": "lemopemodv2:briques_gres_blanc_muret",
+  "count": 1
+}

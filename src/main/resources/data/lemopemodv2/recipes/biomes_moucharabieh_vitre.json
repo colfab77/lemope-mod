@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:moucharabieh"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:moucharabieh_vitre",
+    "count": 16
+  }
+}

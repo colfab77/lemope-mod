@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:roche_mesa"
+  },
+  "result": "lemopemodv2:roche_mesa_escalier",
+  "count": 1
+}

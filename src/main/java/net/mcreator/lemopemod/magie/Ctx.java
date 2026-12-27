@@ -242,6 +242,10 @@ public final class Ctx {
 					return Blocks.SANDSTONE.getDefaultState();
 				if (s.getBlock() == Blocks.RED_SAND)
 					return Blocks.RED_SANDSTONE.getDefaultState();
+				if (s.getBlock() == net.mcreator.lemopemod.deco.BlocsPeuples.BLOCS.get("sable_rouille"))
+					return net.mcreator.lemopemod.deco.BlocsPeuples.BLOCS.get("gres_rouille").getDefaultState();
+				if (s.getBlock() == net.mcreator.lemopemod.deco.BlocsPeuples.BLOCS.get("sable_dunes"))
+					return net.mcreator.lemopemod.deco.BlocsPeuples.BLOCS.get("gres_dunes").getDefaultState();
 				if (s.getBlock() == Blocks.GRAVEL || s.getBlock() == Blocks.SOUL_SAND)
 					return s;
 				if (!matiereSure(s))
@@ -258,7 +262,7 @@ public final class Ctx {
 		net.minecraft.block.Block b = s.getBlock();
 		if (Sorts.estMinerai(s) || s.isIn(net.minecraftforge.common.Tags.Blocks.ORES) || s.isIn(net.minecraftforge.common.Tags.Blocks.STORAGE_BLOCKS))
 			return false;
-		return b == Blocks.DIRT || b == Blocks.COARSE_DIRT || b == Blocks.COBBLESTONE || b == Blocks.STONE || b == Blocks.ANDESITE || b == Blocks.DIORITE
+		return net.mcreator.lemopemod.deco.SolsBiomes.naturel(s) || b == Blocks.DIRT || b == Blocks.COARSE_DIRT || b == Blocks.COBBLESTONE || b == Blocks.STONE || b == Blocks.ANDESITE || b == Blocks.DIORITE
 				|| b == Blocks.GRANITE || b == Blocks.SANDSTONE || b == Blocks.RED_SANDSTONE || b == Blocks.NETHERRACK || b == Blocks.END_STONE
 				|| b == Blocks.BLACKSTONE || b == Blocks.BASALT || b == Blocks.TERRACOTTA || b == Blocks.CLAY || b == Blocks.SNOW_BLOCK
 				|| b == Blocks.PACKED_ICE || b == Blocks.MOSSY_COBBLESTONE || b == Blocks.SOUL_SOIL || b == Blocks.GRAVEL || b == Blocks.SOUL_SAND

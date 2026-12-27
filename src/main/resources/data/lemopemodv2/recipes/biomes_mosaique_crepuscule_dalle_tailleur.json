@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:mosaique_crepuscule"
+  },
+  "result": "lemopemodv2:mosaique_crepuscule_dalle",
+  "count": 2
+}

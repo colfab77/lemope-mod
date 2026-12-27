@@ -96,7 +96,7 @@ public enum Element {
 			case TERRE :
 				if (p.getPosY() < 30)
 					f *= 1.3F;
-				if (sol.isIn(BlockTags.BASE_STONE_OVERWORLD) || sol.isIn(BlockTags.SAND) || sol.getBlock() == Blocks.SANDSTONE)
+				if (sol.isIn(BlockTags.BASE_STONE_OVERWORLD) || sol.isIn(BlockTags.SAND) || net.mcreator.lemopemod.deco.SolsBiomes.desert(sol))
 					f *= 1.15F;
 				if (!p.isOnGround() || p.isInWater())
 					f *= 0.8F;
@@ -148,7 +148,7 @@ public enum Element {
 					return 0F;
 				if (biome.getTemperature(pos) < 0.15F)
 					f *= 1.3F;
-				if (sol.getBlock() == Blocks.SNOW_BLOCK || sol.getBlock() == Blocks.ICE || sol.getBlock() == Blocks.PACKED_ICE
+				if (net.mcreator.lemopemod.deco.SolsBiomes.neige(sol) || sol.isIn(BlockTags.ICE) || sol.getBlock() == Blocks.ICE || sol.getBlock() == Blocks.PACKED_ICE
 						|| sol.getBlock() == Blocks.BLUE_ICE || w.getBlockState(pos).getBlock() == Blocks.SNOW)
 					f *= 1.1F;
 				if (cat == Biome.Category.DESERT || cat == Biome.Category.MESA)

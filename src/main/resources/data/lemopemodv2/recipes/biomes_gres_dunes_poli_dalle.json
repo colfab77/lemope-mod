@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:gres_dunes_poli"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:gres_dunes_poli_dalle",
+    "count": 6
+  }
+}

@@ -12,6 +12,10 @@
     "lemopemodv2:cocotier_log",
     "lemopemodv2:cocotier_wood",
     "lemopemodv2:blackdeathlog",
-    "lemopemodv2:blackdeathwood_wood"
+    "lemopemodv2:blackdeathwood_wood",
+    "lemopemodv2:buche_baobab_mort",
+    "lemopemodv2:bois_baobab_mort",
+    "lemopemodv2:buche_bouleau_hiver",
+    "lemopemodv2:bois_bouleau_hiver"
   ]
 }

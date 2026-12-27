@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lemopemodv2:block/granit_givre"
+      },
+      {
+        "model": "lemopemodv2:block/granit_givre",
+        "y": 90
+      },
+      {
+        "model": "lemopemodv2:block/granit_givre",
+        "y": 180
+      },
+      {
+        "model": "lemopemodv2:block/granit_givre",
+        "y": 270
+      }
+    ]
+  }
+}

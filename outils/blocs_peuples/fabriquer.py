@@ -91,6 +91,8 @@ VARIANTES = {  # suffixe de l'id, debut du nom
     'barriere': ('_barriere', 'Barrière'), 'portillon': ('_portillon', 'Portillon'),
     'tapis': ('_tapis', 'Tapis'), 'vitre': ('_vitre', 'Panneau'),
 }
+TOURNES = set()   # blocs poses dans 4 orientations au hasard (outils/blocs_biomes)
+PREFIXE = 'peuples_'   # debut du nom des fichiers de recettes
 NOMS_SPECIAUX = {'dalle_de_forge_dalle': 'Demi-dalle de forge'}
 BOIS = ('bois', 'bois_dur', 'bambou')
 TAILLEUR = ('pierre', 'ecailles', 'neige', 'glace')   # variantes aussi au tailleur de pierre
@@ -391,10 +393,16 @@ def etat(nom, obj):
     ecrire(A + 'blockstates/%s.json' % nom, obj)
 
 
+def faces(t):
+    """t = une texture, ou (cote, dessus)."""
+    cote, bout = t if isinstance(t, tuple) else (t, t)
+    return {'bottom': bout, 'top': bout, 'side': cote}
+
+
 def escalier(i, t):
-    modele(i, 'block/stairs', bottom=t, top=t, side=t)
-    modele(i + '_inner', 'block/inner_stairs', bottom=t, top=t, side=t)
-    modele(i + '_outer', 'block/outer_stairs', bottom=t, top=t, side=t)
+    modele(i, 'block/stairs', **faces(t))
+    modele(i + '_inner', 'block/inner_stairs', **faces(t))
+    modele(i + '_outer', 'block/outer_stairs', **faces(t))
     rot = {'east': 0, 'south': 90, 'west': 180, 'north': 270}
     v = {}
     for f, y0 in rot.items():
@@ -420,8 +428,8 @@ def escalier(i, t):
 
 
 def dalle(i, base, t):
-    modele(i, 'block/slab', bottom=t, top=t, side=t)
-    modele(i + '_top', 'block/slab_top', bottom=t, top=t, side=t)
+    modele(i, 'block/slab', **faces(t))
+    modele(i + '_top', 'block/slab_top', **faces(t))
     etat(i, {"variants": {"type=bottom": {"model": m(i)}, "type=top": {"model": m(i + '_top')}, "type=double": {"model": m(base)}}})
     objet(i, m(i))
 
@@ -505,9 +513,21 @@ def modeles():
                                   "axis=x": {"model": m(i), "x": 90, "y": 90}}})
             objet(i, m(i))
             continue
-        modele(i, 'block/leaves' if forme == 'feuilles' else 'block/cube_all', all=t)
-        etat(i, {"variants": {"": {"model": m(i)}}})
+        if forme == 'plante':
+            modele(i, 'block/cross', cross=t)
+            etat(i, {"variants": {"": {"model": m(i)}}})
+            ecrire(A + 'models/item/%s.json' % i, {"parent": "item/generated", "textures": {"layer0": tx(t)}})
+            continue
+        if isinstance(t, tuple):
+            modele(i, 'block/cube_column', side=t[0], end=t[1])
+        else:
+            modele(i, 'block/leaves' if forme == 'feuilles' else 'block/cube_all', all=t)
+        if i in TOURNES:   # sols et roches : 4 orientations au hasard, pour ne pas voir la texture se repeter
+            etat(i, {"variants": {"": [{"model": m(i)}] + [{"model": m(i), "y": a} for a in (90, 180, 270)]}})
+        else:
+            etat(i, {"variants": {"": {"model": m(i)}}})
         objet(i, m(i))
+        cote = t[0] if isinstance(t, tuple) else t
         for v in variantes(b):
             j = vid(b, v)
             if v == 'esc':
@@ -515,7 +535,7 @@ def modeles():
             elif v == 'dalle':
                 dalle(j, i, t)
             elif v == 'muret':
-                muret(j, t)
+                muret(j, cote)
             elif v == 'barriere':
                 barriere(j, t)
             elif v == 'portillon':
@@ -523,7 +543,7 @@ def modeles():
             elif v == 'tapis':
                 tapis(j, t)
             elif v == 'vitre':
-                vitre(j, t, 'papier_shoji_bord')
+                vitre(j, t, 'papier_shoji_bord' if t == 'papier_shoji' else t)
 
 
 # ----------------------------------------------------------------------------- butins
@@ -563,18 +583,18 @@ def item(x):
 
 
 def forme(nom, motif, cles, res, n=1):
-    ecrire(D + 'recipes/peuples_%s.json' % nom, {"type": "minecraft:crafting_shaped", "pattern": motif,
+    ecrire(D + 'recipes/%s.json' % (PREFIXE + nom), {"type": "minecraft:crafting_shaped", "pattern": motif,
                                                  "key": {k: item(v) for k, v in cles.items()},
                                                  "result": {"item": res if ':' in res else MOD + res, "count": n}})
 
 
 def sans_forme(nom, ingr, res, n=1):
-    ecrire(D + 'recipes/peuples_%s.json' % nom, {"type": "minecraft:crafting_shapeless", "ingredients": [item(x) for x in ingr],
+    ecrire(D + 'recipes/%s.json' % (PREFIXE + nom), {"type": "minecraft:crafting_shapeless", "ingredients": [item(x) for x in ingr],
                                                  "result": {"item": res if ':' in res else MOD + res, "count": n}})
 
 
 def tailleur(nom, depuis, res, n=1):
-    ecrire(D + 'recipes/peuples_%s.json' % nom, {"type": "minecraft:stonecutting", "ingredient": item(depuis), "result": MOD + res, "count": n})
+    ecrire(D + 'recipes/%s.json' % (PREFIXE + nom), {"type": "minecraft:stonecutting", "ingredient": item(depuis), "result": MOD + res, "count": n})
 
 
 def huit_autour(res, tour, centre, n=8):
@@ -616,11 +636,15 @@ def recettes():
     sans_forme('planches_argentfeuille_bois', ['bois_argentfeuille'], 'planches_argentfeuille', 4)
     sans_forme('planches_pin_de_fer', ['buche_pin_de_fer'], 'planches_pin_de_fer', 4)
     sans_forme('planches_pin_de_fer_bois', ['bois_pin_de_fer'], 'planches_pin_de_fer', 4)
-    sans_forme('sapin_neige_planches', ['buche_sapin_neige'], 'minecraft:spruce_planks', 4)
-    sans_forme('sapin_neige_planches_bois', ['bois_sapin_neige'], 'minecraft:spruce_planks', 4)
+    # les planches de sapin enneige sont dans outils/blocs_biomes/fabriquer.py
+    sans_forme('sapin_neige_planches', ['buche_sapin_neige'], 'planches_sapin_neige', 4)
+    sans_forme('sapin_neige_planches_bois', ['bois_sapin_neige'], 'planches_sapin_neige', 4)
     for base in ('argentfeuille', 'pin_de_fer', 'sapin_neige'):
         forme('bois_' + base, ["BB", "BB"], {"B": 'buche_' + base}, 'bois_' + base, 3)
-    # variantes
+    recettes_variantes()
+
+
+def recettes_variantes():
     for b in BLOCS:
         i = b[0]
         for v in variantes(b):
@@ -703,18 +727,18 @@ def langue():
 
 
 # ----------------------------------------------------------------------------- liste Java
-def java():
+def java(classe='ListeBlocsPeuples', script='outils/blocs_peuples/fabriquer.py'):
     lignes = []
     for b in BLOCS:
         lignes.append('\t\t\t{"%s", "%s", "%s", "%s", "%d", "%s"},' % (b[0], b[1], b[2], b[3], b[4], ','.join(variantes(b))))
     src = ('package net.mcreator.lemopemod.deco;\n\n'
-           '/** Ecrit par outils/blocs_peuples/fabriquer.py : ne pas modifier a la main. */\n'
-           'final class ListeBlocsPeuples {\n'
+           '/** Ecrit par ' + script + ' : ne pas modifier a la main. */\n'
+           'final class ' + classe + ' {\n'
            '\t/** id, forme, matiere, theme, lumiere, variantes (separees par des virgules). */\n'
            '\tstatic final String[][] BLOCS = {\n' + '\n'.join(lignes) + '\n\t};\n\n'
-           '\tprivate ListeBlocsPeuples() {\n\t}\n}\n')
+           '\tprivate ' + classe + '() {\n\t}\n}\n')
     os.makedirs(J, exist_ok=True)
-    with open(J + 'ListeBlocsPeuples.java', 'w', encoding='utf-8') as f:
+    with open(J + classe + '.java', 'w', encoding='utf-8') as f:
         f.write(src)
 
 

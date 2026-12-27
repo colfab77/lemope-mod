@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " T ",
+    "TLT",
+    " T "
+  ],
+  "key": {
+    "T": {
+      "item": "lemopemodv2:tole_rouillee"
+    },
+    "L": {
+      "item": "minecraft:torch"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:lampe_ferraille",
+    "count": 2
+  }
+}

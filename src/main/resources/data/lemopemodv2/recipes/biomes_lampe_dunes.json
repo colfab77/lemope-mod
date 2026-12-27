@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GLG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "L": {
+      "item": "minecraft:torch"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:lampe_dunes",
+    "count": 2
+  }
+}

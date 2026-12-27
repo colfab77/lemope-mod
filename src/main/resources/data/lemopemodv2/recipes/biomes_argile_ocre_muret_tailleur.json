@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:argile_ocre"
+  },
+  "result": "lemopemodv2:argile_ocre_muret",
+  "count": 1
+}

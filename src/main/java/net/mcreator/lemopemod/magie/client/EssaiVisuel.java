@@ -210,6 +210,14 @@ public final class EssaiVisuel {
 			log("essai visuel de l'ocean");
 			return;
 		}
+		if ("blocs".equals(liste)) {
+			// les blocs des biomes en exposition, puis les deserts et les neiges
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.deco.client.EssaiBlocs.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des blocs");
+			return;
+		}
 		if ("confort".equals(liste)) {
 			// pierre tombale, tri des coffres et portes doubles
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.confort.client.EssaiConfort.class);

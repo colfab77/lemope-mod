@@ -165,9 +165,9 @@ public class BeteBossEntity extends MonsterEntity implements IAnimatable {
 		BlockState sol = monde.getBlockState(this.getPosition().down());
 		int v = 0;
 		if (this.bete == Bete.GOLEM)
-			v = sol.isIn(BlockTags.SAND) || sol.isIn(Blocks.SANDSTONE) ? 1 : 0;
+			v = sol.isIn(BlockTags.SAND) || net.mcreator.lemopemod.deco.SolsBiomes.desert(sol) ? 1 : 0;
 		else if (this.bete == Bete.MATRIARCHE)
-			v = sol.isIn(Blocks.SNOW_BLOCK) || sol.isIn(BlockTags.ICE) ? 2 : sol.isIn(Blocks.GRASS_BLOCK) ? 1 : 0;
+			v = net.mcreator.lemopemod.deco.SolsBiomes.neige(sol) || sol.isIn(BlockTags.ICE) ? 2 : sol.isIn(Blocks.GRASS_BLOCK) ? 1 : 0;
 		this.dataManager.set(VARIANTE, v);
 		if (this.bete == Bete.GOLEM)
 			setEndormi(true);
