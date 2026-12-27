@@ -2871,5 +2871,16 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Belbe bleu** : 60 points de vie, armure 8, il encaisse la moitié des coups de son cavalier et rien ne les bouscule. Les anciens Belbes aussi.
 - Code : `tortue/SaufConduit.java`, `rat/CavalierDuBelbe.java` ; icônes : `outils/sauf_conduit/fabriquer.py` ; essai : `sorts=saufconduit`.
 
+## La lance-dard et les chaînes d'os (27 décembre)
+
+- **Lance-dard de Beezdardar**, en plus de l'Aiguillon (choix du propriétaire). Recette : 3 dards de Beezdardar et 2 racines de tige d'or.
+  Coup de lance à 9. Clic droit : un dard à 7 de dégâts, qui reste planté (cinq au plus). Accroupi et clic droit : tous les dards éclatent
+  (5 par dard, paralysie à cinq). Les dards de la lance et ceux de l'Aiguillon s'ajoutent. Pour les deux armes, l'éclat blesse maintenant
+  les voisins aux trois quarts (la moitié avant). Les tirs passent à côté des tortues et des alliés.
+- **Arc d'os du Géant** : trois flèches du même archer en 10 secondes sur une créature en vol font sortir de terre des chaînes d'os. Elles la tirent
+  au sol, lui font 10 de dégâts et l'y retiennent 5 secondes (2 pour un boss), puis un répit de 10 secondes (25 pour un boss).
+  Le Dragon squelette, lui, tombe assommé et subit moitié plus de dégâts. Sans effet sur l'Ender Dragon ni sur les bêtes apprivoisées.
+- Code : `tortue/ArmesSanctuaire.java`, `DardEntity.java` ; `invocation/ArmesDesMorts.java`, `ChainesOs.java` ; modèles : `outils/butins_sanctuaire/armes.py`.
+
 ## Épée d'oricron : garde basse et étroite (27 décembre)
 - La garde ne remonte plus le long de la lame et ne dépasse plus les barreaux : une simple traverse d'os, demi-largeur 4 au lieu de 6,5.

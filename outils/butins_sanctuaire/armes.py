@@ -242,6 +242,28 @@ def dard():
     return a.m
 
 
+def chaine():
+    """Un maillon des chaines de l'arc d'os : un petit os, centre, debout."""
+    a = armes.Forge('chaine')
+    a.bloc(-2.4, 4.8, 0.85, 'n_os')
+    a.bloc(-0.4, 0.8, 1.15, 'n_vieux')
+    for y in (-3.0, 2.0):
+        for s in (-1, 1):
+            a.cube(-0.6, y, s * 0.62 - 0.6, 1.2, 1.0, 1.2, 'n_os')
+    return a.m
+
+
+def pieu():
+    """Le pieu qui retient une chaine : une griffe d'os sortie de terre, courbee vers la proie (+Z)."""
+    a = armes.Forge('pieu')
+    pointe(a, (-3.0, -1.6), -14, 15.0, 2.8, 'n_os', n=9, courbe=64, plat=0.8, fin=0.16)
+    for y, e in ((0.6, 3.0), (3.4, 2.7)):
+        a.cube(-e / 2, y, -1.9 - e / 2, e, 0.8, e, 'n_vieux')
+    for s in (-1, 1):
+        pointe(a, (-1.6, s * 1.4 - 1.4), s * 38, 5.0, 1.5, 'n_vieux', n=4, courbe=-s * 20, plat=0.8, fin=0.2)
+    return a.m
+
+
 IMAGES_ARC = 6
 
 
@@ -313,7 +335,7 @@ def arc(tension=0.0):
     return a.m
 
 
-ARMES = {'griffes_igrogne': (griffes, (0, 0.8, 0.46)), 'aiguillon_beezdardar': (aiguillon, (0, 0.8, 0.46))}
+ARMES = {'griffes_igrogne': (griffes, (0, 0.8, 0.46)), 'lance_beezdardar': (lance, (0, 0.8, 0.42)), 'aiguillon_beezdardar': (aiguillon, (0, 0.8, 0.46))}
 
 
 def ecrire():
@@ -325,6 +347,8 @@ def ecrire():
         with open(chemin, encoding='utf-8') as fh:
             d = json.load(fh)
         C.ecrire('models/item/%s.json' % nom, d, indent=1)
+    for nom, f in (('dard_lance', dard), ('chaine_os', chaine), ('pieu_os', pieu)):     # dessines par leurs entites
+        C.piece(nom, f(), C.en_main)
     # l'arc : une piece par degre de tension (chevalier/client/RenduPiece choisit), tenu comme l'arc de Minecraft
     for i in range(IMAGES_ARC):
         m = arc(i / (IMAGES_ARC - 1))
@@ -342,7 +366,7 @@ def ecrire():
 def planche(sortie):
     from PIL import Image, ImageDraw
     import planche as P
-    vues = (("Lance-dard de Beezdardar", lance, ((90, 0), (45, 0))), ("Le dard tiré", dard, ((90, 0),)), ("L'épée validée", aiguillon, ((90, 0),)))
+    vues = (("Lance-dard de Beezdardar", lance, ((90, 0), (45, 0))), ("Le dard tiré", dard, ((90, 0),)), ("Maillon", chaine, ((45, 0),)), ("Pieu", pieu, ((90, 0),)), ("L'épée validée", aiguillon, ((90, 0),)))
     vues = vues if '--lance' in sys.argv else (("Aiguillon de Beezdardar", aiguillon, ((90, 0), (40, 0))), ("Arc du Geant", arc, ((90, 0), (90, 1), (45, 0.6))),
             ("Griffes d'Igrogne", griffes, ((90, 0),)))
     out = Image.new('RGB', (440 * sum(len(v[2]) for v in vues), 1000), P.FOND)

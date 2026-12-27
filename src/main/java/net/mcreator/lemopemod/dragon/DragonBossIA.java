@@ -99,6 +99,17 @@ public class DragonBossIA {
 		this.t = 0;
 	}
 
+	/** Cloue au sol par les chaines de l'arc d'os : il lache tout et reste assomme, comme apres une charge contre un mur. */
+	public void clouer() {
+		lacher();
+		d.setVol(false);
+		d.setInvisible(false);
+		d.setAction(CustomEntity.RIEN);
+		actionT = souffleT = coupPrevu = 0;
+		changer(Etat.ETOURDI);
+		LemopeBossMMO.notifAutour(d, 48, TITRE, "§aLes chaînes d'os le clouent au sol ! Frappe-le !");
+	}
+
 	public void blesse(float degats) {
 		if (saisi != null) {
 			degatsSaisie += degats;
