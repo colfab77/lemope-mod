@@ -267,6 +267,14 @@ public final class EssaiVisuel {
 			log("essai visuel du sauf-conduit");
 			return;
 		}
+		if ("voyageur".equals(liste)) {
+			// la tenue du voyageur au lotus : modele, cape, bottes, jambieres, chapeau
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiVoyageur.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du voyageur au lotus");
+			return;
+		}
 		if ("samourai".equals(liste)) {
 			// la tenue du samourai des tortues : modele, abri du lotus et jardins
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSamourai.class);

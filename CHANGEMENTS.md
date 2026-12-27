@@ -2885,6 +2885,18 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 ## Épée d'oricron : garde basse et étroite (27 décembre)
 - La garde ne remonte plus le long de la lame et ne dépasse plus les barreaux : une simple traverse d'os, demi-largeur 4 au lieu de 6,5.
 
+## Le voyageur au lotus, deuxième tenue des tortues (27 décembre)
+
+- **Tenue légère d'exploration** (13 points de protection), silhouette choisie par le propriétaire. Chaque pièce a son pouvoir, même portée seule :
+  - **Chapeau** : accroupi, le nez vers le ciel une seconde, un pétale s'envole vers la terre du mod la plus proche où l'on n'est jamais allé
+    (direction, distance et une phrase en indice ; 5 000 blocs autour ; repos 20 secondes).
+  - **Cape** : Espace gardé en tombant, elle s'ouvre en corolle et on plane. Sans dégât de chute.
+  - **Jambières** : on monte un bloc sans sauter, et on ne piétine plus les cultures.
+  - **Bottes** : des feuilles de lotus poussent sur l'eau sous les pas et fanent derrière. Accroupi, on plonge.
+  - **Les quatre** : un monstre ordinaire ne remarque le voyageur qu'à moins de 7 blocs, sauf s'il se fait frapper. Les boss voient tout.
+- Code : `tortue/Voyageur.java`, `PasDuVoyageur.java`, `FeuilleVoyageuse.java`, `client/CapeDePetales.java` ; modèle et recettes :
+  `outils/voyageur/fabriquer.py` ; essai : `sorts=voyageur`.
+
 ## Les blocs des biomes (27 décembre)
 - **61 nouveaux blocs et 92 variantes** (escaliers, dalles, murets, barrières, portillons, vitres), rangés dans l'onglet de leur biome.
 - **Terres de Sécheresse, Dunes Sans Fin et les cinq biomes de neige** : sols et roches de la dimension à la place des blocs de Minecraft.

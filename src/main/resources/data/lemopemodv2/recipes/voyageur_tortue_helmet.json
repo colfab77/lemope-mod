@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "NNN"
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coeur_lotus"
+    },
+    "N": [
+      {
+        "item": "minecraft:lily_pad"
+      },
+      {
+        "item": "lemopemodv2:nenuphare"
+      }
+    ]
+  },
+  "result": {
+    "item": "lemopemodv2:voyageur_tortue_helmet",
+    "count": 1
+  }
+}
