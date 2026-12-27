@@ -2884,3 +2884,13 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 
 ## Épée d'oricron : garde basse et étroite (27 décembre)
 - La garde ne remonte plus le long de la lame et ne dépasse plus les barreaux : une simple traverse d'os, demi-largeur 4 au lieu de 6,5.
+
+## Les blocs des biomes (27 décembre)
+- **61 nouveaux blocs et 92 variantes** (escaliers, dalles, murets, barrières, portillons, vitres), rangés dans l'onglet de leur biome.
+- **Terres de Sécheresse, Dunes Sans Fin et les cinq biomes de neige** : sols et roches de la dimension à la place des blocs de Minecraft.
+  La pierre ordinaire ne revient qu'en profondeur (vers la hauteur 26 à 30). Les filons naissent aussi dans les nouvelles roches.
+- **Décors** : buttes à couches, baobabs morts, tas de ferraille, arches, ruines, bouleaux d'hiver, sapins enneigés, grands cristaux, braises aux volcans.
+- La neige de Minecraft ne recouvre plus la neige de la dimension. Les pics de glace et l'antre du Grand Yéti utilisent les nouveaux blocs.
+- Seulement dans le terrain neuf : les endroits déjà visités ne changent pas.
+- La bûche de sapin enneigé donne ses propres planches (avant : de l'épicéa).
+- Code : `deco/SolsBiomes.java`, `deco/DecorsBiomes.java` ; textures et recettes : `outils/blocs_biomes/` ; essai : `sorts=blocs`.
