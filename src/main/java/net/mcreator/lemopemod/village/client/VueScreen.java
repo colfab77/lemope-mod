@@ -1084,9 +1084,9 @@ public class VueScreen extends Screen {
 				: "Clique sur un bâtiment pour le choisir   Molette : zoom   Clic droit maintenu : tourner la vue";
 		LemopeUI.smallCentered(ms, font, aide, width / 2, carteY() - 12, 0xFFFFFFFF);
 		if (System.currentTimeMillis() < finMessage) {
-			int l = font.getStringWidth(message) / 2 + 8;
-			LemopeUI.rect(ms, width / 2 - l, carteY() - 34, l * 2, 16, 0xC0101820);
-			font.drawStringWithShadow(ms, message, width / 2F - l + 8, carteY() - 30, 0xFFFFFFFF);
+			int l = font.getStringWidth(message) / 2 + 8, cx = Math.max(width / 2, PG + 10 + l);
+			LemopeUI.rect(ms, cx - l, carteY() - 34, l * 2, 16, 0xC0101820);
+			font.drawStringWithShadow(ms, message, cx - l + 8, carteY() - 30, 0xFFFFFFFF);
 		} else if (choix != null && refus != null) {
 			int l = font.getStringWidth(refus) / 2 + 8;
 			LemopeUI.rect(ms, width / 2 - l, carteY() - 34, l * 2, 16, 0xC0101820);

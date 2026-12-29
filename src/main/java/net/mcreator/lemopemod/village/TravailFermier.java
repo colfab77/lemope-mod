@@ -63,7 +63,7 @@ class TravailFermier extends Travail {
 			return;
 		regarder(sol.up());
 		travailler();
-		agir(niveau() >= 2 ? 10 : quoi == BECHER ? 25 : 15);
+		agir(quoi == ARROSER ? 15 : niveau() >= 2 ? 5 : quoi == BECHER ? 15 : 10);
 		sol = null;
 	}
 
@@ -103,9 +103,9 @@ class TravailFermier extends Travail {
 		}
 		if (champs == 0)
 			souci("Je n'ai pas de champ : trace-m'en un depuis mon poste, dans la vue du dessus.");
-		else if (sol == null)
+		else if (sol == null && !rangerDeja())
 			repos = e.ticksExisted + 200;
-		else
+		else if (sol != null)
 			c.registre.reserver(h, sol, Metiers.tic(w));
 	}
 

@@ -159,6 +159,10 @@ public final class EssaiMetiers {
 		cmds(30, "fill -46 55 -46 0 58 0 minecraft:dirt", "fill 1 55 -46 46 58 0 minecraft:dirt", "fill -46 55 1 0 58 46 minecraft:dirt", "fill 1 55 1 46 58 46 minecraft:dirt",
 				"fill -46 59 -46 46 59 46 minecraft:grass_block", "fill -46 60 -46 0 70 0 minecraft:air", "fill 1 60 -46 46 70 0 minecraft:air", "fill -46 60 1 0 70 46 minecraft:air",
 				"fill 1 60 1 46 70 46 minecraft:air", "fill 14 56 18 34 59 34 minecraft:water", "setblock 0 60 0 lemopemodv2:hotel_de_ville");
+		for (int y = 6; y < 55; y += 14)
+			cmds(40 + y, "fill -46 " + y + " -46 0 " + Math.min(54, y + 13) + " 0 minecraft:stone", "fill 1 " + y + " -46 46 " + Math.min(54, y + 13) + " 0 minecraft:stone",
+					"fill -46 " + y + " 1 0 " + Math.min(54, y + 13) + " 46 minecraft:stone", "fill 1 " + y + " 1 46 " + Math.min(54, y + 13) + " 46 minecraft:stone");
+		cmds(98, "fill -3 40 20 -3 45 30 minecraft:iron_ore", "fill 6 42 24 9 44 28 minecraft:water", "fill -14 42 22 -10 45 28 minecraft:cave_air");
 		cmds(60, "tp @a 4 60 14 180 10", "execute as @a run guilde cite 0 60 0");
 		a(85, () -> VillageReseau.ouvrir(HOTEL));
 		cite(100, (w, c) -> c.niveau = 2);
@@ -220,7 +224,6 @@ public final class EssaiMetiers {
 		photo(385, "m03_champ");
 		vue(520, v -> v.toucherGens(0));
 		photo(545, "m04_metier");
-		travail(560, "au debut");
 		vue(565, v -> {
 			v.voirRegistre(true);
 			v.regarder(0, 0, 60, 200, 50);
@@ -239,17 +242,20 @@ public final class EssaiMetiers {
 		photo(1025, "m09_pecheur");
 		suivre(1035, Batiment.GARDE);
 		photo(1055, "m10_garde");
-		travail(1500, "plus tard");
 		// un nouveau chantier, pour le builder
 		a(1505, () -> VillageReseau.ouvrir(HOTEL));
 		vue(1520, v -> v.bois(Bois.CHENE, Bois.EPICEA));
 		cite(1521, (w, c) -> {
-			for (Chantier e : c.chantiers)
-				if (e.bat == Batiment.BUCHERON)
-					for (TileEntity te : w.getChunkAt(e.coin.add(6, 0, 6)).getTileEntityMap().values())
-						if (te instanceof ChestTileEntity && e.couvre(te.getPos().getX(), te.getPos().getZ()))
-							for (int i = 10; i < 16; i++)
-								((ChestTileEntity) te).setInventorySlotContents(i, new ItemStack(i < 14 ? Items.OAK_LOG : Items.COBBLESTONE, 64));
+			Chantier e = trouver(c, Batiment.ENTREPOT);
+			ItemStack[] l = {new ItemStack(Items.OAK_LOG, 64), new ItemStack(Items.OAK_LOG, 64), new ItemStack(Items.COBBLESTONE, 64), new ItemStack(Items.COBBLESTONE, 64), new ItemStack(Items.GLASS, 10), new ItemStack(Items.WHITE_WOOL, 10)};
+			for (int cx = e.coin.getX() >> 4; cx <= e.coin.getX() + e.largeur() >> 4; cx++)
+				for (int cz = e.coin.getZ() >> 4; cz <= e.coin.getZ() + e.profondeur() >> 4; cz++)
+					for (TileEntity te : w.getChunk(cx, cz).getTileEntityMap().values())
+						if (l != null && te instanceof ChestTileEntity && e.couvre(te.getPos().getX(), te.getPos().getZ())) {
+							for (int i = 0; i < l.length; i++)
+								((ChestTileEntity) te).setInventorySlotContents(10 + i, l[i]);
+							l = null;
+						}
 		});
 		a(1524, () -> Territoires.cites(Minecraft.getInstance().getIntegratedServer()).forEach(c -> c.chantiers.forEach(ch -> {
 			CompoundNBT n = new CompoundNBT();
@@ -285,7 +291,6 @@ public final class EssaiMetiers {
 		cmds(4605, "time set 14500");
 		cmds(4900, "summon minecraft:zombie 6 60 10 {PersistenceRequired:1b}", "summon minecraft:creeper -6 60 12 {PersistenceRequired:1b}");
 		photo(4960, "m27_nuit");
-		travail(5000, "nuit");
 		suivre(5005, Batiment.GARDE);
 		photo(5015, "m28_garde");
 		cite(5500, (w, c) -> EssaiVisuel.log("monstres restants : " + w.getEntitiesWithinAABB(net.minecraft.entity.monster.MonsterEntity.class, new AxisAlignedBB(-46, 58, -46, 46, 80, 46)).size()));
@@ -296,7 +301,7 @@ public final class EssaiMetiers {
 		photo(6230, "m29_champ");
 		cmds(6235, "tp @a 32 66 -16 -145 30");
 		photo(6260, "m30_enclos");
-		cmds(6265, "tp @a 0 72 0 180 35");
+		cmds(6265, "tp @a 14 75 -20 180 30");
 		photo(6290, "m31_foret");
 	}
 

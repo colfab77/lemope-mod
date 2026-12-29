@@ -32,7 +32,7 @@ class TravailPecheur extends Travail {
 
 	@Override
 	int charge() {
-		return niveau() >= 2 ? 20 : 12;
+		return niveau() >= 2 ? 16 : 8;
 	}
 
 	@Override

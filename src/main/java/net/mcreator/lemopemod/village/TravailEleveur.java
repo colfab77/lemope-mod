@@ -157,7 +157,7 @@ class TravailEleveur extends Travail {
 		Zone z = l.get(tour % l.size());
 		if (!c.registre.reserver(h, z.milieu(), Metiers.tic(w)) || !soigner(z)) {
 			tour++;
-			if (tour % l.size() == 0) {
+			if (tour % l.size() == 0 && !rangerDeja()) {
 				fait("Surveille ses bêtes");
 				if (ou(e.getPosition()) != null)
 					aller(portail(z)[1], 1.5);

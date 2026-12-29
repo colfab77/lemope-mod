@@ -46,12 +46,17 @@ abstract class Travail {
 
 	/** Combien d'objets il porte avant d'aller les ranger. */
 	int charge() {
-		return niveau() >= 2 ? 96 : 64;
+		return niveau() >= 2 ? 64 : 32;
 	}
 
 	/** Ce qu'il garde sur lui en rangeant le reste (des graines...). */
 	int garder(ItemStack s) {
 		return 0;
+	}
+
+	/** Rien de mieux a faire : il va ranger ce qu'il a deja. Faux s'il n'a rien. */
+	final boolean rangerDeja() {
+		return depot = aRanger();
 	}
 
 	/** Juste avant de ranger : transformer ce qu'il porte. */

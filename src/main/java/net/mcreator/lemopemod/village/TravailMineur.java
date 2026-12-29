@@ -314,7 +314,8 @@ class TravailMineur extends Travail {
 					w.setBlockState(v, Blocks.COBBLESTONE.getDefaultState(), 3);
 			}
 		}
-		if (w.getBlockState(p.down()).getMaterial().isLiquid())
+		Material dessous = w.getBlockState(p.down()).getMaterial(); // une grotte ou de l'eau sous le puits
+		if (dessous.isLiquid() || dessous == Material.AIR)
 			w.setBlockState(p.down(), Blocks.COBBLESTONE.getDefaultState(), 3);
 		w.setBlockState(p, echelle.with(LadderBlock.WATERLOGGED, false), 3);
 		ch.mine++;

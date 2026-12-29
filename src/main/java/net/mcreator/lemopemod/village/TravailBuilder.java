@@ -75,6 +75,16 @@ class TravailBuilder extends Travail {
 		construire(x);
 	}
 
+	private String quoi() {
+		String[] noms = {"du bois", "de la pierre", "du verre", "de la laine"};
+		int[] m = Chantiers.besoins(c);
+		StringBuilder s = new StringBuilder();
+		for (int f = 0; f < m.length && f < noms.length; f++)
+			if (m[f] > 0)
+				s.append(s.length() == 0 ? "" : ", ").append(noms[f]);
+		return s.length() == 0 ? "des objets" : s.toString();
+	}
+
 	private void livrer(Chantier x, Map<Item, Integer> exacts) {
 		fait("Porte des matériaux");
 		ItemStack premier = trouver(s -> true);
@@ -138,7 +148,7 @@ class TravailBuilder extends Travail {
 			return;
 		regarder(cible);
 		if (manque) {
-			Metiers.souci(w, c, h, "Le chantier attend des matériaux : " + x.titre() + ".", x.devant());
+			Metiers.souci(w, c, h, "Il manque " + quoi() + " pour : " + x.titre() + ". Mets-en dans l'entrepôt.", x.devant());
 			repos = e.ticksExisted + 300;
 			return;
 		}

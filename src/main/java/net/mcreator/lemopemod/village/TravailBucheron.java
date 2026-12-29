@@ -245,6 +245,8 @@ class TravailBucheron extends Travail {
 
 	/** Plus d'arbre : il plante autour de son poste, et prend soin des pousses. */
 	private void soigner() {
+		if (rangerDeja())
+			return;
 		plants.removeIf(p -> !(w.getBlockState(p).getBlock() instanceof SaplingBlock));
 		if (plants.size() < PLANTS_MAX && r.nextInt(3) == 0) {
 			BlockPos p = placeLibre(w);
