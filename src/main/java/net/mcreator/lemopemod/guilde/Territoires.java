@@ -372,7 +372,12 @@ public final class Territoires {
 		for (ItemStack s : p.inventory.mainInventory)
 			if (s.getItem() instanceof PieceItem)
 				s.setCount(0);
-		int reste = total - montant;
+		donner(p, total - montant);
+		return true;
+	}
+
+	/** Donne un montant (en cuivre) avec les plus grosses pieces. */
+	public static void donner(PlayerEntity p, int reste) {
 		for (int m = 3; m >= 0; m--) {
 			int n = reste / VALEURS[m];
 			reste -= n * VALEURS[m];
@@ -382,7 +387,6 @@ public final class Territoires {
 				n -= pile;
 			}
 		}
-		return true;
 	}
 
 	/** Ecrit un montant en cuivre avec les plus grosses pieces : « 2 or 5 argent ». */

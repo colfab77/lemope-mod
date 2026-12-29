@@ -116,6 +116,27 @@ public final class Chantiers {
 				envoyerGraines(p, w, c);
 				break;
 			}
+			case VillageReseau.ROUTE : {
+				String r = Routes.tracer(w, c, t);
+				dire(p, r != null ? TextFormatting.RED + r : TextFormatting.GREEN + "Route tracée : elle se pose toute seule.");
+				break;
+			}
+			case VillageReseau.EFFACER_ROUTE :
+				if (Routes.effacer(w, c, t.getInt("id")))
+					dire(p, TextFormatting.YELLOW + "Route effacée. La pierre revient dans le stock.");
+				break;
+			case VillageReseau.IMPOT :
+				c.registre.eco.impot = Economie.Impot.values()[Math.floorMod(t.getInt("n"), Economie.Impot.values().length)];
+				break;
+			case VillageReseau.DECRET : {
+				String r = Economie.signer(w, c, t.getInt("n"));
+				if (r != null)
+					dire(p, r);
+				break;
+			}
+			case VillageReseau.TRESOR :
+				dire(p, Economie.prendre(p, c));
+				break;
 			case VillageReseau.EFFACER :
 				if (c.registre.zones.removeIf(z -> z.id == t.getInt("id")))
 					dire(p, TextFormatting.YELLOW + "Terrain effacé. Ce qui y pousse ou y vit reste en place.");
@@ -323,6 +344,8 @@ public final class Chantiers {
 			for (int f = 0; f < b.length; f++)
 				b[f] += r[f];
 		}
+		for (Route r : c.registre.routes)
+			b[Modele.PIERRE] += Math.max(0, r.cases().size() - r.etape) * r.sol.cout;
 		for (int f = 0; f < b.length; f++)
 			b[f] = Math.max(0, b[f] - c.stock[f]);
 		return b;
@@ -478,6 +501,8 @@ public final class Chantiers {
 			x.putBoolean("lit", h.maison != 0);
 			x.putInt("poste", h.poste);
 			x.putInt("voulu", h.voulu);
+			x.putByte("rang", (byte) h.rang);
+			x.putInt("manques", h.manques);
 			x.putString("fait", h.activite == Habitant.Activite.TRAVAILLE ? h.fait : "");
 			x.putLong("pos", h.pos.toLong());
 			g.add(x);

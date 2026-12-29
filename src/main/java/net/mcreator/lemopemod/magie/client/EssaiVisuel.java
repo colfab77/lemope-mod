@@ -71,7 +71,8 @@ public final class EssaiVisuel {
 			log("essai visuel des habitants");
 			return;
 		}
-		if ("metiers".equals(liste)) {
+		if ("metiers".equals(liste) || "economie".equals(liste)) {
+			net.mcreator.lemopemod.village.client.EssaiMetiers.economie = "economie".equals(liste);
 			// les habitants au travail
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiMetiers.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);

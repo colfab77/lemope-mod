@@ -37,7 +37,9 @@ import java.util.Map;
 public final class EssaiMetiers {
 	private static final BlockPos HOTEL = new BlockPos(0, 60, 0);
 	private static final Map<Integer, Runnable> PLAN = new TreeMap<>();
-	private static int tic = -1;
+	private static int tic = -1, fin = 6310;
+	/** Essai « economie » : la meme cite, avec des routes, des jours qui passent, des besoins et une fete. */
+	public static boolean economie;
 
 	private EssaiMetiers() {
 	}
@@ -207,6 +209,10 @@ public final class EssaiMetiers {
 		cmds(245, "summon minecraft:sheep 30 60 -12", "summon minecraft:sheep 12 60 -20");
 		for (int i = 0; i < 12; i++)
 			cite(250 + i * 21, (w, c) -> c.prochain = 0);
+		if (economie) {
+			economie();
+			return;
+		}
 		vue(262, v -> v.toucher(Batiment.FERMIER));
 		photo(290, "m01_poste");
 		vue(300, v -> {
@@ -316,6 +322,136 @@ public final class EssaiMetiers {
 		photo(6290, "m31_foret");
 	}
 
+	/** Le bilan d'un matin : rangs, besoins, moral, tresor. */
+	private static void bilan(int t, String quand) {
+		cite(t, (w, c) -> {
+			EssaiVisuel.log("== " + quand + ", temps " + w.getDayTime() + ", tresor " + c.registre.eco.tresor + ", recette " + c.registre.eco.recette + ", lois " + c.registre.eco.decrets + ", conseil : " + c.registre.conseil);
+			StringBuilder s = new StringBuilder();
+			for (Habitant h : c.habitants)
+				s.append(h.nom).append(" r").append(h.rang).append(" m").append(h.manques).append(" j").append(h.jours).append(" moral ").append(Math.round(h.moral)).append(" ventre ").append(Math.round(h.faim)).append(h.poste == 0 ? " SANS METIER" : "").append(" ; ");
+			EssaiVisuel.log("  " + s);
+		});
+	}
+
+	/** Qui marche sur une route, et a quelle vitesse. */
+	private static void marcheurs(int t) {
+		cite(t, (w, c) -> {
+			int sur = 0;
+			StringBuilder s = new StringBuilder();
+			for (Habitant h : c.habitants) {
+				net.minecraft.entity.Entity e = w.getEntityByUuid(h.corps);
+				if (!(e instanceof net.minecraft.entity.LivingEntity))
+					continue;
+				net.minecraft.block.Block b = w.getBlockState(new BlockPos(e.getPosX(), e.getPosY() - 0.3, e.getPosZ())).getBlock();
+				double v = ((net.minecraft.entity.LivingEntity) e).getAttribute(net.minecraft.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getValue();
+				if (b != Blocks.GRASS_BLOCK)
+					s.append(h.nom).append(" sur ").append(b.getRegistryName().getPath()).append(" ").append(String.format("%.3f", v)).append(" ; ");
+				sur += v > 0.26 ? 1 : 0;
+			}
+			for (net.mcreator.lemopemod.village.Route r : c.registre.routes)
+				s.append(" ROUTE ").append(r.id).append(" ").append(r.etape).append("/").append(r.cases().size());
+			EssaiVisuel.log("  " + sur + " vont plus vite : " + s + " ; pierre " + c.stock[1]);
+		});
+	}
+
+	private static void economie() {
+		cite(300, (w, c) -> {
+			c.stock[1] = 560;
+			Chantier e = trouver(c, Batiment.ENTREPOT);
+			ItemStack[] l = {new ItemStack(Items.COOKED_BEEF, 64), new ItemStack(Items.BOOK, 16)};
+			for (int cx = e.coin.getX() >> 4; cx <= e.coin.getX() + e.largeur() >> 4; cx++)
+				for (int cz = e.coin.getZ() >> 4; cz <= e.coin.getZ() + e.profondeur() >> 4; cz++)
+					for (TileEntity te : w.getChunk(cx, cz).getTileEntityMap().values())
+						if (l != null && te instanceof ChestTileEntity && e.couvre(te.getPos().getX(), te.getPos().getZ())) {
+							((ChestTileEntity) te).setInventorySlotContents(10, l[0]);
+							l = null;
+						}
+		});
+		vue(520, v -> {
+			v.regarder(0, 0, 62, 200, 62);
+			v.voirRoutes(true);
+			v.coin(new BlockPos(-10, 59, -34));
+			v.viser(new BlockPos(-10, 59, 34), 0);
+		});
+		photo(545, "e01_apercu");
+		vue(550, v -> v.voirRoutes(true));
+		vue(552, v -> v.route(-10, -34, -10, 34));
+		vue(554, v -> v.revetement(1));
+		vue(560, v -> v.route(-10, -17, 15, -17));
+		vue(564, v -> v.revetement(1));
+		vue(570, v -> v.route(15, -30, 15, 28));
+		vue(575, v -> v.route(-10, 16, 34, 33));
+		photo(640, "e02_travaux");
+		marcheurs(700);
+		for (int i = 0; i < 8; i++)
+			marcheurs(1500 + i * 60);
+		vue(2000, v -> v.voirRoutes(false));
+		photo(2030, "e03_routes");
+		a(2035, () -> Minecraft.getInstance().displayGuiScreen(null));
+		cmds(2037, "gamemode spectator @a", "tp @a -10 64 -40 0 25");
+		photo(2060, "e04_rue");
+		cmds(2065, "tp @a 15 64 10 0 25");
+		photo(2090, "e05_pont");
+		// les jours passent : d'abord sans musique ni livres
+		for (int j = 0; j < 9; j++) {
+			int t = 2100 + j * 200;
+			cmds(t, "time set " + (24000 * (j + 1) - 900));
+			cmds(t + 80, "time set " + (24000 * (j + 1) + 1000));
+			bilan(t + 100, "matin " + (j + 1));
+		}
+		cite(2110, (w, c) -> c.registre.eco.impot = net.mcreator.lemopemod.village.Economie.Impot.NORMAL);
+		cmds(3090, "setblock -4 60 15 minecraft:jukebox[has_record=true]{RecordItem:{id:\"minecraft:music_disc_cat\",Count:1b}}");
+		cite(3095, (w, c) -> {
+			Chantier e = trouver(c, Batiment.ENTREPOT);
+			boolean mis = false;
+			for (int cx = e.coin.getX() >> 4; cx <= e.coin.getX() + e.largeur() >> 4; cx++)
+				for (int cz = e.coin.getZ() >> 4; cz <= e.coin.getZ() + e.profondeur() >> 4; cz++)
+					for (TileEntity te : w.getChunk(cx, cz).getTileEntityMap().values())
+						if (!mis && te instanceof ChestTileEntity && e.couvre(te.getPos().getX(), te.getPos().getZ())) {
+							((ChestTileEntity) te).setInventorySlotContents(11, new ItemStack(Items.BOOK, 16));
+							mis = true;
+						}
+		});
+		a(3000, () -> VillageReseau.ouvrir(HOTEL));
+		vue(3020, v -> v.voirCite(true));
+		photo(3045, "e06_cite");
+		a(3050, () -> Minecraft.getInstance().displayGuiScreen(null));
+		a(3950, () -> VillageReseau.ouvrir(HOTEL));
+		vue(3970, v -> v.voirCite(true));
+		vue(3975, v -> v.decret(net.mcreator.lemopemod.village.Economie.Decret.RATION));
+		vue(3978, v -> v.decret(net.mcreator.lemopemod.village.Economie.Decret.NUIT)); // refuse : une seule loi
+		vue(3985, v -> v.decret(net.mcreator.lemopemod.village.Economie.Decret.FETE));
+		vue(3990, v -> v.montre = 2);
+		photo(4020, "e07_decrets");
+		vue(4030, v -> v.toucherGens(0));
+		photo(4055, "e08_habitants");
+		bilan(4060, "avant la fete");
+		a(4065, () -> Minecraft.getInstance().displayGuiScreen(null));
+		cmds(4070, "time set " + (24000 * 9 + 8000), "tp @a 14 68 16 135 25");
+		photo(4700, "e09_fete");
+		cmds(4705, "time set " + (24000 * 9 + 13000));
+		photo(4840, "e10_feu");
+		photo(4900, "e11_feu");
+		travail(4910, "fete du soir");
+		cmds(4915, "time set " + (24000 * 10 - 900));
+		bilan(4990, "lendemain de fete");
+		cmds(4995, "time set " + (24000 * 10 + 1000));
+		a(5000, () -> VillageReseau.ouvrir(HOTEL));
+		vue(5020, v -> v.voirCite(true));
+		photo(5040, "e12_lendemain");
+		cite(5045, (w, c) -> {
+			// effacer une route : le terrain revient
+			int id = c.registre.routes.get(0).id;
+			CompoundNBT n = new CompoundNBT();
+			n.putInt("id", id);
+			Minecraft.getInstance().execute(() -> VillageReseau.demander(VillageReseau.EFFACER_ROUTE, n));
+		});
+		vue(5060, v -> v.regarder(0, 0, 62, 200, 62));
+		photo(5085, "e13_effacee");
+		marcheurs(5090);
+		fin = 5110;
+	}
+
 	@SubscribeEvent
 	public static void onTick(TickEvent.ClientTickEvent e) {
 		Minecraft mc = Minecraft.getInstance();
@@ -327,7 +463,7 @@ public final class EssaiMetiers {
 		Runnable r = PLAN.get(tic);
 		if (r != null)
 			r.run();
-		if (tic == 6310) {
+		if (tic == fin) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

@@ -137,7 +137,7 @@ class TravailEleveur extends Travail {
 
 	@Override
 	void pas() {
-		if (w.getDayTime() % 24000 >= SOIR && w.getDayTime() % 24000 < 22000 && mene == null) {
+		if (soir() && mene == null) {
 			aller(ch.devant(), 3); // il sort de l'enclos avant de rentrer
 			return;
 		}

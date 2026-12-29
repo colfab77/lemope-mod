@@ -147,10 +147,13 @@ public final class Habitants {
 		List<Lit> lits = lits(w, c);
 		loger(c, lits);
 		Metiers.seconde(s, w, c);
+		Routes.seconde(w, c);
+		Economie.seconde(w, c);
+		boolean ration = c.registre.eco.actif(Economie.Decret.RATION);
 		long temps = w.getDayTime();
 		for (Iterator<Habitant> it = c.habitants.iterator(); it.hasNext();) {
 			Habitant h = it.next();
-			h.nourrir(h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F); // un pain par jour environ
+			h.nourrir((h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F) * (ration ? 1.6F : 1)); // un pain par jour environ
 			long jour = (temps + 1000) / 24000;
 			if (h.jour < 0 || jour < h.jour)
 				h.jour = jour;
@@ -167,7 +170,8 @@ public final class Habitants {
 			}
 			incarner(w, c, h);
 		}
-		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && c.habitants.size() < lits.size()) {
+		Economie.fermerBilan(s, w, c);
+		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && !c.registre.eco.actif(Economie.Decret.PORTES) && c.habitants.size() < lits.size()) {
 			int attente = c.habitants.size() < 2 ? VITE : NORMAL;
 			c.prochain = Math.min(c.prochain, attente) - 20;
 			long heure = temps % 24000;
@@ -197,8 +201,7 @@ public final class Habitants {
 	private static boolean journee(MinecraftServer s, ServerWorld w, Territoires.Cite c, Habitant h) {
 		h.joursFaim = h.aMange || h.faim > 30 ? 0 : h.joursFaim + 1;
 		h.joursDehors = h.maison != 0 ? 0 : h.joursDehors + 1;
-		h.humeur(h.joursFaim > 0 ? -20 : 6);
-		h.humeur(h.maison == 0 ? -15 : h.aDormi ? 4 : 0);
+		Economie.journee(w, c, h);
 		h.aMange = h.aDormi = false;
 		if (h.joursFaim < 3 && h.joursDehors < 3) {
 			if (h.joursFaim == 2 || h.joursDehors == 2)
