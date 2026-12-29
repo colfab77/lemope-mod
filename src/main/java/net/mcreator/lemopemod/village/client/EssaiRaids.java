@@ -110,12 +110,14 @@ public final class EssaiRaids {
 		cite(t, (w, c) -> {
 			EssaiVisuel.log("== " + quand + ", heure " + w.getDayTime() % 24000 + ", tresor " + c.registre.eco.tresor + ", raid " + c.registre.raids.bilan());
 			for (Habitant h : c.habitants)
-				EssaiVisuel.log("  " + h.nom + " poste " + h.poste + " " + h.activite.titre + " : " + h.fait + ", vie " + (int) h.vie + ", en " + h.pos + (h.aventure == null ? "" : ", " + h.aventure.classe));
+				if (!quand.equals("pillage"))
+					EssaiVisuel.log("  " + h.nom + " poste " + h.poste + " " + h.activite.titre + " : " + h.fait + ", vie " + (int) h.vie + ", en " + h.pos + (h.aventure == null ? "" : ", " + h.aventure.classe));
 			StringBuilder g = new StringBuilder();
 			for (net.minecraft.entity.Entity e : w.getEntitiesWithinAABB(net.mcreator.lemopemod.gobelin.Gobelin.class, new net.minecraft.util.math.AxisAlignedBB(-90, 40, -90, 90, 100, 90)))
 				g.append(e.getType().getRegistryName().getPath()).append(' ').append(e.getPosition().getX()).append(',').append(e.getPosition().getY()).append(',').append(e.getPosition().getZ()).append(" ; ");
 			EssaiVisuel.log("  gobelins : " + g);
-			EssaiVisuel.log("  soucis " + c.registre.soucis.keySet() + ", stock " + java.util.Arrays.toString(c.stock));
+			if (!quand.equals("pillage"))
+				EssaiVisuel.log("  soucis " + c.registre.soucis.keySet() + ", stock " + java.util.Arrays.toString(c.stock));
 		});
 	}
 

@@ -3035,3 +3035,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Aventuriers** : six arts, cinq forces, un caractère, dix niveaux.
 - **Missions** : 4 à 6 par jour, six sortes, du rang F au rang S. On choisit une équipe de 1 à 4, les chances s'affichent, l'équipe quitte la cité à pied et revient avec un rapport, des pièces et du butin. Un échec blesse, et peut tuer à partir du rang D. La réputation ouvre les rangs suivants.
 - La fenêtre s'ouvre depuis la vue du dessus, ou d'un clic droit sur un voyageur, un aventurier ou le tenancier.
+
+## Cité : les raids des gobelins, les murs et la défense
+- **Raids** : à partir du Village, avec 5 habitants et une tour de garde finie, une bande de la Main Rouge attaque la cité un soir sur cinq à sept. Elle grandit avec l'âge, la population et les victoires : une vague au Village, deux au Bourg avec un capitaine, trois à partir de la Ville.
+- Ils ne détruisent aucun bâtiment. Ils visent l'entrepôt et le trésor : chacun prend une pile et quelques pièces, puis s'enfuit. En tuer un rend ce qu'il emportait.
+- Un raid ne vient que si le propriétaire est dans sa cité, et jamais en mode paisible. Le bouton « Raids : non » les arrête.
+- La bande est annoncée une minute environ avant l'assaut, ou dès le matin avec un Veilleur à la Tour-lanterne.
+- **Défense** : les gardes et les aventuriers se battent chacun à leur façon (lame, arc, magie, soin), la tour de garde tire des flèches, les autres habitants se mettent à l'abri.
+- **Murs** : la palissade (bois) et le rempart (pierre), à partir du Bourg, se tracent comme une route. Une porte s'ouvre là où passe une route, sinon au milieu. Les portes se ferment pendant l'attaque. Les gobelins peuvent les enfoncer, et tout est réparé après.
+- **Fenêtre « Défense »** dans la vue du dessus : état, force de la bande, défenseurs, portes, dernier combat, et un **exercice d'attaque** sans aucune perte.
+- Victoire : une prime au trésor et des habitants plus heureux. Défaite : ils sont tristes quelque temps.
+- Code : `village/Raids.java`, `Combat.java`, `Murs.java`, `client/VueScreen.java` ; essai : `sorts=raids`.

@@ -248,13 +248,13 @@ final class Murs {
 	}
 
 	/** La colonne de mur la plus proche de cet endroit, a moins de tant de blocs ; null sinon. */
-	static BlockPos devant(ServerWorld w, Territoires.Cite c, BlockPos de, int r) {
+	static BlockPos devant(ServerWorld w, Territoires.Cite c, BlockPos de, int r, boolean porte) {
 		BlockPos mieux = null;
 		for (int dx = -r; dx <= r; dx++)
 			for (int dz = -r; dz <= r; dz++) {
 				int x = de.getX() + dx, z = de.getZ() + dz;
 				Route m = mur(c, x, z);
-				if (m == null)
+				if (m == null || porte && !porte(c, m, x, z))
 					continue;
 				BlockPos p = new BlockPos(x, m.posees.get(Route.cle(x, z)).y + 1, z);
 				if (!w.getBlockState(p).getCollisionShape(w, p).isEmpty() && (mieux == null || p.distanceSq(de) < mieux.distanceSq(de)))
@@ -264,12 +264,27 @@ final class Murs {
 	}
 
 	/** Un gobelin cogne sur le mur ou la herse. Vrai quand ca cede. */
+	/** Les coups de toute la bande s'ajoutent : une porte entiere, ou un pan de quatre blocs. */
+	private static long morceau(Territoires.Cite c, BlockPos p, boolean porte) {
+		BlockPos mieux = new BlockPos(p.getX() & ~3, 0, p.getZ() & ~3);
+		if (porte)
+			for (BlockPos q : portes(c))
+				if (q.distanceSq(p) < 64)
+					mieux = q;
+		return Route.cle(mieux.getX(), mieux.getZ());
+	}
+
+	/** Une porte enfoncee, donc un passage. */
+	static boolean ouverte(ServerWorld w, BlockPos porte) {
+		return w.isBlockLoaded(porte) && w.getBlockState(porte).getCollisionShape(w, porte).isEmpty();
+	}
+
 	static boolean frapper(ServerWorld w, Territoires.Cite c, BlockPos p, int force) {
 		Route m = mur(c, p.getX(), p.getZ());
 		if (m == null)
 			return false;
 		boolean porte = porte(c, m, p.getX(), p.getZ()), bois = m.sol == Route.Revetement.PALISSADE;
-		int vie = bois ? porte ? 40 : 60 : porte ? 110 : 220, n = COUPS.merge(Route.cle(p.getX(), p.getZ()), force, Integer::sum);
+		int vie = bois ? porte ? 40 : 60 : porte ? 110 : 220, n = COUPS.merge(morceau(c, p, porte), force, Integer::sum);
 		w.playSound(null, p, bois ? SoundEvents.ENTITY_ZOMBIE_ATTACK_WOODEN_DOOR : SoundEvents.ENTITY_ZOMBIE_ATTACK_IRON_DOOR, SoundCategory.HOSTILE, 0.8F, 0.8F);
 		for (int h = 0; h < 3; h++)
 			w.sendBlockBreakProgress(-(p.getX() * 31 + p.getZ()) * 4 - h - 1000, p.up(h), n >= vie ? -1 : n * 10 / vie);

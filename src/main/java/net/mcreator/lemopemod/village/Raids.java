@@ -185,7 +185,7 @@ public final class Raids {
 
 	/** La taille des bandes : l'age, la population, et les victoires passees. */
 	private int force(Territoires.Cite c) {
-		return 3 + 3 * (Math.max(2, c.niveau) - 2) + c.habitants.size() / 3 + Math.min(8, gagnes);
+		return 4 + 5 * (Math.max(2, c.niveau) - 2) + c.habitants.size() / 3 + Math.min(10, gagnes);
 	}
 
 	/** Pourquoi il n'y a pas de raid, ou null si la cite interesse les gobelins. */
@@ -324,7 +324,7 @@ public final class Raids {
 	private boolean arriver(ServerWorld w, Territoires.Cite c) {
 		vague++;
 		derniere = w.getGameTime();
-		int reste = Math.max(2, force * (vague + 1) / (vagues * (vagues + 3) / 2)); // de plus en plus fortes
+		int reste = Math.max(3, force * (vague + 1) / (vagues * (vagues + 3) / 2)); // de plus en plus fortes
 		List<EntityType<? extends MobEntity>> l = new ArrayList<>();
 		if (vague == vagues && c.niveau >= 3 && reste >= 9) {
 			l.add(Gobelins.capitaine);
@@ -468,7 +468,7 @@ public final class Raids {
 		for (Chantier ch : c.chantiers)
 			if (ch.bat == Batiment.GARDE && ch.sert() && w.getGameTime() / 20 % 2 == 0)
 				tirer(w, c, ch);
-		if (!tard && vague < vagues && (bande.size() <= Math.max(1, debut / 5) || w.getGameTime() - derniere > 1500))
+		if (!tard && vague < vagues && (bande.size() <= Math.max(1, debut / 5) && w.getGameTime() - derniere > 400 || w.getGameTime() - derniere > 1500))
 			arriver(w, c);
 		else if (bande.isEmpty())
 			finir(w, c, false);
@@ -487,6 +487,15 @@ public final class Raids {
 				w.spawnParticle(ParticleTypes.POOF, m.getPosX(), m.getPosY() + 0.6, m.getPosZ(), 12, 0.3, 0.4, 0.3, 0.01);
 				m.remove();
 				return true;
+			}
+			// enferme dans les murs : il ressort par une porte enfoncee
+			BlockPos sortie = null;
+			for (BlockPos q : portes)
+				if (Murs.ouverte(w, q) && q.distanceSq(c.pos) > d * d && (sortie == null || q.distanceSq(ici) < sortie.distanceSq(ici)))
+					sortie = q;
+			if (sortie != null && sortie.distanceSq(ici) > 6) {
+				marcher(w, m, sortie, 1.35);
+				return false;
 			}
 			marcher(w, m, new BlockPos(c.pos.getX() + dx / d * 75, 0, c.pos.getZ() + dz / d * 75), 1.35);
 			return false;
@@ -512,7 +521,9 @@ public final class Raids {
 			return false;
 		}
 		// un mur sur le chemin : il cogne
-		BlockPos mur = p.arret >= 2 ? Murs.devant(w, c, ici, 2) : null;
+		BlockPos mur = Murs.devant(w, c, ici, 3, true);
+		if (mur == null && p.arret >= 10)
+			mur = Murs.devant(w, c, ici, 2, false);
 		if (mur != null) {
 			m.getLookController().setLookPosition(mur.getX() + 0.5, mur.getY() + 1, mur.getZ() + 0.5);
 			m.swingArm(net.minecraft.util.Hand.MAIN_HAND);
