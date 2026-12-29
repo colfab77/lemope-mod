@@ -243,6 +243,14 @@ public final class EssaiVisuel {
 			log("essai visuel des objets pratiques");
 			return;
 		}
+		if ("batisseur".equals(liste)) {
+			// les baguettes de batisseur et le baton d'architecte
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.batisseur.client.EssaiBatisseur.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des outils de construction");
+			return;
+		}
 		if ("apparitions".equals(liste)) {
 			// a quelle distance du joueur les monstres apparaissent
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.world.client.EssaiApparitions.class);
