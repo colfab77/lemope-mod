@@ -480,7 +480,7 @@ public final class Raids {
 				tirer(w, c, ch);
 		if (!tard && vague < vagues && (bande.size() <= Math.max(1, debut / 5) && w.getGameTime() - derniere > 400 || w.getGameTime() - derniere > 1500))
 			arriver(w, c);
-		else if (bande.isEmpty())
+		else if (bande.isEmpty() && (tard || vague >= vagues))
 			finir(w, c, false);
 		ServerPlayerEntity j = maitre(w, c);
 		if (etat == COMBAT && j != null && j.world == w)
@@ -651,7 +651,7 @@ public final class Raids {
 		bande.clear();
 		etat = CALME;
 		Murs.herses(w, c, false);
-		boolean faux = exercice, gagne = enfuis * 3 <= debut;
+		boolean faux = exercice, gagne = enfuis * 4 <= debut;
 		exercice = false;
 		dernier = (faux ? "Exercice" : gagne ? "Victoire" : "Défaite") + " : " + tombes + (tombes > 1 ? " gobelins tombés, " : " gobelin tombé, ") + enfuis + (enfuis > 1 ? " enfuis." : " enfui.");
 		if (arret)
