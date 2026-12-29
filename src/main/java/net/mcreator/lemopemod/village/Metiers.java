@@ -189,7 +189,7 @@ public final class Metiers {
 			if (occupes(c, ch) < Metier.places(ch))
 				h.poste = ch.id;
 		}
-		for (int place = 1; place <= 2; place++)
+		for (int place = 1; place <= Metier.places(Batiment.NIVEAUX); place++)
 			for (Metier m : Metier.values())
 				for (Chantier ch : c.chantiers)
 					if (ch.bat == m.bat && Metier.places(ch) >= place && occupes(c, ch) < place) {
