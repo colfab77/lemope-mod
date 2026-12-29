@@ -2908,6 +2908,15 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - La bûche de sapin enneigé donne ses propres planches (avant : de l'épicéa).
 - Code : `deco/SolsBiomes.java`, `deco/DecorsBiomes.java` ; textures et recettes : `outils/blocs_biomes/` ; essai : `sorts=blocs`.
 
+## Outils de construction (29 décembre)
+- **Baguettes de bâtisseur** (bois 9 blocs, cuivre 27, givrelithe 81, oricron 243) : clic droit sur une face, la surface se prolonge avec les mêmes
+  blocs, pris dans le sac. Les blocs prévus sont encadrés. Accroupi + molette : surface, rangée ou colonne. Touche N : annuler, les blocs reviennent.
+  Portes, lits, coffres et machines ne sont pas posés.
+- **Bâton d'architecte** (créatif seulement) : sélection de deux coins, remplir, vider, remplacer, murs, coque, tour ronde, dôme, ligne, empiler,
+  copier, couper, coller avec un fantôme, tourner, miroir, et des pinceaux à distance (boule, cube, disque, peindre, lisser, élever, creuser).
+  Palette de 6 blocs mélangés. Annuler et refaire (50 travaux). Plans enregistrés en `.nbt`, au format du bloc de structure.
+- Code : `batisseur/` ; images et recettes : `outils/batisseur/fabriquer.py` ; essai : `sorts=batisseur`.
+
 ## Le panneau de guilde en 3D (29 décembre)
 - Le tableau des quêtes devient un **vrai meuble de 2 blocs de large sur 2 de haut** : toit de bardeaux bleus, enseigne, blason, une affiche par rang
   (F à SS+), deux lanternes qui éclairent, tablette avec parchemins et encrier. Clic droit n'importe où dessus.
@@ -2928,6 +2937,17 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - La fenêtre de la cité se ferme bien après « Voir les frontières ».
 - Pas encore là : les habitants, leurs métiers, les champs, les enclos et les routes.
 - Code : `village/` ; plans et vignettes : `outils/village/fabriquer.py` ; essai : `sorts=village`.
+
+## Les utilitaires de base (29 décembre)
+- **Lanterne de veille** : aucun monstre n'apparaît à 48 blocs (la veilleuse de cuivre : 16, la pierre runique : 24). Clic droit : le bord de la zone.
+- **Ancre de zone** : garde 1, 9 ou 25 tronçons en marche quand tout le monde est loin. Clic droit : taille, ou éteinte.
+- **Coffre de tri** : range tout seul dans les coffres, tonneaux et tiroirs à 8 blocs (4 en hauteur) qui ont déjà le même objet. Boutons « Ranger » et
+  « Vider mon sac » (jamais la barre rapide). Les entonnoirs peuvent le remplir. Ce qui n'a pas de place reste dedans.
+- **Établi d'artisan** : sa grille garde les objets, visibles sur le plateau. Une seule grille pour tous les joueurs qui l'ouvrent.
+- **Établi relié** : en plus, « Placer » dans le guide des crafts prend dans les coffres voisins, et la grille se remplit après chaque craft.
+  Les outils usés, enchantés ou renommés ne servent jamais d'ingrédient.
+- **Fenêtres du mod** : agrandir une pile déjà posée dans un coffre du mod demande maintenant toujours sa sauvegarde.
+- Code : `utilitaires/` ; dessins et recettes : `outils/utilitaires/fabriquer.py` ; essai : `sorts=utilitaires`.
 
 ## Plans de construction et mini-carte (29 décembre)
 - **Copier une construction** (vue du dessus) : deux coins, un nom, et la construction du joueur devient un plan que les chantiers savent refaire,

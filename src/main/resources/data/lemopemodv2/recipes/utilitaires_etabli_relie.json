@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RCR",
+    "CEC",
+    "RHR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "E": {
+      "item": "lemopemodv2:etabli_artisan"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:etabli_relie",
+    "count": 1
+  }
+}

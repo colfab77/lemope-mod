@@ -465,6 +465,12 @@ public final class Territoires {
 			e.setCanceled(true);
 	}
 
+	/** Vrai si cet endroit est le territoire d'un autre joueur (sans message : pour les outils qui changent beaucoup de blocs). */
+	public static boolean chezUnAutre(PlayerEntity p, World w, BlockPos pos) {
+		Cite c = citeA(w, pos);
+		return c != null && !c.proprietaire.equals(p.getUniqueID()) && !p.hasPermissionLevel(2);
+	}
+
 	private static boolean interdit(ServerPlayerEntity p, World w, BlockPos pos) {
 		Cite c = citeA(w, pos);
 		if (c == null || c.proprietaire.equals(p.getUniqueID()) || p.hasPermissionLevel(2))

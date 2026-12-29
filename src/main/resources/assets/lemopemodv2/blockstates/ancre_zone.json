@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "taille=0": {
+      "model": "lemopemodv2:block/ancre_zone_eteinte"
+    },
+    "taille=1": {
+      "model": "lemopemodv2:block/ancre_zone"
+    },
+    "taille=2": {
+      "model": "lemopemodv2:block/ancre_zone"
+    },
+    "taille=3": {
+      "model": "lemopemodv2:block/ancre_zone"
+    }
+  }
+}

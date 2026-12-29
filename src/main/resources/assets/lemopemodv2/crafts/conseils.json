@@ -1,6 +1,7 @@
 {
  "_aide": "Textes du guide des crafts : où trouver ce qui ne se fabrique pas (obtenir), usages sans craft (utiliser), objets techniques hors de la liste (caches). Une clé peut contenir plusieurs objets séparés par des espaces, avec une étoile. Vérifier avec python3 outils/verifier_conseils.py.",
  "obtenir": {
+  "baton_architecte": "Seulement en mode créatif, dans l'onglet Aventure.",
   "sable_rouille": "Il couvre les Terres de Sécheresse, le pays des rats.",
   "sable_dunes roche_ambree herbe_dunes fleur_dunes": "Dans les Dunes Sans Fin, le pays des fennecs.",
   "herbe_rouille ronce_rouille": "Elles poussent dans les Terres de Sécheresse.",
@@ -131,6 +132,7 @@
   "cage_de_capture": "Utilise-la sur une bête pour l'attraper. Le marchand fennec achète les bêtes.",
   "piecetortue piecedelareinetortue pieceempereurdessquelettes pieceempereurdessquelettes_2": "Une monnaie : elle s'échange chez les marchands ci-dessous.",
   "meule_naine": "Pose-la : 8 parts. Les nains la rachètent cher.",
+  "baguette_batisseur_*": "Clic droit sur un mur ou un sol : elle le prolonge avec les mêmes blocs, pris dans ton sac. Touche N : annuler.",
   "cle_arcanum": "Clic droit sur un cadre de 6 blocs d'ortie : le portail d'Arcanum Mortem s'ouvre. Elle ne s'use pas.",
   "minecraft:rotten_flesh": "Au séchoir, elle devient du cuir. Au four, de la peau de lapin (4 peaux = 1 cuir)."
  },

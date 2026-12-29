@@ -1,0 +1,60 @@
+{
+  "titre": "Outils de construction",
+  "couleur": "#B08A4A",
+  "icone": "baguette_batisseur_cuivre",
+  "categorie": "vie",
+  "pages": [
+    {
+      "titre": "La baguette de bâtisseur",
+      "texte": "Vise un mur ou un sol : les cadres dorés montrent ce qu'elle va poser. Clic droit : elle prolonge la surface avec les mêmes blocs, pris dans ton sac.",
+      "craft": "baguette_batisseur_bois"
+    },
+    {
+      "titre": "Bien s'en servir",
+      "texte": [
+        "Accroupi + molette : surface entière, une rangée ou une colonne.",
+        "Touche N : la dernière pose est annulée et les blocs te reviennent.",
+        "Elle ne s'use pas."
+      ]
+    },
+    {
+      "titre": "Plus de blocs d'un coup",
+      "texte": "Bois : 9 blocs. Cuivre : 27. Givrelithe : 81. Oricron : 243.",
+      "craft": "baguette_batisseur_cuivre",
+      "ancres": [
+        "baguette_batisseur_givrelithe",
+        "baguette_batisseur_oricron"
+      ],
+      "objets": [
+        "baguette_batisseur_givrelithe",
+        "baguette_batisseur_oricron"
+      ]
+    },
+    {
+      "titre": "Le bâton d'architecte",
+      "texte": [
+        "Pour le mode créatif seulement.",
+        "Accroupi + clic droit : le menu.",
+        "Clic molette sur un bloc : le choisir. Accroupi : le mélanger aux autres. Ctrl : c'est lui qu'on remplacera."
+      ],
+      "objets": [
+        "baton_architecte"
+      ]
+    },
+    {
+      "titre": "Sélection et copie",
+      "texte": [
+        "Clic gauche, clic droit : deux coins. Le menu remplit, vide, remplace, copie...",
+        "Outil Coller : la copie se voit avant de cliquer. Accroupi + molette : la tourner."
+      ]
+    },
+    {
+      "titre": "Les pinceaux",
+      "texte": [
+        "Ils marchent de loin : boule, cube, disque, peinture, et le relief à lisser, élever ou creuser.",
+        "Accroupi + molette : la taille.",
+        "N : annuler. Accroupi + N : refaire."
+      ]
+    }
+  ]
+}
