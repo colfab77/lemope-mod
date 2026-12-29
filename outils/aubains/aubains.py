@@ -7,6 +7,8 @@ from formes_epique import P, cote, plume, chaine
 from pillard import lame_courbe, bourse, volute
 
 ECHELLE = {'cornu': 0.62, 'masque': 0.62, 'fele': 0.70}
+# variantes.py ajoute ses propres pousses et outils ici
+POUSSES, OUTILS = {}, {}
 METIER = {'foret': 'hache', 'neige': 'hallebarde', 'desert': 'balance', 'spores': 'louche', 'cendre': 'marteau'}
 
 
@@ -49,7 +51,9 @@ def pousse(m, b, p, d, nom, e=1.0, k=5):
         elif nom == 'spores':
             nq = math.sqrt(sum(x * x for x in q))
             champignon(m, b, o, [x / nq for x in q], L * .55, (3.2 + i % 3 * 1.1) * e)
-        else:
+        elif nom in POUSSES:
+            POUSSES[nom](m, b, o, q, L, e, i)
+        elif nom == 'cendre':
             plume(m, b, o, q, L * 1.6, 3.6 * e, 'a_flamme', roll=i * 50)
 
 
@@ -81,7 +85,7 @@ def cornes(m, h, nom, y, z, x=2.6, e=1.0):
             _, f = m.segment(h, o, P(s, .6, 1, .2), 4.5 * e, 1.9 * e, 1.9 * e, 'a_trait')
             champignon(m, h, list(f), P(s, .3, .95, 0), 1.2 * e, 5.4 * e)
             champignon(m, h, P(s, x + .8, y - 1, z + 2.6), P(s, .7, .7, .3), 2.6 * e, 3.6 * e)
-        else:                                                            # longues cornes d'obsidienne, bout de braise
+        elif nom == 'cendre':                                            # longues cornes d'obsidienne, bout de braise
             f = m.horn(h, o, P(s, .55, .65, .7), 15 * e, 2.6 * e, 'a_trait', bend=(-s * .07, .16, .02), parts=5)
             m.segment(h, f, P(s, .1, 1, .6), 2.2 * e, .8 * e, .8 * e, 'a_lueur')
         m.mirror_group(None)
@@ -98,7 +102,7 @@ def fer(m, a, x, y, z, s, e):
 def outil(m, nom, x, e=1.0):
     a = 'arme'
     bas = -4
-    haut = {'hache': 40, 'hallebarde': 56, 'balance': 48, 'louche': 44, 'marteau': 40}[nom]
+    haut = {'hache': 40, 'hallebarde': 56, 'balance': 48, 'louche': 44, 'marteau': 40}.get(nom, 46)
     m.segment(a, [x, bas, -1], [0, 1, 0], haut - bas, 1.5 * e, 1.5 * e, 'k_bois')
     m.cube(a, [x - 1.1 * e, 15, -1 - 1.1 * e], [2.2 * e, 5.4, 2.2 * e], 'k_cuir')
     m.cube(a, [x - 1.1 * e, bas - .6, -1 - 1.1 * e], [2.2 * e, 2.0, 2.2 * e], 'k_fer')
@@ -136,12 +140,14 @@ def outil(m, nom, x, e=1.0):
             m.cube(a, [c[0] + i, c[1] - 1.2, c[2] + j], [w, 2.6, l], 'a_marmite')
         m.cube(a, [c[0] - 2.2, c[1] - .4, c[2] - 2.2], [4.4, 1.0, 4.4], 'a_lueur')
         volute(m, a, [c[0], c[1] + .6, c[2]], [.05, 1, .25], 13, 6)
-    else:
+    elif nom == 'marteau':
         m.cube(a, [x - 3.0, 37, -8], [6.0, 7.0, 13], 'k_fer2')
         m.cube(a, [x - 3.5, 36.5, -9.4], [7.0, 8.0, 3.0], 'k_fer'); m.cube(a, [x - 3.5, 36.5, 3.4], [7.0, 8.0, 3.0], 'k_fer')
         for s in (1, -1):
             m.cube(a, [x + s * 3.05 - .2, 39.2, -5], [.4, 2.6, 7.2], 'a_lueur')
         m.cube(a, [x - 1.6, 34, -2.6], [3.2, 3.2, 3.2], 'k_or2')
+    elif nom in OUTILS:
+        OUTILS[nom](m, a, x)
 
 
 def accessoire(m, nom, t, y, z, e=1.0):
@@ -173,7 +179,7 @@ def accessoire(m, nom, t, y, z, e=1.0):
         for x in (-2.4, 2.4):
             m.segment(t, [x * e, y - 2 * e, z + 3 * e], [x * .06, 1, .2], (11 + x) * e, 2.0 * e, 2.0 * e, 'k_fer')
             volute(m, t, [x * e * 1.2, y + (8 + x) * e, z + 5 * e], [.1, 1, .5], 11 * e, 5 * e)
-    else:                                                                # fagot
+    elif nom == 'hache':                                                 # fagot
         for i in range(7):
             m.segment(t, [(-3.6 + i % 4 * 2.3) * e, y - 14 * e, z + (1.6 + i // 4 * 2.3) * e], [(i % 3 - 1) * .08, 1, .05], (17 + i * 3 % 5) * e, 2.0 * e, 2.0 * e, 'a_trait' if i % 2 else 'a_trait2')
         for yy in (-10, -3):
@@ -372,7 +378,7 @@ def masque(nom, equipe=True):
             r = k * math.pi / 4
             m.segment(h, [math.sin(r) * 9.4, 39.8 - math.cos(r) * -1.1, -4.6 + math.cos(r) * 9.4], [0, -1, 0], 3 + k % 3, .5, .5, 'a_trait')
             m.cube(h, [math.sin(r) * 9.4 - .7, 35.6 - k % 3 + math.cos(r) * 1.1, -5.3 + math.cos(r) * 9.4], [1.4, 1.4, 1.4], 'a_lueur')
-    else:                                                                # long bec de medecin, plumes de cendre
+    elif nom == 'cendre':                                                # long bec de medecin, plumes de cendre
         m.cube(h, [-4.0, 30.6, zf], [8, 8.6, 1.8], 'k_cuir2'); trou(2.1, 34.4, 2.8, 2.6)
         for s in (1, -1):
             losange(m, h, s * 2.1, 35.7, zf - .2, 3.2, 'k_or2')
