@@ -28,7 +28,7 @@ public class Habitant {
 	/** Ce qu'il est en train de faire, montre au joueur. */
 	public enum Activite {
 		ARRIVE("Arrive en ville"), DORT("Dort"), RENTRE("Rentre se coucher"), VEILLE("Sans lit pour la nuit"), REPAS("Va chercher à manger"), MANGE("Mange"),
-		FAIM("Rien à manger !"), PLACE("Sur la place"), FLANE("Se promène"), CHANTIER("Regarde le chantier"), BAVARDE("Bavarde"), MAISON("Chez soi"), FUIT("Fuit un monstre");
+		FAIM("Rien à manger !"), PLACE("Sur la place"), FLANE("Se promène"), CHANTIER("Regarde le chantier"), BAVARDE("Bavarde"), MAISON("Chez soi"), FUIT("Fuit un monstre"), TRAVAILLE("Travaille");
 
 		public final String titre;
 
@@ -59,6 +59,12 @@ public class Habitant {
 	public boolean aMange, aDormi;
 	public BlockPos pos = BlockPos.ZERO;
 	public Activite activite = Activite.ARRIVE;
+	/** Le numero du batiment ou il travaille (0 : aucun), et ce que le joueur a demande (0 : la cite choisit, -1 : pas de metier). */
+	public int poste, voulu;
+	/** Ce qu'il porte pour son travail. */
+	public final java.util.List<net.minecraft.item.ItemStack> sac = new java.util.ArrayList<>();
+	/** Ce qu'il fait en ce moment a son poste (pas sauvegarde). */
+	public String fait = "";
 
 	/** Un nouveau venu, avec un nom que personne ne porte encore ici. */
 	static Habitant nouveau(Random r, Collection<Habitant> autres) {
@@ -107,6 +113,14 @@ public class Habitant {
 		t.putBoolean("aDormi", aDormi);
 		t.putLong("pos", pos.toLong());
 		t.putString("activite", activite.name());
+		t.putInt("poste", poste);
+		t.putInt("voulu", voulu);
+		net.minecraft.nbt.ListNBT l = new net.minecraft.nbt.ListNBT();
+		for (net.minecraft.item.ItemStack s : sac)
+			if (!s.isEmpty())
+				l.add(s.write(new CompoundNBT()));
+		if (!l.isEmpty())
+			t.put("sac", l);
 		return t;
 	}
 
@@ -135,6 +149,14 @@ public class Habitant {
 		for (Activite a : Activite.values())
 			if (a.name().equals(t.getString("activite")))
 				h.activite = a;
+		h.poste = t.getInt("poste");
+		h.voulu = t.getInt("voulu");
+		net.minecraft.nbt.ListNBT l = t.getList("sac", 10);
+		for (int i = 0; i < l.size(); i++) {
+			net.minecraft.item.ItemStack s = net.minecraft.item.ItemStack.read(l.getCompound(i));
+			if (!s.isEmpty())
+				h.sac.add(s);
+		}
 		return h;
 	}
 }

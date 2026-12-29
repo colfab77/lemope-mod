@@ -22,8 +22,15 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
+import net.minecraft.util.math.vector.Vector3f;
+import net.minecraft.util.math.vector.Matrix3f;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.model.ItemCameraTransforms;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.Minecraft;
+
+import software.bernie.geckolib3.geo.render.built.GeoBone;
 
 import net.mcreator.lemopemod.village.VillageModule;
 import net.mcreator.lemopemod.village.HabitantEntity;
@@ -42,6 +49,44 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 		super(m, new Modele());
 		this.shadowSize = 0.45F;
 		this.addLayer(new Lueur(this));
+	}
+
+	/** La place de sa main droite dans la derniere image dessinee, pour y mettre son outil. */
+	private Matrix4f main;
+	private Matrix3f mainNormale;
+
+	@Override
+	public void renderRecursively(GeoBone os, MatrixStack ms, IVertexBuilder b, int lumiere, int overlay, float r, float v, float bl, float a) {
+		if (os.getName().equals("main_r")) {
+			ms.push();
+			ms.translate(-os.getPositionX() / 16, os.getPositionY() / 16, os.getPositionZ() / 16);
+			ms.translate(os.rotationPointX / 16, os.rotationPointY / 16, os.rotationPointZ / 16);
+			ms.rotate(Vector3f.ZP.rotation(os.getRotationZ()));
+			ms.rotate(Vector3f.YP.rotation(os.getRotationY()));
+			ms.rotate(Vector3f.XP.rotation(os.getRotationX()));
+			main = ms.getLast().getMatrix().copy();
+			mainNormale = ms.getLast().getNormal().copy();
+			ms.pop();
+		}
+		super.renderRecursively(os, ms, b, lumiere, overlay, r, v, bl, a);
+	}
+
+	/** Ce qu'il tient : son outil, son repas, ou le bloc qu'il porte. */
+	private void objet(HabitantEntity e, MatrixStack ms, IRenderTypeBuffer buf, int lumiere) {
+		ItemStack s = e.getHeldItemMainhand();
+		if (s.isEmpty() || main == null || e.isSleeping())
+			return;
+		ms.push();
+		ms.getLast().getMatrix().setIdentity();
+		ms.getLast().getMatrix().mul(main);
+		ms.getLast().getNormal().setIdentity();
+		ms.getLast().getNormal().mul(mainNormale);
+		ms.rotate(Vector3f.ZP.rotationDegrees(180));
+		ms.rotate(Vector3f.XP.rotationDegrees(-90));
+		ms.rotate(Vector3f.YP.rotationDegrees(180));
+		ms.translate(0, 0.125, -0.12);
+		Minecraft.getInstance().getItemRenderer().renderItem(s, ItemCameraTransforms.TransformType.THIRD_PERSON_RIGHT_HAND, lumiere, OverlayTexture.NO_OVERLAY, ms, buf);
+		ms.pop();
 	}
 
 	private static ResourceLocation texture(HabitantEntity e, String suite) {
@@ -79,7 +124,9 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 
 	@Override
 	public void render(HabitantEntity e, float yaw, float pt, MatrixStack ms, IRenderTypeBuffer buf, int lumiere) {
+		main = null;
 		super.render(e, yaw, pt, ms, buf, lumiere);
+		objet(e, ms, buf, lumiere);
 		String t = e.bulle();
 		Minecraft mc = Minecraft.getInstance();
 		if (t.isEmpty() || mc.getRenderViewEntity() == null || mc.getRenderViewEntity().getDistanceSq(e) > 20 * 20)
@@ -90,7 +137,9 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 		ms.scale(-0.022F, -0.022F, 0.022F);
 		Matrix4f m = ms.getLast().getMatrix();
 		FontRenderer f = mc.fontRenderer;
-		f.renderString(t, -f.getStringWidth(t) / 2F, 0, 0xFFFFF4D8, false, m, buf, false, 0xB0201810, 0xF000F0);
+		List<String> l = net.mcreator.lemopemod.ui.client.LemopeUI.wrap(f, t, 150); // une longue phrase tient sur plusieurs lignes
+		for (int i = 0; i < l.size(); i++)
+			f.renderString(l.get(i), -f.getStringWidth(l.get(i)) / 2F, (i + 1 - l.size()) * 10, 0xFFFFF4D8, false, m, buf, false, 0xB0201810, 0xF000F0);
 		ms.pop();
 	}
 

@@ -22,13 +22,16 @@ import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.village.Zone;
 import net.mcreator.lemopemod.village.VillageReseau;
 import net.mcreator.lemopemod.village.Terrain;
 import net.mcreator.lemopemod.village.PlanJoueur;
 import net.mcreator.lemopemod.village.Modele;
+import net.mcreator.lemopemod.village.Metier;
 import net.mcreator.lemopemod.village.Habitant;
 import net.mcreator.lemopemod.village.Chantier;
 import net.mcreator.lemopemod.village.Bois;
+import net.mcreator.lemopemod.village.Betail;
 import net.mcreator.lemopemod.village.Batiment;
 import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.LemopeUI;
@@ -91,6 +94,16 @@ public class VueScreen extends Screen {
 	private int defile, choisiGens, lits;
 	private boolean mairie;
 	private ListNBT gens = new ListNBT();
+	/** Champs et enclos : ceux de la cite, celui qu'on est en train de tracer, et celui sur lequel on a clique (0 = aucun). */
+	private final List<Zone> zones = new ArrayList<>();
+	private Zone.Sorte trace;
+	private int choisiZone;
+	private List<String> graines = new ArrayList<>();
+	/** Le registre : le conseil du bras droit, la production et ce qui ne va pas. */
+	private boolean voirRegistre;
+	private String conseil = "", brasDroit = "";
+	private ListNBT soucis = new ListNBT();
+	private CompoundNBT jour = new CompoundNBT(), hier = new CompoundNBT();
 	private int tour = 2, dy;
 	private Chantier essai;
 	private String refus;
@@ -110,7 +123,11 @@ public class VueScreen extends Screen {
 		Minecraft mc = Minecraft.getInstance();
 		VueScreen v = mc.currentScreen instanceof VueScreen ? (VueScreen) mc.currentScreen : null;
 		if (type == GuildeReseau.VUE_MESSAGE) {
-			if (v != null) {
+			if (v != null && t.contains("graines")) {
+				v.graines = new ArrayList<>();
+				for (int i = 0; i < t.getList("graines", 8).size(); i++)
+					v.graines.add(t.getList("graines", 8).getString(i));
+			} else if (v != null) {
 				v.message = t.getString("message");
 				v.finMessage = System.currentTimeMillis() + 5000;
 			}
@@ -170,14 +187,55 @@ public class VueScreen extends Screen {
 		ListNBT sp = t.getList("speciaux", 10);
 		for (int i = 0; i < sp.size(); i++)
 			speciaux.put(new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(sp.getCompound(i).getString("id")))), sp.getCompound(i).getInt("n"));
-		int gensAvant = gens.size(), litsAvant = lits;
+		int gensAvant = gens.size(), litsAvant = lits, soucisAvant = soucis.size(), zonesAvant = zones.size();
+		String posteAvant = posteChoisi();
+		zones.clear();
+		for (int i = 0; i < t.getList("zones", 10).size(); i++) {
+			Zone z = Zone.lire(t.getList("zones", 10).getCompound(i));
+			if (z != null)
+				zones.add(z);
+		}
+		if (zone() == null)
+			choisiZone = 0;
+		soucis = t.getList("soucis", 10);
+		conseil = t.getString("conseil");
+		brasDroit = t.getString("brasDroit");
+		jour = t.getCompound("jour");
+		hier = t.getCompound("hier");
 		gens = t.getList("habitants", 10);
 		lits = t.getInt("lits");
 		mairie = t.getBoolean("mairie");
 		defile = Math.max(0, Math.min(defile, gens.size() - visibles()));
 		vise = null; // recalculer la place
-		if (minecraft != null && (avant != chantiers.size() || gensAvant != gens.size() || litsAvant != lits || finiAvant != (choisi() != null && choisi().fini)))
+		if (minecraft != null && (avant != chantiers.size() || gensAvant != gens.size() || litsAvant != lits || soucisAvant != soucis.size() || zonesAvant != zones.size() || !posteAvant.equals(posteChoisi()) || finiAvant != (choisi() != null && choisi().fini)))
 			init(minecraft, width, height);
+	}
+
+	private Zone zone() {
+		for (Zone z : zones)
+			if (z.id == choisiZone)
+				return z;
+		return null;
+	}
+
+	/** L'habitant choisi dans la liste, ou null. */
+	private CompoundNBT gensChoisi() {
+		for (int i = 0; i < gens.size(); i++)
+			if (gens.getCompound(i).getInt("id") == choisiGens && choisiGens != 0)
+				return gens.getCompound(i);
+		return null;
+	}
+
+	private String posteChoisi() {
+		CompoundNBT g = gensChoisi();
+		return g == null ? "" : g.getInt("poste") + "/" + g.getInt("voulu");
+	}
+
+	private Chantier parId(int id) {
+		for (Chantier c : chantiers)
+			if (id != 0 && c.id == id)
+				return c;
+		return null;
 	}
 
 	private Chantier choisi() {
@@ -234,14 +292,34 @@ public class VueScreen extends Screen {
 	private static final int PG = 128, PD = 142, HG = 104;
 	/** Habitants montres a la fois, et hauteur d'une ligne. */
 	private static final int GENS = 7, LIGNE = 21;
+	/** Hauteur de la ligne « metier » sous la liste, et du panneau du registre. */
+	private static final int METIER = 18, REGISTRE = 150;
 
 	/** Combien de lignes tiennent au-dessus des cartes. */
 	private int visibles() {
-		return Math.max(2, Math.min(GENS, (carteY() - 18 - 26 - 34) / LIGNE));
+		return Math.max(2, Math.min(GENS, (carteY() - 18 - 26 - 34 - METIER) / LIGNE));
 	}
 
 	private int hauteurDroite() {
-		return choix != null ? 122 : copie ? 112 : voirGens ? 34 + visibles() * LIGNE : plusGrand(choisi()) ? 146 : 104;
+		return choix != null ? 122 : copie ? 112 : trace != null ? 62 : voirGens ? 34 + visibles() * LIGNE + METIER : voirRegistre ? REGISTRE : zone() != null ? 76
+				: 64 + hauteurMetier(choisi()) + (plusGrand(choisi()) ? 58 : 0) + (choisi() != null && !choisi().fini ? 10 : 0);
+	}
+
+	/** La partie « metier » du panneau d'un batiment : qui y travaille, et le bouton pour tracer un terrain. */
+	private static int hauteurMetier(Chantier c) {
+		return c == null || !c.fini || Metier.de(c.bat) == null ? 0 : sorte(c) == null ? 11 : 28;
+	}
+
+	private static Zone.Sorte sorte(Chantier c) {
+		for (Zone.Sorte x : Zone.Sorte.values())
+			if (x.bat == c.bat)
+				return x;
+		return null;
+	}
+
+	/** Un panneau est-il ouvert a droite ? */
+	private boolean aDroite() {
+		return choix != null || copie || trace != null || voirGens || voirRegistre || zone() != null || choisi() != null;
 	}
 
 	/** Peut-on lui proposer un niveau de plus ? */
@@ -250,7 +328,7 @@ public class VueScreen extends Screen {
 	}
 
 	private boolean surInterface(double mx, double my) {
-		return my >= carteY() - 4 || mx < 6 + PG && my < 6 + HG + 61 || (choix != null || copie || voirGens || choisi() != null) && mx >= width - PD - 6 && my < 26 + hauteurDroite()
+		return my >= carteY() - 4 || mx < 6 + PG && my < 6 + HG + 66 || aDroite() && mx >= width - PD - 6 && my < 26 + hauteurDroite()
 				|| mx >= width - 70 && my < 24;
 	}
 
@@ -259,11 +337,13 @@ public class VueScreen extends Screen {
 		addButton(new LemopeButton(width - 66, 6, 60, 16, "Quitter", LemopeButton.Style.SECONDAIRE, T, b -> closeScreen()));
 		addButton(new LemopeButton(10, HG - 14, 66, 16, "Déposer", LemopeButton.Style.OR, T, b -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT())));
 		addButton(new LemopeButton(78, HG - 14, 52, 16, "Reprendre", LemopeButton.Style.SECONDAIRE, T, b -> VillageReseau.demander(VillageReseau.REPRENDRE, new CompoundNBT())));
-		addButton(new LemopeButton(6, 6 + HG + 4, PG / 2 - 1, 16, "Bâtiments", mesPlans ? LemopeButton.Style.SECONDAIRE : LemopeButton.Style.PRINCIPAL, T, b -> onglet(false)));
-		addButton(new LemopeButton(6 + PG / 2 + 1, 6 + HG + 4, PG / 2 - 1, 16, "Mes plans", mesPlans ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T,
-				b -> onglet(true)));
-		addButton(new LemopeButton(6, 6 + HG + 23, PG, 16, "Copier une construction", LemopeButton.Style.SECONDAIRE, T, b -> commencerCopie()));
-		addButton(new LemopeButton(6, 6 + HG + 42, PG, 16, "Habitants : " + gens.size() + " / " + lits, voirGens ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, b -> voirHabitants(!voirGens)));
+		int gy = 6 + HG + 3;
+		addButton(new LemopeButton(6, gy, PG / 2 - 1, 14, "Bâtiments", mesPlans ? LemopeButton.Style.SECONDAIRE : LemopeButton.Style.PRINCIPAL, T, b -> onglet(false)));
+		addButton(new LemopeButton(6 + PG / 2 + 1, gy, PG / 2 - 1, 14, "Mes plans", mesPlans ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, b -> onglet(true)));
+		addButton(new LemopeButton(6, gy + 16, PG, 14, "Copier une construction", LemopeButton.Style.SECONDAIRE, T, b -> commencerCopie()));
+		addButton(new LemopeButton(6, gy + 32, PG, 14, "Habitants : " + gens.size() + " / " + lits, voirGens ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, b -> voirHabitants(!voirGens)));
+		addButton(new LemopeButton(6, gy + 48, PG, 14, "Registre" + (soucis.isEmpty() ? "" : " (" + soucis.size() + ")"), voirRegistre ? LemopeButton.Style.PRINCIPAL : soucis.isEmpty() ? LemopeButton.Style.SECONDAIRE : LemopeButton.Style.OR, T,
+				b -> voirRegistre(!voirRegistre)));
 		champ = null;
 		int x = width - PD - 6, y = 26;
 		if (choix != null) {
@@ -292,22 +372,130 @@ public class VueScreen extends Screen {
 				addButton(new LemopeButton(x + 8, y + 74, PD - 16, 14, "Enregistrer le plan", LemopeButton.Style.OR, T, b -> enregistrer()));
 			}
 			addButton(new LemopeButton(x + 8, y + 92, PD - 16, 14, "Annuler", LemopeButton.Style.SECONDAIRE, T, b -> finirCopie()));
-		} else if (!voirGens && choisi() != null) {
+		} else if (trace != null) {
+			addButton(new LemopeButton(x + 8, y + 42, PD - 16, 14, "Annuler", LemopeButton.Style.SECONDAIRE, T, b -> tracer(null)));
+		} else if (voirGens) {
+			CompoundNBT g = gensChoisi();
+			if (g != null) {
+				int my = y + 32 + visibles() * LIGNE;
+				addButton(new LemopeButton(x + 6, my, 16, 14, "<", LemopeButton.Style.SECONDAIRE, T, b -> metier(-1)));
+				addButton(new LemopeButton(x + PD - 22, my, 16, 14, ">", LemopeButton.Style.SECONDAIRE, T, b -> metier(1)));
+			}
+		} else if (voirRegistre) {
+			return;
+		} else if (zone() != null) {
+			addButton(new LemopeButton(x + 8, y + 32, 16, 14, "<", LemopeButton.Style.SECONDAIRE, T, b -> choisirZone(-1)));
+			addButton(new LemopeButton(x + PD - 24, y + 32, 16, 14, ">", LemopeButton.Style.SECONDAIRE, T, b -> choisirZone(1)));
+			addButton(new LemopeButton(x + 8, y + 54, PD - 16, 14, "Effacer", LemopeButton.Style.DANGER, T, b -> agir(VillageReseau.EFFACER, choisiZone)));
+		} else if (choisi() != null) {
 			Chantier c = choisi();
+			if (hauteurMetier(c) > 11)
+				addButton(new LemopeButton(x + 8, y + 54, PD - 16, 14, sorte(c) == Zone.Sorte.CHAMP ? "Tracer un champ" : "Tracer un enclos", LemopeButton.Style.PRINCIPAL, T, b -> tracer(sorte(c))));
+			y += hauteurMetier(c);
 			if (plusGrand(c)) {
 				LemopeButton a = new LemopeButton(x + 8, y + 88, PD - 16, 14, "Améliorer", LemopeButton.Style.OR, T, b -> agir(VillageReseau.AMELIORER, c.id));
 				a.active = niveau > c.niveau;
 				addButton(a);
-				y += 42;
+				y += 58;
 			}
-			LemopeButton r = new LemopeButton(x + 8, y + 64, PD - 16, 14, "Réparer", LemopeButton.Style.PRINCIPAL, T, b -> agir(VillageReseau.REPARER, c.id));
+			y += c.fini ? 0 : 10;
+			LemopeButton r = new LemopeButton(x + 8, y + 46, PD / 2 - 9, 14, "Réparer", LemopeButton.Style.SECONDAIRE, T, b -> agir(VillageReseau.REPARER, c.id));
 			r.active = c.fini;
 			addButton(r);
-			addButton(new LemopeButton(x + 8, y + 82, PD - 16, 14, "Retirer du plan", LemopeButton.Style.DANGER, T, b -> {
+			addButton(new LemopeButton(x + PD / 2 + 1, y + 46, PD / 2 - 9, 14, "Retirer", LemopeButton.Style.DANGER, T, b -> {
 				agir(VillageReseau.RETIRER, c.id);
 				choisi = 0;
 			}));
 		}
+	}
+
+	// ---------------------------------------------------------------- metiers, champs et enclos
+
+	/** Le poste suivant pour l'habitant choisi : la cite choisit, sans metier, puis chaque batiment de travail. */
+	public void metier(int pas) {
+		CompoundNBT g = gensChoisi();
+		if (g == null)
+			return;
+		List<Integer> l = new ArrayList<>();
+		l.add(0);
+		l.add(-1);
+		for (Chantier c : chantiers)
+			if (Metier.places(c) > 0)
+				l.add(c.id);
+		int i = Math.max(0, l.indexOf(g.getInt("voulu")));
+		CompoundNBT t = new CompoundNBT();
+		t.putInt("id", g.getInt("id"));
+		t.putInt("poste", l.get(Math.floorMod(i + pas, l.size())));
+		VillageReseau.demander(VillageReseau.AFFECTER, t);
+	}
+
+	/** Commence a tracer un champ ou un enclos (null : annule). */
+	public void tracer(Zone.Sorte s) {
+		choix = null;
+		choixPlan = null;
+		copie = voirGens = voirRegistre = false;
+		choisi = choisiZone = 0;
+		trace = s;
+		coinA = coinB = null;
+		volume = null;
+		init(minecraft, width, height);
+	}
+
+	private List<String> choixDeZone(Zone z) {
+		List<String> l = new ArrayList<>();
+		if (z.sorte == Zone.Sorte.ENCLOS)
+			for (Betail b : Betail.values())
+				l.add(b.name());
+		else {
+			l.add("");
+			l.addAll(graines);
+			if (!l.contains(z.choix))
+				l.add(z.choix);
+		}
+		return l;
+	}
+
+	/** La graine ou l'animal suivant. */
+	public void choisirZone(int pas) {
+		Zone z = zone();
+		if (z == null)
+			return;
+		List<String> l = choixDeZone(z);
+		z.choix = l.get(Math.floorMod(l.indexOf(z.choix) + pas, l.size()));
+		CompoundNBT t = new CompoundNBT();
+		t.putInt("id", z.id);
+		t.putString("choix", z.choix);
+		VillageReseau.demander(VillageReseau.CHOISIR, t);
+	}
+
+	/** Essai visuel : le premier terrain de cette sorte, comme si on cliquait dessus. */
+	public void toucherZone(Zone.Sorte s) {
+		choisir(null);
+		for (Zone z : zones)
+			if (z.sorte == s)
+				choisiZone = z.id;
+		init(minecraft, width, height);
+	}
+
+	/** Essai visuel : cet habitant, comme si on cliquait dessus. */
+	public void toucherGens(int i) {
+		voirHabitants(true);
+		choisiGens = gens.getCompound(i).getInt("id");
+		init(minecraft, width, height);
+	}
+
+	public void voirRegistre(boolean oui) {
+		voirHabitants(false);
+		voirRegistre = oui;
+		init(minecraft, width, height);
+	}
+
+	private static String nomZone(Zone z) {
+		if (z.sorte == Zone.Sorte.ENCLOS)
+			return Betail.de(z.choix).titre;
+		if (z.choix.isEmpty())
+			return "Au choix du fermier";
+		return new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(z.choix))).getDisplayName().getString();
 	}
 
 	private void agir(String quoi, int id) {
@@ -344,8 +532,10 @@ public class VueScreen extends Screen {
 		choix = null;
 		choixPlan = null;
 		copie = false;
-		choisi = 0;
+		trace = null;
+		choisi = choisiZone = 0;
 		choisiGens = 0;
+		voirRegistre = false;
 		voirGens = oui;
 		init(minecraft, width, height);
 	}
@@ -358,7 +548,9 @@ public class VueScreen extends Screen {
 	// ---------------------------------------------------------------- copier une construction du joueur
 
 	public void commencerCopie() {
-		voirGens = false;
+		voirGens = voirRegistre = false;
+		trace = null;
+		choisiZone = 0;
 		choix = null;
 		choixPlan = null;
 		choisi = 0;
@@ -385,6 +577,17 @@ public class VueScreen extends Screen {
 	public void coin(BlockPos p) {
 		if (p == null)
 			return;
+		if (trace != null && coinA != null) {
+			CompoundNBT t = new CompoundNBT();
+			t.putString("sorte", trace.name());
+			t.putInt("xa", coinA.getX());
+			t.putInt("za", coinA.getZ());
+			t.putInt("xb", p.getX());
+			t.putInt("zb", p.getZ());
+			VillageReseau.demander(VillageReseau.TRACER, t);
+			tracer(null);
+			return;
+		}
 		if (coinA == null || coinB != null) {
 			coinA = p;
 			coinB = null;
@@ -456,7 +659,9 @@ public class VueScreen extends Screen {
 	// ---------------------------------------------------------------- choisir et poser (publics : l'essai visuel s'en sert)
 
 	public void choisir(Batiment b) {
-		voirGens = false;
+		voirGens = voirRegistre = false;
+		trace = null;
+		choisiZone = 0;
 		choix = b;
 		choixPlan = null;
 		copie = false;
@@ -574,7 +779,17 @@ public class VueScreen extends Screen {
 			int i = defile + (int) (my - 56) / LIGNE;
 			if (i < gens.size()) {
 				choisiGens = gens.getCompound(i).getInt("id");
+				init(minecraft, width, height);
 				BlockPos p = BlockPos.fromLong(gens.getCompound(i).getLong("pos"));
+				VueDuDessus.fx = p.getX() + 0.5;
+				VueDuDessus.fz = p.getZ() + 0.5;
+			}
+			return true;
+		}
+		if (voirRegistre && mx >= width - PD - 6 && my >= 26 + YS && my < 26 + REGISTRE) {
+			int i = (int) (my - 26 - YS) / LS;
+			if (i < soucis.size()) {
+				BlockPos p = BlockPos.fromLong(soucis.getCompound(i).getLong("pos"));
 				VueDuDessus.fx = p.getX() + 0.5;
 				VueDuDessus.fz = p.getZ() + 0.5;
 			}
@@ -582,7 +797,7 @@ public class VueScreen extends Screen {
 		}
 		if (surInterface(mx, my))
 			return true;
-		if (copie) {
+		if (copie || trace != null) {
 			coin(VueDuDessus.sous(mx, my, width, height));
 			return true;
 		}
@@ -591,13 +806,17 @@ public class VueScreen extends Screen {
 			return true;
 		}
 		BlockPos p = VueDuDessus.sous(mx, my, width, height);
-		choisi = 0;
-		if (p != null)
+		choisi = choisiZone = 0;
+		if (p != null) {
 			for (Chantier c : chantiers)
-				if (c.couvre(p.getX(), p.getZ())) {
+				if (c.couvre(p.getX(), p.getZ()))
 					choisi = c.id;
-					voirGens = false;
-				}
+			for (Zone z : zones)
+				if (choisi == 0 && z.couvre(p.getX(), p.getZ()))
+					choisiZone = z.id;
+			if (choisi != 0 || choisiZone != 0)
+				voirGens = voirRegistre = false;
+		}
 		init(minecraft, width, height);
 		return true;
 	}
@@ -639,6 +858,10 @@ public class VueScreen extends Screen {
 				champ.setFocused2(false);
 			else
 				champ.keyPressed(touche, scan, mod);
+			return true;
+		}
+		if (touche == GLFW.GLFW_KEY_ESCAPE && trace != null) {
+			tracer(null);
 			return true;
 		}
 		if (touche == GLFW.GLFW_KEY_ESCAPE && copie) {
@@ -688,6 +911,10 @@ public class VueScreen extends Screen {
 		Tessellator.getInstance().draw();
 		// un terrain deja plat : son cadre passe derriere les batiments ; sinon il se voit a travers les bosses
 		b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+		for (Zone z : zones) {
+			boolean vu = z.id == choisiZone || choix == null && vise != null && z.couvre(vise.getX(), vise.getZ());
+			bords(b, m, z.x0, z.z0, z.x1 + 1, z.z1 + 1, z.y + 1.1, couleur(z.sorte), vu ? 240 : 150, vu ? 60 : 22);
+		}
 		cadres(b, m, true);
 		Tessellator.getInstance().draw();
 		RenderSystem.disableDepthTest();
@@ -699,7 +926,7 @@ public class VueScreen extends Screen {
 			if (choix != Batiment.PERSO)
 				fleche(b, m, essai, col); // on ne sait pas ou est la facade d'une construction du joueur
 		}
-		if (copie)
+		if (copie || trace != null)
 			dessinerCopie(b, m);
 		Tessellator.getInstance().draw();
 		RenderSystem.enableDepthTest();
@@ -723,7 +950,8 @@ public class VueScreen extends Screen {
 			v = new int[]{vise.getX(), vise.getZ(), vise.getX(), vise.getZ(), vise.getY(), vise.getY()};
 		if (v == null)
 			return;
-		int col = v[5] < 0 || v[2] - v[0] >= PlanJoueur.COTE_MAX || v[3] - v[1] >= PlanJoueur.COTE_MAX ? 0xFF4040 : 0x40D8FF;
+		int max = trace != null ? coteMax() : PlanJoueur.COTE_MAX;
+		int col = v[5] < 0 || v[2] - v[0] >= max || v[3] - v[1] >= max ? 0xFF4040 : trace != null ? couleur(trace) : 0x40D8FF;
 		double x0 = v[0], z0 = v[1], x1 = v[2] + 1, z1 = v[3] + 1, y0 = v[4] + 1.05 - prof, y1 = Math.max(v[5], v[4]) + 1.05;
 		bords(b, m, x0, z0, x1, z1, y0, col, 230, 45);
 		if (y1 - y0 < 0.5)
@@ -734,6 +962,19 @@ public class VueScreen extends Screen {
 				poteau(b, m, x - 0.1, z, x + 0.1, z, y0, y1, col);
 				poteau(b, m, x, z - 0.1, x, z + 0.1, y0, y1, col);
 			}
+	}
+
+	private static int couleur(Zone.Sorte s) {
+		return s == Zone.Sorte.CHAMP ? 0x8CE04A : 0xE09A4A;
+	}
+
+	/** Le plus grand cote du terrain qu'on trace, selon le niveau du poste. */
+	private int coteMax() {
+		int n = 1;
+		for (Chantier c : chantiers)
+			if (trace != null && c.bat == trace.bat && c.sert())
+				n = Math.max(n, c.niveauUtile());
+		return Zone.max(n);
 	}
 
 	private static void poteau(BufferBuilder b, Matrix4f m, double xa, double za, double xb, double zb, double y0, double y1, int col) {
@@ -828,18 +1069,24 @@ public class VueScreen extends Screen {
 			panneauChoix(ms);
 		else if (copie)
 			panneauCopie(ms);
+		else if (trace != null)
+			panneauTrace(ms);
 		else if (voirGens)
 			panneauGens(ms);
+		else if (voirRegistre)
+			panneauRegistre(ms);
+		else if (zone() != null)
+			panneauZone(ms, zone());
 		else if (choisi() != null)
 			panneauBatiment(ms, choisi());
 		cartes(ms, mx, my);
-		String aide = copie ? "Clique sur un coin de ta construction, puis sur le coin opposé" : choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
+		String aide = trace != null ? "Clique sur un coin du terrain, puis sur le coin opposé" : copie ? "Clique sur un coin de ta construction, puis sur le coin opposé" : choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
 				: "Clique sur un bâtiment pour le choisir   Molette : zoom   Clic droit maintenu : tourner la vue";
 		LemopeUI.smallCentered(ms, font, aide, width / 2, carteY() - 12, 0xFFFFFFFF);
 		if (System.currentTimeMillis() < finMessage) {
-			int l = font.getStringWidth(message) / 2 + 8;
-			LemopeUI.rect(ms, width / 2 - l, carteY() - 34, l * 2, 16, 0xC0101820);
-			font.drawStringWithShadow(ms, message, width / 2F - l + 8, carteY() - 30, 0xFFFFFFFF);
+			int l = font.getStringWidth(message) / 2 + 8, cx = Math.max(width / 2, PG + 10 + l);
+			LemopeUI.rect(ms, cx - l, carteY() - 34, l * 2, 16, 0xC0101820);
+			font.drawStringWithShadow(ms, message, cx - l + 8, carteY() - 30, 0xFFFFFFFF);
 		} else if (choix != null && refus != null) {
 			int l = font.getStringWidth(refus) / 2 + 8;
 			LemopeUI.rect(ms, width / 2 - l, carteY() - 34, l * 2, 16, 0xC0101820);
@@ -879,6 +1126,62 @@ public class VueScreen extends Screen {
 				LemopeUI.rect(ms, x - l / 2 + 1, y, l - 2, 2, 0xFF2A3038);
 				LemopeUI.rect(ms, x - l / 2 + 1, y, (int) ((l - 2) * part), 2, Theme.OR);
 			}
+		}
+	}
+
+	/** Hauteur du premier souci dans le registre, et d'une ligne. */
+	private static final int YS = 90, LS = 19;
+
+	private void panneauTrace(MatrixStack ms) {
+		int x = width - PD - 6, y = 26, max = coteMax();
+		panneau(ms, x, y, PD, hauteurDroite());
+		font.drawStringWithShadow(ms, trace.titre, x + 8, y + 6, Theme.OR_CLAIR);
+		LemopeUI.small(ms, font, coinA == null ? "Clique sur un coin du terrain." : "Clique sur le coin opposé.", x + 8, y + 19, T.text);
+		String t = "De " + Zone.MIN + " à " + max + " blocs de côté";
+		if (coinA != null && vise != null)
+			t = (Math.abs(vise.getX() - coinA.getX()) + 1) + " × " + (Math.abs(vise.getZ() - coinA.getZ()) + 1) + "   (au plus " + max + ")";
+		LemopeUI.small(ms, font, t, x + 8, y + 29, T.muted);
+	}
+
+	private void panneauZone(MatrixStack ms, Zone z) {
+		int x = width - PD - 6, y = 26;
+		panneau(ms, x, y, PD, hauteurDroite());
+		font.drawStringWithShadow(ms, z.sorte.titre, x + 8, y + 6, Theme.OR_CLAIR);
+		LemopeUI.small(ms, font, (z.x1 - z.x0 + 1) + " × " + (z.z1 - z.z0 + 1), x + PD - 34, y + 7, T.muted);
+		LemopeUI.small(ms, font, z.sorte == Zone.Sorte.CHAMP ? "On y sème :" : "On y élève :", x + 8, y + 20, T.muted);
+		LemopeUI.smallCentered(ms, font, LemopeUI.couper(font, nomZone(z), 122), x + PD / 2, y + 37, T.text);
+	}
+
+	private static String compter(CompoundNBT n) {
+		List<String> ids = new ArrayList<>(n.keySet());
+		ids.sort((a, b) -> n.getInt(b) - n.getInt(a));
+		StringBuilder s = new StringBuilder();
+		for (int i = 0; i < ids.size() && i < 4; i++)
+			s.append(i == 0 ? "" : ", ").append(n.getInt(ids.get(i))).append(" ").append(new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(ids.get(i)))).getDisplayName().getString());
+		return ids.isEmpty() ? "rien encore" : s + (ids.size() > 4 ? "..." : "");
+	}
+
+	private int lignes(MatrixStack ms, String t, int x, int y, int max, int pas, int couleur) {
+		List<String> l = LemopeUI.wrap(font, t, (PD - 16) * 4 / 3);
+		for (int i = 0; i < l.size() && i < max; i++, y += pas)
+			LemopeUI.small(ms, font, i == max - 1 && l.size() > max ? LemopeUI.couper(font, l.get(i) + " ...", (PD - 16) * 4 / 3) : l.get(i), x, y, couleur);
+		return y;
+	}
+
+	private void panneauRegistre(MatrixStack ms) {
+		int x = width - PD - 6, y = 26;
+		panneau(ms, x, y, PD, hauteurDroite());
+		font.drawStringWithShadow(ms, "Registre", x + 8, y + 6, Theme.OR_CLAIR);
+		LemopeUI.small(ms, font, brasDroit.isEmpty() ? "Ton bras droit conseille :" : brasDroit + ", ton bras droit, conseille :", x + 8, y + 18, T.muted);
+		lignes(ms, conseil, x + 8, y + 26, 3, 8, Theme.OR_CLAIR);
+		int yy = lignes(ms, "Aujourd'hui : " + compter(jour), x + 8, y + 51, 2, 7, T.text);
+		lignes(ms, "Hier : " + compter(hier), x + 8, yy + 1, 2, 7, T.muted);
+		LemopeUI.rect(ms, x + 6, y + YS - 9, PD - 12, 1, T.frame);
+		if (soucis.isEmpty())
+			LemopeUI.small(ms, font, "Aucun souci.", x + 8, y + YS - 3, 0xFF70D080);
+		for (int i = 0; i < soucis.size() && i < 3; i++) {
+			LemopeUI.rect(ms, x + 4, y + YS - 5 + i * LS, PD - 8, LS - 2, 0xFF1A2634);
+			lignes(ms, soucis.getCompound(i).getString("texte"), x + 8, y + YS - 3 + i * LS, 2, 7, 0xFFFFA050);
 		}
 	}
 
@@ -968,15 +1271,27 @@ public class VueScreen extends Screen {
 			CompoundNBT g = gens.getCompound(i + defile);
 			int ly = y + 30 + i * LIGNE;
 			boolean pris = g.getInt("id") == choisiGens;
+			Chantier poste = parId(g.getInt("poste"));
 			LemopeUI.rect(ms, x + 4, ly, PD - 8, LIGNE - 2, pris ? 0xFF3A4A2A : 0xFF1A2634);
-			LemopeUI.small(ms, font, LemopeUI.couper(font, g.getString("nom"), 98), x + 8, ly + 3, Theme.OR_CLAIR);
+			LemopeUI.small(ms, font, LemopeUI.couper(font, g.getString("nom") + (poste == null || Metier.de(poste.bat) == null ? "" : " · " + Metier.de(poste.bat).titre), 98), x + 8, ly + 3, Theme.OR_CLAIR);
 			Habitant.Activite a = Habitant.Activite.values()[Math.floorMod(g.getByte("act"), Habitant.Activite.values().length)];
 			boolean souci = a == Habitant.Activite.FAIM || a == Habitant.Activite.VEILLE || a == Habitant.Activite.FUIT;
-			String dit = pris ? Habitant.Caractere.values()[Math.floorMod(g.getByte("car"), Habitant.Caractere.values().length)].titre : a.titre;
+			String quoi = a == Habitant.Activite.TRAVAILLE && !g.getString("fait").isEmpty() ? g.getString("fait") : a.titre;
+			String dit = pris ? Habitant.Caractere.values()[Math.floorMod(g.getByte("car"), Habitant.Caractere.values().length)].titre : quoi;
 			LemopeUI.small(ms, font, LemopeUI.couper(font, dit, 98), x + 8, ly + 11, souci && !pris ? 0xFFFFA050 : T.text);
 			jauge(ms, x + PD - 60, ly + 7, g.getByte("faim"));
 			jauge(ms, x + PD - 32, ly + 7, g.getByte("moral"));
 		}
+		CompoundNBT g = gensChoisi();
+		int my = y + 32 + visibles() * LIGNE;
+		if (g == null) {
+			LemopeUI.smallCentered(ms, font, "Clique sur quelqu'un pour choisir son métier", x + PD / 2, my + 5, T.muted);
+			return;
+		}
+		int v = g.getInt("voulu");
+		Chantier p = parId(v == 0 ? g.getInt("poste") : v);
+		String nomPoste = p == null || Metier.de(p.bat) == null ? "aucun" : Metier.de(p.bat).titre;
+		LemopeUI.smallCentered(ms, font, v == 0 ? "La cité choisit : " + nomPoste : v < 0 ? "Pas de métier" : "Ton choix : " + nomPoste, x + PD / 2, my + 5, v == 0 ? T.text : Theme.OR_CLAIR);
 	}
 
 	private static void jauge(MatrixStack ms, int x, int y, int n) {
@@ -1027,8 +1342,17 @@ public class VueScreen extends Screen {
 				LemopeUI.small(ms, font, s, x + 8, ty, T.muted);
 				ty += 7;
 			}
+			if (hauteurMetier(c) > 0) {
+				StringBuilder qui = new StringBuilder();
+				int n = 0;
+				for (int i = 0; i < gens.size(); i++)
+					if (gens.getCompound(i).getInt("poste") == c.id) {
+						qui.append(n++ == 0 ? "" : ", ").append(gens.getCompound(i).getString("nom"));
+					}
+				LemopeUI.small(ms, font, LemopeUI.couper(font, n == 0 ? "Personne n'y travaille" : "Au travail (" + n + "/" + Metier.places(c) + ") : " + qui, (PD - 16) * 4 / 3), x + 8, y + 45, n == 0 ? 0xFFFFA050 : 0xFF70D080);
+			}
 			if (plusGrand(c))
-				panneauNiveau(ms, c, x, y);
+				panneauNiveau(ms, c, x, y + hauteurMetier(c));
 		} else {
 			LemopeUI.small(ms, font, c.etape == 0 ? "En attente" : c.etape < c.colonnes() ? "Le terrain est aplani..." : (c.agrandit ? "Vers le niveau " + c.niveau + " : " : "En construction : ") + 100 * c.etape / c.total() + " %", x + 8,
 					y + 18, T.text);
@@ -1056,6 +1380,7 @@ public class VueScreen extends Screen {
 		StringBuilder s = new StringBuilder();
 		m.speciaux(0).forEach((i, k) -> s.append(s.length() == 0 ? "" : ", ").append(k).append(" ").append(new ItemStack(i).getDisplayName().getString()));
 		int t = 84;
+		y = 26;
 		panneau(ms, x - t - 4, y, t, s.length() == 0 ? t : t + 12);
 		if (s.length() > 0)
 			LemopeUI.smallCentered(ms, font, LemopeUI.couper(font, "+ " + s, (t - 6) * 4 / 3), x - 4 - t / 2, y + t + 1, 0xFFFFA050);

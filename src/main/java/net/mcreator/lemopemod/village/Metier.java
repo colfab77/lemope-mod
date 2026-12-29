@@ -1,0 +1,68 @@
+package net.mcreator.lemopemod.village;
+
+import net.mcreator.lemopemod.village.Habitant.Caractere;
+
+/** Les metiers des habitants : un par batiment de travail. L'ordre est celui dans lequel la cite embauche. */
+public enum Metier {
+	FERMIER("Fermier", Batiment.FERMIER, Apparence.FERMIER, Caractere.LEVE_TOT, Caractere.GOURMAND), //
+	BUCHERON("Bûcheron", Batiment.BUCHERON, null, Caractere.CURIEUX, Caractere.REVEUR), //
+	BUILDER("Builder", Batiment.BUILDER, Apparence.BATISSEUR, Caractere.BATISSEUR, Caractere.BATISSEUR), //
+	PECHEUR("Pêche", Batiment.PECHEUR, Apparence.SIRENE, Caractere.SOLITAIRE, Caractere.REVEUR), //
+	MINEUR("Mine", Batiment.MINEUR, Apparence.MINEUR, Caractere.SOLITAIRE, Caractere.BRAVE), //
+	MAGASINIER("Entrepôt", Batiment.ENTREPOT, Apparence.TORTUE, Caractere.BAVARD, Caractere.CRAINTIF), //
+	ELEVEUR("Élevage", Batiment.ELEVEUR, Apparence.ELEVEUR, Caractere.GOURMAND, Caractere.LEVE_TOT), //
+	GARDE("Garde", Batiment.GARDE, Apparence.ARKHAN, Caractere.BRAVE, Caractere.COUCHE_TARD);
+
+	public final String titre;
+	public final Batiment bat;
+	private final Apparence visage;
+	private final Caractere aime, aimeAussi;
+
+	Metier(String titre, Batiment bat, Apparence visage, Caractere aime, Caractere aimeAussi) {
+		this.titre = titre;
+		this.bat = bat;
+		this.visage = visage;
+		this.aime = aime;
+		this.aimeAussi = aimeAussi;
+	}
+
+	/** Le metier qu'on exerce dans ce batiment, ou null. */
+	public static Metier de(Batiment b) {
+		for (Metier m : values())
+			if (m.bat == b)
+				return m;
+		return null;
+	}
+
+	/** Combien de personnes y travaillent, selon son niveau. */
+	public static int places(Chantier ch) {
+		return de(ch.bat) == null || !ch.sert() ? 0 : Math.min(2, ch.niveauUtile());
+	}
+
+	/** Ce metier lui plait-il ? Plus c'est haut, plus on le lui propose en premier. */
+	int gout(Habitant h) {
+		return (visage != null && h.peuple.isEmpty() && Apparence.de(h.visage) == visage ? 4 : 0) + (h.caractere == aime ? 2 : 0) + (h.caractere == aimeAussi ? 1 : 0)
+				- (this == GARDE && h.caractere == Caractere.CRAINTIF ? 3 : 0);
+	}
+
+	Travail travail(HabitantEntity e, Habitant h, net.mcreator.lemopemod.guilde.Territoires.Cite c, Chantier ch) {
+		switch (this) {
+			case FERMIER :
+				return new TravailFermier(e, h, c, ch);
+			case BUCHERON :
+				return new TravailBucheron(e, h, c, ch);
+			case BUILDER :
+				return new TravailBuilder(e, h, c, ch);
+			case PECHEUR :
+				return new TravailPecheur(e, h, c, ch);
+			case MINEUR :
+				return new TravailMineur(e, h, c, ch);
+			case MAGASINIER :
+				return new TravailMagasinier(e, h, c, ch);
+			case ELEVEUR :
+				return new TravailEleveur(e, h, c, ch);
+			default :
+				return new TravailGarde(e, h, c, ch);
+		}
+	}
+}

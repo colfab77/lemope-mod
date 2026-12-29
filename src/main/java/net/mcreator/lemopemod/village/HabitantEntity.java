@@ -74,6 +74,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	/** Pour ne jamais rester coince : la distance au dernier controle, et le nombre de controles sans avancer. */
 	private double avant = Double.MAX_VALUE;
 	private int bloque;
+	private Travail travail;
 
 	public HabitantEntity(EntityType<? extends HabitantEntity> type, World world) {
 		super(type, world);
@@ -88,6 +89,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		setCustomName(new StringTextComponent(h.nom));
 		dataManager.set(VISAGE, h.visage);
 		setHealth(h.vie);
+		setDropChance(net.minecraft.inventory.EquipmentSlotType.MAINHAND, 0);
 	}
 
 	@Override
@@ -151,6 +153,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			return;
 		}
 		if (ticksExisted % 20 == 0 && (Territoires.citeDe(world.getServer(), cite.proprietaire) != cite || !cite.habitants.contains(h))) {
+			if (travail != null)
+				travail.quitter();
 			remove(); // l'hotel de ville n'est plus la
 			return;
 		}
@@ -166,7 +170,9 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			macher();
 		else if (ticksExisted % 10 == getEntityId() % 10)
 			decider();
-		geste(h.activite == Activite.FUIT ? COURT : finRepas > 0 ? MACHE : h.activite == Activite.CHANTIER && h.caractere == Caractere.BATISSEUR && but == null ? TRAVAILLE : AUCUN);
+		if (h.activite == Activite.TRAVAILLE && travail != null && finRepas == 0 && ticksExisted % 5 == 0)
+			travail.tic();
+		geste(h.activite == Activite.FUIT ? COURT : finRepas > 0 ? MACHE : h.activite == Activite.CHANTIER && h.caractere == Caractere.BATISSEUR && but == null ? TRAVAILLE : h.activite == Activite.TRAVAILLE && travail != null && travail.agit() ? TRAVAILLE : AUCUN);
 		if (ami != null && ami.isAlive() && h.activite == Activite.BAVARDE && getDistanceSq(ami) < 12)
 			getLookController().setLookPositionWithEntity(ami, 20, 20);
 	}
@@ -239,12 +245,57 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		return factory;
 	}
 
+	/** Se retrouve juste a cote de cet endroit, au plus a cette distance. Faux s'il n'y a pas de place. */
+	boolean sauterPres(BlockPos ou, int r) {
+		BlockPos mieux = null;
+		for (int dy = 1; dy >= -3; dy--)
+			for (int dx = -r; dx <= r; dx++)
+				for (int dz = -r; dz <= r; dz++) {
+					BlockPos p = ou.add(dx, dy, dz);
+					if ((mieux == null || p.distanceSq(ou) < mieux.distanceSq(ou)) && world.getBlockState(p).getCollisionShape(world, p).isEmpty()
+							&& world.getBlockState(p.up()).getCollisionShape(world, p.up()).isEmpty() && world.getFluidState(p).isEmpty()
+							&& !world.getBlockState(p.down()).getCollisionShape(world, p.down()).isEmpty())
+						mieux = p;
+				}
+		if (mieux == null)
+			return false;
+		((ServerWorld) world).spawnParticle(ParticleTypes.POOF, getPosX(), getPosY() + 1, getPosZ(), 12, 0.3, 0.6, 0.3, 0.01);
+		double sol = world.getBlockState(mieux.down()).getCollisionShape(world, mieux.down()).getEnd(net.minecraft.util.Direction.Axis.Y);
+		setPositionAndUpdate(mieux.getX() + 0.5, mieux.getY() - 1 + sol, mieux.getZ() + 0.5);
+		getNavigator().clearPath();
+		return true;
+	}
+
+	/** A-t-il du travail maintenant ? Prepare son metier, ou en change. */
+	private boolean travaille(boolean nuit) {
+		Chantier ch = Metiers.poste(cite, h);
+		if (travail != null && travail.ch != ch) {
+			travail.quitter();
+			travail = null;
+			setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
+			getAttribute(net.minecraft.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(20);
+			setHealth(Math.min(getHealth(), 20));
+		}
+		if (ch == null)
+			return false;
+		if (travail == null)
+			travail = Metier.de(ch.bat).travail(this, h, cite, ch);
+		return Terrain.charge(world, ch) && travail.auTravail(heure(), nuit);
+	}
+
+	private boolean garde() {
+		Chantier ch = Metiers.poste(cite, h);
+		return ch != null && ch.bat == Batiment.GARDE;
+	}
+
 	private long heure() {
 		return world.getDayTime() % 24000;
 	}
 
 	/** Chacun a ses heures. */
 	private boolean nuit() {
+		if (garde())
+			return TravailGarde.dort(h, heure());
 		long t = heure(), coucher = h.caractere == Caractere.COUCHE_TARD ? 15000 : 12800 + h.id % 5 * 150, lever = h.caractere == Caractere.LEVE_TOT ? 22300 : 23300 + h.id % 5 * 120;
 		return t >= coucher && t < lever;
 	}
@@ -326,6 +377,14 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			}
 			return;
 		}
+		if (h.activite != Activite.MAISON || ticksExisted >= fin)
+			if (travaille(nuit)) {
+				if (h.activite != Activite.TRAVAILLE)
+					commencer(Activite.TRAVAILLE, null, 0);
+				return;
+			}
+		if (h.activite == Activite.TRAVAILLE)
+			fin = 0; // sa journee est finie
 		boolean arrive = marcher(0.42);
 		if (h.activite == Activite.BAVARDE && ami != null && (!ami.isAlive() || ami.isSleeping()))
 			fin = 0;
@@ -342,9 +401,10 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (ticksExisted % 20 >= 10 && h.activite != Activite.FUIT)
 			return null;
 		double r = h.caractere == Caractere.BRAVE ? 3.5 : h.caractere == Caractere.CRAINTIF ? 13 : 8;
+		boolean brave = garde();
 		LivingEntity mieux = null;
 		for (LivingEntity e : world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(getPosition()).grow(r, 4, r), v -> v instanceof IMob && v.isAlive()))
-			if ((mieux == null || getDistanceSq(e) < getDistanceSq(mieux)) && canEntityBeSeen(e))
+			if (!(brave && TravailGarde.proie(e)) && (mieux == null || getDistanceSq(e) < getDistanceSq(mieux)) && canEntityBeSeen(e))
 				mieux = e;
 		return mieux;
 	}
@@ -415,6 +475,10 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	}
 
 	private void commencer(Activite a, BlockPos ou, int duree) {
+		if (h.activite == Activite.TRAVAILLE && a != Activite.TRAVAILLE && travail != null) {
+			travail.quitter();
+			setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
+		}
 		h.activite = a;
 		but = ou;
 		fin = ticksExisted + duree;
@@ -511,7 +575,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 
 	// ---------------------------------------------------------------- avec le joueur
 
-	private void dire(String m, int duree) {
+	void dire(String m, int duree) {
 		dataManager.set(BULLE, m);
 		finBulle = ticksExisted + duree;
 	}
@@ -537,14 +601,21 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			} else {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire(parole(p), 80);
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + h.nom + TextFormatting.GRAY + " · " + h.caractere.titre + " · " + TextFormatting.WHITE + h.activite.titre
+				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + h.nom + TextFormatting.GRAY + " · " + h.caractere.titre + " · " + (metier() == null ? "" : metier().titre + " · ") + TextFormatting.WHITE + (h.activite == Activite.TRAVAILLE && !h.fait.isEmpty() ? h.fait : h.activite.titre)
 						+ TextFormatting.GRAY + " · Ventre " + Math.round(h.faim) + " % · Moral " + Math.round(h.moral) + " %"), true);
 			}
 		}
 		return ActionResultType.func_233537_a_(world.isRemote);
 	}
 
+	private Metier metier() {
+		Chantier ch = Metiers.poste(cite, h);
+		return ch == null ? null : Metier.de(ch.bat);
+	}
+
 	private String parole(PlayerEntity p) {
+		if (Metiers.brasDroit(cite) == h && !cite.registre.conseil.isEmpty() && h.faim >= 30)
+			return "Mon conseil : " + cite.registre.conseil;
 		if (h.faim < 30)
 			return "J'ai très faim. Mets à manger dans l'entrepôt, s'il te plaît.";
 		if (h.maison == 0)

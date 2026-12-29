@@ -38,6 +38,10 @@ public class Chantier {
 	public int plan, ptx = 1, ptz = 1;
 	public String pnom = "";
 	public Modele perso;
+	/** Mineur : le nombre de cases de sa mine deja creusees. */
+	public int mine;
+	/** Un builder construit ici : jusqu'a quand, et ce qu'il ajoute a la vitesse. */
+	transient int aide, aides;
 	/** Deja prevenu que les materiaux manquent (pas garde dans la sauvegarde). */
 	transient boolean averti;
 
@@ -208,6 +212,8 @@ public class Chantier {
 		t.putString("toits", toits.name());
 		t.putInt("etape", etape);
 		t.putBoolean("fini", fini);
+		if (mine > 0)
+			t.putInt("mine", mine);
 		t.putInt("niveau", niveau);
 		t.putBoolean("agrandit", agrandit);
 		t.putString("surface", surface);
@@ -231,6 +237,7 @@ public class Chantier {
 		c.toits = Bois.de(t.getString("toits"), Bois.EPICEA);
 		c.etape = Math.max(0, t.getInt("etape"));
 		c.fini = t.getBoolean("fini");
+		c.mine = Math.max(0, t.getInt("mine"));
 		c.niveau = Math.max(1, Math.min(b == Batiment.PERSO ? 1 : Batiment.NIVEAUX, t.getInt("niveau")));
 		c.agrandit = t.getBoolean("agrandit") && c.niveau > 1 && !c.fini;
 		ListNBT l = t.getList("garde", 10);

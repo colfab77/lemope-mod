@@ -20,7 +20,7 @@
     },
     {
       "titre": "Les chantiers",
-      "texte": "Le terrain s'aplanit, puis le bâtiment monte bloc par bloc, tant que tu es dans les environs.\nLes chantiers demandent du bois, de la pierre, du verre et de la laine. « Déposer du sac » prend seulement ce qu'il faut, jamais dans ta barre rapide.\nLa maison du builder double la vitesse."
+      "texte": "Le terrain s'aplanit, puis le bâtiment monte bloc par bloc, tant que tu es dans les environs.\nLes chantiers demandent du bois, de la pierre, du verre et de la laine. « Déposer du sac » prend seulement ce qu'il faut, jamais dans ta barre rapide.\nLe builder prend aussi les matériaux dans l'entrepôt et les porte au chantier."
     },
     {
       "titre": "Les bâtiments",
@@ -37,6 +37,22 @@
     {
       "titre": "Nourrir la cité",
       "texte": "Mets à manger dans les coffres des maisons ou de l'§lentrepôt§r : pain, viande, fruits... Chaque habitant se sert, environ un pain par jour. Tu peux aussi leur en donner à la main.\nTrois jours sans manger ou sans lit : il quitte la cité. S'il meurt, quelqu'un d'autre viendra."
+    },
+    {
+      "titre": "Les métiers",
+      "texte": "Chaque poste de travail embauche tout seul, selon les goûts de chacun. Pour choisir toi-même : « Habitants », clique sur quelqu'un, puis change son métier avec < et >.\nIls travaillent de jour, mangent, et rentrent le soir. Le garde veille la nuit.\nAu niveau 2, un poste accueille deux personnes."
+    },
+    {
+      "titre": "Champs et enclos",
+      "texte": "Clique sur le poste du §lfermier§r, puis « Tracer un champ » : deux coins opposés. Clique ensuite sur le champ pour choisir ce qu'on y sème.\nPareil pour l'§léleveur§r avec « Tracer un enclos ». Il pose la clôture et ramène les bêtes des environs, sinon il en achète contre 16 blés.\nMoutons verdoyants et Abominotouffes : amène-les près de l'enclos."
+    },
+    {
+      "titre": "Bois, pierre et poisson",
+      "texte": "Le §lbûcheron§r coupe les arbres du territoire et replante. Une construction en bois ne risque rien.\nLe §lmineur§r creuse une vraie mine sous son poste, avec une échelle : tu peux y descendre.\nLe §lpêcheur§r a besoin d'eau au bout du ponton.\nQuelqu'un à l'§lentrepôt§r rapporte tout ce que les autres ont rangé chez eux."
+    },
+    {
+      "titre": "Ton bras droit",
+      "texte": "Le premier arrivé devient ton bras droit. Chaque matin, il résume la veille et te donne un conseil.\nBouton « §lRegistre§r » : son conseil, la production, et ce qui ne va pas. Clique sur un souci pour y aller.\nQuand tu es au loin, la cité continue à moitié de sa vitesse, pendant trois jours au plus."
     },
     {
       "titre": "Tes propres plans",

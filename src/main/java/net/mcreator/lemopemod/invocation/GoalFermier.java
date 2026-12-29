@@ -257,7 +257,7 @@ public class GoalFermier extends Goal {
 	}
 
 	/** L'id de la graine qui a donné cette plante (« minecraft:wheat_seeds », « lemopemodv2:graine_tomate »...). */
-	static String graineDe(World w, BlockPos p, BlockState s) {
+	public static String graineDe(World w, BlockPos p, BlockState s) {
 		ItemStack it;
 		try {
 			it = s.getBlock().getPickBlock(s, null, w, p, null);

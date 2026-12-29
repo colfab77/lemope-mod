@@ -77,6 +77,8 @@ public final class Territoires {
 		/** Ceux qui vivent la (voir village/Habitants), et le temps avant la prochaine arrivee. */
 		public final List<Habitant> habitants = new ArrayList<>();
 		public int prochain = 1200;
+		/** Champs, enclos, production et soucis de la cite (voir village/Metiers). */
+		public final net.mcreator.lemopemod.village.Metiers.Registre registre = new net.mcreator.lemopemod.village.Metiers.Registre();
 
 		public int rayon() {
 			return RAYONS[Math.max(0, Math.min(RAYONS.length - 1, niveau - 1))];
@@ -126,6 +128,9 @@ public final class Territoires {
 				g.add(h.ecrire());
 			t.put("habitants", g);
 			t.putInt("prochain", prochain);
+			CompoundNBT g2 = new CompoundNBT();
+			registre.ecrire(g2);
+			t.put("registre", g2);
 		}
 
 		void lireVillage(CompoundNBT t) {
@@ -149,6 +154,7 @@ public final class Territoires {
 				habitants.add(Habitant.lire(g.getCompound(i)));
 			if (t.contains("prochain"))
 				prochain = t.getInt("prochain");
+			registre.lire(t.getCompound("registre"));
 			int[] st = t.getIntArray("stock");
 			System.arraycopy(st, 0, stock, 0, Math.min(st.length, stock.length));
 		}
