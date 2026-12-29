@@ -9,6 +9,7 @@ La facade regarde le nord. Le premier etage du plan (y = plan.sol) remplace l'he
 import os
 import sys
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -759,6 +760,7 @@ BATIMENTS = {
 
 # -------------------------------------------------------------------- verification
 
+RESSOURCES = 'src/main/resources/'
 LUMIERE = {'lantern': 15, 'wall_torch': 14, 'torch': 14, 'campfire': 15, 'hotel_de_ville': 9}
 
 
@@ -874,7 +876,25 @@ def planche(plans, chemin, colonnes, ech, vues):
     im.save(chemin)
 
 
+def icone(p, chemin):
+    """La vignette du batiment dans la vue du dessus (fond transparent)."""
+    im = dessine(p, az=38, ech=12, herbe=0).convert('RGBA')
+    a = np.array(im)
+    vide = np.pad((a[..., :3] == CIEL).all(axis=2), 1, constant_values=True)
+    # les pixels du contour sont melanges au ciel : on les enleve aussi, sinon ils font un lisere clair
+    a[vide[1:-1, 1:-1] | vide[2:, 1:-1] | vide[:-2, 1:-1] | vide[1:-1, 2:] | vide[1:-1, :-2]] = 0
+    im = Image.fromarray(a)
+    im = im.crop(im.getbbox())
+    k = 92 / max(im.size)
+    im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+    c = Image.new('RGBA', (96, 96))
+    c.paste(im, ((96 - im.width) // 2, 94 - im.height))
+    c.save(chemin)
+
+
 def main():
+    for d in ('data/lemopemodv2/structures/village', 'assets/lemopemodv2/textures/screens/village'):
+        os.makedirs(os.path.join(RESSOURCES, d), exist_ok=True)
     sortie = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/village/niveau1/'
     choix = sys.argv[2:] or list(BATIMENTS)
     os.makedirs(sortie, exist_ok=True)
@@ -886,6 +906,8 @@ def main():
         erreurs += len(pb)
         print('%-15s %-14s %4d blocs  %s' % (cle, p.taille, len(p.b), ' ; '.join(pb) or 'ok'))
         p.ecrire(os.path.join(sortie, cle + '_1.nbt'))
+        p.ecrire(os.path.join(RESSOURCES, 'data/lemopemodv2/structures/village', cle + '_1.nbt'))
+        icone(p, os.path.join(RESSOURCES, 'assets/lemopemodv2/textures/screens/village', cle + '.png'))
         plans.append((titre, p))
     planche(plans, os.path.join(sortie, 'planche_dehors.png'), 4, 16, [{'az': 38}])
     planche(plans, os.path.join(sortie, 'planche_dedans.png'), 4, 18, [{'az': 38, 'el': 52, 'coupe': 3}])

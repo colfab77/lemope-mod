@@ -25,6 +25,9 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.server.MinecraftServer;
 
+import net.mcreator.lemopemod.village.Modele;
+import net.mcreator.lemopemod.village.Chantier;
+import net.mcreator.lemopemod.village.Batiment;
 import net.mcreator.lemopemod.portail.PortailArcanum;
 
 import java.util.ArrayList;
@@ -61,6 +64,9 @@ public final class Territoires {
 		public String dim = "";
 		public BlockPos pos = BlockPos.ZERO;
 		public int niveau = 1;
+		/** Les batiments poses depuis la vue du dessus, et le stock de materiaux des chantiers (en demi-unites, voir village/Modele). */
+		public final List<Chantier> chantiers = new ArrayList<>();
+		public final int[] stock = new int[Modele.FAMILLES];
 
 		public int rayon() {
 			return RAYONS[Math.max(0, Math.min(RAYONS.length - 1, niveau - 1))];
@@ -88,7 +94,27 @@ public final class Territoires {
 			t.putInt("y", pos.getY());
 			t.putInt("z", pos.getZ());
 			t.putInt("niveau", niveau);
+			ecrireVillage(t);
 			return t;
+		}
+
+		void ecrireVillage(CompoundNBT t) {
+			ListNBT l = new ListNBT();
+			for (Chantier ch : chantiers)
+				l.add(ch.ecrire());
+			t.put("chantiers", l);
+			t.putIntArray("stock", stock);
+		}
+
+		void lireVillage(CompoundNBT t) {
+			ListNBT l = t.getList("chantiers", 10);
+			for (int i = 0; i < l.size(); i++) {
+				Chantier ch = Chantier.lire(l.getCompound(i));
+				if (ch != null)
+					chantiers.add(ch);
+			}
+			int[] st = t.getIntArray("stock");
+			System.arraycopy(st, 0, stock, 0, Math.min(st.length, stock.length));
 		}
 
 		static Cite lire(CompoundNBT t) {
@@ -98,6 +124,7 @@ public final class Territoires {
 			c.dim = t.getString("dim");
 			c.pos = new BlockPos(t.getInt("x"), t.getInt("y"), t.getInt("z"));
 			c.niveau = Math.max(1, t.getInt("niveau"));
+			c.lireVillage(t);
 			return c;
 		}
 	}
@@ -105,6 +132,8 @@ public final class Territoires {
 	public static class Donnees extends WorldSavedData {
 		static final String NOM = "lemope_cites";
 		final List<Cite> cites = new ArrayList<>();
+		/** Le village des cites dont l'hotel de ville a ete casse : il revient si le joueur le repose au meme endroit ou a cote. */
+		CompoundNBT anciens = new CompoundNBT();
 
 		public Donnees() {
 			super(NOM);
@@ -116,6 +145,7 @@ public final class Territoires {
 			ListNBT l = nbt.getList("cites", 10);
 			for (int i = 0; i < l.size(); i++)
 				cites.add(Cite.lire(l.getCompound(i)));
+			anciens = nbt.getCompound("anciens");
 		}
 
 		@Override
@@ -124,12 +154,23 @@ public final class Territoires {
 			for (Cite c : cites)
 				l.add(c.ecrire());
 			nbt.put("cites", l);
+			nbt.put("anciens", anciens);
 			return nbt;
 		}
 	}
 
 	private static Donnees donnees(MinecraftServer s) {
 		return s.getWorld(World.OVERWORLD).getSavedData().getOrCreate(Donnees::new, Donnees.NOM);
+	}
+
+	/** Toutes les cites (pour les chantiers). */
+	public static List<Cite> cites(MinecraftServer s) {
+		return donnees(s).cites;
+	}
+
+	/** A appeler apres avoir change une cite, pour qu'elle soit sauvegardee. */
+	public static void garder(MinecraftServer s) {
+		donnees(s).markDirty();
 	}
 
 	private static String dimDe(World w) {
@@ -193,6 +234,16 @@ public final class Territoires {
 		c.dim = dimDe(w);
 		c.pos = pos.toImmutable();
 		Donnees d = donnees(p.getServer());
+		String cle = c.proprietaire.toString();
+		if (d.anciens.contains(cle)) {
+			CompoundNBT t = d.anciens.getCompound(cle);
+			c.lireVillage(t);
+			// ce qui est hors du nouveau territoire est oublie, et l'hotel de ville ne tient qu'autour du meme bloc
+			c.chantiers.removeIf(ch -> !t.getString("dim").equals(c.dim) || !c.contient(c.dim, ch.coin, 0)
+					|| !c.contient(c.dim, ch.coin.add(ch.largeur() - 1, 0, ch.profondeur() - 1), 0)
+					|| (ch.bat == Batiment.HOTEL_DE_VILLE ? !Chantier.coinHotel(c.pos, ch.tour).equals(ch.coin) : ch.couvre(pos.getX(), pos.getZ())));
+			d.anciens.remove(cle);
+		}
 		d.cites.add(c);
 		d.markDirty();
 		p.sendMessage(new StringTextComponent(TextFormatting.GOLD + "✦ Tu fondes ta cité ! " + TextFormatting.YELLOW + "Âge de la Fondation, territoire de "
@@ -215,6 +266,10 @@ public final class Territoires {
 			return;
 		Donnees d = donnees(w.getServer());
 		d.cites.remove(c);
+		CompoundNBT village = new CompoundNBT();
+		village.putString("dim", c.dim);
+		c.ecrireVillage(village);
+		d.anciens.put(c.proprietaire.toString(), village);
 		d.markDirty();
 		ServerPlayerEntity p = w.getServer().getPlayerList().getPlayerByUUID(c.proprietaire);
 		if (p != null)

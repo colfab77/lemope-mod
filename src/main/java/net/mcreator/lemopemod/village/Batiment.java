@@ -1,0 +1,48 @@
+package net.mcreator.lemopemod.village;
+
+/**
+ * Les batiments du village (niveau 1). Les plans sortent de outils/village/fabriquer.py : meme identifiant, meme taille de terrain.
+ * Nouveau batiment : une ligne a la fin, son plan « id_1.nbt » et sa vignette « id.png » (fabriques par le meme script).
+ */
+public enum Batiment {
+	HOTEL_DE_VILLE("hotel_de_ville", "Hôtel de ville", 25, 25, 0, 1, 1, "Le cœur de la cité. Il se construit autour du bloc déjà posé."),
+	BUILDER("builder", "Maison du builder", 13, 13, 0, 1, 1, "Une fois finie, les chantiers avancent deux fois plus vite."),
+	MAISON_A("maison_a", "Maison, modèle A", 11, 11, 0, 1, 0, "Deux lits pour deux habitants."),
+	MAISON_B("maison_b", "Maison, modèle B", 11, 11, 0, 1, 0, "Deux lits pour deux habitants, autre forme."),
+	ENTREPOT("entrepot", "Entrepôt", 17, 17, 0, 1, 1, "Coffres, tiroirs et garde-manger de la cité."),
+	BUCHERON("bucheron", "Bûcheron", 13, 13, 0, 1, 0, "Le poste du bûcheron."),
+	FERMIER("fermier", "Fermier", 13, 13, 0, 1, 0, "Le poste du fermier."),
+	ELEVEUR("eleveur", "Éleveur", 13, 13, 0, 2, 0, "Le poste de l'éleveur, avec deux stalles."),
+	MINEUR("mineur", "Mineur", 13, 13, 1, 2, 0, "Le poste du mineur, au-dessus de son puits."),
+	PECHEUR("pecheur", "Pêcheur", 11, 17, 3, 2, 0, "Sur pilotis : tourne le ponton vers l'eau."),
+	GARDE("garde", "Tour de garde", 9, 9, 0, 2, 0, "Une tour pour voir loin, avec sa cloche.");
+
+	public final String id, titre, description;
+	/** Taille du terrain (facade au nord), et couche du plan qui remplace l'herbe. */
+	public final int tx, tz, sol;
+	/** Age de la cite qui debloque le batiment (1 = Fondation) ; nombre maximum (0 = autant qu'on veut). */
+	public final int age, max;
+
+	Batiment(String id, String titre, int tx, int tz, int sol, int age, int max, String description) {
+		this.id = id;
+		this.titre = titre;
+		this.tx = tx;
+		this.tz = tz;
+		this.sol = sol;
+		this.age = age;
+		this.max = max;
+		this.description = description;
+	}
+
+	/** Le pecheur est sur pilotis : on ne touche pas au terrain sous lui. */
+	public boolean pilotis() {
+		return this == PECHEUR;
+	}
+
+	public static Batiment de(String id) {
+		for (Batiment b : values())
+			if (b.id.equals(id))
+				return b;
+		return null;
+	}
+}
