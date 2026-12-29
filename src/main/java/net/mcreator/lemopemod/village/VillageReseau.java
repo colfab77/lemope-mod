@@ -1,0 +1,58 @@
+package net.mcreator.lemopemod.village;
+
+import net.minecraftforge.fml.network.NetworkEvent;
+
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.entity.player.ServerPlayerEntity;
+
+import net.mcreator.lemopemod.Lemopemodv2Mod;
+
+import java.util.function.Supplier;
+
+/** Ce que le joueur demande depuis la vue du dessus. La reponse passe par GuildeReseau (type VUE). */
+public final class VillageReseau {
+	public static final String OUVRIR = "ouvrir", FERMER = "fermer", POSER = "poser", RETIRER = "retirer", REPARER = "reparer", DEPOSER = "deposer";
+
+	private VillageReseau() {
+	}
+
+	public static void demander(String quoi, CompoundNBT t) {
+		t.putString("quoi", quoi);
+		Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new Demande(t));
+	}
+
+	public static void ouvrir(BlockPos hotel) {
+		CompoundNBT t = new CompoundNBT();
+		t.putLong("pos", hotel.toLong());
+		demander(OUVRIR, t);
+	}
+
+	public static class Demande {
+		final CompoundNBT t;
+
+		public Demande(CompoundNBT t) {
+			this.t = t;
+		}
+
+		public Demande(PacketBuffer buf) {
+			CompoundNBT d = buf.readCompoundTag();
+			this.t = d == null ? new CompoundNBT() : d;
+		}
+
+		public static void encode(Demande m, PacketBuffer buf) {
+			buf.writeCompoundTag(m.t);
+		}
+
+		public static void handle(Demande m, Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> {
+				ServerPlayerEntity p = c.getSender();
+				if (p != null)
+					Chantiers.demande(p, m.t);
+			});
+			c.setPacketHandled(true);
+		}
+	}
+}

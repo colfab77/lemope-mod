@@ -55,6 +55,14 @@ public final class EssaiVisuel {
 			log("essai visuel de la guilde");
 			return;
 		}
+		if ("village".equals(liste)) {
+			// essai de la vue du dessus et des chantiers du village au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiVillage.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du village");
+			return;
+		}
 		if ("dragons".equals(liste)) {
 			// essai des dragons a pattes et des grands serpents (poses, pouvoirs, monture) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiDragons.class);
