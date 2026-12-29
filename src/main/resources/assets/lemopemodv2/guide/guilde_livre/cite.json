@@ -28,7 +28,7 @@
     },
     {
       "titre": "Tes propres plans",
-      "texte": "« §lCopier une construction§r » : clique sur deux coins opposés autour de ce que tu as bâti, donne un nom, puis enregistre.\nTon plan arrive dans « Mes plans » : le builder peut le refaire où tu veux dans ta cité.\nBois, pierre, verre et laine restent simples. Pour les autres blocs, il faut le bloc exact. Le contenu des coffres n'est pas copié."
+      "texte": "« §lCopier une construction§r » : clique sur deux coins opposés autour, donne un nom, enregistre.\nTon plan arrive dans « Mes plans » : le builder peut le refaire où tu veux dans ta cité.\nBois, pierre, verre et laine restent simples. Pour les autres blocs, il faut le bloc exact. Le contenu des coffres n'est pas copié."
     },
     {
       "titre": "La carte",
