@@ -2986,3 +2986,12 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Bras droit : résumé et conseil chaque matin. Registre : production du jour, de la veille, et soucis.
 - Quand le joueur est loin, la cité produit à moitié de sa vitesse, trois jours au plus.
 - Les habitants tiennent leur outil en main, et leurs longues phrases passent à la ligne.
+
+## Cité : les routes et l'économie
+- Bouton « Routes » de la vue du dessus : terre battue (gratuite), gravier ou pavés, largeur 1, 3 ou 5, avec un coude si besoin et un pont sur l'eau. La route se pose toute seule. L'effacer remet le terrain comme avant et rend la pierre.
+- Les habitants passent par les routes quand elles les arrangent et y marchent 25 à 60 % plus vite. Le joueur en profite aussi, à moitié.
+- Trois rangs : nouveau venu, artisan, notable. Chaque rang a plus de besoins (lit, repas, métier, viande ou poisson, musique, livres) et paie plus d'impôt.
+- Bouton « Cité » : bonheur, rangs, ce qui manque, trésor, impôt (aucun, doux, normal, lourd) et décrets.
+- Décrets : double ration, travail de nuit, portes fermées, et la fête avec ses feux d'artifice. Chacun plaît à certains caractères et en agace d'autres.
+- Le moral change la vitesse de travail et l'impôt payé. Le bras droit conseille aussi sur les besoins et les routes.
+- Essai : `sorts=economie`.

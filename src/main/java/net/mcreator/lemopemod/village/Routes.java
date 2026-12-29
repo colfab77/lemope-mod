@@ -197,6 +197,16 @@ public final class Routes {
 
 	// ---------------------------------------------------------------- marcher
 
+	/** Le bloc de route pose dans cette colonne (on marche juste au-dessus), ou null s'il n'y a pas de route. */
+	public static BlockPos place(Territoires.Cite c, int x, int z) {
+		for (Route r : c.registre.routes) {
+			BlockPos p = r.place(x, z);
+			if (p != null)
+				return p;
+		}
+		return null;
+	}
+
 	/** La route sous les pieds de quelqu'un, ou null. */
 	private static Route sous(Territoires.Cite c, LivingEntity e) {
 		BlockPos p = e.getPosition();

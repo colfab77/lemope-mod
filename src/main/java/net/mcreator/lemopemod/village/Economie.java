@@ -20,7 +20,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.DyeColor;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.monster.IMob;
-import net.minecraft.entity.item.FireworkRocketEntity;
+import net.minecraft.entity.projectile.FireworkRocketEntity;
 import net.minecraft.entity.SpawnReason;
 
 import net.mcreator.lemopemod.village.Habitant.Caractere;
