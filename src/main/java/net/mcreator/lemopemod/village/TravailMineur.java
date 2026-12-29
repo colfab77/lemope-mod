@@ -207,8 +207,8 @@ class TravailMineur extends Travail {
 	}
 
 	@Override
-	boolean occupe() {
-		return false;
+	int charge() {
+		return niveau() >= 2 ? 128 : 64; // la remontee est longue
 	}
 
 	// ---------------------------------------------------------------- casser la roche

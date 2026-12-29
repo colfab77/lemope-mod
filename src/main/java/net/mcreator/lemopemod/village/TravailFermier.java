@@ -3,7 +3,6 @@ package net.mcreator.lemopemod.village;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Direction;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.item.Items;
@@ -15,8 +14,6 @@ import net.minecraft.block.CropsBlock;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
-
-import net.minecraftforge.registries.ForgeRegistries;
 
 import net.mcreator.lemopemod.outils.Cultures;
 import net.mcreator.lemopemod.invocation.GoalFermier;
@@ -209,10 +206,8 @@ class TravailFermier extends Travail {
 			attendre(60);
 			return;
 		}
-		net.minecraft.item.Item i = ForgeRegistries.ITEMS.getValue(new ResourceLocation(z.choix));
-		String nom = i == null ? "" : new ItemStack(i).getDisplayName().getString();
-		Metiers.souci(w, c, h, "Le champ attend des graines : " + nom + ". Mets-en dans l'entrepôt.", z.milieu());
-		e.dire("Il me faut : " + nom, 80);
+		Metiers.souci(w, c, h, "Un champ attend ses graines : mets-en dans l'entrepôt, ou change ce qu'on y sème.", z.milieu());
+		e.dire("Il me manque des graines.", 80);
 		sansGraine = e.ticksExisted + 600;
 		sol = null;
 	}

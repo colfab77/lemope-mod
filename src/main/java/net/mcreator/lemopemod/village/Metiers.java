@@ -7,6 +7,8 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.IFormattableTextComponent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.tileentity.TileEntity;
@@ -53,7 +55,7 @@ public final class Metiers {
 		public final Map<String, Integer> jour = new LinkedHashMap<>(), hier = new LinkedHashMap<>();
 		long numero = -1;
 		/** Heure du monde a la derniere seconde vecue, pour rattraper le temps passe au loin. */
-		long vu = -1;
+		public long vu = -1;
 		public final Map<String, Souci> soucis = new LinkedHashMap<>();
 		/** Ce que quelqu'un a deja choisi de faire : { son numero, jusqu'a quand }. */
 		private final Map<BlockPos, int[]> pris = new HashMap<>();
@@ -306,9 +308,12 @@ public final class Metiers {
 		if (tic % 1200 < 20)
 			r.pris.values().removeIf(x -> x[1] < tic);
 		long heure = w.getGameTime(), jour = (w.getDayTime() + 1000) / 24000;
-		if (r.vu >= 0 && heure - r.vu > 2400)
-			retour(s, w, c, heure - r.vu);
-		r.vu = heure;
+		boolean absent = r.vu >= 0 && heure - r.vu > 2400;
+		if (!absent || reserves(c).stream().allMatch(ch -> Terrain.charge(w, ch))) { // les coffres se chargent parfois un peu apres l'hotel de ville
+			if (absent)
+				retour(s, w, c, heure - r.vu);
+			r.vu = heure;
+		}
 		if (r.numero < 0 || jour < r.numero)
 			r.numero = jour;
 		else if (jour > r.numero) {
@@ -355,20 +360,25 @@ public final class Metiers {
 				gagne.put(x.getKey(), n - reste);
 		}
 		if (!gagne.isEmpty())
-			parler(s, c, "Pendant ton absence, la cité a continué : " + liste(gagne, 5) + ".");
+			parler(s, c, texte("Pendant ton absence, la cité a continué : ").append(liste(gagne, 5)).appendString("."));
 	}
 
 	private static void matin(MinecraftServer s, Territoires.Cite c) {
 		if (c.habitants.isEmpty())
 			return;
-		parler(s, c, (c.registre.hier.isEmpty() ? "Hier, rien n'a été produit." : "Hier : " + liste(c.registre.hier, 5) + ".") + TextFormatting.GOLD + " Mon conseil : " + TextFormatting.WHITE + c.registre.conseil);
+		parler(s, c, (c.registre.hier.isEmpty() ? texte("Hier, rien n'a été produit.") : texte("Hier : ").append(liste(c.registre.hier, 5)).appendString("."))
+				.appendString(TextFormatting.GOLD + " Mon conseil : " + TextFormatting.WHITE + c.registre.conseil));
 	}
 
-	private static void parler(MinecraftServer s, Territoires.Cite c, String texte) {
+	private static IFormattableTextComponent texte(String t) {
+		return new StringTextComponent(t);
+	}
+
+	private static void parler(MinecraftServer s, Territoires.Cite c, ITextComponent m) {
 		ServerPlayerEntity p = s.getPlayerList().getPlayerByUUID(c.proprietaire);
 		Habitant b = brasDroit(c);
 		if (p != null)
-			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + (b == null ? "" : b.nom + ", ") + "ton bras droit : " + TextFormatting.WHITE + texte), p.getUniqueID());
+			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + (b == null ? "" : b.nom + ", ") + "ton bras droit : " + TextFormatting.WHITE).append(m), p.getUniqueID());
 	}
 
 	/** Celui qui est la depuis le plus longtemps. */
@@ -380,17 +390,17 @@ public final class Metiers {
 		return b;
 	}
 
-	/** « 34 Bûche de chêne, 12 Blé... », les plus nombreux d'abord. */
-	static String liste(Map<String, Integer> m, int max) {
-		StringBuilder t = new StringBuilder();
+	/** « 34 Bûche de chêne, 12 Blé... », les plus nombreux d'abord, dans la langue du joueur. */
+	private static ITextComponent liste(Map<String, Integer> m, int max) {
+		IFormattableTextComponent t = texte("");
 		List<Map.Entry<String, Integer>> l = new ArrayList<>(m.entrySet());
 		l.sort((a, b) -> b.getValue() - a.getValue());
 		for (int i = 0; i < l.size() && i < max; i++) {
 			Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(l.get(i).getKey()));
 			if (it != null)
-				t.append(t.length() == 0 ? "" : ", ").append(l.get(i).getValue()).append(" ").append(new ItemStack(it).getDisplayName().getString());
+				t.appendString((i == 0 ? "" : ", ") + l.get(i).getValue() + " ").append(new ItemStack(it).getDisplayName());
 		}
-		return t + (l.size() > max ? "..." : "");
+		return l.size() > max ? t.appendString("...") : t;
 	}
 
 	// ---------------------------------------------------------------- le conseil du bras droit

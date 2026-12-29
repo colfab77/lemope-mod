@@ -2975,3 +2975,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Œuf « Aubain (pour regarder) », onglet Aventure : clic droit pour changer de geste, accroupi pour changer de visage. Il disparaît quand on quitte le monde.
 - Fiche dans le bestiaire.
 - Code : `village/Apparence.java`, `village/client/HabitantRendu.java` ; modèles : `outils/aubains/fabriquer.py` ; essai : `sorts=aubains`.
+
+## Cité : les premiers métiers
+- Huit métiers : fermier, bûcheron, builder, pêche, mine, entrepôt, élevage et garde. Chaque poste fini embauche tout seul ; le joueur peut choisir qui fait quoi dans la liste des habitants.
+- Fermier : cultive les champs tracés dans la vue du dessus (9 blocs de côté, 15 au niveau 2) et fait du pain tant que la cité en manque.
+- Élevage : clôture les enclos tracés, ramène ou achète des bêtes, les nourrit, les tond et garde le troupeau à la bonne taille. Moutons verdoyants et Abominotouffes compris (jamais abattus).
+- Bûcheron : coupe les arbres sauvages du territoire et replante. Mine : une vraie mine avec puits, galeries et torches, qui rebouche l'eau, la lave et les grottes.
+- Builder : prend les matériaux dans l'entrepôt, les porte au chantier et accélère les travaux. Entrepôt : quelqu'un rapporte la production de tous les postes.
+- Garde : fait sa ronde et chasse les monstres, de jour comme de nuit.
+- Bras droit : résumé et conseil chaque matin. Registre : production du jour, de la veille, et soucis.
+- Quand le joueur est loin, la cité produit à moitié de sa vitesse, trois jours au plus.
+- Les habitants tiennent leur outil en main, et leurs longues phrases passent à la ligne.

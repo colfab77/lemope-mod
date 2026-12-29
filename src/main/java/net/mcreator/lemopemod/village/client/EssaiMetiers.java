@@ -295,7 +295,9 @@ public final class EssaiMetiers {
 		photo(5015, "m28_garde");
 		cite(5500, (w, c) -> EssaiVisuel.log("monstres restants : " + w.getEntitiesWithinAABB(net.minecraft.entity.monster.MonsterEntity.class, new AxisAlignedBB(-46, 58, -46, 46, 80, 46)).size()));
 		travail(5505, "fin de nuit");
-		cmds(5510, "time set 23500");
+		cite(5508, (w, c) -> c.registre.vu -= 48000); // comme si le joueur revenait apres deux jours
+		photo(5550, "m32_retour");
+		cmds(5560, "time set 23500");
 		travail(6200, "lendemain");
 		cmds(6205, "tp @a -30 66 -16 160 35");
 		photo(6230, "m29_champ");
