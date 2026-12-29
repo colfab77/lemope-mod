@@ -269,6 +269,15 @@ public final class EssaiMetiers {
 		}
 		cmds(1955, "effect give @a minecraft:night_vision 999 0 true");
 		travail(2600, "2600");
+		cite(2700, (w, c) -> {
+			for (Zone z : c.registre.zones) // les cultures murissent d'un coup, pour voir une recolte
+				for (int x = z.x0; x <= z.x1; x++)
+					for (int k = z.z0; k <= z.z1; k++) {
+						net.minecraft.block.BlockState s = w.getBlockState(new BlockPos(x, z.y + 1, k));
+						if (s.getBlock() instanceof net.minecraft.block.CropsBlock)
+							w.setBlockState(new BlockPos(x, z.y + 1, k), ((net.minecraft.block.CropsBlock) s.getBlock()).withAge(((net.minecraft.block.CropsBlock) s.getBlock()).getMaxAge()));
+					}
+		});
 		travail(4290, "4290");
 		suivre(3005, Batiment.MINEUR);
 		photo(3025, "m20_mineur");

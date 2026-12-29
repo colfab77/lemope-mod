@@ -309,7 +309,8 @@ public final class Metiers {
 			r.pris.values().removeIf(x -> x[1] < tic);
 		long heure = w.getGameTime(), jour = (w.getDayTime() + 1000) / 24000;
 		boolean absent = r.vu >= 0 && heure - r.vu > 2400;
-		if (!absent || reserves(c).stream().allMatch(ch -> Terrain.charge(w, ch))) { // les coffres se chargent parfois un peu apres l'hotel de ville
+		Chantier e = absent ? Habitants.trouver(c, Batiment.ENTREPOT) : null;
+		if (!absent || (e != null ? Terrain.charge(w, e) : reserves(c).stream().anyMatch(ch -> Terrain.charge(w, ch)))) { // les coffres se chargent parfois un peu apres l'hotel de ville
 			if (absent)
 				retour(s, w, c, heure - r.vu);
 			r.vu = heure;
