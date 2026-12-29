@@ -296,7 +296,9 @@ public final class EssaiMetiers {
 		vue(4570, v -> v.voirRegistre(true));
 		photo(4595, "m26_registre");
 		a(4600, () -> Minecraft.getInstance().displayGuiScreen(null));
-		cmds(4605, "time set 14500");
+		cmds(4605, "time set 10600"); // le soir : chacun range ce qu'il porte
+		travail(4880, "soir");
+		cmds(4885, "time set 14500");
 		cmds(4900, "summon minecraft:zombie 6 60 10 {PersistenceRequired:1b}", "summon minecraft:creeper -6 60 12 {PersistenceRequired:1b}");
 		photo(4960, "m27_nuit");
 		suivre(5005, Batiment.GARDE);
