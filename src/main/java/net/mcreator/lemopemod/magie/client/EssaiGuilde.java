@@ -113,7 +113,7 @@ public final class EssaiGuilde {
 				if (casse != null)
 					p.interactionManager.tryHarvestBlock(casse);
 				int objets = 0;
-				for (ItemEntity i : w.getEntitiesWithinAABB(ItemEntity.class, new AxisAlignedBB(b).grow(4))) {
+				for (ItemEntity i : w.getEntitiesWithinAABB(ItemEntity.class, new AxisAlignedBB(b).grow(4), ItemEntity::isAlive)) {
 					objets += i.getItem().getCount();
 					i.remove();
 				}

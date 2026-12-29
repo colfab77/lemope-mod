@@ -315,9 +315,10 @@ def panneau():
         boite(u - 0.5, 0, 11, u + 3.5, 2, 16, 'pierre')
     boite(4, 2.5, 13, 28, 4, 14.5, 'cadre')
     boite(4, 5.5, 14, 28, 24.5, 15.5, 'planches')
-    boite(6.5, 24.5, 14, 25.5, 26, 15.5, 'planches')
-    boite(10, 26, 14, 22, 27.5, 15.5, 'planches')
-    boite(13, 27.5, 14, 19, 29, 15.5, 'planches')
+    boite(4, 24.5, 14, 28, 26, 15.5, 'planches')
+    boite(6.5, 26, 14, 25.5, 27.5, 15.5, 'planches')
+    boite(10, 27.5, 14, 22, 29, 15.5, 'planches')
+    boite(13.5, 29, 14, 18.5, 30.5, 15.5, 'planches')
     # liege et son cadre
     boite(4, 8, 13, 28, 22, 14, 'liege', sans=('south',))
     boite(3.5, 6.5, 12, 28.5, 8, 14.5, 'cadre')
@@ -435,7 +436,7 @@ def ecrire_tout():
     json_ecrit(A + 'models/item/tableau_quetes.json', {
         'parent': 'block/block', 'textures': textures, 'elements': [element(p, 0, 0, 0.5, 12) for p in PIECES],
         'display': {
-            'gui': {'rotation': [12, 205, 0], 'translation': [0, 0, 0], 'scale': [0.95, 0.95, 0.95]},
+            'gui': {'rotation': [5, 188, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
             'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.5, 0.5, 0.5]},
             'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, -2], 'scale': [1, 1, 1]},
             'thirdperson_righthand': {'rotation': [75, 225, 0], 'translation': [0, 2.5, 0], 'scale': [0.5, 0.5, 0.5]},
