@@ -3005,3 +3005,11 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Pour l'instant ils vivent et travaillent comme les Aubains : leurs bâtiments et leurs rôles viendront ensuite. L'œuf « Aubain (pour regarder) » les montre aussi.
 - Un habitant pose son outil décoratif quand il tient un objet, et mange de la main droite.
 - Code : `village/Apparence.java` ; modèles et animations : `outils/peuples_cite/fabriquer.py`.
+
+## Cité : la Tour-lanterne des Veilleurs
+- Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un phare avec un feu dans une chambre vitrée. Seul un Veilleur peut y travailler ; dès qu'elle est finie, le prochain arrivant en est un.
+- Le Veilleur pose des réverbères devant les bâtiments et le long des chemins (une bûche et un charbon chacun), les allume le soir, fait sa ronde la nuit et les éteint à l'aube. 12 réverbères au niveau 1, 30 au niveau 2.
+- Un réverbère retiré par le joueur n'est pas remis au même endroit. Ceux que le joueur pose dans sa cité sont allumés aussi.
+- Tant qu'un Veilleur garde la tour, aucun monstre n'apparaît tout seul sur le territoire. Au niveau 2, ceux qui entrent la nuit brillent et la cloche prévient le propriétaire.
+- Nouveau bloc « Réverbère » (clic droit : allumer ou éteindre), fabricable.
+- Code : `village/TourLanterne.java`, `TravailVeilleur.java`, `Reverberes.java`, `Reverbere.java` ; plans : `outils/village/tour_lanterne.py` ; essai : `sorts=tour`.

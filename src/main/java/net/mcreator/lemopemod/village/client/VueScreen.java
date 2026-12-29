@@ -631,7 +631,7 @@ public class VueScreen extends Screen {
 		l.add(0);
 		l.add(-1);
 		for (Chantier c : chantiers)
-			if (Metier.places(c) > 0)
+			if (Metier.places(c) > 0 && Metier.peut(c.bat, g.getString("peuple")))
 				l.add(c.id);
 		int i = Math.max(0, l.indexOf(g.getInt("voulu")));
 		CompoundNBT t = new CompoundNBT();

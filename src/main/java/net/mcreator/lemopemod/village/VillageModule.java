@@ -26,6 +26,8 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 		return t;
 	}
 
+	public static net.minecraft.block.Block reverbere;
+
 	public VillageModule(Lemopemodv2ModElements instance) {
 		super(instance, 9760);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new Attributs());
@@ -33,6 +35,8 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 
 	@Override
 	public void initElements() {
+		elements.blocks.add(() -> reverbere = new Reverbere());
+		elements.items.add(() -> new Reverbere.Objet(reverbere));
 		elements.entities.add(() -> habitant);
 		// un oeuf pour regarder les Aubains en creatif (voir HabitantEntity, « en vitrine »)
 		elements.items.add(() -> new SpawnEggItem(habitant, 0x2E5A3C, 0xE0A83C, new Item.Properties().group(Onglets.AVENTURE)).setRegistryName("habitant_spawn_egg"));

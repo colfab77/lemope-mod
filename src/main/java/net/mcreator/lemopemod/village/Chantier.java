@@ -44,6 +44,8 @@ public class Chantier {
 	transient int aide, aides;
 	/** Deja prevenu que les materiaux manquent (pas garde dans la sauvegarde). */
 	transient boolean averti;
+	/** Tour-lanterne : l'heure du monde a la derniere alerte. */
+	transient long alerte;
 
 	public Chantier(Batiment bat, BlockPos coin, int tour) {
 		this.bat = bat;

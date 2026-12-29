@@ -347,6 +347,8 @@ public final class Modele {
 			c[BOIS] = 1;
 		else if (n.equals("stonecutter") || n.equals("grindstone") || n.equals("rail") || n.equals("cauldron") || n.equals("bell"))
 			c[PIERRE] = 6;
+		else if (n.equals("reverbere"))
+			c[PIERRE] = 8;
 		else if (n.contains("torch") || n.equals("lantern") || n.equals("chain"))
 			c[PIERRE] = 1;
 		return c; // la terre, le foin : le builder s'en charge

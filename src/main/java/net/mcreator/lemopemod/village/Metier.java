@@ -4,6 +4,7 @@ import net.mcreator.lemopemod.village.Habitant.Caractere;
 
 /** Les metiers des habitants : un par batiment de travail. L'ordre est celui dans lequel la cite embauche. */
 public enum Metier {
+	VEILLEUR("Veilleur", Batiment.TOUR_LANTERNE, null, Caractere.COUCHE_TARD, Caractere.REVEUR), //
 	FERMIER("Fermier", Batiment.FERMIER, Apparence.FERMIER, Caractere.LEVE_TOT, Caractere.GOURMAND), //
 	BUCHERON("Bûcheron", Batiment.BUCHERON, null, Caractere.CURIEUX, Caractere.REVEUR), //
 	BUILDER("Builder", Batiment.BUILDER, Apparence.BATISSEUR, Caractere.BATISSEUR, Caractere.BATISSEUR), //
@@ -39,6 +40,17 @@ public enum Metier {
 		return de(ch.bat) == null || !ch.sert() ? 0 : Math.min(2, ch.niveauUtile());
 	}
 
+	/** Seul un Veilleur peut garder la Tour-lanterne. */
+	boolean peut(String peuple) {
+		return this != VEILLEUR || TourLanterne.PEUPLE.equals(peuple);
+	}
+
+	/** Peut-il travailler dans ce batiment ? */
+	public static boolean peut(Batiment b, String peuple) {
+		Metier m = de(b);
+		return m != null && m.peut(peuple);
+	}
+
 	/** Ce metier lui plait-il ? Plus c'est haut, plus on le lui propose en premier. */
 	int gout(Habitant h) {
 		return (visage != null && h.peuple.isEmpty() && Apparence.de(h.visage) == visage ? 4 : 0) + (h.caractere == aime ? 2 : 0) + (h.caractere == aimeAussi ? 1 : 0)
@@ -47,6 +59,8 @@ public enum Metier {
 
 	Travail travail(HabitantEntity e, Habitant h, net.mcreator.lemopemod.guilde.Territoires.Cite c, Chantier ch) {
 		switch (this) {
+			case VEILLEUR :
+				return new TravailVeilleur(e, h, c, ch);
 			case FERMIER :
 				return new TravailFermier(e, h, c, ch);
 			case BUCHERON :

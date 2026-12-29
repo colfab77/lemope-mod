@@ -500,6 +500,7 @@ public final class Chantiers {
 			x.putByte("moral", (byte) h.moral);
 			x.putBoolean("lit", h.maison != 0);
 			x.putInt("poste", h.poste);
+			x.putString("peuple", h.peuple);
 			x.putInt("voulu", h.voulu);
 			x.putByte("rang", (byte) h.rang);
 			x.putInt("manques", h.manques);
