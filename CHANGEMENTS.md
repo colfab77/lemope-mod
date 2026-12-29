@@ -3006,12 +3006,11 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Un habitant pose son outil décoratif quand il tient un objet, et mange de la main droite.
 - Code : `village/Apparence.java` ; modèles et animations : `outils/peuples_cite/fabriquer.py`.
 
-<<<<<<< HEAD
-### Bâtiments de la cité : niveaux 3, 4 et 5
+## Bâtiments de la cité : niveaux 3, 4 et 5
 - Les 11 bâtiments montent maintenant jusqu'au niveau 5, meublés et éclairés. Le niveau 3 demande l'âge du Bourg, le 4 la Ville, le 5 le Royaume.
 - Maisons : 5, 6 puis 8 lits. Postes : 2, 3 puis 4 personnes, qui travaillent 20, 40 puis 60 % plus vite. Champs et enclos jusqu'à 24 de côté, troupeaux jusqu'à 26, 36 coffres à l'entrepôt.
 - Les pierres taillées, l'enduit et les vitres de ces niveaux se paient en pierre et en verre ; les blocs d'or des toits demandent de vrais blocs d'or.
-=======
+
 ## Cité : la Tour-lanterne des Veilleurs
 - Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un phare avec un feu dans une chambre vitrée. Seul un Veilleur peut y travailler ; dès qu'elle est finie, le prochain arrivant en est un.
 - Le Veilleur pose des réverbères devant les bâtiments et le long des chemins (une bûche et un charbon chacun), les allume le soir, fait sa ronde la nuit et les éteint à l'aube. 12 réverbères au niveau 1, 30 au niveau 2.
@@ -3019,4 +3018,3 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Tant qu'un Veilleur garde la tour, aucun monstre n'apparaît tout seul sur le territoire. Au niveau 2, ceux qui entrent la nuit brillent et la cloche prévient le propriétaire.
 - Nouveau bloc « Réverbère » (clic droit : allumer ou éteindre), fabricable.
 - Code : `village/TourLanterne.java`, `TravailVeilleur.java`, `Reverberes.java`, `Reverbere.java` ; plans : `outils/village/tour_lanterne.py` ; essai : `sorts=tour`.
->>>>>>> origin/main
