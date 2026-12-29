@@ -112,6 +112,14 @@ public final class EssaiVisuel {
 			log("essai visuel de la caravane");
 			return;
 		}
+		if ("raids".equals(liste)) {
+			// les murs et les raids des gobelins
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRaids.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des raids");
+			return;
+		}
 		if ("aventures".equals(liste)) {
 			// la taverne et la maison de guilde
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiAventures.class);

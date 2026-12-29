@@ -91,7 +91,7 @@
     },
     {
       "titre": "Les routes",
-      "texte": "Vue du dessus, bouton « §lRoutes§r » : choisis le sol et la largeur, clique au début, puis à la fin. La route fait un coude toute seule, et un pont sur l'eau.\nTerre battue : gratuite. Gravier et pavés : de la pierre, mais on y marche encore plus vite. Tes habitants passent par les routes, et toi aussi tu y vas plus vite."
+      "texte": "Vue du dessus, bouton « §lRoutes, murs§r » : choisis le sol et la largeur, clique au début, puis à la fin. La route fait un coude toute seule, et un pont sur l'eau.\nTerre battue : gratuite. Gravier et pavés : de la pierre, mais on y marche encore plus vite. Tes habitants passent par les routes, et toi aussi tu y vas plus vite."
     },
     {
       "titre": "Les rangs",
@@ -120,6 +120,18 @@
     {
       "titre": "Les missions",
       "texte": "De nouvelles missions arrivent chaque matin, du rang F au rang S. Choisis une équipe de 1 à 4 : les chances s'affichent.\nUn bouclier et un soin ensemble, le bon caractère ou la bonne arme aident.\nRéussir donne des pièces, du butin et de la réputation, qui ouvre les rangs suivants. Un échec blesse. À partir du rang D, il peut tuer."
+    },
+    {
+      "titre": "Les raids",
+      "texte": "Quand ta cité compte cinq habitants et une tour de garde, les gobelins de la §lMain Rouge§r viennent un soir sur cinq à sept, si tu es là.\nIls ne cassent rien : ils volent l'entrepôt et le trésor, puis s'enfuient. En tuer un rend son butin.\nAvec un Veilleur, tu es prévenu dès le matin."
+    },
+    {
+      "titre": "Défendre la cité",
+      "texte": "Les gardes et les aventuriers se battent, la tour de garde tire, les autres se cachent.\nBouton « §lDéfense§r » : la force de la bande, tes défenseurs, et l'§lexercice d'attaque§r, sans aucune perte. « Raids : non » les arrête.\nUne victoire rapporte une prime et rend heureux."
+    },
+    {
+      "titre": "Les murs",
+      "texte": "À partir du Bourg : « §lDéfense§r », puis « Tracer un mur ». §lPalissade§r en bois ou §lrempart§r en pierre, un clic à chaque bout.\nUne porte s'ouvre là où passe une route, sinon au milieu. Elle se ferme pendant l'attaque.\nLes gobelins peuvent l'enfoncer. Tout est réparé après."
     },
     {
       "titre": "Tes propres plans",

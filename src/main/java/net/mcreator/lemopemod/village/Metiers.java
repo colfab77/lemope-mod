@@ -76,6 +76,13 @@ public final class Metiers {
 		public final Laboratoire laboratoire = new Laboratoire();
 		/** La taverne et la maison de guilde. */
 		public final Aventures aventures = new Aventures();
+		/** Les gobelins qui viennent piller la cite. */
+		public final Raids raids = new Raids();
+
+		/** Pour les essais : les murs montent tout de suite. */
+		public void finirMurs(ServerWorld w, Territoires.Cite c) {
+			Routes.seconde(w, c);
+		}
 
 		public void ecrire(CompoundNBT t) {
 			ListNBT l = new ListNBT();
@@ -100,6 +107,7 @@ public final class Metiers {
 			bibliotheque.ecrire(t);
 			laboratoire.ecrire(t);
 			aventures.ecrire(t);
+			raids.ecrire(t);
 		}
 
 		public void lire(CompoundNBT t) {
@@ -132,6 +140,7 @@ public final class Metiers {
 			bibliotheque.lire(t);
 			laboratoire.lire(t);
 			aventures.lire(t);
+			raids.lire(t);
 		}
 
 		private static CompoundNBT compte(Map<String, Integer> m) {
@@ -536,6 +545,7 @@ public final class Metiers {
 			o.add(x.ecrire());
 		t.put("routes", o);
 		Economie.resume(t, c);
+		r.raids.resume(t, c);
 		for (Souci x : r.soucis.values()) {
 			CompoundNBT y = new CompoundNBT();
 			y.putString("texte", x.texte);
