@@ -171,7 +171,7 @@ public final class EssaiTour {
 		etat(1000, "sans charbon");
 		cite(1005, (w, c) -> {
 			Chantier e = trouver(c, Batiment.TOUR_LANTERNE);
-			for (TileEntity te : w.getChunk(e.coin).getTileEntityMap().values())
+			for (TileEntity te : new java.util.ArrayList<>(w.loadedTileEntityList))
 				if (te instanceof ChestTileEntity && e.couvre(te.getPos().getX(), te.getPos().getZ())) {
 					((ChestTileEntity) te).setInventorySlotContents(0, new ItemStack(Items.OAK_LOG, 64));
 					((ChestTileEntity) te).setInventorySlotContents(1, new ItemStack(Items.CHARCOAL, 64));

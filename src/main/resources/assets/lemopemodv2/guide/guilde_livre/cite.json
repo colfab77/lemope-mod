@@ -44,7 +44,7 @@
     },
     {
       "titre": "La Tour-lanterne",
-      "texte": "Seul un §lVeilleur§r peut la garder : il en arrive un dès qu'un lit est libre.\nIl pose des réverbères (une bûche et un charbon chacun), les allume le soir et les éteint à l'aube. Il dort le jour.\nTant qu'il est là, aucun monstre n'apparaît dans la cité. Au niveau 2, il t'alerte s'il en entre un.",
+      "texte": "Seul un §lVeilleur§r peut la garder : il en arrive un si un lit est libre.\nIl pose des réverbères (une bûche et un charbon), les allume le soir, les éteint à l'aube et dort le jour.\nTant qu'il est là, aucun monstre n'apparaît dans la cité. Au niveau 2, il t'alerte si l'un d'eux entre.",
       "objets": [
         "reverbere"
       ]
