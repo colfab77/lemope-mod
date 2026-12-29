@@ -190,25 +190,28 @@ public final class EssaiCaravane {
 		photo(540, "c06_cour");
 		etat(900, "avant le matin");
 		cmds(905, "time set 24500");
-		for (int i = 0; i < 9; i++) {
+		for (int i = 0; i < 6; i++) {
 			suivre(1100 + i * 180);
 			photo(1112 + i * 180, "c1" + i + "_depart");
-			etat(1115 + i * 180, "depart " + i);
 		}
+		etat(1700, "depart");
 		cmds(3300, "time set 36000");
 		etat(3400, "midi, il est loin");
 		cmds(3405, "time set 49500");
-		for (int i = 0; i < 8; i++) {
+		for (int i = 0; i < 4; i++) {
 			suivre(3460 + i * 120);
 			photo(3472 + i * 120, "c2" + i + "_retour");
-			etat(3475 + i * 120, "retour " + i);
 		}
+		etat(4450, "retour livre");
 		cite(4500, (w, c) -> {
 			for (Chantier ch : c.chantiers)
 				if (ch.bat == Batiment.COMPTOIR)
 					VillageReseau.demander(VillageReseau.AMELIORER, numero(ch.id));
 		});
-		cmds(4530, "execute as @a run guilde batir");
+		a(4522, () -> VillageReseau.ouvrir(HOTEL));
+		poser(4527, Batiment.MAISON_A, -20, -26, 1);
+		cmds(4535, "execute as @a run guilde batir");
+		vue(4545, v -> v.closeScreen());
 		for (int i = 0; i < 4; i++)
 			cite(4560 + i * 21, (w, c) -> c.prochain = 0);
 		cmds(4650, "time set 56000", "tp @a 24 69 8 38 20");
@@ -221,6 +224,24 @@ public final class EssaiCaravane {
 		cmds(4740, "tp @a 6 63 14 0 10");
 		etat(5400, "niveau 2, a deux");
 		photo(5405, "c33_deux");
+		cite(5410, (w, c) -> {
+			Chantier e = trouver(c, Batiment.ENTREPOT);
+			for (TileEntity te : new java.util.ArrayList<>(w.loadedTileEntityList))
+				if (te instanceof ChestTileEntity && e.couvre(te.getPos().getX(), te.getPos().getZ())) {
+					for (int i = 0; i < 12; i++)
+						((ChestTileEntity) te).setInventorySlotContents(12 + i, new ItemStack(Items.OAK_LOG, 64));
+					return;
+				}
+		});
+		a(5415, () -> CaravaneScreen.demander("vers", 1));
+		cmds(5420, "time set 72500");
+		etat(6200, "a deux, chargement");
+		etat(7600, "a deux, parti");
+		cmds(7605, "tp @a 6 62.5 13 0 5");
+		photo(7630, "c40_second");
+		cmds(7635, "time set 97500");
+		etat(7700, "a deux, revient");
+		etat(8900, "a deux, livre");
 	}
 
 	private static CompoundNBT numero(int id) {
@@ -240,7 +261,7 @@ public final class EssaiCaravane {
 		Runnable r = PLAN.get(tic);
 		if (r != null)
 			r.run();
-		if (tic == 5450) {
+		if (tic == 8950) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

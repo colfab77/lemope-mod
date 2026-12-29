@@ -27,7 +27,7 @@ import java.util.List;
 /** La fenetre du Comptoir caravanier : ce que le joueur accepte de vendre, ou va la caravane, et la monnaie. */
 @OnlyIn(Dist.CLIENT)
 public class CaravaneScreen extends Screen {
-	private static final int W = 316, H = 218, LIGNE = 16, HAUT = 42;
+	private static final int W = 330, H = 186, LIGNE = 14, HAUT = 36, VERS = HAUT + 8 * LIGNE + 4;
 	private static final Theme T = Theme.GUILDE;
 	/** Ouverte depuis la vue du dessus : on y retourne en fermant. */
 	private static boolean depuisVue;
@@ -87,11 +87,11 @@ public class CaravaneScreen extends Screen {
 		int[] garde = d.getIntArray("garde");
 		for (Caravane.Famille f : Caravane.Famille.values()) {
 			int n = f.ordinal(), g = n < garde.length ? garde[n] : -1;
-			addButton(new LemopeButton(x + W - 84, y + HAUT + n * LIGNE, 72, 14, reglage(g), g < 0 ? LemopeButton.Style.SECONDAIRE : LemopeButton.Style.PRINCIPAL, T, b -> demander("garde", n)));
+			addButton(new LemopeButton(x + W - 78, y + HAUT + n * LIGNE, 66, 13, reglage(g), g < 0 ? LemopeButton.Style.SECONDAIRE : LemopeButton.Style.PRINCIPAL, T, b -> demander("garde", n)));
 		}
 		int l = (W - 24) / 3;
 		for (Caravane.Destination k : Caravane.Destination.values())
-			addButton(new LemopeButton(x + 12 + k.ordinal() * l, y + HAUT + 133, l - 3, 14, k.titre, k == vers() ? LemopeButton.Style.OR : LemopeButton.Style.SECONDAIRE, T, b -> demander("vers", k.ordinal())));
+			addButton(new LemopeButton(x + 12 + k.ordinal() * l, y + VERS, l - 3, 14, k.titre, k == vers() ? LemopeButton.Style.OR : LemopeButton.Style.SECONDAIRE, T, b -> demander("vers", k.ordinal())));
 		LemopeButton c = new LemopeButton(x + W / 2 - 122, y + H + 4, 120, 16, "Changer mes pièces", LemopeButton.Style.SECONDAIRE, T, b -> demander("changer", 0));
 		c.active = d.getInt("bourse") > 0;
 		addButton(c);
@@ -108,10 +108,10 @@ public class CaravaneScreen extends Screen {
 		Decor.cadre(ms, x, y, W, H, T);
 		Decor.titre(ms, font, x + W / 2, y, "Comptoir caravanier", T);
 		int x0 = x + 14;
-		LemopeUI.small(ms, font, LemopeUI.couper(font, d.getString("etat"), (W - 28) * 4 / 3), x0, y + 17, Theme.OR_CLAIR);
-		LemopeUI.small(ms, font, "Entrepôt", x + 128, y + HAUT - 11, T.muted);
-		LemopeUI.small(ms, font, "Prix pour 64", x + 172, y + HAUT - 11, T.muted);
-		LemopeUI.small(ms, font, "Réserve", x + W - 62, y + HAUT - 11, T.muted);
+		LemopeUI.small(ms, font, LemopeUI.couper(font, d.getString("etat"), (W - 28) * 4 / 3), x0, y + 15, Theme.OR_CLAIR);
+		LemopeUI.small(ms, font, "Entrepôt", x + 126, y + HAUT - 11, T.muted);
+		LemopeUI.small(ms, font, "Prix pour 64", x + 194, y + HAUT - 11, T.muted);
+		LemopeUI.small(ms, font, "Réserve", x + W - 59, y + HAUT - 11, T.muted);
 		int[] stock = d.getIntArray("stock"), trop = d.getIntArray("trop"), prix = d.getIntArray("prix"), garde = d.getIntArray("garde");
 		Caravane.Famille[] l = Caravane.Famille.values();
 		int part = 0;
@@ -121,29 +121,30 @@ public class CaravaneScreen extends Screen {
 			if ((n & 1) == 0)
 				LemopeUI.rect(ms, x + 10, yy - 1, W - 20, LIGNE, 0x18FFFFFF);
 			ms.push();
-			itemRenderer.renderItemAndEffectIntoGUI(objet(f.icone), x0, yy - 1);
+			itemRenderer.renderItemAndEffectIntoGUI(objet(f.icone), x0, yy - 2);
 			ms.pop();
-			font.drawString(ms, f.titre, x0 + 20, yy + 3, garde[n] < 0 ? T.muted : T.text);
-			LemopeUI.small(ms, font, "" + stock[n] + (trop[n] > 0 ? " (part " + trop[n] + ")" : ""), x + 128, yy + 4, trop[n] > 0 ? 0xFF70D080 : T.muted);
-			LemopeUI.small(ms, font, (p % 10 == 0 ? "" + p / 10 : p / 10 + "," + p % 10) + " cuivre" + (vers().aime(f) ? " ▲" : ""), x + 180, yy + 4, vers().aime(f) ? Theme.OR_CLAIR : T.text);
+			font.drawString(ms, f.titre, x0 + 20, yy + 2, garde[n] < 0 ? T.muted : T.text);
+			LemopeUI.small(ms, font, "" + stock[n] + (trop[n] > 0 ? " (part " + trop[n] + ")" : ""), x + 126, yy + 3, trop[n] > 0 ? 0xFF70D080 : T.muted);
+			LemopeUI.small(ms, font, (p % 10 == 0 ? "" + p / 10 : p / 10 + "," + p % 10) + " cuivre" + (vers().aime(f) ? " ▲" : ""), x + 196, yy + 3, vers().aime(f) ? Theme.OR_CLAIR : T.text);
 		}
-		int yb = y + HAUT + 151;
+		int yb = y + VERS + 17;
 		String m = d.getString("message");
 		if (m.isEmpty())
 			m = !d.getBoolean("entrepot") ? "Il faut un entrepôt : c'est là que le Fennec prend ce qu'il vend."
+					: part == 0 && java.util.Arrays.stream(garde).anyMatch(g -> g >= 0) ? "Rien en trop pour l'instant : elle attend d'avoir de quoi partir."
 					: part == 0 ? "Clique sur une réserve : ce qui dépasse part au matin, " + d.getInt("charge") + " piles au plus." : "Elle emporte " + d.getInt("charge") + " piles au plus, et part le matin. Vendre beaucoup fait baisser le prix.";
 		LemopeUI.small(ms, font, m, x0, yb, T.text);
 		String dernier = d.getString("dernier");
-		LemopeUI.small(ms, font, LemopeUI.couper(font, dernier.isEmpty() ? "Trésor : " + Territoires.montant(d.getInt("tresor")) : "Dernier voyage, " + dernier, (W - 28) * 4 / 3), x0, yb + 10, T.muted);
+		LemopeUI.small(ms, font, LemopeUI.couper(font, dernier.isEmpty() ? "Trésor : " + Territoires.montant(d.getInt("tresor")) : "Dernier voyage, " + dernier, (W - 28) * 4 / 3), x0, yb + 8, T.muted);
 		super.render(ms, mx, my, pt);
 		// au survol d'une destination : ce qu'elle aime et ce qu'on en rapporte
 		int large = (W - 24) / 3;
 		for (Caravane.Destination k : Caravane.Destination.values())
-			if (my >= y + HAUT + 133 && my < y + HAUT + 147 && mx >= x + 12 + k.ordinal() * large && mx < x + 9 + (k.ordinal() + 1) * large)
+			if (my >= y + VERS && my < y + VERS + 14 && mx >= x + 12 + k.ordinal() * large && mx < x + 9 + (k.ordinal() + 1) * large)
 				bulle(ms, k, mx, my);
 		for (Caravane.Famille f : l)
-			if (f.ordinal() >= Caravane.Famille.CULTURES.ordinal() && mx >= x + W - 84 && mx < x + W - 12
-					&& my >= y + HAUT + f.ordinal() * LIGNE && my < y + HAUT + f.ordinal() * LIGNE + 14)
+			if (f.ordinal() >= Caravane.Famille.CULTURES.ordinal() && mx >= x + W - 78 && mx < x + W - 12
+					&& my >= y + HAUT + f.ordinal() * LIGNE && my < y + HAUT + f.ordinal() * LIGNE + 13)
 				renderTooltip(ms, new StringTextComponent("La réserve vaut pour chaque sorte de nourriture."), mx, my);
 	}
 
