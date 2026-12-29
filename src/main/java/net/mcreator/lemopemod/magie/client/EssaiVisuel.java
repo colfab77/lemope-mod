@@ -55,6 +55,14 @@ public final class EssaiVisuel {
 			log("essai visuel de la guilde");
 			return;
 		}
+		if ("village".equals(liste)) {
+			// essai de la vue du dessus et des chantiers du village au lieu des sorts
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiVillage.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du village");
+			return;
+		}
 		if ("dragons".equals(liste)) {
 			// essai des dragons a pattes et des grands serpents (poses, pouvoirs, monture) au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(EssaiDragons.class);
@@ -249,6 +257,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel des outils de construction");
+			return;
+		}
+		if ("utilitaires".equals(liste)) {
+			// lanterne de veille, ancre de zone, coffre de tri et etablis
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.utilitaires.client.EssaiUtilitaires.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des utilitaires");
 			return;
 		}
 		if ("apparitions".equals(liste)) {

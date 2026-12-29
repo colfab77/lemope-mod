@@ -27,6 +27,8 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.audio.SimpleSound;
 import net.minecraft.client.Minecraft;
 
+import net.mcreator.lemopemod.utilitaires.EtabliMenu;
+import net.mcreator.lemopemod.Lemopemodv2Mod;
 import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.LemopeUI;
 import net.mcreator.lemopemod.ui.client.Decor;
@@ -217,6 +219,9 @@ public class CraftsScreen extends Screen {
 			for (ItemStack s : minecraft.player.inventory.mainInventory)
 				if (!s.isEmpty())
 					sac.add(s);
+			// l'etabli relie compte aussi ce qu'il y a dans les coffres autour
+			if (parent instanceof ContainerScreen && ((ContainerScreen<?>) parent).getContainer() instanceof EtabliMenu)
+				sac.addAll(((EtabliMenu) ((ContainerScreen<?>) parent).getContainer()).proches);
 			preparerRayons();
 		}
 		rayon = Math.min(rayon, rayons.size() - 1);
@@ -555,6 +560,8 @@ public class CraftsScreen extends Screen {
 		if (f.lieu != Lieu.ETABLI || f.recette == null || !(parent instanceof ContainerScreen))
 			return false;
 		Container c = ((ContainerScreen<?>) parent).getContainer();
+		if (c instanceof EtabliMenu)
+			return f.recette.canFit(3, 3);
 		if (!(c instanceof WorkbenchContainer) && !(c instanceof PlayerContainer))
 			return false;
 		RecipeBookContainer<?> r = (RecipeBookContainer<?>) c;
@@ -566,7 +573,10 @@ public class CraftsScreen extends Screen {
 		boolean tout = Screen.hasShiftDown();
 		clic();
 		closeScreen();
-		minecraft.playerController.sendPlaceRecipePacket(fenetre, f.recette, tout);
+		if (((ContainerScreen<?>) parent).getContainer() instanceof EtabliMenu)
+			Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new EtabliMenu.Placer(fenetre, f.recette.getId(), tout));
+		else
+			minecraft.playerController.sendPlaceRecipePacket(fenetre, f.recette, tout);
 	}
 
 	// ---------------------------------------------------------------- dessin

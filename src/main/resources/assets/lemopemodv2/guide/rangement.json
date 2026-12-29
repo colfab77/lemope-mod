@@ -39,6 +39,11 @@
       "craft": "controleur_tiroirs"
     },
     {
+      "titre": "Coffre de tri",
+      "texte": "Il envoie chaque objet dans un coffre ou un tiroir à 8 blocs qui en a §ldéjà un§r. Le reste attend dedans.\n« Vider mon sac » range tout, sauf la barre rapide.",
+      "craft": "coffre_tri"
+    },
+    {
       "titre": "Coffres",
       "texte": "Cuivre 36, fer 54, or 81, mithril 108 cases (résiste aux explosions). Clic molette pour trier.",
       "objets": [

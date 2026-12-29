@@ -2916,3 +2916,35 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   copier, couper, coller avec un fantôme, tourner, miroir, et des pinceaux à distance (boule, cube, disque, peindre, lisser, élever, creuser).
   Palette de 6 blocs mélangés. Annuler et refaire (50 travaux). Plans enregistrés en `.nbt`, au format du bloc de structure.
 - Code : `batisseur/` ; images et recettes : `outils/batisseur/fabriquer.py` ; essai : `sorts=batisseur`.
+
+## Le panneau de guilde en 3D (29 décembre)
+- Le tableau des quêtes devient un **vrai meuble de 2 blocs de large sur 2 de haut** : toit de bardeaux bleus, enseigne, blason, une affiche par rang
+  (F à SS+), deux lanternes qui éclairent, tablette avec parchemins et encrier. Clic droit n'importe où dessus.
+- Il se pose au sol ou contre un mur, s'étend à droite (ou à gauche si la place manque), et rend un seul objet quand on le casse.
+- Dans la Grande Guilde, il remplace tout seul les trois petits tableaux, sans reconstruire la salle.
+- Code : `guilde/TableauQuetesBlock.java` ; modèle et textures : `outils/guilde/panneau.py` ; essai : `sorts=guilde`.
+
+## Bâtir sa cité : la vue du dessus et les chantiers (29 décembre)
+- **Hôtel de ville, bouton « Bâtir ma cité »** : la caméra monte au-dessus de la cité. On se déplace avec les touches de marche, molette pour le zoom,
+  clic droit maintenu pour tourner. Le joueur reste où il est ; s'il se fait frapper, la vue se ferme.
+- **11 bâtiments de niveau 1** (deux maisons, hôtel de ville, builder, entrepôt, bûcheron, fermier, éleveur, mineur, pêcheur, tour de garde), en bas de l'écran.
+  Le bâtiment transparent suit la souris : R le tourne, clic le pose. Vert : bon, orange : terrain difficile, rouge : refusé.
+- **Chantiers** : le terrain est aplani, puis le bâtiment monte bloc par bloc. Un chantier à la fois ; deux fois plus vite avec la maison du builder.
+- **Matériaux simples** : bois, pierre, verre, laine. « Déposer du sac » ne prend que ce qui manque, jamais dans la barre rapide. Les arbres coupés
+  sur le terrain comptent dans le stock.
+- On choisit le **bois des murs et du toit** parmi 14, ceux du mod compris. Un bâtiment du plan se répare ou se retire.
+- Casser l'hôtel de ville ne fait plus perdre le plan : il revient si on le repose au même endroit.
+- La fenêtre de la cité se ferme bien après « Voir les frontières ».
+- Pas encore là : les habitants, leurs métiers, les champs, les enclos et les routes.
+- Code : `village/` ; plans et vignettes : `outils/village/fabriquer.py` ; essai : `sorts=village`.
+
+## Les utilitaires de base (29 décembre)
+- **Lanterne de veille** : aucun monstre n'apparaît à 48 blocs (la veilleuse de cuivre : 16, la pierre runique : 24). Clic droit : le bord de la zone.
+- **Ancre de zone** : garde 1, 9 ou 25 tronçons en marche quand tout le monde est loin. Clic droit : taille, ou éteinte.
+- **Coffre de tri** : range tout seul dans les coffres, tonneaux et tiroirs à 8 blocs (4 en hauteur) qui ont déjà le même objet. Boutons « Ranger » et
+  « Vider mon sac » (jamais la barre rapide). Les entonnoirs peuvent le remplir. Ce qui n'a pas de place reste dedans.
+- **Établi d'artisan** : sa grille garde les objets, visibles sur le plateau. Une seule grille pour tous les joueurs qui l'ouvrent.
+- **Établi relié** : en plus, « Placer » dans le guide des crafts prend dans les coffres voisins, et la grille se remplit après chaque craft.
+  Les outils usés, enchantés ou renommés ne servent jamais d'ingrédient.
+- **Fenêtres du mod** : agrandir une pile déjà posée dans un coffre du mod demande maintenant toujours sa sauvegarde.
+- Code : `utilitaires/` ; dessins et recettes : `outils/utilitaires/fabriquer.py` ; essai : `sorts=utilitaires`.

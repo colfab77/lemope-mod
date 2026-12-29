@@ -20,6 +20,26 @@
       "craft": "poseur_torches"
     },
     {
+      "titre": "Lanterne de veille",
+      "texte": "Aucun monstre n'apparaît à §l48 blocs§r, même dans les caves dessous. Clic droit : des étincelles montrent le bord.\nCeux qui viennent de plus loin entrent quand même.",
+      "craft": "lanterne_veille"
+    },
+    {
+      "titre": "Ancre de zone",
+      "texte": "Autour d'elle, cultures, fours et machines marchent même quand tu es loin. Clic droit : 16, 48 ou 80 blocs de côté, ou éteinte. Une grande zone fatigue le jeu : n'en pose pas partout.",
+      "craft": "ancre_zone"
+    },
+    {
+      "titre": "Établi d'artisan",
+      "texte": "Ce que tu poses dans sa grille y reste, et se voit sur le plateau. Tes amis l'ouvrent en même temps que toi.",
+      "craft": "etabli_artisan"
+    },
+    {
+      "titre": "Établi relié",
+      "texte": "Il se sert aussi dans les coffres et tiroirs à 8 blocs. Dans le guide des crafts, « Placer » prend les ingrédients là-bas, et la grille se remplit après chaque craft.",
+      "craft": "etabli_relie"
+    },
+    {
       "titre": "Dormir en Arcanum",
       "texte": "Là-bas, les lits ordinaires ne marchent pas. Il faut de la laine de mouton verdoyant...",
       "craft": "lit_verdoyant"

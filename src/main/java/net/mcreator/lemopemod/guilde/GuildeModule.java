@@ -49,6 +49,8 @@ public class GuildeModule extends Lemopemodv2ModElements.ModElement {
 		elements.addNetworkMessage(GuildeReseau.VersJoueur.class, GuildeReseau.VersJoueur::encode, GuildeReseau.VersJoueur::new,
 				GuildeReseau.VersJoueur::handle);
 		elements.addNetworkMessage(GuildeReseau.Action.class, GuildeReseau.Action::encode, GuildeReseau.Action::new, GuildeReseau.Action::handle);
+		elements.addNetworkMessage(net.mcreator.lemopemod.village.VillageReseau.Demande.class, net.mcreator.lemopemod.village.VillageReseau.Demande::encode,
+				net.mcreator.lemopemod.village.VillageReseau.Demande::new, net.mcreator.lemopemod.village.VillageReseau.Demande::handle);
 	}
 
 	@Override

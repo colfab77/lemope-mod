@@ -42,8 +42,11 @@ public class CiteScreen extends Screen {
 		Theme t = Theme.GUILDE;
 		addButton(new LemopeButton(x + 12, y + H - 28, 120, 16, "Voir les frontières", LemopeButton.Style.SECONDAIRE, t, b -> {
 			GuildeReseau.action(GuildeReseau.LIMITES, pos);
-			onClose();
+			closeScreen();
 		}));
+		if (d.getBoolean("moi"))
+			addButton(new LemopeButton(x + W / 2 - 75, y + H + 4, 150, 18, "Bâtir ma cité (vue du dessus)", LemopeButton.Style.PRINCIPAL, t,
+					b -> net.mcreator.lemopemod.village.VillageReseau.ouvrir(pos)));
 		if (d.getBoolean("moi") && d.contains("cout")) {
 			boolean assez = d.getInt("bourse") >= d.getInt("cout");
 			LemopeButton a = new LemopeButton(x + W - 132, y + H - 28, 120, 16, "Âge suivant", assez ? LemopeButton.Style.OR
