@@ -4,6 +4,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.item.Items;
+import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
@@ -16,14 +17,35 @@ import java.util.List;
 class TravailAventurier extends Travail {
 	private BlockPos cible;
 	private int coups;
+	private final Combat combat = new Combat(this);
 
 	TravailAventurier(HabitantEntity e, Habitant h, Territoires.Cite c, Chantier ch) {
 		super(e, h, c, ch);
+		if (e.getAttribute(Attributes.MAX_HEALTH) != null && h.aventure != null)
+			e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(24 + 2 * h.aventure.niveau + h.aventure.stat(3));
 	}
 
 	@Override
 	boolean auTravail(long heure, boolean nuit) {
-		return h.aventure != null && h.aventure.repos <= w.getGameTime() && super.auTravail(heure, nuit);
+		return h.aventure != null && h.aventure.repos <= w.getGameTime() && (c.registre.raids.combat() || super.auTravail(heure, nuit));
+	}
+
+	/** Pendant un raid, il se bat au lieu de s'entrainer. */
+	@Override
+	void tic() {
+		if (!c.registre.raids.combat() || h.aventure == null) {
+			super.tic();
+			return;
+		}
+		tenir();
+		Aventurier a = h.aventure;
+		combat.tic(Combat.art(a), 2 + Aventurier.degats(a.arme, a.classe) * 0.5F + a.stat(a.classe.principale) * 0.35F);
+	}
+
+	private void tenir() {
+		ItemStack voulu = enMain(h.aventure);
+		if (!ItemStack.areItemStacksEqual(e.getHeldItemMainhand(), voulu))
+			e.setHeldItem(net.minecraft.util.Hand.MAIN_HAND, voulu);
 	}
 
 	/** Ce qu'il tient quand il n'a rien trouve de mieux. */
@@ -69,9 +91,7 @@ class TravailAventurier extends Travail {
 	@Override
 	void pas() {
 		Aventurier a = h.aventure;
-		ItemStack main = e.getHeldItemMainhand(), voulu = enMain(a);
-		if (!ItemStack.areItemStacksEqual(main, voulu))
-			e.setHeldItem(net.minecraft.util.Hand.MAIN_HAND, voulu);
+		tenir();
 		double arme = note(s -> Aventurier.degats(s, a.classe), Aventurier.degats(a.arme, a.classe)), armure = note(Aventurier::protection, Aventurier.protection(a.armure));
 		if (arme > Aventurier.degats(a.arme, a.classe) + 0.1 || armure > Aventurier.protection(a.armure) + 0.1) {
 			BlockPos p = Metiers.coffre(w, ch, e.getPosition());

@@ -150,6 +150,7 @@ public final class Habitants {
 		TourLanterne.seconde(w, c, lits.size());
 		c.registre.caravane.seconde(w, c, lits.size());
 		c.registre.aventures.seconde(w, c);
+		c.registre.raids.seconde(w, c);
 		Routes.seconde(w, c);
 		Economie.seconde(w, c);
 		boolean ration = c.registre.eco.actif(Economie.Decret.RATION);

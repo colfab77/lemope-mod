@@ -105,7 +105,7 @@ public final class Reverberes {
 		// puis au bord des routes ; sans route, le long des lignes droites vers l'hotel de ville
 		boolean route = false;
 		for (Route o : c.registre.routes)
-			for (long k : o.posees.keySet()) {
+			for (long k : o.sol.mur ? java.util.Collections.<Long>emptySet() : o.posees.keySet()) {
 				route = true;
 				for (Direction d : Direction.Plane.HORIZONTAL) {
 					BlockPos p = essai(w, c, new BlockPos((int) (k >> 32), 64, (int) k).offset(d), permis);

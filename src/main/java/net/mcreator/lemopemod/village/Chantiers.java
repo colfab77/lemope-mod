@@ -124,12 +124,15 @@ public final class Chantiers {
 			}
 			case VillageReseau.ROUTE : {
 				String r = Routes.tracer(w, c, t);
-				dire(p, r != null ? TextFormatting.RED + r : TextFormatting.GREEN + "Route tracée : elle se pose toute seule.");
+				dire(p, r != null ? TextFormatting.RED + r : TextFormatting.GREEN + (Route.Revetement.de(t.getString("sol")).mur ? "Mur tracé : il monte tout seul, avec une porte." : "Route tracée : elle se pose toute seule."));
 				break;
 			}
 			case VillageReseau.EFFACER_ROUTE :
 				if (Routes.effacer(w, c, t.getInt("id")))
-					dire(p, TextFormatting.YELLOW + "Route effacée. La pierre revient dans le stock.");
+					dire(p, TextFormatting.YELLOW + "Effacé. Les matériaux reviennent dans le stock.");
+				break;
+			case VillageReseau.RAID :
+				dire(p, c.registre.raids.demande(w, c, p, t.getString("op")));
 				break;
 			case VillageReseau.IMPOT :
 				c.registre.eco.impot = Economie.Impot.values()[Math.floorMod(t.getInt("n"), Economie.Impot.values().length)];
@@ -201,6 +204,10 @@ public final class Chantiers {
 		for (Zone z : c.registre.zones)
 			if (r == null && ch.bat != Batiment.HOTEL_DE_VILLE && z.touche(ch))
 				r = "Il y a un " + z.sorte.titre.toLowerCase(java.util.Locale.ROOT) + " ici : efface-le d'abord.";
+		for (Route m : Murs.murs(c))
+			for (int[] k : m.cases())
+				if (r == null && ch.bat != Batiment.HOTEL_DE_VILLE && ch.couvre(k[0], k[1]))
+					r = "Il y a un mur ici : efface-le d'abord.";
 		if (r != null) {
 			dire(p, TextFormatting.RED + r);
 			return;
@@ -351,7 +358,7 @@ public final class Chantiers {
 				b[f] += r[f];
 		}
 		for (Route r : c.registre.routes)
-			b[Modele.PIERRE] += Math.max(0, r.cases().size() - r.etape) * r.sol.cout;
+			b[r.sol.famille] += (Math.max(0, r.cases().size() - r.etape) + r.brisees.size()) * r.sol.cout;
 		for (int f = 0; f < b.length; f++)
 			b[f] = Math.max(0, b[f] - c.stock[f]);
 		return b;
