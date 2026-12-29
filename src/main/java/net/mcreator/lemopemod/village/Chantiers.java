@@ -89,6 +89,9 @@ public final class Chantiers {
 			case VillageReseau.CARAVANE :
 				Caravane.demande(p, w, c, t);
 				return;
+			case VillageReseau.ATELIER :
+				Atelier.demande(p, w, c, t);
+				return;
 			case VillageReseau.POSER :
 				poser(p, w, c, t);
 				break;

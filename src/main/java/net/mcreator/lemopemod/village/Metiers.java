@@ -66,6 +66,8 @@ public final class Metiers {
 		public final Reverberes rues = new Reverberes();
 		/** La caravane du Comptoir. */
 		public final Caravane caravane = new Caravane();
+		/** Les commandes de l'Atelier-terrier. */
+		public final Atelier atelier = new Atelier();
 
 		public void ecrire(CompoundNBT t) {
 			ListNBT l = new ListNBT();
@@ -85,6 +87,7 @@ public final class Metiers {
 			t.putLong("vu", vu);
 			rues.ecrire(t);
 			caravane.ecrire(t);
+			atelier.ecrire(t);
 		}
 
 		public void lire(CompoundNBT t) {
@@ -112,6 +115,7 @@ public final class Metiers {
 				vu = t.getLong("vu");
 			rues.lire(t);
 			caravane.lire(t);
+			atelier.lire(t);
 		}
 
 		private static CompoundNBT compte(Map<String, Integer> m) {

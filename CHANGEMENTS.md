@@ -3027,3 +3027,11 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - 4 piles par voyage au niveau 1, 10 au niveau 2, où un deuxième Fennec tient l'étal et les prix montent de 10 %.
 - Le comptoir change aussi les pièces du joueur contre de plus grosses.
 - Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.
+
+## Cité : l'Atelier-terrier des Rats
+- Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un hangar de tôle à toits en dents de scie, une cour à ferraille et une poudrière sous sa butte de terre. Au niveau 2, une salle d'armes et un nid de vautour. Seul un Rat peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
+- Les outils, armes et armures posés dans les tonneaux de l'atelier sont cassés : le Rat rend 50 % de la matière (75 % au niveau 2), moins si l'objet est usé, avec une ferraille, et une fiole d'expérience par enchantement. Les coffres ne sont jamais vidés, un objet renommé n'est jamais cassé. Les bouts trop petits sont gardés pour la fois suivante.
+- Une fenêtre (clic sur le Rat, ou depuis la vue du dessus) règle combien garder en réserve : poudre à canon, cartouches, bombes, TNT, et mousquets au niveau 2. Il prend les ingrédients dans l'entrepôt.
+- Chaque jour, il rapporte un peu de ferraille et de guano (qui remplace le soufre pour la poudre).
+- Nouveaux objets : mousquet de rat (garder le clic droit pour viser, lâcher pour tirer), cartouches, bombe de rat (elle blesse sans abîmer les blocs).
+- Code : `village/Atelier.java`, `TravailRecuperateur.java`, `client/AtelierTerrierScreen.java`, `rat/ArmesRats.java` ; plans : `outils/village/atelier_terrier.py` ; objets : `outils/village/armes_rats.py` ; essai : `sorts=atelier`.
