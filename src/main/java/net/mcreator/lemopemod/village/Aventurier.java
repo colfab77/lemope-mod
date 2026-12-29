@@ -87,19 +87,22 @@ public class Aventurier {
 	public float stat(int i) {
 		float n = stats[i];
 		if (i == classe.principale)
-			n += Math.min(6, degats(arme) / 2.5F);
+			n += Math.min(6, degats(arme, classe) / 2.5F);
 		if (i == 3)
 			n += Math.min(5, protection(armure) / 2);
 		return n;
 	}
 
-	static float degats(ItemStack s) {
+	/** Ce que vaut cette arme pour cette classe : un arc ne sert qu'a l'archer, qui le prefere a une epee. */
+	static float degats(ItemStack s, Classe c) {
 		if (s.isEmpty())
 			return 0;
-		float n = s.getItem() instanceof BowItem || s.getItem() instanceof CrossbowItem ? 7 : 0;
+		if (s.getItem() instanceof BowItem || s.getItem() instanceof CrossbowItem)
+			return c == Classe.ARCHER ? 9 : 0;
+		float n = 0;
 		for (AttributeModifier m : s.getAttributeModifiers(EquipmentSlotType.MAINHAND).get(Attributes.ATTACK_DAMAGE))
 			n += m.getOperation() == AttributeModifier.Operation.ADDITION ? m.getAmount() : 0;
-		return n;
+		return c == Classe.ARCHER ? n / 2 : n;
 	}
 
 	static float protection(ItemStack s) {

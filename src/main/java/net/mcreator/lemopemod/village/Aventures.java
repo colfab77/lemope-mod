@@ -568,7 +568,7 @@ public final class Aventures {
 		for (Habitant h : l)
 			h.aventure.mission = m.id;
 		encours.add(m);
-		return "§a" + noms(l) + (l.size() > 1 ? " partent" : " part") + " en mission. Retour dans " + m.duree() / 1200 + " minutes.";
+		return "§a" + noms(l) + (l.size() > 1 ? " partent" : " part") + " pour " + m.duree() / 1200 + " min.";
 	}
 
 	private void envoyer(ServerPlayerEntity p, ServerWorld w, Territoires.Cite c, String message, boolean ouvre, CompoundNBT demande) {

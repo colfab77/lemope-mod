@@ -71,7 +71,7 @@
     },
     {
       "titre": "Les rangs",
-      "texte": "Bouton « §lCité§r » : le bonheur, les rangs et ce qui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et deux sortes de nourriture.\n§lNotable§r (âge du Village) : quatre sortes de nourriture, des livres dans l'entrepôt, un juke-box avec un disque, une soirée à la taverne.\nQuelques jours sans manquer de rien : on monte de rang."
+      "texte": "Bouton « §lCité§r » : le bonheur, les rangs et ce qui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et deux sortes de nourriture.\n§lNotable§r (âge du Village) : quatre sortes de nourriture, des livres dans l'entrepôt, un juke-box, la taverne.\nQuelques jours sans manquer de rien : on monte de rang."
     },
     {
       "titre": "Une table variée",
@@ -87,7 +87,7 @@
     },
     {
       "titre": "La taverne",
-      "texte": "À partir de l'âge du Village. Un habitant la tient : il va chercher à manger à l'entrepôt, cuit ce qui est cru et sert le soir.\nY dîner rend heureux, et chaque plat rapporte une pièce de cuivre au trésor. Un §lnotable§r veut y passer une soirée de temps en temps.\nDes §lvoyageurs§r s'y arrêtent trois jours. Clique sur eux : engage-les pour ta guilde, ou loge-les en ville."
+      "texte": "À partir de l'âge du Village. Un habitant la tient : il cuisine et sert le soir.\nY dîner rend heureux, et chaque plat rapporte une pièce de cuivre au trésor. Un §lnotable§r veut y passer une soirée de temps en temps.\nDes §lvoyageurs§r s'y arrêtent trois jours. Clique sur eux : engage-les pour ta guilde, ou loge-les en ville."
     },
     {
       "titre": "La maison de guilde",

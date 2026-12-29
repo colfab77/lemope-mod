@@ -72,16 +72,16 @@ class TravailAventurier extends Travail {
 		ItemStack main = e.getHeldItemMainhand(), voulu = enMain(a);
 		if (!ItemStack.areItemStacksEqual(main, voulu))
 			e.setHeldItem(net.minecraft.util.Hand.MAIN_HAND, voulu);
-		double arme = note(Aventurier::degats, Aventurier.degats(a.arme)), armure = note(Aventurier::protection, Aventurier.protection(a.armure));
-		if (arme > Aventurier.degats(a.arme) + 0.1 || armure > Aventurier.protection(a.armure) + 0.1) {
+		double arme = note(s -> Aventurier.degats(s, a.classe), Aventurier.degats(a.arme, a.classe)), armure = note(Aventurier::protection, Aventurier.protection(a.armure));
+		if (arme > Aventurier.degats(a.arme, a.classe) + 0.1 || armure > Aventurier.protection(a.armure) + 0.1) {
 			BlockPos p = Metiers.coffre(w, ch, e.getPosition());
 			if (p != null) {
 				fait("Choisit son équipement");
 				if (!aller(p, 2.8))
 					return;
 				regarder(p);
-				if (arme > Aventurier.degats(a.arme) + 0.1)
-					a.arme = changer(Aventurier::degats, arme, a.arme);
+				if (arme > Aventurier.degats(a.arme, a.classe) + 0.1)
+					a.arme = changer(s -> Aventurier.degats(s, a.classe), arme, a.arme);
 				if (armure > Aventurier.protection(a.armure) + 0.1)
 					a.armure = changer(Aventurier::protection, armure, a.armure);
 				agir(20);
