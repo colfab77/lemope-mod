@@ -21,7 +21,6 @@ import net.mcreator.lemopemod.guilde.Territoires;
  * la nuit brillent et la cloche previent. Seuls les Veilleurs y travaillent : il en arrive un des qu'un lit est libre.
  */
 final class TourLanterne {
-	static final String PEUPLE = "veilleur";
 	/** Entre deux alertes, en tics. */
 	private static final int SILENCE = 1200;
 
@@ -34,18 +33,6 @@ final class TourLanterne {
 			if (h.poste == tour.id)
 				return h;
 		return null;
-	}
-
-	/** Le peuple du prochain arrivant, si la tour manque de Veilleurs ; sinon null. */
-	static String attendu(Territoires.Cite c) {
-		Chantier tour = Habitants.trouver(c, Batiment.TOUR_LANTERNE);
-		if (tour == null)
-			return null;
-		int n = 0;
-		for (Habitant h : c.habitants)
-			if (h.peuple.equals(PEUPLE) && (h.voulu == 0 || h.voulu == tour.id))
-				n++;
-		return n < Metier.places(tour) ? PEUPLE : null;
 	}
 
 	/** Chaque seconde, pour chaque cite chargee. */

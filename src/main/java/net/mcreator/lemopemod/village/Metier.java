@@ -5,6 +5,7 @@ import net.mcreator.lemopemod.village.Habitant.Caractere;
 /** Les metiers des habitants : un par batiment de travail. L'ordre est celui dans lequel la cite embauche. */
 public enum Metier {
 	VEILLEUR("Veilleur", Batiment.TOUR_LANTERNE, null, Caractere.COUCHE_TARD, Caractere.REVEUR), //
+	CARAVANIER("Caravane", Batiment.COMPTOIR, null, Caractere.CURIEUX, Caractere.BAVARD), //
 	FERMIER("Fermier", Batiment.FERMIER, Apparence.FERMIER, Caractere.LEVE_TOT, Caractere.GOURMAND), //
 	BUCHERON("Bûcheron", Batiment.BUCHERON, null, Caractere.CURIEUX, Caractere.REVEUR), //
 	BUILDER("Builder", Batiment.BUILDER, Apparence.BATISSEUR, Caractere.BATISSEUR, Caractere.BATISSEUR), //
@@ -40,9 +41,29 @@ public enum Metier {
 		return de(ch.bat) == null || !ch.sert() ? 0 : Math.min(2, ch.niveauUtile());
 	}
 
-	/** Seul un Veilleur peut garder la Tour-lanterne. */
+	/** Le seul peuple qui sache faire ce metier, ou null si tout le monde peut. */
+	String peuple() {
+		return this == VEILLEUR ? "veilleur" : this == CARAVANIER ? "fennec" : null;
+	}
+
 	boolean peut(String peuple) {
-		return this != VEILLEUR || TourLanterne.PEUPLE.equals(peuple);
+		return peuple() == null || peuple().equals(peuple);
+	}
+
+	/** Le peuple du prochain arrivant, si un batiment reserve a un peuple manque de bras ; sinon null. */
+	static String attendu(net.mcreator.lemopemod.guilde.Territoires.Cite c) {
+		for (Metier m : values()) {
+			Chantier ch = m.peuple() == null ? null : Habitants.trouver(c, m.bat);
+			if (ch == null)
+				continue;
+			int n = 0;
+			for (Habitant h : c.habitants)
+				if (m.peut(h.peuple) && (h.voulu == 0 || h.voulu == ch.id))
+					n++;
+			if (n < places(ch))
+				return m.peuple();
+		}
+		return null;
 	}
 
 	/** Peut-il travailler dans ce batiment ? */
@@ -61,6 +82,8 @@ public enum Metier {
 		switch (this) {
 			case VEILLEUR :
 				return new TravailVeilleur(e, h, c, ch);
+			case CARAVANIER :
+				return new TravailCaravanier(e, h, c, ch);
 			case FERMIER :
 				return new TravailFermier(e, h, c, ch);
 			case BUCHERON :

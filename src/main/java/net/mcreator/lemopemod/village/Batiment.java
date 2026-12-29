@@ -17,6 +17,7 @@ public enum Batiment {
 	PECHEUR("pecheur", "Pêcheur", 11, 17, 3, 2, 0, "Pêche toute la journée. Tourne le ponton vers l'eau."),
 	GARDE("garde", "Tour de garde", 9, 9, 0, 2, 0, "Un garde fait sa ronde, de jour comme de nuit."),
 	TOUR_LANTERNE("tour_lanterne", "Tour-lanterne", 9, 9, 0, 2, 1, "Un Veilleur éclaire les rues. Tant qu'il est là, aucun monstre n'apparaît dans la cité."),
+	COMPTOIR("comptoir", "Comptoir caravanier", 13, 13, 0, 2, 1, "Un Fennec part vendre les surplus de l'entrepôt, et rapporte des pièces et des marchandises de loin."),
 	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
 	PERSO("perso", "Ma construction", 1, 1, 0, 1, 0, "Ta propre construction, refaite par le builder.");
 
@@ -71,6 +72,8 @@ public enum Batiment {
 				return "Deux personnes à la pêche, et le poisson est fumé.";
 			case GARDE :
 				return "Deux gardes, qui frappent plus fort et voient plus loin.";
+			case COMPTOIR :
+				return "Deux Fennecs : dix piles par voyage au lieu de quatre, et de meilleurs prix.";
 			case TOUR_LANTERNE :
 				return "Deux Veilleurs, 30 réverbères, et une alerte quand un monstre entre la nuit.";
 			default :
