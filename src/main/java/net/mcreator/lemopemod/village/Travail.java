@@ -30,7 +30,8 @@ abstract class Travail {
 	int repos;
 	private int attente;
 	private boolean agit, depot;
-	private BlockPos cible, avant;
+	/** Ou il va, d'ou il est parti au dernier controle, et l'etape en cours sur la route. */
+	private BlockPos cible, avant, vers;
 	private int arret, marche;
 
 	Travail(HabitantEntity e, Habitant h, Territoires.Cite c, Chantier ch) {
@@ -84,17 +85,23 @@ abstract class Travail {
 	boolean auTravail(long heure, boolean nuit) {
 		if (e.ticksExisted < repos)
 			return false;
-		return !nuit && (heure < SOIR || heure > 22000 || heure < FERMETURE && (occupe() || aRanger()));
+		int plus = tard();
+		return !nuit && (heure < SOIR + plus || heure > 22000 || heure < FERMETURE + plus && (occupe() || aRanger()));
 	}
 
-	private boolean soir() {
+	/** Travail de nuit : la journee est plus longue. */
+	private int tard() {
+		return c.registre.eco.actif(Economie.Decret.NUIT) ? HabitantEntity.VEILLEE : 0;
+	}
+
+	final boolean soir() {
 		long t = w.getDayTime() % 24000;
-		return t >= SOIR && t <= 22000;
+		return t >= SOIR + tard() && t <= 22000;
 	}
 
 	void tic() {
 		if (attente > 0) {
-			attente -= 5;
+			attente -= e.rythme();
 			if (agit && e.ticksExisted % 10 < 5)
 				e.swingArm(Hand.MAIN_HAND);
 			if (attente > 0)
@@ -169,8 +176,10 @@ abstract class Travail {
 			arret = marche = 0;
 			e.getNavigator().clearPath();
 		}
-		if (e.getNavigator().noPath() || marche % 8 == 0)
-			e.getNavigator().tryMoveToXYZ(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, vitesse);
+		BlockPos q = e.etape(p);
+		if (e.getNavigator().noPath() || marche % 8 == 0 || !q.equals(vers))
+			e.getNavigator().tryMoveToXYZ(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, vitesse);
+		vers = q;
 		if (++marche % 8 == 0) {
 			arret = e.getPosition().distanceSq(avant) < 1.5 ? arret + 1 : 0;
 			avant = e.getPosition();

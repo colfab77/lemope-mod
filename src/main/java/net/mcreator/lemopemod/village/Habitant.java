@@ -63,6 +63,8 @@ public class Habitant {
 	public int poste, voulu;
 	/** Ce qu'il porte pour son travail. */
 	public final java.util.List<net.minecraft.item.ItemStack> sac = new java.util.ArrayList<>();
+	/** Son rang (voir Economie.Rang), ce qui lui manquait ce matin (un bit par Besoin), et depuis combien de jours tout va bien (ou mal : negatif). */
+	public int rang, manques, jours;
 	/** Ce qu'il fait en ce moment a son poste (pas sauvegarde). */
 	public String fait = "";
 
@@ -116,6 +118,9 @@ public class Habitant {
 		t.putString("activite", activite.name());
 		t.putInt("poste", poste);
 		t.putInt("voulu", voulu);
+		t.putInt("rang", rang);
+		t.putInt("manques", manques);
+		t.putInt("jours", jours);
 		net.minecraft.nbt.ListNBT l = new net.minecraft.nbt.ListNBT();
 		for (net.minecraft.item.ItemStack s : sac)
 			if (!s.isEmpty())
@@ -152,6 +157,9 @@ public class Habitant {
 				h.activite = a;
 		h.poste = t.getInt("poste");
 		h.voulu = t.getInt("voulu");
+		h.rang = t.getInt("rang");
+		h.manques = t.getInt("manques");
+		h.jours = t.getInt("jours");
 		net.minecraft.nbt.ListNBT l = t.getList("sac", 10);
 		for (int i = 0; i < l.size(); i++) {
 			net.minecraft.item.ItemStack s = net.minecraft.item.ItemStack.read(l.getCompound(i));

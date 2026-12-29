@@ -148,10 +148,13 @@ public final class Habitants {
 		loger(c, lits);
 		Metiers.seconde(s, w, c);
 		TourLanterne.seconde(w, c, lits.size());
+		Routes.seconde(w, c);
+		Economie.seconde(w, c);
+		boolean ration = c.registre.eco.actif(Economie.Decret.RATION);
 		long temps = w.getDayTime();
 		for (Iterator<Habitant> it = c.habitants.iterator(); it.hasNext();) {
 			Habitant h = it.next();
-			h.nourrir(h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F); // un pain par jour environ
+			h.nourrir((h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F) * (ration ? 1.6F : 1)); // un pain par jour environ
 			long jour = (temps + 1000) / 24000;
 			if (h.jour < 0 || jour < h.jour)
 				h.jour = jour;
@@ -168,7 +171,8 @@ public final class Habitants {
 			}
 			incarner(w, c, h);
 		}
-		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && c.habitants.size() < lits.size()) {
+		Economie.fermerBilan(s, w, c);
+		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && !c.registre.eco.actif(Economie.Decret.PORTES) && c.habitants.size() < lits.size()) {
 			int attente = c.habitants.size() < 2 ? VITE : NORMAL;
 			c.prochain = Math.min(c.prochain, attente) - 20;
 			long heure = temps % 24000;
@@ -198,8 +202,7 @@ public final class Habitants {
 	private static boolean journee(MinecraftServer s, ServerWorld w, Territoires.Cite c, Habitant h) {
 		h.joursFaim = h.aMange || h.faim > 30 ? 0 : h.joursFaim + 1;
 		h.joursDehors = h.maison != 0 ? 0 : h.joursDehors + 1;
-		h.humeur(h.joursFaim > 0 ? -20 : 6);
-		h.humeur(h.maison == 0 ? -15 : h.aDormi ? 4 : 0);
+		Economie.journee(w, c, h);
 		h.aMange = h.aDormi = false;
 		if (h.joursFaim < 3 && h.joursDehors < 3) {
 			if (h.joursFaim == 2 || h.joursDehors == 2)
@@ -322,17 +325,26 @@ public final class Habitants {
 	}
 
 	/** Prend une part dans ce coffre ; vide s'il n'y a plus rien. */
-	static ItemStack servir(ServerWorld w, BlockPos p) {
+	static ItemStack servir(ServerWorld w, BlockPos p, Habitant h) {
 		TileEntity t = w.getTileEntity(p);
 		if (!(t instanceof ChestTileEntity || t instanceof BarrelTileEntity || t instanceof CoffreBlock.TE))
 			return ItemStack.EMPTY;
 		IItemHandler k = cases(t);
+		// un nouveau venu se contente de pain ; les autres varient
+		int mieux = -1;
+		float note = -1;
 		for (int i = 0; i < k.getSlots(); i++)
 			if (mangeable(k.getStackInSlot(i))) {
-				ItemStack s = k.extractItem(i, 1, false);
-				t.markDirty();
-				return s;
+				float n = w.rand.nextFloat() + (h.rang == 0 && Aliment.de(k.getStackInSlot(i)) == Aliment.PAIN ? 1 : 0);
+				if (n > note) {
+					note = n;
+					mieux = i;
+				}
 			}
-		return ItemStack.EMPTY;
+		if (mieux < 0)
+			return ItemStack.EMPTY;
+		ItemStack s = k.extractItem(mieux, 1, false);
+		t.markDirty();
+		return s;
 	}
 }

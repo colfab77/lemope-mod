@@ -147,6 +147,16 @@ public final class EssaiTour {
 		poser(142, Batiment.TOUR_LANTERNE, 0, 24, 0);
 		poser(148, Batiment.FERMIER, -20, -26, 1);
 		poser(154, Batiment.ENTREPOT, 24, -8, 3);
+		a(212, () -> { // une route de terre : les reverberes doivent la border
+			CompoundNBT n = new CompoundNBT();
+			n.putInt("xa", -10);
+			n.putInt("za", -34);
+			n.putInt("xb", -10);
+			n.putInt("zb", 34);
+			n.putInt("largeur", 3);
+			n.putString("sol", "TERRE");
+			VillageReseau.demander(VillageReseau.ROUTE, n);
+		});
 		cmds(215, "execute as @a run guilde batir");
 		cite(230, (w, c) -> {
 			for (Chantier ch : c.chantiers)

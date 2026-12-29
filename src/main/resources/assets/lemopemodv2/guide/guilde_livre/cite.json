@@ -62,6 +62,26 @@
       "texte": "Le premier arrivé devient ton bras droit. Chaque matin, il résume la veille et te donne un conseil.\nBouton « §lRegistre§r » : son conseil, la production, et ce qui ne va pas. Clique sur un souci pour y aller.\nQuand tu es au loin, la cité continue à moitié de sa vitesse, pendant trois jours au plus."
     },
     {
+      "titre": "Les routes",
+      "texte": "Vue du dessus, bouton « §lRoutes§r » : choisis le sol et la largeur, clique au début, puis à la fin. La route fait un coude toute seule, et un pont sur l'eau.\nTerre battue : gratuite. Gravier et pavés : de la pierre, mais on y marche encore plus vite. Tes habitants passent par les routes, et toi aussi tu y vas plus vite."
+    },
+    {
+      "titre": "Les rangs",
+      "texte": "Bouton « §lCité§r » : le bonheur, les rangs et ce qui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et deux sortes de nourriture.\n§lNotable§r (âge du Village) : quatre sortes de nourriture, des livres dans l'entrepôt, un juke-box avec un disque.\nQuelques jours sans manquer de rien : on monte de rang."
+    },
+    {
+      "titre": "Une table variée",
+      "texte": "Sept sortes : pain, viande, poisson, légumes, fruits, fromage et douceurs.\nUn nouveau venu se contente de pain. Un artisan veut 2 sortes, puis 3 à partir du Bourg. Un notable en veut 4, puis 5 en Ville et 6 au Royaume.\nLe champ, l'enclos et le ponton en donnent déjà quatre. « §lCité§r » montre ce qu'il y a dans les réserves."
+    },
+    {
+      "titre": "Impôt et bonheur",
+      "texte": "Chaque matin, l'impôt remplit le §ltrésor§r. Un notable paie bien plus qu'un nouveau venu. « Prendre » te donne les pièces, utiles pour l'âge suivant.\nUn impôt lourd rapporte plus, mais rend triste. Un habitant heureux travaille plus vite, un malheureux paie mal et peut perdre son rang."
+    },
+    {
+      "titre": "Les décrets",
+      "texte": "Dans « Cité » : une loi à la fois, deux au Bourg, trois au Royaume.\n§lDouble ration§r : ils mangent plus et travaillent plus vite.\n§lTravail de nuit§r : la journée est plus longue.\n§lPortes fermées§r : aucun monstre n'apparaît, mais personne n'arrive.\n§lFête§r : payée par le trésor.\nChaque loi plaît à certains et en agace d'autres."
+    },
+    {
       "titre": "Tes propres plans",
       "texte": "« §lCopier une construction§r » : clique sur deux coins opposés autour, donne un nom, enregistre.\nTon plan arrive dans « Mes plans » : le builder peut le refaire où tu veux dans ta cité.\nBois, pierre, verre et laine restent simples. Pour les autres blocs, il faut le bloc exact. Le contenu des coffres n'est pas copié."
     },

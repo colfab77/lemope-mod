@@ -86,7 +86,7 @@ public final class Reverberes {
 
 	// ---------------------------------------------------------------- ou en poser
 
-	/** Le prochain endroit (le bloc pose sur le sol), ou null : d'abord devant les batiments, puis le long des chemins vers l'hotel de ville. */
+	/** Le prochain endroit (le bloc pose sur le sol), ou null : d'abord devant les batiments, puis le long des routes. */
 	BlockPos place(ServerWorld w, Territoires.Cite c, Predicate<BlockPos> permis) {
 		List<Chantier> l = new ArrayList<>();
 		Chantier hotel = Habitants.trouver(c, Batiment.HOTEL_DE_VILLE);
@@ -102,7 +102,18 @@ public final class Reverberes {
 					return p;
 			}
 		}
-		if (hotel == null)
+		// puis au bord des routes ; sans route, le long des lignes droites vers l'hotel de ville
+		boolean route = false;
+		for (Route o : c.registre.routes)
+			for (long k : o.posees.keySet()) {
+				route = true;
+				for (Direction d : Direction.Plane.HORIZONTAL) {
+					BlockPos p = essai(w, c, new BlockPos((int) (k >> 32), 64, (int) k).offset(d), permis);
+					if (p != null)
+						return p;
+				}
+			}
+		if (route || hotel == null)
 			return null;
 		BlockPos a = hotel.devant();
 		for (Chantier ch : l) {
@@ -126,7 +137,7 @@ public final class Reverberes {
 
 	private BlockPos essai(ServerWorld w, Territoires.Cite c, BlockPos p, Predicate<BlockPos> permis) {
 		int x = p.getX(), z = p.getZ();
-		if (!c.contient(c.dim, p, -3) || !w.isBlockLoaded(p))
+		if (!c.contient(c.dim, p, -3) || !w.isBlockLoaded(p) || Routes.place(c, x, z) != null)
 			return null;
 		for (BlockPos o : lampes)
 			if (plat(o, x, z) < ECART * ECART)
