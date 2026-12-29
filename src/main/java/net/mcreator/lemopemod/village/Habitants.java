@@ -148,13 +148,16 @@ public final class Habitants {
 		loger(c, lits);
 		Metiers.seconde(s, w, c);
 		TourLanterne.seconde(w, c, lits.size());
+		c.registre.caravane.seconde(w, c, lits.size());
 		Routes.seconde(w, c);
 		Economie.seconde(w, c);
 		boolean ration = c.registre.eco.actif(Economie.Decret.RATION);
 		long temps = w.getDayTime();
 		for (Iterator<Habitant> it = c.habitants.iterator(); it.hasNext();) {
 			Habitant h = it.next();
-			h.nourrir((h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F) * (ration ? 1.6F : 1)); // un pain par jour environ
+			boolean loin = c.registre.caravane.loin(w, h); // en voyage, il mange et dort en route
+			if (!loin)
+				h.nourrir((h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F) * (ration ? 1.6F : 1)); // un pain par jour environ
 			long jour = (temps + 1000) / 24000;
 			if (h.jour < 0 || jour < h.jour)
 				h.jour = jour;
@@ -169,7 +172,8 @@ public final class Habitants {
 					continue;
 				}
 			}
-			incarner(w, c, h);
+			if (!loin)
+				incarner(w, c, h);
 		}
 		Economie.fermerBilan(s, w, c);
 		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && !c.registre.eco.actif(Economie.Decret.PORTES) && c.habitants.size() < lits.size()) {
@@ -213,19 +217,24 @@ public final class Habitants {
 		return false;
 	}
 
+	/** Un endroit au hasard, au bord du territoire, ou l'on tient debout ; null si celui-la ne va pas. */
+	static BlockPos frontiere(ServerWorld w, Territoires.Cite c) {
+		int r = Math.min(c.rayon() - 3, 44);
+		double a = HASARD.nextDouble() * Math.PI * 2;
+		int x = c.pos.getX() + (int) (Math.cos(a) * r), z = c.pos.getZ() + (int) (Math.sin(a) * r);
+		if (!w.isBlockLoaded(new BlockPos(x, 64, z)) || c.chantiers.stream().anyMatch(ch -> ch.couvre(x, z)))
+			return null;
+		BlockPos p = new BlockPos(x, Terrain.sol(w, x, z) + 1, z);
+		return p.getY() < 2 || !w.getFluidState(p.down()).isEmpty() || !libre(w, p) || !libre(w, p.up()) ? null : p;
+	}
+
 	/** Un nouveau venu arrive a pied par la frontiere. null si aucun endroit ne va. */
 	public static Habitant arriver(ServerWorld w, Territoires.Cite c) {
-		int r = Math.min(c.rayon() - 3, 44);
 		for (int essai = 0; essai < 16; essai++) {
-			double a = HASARD.nextDouble() * Math.PI * 2;
-			int x = c.pos.getX() + (int) (Math.cos(a) * r), z = c.pos.getZ() + (int) (Math.sin(a) * r);
-			BlockPos p = new BlockPos(x, 64, z);
-			if (!w.isBlockLoaded(p) || c.chantiers.stream().anyMatch(ch -> ch.couvre(x, z)))
+			BlockPos p = frontiere(w, c);
+			if (p == null)
 				continue;
-			p = new BlockPos(x, Terrain.sol(w, x, z) + 1, z);
-			if (p.getY() < 2 || !w.getFluidState(p.down()).isEmpty() || !libre(w, p) || !libre(w, p.up()))
-				continue;
-			Habitant h = Habitant.nouveau(HASARD, c.habitants, TourLanterne.attendu(c));
+			Habitant h = Habitant.nouveau(HASARD, c.habitants, Metier.attendu(c));
 			h.pos = p;
 			c.habitants.add(h);
 			incarner(w, c, h);

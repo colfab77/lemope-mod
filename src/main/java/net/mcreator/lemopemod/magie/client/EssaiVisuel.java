@@ -72,6 +72,14 @@ public final class EssaiVisuel {
 			log("essai visuel des habitants");
 			return;
 		}
+		if ("caravane".equals(liste)) {
+			// le Comptoir caravanier : ventes au loin et retour
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiCaravane.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de la caravane");
+			return;
+		}
 		if ("tour".equals(liste)) {
 			// la Tour-lanterne et ses reverberes
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiTour.class);

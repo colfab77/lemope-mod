@@ -3018,3 +3018,12 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Tant qu'un Veilleur garde la tour, aucun monstre n'apparaît tout seul sur le territoire. Au niveau 2, ceux qui entrent la nuit brillent et la cloche prévient le propriétaire.
 - Nouveau bloc « Réverbère » (clic droit : allumer ou éteindre), fabricable.
 - Code : `village/TourLanterne.java`, `TravailVeilleur.java`, `Reverberes.java`, `Reverbere.java` ; plans : `outils/village/tour_lanterne.py` ; essai : `sorts=tour`.
+
+## Cité : le Comptoir caravanier des Fennecs
+- Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un étal sous des toiles rayées, une remise et une cour avec un scarabée de bât. Seul un Fennec peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
+- Une fenêtre (clic sur le Fennec, sur le scarabée, ou depuis la vue du dessus) règle ce qui se vend, famille par famille, et ce qui reste toujours dans l'entrepôt. Au départ, rien ne se vend. Pour la nourriture, la réserve vaut pour chaque sorte. Les objets précieux ou enchantés ne partent jamais.
+- Le matin, le Fennec charge les surplus et quitte la cité avec sa bête ; il revient le lendemain matin. Les pièces vont au trésor, les marchandises rares dans les coffres du comptoir.
+- Trois destinations (les Dunes, le Lagon, le Grand Nord) : chacune paie mieux deux familles et a ses propres marchandises. Vendre beaucoup d'une chose fait baisser son prix, qui remonte un peu chaque jour.
+- 4 piles par voyage au niveau 1, 10 au niveau 2, où un deuxième Fennec tient l'étal et les prix montent de 10 %.
+- Le comptoir change aussi les pièces du joueur contre de plus grosses.
+- Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.

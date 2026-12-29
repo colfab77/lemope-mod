@@ -28,7 +28,7 @@ public class Habitant {
 	/** Ce qu'il est en train de faire, montre au joueur. */
 	public enum Activite {
 		ARRIVE("Arrive en ville"), DORT("Dort"), RENTRE("Rentre se coucher"), VEILLE("Sans lit pour la nuit"), REPAS("Va chercher à manger"), MANGE("Mange"),
-		FAIM("Rien à manger !"), PLACE("Sur la place"), FLANE("Se promène"), CHANTIER("Regarde le chantier"), BAVARDE("Bavarde"), MAISON("Chez soi"), FUIT("Fuit un monstre"), TRAVAILLE("Travaille");
+		FAIM("Rien à manger !"), PLACE("Sur la place"), FLANE("Se promène"), CHANTIER("Regarde le chantier"), BAVARDE("Bavarde"), MAISON("Chez soi"), FUIT("Fuit un monstre"), TRAVAILLE("Travaille"), VOYAGE("Voyage avec la caravane");
 
 		public final String titre;
 
