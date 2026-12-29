@@ -146,6 +146,7 @@ public final class Habitants {
 	private static void seconde(MinecraftServer s, ServerWorld w, Territoires.Cite c) {
 		List<Lit> lits = lits(w, c);
 		loger(c, lits);
+		Metiers.seconde(s, w, c);
 		long temps = w.getDayTime();
 		for (Iterator<Habitant> it = c.habitants.iterator(); it.hasNext();) {
 			Habitant h = it.next();
@@ -159,6 +160,7 @@ public final class Habitants {
 					Entity corps = w.getEntityByUuid(h.corps);
 					if (corps != null)
 						corps.remove();
+					vider(w, h);
 					it.remove();
 					continue;
 				}
@@ -254,9 +256,18 @@ public final class Habitants {
 		w.addEntity(e);
 	}
 
+	/** Ce qu'il portait reste par terre. */
+	private static void vider(ServerWorld w, Habitant h) {
+		for (ItemStack s : h.sac)
+			if (!s.isEmpty())
+				net.minecraft.block.Block.spawnAsEntity(w, h.pos, s);
+		h.sac.clear();
+	}
+
 	static void mort(ServerWorld w, Territoires.Cite c, Habitant h, String cause) {
 		if (!c.habitants.remove(h))
 			return;
+		vider(w, h);
 		for (Habitant o : c.habitants)
 			o.humeur(-8);
 		Territoires.garder(w.getServer());
@@ -292,9 +303,13 @@ public final class Habitants {
 		return t instanceof CoffreBlock.TE ? ((CoffreBlock.TE) t).poignee() : new InvWrapper((net.minecraft.inventory.IInventory) t);
 	}
 
-	/** Le coffre ou il y a a manger : d'abord chez lui, puis a l'entrepot. null si tout est vide. */
+	/** Le coffre ou il y a a manger : d'abord chez lui, puis a son travail, a l'entrepot et chez les autres. null si tout est vide. */
 	static BlockPos repas(ServerWorld w, Territoires.Cite c, Habitant h) {
-		for (Chantier ch : new Chantier[]{maison(c, h), trouver(c, Batiment.ENTREPOT)})
+		List<Chantier> ou = new ArrayList<>();
+		ou.add(maison(c, h));
+		ou.add(Metiers.poste(c, h));
+		ou.addAll(Metiers.reserves(c)); // l'entrepot, puis les postes de travail
+		for (Chantier ch : ou)
 			if (ch != null && ch.sert())
 				for (TileEntity t : coffres(w, ch)) {
 					IItemHandler k = cases(t);

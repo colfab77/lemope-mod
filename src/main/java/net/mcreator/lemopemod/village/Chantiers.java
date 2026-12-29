@@ -84,6 +84,7 @@ public final class Chantiers {
 				VUES.add(p.getUniqueID());
 				envoyerPlans(p, c);
 				envoyer(p, c, true);
+				envoyerGraines(p, w, c);
 				return;
 			case VillageReseau.POSER :
 				poser(p, w, c, t);
@@ -107,6 +108,25 @@ public final class Chantiers {
 				for (Chantier ch : c.chantiers)
 					if (ch.id == t.getInt("id"))
 						ameliorer(p, w, c, ch);
+				break;
+			case VillageReseau.TRACER : {
+				String r = Metiers.tracer(w, c, t);
+				boolean champ = !t.getString("sorte").equals("ENCLOS");
+				dire(p, r != null ? TextFormatting.RED + r : TextFormatting.GREEN + (champ ? "Champ tracé : choisis ce qu'on y sème en cliquant dessus." : "Enclos tracé : choisis les animaux en cliquant dessus."));
+				envoyerGraines(p, w, c);
+				break;
+			}
+			case VillageReseau.EFFACER :
+				if (c.registre.zones.removeIf(z -> z.id == t.getInt("id")))
+					dire(p, TextFormatting.YELLOW + "Terrain effacé. Ce qui y pousse ou y vit reste en place.");
+				break;
+			case VillageReseau.CHOISIR :
+				for (Zone z : c.registre.zones)
+					if (z.id == t.getInt("id") && t.getString("choix").length() < 100)
+						z.choix = t.getString("choix");
+				break;
+			case VillageReseau.AFFECTER :
+				Metiers.affecter(c, t.getInt("id"), t.getInt("poste"));
 				break;
 			case VillageReseau.DEPOSER :
 				deposer(p, c);
@@ -151,6 +171,9 @@ public final class Chantiers {
 		String r = Terrain.refus(w, c.pos, c.rayon(), c.niveau, c.chantiers, ch);
 		if (r == null && ch.bat != Batiment.HOTEL_DE_VILLE && Math.abs(Terrain.niveau(w, ch)[0] - ch.coin.getY()) > 8)
 			r = "Trop loin du sol.";
+		for (Zone z : c.registre.zones)
+			if (r == null && ch.bat != Batiment.HOTEL_DE_VILLE && z.touche(ch))
+				r = "Il y a un " + z.sorte.titre.toLowerCase(java.util.Locale.ROOT) + " ici : efface-le d'abord.";
 		if (r != null) {
 			dire(p, TextFormatting.RED + r);
 			return;
@@ -164,6 +187,7 @@ public final class Chantiers {
 		ch.niveau = 1;
 		ch.agrandit = false;
 		ch.garde.clear();
+		ch.mine = 0;
 		ch.surface = surface(w, ch);
 		c.chantiers.add(ch);
 		w.playSound(null, ch.devant(), SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.4F, 1.4F);
@@ -292,7 +316,7 @@ public final class Chantiers {
 	// ---------------------------------------------------------------- materiaux
 
 	/** Ce qui manque encore pour finir tous les chantiers, en demi-unites. */
-	private static int[] besoins(Territoires.Cite c) {
+	static int[] besoins(Territoires.Cite c) {
 		int[] b = new int[Modele.FAMILLES];
 		for (Chantier ch : c.chantiers) {
 			int[] r = ch.reste();
@@ -305,7 +329,7 @@ public final class Chantiers {
 	}
 
 	/** Les objets exacts qui manquent encore (constructions du joueur). */
-	private static Map<Item, Integer> besoinsSpeciaux(Territoires.Cite c) {
+	static Map<Item, Integer> besoinsSpeciaux(Territoires.Cite c) {
 		Map<Item, Integer> b = new LinkedHashMap<>();
 		for (Chantier ch : c.chantiers)
 			ch.resteSpecial().forEach((i, n) -> b.merge(i, n, Integer::sum));
@@ -341,7 +365,7 @@ public final class Chantiers {
 	}
 
 	/** { famille, valeur en demi-unites } de cet objet, ou null s'il ne sert pas aux chantiers. */
-	private static int[] valeur(Item i) {
+	static int[] valeur(Item i) {
 		if (i.isIn(ItemTags.PLANKS))
 			return new int[]{Modele.BOIS, 2};
 		if (i.isIn(ItemTags.LOGS))
@@ -406,6 +430,13 @@ public final class Chantiers {
 			GuildeReseau.envoyer(p, GuildeReseau.VUE_PLAN, pl.ecrire());
 	}
 
+	/** Les graines de la cite, pour le choix de chaque champ (seulement a l'ouverture : il faut lire tous les coffres). */
+	private static void envoyerGraines(ServerPlayerEntity p, ServerWorld w, Territoires.Cite c) {
+		CompoundNBT t = new CompoundNBT();
+		t.put("graines", Metiers.graines(w, c));
+		GuildeReseau.envoyer(p, GuildeReseau.VUE_MESSAGE, t);
+	}
+
 	private static void envoyer(ServerPlayerEntity p, Territoires.Cite c, boolean ouvre) {
 		CompoundNBT t = new CompoundNBT();
 		t.putBoolean("ouvre", ouvre);
@@ -445,6 +476,9 @@ public final class Chantiers {
 			x.putByte("faim", (byte) h.faim);
 			x.putByte("moral", (byte) h.moral);
 			x.putBoolean("lit", h.maison != 0);
+			x.putInt("poste", h.poste);
+			x.putInt("voulu", h.voulu);
+			x.putString("fait", h.activite == Habitant.Activite.TRAVAILLE ? h.fait : "");
 			x.putLong("pos", h.pos.toLong());
 			g.add(x);
 		}
@@ -455,6 +489,7 @@ public final class Chantiers {
 			lits = Habitants.lits(w, c).size();
 		t.putInt("lits", lits);
 		t.putBoolean("mairie", Habitants.trouver(c, Batiment.HOTEL_DE_VILLE) != null);
+		Metiers.resume(t, c);
 		return t;
 	}
 
@@ -483,18 +518,20 @@ public final class Chantiers {
 			if (c.chantiers.isEmpty())
 				continue;
 			boolean ouvert = false;
-			int builder = 0;
+			int builder = 0, aide = 0;
 			for (Chantier ch : c.chantiers) {
 				if (ch.sert() && ch.bat == Batiment.BUILDER)
 					builder = Math.max(builder, ch.niveauUtile());
 				ouvert |= !ch.fini;
+				if (!ch.fini && ch.aide > tic)
+					aide = Math.max(aide, ch.aides); // un builder est sur place
 			}
-			if (!ouvert || builder == 0 && tic % 2 != 0)
+			if (!ouvert || builder + aide == 0 && tic % 2 != 0)
 				continue;
 			ServerWorld w = monde(s, c.dim);
 			if (w == null)
 				continue;
-			for (int pas = 0; pas < Math.max(1, builder); pas++)
+			for (int pas = 0; pas < Math.max(1, builder + aide); pas++)
 				for (Chantier ch : c.chantiers)
 					if (!ch.fini && Terrain.charge(w, ch) && avancer(w, c, ch)) {
 						Territoires.garder(s);

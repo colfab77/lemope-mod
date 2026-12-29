@@ -71,6 +71,14 @@ public final class EssaiVisuel {
 			log("essai visuel des habitants");
 			return;
 		}
+		if ("metiers".equals(liste)) {
+			// les habitants au travail
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiMetiers.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des metiers");
+			return;
+		}
 		if ("village".equals(liste)) {
 			// essai de la vue du dessus et des chantiers du village au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiVillage.class);

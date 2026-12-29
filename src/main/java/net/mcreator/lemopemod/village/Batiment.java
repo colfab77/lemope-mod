@@ -6,16 +6,16 @@ package net.mcreator.lemopemod.village;
  */
 public enum Batiment {
 	HOTEL_DE_VILLE("hotel_de_ville", "Hôtel de ville", 25, 25, 0, 1, 1, "Le cœur de la cité, autour du bloc déjà posé."),
-	BUILDER("builder", "Maison du builder", 13, 13, 0, 1, 1, "Une fois finie, les chantiers avancent deux fois plus vite."),
+	BUILDER("builder", "Maison du builder", 13, 13, 0, 1, 1, "Le builder y prend ses commandes : il porte les matériaux et bâtit deux fois plus vite."),
 	MAISON_A("maison_a", "Maison, modèle A", 11, 11, 0, 1, 0, "Deux lits pour deux habitants."),
 	MAISON_B("maison_b", "Maison, modèle B", 11, 11, 0, 1, 0, "Deux lits pour deux habitants, autre forme."),
-	ENTREPOT("entrepot", "Entrepôt", 17, 17, 0, 1, 1, "Coffres, tiroirs et garde-manger de la cité."),
-	BUCHERON("bucheron", "Bûcheron", 13, 13, 0, 1, 0, "Le poste du bûcheron."),
-	FERMIER("fermier", "Fermier", 13, 13, 0, 1, 0, "Le poste du fermier."),
-	ELEVEUR("eleveur", "Éleveur", 13, 13, 0, 2, 0, "Le poste de l'éleveur, avec deux stalles."),
-	MINEUR("mineur", "Mineur", 13, 13, 1, 2, 0, "Le poste du mineur, au-dessus de son puits."),
-	PECHEUR("pecheur", "Pêcheur", 11, 17, 3, 2, 0, "Sur pilotis : tourne le ponton vers l'eau."),
-	GARDE("garde", "Tour de garde", 9, 9, 0, 2, 0, "Une tour pour voir loin, avec sa cloche."),
+	ENTREPOT("entrepot", "Entrepôt", 17, 17, 0, 1, 1, "Le garde-manger de la cité. Quelqu'un y rapporte tout ce que les autres produisent."),
+	BUCHERON("bucheron", "Bûcheron", 13, 13, 0, 1, 0, "Coupe les arbres des environs et replante."),
+	FERMIER("fermier", "Fermier", 13, 13, 0, 1, 0, "Cultive les champs que tu traces, et fait du pain."),
+	ELEVEUR("eleveur", "Éleveur", 13, 13, 0, 2, 0, "S'occupe des enclos que tu traces, et ramène des bêtes."),
+	MINEUR("mineur", "Mineur", 13, 13, 1, 2, 0, "Creuse une vraie mine sous son poste, étage par étage."),
+	PECHEUR("pecheur", "Pêcheur", 11, 17, 3, 2, 0, "Pêche toute la journée. Tourne le ponton vers l'eau."),
+	GARDE("garde", "Tour de garde", 9, 9, 0, 2, 0, "Un garde fait sa ronde, de jour comme de nuit."),
 	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
 	PERSO("perso", "Ma construction", 1, 1, 0, 1, 0, "Ta propre construction, refaite par le builder.");
 
@@ -52,12 +52,24 @@ public enum Batiment {
 			case HOTEL_DE_VILLE :
 				return "Une grande salle, deux ailes et le beffroi avec sa cloche.";
 			case BUILDER :
-				return "Les chantiers avancent quatre fois plus vite.";
+				return "Deux builders, et des chantiers quatre fois plus rapides.";
 			case MAISON_A :
 			case MAISON_B :
 				return "Quatre lits pour quatre habitants.";
 			case ENTREPOT :
-				return "Deux étages de coffres, et plus de tiroirs.";
+				return "Deux étages de coffres, et deux personnes pour les ranger.";
+			case BUCHERON :
+				return "Une scierie : la moitié du bois devient des planches. Deux bûcherons.";
+			case FERMIER :
+				return "Deux fermiers, plus rapides, et des champs de 15 de côté.";
+			case ELEVEUR :
+				return "Deux personnes, enclos de 15, troupeaux de 14, et du lait.";
+			case MINEUR :
+				return "Deux mineurs, cinq étages de galeries, jusqu'aux diamants.";
+			case PECHEUR :
+				return "Deux personnes à la pêche, et le poisson est fumé.";
+			case GARDE :
+				return "Deux gardes, qui frappent plus fort et voient plus loin.";
 			default :
 				return "Plus grand et mieux équipé. Son effet viendra avec les métiers.";
 		}
