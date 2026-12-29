@@ -729,6 +729,9 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			} else if (metier() == Metier.CARAVANIER && Caravane.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire("Qu'est-ce qu'on vend ?", 60);
+			} else if (metier() == Metier.RECUPERATEUR && Atelier.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {
+				getLookController().setLookPositionWithEntity(p, 30, 30);
+				dire("Qu'est-ce que je te fabrique ?", 60);
 			} else {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire(parole(p), 80);

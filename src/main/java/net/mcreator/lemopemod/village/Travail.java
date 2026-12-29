@@ -64,6 +64,11 @@ abstract class Travail {
 	void preparer() {
 	}
 
+	/** Ce qu'il range compte-t-il dans la production du jour (refaite en partie quand le joueur est loin) ? */
+	boolean compte() {
+		return true;
+	}
+
 	/** Doit-il finir quelque chose avant de quitter son poste le soir ? */
 	boolean occupe() {
 		return false;
@@ -278,7 +283,8 @@ abstract class Travail {
 				ItemStack surplus = Metiers.ranger(w, ou, part);
 				ItemStack mis = s.copy();
 				mis.setCount(n - surplus.getCount());
-				Metiers.produit(c, mis);
+				if (compte())
+					Metiers.produit(c, mis);
 				garde += surplus.getCount();
 			}
 			if (garde > 0) {

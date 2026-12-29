@@ -18,6 +18,7 @@ public enum Batiment {
 	GARDE("garde", "Tour de garde", 9, 9, 0, 2, 0, "Un garde fait sa ronde, de jour comme de nuit."),
 	TOUR_LANTERNE("tour_lanterne", "Tour-lanterne", 9, 9, 0, 2, 1, "Un Veilleur éclaire les rues. Tant qu'il est là, aucun monstre n'apparaît dans la cité."),
 	COMPTOIR("comptoir", "Comptoir caravanier", 13, 13, 0, 2, 1, "Un Fennec part vendre les surplus de l'entrepôt, et rapporte des pièces et des marchandises de loin."),
+	ATELIER("atelier", "Atelier-terrier", 13, 13, 0, 2, 1, "Un Rat casse tes vieux outils pour en rendre le métal, et fabrique poudre, bombes et cartouches."),
 	TAVERNE("taverne", "Taverne", 15, 13, 0, 2, 1, "On y dîne le soir, et des voyageurs s'y arrêtent. Certains cherchent une guilde."),
 	GUILDE("guilde", "Maison de guilde", 17, 17, 0, 3, 1, "Trois aventuriers y logent. Forme une équipe et envoie-la en mission."),
 	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
@@ -28,7 +29,7 @@ public enum Batiment {
 
 	/** Le plus haut niveau dessine pour ce batiment-la. */
 	public int niveaux() {
-		return this == PERSO ? 1 : this == TOUR_LANTERNE || this == COMPTOIR ? 2 : NIVEAUX;
+		return this == PERSO ? 1 : this == TOUR_LANTERNE || this == COMPTOIR || this == ATELIER ? 2 : NIVEAUX;
 	}
 
 	public final String id, titre, description;
@@ -87,6 +88,8 @@ public enum Batiment {
 				return "Deux gardes, qui frappent plus fort et voient plus loin.";
 			case COMPTOIR :
 				return "Deux Fennecs : dix piles par voyage au lieu de quatre, et de meilleurs prix.";
+			case ATELIER :
+				return "Deux Rats, 75 % de la matière rendue au lieu de 50, et des mousquets.";
 			case TOUR_LANTERNE :
 				return "Deux Veilleurs, 30 réverbères, et une alerte quand un monstre entre la nuit.";
 			default :

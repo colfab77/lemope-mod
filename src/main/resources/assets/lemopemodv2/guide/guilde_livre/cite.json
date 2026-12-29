@@ -54,6 +54,14 @@
       "texte": "Seul un §lFennec§r peut le tenir. Clique sur lui pour choisir ce qu'il vend et ce que tu gardes dans l'§lentrepôt§r.\nLe matin, il charge son scarabée et part. Le lendemain, il rapporte des pièces au trésor et une marchandise rare.\nChaque destination paie mieux certaines choses. Vendre beaucoup fait baisser le prix."
     },
     {
+      "titre": "L'Atelier-terrier",
+      "texte": "Seul un §lRat§r peut le tenir. Mets tes vieux outils et armures dans ses §ltonneaux§r : il les casse et rend une partie du métal. Ses coffres, il n'y touche pas.\nClique sur lui pour commander poudre, cartouches, bombes et TNT. Au niveau 2, il fait aussi des §lmousquets§r.",
+      "objets": [
+        "mousquet_rat",
+        "bombe_rat"
+      ]
+    },
+    {
       "titre": "Champs et enclos",
       "texte": "Clique sur le poste du §lfermier§r, puis « Tracer un champ » : deux coins opposés. Clique ensuite sur le champ pour choisir ce qu'on y sème.\nPareil pour l'§léleveur§r avec « Tracer un enclos ». Il pose la clôture et ramène les bêtes des environs, sinon il en achète contre 16 blés.\nMoutons verdoyants et Abominotouffes : amène-les près de l'enclos."
     },

@@ -123,7 +123,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"fourrure_yeti* laineabominotouffe lit_abominotouffe herbe_gelee fleuredegivre");
 	/** Les Terres de Secheresse. */
 	public static final Onglet RATS = new Onglet("lemope_rats", "icone_rats", //
-			"rat_* raton_de_monte vautour_guerre_spawn_egg oeuf_vautour_guerre grand_vautour_spawn_egg oeuf_grand_vautour guano_rat", //
+			"rat_* raton_de_monte vautour_guerre_spawn_egg oeuf_vautour_guerre grand_vautour_spawn_egg oeuf_grand_vautour guano_rat mousquet_rat cartouche_rat bombe_rat", //
 			// blocs
 			"sable_rouille gres_rouille gres_rouille_escalier gres_rouille_dalle gres_rouille_muret gres_rouille_poli* briques_rouille*", //
 			"gres_rouille_grave colonne_rouille roche_mesa* argile_ocre* argile_creme* terre_craquelee_rouge*", //

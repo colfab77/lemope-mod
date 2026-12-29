@@ -1,6 +1,8 @@
 {
  "_aide": "Textes du guide des crafts : où trouver ce qui ne se fabrique pas (obtenir), usages sans craft (utiliser), objets techniques hors de la liste (caches). Une clé peut contenir plusieurs objets séparés par des espaces, avec une étoile. Vérifier avec python3 outils/verifier_conseils.py.",
  "obtenir": {
+  "bombe_rat cartouche_rat": "Seul le Rat de l'Atelier-terrier de ta cité en fabrique : passe-lui commande.",
+  "mousquet_rat": "Seul le Rat de l'Atelier-terrier de ta cité en fabrique, au niveau 2 de son atelier.",
   "baton_architecte": "Seulement en mode créatif, dans l'onglet Aventure.",
   "sable_rouille": "Il couvre les Terres de Sécheresse, le pays des rats.",
   "sable_dunes roche_ambree herbe_dunes fleur_dunes": "Dans les Dunes Sans Fin, le pays des fennecs.",

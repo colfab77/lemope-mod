@@ -36,6 +36,8 @@ public final class GuildeClient {
 			net.mcreator.lemopemod.village.client.AventuresScreen.recevoir(data);
 		else if (type == GuildeReseau.CARAVANE)
 			net.mcreator.lemopemod.village.client.CaravaneScreen.recevoir(data);
+		else if (type == GuildeReseau.ATELIER)
+			net.mcreator.lemopemod.village.client.AtelierTerrierScreen.recevoir(data);
 		else if (type == GuildeReseau.TABLEAU) {
 			if (mc.currentScreen instanceof TableauScreen)
 				((TableauScreen) mc.currentScreen).actualiser(data);

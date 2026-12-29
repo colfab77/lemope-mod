@@ -351,6 +351,8 @@ public class VueScreen extends Screen {
 		switch (b) {
 			case COMPTOIR :
 				return "Choisir ce qu'on vend";
+			case ATELIER :
+				return "Passer commande au Rat";
 			case TAVERNE :
 				return "Voir les voyageurs";
 			case GUILDE :
@@ -364,6 +366,9 @@ public class VueScreen extends Screen {
 		switch (b) {
 			case COMPTOIR :
 				CaravaneScreen.demander("ouvrir", 0);
+				break;
+			case ATELIER :
+				AtelierTerrierScreen.demander("ouvrir", 0);
 				break;
 			case TAVERNE :
 			case GUILDE :

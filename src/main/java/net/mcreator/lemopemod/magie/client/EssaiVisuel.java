@@ -72,6 +72,14 @@ public final class EssaiVisuel {
 			log("essai visuel des habitants");
 			return;
 		}
+		if ("atelier".equals(liste)) {
+			// l'Atelier-terrier : casse, poudre, bombes et mousquet
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiAtelier.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de l'Atelier-terrier");
+			return;
+		}
 		if ("caravane".equals(liste)) {
 			// le Comptoir caravanier : ventes au loin et retour
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiCaravane.class);
