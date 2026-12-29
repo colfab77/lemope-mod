@@ -346,7 +346,7 @@ public final class EssaiMetiers {
 				double v = ((net.minecraft.entity.LivingEntity) e).getAttribute(net.minecraft.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getValue();
 				if (b != Blocks.GRASS_BLOCK)
 					s.append(h.nom).append(" sur ").append(b.getRegistryName().getPath()).append(" ").append(String.format("%.3f", v)).append(" ; ");
-				sur += v > 0.26 ? 1 : 0;
+				sur += v > 0.51 ? 1 : 0;
 			}
 			for (net.mcreator.lemopemod.village.Route r : c.registre.routes)
 				s.append(" ROUTE ").append(r.id).append(" ").append(r.etape).append("/").append(r.cases().size());

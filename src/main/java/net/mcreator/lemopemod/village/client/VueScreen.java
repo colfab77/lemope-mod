@@ -598,7 +598,7 @@ public class VueScreen extends Screen {
 				mets.append(sortes++ == 0 ? "" : ", ").append(a.titre).append(" ").append(table[a.ordinal()]);
 		lignes(ms, sortes == 0 ? "Rien à manger dans les réserves !" : "À table : " + mets, x + 8, y + 47, 2, 8, sortes == 0 ? 0xFFFFA050 : T.muted);
 		LemopeUI.small(ms, font, "Trésor (ce matin +" + eco.getInt("recette") + ") :", x + 8, y + 66, T.muted);
-		LemopeUI.small(ms, font, Territoires.montant(eco.getInt("tresor")), x + 8, y + 74, Theme.OR_CLAIR);
+		LemopeUI.small(ms, font, Territoires.montant(eco.getInt("tresor") >= 100 ? eco.getInt("tresor") / 10 * 10 : eco.getInt("tresor")), x + 8, y + 74, Theme.OR_CLAIR);
 		LemopeUI.small(ms, font, "Impôt", x + 8, y + 86, T.text);
 		LemopeUI.textCentered(ms, font, Economie.Impot.values()[Math.floorMod(eco.getInt("impot"), Economie.Impot.values().length)].titre, x + 38 + (PD - 46) / 2, y + 85, T.text);
 		LemopeUI.small(ms, font, "Décrets (" + Economie.lois(niveau) + " à la fois, et une fête)", x + 8, y + 103, T.muted);
@@ -1324,8 +1324,16 @@ public class VueScreen extends Screen {
 		cartes(ms, mx, my);
 		String aide = voirRoutes ? "Clique au début de la route, puis à la fin. Elle s'arrête au bord des bâtiments et des champs" : trace != null ? "Clique sur un coin du terrain, puis sur le coin opposé" : copie ? "Clique sur un coin de ta construction, puis sur le coin opposé" : choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
 				: "Clique sur un bâtiment pour le choisir   Molette : zoom   Clic droit maintenu : tourner la vue";
-		int demi = font.getStringWidth(aide) * 3 / 8;
-		LemopeUI.smallCentered(ms, font, aide, carteY() - 12 < 6 + HG + 82 ? Math.max(width / 2, PG + 12 + demi) : width / 2, carteY() - 12, 0xFFFFFFFF); // a cote des boutons, pas dessous
+		boolean serre = carteY() - 12 < 6 + HG + 82; // les boutons de gauche descendent jusque-la
+		int gauche = serre ? PG + 12 : 6, place = (width - gauche - 6) * 4 / 3;
+		int coupe = aide.length();
+		while (font.getStringWidth(aide.substring(0, coupe)) > place && aide.lastIndexOf(' ', coupe - 1) > 0)
+			coupe = aide.lastIndexOf(' ', coupe - 1);
+		String[] lignes = coupe == aide.length() ? new String[]{aide} : new String[]{aide.substring(0, coupe).trim(), aide.substring(coupe).trim()};
+		for (int i = 0; i < lignes.length; i++) {
+			int demi = font.getStringWidth(lignes[i]) * 3 / 8;
+			LemopeUI.smallCentered(ms, font, lignes[i], Math.max(width / 2, gauche + demi), carteY() - 12 - 8 * (lignes.length - 1 - i), 0xFFFFFFFF);
+		}
 		if (System.currentTimeMillis() < finMessage) {
 			int l = font.getStringWidth(message) / 2 + 8, cx = Math.max(width / 2, PG + 10 + l);
 			LemopeUI.rect(ms, cx - l, carteY() - 34, l * 2, 16, 0xC0101820);
