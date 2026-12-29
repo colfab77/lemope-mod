@@ -343,7 +343,26 @@ public class VueScreen extends Screen {
 
 	/** La partie « metier » du panneau d'un batiment : qui y travaille, et le bouton pour tracer un terrain. */
 	private static int hauteurMetier(Chantier c) {
-		return c == null || !c.fini || Metier.de(c.bat) == null ? 0 : sorte(c) == null && c.bat != Batiment.COMPTOIR ? 11 : 28;
+		return c == null || !c.fini || Metier.de(c.bat) == null ? 0 : sorte(c) == null && bouton(c.bat) == null ? 11 : 28;
+	}
+
+	/** Le bouton d'un batiment qui a sa propre fenetre, ou null. Une ligne ici, et une dans « ouvrir ». */
+	private static String bouton(Batiment b) {
+		switch (b) {
+			case COMPTOIR :
+				return "Choisir ce qu'on vend";
+			default :
+				return null;
+		}
+	}
+
+	private static void ouvrir(Batiment b) {
+		switch (b) {
+			case COMPTOIR :
+				CaravaneScreen.demander("ouvrir", 0);
+				break;
+			default :
+		}
 	}
 
 	private static Zone.Sorte sorte(Chantier c) {
@@ -360,7 +379,7 @@ public class VueScreen extends Screen {
 
 	/** Peut-on lui proposer un niveau de plus ? */
 	private static boolean plusGrand(Chantier c) {
-		return c != null && c.fini && c.bat != Batiment.PERSO && c.niveau < Batiment.NIVEAUX;
+		return c != null && c.fini && c.niveau < c.bat.niveaux();
 	}
 
 	private boolean surInterface(double mx, double my) {
@@ -450,8 +469,12 @@ public class VueScreen extends Screen {
 		} else if (choisi() != null) {
 			Chantier c = choisi();
 			if (hauteurMetier(c) > 11)
-				addButton(c.bat == Batiment.COMPTOIR ? new LemopeButton(x + 8, y + 54, PD - 16, 14, "Choisir ce qu'on vend", LemopeButton.Style.PRINCIPAL, T, b -> CaravaneScreen.demander("ouvrir", 0))
-						: new LemopeButton(x + 8, y + 54, PD - 16, 14, sorte(c) == Zone.Sorte.CHAMP ? "Tracer un champ" : "Tracer un enclos", LemopeButton.Style.PRINCIPAL, T, b -> tracer(sorte(c))));
+				addButton(new LemopeButton(x + 8, y + 54, PD - 16, 14, bouton(c.bat) != null ? bouton(c.bat) : sorte(c) == Zone.Sorte.CHAMP ? "Tracer un champ" : "Tracer un enclos", LemopeButton.Style.PRINCIPAL, T, b -> {
+					if (bouton(c.bat) != null)
+						ouvrir(c.bat);
+					else
+						tracer(sorte(c));
+				}));
 			y += hauteurMetier(c);
 			if (plusGrand(c)) {
 				LemopeButton a = new LemopeButton(x + 8, y + 88, PD - 16, 14, "Améliorer", LemopeButton.Style.OR, T, b -> agir(VillageReseau.AMELIORER, c.id));

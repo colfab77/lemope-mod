@@ -47,7 +47,7 @@ abstract class Travail {
 
 	/** Combien d'objets il porte avant d'aller les ranger. */
 	int charge() {
-		return niveau() >= 2 ? 64 : 32;
+		return 32 * niveau();
 	}
 
 	/** Ce qu'il garde sur lui en rangeant le reste (des graines...). */
@@ -126,7 +126,7 @@ abstract class Travail {
 
 	/** Il s'affaire pendant ce temps (le geste se voit). */
 	final void agir(int tics) {
-		attendre(tics);
+		attendre(tics * 100 / (100 + Metier.vitesse(niveau())));
 		agit = true;
 		e.getNavigator().clearPath();
 	}

@@ -38,7 +38,21 @@ public enum Metier {
 
 	/** Combien de personnes y travaillent, selon son niveau. */
 	public static int places(Chantier ch) {
-		return de(ch.bat) == null || !ch.sert() ? 0 : Math.min(2, ch.niveauUtile());
+		return de(ch.bat) == null || !ch.sert() ? 0 : places(ch.niveauUtile());
+	}
+
+	public static int places(int niveau) {
+		return niveau < 3 ? niveau : niveau - 1;
+	}
+
+	/** De combien de % les niveaux 3 et plus raccourcissent les gestes. */
+	public static int vitesse(int niveau) {
+		return Math.max(0, niveau - 2) * 20;
+	}
+
+	/** Le plus grand troupeau d'un enclos. */
+	public static int troupeau(int niveau) {
+		return niveau < 2 ? 8 : 6 + 4 * niveau;
 	}
 
 	/** Le seul peuple qui sache faire ce metier, ou null si tout le monde peut. */

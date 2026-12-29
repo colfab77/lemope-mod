@@ -308,6 +308,8 @@ public final class Modele {
 		if (s.getMaterial() == Material.AIR || s.getBlock().getRegistryName() == null)
 			return c;
 		String n = s.getBlock().getRegistryName().getPath();
+		if (n.endsWith("_leaves"))
+			return c;
 		boolean bois = n.startsWith("oak_") || n.startsWith("spruce_");
 		if (n.endsWith("_log") || n.endsWith("_wood"))
 			c[BOIS] = 8;
@@ -347,10 +349,16 @@ public final class Modele {
 			c[BOIS] = 1;
 		else if (n.equals("stonecutter") || n.equals("grindstone") || n.equals("rail") || n.equals("cauldron") || n.equals("bell"))
 			c[PIERRE] = 6;
+		else if (n.equals("glowstone"))
+			c[VERRE] = 2;
 		else if (n.equals("reverbere"))
 			c[PIERRE] = 8;
 		else if (n.contains("torch") || n.equals("lantern") || n.equals("chain"))
 			c[PIERRE] = 1;
+		else if (n.contains("stone") || n.contains("andesite") || n.contains("brick") || n.contains("terracotta") || n.contains("concrete") || n.equals("mushroom_stem"))
+			c[PIERRE] = 2; // les belles pierres et l'enduit des grands niveaux
+		else if (n.endsWith("_banner"))
+			c[LAINE] = 2;
 		return c; // la terre, le foin : le builder s'en charge
 	}
 }

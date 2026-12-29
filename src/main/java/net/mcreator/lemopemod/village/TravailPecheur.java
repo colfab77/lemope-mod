@@ -32,7 +32,7 @@ class TravailPecheur extends Travail {
 
 	@Override
 	int charge() {
-		return niveau() >= 2 ? 16 : 8;
+		return 8 * niveau();
 	}
 
 	@Override
@@ -61,7 +61,7 @@ class TravailPecheur extends Travail {
 			lance = true;
 			w.playSound(null, e.getPosition(), SoundEvents.ENTITY_FISHING_BOBBER_THROW, SoundCategory.NEUTRAL, 0.6F, 0.6F);
 			w.spawnParticle(ParticleTypes.FISHING, ici[1].getX() + 0.5, ici[1].getY() + 1, ici[1].getZ() + 0.5, 10, 0.2, 0, 0.2, 0.05);
-			attendre((niveau() >= 2 ? 260 : 360) + r.nextInt(240));
+			attendre((niveau() >= 2 ? 320 - 30 * niveau() : 360) + r.nextInt(240));
 			return;
 		}
 		lance = false;

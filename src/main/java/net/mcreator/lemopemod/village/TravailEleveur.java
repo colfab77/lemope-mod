@@ -49,7 +49,7 @@ class TravailEleveur extends Travail {
 	}
 
 	private int max() {
-		return niveau() >= 2 ? 14 : 8;
+		return Metier.troupeau(niveau());
 	}
 
 	// ---------------------------------------------------------------- le portail
