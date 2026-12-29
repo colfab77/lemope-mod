@@ -96,6 +96,9 @@ public final class Chantiers {
 			case VillageReseau.CARAVANE :
 				Caravane.demande(p, w, c, t);
 				return;
+			case VillageReseau.BIBLIOTHEQUE :
+				Bibliotheque.demande(p, w, c, t);
+				return;
 			case VillageReseau.ATELIER :
 				Atelier.demande(p, w, c, t);
 				return;
@@ -577,7 +580,10 @@ public final class Chantiers {
 			ServerWorld w = monde(s, c.dim);
 			if (w == null)
 				continue;
-			for (int pas = 0; pas < Math.max(1, builder + aide); pas++)
+			// le mortier royal : la part de bloc en trop se pose un tic sur quelques-uns
+			int centiemes = Math.max(1, builder + aide) * (100 + c.registre.bibliotheque.gain(Bibliotheque.Recherche.MORTIER));
+			int blocs = centiemes / 100 + (tic * 37 % 100 < centiemes % 100 ? 1 : 0);
+			for (int pas = 0; pas < blocs; pas++)
 				for (Chantier ch : c.chantiers)
 					if (!ch.fini && Terrain.charge(w, ch) && avancer(w, c, ch)) {
 						Territoires.garder(s);

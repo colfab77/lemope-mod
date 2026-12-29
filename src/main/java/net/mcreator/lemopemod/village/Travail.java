@@ -131,7 +131,7 @@ abstract class Travail {
 
 	/** Il s'affaire pendant ce temps (le geste se voit). */
 	final void agir(int tics) {
-		attendre(tics * 100 / (100 + Metier.vitesse(niveau())));
+		attendre(tics * 100 / (100 + Metier.vitesse(niveau()) + c.registre.bibliotheque.gain(Bibliotheque.Recherche.OUTILS)));
 		agit = true;
 		e.getNavigator().clearPath();
 	}
@@ -221,7 +221,8 @@ abstract class Travail {
 	}
 
 	boolean plein() {
-		return porte() >= charge() || h.sac.size() >= 14;
+		int plus = c.registre.bibliotheque.gain(Bibliotheque.Recherche.BESACE);
+		return porte() >= charge() * (100L + plus) / 100 || h.sac.size() >= 14 * (100 + plus) / 100;
 	}
 
 	final void ajouter(List<ItemStack> l) {

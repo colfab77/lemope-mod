@@ -43,7 +43,7 @@ public final class Economie {
 	public enum Besoin {
 		LIT("un lit", "construis une maison."), REPAS("à manger", "mets du pain dans l'entrepôt, ou trace un champ."), METIER("un métier", "construis un poste de travail."), //
 		VARIETE("une nourriture plus variée", "mets d'autres sortes de nourriture dans l'entrepôt."), MUSIQUE("de la musique", "pose un juke-box avec un disque dans la cité."), //
-		LIVRES("des livres", "mets des livres dans l'entrepôt."), TAVERNE("une soirée à la taverne", "construis une taverne, et veille à ce qu'elle ait à manger.");
+		LIVRES("des livres", "mets des livres dans l'entrepôt, ou construis une bibliothèque."), TAVERNE("une soirée à la taverne", "construis une taverne, et veille à ce qu'elle ait à manger.");
 
 		public final String titre, conseil;
 
@@ -352,8 +352,8 @@ public final class Economie {
 				case TAVERNE :
 					ok = h.soiree >= jour(w) - 3 || Metiers.poste(c, h) != null && (Metiers.poste(c, h).bat == Batiment.GARDE || Metiers.poste(c, h).bat == Batiment.TOUR_LANTERNE); // ceux-la travaillent la nuit
 					break;
-				default : // un livre se lit en quatre jours environ
-					ok = consommer(w, c, s -> s.getItem() == Items.BOOK || s.getItem() == Items.WRITTEN_BOOK, w.rand.nextInt(4) == 0);
+				default : // une bibliotheque tenue suffit ; sinon, un livre se lit en quatre jours environ
+					ok = Bibliotheque.ouverte(c) ? Boolean.TRUE : consommer(w, c, s -> s.getItem() == Items.BOOK || s.getItem() == Items.WRITTEN_BOOK, w.rand.nextInt(4) == 0);
 			}
 			if (ok == null)
 				ok = (avant >> b.ordinal() & 1) == 0;
@@ -390,7 +390,7 @@ public final class Economie {
 		if (!e.bilan)
 			return;
 		e.bilan = false;
-		e.recette = (e.somme + w.rand.nextInt(2)) / 2;
+		e.recette = (e.somme * (100 + c.registre.bibliotheque.gain(Bibliotheque.Recherche.COMPTES)) / 100 + w.rand.nextInt(2)) / 2;
 		e.tresor += e.recette;
 		e.vecus.clear();
 		if (e.fete < jour(w))

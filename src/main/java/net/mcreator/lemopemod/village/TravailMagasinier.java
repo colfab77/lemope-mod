@@ -96,7 +96,7 @@ class TravailMagasinier extends Travail {
 			outil(Items.AIR);
 			int mieux = 7; // moins que ca, ce n'est pas la peine
 			for (Chantier x : c.chantiers)
-				if (x != ch && x.sert() && Metier.de(x.bat) != null && x.bat != Batiment.BUILDER && x.bat != Batiment.TAVERNE && Terrain.charge(w, x) && c.registre.libre(h, x.coin, Metiers.tic(w))) {
+				if (x != ch && x.sert() && Metier.de(x.bat) != null && x.bat != Batiment.BUILDER && x.bat != Batiment.TAVERNE && x.bat != Batiment.BIBLIOTHEQUE && Terrain.charge(w, x) && c.registre.libre(h, x.coin, Metiers.tic(w))) {
 					int n = aRamasser(x);
 					if (n > mieux) {
 						mieux = n;
@@ -118,7 +118,7 @@ class TravailMagasinier extends Travail {
 		if (!aller(p, 2.8))
 			return;
 		regarder(p);
-		ajouter(Metiers.prendre(w, chez, TravailMagasinier::aPrendre, 256 * niveau()));
+		ajouter(Metiers.prendre(w, chez, TravailMagasinier::aPrendre, 256 * niveau() * (100 + c.registre.bibliotheque.gain(Bibliotheque.Recherche.BESACE)) / 100));
 		w.playSound(null, p, SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.BLOCKS, 0.4F, 1.1F);
 		agir(30);
 		charge = true;

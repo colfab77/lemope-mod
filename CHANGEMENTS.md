@@ -3028,6 +3028,13 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Le comptoir change aussi les pièces du joueur contre de plus grosses.
 - Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.
 
+## Cité : la Bibliothèque des Encriers
+- Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un encrier géant de verre pourpre avec sa plume ; au niveau 2, il est posé sur deux grands livres empilés où l'on entre par les pages. Seul un Encrier peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
+- Six recherches de trois rangs, pour toute la cité et pour toujours : outils affûtés (travail plus rapide), grandes besaces (charge), bonne cuisine (faim), mortier royal (chantiers), livres de comptes (impôt), récits de voyage (arrivées). Chaque rang demande du papier, des livres et une matière pris dans l'entrepôt, puis une demi-journée à deux jours d'étude. Le troisième rang demande le niveau 2.
+- Copies : un livre enchanté, un livre écrit ou un parchemin de sort mis dans ses tonneaux est copié (livre ou papier, encre, lapis). L'original et la copie finissent dans ses coffres. Les enchantements rares demandent le niveau 2 ; une page légendaire ne se copie jamais.
+- Chaque jour, l'Encrier fait un peu d'encre. Une bibliothèque tenue comble le besoin de livres des Notables sans en consommer.
+- Code : `village/Bibliotheque.java`, `TravailEncrier.java`, `client/BibliothequeScreen.java` ; plans : `outils/village/bibliotheque.py` ; essai : `sorts=bibliotheque`.
+
 ## Cité : le Relais de poste des Lièvres
 - Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : une maison à toit canard et auvent rayé, avec son mât à signaux ; au niveau 2, un porche, un étage et une haute tour. Seul un Lièvre peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
 - Boîte du relais (nouveau bloc, à poser dans la cité) : cinq cases « à garder ici ». Le Lièvre y apporte ces objets depuis l'entrepôt et complète quand on en prend ; tout le reste de ce qu'on y met, il l'emporte à l'entrepôt.

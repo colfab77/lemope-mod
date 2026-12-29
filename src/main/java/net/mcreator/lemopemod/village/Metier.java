@@ -8,6 +8,7 @@ public enum Metier {
 	CARAVANIER("Caravane", Batiment.COMPTOIR, null, Caractere.CURIEUX, Caractere.BAVARD), //
 	RECUPERATEUR("Récupération", Batiment.ATELIER, null, Caractere.CURIEUX, Caractere.SOLITAIRE), //
 	COURSIER("Coursier", Batiment.RELAIS, null, Caractere.LEVE_TOT, Caractere.BAVARD), //
+	BIBLIOTHECAIRE("Bibliothèque", Batiment.BIBLIOTHEQUE, null, Caractere.REVEUR, Caractere.SOLITAIRE), //
 	FERMIER("Fermier", Batiment.FERMIER, Apparence.FERMIER, Caractere.LEVE_TOT, Caractere.GOURMAND), //
 	BUCHERON("Bûcheron", Batiment.BUCHERON, null, Caractere.CURIEUX, Caractere.REVEUR), //
 	BUILDER("Builder", Batiment.BUILDER, Apparence.BATISSEUR, Caractere.BATISSEUR, Caractere.BATISSEUR), //
@@ -62,7 +63,7 @@ public enum Metier {
 
 	/** Le seul peuple qui sache faire ce metier, ou null si tout le monde peut. */
 	String peuple() {
-		return this == VEILLEUR ? "veilleur" : this == CARAVANIER ? "fennec" : this == RECUPERATEUR ? "rat" : this == COURSIER ? "lievre" : null;
+		return this == VEILLEUR ? "veilleur" : this == CARAVANIER ? "fennec" : this == RECUPERATEUR ? "rat" : this == COURSIER ? "lievre" : this == BIBLIOTHECAIRE ? "encrier" : null;
 	}
 
 	boolean peut(String peuple) {
@@ -107,6 +108,8 @@ public enum Metier {
 				return new TravailRecuperateur(e, h, c, ch);
 			case COURSIER :
 				return new TravailCoursier(e, h, c, ch);
+			case BIBLIOTHECAIRE :
+				return new TravailEncrier(e, h, c, ch);
 			case FERMIER :
 				return new TravailFermier(e, h, c, ch);
 			case BUCHERON :
