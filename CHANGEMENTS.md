@@ -2928,3 +2928,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - La fenêtre de la cité se ferme bien après « Voir les frontières ».
 - Pas encore là : les habitants, leurs métiers, les champs, les enclos et les routes.
 - Code : `village/` ; plans et vignettes : `outils/village/fabriquer.py` ; essai : `sorts=village`.
+
+## Plans de construction et mini-carte (29 décembre)
+- **Copier une construction** (vue du dessus) : deux coins, un nom, et la construction du joueur devient un plan que les chantiers savent refaire,
+  dans l'onglet « Mes plans ». 48 blocs de côté, 72 de haut, 12 plans par cité, cave possible jusqu'à 8 blocs.
+- Bois, pierre, verre et laine restent simples ; pour tout autre bloc, il faut fournir le bloc exact. Le contenu des coffres n'est jamais copié ;
+  l'eau, les cultures et les machines du mod sont laissées de côté.
+- **« Reprendre »** rend ce qui reste dans le stock des chantiers.
+- **Mini-carte** en haut à droite : terrain, territoire (jaune), bâtiments (bleu), chantiers (orange), hôtel de ville. Elle se place avec la touche H.
+- **Grande carte (touche M)** : glisser, molette, noms et avancement des bâtiments, accès direct à la vue du dessus. Elle garde les endroits vus
+  pendant la partie en cours, puis les oublie quand on quitte le monde.
+- Code : `village/PlanJoueur.java`, `carte/client/` ; essai : `sorts=village`.

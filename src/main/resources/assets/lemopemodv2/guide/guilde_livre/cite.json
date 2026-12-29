@@ -25,6 +25,14 @@
     {
       "titre": "Les bâtiments",
       "texte": "§lFondation§r : hôtel de ville, builder, maisons, entrepôt, bûcheron, fermier.\n§lVillage§r : éleveur, mineur, pêcheur, tour de garde.\nTu choisis le bois des murs et du toit. Clique sur un bâtiment du plan pour le réparer ou le retirer."
+    },
+    {
+      "titre": "Tes propres plans",
+      "texte": "« §lCopier une construction§r » : clique sur deux coins opposés autour de ce que tu as bâti, donne un nom, puis enregistre.\nTon plan arrive dans « Mes plans » : le builder peut le refaire où tu veux dans ta cité.\nBois, pierre, verre et laine restent simples. Pour les autres blocs, il faut le bloc exact. Le contenu des coffres n'est pas copié."
+    },
+    {
+      "titre": "La carte",
+      "texte": "La mini-carte montre le terrain, ton territoire en jaune, tes bâtiments en bleu et tes chantiers en orange.\nTouche §lM§r : la grande carte. Molette pour le zoom, glisser pour se déplacer, et le bouton « Bâtir ma cité ».\nTouche §lH§r : déplacer, agrandir ou cacher la mini-carte."
     }
   ]
 }

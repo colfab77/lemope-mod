@@ -28,8 +28,10 @@ public final class GuildeClient {
 			mc.displayGuiScreen(new CarteScreen(data));
 		else if (type == GuildeReseau.CITE)
 			mc.displayGuiScreen(new CiteScreen(data));
-		else if (type == GuildeReseau.VUE || type == GuildeReseau.VUE_MESSAGE)
+		else if (type == GuildeReseau.VUE || type == GuildeReseau.VUE_MESSAGE || type == GuildeReseau.VUE_PLAN)
 			net.mcreator.lemopemod.village.client.VueScreen.recevoir(type, data);
+		else if (type == GuildeReseau.CARTE_CITE)
+			net.mcreator.lemopemod.carte.client.MiniCarte.recevoir(data);
 		else if (type == GuildeReseau.TABLEAU) {
 			if (mc.currentScreen instanceof TableauScreen)
 				((TableauScreen) mc.currentScreen).actualiser(data);

@@ -3,7 +3,11 @@ package net.mcreator.lemopemod.village;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.Rotation;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.item.Item;
 import net.minecraft.block.BlockState;
+
+import java.util.Map;
+import java.util.Collections;
 
 /** Un batiment pose sur le plan de la cite : sa place, son sens, ses bois et son avancement. Sert au serveur et au joueur. */
 public class Chantier {
@@ -21,6 +25,10 @@ public class Chantier {
 	public boolean fini;
 	/** Le bloc de surface du terrain (herbe, sable, neige...). */
 	public String surface = "minecraft:grass_block";
+	/** Pour une construction du joueur (bat = PERSO) : le numero du plan, son nom, sa taille, et le plan lui-meme (null cote joueur s'il n'est pas encore recu). */
+	public int plan, ptx = 1, ptz = 1;
+	public String pnom = "";
+	public Modele perso;
 	/** Deja prevenu que les materiaux manquent (pas garde dans la sauvegarde). */
 	transient boolean averti;
 
@@ -30,49 +38,85 @@ public class Chantier {
 		this.tour = tour & 3;
 	}
 
+	/** Un chantier pour une construction du joueur. */
+	public static Chantier de(PlanJoueur p, BlockPos coin, int tour) {
+		Chantier c = new Chantier(Batiment.PERSO, coin, tour);
+		c.adopter(p);
+		return c;
+	}
+
+	private void adopter(PlanJoueur p) {
+		plan = p.id;
+		pnom = p.nom;
+		perso = p.modele;
+		ptx = perso.sx;
+		ptz = perso.sz;
+	}
+
+	public Modele modele() {
+		return bat == Batiment.PERSO ? perso : Modele.de(bat);
+	}
+
+	public String titre() {
+		return bat == Batiment.PERSO ? pnom : bat.titre;
+	}
+
+	public int tx() {
+		return bat == Batiment.PERSO ? ptx : bat.tx;
+	}
+
+	public int tz() {
+		return bat == Batiment.PERSO ? ptz : bat.tz;
+	}
+
+	/** La couche du plan qui remplace l'herbe. */
+	public int sol() {
+		return bat == Batiment.PERSO ? perso == null ? 0 : perso.sol : bat.sol;
+	}
+
 	public int largeur() {
-		return (tour & 1) == 0 ? bat.tx : bat.tz;
+		return (tour & 1) == 0 ? tx() : tz();
 	}
 
 	public int profondeur() {
-		return (tour & 1) == 0 ? bat.tz : bat.tx;
+		return (tour & 1) == 0 ? tz() : tx();
 	}
 
 	public int colonnes() {
-		return bat.tx * bat.tz;
+		return tx() * tz();
 	}
 
 	public int total() {
-		Modele m = Modele.de(bat);
+		Modele m = modele();
 		return colonnes() + (m == null ? 0 : m.blocs.size());
 	}
 
 	/** Une place du terrain (facade au nord) dans le monde, sans la hauteur. */
-	private static int[] tourner(Batiment b, int tour, int x, int z) {
+	private int[] tourner(int x, int z) {
 		switch (tour) {
 			case 1 :
-				return new int[]{b.tz - 1 - z, x};
+				return new int[]{tz() - 1 - z, x};
 			case 2 :
-				return new int[]{b.tx - 1 - x, b.tz - 1 - z};
+				return new int[]{tx() - 1 - x, tz() - 1 - z};
 			case 3 :
-				return new int[]{z, b.tx - 1 - x};
+				return new int[]{z, tx() - 1 - x};
 			default :
 				return new int[]{x, z};
 		}
 	}
 
-	private static int[] local(Batiment b, Modele m, BlockPos p, int tour) {
-		return tourner(b, tour, p.getX() + (b.tx - m.sx) / 2, p.getZ() + (b.tz - m.sz) / 2);
+	private int[] local(Modele m, BlockPos p) {
+		return tourner(p.getX() + (tx() - m.sx) / 2, p.getZ() + (tz() - m.sz) / 2);
 	}
 
 	/** Un bloc du plan, dans le monde. */
 	public BlockPos monde(Modele m, BlockPos p) {
-		int[] q = local(bat, m, p, tour);
-		return new BlockPos(coin.getX() + q[0], coin.getY() + p.getY() - bat.sol, coin.getZ() + q[1]);
+		int[] q = local(m, p);
+		return new BlockPos(coin.getX() + q[0], coin.getY() + p.getY() - sol(), coin.getZ() + q[1]);
 	}
 
 	public BlockState etat(BlockState duPlan) {
-		return Bois.changer(duPlan, murs, toits).rotate(TOURS[tour]);
+		return (bat == Batiment.PERSO ? duPlan : Bois.changer(duPlan, murs, toits)).rotate(TOURS[tour]);
 	}
 
 	public Rotation rotation() {
@@ -81,7 +125,7 @@ public class Chantier {
 
 	/** Juste devant la facade. */
 	public BlockPos devant() {
-		int[] q = tourner(bat, tour, bat.tx / 2, -1);
+		int[] q = tourner(tx() / 2, -1);
 		return new BlockPos(coin.getX() + q[0], coin.getY() + 1, coin.getZ() + q[1]);
 	}
 
@@ -92,7 +136,7 @@ public class Chantier {
 			return hotel.down();
 		for (Modele.Bloc b : m.blocs)
 			if (b.etat.getBlock() instanceof net.mcreator.lemopemod.guilde.HotelDeVilleBlock) {
-				int[] q = local(Batiment.HOTEL_DE_VILLE, m, b.p, tour & 3);
+				int[] q = new Chantier(Batiment.HOTEL_DE_VILLE, hotel, tour).local(m, b.p);
 				return new BlockPos(hotel.getX() - q[0], hotel.getY() - b.p.getY(), hotel.getZ() - q[1]);
 			}
 		return hotel.down();
@@ -109,10 +153,15 @@ public class Chantier {
 
 	/** Ce qu'il manque encore, en demi-unites par famille. */
 	public int[] reste() {
-		Modele m = Modele.de(bat);
+		Modele m = modele();
 		if (fini || m == null)
 			return new int[Modele.FAMILLES];
 		return m.restes[Math.max(0, Math.min(m.blocs.size(), etape - colonnes()))];
+	}
+
+	/** Les objets exacts qu'il manque encore (constructions du joueur seulement). */
+	public Map<Item, Integer> resteSpecial() {
+		return fini || bat != Batiment.PERSO || perso == null ? Collections.emptyMap() : perso.speciaux(etape - colonnes());
 	}
 
 	public CompoundNBT ecrire() {
@@ -126,11 +175,17 @@ public class Chantier {
 		t.putInt("etape", etape);
 		t.putBoolean("fini", fini);
 		t.putString("surface", surface);
+		if (bat == Batiment.PERSO) {
+			t.putInt("plan", plan);
+			t.putString("pnom", pnom);
+			t.putInt("ptx", ptx);
+			t.putInt("ptz", ptz);
+		}
 		return t;
 	}
 
-	/** null si ce batiment n'existe plus dans le mod. */
-	public static Chantier lire(CompoundNBT t) {
+	/** null si ce batiment n'existe plus dans le mod. plans : les constructions du joueur deja connues. */
+	public static Chantier lire(CompoundNBT t, Iterable<PlanJoueur> plans) {
 		Batiment b = Batiment.de(t.getString("bat"));
 		if (b == null)
 			return null;
@@ -140,6 +195,15 @@ public class Chantier {
 		c.toits = Bois.de(t.getString("toits"), Bois.EPICEA);
 		c.etape = Math.max(0, t.getInt("etape"));
 		c.fini = t.getBoolean("fini");
+		if (b == Batiment.PERSO) {
+			c.plan = t.getInt("plan");
+			c.pnom = t.getString("pnom");
+			c.ptx = Math.max(1, t.getInt("ptx"));
+			c.ptz = Math.max(1, t.getInt("ptz"));
+			PlanJoueur p = PlanJoueur.parId(plans, c.plan);
+			if (p != null)
+				c.adopter(p);
+		}
 		if (t.contains("surface"))
 			c.surface = t.getString("surface");
 		return c;

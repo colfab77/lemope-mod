@@ -124,7 +124,7 @@ public final class VueDuDessus {
 	}
 
 	private static boolean touche(KeyBinding k) {
-		return !k.isInvalid() && k.getKey().getType() == InputMappings.Type.KEYSYM
+		return !((VueScreen) Minecraft.getInstance().currentScreen).ecrit() && !k.isInvalid() && k.getKey().getType() == InputMappings.Type.KEYSYM
 				&& InputMappings.isKeyDown(Minecraft.getInstance().getMainWindow().getHandle(), k.getKey().getKeyCode());
 	}
 

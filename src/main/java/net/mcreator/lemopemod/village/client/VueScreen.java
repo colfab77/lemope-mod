@@ -1,5 +1,6 @@
 package net.mcreator.lemopemod.village.client;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
@@ -17,11 +18,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.BufferBuilder;
+import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.village.VillageReseau;
 import net.mcreator.lemopemod.village.Terrain;
+import net.mcreator.lemopemod.village.PlanJoueur;
 import net.mcreator.lemopemod.village.Modele;
 import net.mcreator.lemopemod.village.Chantier;
 import net.mcreator.lemopemod.village.Bois;
@@ -35,7 +38,10 @@ import net.mcreator.lemopemod.guilde.GuildeReseau;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.Map;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.ArrayList;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -54,7 +60,13 @@ public class VueScreen extends Screen {
 	/** Les derniers bois choisis servent aux batiments suivants. */
 	private static Bois murs = Bois.CHENE, toits = Bois.EPICEA;
 
+	/** Les constructions copiees par le joueur, envoyees par le serveur a l'ouverture. */
+	public static final List<PlanJoueur> PLANS = new ArrayList<>();
+	/** Le dernier onglet ouvert en bas : nos batiments, ou les plans du joueur. */
+	private static boolean mesPlans;
+
 	private final Fantome fantome = new Fantome();
+	private final Map<Integer, Fantome> vignettes = new HashMap<>();
 	private final List<Chantier> chantiers = new ArrayList<>();
 	private BlockPos hotel = BlockPos.ZERO;
 	private int rayon = 32, niveau = 1;
@@ -63,6 +75,15 @@ public class VueScreen extends Screen {
 
 	/** Le batiment qu'on est en train de placer, et celui du plan sur lequel on a clique (0 = aucun). */
 	private Batiment choix;
+	private PlanJoueur choixPlan;
+	/** Copie d'une construction : les deux coins, la profondeur sous l'herbe, et la hauteur trouvee { base, sommet }. */
+	private boolean copie;
+	private BlockPos coinA, coinB;
+	private int prof;
+	private int[] volume;
+	private TextFieldWidget champ;
+	private String nomPlan = "";
+	private final Map<ItemStack, Integer> speciaux = new LinkedHashMap<>();
 	private int choisi;
 	private int tour = 2, dy;
 	private Chantier essai;
@@ -86,6 +107,24 @@ public class VueScreen extends Screen {
 			if (v != null) {
 				v.message = t.getString("message");
 				v.finMessage = System.currentTimeMillis() + 5000;
+			}
+			return;
+		}
+		if (type == GuildeReseau.VUE_PLAN) {
+			if (t.getBoolean("debut"))
+				PLANS.clear();
+			else {
+				PlanJoueur pl = PlanJoueur.lire(t);
+				if (pl != null)
+					PLANS.add(pl);
+			}
+			if (v != null) {
+				v.vise = null;
+				if (v.choixPlan != null)
+					v.choixPlan = PlanJoueur.parId(PLANS, v.choixPlan.id);
+				if (v.choixPlan == null && v.choix == Batiment.PERSO)
+					v.choix = null;
+				v.init(mc, v.width, v.height);
 			}
 			return;
 		}
@@ -117,10 +156,14 @@ public class VueScreen extends Screen {
 		chantiers.clear();
 		ListNBT l = t.getList("chantiers", 10);
 		for (int i = 0; i < l.size(); i++) {
-			Chantier c = Chantier.lire(l.getCompound(i));
+			Chantier c = Chantier.lire(l.getCompound(i), PLANS);
 			if (c != null)
 				chantiers.add(c);
 		}
+		speciaux.clear();
+		ListNBT sp = t.getList("speciaux", 10);
+		for (int i = 0; i < sp.size(); i++)
+			speciaux.put(new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(sp.getCompound(i).getString("id")))), sp.getCompound(i).getInt("n"));
 		vise = null; // recalculer la place
 		if (minecraft != null && (avant != chantiers.size() || finiAvant != (choisi() != null && choisi().fini)))
 			init(minecraft, width, height);
@@ -142,6 +185,8 @@ public class VueScreen extends Screen {
 	public void onClose() {
 		VueDuDessus.fermer();
 		fantome.vider();
+		vignettes.values().forEach(Fantome::vider);
+		vignettes.clear();
 		if (minecraft != null && minecraft.getConnection() != null)
 			VillageReseau.demander(VillageReseau.FERMER, new CompoundNBT());
 		super.onClose();
@@ -149,53 +194,80 @@ public class VueScreen extends Screen {
 
 	// ---------------------------------------------------------------- places
 
+	private int nombre() {
+		return mesPlans ? Math.min(PLANS.size(), PlanJoueur.NOMBRE_MAX) : Batiment.cartes().length;
+	}
+
 	private int carte() {
-		return Math.min(48, (width - 10) / Batiment.values().length - 2);
+		return Math.min(48, (width - 10) / Batiment.cartes().length - 2);
 	}
 
 	private int carteX(int i) {
-		int n = Batiment.values().length, pas = carte() + 2;
-		return (width - n * pas + 2) / 2 + i * pas;
+		int pas = carte() + 2;
+		return (width - Math.max(1, nombre()) * pas + 2) / 2 + i * pas;
 	}
 
 	private int carteY() {
 		return height - carte() - 6;
 	}
 
-	private Batiment carteSous(double mx, double my) {
-		if (my < carteY() || my >= carteY() + carte())
-			return null;
-		for (Batiment b : Batiment.values()) {
-			int x = carteX(b.ordinal());
-			if (mx >= x && mx < x + carte())
-				return b;
-		}
-		return null;
+	/** Le numero de la carte sous la souris, ou -1. */
+	private int carteSous(double mx, double my) {
+		if (my >= carteY() && my < carteY() + carte())
+			for (int i = 0; i < nombre(); i++)
+				if (mx >= carteX(i) && mx < carteX(i) + carte())
+					return i;
+		return -1;
 	}
 
 	private static final int PG = 128, PD = 142, HG = 104;
 
 	private int hauteurDroite() {
-		return choix != null ? 122 : 104;
+		return choix != null ? 122 : copie ? 112 : 104;
 	}
 
 	private boolean surInterface(double mx, double my) {
-		return my >= carteY() - 4 || mx < 6 + PG && my < 6 + HG || (choix != null || choisi() != null) && mx >= width - PD - 6 && my < 26 + hauteurDroite()
+		return my >= carteY() - 4 || mx < 6 + PG && my < 6 + HG + 42 || (choix != null || copie || choisi() != null) && mx >= width - PD - 6 && my < 26 + hauteurDroite()
 				|| mx >= width - 70 && my < 24;
 	}
 
 	@Override
 	protected void init() {
 		addButton(new LemopeButton(width - 66, 6, 60, 16, "Quitter", LemopeButton.Style.SECONDAIRE, T, b -> closeScreen()));
-		addButton(new LemopeButton(12, HG - 14, PG - 12, 16, "Déposer du sac", LemopeButton.Style.OR, T, b -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT())));
+		addButton(new LemopeButton(10, HG - 14, 66, 16, "Déposer", LemopeButton.Style.OR, T, b -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT())));
+		addButton(new LemopeButton(78, HG - 14, 52, 16, "Reprendre", LemopeButton.Style.SECONDAIRE, T, b -> VillageReseau.demander(VillageReseau.REPRENDRE, new CompoundNBT())));
+		addButton(new LemopeButton(6, 6 + HG + 4, PG / 2 - 1, 16, "Bâtiments", mesPlans ? LemopeButton.Style.SECONDAIRE : LemopeButton.Style.PRINCIPAL, T, b -> onglet(false)));
+		addButton(new LemopeButton(6 + PG / 2 + 1, 6 + HG + 4, PG / 2 - 1, 16, "Mes plans", mesPlans ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T,
+				b -> onglet(true)));
+		addButton(new LemopeButton(6, 6 + HG + 23, PG, 16, "Copier une construction", LemopeButton.Style.SECONDAIRE, T, b -> commencerCopie()));
+		champ = null;
 		int x = width - PD - 6, y = 26;
 		if (choix != null) {
-			bois(x, y + 34, true);
-			bois(x, y + 60, false);
+			if (choix == Batiment.PERSO)
+				addButton(new LemopeButton(x + 8, y + 60, PD - 16, 14, "Oublier ce plan", LemopeButton.Style.DANGER, T, b -> {
+					agir(VillageReseau.OUBLIER, choixPlan.id);
+					choisir(null);
+				}));
+			else {
+				bois(x, y + 34, true);
+				bois(x, y + 60, false);
+			}
 			addButton(new LemopeButton(x + 8, y + 82, 20, 14, "−", LemopeButton.Style.SECONDAIRE, T, b -> hauteur(-1)));
 			addButton(new LemopeButton(x + PD - 28, y + 82, 20, 14, "+", LemopeButton.Style.SECONDAIRE, T, b -> hauteur(1)));
 			addButton(new LemopeButton(x + 8, y + 101, 60, 14, "Tourner (R)", LemopeButton.Style.SECONDAIRE, T, b -> pivoter()));
 			addButton(new LemopeButton(x + PD - 68, y + 101, 60, 14, "Annuler", LemopeButton.Style.SECONDAIRE, T, b -> choisir(null)));
+		} else if (copie) {
+			if (coinB != null) {
+				champ = new TextFieldWidget(font, x + 9, y + 33, PD - 18, 14, new StringTextComponent("Nom du plan"));
+				champ.setMaxStringLength(PlanJoueur.NOM_MAX);
+				champ.setText(nomPlan);
+				champ.setResponder(t -> nomPlan = t);
+				children.add(champ);
+				addButton(new LemopeButton(x + 8, y + 54, 20, 14, "−", LemopeButton.Style.SECONDAIRE, T, b -> creuser(-1)));
+				addButton(new LemopeButton(x + PD - 28, y + 54, 20, 14, "+", LemopeButton.Style.SECONDAIRE, T, b -> creuser(1)));
+				addButton(new LemopeButton(x + 8, y + 74, PD - 16, 14, "Enregistrer le plan", LemopeButton.Style.OR, T, b -> enregistrer()));
+			}
+			addButton(new LemopeButton(x + 8, y + 92, PD - 16, 14, "Annuler", LemopeButton.Style.SECONDAIRE, T, b -> finirCopie()));
 		} else if (choisi() != null) {
 			Chantier c = choisi();
 			LemopeButton r = new LemopeButton(x + 8, y + 64, PD - 16, 14, "Réparer", LemopeButton.Style.PRINCIPAL, T, b -> agir(VillageReseau.REPARER, c.id));
@@ -238,10 +310,114 @@ public class VueScreen extends Screen {
 		vise = null;
 	}
 
+	private void onglet(boolean plans) {
+		mesPlans = plans;
+		choisir(null);
+	}
+
+	// ---------------------------------------------------------------- copier une construction du joueur
+
+	public void commencerCopie() {
+		choix = null;
+		choixPlan = null;
+		choisi = 0;
+		copie = true;
+		coinA = coinB = null;
+		volume = null;
+		prof = 0;
+		nomPlan = "";
+		init(minecraft, width, height);
+	}
+
+	private void finirCopie() {
+		copie = false;
+		coinA = coinB = null;
+		volume = null;
+		init(minecraft, width, height);
+	}
+
+	private void creuser(int pas) {
+		prof = Math.max(0, Math.min(PlanJoueur.PROFONDEUR_MAX, prof + pas));
+	}
+
+	/** Un clic pendant la copie : le premier coin, puis le deuxieme ; un troisieme recommence. */
+	public void coin(BlockPos p) {
+		if (p == null)
+			return;
+		if (coinA == null || coinB != null) {
+			coinA = p;
+			coinB = null;
+			volume = null;
+		} else {
+			coinB = p;
+			volume = mesurer(p);
+		}
+		init(minecraft, width, height);
+	}
+
+	/** { x0, z0, x1, z1, base, sommet } entre le premier coin et ce point. */
+	private int[] mesurer(BlockPos b) {
+		int x0 = Math.min(coinA.getX(), b.getX()), x1 = Math.max(coinA.getX(), b.getX()), z0 = Math.min(coinA.getZ(), b.getZ()), z1 = Math.max(coinA.getZ(), b.getZ());
+		if (x1 - x0 >= PlanJoueur.COTE_MAX || z1 - z0 >= PlanJoueur.COTE_MAX)
+			return new int[]{x0, z0, x1, z1, coinA.getY(), -1};
+		int base = PlanJoueur.base(minecraft.world, x0, z0, x1, z1);
+		return new int[]{x0, z0, x1, z1, base, PlanJoueur.sommet(minecraft.world, x0, z0, x1, z1, base)};
+	}
+
+	public void enregistrer() {
+		if (volume == null)
+			return;
+		if (volume[5] < 0) {
+			message = TextFormatting.RED + "Trop grand : " + PlanJoueur.COTE_MAX + " blocs de côté au plus.";
+			finMessage = System.currentTimeMillis() + 4000;
+			return;
+		}
+		CompoundNBT t = new CompoundNBT();
+		t.putInt("xa", volume[0]);
+		t.putInt("za", volume[1]);
+		t.putInt("xb", volume[2]);
+		t.putInt("zb", volume[3]);
+		t.putInt("prof", prof);
+		t.putString("nom", nomPlan);
+		VillageReseau.demander(VillageReseau.COPIER, t);
+		mesPlans = true;
+		finirCopie();
+	}
+
+	public void nommer(String n) {
+		nomPlan = n;
+		init(minecraft, width, height);
+	}
+
+	public void choisirPlan(int i) {
+		if (i < 0 || i >= PLANS.size())
+			return;
+		choisir(Batiment.PERSO);
+		choixPlan = PLANS.get(i);
+	}
+
+	/** Vrai quand le joueur ecrit un nom : les touches de marche ne doivent pas bouger la camera. */
+	boolean ecrit() {
+		return champ != null && champ.isFocused();
+	}
+
+	@Override
+	public void tick() {
+		if (champ != null)
+			champ.tick();
+	}
+
+	@Override
+	public boolean charTyped(char c, int mod) {
+		return ecrit() && champ.charTyped(c, mod);
+	}
+
 	// ---------------------------------------------------------------- choisir et poser (publics : l'essai visuel s'en sert)
 
 	public void choisir(Batiment b) {
 		choix = b;
+		choixPlan = null;
+		copie = false;
 		choisi = 0;
 		dy = 0;
 		essai = null;
@@ -294,10 +470,10 @@ public class VueScreen extends Screen {
 		}
 		if (choix == Batiment.HOTEL_DE_VILLE)
 			p = hotel; // sa place est fixe, on choisit seulement son sens
-		if (p == null || vise != null && vise.equals(p))
+		if (p == null || vise != null && vise.equals(p) || choix == Batiment.PERSO && choixPlan == null)
 			return;
 		vise = p;
-		Chantier c = new Chantier(choix, BlockPos.ZERO, tour);
+		Chantier c = choix == Batiment.PERSO ? Chantier.de(choixPlan, BlockPos.ZERO, tour) : new Chantier(choix, BlockPos.ZERO, tour);
 		c.murs = murs;
 		c.toits = toits;
 		if (choix == Batiment.HOTEL_DE_VILLE) {
@@ -324,8 +500,16 @@ public class VueScreen extends Screen {
 			return true;
 		if (bouton != 0)
 			return true;
-		Batiment b = carteSous(mx, my);
-		if (b != null) {
+		int carte = carteSous(mx, my);
+		if (carte >= 0 && mesPlans) {
+			if (choixPlan == PLANS.get(carte))
+				choisir(null);
+			else
+				choisirPlan(carte);
+			return true;
+		}
+		if (carte >= 0) {
+			Batiment b = Batiment.cartes()[carte];
 			if (b.age > niveau) {
 				message = TextFormatting.YELLOW + b.titre + " : se débloque à l'âge « " + Territoires.AGES[b.age - 1] + " ».";
 				finMessage = System.currentTimeMillis() + 4000;
@@ -333,8 +517,14 @@ public class VueScreen extends Screen {
 				choisir(b == choix ? null : b);
 			return true;
 		}
+		if (champ != null && champ.isFocused() && !champ.isMouseOver(mx, my))
+			champ.setFocused2(false);
 		if (surInterface(mx, my))
 			return true;
+		if (copie) {
+			coin(VueDuDessus.sous(mx, my, width, height));
+			return true;
+		}
 		if (choix != null) {
 			poser();
 			return true;
@@ -379,6 +569,17 @@ public class VueScreen extends Screen {
 
 	@Override
 	public boolean keyPressed(int touche, int scan, int mod) {
+		if (ecrit()) {
+			if (touche == GLFW.GLFW_KEY_ESCAPE || touche == GLFW.GLFW_KEY_ENTER)
+				champ.setFocused2(false);
+			else
+				champ.keyPressed(touche, scan, mod);
+			return true;
+		}
+		if (touche == GLFW.GLFW_KEY_ESCAPE && copie) {
+			finirCopie();
+			return true;
+		}
 		if (touche == GLFW.GLFW_KEY_ESCAPE && choix != null) {
 			choisir(null);
 			return true;
@@ -430,8 +631,11 @@ public class VueScreen extends Screen {
 		if (choix != null && essai != null) {
 			int col = refus != null ? 0xFF4040 : ecart > Terrain.DIFFICILE ? 0xFFA030 : 0x50E070;
 			cadre(b, m, essai, col, 255, 50);
-			fleche(b, m, essai, col);
+			if (choix != Batiment.PERSO)
+				fleche(b, m, essai, col); // on ne sait pas ou est la facade d'une construction du joueur
 		}
+		if (copie)
+			dessinerCopie(b, m);
 		Tessellator.getInstance().draw();
 		RenderSystem.enableDepthTest();
 		RenderSystem.depthMask(true);
@@ -442,6 +646,36 @@ public class VueScreen extends Screen {
 		ms.pop();
 		if (choix != null && essai != null)
 			fantome.dessiner(ms, cam, essai, refus == null); // apres son cadre, pour rester devant
+	}
+
+	/** Le volume a copier : le cadre au sol, le cadre au sommet et quatre poteaux. */
+	private void dessinerCopie(BufferBuilder b, Matrix4f m) {
+		int[] v = volume;
+		if (v == null && coinA != null && vise != null)
+			v = new int[]{Math.min(coinA.getX(), vise.getX()), Math.min(coinA.getZ(), vise.getZ()), Math.max(coinA.getX(), vise.getX()), Math.max(coinA.getZ(), vise.getZ()),
+					coinA.getY(), coinA.getY()};
+		if (v == null && vise != null)
+			v = new int[]{vise.getX(), vise.getZ(), vise.getX(), vise.getZ(), vise.getY(), vise.getY()};
+		if (v == null)
+			return;
+		int col = v[5] < 0 || v[2] - v[0] >= PlanJoueur.COTE_MAX || v[3] - v[1] >= PlanJoueur.COTE_MAX ? 0xFF4040 : 0x40D8FF;
+		double x0 = v[0], z0 = v[1], x1 = v[2] + 1, z1 = v[3] + 1, y0 = v[4] + 1.05 - prof, y1 = Math.max(v[5], v[4]) + 1.05;
+		bords(b, m, x0, z0, x1, z1, y0, col, 230, 45);
+		if (y1 - y0 < 0.5)
+			return;
+		bords(b, m, x0, z0, x1, z1, y1, col, 230, 25);
+		for (double x : new double[]{x0, x1})
+			for (double z : new double[]{z0, z1}) {
+				poteau(b, m, x - 0.1, z, x + 0.1, z, y0, y1, col);
+				poteau(b, m, x, z - 0.1, x, z + 0.1, y0, y1, col);
+			}
+	}
+
+	private static void poteau(BufferBuilder b, Matrix4f m, double xa, double za, double xb, double zb, double y0, double y1, int col) {
+		point(b, m, xa, y0, za, col, 230);
+		point(b, m, xb, y0, zb, col, 230);
+		point(b, m, xb, y1, zb, col, 230);
+		point(b, m, xa, y1, za, col, 230);
 	}
 
 	private void cadres(BufferBuilder b, Matrix4f m, boolean plats) {
@@ -490,7 +724,11 @@ public class VueScreen extends Screen {
 	}
 
 	private static void cadre(BufferBuilder b, Matrix4f m, Chantier c, int col, int bord, int fond) {
-		double x0 = c.coin.getX(), z0 = c.coin.getZ(), x1 = x0 + c.largeur(), z1 = z0 + c.profondeur(), y = c.coin.getY() + 1.05, e = 0.22;
+		bords(b, m, c.coin.getX(), c.coin.getZ(), c.coin.getX() + c.largeur(), c.coin.getZ() + c.profondeur(), c.coin.getY() + 1.05, col, bord, fond);
+	}
+
+	private static void bords(BufferBuilder b, Matrix4f m, double x0, double z0, double x1, double z1, double y, int col, int bord, int fond) {
+		double e = 0.22;
 		plat(b, m, x0, z0, x1, z0 + e, y, col, bord);
 		plat(b, m, x0, z1 - e, x1, z1, y, col, bord);
 		plat(b, m, x0, z0 + e, x0 + e, z1 - e, y, col, bord);
@@ -520,10 +758,12 @@ public class VueScreen extends Screen {
 		panneauGauche(ms);
 		if (choix != null)
 			panneauChoix(ms);
+		else if (copie)
+			panneauCopie(ms);
 		else if (choisi() != null)
 			panneauBatiment(ms, choisi());
 		cartes(ms, mx, my);
-		String aide = choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
+		String aide = copie ? "Clique sur un coin de ta construction, puis sur le coin opposé" : choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
 				: "Clique sur un bâtiment pour le choisir   Molette : zoom   Clic droit maintenu : tourner la vue";
 		LemopeUI.smallCentered(ms, font, aide, width / 2, carteY() - 12, 0xFFFFFFFF);
 		if (System.currentTimeMillis() < finMessage) {
@@ -536,22 +776,34 @@ public class VueScreen extends Screen {
 			font.drawStringWithShadow(ms, refus, width / 2F - l + 8, carteY() - 30, Theme.DANGER);
 		}
 		super.render(ms, mx, my, pt);
-		Batiment b = carteSous(mx, my);
-		if (b != null)
-			infobulle(ms, b);
+		if (champ != null) {
+			champ.render(ms, mx, my, pt);
+			if (nomPlan.isEmpty() && !champ.isFocused())
+				font.drawStringWithShadow(ms, "Nom du plan", champ.x + 4, champ.y + 3, T.muted);
+		}
+		int carte = carteSous(mx, my);
+		if (carte >= 0 && mesPlans) {
+			Modele m = PLANS.get(carte).modele;
+			infobulle(ms, carte, PLANS.get(carte).nom, "Ta construction, refaite par le builder.",
+					"Taille : " + m.sx + " × " + m.sz + ", hauteur " + (m.sy - m.sol - 1), m);
+		} else if (carte >= 0) {
+			Batiment b = Batiment.cartes()[carte];
+			infobulle(ms, carte, b.titre, b.description, "Terrain : " + b.tx + " × " + b.tz + (b.max == 1 ? "   Un seul par cité" : "")
+					+ (b.age > niveau ? "   Âge : " + Territoires.AGES[b.age - 1] : ""), Modele.de(b));
+		}
 	}
 
 	/** Le nom et l'avancement au-dessus de chaque batiment. */
 	private void etiquettes(MatrixStack ms) {
 		for (Chantier c : chantiers) {
-			Modele m = Modele.de(c.bat);
-			double[] e = VueDuDessus.ecran(c.coin.getX() + c.largeur() / 2.0, c.coin.getY() + (c.fini && m != null ? m.sy + 1 : 3), c.coin.getZ() + c.profondeur() / 2.0,
+			Modele m = c.modele();
+			double[] e = VueDuDessus.ecran(c.coin.getX() + c.largeur() / 2.0, c.coin.getY() + (c.fini && m != null ? m.sy - m.sol + 1 : 3), c.coin.getZ() + c.profondeur() / 2.0,
 					width, height);
 			if (e == null || e[0] < -40 || e[0] > width + 40 || e[1] < 0 || e[1] > carteY() - 24 || surInterface(e[0] - 20, e[1] - 10))
 				continue;
-			int x = (int) e[0], y = (int) e[1], l = Math.max(34, font.getStringWidth(c.bat.titre) * 3 / 4 + 6);
+			int x = (int) e[0], y = (int) e[1], l = Math.max(34, font.getStringWidth(c.titre()) * 3 / 4 + 6);
 			LemopeUI.rect(ms, x - l / 2 - 1, y - 9, l + 2, c.fini ? 8 : 13, 0xB0101820);
-			LemopeUI.smallCentered(ms, font, c.bat.titre, x, y - 7, c.fini ? 0xFFBFE4FF : Theme.OR_CLAIR);
+			LemopeUI.smallCentered(ms, font, c.titre(), x, y - 7, c.fini ? 0xFFBFE4FF : Theme.OR_CLAIR);
 			if (!c.fini) {
 				double part = c.etape / (double) Math.max(1, c.total());
 				LemopeUI.rect(ms, x - l / 2 + 1, y, l - 2, 2, 0xFF2A3038);
@@ -587,30 +839,70 @@ public class VueScreen extends Screen {
 			else if (travail)
 				LemopeUI.small(ms, font, "assez", 29, y + 9, 0xFF70D080);
 		}
+		if (speciaux.isEmpty())
+			return;
+		// les objets exacts des constructions copiees
+		int y = 6 + HG + 44, n = Math.min(12, speciaux.size()), i = 0;
+		panneau(ms, 6, y, PG, 14 + (n + 5) / 6 * 20);
+		LemopeUI.small(ms, font, "Aussi à fournir" + (speciaux.size() > n ? " (" + speciaux.size() + " sortes)" : "") + " :", 11, y + 4, 0xFFFFA050);
+		for (Map.Entry<ItemStack, Integer> e : speciaux.entrySet()) {
+			if (i >= n)
+				break;
+			int x = 11 + i % 6 * 20, yy = y + 12 + i / 6 * 20;
+			minecraft.getItemRenderer().renderItemAndEffectIntoGUI(e.getKey(), x, yy);
+			minecraft.getItemRenderer().renderItemOverlayIntoGUI(font, e.getKey(), x, yy, e.getValue() > 999 ? "999+" : String.valueOf(e.getValue()));
+			i++;
+		}
 	}
 
 	private void panneauChoix(MatrixStack ms) {
 		int x = width - PD - 6, y = 26;
 		panneau(ms, x, y, PD, hauteurDroite());
-		font.drawStringWithShadow(ms, choix.titre, x + 8, y + 6, Theme.OR_CLAIR);
+		font.drawStringWithShadow(ms, choixPlan != null ? LemopeUI.couper(font, choixPlan.nom, PD - 16) : choix.titre, x + 8, y + 6, Theme.OR_CLAIR);
 		boolean dur = ecart > Terrain.DIFFICILE;
 		String etat = refus != null ? "Impossible ici" : dur ? "Terrain difficile (" + ecart + " blocs)" : "Bonne place";
 		LemopeUI.small(ms, font, etat, x + 8, y + 17, refus != null ? Theme.DANGER : dur ? 0xFFFFA050 : 0xFF70D080);
-		LemopeUI.smallCentered(ms, font, "Bois des murs", x + PD / 2, y + 27, T.muted);
-		LemopeUI.textCentered(ms, font, murs.nom, x + PD / 2, y + 37, T.text);
-		LemopeUI.smallCentered(ms, font, "Bois du toit", x + PD / 2, y + 53, T.muted);
-		LemopeUI.textCentered(ms, font, toits.nom, x + PD / 2, y + 63, T.text);
+		if (choixPlan != null) {
+			LemopeUI.small(ms, font, liste(choixPlan.modele.restes[0], 0), x + 8, y + 30, T.text);
+			LemopeUI.small(ms, font, liste(choixPlan.modele.restes[0], 2), x + 8, y + 39, T.text);
+			int autres = choixPlan.modele.speciaux(0).values().stream().mapToInt(Integer::intValue).sum();
+			if (autres > 0)
+				LemopeUI.small(ms, font, "Autres blocs exacts : " + autres, x + 8, y + 48, 0xFFFFA050);
+		} else {
+			LemopeUI.smallCentered(ms, font, "Bois des murs", x + PD / 2, y + 27, T.muted);
+			LemopeUI.textCentered(ms, font, murs.nom, x + PD / 2, y + 37, T.text);
+			LemopeUI.smallCentered(ms, font, "Bois du toit", x + PD / 2, y + 53, T.muted);
+			LemopeUI.textCentered(ms, font, toits.nom, x + PD / 2, y + 63, T.text);
+		}
 		LemopeUI.textCentered(ms, font, choix == Batiment.HOTEL_DE_VILLE ? "Hauteur fixe" : "Hauteur " + (dy > 0 ? "+" : "") + dy, x + PD / 2, y + 85, T.text);
+	}
+
+	private void panneauCopie(MatrixStack ms) {
+		int x = width - PD - 6, y = 26;
+		panneau(ms, x, y, PD, hauteurDroite());
+		font.drawStringWithShadow(ms, "Copier", x + 8, y + 6, Theme.OR_CLAIR);
+		if (volume == null) {
+			int ty = y + 20;
+			for (String l : LemopeUI.wrap(font, coinA == null ? "Clique sur un coin de ta construction, sur l'herbe." : "Clique maintenant sur le coin opposé.", (PD - 16) * 4 / 3)) {
+				LemopeUI.small(ms, font, l, x + 8, ty, T.text);
+				ty += 9;
+			}
+			return;
+		}
+		String t = volume[5] < 0 ? "Trop grand (" + PlanJoueur.COTE_MAX + " au plus)"
+				: (volume[2] - volume[0] + 1) + " × " + (volume[3] - volume[1] + 1) + ", hauteur " + (volume[5] - volume[4]);
+		LemopeUI.small(ms, font, t, x + 8, y + 20, volume[5] < 0 ? Theme.DANGER : T.text);
+		LemopeUI.smallCentered(ms, font, prof == 0 ? "Sans la cave" : "Cave : " + prof + " blocs", x + PD / 2, y + 58, T.text);
 	}
 
 	private void panneauBatiment(MatrixStack ms, Chantier c) {
 		int x = width - PD - 6, y = 26;
 		panneau(ms, x, y, PD, hauteurDroite());
-		font.drawStringWithShadow(ms, c.bat.titre, x + 8, y + 6, Theme.OR_CLAIR);
+		font.drawStringWithShadow(ms, c.titre(), x + 8, y + 6, Theme.OR_CLAIR);
 		if (c.fini) {
 			LemopeUI.small(ms, font, "Terminé, niveau 1", x + 8, y + 18, 0xFF70D080);
 			int ty = y + 28;
-			for (String s : LemopeUI.wrap(font, c.bat.description, (PD - 16) * 2 - 20)) {
+			for (String s : LemopeUI.wrap(font, c.bat.description, (PD - 16) * 4 / 3)) {
 				LemopeUI.small(ms, font, s, x + 8, ty, T.muted);
 				ty += 7;
 			}
@@ -631,46 +923,66 @@ public class VueScreen extends Screen {
 	}
 
 	private void cartes(MatrixStack ms, int mx, int my) {
-		int c = carte(), y = carteY();
-		LemopeUI.rect(ms, carteX(0) - 4, y - 4, carteX(Batiment.values().length - 1) + c + 8 - carteX(0), c + 8, 0xC0101A26);
-		for (Batiment b : Batiment.values()) {
-			int x = carteX(b.ordinal());
-			boolean ferme = b.age > niveau, fait = false;
-			for (Chantier ch : chantiers)
-				fait |= b.max == 1 && ch.bat == b;
-			boolean vise = b == carteSous(mx, my);
-			LemopeUI.rect(ms, x, y, c, c, b == choix ? 0xFF3A4A2A : vise ? 0xFF2A3A4E : T.slotBg);
-			LemopeUI.outline(ms, x, y, c, c, b == choix ? Theme.OR : vise ? T.accent : T.slotEdge);
-			minecraft.getTextureManager().bindTexture(new ResourceLocation("lemopemodv2", "textures/screens/village/" + b.id + ".png"));
-			RenderSystem.enableBlend();
-			RenderSystem.defaultBlendFunc();
-			float l = ferme || fait ? 0.35F : 1F;
-			RenderSystem.color4f(l, l, l, 1F);
-			blit(ms, x + 2, y + 2, c - 4, c - 4, 0F, 0F, 96, 96, 96, 96);
-			RenderSystem.color4f(1F, 1F, 1F, 1F);
-			if (ferme)
-				LemopeUI.smallCentered(ms, font, Territoires.AGES[b.age - 1], x + c / 2, y + c - 8, 0xFFFFA050);
-			else if (fait)
-				LemopeUI.smallCentered(ms, font, "posé", x + c / 2, y + c - 8, 0xFFBFE4FF);
+		int c = carte(), y = carteY(), sous = carteSous(mx, my);
+		if (nombre() == 0) {
+			String t = "Aucun plan pour l'instant : construis quelque chose, puis « Copier une construction ».";
+			int l = font.getStringWidth(t) * 3 / 4 + 16;
+			LemopeUI.rect(ms, (width - l) / 2, y + 8, l, 20, 0xC0101A26);
+			LemopeUI.smallCentered(ms, font, t, width / 2, y + 15, T.text);
+			return;
+		}
+		LemopeUI.rect(ms, carteX(0) - 4, y - 4, carteX(nombre() - 1) + c + 8 - carteX(0), c + 8, 0xC0101A26);
+		for (int i = 0; i < nombre(); i++) {
+			int x = carteX(i);
+			boolean pris = mesPlans ? choixPlan == PLANS.get(i) : choix == Batiment.cartes()[i];
+			LemopeUI.rect(ms, x, y, c, c, pris ? 0xFF3A4A2A : i == sous ? 0xFF2A3A4E : T.slotBg);
+			LemopeUI.outline(ms, x, y, c, c, pris ? Theme.OR : i == sous ? T.accent : T.slotEdge);
+			if (mesPlans)
+				cartePlan(ms, PLANS.get(i), x, y, c);
+			else
+				carteBatiment(ms, Batiment.cartes()[i], x, y, c);
 		}
 	}
 
-	private void infobulle(MatrixStack ms, Batiment b) {
-		List<String> l = LemopeUI.wrap(font, b.description, 300);
-		int w = 166, h = 46 + l.size() * 8, x = MathHelper.clamp(carteX(b.ordinal()) + carte() / 2 - w / 2, 4, width - w - 4), y = carteY() - h - 6;
+	private void cartePlan(MatrixStack ms, PlanJoueur p, int x, int y, int c) {
+		vignettes.computeIfAbsent(p.id, k -> new Fantome()).vignette(ms, Chantier.de(p, BlockPos.ZERO, 0), x + 3, y + 1, c - 10);
 		ms.push();
 		ms.translate(0, 0, 300);
+		LemopeUI.smallCentered(ms, font, LemopeUI.couper(font, p.nom, c * 4 / 3 - 4), x + c / 2, y + c - 8, T.text);
+		ms.pop();
+	}
+
+	private void carteBatiment(MatrixStack ms, Batiment b, int x, int y, int c) {
+		boolean ferme = b.age > niveau, fait = false;
+		for (Chantier ch : chantiers)
+			fait |= b.max == 1 && ch.bat == b;
+		minecraft.getTextureManager().bindTexture(new ResourceLocation("lemopemodv2", "textures/screens/village/" + b.id + ".png"));
+		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
+		float l = ferme || fait ? 0.35F : 1F;
+		RenderSystem.color4f(l, l, l, 1F);
+		blit(ms, x + 2, y + 2, c - 4, c - 4, 0F, 0F, 96, 96, 96, 96);
+		RenderSystem.color4f(1F, 1F, 1F, 1F);
+		if (ferme)
+			LemopeUI.smallCentered(ms, font, Territoires.AGES[b.age - 1], x + c / 2, y + c - 8, 0xFFFFA050);
+		else if (fait)
+			LemopeUI.smallCentered(ms, font, "posé", x + c / 2, y + c - 8, 0xFFBFE4FF);
+	}
+
+	private void infobulle(MatrixStack ms, int carte, String titre, String texte, String taille, Modele m) {
+		List<String> l = LemopeUI.wrap(font, texte, 200);
+		int w = 166, h = 46 + l.size() * 8, x = MathHelper.clamp(carteX(carte) + carte() / 2 - w / 2, 4, width - w - 4), y = carteY() - h - 6;
+		ms.push();
+		ms.translate(0, 0, 400);
 		LemopeUI.rect(ms, x, y, w, h, 0xF0101A26);
 		LemopeUI.outline(ms, x, y, w, h, T.frame);
-		font.drawStringWithShadow(ms, b.titre, x + 7, y + 6, Theme.OR_CLAIR);
+		font.drawStringWithShadow(ms, titre, x + 7, y + 6, Theme.OR_CLAIR);
 		int ty = y + 18;
 		for (String s : l) {
 			LemopeUI.small(ms, font, s, x + 7, ty, T.text);
 			ty += 8;
 		}
-		LemopeUI.small(ms, font, "Terrain : " + b.tx + " × " + b.tz + (b.max == 1 ? "   Un seul par cité" : "") + (b.age > niveau ? "   Âge : " + Territoires.AGES[b.age - 1] : ""),
-				x + 7, ty, T.muted);
-		Modele m = Modele.de(b);
+		LemopeUI.small(ms, font, taille, x + 7, ty, T.muted);
 		if (m != null) {
 			LemopeUI.small(ms, font, liste(m.restes[0], 0), x + 7, ty + 9, T.muted);
 			LemopeUI.small(ms, font, liste(m.restes[0], 2), x + 7, ty + 17, T.muted);

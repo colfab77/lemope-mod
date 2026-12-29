@@ -329,7 +329,7 @@ public final class EssaiVisuel {
 	/** Les écrans d'avertissement (réglages expérimentaux) : on continue sans sauvegarde. */
 	@SubscribeEvent
 	public static void onEcran(GuiScreenEvent.InitGuiEvent.Post e) {
-		if (pret)
+		if (pret || guilde && Minecraft.getInstance().world != null)
 			return;
 		StringBuilder sb = new StringBuilder();
 		Button choisi = null;
