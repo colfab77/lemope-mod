@@ -2986,3 +2986,12 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Bras droit : résumé et conseil chaque matin. Registre : production du jour, de la veille, et soucis.
 - Quand le joueur est loin, la cité produit à moitié de sa vitesse, trois jours au plus.
 - Les habitants tiennent leur outil en main, et leurs longues phrases passent à la ligne.
+
+## Cité : huit peuples de plus
+- Dès que la cité compte trois habitants, environ un nouveau venu sur trois vient d'un autre peuple, en commençant par le moins présent.
+- Quatre espèces nouvelles, trois variantes chacune : Arachnes (tisserandes), Encriers (savants), Veilleurs (lanternes vivantes), Lièvres (coursiers).
+- Quatre peuples déjà connus en tenue de ville, quatre variantes chacun : rats, fennecs, porcins, et les tortues, qui gardent exactement leur corps du Sanctuaire Verdoyant.
+- Chaque peuple a ses gestes : les Arachnes marchent à huit pattes, les Encriers glissent sur leurs tentacules, les Veilleurs flottent, les Lièvres bondissent quand ils fuient.
+- Pour l'instant ils vivent et travaillent comme les Aubains : leurs bâtiments et leurs rôles viendront ensuite. L'œuf « Aubain (pour regarder) » les montre aussi.
+- Un habitant pose son outil décoratif quand il tient un objet, et mange de la main droite.
+- Code : `village/Apparence.java` ; modèles et animations : `outils/peuples_cite/fabriquer.py`.

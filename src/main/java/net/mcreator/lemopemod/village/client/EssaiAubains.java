@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
 
-/** Essai visuel (sorts=aubains) : les 23 visages des habitants, puis chaque corps dans ses gestes. */
+/** Essai visuel (sorts=aubains) : tous les visages des habitants, puis chaque corps dans ses gestes. */
 @OnlyIn(Dist.CLIENT)
 public final class EssaiAubains {
 	private static final Map<Integer, Runnable> PLAN = new TreeMap<>();
@@ -54,7 +54,8 @@ public final class EssaiAubains {
 				l.add(poser(g * 6 + i, 5.5 - i * 2.0, 6.5, 200, 0));
 			scene("visages" + (g + 1), 1, l);
 		}
-		for (Apparence a : new Apparence[]{Apparence.CORNU_FORET, Apparence.MASQUE_SPORES, Apparence.FELE_NEIGE}) {
+		for (Apparence a : new Apparence[]{Apparence.CORNU_FORET, Apparence.MASQUE_SPORES, Apparence.FELE_NEIGE, Apparence.ARACHNE_VEUVE, Apparence.ENCRIER_POURPRE, Apparence.VEILLEUR_AMBRE,
+				Apparence.LIEVRE_GARENNE, Apparence.RAT_1, Apparence.FENNEC_1, Apparence.PORCIN_1, Apparence.TORTUE_VERTE_LOTUS}) {
 			List<String> l = new ArrayList<>();
 			byte[] gestes = {HabitantEntity.AUCUN, HabitantEntity.PARLE, HabitantEntity.MACHE, HabitantEntity.TRAVAILLE};
 			for (int i = 0; i < gestes.length; i++)

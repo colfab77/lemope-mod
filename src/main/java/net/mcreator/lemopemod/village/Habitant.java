@@ -82,6 +82,7 @@ public class Habitant {
 			h.nom = "Habitant " + h.id;
 		h.caractere = Caractere.values()[r.nextInt(Caractere.values().length)];
 		h.visage = Apparence.tirer(r, autres);
+		h.peuple = Apparence.de(h.visage).corps.peuple();
 		return h;
 	}
 

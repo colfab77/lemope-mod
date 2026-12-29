@@ -29,6 +29,26 @@
         "Certains ont grandi chez les corbeaux, les sirènes, les tortues ou à Arkhangrad.",
         "D'autres portent leur métier sur eux : construction, champs, mine, élevage."
       ]
+    },
+    {
+      "titre": "Venus de loin",
+      "texte": [
+        "Dès trois Aubains, d'autres peuples s'installent.",
+        "§lArachnes§r : tisserandes à huit pattes.",
+        "§lEncriers§r : savants aux longs tentacules.",
+        "§lVeilleurs§r : lanternes vivantes.",
+        "§lLièvres§r : coursiers infatigables."
+      ]
+    },
+    {
+      "titre": "Voisins en ville",
+      "texte": [
+        "§lRats§r : ils récupèrent tout.",
+        "§lFennecs§r : maîtres de caravane.",
+        "§lPorcins§r : maîtres fumeurs.",
+        "§lTortues§r : alchimistes du lotus.",
+        "En ville, ils ne se battent avec personne."
+      ]
     }
   ]
 }
