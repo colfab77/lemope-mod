@@ -251,6 +251,14 @@ public final class EssaiVisuel {
 			log("essai visuel des objets pratiques");
 			return;
 		}
+		if ("batisseur".equals(liste)) {
+			// les baguettes de batisseur et le baton d'architecte
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.batisseur.client.EssaiBatisseur.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des outils de construction");
+			return;
+		}
 		if ("utilitaires".equals(liste)) {
 			// lanterne de veille, ancre de zone, coffre de tri et etablis
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.utilitaires.client.EssaiUtilitaires.class);

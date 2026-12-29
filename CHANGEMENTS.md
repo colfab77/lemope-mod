@@ -2908,6 +2908,15 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - La bûche de sapin enneigé donne ses propres planches (avant : de l'épicéa).
 - Code : `deco/SolsBiomes.java`, `deco/DecorsBiomes.java` ; textures et recettes : `outils/blocs_biomes/` ; essai : `sorts=blocs`.
 
+## Outils de construction (29 décembre)
+- **Baguettes de bâtisseur** (bois 9 blocs, cuivre 27, givrelithe 81, oricron 243) : clic droit sur une face, la surface se prolonge avec les mêmes
+  blocs, pris dans le sac. Les blocs prévus sont encadrés. Accroupi + molette : surface, rangée ou colonne. Touche N : annuler, les blocs reviennent.
+  Portes, lits, coffres et machines ne sont pas posés.
+- **Bâton d'architecte** (créatif seulement) : sélection de deux coins, remplir, vider, remplacer, murs, coque, tour ronde, dôme, ligne, empiler,
+  copier, couper, coller avec un fantôme, tourner, miroir, et des pinceaux à distance (boule, cube, disque, peindre, lisser, élever, creuser).
+  Palette de 6 blocs mélangés. Annuler et refaire (50 travaux). Plans enregistrés en `.nbt`, au format du bloc de structure.
+- Code : `batisseur/` ; images et recettes : `outils/batisseur/fabriquer.py` ; essai : `sorts=batisseur`.
+
 ## Le panneau de guilde en 3D (29 décembre)
 - Le tableau des quêtes devient un **vrai meuble de 2 blocs de large sur 2 de haut** : toit de bardeaux bleus, enseigne, blason, une affiche par rang
   (F à SS+), deux lanternes qui éclairent, tablette avec parchemins et encrier. Clic droit n'importe où dessus.

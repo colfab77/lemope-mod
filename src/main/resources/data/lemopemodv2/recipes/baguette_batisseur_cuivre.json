@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " CC",
+    " AC",
+    "C  "
+  ],
+  "key": {
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "A": {
+      "item": "lemopemodv2:baguette_batisseur_bois"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:baguette_batisseur_cuivre",
+    "count": 1
+  }
+}

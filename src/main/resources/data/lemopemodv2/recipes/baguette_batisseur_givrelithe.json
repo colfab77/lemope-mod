@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " GG",
+    " AG",
+    "G  "
+  ],
+  "key": {
+    "G": {
+      "item": "lemopemodv2:givrelitheitem"
+    },
+    "A": {
+      "item": "lemopemodv2:baguette_batisseur_cuivre"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:baguette_batisseur_givrelithe",
+    "count": 1
+  }
+}

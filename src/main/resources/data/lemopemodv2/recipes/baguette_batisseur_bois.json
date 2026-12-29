@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " PP",
+    " BP",
+    "B F"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "lemopemodv2:fibreortie"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:baguette_batisseur_bois",
+    "count": 1
+  }
+}

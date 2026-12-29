@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " OO",
+    " AO",
+    "O  "
+  ],
+  "key": {
+    "O": {
+      "item": "lemopemodv2:lingot_oricron"
+    },
+    "A": {
+      "item": "lemopemodv2:baguette_batisseur_givrelithe"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:baguette_batisseur_oricron",
+    "count": 1
+  }
+}

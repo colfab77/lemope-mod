@@ -134,6 +134,9 @@ public final class HudPlace {
 	/** Nom du biome ou l'on entre (decouverte/) : en haut, au milieu. */
 	public static final Element LIEUX = ajouter("lieux", "Nom des lieux", 260, 84, (lw, lh) -> new int[]{(lw - 260) / 2, Math.max(16, lh * 11 / 100)});
 
+	/** Outil de construction tenu (batisseur/) : a gauche, au milieu. */
+	public static final Element OUTIL = ajouter("outil", "Outil de construction", 118, 46, (lw, lh) -> new int[]{4, lh / 2 - 23});
+
 	public static KeyBinding touche;
 	private static boolean charge;
 
