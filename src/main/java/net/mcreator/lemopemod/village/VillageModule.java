@@ -36,6 +36,16 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 		return t;
 	}
 
+	/** Le sanglier de trait du Fumoir, jamais sauvegarde. */
+	public static final EntityType<SanglierTrait> sanglier = sanglier();
+
+	private static EntityType<SanglierTrait> sanglier() {
+		EntityType<SanglierTrait> t = EntityType.Builder.<SanglierTrait>create(SanglierTrait::new, EntityClassification.MISC).setTrackingRange(96).setUpdateInterval(3)
+				.setShouldReceiveVelocityUpdates(true).disableSerialization().size(1.3F, 1.5F).build("sanglier_trait");
+		t.setRegistryName("sanglier_trait");
+		return t;
+	}
+
 	public static net.minecraft.block.Block reverbere, boite, borne;
 	public static net.minecraft.tileentity.TileEntityType<BoiteRelais.TE> boiteTE;
 	public static net.minecraft.inventory.container.ContainerType<BoiteRelais.Menu> boiteMenu;
@@ -56,6 +66,7 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new BoiteRelais.Objet(borne, "À poser où tu veux : ton relais t'y emmène,", "et t'en ramène, pour quelques pièces.", "Renomme-la à l'enclume pour lui donner un nom."));
 		elements.entities.add(() -> habitant);
 		elements.entities.add(() -> bete);
+		elements.entities.add(() -> sanglier);
 		// un oeuf pour regarder les Aubains en creatif (voir HabitantEntity, « en vitrine »)
 		elements.items.add(() -> new SpawnEggItem(habitant, 0x2E5A3C, 0xE0A83C, new Item.Properties().group(Onglets.AVENTURE)).setRegistryName("habitant_spawn_egg"));
 	}
@@ -72,6 +83,8 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 		public void attributs(EntityAttributeCreationEvent event) {
 			event.put(habitant, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.5).createMutableAttribute(Attributes.MAX_HEALTH, 20)
 					.createMutableAttribute(Attributes.FOLLOW_RANGE, 64).create());
+			event.put(sanglier, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.25).createMutableAttribute(Attributes.MAX_HEALTH, 60)
+					.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1).createMutableAttribute(Attributes.FOLLOW_RANGE, 48).create());
 			event.put(bete, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.25).createMutableAttribute(Attributes.MAX_HEALTH, 70)
 					.createMutableAttribute(Attributes.KNOCKBACK_RESISTANCE, 1).createMutableAttribute(Attributes.FOLLOW_RANGE, 48).create());
 		}

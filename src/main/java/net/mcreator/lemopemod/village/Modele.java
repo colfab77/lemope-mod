@@ -365,7 +365,7 @@ public final class Modele {
 			c[PIERRE] = 48;
 		else if (n.contains("quartz"))
 			c[PIERRE] = 2;
-		else if (n.contains("prismarine"))
+		else if (n.contains("prismarine") || n.equals("bone_block"))
 			c[PIERRE] = 2;
 		else if (n.equals("borne_relais"))
 			c[PIERRE] = 8;

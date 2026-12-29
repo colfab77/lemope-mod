@@ -43,7 +43,10 @@
     {
       "titre": "Sanglier de guerre",
       "texte": "Grand comme un rhinocéros. Viande pour l'apprivoiser. Au galop, il embroche ce qui est devant.",
-      "mob": "sanglier_guerre"
+      "mob": "sanglier_guerre",
+      "aussi": [
+        "sanglier_trait"
+      ]
     },
     {
       "titre": "Mastodonte de guerre",

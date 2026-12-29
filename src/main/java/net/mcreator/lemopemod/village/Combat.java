@@ -40,6 +40,7 @@ final class Combat {
 	void tic(Art art, float degats) {
 		HabitantEntity e = t.e;
 		Raids raid = t.c.registre.raids;
+		degats *= t.c.registre.fumoir.elan(t.w);
 		if (e.ticksExisted % 100 < 5)
 			e.heal(1);
 		if (art == Art.SOIN && e.ticksExisted >= pret) {

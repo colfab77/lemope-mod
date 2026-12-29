@@ -3028,6 +3028,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Le comptoir change aussi les pièces du joueur contre de plus grosses.
 - Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.
 
+## Cité : le Fumoir et halle de guerre des Porcins
+- Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un sanglier géant couché, on entre sous son groin. Au niveau 2, sa hure garde la porte d'une grande halle, avec son cor de guerre. Seul un Porcin peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
+- Le Porcin fume la viande et le poisson de la cité : ils ne pourrissent plus. Pour chaque viande, on choisit d'en garder un peu de crue, de tout fumer ou de la laisser. Il brûle une bûche pour huit parts ; les bois de cerisier, de cocotier et le bois noir donnent leur bonus habituel.
+- Son sanglier de trait l'accompagne pour ramasser la viande dans les autres postes.
+- Pendant un raid, il sonne le cor : les défenseurs et les joueurs tout près vont plus vite et frappent plus fort, et les défenseurs blessés mangent de la viande fumée pour reprendre des forces. Il se bat ensuite à la hache, et son sanglier charge les gobelins.
+- Niveau 2 : deux Porcins, une part de plus sur quatre, un cor deux fois plus fort.
+- Code : `village/Fumoir.java`, `TravailFumeur.java`, `SanglierTrait.java`, `client/FumoirScreen.java` ; plans : `outils/village/fumoir.py` ; essai : `sorts=fumoir`.
+
 ## Cité : le Laboratoire du lotus des Tortues
 - Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : une tortue géante à carapace de jade, couchée entre deux bassins de nénuphars ; on entre sous sa tête. Au niveau 2, elle porte une pagode coiffée d'un lotus. Seule une Tortue peut le tenir ; dès qu'il est fini, le prochain arrivant en est une.
 - La Tortue garde en réserve ce qu'on lui demande : potions de soin, vision nocturne, résistance au feu et respiration, puis force et régénération au niveau 2 (et des potions plus fortes ou plus longues), compost verdoyant. Pas besoin de verrue du Nether ni d'alambic.

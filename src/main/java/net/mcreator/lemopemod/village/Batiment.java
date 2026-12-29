@@ -22,6 +22,7 @@ public enum Batiment {
 	RELAIS("relais", "Relais de poste", 13, 13, 0, 2, 1, "Un Lièvre livre dans la cité ce que tes boîtes demandent, et ses bornes te font voyager vite."),
 	BIBLIOTHEQUE("bibliotheque", "Bibliothèque", 13, 13, 0, 2, 1, "Un Encrier étudie pour améliorer toute la cité, et copie tes livres enchantés et tes parchemins."),
 	LABORATOIRE("laboratoire", "Laboratoire du lotus", 13, 13, 0, 2, 1, "Une Tortue prépare tes potions, engraisse les champs et trouve des graines rares. Ses bassins soignent."),
+	FUMOIR("fumoir", "Fumoir et halle de guerre", 13, 13, 0, 2, 1, "Un Porcin fume la viande, qui ne pourrit plus. Pendant un raid, il sonne le cor et se bat avec son sanglier."),
 	TAVERNE("taverne", "Taverne", 15, 13, 0, 2, 1, "On y dîne le soir, et des voyageurs s'y arrêtent. Certains cherchent une guilde."),
 	GUILDE("guilde", "Maison de guilde", 17, 17, 0, 3, 1, "Trois aventuriers y logent. Forme une équipe et envoie-la en mission."),
 	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
@@ -32,7 +33,7 @@ public enum Batiment {
 
 	/** Le plus haut niveau dessine pour ce batiment-la. */
 	public int niveaux() {
-		return this == PERSO ? 1 : this == TOUR_LANTERNE || this == COMPTOIR || this == ATELIER || this == RELAIS || this == BIBLIOTHEQUE || this == LABORATOIRE ? 2 : NIVEAUX;
+		return this == PERSO ? 1 : this == TOUR_LANTERNE || this == COMPTOIR || this == ATELIER || this == RELAIS || this == BIBLIOTHEQUE || this == LABORATOIRE || this == FUMOIR ? 2 : NIVEAUX;
 	}
 
 	public final String id, titre, description;
@@ -97,6 +98,8 @@ public enum Batiment {
 				return "Deux Lièvres, des charges deux fois plus grosses, et huit bornes de voyage au lieu de trois.";
 			case BIBLIOTHEQUE :
 				return "Deux Encriers, le troisième rang des recherches, et la copie des enchantements rares.";
+			case FUMOIR :
+				return "Deux Porcins, une part de plus sur quatre, et un cor deux fois plus fort pendant les raids.";
 			case LABORATOIRE :
 				return "Deux Tortues, des potions plus fortes ou plus longues, la force et la régénération, et des graines plus rares.";
 			case TOUR_LANTERNE :
