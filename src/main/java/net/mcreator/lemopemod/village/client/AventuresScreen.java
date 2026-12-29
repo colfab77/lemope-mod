@@ -77,8 +77,11 @@ public class AventuresScreen extends Screen {
 		if (mc.currentScreen instanceof AventuresScreen) {
 			((AventuresScreen) mc.currentScreen).lire(t);
 			mc.currentScreen.init(mc, mc.currentScreen.width, mc.currentScreen.height);
-		} else if (t.getBoolean("ouvre"))
+		} else if (t.getBoolean("ouvre")) {
+			if (t.contains("page"))
+				page = t.getInt("page");
 			mc.displayGuiScreen(new AventuresScreen(t));
+		}
 	}
 
 	private void lire(CompoundNBT t) {
@@ -199,7 +202,7 @@ public class AventuresScreen extends Screen {
 			for (int i = 0; i < voyageurs.size(); i++) {
 				Habitant h = voyageurs.get(i);
 				int yy = y + HAUT + i * 28;
-				bouton(x + W - 104, yy + 1, 92, 12, "Engager : " + Territoires.montant(h.aventure.prix()), LemopeButton.Style.PRINCIPAL, () -> envoyer("engager", h.id, new int[0])).active = equipe.size() < d.getInt("lits")
+				bouton(x + W - 104, yy + 1, 92, 12, "Engager", LemopeButton.Style.PRINCIPAL, () -> envoyer("engager", h.id, new int[0])).active = equipe.size() < d.getInt("lits")
 						&& d.getInt("tresor") + d.getInt("bourse") >= h.aventure.prix();
 				bouton(x + W - 104, yy + 14, 92, 12, "Loger en ville", LemopeButton.Style.SECONDAIRE, () -> envoyer("installer", h.id, new int[0])).active = d.getBoolean("place");
 			}
@@ -233,7 +236,7 @@ public class AventuresScreen extends Screen {
 				bouton(x + 252, y + H - 21, 92, 14, "Partir", LemopeButton.Style.PRINCIPAL, () -> envoyer("partir", mission, choisis.stream().mapToInt(i -> i).toArray())).active = !choisis.isEmpty();
 			}
 		}
-		bouton(x + W / 2 - 50, y + H + 4, 100, 16, "Fermer", LemopeButton.Style.SECONDAIRE, this::closeScreen);
+		bouton(x + W - 70, y + H + 4, 60, 16, "Fermer", LemopeButton.Style.SECONDAIRE, this::closeScreen);
 	}
 
 	private static String art(Habitant h) {
@@ -251,7 +254,7 @@ public class AventuresScreen extends Screen {
 	private List<ITextComponent> fiche(Habitant h) {
 		List<ITextComponent> t = new ArrayList<>();
 		t.add(new StringTextComponent("§6" + h.nom + " §7(" + art(h) + ")"));
-		t.add(new StringTextComponent("§7" + h.caractere.titre + ", " + h.aventure.reussies + " missions réussies"));
+		t.add(new StringTextComponent("§7" + h.caractere.titre + ", missions réussies : " + h.aventure.reussies));
 		for (int i = 0; i < Aventurier.STATS.length; i++) {
 			int plus = Math.round(h.aventure.stat(i) - h.aventure.stats[i]);
 			t.add(new StringTextComponent("§f" + Aventurier.STATS[i] + " : " + h.aventure.stats[i] + (plus > 0 ? " §a+" + plus + " (équipement)" : "")));
@@ -285,7 +288,7 @@ public class AventuresScreen extends Screen {
 		else
 			rapports(ms, mx, my);
 		if (tics < finMessage)
-			LemopeUI.textCentered(ms, font, message, x + W / 2, y + H + 24, T.text);
+			font.drawStringWithShadow(ms, LemopeUI.couper(font, message, W - 86), x + 8, y + H + 8, T.text);
 		super.render(ms, mx, my, pt);
 		if (bulle != null)
 			GuiUtils.drawHoveringText(ms, bulle, mx, my, width, height, 200, font);
@@ -306,7 +309,9 @@ public class AventuresScreen extends Screen {
 			int yy = y + HAUT + i * 28;
 			LemopeUI.rect(ms, x + 10, yy, W - 118, 26, 0x18FFFFFF);
 			font.drawString(ms, h.nom, x + 14, yy + 3, Theme.OR_CLAIR);
-			petit(ms, art(h) + "  ·  " + h.caractere.titre, x + 18 + font.getStringWidth(h.nom), yy + 4, T.text);
+			petit(ms, art(h), x + 18 + font.getStringWidth(h.nom), yy + 4, T.text);
+			String prix = Territoires.montant(h.aventure.prix());
+			petit(ms, prix, x + W - 114 - font.getStringWidth(prix) * 3 / 4, yy + 4, Theme.OR_CLAIR);
 			StringBuilder s = new StringBuilder();
 			for (int k = 0; k < Aventurier.STATS.length; k++)
 				s.append(k == 0 ? "" : "   ").append(Aventurier.STATS[k]).append(' ').append(h.aventure.stats[k]);
@@ -323,8 +328,8 @@ public class AventuresScreen extends Screen {
 		if (equipe.isEmpty())
 			vide(ms, d.getInt("guilde") == 0 ? "Construis une maison de guilde pour loger des aventuriers." : "Personne pour l'instant : engage un voyageur à la taverne.");
 		else {
-			petit(ms, "Expérience", x + 166, y + HAUT, T.muted);
-			petit(ms, "Équipement", x + 208, y + HAUT, T.muted);
+			petit(ms, "Niveau", x + 152, y + HAUT, T.muted);
+			petit(ms, "Équipé", x + 186, y + HAUT, T.muted);
 		}
 		for (int i = 0; i < equipe.size(); i++) {
 			Habitant h = equipe.get(i);
@@ -333,12 +338,12 @@ public class AventuresScreen extends Screen {
 				LemopeUI.rect(ms, x + 10, yy, W - 20, 14, 0x18FFFFFF);
 			font.drawString(ms, h.nom, x + 14, yy + 3, Theme.OR_CLAIR);
 			petit(ms, art(h), x + 82, yy + 4, T.text);
-			LemopeUI.bar(ms, x + 166, yy + 5, 34, 4, h.aventure.niveau >= Aventurier.NIVEAU_MAX ? 1 : h.aventure.xp / (double) h.aventure.seuil(), 0xFF9AD0FF, 0xFF4A90D9, 0xFF2A5A90, 0xFF101820);
+			LemopeUI.bar(ms, x + 152, yy + 5, 28, 4, h.aventure.niveau >= Aventurier.NIVEAU_MAX ? 1 : h.aventure.xp / (double) h.aventure.seuil(), 0xFF9AD0FF, 0xFF4A90D9, 0xFF2A5A90, 0xFF101820);
 			ms.push();
-			itemRenderer.renderItemAndEffectIntoGUI(h.aventure.arme, x + 208, yy - 1);
-			itemRenderer.renderItemAndEffectIntoGUI(h.aventure.armure, x + 224, yy - 1);
+			itemRenderer.renderItemAndEffectIntoGUI(h.aventure.arme, x + 186, yy - 1);
+			itemRenderer.renderItemAndEffectIntoGUI(h.aventure.armure, x + 202, yy - 1);
 			ms.pop();
-			petit(ms, etat(h), x + 243, yy + 4, h.aventure.mission != 0 ? 0xFF9AD0FF : h.aventure.repos > heure() ? ORANGE : VERT);
+			petit(ms, etat(h), x + 224, yy + 4, h.aventure.mission != 0 ? 0xFF9AD0FF : h.aventure.repos > heure() ? ORANGE : VERT);
 			if (dans(mx, my, x + 10, yy, W - 74, 14))
 				bulle = fiche(h);
 		}
@@ -377,7 +382,7 @@ public class AventuresScreen extends Screen {
 		font.drawString(ms, LemopeUI.couper(font, m.titre, 184), x0, yy, Theme.OR_CLAIR);
 		petit(ms, "Rang " + m.rang() + "  ·  " + m.type.titre + "  ·  " + m.lieu, x0, yy + 11, T.text);
 		petit(ms, "Demande : " + m.type.forces() + "  ·  Durée : " + m.duree() / 1200 + " min", x0, yy + 20, T.text);
-		petit(ms, "Paie : " + Territoires.montant(m.paie()) + " pour le trésor, et du butin :", x0, yy + 29, T.text);
+		petit(ms, "Paie : " + Territoires.montant(m.paie()) + ", et du butin :", x0, yy + 29, T.text);
 		int k = 0;
 		for (ItemStack s : m.type.lots(m.difficulte)) {
 			ms.push();
@@ -420,9 +425,9 @@ public class AventuresScreen extends Screen {
 				petit(ms, t.get(k), x + 16, yy + 13 + k * 8, T.text);
 			int yb = yy + 13 + t.size() * 8, rep = r.getInt("reputation");
 			petit(ms, "Trésor +" + Territoires.montant(r.getInt("argent")) + "   ·   Réputation " + (rep >= 0 ? "+" : "") + rep, x + 16, yb + 5, T.muted);
-			for (int k = 0; k < b.size() && k < 8; k++) {
+			for (int k = 0; k < b.size() && k < 7; k++) {
 				ItemStack s = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(b.getCompound(k).getString("id"))), b.getCompound(k).getInt("n"));
-				int bx = x + 180 + k * 20;
+				int bx = x + 214 + k * 18;
 				ms.push();
 				itemRenderer.renderItemAndEffectIntoGUI(s, bx, yb - 2);
 				itemRenderer.renderItemOverlays(font, s, bx, yb - 2);
@@ -434,6 +439,6 @@ public class AventuresScreen extends Screen {
 			}
 			yy += h;
 		}
-		petit(ms, "Réputation " + d.getInt("reputation") + "   ·   " + d.getInt("reussies") + " réussies, " + d.getInt("ratees") + " ratées" + (l.size() > 3 ? "   ·   Molette pour voir la suite" : ""), x + 14, y + H - 13, T.muted);
+		petit(ms, "Réputation " + d.getInt("reputation") + "   ·   " + "Réussies : " + d.getInt("reussies") + ", ratées : " + d.getInt("ratees") + (l.size() > 3 ? "   ·   Molette pour voir la suite" : ""), x + 14, y + H - 13, T.muted);
 	}
 }

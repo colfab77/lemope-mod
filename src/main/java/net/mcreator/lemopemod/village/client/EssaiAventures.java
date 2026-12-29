@@ -151,8 +151,8 @@ public final class EssaiAventures {
 			if (e != null) {
 				BlockPos p = e.devant();
 				double mx = e.coin.getX() + e.largeur() / 2.0, mz = e.coin.getZ() + e.profondeur() / 2.0;
-				double x = p.getX() + 0.5 + (mx - p.getX()) * 0.35, z = p.getZ() + 0.5 + (mz - p.getZ()) * 0.35;
-				EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f facing %.1f %.1f %.1f", x, HOTEL.getY() + 1.4, z, mx + (mx - x), HOTEL.getY() + 1.0, mz + (mz - z)));
+				double x = p.getX() + 0.5 + (mx - p.getX()) * 0.62, z = p.getZ() + 0.5 + (mz - p.getZ()) * 0.62;
+				EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f facing %.1f %.1f %.1f", x, HOTEL.getY() + 1.2, z, mx + (mx - x), HOTEL.getY() + 1.0, mz + (mz - z)));
 			}
 		});
 	}
@@ -186,6 +186,7 @@ public final class EssaiAventures {
 			Habitant h = c.habitants.get(0);
 			h.voulu = trouver(c, Batiment.TAVERNE).id;
 		});
+		cmds(299, "execute as @a run gamemode spectator @a");
 		coffre(300, Batiment.ENTREPOT, new ItemStack(Items.BREAD, 40), new ItemStack(Items.BEEF, 32), new ItemStack(Items.POTATO, 32), new ItemStack(Items.APPLE, 20), new ItemStack(Items.IRON_INGOT, 12));
 		coffre(301, Batiment.GUILDE, new ItemStack(Items.IRON_SWORD), new ItemStack(Items.IRON_CHESTPLATE), new ItemStack(Items.STONE_SWORD));
 		vue(330, v -> v.choisir(Batiment.TAVERNE));

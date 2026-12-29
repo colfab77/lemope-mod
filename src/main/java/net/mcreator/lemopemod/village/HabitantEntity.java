@@ -435,6 +435,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 				p = Habitants.frontiere((ServerWorld) world, cite);
 			commencer(Activite.VOYAGE, p, 1200);
 			setHeldItem(Hand.MAIN_HAND, TravailAventurier.enMain(h.aventure));
+			h.fait = "";
 			dire(DEPART[rand.nextInt(DEPART.length)], 80);
 		}
 		if (marcher(0.6) || ticksExisted >= fin)
@@ -722,7 +723,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 				h.humeur(3);
 				dire("Oh, merci !", 50);
 				avaler(part);
-			} else if ((h.aventure != null || metier() == Metier.TAVERNIER) && Aventures.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {
+			} else if ((h.aventure != null || metier() == Metier.TAVERNIER) && Aventures.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite, h.aventure != null && h.aventure.jours == 0 ? 2 : 0)) {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire(h.aventure == null ? "Il y a du monde, ce soir." : h.aventure.jours > 0 ? "Tu cherches quelqu'un pour ta guilde ?" : "Une mission pour nous ?", 60);
 			} else if (metier() == Metier.CARAVANIER && Caravane.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {

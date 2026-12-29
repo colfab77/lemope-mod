@@ -446,11 +446,12 @@ public final class Aventures {
 	// ---------------------------------------------------------------- la fenetre du joueur
 
 	/** Vrai si la fenetre s'ouvre : seul le proprietaire de la cite decide. */
-	public static boolean ouvrir(ServerPlayerEntity p, Territoires.Cite c) {
+	public static boolean ouvrir(ServerPlayerEntity p, Territoires.Cite c, int page) {
 		if (!p.getUniqueID().equals(c.proprietaire))
 			return false;
 		CompoundNBT t = new CompoundNBT();
 		t.putString("op", "ouvrir");
+		t.putInt("page", page);
 		demande(p, p.getServerWorld(), c, t);
 		return true;
 	}
@@ -476,7 +477,7 @@ public final class Aventures {
 		}
 		if (!op.equals("voir") && !op.equals("ouvrir"))
 			Territoires.garder(p.getServer());
-		v.envoyer(p, w, c, m, op.equals("ouvrir"));
+		v.envoyer(p, w, c, m, op.equals("ouvrir"), t);
 	}
 
 	private Habitant voyageur(int id) {
@@ -570,8 +571,10 @@ public final class Aventures {
 		return "§a" + noms(l) + (l.size() > 1 ? " partent" : " part") + " en mission. Retour dans " + m.duree() / 1200 + " minutes.";
 	}
 
-	private void envoyer(ServerPlayerEntity p, ServerWorld w, Territoires.Cite c, String message, boolean ouvre) {
+	private void envoyer(ServerPlayerEntity p, ServerWorld w, Territoires.Cite c, String message, boolean ouvre, CompoundNBT demande) {
 		CompoundNBT t = new CompoundNBT();
+		if (demande.contains("page"))
+			t.putInt("page", demande.getInt("page"));
 		Chantier ta = Habitants.trouver(c, Batiment.TAVERNE), g = Habitants.trouver(c, Batiment.GUILDE);
 		t.putBoolean("ouvre", ouvre);
 		t.putLong("hotel", c.pos.toLong());

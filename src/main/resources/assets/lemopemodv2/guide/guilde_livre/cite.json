@@ -71,7 +71,7 @@
     },
     {
       "titre": "Les rangs",
-      "texte": "Bouton « §lCité§r » : le bonheur, les rangs et ce qui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et deux sortes de nourriture.\n§lNotable§r (âge du Village) : quatre sortes de nourriture, des livres dans l'entrepôt, un juke-box avec un disque.\nQuelques jours sans manquer de rien : on monte de rang."
+      "texte": "Bouton « §lCité§r » : le bonheur, les rangs et ce qui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et deux sortes de nourriture.\n§lNotable§r (âge du Village) : quatre sortes de nourriture, des livres dans l'entrepôt, un juke-box avec un disque, une soirée à la taverne.\nQuelques jours sans manquer de rien : on monte de rang."
     },
     {
       "titre": "Une table variée",
@@ -84,6 +84,18 @@
     {
       "titre": "Les décrets",
       "texte": "Dans « Cité » : une loi à la fois, deux au Bourg, trois au Royaume.\n§lDouble ration§r : ils mangent plus et travaillent plus vite.\n§lTravail de nuit§r : la journée est plus longue.\n§lPortes fermées§r : aucun monstre n'apparaît, mais personne n'arrive.\n§lFête§r : payée par le trésor.\nChaque loi plaît à certains et en agace d'autres."
+    },
+    {
+      "titre": "La taverne",
+      "texte": "À partir de l'âge du Village. Un habitant la tient : il va chercher à manger à l'entrepôt, cuit ce qui est cru et sert le soir.\nY dîner rend heureux, et chaque plat rapporte une pièce de cuivre au trésor. Un §lnotable§r veut y passer une soirée de temps en temps.\nDes §lvoyageurs§r s'y arrêtent trois jours. Clique sur eux : engage-les pour ta guilde, ou loge-les en ville."
+    },
+    {
+      "titre": "La maison de guilde",
+      "texte": "À partir du Bourg. Tes §laventuriers§r y dorment et s'y entraînent. Range des armes et des plastrons dans ses coffres : chacun prend ce qu'il y a de mieux.\nChacun a un art (lame, bouclier, arc, magie, soin, piste), cinq forces et un niveau, jusqu'à 10.\nClique sur un aventurier, ou sur la maison dans la vue du dessus."
+    },
+    {
+      "titre": "Les missions",
+      "texte": "De nouvelles missions arrivent chaque matin, du rang F au rang S. Choisis une équipe de 1 à 4 : les chances s'affichent.\nUn bouclier et un soin ensemble, le bon caractère ou la bonne arme aident.\nRéussir donne des pièces, du butin et de la réputation, qui ouvre les rangs suivants. Un échec blesse. À partir du rang D, il peut tuer."
     },
     {
       "titre": "Tes propres plans",
