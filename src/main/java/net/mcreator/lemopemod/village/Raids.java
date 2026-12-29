@@ -415,20 +415,30 @@ public final class Raids {
 		return l;
 	}
 
-	/** Ou les defenseurs attendent l'ennemi : derriere la porte la plus proche de lui, ou devant la place. */
+	/** A-t-il passe les murs ? */
+	boolean entre(Territoires.Cite c, LivingEntity m) {
+		BlockPos porte = null;
+		for (BlockPos q : Murs.portes(c))
+			if (porte == null || q.distanceSq(m.getPosition()) < porte.distanceSq(m.getPosition()))
+				porte = q;
+		return porte == null || c.pos.distanceSq(m.getPosition()) < c.pos.distanceSq(porte) - 40;
+	}
+
+	/** Ou les defenseurs attendent l'ennemi : derriere la porte que le plus proche va attaquer, ou devant la place. */
 	BlockPos ralliement(ServerWorld w, Territoires.Cite c) {
-		double x = Math.cos(angle), z = Math.sin(angle);
-		BlockPos porte = null, loin = c.pos.add(x * 60, 0, z * 60);
+		BlockPos loin = c.pos.add(Math.cos(angle) * 60, 0, Math.sin(angle) * 60), porte = null;
+		double pres = Double.MAX_VALUE;
+		for (LivingEntity m : ennemis(w))
+			if (c.pos.distanceSq(m.getPosition()) < pres) {
+				pres = c.pos.distanceSq(m.getPosition());
+				loin = m.getPosition();
+			}
 		for (BlockPos p : Murs.portes(c))
 			if (porte == null || p.distanceSq(loin) < porte.distanceSq(loin))
 				porte = p;
-		double d = porte == null ? 16 : Math.max(6, Math.sqrt(porte.distanceSq(c.pos)) - 5);
-		if (porte != null) {
-			double n = Math.max(1, Math.sqrt(porte.distanceSq(c.pos)));
-			x = (porte.getX() - c.pos.getX()) / n;
-			z = (porte.getZ() - c.pos.getZ()) / n;
-		}
-		int px = c.pos.getX() + (int) (x * d), pz = c.pos.getZ() + (int) (z * d);
+		BlockPos vers = porte == null ? loin : porte;
+		double dx = vers.getX() - c.pos.getX(), dz = vers.getZ() - c.pos.getZ(), n = Math.max(1, Math.sqrt(dx * dx + dz * dz)), d = porte == null ? Math.min(16, n) : Math.max(6, n - 5);
+		int px = c.pos.getX() + (int) (dx / n * d), pz = c.pos.getZ() + (int) (dz / n * d);
 		return new BlockPos(px, Terrain.sol(w, px, pz) + 1, pz);
 	}
 

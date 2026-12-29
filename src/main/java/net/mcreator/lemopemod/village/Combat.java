@@ -64,7 +64,7 @@ final class Combat {
 			ennemi = null;
 			boolean murs = Murs.fermes(t.c);
 			for (LivingEntity m : raid.ennemis(t.w)) // derriere un mur, on ne court pas dehors
-				if ((!murs || e.getDistanceSq(m) < 12 * 12 || e.canEntityBeSeen(m)) && e.getDistanceSq(m) < 48 * 48 && (ennemi == null || e.getDistanceSq(m) < e.getDistanceSq(ennemi)))
+				if ((!murs || e.getDistanceSq(m) < 12 * 12 || e.canEntityBeSeen(m) && e.getDistanceSq(m) < 24 * 24 || raid.entre(t.c, m)) && e.getDistanceSq(m) < 64 * 64 && (ennemi == null || e.getDistanceSq(m) < e.getDistanceSq(ennemi)))
 					ennemi = m;
 		}
 		if (ennemi == null) {
@@ -78,7 +78,9 @@ final class Combat {
 		boolean tire = art == Art.ARC || art == Art.MAGIE;
 		double d = e.getDistanceSq(ennemi), portee = tire ? art == Art.ARC ? 18 * 18 : 12 * 12 : 6.5;
 		if (d > portee || tire && !e.canEntityBeSeen(ennemi)) {
-			if (e.ticksExisted % 10 < 5)
+			if (d > 20 * 20)
+				t.aller(ennemi.getPosition(), 3, 0.8);
+			else if (e.ticksExisted % 10 < 5)
 				e.getNavigator().tryMoveToEntityLiving(ennemi, 0.8);
 			return;
 		}

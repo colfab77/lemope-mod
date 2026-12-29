@@ -263,7 +263,6 @@ final class Murs {
 		return mieux;
 	}
 
-	/** Un gobelin cogne sur le mur ou la herse. Vrai quand ca cede. */
 	/** Les coups de toute la bande s'ajoutent : une porte entiere, ou un pan de quatre blocs. */
 	private static long morceau(Territoires.Cite c, BlockPos p, boolean porte) {
 		BlockPos mieux = new BlockPos(p.getX() & ~3, 0, p.getZ() & ~3);
@@ -279,6 +278,7 @@ final class Murs {
 		return w.isBlockLoaded(porte) && w.getBlockState(porte).getCollisionShape(w, porte).isEmpty();
 	}
 
+	/** Un gobelin cogne sur le mur ou la herse. Vrai quand ca cede. */
 	static boolean frapper(ServerWorld w, Territoires.Cite c, BlockPos p, int force) {
 		Route m = mur(c, p.getX(), p.getZ());
 		if (m == null)
