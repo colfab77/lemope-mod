@@ -105,7 +105,10 @@ public class Aventurier {
 	static float protection(ItemStack s) {
 		if (!(s.getItem() instanceof ArmorItem) || ((ArmorItem) s.getItem()).getEquipmentSlot() != EquipmentSlotType.CHEST)
 			return 0;
-		return ((ArmorItem) s.getItem()).getDamageReduceAmount() + ((ArmorItem) s.getItem()).func_234657_f_();
+		float n = ((ArmorItem) s.getItem()).getDamageReduceAmount();
+		for (AttributeModifier m : s.getAttributeModifiers(EquipmentSlotType.CHEST).get(Attributes.ARMOR_TOUGHNESS))
+			n += m.getAmount();
+		return n;
 	}
 
 	CompoundNBT ecrire() {
