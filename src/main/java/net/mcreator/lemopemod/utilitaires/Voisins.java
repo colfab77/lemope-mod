@@ -2,6 +2,7 @@ package net.mcreator.lemopemod.utilitaires;
 
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.CapabilityItemHandler;
 
@@ -23,10 +24,11 @@ import net.mcreator.lemopemod.stockage.CoffreBlock;
 
 import java.util.function.Predicate;
 import java.util.Set;
+import java.util.Map;
 import java.util.List;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.Comparator;
-import java.util.Collections;
 import java.util.ArrayList;
 
 /**
@@ -167,22 +169,37 @@ public final class Voisins {
 		return tous;
 	}
 
-	/** Prend un objet pareil a celui-ci (la date des aliments ne compte pas). */
-	public static ItemStack prendre(List<Rangement> l, ItemStack modele) {
-		List<Predicate<ItemStack>> essais = new ArrayList<>();
-		essais.add(s -> ItemHandlerHelper.canItemStacksStack(s, modele) || !modele.isStackable() && ItemStack.areItemsEqual(s, modele)
-				&& ItemStack.areItemStackTagsEqual(s, modele));
-		if (modele.getItem().isFood())
-			essais.add(s -> s.getItem() == modele.getItem());
-		List<IItemHandler> tous = modele.isEmpty() ? Collections.emptyList() : inventaires(l);
-		for (Predicate<ItemStack> essai : essais)
-			for (IItemHandler h : tous)
-				for (int i = 0; i < h.getSlots(); i++)
-					if (!h.getStackInSlot(i).isEmpty() && essai.test(h.getStackInSlot(i))) {
-						ItemStack pris = h.extractItem(i, 1, false);
-						if (!pris.isEmpty())
-							return pris;
-					}
-		return ItemStack.EMPTY;
+	/** Ou prendre un objet de plus : {inventaire, case}, ou null. « pris » compte ce qui est deja reserve ; rien ne bouge encore. */
+	static int[] chercher(List<IItemHandler> sources, Map<Long, Integer> pris, Predicate<ItemStack> bon) {
+		for (int h = 0; h < sources.size(); h++)
+			for (int s = 0; s < sources.get(h).getSlots(); s++) {
+				ItemStack x = sources.get(h).getStackInSlot(s);
+				long cle = (long) h << 32 | s;
+				if (!x.isEmpty() && x.getCount() > pris.getOrDefault(cle, 0) && bon.test(x)) {
+					pris.merge(cle, 1, Integer::sum);
+					return new int[]{h, s};
+				}
+			}
+		return null;
+	}
+
+	/**
+	 * Remet un objet pareil dans chaque case vide de la grille (la date des aliments ne compte pas). Tout ou rien : une grille a moitie
+	 * remplie donnerait une autre recette (deux fers et deux batons qui restent d'une pioche font une houe).
+	 */
+	static void remplir(List<Rangement> l, IItemHandlerModifiable grille, Map<Integer, ItemStack> modeles) {
+		List<IItemHandler> sources = inventaires(l);
+		Map<Long, Integer> pris = new HashMap<>();
+		Map<Integer, int[]> choix = new HashMap<>();
+		for (Map.Entry<Integer, ItemStack> e : modeles.entrySet()) {
+			ItemStack m = e.getValue();
+			int[] c = chercher(sources, pris, s -> ItemStack.areItemsEqual(s, m) && ItemStack.areItemStackTagsEqual(s, m));
+			if (c == null && m.getItem().isFood())
+				c = chercher(sources, pris, s -> s.getItem() == m.getItem());
+			if (c == null)
+				return;
+			choix.put(e.getKey(), c);
+		}
+		choix.forEach((place, c) -> grille.setStackInSlot(place, sources.get(c[0]).extractItem(c[1], 1, false)));
 	}
 }

@@ -190,13 +190,14 @@ public final class EssaiUtilitaires {
 		// --- ancre : un four doit cuire a 800 blocs du joueur ; un autre, 6 troncons plus loin, s'arrete
 		cmds(80, "gamemode creative @a", "tp @a 600.5 110 596.5 0 20");
 		cmds(10, "fill 590 99 590 610 99 610 minecraft:stone", "setblock 600 100 600 lemopemodv2:ancre_zone[taille=3]",
-				"setblock 602 100 600 minecraft:furnace{BurnTime:30000,Items:[{Slot:0b,id:\"minecraft:sand\",Count:64b}]}",
-				"setblock 702 100 600 minecraft:furnace{BurnTime:30000,Items:[{Slot:0b,id:\"minecraft:sand\",Count:64b}]}");
+				"setblock 602 100 600 minecraft:furnace{BurnTime:30000,CookTimeTotal:200,Items:[{Slot:0b,id:\"minecraft:sand\",Count:64b}]}",
+				"setblock 702 100 600 minecraft:furnace{BurnTime:30000,CookTimeTotal:200,Items:[{Slot:0b,id:\"minecraft:sand\",Count:64b}]}");
+		cmds(20, "tp @a 600.5 100 597.5 0 20"); // le joueur est tombe avant que le sol soit pose
 		clic(10, LOIN);
 		serveur(5, p -> verdict("ancre eteinte au 4e clic", !tenu(p), p.world.getBlockState(LOIN)));
 		clic(10, LOIN);
-		clic(5, LOIN);
-		clic(5, LOIN);
+		clic(10, LOIN);
+		clic(10, LOIN);
 		serveur(5, p -> verdict("ancre allumee", tenu(p), p.world.getBlockState(LOIN)));
 		photo("03_ancre");
 		cmds(700, "gamemode survival @a", "tp @a 0.5 100 0.5 0 25");
@@ -252,11 +253,12 @@ public final class EssaiUtilitaires {
 		clicCase(3, 4, 1, ClickType.PICKUP);
 		clicCase(3, 7, 1, ClickType.PICKUP);
 		clicCase(5, 38, 0, ClickType.PICKUP);
+		a(5, () -> verdict("le joueur voit le resultat", Minecraft.getInstance().player.openContainer.getSlot(EtabliMenu.RESULTAT).getStack().getItem() == Items.WOODEN_PICKAXE, ""));
 		photo("06_etabli_artisan");
 		fermer(10);
 		serveur(5, p -> verdict("la grille garde ses objets", dans(p, ETABLI, Items.OAK_PLANKS) == 3 && dans(p, ETABLI, Items.STICK) == 2
 				&& p.inventory.count(Items.OAK_PLANKS) == 61 && p.inventory.count(Items.STICK) == 8, compte(p, Items.OAK_PLANKS) + " " + compte(p, Items.STICK)));
-		cmds(10, "tp @a 0.5 100.6 1.2 0 60");
+		cmds(10, "tp @a 0.5 100 2.2 0 32");
 		photo("07_sur_le_plateau");
 		// deux fenetres sur le meme etabli, dans le meme instant : une seule pioche
 		serveur(5, p -> {
@@ -306,6 +308,7 @@ public final class EssaiUtilitaires {
 		clicCase(10, EtabliMenu.RESULTAT, 0, ClickType.QUICK_MOVE);
 		serveur(5, p -> verdict("une pile de batons", compte(p, Items.STICK) == 52 + 64 && compte(p, Items.OAK_PLANKS) == 32,
 				compte(p, Items.STICK) + " batons, " + compte(p, Items.OAK_PLANKS) + " planches"));
+		a(5, () -> org.lwjgl.glfw.GLFW.glfwSetCursorPos(Minecraft.getInstance().getMainWindow().getHandle(), 5, 5));
 		a(15, () -> CraftsScreen.ouvrir(Minecraft.getInstance().currentScreen, Items.CHEST, false));
 		photo("10_guide_depuis_etabli");
 		a(5, () -> Minecraft.getInstance().displayGuiScreen(null));

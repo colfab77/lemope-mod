@@ -41,7 +41,9 @@ import net.mcreator.lemopemod.ui.LemopeMenu;
 
 import javax.annotation.Nullable;
 
+import java.util.Map;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Collections;
 
 /**
@@ -179,6 +181,7 @@ public class Etabli extends Block {
 			ForgeHooks.setCraftingPlayer(p);
 			NonNullList<ItemStack> restes = r.getRemainingItems(photo());
 			ForgeHooks.setCraftingPlayer(null);
+			Map<Integer, ItemStack> videes = new LinkedHashMap<>();
 			for (int i = 0; i < 9; i++) {
 				ItemStack avant = cases.getStackInSlot(i).copy();
 				if (!avant.isEmpty())
@@ -190,12 +193,11 @@ public class Etabli extends Block {
 						cases.setStackInSlot(i, reste);
 					else
 						Utilitaires.donner(p, reste);
-				} else if (videe && !avant.isEmpty() && coffres != null) {
-					ItemStack n = Voisins.prendre(coffres, avant);
-					if (!n.isEmpty())
-						cases.setStackInSlot(i, n);
-				}
+				} else if (videe && !avant.isEmpty())
+					videes.put(i, avant);
 			}
+			if (coffres != null)
+				Voisins.remplir(coffres, cases, videes);
 			aRecalculer = true;
 		}
 

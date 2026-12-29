@@ -13,6 +13,7 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.network.play.server.SSetSlotPacket;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.crafting.IRecipeType;
@@ -118,7 +119,8 @@ public class EtabliMenu extends LemopeMenu {
 			// le joueur a devine de son cote ce qui allait se passer : on lui renvoie la verite
 			((ServerPlayerEntity) player).sendContainerToPlayer(this);
 			envoyerStock((ServerPlayerEntity) player);
-		}
+		} else if (player instanceof ServerPlayerEntity) // pendant un clic, Minecraft tait les autres cases qui changent : ici, le resultat
+			((ServerPlayerEntity) player).connection.sendPacket(new SSetSlotPacket(windowId, RESULTAT, te.resultat()));
 		coffres = null;
 		return s;
 	}
@@ -209,7 +211,7 @@ public class EtabliMenu extends LemopeMenu {
 					return;
 				}
 				Ingredient ing = plan[i];
-				choix[i] = chercher(sources, pris, s -> deja.isEmpty() ? ing.test(s) && ordinaire(s) : ItemHandlerHelper.canItemStacksStack(deja, s));
+				choix[i] = Voisins.chercher(sources, pris, s -> deja.isEmpty() ? ing.test(s) && ordinaire(s) : ItemHandlerHelper.canItemStacksStack(deja, s));
 				if (choix[i] == null) {
 					if (fois == 0)
 						Utilitaires.dire(p, TextFormatting.GOLD, "Il manque : " + ing.getMatchingStacks()[0].getDisplayName().getString() + ".");
@@ -239,19 +241,6 @@ public class EtabliMenu extends LemopeMenu {
 		p.inventory.markDirty();
 		detectAndSendChanges();
 		envoyerStock(p);
-	}
-
-	private static int[] chercher(List<IItemHandler> sources, Map<Long, Integer> pris, Predicate<ItemStack> bon) {
-		for (int h = 0; h < sources.size(); h++)
-			for (int s = 0; s < sources.get(h).getSlots(); s++) {
-				ItemStack x = sources.get(h).getStackInSlot(s);
-				long cle = (long) h << 32 | s;
-				if (!x.isEmpty() && x.getCount() > pris.getOrDefault(cle, 0) && bon.test(x)) {
-					pris.merge(cle, 1, Integer::sum);
-					return new int[]{h, s};
-				}
-			}
-		return null;
 	}
 
 	/** Rend la grille au joueur ; faux si tout ne tient pas dans son sac (le reste ne bouge pas). */
