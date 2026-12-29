@@ -46,6 +46,7 @@ public class UtilitairesClient {
 	public static void setup(FMLClientSetupEvent event) {
 		RenderTypeLookup.setRenderLayer(Utilitaires.lanterne, RenderType.getCutout());
 		RenderTypeLookup.setRenderLayer(Utilitaires.ancre, RenderType.getCutout());
+		RenderTypeLookup.setRenderLayer(net.mcreator.lemopemod.village.VillageModule.reverbere, RenderType.getCutout());
 		ClientRegistry.bindTileEntityRenderer(Utilitaires.etabliTE, Plateau::new);
 		event.enqueueWork(() -> {
 			ScreenManager.registerFactory(Utilitaires.coffreTriMenu, FenetreTri::new);

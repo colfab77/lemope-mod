@@ -217,7 +217,7 @@ public final class Chantiers {
 
 	private static void ameliorer(ServerPlayerEntity p, ServerWorld w, Territoires.Cite c, Chantier ch) {
 		int n = ch.niveau + 1;
-		if (!ch.fini || ch.bat == Batiment.PERSO || n > Batiment.NIVEAUX)
+		if (!ch.fini || n > ch.bat.niveaux())
 			return;
 		String r = n > c.niveau ? "Le niveau " + n + " se débloque à l'âge « " + Territoires.AGES[n - 1] + " »." : !Terrain.charge(w, ch) ? "Trop loin de toi : approche-toi à pied."
 				: Modele.agrandir(ch.bat, n) == null ? "Ce plan n'existe pas." : null;
@@ -500,6 +500,7 @@ public final class Chantiers {
 			x.putByte("moral", (byte) h.moral);
 			x.putBoolean("lit", h.maison != 0);
 			x.putInt("poste", h.poste);
+			x.putString("peuple", h.peuple);
 			x.putInt("voulu", h.voulu);
 			x.putByte("rang", (byte) h.rang);
 			x.putInt("manques", h.manques);
@@ -694,12 +695,27 @@ public final class Chantiers {
 			dire(p, TextFormatting.YELLOW + ch.titre() + " : le chantier attend, il manque de quoi continuer (" + quoi + ").");
 	}
 
+	/** Demonter un vieux lit peut emporter la moitie d'un lit deja pose a cote : on remet les moities perdues. */
+	private static void completer(ServerWorld w, Chantier ch) {
+		Modele plan = Modele.de(ch.bat, ch.niveau);
+		if (plan == null)
+			return;
+		for (Modele.Bloc b : plan.blocs)
+			if (b.etat.getBlock() instanceof net.minecraft.block.BedBlock || b.etat.getBlock() instanceof net.minecraft.block.DoorBlock) {
+				BlockPos p = ch.monde(plan, b.p);
+				if (w.getBlockState(p).getMaterial() == Material.AIR)
+					w.setBlockState(p, ch.etat(b.etat), SANS_VOISINS);
+			}
+	}
+
 	private static void finir(ServerWorld w, Territoires.Cite c, Chantier ch, Modele m) {
 		boolean agrandi = ch.agrandit;
 		ch.fini = true;
 		ch.agrandit = false;
-		if (agrandi)
+		if (agrandi) {
+			completer(w, ch);
 			ranger(w, ch);
+		}
 		BlockPos d = ch.devant();
 		w.playSound(null, d, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.BLOCKS, 0.8F, 1.1F);
 		double x = ch.coin.getX() + ch.largeur() / 2.0, z = ch.coin.getZ() + ch.profondeur() / 2.0;

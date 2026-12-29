@@ -351,6 +351,8 @@ public final class Modele {
 			c[PIERRE] = 6;
 		else if (n.equals("glowstone"))
 			c[VERRE] = 2;
+		else if (n.equals("reverbere"))
+			c[PIERRE] = 8;
 		else if (n.contains("torch") || n.equals("lantern") || n.equals("chain"))
 			c[PIERRE] = 1;
 		else if (n.contains("stone") || n.contains("andesite") || n.contains("brick") || n.contains("terracotta") || n.contains("concrete") || n.equals("mushroom_stem"))

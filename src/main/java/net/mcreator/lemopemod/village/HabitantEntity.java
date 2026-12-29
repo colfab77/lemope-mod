@@ -296,6 +296,11 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		return ch != null && ch.bat == Batiment.GARDE;
 	}
 
+	private boolean veilleur() {
+		Chantier ch = Metiers.poste(cite, h);
+		return ch != null && ch.bat == Batiment.TOUR_LANTERNE;
+	}
+
 	private long heure() {
 		return world.getDayTime() % 24000;
 	}
@@ -304,6 +309,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	private boolean nuit() {
 		if (garde())
 			return TravailGarde.dort(h, heure());
+		if (veilleur())
+			return TravailVeilleur.dort(heure());
 		long t = heure(), tard = cite.registre.eco.actif(Economie.Decret.NUIT) || Economie.fete(world, cite) ? VEILLEE : 0;
 		long coucher = (h.caractere == Caractere.COUCHE_TARD ? 15000 : 12800 + h.id % 5 * 150) + tard, lever = h.caractere == Caractere.LEVE_TOT ? 22300 : 23300 + h.id % 5 * 120;
 		return t >= coucher && t < lever;

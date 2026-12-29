@@ -72,6 +72,14 @@ public final class EssaiVisuel {
 			log("essai visuel des habitants");
 			return;
 		}
+		if ("tour".equals(liste)) {
+			// la Tour-lanterne et ses reverberes
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiTour.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de la Tour-lanterne");
+			return;
+		}
 		if ("metiers".equals(liste) || "economie".equals(liste)) {
 			net.mcreator.lemopemod.village.client.EssaiMetiers.economie = "economie".equals(liste);
 			// les habitants au travail

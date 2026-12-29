@@ -360,7 +360,7 @@ public class VueScreen extends Screen {
 
 	/** Peut-on lui proposer un niveau de plus ? */
 	private static boolean plusGrand(Chantier c) {
-		return c != null && c.fini && c.bat != Batiment.PERSO && c.niveau < Batiment.NIVEAUX;
+		return c != null && c.fini && c.niveau < c.bat.niveaux();
 	}
 
 	private boolean surInterface(double mx, double my) {
@@ -631,7 +631,7 @@ public class VueScreen extends Screen {
 		l.add(0);
 		l.add(-1);
 		for (Chantier c : chantiers)
-			if (Metier.places(c) > 0)
+			if (Metier.places(c) > 0 && Metier.peut(c.bat, g.getString("peuple")))
 				l.add(c.id);
 		int i = Math.max(0, l.indexOf(g.getInt("voulu")));
 		CompoundNBT t = new CompoundNBT();

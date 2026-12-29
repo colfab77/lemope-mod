@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "lemopemodv2:block/reverbere"
+    },
+    "lit=false": {
+      "model": "lemopemodv2:block/reverbere_eteint"
+    }
+  }
+}

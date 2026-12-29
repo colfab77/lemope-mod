@@ -79,8 +79,8 @@ public enum Apparence {
 	/** Les autres peuples viennent quand la cite a deja quelques Aubains : environ un nouveau venu sur trois. */
 	private static final int AUBAINS_DABORD = 3;
 
-	/** Un visage pour un nouveau venu : parmi les moins portes de la cite, pour que les rues soient variees. */
-	static int tirer(Random r, Collection<Habitant> autres) {
+	/** Un visage pour un nouveau venu : parmi les moins portes de la cite, pour que les rues soient variees. attendu : le peuple qu'il faut (null : au hasard). */
+	static int tirer(Random r, Collection<Habitant> autres, String attendu) {
 		int[] portes = new int[TOUTES.length], corps = new int[Corps.values().length];
 		for (Habitant o : autres) {
 			portes[Math.floorMod(o.visage, TOUTES.length)]++;
@@ -90,7 +90,7 @@ public enum Apparence {
 		int min = Integer.MAX_VALUE;
 		List<Integer> choix = new ArrayList<>();
 		for (Apparence a : TOUTES) {
-			if (a.corps.peuple().isEmpty() == ailleurs)
+			if (attendu != null ? !a.corps.peuple().equals(attendu) : a.corps.peuple().isEmpty() == ailleurs)
 				continue;
 			// d'abord le peuple le moins present, puis son visage le moins porte
 			int n = portes[a.ordinal()] + (ailleurs ? corps[a.corps.ordinal()] * 1000 : 0);
