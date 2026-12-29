@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:gres_rouille_poli_dalle"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:gres_rouille_grave",
+    "count": 1
+  }
+}

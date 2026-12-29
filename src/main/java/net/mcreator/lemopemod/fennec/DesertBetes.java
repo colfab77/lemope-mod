@@ -438,7 +438,7 @@ public class DesertBetes {
 			if (this.world.isRemote || this.ticksExisted % 5 != 0)
 				return;
 			BlockState sol = this.world.getBlockState(this.getPosition().down());
-			boolean sable = sol.isIn(BlockTags.SAND) || sol.getBlock() == net.minecraft.block.Blocks.SANDSTONE || sol.getBlock() == net.minecraft.block.Blocks.RED_SANDSTONE;
+			boolean sable = sol.isIn(BlockTags.SAND) || net.mcreator.lemopemod.deco.SolsBiomes.desert(sol);
 			this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(sable ? 0.42D : 0.16D);
 		}
 

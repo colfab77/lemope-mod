@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/argile_ocre_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/argile_ocre_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/argile_ocre"
+    }
+  }
+}

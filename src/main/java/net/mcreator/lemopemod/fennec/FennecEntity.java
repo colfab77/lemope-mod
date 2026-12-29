@@ -164,7 +164,7 @@ public abstract class FennecEntity extends RatTribuEntity {
 	// ------------------------------------------------------------------ tapi dans le sable
 	private boolean surLeSable() {
 		BlockState b = this.world.getBlockState(this.getPosition().down());
-		return b.getBlock() == Blocks.SAND || b.getBlock() == Blocks.RED_SAND || b.getBlock() == Blocks.SANDSTONE || b.getBlock() == Blocks.RED_SANDSTONE;
+		return net.mcreator.lemopemod.deco.SolsBiomes.desert(b);
 	}
 
 	private void sable(int n) {

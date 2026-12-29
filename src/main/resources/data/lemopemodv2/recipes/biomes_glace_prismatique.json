@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TCT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "lemopemodv2:glace_cristal"
+    },
+    "C": {
+      "item": "lemopemodv2:cristal_des_neiges"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:glace_prismatique",
+    "count": 8
+  }
+}

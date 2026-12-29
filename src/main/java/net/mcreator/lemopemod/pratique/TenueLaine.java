@@ -300,7 +300,7 @@ public final class TenueLaine {
 		return !LemopeBossIA.estBoss(m) && m.isNonBoss() && m.getMaxHealth() < 150;
 	}
 
-	private static void oublier(MobEntity m) {
+	public static void oublier(MobEntity m) {
 		m.setAttackTarget(null);
 		m.setRevengeTarget(null);
 		m.getNavigator().clearPath();

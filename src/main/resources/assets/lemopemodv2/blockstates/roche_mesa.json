@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lemopemodv2:block/roche_mesa"
+      },
+      {
+        "model": "lemopemodv2:block/roche_mesa",
+        "y": 90
+      },
+      {
+        "model": "lemopemodv2:block/roche_mesa",
+        "y": 180
+      },
+      {
+        "model": "lemopemodv2:block/roche_mesa",
+        "y": 270
+      }
+    ]
+  }
+}

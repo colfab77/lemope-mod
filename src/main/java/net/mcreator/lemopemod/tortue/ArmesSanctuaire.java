@@ -50,7 +50,7 @@ import java.util.List;
 
 /**
  * Les armes des deux grands predateurs du Sanctuaire. Griffes d'Igrogne : bondir, plaquer, traquer, enchainer.
- * Aiguillon de Beezdardar : planter des dards, puis les faire tous eclater. Modeles : outils/butins_sanctuaire/armes.py.
+ * Aiguillon de Beezdardar : planter des dards, puis les faire tous eclater. Lance-dard : les memes dards, tires de loin ({@link DardEntity}). Modeles : outils/butins_sanctuaire/armes.py.
  */
 @Mod.EventBusSubscriber
 public final class ArmesSanctuaire {
@@ -61,7 +61,7 @@ public final class ArmesSanctuaire {
 	/** Cible : dards plantes, par qui, jusqu'a quand. */
 	private static final String DARDS = "lemope_dards", DARDS_DE = "lemope_dards_de", DARDS_FIN = "lemope_dards_fin";
 	private static final int REPOS_BOND = 120, TRAQUE = 200, DARDS_MAX = 5;
-	private static final float COUP_BOND = 14, DOS = 1.5F, PAR_DARD = 5, LACERE = 0.6F, SOIN = 2, HAUTEUR_AMORTIE = 10;
+	private static final float COUP_BOND = 14, DOS = 1.5F, PAR_DARD = 5, VOISINS = 0.75F, LACERE = 0.6F, SOIN = 2, HAUTEUR_AMORTIE = 10;
 
 	/** Les griffes sont en train de lacerer les voisins de la cible (evite que la laceration en declenche une autre). */
 	private static boolean lacere;
@@ -264,38 +264,14 @@ public final class ArmesSanctuaire {
 
 		@Override
 		public boolean hitEntity(ItemStack pile, LivingEntity cible, LivingEntity porteur) {
-			if (!porteur.world.isRemote && porteur instanceof PlayerEntity) {
-				PlayerEntity j = (PlayerEntity) porteur;
-				CompoundNBT d = cible.getPersistentData();
-				int n = Math.min(DARDS_MAX, (encore(cible, DARDS_DE, DARDS_FIN, j) ? d.getInt(DARDS) : 0) + 1);
-				d.putInt(DARDS, n);
-				d.putUniqueId(DARDS_DE, j.getUniqueID());
-				d.putLong(DARDS_FIN, j.world.getGameTime() + TRAQUE);
-				particules(cible, ParticleTypes.ITEM_SLIME, 3 * n, 0.3, 0.05);
-				son(cible, SoundEvents.ENTITY_BEE_STING, 0.8F, 0.8F + 0.15F * n);
-				j.sendStatusMessage(new StringTextComponent((n == DARDS_MAX ? TextFormatting.YELLOW + "5 dards : clic droit !" : TextFormatting.GREEN + "Dards plantés : " + n)),
-						true);
-			}
+			if (!porteur.world.isRemote && porteur instanceof PlayerEntity)
+				planter((PlayerEntity) porteur, cible);
 			return super.hitEntity(pile, cible, porteur);
 		}
 
 		@Override
 		public ActionResult<ItemStack> onItemRightClick(World w, PlayerEntity j, Hand main) {
-			ItemStack pile = j.getHeldItem(main);
-			if (w.isRemote)
-				return ActionResult.resultConsume(pile);
-			List<LivingEntity> piquees = w.getEntitiesWithinAABB(LivingEntity.class, j.getBoundingBox().grow(24),
-					x -> x.isAlive() && x != j && encore(x, DARDS_DE, DARDS_FIN, j));
-			if (piquees.isEmpty()) {
-				j.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Aucun dard planté : frappe d'abord un ennemi."), true);
-				return ActionResult.resultFail(pile);
-			}
-			for (LivingEntity x : piquees)
-				eclater(j, x);
-			j.getCooldownTracker().setCooldown(this, 20);
-			pile.damageItem(2, j, x -> x.sendBreakAnimation(main));
-			j.swing(main, true);
-			return ActionResult.resultConsume(pile);
+			return toutEclater(w, j, main, 24);
 		}
 
 		@Override
@@ -304,6 +280,81 @@ public final class ArmesSanctuaire {
 			lignes.add(new StringTextComponent(TextFormatting.GREEN + "Chaque coup plante un dard (5 au plus)."));
 			lignes.add(new StringTextComponent(TextFormatting.GOLD + "Clic droit : tous les dards éclatent."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Traverse l'armure, touche aussi les squelettes."));
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "À 5 dards, la cible est paralysée 2 secondes."));
+		}
+	}
+
+	/** Un dard de plus dans la cible (ceux de l'Aiguillon et de la lance s'ajoutent). */
+	static void planter(PlayerEntity j, LivingEntity cible) {
+		CompoundNBT d = cible.getPersistentData();
+		int n = Math.min(DARDS_MAX, (encore(cible, DARDS_DE, DARDS_FIN, j) ? d.getInt(DARDS) : 0) + 1);
+		d.putInt(DARDS, n);
+		d.putUniqueId(DARDS_DE, j.getUniqueID());
+		d.putLong(DARDS_FIN, j.world.getGameTime() + TRAQUE);
+		particules(cible, ParticleTypes.ITEM_SLIME, 3 * n, 0.3, 0.05);
+		son(cible, SoundEvents.ENTITY_BEE_STING, 0.8F, 0.8F + 0.15F * n);
+		boolean lance = j.getHeldItemMainhand().getItem() instanceof Lance;
+		j.sendStatusMessage(new StringTextComponent(n < DARDS_MAX ? TextFormatting.GREEN + "Dards plantés : " + n
+				: TextFormatting.YELLOW + (lance ? "5 dards : accroupi + clic droit !" : "5 dards : clic droit !")), true);
+	}
+
+	private static ActionResult<ItemStack> toutEclater(World w, PlayerEntity j, Hand main, double portee) {
+		ItemStack pile = j.getHeldItem(main);
+		if (w.isRemote)
+			return ActionResult.resultConsume(pile);
+		List<LivingEntity> piquees = w.getEntitiesWithinAABB(LivingEntity.class, j.getBoundingBox().grow(portee),
+				x -> x.isAlive() && x != j && encore(x, DARDS_DE, DARDS_FIN, j));
+		if (piquees.isEmpty()) {
+			j.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Aucun dard planté : touche d'abord un ennemi."), true);
+			return ActionResult.resultFail(pile);
+		}
+		for (LivingEntity x : piquees)
+			eclater(j, x);
+		j.getCooldownTracker().setCooldown(pile.getItem(), 20);
+		pile.damageItem(2, j, x -> x.sendBreakAnimation(main));
+		j.swing(main, true);
+		return ActionResult.resultConsume(pile);
+	}
+
+	/** Une tortue paisible ou une bete amie : les tirs passent a cote. */
+	static boolean epargne(PlayerEntity j, LivingEntity x) {
+		if (x instanceof PlayerEntity || ennemi(j, x))
+			return false;
+		return x.getType().getRegistryName() != null && x.getType().getRegistryName().getPath().contains("tortue") || !Ctx.ennemi(j, x);
+	}
+
+	// ================================================================== la lance-dard de Beezdardar
+	static class Lance extends SwordItem {
+		private static final int REPOS_TIR = 14;
+
+		Lance() {
+			super(ItemTier.IRON, 6, -2.6F, proprietes()); // 9 de degats
+			setRegistryName("lance_beezdardar");
+		}
+
+		@Override
+		public ActionResult<ItemStack> onItemRightClick(World w, PlayerEntity j, Hand main) {
+			if (j.isSneaking())
+				return toutEclater(w, j, main, 48);
+			ItemStack pile = j.getHeldItem(main);
+			if (!w.isRemote) {
+				DardEntity d = new DardEntity(w, j, pile);
+				d.func_234612_a_(j, j.rotationPitch, j.rotationYaw, 0F, 3F, 0.3F);
+				w.addEntity(d);
+				j.getCooldownTracker().setCooldown(this, REPOS_TIR);
+				pile.damageItem(1, j, x -> x.sendBreakAnimation(main));
+				son(j, SoundEvents.ENTITY_ARROW_SHOOT, 0.8F, 1.5F);
+				son(j, SoundEvents.ENTITY_BEE_STING, 0.6F, 0.7F);
+			}
+			return ActionResult.func_233538_a_(pile, w.isRemote);
+		}
+
+		@Override
+		@OnlyIn(Dist.CLIENT)
+		public void addInformation(ItemStack pile, @Nullable World world, List<ITextComponent> lignes, ITooltipFlag drapeau) {
+			lignes.add(new StringTextComponent(TextFormatting.GREEN + "Clic droit : tire un dard qui reste planté (5 au plus)."));
+			lignes.add(new StringTextComponent(TextFormatting.GOLD + "Accroupi + clic droit : tous les dards éclatent."));
+			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Ses dards s'ajoutent à ceux de l'Aiguillon."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "À 5 dards, la cible est paralysée 2 secondes."));
 		}
 	}
@@ -318,7 +369,7 @@ public final class ArmesSanctuaire {
 		son(x, SoundEvents.ENTITY_BEE_STING, 1F, 1.6F);
 		for (LivingEntity y : x.world.getEntitiesWithinAABB(LivingEntity.class, x.getBoundingBox().grow(3), y -> y != x && ennemi(j, y))) {
 			y.hurtResistantTime = 0;
-			y.attackEntityFrom(venin, PAR_DARD * n / 2);
+			y.attackEntityFrom(venin, PAR_DARD * n * VOISINS);
 		}
 		if (n >= DARDS_MAX)
 			immobiliser(x);

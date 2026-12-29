@@ -2870,3 +2870,39 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   joueur et ressort quand il descend. Le char repart, lettre rendue ; ce que contient son coffre tombe au sol.
 - **Belbe bleu** : 60 points de vie, armure 8, il encaisse la moitié des coups de son cavalier et rien ne les bouscule. Les anciens Belbes aussi.
 - Code : `tortue/SaufConduit.java`, `rat/CavalierDuBelbe.java` ; icônes : `outils/sauf_conduit/fabriquer.py` ; essai : `sorts=saufconduit`.
+
+## La lance-dard et les chaînes d'os (27 décembre)
+
+- **Lance-dard de Beezdardar**, en plus de l'Aiguillon (choix du propriétaire). Recette : 3 dards de Beezdardar et 2 racines de tige d'or.
+  Coup de lance à 9. Clic droit : un dard à 7 de dégâts, qui reste planté (cinq au plus). Accroupi et clic droit : tous les dards éclatent
+  (5 par dard, paralysie à cinq). Les dards de la lance et ceux de l'Aiguillon s'ajoutent. Pour les deux armes, l'éclat blesse maintenant
+  les voisins aux trois quarts (la moitié avant). Les tirs passent à côté des tortues et des alliés.
+- **Arc d'os du Géant** : trois flèches du même archer en 10 secondes sur une créature en vol font sortir de terre des chaînes d'os. Elles la tirent
+  au sol, lui font 10 de dégâts et l'y retiennent 5 secondes (2 pour un boss), puis un répit de 10 secondes (25 pour un boss).
+  Le Dragon squelette, lui, tombe assommé et subit moitié plus de dégâts. Sans effet sur l'Ender Dragon ni sur les bêtes apprivoisées.
+- Code : `tortue/ArmesSanctuaire.java`, `DardEntity.java` ; `invocation/ArmesDesMorts.java`, `ChainesOs.java` ; modèles : `outils/butins_sanctuaire/armes.py`.
+
+## Épée d'oricron : garde basse et étroite (27 décembre)
+- La garde ne remonte plus le long de la lame et ne dépasse plus les barreaux : une simple traverse d'os, demi-largeur 4 au lieu de 6,5.
+
+## Le voyageur au lotus, deuxième tenue des tortues (27 décembre)
+
+- **Tenue légère d'exploration** (13 points de protection), silhouette choisie par le propriétaire. Chaque pièce a son pouvoir, même portée seule :
+  - **Chapeau** : accroupi, le nez vers le ciel une seconde, un pétale s'envole vers la terre du mod la plus proche où l'on n'est jamais allé
+    (direction, distance et une phrase en indice ; 5 000 blocs autour ; repos 20 secondes).
+  - **Cape** : Espace gardé en tombant, elle s'ouvre en corolle et on plane. Sans dégât de chute.
+  - **Jambières** : on monte un bloc sans sauter, et on ne piétine plus les cultures.
+  - **Bottes** : des feuilles de lotus poussent sur l'eau sous les pas et fanent derrière. Accroupi, on plonge.
+  - **Les quatre** : un monstre ordinaire ne remarque le voyageur qu'à moins de 7 blocs, sauf s'il se fait frapper. Les boss voient tout.
+- Code : `tortue/Voyageur.java`, `PasDuVoyageur.java`, `FeuilleVoyageuse.java`, `client/CapeDePetales.java` ; modèle et recettes :
+  `outils/voyageur/fabriquer.py` ; essai : `sorts=voyageur`.
+
+## Les blocs des biomes (27 décembre)
+- **61 nouveaux blocs et 92 variantes** (escaliers, dalles, murets, barrières, portillons, vitres), rangés dans l'onglet de leur biome.
+- **Terres de Sécheresse, Dunes Sans Fin et les cinq biomes de neige** : sols et roches de la dimension à la place des blocs de Minecraft.
+  La pierre ordinaire ne revient qu'en profondeur (vers la hauteur 26 à 30). Les filons naissent aussi dans les nouvelles roches.
+- **Décors** : buttes à couches, baobabs morts, tas de ferraille, arches, ruines, bouleaux d'hiver, sapins enneigés, grands cristaux, braises aux volcans.
+- La neige de Minecraft ne recouvre plus la neige de la dimension. Les pics de glace et l'antre du Grand Yéti utilisent les nouveaux blocs.
+- Seulement dans le terrain neuf : les endroits déjà visités ne changent pas.
+- La bûche de sapin enneigé donne ses propres planches (avant : de l'épicéa).
+- Code : `deco/SolsBiomes.java`, `deco/DecorsBiomes.java` ; textures et recettes : `outils/blocs_biomes/` ; essai : `sorts=blocs`.

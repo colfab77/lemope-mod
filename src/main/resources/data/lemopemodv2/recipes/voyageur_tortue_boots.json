@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E E",
+    "N N"
+  ],
+  "key": {
+    "E": {
+      "item": "lemopemodv2:ecaille_cuivre"
+    },
+    "N": [
+      {
+        "item": "minecraft:lily_pad"
+      },
+      {
+        "item": "lemopemodv2:nenuphare"
+      }
+    ]
+  },
+  "result": {
+    "item": "lemopemodv2:voyageur_tortue_boots",
+    "count": 1
+  }
+}

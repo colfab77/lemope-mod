@@ -108,6 +108,8 @@ public class ArcanumMortemDimension extends Lemopemodv2ModElements.ModElement {
 				.getGenerationSettings().getSurfaceBuilder().get().getConfig().getTop().getBlock());
 		replaceableBlocks.add(ForgeRegistries.BIOMES.getValue(new ResourceLocation("lemopemodv2:ryujinno_okoku_kingdomofthe_dragon_god"))
 				.getGenerationSettings().getSurfaceBuilder().get().getConfig().getUnder().getBlock());
+		// les sols et les roches de deco/SolsBiomes.java : sans eux, plus de grottes dans les deserts et les neiges
+		replaceableBlocks.addAll(net.mcreator.lemopemod.deco.SolsBiomes.creusables());
 		DeferredWorkQueue.runLater(() -> {
 			try {
 				ObfuscationReflectionHelper.setPrivateValue(WorldCarver.class, WorldCarver.CAVE, new ImmutableSet.Builder<Block>()

@@ -539,7 +539,7 @@ public class VerDesSables extends MonsterEntity implements IAnimatable {
 	/** Un ver ne vient que sur le sable. */
 	public static boolean peutApparaitre(EntityType<VerDesSables> t, IServerWorld w, SpawnReason r, net.minecraft.util.math.BlockPos p, java.util.Random rnd) {
 		BlockState sol = w.getBlockState(p.down());
-		return (sol.getBlock() == Blocks.SAND || sol.getBlock() == Blocks.RED_SANDSTONE || sol.getBlock() == Blocks.SANDSTONE || sol.getBlock() == Blocks.RED_SAND)
+		return net.mcreator.lemopemod.deco.SolsBiomes.desert(sol)
 				&& rnd.nextInt(4) == 0 && w.getEntitiesWithinAABB(VerDesSables.class, new net.minecraft.util.math.AxisAlignedBB(p).grow(96)).isEmpty();
 	}
 }

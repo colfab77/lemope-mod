@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/planches_bouleau_hiver_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/planches_bouleau_hiver_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/planches_bouleau_hiver"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "lemopemodv2:blocks/colonne_givre",
+    "end": "lemopemodv2:blocks/colonne_givre_dessus"
+  }
+}

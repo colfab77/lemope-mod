@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:briques_givre"
+  },
+  "result": "lemopemodv2:briques_givre_escalier",
+  "count": 1
+}

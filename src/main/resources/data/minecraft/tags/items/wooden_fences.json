@@ -7,6 +7,10 @@
     "lemopemodv2:planches_bambou_barriere",
     "lemopemodv2:cerisier_fence",
     "lemopemodv2:cocotier_fence",
-    "lemopemodv2:blackdeathwood_fence"
+    "lemopemodv2:blackdeathwood_fence",
+    "lemopemodv2:planches_baobab_mort_barriere",
+    "lemopemodv2:planches_sapin_neige_barriere",
+    "lemopemodv2:planches_bouleau_hiver_barriere",
+    "lemopemodv2:laque_rouge_barriere"
   ]
 }

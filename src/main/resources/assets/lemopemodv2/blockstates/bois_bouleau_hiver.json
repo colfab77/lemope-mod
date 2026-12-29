@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lemopemodv2:block/bois_bouleau_hiver"
+    },
+    "axis=z": {
+      "model": "lemopemodv2:block/bois_bouleau_hiver",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "lemopemodv2:block/bois_bouleau_hiver",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/mosaique_oasis",
+    "top": "lemopemodv2:blocks/mosaique_oasis",
+    "side": "lemopemodv2:blocks/mosaique_oasis"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:mosaique_oasis"
+  },
+  "result": "lemopemodv2:mosaique_oasis_dalle",
+  "count": 2
+}

@@ -62,7 +62,7 @@ public class AntregrandyetiStructure {
 					// au centre du chunk : l'arene (31 x 31) reste dans la zone que le monde laisse construire
 					int i = ci + 8, k = ck + 8;
 					int j = world.getHeight(Heightmap.Type.OCEAN_FLOOR_WG, i, k);
-					if (world.getBlockState(new BlockPos(i, j - 1, k)).getBlock() != Blocks.SNOW_BLOCK)
+					if (!net.mcreator.lemopemod.deco.SolsBiomes.neige(world.getBlockState(new BlockPos(i, j - 1, k))))
 						return true;
 					Template template = world.getWorld().getStructureTemplateManager()
 							.getTemplateDefaulted(new ResourceLocation("lemopemodv2", "antre_grand_yeti"));
@@ -83,7 +83,7 @@ public class AntregrandyetiStructure {
 								BlockState st = world.getBlockState(p);
 								if (!st.isAir() && st.getFluidState().isEmpty() && st.getBlock() != Blocks.SNOW)
 									break;
-								world.setBlockState(p, Blocks.SNOW_BLOCK.getDefaultState(), 2);
+								world.setBlockState(p, net.mcreator.lemopemod.deco.BlocsPeuples.BLOCS.get("neige_tassee").getDefaultState(), 2);
 							}
 						}
 					Entity boss = GrandyetiEntity.entity.create(world.getWorld());

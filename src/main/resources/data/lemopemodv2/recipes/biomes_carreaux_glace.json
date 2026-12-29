@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:glace_cristal"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:carreaux_glace",
+    "count": 4
+  }
+}

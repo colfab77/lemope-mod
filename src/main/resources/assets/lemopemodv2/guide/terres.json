@@ -36,6 +36,38 @@
       "texte": "Désert de Braises Blanches, Dunes Sans Fin, Terres de Sécheresse, Lac de la Désolation."
     },
     {
+      "titre": "Bâtir au désert",
+      "texte": [
+        "Chaque désert a son sable et sa roche.",
+        "",
+        "Brut, poli, en briques : le tailleur de pierre fait tout."
+      ],
+      "objets": [
+        "briques_rouille",
+        "engrenages_rouilles",
+        "planches_baobab_mort",
+        "briques_dunes",
+        "mosaique_oasis",
+        "moucharabieh"
+      ]
+    },
+    {
+      "titre": "Bâtir dans la neige",
+      "texte": [
+        "Granit de givre, bouleau d'hiver, sapin enneigé.",
+        "",
+        "Les bouquets de cristaux donnent le cristal des neiges, qui éclaire."
+      ],
+      "objets": [
+        "briques_givre",
+        "briques_givre_enneigees",
+        "cristal_des_neiges",
+        "glace_prismatique",
+        "planches_bouleau_hiver",
+        "lampe_givre"
+      ]
+    },
+    {
       "titre": "Armures du serment",
       "texte": [
         "Les chevaliers les lâchent. Complète, chacune donne un pouvoir :",

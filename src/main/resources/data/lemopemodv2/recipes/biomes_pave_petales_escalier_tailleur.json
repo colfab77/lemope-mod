@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:pave_petales"
+  },
+  "result": "lemopemodv2:pave_petales_escalier",
+  "count": 1
+}

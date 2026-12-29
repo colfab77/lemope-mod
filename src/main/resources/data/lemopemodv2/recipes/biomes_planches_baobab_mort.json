@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "lemopemodv2:buche_baobab_mort"
+    }
+  ],
+  "result": {
+    "item": "lemopemodv2:planches_baobab_mort",
+    "count": 4
+  }
+}

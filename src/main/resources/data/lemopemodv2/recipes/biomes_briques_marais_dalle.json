@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "lemopemodv2:briques_marais"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:briques_marais_dalle",
+    "count": 6
+  }
+}

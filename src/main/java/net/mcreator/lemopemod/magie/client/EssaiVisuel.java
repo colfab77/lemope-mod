@@ -210,6 +210,14 @@ public final class EssaiVisuel {
 			log("essai visuel de l'ocean");
 			return;
 		}
+		if ("blocs".equals(liste)) {
+			// les blocs des biomes en exposition, puis les deserts et les neiges
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.deco.client.EssaiBlocs.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des blocs");
+			return;
+		}
 		if ("confort".equals(liste)) {
 			// pierre tombale, tri des coffres et portes doubles
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.confort.client.EssaiConfort.class);
@@ -257,6 +265,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel du sauf-conduit");
+			return;
+		}
+		if ("voyageur".equals(liste)) {
+			// la tenue du voyageur au lotus : modele, cape, bottes, jambieres, chapeau
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiVoyageur.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du voyageur au lotus");
 			return;
 		}
 		if ("samourai".equals(liste)) {

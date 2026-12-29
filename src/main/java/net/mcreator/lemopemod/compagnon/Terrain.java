@@ -55,7 +55,8 @@ public final class Terrain {
 		return Tags.Blocks.STONE.contains(b) || Tags.Blocks.DIRT.contains(b) || Tags.Blocks.SAND.contains(b) || Tags.Blocks.GRAVEL.contains(b)
 				|| Tags.Blocks.NETHERRACK.contains(b) || BlockTags.LEAVES.contains(b) || b == Blocks.GRASS_BLOCK || b == Blocks.PODZOL
 				|| b == Blocks.MYCELIUM || b == Blocks.COARSE_DIRT || b == Blocks.SNOW_BLOCK || b == Blocks.CLAY || b == Blocks.TERRACOTTA
-				|| b == Blocks.SOUL_SAND || b == Blocks.SOUL_SOIL || b == Blocks.END_STONE || b == Blocks.ICE || b == Blocks.PACKED_ICE;
+				|| b == Blocks.SOUL_SAND || b == Blocks.SOUL_SOIL || b == Blocks.END_STONE || b == Blocks.ICE || b == Blocks.PACKED_ICE
+				|| net.mcreator.lemopemod.deco.SolsBiomes.naturel(s);
 	}
 
 	/** Un objet de son sac qui fait un bon bloc de pont (plein, qui ne tombe pas). */

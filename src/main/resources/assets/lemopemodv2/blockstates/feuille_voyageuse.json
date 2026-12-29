@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lemopemodv2:block/feuille_voyageuse",
+        "y": 0,
+        "weight": 5
+      },
+      {
+        "model": "lemopemodv2:block/feuille_voyageuse",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "lemopemodv2:block/feuille_voyageuse",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "lemopemodv2:block/feuille_voyageuse",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "lemopemodv2:block/feuille_voyageuse_fleur",
+        "weight": 3
+      }
+    ]
+  }
+}

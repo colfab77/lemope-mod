@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/mosaique_crepuscule",
+    "top": "lemopemodv2:blocks/mosaique_crepuscule",
+    "side": "lemopemodv2:blocks/mosaique_crepuscule"
+  }
+}

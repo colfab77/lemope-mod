@@ -1,0 +1,8 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "lemopemodv2:blocks/gres_dunes_poli",
+    "top": "lemopemodv2:blocks/gres_dunes_poli",
+    "side": "lemopemodv2:blocks/gres_dunes_poli"
+  }
+}

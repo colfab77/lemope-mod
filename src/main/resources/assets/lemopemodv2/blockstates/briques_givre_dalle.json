@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lemopemodv2:block/briques_givre_dalle"
+    },
+    "type=top": {
+      "model": "lemopemodv2:block/briques_givre_dalle_top"
+    },
+    "type=double": {
+      "model": "lemopemodv2:block/briques_givre"
+    }
+  }
+}

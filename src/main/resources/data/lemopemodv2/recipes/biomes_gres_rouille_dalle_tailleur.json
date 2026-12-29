@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lemopemodv2:gres_rouille"
+  },
+  "result": "lemopemodv2:gres_rouille_dalle",
+  "count": 2
+}
