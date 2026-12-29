@@ -63,7 +63,8 @@ public final class EssaiVisuel {
 			log("essai visuel des Aubains");
 			return;
 		}
-		if ("habitants".equals(liste)) {
+		if ("habitants".equals(liste) || "niveaux".equals(liste)) {
+			net.mcreator.lemopemod.village.client.EssaiHabitants.niveaux = "niveaux".equals(liste);
 			// une journee des habitants de la cite au lieu des sorts
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiHabitants.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);

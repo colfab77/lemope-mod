@@ -360,7 +360,7 @@ public class VueScreen extends Screen {
 
 	/** Peut-on lui proposer un niveau de plus ? */
 	private static boolean plusGrand(Chantier c) {
-		return c != null && c.fini && c.bat != Batiment.PERSO && c.niveau < Batiment.NIVEAUX;
+		return c != null && c.fini && c.niveau < c.bat.niveaux();
 	}
 
 	private boolean surInterface(double mx, double my) {

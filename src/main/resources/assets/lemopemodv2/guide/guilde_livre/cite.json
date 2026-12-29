@@ -28,7 +28,7 @@
     },
     {
       "titre": "Améliorer un bâtiment",
-      "texte": "Clique sur un bâtiment fini, puis « §lAméliorer§r ». Le niveau 2 demande l'âge du Village.\nLe chantier commence quand tous les matériaux sont là. En attendant, le bâtiment sert normalement. Ce qui est démonté est réutilisé.\nLe contenu de tes coffres est gardé et remis dans les nouveaux."
+      "texte": "Clique sur un bâtiment fini, puis « §lAméliorer§r ». Il y a cinq niveaux : le 2 demande l'âge du Village, le 3 le Bourg, le 4 la Ville, le 5 le Royaume.\nLe chantier commence quand tous les matériaux sont là. En attendant, le bâtiment sert normalement. Ce qui est démonté est réutilisé.\nLe contenu de tes coffres est gardé et remis dans les nouveaux."
     },
     {
       "titre": "Les habitants",
@@ -40,7 +40,7 @@
     },
     {
       "titre": "Les métiers",
-      "texte": "Chaque poste de travail embauche tout seul, selon les goûts de chacun. Pour choisir toi-même : « Habitants », clique sur quelqu'un, puis change son métier avec < et >.\nIls travaillent de jour, mangent, et rentrent le soir. Le garde veille la nuit.\nAu niveau 2, un poste accueille deux personnes."
+      "texte": "Chaque poste de travail embauche tout seul, selon les goûts de chacun. Pour choisir toi-même : « Habitants », clique sur quelqu'un, puis change son métier avec < et >.\nIls travaillent de jour, mangent, et rentrent le soir. Le garde veille la nuit.\nUn poste accueille deux personnes au niveau 2, et jusqu'à quatre au niveau 5."
     },
     {
       "titre": "La Tour-lanterne",

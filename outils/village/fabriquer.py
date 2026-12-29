@@ -766,26 +766,13 @@ RESSOURCES = 'src/main/resources/'
 LUMIERE = {'lantern': 15, 'wall_torch': 14, 'torch': 14, 'campfire': 15, 'hotel_de_ville': 9}
 
 
-def verifie(p, terrain, besoins, lits):
-    """La liste des problemes : blocs qui manquent, postes hors d'atteinte, coins sombres, plan trop grand."""
-    pb = []
-    noms = {}
-    for pos in p.b:
-        noms.setdefault(p.nom_en(pos), []).append(pos)
-    if p.taille[0] > terrain[0] or p.taille[2] > terrain[1]:
-        pb.append('depasse du terrain : %s' % (p.taille,))
-    for n, k in besoins.items():
-        if len(noms.get(n, [])) < k:
-            pb.append('il manque %s' % n)
-    tetes = [q for n in noms if n.endswith('_bed') for q in noms[n] if p.etat_en(q)['part'] == 'head']
-    if len(tetes) != lits:
-        pb.append('%d lits au lieu de %d' % (len(tetes), lits))
-
+def parcours(p, echelles=True):
+    """Partout ou l'on peut aller a pied depuis la rue : (les cases atteintes, « peut-on se tenir debout ici ? », « peut-on passer ici ? »)."""
     def passe(q):
         n = p.nom_en(q)
         if q[1] <= p.sol and q not in p.b:
             return False  # la terre
-        return n in ('air', 'ladder', 'lantern', 'wall_torch', 'chain') or n.endswith(('_door', '_carpet'))
+        return n in ('air', 'ladder', 'lantern', 'wall_torch', 'chain') and (echelles or n != 'ladder') or n.endswith(('_door', '_carpet'))
 
     def porte_pieds(q):
         d = (q[0], q[1] - 1, q[2])
@@ -812,17 +799,18 @@ def verifie(p, terrain, besoins, lits):
                 continue
             vus.add(q)
             file.append(q)
-    p.atteint = vus
-    for n in list(besoins) + [m for m in noms if m.endswith('_bed')]:
-        if n in ('hay_block', 'ladder', 'target'):
-            continue
-        for q in noms.get(n, []):
-            if not any((q[0] + a, q[1] + c, q[2] + b) in vus for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-2, -1, 0, 1)):
-                pb.append('%s hors d\'atteinte en %s' % (n, q))
+    return vus, debout, passe
+
+
+def sombres(p, vus):
+    """Les endroits couverts, atteints a pied, ou la lumiere est sous 8."""
     # la lumiere, comme dans le jeu : elle perd 1 par bloc
     lum, file = {}, []
+    lampes = {}
+    for k in p.b:
+        lampes.setdefault(p.nom_en(k), []).append(k)
     for n, v in LUMIERE.items():
-        for q in noms.get(n, []):
+        for q in lampes.get(n, []):
             lum[q] = v
             file.append(q)
     while file:
@@ -833,7 +821,33 @@ def verifie(p, terrain, besoins, lits):
                 lum[r] = lum[q] - 1
                 file.append(r)
     couvert = lambda q: (q[0], p.sol, q[2]) in p.b and any((q[0], h, q[2]) in p.b for h in range(q[1] + 2, p.taille[1]))
-    noirs = [q for q in vus if couvert(q) and lum.get(q, 0) < 8]
+    return [q for q in vus if couvert(q) and lum.get(q, 0) < 8]
+
+
+def verifie(p, terrain, besoins, lits):
+    """La liste des problemes : blocs qui manquent, postes hors d'atteinte, coins sombres, plan trop grand."""
+    pb = []
+    noms = {}
+    for pos in p.b:
+        noms.setdefault(p.nom_en(pos), []).append(pos)
+    if p.taille[0] > terrain[0] or p.taille[2] > terrain[1]:
+        pb.append('depasse du terrain : %s' % (p.taille,))
+    for n, k in besoins.items():
+        if len(noms.get(n, [])) < k:
+            pb.append('il manque %s' % n)
+    tetes = [q for n in noms if n.endswith('_bed') for q in noms[n] if p.etat_en(q)['part'] == 'head']
+    if len(tetes) != lits:
+        pb.append('%d lits au lieu de %d' % (len(tetes), lits))
+
+    vus, _, _ = parcours(p)
+    p.atteint = vus
+    for n in list(besoins) + [m for m in noms if m.endswith('_bed')]:
+        if n in ('hay_block', 'ladder', 'target'):
+            continue
+        for q in noms.get(n, []):
+            if not any((q[0] + a, q[1] + c, q[2] + b) in vus for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-2, -1, 0, 1)):
+                pb.append('%s hors d\'atteinte en %s' % (n, q))
+    noirs = sombres(p, vus)
     if noirs:
         pb.append('%d endroits sombres, par exemple %s' % (len(noirs), noirs[0]))
     return pb

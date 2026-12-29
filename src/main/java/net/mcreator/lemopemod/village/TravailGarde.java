@@ -54,13 +54,13 @@ class TravailGarde extends Travail {
 
 	@Override
 	void pas() {
-		outil(niveau() >= 2 ? Items.IRON_SWORD : Items.STONE_SWORD);
+		outil(niveau() >= 4 ? Items.DIAMOND_SWORD : niveau() >= 2 ? Items.IRON_SWORD : Items.STONE_SWORD);
 		if (e.ticksExisted % 100 < 5)
 			e.heal(2);
 		if (ennemi != null && (!ennemi.isAlive() || !c.contient(c.dim, ennemi.getPosition(), 10) || e.getDistanceSq(ennemi) > 40 * 40))
 			ennemi = null;
 		if (ennemi == null && e.ticksExisted % 20 < 5) {
-			double loin = niveau() >= 2 ? 30 : 20;
+			double loin = 10 + 10 * niveau();
 			for (LivingEntity m : w.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(e.getPosition()).grow(loin, 6, loin), TravailGarde::proie))
 				if (c.contient(c.dim, m.getPosition(), 4) && (ennemi == null || e.getDistanceSq(m) < e.getDistanceSq(ennemi)) && e.canEntityBeSeen(m))
 					ennemi = m;
@@ -83,7 +83,7 @@ class TravailGarde extends Travail {
 			e.swingArm(Hand.MAIN_HAND);
 			e.playSound(SoundEvents.ENTITY_PLAYER_ATTACK_STRONG, 0.8F, 1);
 			// un creeper ne doit pas avoir le temps d'exploser dans la ville
-			ennemi.attackEntityFrom(DamageSource.causeMobDamage(e), ennemi instanceof CreeperEntity ? 40 : niveau() >= 2 ? 9 : 6);
+			ennemi.attackEntityFrom(DamageSource.causeMobDamage(e), ennemi instanceof CreeperEntity ? 40 : 3 + 3 * niveau());
 			return;
 		}
 		fait("Fait sa ronde");

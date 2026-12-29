@@ -240,7 +240,7 @@ public class Chantier {
 		c.etape = Math.max(0, t.getInt("etape"));
 		c.fini = t.getBoolean("fini");
 		c.mine = Math.max(0, t.getInt("mine"));
-		c.niveau = Math.max(1, Math.min(b == Batiment.PERSO ? 1 : Batiment.NIVEAUX, t.getInt("niveau")));
+		c.niveau = Math.max(1, Math.min(b.niveaux(), t.getInt("niveau")));
 		c.agrandit = t.getBoolean("agrandit") && c.niveau > 1 && !c.fini;
 		ListNBT l = t.getList("garde", 10);
 		for (int i = 0; i < l.size(); i++) {

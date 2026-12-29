@@ -118,7 +118,7 @@ class TravailMagasinier extends Travail {
 		if (!aller(p, 2.8))
 			return;
 		regarder(p);
-		ajouter(Metiers.prendre(w, chez, TravailMagasinier::aPrendre, niveau() >= 2 ? 512 : 256));
+		ajouter(Metiers.prendre(w, chez, TravailMagasinier::aPrendre, 256 * niveau()));
 		w.playSound(null, p, SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.BLOCKS, 0.4F, 1.1F);
 		agir(30);
 		charge = true;
