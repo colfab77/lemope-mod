@@ -1,4 +1,4 @@
-"""Planches des versions village : python3 outils/peuples_cite/planches.py DOSSIER [rat fennec porcin tortue]"""
+"""Planches des versions village : python3 outils/peuples_cite/planches.py DOSSIER [rat fennec porcin]  (tortue : tortue_cite.py)"""
 import math
 import os
 import pickle
@@ -16,7 +16,7 @@ from rendu import render  # noqa: E402
 from PIL import Image  # noqa: E402
 
 FICHES = {'rat': ('Le Récupérateur (rat)', 'Atelier-terrier'), 'fennec': ('Le Maître de caravane (fennec)', 'Comptoir caravanier'),
-          'porcin': ('Le Maître fumeur (porcin)', 'Fumoir et halle de guerre'), 'tortue': ("L'Alchimiste du lotus (tortue)", 'Laboratoire')}
+          'porcin': ('Le Maître fumeur (porcin)', 'Fumoir et halle de guerre')}
 
 
 def tourne(q, x=0, z=0, ry=0):
@@ -52,7 +52,7 @@ def fiche(e, d, tmp):
     tete = [x for x in q if any(n in ('cou', 'tete') for n in x[2]) or ('torse' in x[2] and not any(n.startswith(('hotte', 'bras')) for n in x[2]))]
     for i, (yaw, p, qq) in enumerate(((34, -8, q), (90, -4, q), (150, -12, q), (28, -4, tete))):
         o.paste(image([(qq, t, g)], yaw, p, (475, 640)), (i * 475, 60))
-    pas = {'rat': 26, 'fennec': 27, 'porcin': 44, 'tortue': 27}[e]
+    pas = {'rat': 26, 'fennec': 27, 'porcin': 44}[e]
     j = joueur()
     o.paste(image([(tourne(a, (i - 2) * pas, 0, 28), b, c) for i, (a, b, c) in enumerate(V)] + [(tourne(j[0], 1.9 * pas), j[1], j[2])], 4, -6, (1900, 590)), (0, 740))
     ecrit(o, (18, 10), FICHES[e][0], s=26); ecrit(o, (18, 44), FICHES[e][1], (240, 190, 90), 18)
