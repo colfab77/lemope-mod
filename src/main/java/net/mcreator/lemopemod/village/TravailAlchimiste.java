@@ -76,16 +76,17 @@ class TravailAlchimiste extends Travail {
 			nourrir(l);
 			return;
 		}
-		StringBuilder manque = new StringBuilder();
-		commande = l.commande(w, c, ch, manque);
-		if (commande != null)
-			return;
+		// un tour des champs de temps en temps, entre deux commandes
 		if (l.epandre() && e.ticksExisted >= champs && (!trouver(TravailAlchimiste::engrais).isEmpty() || l.aEngrais(w, c, ch))) {
 			plante = choisir();
 			if (plante != null)
 				return;
 			champs = e.ticksExisted + 600;
 		}
+		StringBuilder manque = new StringBuilder();
+		commande = l.commande(w, c, ch, manque);
+		if (commande != null)
+			return;
 		if (rangerDeja())
 			return;
 		if (manque.length() > 0 && e.ticksExisted > bloque) {

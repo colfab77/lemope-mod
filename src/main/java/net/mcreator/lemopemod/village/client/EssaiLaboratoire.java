@@ -161,7 +161,8 @@ public final class EssaiLaboratoire {
 		cite(335, (w, c) -> {
 			IInventory e = coffres(w, trouver(c, Batiment.ENTREPOT), false).get(0);
 			ItemStack[] l = {new ItemStack(Items.GLASS_BOTTLE, 64), new ItemStack(Items.GLISTERING_MELON_SLICE, 8), new ItemStack(Items.GOLDEN_CARROT, 4), new ItemStack(Items.BONE_MEAL, 64), new ItemStack(Items.WHEAT_SEEDS, 64),
-					new ItemStack(Items.BREAD, 64), new ItemStack(Items.WHEAT_SEEDS, 64)};
+					new ItemStack(Items.BREAD, 64), new ItemStack(Items.WHEAT_SEEDS, 64),
+					new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.util.ResourceLocation("lemopemodv2", "compost_verdoyant")), 16)};
 			for (int i = 0; i < l.length; i++)
 				e.setInventorySlotContents(i, l[i]);
 			// un champ de ble et d'avoine

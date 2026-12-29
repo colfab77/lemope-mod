@@ -106,6 +106,8 @@ public final class Laboratoire {
 	}
 
 	private static final int SERIE = 2;
+	/** Les graines avant l'engrais : sinon il part tout entier sur les champs. */
+	private static final Produit[] ORDRE = {Produit.SOIN, Produit.NUIT, Produit.FEU, Produit.SOUFFLE, Produit.FORCE, Produit.REGEN, Produit.GRAINE, Produit.ENGRAIS};
 
 	private final int[] voulu = new int[Produit.values().length];
 	/** Les ingredients sont pris : numero de l'habitant, { produit, combien de fois }. */
@@ -215,7 +217,7 @@ public final class Laboratoire {
 	/** Ce qu'il faut preparer maintenant : { produit, combien de fois }, ou null. */
 	int[] commande(ServerWorld w, Territoires.Cite c, Chantier ch, StringBuilder manque) {
 		List<IItemHandler> ou = Bibliotheque.reserves(w, c, ch);
-		for (Produit p : Produit.values()) {
+		for (Produit p : ORDRE) {
 			int faut = p.niveau > ch.niveauUtile() || voulu[p.ordinal()] == 0 ? 0 : voulu[p.ordinal()] - stock(w, c, ou, p);
 			if (faut <= 0)
 				continue;

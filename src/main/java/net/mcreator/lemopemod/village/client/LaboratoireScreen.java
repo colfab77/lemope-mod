@@ -98,12 +98,12 @@ public class LaboratoireScreen extends Screen {
 		Decor.titre(ms, font, x + W / 2, y, "Laboratoire du lotus", T);
 		int x0 = x + 14, large = (W - 28) * 4 / 3;
 		LemopeUI.small(ms, font, LemopeUI.couper(font, d.getString("etat"), large), x0, y + 15, Theme.OR_CLAIR);
-		LemopeUI.small(ms, font, "Ses bassins soignent ceux qui s'en approchent. Fioles et ingrédients viennent de l'entrepôt.", x0, y + 26, T.muted);
+		LemopeUI.small(ms, font, "Ses bassins soignent ceux qui s'en approchent. Mets les ingrédients à l'entrepôt.", x0, y + 26, T.muted);
 		int e = d.getInt("epandus");
 		String derniere = d.getString("derniere");
 		LemopeUI.small(ms, font, (e == 0 ? "" : "Plantes nourries : " + e + ".   ") + (derniere.isEmpty() ? "" : "Dernière graine : " + derniere + "."), x0, y + 36, 0xFF70D080);
 		// les commandes
-		LemopeUI.small(ms, font, "Il fabrique", x0, y + HAUT - 9, T.muted);
+		LemopeUI.small(ms, font, "Elle prépare", x0, y + HAUT - 9, T.muted);
 		LemopeUI.small(ms, font, "En réserve", x + W - 128, y + HAUT - 9, T.muted);
 		LemopeUI.small(ms, font, "Commande", x + W - 66, y + HAUT - 9, T.muted);
 		for (Laboratoire.Produit p : Laboratoire.Produit.values()) {
