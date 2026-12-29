@@ -25,6 +25,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.server.MinecraftServer;
 
+import net.mcreator.lemopemod.village.PlanJoueur;
 import net.mcreator.lemopemod.village.Modele;
 import net.mcreator.lemopemod.village.Chantier;
 import net.mcreator.lemopemod.village.Batiment;
@@ -67,6 +68,9 @@ public final class Territoires {
 		/** Les batiments poses depuis la vue du dessus, et le stock de materiaux des chantiers (en demi-unites, voir village/Modele). */
 		public final List<Chantier> chantiers = new ArrayList<>();
 		public final int[] stock = new int[Modele.FAMILLES];
+		/** Les constructions copiees par le joueur, et les objets exacts deja fournis pour elles (identifiant : nombre). */
+		public final List<PlanJoueur> plans = new ArrayList<>();
+		public final Map<String, Integer> reserve = new java.util.TreeMap<>();
 
 		public int rayon() {
 			return RAYONS[Math.max(0, Math.min(RAYONS.length - 1, niveau - 1))];
@@ -104,12 +108,28 @@ public final class Territoires {
 				l.add(ch.ecrire());
 			t.put("chantiers", l);
 			t.putIntArray("stock", stock);
+			ListNBT p = new ListNBT();
+			for (PlanJoueur pl : plans)
+				p.add(pl.ecrire());
+			t.put("plans", p);
+			CompoundNBT r = new CompoundNBT();
+			reserve.forEach(r::putInt);
+			t.put("reserve", r);
 		}
 
 		void lireVillage(CompoundNBT t) {
+			ListNBT p = t.getList("plans", 10);
+			for (int i = 0; i < p.size(); i++) {
+				PlanJoueur pl = PlanJoueur.lire(p.getCompound(i));
+				if (pl != null)
+					plans.add(pl);
+			}
+			CompoundNBT r = t.getCompound("reserve");
+			for (String k : r.keySet())
+				reserve.put(k, r.getInt(k));
 			ListNBT l = t.getList("chantiers", 10);
 			for (int i = 0; i < l.size(); i++) {
-				Chantier ch = Chantier.lire(l.getCompound(i));
+				Chantier ch = Chantier.lire(l.getCompound(i), plans);
 				if (ch != null)
 					chantiers.add(ch);
 			}

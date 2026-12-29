@@ -1,6 +1,7 @@
 package net.mcreator.lemopemod.village;
 
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent;
@@ -22,6 +23,7 @@ import net.minecraft.particles.ParticleTypes;
 import net.minecraft.particles.BlockParticleData;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -39,6 +41,7 @@ import net.mcreator.lemopemod.guilde.GuildeReseau;
 import java.util.UUID;
 import java.util.Set;
 import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.HashSet;
 import java.util.HashMap;
 
@@ -54,6 +57,8 @@ public final class Chantiers {
 	private static final int REMBLAI = 16, DEGAGER = 40;
 	/** Joueurs qui regardent leur cite d'en haut. */
 	private static final Set<UUID> VUES = new HashSet<>();
+	/** Joueurs dont la mini-carte montre une cite. */
+	private static final Set<UUID> SUR_CARTE = new HashSet<>();
 	private static final String[] FAMILLES = {"bois", "pierre", "verre", "laine"};
 
 	private Chantiers() {
@@ -76,6 +81,7 @@ public final class Chantiers {
 		switch (quoi) {
 			case VillageReseau.OUVRIR :
 				VUES.add(p.getUniqueID());
+				envoyerPlans(p, c);
 				envoyer(p, c, true);
 				return;
 			case VillageReseau.POSER :
@@ -96,6 +102,23 @@ public final class Chantiers {
 			case VillageReseau.DEPOSER :
 				deposer(p, c);
 				break;
+			case VillageReseau.REPRENDRE :
+				reprendre(p, c);
+				break;
+			case VillageReseau.COPIER :
+				copier(p, w, c, t);
+				break;
+			case VillageReseau.OUBLIER :
+				for (Chantier ch : c.chantiers)
+					if (ch.bat == Batiment.PERSO && ch.plan == t.getInt("id")) {
+						dire(p, TextFormatting.RED + "Ce plan sert encore : retire d'abord ses bâtiments.");
+						return;
+					}
+				if (c.plans.removeIf(x -> x.id == t.getInt("id"))) {
+					envoyerPlans(p, c);
+					dire(p, TextFormatting.YELLOW + "Plan oublié.");
+				}
+				break;
 			default :
 				return;
 		}
@@ -111,8 +134,8 @@ public final class Chantiers {
 	}
 
 	private static void poser(ServerPlayerEntity p, ServerWorld w, Territoires.Cite c, CompoundNBT t) {
-		Chantier ch = Chantier.lire(t);
-		if (ch == null || Modele.de(ch.bat) == null)
+		Chantier ch = Chantier.lire(t, c.plans);
+		if (ch == null || ch.modele() == null)
 			return;
 		if (ch.bat == Batiment.HOTEL_DE_VILLE)
 			ch.coin = Chantier.coinHotel(c.pos, ch.tour);
@@ -132,7 +155,38 @@ public final class Chantiers {
 		ch.surface = surface(w, ch);
 		c.chantiers.add(ch);
 		w.playSound(null, ch.devant(), SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.4F, 1.4F);
-		dire(p, TextFormatting.GOLD + ch.bat.titre + TextFormatting.YELLOW + " : le chantier est ouvert.");
+		dire(p, TextFormatting.GOLD + ch.titre() + TextFormatting.YELLOW + " : le chantier est ouvert.");
+	}
+
+	/** Enregistre une construction du joueur comme plan. */
+	private static void copier(ServerPlayerEntity p, ServerWorld w, Territoires.Cite c, CompoundNBT t) {
+		int x0 = Math.min(t.getInt("xa"), t.getInt("xb")), x1 = Math.max(t.getInt("xa"), t.getInt("xb"));
+		int z0 = Math.min(t.getInt("za"), t.getInt("zb")), z1 = Math.max(t.getInt("za"), t.getInt("zb"));
+		int r = c.rayon(), prof = Math.max(0, Math.min(PlanJoueur.PROFONDEUR_MAX, t.getInt("prof")));
+		String nom = t.getString("nom").replaceAll("[\\p{Cntrl}§]", "").trim();
+		if (nom.length() > PlanJoueur.NOM_MAX)
+			nom = nom.substring(0, PlanJoueur.NOM_MAX);
+		String refus = null;
+		if (x0 < c.pos.getX() - r || z0 < c.pos.getZ() - r || x1 > c.pos.getX() + r || z1 > c.pos.getZ() + r)
+			refus = "Copie seulement ce qui est dans ton territoire.";
+		else if (x1 - x0 >= PlanJoueur.COTE_MAX || z1 - z0 >= PlanJoueur.COTE_MAX)
+			refus = "Trop grand : " + PlanJoueur.COTE_MAX + " blocs de côté au plus.";
+		else if (c.plans.size() >= PlanJoueur.NOMBRE_MAX)
+			refus = "Tu as déjà " + PlanJoueur.NOMBRE_MAX + " plans : oublies-en un.";
+		else if (!w.isAreaLoaded(new BlockPos(x0 - 1, 64, z0 - 1), new BlockPos(x1 + 1, 64, z1 + 1)))
+			refus = "Trop loin de toi : approche-toi à pied.";
+		PlanJoueur pl = refus != null ? null : PlanJoueur.copier(w, x0, z0, x1, z1, prof, nom.isEmpty() ? "Ma construction" : nom);
+		if (pl == null) {
+			dire(p, TextFormatting.RED + (refus != null ? refus : "Rien à copier ici, ou plus de " + PlanJoueur.BLOCS_MAX + " blocs."));
+			return;
+		}
+		pl.id = 1;
+		for (PlanJoueur o : c.plans)
+			pl.id = Math.max(pl.id, o.id + 1);
+		c.plans.add(pl);
+		envoyerPlans(p, c);
+		dire(p, TextFormatting.GOLD + pl.nom + TextFormatting.YELLOW + " : plan enregistré, " + pl.modele.blocs.size() + " blocs."
+				+ (pl.ignores > 0 ? " Laissés de côté : " + pl.ignores + " (eau, cultures, machines)." : ""));
 	}
 
 	/** Le bloc le plus courant a la surface du terrain. */
@@ -167,6 +221,42 @@ public final class Chantiers {
 		return b;
 	}
 
+	/** Les objets exacts qui manquent encore (constructions du joueur). */
+	private static Map<Item, Integer> besoinsSpeciaux(Territoires.Cite c) {
+		Map<Item, Integer> b = new LinkedHashMap<>();
+		for (Chantier ch : c.chantiers)
+			ch.resteSpecial().forEach((i, n) -> b.merge(i, n, Integer::sum));
+		b.replaceAll((i, n) -> n - c.reserve.getOrDefault(cle(i), 0));
+		b.values().removeIf(n -> n <= 0);
+		return b;
+	}
+
+	private static String cle(Item i) {
+		return String.valueOf(i.getRegistryName());
+	}
+
+	/** Rend au joueur ce qui reste dans le stock des chantiers. */
+	private static void reprendre(ServerPlayerEntity p, Territoires.Cite c) {
+		int bois = c.stock[Modele.BOIS];
+		int n = rendre(p, Items.OAK_LOG, bois / 8) + rendre(p, Items.OAK_PLANKS, bois % 8 / 2) + rendre(p, Items.COBBLESTONE, c.stock[Modele.PIERRE] / 2)
+				+ rendre(p, Items.GLASS, c.stock[Modele.VERRE] / 2) + rendre(p, Items.WHITE_WOOL, c.stock[Modele.LAINE] / 2);
+		java.util.Arrays.fill(c.stock, 0);
+		for (Map.Entry<String, Integer> e : c.reserve.entrySet()) {
+			Item i = ForgeRegistries.ITEMS.getValue(new ResourceLocation(e.getKey()));
+			if (i != null && i != Items.AIR)
+				n += rendre(p, i, e.getValue());
+		}
+		c.reserve.clear();
+		dire(p, n > 0 ? TextFormatting.GREEN + "Repris : " + n + (n > 1 ? " objets." : " objet.") : TextFormatting.YELLOW + "Le stock est vide.");
+	}
+
+	private static int rendre(ServerPlayerEntity p, Item i, int n) {
+		int max = new ItemStack(i).getMaxStackSize();
+		for (int r = n; r > 0; r -= max)
+			ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(i, Math.min(max, r)));
+		return n;
+	}
+
 	/** { famille, valeur en demi-unites } de cet objet, ou null s'il ne sert pas aux chantiers. */
 	private static int[] valeur(Item i) {
 		if (i.isIn(ItemTags.PLANKS))
@@ -190,12 +280,22 @@ public final class Chantiers {
 		if (p.isCreative()) {
 			for (int f = 0; f < b.length; f++)
 				c.stock[f] += b[f];
+			besoinsSpeciaux(c).forEach((i, n) -> c.reserve.merge(cle(i), n, Integer::sum));
 			dire(p, TextFormatting.GREEN + "Mode créatif : tous les matériaux sont fournis.");
 			return;
 		}
 		int pris = 0;
+		Map<Item, Integer> sp = besoinsSpeciaux(c);
 		for (int i = 9; i < p.inventory.mainInventory.size(); i++) {
 			ItemStack s = p.inventory.mainInventory.get(i);
+			int exact = s.isEmpty() || s.hasTag() ? 0 : Math.min(s.getCount(), sp.getOrDefault(s.getItem(), 0));
+			if (exact > 0) {
+				Item objet = s.getItem();
+				s.shrink(exact);
+				sp.merge(objet, -exact, Integer::sum);
+				c.reserve.merge(cle(objet), exact, Integer::sum);
+				pris += exact;
+			}
 			int[] v = s.isEmpty() || s.hasTag() ? null : valeur(s.getItem());
 			if (v == null || b[v[0]] <= 0)
 				continue;
@@ -209,15 +309,38 @@ public final class Chantiers {
 		p.container.detectAndSendChanges();
 		for (Chantier ch : c.chantiers)
 			ch.averti = false;
-		dire(p, pris > 0 ? TextFormatting.GREEN + "Déposé : " + pris + " objets."
+		dire(p, pris > 0 ? TextFormatting.GREEN + "Déposé : " + pris + (pris > 1 ? " objets." : " objet.")
 				: TextFormatting.YELLOW + "Rien d'utile dans ton sac (la barre rapide n'est pas touchée).");
 	}
 
 	// ---------------------------------------------------------------- envoi au joueur
 
+	private static void envoyerPlans(ServerPlayerEntity p, Territoires.Cite c) {
+		CompoundNBT vide = new CompoundNBT();
+		vide.putBoolean("debut", true);
+		GuildeReseau.envoyer(p, GuildeReseau.VUE_PLAN, vide);
+		for (PlanJoueur pl : c.plans)
+			GuildeReseau.envoyer(p, GuildeReseau.VUE_PLAN, pl.ecrire());
+	}
+
 	private static void envoyer(ServerPlayerEntity p, Territoires.Cite c, boolean ouvre) {
 		CompoundNBT t = new CompoundNBT();
 		t.putBoolean("ouvre", ouvre);
+		ListNBT sp = new ListNBT();
+		besoinsSpeciaux(c).forEach((i, n) -> {
+			CompoundNBT x = new CompoundNBT();
+			x.putString("id", cle(i));
+			x.putInt("n", n);
+			sp.add(x);
+		});
+		t.put("speciaux", sp);
+		resume(t, c);
+		GuildeReseau.envoyer(p, GuildeReseau.VUE, t);
+	}
+
+	/** Ce que la vue du dessus et la mini-carte ont besoin de savoir de la cite. */
+	private static CompoundNBT resume(CompoundNBT t, Territoires.Cite c) {
+		t.putString("dim", c.dim);
 		t.putLong("pos", c.pos.toLong());
 		t.putString("nom", c.nom());
 		t.putString("age", c.age());
@@ -229,7 +352,7 @@ public final class Chantiers {
 		for (Chantier ch : c.chantiers)
 			l.add(ch.ecrire());
 		t.put("chantiers", l);
-		GuildeReseau.envoyer(p, GuildeReseau.VUE, t);
+		return t;
 	}
 
 	// ---------------------------------------------------------------- travail
@@ -242,6 +365,17 @@ public final class Chantiers {
 		if (s == null)
 			return;
 		int tic = s.getTickCounter();
+		if (tic % 60 == 0) // la mini-carte de chaque joueur montre sa propre cite
+			for (ServerPlayerEntity p : s.getPlayerList().getPlayers()) {
+				Territoires.Cite c = Territoires.citeDe(s, p.getUniqueID());
+				boolean ici = c != null && c.dim.equals(p.world.getDimensionKey().getLocation().toString());
+				if (ici || SUR_CARTE.contains(p.getUniqueID()))
+					GuildeReseau.envoyer(p, GuildeReseau.CARTE_CITE, ici ? resume(new CompoundNBT(), c) : new CompoundNBT());
+				if (ici)
+					SUR_CARTE.add(p.getUniqueID());
+				else
+					SUR_CARTE.remove(p.getUniqueID());
+			}
 		for (Territoires.Cite c : Territoires.cites(s)) {
 			if (c.chantiers.isEmpty())
 				continue;
@@ -281,7 +415,7 @@ public final class Chantiers {
 
 	/** Un pas de travail. Faux si ce chantier attend des materiaux. */
 	private static boolean avancer(ServerWorld w, Territoires.Cite c, Chantier ch) {
-		Modele m = Modele.de(ch.bat);
+		Modele m = ch.modele();
 		if (m == null)
 			return false;
 		int colonnes = ch.colonnes();
@@ -307,9 +441,20 @@ public final class Chantiers {
 			}
 			for (int f = 0; f < b.cout.length; f++)
 				if (b.cout[f] > c.stock[f]) {
-					manque(w, c, ch, f);
+					manque(w, c, ch, FAMILLES[f]);
 					return false;
 				}
+			if (b.nombre > 0) {
+				int reste = c.reserve.getOrDefault(cle(b.special), 0) - b.nombre;
+				if (reste < 0) {
+					manque(w, c, ch, new ItemStack(b.special).getDisplayName().getString());
+					return false;
+				}
+				if (reste == 0)
+					c.reserve.remove(cle(b.special));
+				else
+					c.reserve.put(cle(b.special), reste);
+			}
 			for (int f = 0; f < b.cout.length; f++)
 				c.stock[f] -= b.cout[f];
 			mettre(w, ch, p, voulu, la);
@@ -343,13 +488,13 @@ public final class Chantiers {
 		}
 	}
 
-	private static void manque(ServerWorld w, Territoires.Cite c, Chantier ch, int f) {
+	private static void manque(ServerWorld w, Territoires.Cite c, Chantier ch, String quoi) {
 		if (ch.averti)
 			return;
 		ch.averti = true;
 		ServerPlayerEntity p = w.getServer().getPlayerList().getPlayerByUUID(c.proprietaire);
 		if (p != null)
-			dire(p, TextFormatting.YELLOW + ch.bat.titre + " : le chantier attend, il manque de quoi continuer (" + FAMILLES[f] + ").");
+			dire(p, TextFormatting.YELLOW + ch.titre() + " : le chantier attend, il manque de quoi continuer (" + quoi + ").");
 	}
 
 	private static void finir(ServerWorld w, Territoires.Cite c, Chantier ch, Modele m) {
@@ -360,8 +505,8 @@ public final class Chantiers {
 		w.spawnParticle(ParticleTypes.HAPPY_VILLAGER, x, ch.coin.getY() + m.sy / 2.0, z, 80, ch.largeur() / 2.5, m.sy / 3.0, ch.profondeur() / 2.5, 0);
 		ServerPlayerEntity p = w.getServer().getPlayerList().getPlayerByUUID(c.proprietaire);
 		if (p != null) {
-			dire(p, TextFormatting.GOLD + "✦ " + ch.bat.titre + " : terminé !");
-			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + "✦ " + ch.bat.titre + TextFormatting.YELLOW + " : le bâtiment est terminé !"), p.getUniqueID());
+			dire(p, TextFormatting.GOLD + "✦ " + ch.titre() + " : terminé !");
+			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + "✦ " + ch.titre() + TextFormatting.YELLOW + " : le bâtiment est terminé !"), p.getUniqueID());
 		}
 	}
 

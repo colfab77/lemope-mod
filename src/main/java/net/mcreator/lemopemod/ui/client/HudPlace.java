@@ -13,6 +13,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.potion.EffectInstance;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.gui.screen.IngameMenuScreen;
 import net.minecraft.client.Minecraft;
@@ -136,6 +137,17 @@ public final class HudPlace {
 
 	/** Outil de construction tenu (batisseur/) : a gauche, au milieu. */
 	public static final Element OUTIL = ajouter("outil", "Outil de construction", 118, 46, (lw, lh) -> new int[]{4, lh / 2 - 23});
+
+	/** Mini-carte (carte/) : en haut a droite. */
+	public static final Element CARTE = ajouter("carte", "Mini-carte", 86, 95, (lw, lh) -> {
+		// les effets de potion s'affichent en haut a droite : la carte descend pour ne pas les cacher
+		int y = 4;
+		if (Minecraft.getInstance().player != null)
+			for (EffectInstance e : Minecraft.getInstance().player.getActivePotionEffects())
+				if (e.isShowIcon())
+					y = Math.max(y, e.getPotion().isBeneficial() ? 28 : 54);
+		return new int[]{lw - 90, y};
+	});
 
 	public static KeyBinding touche;
 	private static boolean charge;

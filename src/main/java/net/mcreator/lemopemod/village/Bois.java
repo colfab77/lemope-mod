@@ -72,6 +72,21 @@ public enum Bois {
 		return b == null || b == Blocks.AIR ? null : b;
 	}
 
+	private static final String[] ROLES = {"log", "wood", "planks", "stairs", "slab", "fence", "fence_gate"};
+	private static java.util.Map<Block, String> roles;
+
+	/** Le role de ce bloc (log, planks, stairs...) s'il est taille dans un de ces bois, sinon null. */
+	static synchronized String role(Block b) {
+		if (roles == null) {
+			roles = new java.util.IdentityHashMap<>();
+			for (Bois x : values())
+				for (String r : ROLES)
+					if (x.bloc(r) != null)
+						roles.put(x.bloc(r), r);
+		}
+		return roles.get(b);
+	}
+
 	/** Le meme bloc du plan, avec les bois choisis. Un bloc qui n'existe pas dans ce bois (portes, trappes) garde celui du plan. */
 	public static BlockState changer(BlockState s, Bois murs, Bois toits) {
 		ResourceLocation r = s.getBlock().getRegistryName();

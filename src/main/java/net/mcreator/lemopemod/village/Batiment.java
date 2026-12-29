@@ -2,7 +2,7 @@ package net.mcreator.lemopemod.village;
 
 /**
  * Les batiments du village (niveau 1). Les plans sortent de outils/village/fabriquer.py : meme identifiant, meme taille de terrain.
- * Nouveau batiment : une ligne a la fin, son plan « id_1.nbt » et sa vignette « id.png » (fabriques par le meme script).
+ * Nouveau batiment : une ligne juste avant PERSO, son plan « id_1.nbt » et sa vignette « id.png » (fabriques par le meme script).
  */
 public enum Batiment {
 	HOTEL_DE_VILLE("hotel_de_ville", "Hôtel de ville", 25, 25, 0, 1, 1, "Le cœur de la cité. Il se construit autour du bloc déjà posé."),
@@ -15,7 +15,9 @@ public enum Batiment {
 	ELEVEUR("eleveur", "Éleveur", 13, 13, 0, 2, 0, "Le poste de l'éleveur, avec deux stalles."),
 	MINEUR("mineur", "Mineur", 13, 13, 1, 2, 0, "Le poste du mineur, au-dessus de son puits."),
 	PECHEUR("pecheur", "Pêcheur", 11, 17, 3, 2, 0, "Sur pilotis : tourne le ponton vers l'eau."),
-	GARDE("garde", "Tour de garde", 9, 9, 0, 2, 0, "Une tour pour voir loin, avec sa cloche.");
+	GARDE("garde", "Tour de garde", 9, 9, 0, 2, 0, "Une tour pour voir loin, avec sa cloche."),
+	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
+	PERSO("perso", "Ma construction", 1, 1, 0, 1, 0, "Ta propre construction, refaite par le builder.");
 
 	public final String id, titre, description;
 	/** Taille du terrain (facade au nord), et couche du plan qui remplace l'herbe. */
@@ -32,6 +34,11 @@ public enum Batiment {
 		this.age = age;
 		this.max = max;
 		this.description = description;
+	}
+
+	/** Les batiments proposes en bas de la vue du dessus. */
+	public static Batiment[] cartes() {
+		return java.util.Arrays.copyOf(values(), values().length - 1);
 	}
 
 	/** Le pecheur est sur pilotis : on ne touche pas au terrain sous lui. */

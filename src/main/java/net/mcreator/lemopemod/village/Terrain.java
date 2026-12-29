@@ -70,6 +70,8 @@ public final class Terrain {
 	public static String refus(World w, BlockPos hotel, int rayon, int age, List<Chantier> autres, Chantier c) {
 		if (c.bat.age > age)
 			return "Se débloque à l'âge « " + net.mcreator.lemopemod.guilde.Territoires.AGES[c.bat.age - 1] + " ».";
+		if (c.modele() == null)
+			return "Ce plan n'existe plus.";
 		int n = 0;
 		for (Chantier o : autres)
 			if (o.bat == c.bat)
@@ -83,7 +85,7 @@ public final class Terrain {
 			return "Le bloc de l'hôtel de ville est ici.";
 		for (Chantier o : autres)
 			if (c.chevauche(o))
-				return "Trop près : " + o.bat.titre + ".";
+				return "Trop près : " + o.titre() + ".";
 		if (!charge(w, c))
 			return "Trop loin de toi : approche-toi à pied.";
 		if (c.coin.getY() < 6 || c.coin.getY() > 220)
@@ -93,7 +95,7 @@ public final class Terrain {
 			for (int cz = c.coin.getZ() >> 4; cz <= (c.coin.getZ() + c.profondeur() - 1) >> 4; cz++) {
 				Chunk k = w.getChunk(cx, cz);
 				for (BlockPos p : k.getTileEntityMap().keySet())
-					if (c.couvre(p.getX(), p.getZ()) && p.getY() >= c.coin.getY() - c.bat.sol)
+					if (c.couvre(p.getX(), p.getZ()) && p.getY() >= c.coin.getY() - c.sol())
 						return "Il y a un coffre ou une machine à toi ici : enlève-le d'abord.";
 			}
 		return null;

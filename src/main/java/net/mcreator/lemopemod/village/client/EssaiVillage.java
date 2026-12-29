@@ -177,6 +177,53 @@ public final class EssaiVillage {
 		cmds(t + 195, "tp @a -4 68 14 -90 25");
 		photo(t + 220, "v18_dehors");
 		PLAN.put(t + 330, EssaiVillage::etat);
+		plans(t + 340);
+	}
+
+	/** Copier la maison en cerisier, avec un bloc de diamant ajoute, puis la faire refaire ailleurs ; et les deux cartes. */
+	private static void plans(int t) {
+		cmds(t, "gamemode creative @a", "tp @a 0 60 -9 180 0", "setblock -25 60 19 minecraft:diamond_block", "setblock -25 61 19 minecraft:lantern");
+		photo(t + 60, "w01_mini_carte");
+		PLAN.put(t + 65, () -> Minecraft.getInstance().displayGuiScreen(new net.mcreator.lemopemod.carte.client.CarteScreen()));
+		photo(t + 95, "w02_grande_carte");
+		PLAN.put(t + 100, () -> VillageReseau.ouvrir(HOTEL));
+		vue(t + 120, v -> {
+			v.regarder(-20, 24, 40, 215, 45);
+			v.commencerCopie();
+			v.coin(new BlockPos(-25, 59, 19));
+			v.coin(new BlockPos(-15, 59, 29));
+			v.nommer("Chez moi");
+		});
+		photo(t + 140, "w03_copie");
+		vue(t + 145, VueScreen::enregistrer);
+		vue(t + 165, v -> {
+			v.regarder(0, -15, 40, 180, 55);
+			v.choisirPlan(0);
+			v.viser(new BlockPos(0, 59, -15), 0);
+		});
+		photo(t + 185, "w04_plan_fantome");
+		vue(t + 190, v -> {
+			if (!v.poser())
+				EssaiVisuel.log("ERREUR : plan du joueur refuse");
+		});
+		cmds(t + 192, "gamemode survival @a", "clear @a", "replaceitem entity @a inventory.0 minecraft:diamond_block 5");
+		PLAN.put(t + 200, () -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT()));
+		photo(t + 215, "w05_materiaux_exacts");
+		PLAN.put(t + 218, () -> EssaiVisuel.log("sac apres depot du plan : " + Minecraft.getInstance().player.inventory.getStackInSlot(9) + " (attendu : 4 blocs de diamant)"));
+		cmds(t + 220, "gamemode creative @a");
+		PLAN.put(t + 230, () -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT()));
+		photo(t + 420, "w06_plan_monte");
+		photo(t + 1000, "w07_plan_fini");
+		PLAN.put(t + 1005, EssaiVillage::etat);
+		cmds(t + 1006, "gamemode survival @a", "clear @a");
+		PLAN.put(t + 1010, () -> VillageReseau.demander(VillageReseau.REPRENDRE, new CompoundNBT()));
+		PLAN.put(t + 1025, () -> {
+			StringBuilder sb = new StringBuilder("repris :");
+			for (net.minecraft.item.ItemStack i : Minecraft.getInstance().player.inventory.mainInventory)
+				if (!i.isEmpty())
+					sb.append(" ").append(i);
+			EssaiVisuel.log(sb.toString());
+		});
 	}
 
 	@SubscribeEvent
@@ -192,11 +239,11 @@ public final class EssaiVillage {
 		mc.gameSettings.hideGUI = false;
 		Runnable r = PLAN.get(tic);
 		if (r != null) {
-			EssaiVisuel.log("village etape " + tic);
 			r.run();
 		}
 		if (fin == 0 && tic > 1340 && tic % 100 == 0) {
-			etat();
+			if (tic % 2000 == 0)
+				etat();
 			boolean tout = true;
 			for (Territoires.Cite c : Territoires.cites(s))
 				for (Chantier ch : new java.util.ArrayList<>(c.chantiers))
@@ -207,7 +254,7 @@ public final class EssaiVillage {
 				visite(fin);
 			}
 		}
-		if (fin > 0 && tic == fin + 340) {
+		if (fin > 0 && tic == fin + 1380) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

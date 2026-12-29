@@ -43,16 +43,43 @@ final class Fantome {
 	private VertexBuffer tampon;
 	private String cle = "";
 
+	/** Le batiment en petit, dans une carte de l'interface. */
+	void vignette(MatrixStack ms, Chantier c, int x, int y, int taille) {
+		Modele m = c.modele();
+		if (m == null)
+			return;
+		preparer(c, true);
+		float k = taille / (float) Math.max(Math.hypot(c.largeur(), c.profondeur()), m.sy + Math.min(c.largeur(), c.profondeur()) * 0.6);
+		ms.push();
+		ms.translate(x + taille / 2F, y + taille / 2F, 150 - 2000); // le trace direct oublie le recul de 2000 de l'interface
+		ms.scale(k, -k, k);
+		ms.rotate(net.minecraft.util.math.vector.Vector3f.XP.rotationDegrees(30));
+		ms.rotate(net.minecraft.util.math.vector.Vector3f.YP.rotationDegrees(215));
+		ms.translate(-c.largeur() / 2F, m.sol - m.sy / 2F, -c.profondeur() / 2F);
+		RenderSystem.enableDepthTest();
+		tracer(ms);
+		ms.pop();
+	}
+
 	void dessiner(MatrixStack ms, Vector3d cam, Chantier c, boolean bon) {
-		String k = c.bat.id + c.tour + c.murs + c.toits + bon;
+		preparer(c, bon);
+		ms.push();
+		ms.translate(c.coin.getX() - cam.x, c.coin.getY() - cam.y + 0.02, c.coin.getZ() - cam.z);
+		tracer(ms);
+		ms.pop();
+	}
+
+	private void preparer(Chantier c, boolean bon) {
+		String k = c.bat.id + c.plan + c.tour + c.murs + c.toits + bon;
 		if (!k.equals(cle) || tampon == null) {
 			construire(c, bon);
 			cle = k;
 		}
+	}
+
+	private void tracer(MatrixStack ms) {
 		if (tampon == null)
 			return;
-		ms.push();
-		ms.translate(c.coin.getX() - cam.x, c.coin.getY() - cam.y + 0.02, c.coin.getZ() - cam.z);
 		RenderType t = RenderType.getTranslucent();
 		t.setupRenderState();
 		RenderSystem.enableAlphaTest();
@@ -68,7 +95,6 @@ final class Fantome {
 		VertexBuffer.unbindBuffer();
 		DefaultVertexFormats.BLOCK.clearBufferState();
 		t.clearRenderState();
-		ms.pop();
 	}
 
 	void vider() {
@@ -80,11 +106,14 @@ final class Fantome {
 
 	private void construire(Chantier c, boolean bon) {
 		vider();
-		Modele m = Modele.de(c.bat);
+		Modele m = c.modele();
 		if (m == null)
 			return;
 		// le plan, pose a l'origine
 		Chantier ici = new Chantier(c.bat, BlockPos.ZERO, c.tour);
+		ici.perso = c.perso;
+		ici.ptx = c.ptx;
+		ici.ptz = c.ptz;
 		ici.murs = c.murs;
 		ici.toits = c.toits;
 		Map<BlockPos, BlockState> blocs = new HashMap<>();
