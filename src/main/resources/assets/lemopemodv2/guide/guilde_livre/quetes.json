@@ -15,8 +15,8 @@
       ]
     },
     {
-      "titre": "Le tableau des quêtes",
-      "texte": "Clic droit sur le tableau : les affiches, du rang §7F§r au rang §dSS+§r.\nTu peux prendre celles de ton rang et du rang au-dessus.\nRends-les à la maîtresse de guilde.",
+      "titre": "Le panneau de guilde",
+      "texte": "Clic droit sur le panneau : les affiches, du rang §7F§r au rang §dSS+§r.\nTu peux prendre celles de ton rang et du rang au-dessus.\nRends-les à la maîtresse de guilde.",
       "objets": [
         "tableau_quetes"
       ]
