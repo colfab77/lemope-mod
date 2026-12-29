@@ -8,6 +8,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.client.settings.PointOfView;
@@ -100,12 +101,15 @@ public final class EssaiVoyageur {
 		photo("01_face");
 		vue(10, PointOfView.THIRD_PERSON_BACK);
 		photo("02_dos");
+		serveur(1, p -> verdict("20 % plus rapide", Math.abs(p.getAttributeValue(Attributes.MOVEMENT_SPEED) - 0.12) < 0.0001, p.getAttributeValue(Attributes.MOVEMENT_SPEED)));
 		// --- les bottes : traverser un lac
 		cmds(20, "fill -14 99 -14 14 99 14 minecraft:water", "tp @a 0.5 100 -15.5 0 20");
-		touche(45, g.keyBindForward, true);
+		touche(1, g.keyBindSprint, true);
+		touche(40, g.keyBindForward, true);
 		photo("03_sur_l_eau");
 		serveur(1, p -> verdict("il marche sur l'eau", p.getPosY() >= 100 && !p.isInWater() && p.getPosZ() > -10, p.getPositionVec()));
 		serveur(1, p -> verdict("les feuilles poussent", feuilles(p) > 8, feuilles(p)));
+		touche(1, g.keyBindSprint, false);
 		touche(15, g.keyBindForward, false);
 		touche(25, g.keyBindSneak, true);
 		touche(1, g.keyBindSneak, false);

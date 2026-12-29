@@ -2893,6 +2893,7 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   - **Cape** : Espace gardé en tombant, elle s'ouvre en corolle et on plane. Sans dégât de chute.
   - **Jambières** : on monte un bloc sans sauter, et on ne piétine plus les cultures.
   - **Bottes** : des feuilles de lotus poussent sur l'eau sous les pas et fanent derrière. Accroupi, on plonge.
+  - **Vitesse** (29 décembre) : 5 % par pièce, soit 20 % avec les quatre, comme une potion de Rapidité I.
   - **Les quatre** : un monstre ordinaire ne remarque le voyageur qu'à moins de 7 blocs, sauf s'il se fait frapper. Les boss voient tout.
 - Code : `tortue/Voyageur.java`, `PasDuVoyageur.java`, `FeuilleVoyageuse.java`, `client/CapeDePetales.java` ; modèle et recettes :
   `outils/voyageur/fabriquer.py` ; essai : `sorts=voyageur`.
