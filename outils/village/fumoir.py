@@ -71,7 +71,7 @@ def enclos(p, z1):
         p.set(12, 4, z, B + '_slab', type='bottom')
     for z in (0, 2):
         p.set(11, 3, z, 'chain', axis='y')
-        p.set(11, 2, z, 'red_terracotta')
+        p.set(11, 2, z, 'red_nether_brick_wall')
 
 
 def dedans(p, x):
@@ -133,7 +133,7 @@ def fumoir_1():
     # les jambons
     for x, z in ((3, 7), (7, 7), (3, 9), (7, 9)):
         p.set(x, 5, z, 'chain', axis='y')
-        p.set(x, 4, z, 'red_terracotta')
+        p.set(x, 4, z, 'red_nether_brick_wall')
     p.set(CX, 1, 8, 'campfire', facing='north', lit=True, signal_fire=False, waterlogged=False)
     p.set(CX, 0, 8, 'cobblestone')
     p.set(CX, 7, 6, 'chain', axis='y')
@@ -211,7 +211,7 @@ def fumoir_2():
     p.set(8, 1, 6, 'hay_block', axis='y')
     for x, z in ((3, 6), (7, 6), (3, 9), (7, 9)):
         p.set(x, 4, z, 'chain', axis='y')
-        p.set(x, 3, z, 'red_terracotta')
+        p.set(x, 3, z, 'red_nether_brick_wall')
     p.set(CX, 0, 8, 'cobblestone')
     p.set(CX, 1, 8, 'campfire', facing='north', lit=True, signal_fire=False, waterlogged=False)
     lampe(p, CX, 4, 6)

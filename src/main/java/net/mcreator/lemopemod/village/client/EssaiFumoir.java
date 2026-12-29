@@ -120,6 +120,8 @@ public final class EssaiFumoir {
 					if (l.length() > 0)
 						EssaiVisuel.log("  " + b.id + (x ? " tonneaux : " : " coffres : ") + l);
 				}
+			for (net.mcreator.lemopemod.village.SanglierTrait b : w.getEntitiesWithinAABB(net.mcreator.lemopemod.village.SanglierTrait.class, new net.minecraft.util.math.AxisAlignedBB(-90, 40, -90, 90, 100, 90)))
+				EssaiVisuel.log("  sanglier en " + b.getPosition());
 			EssaiVisuel.log("  soucis " + c.registre.soucis.keySet());
 		});
 	}
@@ -138,9 +140,11 @@ public final class EssaiFumoir {
 	private static void preparer() {
 		cmds(5, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule doWeatherCycle false", "time set 1000",
 				"weather clear", "gamemode creative @a", "tp @a 4 60 14 180 10");
-		cmds(30, "fill -46 55 -46 0 58 0 minecraft:dirt", "fill 1 55 -46 46 58 0 minecraft:dirt", "fill -46 55 1 0 58 46 minecraft:dirt", "fill 1 55 1 46 58 46 minecraft:dirt",
-				"fill -46 59 -46 46 59 46 minecraft:grass_block", "fill -46 60 -46 0 70 0 minecraft:air", "fill 1 60 -46 46 70 0 minecraft:air", "fill -46 60 1 0 70 46 minecraft:air",
-				"fill 1 60 1 46 70 46 minecraft:air", "setblock 0 60 0 lemopemodv2:hotel_de_ville");
+		for (int x = -80; x < 80; x += 32)
+			for (int z = -80; z < 80; z += 32)
+				cmds(20 + (x + 80) / 16, "fill " + x + " 56 " + z + " " + (x + 31) + " 58 " + (z + 31) + " minecraft:dirt", "fill " + x + " 59 " + z + " " + (x + 31) + " 59 " + (z + 31) + " minecraft:grass_block",
+						"fill " + x + " 60 " + z + " " + (x + 31) + " 74 " + (z + 31) + " minecraft:air");
+		cmds(55, "setblock 0 60 0 lemopemodv2:hotel_de_ville");
 		cmds(60, "tp @a 4 60 14 180 10", "execute as @a run guilde cite 0 60 0");
 		a(85, () -> VillageReseau.ouvrir(HOTEL));
 		cite(100, (w, c) -> c.niveau = 2);
@@ -164,9 +168,11 @@ public final class EssaiFumoir {
 		for (int i = 4; i < 6; i++)
 			cite(240 + i * 21, (w, c) -> c.prochain = 0);
 		cite(375, (w, c) -> {
-			for (Habitant h : c.habitants) // le premier garde la tour
-				if (h == c.habitants.get(0))
+			for (Habitant h : c.habitants) // un autre que le Porcin garde la tour
+				if (!h.peuple.equals("porcin")) {
 					h.voulu = trouver(c, Batiment.GARDE).id;
+					break;
+				}
 			IInventory e = coffres(w, trouver(c, Batiment.ENTREPOT), false).get(0);
 			ItemStack[] l = {new ItemStack(Items.PORKCHOP, 40), new ItemStack(Items.OAK_LOG, 32), new ItemStack(Items.CHICKEN, 20), new ItemStack(Items.BREAD, 64)};
 			for (int i = 0; i < l.length; i++)
@@ -198,6 +204,8 @@ public final class EssaiFumoir {
 		a(2355, () -> FumoirScreen.demander("ouvrir", 0));
 		photo(2370, "f20_fenetre");
 		a(2375, () -> Minecraft.getInstance().displayGuiScreen(null));
+		cmds(2376, "tp @a 17 63 24 60 25");
+		photo(2379, "f21_enclos");
 		// un exercice, puis un vrai raid
 		a(2380, () -> raid("exercice"));
 		for (int i = 0; i < 4; i++) {
