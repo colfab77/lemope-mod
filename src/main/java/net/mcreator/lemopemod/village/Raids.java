@@ -243,7 +243,7 @@ public final class Raids {
 			return;
 		String non = pasEncore(w, c);
 		long jours = prochain - Economie.jour(w);
-		x.putString("etat", etat == COMBAT ? (exercice ? "Exercice" : "Attaque") + " : " + bande.size() + " gobelins, vague " + vague + " sur " + vagues + "." : etat == ANNONCE ? "Une bande arrive ce soir, " + cote(angle) + " !"
+		x.putString("etat", etat == COMBAT ? (exercice ? "Exercice" : "Attaque") + " : " + bande.size() + (bande.size() > 1 ? " gobelins, vague " : " gobelin, vague ") + vague + " sur " + vagues + "." : etat == ANNONCE ? "Une bande arrive ce soir, " + cote(angle) + " !"
 				: non != null ? non : prochain < 0 ? "Calme." : jours <= 1 ? "Calme. Ils pourraient venir demain." : "Calme. Pas d'attaque avant " + jours + " jours environ.");
 		x.putInt("force", etat == CALME ? force(c) : force);
 		x.putInt("defenseurs", defenseurs(c, w.getGameTime()));
@@ -474,7 +474,7 @@ public final class Raids {
 			finir(w, c, false);
 		ServerPlayerEntity j = maitre(w, c);
 		if (etat == COMBAT && j != null && j.world == w)
-			j.sendStatusMessage(new StringTextComponent(TextFormatting.RED + (exercice ? "Exercice" : "Raid") + " : " + bande.size() + " gobelins, vague " + vague + " sur " + vagues), true);
+			j.sendStatusMessage(new StringTextComponent(TextFormatting.RED + (exercice ? "Exercice" : "Raid") + " : " + bande.size() + (bande.size() > 1 ? " gobelins, vague " : " gobelin, vague ") + vague + " sur " + vagues), true);
 	}
 
 	/** Une seconde de la vie d'un pillard. Vrai quand il a quitte la cite. */

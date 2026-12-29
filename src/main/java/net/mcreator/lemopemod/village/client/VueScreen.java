@@ -448,8 +448,10 @@ public class VueScreen extends Screen {
 		} else if (voirRoutes) {
 			addButton(new LemopeButton(x + 8, y + 20, 16, 14, "<", LemopeButton.Style.SECONDAIRE, T, b -> revetement(-1)));
 			addButton(new LemopeButton(x + PD - 24, y + 20, 16, 14, ">", LemopeButton.Style.SECONDAIRE, T, b -> revetement(1)));
-			addButton(new LemopeButton(x + 8, y + 38, 20, 14, "−", LemopeButton.Style.SECONDAIRE, T, b -> largeurRoute(-2)));
-			addButton(new LemopeButton(x + PD - 28, y + 38, 20, 14, "+", LemopeButton.Style.SECONDAIRE, T, b -> largeurRoute(2)));
+			if (!revetement.mur) {
+				addButton(new LemopeButton(x + 8, y + 38, 20, 14, "−", LemopeButton.Style.SECONDAIRE, T, b -> largeurRoute(-2)));
+				addButton(new LemopeButton(x + PD - 28, y + 38, 20, 14, "+", LemopeButton.Style.SECONDAIRE, T, b -> largeurRoute(2)));
+			}
 			addButton(new LemopeButton(x + 8, y + 86, PD - 16, 14, coinA == null ? "Fermer" : "Annuler", LemopeButton.Style.SECONDAIRE, T, b -> voirRoutes(coinA != null)));
 		} else if (voirDefense) {
 			addButton(new LemopeButton(x + 8, y + 106, PD - 16, 14, raids.getBoolean("exercice") ? "Arrêter l'exercice" : "Exercice d'attaque", LemopeButton.Style.OR, T, b -> raid("exercice")));
@@ -615,12 +617,12 @@ public class VueScreen extends Screen {
 	private void panneauRoutes(MatrixStack ms) {
 		int x = width - PD - 6, y = 26;
 		panneau(ms, x, y, PD, hauteurDroite());
-		font.drawStringWithShadow(ms, "Routes", x + 8, y + 6, Theme.OR_CLAIR);
+		font.drawStringWithShadow(ms, revetement.mur ? "Murs" : "Routes", x + 8, y + 6, Theme.OR_CLAIR);
 		LemopeUI.small(ms, font, routes.size() + " / " + Route.NOMBRE, x + PD - 34, y + 7, T.muted);
 		LemopeUI.textCentered(ms, font, revetement.titre, x + PD / 2, y + 23, T.text);
 		LemopeUI.textCentered(ms, font, revetement.mur ? "Épaisseur " + revetement.epais : "Largeur " + largeurRoute, x + PD / 2, y + 41, T.text);
 		boolean tot = revetement.age > niveau;
-		LemopeUI.small(ms, font, tot ? "À partir de l'âge « " + Territoires.AGES[revetement.age - 1] + " »." : revetement.mur ? "Une porte s'ouvre où passe une route." : "On y marche " + Math.round(revetement.vitesse * 100 - 100) + " % plus vite.", x + 8, y + 57, tot ? 0xFFFFA050 : 0xFF70D080);
+		LemopeUI.small(ms, font, tot ? "À partir de l'âge « " + Territoires.AGES[revetement.age - 1] + " »." : revetement.mur ? "Porte là où passe une route." : "On y marche " + Math.round(revetement.vitesse * 100 - 100) + " % plus vite.", x + 8, y + 57, tot ? 0xFFFFA050 : 0xFF70D080);
 		String nom = revetement.famille == Modele.BOIS ? "bois" : "pierre";
 		int enStock = stock[revetement.famille];
 		String t = revetement.cout == 0 ? "Gratuit." : revetement.mur ? "Se paie en " + nom + "." : "Une pierre pour " + (revetement.cout == 1 ? "deux blocs." : "chaque bloc.");
@@ -1397,7 +1399,7 @@ public class VueScreen extends Screen {
 		else if (choisi() != null)
 			panneauBatiment(ms, choisi());
 		cartes(ms, mx, my);
-		String aide = voirRoutes ? "Clique au début de la route, puis à la fin. Elle s'arrête au bord des bâtiments et des champs" : trace != null ? "Clique sur un coin du terrain, puis sur le coin opposé" : copie ? "Clique sur un coin de ta construction, puis sur le coin opposé" : choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
+		String aide = voirRoutes ? revetement.mur ? "Clique au début du mur, puis à la fin. Une porte s'ouvre là où passe une route" : "Clique au début de la route, puis à la fin. Elle s'arrête au bord des bâtiments et des champs" : trace != null ? "Clique sur un coin du terrain, puis sur le coin opposé" : copie ? "Clique sur un coin de ta construction, puis sur le coin opposé" : choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
 				: "Clique sur un bâtiment pour le choisir   Molette : zoom   Clic droit maintenu : tourner la vue";
 		boolean serre = carteY() - 12 < 6 + HG + 82; // les boutons de gauche descendent jusque-la
 		int gauche = serre ? PG + 12 : 6, place = (width - gauche - 6) * 4 / 3;

@@ -210,7 +210,6 @@ public final class EssaiRaids {
 			photo(1215 + i * 200, "r1" + i + "_exercice");
 			etat(1220 + i * 200, "exercice");
 		}
-		a(2600, () -> demande("exercice"));
 		etat(2700, "exercice fini");
 		// une vraie attaque
 		cite(2705, (w, c) -> {
@@ -223,15 +222,44 @@ public final class EssaiRaids {
 		a(2810, () -> Minecraft.getInstance().displayGuiScreen(null));
 		etat(2815, "annonce");
 		cmds(2820, "time set 12700");
-		for (int i = 0; i < 12; i++) {
-			suivre(2900 + i * 300);
-			photo(2915 + i * 300, String.format("r%02d_raid", 30 + i));
-			etat(2920 + i * 300, "raid");
+		for (int i = 0; i < 6; i++) {
+			suivre(2900 + i * 250);
+			photo(2915 + i * 250, String.format("r%02d_raid", 30 + i));
+			etat(2920 + i * 250, "raid");
 		}
-		etat(6600, "fin du raid");
-		cmds(6605, "time set 5000", "tp @a 60 72 -60 45 25");
-		photo(7000, "r50_apres");
-		etat(7010, "rebati");
+		etat(4400, "fin du raid");
+		// un second, au stade suivant et sans personne pour defendre : la cite doit etre pillee
+		cmds(4405, "time set 5000", "tp @a 3 62 -3 0 5");
+		cite(4410, (w, c) -> {
+			c.niveau = 4;
+			for (Habitant h : c.habitants) {
+				if (h.aventure != null)
+					h.aventure.repos = Long.MAX_VALUE;
+				else if (h.poste == trouver(c, Batiment.GARDE).id)
+					h.voulu = -1;
+			}
+			c.registre.raids.pourCeSoir(w);
+		});
+		cmds(4460, "time set 11200");
+		etat(4520, "seconde annonce");
+		cmds(4525, "time set 12700");
+		for (int i = 0; i < 13; i++) {
+			suivre(4600 + i * 300);
+			photo(4615 + i * 300, String.format("r%02d_pillage", 40 + i));
+			etat(4620 + i * 300, "pillage");
+		}
+		cite(5000, (w, c) -> { // la sauvegarde garde tout, meme en plein combat
+			CompoundNBT n = new CompoundNBT(), m = new CompoundNBT();
+			c.registre.ecrire(n);
+			net.mcreator.lemopemod.village.Metiers.Registre r = new net.mcreator.lemopemod.village.Metiers.Registre();
+			r.lire(n);
+			r.ecrire(m);
+			EssaiVisuel.log("sauvegarde identique : " + n.getCompound("raids").equals(m.getCompound("raids")) + " " + n.get("routes").equals(m.get("routes")));
+		});
+		etat(8600, "fin du pillage");
+		cmds(8605, "time set 5000", "tp @a 60 72 -60 45 25");
+		photo(9000, "r60_apres");
+		etat(9010, "rebati");
 	}
 
 	private static void demande(String op) {
@@ -265,7 +293,7 @@ public final class EssaiRaids {
 		Runnable r = PLAN.get(tic);
 		if (r != null)
 			r.run();
-		if (tic == 7030) {
+		if (tic == 9030) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
