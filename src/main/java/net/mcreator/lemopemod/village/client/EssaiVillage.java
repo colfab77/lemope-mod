@@ -87,7 +87,7 @@ public final class EssaiVillage {
 	}
 
 	private static void preparer() {
-		cmds(5, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "time set 5000",
+		cmds(5, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule doWeatherCycle false", "time set 5000",
 				"weather clear", "gamemode creative @a", "tp @a 4 60 14 180 10");
 		// une prairie bossue, un arbre et un etang
 		cmds(30, "fill -36 50 -36 36 55 0 minecraft:dirt", "fill -36 50 1 36 55 36 minecraft:dirt", "fill -36 56 -36 36 58 0 minecraft:dirt", "fill -36 56 1 36 58 36 minecraft:dirt",
@@ -116,7 +116,20 @@ public final class EssaiVillage {
 		poser(200, Batiment.BUILDER, -20, -8, 1);
 		poser(210, Batiment.HOTEL_DE_VILLE, 0, 0, 2);
 		photo(240, "v06_attend_materiaux");
-		PLAN.put(245, () -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT()));
+		// en survie : le depot prend dans le sac, pas dans la barre rapide
+		cmds(242, "gamemode survival @a", "clear @a", "replaceitem entity @a inventory.0 minecraft:oak_log 10", "replaceitem entity @a inventory.1 minecraft:cobblestone 64",
+				"replaceitem entity @a inventory.2 minecraft:diamond 3", "replaceitem entity @a hotbar.0 minecraft:oak_log 20");
+		PLAN.put(250, () -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT()));
+		photo(262, "v06b_depot_survie");
+		PLAN.put(264, () -> {
+			StringBuilder sb = new StringBuilder("sac apres depot :");
+			for (net.minecraft.item.ItemStack i : Minecraft.getInstance().player.inventory.mainInventory)
+				if (!i.isEmpty())
+					sb.append(" ").append(i);
+			EssaiVisuel.log(sb + " (attendu : 20 buches et 3 diamants)");
+		});
+		cmds(266, "gamemode creative @a");
+		PLAN.put(275, () -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT()));
 		photo(300, "v07_terrain");
 		photo(480, "v08_monte");
 		photo(700, "v09_monte");
@@ -139,14 +152,23 @@ public final class EssaiVillage {
 
 	private static void visite(int t) {
 		photo(t, "v11_fini");
+		// un trou dans la maison du builder : « Reparer » doit le reboucher
+		cmds(t + 1, "fill -24 61 -12 -18 63 -6 minecraft:air");
+		PLAN.put(t + 6, () -> {
+			CompoundNBT n = new CompoundNBT();
+			n.putInt("id", 1);
+			VillageReseau.demander(VillageReseau.REPARER, n);
+		});
+		PLAN.put(t + 9, () -> VillageReseau.demander(VillageReseau.DEPOSER, new CompoundNBT()));
+		PLAN.put(t + 12, EssaiVillage::etat);
 		vue(t + 5, v -> v.regarder(0, 0, 60, 215, 45));
 		photo(t + 30, "v12_fini_cote");
-		vue(t + 35, v -> v.regarder(-18, 8, 34, 90, 40));
+		vue(t + 35, v -> v.regarder(-18, 12, 45, 90, 40));
 		photo(t + 60, "v13_maisons");
-		vue(t + 65, v -> v.regarder(20, 14, 34, 300, 40));
+		vue(t + 65, v -> v.regarder(23, 20, 40, 60, 40));
 		photo(t + 90, "v14_pecheur");
 		PLAN.put(t + 95, () -> Minecraft.getInstance().displayGuiScreen(null));
-		cmds(t + 100, "gamemode spectator @a", "tp @a 0 66 26 180 12");
+		cmds(t + 100, "gamemode spectator @a", "tp @a 0.5 63 24 180 0");
 		photo(t + 130, "v15_a_pied");
 		cmds(t + 135, "tp @a 0.5 61 3 180 5");
 		photo(t + 160, "v16_dans_la_mairie");
@@ -154,6 +176,7 @@ public final class EssaiVillage {
 		photo(t + 190, "v17_dans_la_maison");
 		cmds(t + 195, "tp @a -4 68 14 -90 25");
 		photo(t + 220, "v18_dehors");
+		PLAN.put(t + 330, EssaiVillage::etat);
 	}
 
 	@SubscribeEvent
@@ -184,7 +207,7 @@ public final class EssaiVillage {
 				visite(fin);
 			}
 		}
-		if (fin > 0 && tic == fin + 240) {
+		if (fin > 0 && tic == fin + 340) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

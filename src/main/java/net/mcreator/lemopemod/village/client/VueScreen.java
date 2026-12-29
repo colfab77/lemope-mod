@@ -403,8 +403,6 @@ public class VueScreen extends Screen {
 			return;
 		if (frontiere == null || minecraft.world.getGameTime() % 100 == 0)
 			frontiere = lireFrontiere();
-		if (choix != null && essai != null)
-			fantome.dessiner(ms, cam, essai, refus == null);
 		ms.push();
 		ms.translate(-cam.x, -cam.y, -cam.z);
 		Matrix4f m = ms.getLast().getMatrix();
@@ -422,13 +420,13 @@ public class VueScreen extends Screen {
 		for (int[] f : frontiere)
 			ruban(b, m, f[0], f[1], f[2], f[3], f[4]);
 		Tessellator.getInstance().draw();
+		// un terrain deja plat : son cadre passe derriere les batiments ; sinon il se voit a travers les bosses
+		b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+		cadres(b, m, true);
+		Tessellator.getInstance().draw();
 		RenderSystem.disableDepthTest();
 		b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-		for (Chantier c : chantiers) {
-			boolean vu = c.id == choisi || choix == null && vise != null && c.couvre(vise.getX(), vise.getZ());
-			int col = c.fini ? 0x58B4E8 : 0xE8B43C;
-			cadre(b, m, c, col, vu ? 230 : 110, choix != null ? 70 : vu ? 40 : 0);
-		}
+		cadres(b, m, false);
 		if (choix != null && essai != null) {
 			int col = refus != null ? 0xFF4040 : ecart > Terrain.DIFFICILE ? 0xFFA030 : 0x50E070;
 			cadre(b, m, essai, col, 255, 50);
@@ -442,6 +440,18 @@ public class VueScreen extends Screen {
 		RenderSystem.disableBlend();
 		RenderSystem.enableTexture();
 		ms.pop();
+		if (choix != null && essai != null)
+			fantome.dessiner(ms, cam, essai, refus == null); // apres son cadre, pour rester devant
+	}
+
+	private void cadres(BufferBuilder b, Matrix4f m, boolean plats) {
+		for (Chantier c : chantiers) {
+			if (plats != (c.fini || c.etape >= c.colonnes()))
+				continue;
+			boolean vu = c.id == choisi || choix == null && vise != null && c.couvre(vise.getX(), vise.getZ());
+			int col = c.fini ? 0x58B4E8 : 0xE8B43C;
+			cadre(b, m, c, col, vu ? 230 : 110, choix != null ? 70 : vu ? 40 : 0);
+		}
 	}
 
 	private int[][] lireFrontiere() {
@@ -514,12 +524,16 @@ public class VueScreen extends Screen {
 			panneauBatiment(ms, choisi());
 		cartes(ms, mx, my);
 		String aide = choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
-				: "Choisis un bâtiment en bas, ou clique sur un bâtiment du plan   Molette : zoom   Clic droit maintenu : tourner la vue";
+				: "Clique sur un bâtiment pour le choisir   Molette : zoom   Clic droit maintenu : tourner la vue";
 		LemopeUI.smallCentered(ms, font, aide, width / 2, carteY() - 12, 0xFFFFFFFF);
 		if (System.currentTimeMillis() < finMessage) {
 			int l = font.getStringWidth(message) / 2 + 8;
 			LemopeUI.rect(ms, width / 2 - l, carteY() - 34, l * 2, 16, 0xC0101820);
 			font.drawStringWithShadow(ms, message, width / 2F - l + 8, carteY() - 30, 0xFFFFFFFF);
+		} else if (choix != null && refus != null) {
+			int l = font.getStringWidth(refus) / 2 + 8;
+			LemopeUI.rect(ms, width / 2 - l, carteY() - 34, l * 2, 16, 0xC0101820);
+			font.drawStringWithShadow(ms, refus, width / 2F - l + 8, carteY() - 30, Theme.DANGER);
 		}
 		super.render(ms, mx, my, pt);
 		Batiment b = carteSous(mx, my);
@@ -533,9 +547,9 @@ public class VueScreen extends Screen {
 			Modele m = Modele.de(c.bat);
 			double[] e = VueDuDessus.ecran(c.coin.getX() + c.largeur() / 2.0, c.coin.getY() + (c.fini && m != null ? m.sy + 1 : 3), c.coin.getZ() + c.profondeur() / 2.0,
 					width, height);
-			if (e == null || e[0] < -40 || e[0] > width + 40 || e[1] < 0 || e[1] > carteY() - 16)
+			if (e == null || e[0] < -40 || e[0] > width + 40 || e[1] < 0 || e[1] > carteY() - 24 || surInterface(e[0] - 20, e[1] - 10))
 				continue;
-			int x = (int) e[0], y = (int) e[1], l = Math.max(34, font.getStringWidth(c.bat.titre) / 2 + 6);
+			int x = (int) e[0], y = (int) e[1], l = Math.max(34, font.getStringWidth(c.bat.titre) * 3 / 4 + 6);
 			LemopeUI.rect(ms, x - l / 2 - 1, y - 9, l + 2, c.fini ? 8 : 13, 0xB0101820);
 			LemopeUI.smallCentered(ms, font, c.bat.titre, x, y - 7, c.fini ? 0xFFBFE4FF : Theme.OR_CLAIR);
 			if (!c.fini) {
@@ -547,7 +561,7 @@ public class VueScreen extends Screen {
 	}
 
 	private void panneau(MatrixStack ms, int x, int y, int l, int h) {
-		LemopeUI.rect(ms, x, y, l, h, 0xD8101A26);
+		LemopeUI.rect(ms, x, y, l, h, 0xF0101A26);
 		LemopeUI.outline(ms, x, y, l, h, T.frame);
 	}
 
@@ -560,7 +574,7 @@ public class VueScreen extends Screen {
 	private void panneauGauche(MatrixStack ms) {
 		panneau(ms, 6, 6, PG, HG);
 		font.drawStringWithShadow(ms, LemopeUI.couper(font, nom, PG - 12), 12, 11, Theme.OR_CLAIR);
-		LemopeUI.small(ms, font, "Âge : " + age + "   Territoire : " + (2 * rayon + 1) + " blocs", 12, 22, T.muted);
+		LemopeUI.small(ms, font, "Âge : " + age + "   (" + (2 * rayon + 1) + " × " + (2 * rayon + 1) + ")", 12, 22, T.muted);
 		boolean travail = false;
 		for (Chantier c : chantiers)
 			travail |= !c.fini;
@@ -637,7 +651,7 @@ public class VueScreen extends Screen {
 			if (ferme)
 				LemopeUI.smallCentered(ms, font, Territoires.AGES[b.age - 1], x + c / 2, y + c - 8, 0xFFFFA050);
 			else if (fait)
-				LemopeUI.smallCentered(ms, font, "déjà posé", x + c / 2, y + c - 8, 0xFFBFE4FF);
+				LemopeUI.smallCentered(ms, font, "posé", x + c / 2, y + c - 8, 0xFFBFE4FF);
 		}
 	}
 
