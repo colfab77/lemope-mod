@@ -87,13 +87,13 @@ class TravailEleveur extends Travail {
 	boolean aller(BlockPos p, double portee) {
 		Zone ici = ou(e.getPosition()), la = ou(p), porte = ici != la ? ici != null ? ici : la : null;
 		if (porte == null) {
-			if (passe != null) {
+			if (passe != null && loin(e, portail(passe)[0]) > 1.7) { // pas sur ses talons : il resterait pris dedans
 				ouvrir(portail(passe)[0], false);
 				passe = null;
 			}
 			return super.aller(p, portee);
 		}
-		if (loin(e, p) <= portee && la == null)
+		if (loin(e, p) <= portee) // par-dessus la cloture, ca marche aussi
 			return true;
 		BlockPos[] g = portail(porte);
 		BlockPos avant = ici != null ? g[2] : g[1], apres = ici != null ? g[1] : g[2];

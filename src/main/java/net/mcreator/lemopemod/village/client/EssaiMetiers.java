@@ -229,7 +229,6 @@ public final class EssaiMetiers {
 			v.regarder(0, 0, 60, 200, 50);
 		});
 		photo(900, "m05_registre");
-		travail(905, "10 h");
 		a(910, () -> Minecraft.getInstance().displayGuiScreen(null));
 		cmds(912, "gamemode spectator @a");
 		suivre(915, Batiment.FERMIER);
@@ -268,9 +267,9 @@ public final class EssaiMetiers {
 			suivre(1560 + i * 60, Batiment.BUILDER);
 			photo(1580 + i * 60, "m1" + (1 + i) + "_builder");
 		}
-		travail(1950, "builder");
 		cmds(1955, "effect give @a minecraft:night_vision 999 0 true");
-		travail(3000, "3000");
+		travail(2600, "2600");
+		travail(4290, "4290");
 		suivre(3005, Batiment.MINEUR);
 		photo(3025, "m20_mineur");
 		suivre(3400, Batiment.MINEUR);
@@ -295,8 +294,7 @@ public final class EssaiMetiers {
 		photo(5015, "m28_garde");
 		cite(5500, (w, c) -> EssaiVisuel.log("monstres restants : " + w.getEntitiesWithinAABB(net.minecraft.entity.monster.MonsterEntity.class, new AxisAlignedBB(-46, 58, -46, 46, 80, 46)).size()));
 		travail(5505, "fin de nuit");
-		cite(5508, (w, c) -> c.registre.vu -= 48000); // comme si le joueur revenait apres deux jours
-		photo(5550, "m32_retour");
+		cite(4300, (w, c) -> c.registre.vu -= 48000); // comme si le joueur revenait apres deux jours
 		cmds(5560, "time set 23500");
 		travail(6200, "lendemain");
 		cmds(6205, "tp @a -30 66 -16 160 35");
