@@ -86,6 +86,9 @@ public final class Chantiers {
 				envoyer(p, c, true);
 				envoyerGraines(p, w, c);
 				return;
+			case VillageReseau.AVENTURE :
+				Aventures.demande(p, w, c, t);
+				return;
 			case VillageReseau.CARAVANE :
 				Caravane.demande(p, w, c, t);
 				return;
@@ -515,7 +518,7 @@ public final class Chantiers {
 		int lits = 0;
 		ServerWorld w = monde(net.minecraftforge.fml.server.ServerLifecycleHooks.getCurrentServer(), c.dim);
 		if (w != null)
-			lits = Habitants.lits(w, c).size();
+			lits = Habitants.lits(w, c).size() + Aventures.lits(c);
 		t.putInt("lits", lits);
 		t.putBoolean("mairie", Habitants.trouver(c, Batiment.HOTEL_DE_VILLE) != null);
 		Metiers.resume(t, c);

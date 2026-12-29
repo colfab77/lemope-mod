@@ -96,7 +96,7 @@ class TravailMagasinier extends Travail {
 			outil(Items.AIR);
 			int mieux = 7; // moins que ca, ce n'est pas la peine
 			for (Chantier x : c.chantiers)
-				if (x != ch && x.sert() && Metier.de(x.bat) != null && x.bat != Batiment.BUILDER && Terrain.charge(w, x) && c.registre.libre(h, x.coin, Metiers.tic(w))) {
+				if (x != ch && x.sert() && Metier.de(x.bat) != null && x.bat != Batiment.BUILDER && x.bat != Batiment.TAVERNE && Terrain.charge(w, x) && c.registre.libre(h, x.coin, Metiers.tic(w))) {
 					int n = aRamasser(x);
 					if (n > mieux) {
 						mieux = n;

@@ -66,6 +66,8 @@ public final class Metiers {
 		public final Reverberes rues = new Reverberes();
 		/** La caravane du Comptoir. */
 		public final Caravane caravane = new Caravane();
+		/** La taverne et la maison de guilde. */
+		public final Aventures aventures = new Aventures();
 
 		public void ecrire(CompoundNBT t) {
 			ListNBT l = new ListNBT();
@@ -85,6 +87,7 @@ public final class Metiers {
 			t.putLong("vu", vu);
 			rues.ecrire(t);
 			caravane.ecrire(t);
+			aventures.ecrire(t);
 		}
 
 		public void lire(CompoundNBT t) {
@@ -112,6 +115,7 @@ public final class Metiers {
 				vu = t.getLong("vu");
 			rues.lire(t);
 			caravane.lire(t);
+			aventures.lire(t);
 		}
 
 		private static CompoundNBT compte(Map<String, Integer> m) {
@@ -171,7 +175,13 @@ public final class Metiers {
 
 	/** Donne un poste a chacun : d'abord le choix du joueur, puis selon les gouts de chacun. */
 	static void embaucher(Territoires.Cite c) {
+		Chantier guilde = Habitants.trouver(c, Batiment.GUILDE);
 		for (Habitant h : c.habitants) {
+			if (h.aventure != null) { // la guilde, rien d'autre
+				h.voulu = 0;
+				h.poste = guilde == null ? 0 : guilde.id;
+				continue;
+			}
 			if (h.voulu > 0 && parId(c, h.voulu) == null)
 				h.voulu = 0; // le batiment a ete retire
 			if (h.voulu > 0 && !Metier.peut(parId(c, h.voulu).bat, h.peuple))
@@ -196,10 +206,10 @@ public final class Metiers {
 		for (int place = 1; place <= Metier.places(Batiment.NIVEAUX); place++)
 			for (Metier m : Metier.values())
 				for (Chantier ch : c.chantiers)
-					if (ch.bat == m.bat && Metier.places(ch) >= place && occupes(c, ch) < place) {
+					if (ch.bat == m.bat && m != Metier.AVENTURIER && Metier.places(ch) >= place && occupes(c, ch) < place) {
 						Habitant mieux = null;
 						for (Habitant h : c.habitants)
-							if (m.peut(h.peuple) && (h.poste == 0 || m.peuple() != null && h.poste != ch.id) && h.voulu == 0 && (mieux == null || m.gout(h) > m.gout(mieux)))
+							if (h.aventure == null && m.peut(h.peuple) && (h.poste == 0 || m.peuple() != null && h.poste != ch.id) && h.voulu == 0 && (mieux == null || m.gout(h) > m.gout(mieux)))
 								mieux = h;
 						if (mieux != null)
 							mieux.poste = ch.id;
@@ -303,7 +313,7 @@ public final class Metiers {
 		if (e != null)
 			l.add(e);
 		for (Chantier ch : c.chantiers)
-			if (ch.sert() && ch.bat != Batiment.ENTREPOT && Metier.de(ch.bat) != null)
+			if (ch.sert() && ch.bat != Batiment.ENTREPOT && ch.bat != Batiment.TAVERNE && Metier.de(ch.bat) != null)
 				l.add(ch);
 		return l;
 	}
@@ -414,7 +424,7 @@ public final class Metiers {
 	public static Habitant brasDroit(Territoires.Cite c) {
 		Habitant b = null;
 		for (Habitant h : c.habitants)
-			if (b == null || h.id < b.id)
+			if (h.aventure == null && (b == null || h.id < b.id))
 				b = h;
 		return b;
 	}
@@ -446,7 +456,7 @@ public final class Metiers {
 	private static String conseil(ServerWorld w, Territoires.Cite c) {
 		if (Habitants.trouver(c, Batiment.HOTEL_DE_VILLE) == null)
 			return pose(c, Batiment.HOTEL_DE_VILLE) ? "finis d'abord l'hôtel de ville, c'est lui qui attire les habitants." : "pose l'hôtel de ville autour de son bloc.";
-		int lits = Habitants.lits(w, c).size(), gens = c.habitants.size();
+		int lits = Habitants.lits(w, c).size(), gens = Aventures.civils(c);
 		boolean travaux = c.chantiers.stream().anyMatch(ch -> !ch.fini && (ch.bat == Batiment.MAISON_A || ch.bat == Batiment.MAISON_B));
 		if (lits == 0)
 			return travaux ? "finis la maison, pour accueillir du monde." : "construis une maison : chaque lit attire quelqu'un.";
@@ -469,6 +479,8 @@ public final class Metiers {
 				return "construis : " + b.titre + ".";
 		int postes = 0, pris = 0;
 		for (Chantier ch : c.chantiers) {
+			if (ch.bat == Batiment.GUILDE)
+				continue;
 			postes += Metier.places(ch);
 			pris += occupes(c, ch);
 		}
@@ -480,6 +492,9 @@ public final class Metiers {
 		String eco = Economie.conseil(c);
 		if (eco != null)
 			return eco;
+		String aventure = c.registre.aventures.conseil(w, c);
+		if (aventure != null)
+			return aventure;
 		if (c.registre.routes.isEmpty() && c.chantiers.size() >= 5)
 			return "trace une route entre tes bâtiments : on y marche plus vite.";
 		for (Batiment b : Batiment.cartes())
