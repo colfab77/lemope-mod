@@ -20,6 +20,7 @@ public enum Batiment {
 	COMPTOIR("comptoir", "Comptoir caravanier", 13, 13, 0, 2, 1, "Un Fennec part vendre les surplus de l'entrepôt, et rapporte des pièces et des marchandises de loin."),
 	ATELIER("atelier", "Atelier-terrier", 13, 13, 0, 2, 1, "Un Rat casse tes vieux outils pour en rendre le métal, et fabrique poudre, bombes et cartouches."),
 	RELAIS("relais", "Relais de poste", 13, 13, 0, 2, 1, "Un Lièvre livre dans la cité ce que tes boîtes demandent, et ses bornes te font voyager vite."),
+	BIBLIOTHEQUE("bibliotheque", "Bibliothèque", 13, 13, 0, 2, 1, "Un Encrier étudie pour améliorer toute la cité, et copie tes livres enchantés et tes parchemins."),
 	TAVERNE("taverne", "Taverne", 15, 13, 0, 2, 1, "On y dîne le soir, et des voyageurs s'y arrêtent. Certains cherchent une guilde."),
 	GUILDE("guilde", "Maison de guilde", 17, 17, 0, 3, 1, "Trois aventuriers y logent. Forme une équipe et envoie-la en mission."),
 	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
@@ -30,7 +31,7 @@ public enum Batiment {
 
 	/** Le plus haut niveau dessine pour ce batiment-la. */
 	public int niveaux() {
-		return this == PERSO ? 1 : this == TOUR_LANTERNE || this == COMPTOIR || this == ATELIER || this == RELAIS ? 2 : NIVEAUX;
+		return this == PERSO ? 1 : this == TOUR_LANTERNE || this == COMPTOIR || this == ATELIER || this == RELAIS || this == BIBLIOTHEQUE ? 2 : NIVEAUX;
 	}
 
 	public final String id, titre, description;
@@ -93,6 +94,8 @@ public enum Batiment {
 				return "Deux Rats, 75 % de la matière rendue au lieu de 50, et des mousquets.";
 			case RELAIS :
 				return "Deux Lièvres, des charges deux fois plus grosses, et huit bornes de voyage au lieu de trois.";
+			case BIBLIOTHEQUE :
+				return "Deux Encriers, le troisième rang des recherches, et la copie des enchantements rares.";
 			case TOUR_LANTERNE :
 				return "Deux Veilleurs, 30 réverbères, et une alerte quand un monstre entre la nuit.";
 			default :

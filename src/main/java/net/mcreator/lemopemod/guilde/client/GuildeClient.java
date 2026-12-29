@@ -38,6 +38,8 @@ public final class GuildeClient {
 			net.mcreator.lemopemod.village.client.CaravaneScreen.recevoir(data);
 		else if (type == GuildeReseau.ATELIER)
 			net.mcreator.lemopemod.village.client.AtelierTerrierScreen.recevoir(data);
+		else if (type == GuildeReseau.BIBLIOTHEQUE)
+			net.mcreator.lemopemod.village.client.BibliothequeScreen.recevoir(data);
 		else if (type == GuildeReseau.RELAIS)
 			net.mcreator.lemopemod.village.client.RelaisScreen.recevoir(data);
 		else if (type == GuildeReseau.TABLEAU) {

@@ -158,7 +158,7 @@ public final class Habitants {
 			Habitant h = it.next();
 			boolean loin = c.registre.caravane.loin(w, h) || Aventures.loin(h); // en voyage, il mange et dort en route
 			if (!loin)
-				h.nourrir((h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F) * (ration ? 1.6F : 1)); // un pain par jour environ
+				h.nourrir((h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F) * (ration ? 1.6F : 1) * (1 - c.registre.bibliotheque.gain(Bibliotheque.Recherche.CUISINE) / 100F)); // un pain par jour environ
 			long jour = (temps + 1000) / 24000;
 			if (h.jour < 0 || jour < h.jour)
 				h.jour = jour;
@@ -179,7 +179,7 @@ public final class Habitants {
 		Economie.fermerBilan(s, w, c);
 		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && !c.registre.eco.actif(Economie.Decret.PORTES) && Aventures.civils(c) < lits.size()) {
 			int attente = c.habitants.size() < 2 ? VITE : NORMAL;
-			c.prochain = Math.min(c.prochain, attente) - 20;
+			c.prochain = Math.min(c.prochain, attente) - 20 * (100 + c.registre.bibliotheque.gain(Bibliotheque.Recherche.RENOM)) / 100;
 			long heure = temps % 24000;
 			if (c.prochain <= 0 && heure < 11000 && arriver(w, c) != null)
 				c.prochain = c.habitants.size() < 2 ? VITE : NORMAL;
