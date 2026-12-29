@@ -182,7 +182,7 @@ public final class EssaiRelais {
 			v.closeScreen();
 		});
 		cmds(380, "gamemode survival @a", "setblock -8 60 18 lemopemodv2:boite_relais", "setblock 20 60 -20 lemopemodv2:boite_relais", "give @a minecraft:torch 32", "give @a minecraft:cobblestone 64",
-				"give @a lemopemodv2:borne_relais 4", "give @a lemopemodv2:coopper_coin 40", "tp @a -8 60 15 0 40");
+				"give @a lemopemodv2:borne_relais 4", "give @a lemopemodv2:piece_cuivre 40", "tp @a -8 60 15 0 40");
 		clic(395, new BlockPos(-8, 60, 18));
 		// demander 32 torches, et poser 64 pierres a envoyer
 		cases(410, 23 + 27, 0);
