@@ -121,7 +121,7 @@ public class RelaisScreen extends Screen {
 			if ((k & 1) == 0)
 				LemopeUI.rect(ms, x + 10, yy, W - 20, LIGNE, 0x18FFFFFF);
 			font.drawString(ms, LemopeUI.couper(font, a.getString("nom"), W - 160), x0, yy + 2, T.text);
-			LemopeUI.small(ms, font, a.getBoolean("ailleurs") ? "Dans un autre monde" : "À " + a.getInt("loin") + " blocs", x0, yy + 12, T.muted);
+			LemopeUI.small(ms, font, a.getBoolean("ici") ? "Tu es ici" : a.getBoolean("ailleurs") ? "Dans un autre monde" : "À " + a.getInt("loin") + " blocs", x0, yy + 12, T.muted);
 			if (!a.getBoolean("ici"))
 				LemopeUI.small(ms, font, Territoires.montant(a.getInt("prix")), x + W - 134, yy + 7, T.text);
 		}
