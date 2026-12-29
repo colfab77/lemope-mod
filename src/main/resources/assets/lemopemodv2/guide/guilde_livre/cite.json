@@ -62,6 +62,14 @@
       ]
     },
     {
+      "titre": "Le Relais de poste",
+      "texte": "Seul un §lLièvre§r peut le tenir. Pose des §lboîtes du relais§r dans ta cité : il y garde ce que tu demandes et porte le reste à l'entrepôt.\nPose des §lbornes§r au loin : tu voyages de l'une à l'autre pour quelques pièces.",
+      "objets": [
+        "boite_relais",
+        "borne_relais"
+      ]
+    },
+    {
       "titre": "Champs et enclos",
       "texte": "Clique sur le poste du §lfermier§r, puis « Tracer un champ » : deux coins opposés. Clique ensuite sur le champ pour choisir ce qu'on y sème.\nPareil pour l'§léleveur§r avec « Tracer un enclos ». Il pose la clôture et ramène les bêtes des environs, sinon il en achète contre 16 blés.\nMoutons verdoyants et Abominotouffes : amène-les près de l'enclos."
     },

@@ -73,6 +73,10 @@ public final class Chantiers {
 			VUES.remove(p.getUniqueID());
 			return;
 		}
+		if (quoi.equals(VillageReseau.RELAIS)) { // les bornes marchent aussi loin de la cite
+			Relais.demande(p, t);
+			return;
+		}
 		Territoires.Cite c = Territoires.citeDe(p.getServer(), p.getUniqueID());
 		if (c == null || !c.contient(p.world.getDimensionKey().getLocation().toString(), p.getPosition(), 8)) {
 			dire(p, TextFormatting.RED + "Tu dois être dans ta cité.");

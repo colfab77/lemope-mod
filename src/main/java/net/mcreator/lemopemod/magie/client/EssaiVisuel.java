@@ -80,6 +80,14 @@ public final class EssaiVisuel {
 			log("essai visuel de l'Atelier-terrier");
 			return;
 		}
+		if ("relais".equals(liste)) {
+			// le Relais de poste : livraisons dans la cite et bornes de voyage
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRelais.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du Relais de poste");
+			return;
+		}
 		if ("caravane".equals(liste)) {
 			// le Comptoir caravanier : ventes au loin et retour
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiCaravane.class);
