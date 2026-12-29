@@ -28,7 +28,7 @@ public class Habitant {
 	/** Ce qu'il est en train de faire, montre au joueur. */
 	public enum Activite {
 		ARRIVE("Arrive en ville"), DORT("Dort"), RENTRE("Rentre se coucher"), VEILLE("Sans lit pour la nuit"), REPAS("Va chercher à manger"), MANGE("Mange"),
-		FAIM("Rien à manger !"), PLACE("Sur la place"), FLANE("Se promène"), CHANTIER("Regarde le chantier"), BAVARDE("Bavarde"), MAISON("Chez soi"), FUIT("Fuit un monstre"), TRAVAILLE("Travaille"), VOYAGE("Voyage avec la caravane");
+		FAIM("Rien à manger !"), PLACE("Sur la place"), FLANE("Se promène"), CHANTIER("Regarde le chantier"), BAVARDE("Bavarde"), MAISON("Chez soi"), FUIT("Fuit un monstre"), TRAVAILLE("Travaille"), VOYAGE("En voyage"), TAVERNE("À la taverne");
 
 		public final String titre;
 
@@ -65,6 +65,10 @@ public class Habitant {
 	public final java.util.List<net.minecraft.item.ItemStack> sac = new java.util.ArrayList<>();
 	/** Son rang (voir Economie.Rang), ce qui lui manquait ce matin (un bit par Besoin), et depuis combien de jours tout va bien (ou mal : negatif). */
 	public int rang, manques, jours;
+	/** Le dernier soir passe a la taverne (numero du jour). */
+	public long soiree = -100;
+	/** S'il part a l'aventure : sa classe, son niveau... null pour tous les autres. */
+	public Aventurier aventure;
 	/** Ce qu'il fait en ce moment a son poste (pas sauvegarde). */
 	public String fait = "";
 
@@ -121,6 +125,9 @@ public class Habitant {
 		t.putInt("rang", rang);
 		t.putInt("manques", manques);
 		t.putInt("jours", jours);
+		t.putLong("soiree", soiree);
+		if (aventure != null)
+			t.put("aventure", aventure.ecrire());
 		net.minecraft.nbt.ListNBT l = new net.minecraft.nbt.ListNBT();
 		for (net.minecraft.item.ItemStack s : sac)
 			if (!s.isEmpty())
@@ -160,6 +167,10 @@ public class Habitant {
 		h.rang = t.getInt("rang");
 		h.manques = t.getInt("manques");
 		h.jours = t.getInt("jours");
+		if (t.contains("soiree"))
+			h.soiree = t.getLong("soiree");
+		if (t.contains("aventure"))
+			h.aventure = Aventurier.lire(t.getCompound("aventure"));
 		net.minecraft.nbt.ListNBT l = t.getList("sac", 10);
 		for (int i = 0; i < l.size(); i++) {
 			net.minecraft.item.ItemStack s = net.minecraft.item.ItemStack.read(l.getCompound(i));

@@ -80,6 +80,14 @@ public final class EssaiVisuel {
 			log("essai visuel de la caravane");
 			return;
 		}
+		if ("aventures".equals(liste)) {
+			// la taverne et la maison de guilde
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiAventures.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des aventures");
+			return;
+		}
 		if ("tour".equals(liste)) {
 			// la Tour-lanterne et ses reverberes
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiTour.class);

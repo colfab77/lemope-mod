@@ -75,7 +75,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	private Habitant h;
 	/** Ou il va (null : il reste la), et jusqu'a quand dure ce qu'il fait. */
 	private BlockPos but;
-	private int fin, finBulle, finRepas, sansRepas;
+	private int fin, finBulle, finRepas, sansRepas, sansTaverne;
 	private HabitantEntity ami;
 	/** Pour ne jamais rester coince : la distance au dernier controle, et le nombre de controles sans avancer. */
 	private double avant = Double.MAX_VALUE;
@@ -158,7 +158,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 				remove();
 			return;
 		}
-		if (ticksExisted % 20 == 0 && (Territoires.citeDe(world.getServer(), cite.proprietaire) != cite || !cite.habitants.contains(h))) {
+		if (ticksExisted % 20 == 0 && (Territoires.citeDe(world.getServer(), cite.proprietaire) != cite || !cite.habitants.contains(h) && !cite.registre.aventures.voyageurs.contains(h))) {
 			if (travail != null)
 				travail.quitter();
 			remove(); // l'hotel de ville n'est plus la
@@ -309,6 +309,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	private boolean nuit() {
 		if (garde())
 			return TravailGarde.dort(h, heure());
+		if (Metiers.poste(cite, h) != null && Metiers.poste(cite, h).bat == Batiment.TAVERNE)
+			return TravailTavernier.dort(heure());
 		if (veilleur())
 			return TravailVeilleur.dort(heure());
 		long t = heure(), tard = cite.registre.eco.actif(Economie.Decret.NUIT) || Economie.fete(world, cite) ? VEILLEE : 0;
@@ -331,6 +333,14 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		}
 		if (h.activite == Activite.FUIT && ticksExisted < fin) {
 			marcher(0.75);
+			return;
+		}
+		if (h.aventure != null && h.aventure.mission != 0) {
+			partir();
+			return;
+		}
+		if (h.aventure != null && h.aventure.jours > 0) {
+			visiter();
 			return;
 		}
 		BlockPos lit = Habitants.lit(cite, h);
@@ -405,12 +415,67 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		boolean arrive = marcher(0.42);
 		if (h.activite == Activite.BAVARDE && ami != null && (!ami.isAlive() || ami.isSleeping()))
 			fin = 0;
+		if (h.activite == Activite.TAVERNE && arrive && h.soiree != Economie.jour(world)) {
+			diner();
+			return;
+		}
 		if (h.activite == Activite.BAVARDE && arrive && rand.nextInt(6) == 0)
 			dire(fete ? FETE[rand.nextInt(FETE.length)] : BAVARDAGES[rand.nextInt(BAVARDAGES.length)], 50);
 		if (ticksExisted >= fin)
 			choisir();
 	}
 
+	/** Il quitte la cite pour une mission : son corps disparait au bord du territoire. */
+	private void partir() {
+		if (isSleeping())
+			wakeUp();
+		if (h.activite != Activite.VOYAGE) {
+			BlockPos p = null;
+			for (int i = 0; i < 16 && p == null; i++)
+				p = Habitants.frontiere((ServerWorld) world, cite);
+			commencer(Activite.VOYAGE, p, 1200);
+			setHeldItem(Hand.MAIN_HAND, TravailAventurier.enMain(h.aventure));
+			dire(DEPART[rand.nextInt(DEPART.length)], 80);
+		}
+		if (marcher(0.6) || ticksExisted >= fin)
+			remove();
+	}
+
+	/** De passage : il attend a la taverne, jour et nuit. */
+	private void visiter() {
+		Chantier t = Habitants.trouver(cite, Batiment.TAVERNE);
+		if (t == null)
+			return;
+		if (h.activite != Activite.TAVERNE)
+			commencer(Activite.TAVERNE, Aventures.place((ServerWorld) world, t, false, rand), 3000);
+		if (!marcher(0.5))
+			return;
+		if (rand.nextInt(60) == 0)
+			dire(PASSAGE[rand.nextInt(PASSAGE.length)], 70);
+		if (ticksExisted >= fin)
+			commencer(Activite.TAVERNE, Aventures.place((ServerWorld) world, t, false, rand), 900 + rand.nextInt(900));
+	}
+
+	/** Arrive a table : on lui sert un plat, une fois par soir. */
+	private void diner() {
+		Chantier t = Habitants.trouver(cite, Batiment.TAVERNE);
+		h.soiree = Economie.jour(world);
+		ItemStack s = t == null ? ItemStack.EMPTY : Aventures.servir((ServerWorld) world, cite, t);
+		if (s.isEmpty()) {
+			h.soiree = -100;
+			sansTaverne = ticksExisted + 6000;
+			dire("Il n'y a plus rien à manger ?", 60);
+			commencer(Activite.PLACE, null, 100);
+			return;
+		}
+		h.humeur(h.caractere == Caractere.GOURMAND || h.caractere == Caractere.BAVARD ? 9 : 6);
+		dire(DINER[rand.nextInt(DINER.length)], 60);
+		avaler(s);
+	}
+
+	private static final String[] DEPART = {"En route !", "À nous l'aventure !", "On revient vite.", "Gardez-nous une part !"};
+	private static final String[] PASSAGE = {"Je cherche une guilde.", "On m'a parlé de cette cité.", "J'ai marché trois jours pour venir ici.", "Le plat du jour est fameux !", "Il paraît qu'il y a un kraken, au large."};
+	private static final String[] DINER = {"À la tienne !", "Ça sent bon, ici !", "La journée est finie !", "Comme d'habitude, s'il te plaît !"};
 	private static final String[] FETE = {"Vive la cité !", "On danse ?", "Quelle belle fête !", "Encore un feu d'artifice !", "À la tienne !"};
 	private static final String[] BAVARDAGES = {"Tu as vu ce toit ?", "Il paraît qu'on va agrandir.", "Quel temps !", "Haha !", "Et toi, ça va ?", "J'ai rêvé d'un dragon.", "On mange quoi ce soir ?",
 			"Il faudrait plus de fleurs.", "Tu viens d'où, toi ?", "J'aime bien cette place."};
@@ -434,6 +499,11 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			if (rand.nextInt(3) == 0)
 				dire(FETE[rand.nextInt(FETE.length)], 60);
 			commencer(Activite.PLACE, autour(cite.pos, 6, 13), 120 + rand.nextInt(160));
+			return;
+		}
+		Chantier taverne = ticksExisted >= sansTaverne && heure() > 9000 && heure() < 14500 ? Habitants.trouver(cite, Batiment.TAVERNE) : null;
+		if (taverne != null && world.isBlockLoaded(taverne.devant()) && rand.nextInt(100) < (h.caractere == Caractere.SOLITAIRE ? 25 : h.caractere == Caractere.BAVARD || h.caractere == Caractere.GOURMAND ? 90 : 65)) {
+			commencer(Activite.TAVERNE, Aventures.place((ServerWorld) world, taverne, false, rand), 700 + rand.nextInt(500));
 			return;
 		}
 		List<Chantier> ouverts = new ArrayList<>(), finis = new ArrayList<>();
@@ -623,7 +693,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
 		h.aMange = true;
 		h.humeur(h.caractere == Caractere.GOURMAND ? 4 : 2);
-		commencer(Activite.PLACE, null, 40);
+		boolean diner = h.soiree == Economie.jour(world) && heure() > 9000;
+		commencer(diner ? Activite.TAVERNE : Activite.PLACE, null, diner ? 500 + rand.nextInt(500) : 40);
 	}
 
 	// ---------------------------------------------------------------- avec le joueur
@@ -651,6 +722,9 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 				h.humeur(3);
 				dire("Oh, merci !", 50);
 				avaler(part);
+			} else if ((h.aventure != null || metier() == Metier.TAVERNIER) && Aventures.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {
+				getLookController().setLookPositionWithEntity(p, 30, 30);
+				dire(h.aventure == null ? "Il y a du monde, ce soir." : h.aventure.jours > 0 ? "Tu cherches quelqu'un pour ta guilde ?" : "Une mission pour nous ?", 60);
 			} else if (metier() == Metier.CARAVANIER && Caravane.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire("Qu'est-ce qu'on vend ?", 60);

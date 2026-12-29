@@ -351,6 +351,10 @@ public class VueScreen extends Screen {
 		switch (b) {
 			case COMPTOIR :
 				return "Choisir ce qu'on vend";
+			case TAVERNE :
+				return "Voir les voyageurs";
+			case GUILDE :
+				return "Équipes et missions";
 			default :
 				return null;
 		}
@@ -360,6 +364,10 @@ public class VueScreen extends Screen {
 		switch (b) {
 			case COMPTOIR :
 				CaravaneScreen.demander("ouvrir", 0);
+				break;
+			case TAVERNE :
+			case GUILDE :
+				AventuresScreen.demander("ouvrir", 0, b == Batiment.TAVERNE ? 0 : 1);
 				break;
 			default :
 		}

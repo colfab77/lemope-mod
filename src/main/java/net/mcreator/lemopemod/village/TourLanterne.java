@@ -46,7 +46,7 @@ final class TourLanterne {
 		if (tour == null)
 			return;
 		if (h == null) {
-			Metiers.souci(w, c, null, c.habitants.size() < lits ? "Un Veilleur est en route vers la Tour-lanterne." : "La Tour-lanterne attend un Veilleur : il lui faut un lit libre.", tour.devant());
+			Metiers.souci(w, c, null, Aventures.civils(c) < lits ? "Un Veilleur est en route vers la Tour-lanterne." : "La Tour-lanterne attend un Veilleur : il lui faut un lit libre.", tour.devant());
 			return;
 		}
 		long heure = w.getDayTime() % 24000;
