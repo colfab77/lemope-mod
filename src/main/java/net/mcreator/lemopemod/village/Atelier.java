@@ -328,7 +328,7 @@ public final class Atelier {
 	boolean prendre(ServerWorld w, Territoires.Cite c, Chantier ch, Habitant h, int[] commande) {
 		List<Chantier> ou = reserves(w, c, ch);
 		Produit p = Produit.values()[commande[0]];
-		if (possible(w, ou, p) < commande[1])
+		if (possible(w, ou, p) < commande[1] || stock(w, c, ou, p) >= voulu[p.ordinal()]) // l'autre Rat s'en est peut-etre charge entre-temps
 			return false;
 		Object[] b = besoins(w, ou, p);
 		for (int i = 0; i < b.length; i += 2) {

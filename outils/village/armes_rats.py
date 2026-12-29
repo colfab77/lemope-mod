@@ -94,7 +94,7 @@ def mousquet():
                     'ground': {'rotation': [0, 0, 90], 'translation': [0, 3, 0], 'scale': [0.6, 0.6, 0.6]}},
         'overrides': [{'predicate': {M + 'vise': 1}, 'model': M + 'armes/mousquet_rat_vise'}]})
     # en joue : le jeu rapproche l'objet comme un arc, on le recule d'autant
-    joue = {'rotation': [0, 0, 0], 'translation': [2.2, -0.6, -11], 'scale': [0.72, 0.72, 0.72]}
+    joue = {'rotation': [0, 0, 0], 'translation': [1.4, 2.6, -11], 'scale': [0.72, 0.72, 0.72]}
     ecrire('models/armes/mousquet_rat_vise.json', {'parent': M + 'item/mousquet_rat', 'display': {'firstperson_righthand': joue, 'firstperson_lefthand': joue}})
 
 
