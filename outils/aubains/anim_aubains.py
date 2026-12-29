@@ -48,7 +48,7 @@ def pas(amp, penche, saut):
 def mange(p, c):
     m = max(0, s(p, 0, 3))
     haut = 74 if c != 'masque' else 40
-    return {'bras_l': (haut + m * 5, 0, -30), 'avbras_l': (62 + m * 8, 0, -16), 'tete': (-9 + s(p, .1, 3) * 3, 6, 0), 'torse': (-3, 0, 0)}, (0, 0, 0)
+    return {'bras_r': (haut + m * 5, 0, 30), 'avbras_r': (62 + m * 8, 0, 16), 'tete': (-9 + s(p, .1, 3) * 3, -6, 0), 'torse': (-3, 0, 0)}, (0, 0, 0)
 
 
 def parle(p, c):
@@ -76,7 +76,7 @@ def garde(c, nom):
         b.pop('cuisse_l', None); b.pop('cuisse_r', None)
         b['bras_l'], b['avbras_l'] = (0, 0, 8), (6, 0, 0)
     elif nom == 'mange':
-        b.pop('bras_l'); b.pop('avbras_l')
+        b.pop('bras_r'); b.pop('avbras_r')
     elif nom == 'dort':
         b = {'bras_l': (6, 0, 6), 'bras_r': (6, 0, -6), 'avbras_l': (8, 0, 0), 'avbras_r': (8, 0, 0)}
     return b
@@ -97,8 +97,8 @@ def jeu(c, e):
                 os_.setdefault(o, {'rot': {}})['rot'][t] = tuple(u + w for u, w in zip(x, y))
             os_.setdefault('root', {'pos': {}})['pos'][t] = tuple(u * e for u in pos)
         a = anim(L, True, os_, ())
-        if nom == 'dort':
-            for o in PORTES[c]:
+        if nom in ('dort', 'mange'):                                       # il mange de la main droite, l'outil pose
+            for o in PORTES[c] if nom == 'dort' else ('arme',):
                 a['bones'].setdefault(o, {})['scale'] = {'0.00': {'vector': [.001, .001, .001]}}
         out[nom] = a
     return lisser(out)

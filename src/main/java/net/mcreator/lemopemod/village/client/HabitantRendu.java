@@ -54,9 +54,12 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 	/** La place de sa main droite dans la derniere image dessinee, pour y mettre son outil. */
 	private Matrix4f main;
 	private Matrix3f mainNormale;
+	private boolean tient;
 
 	@Override
 	public void renderRecursively(GeoBone os, MatrixStack ms, IVertexBuilder b, int lumiere, int overlay, float r, float v, float bl, float a) {
+		if (tient && os.getName().equals("arme"))
+			return; // son outil de tous les jours laisse la place a ce qu'il a en main
 		if (os.getName().equals("main_r")) {
 			ms.push();
 			ms.translate(-os.getPositionX() / 16, os.getPositionY() / 16, os.getPositionZ() / 16);
@@ -105,7 +108,7 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 
 	/** De combien le nom et la bulle montent, pour ne pas toucher les cornes. */
 	private static float monter(HabitantEntity e) {
-		return e.isSleeping() ? 0 : Math.max(0, e.apparence().corps.haut - e.getHeight());
+		return e.isSleeping() ? 0 : e.apparence().corps.haut - e.getHeight();
 	}
 
 	/** Le nom se lit seulement quand on vise l'habitant. */
@@ -125,6 +128,7 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 	@Override
 	public void render(HabitantEntity e, float yaw, float pt, MatrixStack ms, IRenderTypeBuffer buf, int lumiere) {
 		main = null;
+		tient = !e.getHeldItemMainhand().isEmpty();
 		super.render(e, yaw, pt, ms, buf, lumiere);
 		objet(e, ms, buf, lumiere);
 		String t = e.bulle();
