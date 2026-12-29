@@ -40,14 +40,12 @@ public class Habitant {
 	private static final String[] NOMS = {"Eyra", "Torvin", "Sigrun", "Halvar", "Ylva", "Orm", "Runa", "Bjarn", "Liv", "Frode", "Astrid", "Kettil", "Solveig", "Ivar", "Tove", "Hakon",
 			"Signe", "Rolf", "Inga", "Sten", "Dagny", "Egil", "Hilda", "Leif", "Gudrun", "Arne", "Siv", "Olaf", "Ragna", "Trygve", "Maren", "Vidar", "Linnea", "Asmund", "Frida",
 			"Torsten", "Edda", "Gunnar", "Alva", "Birger", "Nanna", "Sverre", "Thyra", "Eskil", "Jorunn", "Knut", "Vigdis", "Ulf"};
-	/** Nombre d'habits du modele provisoire. */
-	public static final int VISAGES = 6;
 
 	public int id;
 	public UUID corps = UUID.randomUUID();
 	public String nom = "";
 	public Caractere caractere = Caractere.CURIEUX;
-	/** Son peuple (pour les futurs modeles) et ses habits. */
+	/** Son peuple (vide : les Aubains) et le numero de son Apparence. */
 	public String peuple = "";
 	public int visage;
 	/** Le numero du chantier de sa maison (0 : aucune) et de son lit dedans. */
@@ -77,7 +75,7 @@ public class Habitant {
 		if (h.nom.isEmpty())
 			h.nom = "Habitant " + h.id;
 		h.caractere = Caractere.values()[r.nextInt(Caractere.values().length)];
-		h.visage = r.nextInt(VISAGES);
+		h.visage = Apparence.tirer(r, autres);
 		return h;
 	}
 

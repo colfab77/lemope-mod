@@ -4,11 +4,14 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 
+import net.minecraft.item.SpawnEggItem;
+import net.minecraft.item.Item;
 import net.minecraft.entity.ai.attributes.Attributes;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EntityClassification;
 
+import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 /** Les habitants de la cite du joueur. Leur corps n'est pas sauvegarde (voir Habitant). */
@@ -31,6 +34,8 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 	@Override
 	public void initElements() {
 		elements.entities.add(() -> habitant);
+		// un oeuf pour regarder les Aubains en creatif (voir HabitantEntity, « en vitrine »)
+		elements.items.add(() -> new SpawnEggItem(habitant, 0x2E5A3C, 0xE0A83C, new Item.Properties().group(Onglets.AVENTURE)).setRegistryName("habitant_spawn_egg"));
 	}
 
 	private static class Attributs {

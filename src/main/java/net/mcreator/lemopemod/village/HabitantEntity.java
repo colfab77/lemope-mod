@@ -1,6 +1,17 @@
 package net.mcreator.lemopemod.village;
 
+import software.bernie.geckolib3.core.manager.AnimationFactory;
+import software.bernie.geckolib3.core.manager.AnimationData;
+import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
+import software.bernie.geckolib3.core.controller.AnimationController;
+import software.bernie.geckolib3.core.builder.ILoopType.EDefaultLoopTypes;
+import software.bernie.geckolib3.core.builder.AnimationBuilder;
+import software.bernie.geckolib3.core.PlayState;
+import software.bernie.geckolib3.core.IAnimatable;
+
 import net.minecraft.world.server.ServerWorld;
+import net.minecraft.world.IServerWorld;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
@@ -20,11 +31,15 @@ import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.ai.goal.WaterAvoidingRandomWalkingGoal;
 import net.minecraft.entity.ai.goal.SwimGoal;
 import net.minecraft.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.CreatureEntity;
+import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.block.BedBlock;
 
 import net.mcreator.lemopemod.village.Habitant.Caractere;
@@ -36,11 +51,19 @@ import java.util.ArrayList;
 
 /**
  * Le corps d'un habitant. Toutes les demi-secondes, il choisit le plus urgent : fuir, dormir, manger, puis vivre sa vie.
- * Modele provisoire (BipedModel) en attendant ceux des Aubains.
+ * Son allure vient d'{@link Apparence}. En vitrine (oeuf du menu creatif) il n'a pas de cite : il se montre, change de geste au clic
+ * droit et de visage au clic droit accroupi, et n'est pas sauvegarde.
  */
-public class HabitantEntity extends CreatureEntity {
+public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	private static final DataParameter<Integer> VISAGE = EntityDataManager.createKey(HabitantEntity.class, DataSerializers.VARINT);
 	private static final DataParameter<String> BULLE = EntityDataManager.createKey(HabitantEntity.class, DataSerializers.STRING);
+	private static final DataParameter<Byte> GESTE = EntityDataManager.createKey(HabitantEntity.class, DataSerializers.BYTE);
+	/** Les gestes montres au client, en plus de ce qui se voit deja (marcher, dormir). */
+	public static final byte AUCUN = 0, COURT = 1, TRAVAILLE = 2, MACHE = 3, PARLE = 4;
+	private final AnimationFactory factory = new AnimationFactory(this);
+	/** Sans valeur de depart : registerGoals est appele avant les champs. */
+	private boolean vitrine;
+	private int finGeste;
 
 	private Territoires.Cite cite;
 	private Habitant h;
@@ -72,10 +95,16 @@ public class HabitantEntity extends CreatureEntity {
 		super.registerData();
 		dataManager.register(VISAGE, 0);
 		dataManager.register(BULLE, "");
+		dataManager.register(GESTE, AUCUN);
 	}
 
-	public int visage() {
-		return Math.floorMod(dataManager.get(VISAGE), Habitant.VISAGES);
+	public Apparence apparence() {
+		return Apparence.de(dataManager.get(VISAGE));
+	}
+
+	private void geste(byte g) {
+		if (dataManager.get(GESTE) != g)
+			dataManager.set(GESTE, g);
 	}
 
 	public String bulle() {
@@ -94,6 +123,12 @@ public class HabitantEntity extends CreatureEntity {
 	protected void registerGoals() {
 		goalSelector.addGoal(0, new SwimGoal(this));
 		goalSelector.addGoal(1, new OpenDoorGoal(this, true));
+		goalSelector.addGoal(5, new WaterAvoidingRandomWalkingGoal(this, 0.42) {
+			@Override
+			public boolean shouldExecute() {
+				return vitrine && dataManager.get(GESTE) == AUCUN && super.shouldExecute();
+			}
+		});
 	}
 
 	@Override
@@ -109,7 +144,9 @@ public class HabitantEntity extends CreatureEntity {
 		if (world.isRemote || !isAlive())
 			return;
 		if (h == null) { // un corps sans personne (commande /summon)
-			if (ticksExisted > 20)
+			if (vitrine)
+				poser();
+			else if (ticksExisted > 20)
 				remove();
 			return;
 		}
@@ -129,8 +166,77 @@ public class HabitantEntity extends CreatureEntity {
 			macher();
 		else if (ticksExisted % 10 == getEntityId() % 10)
 			decider();
+		geste(h.activite == Activite.FUIT ? COURT : finRepas > 0 ? MACHE : h.activite == Activite.CHANTIER && h.caractere == Caractere.BATISSEUR && but == null ? TRAVAILLE : AUCUN);
 		if (ami != null && ami.isAlive() && h.activite == Activite.BAVARDE && getDistanceSq(ami) < 12)
 			getLookController().setLookPositionWithEntity(ami, 20, 20);
+	}
+
+	// ---------------------------------------------------------------- en vitrine
+
+	/** La fin du geste et de la bulle. */
+	private void poser() {
+		if (finGeste > 0 && ticksExisted >= finGeste) {
+			finGeste = 0;
+			geste(AUCUN);
+			dataManager.set(BULLE, "");
+		}
+	}
+
+	/** Un oeuf : personne de la cite, seulement un modele a regarder. */
+	@Override
+	public ILivingEntityData onInitialSpawn(IServerWorld w, DifficultyInstance difficulte, SpawnReason raison, ILivingEntityData data, CompoundNBT tag) {
+		if (h == null && raison == SpawnReason.SPAWN_EGG) {
+			vitrine = true;
+			dataManager.set(VISAGE, rand.nextInt(Apparence.nombre()));
+		}
+		return super.onInitialSpawn(w, difficulte, raison, data, tag);
+	}
+
+	/** Pour /summon : {Vitrine:1b,Visage:3}. */
+	@Override
+	public void readAdditional(CompoundNBT t) {
+		super.readAdditional(t);
+		if (t.getBoolean("Vitrine")) {
+			vitrine = true;
+			dataManager.set(VISAGE, t.getInt("Visage"));
+			if (t.contains("Geste")) {
+				geste(t.getByte("Geste"));
+				finGeste = Integer.MAX_VALUE;
+			}
+		}
+	}
+
+	private void montrer(PlayerEntity p) {
+		if (p.isSneaking()) {
+			dataManager.set(VISAGE, apparence().ordinal() + 1);
+			dataManager.set(BULLE, apparence().titre);
+		} else {
+			byte g = dataManager.get(GESTE);
+			geste(g == PARLE ? MACHE : g == MACHE ? TRAVAILLE : PARLE);
+			dataManager.set(BULLE, apparence().titre);
+		}
+		getNavigator().clearPath();
+		getLookController().setLookPositionWithEntity(p, 30, 30);
+		finGeste = ticksExisted + 100;
+	}
+
+	// ---------------------------------------------------------------- les animations
+
+	private PlayState animer(AnimationEvent<HabitantEntity> event) {
+		byte g = dataManager.get(GESTE);
+		String a = isSleeping() ? "dort" : event.isMoving() ? g == COURT ? "course" : "marche" : g == MACHE ? "mange" : g == TRAVAILLE ? "travaille" : g == PARLE || !bulle().isEmpty() ? "parle" : "repos";
+		event.getController().setAnimation(new AnimationBuilder().addAnimation(a, EDefaultLoopTypes.LOOP));
+		return PlayState.CONTINUE;
+	}
+
+	@Override
+	public void registerControllers(AnimationData data) {
+		data.addAnimationController(new AnimationController<>(this, "mouvement", 5, this::animer));
+	}
+
+	@Override
+	public AnimationFactory getFactory() {
+		return factory;
 	}
 
 	private long heure() {
@@ -414,6 +520,8 @@ public class HabitantEntity extends CreatureEntity {
 	public ActionResultType func_230254_b_(PlayerEntity p, Hand main) {
 		if (main != Hand.MAIN_HAND)
 			return ActionResultType.PASS;
+		if (!world.isRemote && h == null && vitrine)
+			montrer(p);
 		if (!world.isRemote && h != null) {
 			ItemStack s = p.getHeldItem(main);
 			if (isSleeping())

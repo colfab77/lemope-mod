@@ -1,0 +1,34 @@
+{
+  "titre": "Les Aubains",
+  "couleur": "#2E5A3C",
+  "icone": "hotel_de_ville",
+  "categorie": "peuples",
+  "lieu": "ta cité, dès qu'un lit les attend",
+  "pages": [
+    {
+      "titre": "Les Aubains",
+      "texte": [
+        "Offre-leur un lit et ils restent.",
+        "Garde les rues : ils fuient les monstres."
+      ],
+      "mob": "habitant",
+      "index": true
+    },
+    {
+      "titre": "Trois lignées",
+      "texte": [
+        "§lCornus§r : un masque d'os et des bois sur la tête.",
+        "§lMasqués§r : petits, voûtés, la maison sur le dos.",
+        "§lFêlés§r : brisés, puis recollés à l'or.",
+        "Leur terre de naissance les marque : forêt, neige, désert, spores ou cendre."
+      ]
+    },
+    {
+      "titre": "Clans et métiers",
+      "texte": [
+        "Certains ont grandi chez les corbeaux, les sirènes, les tortues ou à Arkhangrad.",
+        "D'autres portent leur métier sur eux : construction, champs, mine, élevage."
+      ]
+    }
+  ]
+}
