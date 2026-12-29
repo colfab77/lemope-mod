@@ -19,6 +19,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.block.Blocks;
 
 import net.mcreator.lemopemod.village.VillageReseau;
+import net.mcreator.lemopemod.village.Modele;
+import net.mcreator.lemopemod.village.Metier;
 import net.mcreator.lemopemod.village.Habitants;
 import net.mcreator.lemopemod.village.Habitant;
 import net.mcreator.lemopemod.village.Chantiers;
