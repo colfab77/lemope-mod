@@ -64,6 +64,7 @@ public final class MiniCarte {
 		int rayon;
 		String nom, dim;
 		final List<Chantier> batiments = new ArrayList<>();
+		final List<BlockPos> habitants = new ArrayList<>();
 	}
 
 	private MiniCarte() {
@@ -85,6 +86,9 @@ public final class MiniCarte {
 			if (ch != null)
 				c.batiments.add(ch);
 		}
+		ListNBT g = t.getList("habitants", 10);
+		for (int i = 0; i < g.size(); i++)
+			c.habitants.add(BlockPos.fromLong(g.getCompound(i).getLong("pos")));
 		cite = c;
 	}
 
@@ -148,6 +152,11 @@ public final class MiniCarte {
 				if (!b.fini)
 					LemopeUI.smallCentered(ms, font, 100 * b.etape / Math.max(1, b.total()) + " %", mx, my + 6, Theme.OR_CLAIR);
 			}
+		}
+		for (BlockPos p : c.habitants) {
+			int hx = (int) Math.round(ox + (p.getX() + 0.5) * k), hy = (int) Math.round(oy + (p.getZ() + 0.5) * k);
+			coupe(ms, x, y, l, h, hx - 2, hy - 2, hx + 2, hy + 2, 0xFF203018);
+			coupe(ms, x, y, l, h, hx - 1, hy - 1, hx + 1, hy + 1, 0xFF9CFF8C);
 		}
 		// l'hotel de ville : un losange dore, colle au bord quand il est hors du cadre
 		float hx = (float) MathHelper.clamp(ox + (c.pos.getX() + 0.5) * k, x + 3, x + l - 3), hy = (float) MathHelper.clamp(oy + (c.pos.getZ() + 0.5) * k, y + 3, y + h - 3);

@@ -70,7 +70,7 @@ final class Fantome {
 	}
 
 	private void preparer(Chantier c, boolean bon) {
-		String k = c.bat.id + c.plan + c.tour + c.murs + c.toits + bon;
+		String k = c.bat.id + c.niveau + "/" + c.plan + c.tour + c.murs + c.toits + bon;
 		if (!k.equals(cle) || tampon == null) {
 			construire(c, bon);
 			cle = k;
@@ -112,6 +112,7 @@ final class Fantome {
 		// le plan, pose a l'origine
 		Chantier ici = new Chantier(c.bat, BlockPos.ZERO, c.tour);
 		ici.perso = c.perso;
+		ici.niveau = c.niveau;
 		ici.ptx = c.ptx;
 		ici.ptz = c.ptz;
 		ici.murs = c.murs;

@@ -1,0 +1,43 @@
+package net.mcreator.lemopemod.village;
+
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+
+import net.minecraft.entity.ai.attributes.Attributes;
+import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EntityClassification;
+
+import net.mcreator.lemopemod.Lemopemodv2ModElements;
+
+/** Les habitants de la cite du joueur. Leur corps n'est pas sauvegarde (voir Habitant). */
+@Lemopemodv2ModElements.ModElement.Tag
+public class VillageModule extends Lemopemodv2ModElements.ModElement {
+	public static final EntityType<HabitantEntity> habitant = type();
+
+	private static EntityType<HabitantEntity> type() {
+		EntityType<HabitantEntity> t = EntityType.Builder.<HabitantEntity>create(HabitantEntity::new, EntityClassification.MISC).setTrackingRange(96).setUpdateInterval(3)
+				.setShouldReceiveVelocityUpdates(true).disableSerialization().size(0.6F, 1.8F).build("habitant");
+		t.setRegistryName("habitant");
+		return t;
+	}
+
+	public VillageModule(Lemopemodv2ModElements instance) {
+		super(instance, 9760);
+		FMLJavaModLoadingContext.get().getModEventBus().register(new Attributs());
+	}
+
+	@Override
+	public void initElements() {
+		elements.entities.add(() -> habitant);
+	}
+
+	private static class Attributs {
+		@SubscribeEvent
+		public void attributs(EntityAttributeCreationEvent event) {
+			event.put(habitant, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.5).createMutableAttribute(Attributes.MAX_HEALTH, 20)
+					.createMutableAttribute(Attributes.FOLLOW_RANGE, 64).create());
+		}
+	}
+}

@@ -27,6 +27,7 @@ import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.SoundType;
@@ -88,6 +89,9 @@ public final class Chantiers {
 				poser(p, w, c, t);
 				break;
 			case VillageReseau.RETIRER :
+				for (Chantier ch : c.chantiers)
+					if (ch.id == t.getInt("id"))
+						rendreGarde(w, ch);
 				if (c.chantiers.removeIf(ch -> ch.id == t.getInt("id")))
 					dire(p, TextFormatting.YELLOW + "Retiré du plan. Les blocs déjà posés restent en place.");
 				break;
@@ -98,6 +102,11 @@ public final class Chantiers {
 						ch.averti = false;
 						ch.etape = ch.colonnes(); // les blocs deja en place sont sautes
 					}
+				break;
+			case VillageReseau.AMELIORER :
+				for (Chantier ch : c.chantiers)
+					if (ch.id == t.getInt("id"))
+						ameliorer(p, w, c, ch);
 				break;
 			case VillageReseau.DEPOSER :
 				deposer(p, c);
@@ -152,10 +161,84 @@ public final class Chantiers {
 		ch.id = id;
 		ch.etape = 0;
 		ch.fini = false;
+		ch.niveau = 1;
+		ch.agrandit = false;
+		ch.garde.clear();
 		ch.surface = surface(w, ch);
 		c.chantiers.add(ch);
 		w.playSound(null, ch.devant(), SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.4F, 1.4F);
 		dire(p, TextFormatting.GOLD + ch.titre() + TextFormatting.YELLOW + " : le chantier est ouvert.");
+	}
+
+	private static void ameliorer(ServerPlayerEntity p, ServerWorld w, Territoires.Cite c, Chantier ch) {
+		int n = ch.niveau + 1;
+		if (!ch.fini || ch.bat == Batiment.PERSO || n > Batiment.NIVEAUX)
+			return;
+		String r = n > c.niveau ? "Le niveau " + n + " se débloque à l'âge « " + Territoires.AGES[n - 1] + " »." : !Terrain.charge(w, ch) ? "Trop loin de toi : approche-toi à pied."
+				: Modele.agrandir(ch.bat, n) == null ? "Ce plan n'existe pas." : null;
+		if (r != null) {
+			dire(p, TextFormatting.RED + r);
+			return;
+		}
+		ch.niveau = n;
+		ch.agrandit = true;
+		ch.fini = false;
+		ch.averti = false;
+		ch.etape = ch.colonnes(); // le terrain est deja pret
+		w.playSound(null, ch.devant(), SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.4F, 1.4F);
+		dire(p, TextFormatting.GOLD + ch.titre() + TextFormatting.YELLOW + " : le chantier du niveau " + n + " est ouvert. Tes affaires rangées dedans sont gardées.");
+	}
+
+	/** Enleve un bloc en gardant ce qui en tombe (contenu des coffres, bloc pose par le joueur) pour le batiment agrandi. */
+	private static void mettreDeCote(ServerWorld w, Chantier ch, BlockPos p, BlockState la, boolean duPlan) {
+		w.destroyBlock(p, true);
+		boolean lui = duPlan; // le bloc du plan lui-meme ressert deja au chantier
+		for (ItemEntity e : w.getEntitiesWithinAABB(ItemEntity.class, new AxisAlignedBB(p).grow(1.5), i -> i.isAlive() && i.ticksExisted == 0)) {
+			ItemStack s = e.getItem().copy();
+			e.remove();
+			if (lui && s.getItem() == la.getBlock().asItem() && !s.hasTag()) {
+				s.shrink(1);
+				lui = false;
+			}
+			for (ItemStack g : ch.garde)
+				if (!s.isEmpty() && ItemHandlerHelper.canItemStacksStack(g, s) && g.getCount() < g.getMaxStackSize()) {
+					int n = Math.min(s.getCount(), g.getMaxStackSize() - g.getCount());
+					g.grow(n);
+					s.shrink(n);
+				}
+			if (!s.isEmpty())
+				ch.garde.add(s);
+		}
+	}
+
+	/** Remet les affaires du joueur dans les coffres du batiment, et le reste devant la porte (sans jamais disparaitre). */
+	private static void ranger(ServerWorld w, Chantier ch) {
+		java.util.List<net.minecraft.tileentity.TileEntity> l = ch.garde.isEmpty() ? java.util.Collections.emptyList() : Habitants.coffres(w, ch);
+		for (int i = 0; i < ch.garde.size(); i++) {
+			ItemStack s = ch.garde.get(i);
+			for (net.minecraft.tileentity.TileEntity t : l)
+				if (!s.isEmpty()) {
+					s = ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s, false);
+					t.markDirty();
+				}
+			ch.garde.set(i, s);
+		}
+		ch.garde.removeIf(ItemStack::isEmpty);
+		rendreGarde(w, ch);
+	}
+
+	/** Pose devant la porte ce qui etait garde. */
+	public static void rendreGarde(ServerWorld w, Chantier ch) {
+		rendreGarde(w, ch, ch.devant());
+	}
+
+	public static void rendreGarde(ServerWorld w, Chantier ch, BlockPos d) {
+		for (ItemStack s : ch.garde) {
+			ItemEntity e = new ItemEntity(w, d.getX() + 0.5, Terrain.sol(w, d.getX(), d.getZ()) + 1.2, d.getZ() + 0.5, s);
+			e.setNoDespawn();
+			w.addEntity(e);
+		}
+		ch.garde.clear();
 	}
 
 	/** Enregistre une construction du joueur comme plan. */
@@ -352,6 +435,26 @@ public final class Chantiers {
 		for (Chantier ch : c.chantiers)
 			l.add(ch.ecrire());
 		t.put("chantiers", l);
+		ListNBT g = new ListNBT();
+		for (Habitant h : c.habitants) {
+			CompoundNBT x = new CompoundNBT();
+			x.putInt("id", h.id);
+			x.putString("nom", h.nom);
+			x.putByte("car", (byte) h.caractere.ordinal());
+			x.putByte("act", (byte) h.activite.ordinal());
+			x.putByte("faim", (byte) h.faim);
+			x.putByte("moral", (byte) h.moral);
+			x.putBoolean("lit", h.maison != 0);
+			x.putLong("pos", h.pos.toLong());
+			g.add(x);
+		}
+		t.put("habitants", g);
+		int lits = 0;
+		ServerWorld w = monde(net.minecraftforge.fml.server.ServerLifecycleHooks.getCurrentServer(), c.dim);
+		if (w != null)
+			lits = Habitants.lits(w, c).size();
+		t.putInt("lits", lits);
+		t.putBoolean("mairie", Habitants.trouver(c, Batiment.HOTEL_DE_VILLE) != null);
 		return t;
 	}
 
@@ -379,21 +482,24 @@ public final class Chantiers {
 		for (Territoires.Cite c : Territoires.cites(s)) {
 			if (c.chantiers.isEmpty())
 				continue;
-			boolean builder = false, ouvert = false;
+			boolean ouvert = false;
+			int builder = 0;
 			for (Chantier ch : c.chantiers) {
-				builder |= ch.fini && ch.bat == Batiment.BUILDER;
+				if (ch.sert() && ch.bat == Batiment.BUILDER)
+					builder = Math.max(builder, ch.niveauUtile());
 				ouvert |= !ch.fini;
 			}
-			if (!ouvert || !builder && tic % 2 != 0)
+			if (!ouvert || builder == 0 && tic % 2 != 0)
 				continue;
 			ServerWorld w = monde(s, c.dim);
 			if (w == null)
 				continue;
-			for (Chantier ch : c.chantiers)
-				if (!ch.fini && Terrain.charge(w, ch) && avancer(w, c, ch)) {
-					Territoires.garder(s);
-					break;
-				}
+			for (int pas = 0; pas < Math.max(1, builder); pas++)
+				for (Chantier ch : c.chantiers)
+					if (!ch.fini && Terrain.charge(w, ch) && avancer(w, c, ch)) {
+						Territoires.garder(s);
+						break;
+					}
 		}
 		if (tic % 10 == 0 && !VUES.isEmpty())
 			VUES.removeIf(id -> {
@@ -406,7 +512,7 @@ public final class Chantiers {
 			});
 	}
 
-	private static ServerWorld monde(MinecraftServer s, String dim) {
+	static ServerWorld monde(MinecraftServer s, String dim) {
 		for (ServerWorld w : s.getWorlds())
 			if (w.getDimensionKey().getLocation().toString().equals(dim))
 				return w;
@@ -424,10 +530,15 @@ public final class Chantiers {
 				colonne(w, c, ch, m, ch.etape++);
 			return true;
 		}
+		int demolis = 0;
 		for (int saut = 0; saut < 300 && ch.etape - colonnes < m.blocs.size(); saut++) {
 			Modele.Bloc b = m.blocs.get(ch.etape - colonnes);
 			BlockPos p = ch.monde(m, b.p);
 			BlockState voulu = ch.etat(b.etat), la = w.getBlockState(p);
+			if (ch.agrandit && b.etat.getBlock() == Blocks.GRASS_BLOCK)
+				voulu = surface(ch);
+			else if (ch.agrandit && ch.bat.pilotis() && voulu.getMaterial() == Material.AIR && (dansLEau(w, p.north()) || dansLEau(w, p.south()) || dansLEau(w, p.east()) || dansLEau(w, p.west())))
+				voulu = Blocks.WATER.getDefaultState(); // un pilotis enleve : l'eau revient
 			if (b.etat.getBlock() instanceof HotelDeVilleBlock) {
 				// le bloc de la cite ne se remplace jamais : on le tourne seulement vers la facade
 				if (la.getBlock() == voulu.getBlock() && la != voulu)
@@ -435,6 +546,8 @@ public final class Chantiers {
 				ch.etape++;
 				continue;
 			}
+			if (ch.agrandit && la.getBlock() == voulu.getBlock() && la != voulu)
+				w.setBlockState(p, voulu, SANS_VOISINS); // le meme bloc, tourne autrement
 			if (la.getBlock() == voulu.getBlock() || p.equals(c.pos) || la.getBlockHardness(w, p) < 0) {
 				ch.etape++;
 				continue;
@@ -457,12 +570,21 @@ public final class Chantiers {
 			}
 			for (int f = 0; f < b.cout.length; f++)
 				c.stock[f] -= b.cout[f];
+			if (ch.agrandit && la.getMaterial() != Material.AIR) {
+				boolean duPlan = b.ancien != null && la.getBlock() == Bois.changer(b.ancien.getDefaultState(), ch.murs, ch.toits).getBlock();
+				if (la.hasTileEntity() || !duPlan && b.p.getY() > ch.sol() && !la.getMaterial().isLiquid() && !la.getMaterial().isReplaceable()) {
+					mettreDeCote(w, ch, p, la, duPlan);
+					la = Blocks.AIR.getDefaultState();
+				}
+			}
 			mettre(w, ch, p, voulu, la);
 			if (ch.bat.pilotis() && b.p.getY() == 0 && b.etat.isIn(BlockTags.LOGS))
 				for (BlockPos q = p.down(); q.getY() > p.getY() - REMBLAI && !w.getBlockState(q).getMaterial().blocksMovement(); q = q.down())
 					w.setBlockState(q, voulu, SANS_VOISINS); // les pilotis descendent jusqu'au fond
 			ch.etape++;
 			ch.averti = false;
+			if (ch.agrandit && voulu.getMaterial() == Material.AIR && ++demolis < 4)
+				continue; // demonter va plus vite que construire
 			return true;
 		}
 		if (ch.etape - colonnes >= m.blocs.size())
@@ -498,7 +620,11 @@ public final class Chantiers {
 	}
 
 	private static void finir(ServerWorld w, Territoires.Cite c, Chantier ch, Modele m) {
+		boolean agrandi = ch.agrandit;
 		ch.fini = true;
+		ch.agrandit = false;
+		if (agrandi)
+			ranger(w, ch);
 		BlockPos d = ch.devant();
 		w.playSound(null, d, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.BLOCKS, 0.8F, 1.1F);
 		double x = ch.coin.getX() + ch.largeur() / 2.0, z = ch.coin.getZ() + ch.profondeur() / 2.0;
@@ -506,7 +632,7 @@ public final class Chantiers {
 		ServerPlayerEntity p = w.getServer().getPlayerList().getPlayerByUUID(c.proprietaire);
 		if (p != null) {
 			dire(p, TextFormatting.GOLD + "✦ " + ch.titre() + " : terminé !");
-			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + "✦ " + ch.titre() + TextFormatting.YELLOW + " : le bâtiment est terminé !"), p.getUniqueID());
+			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + "✦ " + ch.titre() + TextFormatting.YELLOW + (agrandi ? " : le niveau " + ch.niveau + " est terminé !" : " : le bâtiment est terminé !")), p.getUniqueID());
 		}
 	}
 
@@ -531,8 +657,7 @@ public final class Chantiers {
 		}
 		if (ch.bat.pilotis())
 			return;
-		Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(ch.surface));
-		BlockState dessus = (b == null || b == Blocks.AIR ? Blocks.GRASS_BLOCK : b).getDefaultState();
+		BlockState dessus = surface(ch);
 		BlockState dessous = dessus.getMaterial() == Material.ROCK ? dessus : Blocks.DIRT.getDefaultState();
 		int fond = y0 - 1;
 		while (fond > 1 && fond > y0 - REMBLAI && !porte(w, new BlockPos(x, fond, z)))
@@ -550,6 +675,50 @@ public final class Chantiers {
 			w.spawnParticle(new BlockParticleData(ParticleTypes.BLOCK, dessus), x + 0.5, y0 + 1.1, z + 0.5, 8, 0.6, 0.2, 0.6, 0);
 		if (n % 9 == 0)
 			w.playSound(null, p, dessus.getSoundType().getBreakSound(), SoundCategory.BLOCKS, 0.7F, 0.8F);
+	}
+
+	private static BlockState surface(Chantier ch) {
+		Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(ch.surface));
+		return (b == null || b == Blocks.AIR ? Blocks.GRASS_BLOCK : b).getDefaultState();
+	}
+
+	private static boolean dansLEau(ServerWorld w, BlockPos p) {
+		return w.getBlockState(p).getBlock() == Blocks.WATER;
+	}
+
+	/** Finit tout de suite et sans rien payer tous les chantiers de la cite (commande /guilde batir et essais). Rend leur nombre. */
+	public static int toutFinir(ServerWorld w, Territoires.Cite c) {
+		int n = 0;
+		int[] stock = c.stock.clone();
+		Map<String, Integer> reserve = new HashMap<>(c.reserve);
+		for (Chantier ch : new java.util.ArrayList<>(c.chantiers)) {
+			if (ch.fini || ch.modele() == null || !Terrain.charge(w, ch))
+				continue;
+			java.util.Arrays.fill(c.stock, 1 << 24);
+			ch.resteSpecial().forEach((i, k) -> c.reserve.merge(cle(i), k, Integer::sum));
+			for (int i = 0; i < 40000 && !ch.fini && avancer(w, c, ch); i++)
+				;
+			n += ch.fini ? 1 : 0;
+		}
+		System.arraycopy(stock, 0, c.stock, 0, stock.length);
+		c.reserve.clear();
+		c.reserve.putAll(reserve);
+		Territoires.garder(w.getServer());
+		return n;
+	}
+
+	/** Pour les essais : combien de blocs du batiment fini ne sont pas ceux du plan, et les premiers. */
+	public static String differences(ServerWorld w, Chantier ch) {
+		int n = 0;
+		StringBuilder s = new StringBuilder();
+		Modele m = ch.modele();
+		for (Modele.Bloc b : m.blocs) {
+			BlockPos p = ch.monde(m, b.p);
+			if (w.getBlockState(p).getBlock() != ch.etat(b.etat).getBlock() && n++ < 4)
+				s.append(" ").append(b.p.getX()).append(",").append(b.p.getY()).append(",").append(b.p.getZ()).append(" ").append(ch.etat(b.etat).getBlock().getRegistryName()).append("/")
+						.append(w.getBlockState(p).getBlock().getRegistryName());
+		}
+		return n + s.toString();
 	}
 
 	private static boolean porte(ServerWorld w, BlockPos p) {

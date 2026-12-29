@@ -1,0 +1,507 @@
+package net.mcreator.lemopemod.village;
+
+import net.minecraft.world.server.ServerWorld;
+import net.minecraft.world.World;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.SoundEvents;
+import net.minecraft.util.Hand;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.pathfinding.PathNavigator;
+import net.minecraft.pathfinding.GroundPathNavigator;
+import net.minecraft.particles.ParticleTypes;
+import net.minecraft.particles.ItemParticleData;
+import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.network.datasync.DataSerializers;
+import net.minecraft.network.datasync.DataParameter;
+import net.minecraft.item.ItemStack;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.ai.goal.SwimGoal;
+import net.minecraft.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.CreatureEntity;
+import net.minecraft.block.BedBlock;
+
+import net.mcreator.lemopemod.village.Habitant.Caractere;
+import net.mcreator.lemopemod.village.Habitant.Activite;
+import net.mcreator.lemopemod.guilde.Territoires;
+
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ * Le corps d'un habitant. Toutes les demi-secondes, il choisit le plus urgent : fuir, dormir, manger, puis vivre sa vie.
+ * Modele provisoire (BipedModel) en attendant ceux des Aubains.
+ */
+public class HabitantEntity extends CreatureEntity {
+	private static final DataParameter<Integer> VISAGE = EntityDataManager.createKey(HabitantEntity.class, DataSerializers.VARINT);
+	private static final DataParameter<String> BULLE = EntityDataManager.createKey(HabitantEntity.class, DataSerializers.STRING);
+
+	private Territoires.Cite cite;
+	private Habitant h;
+	/** Ou il va (null : il reste la), et jusqu'a quand dure ce qu'il fait. */
+	private BlockPos but;
+	private int fin, finBulle, finRepas, sansRepas;
+	private HabitantEntity ami;
+	/** Pour ne jamais rester coince : la distance au dernier controle, et le nombre de controles sans avancer. */
+	private double avant = Double.MAX_VALUE;
+	private int bloque;
+
+	public HabitantEntity(EntityType<? extends HabitantEntity> type, World world) {
+		super(type, world);
+		this.experienceValue = 0;
+		this.stepHeight = 1.0F;
+		enablePersistence();
+	}
+
+	void adopter(Territoires.Cite c, Habitant h) {
+		this.cite = c;
+		this.h = h;
+		setCustomName(new StringTextComponent(h.nom));
+		dataManager.set(VISAGE, h.visage);
+		setHealth(h.vie);
+	}
+
+	@Override
+	protected void registerData() {
+		super.registerData();
+		dataManager.register(VISAGE, 0);
+		dataManager.register(BULLE, "");
+	}
+
+	public int visage() {
+		return Math.floorMod(dataManager.get(VISAGE), Habitant.VISAGES);
+	}
+
+	public String bulle() {
+		return dataManager.get(BULLE);
+	}
+
+	@Override
+	protected PathNavigator createNavigator(World w) {
+		GroundPathNavigator n = new GroundPathNavigator(this, w);
+		n.setBreakDoors(true); // ouvre les portes, avec OpenDoorGoal
+		n.setCanSwim(true);
+		return n;
+	}
+
+	@Override
+	protected void registerGoals() {
+		goalSelector.addGoal(0, new SwimGoal(this));
+		goalSelector.addGoal(1, new OpenDoorGoal(this, true));
+	}
+
+	@Override
+	protected boolean isMovementBlocked() {
+		return super.isMovementBlocked() || isSleeping();
+	}
+
+	// ---------------------------------------------------------------- la vie
+
+	@Override
+	public void livingTick() {
+		super.livingTick();
+		if (world.isRemote || !isAlive())
+			return;
+		if (h == null) { // un corps sans personne (commande /summon)
+			if (ticksExisted > 20)
+				remove();
+			return;
+		}
+		if (ticksExisted % 20 == 0 && (Territoires.citeDe(world.getServer(), cite.proprietaire) != cite || !cite.habitants.contains(h))) {
+			remove(); // l'hotel de ville n'est plus la
+			return;
+		}
+		h.pos = getPosition();
+		h.vie = getHealth();
+		if (finBulle > 0 && ticksExisted >= finBulle) {
+			finBulle = 0;
+			dataManager.set(BULLE, "");
+		}
+		if (ticksExisted % 100 == 0 && h.faim > 20)
+			heal(1);
+		if (finRepas > 0)
+			macher();
+		else if (ticksExisted % 10 == getEntityId() % 10)
+			decider();
+		if (ami != null && ami.isAlive() && h.activite == Activite.BAVARDE && getDistanceSq(ami) < 12)
+			getLookController().setLookPositionWithEntity(ami, 20, 20);
+	}
+
+	private long heure() {
+		return world.getDayTime() % 24000;
+	}
+
+	/** Chacun a ses heures. */
+	private boolean nuit() {
+		long t = heure(), coucher = h.caractere == Caractere.COUCHE_TARD ? 15000 : 12800 + h.id % 5 * 150, lever = h.caractere == Caractere.LEVE_TOT ? 22300 : 23300 + h.id % 5 * 120;
+		return t >= coucher && t < lever;
+	}
+
+	private void decider() {
+		LivingEntity danger = danger();
+		if (danger != null) {
+			if (isSleeping())
+				wakeUp();
+			if (h.activite != Activite.FUIT) {
+				BlockPos abri = Habitants.lit(cite, h);
+				commencer(Activite.FUIT, abri != null && abri.distanceSq(danger.getPosition()) > 36 ? abri : cite.pos, 200);
+				dire("Au secours !", 60);
+			}
+			marcher(0.75);
+			return;
+		}
+		if (h.activite == Activite.FUIT && ticksExisted < fin) {
+			marcher(0.75);
+			return;
+		}
+		BlockPos lit = Habitants.lit(cite, h);
+		boolean nuit = nuit();
+		if (isSleeping()) {
+			h.activite = Activite.DORT;
+			if (!nuit || lit == null) {
+				wakeUp();
+				h.aDormi = true;
+				commencer(Activite.MAISON, null, 60 + rand.nextInt(100));
+				if (rand.nextInt(3) == 0)
+					dire("Bien dormi !", 50);
+			}
+			return;
+		}
+		if (h.activite == Activite.ARRIVE) {
+			if (but == null)
+				commencer(Activite.ARRIVE, cite.pos, 2400);
+			if (marcher(0.5) || nuit || ticksExisted >= fin) {
+				dire("Quelle belle cité !", 80);
+				commencer(Activite.PLACE, null, 120);
+			}
+			return;
+		}
+		// la faim passe avant le sommeil seulement quand elle est forte
+		boolean faim = h.faim < 25 || !nuit && h.faim < (h.caractere == Caractere.GOURMAND ? 75 : 60);
+		if (faim && h.activite != Activite.REPAS && ticksExisted >= sansRepas) {
+			BlockPos c = Habitants.repas((ServerWorld) world, cite, h);
+			if (c != null)
+				commencer(Activite.REPAS, c, 2400);
+			else {
+				sansRepas = ticksExisted + 400;
+				if (h.faim < 40) {
+					commencer(Activite.FAIM, null, 80);
+					dire("J'ai faim, et il n'y a rien à manger...", 80);
+				}
+			}
+		}
+		if (h.activite == Activite.REPAS) {
+			if (marcher(0.5))
+				manger();
+			else if (ticksExisted >= fin)
+				commencer(Activite.PLACE, null, 40);
+			return;
+		}
+		if (nuit) {
+			if (lit == null) {
+				if (h.activite != Activite.VEILLE)
+					commencer(Activite.VEILLE, cite.pos, 0);
+				marcher(0.45);
+				return;
+			}
+			if (h.activite != Activite.RENTRE)
+				commencer(Activite.RENTRE, lit, 0);
+			marcher(0.5);
+			if (getDistanceSq(lit.getX() + 0.5, lit.getY(), lit.getZ() + 0.5) < 6.3 && world.getBlockState(lit).getBlock() instanceof BedBlock) {
+				getNavigator().clearPath();
+				startSleeping(lit);
+				h.activite = Activite.DORT;
+			}
+			return;
+		}
+		boolean arrive = marcher(0.42);
+		if (h.activite == Activite.BAVARDE && ami != null && (!ami.isAlive() || ami.isSleeping()))
+			fin = 0;
+		if (h.activite == Activite.BAVARDE && arrive && rand.nextInt(6) == 0)
+			dire(BAVARDAGES[rand.nextInt(BAVARDAGES.length)], 50);
+		if (ticksExisted >= fin)
+			choisir();
+	}
+
+	private static final String[] BAVARDAGES = {"Tu as vu ce toit ?", "Il paraît qu'on va agrandir.", "Quel temps !", "Haha !", "Et toi, ça va ?", "J'ai rêvé d'un dragon.", "On mange quoi ce soir ?",
+			"Il faudrait plus de fleurs.", "Tu viens d'où, toi ?", "J'aime bien cette place."};
+
+	private LivingEntity danger() {
+		if (ticksExisted % 20 >= 10 && h.activite != Activite.FUIT)
+			return null;
+		double r = h.caractere == Caractere.BRAVE ? 3.5 : h.caractere == Caractere.CRAINTIF ? 13 : 8;
+		LivingEntity mieux = null;
+		for (LivingEntity e : world.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(getPosition()).grow(r, 4, r), v -> v instanceof IMob && v.isAlive()))
+			if ((mieux == null || getDistanceSq(e) < getDistanceSq(mieux)) && canEntityBeSeen(e))
+				mieux = e;
+		return mieux;
+	}
+
+	/** Rien d'urgent : il choisit selon son caractere. */
+	private void choisir() {
+		ami = null;
+		List<Chantier> ouverts = new ArrayList<>(), finis = new ArrayList<>();
+		for (Chantier c : cite.chantiers)
+			(c.fini ? finis : ouverts).add(c);
+		Caractere k = h.caractere;
+		int chantier = ouverts.isEmpty() ? 0 : k == Caractere.BATISSEUR ? 8 : 2, bavarde = k == Caractere.BAVARD ? 8 : k == Caractere.SOLITAIRE ? 0 : 3,
+				flane = k == Caractere.CURIEUX || k == Caractere.REVEUR ? 7 : 4, place = k == Caractere.SOLITAIRE ? 0 : 3, maison = Habitants.maison(cite, h) == null ? 0 : k == Caractere.SOLITAIRE ? 4 : 1;
+		if (heure() > 9000)
+			place += 5; // le soir, on se retrouve sur la place
+		int n = rand.nextInt(chantier + bavarde + flane + place + maison);
+		if ((n -= chantier) < 0) {
+			commencer(Activite.CHANTIER, ouverts.get(rand.nextInt(ouverts.size())).devant(), 500 + rand.nextInt(400));
+			return;
+		}
+		if ((n -= bavarde) < 0) {
+			List<HabitantEntity> l = world.getEntitiesWithinAABB(HabitantEntity.class, getBoundingBox().grow(40, 10, 40),
+					o -> o != this && o.h != null && o.cite == cite && o.libre());
+			if (!l.isEmpty()) {
+				HabitantEntity o = l.get(rand.nextInt(l.size()));
+				int duree = 400 + rand.nextInt(300);
+				commencer(Activite.BAVARDE, o.getPosition(), duree);
+				o.commencer(Activite.BAVARDE, null, duree);
+				ami = o;
+				o.ami = this;
+				return;
+			}
+		}
+		if ((n -= maison) < 0 && maison > 0) {
+			BlockPos lit = Habitants.lit(cite, h);
+			if (lit != null) {
+				commencer(Activite.MAISON, lit, 500 + rand.nextInt(500));
+				return;
+			}
+		}
+		if (n - place < 0) {
+			commencer(Activite.PLACE, autour(cite.pos, 5, 9), 400 + rand.nextInt(400));
+			return;
+		}
+		if (!finis.isEmpty() && rand.nextBoolean())
+			commencer(Activite.FLANE, autour(finis.get(rand.nextInt(finis.size())).devant(), 0, 3), 300 + rand.nextInt(300));
+		else
+			commencer(Activite.FLANE, autour(cite.pos, 8, k == Caractere.CURIEUX ? cite.rayon() - 4 : 24), 400 + rand.nextInt(300));
+	}
+
+	/** Peut-on lui proposer de bavarder ? */
+	private boolean libre() {
+		return !isSleeping() && finRepas == 0 && h.caractere != Caractere.SOLITAIRE && (h.activite == Activite.PLACE || h.activite == Activite.FLANE || h.activite == Activite.CHANTIER);
+	}
+
+	/** Un endroit ou se tenir, entre r0 et r1 blocs de la ; null : il reste ou il est. */
+	private BlockPos autour(BlockPos c, int r0, int r1) {
+		for (int i = 0; i < 12; i++) {
+			double a = rand.nextDouble() * Math.PI * 2, r = r0 + rand.nextDouble() * Math.max(1, r1 - r0);
+			int x = c.getX() + (int) Math.round(Math.cos(a) * r), z = c.getZ() + (int) Math.round(Math.sin(a) * r);
+			if (!world.isBlockLoaded(new BlockPos(x, 64, z)) || cite.chantiers.stream().anyMatch(ch -> ch.couvre(x, z)))
+				continue;
+			BlockPos p = new BlockPos(x, Terrain.sol(world, x, z) + 1, z);
+			if (world.getFluidState(p.down()).isEmpty() && Math.abs(p.getY() - c.getY()) < 12)
+				return p;
+		}
+		return null;
+	}
+
+	private void commencer(Activite a, BlockPos ou, int duree) {
+		h.activite = a;
+		but = ou;
+		fin = ticksExisted + duree;
+		bloque = 0;
+		avant = Double.MAX_VALUE;
+		getNavigator().clearPath();
+	}
+
+	/** Avance vers le but. Vrai quand il y est. */
+	private boolean marcher(double vitesse) {
+		if (but == null)
+			return true;
+		double d = getDistanceSq(but.getX() + 0.5, but.getY(), but.getZ() + 0.5);
+		boolean bloc = h.activite == Activite.REPAS || but.equals(cite.pos) || h.activite == Activite.MAISON || h.activite == Activite.RENTRE;
+		double pres = h.activite == Activite.BAVARDE ? 5 : but.equals(cite.pos) ? 30 : bloc ? 6.3 : 2.5;
+		if (d < pres && (!bloc || Math.abs(but.getY() - getPosY()) < 2.6)) {
+			getNavigator().clearPath();
+			but = null;
+			return true;
+		}
+		if (getNavigator().noPath())
+			getNavigator().tryMoveToXYZ(but.getX() + 0.5, but.getY(), but.getZ() + 0.5, vitesse);
+		if (ticksExisted % 60 < 10) {
+			if (d > avant - 1)
+				bloque++;
+			else
+				bloque = 0;
+			avant = d;
+			if (bloque >= 4) {
+				bloque = 0;
+				avant = Double.MAX_VALUE;
+				if (!bloc) { // une simple envie : il change d'idee
+					but = null;
+					fin = 0;
+					return false;
+				}
+				debloquer();
+			}
+		}
+		return false;
+	}
+
+	/** Coince depuis une dizaine de secondes alors qu'il doit vraiment y aller : il se retrouve a cote de son but, jamais plante devant un mur. */
+	private void debloquer() {
+		for (int dy = 0; dy >= -2; dy--)
+			for (int i = 0; i < 25; i++) {
+				BlockPos p = but.add(i % 5 - 2, dy, i / 5 - 2);
+				if (world.getBlockState(p).getCollisionShape(world, p).isEmpty() && world.getBlockState(p.up()).getCollisionShape(world, p.up()).isEmpty()
+						&& world.getBlockState(p.down()).isSolidSide(world, p.down(), net.minecraft.util.Direction.UP)) {
+					((ServerWorld) world).spawnParticle(ParticleTypes.POOF, getPosX(), getPosY() + 1, getPosZ(), 12, 0.3, 0.6, 0.3, 0.01);
+					setPositionAndUpdate(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+					getNavigator().clearPath();
+					return;
+				}
+			}
+	}
+
+	// ---------------------------------------------------------------- repas
+
+	private void manger() {
+		BlockPos c = Habitants.repas((ServerWorld) world, cite, h);
+		ItemStack s = c == null || getDistanceSq(c.getX() + 0.5, c.getY(), c.getZ() + 0.5) > 30 ? ItemStack.EMPTY : Habitants.servir((ServerWorld) world, c);
+		if (s.isEmpty()) {
+			commencer(Activite.PLACE, null, 20);
+			return;
+		}
+		avaler(s);
+	}
+
+	private void avaler(ItemStack s) {
+		commencer(Activite.MANGE, null, 0);
+		setHeldItem(Hand.MAIN_HAND, s);
+		finRepas = ticksExisted + 50;
+	}
+
+	private void macher() {
+		ItemStack s = getHeldItemMainhand();
+		if (ticksExisted % 6 == 0 && !s.isEmpty()) {
+			playSound(SoundEvents.ENTITY_GENERIC_EAT, 0.5F, 0.9F + rand.nextFloat() * 0.2F);
+			((ServerWorld) world).spawnParticle(new ItemParticleData(ParticleTypes.ITEM, s), getPosX(), getPosYEye() - 0.2, getPosZ(), 4, 0.15, 0.1, 0.15, 0.03);
+		}
+		if (ticksExisted < finRepas)
+			return;
+		finRepas = 0;
+		if (s.getItem().getFood() != null)
+			h.nourrir(12 * s.getItem().getFood().getHealing());
+		if (s.getItem() instanceof net.minecraft.item.SoupItem)
+			entityDropItem(new ItemStack(net.minecraft.item.Items.BOWL));
+		setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
+		h.aMange = true;
+		h.humeur(h.caractere == Caractere.GOURMAND ? 4 : 2);
+		commencer(Activite.PLACE, null, 40);
+	}
+
+	// ---------------------------------------------------------------- avec le joueur
+
+	private void dire(String m, int duree) {
+		dataManager.set(BULLE, m);
+		finBulle = ticksExisted + duree;
+	}
+
+	@Override
+	public ActionResultType func_230254_b_(PlayerEntity p, Hand main) {
+		if (main != Hand.MAIN_HAND)
+			return ActionResultType.PASS;
+		if (!world.isRemote && h != null) {
+			ItemStack s = p.getHeldItem(main);
+			if (isSleeping())
+				p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + h.nom + " dort."), true);
+			else if (finRepas == 0 && h.faim < 85 && Habitants.mangeable(s)) {
+				ItemStack part = s.copy();
+				part.setCount(1);
+				if (!p.abilities.isCreativeMode)
+					s.shrink(1);
+				h.humeur(3);
+				dire("Oh, merci !", 50);
+				avaler(part);
+			} else {
+				getLookController().setLookPositionWithEntity(p, 30, 30);
+				dire(parole(p), 80);
+				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + h.nom + TextFormatting.GRAY + " · " + h.caractere.titre + " · " + TextFormatting.WHITE + h.activite.titre
+						+ TextFormatting.GRAY + " · Ventre " + Math.round(h.faim) + " % · Moral " + Math.round(h.moral) + " %"), true);
+			}
+		}
+		return ActionResultType.func_233537_a_(world.isRemote);
+	}
+
+	private String parole(PlayerEntity p) {
+		if (h.faim < 30)
+			return "J'ai très faim. Mets à manger dans l'entrepôt, s'il te plaît.";
+		if (h.maison == 0)
+			return "Je n'ai pas de lit. Tu construis une maison ?";
+		if (h.moral < 35)
+			return "Ce n'est pas facile en ce moment...";
+		String[] l;
+		switch (h.caractere) {
+			case LEVE_TOT :
+				l = new String[]{"Le matin, la cité est à moi !", "Debout avant le soleil, comme toujours."};
+				break;
+			case COUCHE_TARD :
+				l = new String[]{"La nuit, on voit mieux les étoiles.", "Déjà debout ? Moi, à peine."};
+				break;
+			case GOURMAND :
+				l = new String[]{"Il ne manque qu'une boulangerie.", "Tu sens cette odeur ? Moi non plus, hélas."};
+				break;
+			case BAVARD :
+				l = new String[]{"Ah, " + p.getName().getString() + " ! J'ai mille choses à te dire !", "Tu connais la dernière ?"};
+				break;
+			case SOLITAIRE :
+				l = new String[]{"Bonjour. ... Voilà.", "J'aime quand c'est calme."};
+				break;
+			case CURIEUX :
+				l = new String[]{"Il y a quoi, derrière la frontière ?", "J'ai fait tout le tour de la cité !"};
+				break;
+			case CRAINTIF :
+				l = new String[]{"Tu es sûr qu'il n'y a pas de monstres ?", "Un mur autour, ce serait bien."};
+				break;
+			case BRAVE :
+				l = new String[]{"Un monstre ? Où ça ?", "Donne-moi une épée et je garde la porte."};
+				break;
+			case BATISSEUR :
+				l = new String[]{"C'est quoi, le prochain chantier ?", "Regarde-moi cette charpente !"};
+				break;
+			default :
+				l = new String[]{"Ce nuage ressemble à un dragon.", "Hein ? Pardon, je rêvais."};
+		}
+		return l[rand.nextInt(l.length)];
+	}
+
+	// ---------------------------------------------------------------- coups et mort
+
+	@Override
+	public boolean attackEntityFrom(DamageSource source, float n) {
+		if (source.getTrueSource() instanceof PlayerEntity && !((PlayerEntity) source.getTrueSource()).isCreative())
+			return false; // un coup parti trop vite ne doit pas tuer un habitant
+		return super.attackEntityFrom(source, n);
+	}
+
+	@Override
+	public void onDeath(DamageSource source) {
+		String cause = getCombatTracker().getDeathMessage().getString();
+		super.onDeath(source);
+		if (!world.isRemote && h != null)
+			Habitants.mort((ServerWorld) world, cite, h, cause);
+	}
+
+	@Override
+	public boolean canDespawn(double distance) {
+		return false;
+	}
+
+	@Override
+	public boolean canBeLeashedTo(PlayerEntity p) {
+		return false;
+	}
+}

@@ -262,6 +262,13 @@ public final class Guilde {
 				})).then(Commands.literal("frontieres").executes(ctx -> {
 					Territoires.montrer(ctx.getSource().asPlayer());
 					return 1;
+				})).then(Commands.literal("batir").executes(ctx -> { // finit d'un coup les chantiers de sa cite
+					ServerPlayerEntity p = ctx.getSource().asPlayer();
+					Territoires.Cite c = Territoires.citeDe(p.getServer(), p.getUniqueID());
+					int n = c == null || !c.dim.equals(p.world.getDimensionKey().getLocation().toString()) ? 0
+							: net.mcreator.lemopemod.village.Chantiers.toutFinir(p.getServerWorld(), c);
+					p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Chantiers finis : " + n), false);
+					return n;
 				})).then(Commands.literal("cite").then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())
 						.then(Commands.argument("z", IntegerArgumentType.integer()).executes(ctx -> {
 							Territoires.ouvrir(ctx.getSource().asPlayer(), new net.minecraft.util.math.BlockPos(IntegerArgumentType.getInteger(ctx, "x"),

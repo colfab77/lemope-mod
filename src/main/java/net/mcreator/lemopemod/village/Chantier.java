@@ -2,11 +2,15 @@ package net.mcreator.lemopemod.village;
 
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.Rotation;
+import net.minecraft.nbt.ListNBT;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.block.BlockState;
 
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.Collections;
 
 /** Un batiment pose sur le plan de la cite : sa place, son sens, ses bois et son avancement. Sert au serveur et au joueur. */
@@ -23,6 +27,11 @@ public class Chantier {
 	/** D'abord une etape par colonne de terrain, puis une par bloc du plan. */
 	public int etape;
 	public boolean fini;
+	/** Son niveau, et vrai pendant le chantier qui l'y amene (il reste utilisable comme au niveau d'avant). */
+	public int niveau = 1;
+	public boolean agrandit;
+	/** Ce que le joueur avait range dans les coffres demontes : remis dans les nouveaux a la fin. */
+	final List<ItemStack> garde = new ArrayList<>();
 	/** Le bloc de surface du terrain (herbe, sable, neige...). */
 	public String surface = "minecraft:grass_block";
 	/** Pour une construction du joueur (bat = PERSO) : le numero du plan, son nom, sa taille, et le plan lui-meme (null cote joueur s'il n'est pas encore recu). */
@@ -54,7 +63,17 @@ public class Chantier {
 	}
 
 	public Modele modele() {
-		return bat == Batiment.PERSO ? perso : Modele.de(bat);
+		return bat == Batiment.PERSO ? perso : agrandit ? Modele.agrandir(bat, niveau) : Modele.de(bat, niveau);
+	}
+
+	/** Le batiment tel qu'il sert : pendant un agrandissement, celui du niveau d'avant. */
+	public int niveauUtile() {
+		return agrandit ? niveau - 1 : niveau;
+	}
+
+	/** Fini, ou en train de s'agrandir. */
+	public boolean sert() {
+		return fini || agrandit;
 	}
 
 	public String titre() {
@@ -159,9 +178,24 @@ public class Chantier {
 		return m.restes[Math.max(0, Math.min(m.blocs.size(), etape - colonnes()))];
 	}
 
-	/** Les objets exacts qu'il manque encore (constructions du joueur seulement). */
+	/** Les objets exacts qu'il manque encore (constructions du joueur, bloc d'or, enclume). */
 	public Map<Item, Integer> resteSpecial() {
-		return fini || bat != Batiment.PERSO || perso == null ? Collections.emptyMap() : perso.speciaux(etape - colonnes());
+		Modele m = modele();
+		return fini || m == null ? Collections.emptyMap() : m.speciaux(etape - colonnes());
+	}
+
+	/** Pour la sauvegarde : avec les objets gardes, inutiles au joueur qui regarde. */
+	public CompoundNBT ecrireTout() {
+		CompoundNBT t = ecrire();
+		ListNBT l = new ListNBT();
+		for (ItemStack s : garde) {
+			CompoundNBT x = s.write(new CompoundNBT());
+			x.putInt("n", s.getCount());
+			l.add(x);
+		}
+		if (!l.isEmpty())
+			t.put("garde", l);
+		return t;
 	}
 
 	public CompoundNBT ecrire() {
@@ -174,6 +208,8 @@ public class Chantier {
 		t.putString("toits", toits.name());
 		t.putInt("etape", etape);
 		t.putBoolean("fini", fini);
+		t.putInt("niveau", niveau);
+		t.putBoolean("agrandit", agrandit);
 		t.putString("surface", surface);
 		if (bat == Batiment.PERSO) {
 			t.putInt("plan", plan);
@@ -195,6 +231,15 @@ public class Chantier {
 		c.toits = Bois.de(t.getString("toits"), Bois.EPICEA);
 		c.etape = Math.max(0, t.getInt("etape"));
 		c.fini = t.getBoolean("fini");
+		c.niveau = Math.max(1, Math.min(b == Batiment.PERSO ? 1 : Batiment.NIVEAUX, t.getInt("niveau")));
+		c.agrandit = t.getBoolean("agrandit") && c.niveau > 1 && !c.fini;
+		ListNBT l = t.getList("garde", 10);
+		for (int i = 0; i < l.size(); i++) {
+			ItemStack s = ItemStack.read(l.getCompound(i));
+			s.setCount(l.getCompound(i).getInt("n"));
+			if (!s.isEmpty())
+				c.garde.add(s);
+		}
 		if (b == Batiment.PERSO) {
 			c.plan = t.getInt("plan");
 			c.pnom = t.getString("pnom");
