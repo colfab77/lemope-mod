@@ -51,6 +51,8 @@ public final class Metiers {
 	/** La vie du travail d'une cite. Seuls les bilans, les zones et l'heure sont sauvegardes. */
 	public static final class Registre {
 		public final List<Zone> zones = new ArrayList<>();
+		public final List<Route> routes = new ArrayList<>();
+		public final Economie.Etat eco = new Economie.Etat();
 		/** Ce qui a ete produit aujourd'hui et hier (identifiant : nombre). */
 		public final Map<String, Integer> jour = new LinkedHashMap<>(), hier = new LinkedHashMap<>();
 		long numero = -1;
@@ -66,6 +68,13 @@ public final class Metiers {
 			for (Zone z : zones)
 				l.add(z.ecrire());
 			t.put("zones", l);
+			ListNBT o = new ListNBT();
+			for (Route x : routes)
+				o.add(x.ecrireTout());
+			t.put("routes", o);
+			CompoundNBT e = new CompoundNBT();
+			eco.ecrire(e);
+			t.put("eco", e);
 			t.put("jour", compte(jour));
 			t.put("hier", compte(hier));
 			t.putLong("jourNumero", numero);
@@ -79,6 +88,13 @@ public final class Metiers {
 				if (z != null)
 					zones.add(z);
 			}
+			l = t.getList("routes", 10);
+			for (int i = 0; i < l.size(); i++) {
+				Route x = Route.lire(l.getCompound(i));
+				if (x != null)
+					routes.add(x);
+			}
+			eco.lire(t.getCompound("eco"));
 			CompoundNBT j = t.getCompound("jour"), h = t.getCompound("hier");
 			for (String k : j.keySet())
 				jour.put(k, j.getInt(k));
@@ -325,6 +341,8 @@ public final class Metiers {
 			r.conseil = conseil(w, c);
 			matin(s, c);
 		}
+		if (tic % 100 < 20)
+			Economie.compter(w, c);
 		if (tic % 100 < 20 || r.conseil.isEmpty())
 			r.conseil = conseil(w, c);
 	}
@@ -449,6 +467,11 @@ public final class Metiers {
 		Iterator<Souci> it = c.registre.soucis.values().iterator();
 		if (it.hasNext())
 			return it.next().texte;
+		String eco = Economie.conseil(c);
+		if (eco != null)
+			return eco;
+		if (c.registre.routes.isEmpty() && c.chantiers.size() >= 5)
+			return "trace une route entre tes bâtiments : on y marche plus vite.";
 		for (Batiment b : Batiment.cartes())
 			if (b.age <= c.niveau && !pose(c, b))
 				return "tu peux construire : " + b.titre + ".";
@@ -467,6 +490,11 @@ public final class Metiers {
 		for (Zone x : r.zones)
 			z.add(x.ecrire());
 		t.put("zones", z);
+		ListNBT o = new ListNBT();
+		for (Route x : r.routes)
+			o.add(x.ecrire());
+		t.put("routes", o);
+		Economie.resume(t, c);
 		for (Souci x : r.soucis.values()) {
 			CompoundNBT y = new CompoundNBT();
 			y.putString("texte", x.texte);

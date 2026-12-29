@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 /** Ce que le joueur demande depuis la vue du dessus. La reponse passe par GuildeReseau (type VUE). */
 public final class VillageReseau {
 	public static final String OUVRIR = "ouvrir", FERMER = "fermer", POSER = "poser", RETIRER = "retirer", REPARER = "reparer", DEPOSER = "deposer", REPRENDRE = "reprendre", COPIER = "copier",
-			OUBLIER = "oublier", AMELIORER = "ameliorer", TRACER = "tracer", EFFACER = "effacer", CHOISIR = "choisir", AFFECTER = "affecter";
+			OUBLIER = "oublier", AMELIORER = "ameliorer", TRACER = "tracer", EFFACER = "effacer", CHOISIR = "choisir", AFFECTER = "affecter", ROUTE = "route", EFFACER_ROUTE = "effacer_route", IMPOT = "impot", DECRET = "decret", TRESOR = "tresor";
 
 	private VillageReseau() {
 	}

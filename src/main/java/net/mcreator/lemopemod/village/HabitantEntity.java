@@ -64,6 +64,12 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	/** Sans valeur de depart : registerGoals est appele avant les champs. */
 	private boolean vitrine;
 	private int finGeste;
+	/** Travail de nuit : on se couche plus tard d'autant. */
+	static final int VEILLEE = 2000;
+	/** Le trajet en cours par les routes, et ou il mene. */
+	private List<BlockPos> trajet = new ArrayList<>();
+	private BlockPos boutTrajet, vers;
+	private int etape;
 
 	private Territoires.Cite cite;
 	private Habitant h;
@@ -158,12 +164,14 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			remove(); // l'hotel de ville n'est plus la
 			return;
 		}
-		h.pos = getPosition();
+		h.pos = new BlockPos(getPosX(), getPosY() + 0.1, getPosZ()); // un chemin de terre est un peu plus bas qu'un bloc
 		h.vie = getHealth();
 		if (finBulle > 0 && ticksExisted >= finBulle) {
 			finBulle = 0;
 			dataManager.set(BULLE, "");
 		}
+		if (ticksExisted % 5 == 0)
+			Routes.allure(cite, this, 1);
 		if (ticksExisted % 100 == 0 && h.faim > 20)
 			heal(1);
 		if (finRepas > 0)
@@ -296,7 +304,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	private boolean nuit() {
 		if (garde())
 			return TravailGarde.dort(h, heure());
-		long t = heure(), coucher = h.caractere == Caractere.COUCHE_TARD ? 15000 : 12800 + h.id % 5 * 150, lever = h.caractere == Caractere.LEVE_TOT ? 22300 : 23300 + h.id % 5 * 120;
+		long t = heure(), tard = cite.registre.eco.actif(Economie.Decret.NUIT) || Economie.fete(world, cite) ? VEILLEE : 0;
+		long coucher = (h.caractere == Caractere.COUCHE_TARD ? 15000 : 12800 + h.id % 5 * 150) + tard, lever = h.caractere == Caractere.LEVE_TOT ? 22300 : 23300 + h.id % 5 * 120;
 		return t >= coucher && t < lever;
 	}
 
@@ -377,7 +386,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			}
 			return;
 		}
-		if (h.activite != Activite.MAISON || ticksExisted >= fin)
+		boolean fete = Economie.fete(world, cite);
+		if (!(fete && !garde()) && (h.activite != Activite.MAISON || ticksExisted >= fin))
 			if (travaille(nuit)) {
 				if (h.activite != Activite.TRAVAILLE)
 					commencer(Activite.TRAVAILLE, null, 0);
@@ -389,11 +399,12 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (h.activite == Activite.BAVARDE && ami != null && (!ami.isAlive() || ami.isSleeping()))
 			fin = 0;
 		if (h.activite == Activite.BAVARDE && arrive && rand.nextInt(6) == 0)
-			dire(BAVARDAGES[rand.nextInt(BAVARDAGES.length)], 50);
+			dire(fete ? FETE[rand.nextInt(FETE.length)] : BAVARDAGES[rand.nextInt(BAVARDAGES.length)], 50);
 		if (ticksExisted >= fin)
 			choisir();
 	}
 
+	private static final String[] FETE = {"Vive la cité !", "On danse ?", "Quelle belle fête !", "Encore un feu d'artifice !", "À la tienne !"};
 	private static final String[] BAVARDAGES = {"Tu as vu ce toit ?", "Il paraît qu'on va agrandir.", "Quel temps !", "Haha !", "Et toi, ça va ?", "J'ai rêvé d'un dragon.", "On mange quoi ce soir ?",
 			"Il faudrait plus de fleurs.", "Tu viens d'où, toi ?", "J'aime bien cette place."};
 
@@ -412,6 +423,12 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	/** Rien d'urgent : il choisit selon son caractere. */
 	private void choisir() {
 		ami = null;
+		if (Economie.fete(world, cite)) { // tout le monde sur la place
+			if (rand.nextInt(3) == 0)
+				dire(FETE[rand.nextInt(FETE.length)], 60);
+			commencer(Activite.PLACE, autour(cite.pos, 6, 13), 120 + rand.nextInt(160));
+			return;
+		}
 		List<Chantier> ouverts = new ArrayList<>(), finis = new ArrayList<>();
 		for (Chantier c : cite.chantiers)
 			(c.fini ? finis : ouverts).add(c);
@@ -452,7 +469,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (!finis.isEmpty() && rand.nextBoolean())
 			commencer(Activite.FLANE, autour(finis.get(rand.nextInt(finis.size())).devant(), 0, 3), 300 + rand.nextInt(300));
 		else
-			commencer(Activite.FLANE, autour(cite.pos, 8, k == Caractere.CURIEUX ? cite.rayon() - 4 : 24), 400 + rand.nextInt(300));
+			commencer(Activite.FLANE, autour(cite.pos, 8, cite.registre.eco.actif(Economie.Decret.PORTES) ? 20 : k == Caractere.CURIEUX ? cite.rayon() - 4 : 24), 400 + rand.nextInt(300));
 	}
 
 	/** Peut-on lui proposer de bavarder ? */
@@ -499,8 +516,15 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			but = null;
 			return true;
 		}
-		if (getNavigator().noPath())
-			getNavigator().tryMoveToXYZ(but.getX() + 0.5, but.getY(), but.getZ() + 0.5, vitesse);
+		int etapeAvant = etape;
+		BlockPos q = etape(but);
+		if (getNavigator().noPath() || !q.equals(vers))
+			getNavigator().tryMoveToXYZ(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, vitesse);
+		vers = q;
+		if (etape != etapeAvant) { // il avance le long d'une route, meme si elle fait un detour
+			bloque = 0;
+			avant = Double.MAX_VALUE;
+		}
 		if (ticksExisted % 60 < 10) {
 			if (d > avant - 1)
 				bloque++;
@@ -519,6 +543,28 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			}
 		}
 		return false;
+	}
+
+	/** Le prochain endroit vers lequel marcher : un bout de route si elle arrange, sinon le but lui-meme. */
+	BlockPos etape(BlockPos p) {
+		if (boutTrajet == null || boutTrajet.distanceSq(p) > 9 || etape < trajet.size() && getDistanceSq(trajet.get(etape).getX() + 0.5, getPosY(), trajet.get(etape).getZ() + 0.5) > 900) {
+			boutTrajet = p.toImmutable();
+			etape = 0;
+			trajet = Routes.chemin(cite, getPosition(), p);
+		}
+		while (etape < trajet.size() && getDistanceSq(trajet.get(etape).getX() + 0.5, getPosY(), trajet.get(etape).getZ() + 0.5) < 9)
+			etape++;
+		if (etape < trajet.size())
+			return trajet.get(etape);
+		trajet = new ArrayList<>();
+		if (getDistanceSq(p.getX() + 0.5, p.getY(), p.getZ() + 0.5) < 9)
+			boutTrajet = null; // arrive : le prochain voyage se calcule de nouveau
+		return p;
+	}
+
+	/** Combien de tics de travail il fait en cinq : content et bien nourri, il va plus vite. */
+	int rythme() {
+		return 5 + (h.moral >= 80 ? 1 : h.moral < 30 ? -1 : 0) + (cite.registre.eco.actif(Economie.Decret.RATION) ? 1 : 0);
 	}
 
 	/** Coince depuis une dizaine de secondes alors qu'il doit vraiment y aller : il se retrouve a cote de son but, jamais plante devant un mur. */
@@ -540,7 +586,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 
 	private void manger() {
 		BlockPos c = Habitants.repas((ServerWorld) world, cite, h);
-		ItemStack s = c == null || getDistanceSq(c.getX() + 0.5, c.getY(), c.getZ() + 0.5) > 30 ? ItemStack.EMPTY : Habitants.servir((ServerWorld) world, c);
+		ItemStack s = c == null || getDistanceSq(c.getX() + 0.5, c.getY(), c.getZ() + 0.5) > 30 ? ItemStack.EMPTY : Habitants.servir((ServerWorld) world, c, h);
 		if (s.isEmpty()) {
 			commencer(Activite.PLACE, null, 20);
 			return;
@@ -602,7 +648,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire(parole(p), 80);
 				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + h.nom + TextFormatting.GRAY + " · " + h.caractere.titre + " · " + (metier() == null ? "" : metier().titre + " · ") + TextFormatting.WHITE + (h.activite == Activite.TRAVAILLE && !h.fait.isEmpty() ? h.fait : h.activite.titre)
-						+ TextFormatting.GRAY + " · Ventre " + Math.round(h.faim) + " % · Moral " + Math.round(h.moral) + " %"), true);
+						+ TextFormatting.GRAY + " · Ventre " + Math.round(h.faim) + " % · Moral " + Math.round(h.moral) + " %" + TextFormatting.GOLD + " · " + Economie.Rang.de(h.rang).titre), true);
 			}
 		}
 		return ActionResultType.func_233537_a_(world.isRemote);
@@ -620,6 +666,10 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			return "J'ai très faim. Mets à manger dans l'entrepôt, s'il te plaît.";
 		if (h.maison == 0)
 			return "Je n'ai pas de lit. Tu construis une maison ?";
+		if (h.manques != 0 && rand.nextBoolean())
+			for (Economie.Besoin b : Economie.Besoin.values())
+				if ((h.manques >> b.ordinal() & 1) != 0)
+					return "J'aimerais bien " + b.titre + ".";
 		if (h.moral < 35)
 			return "Ce n'est pas facile en ce moment...";
 		String[] l;
