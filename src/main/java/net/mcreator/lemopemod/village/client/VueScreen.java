@@ -174,7 +174,7 @@ public class VueScreen extends Screen {
 		gens = t.getList("habitants", 10);
 		lits = t.getInt("lits");
 		mairie = t.getBoolean("mairie");
-		defile = Math.max(0, Math.min(defile, gens.size() - GENS));
+		defile = Math.max(0, Math.min(defile, gens.size() - visibles()));
 		vise = null; // recalculer la place
 		if (minecraft != null && (avant != chantiers.size() || gensAvant != gens.size() || litsAvant != lits || finiAvant != (choisi() != null && choisi().fini)))
 			init(minecraft, width, height);
@@ -235,8 +235,13 @@ public class VueScreen extends Screen {
 	/** Habitants montres a la fois, et hauteur d'une ligne. */
 	private static final int GENS = 7, LIGNE = 21;
 
+	/** Combien de lignes tiennent au-dessus des cartes. */
+	private int visibles() {
+		return Math.max(2, Math.min(GENS, (carteY() - 18 - 26 - 34) / LIGNE));
+	}
+
 	private int hauteurDroite() {
-		return choix != null ? 122 : copie ? 112 : voirGens ? 34 + GENS * LIGNE : plusGrand(choisi()) ? 146 : 104;
+		return choix != null ? 122 : copie ? 112 : voirGens ? 34 + visibles() * LIGNE : plusGrand(choisi()) ? 146 : 104;
 	}
 
 	/** Peut-on lui proposer un niveau de plus ? */
@@ -565,7 +570,7 @@ public class VueScreen extends Screen {
 		}
 		if (champ != null && champ.isFocused() && !champ.isMouseOver(mx, my))
 			champ.setFocused2(false);
-		if (voirGens && mx >= width - PD - 6 && my >= 26 + 30 && my < 26 + 30 + GENS * LIGNE) {
+		if (voirGens && mx >= width - PD - 6 && my >= 26 + 30 && my < 26 + 30 + visibles() * LIGNE) {
 			int i = defile + (int) (my - 56) / LIGNE;
 			if (i < gens.size()) {
 				choisiGens = gens.getCompound(i).getInt("id");
@@ -619,7 +624,7 @@ public class VueScreen extends Screen {
 	@Override
 	public boolean mouseScrolled(double mx, double my, double pas) {
 		if (voirGens && mx >= width - PD - 6 && my >= 26 && my < 26 + hauteurDroite())
-			defile = Math.max(0, Math.min(gens.size() - GENS, defile - (int) Math.signum(pas)));
+			defile = Math.max(0, Math.min(gens.size() - visibles(), defile - (int) Math.signum(pas)));
 		else if (hasControlDown() && choix != null)
 			hauteur(pas > 0 ? 1 : -1);
 		else
@@ -959,7 +964,7 @@ public class VueScreen extends Screen {
 		}
 		LemopeUI.small(ms, font, "Ventre", x + PD - 60, y + 20, T.muted);
 		LemopeUI.small(ms, font, "Moral", x + PD - 30, y + 20, T.muted);
-		for (int i = 0; i < GENS && i + defile < gens.size(); i++) {
+		for (int i = 0; i < visibles() && i + defile < gens.size(); i++) {
 			CompoundNBT g = gens.getCompound(i + defile);
 			int ly = y + 30 + i * LIGNE;
 			boolean pris = g.getInt("id") == choisiGens;
@@ -1047,18 +1052,18 @@ public class VueScreen extends Screen {
 		if (m == null)
 			return;
 		LemopeUI.small(ms, font, liste(m.restes[0], 0), x + 8, y + 72, T.muted);
-		StringBuilder s = new StringBuilder(liste(m.restes[0], 2));
-		m.speciaux(0).forEach((i, k) -> s.append("   + ").append(k).append(" ").append(new ItemStack(i).getDisplayName().getString()));
-		LemopeUI.small(ms, font, LemopeUI.couper(font, s.toString(), (PD - 14) * 4 / 3), x + 8, y + 79, T.muted);
-		int t = Math.min(PD, carteY() - 24 - (y + hauteurDroite() + 4));
-		if (t < 40)
-			return;
-		panneau(ms, x + PD - t, y + hauteurDroite() + 4, t, t);
+		LemopeUI.small(ms, font, liste(m.restes[0], 2), x + 8, y + 79, T.muted);
+		StringBuilder s = new StringBuilder();
+		m.speciaux(0).forEach((i, k) -> s.append(s.length() == 0 ? "" : ", ").append(k).append(" ").append(new ItemStack(i).getDisplayName().getString()));
+		int t = 84;
+		panneau(ms, x - t - 4, y, t, s.length() == 0 ? t : t + 12);
+		if (s.length() > 0)
+			LemopeUI.smallCentered(ms, font, LemopeUI.couper(font, "+ " + s, (t - 6) * 4 / 3), x - 4 - t / 2, y + t + 1, 0xFFFFA050);
 		Chantier v = new Chantier(c.bat, BlockPos.ZERO, 0);
 		v.niveau = n;
 		v.murs = c.murs;
 		v.toits = c.toits;
-		vignettes.computeIfAbsent(-1, k -> new Fantome()).vignette(ms, v, x + PD - t + 4, y + hauteurDroite() + 8, t - 8);
+		vignettes.computeIfAbsent(-1, k -> new Fantome()).vignette(ms, v, x - t, y + 4, t - 8);
 	}
 
 	private static String liste(int[] n, int debut) {

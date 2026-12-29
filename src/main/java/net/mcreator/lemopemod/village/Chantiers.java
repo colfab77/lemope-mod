@@ -186,7 +186,7 @@ public final class Chantiers {
 		ch.averti = false;
 		ch.etape = ch.colonnes(); // le terrain est deja pret
 		w.playSound(null, ch.devant(), SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.4F, 1.4F);
-		dire(p, TextFormatting.GOLD + ch.titre() + TextFormatting.YELLOW + " : le chantier du niveau " + n + " est ouvert. Tes affaires rangées dedans sont gardées.");
+		dire(p, TextFormatting.GOLD + ch.titre() + TextFormatting.YELLOW + " : chantier du niveau " + n + " ouvert. Tes affaires sont gardées.");
 	}
 
 	/** Enleve un bloc en gardant ce qui en tombe (contenu des coffres, bloc pose par le joueur) pour le batiment agrandi. */
@@ -529,6 +529,19 @@ public final class Chantiers {
 			for (int i = 0; i < 3 && ch.etape < colonnes; i++)
 				colonne(w, c, ch, m, ch.etape++);
 			return true;
+		}
+		if (ch.agrandit && ch.etape == colonnes) { // on ne demonte rien tant que tout n'est pas la : le batiment reste entier et utilisable
+			int[] r = ch.reste();
+			for (int f = 0; f < r.length; f++)
+				if (r[f] > c.stock[f]) {
+					manque(w, c, ch, FAMILLES[f]);
+					return false;
+				}
+			for (Map.Entry<Item, Integer> x : ch.resteSpecial().entrySet())
+				if (c.reserve.getOrDefault(cle(x.getKey()), 0) < x.getValue()) {
+					manque(w, c, ch, new ItemStack(x.getKey()).getDisplayName().getString());
+					return false;
+				}
 		}
 		int demolis = 0;
 		for (int saut = 0; saut < 300 && ch.etape - colonnes < m.blocs.size(); saut++) {

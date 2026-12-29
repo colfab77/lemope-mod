@@ -207,6 +207,7 @@ public final class EssaiHabitants {
 					w.setBlockState(m, Blocks.DIAMOND_BLOCK.getDefaultState());
 			}
 		});
+		cmds(2596, "gamemode creative @a");
 		a(2600, () -> Territoires.cites(Minecraft.getInstance().getIntegratedServer()).forEach(c -> c.chantiers.forEach(ch -> {
 			CompoundNBT n = new CompoundNBT();
 			n.putInt("id", ch.id);

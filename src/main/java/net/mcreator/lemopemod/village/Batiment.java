@@ -5,7 +5,7 @@ package net.mcreator.lemopemod.village;
  * Nouveau batiment : une ligne juste avant PERSO, son plan « id_1.nbt » et sa vignette « id.png » (fabriques par le meme script).
  */
 public enum Batiment {
-	HOTEL_DE_VILLE("hotel_de_ville", "Hôtel de ville", 25, 25, 0, 1, 1, "Le cœur de la cité. Il se construit autour du bloc déjà posé."),
+	HOTEL_DE_VILLE("hotel_de_ville", "Hôtel de ville", 25, 25, 0, 1, 1, "Le cœur de la cité, autour du bloc déjà posé."),
 	BUILDER("builder", "Maison du builder", 13, 13, 0, 1, 1, "Une fois finie, les chantiers avancent deux fois plus vite."),
 	MAISON_A("maison_a", "Maison, modèle A", 11, 11, 0, 1, 0, "Deux lits pour deux habitants."),
 	MAISON_B("maison_b", "Maison, modèle B", 11, 11, 0, 1, 0, "Deux lits pour deux habitants, autre forme."),

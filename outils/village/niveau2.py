@@ -2,7 +2,7 @@
 
     python3 outils/village/niveau2.py [dossier] [batiment...]      (depuis la racine)
 
-Pour l'instant : seulement les plans et les planches a montrer. Rien n'est ecrit dans le mod tant que colfab77 n'a pas valide.
+Valide par colfab77 : les plans vont dans le mod, a cote de ceux du niveau 1.
 L'hotel de ville garde son bloc, et le mineur son puits, a la meme place sur le terrain qu'au niveau 1.
 """
 import os
@@ -1238,6 +1238,7 @@ def main():
         erreurs += len(pb)
         print('%-15s %-14s %4d blocs  %s' % (cle, p.taille, len(p.b), ' ; '.join(pb) or 'ok'))
         p.ecrire(os.path.join(sortie, cle + '_2.nbt'))
+        p.ecrire(os.path.join('src/main/resources/data/lemopemodv2/structures/village', cle + '_2.nbt'))
         plans.append((BATIMENTS[cle][1], p))
     planche(plans, os.path.join(sortie, 'planche_dehors.png'), 4, 16, [{'az': 38}])
     planche(plans, os.path.join(sortie, 'planche_dedans.png'), 4, 18, [{'az': 38, 'el': 52, 'coupe': 3}])
