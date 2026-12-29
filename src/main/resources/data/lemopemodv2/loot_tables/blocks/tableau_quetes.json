@@ -12,6 +12,14 @@
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "lemopemodv2:tableau_quetes",
+          "properties": {
+            "droite": "false",
+            "haut": "false"
+          }
         }
       ]
     }
