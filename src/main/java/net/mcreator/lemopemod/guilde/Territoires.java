@@ -313,6 +313,7 @@ public final class Territoires {
 			return;
 		Donnees d = donnees(w.getServer());
 		d.cites.remove(c);
+		net.mcreator.lemopemod.world.ZonesSansMonstres.retirer(w, c.pos);
 		CompoundNBT village = new CompoundNBT();
 		village.putString("dim", c.dim);
 		c.ecrireVillage(village);

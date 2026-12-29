@@ -67,7 +67,7 @@ public class Habitant {
 	public String fait = "";
 
 	/** Un nouveau venu, avec un nom que personne ne porte encore ici. */
-	static Habitant nouveau(Random r, Collection<Habitant> autres) {
+	static Habitant nouveau(Random r, Collection<Habitant> autres, String attendu) {
 		Habitant h = new Habitant();
 		h.id = 1;
 		for (Habitant o : autres)
@@ -81,7 +81,7 @@ public class Habitant {
 		if (h.nom.isEmpty())
 			h.nom = "Habitant " + h.id;
 		h.caractere = Caractere.values()[r.nextInt(Caractere.values().length)];
-		h.visage = Apparence.tirer(r, autres);
+		h.visage = Apparence.tirer(r, autres, attendu);
 		h.peuple = Apparence.de(h.visage).corps.peuple();
 		return h;
 	}

@@ -477,6 +477,7 @@ public final class Chantiers {
 			x.putByte("moral", (byte) h.moral);
 			x.putBoolean("lit", h.maison != 0);
 			x.putInt("poste", h.poste);
+			x.putString("peuple", h.peuple);
 			x.putInt("voulu", h.voulu);
 			x.putString("fait", h.activite == Habitant.Activite.TRAVAILLE ? h.fait : "");
 			x.putLong("pos", h.pos.toLong());

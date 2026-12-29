@@ -27,7 +27,7 @@ public final class Terrain {
 		return m == Material.AIR || m == Material.WOOD || m == Material.NETHER_WOOD || m == Material.LEAVES || m == Material.PLANTS || m == Material.TALL_PLANTS || m == Material.BAMBOO
 				|| m == Material.BAMBOO_SAPLING || m == Material.CACTUS || m == Material.GOURD || m == Material.SNOW || m == Material.WOOL || m == Material.CARPET
 				|| m == Material.MISCELLANEOUS || m == Material.FIRE || m == Material.GLASS || m == Material.WEB || s.isIn(BlockTags.LEAVES) || s.isIn(BlockTags.LOGS)
-				|| s.getBlock() instanceof HotelDeVilleBlock || !m.blocksMovement() && !m.isLiquid();
+				|| s.getBlock() instanceof HotelDeVilleBlock || s.getBlock() instanceof Reverbere || !m.blocksMovement() && !m.isLiquid();
 	}
 
 	/** Hauteur du sol (le bloc sur lequel on marche, ou la surface de l'eau). */

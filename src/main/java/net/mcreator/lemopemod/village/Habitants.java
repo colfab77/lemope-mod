@@ -147,6 +147,7 @@ public final class Habitants {
 		List<Lit> lits = lits(w, c);
 		loger(c, lits);
 		Metiers.seconde(s, w, c);
+		TourLanterne.seconde(w, c, lits.size());
 		long temps = w.getDayTime();
 		for (Iterator<Habitant> it = c.habitants.iterator(); it.hasNext();) {
 			Habitant h = it.next();
@@ -221,7 +222,7 @@ public final class Habitants {
 			p = new BlockPos(x, Terrain.sol(w, x, z) + 1, z);
 			if (p.getY() < 2 || !w.getFluidState(p.down()).isEmpty() || !libre(w, p) || !libre(w, p.up()))
 				continue;
-			Habitant h = Habitant.nouveau(HASARD, c.habitants);
+			Habitant h = Habitant.nouveau(HASARD, c.habitants, TourLanterne.attendu(c));
 			h.pos = p;
 			c.habitants.add(h);
 			incarner(w, c, h);
