@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 /** Ce que le joueur demande depuis la vue du dessus. La reponse passe par GuildeReseau (type VUE). */
 public final class VillageReseau {
 	public static final String OUVRIR = "ouvrir", FERMER = "fermer", POSER = "poser", RETIRER = "retirer", REPARER = "reparer", DEPOSER = "deposer", REPRENDRE = "reprendre", COPIER = "copier",
-			OUBLIER = "oublier";
+			OUBLIER = "oublier", AMELIORER = "ameliorer";
 
 	private VillageReseau() {
 	}

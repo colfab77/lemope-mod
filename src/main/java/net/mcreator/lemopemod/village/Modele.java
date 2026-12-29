@@ -25,7 +25,7 @@ import net.minecraft.block.Block;
 
 import java.util.List;
 import java.util.LinkedHashMap;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.Map;
 import java.io.InputStream;
@@ -43,18 +43,29 @@ public final class Modele {
 		/** Pour les plans du joueur : l'objet exact a fournir, quand le bloc n'est ni en bois, ni en pierre, ni en verre, ni en laine. */
 		public final Item special;
 		public final int nombre;
+		/** Agrandissement : le bloc de l'ancien niveau a cette place (null : rien). */
+		Block ancien;
 
 		Bloc(BlockPos p, BlockState etat, boolean perso) {
 			this.p = p;
 			this.etat = etat;
-			int[] c = perso ? coutPerso(etat) : cout(etat);
+			int[] c = perso ? coutPerso(etat) : precieux(etat) ? null : cout(etat);
 			this.cout = c == null ? new int[FAMILLES] : c;
 			this.special = c == null ? etat.getBlock().asItem() : null;
 			this.nombre = c == null ? moitie(etat) ? 0 : etat.hasProperty(BlockStateProperties.SLAB_TYPE) && etat.get(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE ? 2 : 1 : 0;
 		}
+
+		private Bloc(BlockPos p, BlockState etat, int[] cout, Item special, int nombre) {
+			this.p = p;
+			this.etat = etat;
+			this.cout = cout;
+			this.special = special;
+			this.nombre = nombre;
+		}
 	}
 
-	private static final Map<Batiment, Modele> LUS = new EnumMap<>(Batiment.class);
+	/** Par « identifiant_niveau » ; un « + » devant pour les agrandissements. */
+	private static final Map<String, Modele> LUS = new HashMap<>();
 
 	public final int sx, sy, sz, sol;
 	public final List<Bloc> blocs = new ArrayList<>();
@@ -62,18 +73,27 @@ public final class Modele {
 	public final int[][] restes;
 
 	/** Un plan du mod, au format des structures de Minecraft. */
-	private static Modele lire(Batiment b, CompoundNBT t) {
+	private static Modele lire(Batiment b, int niveau, CompoundNBT t) {
 		ListNBT taille = t.getList("size", 3);
 		List<BlockState> palette = new ArrayList<>();
 		ListNBT pal = t.getList("palette", 10);
 		for (int i = 0; i < pal.size(); i++)
 			palette.add(NBTUtil.readBlockState(pal.getCompound(i)));
+		// les deux batiments du debut coutent moitie prix : la moitie se compte sur le total, pas bloc par bloc
+		boolean moitie = niveau == 1 && (b == Batiment.HOTEL_DE_VILLE || b == Batiment.BUILDER);
+		int[] somme = new int[FAMILLES], paye = new int[FAMILLES];
 		List<Bloc> tous = new ArrayList<>();
 		ListNBT l = t.getList("blocks", 10);
 		for (int i = 0; i < l.size(); i++) { // deja ranges du bas vers le haut
 			CompoundNBT c = l.getCompound(i);
 			ListNBT q = c.getList("pos", 3);
 			tous.add(new Bloc(new BlockPos(q.getInt(0), q.getInt(1), q.getInt(2)), palette.get(c.getInt("state")), false));
+			int[] cout = tous.get(i).cout;
+			for (int f = 0; moitie && f < FAMILLES; f++) {
+				somme[f] += cout[f];
+				cout[f] = (somme[f] + 1) / 2 - paye[f];
+				paye[f] += cout[f];
+			}
 		}
 		return new Modele(taille.getInt(0), taille.getInt(1), taille.getInt(2), b.sol, tous);
 	}
@@ -95,20 +115,102 @@ public final class Modele {
 		blocs.addAll(trous);
 		blocs.addAll(murs);
 		blocs.addAll(fragiles);
-		restes = new int[blocs.size() + 1][FAMILLES];
+		restes = restes();
+	}
+
+	/** Un agrandissement : les blocs sont deja dans l'ordre du travail. */
+	private Modele(int sx, int sy, int sz, int sol, List<Bloc> demolir, List<Bloc> monter) {
+		this.sx = sx;
+		this.sy = sy;
+		this.sz = sz;
+		this.sol = sol;
+		blocs.addAll(demolir);
+		blocs.addAll(monter);
+		restes = restes();
+	}
+
+	private int[][] restes() {
+		int[][] r = new int[blocs.size() + 1][FAMILLES];
 		for (int i = blocs.size() - 1; i >= 0; i--)
 			for (int f = 0; f < FAMILLES; f++)
-				restes[i][f] = restes[i + 1][f] + blocs.get(i).cout[f];
+				r[i][f] = r[i + 1][f] + blocs.get(i).cout[f];
+		return r;
+	}
+
+	/** Un bloc de ce plan, a sa place sur le terrain du batiment (et non dans le plan, dont la taille change avec le niveau). */
+	private BlockPos surTerrain(Batiment b, Bloc x) {
+		return x.p.add((b.tx - sx) / 2, 0, (b.tz - sz) / 2);
+	}
+
+	/**
+	 * Passer du niveau d'avant a celui-ci : d'abord enlever ce qui ne sert plus (du haut vers le bas), puis poser ce qui change.
+	 * Ce qui est demonte ressert : on ne paie que la difference.
+	 */
+	public static synchronized Modele agrandir(Batiment b, int niveau) {
+		Modele fait = LUS.get("+" + b.id + "_" + niveau), avant = de(b, niveau - 1), apres = de(b, niveau);
+		if (fait != null || avant == null || apres == null)
+			return fait;
+		Map<BlockPos, Bloc> vieux = new HashMap<>();
+		int[] neuf = new int[FAMILLES], ancien = new int[FAMILLES];
+		for (Bloc x : avant.blocs)
+			if (x.etat.getMaterial() != Material.AIR)
+				vieux.put(avant.surTerrain(b, x), x);
+		List<Bloc> monter = new ArrayList<>(), demolir = new ArrayList<>();
+		for (Bloc x : apres.blocs) {
+			BlockPos p = apres.surTerrain(b, x);
+			Bloc o = vieux.remove(p);
+			if (o != null && o.etat == x.etat)
+				continue;
+			// de(b, 1) peut etre a moitie prix : on compare toujours les prix entiers
+			boolean pareil = o != null && o.etat.getBlock() == x.etat.getBlock();
+			int[] cn = pareil || precieux(x.etat) ? new int[FAMILLES] : cout(x.etat), ca = pareil || o == null ? new int[FAMILLES] : cout(o.etat);
+			Bloc n = new Bloc(p, x.etat, cn, pareil ? null : x.special, pareil ? 0 : x.nombre);
+			n.ancien = o == null ? null : o.etat.getBlock();
+			for (int f = 0; f < FAMILLES; f++) {
+				neuf[f] += cn[f];
+				ancien[f] += ca[f];
+			}
+			monter.add(n);
+		}
+		for (Map.Entry<BlockPos, Bloc> e : vieux.entrySet()) {
+			int y = e.getKey().getY();
+			// un ancien sol redevient de la terre et de l'herbe, jamais un trou
+			Block reste = y > b.sol || b.pilotis() ? net.minecraft.block.Blocks.AIR : y == b.sol ? net.minecraft.block.Blocks.GRASS_BLOCK : net.minecraft.block.Blocks.DIRT;
+			Bloc n = new Bloc(e.getKey(), reste.getDefaultState(), new int[FAMILLES], null, 0);
+			n.ancien = e.getValue().etat.getBlock();
+			int[] ca = cout(e.getValue().etat);
+			for (int f = 0; f < FAMILLES; f++)
+				ancien[f] += ca[f];
+			demolir.add(n);
+		}
+		demolir.sort((u, v) -> u.p.getY() != v.p.getY() ? v.p.getY() - u.p.getY() : u.p.getX() != v.p.getX() ? u.p.getX() - v.p.getX() : u.p.getZ() - v.p.getZ());
+		int[] somme = new int[FAMILLES], paye = new int[FAMILLES];
+		for (Bloc x : monter)
+			for (int f = 0; f < FAMILLES; f++)
+				if (x.cout[f] > 0) {
+					somme[f] += x.cout[f];
+					int du = (int) Math.ceil(somme[f] * (double) Math.max(0, neuf[f] - ancien[f]) / neuf[f]);
+					x.cout[f] = du - paye[f];
+					paye[f] = du;
+				}
+		fait = new Modele(b.tx, apres.sy, b.tz, apres.sol, demolir, monter);
+		LUS.put("+" + b.id + "_" + niveau, fait);
+		return fait;
 	}
 
 	/** Le plan de ce batiment (relu une seule fois), ou null si le fichier manque. */
-	public static synchronized Modele de(Batiment b) {
-		Modele m = LUS.get(b);
+	public static Modele de(Batiment b) {
+		return de(b, 1);
+	}
+
+	public static synchronized Modele de(Batiment b, int niveau) {
+		String cle = b.id + "_" + niveau;
+		Modele m = LUS.get(cle);
 		if (m == null) {
-			String chemin = "data/lemopemodv2/structures/village/" + b.id + "_1.nbt";
+			String chemin = "data/lemopemodv2/structures/village/" + cle + ".nbt";
 			try (InputStream in = Modele.class.getClassLoader().getResourceAsStream(chemin)) {
-				m = lire(b, CompressedStreamTools.readCompressed(in));
-				LUS.put(b, m);
+				m = lire(b, niveau, CompressedStreamTools.readCompressed(in));
+				LUS.put(cle, m);
 			} catch (Exception e) {
 				org.apache.logging.log4j.LogManager.getLogger("lemope").error("Plan illisible : " + chemin, e);
 			}
@@ -196,6 +298,11 @@ public final class Modele {
 				|| b instanceof BellBlock || b instanceof BedBlock || !s.getMaterial().isSolid();
 	}
 
+	/** Trop precieux pour etre compte en pierre : il faut l'objet exact, meme dans nos plans. */
+	private static boolean precieux(BlockState s) {
+		return s.getBlock() == net.minecraft.block.Blocks.GOLD_BLOCK || s.getBlock() == net.minecraft.block.Blocks.ANVIL;
+	}
+
 	private static int[] cout(BlockState s) {
 		int[] c = new int[FAMILLES];
 		if (s.getMaterial() == Material.AIR || s.getBlock().getRegistryName() == null)
@@ -229,16 +336,16 @@ public final class Modele {
 			c[LAINE] = 1;
 		else if (n.contains("cobblestone") || n.contains("stone_brick"))
 			c[PIERRE] = 2;
-		else if (n.endsWith("furnace"))
+		else if (n.endsWith("furnace") || n.equals("smoker"))
 			c[PIERRE] = 16;
 		else if (n.equals("chest") || n.equals("barrel") || n.equals("lectern") || n.equals("bookshelf") || n.startsWith("tiroir") || n.equals("garde_manger")
 				|| n.equals("controleur_tiroirs"))
 			c[BOIS] = 16;
-		else if (n.endsWith("_table") || n.equals("loom") || n.equals("composter") || n.equals("campfire"))
+		else if (n.endsWith("_table") || n.equals("loom") || n.equals("target") || n.equals("composter") || n.equals("campfire"))
 			c[BOIS] = 8;
 		else if (n.equals("ladder"))
 			c[BOIS] = 1;
-		else if (n.equals("stonecutter") || n.equals("cauldron") || n.equals("bell"))
+		else if (n.equals("stonecutter") || n.equals("grindstone") || n.equals("rail") || n.equals("cauldron") || n.equals("bell"))
 			c[PIERRE] = 6;
 		else if (n.contains("torch") || n.equals("lantern") || n.equals("chain"))
 			c[PIERRE] = 1;

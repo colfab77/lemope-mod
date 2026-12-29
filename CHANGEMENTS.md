@@ -2959,3 +2959,11 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Grande carte (touche M)** : glisser, molette, noms et avancement des bâtiments, accès direct à la vue du dessus. Elle garde les endroits vus
   pendant la partie en cours, puis les oublie quand on quitte le monde.
 - Code : `village/PlanJoueur.java`, `carte/client/` ; essai : `sorts=village`.
+
+## La cité prend vie : les habitants, et les bâtiments de niveau 2
+- Chaque lit d'une maison finie attire un habitant, une fois l'hôtel de ville terminé. Il arrive à pied, a un nom et un caractère, mange, dort dans son lit, bavarde, se promène, regarde les chantiers et fuit les monstres. Modèle provisoire.
+- Ils se servent dans les coffres des maisons et de l'entrepôt (jamais dans la nourriture rare). Trois jours sans manger ou sans lit : ils partent. S'ils meurent, d'autres viendront.
+- Vue du dessus : bouton « Habitants » avec la liste, leur ventre et leur moral. Ils sont aussi sur la mini-carte (points verts).
+- Bouton « Améliorer » : les 11 bâtiments passent au niveau 2 (âge du Village). On paie la différence, le chantier attend que tout soit fourni, et le contenu des coffres est gardé. Maisons : 4 lits. Builder : chantiers 4 fois plus rapides. L'hôtel de ville demande aussi un bloc d'or, le builder une enclume.
+- L'hôtel de ville et la maison du builder (niveau 1) coûtent deux fois moins cher.
+- `/guilde batir` (opérateurs) finit tout de suite les chantiers de sa cité.

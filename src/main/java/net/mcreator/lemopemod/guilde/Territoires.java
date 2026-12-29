@@ -27,6 +27,8 @@ import net.minecraft.server.MinecraftServer;
 
 import net.mcreator.lemopemod.village.PlanJoueur;
 import net.mcreator.lemopemod.village.Modele;
+import net.mcreator.lemopemod.village.Habitant;
+import net.mcreator.lemopemod.village.Chantiers;
 import net.mcreator.lemopemod.village.Chantier;
 import net.mcreator.lemopemod.village.Batiment;
 import net.mcreator.lemopemod.portail.PortailArcanum;
@@ -72,6 +74,10 @@ public final class Territoires {
 		public final List<PlanJoueur> plans = new ArrayList<>();
 		public final Map<String, Integer> reserve = new java.util.TreeMap<>();
 
+		/** Ceux qui vivent la (voir village/Habitants), et le temps avant la prochaine arrivee. */
+		public final List<Habitant> habitants = new ArrayList<>();
+		public int prochain = 1200;
+
 		public int rayon() {
 			return RAYONS[Math.max(0, Math.min(RAYONS.length - 1, niveau - 1))];
 		}
@@ -105,7 +111,7 @@ public final class Territoires {
 		void ecrireVillage(CompoundNBT t) {
 			ListNBT l = new ListNBT();
 			for (Chantier ch : chantiers)
-				l.add(ch.ecrire());
+				l.add(ch.ecrireTout());
 			t.put("chantiers", l);
 			t.putIntArray("stock", stock);
 			ListNBT p = new ListNBT();
@@ -115,6 +121,11 @@ public final class Territoires {
 			CompoundNBT r = new CompoundNBT();
 			reserve.forEach(r::putInt);
 			t.put("reserve", r);
+			ListNBT g = new ListNBT();
+			for (Habitant h : habitants)
+				g.add(h.ecrire());
+			t.put("habitants", g);
+			t.putInt("prochain", prochain);
 		}
 
 		void lireVillage(CompoundNBT t) {
@@ -133,6 +144,11 @@ public final class Territoires {
 				if (ch != null)
 					chantiers.add(ch);
 			}
+			ListNBT g = t.getList("habitants", 10);
+			for (int i = 0; i < g.size(); i++)
+				habitants.add(Habitant.lire(g.getCompound(i)));
+			if (t.contains("prochain"))
+				prochain = t.getInt("prochain");
 			int[] st = t.getIntArray("stock");
 			System.arraycopy(st, 0, stock, 0, Math.min(st.length, stock.length));
 		}
@@ -259,9 +275,14 @@ public final class Territoires {
 			CompoundNBT t = d.anciens.getCompound(cle);
 			c.lireVillage(t);
 			// ce qui est hors du nouveau territoire est oublie, et l'hotel de ville ne tient qu'autour du meme bloc
+			List<Chantier> avant = new ArrayList<>(c.chantiers);
 			c.chantiers.removeIf(ch -> !t.getString("dim").equals(c.dim) || !c.contient(c.dim, ch.coin, 0)
 					|| !c.contient(c.dim, ch.coin.add(ch.largeur() - 1, 0, ch.profondeur() - 1), 0)
 					|| (ch.bat == Batiment.HOTEL_DE_VILLE ? !Chantier.coinHotel(c.pos, ch.tour).equals(ch.coin) : ch.couvre(pos.getX(), pos.getZ())));
+			avant.removeAll(c.chantiers);
+			if (w instanceof ServerWorld)
+				for (Chantier ch : avant)
+					Chantiers.rendreGarde((ServerWorld) w, ch, pos);
 			d.anciens.remove(cle);
 		}
 		d.cites.add(c);

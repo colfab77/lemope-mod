@@ -1,11 +1,11 @@
 package net.mcreator.lemopemod.village;
 
 /**
- * Les batiments du village (niveau 1). Les plans sortent de outils/village/fabriquer.py : meme identifiant, meme taille de terrain.
+ * Les batiments du village. Les plans sortent de outils/village/fabriquer.py (niveau 1) et niveau2.py : meme identifiant, meme taille de terrain.
  * Nouveau batiment : une ligne juste avant PERSO, son plan « id_1.nbt » et sa vignette « id.png » (fabriques par le meme script).
  */
 public enum Batiment {
-	HOTEL_DE_VILLE("hotel_de_ville", "Hôtel de ville", 25, 25, 0, 1, 1, "Le cœur de la cité. Il se construit autour du bloc déjà posé."),
+	HOTEL_DE_VILLE("hotel_de_ville", "Hôtel de ville", 25, 25, 0, 1, 1, "Le cœur de la cité, autour du bloc déjà posé."),
 	BUILDER("builder", "Maison du builder", 13, 13, 0, 1, 1, "Une fois finie, les chantiers avancent deux fois plus vite."),
 	MAISON_A("maison_a", "Maison, modèle A", 11, 11, 0, 1, 0, "Deux lits pour deux habitants."),
 	MAISON_B("maison_b", "Maison, modèle B", 11, 11, 0, 1, 0, "Deux lits pour deux habitants, autre forme."),
@@ -18,6 +18,9 @@ public enum Batiment {
 	GARDE("garde", "Tour de garde", 9, 9, 0, 2, 0, "Une tour pour voir loin, avec sa cloche."),
 	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
 	PERSO("perso", "Ma construction", 1, 1, 0, 1, 0, "Ta propre construction, refaite par le builder.");
+
+	/** Le plus haut niveau dessine. Le niveau n demande que la cite ait atteint l'age n. */
+	public static final int NIVEAUX = 2;
 
 	public final String id, titre, description;
 	/** Taille du terrain (facade au nord), et couche du plan qui remplace l'herbe. */
@@ -39,6 +42,25 @@ public enum Batiment {
 	/** Les batiments proposes en bas de la vue du dessus. */
 	public static Batiment[] cartes() {
 		return java.util.Arrays.copyOf(values(), values().length - 1);
+	}
+
+	/** Ce que ce batiment apporte a ce niveau. */
+	public String apport(int niveau) {
+		if (niveau < 2)
+			return description;
+		switch (this) {
+			case HOTEL_DE_VILLE :
+				return "Une grande salle, deux ailes et le beffroi avec sa cloche.";
+			case BUILDER :
+				return "Les chantiers avancent quatre fois plus vite.";
+			case MAISON_A :
+			case MAISON_B :
+				return "Quatre lits pour quatre habitants.";
+			case ENTREPOT :
+				return "Deux étages de coffres, et plus de tiroirs.";
+			default :
+				return "Plus grand et mieux équipé. Son effet viendra avec les métiers.";
+		}
 	}
 
 	/** Le pecheur est sur pilotis : on ne touche pas au terrain sous lui. */
