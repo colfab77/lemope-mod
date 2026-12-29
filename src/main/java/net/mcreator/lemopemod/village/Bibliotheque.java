@@ -135,14 +135,19 @@ public final class Bibliotheque {
 
 	// ---------------------------------------------------------------- les reserves
 
+	/** Les tonneaux de la bibliotheque gardent les originaux ; ailleurs, un tonneau est une reserve comme une autre. */
+	private static boolean original(Chantier ch, TileEntity t) {
+		return ch.bat == Batiment.BIBLIOTHEQUE && t instanceof BarrelTileEntity;
+	}
+
 	/** Ou il se sert : l'entrepot et les coffres de la bibliotheque, jamais ses tonneaux (ce sont les originaux du joueur). */
-	private static List<IItemHandler> reserves(ServerWorld w, Territoires.Cite c, Chantier ch) {
+	static List<IItemHandler> reserves(ServerWorld w, Territoires.Cite c, Chantier ch) {
 		List<IItemHandler> l = new ArrayList<>();
 		Chantier e = Habitants.trouver(c, Batiment.ENTREPOT);
 		if (e != null && Terrain.charge(w, e))
 			l.addAll(Metiers.stocks(w, e));
 		for (TileEntity t : Habitants.coffres(w, ch))
-			if (!(t instanceof BarrelTileEntity))
+			if (!original(ch, t))
 				l.add(Habitants.cases(t));
 		return l;
 	}
@@ -174,9 +179,9 @@ public final class Bibliotheque {
 	}
 
 	/** Dans les coffres de la bibliotheque, sinon a l'entrepot, sinon devant la porte. */
-	private static void deposer(ServerWorld w, Territoires.Cite c, Chantier ch, ItemStack s) {
+	static void deposer(ServerWorld w, Territoires.Cite c, Chantier ch, ItemStack s) {
 		for (TileEntity t : Habitants.coffres(w, ch))
-			if (!(t instanceof BarrelTileEntity) && !s.isEmpty()) {
+			if (!original(ch, t) && !s.isEmpty()) {
 				s = ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s, false);
 				t.markDirty();
 			}

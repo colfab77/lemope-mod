@@ -99,6 +99,9 @@ public final class Chantiers {
 			case VillageReseau.BIBLIOTHEQUE :
 				Bibliotheque.demande(p, w, c, t);
 				return;
+			case VillageReseau.LABORATOIRE :
+				Laboratoire.demande(p, w, c, t);
+				return;
 			case VillageReseau.ATELIER :
 				Atelier.demande(p, w, c, t);
 				return;

@@ -106,11 +106,11 @@ class TravailFermier extends Travail {
 			c.registre.reserver(h, sol, Metiers.tic(w));
 	}
 
-	private static boolean plante(BlockState s) {
+	static boolean plante(BlockState s) {
 		return s.getBlock() instanceof CropsBlock || s.getBlock() instanceof PlanteBlock || s.getBlock() instanceof TuteurBlock || Cultures.estCulture(s);
 	}
 
-	private static boolean mure(BlockState s) {
+	static boolean mure(BlockState s) {
 		Block b = s.getBlock();
 		return b instanceof PlanteBlock ? s.get(PlanteBlock.STADE) >= 3 : b instanceof CropsBlock && ((CropsBlock) b).isMaxAge(s) || Cultures.recoltable(s);
 	}

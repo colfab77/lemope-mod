@@ -358,6 +358,8 @@ public class VueScreen extends Screen {
 				return "Choisir ce qu'on vend";
 			case ATELIER :
 				return "Passer commande au Rat";
+			case LABORATOIRE :
+				return "Passer commande";
 			case BIBLIOTHEQUE :
 				return "Choisir une recherche";
 			case RELAIS :
@@ -378,6 +380,9 @@ public class VueScreen extends Screen {
 				break;
 			case ATELIER :
 				AtelierTerrierScreen.demander("ouvrir", 0);
+				break;
+			case LABORATOIRE :
+				LaboratoireScreen.demander("ouvrir", 0);
 				break;
 			case BIBLIOTHEQUE :
 				BibliothequeScreen.demander("ouvrir", 0);
