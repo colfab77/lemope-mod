@@ -213,8 +213,6 @@ public final class EssaiHabitants {
 		});
 		cmds(2596, "gamemode creative @a");
 		a(2600, () -> Territoires.cites(Minecraft.getInstance().getIntegratedServer()).forEach(c -> c.chantiers.forEach(ch -> {
-			if (ch.bat.niveaux() < n)
-				return;
 			CompoundNBT n = new CompoundNBT();
 			n.putInt("id", ch.id);
 			VillageReseau.demander(VillageReseau.AMELIORER, n);
