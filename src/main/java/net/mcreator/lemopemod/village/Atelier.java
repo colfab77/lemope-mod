@@ -279,12 +279,16 @@ public final class Atelier {
 		return n;
 	}
 
-	private int stock(ServerWorld w, List<Chantier> ou, Produit p) {
+	private int stock(ServerWorld w, Territoires.Cite c, List<Chantier> ou, Produit p) {
 		Item i = p.objet();
 		int n = compter(w, ou, s -> s.getItem() == i && !s.isDamaged());
 		for (int[] x : enCours.values())
 			if (x[0] == p.ordinal())
 				n += x[1] * p.nombre;
+		for (Habitant h : c.habitants) // ce que les Rats et le magasinier transportent
+			for (ItemStack s : h.sac)
+				if (s.getItem() == i)
+					n += s.getCount();
 		return n;
 	}
 
@@ -308,7 +312,7 @@ public final class Atelier {
 		for (Produit p : Produit.values()) {
 			if (voulu[p.ordinal()] <= 0 || p.niveau > ch.niveauUtile())
 				continue;
-			int faut = voulu[p.ordinal()] - stock(w, ou, p);
+			int faut = voulu[p.ordinal()] - stock(w, c, ou, p);
 			if (faut <= 0)
 				continue;
 			int n = Math.min(possible(w, ou, p), Math.min(SERIE, (faut + p.nombre - 1) / p.nombre));
@@ -407,7 +411,7 @@ public final class Atelier {
 		Produit[] l = Produit.values();
 		int[] stock = new int[l.length], peut = new int[l.length];
 		for (Produit x : l) {
-			stock[x.ordinal()] = stock(w, ou, x);
+			stock[x.ordinal()] = stock(w, c, ou, x);
 			peut[x.ordinal()] = possible(w, ou, x) * x.nombre;
 		}
 		int attend = 0;

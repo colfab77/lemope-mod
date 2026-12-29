@@ -1364,13 +1364,13 @@
     },
     "gui": {
       "rotation": [
-        0,
         90,
-        -45
+        -45,
+        90
       ],
       "translation": [
-        -0.6,
-        0.6,
+        -2,
+        -2,
         0
       ],
       "scale": [
@@ -1381,13 +1381,13 @@
     },
     "fixed": {
       "rotation": [
-        0,
         90,
-        -45
+        -45,
+        90
       ],
       "translation": [
-        0,
-        0,
+        -2,
+        -2,
         0
       ],
       "scale": [
@@ -1413,5 +1413,13 @@
         0.6
       ]
     }
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "lemopemodv2:vise": 1
+      },
+      "model": "lemopemodv2:item/mousquet_rat_vise"
+    }
+  ]
 }

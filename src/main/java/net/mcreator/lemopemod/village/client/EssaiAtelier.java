@@ -235,14 +235,15 @@ public final class EssaiAtelier {
 		a(4705, () -> Minecraft.getInstance().displayGuiScreen(new net.minecraft.client.gui.screen.inventory.InventoryScreen(Minecraft.getInstance().player)));
 		photo(4720, "a35_inventaire");
 		a(4725, () -> Minecraft.getInstance().displayGuiScreen(null));
-		cmds(4730, "tp @a 26 60 22 0 -6");
+		cmds(4730, "tp @a 26 60 22 0 14");
 		a(4745, () -> Minecraft.getInstance().player.inventory.currentItem = case_("bombe_rat"));
 		a(4755, () -> Minecraft.getInstance().gameSettings.keyBindUseItem.setPressed(true));
 		a(4757, () -> Minecraft.getInstance().gameSettings.keyBindUseItem.setPressed(false));
 		photo(4762, "a36_bombe");
 		photo(4768, "a37_bombe");
 		photo(4774, "a38_bombe");
-		zombies(4800, "apres une bombe");
+		photo(4781, "a39_bombe");
+		zombies(4803, "apres une bombe");
 		// niveau 2 : deux rats et des mousquets
 		cmds(4805, "kill @e[type=minecraft:husk]", "gamemode spectator @a", "time set 25000");
 		cite(4810, (w, c) -> {
@@ -258,7 +259,7 @@ public final class EssaiAtelier {
 			cite(4870 + i * 21, (w, c) -> c.prochain = 0);
 		cmds(4960, "tp @a 24 70 9 42 24");
 		photo(4990, "a40_niveau2");
-		cmds(4995, "tp @a 3 66.6 30 -110 12");
+		cmds(4995, "tp @a 2.5 66.6 30 -130 14");
 		photo(5020, "a41_etage");
 		a(5025, () -> AtelierTerrierScreen.demander("ouvrir", 0));
 		a(5040, () -> AtelierTerrierScreen.demander("voulu", 4));

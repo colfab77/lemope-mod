@@ -3,6 +3,7 @@ package net.mcreator.lemopemod.rat;
 import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.fml.network.FMLPlayMessages;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -20,6 +21,7 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.RayTraceContext;
 import net.minecraft.util.math.EntityRayTraceResult;
 import net.minecraft.util.SoundEvents;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.IndirectEntityDamageSource;
 import net.minecraft.util.Hand;
@@ -30,6 +32,8 @@ import net.minecraft.particles.ParticleTypes;
 import net.minecraft.network.IPacket;
 import net.minecraft.item.UseAction;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemModelsProperties;
+import net.minecraft.item.IItemPropertyGetter;
 import net.minecraft.item.Item;
 import net.minecraft.entity.projectile.ProjectileItemEntity;
 import net.minecraft.entity.projectile.ProjectileHelper;
@@ -44,6 +48,7 @@ import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
+import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import javax.annotation.Nullable;
 
@@ -270,6 +275,16 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 		@SubscribeEvent
 		public static void rendus(FMLClientSetupEvent event) {
 			RenderingRegistry.registerEntityRenderingHandler(lancee, m -> new SpriteRenderer<Bombe>(m, Minecraft.getInstance().getItemRenderer()));
+			event.enqueueWork(() -> {
+				IItemPropertyGetter vise = (s, w, e) -> e != null && e.isHandActive() && e.getActiveItemStack() == s ? 1F : 0F;
+				try {
+					// registerProperty n'est pas public avec ces noms (voir ArcsSylve)
+					ObfuscationReflectionHelper.findMethod(ItemModelsProperties.class, "func_239418_a_", Item.class, ResourceLocation.class,
+							IItemPropertyGetter.class).invoke(null, mousquet, new ResourceLocation("lemopemodv2", "vise"), vise);
+				} catch (Exception ex) {
+					Lemopemodv2Mod.LOGGER.warn("Mousquet : image en joue non enregistree", ex);
+				}
+			});
 		}
 	}
 }
