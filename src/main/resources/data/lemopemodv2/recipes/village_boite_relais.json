@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "PKP",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "item": "lemopemodv2:coopperingot"
+    },
+    "K": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:boite_relais",
+    "count": 1
+  }
+}

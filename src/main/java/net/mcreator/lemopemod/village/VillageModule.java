@@ -36,10 +36,13 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 		return t;
 	}
 
-	public static net.minecraft.block.Block reverbere;
+	public static net.minecraft.block.Block reverbere, boite, borne;
+	public static net.minecraft.tileentity.TileEntityType<BoiteRelais.TE> boiteTE;
+	public static net.minecraft.inventory.container.ContainerType<BoiteRelais.Menu> boiteMenu;
 
 	public VillageModule(Lemopemodv2ModElements instance) {
 		super(instance, 9760);
+		boiteMenu = net.mcreator.lemopemod.ui.LemopeMenu.register("boite_relais_menu", BoiteRelais.Menu::new);
 		FMLJavaModLoadingContext.get().getModEventBus().register(new Attributs());
 	}
 
@@ -47,6 +50,10 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 	public void initElements() {
 		elements.blocks.add(() -> reverbere = new Reverbere());
 		elements.items.add(() -> new Reverbere.Objet(reverbere));
+		elements.blocks.add(() -> boite = new BoiteRelais());
+		elements.items.add(() -> new BoiteRelais.Objet(boite, "À poser dans ta cité.", "Le Lièvre du relais y apporte ce que tu demandes,", "et emporte le reste à l'entrepôt."));
+		elements.blocks.add(() -> borne = new BorneRelais());
+		elements.items.add(() -> new BoiteRelais.Objet(borne, "À poser où tu veux : ton relais t'y emmène,", "et t'en ramène, pour quelques pièces.", "Renomme-la à l'enclume pour lui donner un nom."));
 		elements.entities.add(() -> habitant);
 		elements.entities.add(() -> bete);
 		// un oeuf pour regarder les Aubains en creatif (voir HabitantEntity, « en vitrine »)
@@ -54,6 +61,13 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 	}
 
 	private static class Attributs {
+		@SubscribeEvent
+		public void coffres(net.minecraftforge.event.RegistryEvent.Register<net.minecraft.tileentity.TileEntityType<?>> event) {
+			boiteTE = net.minecraft.tileentity.TileEntityType.Builder.create(BoiteRelais.TE::new, boite).build(null);
+			boiteTE.setRegistryName("boite_relais");
+			event.getRegistry().register(boiteTE);
+		}
+
 		@SubscribeEvent
 		public void attributs(EntityAttributeCreationEvent event) {
 			event.put(habitant, MobEntity.func_233666_p_().createMutableAttribute(Attributes.MOVEMENT_SPEED, 0.5).createMutableAttribute(Attributes.MAX_HEALTH, 20)

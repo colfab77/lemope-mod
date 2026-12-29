@@ -68,6 +68,8 @@ public final class Metiers {
 		public final Caravane caravane = new Caravane();
 		/** Les commandes de l'Atelier-terrier. */
 		public final Atelier atelier = new Atelier();
+		/** Les bornes de voyage du Relais de poste. */
+		public final Relais relais = new Relais();
 		/** La taverne et la maison de guilde. */
 		public final Aventures aventures = new Aventures();
 
@@ -90,6 +92,7 @@ public final class Metiers {
 			rues.ecrire(t);
 			caravane.ecrire(t);
 			atelier.ecrire(t);
+			relais.ecrire(t);
 			aventures.ecrire(t);
 		}
 
@@ -119,6 +122,7 @@ public final class Metiers {
 			rues.lire(t);
 			caravane.lire(t);
 			atelier.lire(t);
+			relais.lire(t);
 			aventures.lire(t);
 		}
 

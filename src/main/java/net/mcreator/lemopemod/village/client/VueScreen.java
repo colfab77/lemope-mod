@@ -353,6 +353,8 @@ public class VueScreen extends Screen {
 				return "Choisir ce qu'on vend";
 			case ATELIER :
 				return "Passer commande au Rat";
+			case RELAIS :
+				return "Voir les arrêts";
 			case TAVERNE :
 				return "Voir les voyageurs";
 			case GUILDE :
@@ -369,6 +371,9 @@ public class VueScreen extends Screen {
 				break;
 			case ATELIER :
 				AtelierTerrierScreen.demander("ouvrir", 0);
+				break;
+			case RELAIS :
+				RelaisScreen.ouvrir();
 				break;
 			case TAVERNE :
 			case GUILDE :

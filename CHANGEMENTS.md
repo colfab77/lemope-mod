@@ -3028,6 +3028,12 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Le comptoir change aussi les pièces du joueur contre de plus grosses.
 - Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.
 
+## Cité : le Relais de poste des Lièvres
+- Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : une maison à toit canard et auvent rayé, avec son mât à signaux ; au niveau 2, un porche, un étage et une haute tour. Seul un Lièvre peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
+- Boîte du relais (nouveau bloc, à poser dans la cité) : cinq cases « à garder ici ». Le Lièvre y apporte ces objets depuis l'entrepôt et complète quand on en prend ; tout le reste de ce qu'on y met, il l'emporte à l'entrepôt.
+- Borne de relais (nouveau bloc, à poser n'importe où) : voyage rapide entre le relais, ses bornes (3, puis 8 au niveau 2) et les relais des autres cités. La course coûte 1 à 12 pièces de cuivre selon la distance, 12 pour changer de monde. Il faut un Lièvre au relais. Une borne renommée à l'enclume garde ce nom, sinon elle prend celui du biome.
+- Code : `village/Relais.java`, `BoiteRelais.java`, `BorneRelais.java`, `TravailCoursier.java`, `client/RelaisScreen.java` ; plans : `outils/village/relais.py` ; blocs : `outils/village/poste.py` ; essai : `sorts=relais`.
+
 ## Cité : l'Atelier-terrier des Rats
 - Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un hangar de tôle à toits en dents de scie, une cour à ferraille et une poudrière sous sa butte de terre. Au niveau 2, une salle d'armes et un nid de vautour. Seul un Rat peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
 - Les outils, armes et armures posés dans les tonneaux de l'atelier sont cassés : le Rat rend 50 % de la matière (75 % au niveau 2), moins si l'objet est usé, avec une ferraille, et une fiole d'expérience par enchantement. Les coffres ne sont jamais vidés, un objet renommé n'est jamais cassé. Les bouts trop petits sont gardés pour la fois suivante.

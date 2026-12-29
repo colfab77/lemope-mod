@@ -49,6 +49,7 @@ public class UtilitairesClient {
 		RenderTypeLookup.setRenderLayer(net.mcreator.lemopemod.village.VillageModule.reverbere, RenderType.getCutout());
 		ClientRegistry.bindTileEntityRenderer(Utilitaires.etabliTE, Plateau::new);
 		event.enqueueWork(() -> {
+			ScreenManager.registerFactory(net.mcreator.lemopemod.village.VillageModule.boiteMenu, net.mcreator.lemopemod.village.client.RelaisScreen.Boite::new);
 			ScreenManager.registerFactory(Utilitaires.coffreTriMenu, FenetreTri::new);
 			ScreenManager.registerFactory(Utilitaires.etabliMenu, FenetreEtabli::new);
 		});
