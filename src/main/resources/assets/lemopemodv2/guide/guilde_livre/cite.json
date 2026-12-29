@@ -74,6 +74,10 @@
       "texte": "Seul un §lEncrier§r peut la tenir. Clique sur lui pour choisir une §lrecherche§r : elle améliore toute la cité, pour toujours.\nMets un livre enchanté ou un parchemin dans ses §ltonneaux§r : il le copie, et range les deux dans ses coffres. Une page légendaire ne se copie pas."
     },
     {
+      "titre": "Le Laboratoire du lotus",
+      "texte": "Seule une §lTortue§r peut le tenir. Clique sur elle pour demander des §lpotions§r, du compost et des §lgraines rares§r. Mets les ingrédients dans l'entrepôt ; les nénuphars, elle les cueille.\nElle peut aussi engraisser tes champs. Ses bassins soignent ceux qui s'en approchent."
+    },
+    {
       "titre": "Champs et enclos",
       "texte": "Clique sur le poste du §lfermier§r, puis « Tracer un champ » : deux coins opposés. Clique ensuite sur le champ pour choisir ce qu'on y sème.\nPareil pour l'§léleveur§r avec « Tracer un enclos ». Il pose la clôture et ramène les bêtes des environs, sinon il en achète contre 16 blés.\nMoutons verdoyants et Abominotouffes : amène-les près de l'enclos."
     },

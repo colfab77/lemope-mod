@@ -136,7 +136,7 @@ public final class Bibliotheque {
 	// ---------------------------------------------------------------- les reserves
 
 	/** Ou il se sert : l'entrepot et les coffres de la bibliotheque, jamais ses tonneaux (ce sont les originaux du joueur). */
-	private static List<IItemHandler> reserves(ServerWorld w, Territoires.Cite c, Chantier ch) {
+	static List<IItemHandler> reserves(ServerWorld w, Territoires.Cite c, Chantier ch) {
 		List<IItemHandler> l = new ArrayList<>();
 		Chantier e = Habitants.trouver(c, Batiment.ENTREPOT);
 		if (e != null && Terrain.charge(w, e))
@@ -174,7 +174,7 @@ public final class Bibliotheque {
 	}
 
 	/** Dans les coffres de la bibliotheque, sinon a l'entrepot, sinon devant la porte. */
-	private static void deposer(ServerWorld w, Territoires.Cite c, Chantier ch, ItemStack s) {
+	static void deposer(ServerWorld w, Territoires.Cite c, Chantier ch, ItemStack s) {
 		for (TileEntity t : Habitants.coffres(w, ch))
 			if (!(t instanceof BarrelTileEntity) && !s.isEmpty()) {
 				s = ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s, false);

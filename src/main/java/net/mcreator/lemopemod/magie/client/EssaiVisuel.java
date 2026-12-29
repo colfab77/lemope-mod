@@ -80,6 +80,14 @@ public final class EssaiVisuel {
 			log("essai visuel de l'Atelier-terrier");
 			return;
 		}
+		if ("laboratoire".equals(liste)) {
+			// le Laboratoire du lotus : potions, engrais, graines rares
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiLaboratoire.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du Laboratoire");
+			return;
+		}
 		if ("bibliotheque".equals(liste)) {
 			// la Bibliotheque : recherches et copies
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiBibliotheque.class);

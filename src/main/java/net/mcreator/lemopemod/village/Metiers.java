@@ -72,6 +72,8 @@ public final class Metiers {
 		public final Relais relais = new Relais();
 		/** Les recherches et les copies de la Bibliotheque. */
 		public final Bibliotheque bibliotheque = new Bibliotheque();
+		/** Les commandes du Laboratoire du lotus. */
+		public final Laboratoire laboratoire = new Laboratoire();
 		/** La taverne et la maison de guilde. */
 		public final Aventures aventures = new Aventures();
 
@@ -96,6 +98,7 @@ public final class Metiers {
 			atelier.ecrire(t);
 			relais.ecrire(t);
 			bibliotheque.ecrire(t);
+			laboratoire.ecrire(t);
 			aventures.ecrire(t);
 		}
 
@@ -127,6 +130,7 @@ public final class Metiers {
 			atelier.lire(t);
 			relais.lire(t);
 			bibliotheque.lire(t);
+			laboratoire.lire(t);
 			aventures.lire(t);
 		}
 

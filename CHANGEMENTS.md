@@ -3028,6 +3028,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Le comptoir change aussi les pièces du joueur contre de plus grosses.
 - Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.
 
+## Cité : le Laboratoire du lotus des Tortues
+- Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : une tortue géante à carapace de jade, couchée entre deux bassins de nénuphars ; on entre sous sa tête. Au niveau 2, elle porte une pagode coiffée d'un lotus. Seule une Tortue peut le tenir ; dès qu'il est fini, le prochain arrivant en est une.
+- La Tortue garde en réserve ce qu'on lui demande : potions de soin, vision nocturne, résistance au feu et respiration, puis force et régénération au niveau 2 (et des potions plus fortes ou plus longues), compost verdoyant. Pas besoin de verrue du Nether ni d'alambic.
+- Chaque jour, elle peut tirer de une à quatre graines rares au hasard parmi les plantes du mod.
+- Sur demande, elle épand son engrais sur les champs de la cité.
+- Ses bassins donnent des nénuphars chaque jour et soignent doucement les joueurs et les habitants tout près.
+- Code : `village/Laboratoire.java`, `TravailAlchimiste.java`, `client/LaboratoireScreen.java` ; plans : `outils/village/laboratoire.py` ; essai : `sorts=laboratoire`.
+
 ## Cité : la Bibliothèque des Encriers
 - Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un encrier géant de verre pourpre avec sa plume ; au niveau 2, il est posé sur deux grands livres empilés où l'on entre par les pages. Seul un Encrier peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
 - Six recherches de trois rangs, pour toute la cité et pour toujours : outils affûtés (travail plus rapide), grandes besaces (charge), bonne cuisine (faim), mortier royal (chantiers), livres de comptes (impôt), récits de voyage (arrivées). Chaque rang demande du papier, des livres et une matière pris dans l'entrepôt, puis une demi-journée à deux jours d'étude. Le troisième rang demande le niveau 2.
