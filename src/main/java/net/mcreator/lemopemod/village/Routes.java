@@ -47,12 +47,16 @@ public final class Routes {
 	/** Trace une route. Rend ce qui ne va pas, ou null. */
 	static String tracer(ServerWorld w, Territoires.Cite c, CompoundNBT t) {
 		Route r = new Route(t.getInt("xa"), t.getInt("za"), t.getInt("xb"), t.getInt("zb"), t.getInt("largeur"), Route.Revetement.de(t.getString("sol")));
+		if (r.sol.age > c.niveau)
+			return "« " + r.sol.titre + " » se débloque à l'âge « " + Territoires.AGES[r.sol.age - 1] + " ».";
+		if (r.sol.mur && c.registre.raids.combat())
+			return "Pas pendant une attaque !";
 		if (r.longueur() > Route.LONG)
 			return "Trop long : " + Route.LONG + " blocs au plus.";
 		if (r.longueur() < 3)
 			return "Trop court.";
 		if (c.registre.routes.size() >= Route.NOMBRE)
-			return "Tu as déjà " + Route.NOMBRE + " routes : efface-en une.";
+			return "Tu as déjà " + Route.NOMBRE + " routes et murs : efface-en un.";
 		int n = 0, dehors = 0;
 		for (int[] k : r.cases()) {
 			if (Math.abs(k[0] - c.pos.getX()) > c.rayon() || Math.abs(k[1] - c.pos.getZ()) > c.rayon())
@@ -63,16 +67,17 @@ public final class Routes {
 		if (dehors > 0)
 			return "En dehors du territoire.";
 		if (n < 3)
-			return "Il n'y a pas de place pour une route ici.";
+			return "Il n'y a pas de place ici.";
 		r.id = 1;
 		for (Route o : c.registre.routes)
 			r.id = Math.max(r.id, o.id + 1);
+		r.centrale = r.sol.mur && !Murs.traverse(c, r);
 		c.registre.routes.add(r);
 		return null;
 	}
 
 	/** Un batiment, un terrain ou le bloc de la cite : la route s'arrete au bord. */
-	private static boolean occupe(Territoires.Cite c, int x, int z) {
+	static boolean occupe(Territoires.Cite c, int x, int z) {
 		if (c.pos.getX() == x && c.pos.getZ() == z)
 			return true;
 		for (Chantier ch : c.chantiers)
@@ -98,21 +103,24 @@ public final class Routes {
 				int[] k = r.cases().get(r.etape);
 				if (!w.isBlockLoaded(new BlockPos(k[0], 64, k[1])))
 					break;
-				if (c.stock[Modele.PIERRE] < 2 && r.sol.cout > 0) {
-					Metiers.souci(w, c, null, "Une route attend de la pierre : dépose-en dans la vue du dessus.", new BlockPos(k[0], c.pos.getY(), k[1]));
+				if (c.stock[r.sol.famille] < Math.max(2, r.sol.cout) && r.sol.cout > 0) {
+					Metiers.souci(w, c, null, (r.sol.mur ? "Un mur" : "Une route") + " attend " + (r.sol.famille == Modele.BOIS ? "du bois" : "de la pierre") + " : dépose-en dans la vue du dessus.", new BlockPos(k[0], c.pos.getY(), k[1]));
 					break;
 				}
-				if (poser(w, c, r, k[0], k[1]))
+				if (r.sol.mur ? Murs.poser(w, c, r, k) : poser(w, c, r, k[0], k[1]))
 					force--;
 				r.etape++;
 			}
+			if (r.sol.mur)
+				force = Murs.reparer(w, c, r, force);
 		}
 	}
 
 	private static boolean poser(ServerWorld w, Territoires.Cite c, Route r, int x, int z) {
 		if (occupe(c, x, z))
 			return false;
-		BlockPos p = new BlockPos(x, Terrain.sol(w, x, z), z);
+		int mur = Murs.ouvrir(w, c, x, z);
+		BlockPos p = new BlockPos(x, mur >= 0 ? mur : Terrain.sol(w, x, z), z);
 		BlockState la = w.getBlockState(p), haut = w.getBlockState(p.up());
 		boolean eau = la.getBlock() == Blocks.WATER;
 		if (p.getY() < 2 || la.getMaterial().isLiquid() && !eau || la.hasTileEntity() || la.getBlockHardness(w, p) < 0 || !w.getFluidState(p.up()).isEmpty())
@@ -122,7 +130,7 @@ public final class Routes {
 		if (haut.hasTileEntity() || !herbe && !haut.getCollisionShape(w, p.up()).isEmpty() || !w.getBlockState(p.up(2)).getCollisionShape(w, p.up(2)).isEmpty())
 			return false;
 		for (Route o : c.registre.routes) {
-			Route.Case k = o == r ? null : o.posees.get(Route.cle(x, z));
+			Route.Case k = o == r || o.sol.mur ? null : o.posees.get(Route.cle(x, z));
 			if (k != null && o.sol.ordinal() >= r.sol.ordinal())
 				return false; // un croisement : la meilleure route reste
 			if (k != null) {
@@ -174,7 +182,13 @@ public final class Routes {
 	/** Remet le terrain comme avant, et rend la pierre. */
 	static boolean effacer(ServerWorld w, Territoires.Cite c, int id) {
 		for (Route r : c.registre.routes)
-			if (r.id == id) {
+			if (r.id == id && r.sol.mur) {
+				if (c.registre.raids.combat())
+					return false;
+				c.registre.routes.remove(r);
+				Murs.effacer(w, c, r);
+				return true;
+			} else if (r.id == id) {
 				for (Map.Entry<Long, Route.Case> e : r.posees.entrySet()) {
 					Route.Case k = e.getValue();
 					BlockPos p = new BlockPos((int) (e.getKey() >> 32), k.y, (int) (long) e.getKey());
@@ -200,7 +214,7 @@ public final class Routes {
 	/** Le bloc de route pose dans cette colonne (on marche juste au-dessus), ou null s'il n'y a pas de route. */
 	public static BlockPos place(Territoires.Cite c, int x, int z) {
 		for (Route r : c.registre.routes) {
-			BlockPos p = r.place(x, z);
+			BlockPos p = r.sol.mur ? null : r.place(x, z);
 			if (p != null)
 				return p;
 		}
@@ -212,7 +226,7 @@ public final class Routes {
 		BlockPos p = e.getPosition();
 		for (Route r : c.registre.routes) {
 			Route.Case k = r.posees.get(Route.cle(p.getX(), p.getZ()));
-			if (k != null && Math.abs(e.getPosY() - k.y - 1) < 1.6)
+			if (k != null && !r.sol.mur && Math.abs(e.getPosY() - k.y - 1) < 1.6)
 				return r;
 		}
 		return null;
@@ -263,7 +277,7 @@ public final class Routes {
 			return Collections.emptyList();
 		Map<Long, Pas> pas = new HashMap<>();
 		for (Route r : c.registre.routes)
-			for (int[] k : r.cases()) {
+			for (int[] k : r.sol.mur ? Collections.<int[]>emptyList() : r.cases()) {
 				BlockPos p = r.place(k[0], k[1]);
 				if (p != null)
 					pas.put(Route.cle(k[0], k[1]), new Pas(p.up(), r.sol.vitesse, k[2] * 0.12F));

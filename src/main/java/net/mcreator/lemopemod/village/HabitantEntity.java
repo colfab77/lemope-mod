@@ -318,7 +318,41 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		return t >= coucher && t < lever;
 	}
 
+	/** Seulement un modele a regarder ? */
+	boolean enVitrine() {
+		return h == null;
+	}
+
+	/** Pendant un raid : les uns se battent, les autres se cachent. Vrai si c'est regle. */
+	private boolean raid() {
+		if (!cite.registre.raids.combat() || h.aventure != null && h.aventure.mission != 0)
+			return false;
+		if (Raids.defend(cite, h, world.getGameTime())) {
+			if (isSleeping())
+				wakeUp();
+			if (travaille(false)) {
+				if (h.activite != Activite.TRAVAILLE) {
+					commencer(Activite.TRAVAILLE, null, 0);
+					dire(rand.nextBoolean() ? "Aux armes !" : "Pour la cité !", 60);
+				}
+				return true;
+			}
+		}
+		if (isSleeping())
+			return true;
+		if (h.activite != Activite.FUIT || ticksExisted >= fin) {
+			if (h.activite != Activite.FUIT)
+				dire(rand.nextBoolean() ? "Les gobelins !" : "Tous à l'abri !", 60);
+			BlockPos lit = Habitants.lit(cite, h);
+			commencer(Activite.FUIT, lit != null ? lit : cite.pos, 600);
+		}
+		marcher(0.75);
+		return true;
+	}
+
 	private void decider() {
+		if (raid())
+			return;
 		LivingEntity danger = danger();
 		if (danger != null) {
 			if (isSleeping())
@@ -587,7 +621,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (but == null)
 			return true;
 		double d = getDistanceSq(but.getX() + 0.5, but.getY(), but.getZ() + 0.5);
-		boolean bloc = h.activite == Activite.REPAS || but.equals(cite.pos) || h.activite == Activite.MAISON || h.activite == Activite.RENTRE;
+		boolean bloc = h.activite == Activite.REPAS || but.equals(cite.pos) || h.activite == Activite.MAISON || h.activite == Activite.RENTRE || h.activite == Activite.FUIT && cite.registre.raids.combat();
 		double pres = h.activite == Activite.BAVARDE ? 5 : but.equals(cite.pos) ? 30 : bloc ? 6.3 : 2.5;
 		if (d < pres && (!bloc || Math.abs(but.getY() - getPosY()) < 2.6)) {
 			getNavigator().clearPath();

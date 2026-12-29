@@ -22,6 +22,7 @@ class TravailGarde extends Travail {
 	private LivingEntity ennemi;
 	private BlockPos ronde;
 	private int coup;
+	private final Combat combat = new Combat(this);
 
 	TravailGarde(HabitantEntity e, Habitant h, Territoires.Cite c, Chantier ch) {
 		super(e, h, c, ch);
@@ -57,6 +58,11 @@ class TravailGarde extends Travail {
 		outil(niveau() >= 4 ? Items.DIAMOND_SWORD : niveau() >= 2 ? Items.IRON_SWORD : Items.STONE_SWORD);
 		if (e.ticksExisted % 100 < 5)
 			e.heal(2);
+		if (c.registre.raids.combat()) {
+			ennemi = null;
+			combat.tic(Combat.Art.LAME, 3 + 3 * niveau());
+			return;
+		}
 		if (ennemi != null && (!ennemi.isAlive() || !c.contient(c.dim, ennemi.getPosition(), 10) || e.getDistanceSq(ennemi) > 40 * 40))
 			ennemi = null;
 		if (ennemi == null && e.ticksExisted % 20 < 5) {
