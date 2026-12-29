@@ -12,7 +12,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fabriquer import (A, B, BATIMENTS, MOD, cheminee, coffre, fenetre, lanterne, pignon, planche, poutres, toit,  # noqa: E402
                        tonneau, torche, verifie)
 from plan import DIRS, Plan  # noqa: E402
+import atelier_terrier  # noqa: E402
 import comptoir  # noqa: E402
+import relais  # noqa: E402
 import tour_lanterne  # noqa: E402
 
 
@@ -1227,6 +1229,8 @@ PLUS = {
     'garde': (garde, {'bell': 1, 'target': 1, 'chest': 2, 'ladder': 14}, 0),
     'tour_lanterne': (tour_lanterne.tour_2, {'campfire': 1, 'chest': 2, 'barrel': 3, 'crafting_table': 1, 'cartography_table': 1, 'ladder': 24, 'bell': 1}, 0),
     'comptoir': (comptoir.comptoir_2, {'chest': 4, 'barrel': 5, 'cartography_table': 1, 'lectern': 1, 'cauldron': 1, 'hay_block': 3}, 0),
+    'atelier': (atelier_terrier.atelier_2, {'barrel': 4, 'chest': 3, 'grindstone': 1, 'blast_furnace': 1, 'caisse_poudre': 6}, 0),
+    'relais': (relais.relais_2, {'chest': 4, 'barrel': 6, 'cartography_table': 1, 'lectern': 1, 'borne_relais': 1}, 0),
 }
 
 

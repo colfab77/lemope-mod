@@ -66,6 +66,10 @@ public final class Metiers {
 		public final Reverberes rues = new Reverberes();
 		/** La caravane du Comptoir. */
 		public final Caravane caravane = new Caravane();
+		/** Les commandes de l'Atelier-terrier. */
+		public final Atelier atelier = new Atelier();
+		/** Les bornes de voyage du Relais de poste. */
+		public final Relais relais = new Relais();
 		/** La taverne et la maison de guilde. */
 		public final Aventures aventures = new Aventures();
 		/** Les gobelins qui viennent piller la cite. */
@@ -94,6 +98,8 @@ public final class Metiers {
 			t.putLong("vu", vu);
 			rues.ecrire(t);
 			caravane.ecrire(t);
+			atelier.ecrire(t);
+			relais.ecrire(t);
 			aventures.ecrire(t);
 			raids.ecrire(t);
 		}
@@ -123,6 +129,8 @@ public final class Metiers {
 				vu = t.getLong("vu");
 			rues.lire(t);
 			caravane.lire(t);
+			atelier.lire(t);
+			relais.lire(t);
 			aventures.lire(t);
 			raids.lire(t);
 		}

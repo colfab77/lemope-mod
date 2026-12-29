@@ -357,6 +357,14 @@ public final class Modele {
 			c[PIERRE] = 1;
 		else if (n.contains("stone") || n.contains("andesite") || n.contains("brick") || n.contains("terracotta") || n.contains("concrete") || n.equals("mushroom_stem"))
 			c[PIERRE] = 2; // les belles pierres et l'enduit des grands niveaux
+		else if (n.startsWith("tole_rouillee") || n.equals("ferraille") || n.equals("engrenages_rouilles") || n.startsWith("gres_rouille"))
+			c[PIERRE] = 2;
+		else if (n.contains("prismarine"))
+			c[PIERRE] = 2;
+		else if (n.equals("borne_relais"))
+			c[PIERRE] = 8;
+		else if (n.equals("caisse_poudre"))
+			c[BOIS] = 8;
 		else if (n.endsWith("_banner"))
 			c[LAINE] = 2;
 		return c; // la terre, le foin : le builder s'en charge

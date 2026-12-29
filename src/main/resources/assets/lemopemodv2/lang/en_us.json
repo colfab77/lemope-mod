@@ -2161,5 +2161,11 @@
   "block.lemopemodv2.coffre_tri": "Coffre de tri",
   "block.lemopemodv2.etabli_artisan": "Établi d'artisan",
   "block.lemopemodv2.etabli_relie": "Établi relié",
-  "block.lemopemodv2.reverbere": "Réverbère"
+  "block.lemopemodv2.reverbere": "Réverbère",
+  "item.lemopemodv2.mousquet_rat": "Mousquet de rat",
+  "item.lemopemodv2.bombe_rat": "Bombe de rat",
+  "item.lemopemodv2.cartouche_rat": "Cartouche",
+  "entity.lemopemodv2.bombe_rat": "Bombe de rat",
+  "block.lemopemodv2.boite_relais": "Boîte du relais",
+  "block.lemopemodv2.borne_relais": "Borne de relais"
 }

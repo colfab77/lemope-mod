@@ -60,7 +60,8 @@ class Plan:
         n = self.nom_en(p)
         return p in self.b and not any(k in n for k in (
             'stairs', 'slab', 'fence', 'wall', 'pane', 'door', 'torch', 'lantern', 'ladder', 'bed', 'carpet', 'chest', 'bell', 'campfire',
-            'lectern', 'chain', 'button', 'plate', 'air', 'pot', 'stonecutter', 'bars', 'banner', 'sign', 'water', 'leaves', 'hotel_de_ville'))
+            'lectern', 'chain', 'button', 'plate', 'air', 'pot', 'stonecutter', 'bars', 'banner', 'sign', 'water', 'leaves', 'hotel_de_ville', '_escalier', '_dalle',
+            'grindstone', 'anvil', 'relais'))
 
     def raccords(self):
         for p, (bloc, etat) in list(self.b.items()):

@@ -123,7 +123,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			"fourrure_yeti* laineabominotouffe lit_abominotouffe herbe_gelee fleuredegivre");
 	/** Les Terres de Secheresse. */
 	public static final Onglet RATS = new Onglet("lemope_rats", "icone_rats", //
-			"rat_* raton_de_monte vautour_guerre_spawn_egg oeuf_vautour_guerre grand_vautour_spawn_egg oeuf_grand_vautour guano_rat", //
+			"rat_* raton_de_monte vautour_guerre_spawn_egg oeuf_vautour_guerre grand_vautour_spawn_egg oeuf_grand_vautour guano_rat mousquet_rat cartouche_rat bombe_rat", //
 			// blocs
 			"sable_rouille gres_rouille gres_rouille_escalier gres_rouille_dalle gres_rouille_muret gres_rouille_poli* briques_rouille*", //
 			"gres_rouille_grave colonne_rouille roche_mesa* argile_ocre* argile_creme* terre_craquelee_rouge*", //
@@ -224,7 +224,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 		}
 	};
 	public static final Onglet AVENTURE = new Onglet("lemope_aventure", "guide_lemope", //
-			"cle_arcanum corde_remontee poseur_torches lanterne_veille reverbere ancre_zone coffre_tri etabli_artisan etabli_relie", //
+			"cle_arcanum corde_remontee poseur_torches lanterne_veille reverbere boite_relais borne_relais ancre_zone coffre_tri etabli_artisan etabli_relie", //
 			"baguette_batisseur_bois baguette_batisseur_cuivre baguette_batisseur_givrelithe baguette_batisseur_oricron baton_architecte", //
 			"guide_lemope livre_bestiaire livre_cuisine livre_guilde herbier masque_clairvoyance carte_aventurier tableau_quetes hotel_de_ville", //
 			"maitresse_guilde_spawn_egg veloria_spawn_egg habitant_spawn_egg piece_cuivre piece_argent piece_or piece_mithril orbe_des_liens", //
