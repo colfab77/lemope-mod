@@ -120,14 +120,14 @@ public final class MiniCarte {
 		AbstractGui.blit(ms, 3, 3, c, c, bord, bord, etendue, etendue, PIXELS, PIXELS);
 		double k = c / (double) etendue;
 		// le centre de l'image est le coin du bloc ou se tient le joueur
-		cite(ms, mc.fontRenderer, 3, 3, c, c, px, pz, k, false);
+		cite(ms, mc.fontRenderer, 3, 3, c, c, px, pz, k, false, 0, 0);
 		joueur(ms, 3 + c / 2F + (float) ((mc.player.getPosX() - px) * k), 3 + c / 2F + (float) ((mc.player.getPosZ() - pz) * k), mc.player.rotationYaw, 3.2F);
 		LemopeUI.smallCentered(ms, mc.fontRenderer, "N", 3 + c / 2, 4, Theme.OR_CLAIR);
 		LemopeUI.smallCentered(ms, mc.fontRenderer, px + "  " + MathHelper.floor(mc.player.getPosY()) + "  " + pz, 3 + c / 2, c + 8, 0xFFFFFFFF);
 	}
 
 	/** Le territoire et les batiments, dans le cadre (x, y, l, h) ou le milieu montre le bloc (cx, cz). */
-	static void cite(MatrixStack ms, FontRenderer font, int x, int y, int l, int h, double cx, double cz, double k, boolean noms) {
+	static void cite(MatrixStack ms, FontRenderer font, int x, int y, int l, int h, double cx, double cz, double k, boolean noms, int sx, int sy) {
 		Cite c = citeIci();
 		if (c == null)
 			return;
@@ -137,9 +137,11 @@ public final class MiniCarte {
 		for (Chantier b : c.batiments) {
 			int col = b.fini ? 0xFF58B4E8 : 0xFFE8A030;
 			double x0 = ox + b.coin.getX() * k, y0 = oy + b.coin.getZ() * k, x1 = x0 + b.largeur() * k, y1 = y0 + b.profondeur() * k;
-			contour(ms, x, y, l, h, x0, y0, x1, y1, col, col & 0xFFFFFF | 0x50000000);
+			contour(ms, x, y, l, h, x0, y0, x1, y1, col, b.fini ? 0 : col & 0xFFFFFF | 0x40000000);
 			int mx = (int) ((x0 + x1) / 2), my = (int) ((y0 + y1) / 2);
-			if (noms && mx > x + 20 && mx < x + l - 20 && my > y + 6 && my < y + h - 6) {
+			// un nom plus large que son batiment ne s'affiche que sous la souris, sinon les noms se couvrent
+			boolean vise = sx >= x0 && sx < x1 && sy >= y0 && sy < y1;
+			if (noms && (vise || font.getStringWidth(b.titre()) * 0.75 < x1 - x0 + 8) && mx > x + 20 && mx < x + l - 20 && my > y + 6 && my < y + h - 6) {
 				int w = font.getStringWidth(b.titre()) * 3 / 4 + 4;
 				LemopeUI.rect(ms, mx - w / 2, my - 4, w, 9, 0xB0101820);
 				LemopeUI.smallCentered(ms, font, b.titre(), mx, my - 2, b.fini ? 0xFFDFF2FF : Theme.OR_CLAIR);

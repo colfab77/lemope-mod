@@ -831,24 +831,24 @@ public class VueScreen extends Screen {
 		for (Chantier c : chantiers)
 			travail |= !c.fini;
 		for (int f = 0; f < Modele.FAMILLES; f++) {
-			int y = 30 + f * 14;
+			int y = 29 + f * 15;
 			minecraft.getItemRenderer().renderItemAndEffectIntoGUI(ICONES[f], 10, y);
-			LemopeUI.small(ms, font, FAMILLES[f] + " : " + compte(f, stock[f]), 29, y + 2, T.text);
+			LemopeUI.small(ms, font, FAMILLES[f] + " : " + compte(f, stock[f]), 29, y + 1, T.text);
 			if (besoins[f] > 0)
-				LemopeUI.small(ms, font, "manque " + compte(f, besoins[f]), 29, y + 9, 0xFFFFA050);
+				LemopeUI.small(ms, font, "manque " + compte(f, besoins[f]), 29, y + 8, 0xFFFFA050);
 			else if (travail)
-				LemopeUI.small(ms, font, "assez", 29, y + 9, 0xFF70D080);
+				LemopeUI.small(ms, font, "assez", 29, y + 8, 0xFF70D080);
 		}
 		if (speciaux.isEmpty())
 			return;
 		// les objets exacts des constructions copiees
-		int y = 6 + HG + 44, n = Math.min(12, speciaux.size()), i = 0;
-		panneau(ms, 6, y, PG, 14 + (n + 5) / 6 * 20);
-		LemopeUI.small(ms, font, "Aussi à fournir" + (speciaux.size() > n ? " (" + speciaux.size() + " sortes)" : "") + " :", 11, y + 4, 0xFFFFA050);
+		int bx = 6 + PG + 4, y = 6, n = Math.min(12, speciaux.size()), i = 0;
+		panneau(ms, bx, y, PG, 14 + (n + 5) / 6 * 20);
+		LemopeUI.small(ms, font, "Aussi à fournir" + (speciaux.size() > n ? " (" + speciaux.size() + " sortes)" : "") + " :", bx + 5, y + 4, 0xFFFFA050);
 		for (Map.Entry<ItemStack, Integer> e : speciaux.entrySet()) {
 			if (i >= n)
 				break;
-			int x = 11 + i % 6 * 20, yy = y + 12 + i / 6 * 20;
+			int x = bx + 5 + i % 6 * 20, yy = y + 12 + i / 6 * 20;
 			minecraft.getItemRenderer().renderItemAndEffectIntoGUI(e.getKey(), x, yy);
 			minecraft.getItemRenderer().renderItemOverlayIntoGUI(font, e.getKey(), x, yy, e.getValue() > 999 ? "999+" : String.valueOf(e.getValue()));
 			i++;

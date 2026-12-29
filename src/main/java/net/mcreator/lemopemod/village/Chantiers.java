@@ -247,7 +247,7 @@ public final class Chantiers {
 				n += rendre(p, i, e.getValue());
 		}
 		c.reserve.clear();
-		dire(p, n > 0 ? TextFormatting.GREEN + "Repris : " + n + " objets." : TextFormatting.YELLOW + "Le stock est vide.");
+		dire(p, n > 0 ? TextFormatting.GREEN + "Repris : " + n + (n > 1 ? " objets." : " objet.") : TextFormatting.YELLOW + "Le stock est vide.");
 	}
 
 	private static int rendre(ServerPlayerEntity p, Item i, int n) {
@@ -309,7 +309,7 @@ public final class Chantiers {
 		p.container.detectAndSendChanges();
 		for (Chantier ch : c.chantiers)
 			ch.averti = false;
-		dire(p, pris > 0 ? TextFormatting.GREEN + "Déposé : " + pris + " objets."
+		dire(p, pris > 0 ? TextFormatting.GREEN + "Déposé : " + pris + (pris > 1 ? " objets." : " objet.")
 				: TextFormatting.YELLOW + "Rien d'utile dans ton sac (la barre rapide n'est pas touchée).");
 	}
 

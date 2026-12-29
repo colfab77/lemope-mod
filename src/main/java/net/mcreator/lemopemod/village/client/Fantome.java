@@ -51,7 +51,7 @@ final class Fantome {
 		preparer(c, true);
 		float k = taille / (float) Math.max(Math.hypot(c.largeur(), c.profondeur()), m.sy + Math.min(c.largeur(), c.profondeur()) * 0.6);
 		ms.push();
-		ms.translate(x + taille / 2F, y + taille / 2F, 150);
+		ms.translate(x + taille / 2F, y + taille / 2F, 150 - 2000); // le trace direct oublie le recul de 2000 de l'interface
 		ms.scale(k, -k, k);
 		ms.rotate(net.minecraft.util.math.vector.Vector3f.XP.rotationDegrees(30));
 		ms.rotate(net.minecraft.util.math.vector.Vector3f.YP.rotationDegrees(215));

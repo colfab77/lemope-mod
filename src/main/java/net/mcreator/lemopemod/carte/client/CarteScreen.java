@@ -26,7 +26,7 @@ public class CarteScreen extends Screen {
 	private static final int PIXELS = 512;
 	private static final Theme T = Theme.GUILDE;
 	/** Points d'ecran par bloc. */
-	private static double zoom = 1;
+	private static double zoom = 2.5;
 	private DynamicTexture texture;
 	private double cx, cz;
 	private int vueVersion = -1, vueX, vueZ;
@@ -131,7 +131,7 @@ public class CarteScreen extends Screen {
 		RenderSystem.color4f(1F, 1F, 1F, 1F);
 		int dl = (int) Math.ceil(l / zoom), dh = (int) Math.ceil(h / zoom);
 		blit(ms, x, y, l, h, (float) (PIXELS / 2.0 - l / zoom / 2), (float) (PIXELS / 2.0 - h / zoom / 2), dl, dh, PIXELS, PIXELS);
-		MiniCarte.cite(ms, font, x, y, l, h, bx, bz, zoom, true);
+		MiniCarte.cite(ms, font, x, y, l, h, bx, bz, zoom, true, mx, my);
 		double jx = x + l / 2.0 + (minecraft.player.getPosX() - bx) * zoom, jy = y + h / 2.0 + (minecraft.player.getPosZ() - bz) * zoom;
 		if (jx > x + 4 && jx < x + l - 4 && jy > y + 4 && jy < y + h - 4)
 			MiniCarte.joueur(ms, (float) jx, (float) jy, minecraft.player.rotationYaw, 4.5F);

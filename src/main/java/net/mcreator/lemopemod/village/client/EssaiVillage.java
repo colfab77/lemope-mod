@@ -242,7 +242,8 @@ public final class EssaiVillage {
 			r.run();
 		}
 		if (fin == 0 && tic > 1340 && tic % 100 == 0) {
-			etat();
+			if (tic % 2000 == 0)
+				etat();
 			boolean tout = true;
 			for (Territoires.Cite c : Territoires.cites(s))
 				for (Chantier ch : new java.util.ArrayList<>(c.chantiers))

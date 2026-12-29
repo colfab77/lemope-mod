@@ -145,7 +145,10 @@ public final class Modele {
 		String n = b.getRegistryName().getPath();
 		boolean mc = b.getRegistryName().getNamespace().equals("minecraft"), haut = moitie(s);
 		int dalle = s.hasProperty(BlockStateProperties.SLAB_TYPE) && s.get(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE ? 2 : 1;
-		if (s.isIn(BlockTags.LOGS))
+		String role = Bois.role(b); // les escaliers et dalles des bois du mod ne sont pas tous dans les etiquettes de Minecraft
+		if (role != null)
+			c[BOIS] = role.equals("log") || role.equals("wood") ? 8 : role.equals("slab") ? dalle : role.equals("fence_gate") ? 8 : 2;
+		else if (s.isIn(BlockTags.LOGS))
 			c[BOIS] = 8;
 		else if (s.isIn(BlockTags.PLANKS) || s.isIn(BlockTags.WOODEN_STAIRS) || s.isIn(BlockTags.WOODEN_FENCES) || s.isIn(BlockTags.WOODEN_BUTTONS))
 			c[BOIS] = 2;
