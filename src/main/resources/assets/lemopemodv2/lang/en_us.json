@@ -2145,5 +2145,10 @@
   "block.lemopemodv2.briques_marais": "Briques du marais",
   "block.lemopemodv2.briques_marais_escalier": "Escalier en briques du marais",
   "block.lemopemodv2.briques_marais_dalle": "Dalle en briques du marais",
-  "block.lemopemodv2.briques_marais_muret": "Muret en briques du marais"
+  "block.lemopemodv2.briques_marais_muret": "Muret en briques du marais",
+  "block.lemopemodv2.lanterne_veille": "Lanterne de veille",
+  "block.lemopemodv2.ancre_zone": "Ancre de zone",
+  "block.lemopemodv2.coffre_tri": "Coffre de tri",
+  "block.lemopemodv2.etabli_artisan": "Établi d'artisan",
+  "block.lemopemodv2.etabli_relie": "Établi relié"
 }

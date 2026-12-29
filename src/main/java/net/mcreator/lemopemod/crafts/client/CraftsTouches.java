@@ -27,6 +27,7 @@ import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.LemopeButton;
+import net.mcreator.lemopemod.utilitaires.client.UtilitairesClient;
 import net.mcreator.lemopemod.nain.client.EnclumeScreen;
 import net.mcreator.lemopemod.guide.GuideScreen;
 import net.mcreator.lemopemod.gui.GuialambicGuiWindow;
@@ -169,7 +170,7 @@ public final class CraftsTouches {
 				e.addWidget(new Bouton(i, i.getGuiLeft() + 5, s.height / 2 - 29, null, s));
 			} else {
 				Lieu l = machine(s);
-				if (l == null)
+				if (l == null && !(s instanceof UtilitairesClient.FenetreEtabli))
 					return;
 				boolean f = s instanceof ContainerScreen;
 				int droite = f ? ((ContainerScreen<?>) s).getGuiLeft() + ((ContainerScreen<?>) s).getXSize() : s.width / 2 + 165;

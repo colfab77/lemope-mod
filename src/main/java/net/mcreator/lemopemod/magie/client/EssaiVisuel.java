@@ -251,6 +251,14 @@ public final class EssaiVisuel {
 			log("essai visuel des objets pratiques");
 			return;
 		}
+		if ("utilitaires".equals(liste)) {
+			// lanterne de veille, ancre de zone, coffre de tri et etablis
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.utilitaires.client.EssaiUtilitaires.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des utilitaires");
+			return;
+		}
 		if ("apparitions".equals(liste)) {
 			// a quelle distance du joueur les monstres apparaissent
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.world.client.EssaiApparitions.class);

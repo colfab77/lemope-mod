@@ -107,6 +107,13 @@ public abstract class LemopeMenu extends Container implements Supplier<Map<Integ
 		}
 	}
 
+	/** Lie la fenetre a l'inventaire d'un bloc qui ne le montre pas aux entonnoirs (voir utilitaires/EtabliMenu). */
+	protected void lier(IItemHandler inventaire, TileEntity te) {
+		this.internal = inventaire;
+		this.bound = true;
+		this.boundTile = te;
+	}
+
 	// ---------------------------------------------------------------- cases
 
 	/** Case normale (on pose et on reprend). */
@@ -139,6 +146,14 @@ public abstract class LemopeMenu extends Container implements Supplier<Map<Integ
 			@Override
 			public boolean canTakeStack(PlayerEntity player) {
 				return canTake && super.canTakeStack(player);
+			}
+
+			/** Minecraft agrandit parfois la pile sur place : sans ceci, le bloc ne saurait pas qu'il doit etre sauvegarde. */
+			@Override
+			public void onSlotChanged() {
+				super.onSlotChanged();
+				if (boundTile != null && !world.isRemote)
+					boundTile.markDirty();
 			}
 		});
 		customSlots.put(index, s);
