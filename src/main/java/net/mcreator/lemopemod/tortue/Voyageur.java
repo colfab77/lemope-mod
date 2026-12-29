@@ -17,6 +17,9 @@ import net.minecraft.item.Item;
 import net.minecraft.item.IArmorMaterial;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.inventory.EquipmentSlotType;
+import net.minecraft.entity.ai.attributes.Attributes;
+import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.entity.ai.attributes.Attribute;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.util.ITooltipFlag;
@@ -30,11 +33,16 @@ import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
 import javax.annotation.Nullable;
 
+import java.util.UUID;
 import java.util.List;
+
+import com.google.common.collect.Multimap;
+import com.google.common.collect.ImmutableMultimap;
 
 /**
  * La tenue du voyageur au lotus : legere, faite pour explorer. Chaque piece a son pouvoir, meme seule ({@link PasDuVoyageur}) :
  * chapeau (petale eclaireur), cape (planer), jambieres (enjamber), bottes (feuilles sur l'eau). Les quatre : discretion.
+ * Chaque piece donne aussi un peu de vitesse ; les quatre valent une potion de Rapidite I.
  * Modele, textures, icones et recettes : outils/voyageur/fabriquer.py.
  */
 @Lemopemodv2ModElements.ModElement.Tag
@@ -125,9 +133,23 @@ public class Voyageur extends Lemopemodv2ModElements.ModElement {
 		}
 	};
 
+	/** Vitesse de marche gagnee par piece : 5 %, donc 20 % avec les quatre. */
+	private static final double PAS_LEGER = 0.05;
+
 	public static class Piece extends ArmorItem {
+		private final Multimap<Attribute, AttributeModifier> bonus;
+
 		Piece(EquipmentSlotType place) {
 			super(PETALES, place, new Item.Properties().group(TributdestortuetabsItemGroup.tab).rarity(Rarity.RARE));
+			// un identifiant par piece : sinon elles se remplaceraient au lieu de s'ajouter
+			UUID id = new UUID(0x4C4F545553L, 9473L + place.getIndex());
+			bonus = ImmutableMultimap.<Attribute, AttributeModifier>builder().putAll(super.getAttributeModifiers(place))
+					.put(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, "Voyageur au lotus", PAS_LEGER, AttributeModifier.Operation.MULTIPLY_BASE)).build();
+		}
+
+		@Override
+		public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlotType place) {
+			return place == getEquipmentSlot() ? bonus : super.getAttributeModifiers(place);
 		}
 
 		@Override
