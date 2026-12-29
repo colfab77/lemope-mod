@@ -277,6 +277,13 @@ public final class Bibliotheque {
 		return null;
 	}
 
+	/** Un livre enchante se nomme par son premier enchantement : ils ont tous le meme nom sinon. */
+	static String nom(ItemStack s) {
+		ListNBT l = s.getItem() == Items.ENCHANTED_BOOK && !s.hasDisplayName() ? EnchantedBookItem.getEnchantments(s) : new ListNBT();
+		Enchantment e = l.isEmpty() ? null : ForgeRegistries.ENCHANTMENTS.getValue(ResourceLocation.tryCreate(l.getCompound(0).getString("id")));
+		return e == null ? s.getDisplayName().getString() : e.getDisplayName(l.getCompound(0).getInt("lvl")).getString();
+	}
+
 	private static Object[] cout(Object[] copie) {
 		return java.util.Arrays.copyOfRange(copie, 2, copie.length);
 	}
@@ -297,7 +304,7 @@ public final class Bibliotheque {
 					if (s.isEmpty())
 						continue;
 					Object[] x = copie(s);
-					String nom = s.getDisplayName().getString();
+					String nom = nom(s);
 					String non = x == null ? s.getItem() == mod("page_legendaire") ? "Une page légendaire ne se copie pas." : "Je ne sais pas copier : " + nom + "."
 							: (Integer) x[1] > ch.niveauUtile() ? "Pour copier « " + nom + " », il faut la bibliothèque de niveau 2."
 									: !assez(reserves(w, c, ch), cout(x)) ? "Pour copier « " + nom + " », il me faut " + dit(cout(x)) + "." : null;
@@ -411,7 +418,7 @@ public final class Bibliotheque {
 		t.putInt("attend", attend);
 		t.putInt("copies", copies);
 		t.putString("souci", souci.toString());
-		t.putString("copie", original.isEmpty() ? "" : original.getDisplayName().getString());
+		t.putString("copie", original.isEmpty() ? "" : nom(original));
 		t.putInt("copieAvance", total == 0 ? 0 : (total - reste) * 100 / total);
 		String etat = "La bibliothèque attend un Encrier : il lui faut un lit libre.";
 		StringBuilder gens = new StringBuilder();

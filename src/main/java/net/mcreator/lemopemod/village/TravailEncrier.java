@@ -46,7 +46,7 @@ class TravailEncrier extends Travail {
 			return;
 		}
 		if (b.copie(c, h)) {
-			fait("Copie : " + b.original().getDisplayName().getString());
+			fait("Copie : " + Bibliotheque.nom(b.original()));
 			if (!ecrire(true))
 				return;
 			if (b.copier(w, c, ch)) {

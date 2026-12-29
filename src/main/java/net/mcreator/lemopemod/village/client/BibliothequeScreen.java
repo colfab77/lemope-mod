@@ -23,7 +23,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 /** La fenetre de la Bibliotheque : ou en est la copie, et quelle recherche l'Encrier poursuit. */
 @OnlyIn(Dist.CLIENT)
 public class BibliothequeScreen extends Screen {
-	private static final int W = 340, H = 214, LIGNE = 24, HAUT = 62, TEXTE = 212;
+	private static final int W = 340, H = 198, LIGNE = 22, HAUT = 58, TEXTE = 212;
 	private static final Theme T = Theme.GUILDE;
 	private static final int VERT = 0xFF70D080, ROUGE = 0xFFE08060;
 	private static boolean depuisVue;
@@ -80,7 +80,7 @@ public class BibliothequeScreen extends Screen {
 		for (Bibliotheque.Recherche r : Bibliotheque.Recherche.values()) {
 			int i = r.ordinal(), etat = lu("etats", i);
 			boolean voulue = d.getInt("voulue") == i;
-			LemopeButton b = new LemopeButton(x + W - 92, y + HAUT + i * LIGNE + 4, 78, 15, etat == 3 ? "Terminée" : etat == 4 ? "Niveau 2" : voulue ? "En cours" : "Étudier",
+			LemopeButton b = new LemopeButton(x + W - 92, y + HAUT + i * LIGNE + 3, 78, 15, etat == 3 ? "Terminée" : etat == 4 ? "Niveau 2" : voulue ? "En cours" : "Étudier",
 					voulue ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, z -> demander("etudier", i));
 			b.active = etat < 3;
 			addButton(b);
@@ -96,12 +96,12 @@ public class BibliothequeScreen extends Screen {
 		int x0 = x + 14;
 		LemopeUI.small(ms, font, LemopeUI.couper(font, d.getString("etat"), (W - 28) * 4 / 3), x0, y + 15, Theme.OR_CLAIR);
 		// la copie
-		LemopeUI.rect(ms, x + 10, y + 25, W - 20, 27, 0x18FFFFFF);
-		itemRenderer.renderItemAndEffectIntoGUI(new ItemStack(Items.BARREL), x0, y + 30);
+		LemopeUI.rect(ms, x + 10, y + 23, W - 20, 25, 0x18FFFFFF);
+		itemRenderer.renderItemAndEffectIntoGUI(new ItemStack(Items.BARREL), x0, y + 27);
 		String copie = d.getString("copie"), souci = d.getString("souci");
 		int n = d.getInt("attend");
-		font.drawString(ms, LemopeUI.couper(font, !copie.isEmpty() ? "Copie : " + copie + ", " + d.getInt("copieAvance") + " %" : n == 0 ? "Rien à copier" : n + " à copier", W - 60), x0 + 22, y + 28, T.text);
-		LemopeUI.small(ms, font, LemopeUI.couper(font, !souci.isEmpty() ? souci : "Mets un livre enchanté, un livre écrit ou un parchemin dans ses tonneaux : tu en auras deux.", (W - 50) * 4 / 3), x0 + 22, y + 40,
+		font.drawString(ms, LemopeUI.couper(font, !copie.isEmpty() ? "Copie : " + copie + ", " + d.getInt("copieAvance") + " %" : n == 0 ? "Rien à copier" : n + " à copier", W - 60), x0 + 22, y + 25, T.text);
+		LemopeUI.small(ms, font, LemopeUI.couper(font, !souci.isEmpty() ? souci : "Mets un livre ou un parchemin dans ses tonneaux : tu en auras deux.", (W - 50) * 4 / 3), x0 + 22, y + 37,
 				!souci.isEmpty() ? ROUGE : T.muted);
 		LemopeUI.small(ms, font, "Recherches pour toute la cité", x0, y + HAUT - 8, T.muted);
 		for (Bibliotheque.Recherche r : Bibliotheque.Recherche.values()) {
@@ -112,9 +112,9 @@ public class BibliothequeScreen extends Screen {
 			for (int k = 0; k < Bibliotheque.RANGS; k++)
 				Decor.icone(ms, Decor.Icone.ETOILE, x0 + 124 + k * 10, yy, 9, k < rang ? Theme.OR_CLAIR : 0xFF45506A);
 			int suivant = Math.min(Bibliotheque.RANGS, rang + 1);
-			LemopeUI.small(ms, font, LemopeUI.couper(font, r.effet(suivant) + ".", TEXTE * 4 / 3), x0, yy + 10, T.muted);
+			LemopeUI.small(ms, font, LemopeUI.couper(font, r.effet(suivant) + ".", TEXTE * 4 / 3), x0, yy + 9, T.muted);
 			String prix = etat == 3 ? "" : etat == 2 ? "Étude à " + lu("avance", i) + " %" : etat == 4 ? "Le dernier rang demande la bibliothèque de niveau 2" : r.prix(suivant);
-			LemopeUI.small(ms, font, prix, x0, yy + 17, etat == 0 ? ROUGE : etat == 4 ? T.muted : VERT);
+			LemopeUI.small(ms, font, prix, x0, yy + 15, etat == 0 ? ROUGE : etat == 4 ? T.muted : VERT);
 		}
 		super.render(ms, mx, my, pt);
 	}
