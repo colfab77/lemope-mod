@@ -27,7 +27,7 @@ import java.util.List;
 /** La fenetre du Comptoir caravanier : ce que le joueur accepte de vendre, ou va la caravane, et la monnaie. */
 @OnlyIn(Dist.CLIENT)
 public class CaravaneScreen extends Screen {
-	private static final int W = 330, H = 186, LIGNE = 14, HAUT = 36, VERS = HAUT + 8 * LIGNE + 4;
+	private static final int W = 330, H = 194, LIGNE = 14, HAUT = 36, VERS = HAUT + 8 * LIGNE + 4;
 	private static final Theme T = Theme.GUILDE;
 	/** Ouverte depuis la vue du dessus : on y retourne en fermant. */
 	private static boolean depuisVue;
@@ -83,7 +83,7 @@ public class CaravaneScreen extends Screen {
 	@Override
 	protected void init() {
 		x = (width - W) / 2;
-		y = (height - H) / 2;
+		y = (height - H - 12) / 2;
 		int[] garde = d.getIntArray("garde");
 		for (Caravane.Famille f : Caravane.Famille.values()) {
 			int n = f.ordinal(), g = n < garde.length ? garde[n] : -1;
@@ -92,10 +92,10 @@ public class CaravaneScreen extends Screen {
 		int l = (W - 24) / 3;
 		for (Caravane.Destination k : Caravane.Destination.values())
 			addButton(new LemopeButton(x + 12 + k.ordinal() * l, y + VERS, l - 3, 14, k.titre, k == vers() ? LemopeButton.Style.OR : LemopeButton.Style.SECONDAIRE, T, b -> demander("vers", k.ordinal())));
-		LemopeButton c = new LemopeButton(x + W / 2 - 122, y + H + 4, 120, 16, "Changer mes pièces", LemopeButton.Style.SECONDAIRE, T, b -> demander("changer", 0));
+		LemopeButton c = new LemopeButton(x + W / 2 - 122, y + H + 3, 120, 16, "Changer mes pièces", LemopeButton.Style.SECONDAIRE, T, b -> demander("changer", 0));
 		c.active = d.getInt("bourse") > 0;
 		addButton(c);
-		addButton(new LemopeButton(x + W / 2 + 2, y + H + 4, 120, 16, "Fermer", LemopeButton.Style.SECONDAIRE, T, b -> closeScreen()));
+		addButton(new LemopeButton(x + W / 2 + 2, y + H + 3, 120, 16, "Fermer", LemopeButton.Style.SECONDAIRE, T, b -> closeScreen()));
 	}
 
 	private static ItemStack objet(String id) {
