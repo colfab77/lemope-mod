@@ -359,6 +359,10 @@ public final class Modele {
 			c[PIERRE] = 2; // les belles pierres et l'enduit des grands niveaux
 		else if (n.startsWith("tole_rouillee") || n.equals("ferraille") || n.equals("engrenages_rouilles") || n.startsWith("gres_rouille"))
 			c[PIERRE] = 2;
+		else if (n.equals("enchanting_table"))
+			c[PIERRE] = 48;
+		else if (n.contains("quartz"))
+			c[PIERRE] = 2;
 		else if (n.contains("prismarine"))
 			c[PIERRE] = 2;
 		else if (n.equals("borne_relais"))

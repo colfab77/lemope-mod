@@ -70,6 +70,8 @@ public final class Metiers {
 		public final Atelier atelier = new Atelier();
 		/** Les bornes de voyage du Relais de poste. */
 		public final Relais relais = new Relais();
+		/** Les recherches et les copies de la Bibliotheque. */
+		public final Bibliotheque bibliotheque = new Bibliotheque();
 		/** La taverne et la maison de guilde. */
 		public final Aventures aventures = new Aventures();
 
@@ -93,6 +95,7 @@ public final class Metiers {
 			caravane.ecrire(t);
 			atelier.ecrire(t);
 			relais.ecrire(t);
+			bibliotheque.ecrire(t);
 			aventures.ecrire(t);
 		}
 
@@ -123,6 +126,7 @@ public final class Metiers {
 			caravane.lire(t);
 			atelier.lire(t);
 			relais.lire(t);
+			bibliotheque.lire(t);
 			aventures.lire(t);
 		}
 
@@ -321,7 +325,7 @@ public final class Metiers {
 		if (e != null)
 			l.add(e);
 		for (Chantier ch : c.chantiers)
-			if (ch.sert() && ch.bat != Batiment.ENTREPOT && ch.bat != Batiment.TAVERNE && Metier.de(ch.bat) != null)
+			if (ch.sert() && ch.bat != Batiment.ENTREPOT && ch.bat != Batiment.TAVERNE && ch.bat != Batiment.BIBLIOTHEQUE && Metier.de(ch.bat) != null)
 				l.add(ch);
 		return l;
 	}

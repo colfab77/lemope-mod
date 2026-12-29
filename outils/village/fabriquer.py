@@ -18,6 +18,7 @@ from rendu import CIEL, dessine  # noqa: E402
 import atelier_terrier  # noqa: E402
 import comptoir  # noqa: E402
 import relais  # noqa: E402
+import bibliotheque
 import tour_lanterne  # noqa: E402
 
 A, B = 'oak', 'spruce'
@@ -762,6 +763,7 @@ BATIMENTS = {
     'tour_lanterne': (tour_lanterne.tour_1, 'Tour-lanterne', (9, 9), {'campfire': 1, 'chest': 1, 'barrel': 1, 'crafting_table': 1, 'ladder': 15}, 0),
     'comptoir': (comptoir.comptoir_1, 'Comptoir caravanier', (13, 13), {'chest': 2, 'barrel': 4, 'cartography_table': 1, 'lectern': 1, 'cauldron': 1, 'hay_block': 3}, 0),
     'atelier': (atelier_terrier.atelier_1, 'Atelier-terrier', (13, 13), {'barrel': 2, 'chest': 2, 'grindstone': 1, 'blast_furnace': 1, 'caisse_poudre': 3}, 0),
+    'bibliotheque': (bibliotheque.bibliotheque_1, 'Bibliothèque', (13, 13), {'chest': 2, 'barrel': 2, 'cartography_table': 1, 'lectern': 1, 'enchanting_table': 1}, 0),
     'relais': (relais.relais_1, 'Relais de poste', (13, 13), {'chest': 2, 'barrel': 5, 'cartography_table': 1, 'lectern': 1, 'borne_relais': 1}, 0),
 }
 
