@@ -358,7 +358,7 @@ public final class EssaiMetiers {
 		cite(300, (w, c) -> {
 			c.stock[1] = 560;
 			Chantier e = trouver(c, Batiment.ENTREPOT);
-			ItemStack[] l = {new ItemStack(Items.COOKED_BEEF, 64), new ItemStack(Items.BOOK, 16)};
+			ItemStack[] l = {new ItemStack(Items.COOKED_BEEF, 64)};
 			for (int cx = e.coin.getX() >> 4; cx <= e.coin.getX() + e.largeur() >> 4; cx++)
 				for (int cz = e.coin.getZ() >> 4; cz <= e.coin.getZ() + e.profondeur() >> 4; cz++)
 					for (TileEntity te : w.getChunk(cx, cz).getTileEntityMap().values())
@@ -388,10 +388,10 @@ public final class EssaiMetiers {
 		vue(2000, v -> v.voirRoutes(false));
 		photo(2030, "e03_routes");
 		a(2035, () -> Minecraft.getInstance().displayGuiScreen(null));
-		cmds(2037, "gamemode spectator @a", "tp @a -10 64 -40 0 25");
+		cmds(2037, "gamemode spectator @a", "tp @a -10 64 -36 0 25");
 		photo(2060, "e04_rue");
-		cmds(2065, "tp @a 15 64 10 0 25");
-		photo(2090, "e05_pont");
+		cmds(4915, "tp @a 15 66 8 0 28");
+		photo(4990, "e05_pont");
 		// les jours passent : d'abord sans musique ni livres
 		for (int j = 0; j < 9; j++) {
 			int t = 2100 + j * 200;
@@ -409,6 +409,8 @@ public final class EssaiMetiers {
 					for (TileEntity te : w.getChunk(cx, cz).getTileEntityMap().values())
 						if (!mis && te instanceof ChestTileEntity && e.couvre(te.getPos().getX(), te.getPos().getZ())) {
 							((ChestTileEntity) te).setInventorySlotContents(11, new ItemStack(Items.BOOK, 16));
+							((ChestTileEntity) te).setInventorySlotContents(12, new ItemStack(Items.COOKED_COD, 40));
+							((ChestTileEntity) te).setInventorySlotContents(13, new ItemStack(Items.CARROT, 40));
 							mis = true;
 						}
 		});
@@ -427,7 +429,7 @@ public final class EssaiMetiers {
 		photo(4055, "e08_habitants");
 		bilan(4060, "avant la fete");
 		a(4065, () -> Minecraft.getInstance().displayGuiScreen(null));
-		cmds(4070, "time set " + (24000 * 9 + 8000), "tp @a 14 68 16 135 25");
+		cmds(4070, "time set " + (24000 * 9 + 8000), "tp @a 8 70 -26 35 30");
 		photo(4700, "e09_fete");
 		cmds(4705, "time set " + (24000 * 9 + 13000));
 		photo(4840, "e10_feu");

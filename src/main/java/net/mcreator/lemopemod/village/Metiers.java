@@ -341,6 +341,8 @@ public final class Metiers {
 			r.conseil = conseil(w, c);
 			matin(s, c);
 		}
+		if (tic % 100 < 20)
+			Economie.compter(w, c);
 		if (tic % 100 < 20 || r.conseil.isEmpty())
 			r.conseil = conseil(w, c);
 	}

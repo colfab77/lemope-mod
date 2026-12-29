@@ -12,7 +12,6 @@ import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.JukeboxTileEntity;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.item.Items;
@@ -43,7 +42,7 @@ public final class Economie {
 
 	public enum Besoin {
 		LIT("un lit", "construis une maison."), REPAS("à manger", "mets du pain dans l'entrepôt, ou trace un champ."), METIER("un métier", "construis un poste de travail."), //
-		VIANDE("de la viande ou du poisson", "il faut un élevage, ou un ponton de pêche."), MUSIQUE("de la musique", "pose un juke-box avec un disque dans la cité."), //
+		VARIETE("une nourriture plus variée", "mets d'autres sortes de nourriture dans l'entrepôt."), MUSIQUE("de la musique", "pose un juke-box avec un disque dans la cité."), //
 		LIVRES("des livres", "mets des livres dans l'entrepôt.");
 
 		public final String titre, conseil;
@@ -56,8 +55,8 @@ public final class Economie {
 
 	/** Les rangs, du plus simple au plus exigeant. L'impot est en pieces de cuivre par jour, au taux normal. */
 	public enum Rang {
-		NOUVEAU("Nouveau venu", "Nouveaux venus", 1, Besoin.LIT, Besoin.REPAS), ARTISAN("Artisan", "Artisans", 3, Besoin.LIT, Besoin.REPAS, Besoin.METIER, Besoin.VIANDE), //
-		NOTABLE("Notable", "Notables", 8, Besoin.LIT, Besoin.REPAS, Besoin.METIER, Besoin.VIANDE, Besoin.MUSIQUE, Besoin.LIVRES);
+		NOUVEAU("Nouveau venu", "Nouveaux venus", 1, Besoin.LIT, Besoin.REPAS), ARTISAN("Artisan", "Artisans", 3, Besoin.LIT, Besoin.REPAS, Besoin.METIER, Besoin.VARIETE), //
+		NOTABLE("Notable", "Notables", 8, Besoin.LIT, Besoin.REPAS, Besoin.METIER, Besoin.VARIETE, Besoin.MUSIQUE, Besoin.LIVRES);
 
 		public final String titre, pluriel;
 		public final int impot;
@@ -147,6 +146,8 @@ public final class Economie {
 		private final List<String> promus = new ArrayList<>(), dechus = new ArrayList<>();
 		private int somme;
 		private boolean bilan;
+		/** Combien de repas de chaque sorte dans les reserves ; null : on ne sait pas encore. */
+		private int[] table;
 
 		void ecrire(CompoundNBT t) {
 			t.putInt("tresor", tresor);
@@ -241,8 +242,43 @@ public final class Economie {
 
 	// ---------------------------------------------------------------- chaque matin
 
-	private static boolean viande(ItemStack s) {
-		return Habitants.mangeable(s) && (s.getItem().getFood().isMeat() || s.getItem().isIn(ItemTags.FISHES));
+	/** Compte la nourriture par sorte. Si l'entrepot n'est pas charge, on garde le dernier compte. */
+	static void compter(ServerWorld w, Territoires.Cite c) {
+		int[] n = new int[Aliment.values().length];
+		boolean vu = false;
+		for (Chantier ch : Metiers.reserves(c)) {
+			if (!Terrain.charge(w, ch)) {
+				if (ch.bat == Batiment.ENTREPOT)
+					return;
+				continue;
+			}
+			vu = true;
+			for (net.minecraftforge.items.IItemHandler k : Metiers.stocks(w, ch))
+				for (int i = 0; i < k.getSlots(); i++)
+					if (Habitants.mangeable(k.getStackInSlot(i)))
+						n[Aliment.de(k.getStackInSlot(i)).ordinal()] += k.getStackInSlot(i).getCount();
+		}
+		if (vu)
+			c.registre.eco.table = n;
+	}
+
+	/** Y a-t-il assez de sortes de nourriture pour lui ? Un jour sur deux, il en prend un peu de chacune. */
+	private static Boolean table(ServerWorld w, Territoires.Cite c, Habitant h) {
+		int[] n = c.registre.eco.table;
+		if (n == null)
+			return null;
+		int voulu = Aliment.sortes(Rang.de(h.rang), c.niveau), la = 0;
+		for (int x : n)
+			la += x > 0 ? 1 : 0;
+		if (w.rand.nextBoolean()) {
+			int reste = voulu - 1; // le pain, il le mange deja a ses repas
+			for (Aliment a : Aliment.values())
+				if (a != Aliment.PAIN && n[a.ordinal()] > 0 && reste > 0 && Boolean.TRUE.equals(consommer(w, c, s -> Habitants.mangeable(s) && Aliment.de(s) == a, true))) {
+					n[a.ordinal()]--;
+					reste--;
+				}
+		}
+		return la >= voulu;
 	}
 
 	/** Avant le premier habitant du matin : ce qui vaut pour toute la cite. */
@@ -254,6 +290,7 @@ public final class Economie {
 		e.somme = 0;
 		e.vecus.addAll(e.decrets);
 		e.musique = musique(w, c);
+		compter(w, c);
 	}
 
 	/** Un juke-box avec un disque, quelque part dans la cite. */
@@ -301,8 +338,8 @@ public final class Economie {
 				case METIER :
 					ok = h.poste != 0;
 					break;
-				case VIANDE :
-					ok = consommer(w, c, Economie::viande, true);
+				case VARIETE :
+					ok = table(w, c, h);
 					break;
 				case MUSIQUE :
 					ok = e.musique;
@@ -328,7 +365,7 @@ public final class Economie {
 		e.somme += du; // en demi-pieces, pour ne rien perdre
 		// le rang
 		h.jours = h.manques == 0 ? Math.max(0, h.jours) + 1 : Math.min(0, h.jours) - 1;
-		if (rang == Rang.NOUVEAU && h.jours >= 2 && h.poste != 0 && h.moral >= 55 || rang == Rang.ARTISAN && h.jours >= 3 && c.niveau >= 2 && h.moral >= 60) {
+		if (rang == Rang.NOUVEAU && h.jours >= 3 && h.poste != 0 && h.moral >= 55 || rang == Rang.ARTISAN && h.jours >= 5 && c.niveau >= 2 && h.moral >= 60) {
 			h.rang++;
 			h.jours = 0;
 			e.promus.add(h.nom + " devient " + Rang.de(h.rang).titre);
@@ -385,6 +422,20 @@ public final class Economie {
 		for (int i = m; i < n.length; i++)
 			if (n[i] > n[m])
 				m = i;
+		if (n[m] > 0 && m == Besoin.VARIETE.ordinal() && c.registre.eco.table != null) {
+			int voulu = 0;
+			for (Habitant h : c.habitants)
+				if ((h.manques >> m & 1) != 0)
+					voulu = Math.max(voulu, Aliment.sortes(Rang.de(h.rang), c.niveau));
+			List<String> manque = new ArrayList<>();
+			int la = 0;
+			for (Aliment a : Aliment.values())
+				if (c.registre.eco.table[a.ordinal()] > 0)
+					la++;
+				else if (manque.size() < 2)
+					manque.add(a.titre);
+			return "il faut " + voulu + " sortes de nourriture, tu en as " + la + ". Ajoute par exemple : " + String.join(", ", manque) + ".";
+		}
 		if (n[m] > 0)
 			return (n[m] > 1 ? n[m] + " habitants veulent " : "quelqu'un veut ") + Besoin.values()[m].titre + " : " + Besoin.values()[m].conseil;
 		if (c.habitants.size() > 2 && bonheur(c) < 40)
@@ -396,6 +447,8 @@ public final class Economie {
 		CompoundNBT x = new CompoundNBT();
 		c.registre.eco.ecrire(x);
 		x.putInt("bonheur", bonheur(c));
+		if (c.registre.eco.table != null)
+			x.putIntArray("table", c.registre.eco.table);
 		t.put("eco", x);
 	}
 

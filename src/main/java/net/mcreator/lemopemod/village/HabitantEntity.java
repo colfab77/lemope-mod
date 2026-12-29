@@ -586,7 +586,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 
 	private void manger() {
 		BlockPos c = Habitants.repas((ServerWorld) world, cite, h);
-		ItemStack s = c == null || getDistanceSq(c.getX() + 0.5, c.getY(), c.getZ() + 0.5) > 30 ? ItemStack.EMPTY : Habitants.servir((ServerWorld) world, c);
+		ItemStack s = c == null || getDistanceSq(c.getX() + 0.5, c.getY(), c.getZ() + 0.5) > 30 ? ItemStack.EMPTY : Habitants.servir((ServerWorld) world, c, h);
 		if (s.isEmpty()) {
 			commencer(Activite.PLACE, null, 20);
 			return;

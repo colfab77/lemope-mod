@@ -60,7 +60,11 @@
     },
     {
       "titre": "Les rangs",
-      "texte": "Bouton « §lCité§r » : le bonheur, les rangs et ce qui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et de la viande ou du poisson.\n§lNotable§r (âge du Village) : aussi des livres dans l'entrepôt, et un juke-box avec un disque dans la cité.\nQuelques jours sans manquer de rien : on monte de rang."
+      "texte": "Bouton « §lCité§r » : le bonheur, les rangs et ce qui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et deux sortes de nourriture.\n§lNotable§r (âge du Village) : quatre sortes de nourriture, des livres dans l'entrepôt, un juke-box avec un disque.\nQuelques jours sans manquer de rien : on monte de rang."
+    },
+    {
+      "titre": "Une table variée",
+      "texte": "Sept sortes : pain, viande, poisson, légumes, fruits, fromage et douceurs.\nUn nouveau venu se contente de pain. Un artisan veut 2 sortes, puis 3 à partir du Bourg. Un notable en veut 4, puis 5 en Ville et 6 au Royaume.\nLe champ, l'enclos et le ponton en donnent déjà quatre. « §lCité§r » montre ce qu'il y a dans les réserves."
     },
     {
       "titre": "Impôt et bonheur",

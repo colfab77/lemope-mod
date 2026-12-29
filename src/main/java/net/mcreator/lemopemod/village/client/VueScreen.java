@@ -35,6 +35,7 @@ import net.mcreator.lemopemod.village.Chantier;
 import net.mcreator.lemopemod.village.Bois;
 import net.mcreator.lemopemod.village.Betail;
 import net.mcreator.lemopemod.village.Batiment;
+import net.mcreator.lemopemod.village.Aliment;
 import net.mcreator.lemopemod.ui.client.Theme;
 import net.mcreator.lemopemod.ui.client.LemopeUI;
 import net.mcreator.lemopemod.ui.client.LemopeButton;
@@ -419,17 +420,17 @@ public class VueScreen extends Screen {
 			addButton(new LemopeButton(x + 8, y + 86, PD - 16, 14, coinA == null ? "Fermer" : "Annuler", LemopeButton.Style.SECONDAIRE, T, b -> voirRoutes(coinA != null)));
 		} else if (voirCite) {
 			int i = Math.floorMod(eco.getInt("impot"), Economie.Impot.values().length);
-			LemopeButton p = new LemopeButton(x + PD - 58, y + 47, 50, 14, "Prendre", LemopeButton.Style.OR, T, b -> VillageReseau.demander(VillageReseau.TRESOR, new CompoundNBT()));
+			LemopeButton p = new LemopeButton(x + PD - 50, y + 65, 42, 14, "Prendre", LemopeButton.Style.OR, T, b -> VillageReseau.demander(VillageReseau.TRESOR, new CompoundNBT()));
 			p.active = eco.getInt("tresor") > 0;
 			addButton(p);
-			LemopeButton moins = new LemopeButton(x + 38, y + 64, 16, 14, "<", LemopeButton.Style.SECONDAIRE, T, b -> impot(i - 1)), plus = new LemopeButton(x + PD - 24, y + 64, 16, 14, ">", LemopeButton.Style.SECONDAIRE, T, b -> impot(i + 1));
+			LemopeButton moins = new LemopeButton(x + 38, y + 82, 16, 14, "<", LemopeButton.Style.SECONDAIRE, T, b -> impot(i - 1)), plus = new LemopeButton(x + PD - 24, y + 82, 16, 14, ">", LemopeButton.Style.SECONDAIRE, T, b -> impot(i + 1));
 			moins.active = i > 0;
 			plus.active = i < Economie.Impot.values().length - 1;
 			addButton(moins);
 			addButton(plus);
 			for (Economie.Decret d : Economie.Decret.values()) {
 				boolean oui = (eco.getInt("decrets") >> d.ordinal() & 1) != 0;
-				addButton(new LemopeButton(x + 8, y + 95 + d.ordinal() * 16, PD - 16, 14, (oui ? "✔ " : "") + d.titre, oui ? LemopeButton.Style.OR : LemopeButton.Style.SECONDAIRE, T, b -> decret(d)));
+				addButton(new LemopeButton(x + 8, y + 113 + d.ordinal() * 16, PD - 16, 14, (oui ? "✔ " : "") + d.titre, oui ? LemopeButton.Style.OR : LemopeButton.Style.SECONDAIRE, T, b -> decret(d)));
 			}
 		} else if (route() != null) {
 			addButton(new LemopeButton(x + 8, y + 37, PD - 16, 14, "Effacer", LemopeButton.Style.DANGER, T, b -> agir(VillageReseau.EFFACER_ROUTE, choisiRoute)));
@@ -581,23 +582,31 @@ public class VueScreen extends Screen {
 				manque[k] += gens.getCompound(i).getInt("manques") >> k & 1;
 		}
 		StringBuilder s = new StringBuilder(), m = new StringBuilder();
-		for (Economie.Rang r : Economie.Rang.values())
-			s.append(s.length() == 0 ? "" : "   ").append(n[r.ordinal()]).append(" ").append((n[r.ordinal()] > 1 ? r.pluriel : r.titre).toLowerCase(java.util.Locale.ROOT));
-		LemopeUI.small(ms, font, LemopeUI.couper(font, s.toString(), (PD - 14) * 4 / 3), x + 8, y + 19, T.text);
+		String[] courts = {"Venus", "Artisans", "Notables"};
+		for (int i = 0; i < n.length; i++)
+			s.append(i == 0 ? "" : "   ").append(courts[i]).append(" ").append(n[i]);
+		LemopeUI.small(ms, font, s.toString(), x + 8, y + 19, T.text);
 		for (Economie.Besoin k : Economie.Besoin.values())
 			if (manque[k.ordinal()] > 0)
 				m.append(m.length() == 0 ? "Il manque " : ", ").append(k.titre).append(" (").append(manque[k.ordinal()]).append(")");
 		lignes(ms, gens.isEmpty() ? "Personne ne vit encore ici." : m.length() == 0 ? "Personne ne manque de rien." : m.toString(), x + 8, y + 29, 2, 8, m.length() == 0 ? 0xFF70D080 : 0xFFFFA050);
-		LemopeUI.small(ms, font, "Trésor : " + Territoires.montant(eco.getInt("tresor")), x + 8, y + 48, Theme.OR_CLAIR);
-		LemopeUI.small(ms, font, "Ce matin : +" + eco.getInt("recette"), x + 8, y + 56, T.muted);
-		LemopeUI.small(ms, font, "Impôt", x + 8, y + 68, T.text);
-		LemopeUI.textCentered(ms, font, Economie.Impot.values()[Math.floorMod(eco.getInt("impot"), Economie.Impot.values().length)].titre, x + 38 + (PD - 46) / 2, y + 67, T.text);
-		LemopeUI.small(ms, font, "Décrets (" + Economie.lois(niveau) + " à la fois, et une fête)", x + 8, y + 85, T.muted);
+		int[] table = eco.getIntArray("table");
+		StringBuilder mets = new StringBuilder();
+		int sortes = 0;
+		for (Aliment a : Aliment.values())
+			if (table.length > a.ordinal() && table[a.ordinal()] > 0)
+				mets.append(sortes++ == 0 ? "" : ", ").append(a.titre).append(" ").append(table[a.ordinal()]);
+		lignes(ms, sortes == 0 ? "Rien à manger dans les réserves !" : "À table : " + mets, x + 8, y + 47, 2, 8, sortes == 0 ? 0xFFFFA050 : T.muted);
+		LemopeUI.small(ms, font, "Trésor (ce matin +" + eco.getInt("recette") + ") :", x + 8, y + 66, T.muted);
+		LemopeUI.small(ms, font, Territoires.montant(eco.getInt("tresor")), x + 8, y + 74, Theme.OR_CLAIR);
+		LemopeUI.small(ms, font, "Impôt", x + 8, y + 86, T.text);
+		LemopeUI.textCentered(ms, font, Economie.Impot.values()[Math.floorMod(eco.getInt("impot"), Economie.Impot.values().length)].titre, x + 38 + (PD - 46) / 2, y + 85, T.text);
+		LemopeUI.small(ms, font, "Décrets (" + Economie.lois(niveau) + " à la fois, et une fête)", x + 8, y + 103, T.muted);
 	}
 
 	/** Ce que fait la loi sous la souris. */
 	private void aideDecret(MatrixStack ms, int mx, int my) {
-		int x = width - PD - 6, y = 26 + 95, i = montre >= 0 ? montre : (my - y) / 16;
+		int x = width - PD - 6, y = 26 + 113, i = montre >= 0 ? montre : (my - y) / 16;
 		if (montre < 0 && (mx < x + 8 || mx > x + PD - 8 || my < y || i >= Economie.Decret.values().length))
 			return;
 		Economie.Decret d = Economie.Decret.values()[i];
@@ -1315,7 +1324,8 @@ public class VueScreen extends Screen {
 		cartes(ms, mx, my);
 		String aide = voirRoutes ? "Clique au début de la route, puis à la fin. Elle s'arrête au bord des bâtiments et des champs" : trace != null ? "Clique sur un coin du terrain, puis sur le coin opposé" : copie ? "Clique sur un coin de ta construction, puis sur le coin opposé" : choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
 				: "Clique sur un bâtiment pour le choisir   Molette : zoom   Clic droit maintenu : tourner la vue";
-		LemopeUI.smallCentered(ms, font, aide, width / 2, carteY() - 12, 0xFFFFFFFF);
+		int demi = font.getStringWidth(aide) * 3 / 8;
+		LemopeUI.smallCentered(ms, font, aide, carteY() - 12 < 6 + HG + 82 ? Math.max(width / 2, PG + 12 + demi) : width / 2, carteY() - 12, 0xFFFFFFFF); // a cote des boutons, pas dessous
 		if (System.currentTimeMillis() < finMessage) {
 			int l = font.getStringWidth(message) / 2 + 8, cx = Math.max(width / 2, PG + 10 + l);
 			LemopeUI.rect(ms, cx - l, carteY() - 34, l * 2, 16, 0xC0101820);

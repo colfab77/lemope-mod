@@ -324,17 +324,26 @@ public final class Habitants {
 	}
 
 	/** Prend une part dans ce coffre ; vide s'il n'y a plus rien. */
-	static ItemStack servir(ServerWorld w, BlockPos p) {
+	static ItemStack servir(ServerWorld w, BlockPos p, Habitant h) {
 		TileEntity t = w.getTileEntity(p);
 		if (!(t instanceof ChestTileEntity || t instanceof BarrelTileEntity || t instanceof CoffreBlock.TE))
 			return ItemStack.EMPTY;
 		IItemHandler k = cases(t);
+		// un nouveau venu se contente de pain ; les autres varient
+		int mieux = -1;
+		float note = -1;
 		for (int i = 0; i < k.getSlots(); i++)
 			if (mangeable(k.getStackInSlot(i))) {
-				ItemStack s = k.extractItem(i, 1, false);
-				t.markDirty();
-				return s;
+				float n = w.rand.nextFloat() + (h.rang == 0 && Aliment.de(k.getStackInSlot(i)) == Aliment.PAIN ? 1 : 0);
+				if (n > note) {
+					note = n;
+					mieux = i;
+				}
 			}
-		return ItemStack.EMPTY;
+		if (mieux < 0)
+			return ItemStack.EMPTY;
+		ItemStack s = k.extractItem(mieux, 1, false);
+		t.markDirty();
+		return s;
 	}
 }

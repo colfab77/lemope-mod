@@ -2987,16 +2987,16 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Quand le joueur est loin, la cité produit à moitié de sa vitesse, trois jours au plus.
 - Les habitants tiennent leur outil en main, et leurs longues phrases passent à la ligne.
 
-<<<<<<< HEAD
 ## Cité : les routes et l'économie
 - Bouton « Routes » de la vue du dessus : terre battue (gratuite), gravier ou pavés, largeur 1, 3 ou 5, avec un coude si besoin et un pont sur l'eau. La route se pose toute seule. L'effacer remet le terrain comme avant et rend la pierre.
 - Les habitants passent par les routes quand elles les arrangent et y marchent 25 à 60 % plus vite. Le joueur en profite aussi, à moitié.
-- Trois rangs : nouveau venu, artisan, notable. Chaque rang a plus de besoins (lit, repas, métier, viande ou poisson, musique, livres) et paie plus d'impôt.
+- Trois rangs : nouveau venu, artisan, notable. Chaque rang a plus de besoins (lit, repas, métier, table variée, musique, livres) et paie plus d'impôt.
+- Nourriture : le pain au minimum, puis de plus en plus de sortes (7 en tout) selon le rang et l'âge de la cité.
 - Bouton « Cité » : bonheur, rangs, ce qui manque, trésor, impôt (aucun, doux, normal, lourd) et décrets.
 - Décrets : double ration, travail de nuit, portes fermées, et la fête avec ses feux d'artifice. Chacun plaît à certains caractères et en agace d'autres.
 - Le moral change la vitesse de travail et l'impôt payé. Le bras droit conseille aussi sur les besoins et les routes.
 - Essai : `sorts=economie`.
-=======
+
 ## Cité : huit peuples de plus
 - Dès que la cité compte trois habitants, environ un nouveau venu sur trois vient d'un autre peuple, en commençant par le moins présent.
 - Quatre espèces nouvelles, trois variantes chacune : Arachnes (tisserandes), Encriers (savants), Veilleurs (lanternes vivantes), Lièvres (coursiers).
@@ -3005,4 +3005,3 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Pour l'instant ils vivent et travaillent comme les Aubains : leurs bâtiments et leurs rôles viendront ensuite. L'œuf « Aubain (pour regarder) » les montre aussi.
 - Un habitant pose son outil décoratif quand il tient un objet, et mange de la main droite.
 - Code : `village/Apparence.java` ; modèles et animations : `outils/peuples_cite/fabriquer.py`.
->>>>>>> origin/main
