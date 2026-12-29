@@ -2907,3 +2907,10 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Seulement dans le terrain neuf : les endroits déjà visités ne changent pas.
 - La bûche de sapin enneigé donne ses propres planches (avant : de l'épicéa).
 - Code : `deco/SolsBiomes.java`, `deco/DecorsBiomes.java` ; textures et recettes : `outils/blocs_biomes/` ; essai : `sorts=blocs`.
+
+## Le panneau de guilde en 3D (29 décembre)
+- Le tableau des quêtes devient un **vrai meuble de 2 blocs de large sur 2 de haut** : toit de bardeaux bleus, enseigne, blason, une affiche par rang
+  (F à SS+), deux lanternes qui éclairent, tablette avec parchemins et encrier. Clic droit n'importe où dessus.
+- Il se pose au sol ou contre un mur, s'étend à droite (ou à gauche si la place manque), et rend un seul objet quand on le casse.
+- Dans la Grande Guilde, il remplace tout seul les trois petits tableaux, sans reconstruire la salle.
+- Code : `guilde/TableauQuetesBlock.java` ; modèle et textures : `outils/guilde/panneau.py` ; essai : `sorts=guilde`.

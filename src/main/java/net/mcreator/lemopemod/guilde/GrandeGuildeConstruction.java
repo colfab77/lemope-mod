@@ -23,6 +23,8 @@ import net.minecraft.block.FourWayBlock;
 public final class GrandeGuildeConstruction {
 	/** Changer ce numero reconstruit la salle au prochain passage (apres une mise a jour de la salle). */
 	private static final int VERSION = 3;
+	/** Le panneau de guilde en 3D (2 x 2) est-il pose ? Il remplace les trois petits tableaux sans reconstruire la salle. */
+	private static final int PANNEAU = 1;
 	public static final BlockPos MAITRESSE = new BlockPos(0, 65, -7);
 	public static final BlockPos TABLEAU = new BlockPos(-11, 66, 0);
 	// interieur : x -11..11, z -9..9, sol a y=64, plafond a y=71
@@ -34,7 +36,7 @@ public final class GrandeGuildeConstruction {
 	/** Les donnees de la dimension de la guilde : la salle est-elle construite ? */
 	public static class Etat extends WorldSavedData {
 		static final String NOM = "lemope_grande_guilde";
-		int version = 0;
+		int version = 0, panneau = 0;
 
 		public Etat() {
 			super(NOM);
@@ -43,11 +45,13 @@ public final class GrandeGuildeConstruction {
 		@Override
 		public void read(CompoundNBT nbt) {
 			version = nbt.getInt("version");
+			panneau = nbt.getInt("panneau");
 		}
 
 		@Override
 		public CompoundNBT write(CompoundNBT nbt) {
 			nbt.putInt("version", version);
+			nbt.putInt("panneau", panneau);
 			return nbt;
 		}
 	}
@@ -59,6 +63,25 @@ public final class GrandeGuildeConstruction {
 	public static void verifier(ServerWorld w) {
 		if (etat(w).version < VERSION)
 			construire(w);
+		else if (etat(w).panneau < PANNEAU)
+			remplacerTableaux(w);
+	}
+
+	/** Salle deja construite : les petits tableaux d'avant laissent la place au panneau, sans toucher au reste. */
+	private static void remplacerTableaux(ServerWorld w) {
+		boolean anciens = true, libre = true;
+		for (int z = -1; z <= 1; z++)
+			anciens &= w.getBlockState(TABLEAU.add(0, 0, z)).getBlock() == GuildeModule.tableau;
+		for (int z = -1; z <= 0; z++)
+			libre &= w.isAirBlock(TABLEAU.add(0, -1, z));
+		if (anciens && libre) {
+			// 18 : sans prevenir les voisins, sinon les anciens tableaux tomberaient en objets
+			for (int z = -1; z <= 1; z++)
+				w.setBlockState(TABLEAU.add(0, 0, z), Blocks.AIR.getDefaultState(), 18);
+			GuildeModule.tableau.poser(w, TABLEAU.down(), Direction.EAST, 18);
+		}
+		etat(w).panneau = PANNEAU;
+		etat(w).markDirty();
 	}
 
 	/** La maitresse de guilde est toujours a son comptoir. */
@@ -204,9 +227,8 @@ public final class GrandeGuildeConstruction {
 		for (int z = -2; z <= 2; z++)
 			for (int y = SOL + 1; y <= SOL + 4; y++)
 				set(w, X0 + 1, y, z, air);
-		set(w, TABLEAU.getX(), TABLEAU.getY(), TABLEAU.getZ(), GuildeModule.tableau.getDefaultState().with(HorizontalBlock.HORIZONTAL_FACING, Direction.EAST));
-		set(w, TABLEAU.getX(), TABLEAU.getY(), TABLEAU.getZ() - 1, GuildeModule.tableau.getDefaultState().with(HorizontalBlock.HORIZONTAL_FACING, Direction.EAST));
-		set(w, TABLEAU.getX(), TABLEAU.getY(), TABLEAU.getZ() + 1, GuildeModule.tableau.getDefaultState().with(HorizontalBlock.HORIZONTAL_FACING, Direction.EAST));
+		GuildeModule.tableau.poser(w, TABLEAU.down(), Direction.EAST, 18);
+		set(w, X0 + 1, SOL + 1, 1, Blocks.BARREL.getDefaultState().with(net.minecraft.block.BarrelBlock.PROPERTY_FACING, Direction.UP));
 		set(w, X0 + 1, SOL + 4, -2, Blocks.WALL_TORCH.getDefaultState().with(WallTorchBlock.HORIZONTAL_FACING, Direction.EAST));
 		set(w, X0 + 1, SOL + 4, 2, Blocks.WALL_TORCH.getDefaultState().with(WallTorchBlock.HORIZONTAL_FACING, Direction.EAST));
 		// ---- tables et chaises
@@ -254,6 +276,7 @@ public final class GrandeGuildeConstruction {
 		for (BlockPos p : BlockPos.getAllInBoxMutable(new BlockPos(X0 - 2, SOL - 2, Z0 - 2), new BlockPos(X1 + 2, PLAFOND + 13, Z1 + 14)))
 			lumiere.checkBlock(p.toImmutable());
 		etat(w).version = VERSION;
+		etat(w).panneau = PANNEAU;
 		etat(w).markDirty();
 	}
 }

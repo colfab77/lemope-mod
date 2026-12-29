@@ -116,13 +116,13 @@ for (x0, y0, x1, y1, c, s) in affiches:
                 px[x, y] = hexa('#6a5a48')
     px[(x0 + x1) // 2, y0] = hexa(s)
     px[x1 - 1, y1 - 1] = hexa(s)
-sauver(im, 'blocks/tableau_quetes.png')
+# (plus enregistre : le panneau a son modele 3D dans panneau.py ; le dessin reste pour ne pas changer le hasard des textures suivantes)
 im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
 px = im.load()
 for y in range(16):
     for x in range(16):
         px[x, y] = bruit(bois3 if (y // 2) % 2 else bois, 6)
-sauver(im, 'blocks/tableau_quetes_cote.png')
+# (plus enregistre : le panneau a son modele 3D dans panneau.py ; le dessin reste pour ne pas changer le hasard des textures suivantes)
 
 # ------------------------------------------------------------------ hotel de ville (socle, colonne, plateau)
 pierre, pierre2, pierre3 = hexa('#8c8f96'), hexa('#6c6f76'), hexa('#a9adb4')
