@@ -324,13 +324,19 @@ public final class Laboratoire {
 	/** Prend de l'engrais pour les champs. */
 	int engrais(ServerWorld w, Territoires.Cite c, Chantier ch, int n) {
 		List<IItemHandler> ou = Bibliotheque.reserves(w, c, ch);
-		int la = Math.min(n, compter(ou, Produit.ENGRAIS::est));
+		int la = Math.max(0, Math.min(n, compter(ou, Produit.ENGRAIS::est) - pourGraines(w, c, ch, ou)));
 		prendre(ou, Produit.ENGRAIS::est, la);
 		return la;
 	}
 
 	boolean aEngrais(ServerWorld w, Territoires.Cite c, Chantier ch) {
-		return compter(Bibliotheque.reserves(w, c, ch), Produit.ENGRAIS::est) > 0;
+		List<IItemHandler> ou = Bibliotheque.reserves(w, c, ch);
+		return compter(ou, Produit.ENGRAIS::est) > pourGraines(w, c, ch, ou);
+	}
+
+	/** L'engrais garde pour les graines qu'il reste a tirer aujourd'hui. */
+	private int pourGraines(ServerWorld w, Territoires.Cite c, Chantier ch, List<IItemHandler> ou) {
+		return Math.max(0, voulu[Produit.GRAINE.ordinal()] - stock(w, c, ou, Produit.GRAINE)) * Produit.GRAINE.combien;
 	}
 
 	void epandu() {
