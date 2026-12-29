@@ -1271,11 +1271,11 @@ public class VueScreen extends Screen {
 			CompoundNBT g = gens.getCompound(i + defile);
 			int ly = y + 30 + i * LIGNE;
 			boolean pris = g.getInt("id") == choisiGens;
+			Chantier poste = parId(g.getInt("poste"));
 			LemopeUI.rect(ms, x + 4, ly, PD - 8, LIGNE - 2, pris ? 0xFF3A4A2A : 0xFF1A2634);
 			LemopeUI.small(ms, font, LemopeUI.couper(font, g.getString("nom") + (poste == null || Metier.de(poste.bat) == null ? "" : " · " + Metier.de(poste.bat).titre), 98), x + 8, ly + 3, Theme.OR_CLAIR);
 			Habitant.Activite a = Habitant.Activite.values()[Math.floorMod(g.getByte("act"), Habitant.Activite.values().length)];
 			boolean souci = a == Habitant.Activite.FAIM || a == Habitant.Activite.VEILLE || a == Habitant.Activite.FUIT;
-			Chantier poste = parId(g.getInt("poste"));
 			String quoi = a == Habitant.Activite.TRAVAILLE && !g.getString("fait").isEmpty() ? g.getString("fait") : a.titre;
 			String dit = pris ? Habitant.Caractere.values()[Math.floorMod(g.getByte("car"), Habitant.Caractere.values().length)].titre : quoi;
 			LemopeUI.small(ms, font, LemopeUI.couper(font, dit, 98), x + 8, ly + 11, souci && !pris ? 0xFFFFA050 : T.text);

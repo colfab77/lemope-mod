@@ -140,7 +140,7 @@ public final class EssaiMetiers {
 			for (Habitant h : c.habitants)
 				for (Chantier x : c.chantiers)
 					if (x.id == h.poste && x.bat == b) {
-						EssaiVisuel.cmd(w.getServer(), "execute at " + h.corps + " run tp @a ~2.4 ~0.6 ~2.4 135 8");
+						EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), "execute at " + h.corps + " run tp @a ~2.4 ~0.6 ~2.4 135 8");
 						return;
 					}
 		});
@@ -246,7 +246,7 @@ public final class EssaiMetiers {
 		cite(1521, (w, c) -> {
 			for (Chantier e : c.chantiers)
 				if (e.bat == Batiment.BUCHERON)
-					for (TileEntity te : w.getChunk(e.coin.add(6, 0, 6)).getTileEntityMap().values())
+					for (TileEntity te : w.getChunkAt(e.coin.add(6, 0, 6)).getTileEntityMap().values())
 						if (te instanceof ChestTileEntity && e.couvre(te.getPos().getX(), te.getPos().getZ()))
 							for (int i = 10; i < 16; i++)
 								((ChestTileEntity) te).setInventorySlotContents(i, new ItemStack(i < 14 ? Items.OAK_LOG : Items.COBBLESTONE, 64));
