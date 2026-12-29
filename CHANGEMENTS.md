@@ -2914,3 +2914,17 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Il se pose au sol ou contre un mur, s'étend à droite (ou à gauche si la place manque), et rend un seul objet quand on le casse.
 - Dans la Grande Guilde, il remplace tout seul les trois petits tableaux, sans reconstruire la salle.
 - Code : `guilde/TableauQuetesBlock.java` ; modèle et textures : `outils/guilde/panneau.py` ; essai : `sorts=guilde`.
+
+## Bâtir sa cité : la vue du dessus et les chantiers (29 décembre)
+- **Hôtel de ville, bouton « Bâtir ma cité »** : la caméra monte au-dessus de la cité. On se déplace avec les touches de marche, molette pour le zoom,
+  clic droit maintenu pour tourner. Le joueur reste où il est ; s'il se fait frapper, la vue se ferme.
+- **11 bâtiments de niveau 1** (deux maisons, hôtel de ville, builder, entrepôt, bûcheron, fermier, éleveur, mineur, pêcheur, tour de garde), en bas de l'écran.
+  Le bâtiment transparent suit la souris : R le tourne, clic le pose. Vert : bon, orange : terrain difficile, rouge : refusé.
+- **Chantiers** : le terrain est aplani, puis le bâtiment monte bloc par bloc. Un chantier à la fois ; deux fois plus vite avec la maison du builder.
+- **Matériaux simples** : bois, pierre, verre, laine. « Déposer du sac » ne prend que ce qui manque, jamais dans la barre rapide. Les arbres coupés
+  sur le terrain comptent dans le stock.
+- On choisit le **bois des murs et du toit** parmi 14, ceux du mod compris. Un bâtiment du plan se répare ou se retire.
+- Casser l'hôtel de ville ne fait plus perdre le plan : il revient si on le repose au même endroit.
+- La fenêtre de la cité se ferme bien après « Voir les frontières ».
+- Pas encore là : les habitants, leurs métiers, les champs, les enclos et les routes.
+- Code : `village/` ; plans et vignettes : `outils/village/fabriquer.py` ; essai : `sorts=village`.

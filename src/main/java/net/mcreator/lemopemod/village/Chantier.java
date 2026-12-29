@@ -1,0 +1,147 @@
+package net.mcreator.lemopemod.village;
+
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.Rotation;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.block.BlockState;
+
+/** Un batiment pose sur le plan de la cite : sa place, son sens, ses bois et son avancement. Sert au serveur et au joueur. */
+public class Chantier {
+	private static final Rotation[] TOURS = {Rotation.NONE, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180, Rotation.COUNTERCLOCKWISE_90};
+
+	public int id;
+	public Batiment bat;
+	/** Coin nord-ouest du terrain, a la hauteur de l'herbe. */
+	public BlockPos coin = BlockPos.ZERO;
+	/** Quarts de tour (0 : la facade regarde le nord). */
+	public int tour;
+	public Bois murs = Bois.CHENE, toits = Bois.EPICEA;
+	/** D'abord une etape par colonne de terrain, puis une par bloc du plan. */
+	public int etape;
+	public boolean fini;
+	/** Le bloc de surface du terrain (herbe, sable, neige...). */
+	public String surface = "minecraft:grass_block";
+	/** Deja prevenu que les materiaux manquent (pas garde dans la sauvegarde). */
+	transient boolean averti;
+
+	public Chantier(Batiment bat, BlockPos coin, int tour) {
+		this.bat = bat;
+		this.coin = coin;
+		this.tour = tour & 3;
+	}
+
+	public int largeur() {
+		return (tour & 1) == 0 ? bat.tx : bat.tz;
+	}
+
+	public int profondeur() {
+		return (tour & 1) == 0 ? bat.tz : bat.tx;
+	}
+
+	public int colonnes() {
+		return bat.tx * bat.tz;
+	}
+
+	public int total() {
+		Modele m = Modele.de(bat);
+		return colonnes() + (m == null ? 0 : m.blocs.size());
+	}
+
+	/** Une place du terrain (facade au nord) dans le monde, sans la hauteur. */
+	private static int[] tourner(Batiment b, int tour, int x, int z) {
+		switch (tour) {
+			case 1 :
+				return new int[]{b.tz - 1 - z, x};
+			case 2 :
+				return new int[]{b.tx - 1 - x, b.tz - 1 - z};
+			case 3 :
+				return new int[]{z, b.tx - 1 - x};
+			default :
+				return new int[]{x, z};
+		}
+	}
+
+	private static int[] local(Batiment b, Modele m, BlockPos p, int tour) {
+		return tourner(b, tour, p.getX() + (b.tx - m.sx) / 2, p.getZ() + (b.tz - m.sz) / 2);
+	}
+
+	/** Un bloc du plan, dans le monde. */
+	public BlockPos monde(Modele m, BlockPos p) {
+		int[] q = local(bat, m, p, tour);
+		return new BlockPos(coin.getX() + q[0], coin.getY() + p.getY() - bat.sol, coin.getZ() + q[1]);
+	}
+
+	public BlockState etat(BlockState duPlan) {
+		return Bois.changer(duPlan, murs, toits).rotate(TOURS[tour]);
+	}
+
+	public Rotation rotation() {
+		return TOURS[tour];
+	}
+
+	/** Juste devant la facade. */
+	public BlockPos devant() {
+		int[] q = tourner(bat, tour, bat.tx / 2, -1);
+		return new BlockPos(coin.getX() + q[0], coin.getY() + 1, coin.getZ() + q[1]);
+	}
+
+	/** Le coin du terrain de l'hotel de ville, pour que le bloc deja pose tombe a sa place dans le plan. */
+	public static BlockPos coinHotel(BlockPos hotel, int tour) {
+		Modele m = Modele.de(Batiment.HOTEL_DE_VILLE);
+		if (m == null)
+			return hotel.down();
+		for (Modele.Bloc b : m.blocs)
+			if (b.etat.getBlock() instanceof net.mcreator.lemopemod.guilde.HotelDeVilleBlock) {
+				int[] q = local(Batiment.HOTEL_DE_VILLE, m, b.p, tour & 3);
+				return new BlockPos(hotel.getX() - q[0], hotel.getY() - b.p.getY(), hotel.getZ() - q[1]);
+			}
+		return hotel.down();
+	}
+
+	public boolean couvre(int x, int z) {
+		return x >= coin.getX() && z >= coin.getZ() && x < coin.getX() + largeur() && z < coin.getZ() + profondeur();
+	}
+
+	public boolean chevauche(Chantier o) {
+		return coin.getX() < o.coin.getX() + o.largeur() && o.coin.getX() < coin.getX() + largeur() && coin.getZ() < o.coin.getZ() + o.profondeur()
+				&& o.coin.getZ() < coin.getZ() + profondeur();
+	}
+
+	/** Ce qu'il manque encore, en demi-unites par famille. */
+	public int[] reste() {
+		Modele m = Modele.de(bat);
+		if (fini || m == null)
+			return new int[Modele.FAMILLES];
+		return m.restes[Math.max(0, Math.min(m.blocs.size(), etape - colonnes()))];
+	}
+
+	public CompoundNBT ecrire() {
+		CompoundNBT t = new CompoundNBT();
+		t.putInt("id", id);
+		t.putString("bat", bat.id);
+		t.putLong("coin", coin.toLong());
+		t.putInt("tour", tour);
+		t.putString("murs", murs.name());
+		t.putString("toits", toits.name());
+		t.putInt("etape", etape);
+		t.putBoolean("fini", fini);
+		t.putString("surface", surface);
+		return t;
+	}
+
+	/** null si ce batiment n'existe plus dans le mod. */
+	public static Chantier lire(CompoundNBT t) {
+		Batiment b = Batiment.de(t.getString("bat"));
+		if (b == null)
+			return null;
+		Chantier c = new Chantier(b, BlockPos.fromLong(t.getLong("coin")), t.getInt("tour"));
+		c.id = t.getInt("id");
+		c.murs = Bois.de(t.getString("murs"), Bois.CHENE);
+		c.toits = Bois.de(t.getString("toits"), Bois.EPICEA);
+		c.etape = Math.max(0, t.getInt("etape"));
+		c.fini = t.getBoolean("fini");
+		if (t.contains("surface"))
+			c.surface = t.getString("surface");
+		return c;
+	}
+}
