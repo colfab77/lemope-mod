@@ -149,13 +149,14 @@ public final class Habitants {
 		Metiers.seconde(s, w, c);
 		TourLanterne.seconde(w, c, lits.size());
 		c.registre.caravane.seconde(w, c, lits.size());
+		c.registre.aventures.seconde(w, c);
 		Routes.seconde(w, c);
 		Economie.seconde(w, c);
 		boolean ration = c.registre.eco.actif(Economie.Decret.RATION);
 		long temps = w.getDayTime();
 		for (Iterator<Habitant> it = c.habitants.iterator(); it.hasNext();) {
 			Habitant h = it.next();
-			boolean loin = c.registre.caravane.loin(w, h); // en voyage, il mange et dort en route
+			boolean loin = c.registre.caravane.loin(w, h) || Aventures.loin(h); // en voyage, il mange et dort en route
 			if (!loin)
 				h.nourrir((h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F) * (ration ? 1.6F : 1)); // un pain par jour environ
 			long jour = (temps + 1000) / 24000;
@@ -176,7 +177,7 @@ public final class Habitants {
 				incarner(w, c, h);
 		}
 		Economie.fermerBilan(s, w, c);
-		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && !c.registre.eco.actif(Economie.Decret.PORTES) && c.habitants.size() < lits.size()) {
+		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && !c.registre.eco.actif(Economie.Decret.PORTES) && Aventures.civils(c) < lits.size()) {
 			int attente = c.habitants.size() < 2 ? VITE : NORMAL;
 			c.prochain = Math.min(c.prochain, attente) - 20;
 			long heure = temps % 24000;
@@ -191,11 +192,16 @@ public final class Habitants {
 	/** Chacun garde son lit ; ceux qui n'en ont plus prennent le premier libre. */
 	private static void loger(Territoires.Cite c, List<Lit> lits) {
 		List<Lit> libres = new ArrayList<>(lits);
+		Chantier guilde = trouver(c, Batiment.GUILDE);
+		int n = 0, max = guilde == null ? 0 : litsDuPlan(guilde).size();
 		for (Habitant h : c.habitants)
-			if (h.maison != 0 && !libres.removeIf(l -> l.maison.id == h.maison && l.numero == h.lit))
+			if (h.aventure != null) { // les aventuriers dorment a la guilde
+				h.maison = n < max ? guilde.id : 0;
+				h.lit = n++;
+			} else if (h.maison != 0 && !libres.removeIf(l -> l.maison.id == h.maison && l.numero == h.lit))
 				h.maison = 0;
 		for (Habitant h : c.habitants)
-			if (h.maison == 0 && !libres.isEmpty()) {
+			if (h.aventure == null && h.maison == 0 && !libres.isEmpty()) {
 				Lit l = libres.remove(0);
 				h.maison = l.maison.id;
 				h.lit = l.numero;
@@ -250,7 +256,7 @@ public final class Habitants {
 	}
 
 	/** Lui donne un corps s'il n'en a pas et que l'endroit est charge. */
-	private static void incarner(ServerWorld w, Territoires.Cite c, Habitant h) {
+	static void incarner(ServerWorld w, Territoires.Cite c, Habitant h) {
 		if (!w.isBlockLoaded(h.pos) || w.getEntityByUuid(h.corps) != null)
 			return;
 		HabitantEntity e = VillageModule.habitant.create(w);
@@ -278,7 +284,7 @@ public final class Habitants {
 	}
 
 	static void mort(ServerWorld w, Territoires.Cite c, Habitant h, String cause) {
-		if (!c.habitants.remove(h))
+		if (!c.habitants.remove(h) && !c.registre.aventures.voyageurs.remove(h))
 			return;
 		vider(w, h);
 		for (Habitant o : c.habitants)

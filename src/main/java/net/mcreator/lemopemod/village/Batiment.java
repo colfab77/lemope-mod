@@ -19,6 +19,8 @@ public enum Batiment {
 	TOUR_LANTERNE("tour_lanterne", "Tour-lanterne", 9, 9, 0, 2, 1, "Un Veilleur éclaire les rues. Tant qu'il est là, aucun monstre n'apparaît dans la cité."),
 	COMPTOIR("comptoir", "Comptoir caravanier", 13, 13, 0, 2, 1, "Un Fennec part vendre les surplus de l'entrepôt, et rapporte des pièces et des marchandises de loin."),
 	ATELIER("atelier", "Atelier-terrier", 13, 13, 0, 2, 1, "Un Rat casse tes vieux outils pour en rendre le métal, et fabrique poudre, bombes et cartouches."),
+	TAVERNE("taverne", "Taverne", 15, 13, 0, 2, 1, "On y dîne le soir, et des voyageurs s'y arrêtent. Certains cherchent une guilde."),
+	GUILDE("guilde", "Maison de guilde", 17, 17, 0, 3, 1, "Trois aventuriers y logent. Forme une équipe et envoie-la en mission."),
 	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
 	PERSO("perso", "Ma construction", 1, 1, 0, 1, 0, "Ta propre construction, refaite par le builder.");
 
@@ -56,6 +58,10 @@ public enum Batiment {
 	public String apport(int niveau) {
 		if (niveau < 2)
 			return description;
+		if (this == TAVERNE)
+			return Metier.places(niveau) + " personnes au service, et jusqu'à " + Aventures.chambres(niveau) + " voyageurs à la fois, plus expérimentés.";
+		if (this == GUILDE)
+			return Aventures.lits(niveau) + " aventuriers, " + (3 + (niveau + 1) / 2) + " missions par jour, jusqu'au rang " + Mission.RANGS[Math.min(6, niveau + 1)] + ".";
 		if (niveau > 2)
 			return grand(niveau);
 		switch (this) {

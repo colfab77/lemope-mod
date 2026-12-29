@@ -468,7 +468,7 @@ def batir(nom, n):
     rates = [c for c in m.etages() if not (nom == 'eleveur' and c[0] >= 7)]   # son grenier sous le toit reste ferme
     if rates:
         pb.append('pieces fermees %s' % rates)
-    i = n - 3
+    i = n - 3 if nom not in ('taverne', 'guilde') else n - 1
     lits = LITS.get(nom, {}).get(n, 0)
     r = m.lits(lits)
     if r:

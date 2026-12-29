@@ -32,6 +32,8 @@ public final class GuildeClient {
 			net.mcreator.lemopemod.village.client.VueScreen.recevoir(type, data);
 		else if (type == GuildeReseau.CARTE_CITE)
 			net.mcreator.lemopemod.carte.client.MiniCarte.recevoir(data);
+		else if (type == GuildeReseau.AVENTURES)
+			net.mcreator.lemopemod.village.client.AventuresScreen.recevoir(data);
 		else if (type == GuildeReseau.CARAVANE)
 			net.mcreator.lemopemod.village.client.CaravaneScreen.recevoir(data);
 		else if (type == GuildeReseau.ATELIER)

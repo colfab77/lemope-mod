@@ -353,6 +353,10 @@ public class VueScreen extends Screen {
 				return "Choisir ce qu'on vend";
 			case ATELIER :
 				return "Passer commande au Rat";
+			case TAVERNE :
+				return "Voir les voyageurs";
+			case GUILDE :
+				return "Équipes et missions";
 			default :
 				return null;
 		}
@@ -365,6 +369,10 @@ public class VueScreen extends Screen {
 				break;
 			case ATELIER :
 				AtelierTerrierScreen.demander("ouvrir", 0);
+				break;
+			case TAVERNE :
+			case GUILDE :
+				AventuresScreen.demander("ouvrir", 0, b == Batiment.TAVERNE ? 0 : 1);
 				break;
 			default :
 		}

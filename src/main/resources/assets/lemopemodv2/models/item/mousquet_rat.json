@@ -1419,7 +1419,7 @@
       "predicate": {
         "lemopemodv2:vise": 1
       },
-      "model": "lemopemodv2:item/mousquet_rat_vise"
+      "model": "lemopemodv2:armes/mousquet_rat_vise"
     }
   ]
 }

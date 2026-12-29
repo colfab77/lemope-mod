@@ -3035,3 +3035,11 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Chaque jour, il rapporte un peu de ferraille et de guano (qui remplace le soufre pour la poudre).
 - Nouveaux objets : mousquet de rat (garder le clic droit pour viser, lâcher pour tirer), cartouches, bombe de rat (elle blesse sans abîmer les blocs).
 - Code : `village/Atelier.java`, `TravailRecuperateur.java`, `client/AtelierTerrierScreen.java`, `rat/ArmesRats.java` ; plans : `outils/village/atelier_terrier.py` ; objets : `outils/village/armes_rats.py` ; essai : `sorts=atelier`.
+				break;
+## Cité : la taverne et la maison de guilde
+- **Taverne** (âge du Village, niveaux 1 à 5) : un habitant la tient, prend à manger à l'entrepôt sans le vider, cuit ce qui est cru et sert le soir. Les habitants viennent y dîner : cela les rend heureux, et chaque plat rapporte une pièce de cuivre au trésor. Une soirée à la taverne devient un besoin des notables.
+- **Voyageurs** : ils arrivent à pied, s'installent à la taverne trois jours, et repartent. On peut en engager un pour la guilde ou le loger en ville.
+- **Maison de guilde** (âge du Bourg, niveaux 1 à 5) : 3 à 10 aventuriers y dorment, s'y entraînent, et prennent la meilleure arme et le meilleur plastron de ses coffres.
+- **Aventuriers** : six arts, cinq forces, un caractère, dix niveaux.
+- **Missions** : 4 à 6 par jour, six sortes, du rang F au rang S. On choisit une équipe de 1 à 4, les chances s'affichent, l'équipe quitte la cité à pied et revient avec un rapport, des pièces et du butin. Un échec blesse, et peut tuer à partir du rang D. La réputation ouvre les rangs suivants.
+- La fenêtre s'ouvre depuis la vue du dessus, ou d'un clic droit sur un voyageur, un aventurier ou le tenancier.

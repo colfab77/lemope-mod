@@ -43,7 +43,7 @@ public final class Economie {
 	public enum Besoin {
 		LIT("un lit", "construis une maison."), REPAS("à manger", "mets du pain dans l'entrepôt, ou trace un champ."), METIER("un métier", "construis un poste de travail."), //
 		VARIETE("une nourriture plus variée", "mets d'autres sortes de nourriture dans l'entrepôt."), MUSIQUE("de la musique", "pose un juke-box avec un disque dans la cité."), //
-		LIVRES("des livres", "mets des livres dans l'entrepôt.");
+		LIVRES("des livres", "mets des livres dans l'entrepôt."), TAVERNE("une soirée à la taverne", "construis une taverne, et veille à ce qu'elle ait à manger.");
 
 		public final String titre, conseil;
 
@@ -56,7 +56,7 @@ public final class Economie {
 	/** Les rangs, du plus simple au plus exigeant. L'impot est en pieces de cuivre par jour, au taux normal. */
 	public enum Rang {
 		NOUVEAU("Nouveau venu", "Nouveaux venus", 1, Besoin.LIT, Besoin.REPAS), ARTISAN("Artisan", "Artisans", 3, Besoin.LIT, Besoin.REPAS, Besoin.METIER, Besoin.VARIETE), //
-		NOTABLE("Notable", "Notables", 8, Besoin.LIT, Besoin.REPAS, Besoin.METIER, Besoin.VARIETE, Besoin.MUSIQUE, Besoin.LIVRES);
+		NOTABLE("Notable", "Notables", 8, Besoin.LIT, Besoin.REPAS, Besoin.METIER, Besoin.VARIETE, Besoin.MUSIQUE, Besoin.LIVRES, Besoin.TAVERNE);
 
 		public final String titre, pluriel;
 		public final int impot;
@@ -321,6 +321,11 @@ public final class Economie {
 	/** La journee d'un habitant : ses besoins, son moral, son rang, son impot. A-t-il mange et dormi ? (deja compte dans joursFaim et joursDehors) */
 	static void journee(ServerWorld w, Territoires.Cite c, Habitant h) {
 		ouvrirBilan(w, c);
+		if (h.aventure != null) { // logis et couvert compris, pas d'impot
+			h.manques = 0;
+			h.humeur((70 - h.moral) * 0.45F);
+			return;
+		}
 		Etat e = c.registre.eco;
 		Rang rang = Rang.de(h.rang);
 		int avant = h.manques;
@@ -343,6 +348,9 @@ public final class Economie {
 					break;
 				case MUSIQUE :
 					ok = e.musique;
+					break;
+				case TAVERNE :
+					ok = h.soiree >= jour(w) - 3 || Metiers.poste(c, h) != null && (Metiers.poste(c, h).bat == Batiment.GARDE || Metiers.poste(c, h).bat == Batiment.TOUR_LANTERNE); // ceux-la travaillent la nuit
 					break;
 				default : // un livre se lit en quatre jours environ
 					ok = consommer(w, c, s -> s.getItem() == Items.BOOK || s.getItem() == Items.WRITTEN_BOOK, w.rand.nextInt(4) == 0);

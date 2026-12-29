@@ -14,7 +14,10 @@ public enum Metier {
 	MINEUR("Mine", Batiment.MINEUR, Apparence.MINEUR, Caractere.SOLITAIRE, Caractere.BRAVE), //
 	MAGASINIER("Entrepôt", Batiment.ENTREPOT, Apparence.TORTUE, Caractere.BAVARD, Caractere.CRAINTIF), //
 	ELEVEUR("Élevage", Batiment.ELEVEUR, Apparence.ELEVEUR, Caractere.GOURMAND, Caractere.LEVE_TOT), //
-	GARDE("Garde", Batiment.GARDE, Apparence.ARKHAN, Caractere.BRAVE, Caractere.COUCHE_TARD);
+	GARDE("Garde", Batiment.GARDE, Apparence.ARKHAN, Caractere.BRAVE, Caractere.COUCHE_TARD), //
+	TAVERNIER("Taverne", Batiment.TAVERNE, null, Caractere.BAVARD, Caractere.GOURMAND), //
+	/** Pas une embauche : on les engage a la taverne (voir Aventures). */
+	AVENTURIER("Guilde", Batiment.GUILDE, null, Caractere.BRAVE, Caractere.CURIEUX);
 
 	public final String titre;
 	public final Batiment bat;
@@ -39,7 +42,7 @@ public enum Metier {
 
 	/** Combien de personnes y travaillent, selon son niveau. */
 	public static int places(Chantier ch) {
-		return de(ch.bat) == null || !ch.sert() ? 0 : places(ch.niveauUtile());
+		return de(ch.bat) == null || !ch.sert() ? 0 : ch.bat == Batiment.GUILDE ? Aventures.lits(ch.niveauUtile()) : places(ch.niveauUtile());
 	}
 
 	public static int places(int niveau) {
@@ -84,7 +87,7 @@ public enum Metier {
 	/** Peut-il travailler dans ce batiment ? */
 	public static boolean peut(Batiment b, String peuple) {
 		Metier m = de(b);
-		return m != null && m.peut(peuple);
+		return m != null && m != AVENTURIER && m.peut(peuple);
 	}
 
 	/** Ce metier lui plait-il ? Plus c'est haut, plus on le lui propose en premier. */
@@ -113,6 +116,10 @@ public enum Metier {
 				return new TravailMineur(e, h, c, ch);
 			case MAGASINIER :
 				return new TravailMagasinier(e, h, c, ch);
+			case TAVERNIER :
+				return new TravailTavernier(e, h, c, ch);
+			case AVENTURIER :
+				return new TravailAventurier(e, h, c, ch);
 			case ELEVEUR :
 				return new TravailEleveur(e, h, c, ch);
 			default :
