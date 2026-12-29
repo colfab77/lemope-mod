@@ -98,6 +98,10 @@ def chambre(p, y, haut):
         p.set(x, y + haut, C, 'lantern', hanging=True)
         p.set(x, y + haut + 1, C, A + '_planks')
     p.porte(C, y + 1, C - 2, B, 'south')
+    # quatre reverberes toujours allumes sur la rambarde : la tour se voit de loin
+    for x in (C - 3, C + 3):
+        for z in (C - 3, C + 3):
+            p.set(x, y + 2, z, 'lemopemodv2:reverbere', lit=True)
     return y + haut + 2
 
 

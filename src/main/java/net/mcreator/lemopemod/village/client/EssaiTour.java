@@ -171,9 +171,9 @@ public final class EssaiTour {
 		etat(400, "arrivees, sans charbon");
 		a(410, () -> Minecraft.getInstance().displayGuiScreen(null));
 		cmds(412, "gamemode spectator @a", "time set 9100");
-		cmds(415, "tp @a 12 72 8 145 15");
+		cmds(415, "tp @a 14 76 44 150 10");
 		photo(440, "l02_tour_jour");
-		cmds(445, "tp @a 0.5 77.5 21.5 0 25");
+		cmds(445, "tp @a 1.5 76.2 25.5 0 10");
 		photo(470, "l03_chambre");
 		cmds(475, "tp @a 3 61.5 22.5 60 10");
 		photo(500, "l04_dedans");
@@ -223,11 +223,13 @@ public final class EssaiTour {
 					VillageReseau.demander(VillageReseau.AMELIORER, numero(ch.id));
 		});
 		cmds(5130, "execute as @a run guilde batir");
-		cmds(5160, "tp @a 16 84 48 150 20");
+		cmds(5160, "tp @a 16 84 48 150 12");
 		photo(5190, "l30_niveau2");
 		cmds(5195, "tp @a 0.5 87 21.5 0 25");
 		photo(5220, "l31_chambre2");
-		cmds(5225, "summon minecraft:zombie 12 60 -20 {PersistenceRequired:1b}", "tp @a 14 62 -12 160 5");
+		cmds(5222, "tp @a -22 66 -30 -20 12");
+		photo(5224 + 12, "l33_route");
+		cmds(5240, "summon minecraft:zombie 12 60 -20 {PersistenceRequired:1b}", "tp @a 14 62 -12 160 5");
 		photo(5260, "l32_alerte");
 		etat(5265, "alerte");
 		cmds(5270, "kill @e[type=minecraft:zombie]", "time set 22900");
