@@ -93,7 +93,7 @@ public final class EssaiBatisseur {
 	private static void preparer() {
 		cmds(20, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
 				"gamerule doWeatherCycle false", "difficulty peaceful", "time set 6000", "weather clear", "gamemode survival @a",
-				"fill -30 96 -30 30 99 30 minecraft:dirt", "fill -30 99 -30 30 99 30 minecraft:grass_block", "fill -30 100 -30 30 115 30 minecraft:air", "clear @a",
+				"fill -30 96 -30 30 99 30 minecraft:dirt", "fill -30 99 -30 30 99 30 minecraft:grass_block", "fill -30 100 -30 30 107 30 minecraft:air", "fill -30 108 -30 30 115 30 minecraft:air", "clear @a",
 				"kill @e[type=!minecraft:player]", "fill -1 100 4 1 102 4 minecraft:stone_bricks", "tp @a 0.5 100 0.5 0 0",
 				"replaceitem entity @a weapon.mainhand lemopemodv2:baguette_batisseur_cuivre", "give @a minecraft:stone_bricks 20");
 		// --- la baguette : le mur de 9 blocs s'epaissit, le sac se vide d'autant
@@ -114,8 +114,7 @@ public final class EssaiBatisseur {
 		demander(5, Batisseur.PIOCHER, 5, 100, 5, 0);
 		serveur(p -> verdict("refus en survie", Architecte.palette(p.getHeldItemMainhand()).isEmpty(), ""));
 		// --- selection et formes
-		cmds(20, "gamemode creative @a", "tp @a 0.5 108 -16.5 0 30");
-		a(5, () -> Minecraft.getInstance().player.abilities.isFlying = true);
+		cmds(20, "gamemode creative @a", "setblock 0 109 -17 minecraft:barrier", "tp @a 0.5 110 -16.5 0 25");
 		demander(5, Batisseur.PIOCHER, 5, 100, 5, 0);
 		demander(2, Batisseur.GAUCHE, -4, 100, 0, 0);
 		demander(5, Batisseur.DROIT, 0, 103, 4, 0);
@@ -126,6 +125,7 @@ public final class EssaiBatisseur {
 		// --- copier, tourner, coller, avec le coffre
 		demander(10, Batisseur.OPERATION, 0, 0, 0, Architecte.COPIER);
 		demander(20, Batisseur.TOURNER, 0, 0, 0, 0);
+		cmds(10, "tp @a 0.5 110 -16.5 -30 25");
 		photo("04_fantome");
 		demander(20, Batisseur.DROIT, 8, 99, 8, 0);
 		serveur(p -> {
@@ -135,6 +135,7 @@ public final class EssaiBatisseur {
 			verdict("l'escalier a tourne", s.contains("facing=south"), s);
 		});
 		photo("05_colle");
+		cmds(5, "tp @a 0.5 110 -16.5 0 20");
 		// --- fichier : enregistrer puis rouvrir
 		demander(10, Batisseur.SAUVER, 0, 0, 0, 0);
 		demander(20, Batisseur.OUVRIR, 0, 0, 0, 0);
@@ -163,7 +164,7 @@ public final class EssaiBatisseur {
 			verdict("remplacer ne touche que la cible", p.world.getBlockState(new BlockPos(5, 100, 5)).getBlock() == Blocks.OAK_PLANKS, "");
 		});
 		// --- tour et dome, avec un melange
-		cmds(5, "fill -30 100 -30 30 115 30 minecraft:air", "setblock 5 100 5 minecraft:stone_bricks", "setblock 5 100 6 minecraft:mossy_stone_bricks");
+		cmds(5, "fill -30 100 -30 30 107 30 minecraft:air", "fill -30 108 -30 30 115 30 minecraft:air", "setblock 0 109 -17 minecraft:barrier", "tp @a 0.5 110 -16.5 0 20", "setblock 5 100 5 minecraft:stone_bricks", "setblock 5 100 6 minecraft:mossy_stone_bricks");
 		demander(2, Batisseur.PIOCHER, 5, 100, 5, 0);
 		demander(2, Batisseur.PIOCHER, 5, 100, 5, 1);
 		demander(5, Batisseur.PIOCHER, 5, 100, 6, 1);

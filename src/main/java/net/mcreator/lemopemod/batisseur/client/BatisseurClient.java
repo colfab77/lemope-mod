@@ -20,6 +20,7 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.RayTraceContext;
 import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.Direction;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.player.PlayerEntity;
@@ -171,10 +172,13 @@ public final class BatisseurClient {
 		int outil = baton ? Architecte.outil(s) : 0;
 		if (baton && outil == Architecte.COLLER && vise != null && Fantome.plan != null) {
 			BlockPos c = Fantome.plan.coin(vise.getPos().offset(vise.getFace()));
-			ms.push();
-			ms.translate(c.getX() - cam.x, c.getY() - cam.y, c.getZ() - cam.z);
-			Fantome.dessiner(ms);
-			ms.pop();
+			// quand on est dedans, le batiment boucherait la vue : la boite suffit
+			if (!new AxisAlignedBB(c, c.add(Fantome.plan.sx, Fantome.plan.sy, Fantome.plan.sz)).grow(0.5).contains(cam)) {
+				ms.push();
+				ms.translate(c.getX() - cam.x, c.getY() - cam.y, c.getZ() - cam.z);
+				Fantome.dessiner(ms);
+				ms.pop();
+			}
 		}
 		IVertexBuilder vb = buf.getBuffer(RenderType.getLines());
 		ms.push();

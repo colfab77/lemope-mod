@@ -28,7 +28,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 /** Le menu du baton d'architecte : outils, operations sur la selection, palette et plans enregistres. */
 @OnlyIn(Dist.CLIENT)
 public class ArchitecteScreen extends Screen {
-	private static final int L = 336, H = 212, PAS = 64;
+	private static final int L = 336, H = 216, PAS = 64;
 	private static final Theme T = Theme.GUILDE;
 	private static String dernierNom = "";
 	private final BoutonDecor[] outils = new BoutonDecor[Architecte.OUTILS.length], filtres = new BoutonDecor[Architecte.FILTRES.length];
