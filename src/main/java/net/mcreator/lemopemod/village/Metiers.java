@@ -477,8 +477,8 @@ public final class Metiers {
 				return "tu peux construire : " + b.titre + ".";
 		if (c.niveau >= 2)
 			for (Chantier ch : c.chantiers)
-				if (ch.fini && ch.bat != Batiment.PERSO && ch.niveau < Batiment.NIVEAUX)
-					return "améliore un bâtiment au niveau 2 : " + ch.titre() + ".";
+				if (ch.fini && ch.bat != Batiment.PERSO && ch.niveau < Math.min(c.niveau, Batiment.NIVEAUX))
+					return "améliore un bâtiment au niveau " + (ch.niveau + 1) + " : " + ch.titre() + ".";
 		return "tout va bien. Fais grandir ta cité pour passer à l'âge suivant.";
 	}
 
@@ -543,7 +543,7 @@ public final class Metiers {
 			return "Construis d'abord : " + z.sorte.bat.titre + ".";
 		int max = Zone.max(niveau), r = c.rayon();
 		if (z.x1 - z.x0 >= max || z.z1 - z.z0 >= max)
-			return "Trop grand : " + max + " blocs de côté au plus" + (niveau < 2 ? " (15 avec le niveau 2)." : ".");
+			return "Trop grand : " + max + " blocs de côté au plus" + (niveau < Batiment.NIVEAUX ? " (" + Zone.max(niveau + 1) + " au niveau " + (niveau + 1) + ")." : ".");
 		if (z.x1 - z.x0 < Zone.MIN - 1 || z.z1 - z.z0 < Zone.MIN - 1)
 			return "Trop petit : " + Zone.MIN + " blocs de côté au moins.";
 		if (z.x0 < c.pos.getX() - r || z.z0 < c.pos.getZ() - r || z.x1 > c.pos.getX() + r || z.z1 > c.pos.getZ() + r)

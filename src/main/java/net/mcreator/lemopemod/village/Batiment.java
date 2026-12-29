@@ -20,7 +20,7 @@ public enum Batiment {
 	PERSO("perso", "Ma construction", 1, 1, 0, 1, 0, "Ta propre construction, refaite par le builder.");
 
 	/** Le plus haut niveau dessine. Le niveau n demande que la cite ait atteint l'age n. */
-	public static final int NIVEAUX = 2;
+	public static final int NIVEAUX = 5;
 
 	public final String id, titre, description;
 	/** Taille du terrain (facade au nord), et couche du plan qui remplace l'herbe. */
@@ -48,6 +48,8 @@ public enum Batiment {
 	public String apport(int niveau) {
 		if (niveau < 2)
 			return description;
+		if (niveau > 2)
+			return grand(niveau);
 		switch (this) {
 			case HOTEL_DE_VILLE :
 				return "Une grande salle, deux ailes et le beffroi avec sa cloche.";
@@ -72,6 +74,30 @@ public enum Batiment {
 				return "Deux gardes, qui frappent plus fort et voient plus loin.";
 			default :
 				return "Plus grand et mieux équipé. Son effet viendra avec les métiers.";
+		}
+	}
+
+	/** Les niveaux 3 a 5 : plus de monde, plus vite, plus loin. */
+	private String grand(int n) {
+		String gens = Metier.places(n) + " personnes au travail, " + Metier.vitesse(n) + " % plus rapides";
+		switch (this) {
+			case HOTEL_DE_VILLE :
+				return n == 3 ? "La mairie du bourg : trois étages et une haute horloge." : n == 4 ? "Quatre tours d'angle et des salles de conseil." : "Un château de pierre, ses tours et sa flèche dorée.";
+			case BUILDER :
+				return Metier.places(n) + " builders, et des chantiers " + 2 * n + " fois plus rapides.";
+			case MAISON_A :
+			case MAISON_B :
+				return new String[]{"Cinq", "Six", "Huit"}[n - 3] + " lits pour autant d'habitants.";
+			case ENTREPOT :
+				return new String[]{"22", "28", "36"}[n - 3] + " coffres et " + Metier.places(n) + " personnes pour les ranger.";
+			case FERMIER :
+				return gens + ", et des champs de " + Zone.max(n) + " de côté.";
+			case ELEVEUR :
+				return gens + ", enclos de " + Zone.max(n) + ", troupeaux de " + Metier.troupeau(n) + ".";
+			case GARDE :
+				return Metier.places(n) + " gardes, qui frappent plus fort et voient à " + (10 + 10 * n) + " blocs.";
+			default :
+				return gens + ".";
 		}
 	}
 

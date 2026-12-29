@@ -31,7 +31,7 @@ public class Zone {
 
 	/** Le plus grand cote permis, selon le niveau du batiment. */
 	public static int max(int niveau) {
-		return niveau >= 2 ? 15 : 9;
+		return niveau >= 2 ? 9 + 3 * niveau : 9;
 	}
 
 	public boolean couvre(int x, int z) {

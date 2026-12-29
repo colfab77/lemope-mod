@@ -37,6 +37,8 @@ import java.util.Map;
 @OnlyIn(Dist.CLIENT)
 public final class EssaiHabitants {
 	private static final BlockPos HOTEL = new BlockPos(0, 60, 0);
+	/** Essai « niveaux » : la meme cite, puis tous les batiments passent aux niveaux 3, 4 et 5. */
+	public static boolean niveaux;
 	private static final Map<Integer, Runnable> PLAN = new TreeMap<>();
 	private static int tic = -1;
 
@@ -232,6 +234,11 @@ public final class EssaiHabitants {
 		photo(3070, "h14_niveau2");
 		vue(3075, v -> v.regarder(0, 0, 75, 200, 50));
 		photo(3100, "h15_niveau2_loin");
+		if (niveaux) {
+			for (int n = 3; n <= Batiment.NIVEAUX; n++)
+				niveau(n, 3110 + (n - 3) * 400);
+			return;
+		}
 		a(3105, () -> Minecraft.getInstance().displayGuiScreen(null));
 		cmds(3107, "tp @a 0 64 16 180 5");
 		photo(3140, "h16_hotel");
@@ -248,6 +255,42 @@ public final class EssaiHabitants {
 		gens(3320, "a la fin");
 	}
 
+	private static void niveau(int n, int t) {
+		cite(t, (w, c) -> c.niveau = n);
+		a(t + 5, () -> Territoires.cites(Minecraft.getInstance().getIntegratedServer()).forEach(c -> c.chantiers.forEach(ch -> {
+			CompoundNBT x = new CompoundNBT();
+			x.putInt("id", ch.id);
+			VillageReseau.demander(VillageReseau.AMELIORER, x);
+			int[] prix = Modele.agrandir(ch.bat, n).restes[0];
+			EssaiVisuel.log("prix du niveau " + n + " " + ch.bat.id + " : bois " + prix[0] / 8 + " buches, pierre " + prix[1] / 2 + ", verre " + prix[2] / 2 + ", laine " + prix[3] / 2 + ", autres "
+					+ Modele.agrandir(ch.bat, n).speciaux(0));
+		})));
+		cmds(t + 30, "execute as @a run guilde batir");
+		cite(t + 100, (w, c) -> {
+			for (Chantier ch : c.chantiers)
+				EssaiVisuel.log("niveau " + ch.niveau + " " + ch.bat.id + (ch.fini && ch.niveau == n ? " fini" : " ERREUR : " + ch.etape + "/" + ch.total()) + ", differences avec le plan : " + Chantiers.differences(w, ch)
+						+ ", postes " + Metier.places(ch));
+			EssaiVisuel.log("entrepot niveau " + n + " : " + compter(w, trouver(c, Batiment.ENTREPOT)) + " ; " + Habitants.lits(w, c).size() + " lits");
+		});
+		vue(t + 105, v -> v.regarder(0, 0, 60, 200, 42));
+		photo(t + 140, "n" + n + "a_cite");
+		vue(t + 142, v -> {
+			v.regarder(-20, 8, 34, 215, 40);
+			v.toucher(Batiment.MAISON_A);
+		});
+		photo(t + 175, "n" + n + "b_panneau");
+		a(t + 178, () -> Minecraft.getInstance().displayGuiScreen(null));
+		cmds(t + 180, "gamemode spectator @a", "tp @a 0 66 -22 0 -5");
+		photo(t + 215, "n" + n + "c_hotel");
+		cmds(t + 217, "tp @a 0 62 6 180 5");
+		photo(t + 250, "n" + n + "d_salle");
+		cmds(t + 252, "tp @a -36 80 -34 -45 20");
+		photo(t + 290, "n" + n + "e_ville");
+		gens(t + 292, "niveau " + n);
+		cmds(t + 294, "gamemode creative @a", "tp @a 4 60 14 180 10");
+		a(t + 330, () -> VillageReseau.ouvrir(HOTEL));
+	}
+
 	@SubscribeEvent
 	public static void onTick(TickEvent.ClientTickEvent e) {
 		Minecraft mc = Minecraft.getInstance();
@@ -259,7 +302,7 @@ public final class EssaiHabitants {
 		Runnable r = PLAN.get(tic);
 		if (r != null)
 			r.run();
-		if (tic == 3340) {
+		if (tic == (niveaux ? 4320 : 3340)) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
