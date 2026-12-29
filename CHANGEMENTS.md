@@ -2961,9 +2961,17 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Code : `village/PlanJoueur.java`, `carte/client/` ; essai : `sorts=village`.
 
 ## La cité prend vie : les habitants, et les bâtiments de niveau 2
-- Chaque lit d'une maison finie attire un habitant, une fois l'hôtel de ville terminé. Il arrive à pied, a un nom et un caractère, mange, dort dans son lit, bavarde, se promène, regarde les chantiers et fuit les monstres. Modèle provisoire.
+- Chaque lit d'une maison finie attire un habitant, une fois l'hôtel de ville terminé. Il arrive à pied, a un nom et un caractère, mange, dort dans son lit, bavarde, se promène, regarde les chantiers et fuit les monstres.
 - Ils se servent dans les coffres des maisons et de l'entrepôt (jamais dans la nourriture rare). Trois jours sans manger ou sans lit : ils partent. S'ils meurent, d'autres viendront.
 - Vue du dessus : bouton « Habitants » avec la liste, leur ventre et leur moral. Ils sont aussi sur la mini-carte (points verts).
 - Bouton « Améliorer » : les 11 bâtiments passent au niveau 2 (âge du Village). On paie la différence, le chantier attend que tout soit fourni, et le contenu des coffres est gardé. Maisons : 4 lits. Builder : chantiers 4 fois plus rapides. L'hôtel de ville demande aussi un bloc d'or, le builder une enclume.
 - L'hôtel de ville et la maison du builder (niveau 1) coûtent deux fois moins cher.
 - `/guilde batir` (opérateurs) finit tout de suite les chantiers de sa cité.
+
+## Les Aubains, habitants de la cité
+- Les habitants ont leurs vrais modèles animés : **23 visages**. Trois lignées (Cornus, Masqués, Fêlés) nées en forêt, neige, désert, spores ou cendre, quatre clans
+  (corbeaux, sirènes, tortues, Arkhangrad) et quatre métiers (construction, champs, mine, élevage). Un nouveau venu prend un visage encore rare dans la cité.
+- Gestes : repos, marche, course quand ils fuient, sommeil, repas, parole. Ceux qui aiment les chantiers y donnent un coup d'outil.
+- Œuf « Aubain (pour regarder) », onglet Aventure : clic droit pour changer de geste, accroupi pour changer de visage. Il disparaît quand on quitte le monde.
+- Fiche dans le bestiaire.
+- Code : `village/Apparence.java`, `village/client/HabitantRendu.java` ; modèles : `outils/aubains/fabriquer.py` ; essai : `sorts=aubains`.
