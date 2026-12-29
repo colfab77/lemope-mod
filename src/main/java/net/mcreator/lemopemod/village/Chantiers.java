@@ -86,6 +86,9 @@ public final class Chantiers {
 				envoyer(p, c, true);
 				envoyerGraines(p, w, c);
 				return;
+			case VillageReseau.CARAVANE :
+				Caravane.demande(p, w, c, t);
+				return;
 			case VillageReseau.POSER :
 				poser(p, w, c, t);
 				break;

@@ -36,7 +36,10 @@
     {
       "titre": "Scarabée de bât",
       "texte": "Lent mais très solide : les flèches ricochent. Il porte des charges énormes.",
-      "mob": "scarabee_bat"
+      "mob": "scarabee_bat",
+      "aussi": [
+        "bete_caravane"
+      ]
     },
     {
       "titre": "Gerboise de course",

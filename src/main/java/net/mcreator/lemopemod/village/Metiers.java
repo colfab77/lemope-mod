@@ -64,6 +64,8 @@ public final class Metiers {
 		public String conseil = "";
 		/** Les reverberes que le Veilleur allume. */
 		public final Reverberes rues = new Reverberes();
+		/** La caravane du Comptoir. */
+		public final Caravane caravane = new Caravane();
 
 		public void ecrire(CompoundNBT t) {
 			ListNBT l = new ListNBT();
@@ -82,6 +84,7 @@ public final class Metiers {
 			t.putLong("jourNumero", numero);
 			t.putLong("vu", vu);
 			rues.ecrire(t);
+			caravane.ecrire(t);
 		}
 
 		public void lire(CompoundNBT t) {
@@ -108,6 +111,7 @@ public final class Metiers {
 			if (t.contains("vu"))
 				vu = t.getLong("vu");
 			rues.lire(t);
+			caravane.lire(t);
 		}
 
 		private static CompoundNBT compte(Map<String, Integer> m) {
@@ -171,7 +175,7 @@ public final class Metiers {
 			if (h.voulu > 0 && parId(c, h.voulu) == null)
 				h.voulu = 0; // le batiment a ete retire
 			if (h.voulu > 0 && !Metier.peut(parId(c, h.voulu).bat, h.peuple))
-				h.voulu = 0; // la Tour-lanterne n'accepte que les Veilleurs
+				h.voulu = 0; // certains batiments n'acceptent qu'un peuple
 			Chantier ch = poste(c, h);
 			if (ch == null || h.voulu < 0 || h.voulu > 0 && h.voulu != h.poste || occupes(c, ch) > Metier.places(ch) && h.voulu != h.poste)
 				h.poste = 0;
@@ -195,7 +199,7 @@ public final class Metiers {
 					if (ch.bat == m.bat && Metier.places(ch) >= place && occupes(c, ch) < place) {
 						Habitant mieux = null;
 						for (Habitant h : c.habitants)
-							if (m.peut(h.peuple) && (h.poste == 0 || m == Metier.VEILLEUR && h.poste != ch.id) && h.voulu == 0 && (mieux == null || m.gout(h) > m.gout(mieux)))
+							if (m.peut(h.peuple) && (h.poste == 0 || m.peuple() != null && h.poste != ch.id) && h.voulu == 0 && (mieux == null || m.gout(h) > m.gout(mieux)))
 								mieux = h;
 						if (mieux != null)
 							mieux.poste = ch.id;
