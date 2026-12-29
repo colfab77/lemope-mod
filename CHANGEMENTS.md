@@ -2907,3 +2907,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Seulement dans le terrain neuf : les endroits déjà visités ne changent pas.
 - La bûche de sapin enneigé donne ses propres planches (avant : de l'épicéa).
 - Code : `deco/SolsBiomes.java`, `deco/DecorsBiomes.java` ; textures et recettes : `outils/blocs_biomes/` ; essai : `sorts=blocs`.
+
+## Les utilitaires de base (29 décembre)
+- **Lanterne de veille** : aucun monstre n'apparaît à 48 blocs (la veilleuse de cuivre : 16, la pierre runique : 24). Clic droit : le bord de la zone.
+- **Ancre de zone** : garde 1, 9 ou 25 tronçons en marche quand tout le monde est loin. Clic droit : taille, ou éteinte.
+- **Coffre de tri** : range tout seul dans les coffres, tonneaux et tiroirs à 8 blocs (4 en hauteur) qui ont déjà le même objet. Boutons « Ranger » et
+  « Vider mon sac » (jamais la barre rapide). Les entonnoirs peuvent le remplir. Ce qui n'a pas de place reste dedans.
+- **Établi d'artisan** : sa grille garde les objets, visibles sur le plateau. Une seule grille pour tous les joueurs qui l'ouvrent.
+- **Établi relié** : en plus, « Placer » dans le guide des crafts prend dans les coffres voisins, et la grille se remplit après chaque craft.
+  Les outils usés, enchantés ou renommés ne servent jamais d'ingrédient.
+- **Fenêtres du mod** : agrandir une pile déjà posée dans un coffre du mod demande maintenant toujours sa sauvegarde.
+- Code : `utilitaires/` ; dessins et recettes : `outils/utilitaires/fabriquer.py` ; essai : `sorts=utilitaires`.

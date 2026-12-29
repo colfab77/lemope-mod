@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AGA",
+    "AVA",
+    "AGA"
+  ],
+  "key": {
+    "A": {
+      "item": "lemopemodv2:lingot_argent"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "V": {
+      "item": "lemopemodv2:veilleuse_cuivre"
+    }
+  },
+  "result": {
+    "item": "lemopemodv2:lanterne_veille",
+    "count": 1
+  }
+}
