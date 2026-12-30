@@ -275,7 +275,7 @@ public final class Relais {
 		t.putString("message", message);
 		String etat = "Un Relais de poste dans ta cité te donnerait tes propres arrêts.";
 		if (ch != null) {
-			etat = "Le relais attend un Lièvre : il lui faut un lit libre.";
+			etat = "Un Lièvre est en route : il arrive de jour, en une minute environ.";
 			for (Habitant h : c.habitants)
 				if (h.poste == ch.id)
 					etat = h.nom + " : " + (h.activite == Habitant.Activite.TRAVAILLE && !h.fait.isEmpty() ? h.fait : h.activite.titre);

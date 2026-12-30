@@ -172,6 +172,15 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 			return anims[e.apparence().corps.ordinal()];
 		}
 
+		/** Les os du bon corps d'abord : ce modele sert a tous les peuples, et GeckoLib plante s'il anime ceux de l'habitant dessine juste avant. */
+		@Override
+		@SuppressWarnings("rawtypes")
+		public void setLivingAnimations(HabitantEntity e, Integer id, AnimationEvent event) {
+			e.accorderAnimations();
+			getModel(getModelLocation(e));
+			super.setLivingAnimations(e, id, event);
+		}
+
 		/** La tete suit le regard. */
 		@Override
 		@SuppressWarnings({"unchecked", "rawtypes"})

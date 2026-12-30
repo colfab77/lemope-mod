@@ -303,7 +303,7 @@ public final class Fumoir {
 		for (Habitant h : c.habitants)
 			if (h.poste == ch.id)
 				gens.append(gens.length() == 0 ? "" : "   ").append(h.nom).append(" : ").append(h.activite == Habitant.Activite.TRAVAILLE && !h.fait.isEmpty() ? h.fait : h.activite.titre);
-		t.putString("etat", gens.length() == 0 ? "Le fumoir attend un Porcin : il lui faut un lit libre." : gens.toString());
+		t.putString("etat", gens.length() == 0 ? "Un Porcin est en route : il arrive de jour, en une minute environ." : gens.toString());
 		GuildeReseau.envoyer(p, GuildeReseau.FUMOIR, t);
 	}
 }

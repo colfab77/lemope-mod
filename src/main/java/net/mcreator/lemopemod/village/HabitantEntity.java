@@ -60,7 +60,9 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	private static final DataParameter<Byte> GESTE = EntityDataManager.createKey(HabitantEntity.class, DataSerializers.BYTE);
 	/** Les gestes montres au client, en plus de ce qui se voit deja (marcher, dormir). */
 	public static final byte AUCUN = 0, COURT = 1, TRAVAILLE = 2, MACHE = 3, PARLE = 4;
-	private final AnimationFactory factory = new AnimationFactory(this);
+	private AnimationFactory factory = new AnimationFactory(this);
+	/** Le visage des animations en cours (-1 : aucun). */
+	private int anime = -1;
 	/** Sans valeur de depart : registerGoals est appele avant les champs. */
 	private boolean vitrine;
 	private int finGeste;
@@ -251,6 +253,15 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	@Override
 	public AnimationFactory getFactory() {
 		return factory;
+	}
+
+	/** Un autre visage a d'autres os : GeckoLib plante s'il continue l'animation de l'ancien corps, donc on repart de zero. */
+	public void accorderAnimations() {
+		int n = apparence().ordinal();
+		if (n != anime) {
+			anime = n;
+			factory = new AnimationFactory(this);
+		}
 	}
 
 	/** Se retrouve juste a cote de cet endroit, au plus a cette distance. Faux s'il n'y a pas de place. */
@@ -807,7 +818,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (h.faim < 30)
 			return "J'ai très faim. Mets à manger dans l'entrepôt, s'il te plaît.";
 		if (h.maison == 0)
-			return "Je n'ai pas de lit. Tu construis une maison ?";
+			return Metier.dortAuPoste(cite, h) ? "Je dors à mon poste. Un vrai lit, ce serait mieux !" : "Je n'ai pas de lit. Tu construis une maison ?";
 		if (h.manques != 0 && rand.nextBoolean())
 			for (Economie.Besoin b : Economie.Besoin.values())
 				if ((h.manques >> b.ordinal() & 1) != 0)
