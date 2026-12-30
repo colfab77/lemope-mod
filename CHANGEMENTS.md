@@ -3099,3 +3099,8 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 
 - **Bourdon, papillon, ver à soie et luciole** ont chacun leur image d'objet, au lieu de celle de l'abeille. La femelle se reconnaît : couronne pour la
   reine bourdon, petits œufs à côté pour les autres.
+
+## Établi relié : on voit et on prend dans ses coffres (30 décembre)
+- À droite de la grille, **tout le contenu des coffres reliés**, avec recherche et molette. Clic : une pile ; clic droit : un seul ; Maj : dans le sac.
+  Un objet tenu à la souris, posé sur la liste, repart dans un coffre qui en a déjà.
+- Bouton **« Que fabriquer ? »** sur les deux établis : le guide des crafts s'ouvre sur ce qui est faisable tout de suite (coffres compris pour l'établi relié).
