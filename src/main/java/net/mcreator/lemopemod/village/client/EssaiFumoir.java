@@ -170,9 +170,9 @@ public final class EssaiFumoir {
 		cite(375, (w, c) -> {
 			for (Habitant h : c.habitants) // un autre que le Porcin garde la tour
 				if (h.poste == trouver(c, Batiment.ENTREPOT).id)
-					h.voulu = -1; // le sanglier doit faire la tournee lui-meme
+					EssaiVisuel.log("magasinier : " + h.nom);
 			for (Habitant h : c.habitants)
-				if (!h.peuple.equals("porcin") && h.voulu != -1) {
+				if (!h.peuple.equals("porcin") && h.poste != trouver(c, Batiment.ENTREPOT).id) {
 					h.voulu = trouver(c, Batiment.GARDE).id;
 					break;
 				}
@@ -199,16 +199,16 @@ public final class EssaiFumoir {
 		photo(480, "f04_fumoir");
 		cmds(485, "tp @a 5.5 62.6 24.5 0 25");
 		photo(510, "f05_dedans");
-		for (int i = 0; i < 9; i++) {
-			suivre(560 + i * 200);
-			photo(566 + i * 200, "f1" + i + "_porcin");
+		for (int i = 0; i < 18; i++) {
+			suivre(500 + i * 100);
+			photo(506 + i * 100, String.format("f%02d_porcin", 10 + i));
 		}
 		etat(2350, "la viande");
 		a(2355, () -> FumoirScreen.demander("ouvrir", 0));
-		photo(2370, "f20_fenetre");
+		photo(2370, "f28_fenetre");
 		a(2375, () -> Minecraft.getInstance().displayGuiScreen(null));
 		cmds(2376, "tp @a 17 63 24 60 25");
-		photo(2379, "f21_enclos");
+		photo(2379, "f29_enclos");
 		// un exercice, puis un vrai raid
 		a(2380, () -> raid("exercice"));
 		for (int i = 0; i < 4; i++) {

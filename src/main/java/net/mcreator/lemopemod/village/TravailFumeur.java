@@ -81,10 +81,6 @@ class TravailFumeur extends Travail {
 			approcher(f);
 			return;
 		}
-		StringBuilder manque = new StringBuilder();
-		commande = f.commande(w, c, ch, manque);
-		if (commande != null)
-			return;
 		if (e.ticksExisted >= tournee) {
 			tournee = e.ticksExisted + TOURNEE;
 			chez = poste(f);
@@ -93,6 +89,10 @@ class TravailFumeur extends Travail {
 				return;
 			}
 		}
+		StringBuilder manque = new StringBuilder();
+		commande = f.commande(w, c, ch, manque);
+		if (commande != null)
+			return;
 		if (rangerDeja())
 			return;
 		if (manque.length() > 0 && e.ticksExisted > bloque) {
