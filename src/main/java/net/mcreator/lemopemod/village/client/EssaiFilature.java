@@ -233,26 +233,30 @@ public final class EssaiFilature {
 			if (i % 4 == 3)
 				etat(608 + i * 100, "tissage");
 		}
-		a(2355, () -> FilatureScreen.demander("ouvrir", 0));
-		photo(2370, "f28_fenetre");
-		a(2375, () -> Minecraft.getInstance().displayGuiScreen(null));
+		for (int i = 0; i < 8; i++) {
+			suivre(2300 + i * 130);
+			photo(2306 + i * 130, "f27_" + i + "_filets");
+		}
+		a(3355, () -> FilatureScreen.demander("ouvrir", 0));
+		photo(3370, "f28_fenetre");
+		a(3375, () -> Minecraft.getInstance().displayGuiScreen(null));
 		// un exercice, puis un vrai raid
-		a(2380, () -> raid("exercice"));
+		a(3380, () -> raid("exercice"));
 		for (int i = 0; i < 5; i++) {
-			gobelin(2500 + i * 160);
-			photo(2508 + i * 160, "f3" + i + "_exercice");
-			etat(2510 + i * 160, "exercice");
+			gobelin(3500 + i * 160);
+			photo(3508 + i * 160, "f3" + i + "_exercice");
+			etat(3510 + i * 160, "exercice");
 		}
-		cite(3300, (w, c) -> c.registre.raids.pourCeSoir(w));
-		cmds(3305, "time set 11200", "tp @a 3 63 -3 0 5");
-		cmds(3420, "time set 12700", "effect give @a minecraft:night_vision 9999 0 true");
+		cite(4300, (w, c) -> c.registre.raids.pourCeSoir(w));
+		cmds(4305, "time set 11200", "tp @a 3 63 -3 0 5");
+		cmds(4420, "time set 12700", "effect give @a minecraft:night_vision 9999 0 true");
 		for (int i = 0; i < 9; i++) {
-			gobelin(3540 + i * 150);
-			photo(3548 + i * 150, "f4" + i + "_raid");
-			etat(3550 + i * 150, "raid");
+			gobelin(4540 + i * 150);
+			photo(4548 + i * 150, "f4" + i + "_raid");
+			etat(4550 + i * 150, "raid");
 		}
-		etat(5000, "apres le raid");
-		cite(5002, (w, c) -> { // une banniere posee, et aucune toile oubliee
+		etat(6000, "apres le raid");
+		cite(6002, (w, c) -> { // une banniere posee, et aucune toile oubliee
 			int n = 0;
 			for (BlockPos p : BlockPos.getAllInBoxMutable(-75, 59, -75, 75, 66, 75))
 				if (w.getBlockState(p).getBlock() == net.minecraft.block.Blocks.COBWEB)
@@ -260,34 +264,34 @@ public final class EssaiFilature {
 			EssaiVisuel.log("toiles qui restent : " + n);
 		});
 		// niveau 2
-		cmds(5005, "gamemode spectator @a", "time set 25000");
-		cite(5010, (w, c) -> {
+		cmds(6005, "gamemode spectator @a", "time set 25000");
+		cite(6010, (w, c) -> {
 			c.niveau = 3;
 			for (Chantier ch : c.chantiers)
 				if (ch.bat == Batiment.FILATURE)
 					VillageReseau.demander(VillageReseau.AMELIORER, numero(ch.id));
 		});
-		a(5030, () -> VillageReseau.ouvrir(HOTEL));
-		poser(5035, Batiment.MAISON_A, -20, -30, 1);
-		cmds(5045, "execute as @a run guilde batir");
-		vue(5055, v -> v.closeScreen());
+		a(6030, () -> VillageReseau.ouvrir(HOTEL));
+		poser(6035, Batiment.MAISON_A, -20, -30, 1);
+		cmds(6045, "execute as @a run guilde batir");
+		vue(6055, v -> v.closeScreen());
 		for (int i = 0; i < 4; i++)
-			cite(5070 + i * 21, (w, c) -> c.prochain = 0);
-		cmds(5160, "tp @a 25 75 7 45 22");
-		photo(5200, "f50_niveau2");
-		cmds(5205, "tp @a 6.5 66 26.3 0 25");
-		photo(5235, "f51_etage");
-		cmds(5240, "tp @a 6.5 61 25 0 20");
-		photo(5270, "f52_dedans");
-		a(5275, () -> FilatureScreen.demander("ouvrir", 0));
-		photo(5290, "f53_fenetre");
-		a(5295, () -> FilatureScreen.demander("couleur", 1));
-		a(5297, () -> FilatureScreen.demander("motif", 0));
-		photo(5310, "f54_couleur");
-		a(5315, () -> Minecraft.getInstance().displayGuiScreen(null));
-		suivre(5900);
-		photo(5906, "f55_arachne");
-		etat(6400, "niveau 2, a deux");
+			cite(6070 + i * 21, (w, c) -> c.prochain = 0);
+		cmds(6160, "tp @a 25 75 7 45 22");
+		photo(6200, "f50_niveau2");
+		cmds(6205, "tp @a 6.5 66 26.3 0 25");
+		photo(6235, "f51_etage");
+		cmds(6240, "tp @a 6.5 61 25 0 20");
+		photo(6270, "f52_dedans");
+		a(6275, () -> FilatureScreen.demander("ouvrir", 0));
+		photo(6290, "f53_fenetre");
+		a(6295, () -> FilatureScreen.demander("couleur", 1));
+		a(6297, () -> FilatureScreen.demander("motif", 0));
+		photo(6310, "f54_couleur");
+		a(6315, () -> Minecraft.getInstance().displayGuiScreen(null));
+		suivre(6900);
+		photo(6906, "f55_arachne");
+		etat(7400, "niveau 2, a deux");
 	}
 
 	/** Se place pres du gobelin le plus proche de l'hotel, si possible dans une toile. */
@@ -343,7 +347,7 @@ public final class EssaiFilature {
 		Runnable r = PLAN.get(tic);
 		if (r != null)
 			r.run();
-		if (tic == 6450) {
+		if (tic == 7450) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}
