@@ -96,7 +96,7 @@ class Monture {
 			case GLACE :
 				this.debut(ROUTE, 260, 200);
 				this.son(SoundEvents.BLOCK_GLASS_BREAK, 1.6F, 0.6F);
-				GrandSerpentEntity.dire(j, "Route de givre : regarde en haut pour monter, en bas pour descendre.");
+				GrandSerpentEntity.dire(j, "Route de glace : avance dans le vide, un pont de glace se forme sous lui pendant 13 s. Regarde en haut : il monte ; en bas : il descend.");
 				break;
 			default :
 				this.debut(COURONNE, 200, 300);

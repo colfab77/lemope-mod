@@ -343,6 +343,171 @@
         "xp": 20,
         "amitie_piquants": 2
       }
+    },
+    {
+      "id": "piquants_puits",
+      "titre": "Le puits qui se souvient",
+      "faction": "piquants",
+      "nom_pnj": "Piquant guerrier",
+      "resume": "Le vieux puits du clan s'est effondré. Apporte de quoi le relever.",
+      "pnj": [
+        "lemopemodv2:piquant_guerrier"
+      ],
+      "requis": [
+        "piquants_1_eau"
+      ],
+      "dialogue_debut": [
+        "Tes seaux, c'était gentil. Mais un clan ne vit pas de seaux.",
+        "Notre puits a été creusé par la première racine, avant le premier voyageur. Le sable l'a mangé.",
+        "Apporte du grès et un seau d'eau pour l'amorcer. L'eau appelle l'eau, disait ma grand-épine."
+      ],
+      "dialogue_attente": [
+        "Le sable gagne un doigt chaque nuit. Le grès, lui, ne bouge pas."
+      ],
+      "dialogue_fin": [
+        "Écoute au fond... Ça goutte ! Le puits se souvient de nous.",
+        "On gravera ton nom sur la margelle. En tout petit : tu es encore une peau molle."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter du grès",
+          "objet": "minecraft:sandstone",
+          "nombre": 24
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter un seau d'eau",
+          "objet": "minecraft:water_bucket",
+          "nombre": 1
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "minecraft:bucket",
+            "nombre": 1
+          },
+          {
+            "id": "lemopemodv2:fleur_de_saguaro",
+            "nombre": 3
+          }
+        ],
+        "xp": 60,
+        "amitie_piquants": 4
+      }
+    },
+    {
+      "id": "piquants_chant",
+      "titre": "Le chant des racines",
+      "faction": "piquants",
+      "nom_pnj": "Piquant chamane",
+      "resume": "Le chamane t'apprend l'histoire du clan. Il lui faut de quoi l'écrire.",
+      "pnj": [
+        "lemopemodv2:piquant_chamane"
+      ],
+      "requis": [
+        "piquants_1_eau"
+      ],
+      "dialogue_debut": [
+        "Assieds-toi. Pas sur moi.",
+        "Jadis, nous étions une forêt. Le soleil est tombé amoureux d'elle et s'est trop approché. Seuls ceux qui avaient des épines ont osé rester.",
+        "Les autres peuples croient que nous piquons par colère. Nous piquons pour garder l'eau de ceux qui dorment dessous.",
+        "Je suis le dernier à connaître le chant entier. Apporte du papier et de l'encre, avant que je ne sèche."
+      ],
+      "dialogue_attente": [
+        "J'ai oublié le troisième couplet. Dépêche-toi, il m'en reste neuf."
+      ],
+      "dialogue_fin": [
+        "Voilà. Une chanson qui peut voyager sans racines.",
+        "Tu l'emporteras partout. C'est comme cela qu'un désert devient grand."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter du papier",
+          "objet": "minecraft:paper",
+          "nombre": 8
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter de l'encre",
+          "objet": "minecraft:ink_sac",
+          "nombre": 3
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "minecraft:experience_bottle",
+            "nombre": 6
+          },
+          {
+            "id": "lemopemodv2:fleur_de_saguaro",
+            "nombre": 2
+          }
+        ],
+        "xp": 70,
+        "amitie_piquants": 4
+      }
+    },
+    {
+      "id": "piquants_enfants",
+      "titre": "Les trois enfants du Géant",
+      "faction": "piquants",
+      "nom_pnj": "Colosse saguaro",
+      "resume": "Le Vieux Géant s'inquiète pour ses trois enfants. Aide-le à préparer leur départ.",
+      "pnj": [
+        "lemopemodv2:colosse_saguaro"
+      ],
+      "requis": [
+        "piquants_4_geant"
+      ],
+      "dialogue_debut": [
+        "Approche, petit. Je vais te dire une chose que mes guerriers ne savent pas.",
+        "J'ai trois enfants. L'aîné, au manteau de laine, soigne tout le monde et oublie de dormir. Le prince de lune veille quand les autres ferment les yeux. L'infante de corail fait pousser des fleurs là où elle rit.",
+        "Le désert est trop petit pour eux. Un jour, l'un d'eux partira avec toi, s'il te croit digne.",
+        "Aide-moi à préparer son voyage : de la terre douce et du miel, pour qu'il n'ait pas peur."
+      ],
+      "dialogue_attente": [
+        "Ils font semblant de dormir. Ils t'écoutent, tous les trois."
+      ],
+      "dialogue_fin": [
+        "De la terre qui sent la pluie... Ils se disputent déjà pour savoir qui partira.",
+        "Reviens me voir quand le clan t'appellera son frère. Le choix sera le tien."
+      ],
+      "objectifs": [
+        {
+          "type": "apporter",
+          "texte": "Apporter de la terre",
+          "objet": "minecraft:dirt",
+          "nombre": 16
+        },
+        {
+          "type": "apporter",
+          "texte": "Apporter du miel",
+          "objet": "minecraft:honey_bottle",
+          "nombre": 2
+        }
+      ],
+      "recompenses": {
+        "objets": [
+          {
+            "id": "minecraft:glass_bottle",
+            "nombre": 2
+          },
+          {
+            "id": "minecraft:golden_apple",
+            "nombre": 1
+          },
+          {
+            "id": "lemopemodv2:fleur_de_saguaro",
+            "nombre": 3
+          }
+        ],
+        "xp": 120,
+        "amitie_piquants": 5
+      }
     }
   ]
 }

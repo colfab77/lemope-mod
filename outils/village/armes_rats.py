@@ -91,11 +91,7 @@ def mousquet():
         'display': {'thirdperson_righthand': main, 'thirdperson_lefthand': main, 'firstperson_righthand': oeil, 'firstperson_lefthand': oeil,
                     'gui': {'rotation': [90, -45, 90], 'translation': [-2, -2, 0], 'scale': [0.56, 0.56, 0.56]},
                     'fixed': {'rotation': [90, -45, 90], 'translation': [-2, -2, 0], 'scale': [0.6, 0.6, 0.6]},
-                    'ground': {'rotation': [0, 0, 90], 'translation': [0, 3, 0], 'scale': [0.6, 0.6, 0.6]}},
-        'overrides': [{'predicate': {M + 'vise': 1}, 'model': M + 'armes/mousquet_rat_vise'}]})
-    # en joue : le jeu rapproche l'objet comme un arc, on le recule d'autant
-    joue = {'rotation': [0, 0, 0], 'translation': [1.4, 2.6, -11], 'scale': [0.72, 0.72, 0.72]}
-    ecrire('models/armes/mousquet_rat_vise.json', {'parent': M + 'item/mousquet_rat', 'display': {'firstperson_righthand': joue, 'firstperson_lefthand': joue}})
+                    'ground': {'rotation': [0, 0, 90], 'translation': [0, 3, 0], 'scale': [0.6, 0.6, 0.6]}}})  # gestes a l'ecran : rat/client/MousquetEnMain.java
 
 
 def bombe():
