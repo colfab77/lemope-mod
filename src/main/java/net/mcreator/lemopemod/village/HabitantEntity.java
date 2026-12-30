@@ -323,6 +323,11 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		return h == null;
 	}
 
+	/** Fait-il partie de ceux qui se battent ? */
+	boolean defend() {
+		return h != null && cite != null && Raids.defend(cite, h, world.getGameTime());
+	}
+
 	/** Pendant un raid : les uns se battent, les autres se cachent. Vrai si c'est regle. */
 	private boolean raid() {
 		if (!cite.registre.raids.combat() || h.aventure != null && h.aventure.mission != 0)
@@ -775,6 +780,9 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			} else if (metier() == Metier.ALCHIMISTE && Laboratoire.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire("De quoi as-tu besoin ?", 60);
+			} else if (metier() == Metier.FUMEUR && Fumoir.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {
+				getLookController().setLookPositionWithEntity(p, 30, 30);
+				dire("Qu'est-ce qu'on fume ?", 60);
 			} else {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire(parole(p), 80);

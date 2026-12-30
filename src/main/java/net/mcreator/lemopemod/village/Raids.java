@@ -151,6 +151,11 @@ public final class Raids {
 		return etat == COMBAT;
 	}
 
+	/** Le combat en cours n'est-il qu'un exercice ? */
+	boolean exercice() {
+		return exercice;
+	}
+
 	/** Pour les essais. */
 	public void pourCeSoir(ServerWorld w) {
 		prochain = Economie.jour(w);
@@ -173,7 +178,7 @@ public final class Raids {
 	/** Un defenseur va au combat, les autres se cachent. */
 	static boolean defend(Territoires.Cite c, Habitant h, long heure) {
 		Chantier ch = Metiers.poste(c, h);
-		return ch != null && (ch.bat == Batiment.GARDE || h.aventure != null && h.aventure.mission == 0 && h.aventure.repos <= heure);
+		return ch != null && (ch.bat == Batiment.GARDE || ch.bat == Batiment.FUMOIR || h.aventure != null && h.aventure.mission == 0 && h.aventure.repos <= heure);
 	}
 
 	private static int defenseurs(Territoires.Cite c, long heure) {

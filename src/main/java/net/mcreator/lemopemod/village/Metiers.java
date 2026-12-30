@@ -74,6 +74,8 @@ public final class Metiers {
 		public final Bibliotheque bibliotheque = new Bibliotheque();
 		/** Les commandes du Laboratoire du lotus. */
 		public final Laboratoire laboratoire = new Laboratoire();
+		/** Le Fumoir et halle de guerre. */
+		public final Fumoir fumoir = new Fumoir();
 		/** La taverne et la maison de guilde. */
 		public final Aventures aventures = new Aventures();
 		/** Les gobelins qui viennent piller la cite. */
@@ -106,6 +108,7 @@ public final class Metiers {
 			relais.ecrire(t);
 			bibliotheque.ecrire(t);
 			laboratoire.ecrire(t);
+			fumoir.ecrire(t);
 			aventures.ecrire(t);
 			raids.ecrire(t);
 		}
@@ -139,6 +142,7 @@ public final class Metiers {
 			relais.lire(t);
 			bibliotheque.lire(t);
 			laboratoire.lire(t);
+			fumoir.lire(t);
 			aventures.lire(t);
 			raids.lire(t);
 		}

@@ -16,6 +16,7 @@ import atelier_terrier  # noqa: E402
 import comptoir  # noqa: E402
 import relais  # noqa: E402
 import bibliotheque
+import fumoir
 import laboratoire
 import tour_lanterne  # noqa: E402
 
@@ -1233,6 +1234,7 @@ PLUS = {
     'comptoir': (comptoir.comptoir_2, {'chest': 4, 'barrel': 5, 'cartography_table': 1, 'lectern': 1, 'cauldron': 1, 'hay_block': 3}, 0),
     'atelier': (atelier_terrier.atelier_2, {'barrel': 4, 'chest': 3, 'grindstone': 1, 'blast_furnace': 1, 'caisse_poudre': 6}, 0),
     'laboratoire': (laboratoire.laboratoire_2, {'chest': 3, 'barrel': 2, 'brewing_stand': 2, 'cauldron': 2, 'lectern': 1}, 0),
+    'fumoir': (fumoir.fumoir_2, {'chest': 4, 'barrel': 3, 'smoker': 2, 'campfire': 3}, 0),
     'bibliotheque': (bibliotheque.bibliotheque_2, {'chest': 5, 'barrel': 4, 'cartography_table': 2, 'lectern': 2, 'enchanting_table': 1}, 0),
     'relais': (relais.relais_2, {'chest': 4, 'barrel': 6, 'cartography_table': 1, 'lectern': 1, 'borne_relais': 1}, 0),
 }

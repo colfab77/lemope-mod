@@ -33,9 +33,9 @@ class TravailMagasinier extends Travail {
 		return false;
 	}
 
-	/** Les outils et les objets uniques restent ou on les a mis. */
-	private static boolean aPrendre(ItemStack s) {
-		return !s.isEmpty() && s.getMaxStackSize() > 1 && !s.isEnchanted();
+	/** Les outils et les objets uniques restent ou on les a mis, et la viande a fumer attend le Porcin et son sanglier. */
+	private boolean aPrendre(ItemStack s) {
+		return !s.isEmpty() && s.getMaxStackSize() > 1 && !s.isEnchanted() && !(c.registre.fumoir.bete() != null && c.registre.fumoir.aFumer(s));
 	}
 
 	private int aRamasser(Chantier x) {
@@ -118,7 +118,7 @@ class TravailMagasinier extends Travail {
 		if (!aller(p, 2.8))
 			return;
 		regarder(p);
-		ajouter(Metiers.prendre(w, chez, TravailMagasinier::aPrendre, 256 * niveau() * (100 + c.registre.bibliotheque.gain(Bibliotheque.Recherche.BESACE)) / 100));
+		ajouter(Metiers.prendre(w, chez, this::aPrendre, 256 * niveau() * (100 + c.registre.bibliotheque.gain(Bibliotheque.Recherche.BESACE)) / 100));
 		w.playSound(null, p, SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.BLOCKS, 0.4F, 1.1F);
 		agir(30);
 		charge = true;

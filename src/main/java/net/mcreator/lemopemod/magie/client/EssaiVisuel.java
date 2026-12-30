@@ -80,6 +80,14 @@ public final class EssaiVisuel {
 			log("essai visuel de l'Atelier-terrier");
 			return;
 		}
+		if ("fumoir".equals(liste)) {
+			// le Fumoir et halle de guerre : viande fumee, tournee du sanglier, cor pendant un exercice et un raid
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiFumoir.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du Fumoir");
+			return;
+		}
 		if ("laboratoire".equals(liste)) {
 			// le Laboratoire du lotus : potions, engrais, graines rares
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiLaboratoire.class);

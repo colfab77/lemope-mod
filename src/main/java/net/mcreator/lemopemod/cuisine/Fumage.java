@@ -72,7 +72,7 @@ public final class Fumage {
 	}
 
 	/** cerisier, cocotier, noir, ou null pour un bois sans bonus. */
-	private static String bonus(String essence) {
+	public static String bonus(String essence) {
 		if (essence.contains("cerisier"))
 			return "cerisier";
 		if (essence.contains("cocotier"))

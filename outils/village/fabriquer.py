@@ -19,6 +19,7 @@ import atelier_terrier  # noqa: E402
 import comptoir  # noqa: E402
 import relais  # noqa: E402
 import bibliotheque
+import fumoir
 import laboratoire
 import tour_lanterne  # noqa: E402
 
@@ -765,6 +766,7 @@ BATIMENTS = {
     'comptoir': (comptoir.comptoir_1, 'Comptoir caravanier', (13, 13), {'chest': 2, 'barrel': 4, 'cartography_table': 1, 'lectern': 1, 'cauldron': 1, 'hay_block': 3}, 0),
     'atelier': (atelier_terrier.atelier_1, 'Atelier-terrier', (13, 13), {'barrel': 2, 'chest': 2, 'grindstone': 1, 'blast_furnace': 1, 'caisse_poudre': 3}, 0),
     'laboratoire': (laboratoire.laboratoire_1, 'Laboratoire du lotus', (13, 13), {'chest': 2, 'barrel': 1, 'brewing_stand': 2, 'cauldron': 1, 'lectern': 1}, 0),
+    'fumoir': (fumoir.fumoir_1, 'Fumoir', (13, 13), {'chest': 2, 'barrel': 2, 'smoker': 2, 'campfire': 2}, 0),
     'bibliotheque': (bibliotheque.bibliotheque_1, 'Bibliothèque', (13, 13), {'chest': 2, 'barrel': 2, 'cartography_table': 1, 'lectern': 1, 'enchanting_table': 1}, 0),
     'relais': (relais.relais_1, 'Relais de poste', (13, 13), {'chest': 2, 'barrel': 5, 'cartography_table': 1, 'lectern': 1, 'borne_relais': 1}, 0),
 }
@@ -852,7 +854,7 @@ def verifie(p, terrain, besoins, lits):
     vus, _, _ = parcours(p)
     p.atteint = vus
     for n in list(besoins) + [m for m in noms if m.endswith('_bed')]:
-        if n in ('hay_block', 'ladder', 'target'):
+        if n in ('hay_block', 'ladder', 'target', 'campfire'):
             continue
         for q in noms.get(n, []):
             if not any((q[0] + a, q[1] + c, q[2] + b) in vus for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-2, -1, 0, 1)):
