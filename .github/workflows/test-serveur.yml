@@ -269,11 +269,11 @@ jobs:
                   for k in range(30):
                       time.sleep(2)
                       data('@e[type=lemopemodv2:lezard_de_guerre,limit=1] Health')
-                      s.sendall(pkt(2, 2, 'data get entity ' + stock)); r = lire(s)
-                      if r.count('id: "lemopemodv2:lezard_de_guerre"') >= n:
+                      # une seule entree a la fois : le stock entier deborde la reponse de la console
+                      vendu = 'lezard_de_guerre' in data(stock + '[%d].Entite.id' % (n - 1))
+                      if vendu:
                           break
-                  print('FENNECS lezards de guerre en vente', r.count('id: "lemopemodv2:lezard_de_guerre"'), 'sur', n, flush=True)
-              resultat['lezards de guerre captures'] = r.count('id: "lemopemodv2:lezard_de_guerre"') == 3
+              resultat['lezards de guerre captures'] = vendu
               resultat['clan sans perte'] = all(['entity data' in data('@e[type=lemopemodv2:fennec_' + g + ',limit=1] Health') for g in clan])
               for g in clan:
                   cmd('kill @e[type=lemopemodv2:fennec_' + g + ']')
@@ -293,7 +293,7 @@ jobs:
                   vies = []
                   for x in range(86, 93):
                       s.sendall(pkt(2, 2, 'data get entity @e[tag=rang,x=%d,y=200,z=303,dx=0,dy=1,dz=0,limit=1] Health' % x)); v = lire(s)
-                      vies.append(float(v.split(': ')[-1].rstrip('f')) if 'entity data' in v else -1)
+                      vies.append(float(v.strip().split(': ')[-1].rstrip('f')) if 'entity data' in v else -1)
                   pire = min([pire] + vies)
                   print('FENNECS rangee', r, vies, flush=True)
               cible = data('@e[tag=cible,limit=1] Health')
