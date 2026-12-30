@@ -3089,3 +3089,8 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Fenêtre « Défense »** dans la vue du dessus : état, force de la bande, défenseurs, portes, dernier combat, et un **exercice d'attaque** sans aucune perte.
 - Victoire : une prime au trésor et des habitants plus heureux. Défaite : ils sont tristes quelque temps.
 - Code : `village/Raids.java`, `Combat.java`, `Murs.java`, `client/VueScreen.java` ; essai : `sorts=raids`.
+
+## Images d'objet des insectes (30 décembre)
+
+- **Bourdon, papillon, ver à soie et luciole** ont chacun leur image d'objet, au lieu de celle de l'abeille. La femelle se reconnaît : couronne pour la
+  reine bourdon, petits œufs à côté pour les autres.

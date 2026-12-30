@@ -3,5 +3,31 @@
   "textures": {
     "layer0": "lemopemodv2:items/cultures/insecte_reine",
     "layer1": "lemopemodv2:items/cultures/insecte_reine_details"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "lemopemodv2:famille": 1
+      },
+      "model": "lemopemodv2:item/insecte_reine_bourdon"
+    },
+    {
+      "predicate": {
+        "lemopemodv2:famille": 2
+      },
+      "model": "lemopemodv2:item/insecte_reine_papillon"
+    },
+    {
+      "predicate": {
+        "lemopemodv2:famille": 3
+      },
+      "model": "lemopemodv2:item/insecte_reine_ver"
+    },
+    {
+      "predicate": {
+        "lemopemodv2:famille": 4
+      },
+      "model": "lemopemodv2:item/insecte_reine_luciole"
+    }
+  ]
 }
