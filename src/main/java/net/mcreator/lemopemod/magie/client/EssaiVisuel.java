@@ -80,6 +80,14 @@ public final class EssaiVisuel {
 			log("essai visuel de l'Atelier-terrier");
 			return;
 		}
+		if ("plantage".equals(liste)) {
+			// des habitants de tous les peuples qui changent de geste et de corps sans arret
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiPlantage.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai du plantage des habitants");
+			return;
+		}
 		if ("filature".equals(liste)) {
 			// la Filature des Arachnes : tissage, tentures et bannieres, filets pendant un exercice et un raid
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiFilature.class);
