@@ -29,7 +29,7 @@ class TravailTisseuse extends Travail {
 		if (l.recolter(w)) {
 			fait("File sa soie");
 			outil(Items.STRING);
-			BlockPos p = Caravane.place(ch, 4, 1, 10);
+			BlockPos p = Caravane.place(ch, 3, 1, 8);
 			if (!aller(p, 2.4))
 				return;
 			regarder(p);
@@ -97,14 +97,14 @@ class TravailTisseuse extends Travail {
 		int[] x = l.enCours(c, h);
 		Filature.Produit q = Filature.Produit.values()[x[0]];
 		fait("Tisse : " + q.titre);
-		BlockPos p = Caravane.place(ch, q.ordinal() % 2 == 0 ? 4 : 8, 1, 11);
+		BlockPos p = Caravane.place(ch, q.ordinal() % 2 == 0 ? 4 : 8, 1, 10);
 		if (!aller(p, 2.6))
 			return;
 		regarder(p);
 		outil(Items.STRING);
 		w.playSound(null, p, SoundEvents.UI_LOOM_TAKE_RESULT, SoundCategory.BLOCKS, 0.5F, 1);
 		agir(40);
-		if (++coups < 8 * x[1])
+		if (++coups < 4 * x[1])
 			return;
 		coups = 0;
 		l.finir(w, c, ch, h);

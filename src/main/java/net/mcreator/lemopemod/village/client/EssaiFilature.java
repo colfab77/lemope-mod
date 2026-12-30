@@ -201,25 +201,30 @@ public final class EssaiFilature {
 		mur(463, Route.Revetement.REMPART, 46, 46, 46, -44);
 		cmds(470, "execute as @a run guilde batir");
 		cite(475, (w, c) -> {
+			c.stock[0] = c.stock[1] = 6000;
 			for (int i = 0; i < 400; i++)
 				c.registre.finirMurs(w, c);
 		});
 		vue(480, v -> v.closeScreen());
 		cmds(482, "gamemode spectator @a", "tp @a 22 69 11 45 22");
 		photo(520, "f04_filature");
-		cmds(525, "tp @a 6.5 62.6 30.5 0 25");
+		cmds(525, "tp @a 6.5 61 25 0 20");
 		photo(550, "f05_dedans");
 		// les trois tentures contre un mur, courtes et longues
-		cmds(552, "fill -8 60 14 4 64 14 minecraft:oak_planks", "setblock -7 62 13 lemopemodv2:tenture_veuve[facing=north,part=seul]", "setblock -3 62 13 lemopemodv2:tenture_argiope[facing=north,part=seul]",
-				"setblock 1 62 13 lemopemodv2:tenture_fantome[facing=north,part=seul]");
+		cmds(552, "fill -8 60 70 4 64 70 minecraft:oak_planks", "setblock -7 62 69 lemopemodv2:tenture_veuve[facing=north,part=seul]", "setblock -3 62 69 lemopemodv2:tenture_argiope[facing=north,part=seul]",
+				"setblock 1 62 69 lemopemodv2:tenture_fantome[facing=north,part=seul]");
 		for (int i = 0; i < 3; i++)
 			for (int k = 0; k < 3; k++)
-				cmds(554 + k, "setblock " + (-5 + i * 4) + " " + (63 - k) + " 13 lemopemodv2:tenture_" + new String[]{"veuve", "argiope", "fantome"}[i] + "[facing=north]");
-		cmds(558, "tp @a -2 61 8.5 0 0");
+				cmds(554 + k, "setblock " + (-5 + i * 4) + " " + (63 - k) + " 69 lemopemodv2:tenture_" + new String[]{"veuve", "argiope", "fantome"}[i] + "[facing=north]");
+		cmds(558, "tp @a -1.5 61 64 0 0");
 		photo(585, "f06_tentures");
 		for (int i = 0; i < 16; i++) {
 			suivre(600 + i * 100);
 			photo(606 + i * 100, String.format("f%02d_arachne", 10 + i));
+			if (i % 5 == 2) {
+				cmds(640 + i * 100, "tp @a 6.5 61 25 0 20");
+				photo(660 + i * 100, String.format("f%02d_metier", 10 + i));
+			}
 			if (i % 4 == 3)
 				etat(608 + i * 100, "tissage");
 		}
@@ -265,9 +270,9 @@ public final class EssaiFilature {
 			cite(5070 + i * 21, (w, c) -> c.prochain = 0);
 		cmds(5160, "tp @a 25 75 7 45 22");
 		photo(5200, "f50_niveau2");
-		cmds(5205, "tp @a 6.5 68.4 31.5 0 25");
+		cmds(5205, "tp @a 6.5 66 26.3 0 25");
 		photo(5235, "f51_etage");
-		cmds(5240, "tp @a 6.5 62.4 30.5 0 20");
+		cmds(5240, "tp @a 6.5 61 25 0 20");
 		photo(5270, "f52_dedans");
 		a(5275, () -> FilatureScreen.demander("ouvrir", 0));
 		photo(5290, "f53_fenetre");

@@ -15,6 +15,7 @@ CX = 6
 def bulbe(p, cx, cy, cz, rx, ry, rz, bloc, bas=0):
     """Une coque creuse ; bloc(x, y, z) choisit la matiere."""
     def dans(x, y, z):
+        y = max(0, y)  # tout droit sous le milieu : les murs descendent jusqu'au sol
         return (x / (rx + 0.3)) ** 2 + (y / (ry + 0.3)) ** 2 + (z / (rz + 0.3)) ** 2 <= 1
     vus = []
     for x in range(-int(rx) - 1, int(rx) + 2):
@@ -90,10 +91,15 @@ def robe(x, y, z):
 
 def salle(p):
     for x in (4, 8):
-        p.set(x, 1, 11, 'loom', facing='north')
+        p.set(x, 1, 10, 'loom', facing='north')
     p.set(5, 1, 11, 'chest', facing='north', type='single', waterlogged=False)
     p.set(7, 1, 11, 'chest', facing='north', type='single', waterlogged=False)
     p.set(6, 1, 11, 'barrel', facing='up', open=False)
+    p.set(3, 1, 9, 'barrel', facing='up', open=False)
+    p.set(3, 1, 8, SOIE)
+    p.set(9, 1, 9, 'crafting_table')
+    lampe(p, 3, 1, 7, False)
+    lampe(p, 9, 1, 7, False)
     for x in (5, 6, 7):
         for z in (6, 7, 8, 9):
             p.set(x, 1, z, 'red_carpet' if x == 6 or z in (6, 9) else 'white_carpet')
@@ -115,17 +121,9 @@ def filature_1():
         for z in (7, 8, 9):
             if (x, 2, z) in p.b:
                 p.set(x, 2, z, 'white_stained_glass')
-    p.set(3, 1, 10, SOIE)
-    p.set(3, 1, 9, SOIE)
-    p.set(3, 2, 10, SOIE)
-    p.set(9, 1, 10, 'crafting_table')
-    p.set(9, 1, 6, 'bookshelf')
-    p.set(3, 1, 6, 'barrel', facing='up', open=False)
+    p.set(9, 1, 8, 'bookshelf')
     p.set(CX, 7, 8, 'chain', axis='y')
     lampe(p, CX, 6, 8)
-    lampe(p, 9, 1, 9, False)
-    lampe(p, 4, 1, 5, False)
-    lampe(p, 3, 3, 10, False)
     return p
 
 
@@ -173,10 +171,6 @@ def filature_2():
     for x in (3, 9):
         p.set(x, 8, 8, 'white_stained_glass')
         p.set(x, 9, 8, 'white_stained_glass')
-    p.set(3, 1, 10, SOIE)
-    p.set(9, 1, 10, 'crafting_table')
-    p.set(9, 1, 6, 'bookshelf')
-    p.set(3, 1, 6, 'barrel', facing='up', open=False)
     # l'echelle, l'atelier des tentures, puis le grenier a soie
     for y in range(1, 7):
         p.set(8, y, 8, 'ladder', facing='west', waterlogged=False)
@@ -189,7 +183,5 @@ def filature_2():
     p.set(5, 7, 10, 'red_wool')
     for x, y, z in ((6, 5, 6), (6, 5, 10), (6, 12, 8)):
         lampe(p, x, y, z)
-    lampe(p, 4, 1, 5, False)
-    lampe(p, 8, 1, 5, False)
     lampe(p, 6, 7, 6, False)
     return p
