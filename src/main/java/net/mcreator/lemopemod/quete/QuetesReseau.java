@@ -22,7 +22,7 @@ import java.util.function.Supplier;
 @Lemopemodv2ModElements.ModElement.Tag
 public class QuetesReseau extends Lemopemodv2ModElements.ModElement {
 	public static final int ETAT = 0, DIALOGUE = 1;
-	public static final int ACCEPTER = 0, RENDRE = 1, ABANDONNER = 2, ACTUALISER = 3;
+	public static final int ACCEPTER = 0, RENDRE = 1, ABANDONNER = 2, ACTUALISER = 3, AUTRE = 4, MISSIONS = 5;
 
 	/** Cote joueur : les mobs qui ont une quete (pour accroupi + clic droit). */
 	public static volatile Set<String> pnjsClient = new HashSet<>();

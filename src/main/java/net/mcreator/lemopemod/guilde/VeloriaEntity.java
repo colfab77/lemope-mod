@@ -1,5 +1,10 @@
 package net.mcreator.lemopemod.guilde;
 
+import net.mcreator.lemopemod.village.Habitants;
+import net.mcreator.lemopemod.village.Chantier;
+import net.mcreator.lemopemod.village.Batiment;
+import net.mcreator.lemopemod.village.Aventures;
+
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
@@ -32,9 +37,8 @@ import net.minecraft.entity.CreatureEntity;
 import java.util.List;
 
 /**
- * Veloria, l'hotesse (et intendante) de la cite du joueur. Elle apparait quand on fonde la cite,
- * se promene doucement autour de l'hotel de ville et, au clic droit, ouvre la fenetre de la cite.
- * Si l'hotel de ville disparait, elle s'en va. Elle ne peut pas etre blessee (sauf en creatif).
+ * Veloria, l'hotesse de la maison de guilde du joueur. Elle s'y installe quand le batiment est fini, propose et recoit les
+ * quetes comme la maitresse de la Grande Guilde, et ouvre la fenetre des missions. Sans maison de guilde, elle s'en va. Elle ne peut pas etre blessee (sauf en creatif).
  */
 public class VeloriaEntity extends CreatureEntity implements IAnimatable {
 	private final AnimationFactory factory = new AnimationFactory(this);
@@ -46,35 +50,26 @@ public class VeloriaEntity extends CreatureEntity implements IAnimatable {
 		setCustomName(new StringTextComponent(TextFormatting.GOLD + "Véloria"));
 	}
 
-	/** Fait apparaitre Veloria pres de l'hotel de ville, si elle n'y est pas deja. */
-	public static void accueillir(ServerWorld w, BlockPos hotel) {
-		List<VeloriaEntity> l = w.getEntitiesWithinAABB(VeloriaEntity.class, new AxisAlignedBB(hotel).grow(48));
-		for (VeloriaEntity v : l)
-			if (hotel.equals(v.hotel))
+	/** Des que la maison de guilde de la cite est finie, Veloria s'y installe ; elle y revient si elle a disparu. */
+	public static void accueillir(ServerWorld w, Territoires.Cite c) {
+		Chantier g = Habitants.trouver(c, Batiment.GUILDE);
+		if (g == null || !w.isAreaLoaded(g.coin, 24))
+			return;
+		for (VeloriaEntity v : w.getEntitiesWithinAABB(VeloriaEntity.class, new AxisAlignedBB(g.devant()).grow(40)))
+			if (c.pos.equals(v.hotel))
 				return;
 		VeloriaEntity v = GuildeModule.veloria.create(w);
 		if (v == null)
 			return;
-		BlockPos ici = hotel.up();
-		boolean trouve = false;
-		int[][] essais = {{2, 0}, {-2, 0}, {0, 2}, {0, -2}, {2, 2}, {-2, -2}};
-		for (int[] e : essais) {
-			BlockPos p = hotel.add(e[0], 0, e[1]);
-			for (int dy = 2; dy >= -2; dy--) {
-				BlockPos q = p.up(dy);
-				if (w.isAirBlock(q) && w.isAirBlock(q.up()) && w.getBlockState(q.down()).isSolid()) {
-					ici = q;
-					trouve = true;
-					break;
-				}
-			}
-			if (trouve)
-				break;
-		}
-		v.hotel = hotel.toImmutable();
-		v.setHomePosAndDistance(hotel, 8);
-		v.setLocationAndAngles(ici.getX() + 0.5, ici.getY(), ici.getZ() + 0.5, w.rand.nextFloat() * 360f, 0f);
+		v.hotel = c.pos.toImmutable();
+		v.installer(w, g);
 		w.addEntity(v);
+	}
+
+	private void installer(ServerWorld w, Chantier g) {
+		BlockPos p = Aventures.accueil(w, g);
+		setHomePosAndDistance(p, 5);
+		setLocationAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, rand.nextFloat() * 360f, 0f);
 	}
 
 	@Override
@@ -88,10 +83,14 @@ public class VeloriaEntity extends CreatureEntity implements IAnimatable {
 	@Override
 	public void livingTick() {
 		super.livingTick();
-		// l'hotel de ville a disparu : elle quitte la cite
-		if (!world.isRemote() && hotel != null && ticksExisted % 100 == 0 && world.isBlockLoaded(hotel)
-				&& !(world.getBlockState(hotel).getBlock() instanceof HotelDeVilleBlock))
-			remove();
+		if (world.isRemote() || hotel == null || ticksExisted % 100 != 0 || !world.isBlockLoaded(hotel))
+			return;
+		Territoires.Cite c = Territoires.citeA(world, hotel);
+		Chantier g = c == null ? null : Habitants.trouver(c, Batiment.GUILDE);
+		if (g == null)
+			remove(); // elle est l'hotesse de la guilde : sans maison de guilde, elle attend ailleurs
+		else if (world.isBlockLoaded(g.coin) && g.devant().distanceSq(getPosition()) > 30 * 30)
+			installer((ServerWorld) world, g);
 	}
 
 	@Override
@@ -99,12 +98,7 @@ public class VeloriaEntity extends CreatureEntity implements IAnimatable {
 		if (main != Hand.MAIN_HAND)
 			return ActionResultType.PASS;
 		if (!world.isRemote() && joueur instanceof ServerPlayerEntity) {
-			ServerPlayerEntity p = (ServerPlayerEntity) joueur;
-			if (hotel != null && world.getBlockState(hotel).getBlock() instanceof HotelDeVilleBlock)
-				Territoires.ouvrir(p, hotel);
-			else
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Véloria : " + TextFormatting.WHITE
-						+ "Bonjour ! Pose un hôtel de ville et je tiendrai ta cité."), true);
+			net.mcreator.lemopemod.quete.QuetesServeur.parler((ServerPlayerEntity) joueur, this); // les memes quetes qu'a la Grande Guilde
 		}
 		return ActionResultType.func_233537_a_(world.isRemote());
 	}
@@ -121,7 +115,7 @@ public class VeloriaEntity extends CreatureEntity implements IAnimatable {
 		super.readAdditional(nbt);
 		if (nbt.contains("hotel")) {
 			hotel = BlockPos.fromLong(nbt.getLong("hotel"));
-			setHomePosAndDistance(hotel, 8);
+			setHomePosAndDistance(getPosition(), 5);
 		}
 	}
 

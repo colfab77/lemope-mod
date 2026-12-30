@@ -27,13 +27,13 @@ class TravailAventurier extends Travail {
 
 	@Override
 	boolean auTravail(long heure, boolean nuit) {
-		return h.aventure != null && h.aventure.repos <= w.getGameTime() && (c.registre.raids.combat() || super.auTravail(heure, nuit));
+		return h.aventure != null && h.aventure.repos <= w.getGameTime() && (c.registre.guerre() || super.auTravail(heure, nuit));
 	}
 
 	/** Pendant un raid, il se bat au lieu de s'entrainer. */
 	@Override
 	void tic() {
-		if (!c.registre.raids.combat() || h.aventure == null) {
+		if (!c.registre.guerre() || h.aventure == null) {
 			super.tic();
 			return;
 		}

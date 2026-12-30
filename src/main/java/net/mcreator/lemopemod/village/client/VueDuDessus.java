@@ -34,6 +34,7 @@ public final class VueDuDessus {
 	private static final double FOV = 50;
 	private static ArmorStandEntity camera;
 	private static PointOfView vueAvant;
+	private static net.minecraft.client.settings.CloudOption nuagesAvant;
 	private static long dernier;
 
 	/** Point regarde, distance, angle autour et inclinaison (90 = tout droit vers le bas). */
@@ -64,6 +65,8 @@ public final class VueDuDessus {
 			pente = 58;
 			vueAvant = mc.gameSettings.getPointOfView();
 			mc.gameSettings.setPointOfView(PointOfView.FIRST_PERSON);
+			nuagesAvant = mc.gameSettings.cloudOption;
+			mc.gameSettings.cloudOption = net.minecraft.client.settings.CloudOption.OFF; // ils passeraient devant la cite
 			camera = new ArmorStandEntity(mc.world, fx, fy, fz);
 			camera.setInvisible(true);
 		}
@@ -77,6 +80,8 @@ public final class VueDuDessus {
 			return;
 		camera = null;
 		Minecraft mc = Minecraft.getInstance();
+		if (nuagesAvant != null)
+			mc.gameSettings.cloudOption = nuagesAvant;
 		if (vueAvant != null)
 			mc.gameSettings.setPointOfView(vueAvant);
 		if (mc.player != null)

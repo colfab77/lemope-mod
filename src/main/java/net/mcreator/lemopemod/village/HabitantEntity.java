@@ -180,7 +180,14 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			decider();
 		if (h.activite == Activite.TRAVAILLE && travail != null && finRepas == 0 && ticksExisted % 5 == 0)
 			travail.tic();
-		geste(h.activite == Activite.FUIT ? COURT : finRepas > 0 ? MACHE : h.activite == Activite.CHANTIER && h.caractere == Caractere.BATISSEUR && but == null ? TRAVAILLE : h.activite == Activite.TRAVAILLE && travail != null && travail.agit() ? TRAVAILLE : AUCUN);
+		boolean aide = h.activite == Activite.CHANTIER && but == null && h.poste == 0;
+		if (aide && ticksExisted % 20 == 0) // sans metier, il donne un coup de main
+			for (Chantier x : cite.chantiers)
+				if (!x.fini && x.devant().distanceSq(getPosition()) < 40) {
+					x.aide = Metiers.tic((ServerWorld) world) + 30;
+					x.aides = Math.max(1, x.aides);
+				}
+		geste(h.activite == Activite.FUIT ? COURT : finRepas > 0 ? MACHE : aide || h.activite == Activite.CHANTIER && h.caractere == Caractere.BATISSEUR && but == null ? TRAVAILLE : h.activite == Activite.TRAVAILLE && travail != null && travail.agit() ? TRAVAILLE : AUCUN);
 		if (ami != null && ami.isAlive() && h.activite == Activite.BAVARDE && getDistanceSq(ami) < 12)
 			getLookController().setLookPositionWithEntity(ami, 20, 20);
 	}
@@ -277,7 +284,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	/** A-t-il du travail maintenant ? Prepare son metier, ou en change. */
 	private boolean travaille(boolean nuit) {
 		Chantier ch = Metiers.poste(cite, h);
-		if (travail != null && travail.ch != ch) {
+		if (travail != null && (travail.ch != ch || travail instanceof TravailVolontaire)) {
 			travail.quitter();
 			travail = null;
 			setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
@@ -330,7 +337,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 
 	/** Pendant un raid : les uns se battent, les autres se cachent. Vrai si c'est regle. */
 	private boolean raid() {
-		if (!cite.registre.raids.combat() || h.aventure != null && h.aventure.mission != 0)
+		if (!cite.registre.guerre() || h.aventure != null && h.aventure.mission != 0)
 			return false;
 		if (Raids.defend(cite, h, world.getGameTime())) {
 			if (isSleeping())
@@ -343,13 +350,25 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 				return true;
 			}
 		}
+		if (Alerte.volontaire(cite, h, world.getGameTime()) && !cite.chantiers.isEmpty()) {
+			if (isSleeping())
+				wakeUp();
+			if (!(travail instanceof TravailVolontaire)) {
+				if (travail != null)
+					travail.quitter();
+				travail = new TravailVolontaire(this, h, cite, cite.chantiers.get(0));
+				h.activite = Activite.TRAVAILLE;
+				dire("Je viens vous aider !", 60);
+			}
+			return true;
+		}
 		if (isSleeping())
 			return true;
 		if (h.activite != Activite.FUIT || ticksExisted >= fin) {
 			if (h.activite != Activite.FUIT)
-				dire(rand.nextBoolean() ? "Les gobelins !" : "Tous à l'abri !", 60);
+				dire(rand.nextBoolean() && cite.registre.raids.combat() ? "Les gobelins !" : "Tous à l'abri !", 60);
 			BlockPos lit = Habitants.lit(cite, h);
-			commencer(Activite.FUIT, lit != null ? lit : cite.pos, 600);
+			commencer(Activite.FUIT, lit != null && !cite.registre.alerte.expose(lit) ? lit : cite.pos, 600);
 		}
 		marcher(0.75);
 		return true;
@@ -550,13 +569,14 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		for (Chantier c : cite.chantiers)
 			(c.fini ? finis : ouverts).add(c);
 		Caractere k = h.caractere;
-		int chantier = ouverts.isEmpty() ? 0 : k == Caractere.BATISSEUR ? 8 : 2, bavarde = k == Caractere.BAVARD ? 8 : k == Caractere.SOLITAIRE ? 0 : 3,
+		int chantier = ouverts.isEmpty() ? 0 : Habitants.trouver(cite, Batiment.HOTEL_DE_VILLE) == null ? 60 : k == Caractere.BATISSEUR ? 8 : 2, bavarde = k == Caractere.BAVARD ? 8 : k == Caractere.SOLITAIRE ? 0 : 3,
 				flane = k == Caractere.CURIEUX || k == Caractere.REVEUR ? 7 : 4, place = k == Caractere.SOLITAIRE ? 0 : 3, maison = Habitants.maison(cite, h) == null ? 0 : k == Caractere.SOLITAIRE ? 4 : 1;
 		if (heure() > 9000)
 			place += 5; // le soir, on se retrouve sur la place
 		int n = rand.nextInt(chantier + bavarde + flane + place + maison);
 		if ((n -= chantier) < 0) {
-			commencer(Activite.CHANTIER, ouverts.get(rand.nextInt(ouverts.size())).devant(), 500 + rand.nextInt(400));
+			BlockPos d = ouverts.get(rand.nextInt(ouverts.size())).devant(), la = autour(d, 0, 3);
+			commencer(Activite.CHANTIER, la == null ? d : la, 500 + rand.nextInt(400));
 			return;
 		}
 		if ((n -= bavarde) < 0) {
@@ -626,7 +646,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (but == null)
 			return true;
 		double d = getDistanceSq(but.getX() + 0.5, but.getY(), but.getZ() + 0.5);
-		boolean bloc = h.activite == Activite.REPAS || but.equals(cite.pos) || h.activite == Activite.MAISON || h.activite == Activite.RENTRE || h.activite == Activite.FUIT && cite.registre.raids.combat();
+		boolean bloc = h.activite == Activite.REPAS || but.equals(cite.pos) || h.activite == Activite.MAISON || h.activite == Activite.RENTRE || h.activite == Activite.FUIT && cite.registre.guerre();
 		double pres = h.activite == Activite.BAVARDE ? 5 : but.equals(cite.pos) ? 30 : bloc ? 6.3 : 2.5;
 		if (d < pres && (!bloc || Math.abs(but.getY() - getPosY()) < 2.6)) {
 			getNavigator().clearPath();

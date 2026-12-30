@@ -82,7 +82,7 @@ public final class Habitants {
 		List<Lit> l = new ArrayList<>();
 		for (Chantier ch : c.chantiers) {
 			Modele m = Modele.de(ch.bat, ch.niveauUtile());
-			if (!ch.sert() || ch.bat != Batiment.MAISON_A && ch.bat != Batiment.MAISON_B || m == null)
+			if (!ch.sert() || ch.bat != Batiment.MAISON_A && ch.bat != Batiment.MAISON_B && ch.bat != Batiment.HOTEL_DE_VILLE || m == null)
 				continue;
 			List<BlockPos> plan = litsDuPlan(ch);
 			for (int i = 0; i < plan.size(); i++) {
@@ -144,6 +144,8 @@ public final class Habitants {
 	}
 
 	private static void seconde(MinecraftServer s, ServerWorld w, Territoires.Cite c) {
+		if (s.getTickCounter() % 100 < 20)
+			Chantiers.changerLits(w, c);
 		List<Lit> lits = lits(w, c);
 		loger(c, lits);
 		Metiers.seconde(s, w, c);
@@ -154,6 +156,10 @@ public final class Habitants {
 		c.registre.fumoir.seconde(w, c);
 		c.registre.filature.seconde(w, c);
 		c.registre.raids.seconde(w, c);
+		c.registre.alerte.seconde(w, c);
+		if (s.getTickCounter() % 200 < 20)
+			net.mcreator.lemopemod.guilde.VeloriaEntity.accueillir(w, c);
+		boolean fondation = trouver(c, Batiment.HOTEL_DE_VILLE) == null;
 		Routes.seconde(w, c);
 		Economie.seconde(w, c);
 		boolean ration = c.registre.eco.actif(Economie.Decret.RATION);
@@ -163,6 +169,10 @@ public final class Habitants {
 			boolean loin = c.registre.caravane.loin(w, h) || Aventures.loin(h); // en voyage, il mange et dort en route
 			if (!loin)
 				h.nourrir((h.caractere == Habitant.Caractere.GOURMAND ? -0.055F : -0.04F) * (ration ? 1.6F : 1) * (1 - c.registre.bibliotheque.gain(Bibliotheque.Recherche.CUISINE) / 100F)); // un pain par jour environ
+			if (fondation) { // les premiers venus vivent de leurs provisions jusqu'a la mairie
+				h.nourrir(Math.max(0, 60 - h.faim));
+				h.joursFaim = h.joursDehors = 0;
+			}
 			long jour = (temps + 1000) / 24000;
 			if (h.jour < 0 || jour < h.jour)
 				h.jour = jour;
@@ -255,6 +265,46 @@ public final class Habitants {
 		return null;
 	}
 
+	/** Les trois premiers habitants : ils arrivent ensemble des que la cite est fondee, et batissent la mairie. */
+	public static void cortege(ServerWorld w, Territoires.Cite c) {
+		BlockPos p = null;
+		for (int i = 0; i < 60 && p == null; i++)
+			p = frontiere(w, c);
+		if (p == null)
+			p = c.pos.add(4, 0, 0);
+		Habitant premier = null;
+		for (int i = 0; i < 3; i++) {
+			Habitant h = Habitant.nouveau(HASARD, c.habitants, null);
+			h.pos = p;
+			for (int k = 0; k < 12; k++) {
+				int x = p.getX() + HASARD.nextInt(5) - 2, z = p.getZ() + HASARD.nextInt(5) - 2;
+				if (!w.isBlockLoaded(new BlockPos(x, 64, z)))
+					continue;
+				BlockPos q = new BlockPos(x, Terrain.sol(w, x, z) + 1, z);
+				if (Math.abs(q.getY() - p.getY()) < 3 && libre(w, q) && libre(w, q.up())) {
+					h.pos = q;
+					break;
+				}
+			}
+			c.habitants.add(h);
+			incarner(w, c, h);
+			premier = premier == null ? h : premier;
+		}
+		Territoires.garder(w.getServer());
+		dire(w.getServer(), c, TextFormatting.GOLD + "✦ " + c.habitants.stream().map(h -> h.nom).collect(java.util.stream.Collectors.joining(", ")) + TextFormatting.YELLOW + " t'ont suivi jusqu'ici.");
+		dire(w.getServer(), c, TextFormatting.GOLD + premier.nom + ", ton bras droit : " + TextFormatting.WHITE
+				+ "nous avons des provisions, mais pas de toit. Pose le plan de l'hôtel de ville et apporte du bois et de la pierre : nous t'aiderons à le bâtir, et nous y dormirons.");
+	}
+
+	/** La mairie est finie : le pain qui leur reste va dans son tonneau. */
+	static void installer(ServerWorld w, Chantier ch) {
+		for (TileEntity t : coffres(w, ch)) {
+			net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(cases(t), new ItemStack(net.minecraft.item.Items.BREAD, 24), false);
+			t.markDirty();
+			return;
+		}
+	}
+
 	private static boolean libre(ServerWorld w, BlockPos p) {
 		return w.getBlockState(p).getCollisionShape(w, p).isEmpty() && w.getFluidState(p).isEmpty();
 	}
@@ -293,8 +343,19 @@ public final class Habitants {
 		vider(w, h);
 		for (Habitant o : c.habitants)
 			o.humeur(-8);
+		c.registre.alerte.perte();
 		Territoires.garder(w.getServer());
 		dire(w.getServer(), c, TextFormatting.RED + "☠ " + cause);
+	}
+
+	/** Un monstre tombe : l'alerte de la cite le compte. */
+	@SubscribeEvent
+	public static void tombe(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+		if (e.getEntity().world.isRemote || !(e.getEntity() instanceof net.minecraft.entity.MobEntity))
+			return;
+		Territoires.Cite c = Territoires.citeA(e.getEntity().world, e.getEntity().getPosition());
+		if (c != null)
+			c.registre.alerte.tombe(e.getEntity());
 	}
 
 	// ---------------------------------------------------------------- la nourriture

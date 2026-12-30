@@ -170,6 +170,11 @@ public final class Aventures {
 		return true;
 	}
 
+	/** La place de Veloria, dans la maison de guilde. */
+	public static BlockPos accueil(ServerWorld w, Chantier ch) {
+		return place(w, ch, false, new Random());
+	}
+
 	/** Un endroit libre pres d'une chaise ou d'une cible du rez-de-chaussee ; devant la porte s'il n'y en a pas. */
 	static BlockPos place(ServerWorld w, Chantier ch, boolean cible, Random r) {
 		Modele m = Modele.de(ch.bat, ch.niveauUtile());
