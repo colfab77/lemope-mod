@@ -81,12 +81,18 @@ public enum Metier {
 				continue;
 			int n = 0;
 			for (Habitant h : c.habitants)
-				if (m.peut(h.peuple) && (h.voulu == 0 || h.voulu == ch.id))
+				if (h.aventure == null && m.peut(h.peuple) && (h.voulu == 0 || h.voulu == ch.id))
 					n++;
 			if (n < places(ch))
 				return m.peuple();
 		}
 		return null;
+	}
+
+	/** Sans lit, l'ouvrier d'un batiment reserve a son peuple dort sur place : il ne part pas. */
+	static boolean dortAuPoste(net.mcreator.lemopemod.guilde.Territoires.Cite c, Habitant h) {
+		Chantier ch = h.maison != 0 ? null : Metiers.poste(c, h);
+		return ch != null && de(ch.bat) != null && de(ch.bat).peuple() != null;
 	}
 
 	/** Peut-il travailler dans ce batiment ? */

@@ -3028,6 +3028,10 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Le comptoir change aussi les pièces du joueur contre de plus grosses.
 - Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.
 
+## Cité : plantage d'un habitant, et peuples qui n'arrivaient pas
+- Le jeu pouvait planter en dessinant un habitant qui changeait de visage (œuf « Aubain », accroupi et clic droit) : son animation repart maintenant de zéro.
+- Relais, Bibliothèque, Laboratoire, Fumoir, Filature, et les autres bâtiments réservés à un peuple : leur ouvrier arrive maintenant même s'il n'y a plus de lit libre, en une minute environ, de jour. Il dort à son poste en attendant un vrai lit. Un aventurier du même peuple ne prend plus sa place.
+
 ## Cité : la Filature des Arachnes
 - Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : une araignée géante accroupie, on entre sous ses crochets. Au niveau 2, elle garde une haute tour de soie. Seule une Arachne peut le tenir ; dès qu'il est fini, le prochain arrivant en est une.
 - L'Arachne file 24 ficelles par jour et tisse ce qu'on lui demande : laine, tapis, lits, bannières de la cité, tentures. On choisit la couleur de la cité et le motif de la bannière (araignée, crâne, fleur, losange, globe ou uni).

@@ -181,8 +181,9 @@ public final class Habitants {
 				incarner(w, c, h);
 		}
 		Economie.fermerBilan(s, w, c);
-		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && !c.registre.eco.actif(Economie.Decret.PORTES) && Aventures.civils(c) < lits.size()) {
-			int attente = c.habitants.size() < 2 ? VITE : NORMAL;
+		if (trouver(c, Batiment.HOTEL_DE_VILLE) != null && !c.registre.eco.actif(Economie.Decret.PORTES) && (Metier.attendu(c) != null || Aventures.civils(c) < lits.size())) {
+			// l'ouvrier d'un batiment reserve a son peuple vient vite, meme sans lit libre
+			int attente = c.habitants.size() < 2 || Metier.attendu(c) != null ? VITE : NORMAL;
 			c.prochain = Math.min(c.prochain, attente) - 20 * (100 + c.registre.bibliotheque.gain(Bibliotheque.Recherche.RENOM)) / 100;
 			long heure = temps % 24000;
 			if (c.prochain <= 0 && heure < 11000 && arriver(w, c) != null)
@@ -215,7 +216,7 @@ public final class Habitants {
 	/** Le bilan d'une journee. Faux : il quitte la cite. */
 	private static boolean journee(MinecraftServer s, ServerWorld w, Territoires.Cite c, Habitant h) {
 		h.joursFaim = h.aMange || h.faim > 30 ? 0 : h.joursFaim + 1;
-		h.joursDehors = h.maison != 0 ? 0 : h.joursDehors + 1;
+		h.joursDehors = h.maison != 0 || Metier.dortAuPoste(c, h) ? 0 : h.joursDehors + 1;
 		Economie.journee(w, c, h);
 		h.aMange = h.aDormi = false;
 		if (h.joursFaim < 3 && h.joursDehors < 3) {

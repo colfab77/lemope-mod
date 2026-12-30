@@ -431,7 +431,7 @@ public final class Caravane {
 			if (h.poste == ch.id && (marchand == null || h.id == porteur))
 				marchand = h;
 		if (marchand == null) {
-			Metiers.souci(w, c, null, Aventures.civils(c) < lits ? "Un Fennec est en route vers le Comptoir caravanier." : "Le Comptoir caravanier attend un Fennec : il lui faut un lit libre.", ch.devant());
+			Metiers.souci(w, c, null, "Un Fennec est en route vers le Comptoir caravanier.", ch.devant());
 			return;
 		}
 		if (voyageur != 0 || bete != null && w.getEntityByUuid(bete.getUniqueID()) == bete && bete.isAlive())
