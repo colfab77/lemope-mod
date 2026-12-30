@@ -184,9 +184,9 @@ def insectes():
             n = nom + '_' + fam
             for t, suite in zip(f(reine), ('', '_details')):
                 t.image().save(os.path.join(F.TEX_I, n + suite + '.png'))
-            F.ecrire_json(os.path.join(A, 'models/item', n + '.json'),
+            F.ecrire_json(os.path.join(A, 'models/insecte', n + '.json'),
                           {'parent': 'item/generated', 'textures': {'layer0': T + n, 'layer1': T + n + '_details'}})
-            autres.append({'predicate': {'lemopemodv2:famille': i + 1}, 'model': 'lemopemodv2:item/' + n})
+            autres.append({'predicate': {'lemopemodv2:famille': i + 1}, 'model': 'lemopemodv2:insecte/' + n})
         F.ecrire_json(os.path.join(A, 'models/item', nom + '.json'), {'parent': 'item/generated', 'textures': {
             'layer0': T + nom, 'layer1': T + nom + '_details'}, 'overrides': autres})
 

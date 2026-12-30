@@ -9,25 +9,25 @@
       "predicate": {
         "lemopemodv2:famille": 1
       },
-      "model": "lemopemodv2:item/insecte_male_bourdon"
+      "model": "lemopemodv2:insecte/insecte_male_bourdon"
     },
     {
       "predicate": {
         "lemopemodv2:famille": 2
       },
-      "model": "lemopemodv2:item/insecte_male_papillon"
+      "model": "lemopemodv2:insecte/insecte_male_papillon"
     },
     {
       "predicate": {
         "lemopemodv2:famille": 3
       },
-      "model": "lemopemodv2:item/insecte_male_ver"
+      "model": "lemopemodv2:insecte/insecte_male_ver"
     },
     {
       "predicate": {
         "lemopemodv2:famille": 4
       },
-      "model": "lemopemodv2:item/insecte_male_luciole"
+      "model": "lemopemodv2:insecte/insecte_male_luciole"
     }
   ]
 }
