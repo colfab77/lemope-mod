@@ -183,11 +183,12 @@ public final class ConfortClient {
 	}
 
 	/** Sans accents ni majuscules. */
-	private static String simple(String s) {
+	public static String simple(String s) {
 		return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replace("œ", "oe").replace("Œ", "oe").toLowerCase(Locale.ROOT);
 	}
 
-	private static boolean correspond(ItemStack s, String mots) {
+	/** Le nom de cet objet contient-il tous ces mots ? */
+	public static boolean correspond(ItemStack s, String mots) {
 		if (s.isEmpty())
 			return false;
 		String nom = simple(s.getDisplayName().getString());
