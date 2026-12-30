@@ -92,9 +92,8 @@ public class FumoirScreen extends Screen {
 		Decor.titre(ms, font, x + W / 2, y, "Fumoir et halle de guerre", T);
 		int x0 = x + 14, large = (W - 28) * 4 / 3;
 		LemopeUI.small(ms, font, LemopeUI.couper(font, d.getString("etat"), large), x0, y + 15, Theme.OR_CLAIR);
-		LemopeUI.small(ms, font, "Une bûche fume huit parts. Mets la viande et le bois à l'entrepôt.", x0, y + 26, T.muted);
-		int n = d.getInt("total");
-		LemopeUI.small(ms, font, "Pendant un raid, son cor donne de la force et sa viande soigne les défenseurs." + (n == 0 ? "" : "   Déjà fumé : " + n + "."), x0, y + 36, 0xFF70D080);
+		LemopeUI.small(ms, font, "Une bûche fume huit parts. Mets la viande et le bois à l'entrepôt." + (d.getInt("total") == 0 ? "" : "   Déjà fumé : " + d.getInt("total")), x0, y + 26, T.muted);
+		LemopeUI.small(ms, font, "Pendant un raid, son cor donne de la force et sa viande soigne les défenseurs.", x0, y + 36, 0xFF70D080);
 		LemopeUI.small(ms, font, "Viande", x0, y + HAUT - 9, T.muted);
 		LemopeUI.small(ms, font, "Crue", x + W - 176, y + HAUT - 9, T.muted);
 		LemopeUI.small(ms, font, "Fumée", x + W - 140, y + HAUT - 9, T.muted);

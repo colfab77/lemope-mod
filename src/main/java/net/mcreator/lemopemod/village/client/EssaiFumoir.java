@@ -106,7 +106,7 @@ public final class EssaiFumoir {
 			EssaiVisuel.log("== " + quand + ", heure " + w.getDayTime() % 24000);
 			for (Habitant h : c.habitants)
 				if (h.peuple.equals("porcin"))
-					EssaiVisuel.log("  " + h.nom + " poste " + h.poste + " " + h.activite.titre + " : " + h.fait + ", porte " + h.sac);
+					EssaiVisuel.log("  " + h.nom + " poste " + h.poste + " " + h.activite.titre + " : " + h.fait + ", vie " + h.vie + ", porte " + h.sac);
 			CompoundNBT n = new CompoundNBT();
 			c.registre.ecrire(n);
 			EssaiVisuel.log("  fumoir " + n.getCompound("fumoir") + ", raid " + c.registre.raids.bilan());
@@ -169,12 +169,15 @@ public final class EssaiFumoir {
 			cite(240 + i * 21, (w, c) -> c.prochain = 0);
 		cite(375, (w, c) -> {
 			for (Habitant h : c.habitants) // un autre que le Porcin garde la tour
-				if (!h.peuple.equals("porcin")) {
+				if (h.poste == trouver(c, Batiment.ENTREPOT).id)
+					h.voulu = -1; // le sanglier doit faire la tournee lui-meme
+			for (Habitant h : c.habitants)
+				if (!h.peuple.equals("porcin") && h.voulu != -1) {
 					h.voulu = trouver(c, Batiment.GARDE).id;
 					break;
 				}
 			IInventory e = coffres(w, trouver(c, Batiment.ENTREPOT), false).get(0);
-			ItemStack[] l = {new ItemStack(Items.PORKCHOP, 40), new ItemStack(Items.OAK_LOG, 32), new ItemStack(Items.CHICKEN, 20), new ItemStack(Items.BREAD, 64)};
+			ItemStack[] l = {new ItemStack(Items.PORKCHOP, 17), new ItemStack(Items.OAK_LOG, 32), new ItemStack(Items.CHICKEN, 20), new ItemStack(Items.BREAD, 64)};
 			for (int i = 0; i < l.length; i++)
 				e.setInventorySlotContents(i, l[i]);
 			List<IInventory> p = coffres(w, trouver(c, Batiment.BUCHERON), false);
@@ -213,14 +216,18 @@ public final class EssaiFumoir {
 			photo(2406 + i * 200, "f3" + i + "_exercice");
 			etat(2410 + i * 200, "exercice");
 		}
-		a(3200, () -> raid("exercice"));
 		cite(3300, (w, c) -> c.registre.raids.pourCeSoir(w));
 		cmds(3305, "time set 11200", "tp @a 3 63 -3 0 5");
+		cite(3416, (w, c) -> { // des blesses, et du jambon pour les remettre sur pied
+			coffres(w, trouver(c, Batiment.ENTREPOT), false).get(0).setInventorySlotContents(10, new ItemStack(net.mcreator.lemopemod.village.Fumoir.Viande.PORC.fume(), 8));
+			for (net.mcreator.lemopemod.village.HabitantEntity h : w.getEntitiesWithinAABB(net.mcreator.lemopemod.village.HabitantEntity.class, new net.minecraft.util.math.AxisAlignedBB(-90, 40, -90, 90, 100, 90)))
+				h.setHealth(8);
+		});
 		cmds(3420, "time set 12700");
 		for (int i = 0; i < 6; i++) {
-			suivre(3480 + i * 200);
-			photo(3486 + i * 200, "f4" + i + "_raid");
-			etat(3490 + i * 200, "raid");
+			suivre(3440 + i * 200);
+			photo(3446 + i * 200, "f4" + i + "_raid");
+			etat(3450 + i * 200, "raid");
 		}
 		etat(4900, "apres le raid");
 		// niveau 2
