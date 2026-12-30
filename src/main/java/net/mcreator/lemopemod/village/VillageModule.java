@@ -64,6 +64,11 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new BoiteRelais.Objet(boite, "À poser dans ta cité.", "Le Lièvre du relais y apporte ce que tu demandes,", "et emporte le reste à l'entrepôt."));
 		elements.blocks.add(() -> borne = new BorneRelais());
 		elements.items.add(() -> new BoiteRelais.Objet(borne, "À poser où tu veux : ton relais t'y emmène,", "et t'en ramène, pour quelques pièces.", "Renomme-la à l'enclume pour lui donner un nom."));
+		for (String n : new String[]{"veuve", "argiope", "fantome"}) {
+			net.minecraft.block.Block[] t = new net.minecraft.block.Block[1];
+			elements.blocks.add(() -> t[0] = new Tenture("tenture_" + n));
+			elements.items.add(() -> new BoiteRelais.Objet(t[0], "Se pose contre un mur.", "L'une sous l'autre, elles n'en font qu'une."));
+		}
 		elements.entities.add(() -> habitant);
 		elements.entities.add(() -> bete);
 		elements.entities.add(() -> sanglier);

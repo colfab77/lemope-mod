@@ -448,7 +448,7 @@ public final class Raids {
 	}
 
 	/** Ce qu'ils visent : l'entrepot s'il y en a un, sinon l'hotel de ville. */
-	private static BlockPos cible(Territoires.Cite c) {
+	static BlockPos cible(Territoires.Cite c) {
 		Chantier e = Habitants.trouver(c, Batiment.ENTREPOT);
 		e = e == null ? Habitants.trouver(c, Batiment.HOTEL_DE_VILLE) : e;
 		return e == null ? c.pos : e.devant();
@@ -513,6 +513,10 @@ public final class Raids {
 				return false;
 			}
 			marcher(w, m, new BlockPos(c.pos.getX() + dx / d * 75, 0, c.pos.getZ() + dz / d * 75), 1.35);
+			return false;
+		}
+		if (Filature.pris(m)) { // empetre dans un filet : il ne cogne pas sur le mur
+			p.arret = 0;
 			return false;
 		}
 		LivingEntity t = m.getAttackTarget();

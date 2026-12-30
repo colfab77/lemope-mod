@@ -3028,6 +3028,13 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Le comptoir change aussi les pièces du joueur contre de plus grosses.
 - Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.
 
+## Cité : la Filature des Arachnes
+- Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : une araignée géante accroupie, on entre sous ses crochets. Au niveau 2, elle garde une haute tour de soie. Seule une Arachne peut le tenir ; dès qu'il est fini, le prochain arrivant en est une.
+- L'Arachne file 24 ficelles par jour et tisse ce qu'on lui demande : laine, tapis, lits, bannières de la cité, tentures. On choisit la couleur de la cité et le motif de la bannière (araignée, crâne, fleur, losange, globe ou uni).
+- Trois tentures de soie à poser contre un mur : la Veuve, l'Argiope et le Fantôme (niveau 2). L'une sous l'autre, elles n'en font qu'une, longue.
+- Elle tend des filets sur les murs. Pendant un raid, ils tombent sur les gobelins qui s'en approchent : ils avancent au ralenti et ne cognent plus sur le mur pendant 8 secondes (12 au niveau 2). Les toiles disparaissent toutes seules. Sans mur, les filets protègent l'entrepôt. L'exercice n'en use aucun.
+- Code : `village/Filature.java`, `TravailTisseuse.java`, `Tenture.java`, `client/FilatureScreen.java` ; plans : `outils/village/filature.py` ; essai : `sorts=filature`.
+
 ## Cité : le Fumoir et halle de guerre des Porcins
 - Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : un sanglier géant couché, on entre sous son groin. Au niveau 2, sa hure garde la porte d'une grande halle, avec son cor de guerre. Seul un Porcin peut le tenir ; dès qu'il est fini, le prochain arrivant en est un.
 - Le Porcin fume la viande et le poisson de la cité : ils ne pourrissent plus. Pour chaque viande, on choisit d'en garder un peu de crue, de tout fumer ou de la laisser. Il brûle une bûche pour huit parts ; les bois de cerisier, de cocotier et le bois noir donnent leur bonus habituel.

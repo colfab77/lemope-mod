@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,part=seul": {
+      "model": "lemopemodv2:block/tenture_fantome_seul"
+    },
+    "facing=east,part=seul": {
+      "model": "lemopemodv2:block/tenture_fantome_seul",
+      "y": 90
+    },
+    "facing=south,part=seul": {
+      "model": "lemopemodv2:block/tenture_fantome_seul",
+      "y": 180
+    },
+    "facing=west,part=seul": {
+      "model": "lemopemodv2:block/tenture_fantome_seul",
+      "y": 270
+    },
+    "facing=north,part=haut": {
+      "model": "lemopemodv2:block/tenture_fantome_haut"
+    },
+    "facing=east,part=haut": {
+      "model": "lemopemodv2:block/tenture_fantome_haut",
+      "y": 90
+    },
+    "facing=south,part=haut": {
+      "model": "lemopemodv2:block/tenture_fantome_haut",
+      "y": 180
+    },
+    "facing=west,part=haut": {
+      "model": "lemopemodv2:block/tenture_fantome_haut",
+      "y": 270
+    },
+    "facing=north,part=milieu": {
+      "model": "lemopemodv2:block/tenture_fantome_milieu"
+    },
+    "facing=east,part=milieu": {
+      "model": "lemopemodv2:block/tenture_fantome_milieu",
+      "y": 90
+    },
+    "facing=south,part=milieu": {
+      "model": "lemopemodv2:block/tenture_fantome_milieu",
+      "y": 180
+    },
+    "facing=west,part=milieu": {
+      "model": "lemopemodv2:block/tenture_fantome_milieu",
+      "y": 270
+    },
+    "facing=north,part=bas": {
+      "model": "lemopemodv2:block/tenture_fantome_bas"
+    },
+    "facing=east,part=bas": {
+      "model": "lemopemodv2:block/tenture_fantome_bas",
+      "y": 90
+    },
+    "facing=south,part=bas": {
+      "model": "lemopemodv2:block/tenture_fantome_bas",
+      "y": 180
+    },
+    "facing=west,part=bas": {
+      "model": "lemopemodv2:block/tenture_fantome_bas",
+      "y": 270
+    }
+  }
+}

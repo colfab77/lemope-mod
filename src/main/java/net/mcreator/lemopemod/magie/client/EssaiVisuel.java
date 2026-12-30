@@ -80,6 +80,14 @@ public final class EssaiVisuel {
 			log("essai visuel de l'Atelier-terrier");
 			return;
 		}
+		if ("filature".equals(liste)) {
+			// la Filature des Arachnes : tissage, tentures et bannieres, filets pendant un exercice et un raid
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiFilature.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel de la Filature");
+			return;
+		}
 		if ("fumoir".equals(liste)) {
 			// le Fumoir et halle de guerre : viande fumee, tournee du sanglier, cor pendant un exercice et un raid
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiFumoir.class);
