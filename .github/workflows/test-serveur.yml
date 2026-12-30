@@ -257,6 +257,48 @@ jobs:
               s.sendall(pkt(2, 2, 'execute if entity @e[type=item,nbt={Item:{id:"lemopemodv2:cage_de_capture_pleine"}}]')); r = lire(s)
               print('FENNECS cages au sol =>', r, flush=True)
               resultat['cages au sol'] = 'count: 2' in r
+              # tout le clan (chef compris) face a trois lezards de guerre sauvages, l'un apres l'autre : pris vivants, sans perte
+              cmd('kill @e[type=item]')
+              clan = ('marchand', 'trappeur', 'chef', 'pisteur', 'eclaireur')
+              cmd('kill @e[type=lemopemodv2:fennec_eclaireur]')
+              cmd('kill @e[type=lemopemodv2:fennec_marchand]')
+              for i, g in enumerate(clan):
+                  cmd('summon lemopemodv2:fennec_%s %d 200 %d' % (g, 68 + 2 * i, 293 + i) + nbt)
+              for n in (1, 2, 3):
+                  cmd('summon lemopemodv2:lezard_de_guerre 78 200 302' + nbt)
+                  for k in range(30):
+                      time.sleep(2)
+                      data('@e[type=lemopemodv2:lezard_de_guerre,limit=1] Health')
+                      s.sendall(pkt(2, 2, 'data get entity ' + stock)); r = lire(s)
+                      if r.count('id: "lemopemodv2:lezard_de_guerre"') >= n:
+                          break
+                  print('FENNECS lezards de guerre en vente', r.count('id: "lemopemodv2:lezard_de_guerre"'), 'sur', n, flush=True)
+              resultat['lezards de guerre captures'] = r.count('id: "lemopemodv2:lezard_de_guerre"') == 3
+              resultat['clan sans perte'] = all(['entity data' in data('@e[type=lemopemodv2:fennec_' + g + ',limit=1] Health') for g in clan])
+              for g in clan:
+                  cmd('kill @e[type=lemopemodv2:fennec_' + g + ']')
+              # tirs : un eclaireur et un pirate sur son char visent un zombie momifie a travers une rangee de pisteurs immobiles
+              cmd('fill 84 199 290 94 199 316 minecraft:sandstone')
+              cmd('fill 83 200 289 95 206 317 minecraft:barrier hollow')
+              cmd('fill 84 200 290 94 205 316 minecraft:air')
+              for x in range(86, 93):
+                  cmd('summon lemopemodv2:fennec_marchand %d 200 303 {NoAI:1b,PersistenceRequired:1b,Tags:["rang"]}' % x)
+              cmd('summon minecraft:husk 89 200 308 {NoAI:1b,PersistenceRequired:1b,Tags:["cible"],Attributes:[{Name:"generic.max_health",Base:900}],Health:900f}')
+              cmd('summon lemopemodv2:fennec_eclaireur 87 200 293' + nbt)
+              cmd('summon lemopemodv2:char_pirate 90 200 293 {Selle:1b,PersistenceRequired:1b,Passengers:[{id:"lemopemodv2:fennec_pirate",PersistenceRequired:1b}]}')
+              pire = 24.0
+              for k in range(20):
+                  time.sleep(2)
+                  s.sendall(pkt(2, 2, 'execute if entity @e[tag=rang]')); r = lire(s)
+                  vies = []
+                  for x in range(86, 93):
+                      s.sendall(pkt(2, 2, 'data get entity @e[tag=rang,x=%d,y=200,z=303,dx=0,dy=1,dz=0,limit=1] Health' % x)); v = lire(s)
+                      vies.append(float(v.split(': ')[-1].rstrip('f')) if 'entity data' in v else -1)
+                  pire = min([pire] + vies)
+                  print('FENNECS rangee', r, vies, flush=True)
+              cible = data('@e[tag=cible,limit=1] Health')
+              resultat['la cible est touchee'] = 'entity data' in cible and '900.0f' not in cible
+              resultat['aucun fennec blesse par les siens'] = pire == 24.0
               for q, ok in resultat.items():
                   print('FENNECS', q, 'OK' if ok else 'ECHEC', flush=True)
           if os.environ.get('SEULEMENT') == 'fennecs':
