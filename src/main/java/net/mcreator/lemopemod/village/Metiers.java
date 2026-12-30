@@ -76,6 +76,8 @@ public final class Metiers {
 		public final Laboratoire laboratoire = new Laboratoire();
 		/** Le Fumoir et halle de guerre. */
 		public final Fumoir fumoir = new Fumoir();
+		/** La Filature des Arachnes. */
+		public final Filature filature = new Filature();
 		/** La taverne et la maison de guilde. */
 		public final Aventures aventures = new Aventures();
 		/** Les gobelins qui viennent piller la cite. */
@@ -109,6 +111,7 @@ public final class Metiers {
 			bibliotheque.ecrire(t);
 			laboratoire.ecrire(t);
 			fumoir.ecrire(t);
+			filature.ecrire(t);
 			aventures.ecrire(t);
 			raids.ecrire(t);
 		}
@@ -143,6 +146,7 @@ public final class Metiers {
 			bibliotheque.lire(t);
 			laboratoire.lire(t);
 			fumoir.lire(t);
+			filature.lire(t);
 			aventures.lire(t);
 			raids.lire(t);
 		}

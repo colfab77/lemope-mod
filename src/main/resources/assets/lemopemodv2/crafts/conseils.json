@@ -1,6 +1,8 @@
 {
  "_aide": "Textes du guide des crafts : où trouver ce qui ne se fabrique pas (obtenir), usages sans craft (utiliser), objets techniques hors de la liste (caches). Une clé peut contenir plusieurs objets séparés par des espaces, avec une étoile. Vérifier avec python3 outils/verifier_conseils.py.",
  "obtenir": {
+  "tenture_veuve tenture_argiope": "Seule l'Arachne de la Filature de ta cité en tisse : passe-lui commande.",
+  "tenture_fantome": "Seule l'Arachne de la Filature de ta cité en tisse, au niveau 2 de sa filature.",
   "bombe_rat cartouche_rat": "Seul le Rat de l'Atelier-terrier de ta cité en fabrique : passe-lui commande.",
   "mousquet_rat": "Seul le Rat de l'Atelier-terrier de ta cité en fabrique, au niveau 2 de son atelier.",
   "baton_architecte": "Seulement en mode créatif, dans l'onglet Aventure.",

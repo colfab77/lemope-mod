@@ -11,6 +11,7 @@ public enum Metier {
 	BIBLIOTHECAIRE("Bibliothèque", Batiment.BIBLIOTHEQUE, null, Caractere.REVEUR, Caractere.SOLITAIRE), //
 	ALCHIMISTE("Alchimie", Batiment.LABORATOIRE, null, Caractere.REVEUR, Caractere.GOURMAND), //
 	FUMEUR("Fumage", Batiment.FUMOIR, null, Caractere.GOURMAND, Caractere.BAVARD), //
+	TISSEUSE("Tissage", Batiment.FILATURE, null, Caractere.SOLITAIRE, Caractere.COUCHE_TARD), //
 	FERMIER("Fermier", Batiment.FERMIER, Apparence.FERMIER, Caractere.LEVE_TOT, Caractere.GOURMAND), //
 	BUCHERON("Bûcheron", Batiment.BUCHERON, null, Caractere.CURIEUX, Caractere.REVEUR), //
 	BUILDER("Builder", Batiment.BUILDER, Apparence.BATISSEUR, Caractere.BATISSEUR, Caractere.BATISSEUR), //
@@ -65,7 +66,7 @@ public enum Metier {
 
 	/** Le seul peuple qui sache faire ce metier, ou null si tout le monde peut. */
 	String peuple() {
-		return this == VEILLEUR ? "veilleur" : this == CARAVANIER ? "fennec" : this == RECUPERATEUR ? "rat" : this == COURSIER ? "lievre" : this == BIBLIOTHECAIRE ? "encrier" : this == ALCHIMISTE ? "tortue_verte" : this == FUMEUR ? "porcin" : null;
+		return this == VEILLEUR ? "veilleur" : this == CARAVANIER ? "fennec" : this == RECUPERATEUR ? "rat" : this == COURSIER ? "lievre" : this == BIBLIOTHECAIRE ? "encrier" : this == ALCHIMISTE ? "tortue_verte" : this == FUMEUR ? "porcin" : this == TISSEUSE ? "arachne" : null;
 	}
 
 	boolean peut(String peuple) {
@@ -114,6 +115,8 @@ public enum Metier {
 				return new TravailEncrier(e, h, c, ch);
 			case ALCHIMISTE :
 				return new TravailAlchimiste(e, h, c, ch);
+			case TISSEUSE :
+				return new TravailTisseuse(e, h, c, ch);
 			case FUMEUR :
 				return new TravailFumeur(e, h, c, ch);
 			case FERMIER :
