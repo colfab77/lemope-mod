@@ -169,7 +169,7 @@ public final class EssaiFilature {
 		for (int i = 4; i < 6; i++)
 			cite(240 + i * 21, (w, c) -> c.prochain = 0);
 		cite(375, (w, c) -> {
-			for (Habitant h : c.habitants) // un autre que le Porcin garde la tour
+			for (Habitant h : c.habitants) // un autre que l'Arachne garde la tour
 				if (h.poste == trouver(c, Batiment.ENTREPOT).id)
 					EssaiVisuel.log("magasinier : " + h.nom);
 			for (Habitant h : c.habitants)
@@ -200,6 +200,10 @@ public final class EssaiFilature {
 		mur(457, Route.Revetement.REMPART, -44, 46, 46, 46);
 		mur(463, Route.Revetement.REMPART, 46, 46, 46, -44);
 		cmds(470, "execute as @a run guilde batir");
+		cite(475, (w, c) -> {
+			for (int i = 0; i < 400; i++)
+				c.registre.finirMurs(w, c);
+		});
 		vue(480, v -> v.closeScreen());
 		cmds(482, "gamemode spectator @a", "tp @a 22 69 11 45 22");
 		photo(520, "f04_filature");
