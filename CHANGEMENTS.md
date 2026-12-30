@@ -3089,3 +3089,8 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Fenêtre « Défense »** dans la vue du dessus : état, force de la bande, défenseurs, portes, dernier combat, et un **exercice d'attaque** sans aucune perte.
 - Victoire : une prime au trésor et des habitants plus heureux. Défaite : ils sont tristes quelque temps.
 - Code : `village/Raids.java`, `Combat.java`, `Murs.java`, `client/VueScreen.java` ; essai : `sorts=raids`.
+
+## Bâton d'architecte : la roue rapide (30 décembre)
+- **Alt gauche maintenu** : une roue s'ouvre sans quitter le jeu. On pointe, on relâche. Les 9 outils au milieu, les opérations sur la sélection autour.
+- Molette dans la roue : où les blocs se posent. Clic droit : le menu complet. Une pression brève : retour à l'outil d'avant.
+- La touche se change dans les options, même pour un bouton de souris. Code : `batisseur/client/RoueArchitecte.java`.

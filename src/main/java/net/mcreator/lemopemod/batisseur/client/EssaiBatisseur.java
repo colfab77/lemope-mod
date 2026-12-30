@@ -75,6 +75,17 @@ public final class EssaiBatisseur {
 		a(10, () -> KeyBinding.setKeyBindState(Minecraft.getInstance().gameSettings.keyBindUseItem.getKey(), false));
 	}
 
+	private static void roue(int i, String photo) {
+		RoueArchitecte[] r = new RoueArchitecte[1];
+		a(2, () -> Minecraft.getInstance().displayGuiScreen(r[0] = new RoueArchitecte()));
+		a(5, () -> RoueArchitecte.souris = r[0].place(i));
+		photo(photo);
+		a(10, () -> {
+			r[0].mouseClicked(RoueArchitecte.souris[0], RoueArchitecte.souris[1], 0);
+			RoueArchitecte.souris = null;
+		});
+	}
+
 	private static int compte(ServerPlayerEntity p, Block b, int x1, int y1, int z1, int x2, int y2, int z2) {
 		int n = 0;
 		for (BlockPos q : BlockPos.getAllInBoxMutable(new BlockPos(x1, y1, z1), new BlockPos(x2, y2, z2)))
@@ -192,6 +203,14 @@ public final class EssaiBatisseur {
 		a(10, () -> Minecraft.getInstance().displayGuiScreen(new ArchitecteScreen()));
 		photo("09_menu");
 		a(5, () -> Minecraft.getInstance().player.closeScreen());
+		// --- la roue rapide : un outil, puis une operation, a la souris
+		roue(Architecte.BOULE, "11_roue_outil");
+		serveur(p -> verdict("la roue change d'outil", Architecte.outil(p.getHeldItemMainhand()) == Architecte.BOULE, ""));
+		demander(2, Batisseur.OUTIL, 0, 0, 0, Architecte.SELECTION);
+		demander(2, Batisseur.GAUCHE, 20, 100, 0, 0);
+		demander(5, Batisseur.DROIT, 22, 102, 2, 0);
+		roue(Architecte.OUTILS.length + Architecte.REMPLIR, "12_roue_remplir");
+		serveur(p -> verdict("la roue remplit la selection", compte(p, Blocks.AIR, 20, 100, 0, 22, 102, 2) == 0, ""));
 		cmds(10, "clear @a", "give @a lemopemodv2:baguette_batisseur_bois", "give @a lemopemodv2:baguette_batisseur_cuivre", "give @a lemopemodv2:baguette_batisseur_givrelithe",
 				"give @a lemopemodv2:baguette_batisseur_oricron", "give @a lemopemodv2:baton_architecte");
 		photo("10_icones");
