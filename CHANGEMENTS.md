@@ -3089,3 +3089,11 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Fenêtre « Défense »** dans la vue du dessus : état, force de la bande, défenseurs, portes, dernier combat, et un **exercice d'attaque** sans aucune perte.
 - Victoire : une prime au trésor et des habitants plus heureux. Défaite : ils sont tristes quelque temps.
 - Code : `village/Raids.java`, `Combat.java`, `Murs.java`, `client/VueScreen.java` ; essai : `sorts=raids`.
+
+## Fennecs : chasse sans pertes (30 décembre)
+- **Chef** : son glaive ne met plus le feu aux bêtes à capturer. Aucun fennec n'achève une bête quand un trappeur est à 32 blocs.
+- **Tirs** : flèches, bolas, harpons et jarres de braises du clan traversent les fennecs et leurs montures. La jarre des pirates
+  brûle toujours sa cible, mais ne laisse plus de feu au sol.
+- **Lézard de guerre sauvage** (et crapaud-tonnerre, libellule) : le trappeur le garde sous son filet même au corps à corps et chaque
+  coup l'affaiblit d'au moins un huitième de sa vie. Les fennecs reçoivent un tiers des dégâts des bêtes qu'ils chassent. Ces montures vont
+  toujours chez le marchand. Les fennecs n'y touchent pas si des lézards ou des grenouilles sont à 24 blocs.
