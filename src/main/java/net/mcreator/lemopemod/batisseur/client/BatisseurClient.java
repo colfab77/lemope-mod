@@ -51,6 +51,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 @Mod.EventBusSubscriber(modid = "lemopemodv2", value = Dist.CLIENT)
 public final class BatisseurClient {
 	private static final double PORTEE = 120;
+	static KeyBinding roue;
 	private static KeyBinding annuler;
 	/** Ce que la baguette va poser. */
 	private static List<BlockPos> prevu = Collections.emptyList();
@@ -67,6 +68,8 @@ public final class BatisseurClient {
 		public static void client(FMLClientSetupEvent event) {
 			annuler = new KeyBinding("key.lemopemodv2.batisseur_annuler", GLFW.GLFW_KEY_N, "key.categories.lemope");
 			ClientRegistry.registerKeyBinding(annuler);
+			roue = new KeyBinding("key.lemopemodv2.batisseur_roue", GLFW.GLFW_KEY_LEFT_ALT, "key.categories.lemope");
+			ClientRegistry.registerKeyBinding(roue);
 		}
 	}
 
@@ -137,6 +140,11 @@ public final class BatisseurClient {
 		boolean presse = false;
 		while (annuler.isPressed())
 			presse = true;
+		boolean ouvrir = false;
+		while (roue.isPressed())
+			ouvrir = true;
+		if (ouvrir && mc.currentScreen == null && architecte(mc.player))
+			mc.displayGuiScreen(new RoueArchitecte());
 		prevu = Collections.emptyList();
 		vise = null;
 		if (mc.player == null || mc.world == null)
@@ -246,7 +254,7 @@ public final class BatisseurClient {
 		Minecraft mc = Minecraft.getInstance();
 		ItemStack s = tenu();
 		boolean baton = architecte(mc.player);
-		if (mc.world == null || mc.gameSettings.hideGUI || !baton && !(s.getItem() instanceof Baguette))
+		if (mc.world == null || mc.gameSettings.hideGUI || mc.currentScreen instanceof RoueArchitecte || !baton && !(s.getItem() instanceof Baguette))
 			return;
 		MatrixStack ms = e.getMatrixStack();
 		if (!HudPlace.debut(ms, HudPlace.OUTIL, e.getWindow().getScaledWidth(), e.getWindow().getScaledHeight()))

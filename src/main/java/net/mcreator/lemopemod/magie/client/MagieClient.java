@@ -262,10 +262,11 @@ public final class MagieClient {
 
 	@SubscribeEvent
 	public static void onEcran(RenderGameOverlayEvent.Pre e) {
-		// une roue de sorts est ouverte : la vie, la barre d'objets et le reste s'effacent pour qu'on puisse la lire
+		// une roue est ouverte : la vie, la barre d'objets et le reste s'effacent pour qu'on puisse la lire
 		net.minecraft.client.gui.screen.Screen ouvert = Minecraft.getInstance().currentScreen;
 		if (e.getType() == RenderGameOverlayEvent.ElementType.ALL
-				&& (ouvert instanceof RoueMagieScreen || ouvert instanceof net.mcreator.lemopemod.sort.client.RoueSortsScreen)) {
+				&& (ouvert instanceof RoueMagieScreen || ouvert instanceof net.mcreator.lemopemod.sort.client.RoueSortsScreen
+						|| ouvert instanceof net.mcreator.lemopemod.batisseur.client.RoueArchitecte)) {
 			e.setCanceled(true);
 			return;
 		}
