@@ -3101,3 +3101,18 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Pingouins** : plus d'œufs de pingouin ni de pierre moussue en cadeau.
 - **Serpents** : la touche V est expliquée en montant (pont de glace, etc.).
 - **Piquants** : trois quêtes d'histoire de plus ; un enfant du chef se choisit à 20 d'amitié au lieu de 25.
+
+## Bâton d'architecte : la roue rapide (30 décembre)
+- **Alt gauche maintenu** : une roue s'ouvre sans quitter le jeu. On pointe, on relâche. Les 9 outils au milieu, les opérations sur la sélection autour.
+- Molette dans la roue : où les blocs se posent. Clic droit : le menu complet. Une pression brève : retour à l'outil d'avant.
+- La touche se change dans les options, même pour un bouton de souris. Code : `batisseur/client/RoueArchitecte.java`.
+
+## Images d'objet des insectes (30 décembre)
+
+- **Bourdon, papillon, ver à soie et luciole** ont chacun leur image d'objet, au lieu de celle de l'abeille. La femelle se reconnaît : couronne pour la
+  reine bourdon, petits œufs à côté pour les autres.
+
+## Établi relié : on voit et on prend dans ses coffres (30 décembre)
+- À droite de la grille, **tout le contenu des coffres reliés**, avec recherche et molette. Clic : une pile ; clic droit : un seul ; Maj : dans le sac.
+  Un objet tenu à la souris, posé sur la liste, repart dans un coffre qui en a déjà.
+- Bouton **« Que fabriquer ? »** sur les deux établis : le guide des crafts s'ouvre sur ce qui est faisable tout de suite (coffres compris pour l'établi relié).

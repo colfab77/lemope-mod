@@ -36,7 +36,7 @@
     },
     {
       "titre": "Établi relié",
-      "texte": "Il se sert aussi dans les coffres et tiroirs à 8 blocs. Dans le guide des crafts, « Placer » prend les ingrédients là-bas, et la grille se remplit après chaque craft.",
+      "texte": "À droite, tu vois tout ce que contiennent les coffres et tiroirs à 8 blocs : clique pour prendre. « Que fabriquer ? » montre les crafts possibles, « Placer » remplit la grille.",
       "craft": "etabli_relie"
     },
     {

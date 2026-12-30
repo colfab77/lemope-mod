@@ -26,6 +26,7 @@ import java.util.function.Predicate;
 import java.util.Set;
 import java.util.Map;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Comparator;
@@ -167,6 +168,62 @@ public final class Voisins {
 			if (r.la())
 				tous.addAll(r.cases);
 		return tous;
+	}
+
+	/** Le meme objet pour le joueur : la date des aliments ne compte pas. */
+	static boolean pareil(ItemStack a, ItemStack b) {
+		return a.getItem() == b.getItem() && (a.getItem().isFood() || ItemStack.areItemsEqual(a, b) && ItemStack.areItemStackTagsEqual(a, b));
+	}
+
+	/** Tout ce qu'il y a dans ces rangements, une ligne par sorte d'objet, avec le vrai nombre (il peut depasser une pile). */
+	static List<ItemStack> contenu(List<Rangement> l) {
+		Map<Item, List<ItemStack>> sortes = new LinkedHashMap<>();
+		for (Rangement r : l) {
+			if (!r.la())
+				continue;
+			TiroirTE t = r.blocs.get(0) instanceof TiroirTE ? (TiroirTE) r.blocs.get(0) : null;
+			for (IItemHandler h : r.cases)
+				for (int i = 0; i < h.getSlots(); i++) {
+					ItemStack s = h.getStackInSlot(i);
+					if (s.isEmpty())
+						continue;
+					int n = t == null ? s.getCount() : t.nombre[i];
+					ItemStack deja = null;
+					for (ItemStack x : sortes.computeIfAbsent(s.getItem(), k -> new ArrayList<>()))
+						if (pareil(x, s))
+							deja = x;
+					if (deja == null) {
+						deja = s.copy();
+						deja.setCount(n);
+						sortes.get(s.getItem()).add(deja);
+					} else
+						deja.grow(n);
+				}
+		}
+		List<ItemStack> tout = new ArrayList<>();
+		sortes.values().forEach(tout::addAll);
+		tout.sort(Comparator.comparing(s -> String.valueOf(s.getItem().getRegistryName())));
+		return tout;
+	}
+
+	/** Prend jusqu'a n de ces objets, en une seule pile. */
+	static ItemStack prendre(List<Rangement> l, ItemStack modele, int n) {
+		ItemStack pile = ItemStack.EMPTY;
+		for (IItemHandler h : inventaires(l))
+			for (int i = 0; i < h.getSlots(); i++) {
+				int reste = Math.min(n, modele.getMaxStackSize()) - pile.getCount();
+				if (reste <= 0)
+					return pile;
+				ItemStack s = h.getStackInSlot(i);
+				if (s.isEmpty() || !pareil(s, modele) || !pile.isEmpty() && !ItemHandlerHelper.canItemStacksStack(pile, s))
+					continue;
+				ItemStack x = h.extractItem(i, reste, false);
+				if (pile.isEmpty())
+					pile = x;
+				else
+					pile.grow(x.getCount());
+			}
+		return pile;
 	}
 
 	/** Ou prendre un objet de plus : {inventaire, case}, ou null. « pris » compte ce qui est deja reserve ; rien ne bouge encore. */

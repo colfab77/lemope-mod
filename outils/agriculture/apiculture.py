@@ -48,6 +48,149 @@ def details(reine):
     return t
 
 
+# --- les autres familles : chacune a sa silhouette. La femelle est plus grosse (couronne pour le bourdon, oeufs pour les autres) ---
+NOIR = (34, 26, 20)
+OEUF = ramp('#fff6d8', ecart=0.1)
+GRIS = ramp('#e8e8e8', ecart=0.12)
+
+
+def oeufs(t):
+    """Deux oeufs cernes de sombre, en bas a droite."""
+    O = ramp('#8a7448')[0]
+    for y in range(12, 16):
+        for x in range(10, 16):
+            t.put(x, y, O)
+    for x in (11, 14):
+        for dx, dy, n in ((0, 0, 4), (0, 1, 3)) + (((1, 0, 3), (1, 1, 1)) if x == 11 else ()):
+            t.put(x + dx, 13 + dy, OEUF[n])
+    for (x, y) in ((10, 12), (13, 12), (15, 12), (10, 15), (15, 15)):
+        t.efface(x, y)
+
+
+def bourdon(reine):
+    """Tout rond et velu, bandes jaunes, bout blanc, petites ailes."""
+    c, d = Toile(), Toile()
+    r = 5 if reine else 4
+    c.forme(ellipse(8, 9, r, r), GRIS)
+    c.forme(ellipse(8, 9 - r, 2, 1.6), GRIS)
+    J, B = ramp('#ffc81e'), ramp('#f6f2e4', ecart=0.1)
+    for (x, y) in ellipse(8, 9, r, r):
+        if y in (7, 10 if not reine else 11):
+            d.put(x, y, J[3 if x < 8 else 2])
+        elif y >= 9 + r - 1:
+            d.put(x, y, B[3 if x < 8 else 1])
+    aile = ramp('#d8ecff', ecart=0.1)
+    for s in (-1, 1):
+        for (x, y) in ellipse(8 + s * (r + 0.5), 6, 2, 1.4):
+            d.put(x, y, aile[3])
+    d.put(7, 9 - r, B[4])
+    d.put(9, 9 - r, B[4])
+    if reine:
+        ascii(d, ["o.o.o", "ooooo"], {'o': (242, 196, 64)}, dx=6, dy=0)
+    else:
+        d.put(6, 2, NOIR)
+        d.put(10, 2, NOIR)
+    return fini(c, 0.5), d
+
+
+def papillon(femelle):
+    """Quatre ailes ouvertes. Femelle : ailes larges et ocelles. Male : ailes fines a longues queues."""
+    c, d = Toile(), Toile()
+    haut = ["ww....", "wwww..", "wwwwww", "wwwwww", ".wwwww", "..wwww"] if femelle else ["w.....", "www...", "wwwww.", ".wwwww", "..wwww"]
+    bas = [".wwwww", "wwwwww", "wwwwww", ".wwww."] if femelle else ["..wwww", ".wwww.", ".www..", ".ww...", ".w...."]
+    y0 = 2 if femelle else 3
+    lignes = haut + bas
+    for y, l in enumerate(lignes):
+        for x, k in enumerate(l):
+            if k == 'w':
+                bord = x == 0 or l[x - 1] == '.' or y in (0, len(lignes) - 1)
+                n = 1 if bord else 4 if y < 3 else 3 if y < len(haut) else 2
+                c.put(1 + x, y0 + y, GRIS[n])
+                c.put(15 - x, y0 + y, GRIS[n])
+    for s in (-1, 1):
+        if femelle:  # ocelles
+            d.put(8 + s * 4, 5, NOIR)
+            d.put(8 + s * 4, 4, OEUF[4])
+            d.put(8 + s * 4, 9, ramp('#5ad0ff')[3])
+        else:
+            d.put(8 + s * 4, 5, OEUF[4])
+            d.put(8 + s * 3, 9, ramp('#ffd34a')[3])
+        d.put(8 + s, 2, NOIR)
+        d.put(8 + s * 2, 1, NOIR)
+    B = ramp('#5a4030')
+    for y in range(3, 12 if femelle else 11):
+        d.put(8, y, B[3 if y < 5 else 2 if y % 2 else 1])
+    if femelle:
+        oeufs(d)
+    return fini(c, 0.5), d
+
+
+def ver(femelle):
+    """Un ver annele au dos rond, sur une feuille de murier."""
+    c, d = Toile(), Toile()
+    dos = ((2, 10), (4, 8), (6, 7), (8, 7), (10, 8), (12, 7)) if femelle else ((3, 10), (5, 9), (7, 8), (9, 9), (11, 9))
+    r = 2 if femelle else 1.5
+    for i, (x, y) in enumerate(dos):
+        c.forme(ellipse(x, y, r, r), GRIS)
+    V = ramp('#4f9a34', ecart=0.22)
+    for (x, y) in ellipse(7, 12, 7, 2.6):
+        if c.get(x, y) is None:
+            d.put(x, y, V[1 if y > 13 else 3 if y == 12 and x % 3 == 0 else 2])
+    for (x, y) in dos[1:-1]:  # anneaux
+        d.put(x, y, ramp('#c8b890')[2])
+        d.put(x, y + 1, ramp('#c8b890')[1])
+    x, y = dos[-1]
+    d.put(x + 1, y - 1, NOIR)
+    d.put(x + 1, y + 1, ramp('#d88a6a')[2])
+    if femelle:
+        oeufs(d)
+    return fini(c, 0.5), d
+
+
+def luciole(femelle):
+    """Un petit scarabee sombre, tete rouge ; l'abdomen (teinte de l'espece) brille."""
+    c, d = Toile(), Toile()
+    r = 3 if femelle else 2.4
+    c.forme(ellipse(8, 11, r, 3), GRIS)
+    for (x, y) in ellipse(8, 11, r + 2, 5):  # lueur en pointilles
+        if (x + y) % 2 == 0 and c.get(x, y) is None and y > 9:
+            c.put(x, y, GRIS[4])
+    E = ramp('#4a3a34')
+    for (x, y) in ellipse(8, 7, r + 0.6, 3.4):
+        d.put(x, y, E[1 if x == 8 else 3 if x < 8 else 2])
+    for (x, y) in ellipse(8, 3, 2, 1.2):
+        d.put(x, y, ramp('#d8503a')[3 if x < 8 else 2])
+    for s in (-1, 1):
+        d.put(8 + s, 1, NOIR)
+        d.put(8 + s * 2, 0, NOIR)
+        for y in (6, 8):
+            d.put(8 + s * (5 if femelle else 4), y, NOIR)
+    if femelle:
+        oeufs(d)
+    return c, d
+
+
+# dans l'ordre de Insecte.Type (0 : l'abeille, le modele de base)
+FAMILLES = (('bourdon', bourdon), ('papillon', papillon), ('ver', ver), ('luciole', luciole))
+
+
+def insectes():
+    for reine, nom in ((True, 'insecte_reine'), (False, 'insecte_male')):
+        corps(reine).image().save(os.path.join(F.TEX_I, nom + '.png'))
+        details(reine).image().save(os.path.join(F.TEX_I, nom + '_details.png'))
+        T = 'lemopemodv2:items/cultures/'
+        autres = []
+        for i, (fam, f) in enumerate(FAMILLES):
+            n = nom + '_' + fam
+            for t, suite in zip(f(reine), ('', '_details')):
+                t.image().save(os.path.join(F.TEX_I, n + suite + '.png'))
+            F.ecrire_json(os.path.join(A, 'models/insecte', n + '.json'),
+                          {'parent': 'item/generated', 'textures': {'layer0': T + n, 'layer1': T + n + '_details'}})
+            autres.append({'predicate': {'lemopemodv2:famille': i + 1}, 'model': 'lemopemodv2:insecte/' + n})
+        F.ecrire_json(os.path.join(A, 'models/item', nom + '.json'), {'parent': 'item/generated', 'textures': {
+            'layer0': T + nom, 'layer1': T + nom + '_details'}, 'overrides': autres})
+
+
 def filet():
     t = Toile()
     M = ramp('#8a6236')
@@ -203,11 +346,7 @@ def tags():
 
 def main():
     os.makedirs(F.TEX_I, exist_ok=True)
-    for reine, nom in ((True, 'insecte_reine'), (False, 'insecte_male')):
-        corps(reine).image().save(os.path.join(F.TEX_I, nom + '.png'))
-        details(reine).image().save(os.path.join(F.TEX_I, nom + '_details.png'))
-        F.ecrire_json(os.path.join(A, 'models/item', nom + '.json'), {'parent': 'item/generated', 'textures': {
-            'layer0': 'lemopemodv2:items/cultures/' + nom, 'layer1': 'lemopemodv2:items/cultures/' + nom + '_details'}})
+    insectes()
     for nom, f in OBJETS.items():
         f().image().save(os.path.join(F.TEX_I, nom + '.png'))
         F.modele_objet(nom, nom)
