@@ -60,7 +60,7 @@ public final class ArmesSanctuaire {
 	private static final String PROIE = "lemope_proie", PROIE_FIN = "lemope_proie_fin";
 	/** Cible : dards plantes, par qui, jusqu'a quand. */
 	private static final String DARDS = "lemope_dards", DARDS_DE = "lemope_dards_de", DARDS_FIN = "lemope_dards_fin";
-	private static final int REPOS_BOND = 120, TRAQUE = 200, DARDS_MAX = 5;
+	private static final int REPOS_BOND = 80, TRAQUE = 200, DARDS_MAX = 5;
 	private static final float COUP_BOND = 14, DOS = 1.5F, PAR_DARD = 5, VOISINS = 0.75F, LACERE = 0.6F, SOIN = 2, HAUTEUR_AMORTIE = 10;
 
 	/** Les griffes sont en train de lacerer les voisins de la cible (evite que la laceration en declenche une autre). */
@@ -293,9 +293,14 @@ public final class ArmesSanctuaire {
 		d.putLong(DARDS_FIN, j.world.getGameTime() + TRAQUE);
 		particules(cible, ParticleTypes.ITEM_SLIME, 3 * n, 0.3, 0.05);
 		son(cible, SoundEvents.ENTITY_BEE_STING, 0.8F, 0.8F + 0.15F * n);
-		boolean lance = j.getHeldItemMainhand().getItem() instanceof Lance;
+		// la lance n'a pas besoin d'un geste de plus : son cinquieme dard fait tout eclater
+		if (n == DARDS_MAX && j.getHeldItemMainhand().getItem() instanceof Lance) {
+			eclater(j, cible);
+			j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Cinq dards : tout éclate !"), true);
+			return;
+		}
 		j.sendStatusMessage(new StringTextComponent(n < DARDS_MAX ? TextFormatting.GREEN + "Dards plantés : " + n
-				: TextFormatting.YELLOW + (lance ? "5 dards : accroupi + clic droit !" : "5 dards : clic droit !")), true);
+				: TextFormatting.YELLOW + "5 dards : clic droit !"), true);
 	}
 
 	private static ActionResult<ItemStack> toutEclater(World w, PlayerEntity j, Hand main, double portee) {
@@ -323,6 +328,26 @@ public final class ArmesSanctuaire {
 		return x.getType().getRegistryName() != null && x.getType().getRegistryName().getPath().contains("tortue") || !Ctx.ennemi(j, x);
 	}
 
+	/** L'ennemi le plus proche du centre du regard, a 32 blocs au plus et sans mur devant : le dard de la lance le suivra. */
+	@Nullable
+	public static LivingEntity viser(PlayerEntity j) {
+		Vector3d oeil = j.getEyePosition(1), dir = j.getLookVec();
+		LivingEntity mieux = null;
+		double note = 0.94; // un cone d'une vingtaine de degres
+		for (LivingEntity x : j.world.getEntitiesWithinAABB(LivingEntity.class, j.getBoundingBox().grow(32), x -> ennemi(j, x))) {
+			double n = x.getPositionVec().add(0, x.getHeight() / 2, 0).subtract(oeil).normalize().dotProduct(dir);
+			if (n > note && j.canEntityBeSeen(x)) {
+				note = n;
+				mieux = x;
+			}
+		}
+		return mieux;
+	}
+
+	public static boolean tientLaLance(PlayerEntity j) {
+		return j.getHeldItemMainhand().getItem() instanceof Lance;
+	}
+
 	// ================================================================== la lance-dard de Beezdardar
 	static class Lance extends SwordItem {
 		private static final int REPOS_TIR = 14;
@@ -339,6 +364,7 @@ public final class ArmesSanctuaire {
 			ItemStack pile = j.getHeldItem(main);
 			if (!w.isRemote) {
 				DardEntity d = new DardEntity(w, j, pile);
+				d.guider(viser(j));
 				d.func_234612_a_(j, j.rotationPitch, j.rotationYaw, 0F, 3F, 0.3F);
 				w.addEntity(d);
 				j.getCooldownTracker().setCooldown(this, REPOS_TIR);
@@ -352,8 +378,8 @@ public final class ArmesSanctuaire {
 		@Override
 		@OnlyIn(Dist.CLIENT)
 		public void addInformation(ItemStack pile, @Nullable World world, List<ITextComponent> lignes, ITooltipFlag drapeau) {
-			lignes.add(new StringTextComponent(TextFormatting.GREEN + "Clic droit : tire un dard qui reste planté (5 au plus)."));
-			lignes.add(new StringTextComponent(TextFormatting.GOLD + "Accroupi + clic droit : tous les dards éclatent."));
+			lignes.add(new StringTextComponent(TextFormatting.GREEN + "Clic droit : tire un dard qui poursuit l'ennemi visé (il brille)."));
+			lignes.add(new StringTextComponent(TextFormatting.GOLD + "Au cinquième dard planté, tous éclatent. Plus tôt : accroupi."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "Ses dards s'ajoutent à ceux de l'Aiguillon."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "À 5 dards, la cible est paralysée 2 secondes."));
 		}

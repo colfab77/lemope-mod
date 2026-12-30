@@ -5,6 +5,7 @@ import net.minecraft.world.IWorldReader;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundEvent;
@@ -28,6 +29,8 @@ import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.server.ServerWorld;
 
 import net.mcreator.lemopemod.rat.RatTribuEntity;
+import net.mcreator.lemopemod.nord.Conduite;
+import net.mcreator.lemopemod.dragon.DragonTouches;
 
 import javax.annotation.Nullable;
 
@@ -36,6 +39,7 @@ import java.util.EnumSet;
 /**
  * Le colibri geant du Jardin des Geants : paisible, il va de fleur en fleur en vol sur place. Une seule friandise (fleur, sucre ou
  * miel) l'apprivoise : il ne disparait plus, suit son maitre en volant et laisse une plume une fois sur trois quand on le regale.
+ * Main vide, son maitre monte dessus : Espace et Ctrl pour monter et descendre, et il tient en l'air sur place, comme un vrai colibri.
  */
 public class Colibri extends RatTribuEntity {
 	public Colibri(EntityType<? extends MonsterEntity> type, World world) {
@@ -103,9 +107,60 @@ public class Colibri extends RatTribuEntity {
 		return !this.isNoDespawnRequired() && distance > 100 * 100;
 	}
 
+	// ------------------------------------------------------------------ monture
+	@Override
+	protected boolean peutEtreMonte() {
+		return true;
+	}
+
+	@Nullable
+	@Override
+	public Entity getControllingPassenger() {
+		return this.getPassengers().isEmpty() ? null : this.getPassengers().get(0);
+	}
+
+	@Override
+	public boolean canBeSteered() {
+		Entity e = getControllingPassenger();
+		return e instanceof PlayerEntity && isOwner((PlayerEntity) e);
+	}
+
+	@Override
+	public double getMountedYOffset() {
+		return 1.72 - Conduite.ASSISE;
+	}
+
+	@Override
+	public void updatePassenger(Entity passager) {
+		if (this.isPassenger(passager))
+			Conduite.asseoir(this, this.renderYawOffset, passager, 0.2);
+	}
+
+	/** Vif et precis : moins rapide qu'une libellule, mais il s'arrete net et recule aussi bien qu'il avance. */
+	private void piloter(LivingEntity c) {
+		Conduite.tourner(this, c);
+		this.fallDistance = 0;
+		if (!this.canPassengerSteer()) {
+			this.setMotion(Vector3d.ZERO);
+			return;
+		}
+		boolean monter = this.world.isRemote && DragonTouches.monter(), descendre = this.world.isRemote && DragonTouches.descendre();
+		double v = 0.75, avant = c.moveForward, cote = c.moveStrafing;
+		double vy = monter ? 0.5 : descendre ? -0.5 : avant > 0 ? c.getLookVec().y * v * avant : 0;
+		float yaw = this.rotationYaw * ((float) Math.PI / 180F);
+		double fx = -MathHelper.sin(yaw), fz = MathHelper.cos(yaw);
+		Vector3d m = this.getMotion();
+		this.setMotion(m.x * 0.6 + (fx * avant + fz * cote) * v * 0.4, m.y * 0.6 + vy * 0.4, m.z * 0.6 + (fz * avant - fx * cote) * v * 0.4);
+		this.move(net.minecraft.entity.MoverType.SELF, this.getMotion());
+	}
+
 	/** Vol amorti : pas de pesanteur, pas de frottement au sol. */
 	@Override
 	public void travel(Vector3d mouvement) {
+		if (this.isAlive() && this.isBeingRidden() && this.canBeSteered()) {
+			piloter((LivingEntity) getControllingPassenger());
+			return;
+		}
 		if (!this.isServerWorld())
 			return;
 		this.move(net.minecraft.entity.MoverType.SELF, this.getMotion());
@@ -138,7 +193,7 @@ public class Colibri extends RatTribuEntity {
 
 		@Override
 		public boolean shouldExecute() {
-			if (!sauvage() && getMode() == 2)
+			if (isBeingRidden() || !sauvage() && getMode() == 2)
 				return false; // « reste ici »
 			PlayerEntity m = aSuivre();
 			if (m != null && getDistance(m) > 9)
@@ -202,6 +257,8 @@ public class Colibri extends RatTribuEntity {
 
 		@Override
 		public void tick() {
+			if (this.c.isBeingRidden())
+				this.action = MovementController.Action.WAIT;
 			if (this.action != MovementController.Action.MOVE_TO)
 				return;
 			Vector3d v = new Vector3d(this.posX - this.c.getPosX(), this.posY - this.c.getPosY(), this.posZ - this.c.getPosZ());
@@ -228,6 +285,8 @@ public class Colibri extends RatTribuEntity {
 		ItemStack s = joueur.getHeldItem(main);
 		if (main != Hand.MAIN_HAND || !this.isAlive())
 			return ActionResultType.PASS;
+		if (!friandise(s) && isOwner(joueur))
+			return super.func_230254_b_(joueur, main); // il monte dessus
 		if (this.world instanceof ServerWorld) {
 			String texte;
 			if (!friandise(s))
@@ -247,7 +306,7 @@ public class Colibri extends RatTribuEntity {
 				((ServerWorld) this.world).spawnParticle(ParticleTypes.HEART, this.getPosX(), this.getPosYHeight(0.8), this.getPosZ(), 8, 0.6, 0.4, 0.6, 0.02);
 				this.world.setEntityState(this, ANIM_CRI);
 				this.playSound(SoundEvents.ENTITY_PARROT_AMBIENT, 1F, 1.9F);
-				texte = nouveau ? TextFormatting.GREEN + "Colibri géant apprivoisé ! " + TextFormatting.WHITE + "Il te suit et te laisse une plume."
+				texte = nouveau ? TextFormatting.GREEN + "Colibri géant apprivoisé ! " + TextFormatting.WHITE + "Main vide, clic droit : tu montes. Espace et Ctrl : monter, descendre."
 						: plume ? TextFormatting.GREEN + "Ton colibri géant te laisse une plume !"
 								: TextFormatting.YELLOW + "Il se régale… encore une friandise et tu auras peut-être une plume.";
 			}

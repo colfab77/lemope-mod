@@ -2,16 +2,13 @@ package net.mcreator.lemopemod.procedures;
 
 import net.minecraft.world.World;
 import net.minecraft.world.IWorld;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 
 import net.mcreator.lemopemod.entity.PinguinEntity;
-import net.mcreator.lemopemod.block.OeufpinguinBlock;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import java.util.Random;
@@ -71,13 +68,6 @@ public class PinguinQuandLeJoueurFaitUnClicDroitSurLentiteProcedure {
 			}
 			if (entity instanceof PinguinEntity.CustomEntity) {
 				((PinguinEntity.CustomEntity) entity).animationprocedure = "mange";
-			}
-			if (MathHelper.nextInt(java.util.concurrent.ThreadLocalRandom.current(), 1, 5) == 1) {
-				if (world instanceof World && !world.isRemote()) {
-					ItemEntity entityToSpawn = new ItemEntity((World) world, x, y, z, new ItemStack(OeufpinguinBlock.block));
-					entityToSpawn.setPickupDelay((int) 10);
-					world.addEntity(entityToSpawn);
-				}
 			}
 		}
 	}

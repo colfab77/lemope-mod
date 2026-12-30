@@ -164,8 +164,14 @@ public final class EssaiPratique {
 		photo("06_mouton");
 		vue(10, PointOfView.THIRD_PERSON_BACK);
 		photo("07_mouton_dos");
+		bouton(5, g.keyBindSneak, false);
+		bouton(25, g.keyBindForward, true);
+		photo("07b_mouton_marche");
+		bouton(10, g.keyBindForward, false);
+		serveur(5, p -> verdict("il reste mouton en marchant", TenueLaine.mouton(p) && !vise(p) && p.getHeight() < 1.4F, p.getHeight()));
+		bouton(5, g.keyBindSneak, true);
 		bouton(60, g.keyBindSneak, false);
-		serveur(5, p -> verdict("il le revoit apres", !TenueLaine.mouton(p) && vise(p), ""));
+		serveur(5, p -> verdict("il le revoit apres", !TenueLaine.mouton(p) && vise(p) && p.getHeight() > 1.7F, p.getHeight()));
 		cmds(10, "kill @e[type=minecraft:zombie]", "time set 6000", "effect clear @a", "give @a lemopemodv2:tenue_laine_chestplate", "give @a lemopemodv2:tenue_laine_leggings",
 				"give @a lemopemodv2:tenue_laine_boots");
 		photo("08_icones");

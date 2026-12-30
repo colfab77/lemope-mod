@@ -3,6 +3,7 @@ package net.mcreator.lemopemod.tortue;
 import net.minecraftforge.fml.network.NetworkHooks;
 
 import net.minecraft.world.World;
+import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.EntityRayTraceResult;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundEvent;
@@ -33,6 +34,25 @@ public class DardEntity extends AbstractArrowEntity {
 		this.lance = lance.copy();
 	}
 
+	/** L'ennemi qu'il poursuit (cote serveur). */
+	private LivingEntity cible;
+
+	void guider(LivingEntity cible) {
+		this.cible = cible;
+	}
+
+	/** Il tourne vers sa cible, sans perdre de vitesse : une esquive au dernier moment reste possible. */
+	private void suivre() {
+		if (this.inGround || this.cible == null || !this.cible.isAlive() || this.ticksExisted > 60)
+			return;
+		Vector3d v = this.getMotion(), vers = this.cible.getPositionVec().add(0, this.cible.getHeight() * 0.55, 0).subtract(this.getPositionVec());
+		double vitesse = v.length();
+		if (vitesse < 0.3 || vers.lengthSquared() < 0.5)
+			return;
+		this.setMotion(v.normalize().scale(0.65).add(vers.normalize().scale(0.35)).normalize().scale(Math.max(vitesse, 1.6)));
+		this.isAirBorne = true;
+	}
+
 	/** Il passe a cote des tortues et des betes amies. */
 	@Override
 	protected boolean func_230298_a_(Entity x) {
@@ -58,6 +78,8 @@ public class DardEntity extends AbstractArrowEntity {
 
 	@Override
 	public void tick() {
+		if (!this.world.isRemote)
+			suivre();
 		super.tick();
 		if (!this.world.isRemote && this.inGround && this.timeInGround > 60)
 			this.remove();
