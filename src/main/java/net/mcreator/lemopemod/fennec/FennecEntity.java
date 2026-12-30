@@ -33,6 +33,8 @@ import net.minecraft.block.BlockState;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.particles.BlockParticleData;
 
+import net.mcreator.lemopemod.lezard.MontureLezard;
+import net.mcreator.lemopemod.lezard.HommeLezard;
 import net.mcreator.lemopemod.rat.MontureTribu;
 import java.util.EnumSet;
 
@@ -215,6 +217,10 @@ public abstract class FennecEntity extends RatTribuEntity {
 	/** Meme camp : deux fennecs sauvages (les rats ne sont pas de la famille). */
 	@Override
 	public boolean memeCamp(@Nullable Entity e) {
+		// les montures sellees du clan (scorpion du chef, scarabee, gerboise, chars) sont de la famille
+		if (e instanceof MontureTribu && sauvage() && ((MontureTribu) e).sauvage() && ((MontureTribu) e).aSelle()
+				&& e.getClass().getName().startsWith("net.mcreator.lemopemod.fennec."))
+			return true;
 		if (e instanceof RatTribuEntity && !(e instanceof FennecEntity) && sauvage())
 			return false;
 		return super.memeCamp(e);
@@ -362,7 +368,13 @@ public abstract class FennecEntity extends RatTribuEntity {
 		boolean apprivoisee;
 		if (e instanceof MontureTribu) {
 			MontureTribu m = (MontureTribu) e;
-			if (m instanceof DesertBetes.CharAVoile || m.sauvage() && m.aSelle())
+			if (m instanceof DesertBetes.CharAVoile)
+				return false;
+			if (m.sauvage() && m instanceof MontureLezard) {
+				// sellee ou non, une monture des marais se capture si son peuple n'est plus autour (les fennecs commercent avec lui)
+				if (!m.world.getEntitiesWithinAABB(HommeLezard.class, m.getBoundingBox().grow(24, 8, 24), h -> h.isAlive() && h.sauvage()).isEmpty())
+					return false;
+			} else if (m.sauvage() && m.aSelle())
 				return false;
 			apprivoisee = !m.sauvage();
 		} else if (e instanceof RatTribuEntity || e instanceof net.minecraft.entity.monster.IMob) {
@@ -380,9 +392,30 @@ public abstract class FennecEntity extends RatTribuEntity {
 		return !apprivoisee || e.world.getClosestPlayer(e.getPosX(), e.getPosY(), e.getPosZ(), 24, p -> !p.isSpectator()) == null;
 	}
 
+	private static final java.util.Set<String> TOUJOURS_A_VENDRE = new java.util.HashSet<>(java.util.Arrays.asList("lemopemodv2:lezard_collerette",
+			"lemopemodv2:lezard_de_guerre", "lemopemodv2:crapaud_tonnerre", "lemopemodv2:libellule_des_brumes"));
+
+	/** Les lezards et les betes des marais : le clan ne les monte pas, il les vend. */
+	static boolean aVendre(CompoundNBT bete) {
+		return TOUJOURS_A_VENDRE.contains(bete.getString("id"));
+	}
+
+	/** Il laisse tomber cette cible (la bete est pour les trappeurs, ou deja en cage). */
+	protected void oublier(LivingEntity cible) {
+		if (this.ennemi == cible) {
+			this.ennemi = null;
+			this.colere = 0;
+		}
+		if (this.getRevengeTarget() == cible)
+			this.setRevengeTarget(null);
+		if (this.getAttackTarget() == cible)
+			this.setAttackTarget(null);
+	}
+
 	/** Une bete du clan (sellee, sauvage, libre) : n'importe quel fennec peut la prendre au besoin. Les lezards se vendent. */
 	public static boolean beteDuClan(@Nullable Entity e) {
-		if (!(e instanceof MontureTribu) || !e.isAlive() || e instanceof DesertBetes.CharAVoile || e instanceof DesertBetes.LezardCollerette)
+		if (!(e instanceof MontureTribu) || !e.isAlive() || e instanceof DesertBetes.CharAVoile || e instanceof DesertBetes.LezardCollerette
+				|| e instanceof MontureLezard)
 			return false;
 		MontureTribu m = (MontureTribu) e;
 		return m.sauvage() && m.aSelle() && !m.isBeingRidden();

@@ -71,6 +71,8 @@ public class FennecsClasses {
 		if (effet != null)
 			a.addEffect(effet);
 		a.setDamage(degats);
+		if (tireur instanceof FennecEntity && ((FennecEntity) tireur).sauvage())
+			a.getPersistentData().putBoolean(ChasseFennecs.TIR_DU_CLAN, true);
 		a.pickupStatus = AbstractArrowEntity.PickupStatus.DISALLOWED;
 		double dx = cible.getPosX() - tireur.getPosX();
 		double dy = cible.getPosYHeight(0.33) - a.getPosY();
@@ -299,7 +301,8 @@ public class FennecsClasses {
 			if (this.filet > 0)
 				this.filet--;
 			LivingEntity c = this.getAttackTarget();
-			if (c == null || this.filet > 0 || !this.canEntityBeSeen(c) || this.getDistanceSq(c) > 100 || this.getDistanceSq(c) < 4)
+			if (c == null || this.filet > 0 || !this.canEntityBeSeen(c) || this.getDistanceSq(c) > 100
+					|| this.getDistanceSq(c) < 4 && c != this.proie)
 				return;
 			this.filet = 160;
 			this.world.setEntityState(this, ANIM_SORT);
@@ -315,6 +318,7 @@ public class FennecsClasses {
 				// la bete empetree ne peut plus mordre, et le trappeur relance son filet plus vite
 				c.addPotionEffect(new EffectInstance(Effects.WEAKNESS, 80, 3));
 				this.filet = 70;
+				c.extinguish(); // le filet mouille etouffe les braises
 			}
 			sw.spawnParticle(ParticleTypes.ITEM_SNOWBALL, c.getPosX(), c.getPosY() + 1, c.getPosZ(), 20, 0.5, 0.6, 0.5, 0.05);
 			this.world.playSound(null, c.getPosition(), SoundEvents.BLOCK_WOOL_PLACE, SoundCategory.HOSTILE, 1.3F, 0.7F);
@@ -353,11 +357,13 @@ public class FennecsClasses {
 			LivingEntity l = (LivingEntity) cible;
 			this.swingArm(net.minecraft.util.Hand.MAIN_HAND);
 			// des coups qui assomment sans tuer : jamais sous 1 point de vie
+			float avant = l.getHealth();
 			float d = Math.min((float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 2F, l.getHealth() - 1F);
 			if (d > 0) {
 				l.hurtResistantTime = 0;
 				l.attackEntityFrom(DamageSource.causeMobDamage(this), d);
-				l.setHealth(Math.max(1F, l.getHealth()));
+				// il connait leurs points faibles : meme une bete tres solide perd un huitieme de sa vie a chaque coup
+				l.setHealth(Math.max(1F, Math.min(l.getHealth(), avant - l.getMaxHealth() / 8F)));
 			}
 			// prise dans le filet, la bete se rend bien plus tot
 			boolean prise = l.isPotionActive(Effects.SLOWNESS);
@@ -451,6 +457,14 @@ public class FennecsClasses {
 		private void vieDeTrappeur() {
 			if (!sauvage() || estCache())
 				return;
+			// une bete s'en prend au clan : c'est l'affaire du trappeur, il la capture (ou la laisse, si sa cage est deja pleine)
+			LivingEntity vise = this.getAttackTarget();
+			if (vise != null && vise != this.proie && FennecEntity.proie(vise)) {
+				if (this.prise != null)
+					oublier(vise);
+				else
+					this.proie = vise;
+			}
 			if (this.proie != null && (!FennecEntity.proie(this.proie) || this.getDistanceSq(this.proie) > 48 * 48)) {
 				if (this.getAttackTarget() == this.proie)
 					this.setAttackTarget(null);
@@ -491,7 +505,7 @@ public class FennecsClasses {
 		 * yack, mouton...), un autre fennec devient marchand au bout de dix secondes. Seul au desert, il garde sa prise en cage.
 		 */
 		private void sansMarchand() {
-			if (this.priseMonture && !"lemopemodv2:lezard_collerette".equals(this.prise.getString("id")))
+			if (this.priseMonture && !FennecEntity.aVendre(this.prise))
 				livrer(null);
 			else if (this.livraison > 200) {
 				FennecEntity f = Marchand.successeur(this);
@@ -632,8 +646,7 @@ public class FennecsClasses {
 		 * lezards) elle part a l'enclos pour etre vendue. Le clan ne relache plus ses prises.
 		 */
 		boolean stocker(CompoundNBT bete, String nom) {
-			boolean lezard = "lemopemodv2:lezard_collerette".equals(bete.getString("id"));
-			if (!lezard && pietons() > 0)
+			if (!FennecEntity.aVendre(bete) && pietons() > 0)
 				return false;
 			mettreEnVente(bete, nom);
 			return true;
@@ -898,11 +911,12 @@ public class FennecsClasses {
 			return 0;
 		}
 
-		/** Le glaive a braise met le feu. */
+		/** Le glaive a braise met le feu, sauf aux betes que le clan veut prendre vivantes. */
 		@Override
 		public boolean attackEntityAsMob(Entity cible) {
+			boolean bete = proie(cible);
 			boolean ok = super.attackEntityAsMob(cible);
-			if (ok)
+			if (ok && !bete)
 				cible.setFire(4);
 			return ok;
 		}
@@ -1058,7 +1072,15 @@ public class FennecsClasses {
 				this.harpon = 60;
 				this.world.setEntityState(this, ANIM_SORT);
 				net.minecraft.entity.projectile.SmallFireballEntity bombe = new net.minecraft.entity.projectile.SmallFireballEntity(this.world, this,
-						c.getPosX() - this.getPosX(), c.getPosYHeight(0.5) - this.getPosYHeight(0.8), c.getPosZ() - this.getPosZ());
+						c.getPosX() - this.getPosX(), c.getPosYHeight(0.5) - this.getPosYHeight(0.8), c.getPosZ() - this.getPosZ()) {
+					/** Elle s'eteint dans le sable : pas de feu au sol ou le clan irait se bruler. */
+					@Override
+					protected void func_230299_a_(net.minecraft.util.math.BlockRayTraceResult sol) {
+						if (!this.world.isRemote)
+							this.remove();
+					}
+				};
+				bombe.getPersistentData().putBoolean(ChasseFennecs.TIR_DU_CLAN, true);
 				bombe.setPosition(this.getPosX(), this.getPosYHeight(0.8), this.getPosZ());
 				this.world.addEntity(bombe);
 				ricaner();
