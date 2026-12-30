@@ -243,6 +243,11 @@ public final class EssaiCultures {
 				EssaiVisuel.log("maison " + w.getBlockState(new BlockPos(i - 2, 101, 3)) + " : "
 						+ net.mcreator.lemopemod.agriculture.RucheTE.Etat.values()[t.etat] + " ; " + l);
 			}
+			String[] tous = {"pres", "bourdon", "papillon", "ver_soie", "luciole"};
+			for (int i = 0; i < 10; i++) // l'image d'objet de chaque famille, femelles puis males
+				p.inventory.setInventorySlotContents(9 + i % 5 + i / 5 * 9, net.mcreator.lemopemod.agriculture.InsecteItem.creer(
+						i < 5 ? net.mcreator.lemopemod.agriculture.Apiculture.reine : net.mcreator.lemopemod.agriculture.Apiculture.male,
+						net.mcreator.lemopemod.agriculture.Insecte.parId(tous[i % 5])));
 			net.mcreator.lemopemod.ui.LemopeMenu.open(p, new net.minecraft.util.text.StringTextComponent("Insectarium"), new BlockPos(-2, 101, 3),
 					net.mcreator.lemopemod.agriculture.Apiculture.RucheMenu::new);
 		});
