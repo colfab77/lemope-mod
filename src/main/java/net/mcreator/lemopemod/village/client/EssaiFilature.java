@@ -148,6 +148,11 @@ public final class EssaiFilature {
 		cmds(55, "setblock 0 60 0 lemopemodv2:hotel_de_ville");
 		cmds(60, "tp @a 4 60 14 180 10", "execute as @a run guilde cite 0 60 0");
 		a(85, () -> VillageReseau.ouvrir(HOTEL));
+		for (int i = 0; i < 3; i++) // un serveur lent rate parfois la premiere demande
+			a(99 + i * 9, () -> {
+				if (!(Minecraft.getInstance().currentScreen instanceof VueScreen))
+					VillageReseau.ouvrir(HOTEL);
+			});
 		cite(100, (w, c) -> c.niveau = 2);
 		poser(120, Batiment.HOTEL_DE_VILLE, 0, 0, 2);
 		vue(125, v -> v.bois(Bois.CHENE, Bois.EPICEA));
