@@ -3094,3 +3094,8 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Alt gauche maintenu** : une roue s'ouvre sans quitter le jeu. On pointe, on relâche. Les 9 outils au milieu, les opérations sur la sélection autour.
 - Molette dans la roue : où les blocs se posent. Clic droit : le menu complet. Une pression brève : retour à l'outil d'avant.
 - La touche se change dans les options, même pour un bouton de souris. Code : `batisseur/client/RoueArchitecte.java`.
+
+## Images d'objet des insectes (30 décembre)
+
+- **Bourdon, papillon, ver à soie et luciole** ont chacun leur image d'objet, au lieu de celle de l'abeille. La femelle se reconnaît : couronne pour la
+  reine bourdon, petits œufs à côté pour les autres.

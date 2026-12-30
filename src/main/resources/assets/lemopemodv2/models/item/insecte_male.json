@@ -3,5 +3,31 @@
   "textures": {
     "layer0": "lemopemodv2:items/cultures/insecte_male",
     "layer1": "lemopemodv2:items/cultures/insecte_male_details"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "lemopemodv2:famille": 1
+      },
+      "model": "lemopemodv2:insecte/insecte_male_bourdon"
+    },
+    {
+      "predicate": {
+        "lemopemodv2:famille": 2
+      },
+      "model": "lemopemodv2:insecte/insecte_male_papillon"
+    },
+    {
+      "predicate": {
+        "lemopemodv2:famille": 3
+      },
+      "model": "lemopemodv2:insecte/insecte_male_ver"
+    },
+    {
+      "predicate": {
+        "lemopemodv2:famille": 4
+      },
+      "model": "lemopemodv2:insecte/insecte_male_luciole"
+    }
+  ]
 }
