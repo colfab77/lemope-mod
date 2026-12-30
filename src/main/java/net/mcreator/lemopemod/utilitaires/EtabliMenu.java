@@ -35,7 +35,6 @@ import java.util.function.Supplier;
 import java.util.function.Predicate;
 import java.util.Map;
 import java.util.List;
-import java.util.LinkedHashMap;
 import java.util.HashMap;
 import java.util.ArrayList;
 
@@ -44,11 +43,13 @@ public class EtabliMenu extends LemopeMenu {
 	public static final int RESULTAT = 9;
 	private final Etabli.TE te;
 	public final boolean relie;
-	/** Cote joueur : ce que contiennent les coffres relies, et combien il y en a. */
+	private static final int MAX_SORTES = 500;
+	/** Ce que contiennent les coffres relies (une ligne par sorte), et combien il y en a : le serveur l'envoie au joueur. */
 	public final List<ItemStack> proches = new ArrayList<>();
 	public int coffresRelies;
 	private List<Voisins.Rangement> coffres;
 	private int faits;
+	private boolean envoye;
 
 	public EtabliMenu(int id, PlayerInventory inv, PacketBuffer b) {
 		super(Utilitaires.etabliMenu, id, inv, b, 9, false);
@@ -260,51 +261,136 @@ public class EtabliMenu extends LemopeMenu {
 		return true;
 	}
 
-	/** Dit au joueur ce que contiennent les coffres relies (pour le guide des crafts). */
+	/** Dit au joueur ce que contiennent les coffres relies, si cela a change depuis la derniere fois. */
 	void envoyerStock(ServerPlayerEntity p) {
 		if (!relie)
 			return;
-		Stock m = new Stock();
-		m.fenetre = windowId;
 		List<Voisins.Rangement> l = Voisins.autour(world, te.getPos());
-		m.coffres = l.size();
-		for (IItemHandler h : Voisins.inventaires(l))
-			for (int i = 0; i < h.getSlots(); i++) {
-				ItemStack s = h.getStackInSlot(i);
-				if (!s.isEmpty())
-					m.stock.merge(Item.getIdFromItem(s.getItem()), s.getCount(), Integer::sum);
+		List<ItemStack> tout = Voisins.contenu(l);
+		if (tout.size() > MAX_SORTES)
+			tout = new ArrayList<>(tout.subList(0, MAX_SORTES));
+		boolean pareil = envoye && l.size() == coffresRelies && tout.size() == proches.size();
+		for (int i = 0; pareil && i < tout.size(); i++)
+			pareil = ItemStack.areItemStacksEqual(tout.get(i), proches.get(i));
+		if (pareil)
+			return;
+		envoye = true;
+		coffresRelies = l.size();
+		proches.clear();
+		proches.addAll(tout);
+		Lemopemodv2Mod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> p), new Stock(windowId, coffresRelies, tout));
+	}
+
+	/** Une fois par seconde : un ami ou un entonnoir a pu toucher aux coffres. */
+	@Override
+	public void serverTick(ServerPlayerEntity p) {
+		if (relie && p.ticksExisted % 20 == 0)
+			envoyerStock(p);
+	}
+
+	/** Clic dans la liste des coffres. Main vide : prendre une pile (ou un seul). Un objet en main : le ranger. */
+	private void clicListe(ServerPlayerEntity p, int ligne, Item objet, boolean unSeul, boolean dansLeSac) {
+		if (!relie)
+			return;
+		List<Voisins.Rangement> l = Voisins.autour(world, te.getPos());
+		ItemStack main = p.inventory.getItemStack();
+		if (!main.isEmpty()) {
+			ItemStack reste = Voisins.ranger(l, main);
+			if (reste.getCount() == main.getCount())
+				Utilitaires.dire(p, TextFormatting.GOLD, "Aucun coffre n'a déjà cet objet, ou il n'y a plus de place.");
+			p.inventory.setItemStack(reste);
+		} else if (ligne >= 0 && ligne < proches.size() && proches.get(ligne).getItem() == objet) { // sinon la liste vient de changer
+			ItemStack modele = proches.get(ligne);
+			if (dansLeSac && !tient(p.inventory, ItemHandlerHelper.copyStackWithSize(modele, 1)))
+				return;
+			ItemStack pris = Voisins.prendre(l, modele, unSeul ? 1 : modele.getMaxStackSize());
+			if (dansLeSac) {
+				mergeItemStack(pris, customSlotCount(), inventorySlots.size(), false);
+				mergeItemStack(pris, customSlotCount(), inventorySlots.size(), false);
 			}
-		Lemopemodv2Mod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> p), m);
+			// ce qui ne tient pas dans le sac reste au bout de la souris
+			p.inventory.setItemStack(pris);
+		}
+		p.connection.sendPacket(new SSetSlotPacket(-1, -1, p.inventory.getItemStack()));
+		detectAndSendChanges();
+		envoyerStock(p);
 	}
 
 	/** Serveur vers joueur. */
 	public static class Stock {
-		public int fenetre, coffres;
-		public final Map<Integer, Integer> stock = new LinkedHashMap<>();
+		public final int fenetre, coffres;
+		public final List<ItemStack> stock;
 
-		public Stock() {
+		Stock(int fenetre, int coffres, List<ItemStack> stock) {
+			this.fenetre = fenetre;
+			this.coffres = coffres;
+			this.stock = stock;
 		}
 
 		public Stock(PacketBuffer b) {
 			fenetre = b.readVarInt();
 			coffres = b.readVarInt();
-			for (int n = b.readVarInt(); n > 0; n--)
-				stock.put(b.readVarInt(), b.readVarInt());
+			stock = new ArrayList<>();
+			for (int n = b.readVarInt(); n > 0; n--) {
+				ItemStack s = b.readItemStack();
+				s.setCount(b.readVarInt());
+				stock.add(s);
+			}
 		}
 
 		public static void encode(Stock m, PacketBuffer b) {
 			b.writeVarInt(m.fenetre);
 			b.writeVarInt(m.coffres);
 			b.writeVarInt(m.stock.size());
-			m.stock.forEach((objet, n) -> {
-				b.writeVarInt(objet);
-				b.writeVarInt(n);
-			});
+			for (ItemStack s : m.stock) { // le nombre a part : dans une pile, il tient sur un octet
+				b.writeItemStack(ItemHandlerHelper.copyStackWithSize(s, 1));
+				b.writeVarInt(s.getCount());
+			}
 		}
 
 		public static void handle(Stock m, Supplier<NetworkEvent.Context> ctx) {
 			ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 					() -> () -> net.mcreator.lemopemod.utilitaires.client.UtilitairesClient.recevoir(m)));
+			ctx.get().setPacketHandled(true);
+		}
+	}
+
+	/** Joueur vers serveur : un clic dans la liste des coffres. */
+	public static class ClicListe {
+		private final int fenetre, ligne, objet;
+		private final boolean unSeul, dansLeSac;
+
+		public ClicListe(int fenetre, int ligne, ItemStack objet, boolean unSeul, boolean dansLeSac) {
+			this(fenetre, ligne, Item.getIdFromItem(objet.getItem()), unSeul, dansLeSac);
+		}
+
+		private ClicListe(int fenetre, int ligne, int objet, boolean unSeul, boolean dansLeSac) {
+			this.fenetre = fenetre;
+			this.ligne = ligne;
+			this.objet = objet;
+			this.unSeul = unSeul;
+			this.dansLeSac = dansLeSac;
+		}
+
+		public ClicListe(PacketBuffer b) {
+			this(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readBoolean());
+		}
+
+		public static void encode(ClicListe m, PacketBuffer b) {
+			b.writeVarInt(m.fenetre);
+			b.writeVarInt(m.ligne);
+			b.writeVarInt(m.objet);
+			b.writeBoolean(m.unSeul);
+			b.writeBoolean(m.dansLeSac);
+		}
+
+		public static void handle(ClicListe m, Supplier<NetworkEvent.Context> ctx) {
+			ctx.get().enqueueWork(() -> {
+				ServerPlayerEntity p = ctx.get().getSender();
+				if (p != null && !p.isSpectator() && p.openContainer instanceof EtabliMenu && p.openContainer.windowId == m.fenetre
+						&& p.openContainer.canInteractWith(p))
+					((EtabliMenu) p.openContainer).clicListe(p, m.ligne, Item.getItemById(m.objet), m.unSeul, m.dansLeSac);
+			});
 			ctx.get().setPacketHandled(true);
 		}
 	}

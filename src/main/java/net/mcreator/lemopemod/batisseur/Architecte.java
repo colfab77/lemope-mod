@@ -654,7 +654,8 @@ public class Architecte extends Item {
 	public void addInformation(ItemStack s, @Nullable World w, List<ITextComponent> l, ITooltipFlag f) {
 		l.add(new StringTextComponent(TextFormatting.RED + "Mode créatif seulement."));
 		l.add(new StringTextComponent(TextFormatting.GOLD + "Outil : " + OUTILS[outil(s)]));
-		l.add(new StringTextComponent(TextFormatting.GRAY + "Accroupi + clic droit : le menu."));
+		l.add(new StringTextComponent(TextFormatting.GRAY + "Alt gauche maintenu : la roue rapide."));
+		l.add(new StringTextComponent(TextFormatting.GRAY + "Accroupi + clic droit : le menu complet."));
 		l.add(new StringTextComponent(TextFormatting.GRAY + "Accroupi + molette : taille, ou tourner la copie."));
 		l.add(new StringTextComponent(TextFormatting.GRAY + "Clic molette : prendre un bloc (accroupi : mélanger,"));
 		l.add(new StringTextComponent(TextFormatting.GRAY + "Ctrl : bloc à remplacer)."));

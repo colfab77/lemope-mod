@@ -285,7 +285,24 @@ public final class EssaiUtilitaires {
 				"setblock 4 100 4 lemopemodv2:coffre_guilde", "setblock 5 100 4 lemopemodv2:coffre_guilde", "replaceitem block -2 100 4 container.3 minecraft:iron_ingot 20",
 				"replaceitem block 2 100 4 container.5 minecraft:stick 64");
 		clic(10, ETABLI);
+		a(5, () -> verdict("le joueur voit ses coffres", liste(Items.IRON_INGOT) >= 0 && liste(Items.STICK) >= 0, ""));
 		photo("08_etabli_relie");
+		// prendre une pile de fers a la souris, la reposer ; un baton au clic droit ; puis des batons dans le sac
+		clicListe(8, Items.IRON_INGOT, false, false);
+		serveur(5, p -> verdict("prendre dans la liste", p.inventory.getItemStack().getItem() == Items.IRON_INGOT && p.inventory.getItemStack().getCount() == 20
+				&& compte(p, Items.IRON_INGOT) == 20, p.inventory.getItemStack()));
+		a(5, () -> verdict("la souris du joueur tient les fers", Minecraft.getInstance().player.inventory.getItemStack().getCount() == 20, ""));
+		clicListe(8, Items.IRON_INGOT, false, false);
+		serveur(5, p -> verdict("aucun coffre ne garde deja cet objet", p.inventory.getItemStack().getCount() == 20 && compte(p, Items.IRON_INGOT) == 20, ""));
+		clicCase(5, 37, 1, ClickType.PICKUP);
+		cmds(5, "replaceitem block -2 100 4 container.8 minecraft:iron_ingot 1");
+		clicListe(8, Items.IRON_INGOT, false, false);
+		serveur(5, p -> verdict("reposer dans la liste", p.inventory.getItemStack().isEmpty() && dans(p, new BlockPos(-2, 100, 4), Items.IRON_INGOT) == 20
+				&& compte(p, Items.IRON_INGOT) == 21, compte(p, Items.IRON_INGOT)));
+		clicListe(8, Items.STICK, true, true);
+		serveur(5, p -> verdict("un seul, dans le sac", p.inventory.count(Items.STICK) == 1 && compte(p, Items.STICK) == 64, compte(p, Items.STICK)));
+		cmds(25, "clear @a", "replaceitem block -2 100 4 container.8 minecraft:air", "replaceitem block -2 100 4 container.3 minecraft:iron_ingot 20",
+				"replaceitem block 2 100 4 container.5 minecraft:stick 64");
 		a(10, () -> Lemopemodv2Mod.PACKET_HANDLER.sendToServer(new EtabliMenu.Placer(Minecraft.getInstance().player.openContainer.windowId,
 				new ResourceLocation("minecraft", "iron_pickaxe"), false)));
 		serveur(5, p -> verdict("recette placee depuis les coffres", dans(p, ETABLI, Items.IRON_INGOT) == 3 && dans(p, ETABLI, Items.STICK) == 2
@@ -311,7 +328,23 @@ public final class EssaiUtilitaires {
 		a(5, () -> org.lwjgl.glfw.GLFW.glfwSetCursorPos(Minecraft.getInstance().getMainWindow().getHandle(), 5, 5));
 		a(15, () -> CraftsScreen.ouvrir(Minecraft.getInstance().currentScreen, Items.CHEST, false));
 		photo("10_guide_depuis_etabli");
+		a(5, () -> Minecraft.getInstance().currentScreen.closeScreen());
+		a(15, () -> CraftsScreen.ouvrirFaisable(Minecraft.getInstance().currentScreen));
+		photo("11_que_fabriquer");
 		a(5, () -> Minecraft.getInstance().displayGuiScreen(null));
+	}
+
+	private static int liste(Item i) {
+		List<ItemStack> l = ((EtabliMenu) Minecraft.getInstance().player.openContainer).proches;
+		for (int k = 0; k < l.size(); k++)
+			if (l.get(k).getItem() == i)
+				return k;
+		return -1;
+	}
+
+	private static void clicListe(int attendre, Item i, boolean unSeul, boolean sac) {
+		a(attendre, () -> Lemopemodv2Mod.PACKET_HANDLER.sendToServer(
+				new EtabliMenu.ClicListe(Minecraft.getInstance().player.openContainer.windowId, liste(i), new ItemStack(i), unSeul, sac)));
 	}
 
 	private static int coteJoueur(Item i) {

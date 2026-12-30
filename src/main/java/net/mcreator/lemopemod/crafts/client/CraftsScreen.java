@@ -143,6 +143,14 @@ public class CraftsScreen extends Screen {
 		Minecraft.getInstance().displayGuiScreen(new CraftsScreen(parent));
 	}
 
+	/** Ouvre le guide sur ce qu'on peut fabriquer tout de suite. */
+	public static void ouvrirFaisable(Screen parent) {
+		rayon = 1;
+		page = 0;
+		recherche = "";
+		ouvrir(parent);
+	}
+
 	/** Ouvre le guide sur un objet : comment l'obtenir, ou à quoi il sert. */
 	public static void ouvrir(Screen parent, Item objet, boolean utiliser) {
 		Vue v = new Vue();
@@ -229,6 +237,11 @@ public class CraftsScreen extends Screen {
 		mettreEnPage();
 	}
 
+	private boolean relie() {
+		return parent instanceof ContainerScreen && ((ContainerScreen<?>) parent).getContainer() instanceof EtabliMenu
+				&& ((EtabliMenu) ((ContainerScreen<?>) parent).getContainer()).relie;
+	}
+
 	private void preparerRayons() {
 		Textes textes = Textes.lire();
 		Set<Item> vus = new LinkedHashSet<>();
@@ -262,7 +275,7 @@ public class CraftsScreen extends Screen {
 					faisables.add(i);
 			}
 		rayons.add(new Rayon("Tout le mod", Lieu.pile("guide_lemope", 1), mod));
-		rayons.add(new Rayon("Faisable avec mon sac", Lieu.ETABLI.icone(), piles(faisables)));
+		rayons.add(new Rayon(relie() ? "Faisable (sac et coffres)" : "Faisable avec mon sac", Lieu.ETABLI.icone(), piles(faisables)));
 		rayons.add(new Rayon("Machines et ateliers", Lieu.ATELIER.icone(), machines));
 		rayons.addAll(parOnglet);
 		rayons.add(new Rayon("Minecraft", Lieu.pile("minecraft:grass_block", 1), autres));

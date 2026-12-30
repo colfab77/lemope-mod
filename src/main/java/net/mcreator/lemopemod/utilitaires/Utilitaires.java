@@ -51,6 +51,7 @@ public class Utilitaires extends Lemopemodv2ModElements.ModElement {
 		coffreTriMenu = LemopeMenu.register("coffre_tri_menu", CoffreTri.Menu::new);
 		etabliMenu = LemopeMenu.register("etabli_artisan_menu", EtabliMenu::new);
 		elements.addNetworkMessage(EtabliMenu.Stock.class, EtabliMenu.Stock::encode, EtabliMenu.Stock::new, EtabliMenu.Stock::handle);
+		elements.addNetworkMessage(EtabliMenu.ClicListe.class, EtabliMenu.ClicListe::encode, EtabliMenu.ClicListe::new, EtabliMenu.ClicListe::handle);
 		elements.addNetworkMessage(EtabliMenu.Placer.class, EtabliMenu.Placer::encode, EtabliMenu.Placer::new, EtabliMenu.Placer::handle);
 	}
 
