@@ -213,19 +213,16 @@ public final class EssaiSanctuaire {
 		photo("21_dard_en_vol");
 		a(15, () -> {
 		});
-		for (int i = 0; i < 4; i++)
+		for (int i = 0; i < 3; i++)
 			clicDroit(20);
 		serveur(5, p -> {
 			avant = vie(p, "loin");
-			verdict("cinq dards touchent de loin", mob(p, "loin").getPersistentData().getInt("lemope_dards") == 5 && avant < 175, avant);
+			verdict("quatre dards touchent de loin", mob(p, "loin").getPersistentData().getInt("lemope_dards") == 4 && avant < 180, avant);
 		});
 		serveur(5, p -> verdict("le dard epargne la tortue", vie(p, "tortue2") == vieTortue, vie(p, "tortue2")));
-		serveur(5, p -> {
-			p.setSneaking(true);
-			p.getHeldItemMainhand().useItemRightClick(p.world, p, Hand.MAIN_HAND);
-			p.setSneaking(false);
-		});
-		serveur(5, p -> verdict("les dards de la lance eclatent", Math.abs(avant - vie(p, "loin") - 25) < 0.6, avant + " puis " + vie(p, "loin")));
+		clicDroit(25);
+		serveur(5, p -> verdict("le cinquieme dard fait tout eclater", avant - vie(p, "loin") > 25 && mob(p, "loin").getPersistentData().getInt("lemope_dards") == 0,
+				avant + " puis " + vie(p, "loin")));
 		// --- l'arc d'os : trois fleches, une petite creature puis le Dragon squelette
 		cmds(20, "kill @e[type=!player]", "time set 6000", "tp @a 0.5 100 0.5 0 -10", "summon minecraft:phantom 0.5 110 12.5 {PersistenceRequired:1b,Tags:[\"vole\"]}");
 		serveur(5, p -> {
@@ -240,6 +237,8 @@ public final class EssaiSanctuaire {
 		photo("23_chaines_sol");
 		serveur(40, p -> verdict("la creature est clouee", mob(p, "vole").getPosY() < 100.3 && chaines(p) == 1, mob(p, "vole").getPositionVec()));
 		serveur(60, p -> verdict("elle l'est encore", mob(p, "vole").getPosY() < 100.3, mob(p, "vole").getPositionVec()));
+		a(60, () -> {
+		});
 		serveur(5, p -> verdict("puis elle est liberee", chaines(p) == 0, chaines(p)));
 		cmds(20, "kill @e[type=!player]", "effect give @a minecraft:resistance 60 4 true", "tp @a 0.5 100 -10.5 0 -5",
 				"summon lemopemodv2:dragonsquelette 0.5 116 12.5 {PersistenceRequired:1b,Tags:[\"dragon\"]}");

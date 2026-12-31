@@ -3102,7 +3102,7 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Épée d'oricron** : chaque coup bien chargé allume un éclat (5 au plus), le clic droit les libère en croissant. **Lance d'oricron** : elle se lance, transperce et revient.
 - **Tenue de berger** : accroupi 2 secondes, on devient vraiment un mouton.
 - **Yack des neiges** : il s'apprivoise, suit, attend et se monte. **Loup à corne** et **colibri** : leur maître les monte à main nue.
-- **Pingouins** : plus d'œufs de pingouin ni de pierre moussue en cadeau.
+- **Pingouins** : plus d'œufs en cadeau, mais des nouveautés (plume, varech, fleur de givre, bouteille à la mer avec un petit mot…). Rends-lui son **beau galet** : il devient ton ami, te suit et fait deux fois plus de cadeaux.
 - **Serpents** : la touche V est expliquée en montant (pont de glace, etc.).
 - **Piquants** : trois quêtes d'histoire de plus ; un enfant du chef se choisit à 20 d'amitié au lieu de 25.
 

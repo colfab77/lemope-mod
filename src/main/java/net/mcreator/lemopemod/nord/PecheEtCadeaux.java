@@ -45,6 +45,8 @@ public class PecheEtCadeaux extends Goal {
 	private static final ResourceLocation CADEAUX = new ResourceLocation("lemopemodv2", "gameplay/cadeau_pinguin");
 	private static final int PATIENCE = 500;
 	private final CreatureEntity m;
+	/** On lui a rendu un beau galet : il suit son ami (sauf s'il doit attendre) et fait deux fois plus de cadeaux. */
+	private boolean fidele, attend;
 	@Nullable
 	private UUID ami;
 	/** Ticks avant la prochaine faim, et avant le prochain cadeau. */
@@ -65,6 +67,8 @@ public class PecheEtCadeaux extends Goal {
 	// ------------------------------------------------------------------ amitie
 	/** Un joueur vient de lui donner un poisson. */
 	public void nourri(PlayerEntity p) {
+		if (this.fidele && !p.getUniqueID().equals(this.ami))
+			return;
 		boolean nouveau = !p.getUniqueID().equals(this.ami);
 		this.ami = p.getUniqueID();
 		this.cadeau = Math.min(this.cadeau, 300 + this.m.getRNG().nextInt(500));
@@ -75,7 +79,77 @@ public class PecheEtCadeaux extends Goal {
 			p.sendStatusMessage(new StringTextComponent(TextFormatting.AQUA + "Le pingouin t'a adopté : reste près de lui, il te rapportera des cadeaux !"), true);
 	}
 
+	/** Clic droit, cote serveur : un beau galet en fait un ami fidele ; ensuite, main vide, il attend ou il suit. */
+	public boolean clic(PlayerEntity p, Hand main) {
+		ItemStack s = p.getHeldItem(main);
+		if (s.getItem() == ObjetsPingouin.galet) {
+			if (this.fidele && !p.getUniqueID().equals(this.ami)) {
+				dire(p, "Ce pingouin a déjà un ami.");
+				return true;
+			}
+			if (!p.abilities.isCreativeMode)
+				s.shrink(1);
+			nourri(p);
+			this.m.playSound(SoundEvents.ENTITY_DOLPHIN_PLAY, 1F, 1.4F);
+			dire(p, this.fidele ? "Il range ce galet avec les autres. Un cadeau se prépare…" : "Il garde ton galet : vous êtes amis ! Il te suit. Main vide : il t'attend.");
+			this.fidele = true;
+			this.attend = false;
+			return true;
+		}
+		if (!this.fidele || !s.isEmpty() || !p.getUniqueID().equals(this.ami))
+			return false;
+		this.attend = !this.attend;
+		this.m.getNavigator().clearPath();
+		dire(p, this.attend ? "Il t'attend ici." : "Il te suit.");
+		return true;
+	}
+
+	private static void dire(PlayerEntity p, String t) {
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.AQUA + t), true);
+	}
+
+	/** Un ami fidele suit, sur la glace comme dans l'eau. */
+	public class Suivre extends Goal {
+		public Suivre() {
+			this.setMutexFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
+		}
+
+		private boolean loin(double d) {
+			PlayerEntity p = fidele && !attend ? amiProche() : null;
+			return p != null && p.getDistanceSq(m) > d * d;
+		}
+
+		@Override
+		public boolean shouldExecute() {
+			return loin(7);
+		}
+
+		@Override
+		public boolean shouldContinueExecuting() {
+			return loin(3.5);
+		}
+
+		@Override
+		public void resetTask() {
+			m.getNavigator().clearPath();
+		}
+
+		@Override
+		public void tick() {
+			PlayerEntity p = amiProche();
+			if (p == null)
+				return;
+			temps++;
+			if (p.getDistanceSq(m) > 24 * 24 && p.isOnGround())
+				m.setLocationAndAngles(p.getPosX(), p.getPosY(), p.getPosZ(), m.rotationYaw, m.rotationPitch);
+			else
+				aller(p.getPositionVec(), 1.5);
+		}
+	}
+
 	public void ecrire(CompoundNBT nbt) {
+		nbt.putBoolean("Fidele", this.fidele);
+		nbt.putBoolean("Attend", this.attend);
 		if (this.ami != null)
 			nbt.putUniqueId("Ami", this.ami);
 		nbt.putInt("Cadeau", this.cadeau);
@@ -83,6 +157,8 @@ public class PecheEtCadeaux extends Goal {
 	}
 
 	public void lire(CompoundNBT nbt) {
+		this.fidele = nbt.getBoolean("Fidele");
+		this.attend = nbt.getBoolean("Attend");
 		if (nbt.hasUniqueId("Ami"))
 			this.ami = nbt.getUniqueId("Ami");
 		if (nbt.contains("Cadeau"))
@@ -280,6 +356,6 @@ public class PecheEtCadeaux extends Goal {
 		this.m.setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
 		this.m.playSound(SoundEvents.ENTITY_DOLPHIN_PLAY, 1F, 1.4F);
 		((ServerWorld) this.m.world).spawnParticle(ParticleTypes.HEART, this.m.getPosX(), this.m.getPosY() + 2.2, this.m.getPosZ(), 3, 0.3, 0.2, 0.3, 0);
-		this.cadeau = 3600 + this.m.getRNG().nextInt(3600);
+		this.cadeau = (3600 + this.m.getRNG().nextInt(3600)) / (this.fidele ? 2 : 1);
 	}
 }

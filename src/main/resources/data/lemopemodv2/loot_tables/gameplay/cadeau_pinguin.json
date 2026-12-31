@@ -7,21 +7,21 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:cod",
-          "weight": 10
+          "weight": 8
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:salmon",
-          "weight": 10
+          "weight": 8
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:tropical_fish",
-          "weight": 6
+          "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:prismarine_shard",
+          "name": "minecraft:mossy_cobblestone",
           "weight": 8,
           "functions": [
             {
@@ -36,14 +36,69 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:prismarine_crystals",
-          "weight": 8,
+          "name": "lemopemodv2:beau_galet",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:feather",
+          "weight": 7,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "min": 1,
                 "max": 2,
+                "type": "minecraft:uniform"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 6,
+                "type": "minecraft:uniform"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:kelp",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3,
+                "type": "minecraft:uniform"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sea_pickle",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:prismarine_shard",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3,
                 "type": "minecraft:uniform"
               }
             }
@@ -52,17 +107,12 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:nautilus_shell",
-          "weight": 8
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ink_sac",
-          "weight": 4
+          "weight": 5
         },
         {
           "type": "minecraft:item",
           "name": "lemopemodv2:piecetortue",
-          "weight": 8,
+          "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -76,23 +126,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lemopemodv2:lingot_orichalque",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:heart_of_the_sea",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:emerald",
+          "name": "lemopemodv2:fleuredegivre",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sea_pickle",
-          "weight": 6
+          "name": "minecraft:emerald",
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -101,8 +141,18 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:saddle",
-          "weight": 2
+          "name": "lemopemodv2:bouteille_mer",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lemopemodv2:lingot_orichalque",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:heart_of_the_sea",
+          "weight": 1
         }
       ]
     }
