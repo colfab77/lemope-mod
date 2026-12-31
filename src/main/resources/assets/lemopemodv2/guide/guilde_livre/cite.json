@@ -5,7 +5,7 @@
   "pages": [
     {
       "titre": "Ta cité",
-      "texte": "Au rang E, l'affiche « Fonder sa cité » donne l'§lhôtel de ville§r.\nPose-le dans Arcanum Mortem : il crée ton territoire.\nUne cité par joueur.",
+      "texte": "Au rang E, l'hôtesse de la Grande Guilde propose « Fonder sa cité » : la quête donne l'§lhôtel de ville§r.\nPose-le dans Arcanum Mortem : il crée ton territoire.\nUne cité par joueur.",
       "objets": [
         "hotel_de_ville"
       ]
@@ -31,8 +31,12 @@
       "texte": "Clique sur un bâtiment fini, puis « §lAméliorer§r ». Il y a cinq niveaux : le 2 demande l'âge du Village, le 3 le Bourg, le 4 la Ville, le 5 le Royaume.\nLe chantier commence quand tous les matériaux sont là. En attendant, le bâtiment sert normalement. Ce qui est démonté est réutilisé.\nLe contenu de tes coffres est gardé et remis dans les nouveaux."
     },
     {
+      "titre": "Les pancartes",
+      "texte": "Devant chaque bâtiment fini, une pancarte dit qui y habite ou qui y travaille.\nClic droit dessus : ses §lréglages§r. Embaucher, libérer, améliorer, réparer.\nPareil dans le bâtiment : accroupi, mains vides, clic droit sur n'importe quel bloc.\nElle te gêne ? Casse-la. « Réparer » la remet."
+    },
+    {
       "titre": "Les habitants",
-      "texte": "Dès que l'hôtel de ville est fini, chaque lit de tes maisons attire quelqu'un. Les nouveaux arrivent à pied, dans la journée.\nChacun a un nom et un caractère. La nuit, ils dorment dans leur lit. Ils fuient les monstres.\nBouton « §lHabitants§r » de la vue du dessus : ce qu'ils font, leur ventre et leur moral."
+      "texte": "§lTrois habitants§r te suivent dès que tu poses l'hôtel de ville. Ils aident à le bâtir et y dorment : il a quatre lits.\nEnsuite, chaque lit de tes maisons attire quelqu'un.\nChacun a un nom et un caractère. La nuit, ils dorment dans leur lit. Ils fuient les monstres.\nBouton « §lHabitants§r » de la vue du dessus : ce qu'ils font, leur ventre et leur moral."
     },
     {
       "titre": "Nourrir la cité",
@@ -123,7 +127,7 @@
     },
     {
       "titre": "La maison de guilde",
-      "texte": "À partir du Bourg. Tes §laventuriers§r y dorment et s'y entraînent. Range des armes et des plastrons dans ses coffres : chacun prend ce qu'il y a de mieux.\nChacun a un art (lame, bouclier, arc, magie, soin, piste), cinq forces et un niveau, jusqu'à 10.\nClique sur un aventurier, ou sur la maison dans la vue du dessus."
+      "texte": "À partir du Bourg. Tes §laventuriers§r y dorment et s'y entraînent. Range des armes et des plastrons dans ses coffres : chacun prend ce qu'il y a de mieux.\nChacun a un art (lame, bouclier, arc, magie, soin, piste), cinq forces et un niveau, jusqu'à 10.\n§lVéloria§r s'y installe : elle donne les quêtes de la guilde et ouvre les missions."
     },
     {
       "titre": "Les missions",
@@ -136,6 +140,10 @@
     {
       "titre": "Défendre la cité",
       "texte": "Les gardes et les aventuriers se battent, la tour de garde tire, les autres se cachent.\nBouton « §lDéfense§r » : la force de la bande, tes défenseurs, et l'§lexercice d'attaque§r, sans aucune perte. « Raids : non » les arrête.\nUne victoire rapporte une prime et rend heureux."
+    },
+    {
+      "titre": "L'alerte générale",
+      "texte": "Un géant, un boss ou trop de monstres dans la cité ? Elle compare leur force à celle de tes défenseurs et te prévient.\nGardes et aventuriers se rassemblent, puis attaquent ensemble. Les autres s'abritent.\nS'ils ne suffisent pas, les habitants courageux prennent les armes : viens les aider."
     },
     {
       "titre": "Les murs",

@@ -90,6 +90,9 @@ public final class Chantiers {
 				envoyer(p, c, true);
 				envoyerGraines(p, w, c);
 				return;
+			case VillageReseau.BATIMENT :
+				Pancarte.demande(p, c, t);
+				return;
 			case VillageReseau.AVENTURE :
 				Aventures.demande(p, w, c, t);
 				return;
@@ -116,8 +119,10 @@ public final class Chantiers {
 				break;
 			case VillageReseau.RETIRER :
 				for (Chantier ch : c.chantiers)
-					if (ch.id == t.getInt("id"))
+					if (ch.id == t.getInt("id")) {
 						rendreGarde(w, ch);
+						Pancarte.retirer(w, ch);
+					}
 				if (c.chantiers.removeIf(ch -> ch.id == t.getInt("id")))
 					dire(p, TextFormatting.YELLOW + "Retiré du plan. Les blocs déjà posés restent en place.");
 				break;
@@ -126,6 +131,8 @@ public final class Chantiers {
 					if (ch.id == t.getInt("id") && ch.fini) {
 						ch.fini = false;
 						ch.averti = false;
+						Pancarte.retirer(w, ch); // elle revient a la fin, meme cassee
+						ch.sansPancarte = false;
 						ch.etape = ch.colonnes(); // les blocs deja en place sont sautes
 					}
 				break;
@@ -242,6 +249,8 @@ public final class Chantiers {
 		ch.garde.clear();
 		ch.mine = 0;
 		ch.surface = surface(w, ch);
+		ch.pancarte = null;
+		ch.sansPancarte = false;
 		c.chantiers.add(ch);
 		w.playSound(null, ch.devant(), SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.4F, 1.4F);
 		dire(p, TextFormatting.GOLD + ch.titre() + TextFormatting.YELLOW + " : le chantier est ouvert.");
@@ -259,6 +268,7 @@ public final class Chantiers {
 		}
 		ch.niveau = n;
 		ch.agrandit = true;
+		Pancarte.retirer(w, ch);
 		ch.fini = false;
 		ch.averti = false;
 		ch.etape = ch.colonnes(); // le terrain est deja pret
@@ -794,7 +804,7 @@ public final class Chantiers {
 		ServerPlayerEntity p = w.getServer().getPlayerList().getPlayerByUUID(c.proprietaire);
 		if (p != null) {
 			dire(p, TextFormatting.GOLD + "✦ " + ch.titre() + " : terminé !");
-			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + "✦ " + ch.titre() + TextFormatting.YELLOW + (agrandi ? " : le niveau " + ch.niveau + " est terminé !" : " : le bâtiment est terminé !")), p.getUniqueID());
+			p.sendMessage(new StringTextComponent(TextFormatting.GOLD + "✦ " + ch.titre() + TextFormatting.YELLOW + (agrandi ? " : le niveau " + ch.niveau + " est terminé !" : " : le bâtiment est terminé !") + TextFormatting.GRAY + " Ses réglages : clic droit sur sa pancarte."), p.getUniqueID());
 		}
 	}
 

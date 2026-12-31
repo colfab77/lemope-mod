@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lemopemodv2:block/pancarte_cite"
+    },
+    "facing=east": {
+      "model": "lemopemodv2:block/pancarte_cite",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lemopemodv2:block/pancarte_cite",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lemopemodv2:block/pancarte_cite",
+      "y": 270
+    }
+  }
+}

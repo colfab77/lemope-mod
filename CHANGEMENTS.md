@@ -3116,3 +3116,15 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Lézard de guerre sauvage** (et crapaud-tonnerre, libellule) : le trappeur le garde sous son filet même au corps à corps et chaque
   coup l'affaiblit d'au moins un huitième de sa vie. Les fennecs reçoivent un tiers des dégâts des bêtes qu'ils chassent. Ces montures vont
   toujours chez le marchand. Les fennecs n'y touchent pas si des lézards ou des grenouilles sont à 24 blocs.
+
+## Cité : départ, pancartes, réglages sur place, alerte (31 décembre)
+- **Départ** : trois habitants arrivent dès la pose de l'hôtel de ville, aident à le bâtir et y dorment (4 lits).
+- **Lits** : tous les bâtiments ont les lits de la dimension. Ceux des cités déjà bâties sont remplacés.
+- **Pancartes** : une devant chaque bâtiment fini, avec son nom et qui y habite ou y travaille. Cassée, elle ne revient qu'avec « Réparer ».
+- **Réglages d'un bâtiment sur place** : clic droit sur sa pancarte, ou accroupi et mains vides sur un de ses blocs. Embaucher, libérer, améliorer,
+  déposer les matériaux, réparer, et le bouton propre au bâtiment.
+- **Véloria** s'installe à la maison de guilde (plus à l'hôtel de ville) : quêtes et missions. L'hôtesse de la Grande Guilde propose elle-même les
+  quêtes du tableau, dont « Fonder sa cité ».
+- **Vue du dessus** : les nuages sont cachés.
+- **Alerte générale** hors raid : la cité mesure la menace, prévient, envoie gardes et aventuriers ensemble, abrite les autres. Les habitants
+  courageux aident en dernier recours.

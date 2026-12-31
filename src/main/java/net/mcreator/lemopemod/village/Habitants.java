@@ -77,6 +77,11 @@ public final class Habitants {
 		});
 	}
 
+	/** Combien de personnes dorment ici : les maisons et l'hotel de ville. */
+	static int places(Chantier ch) {
+		return ch.sert() && (ch.bat == Batiment.MAISON_A || ch.bat == Batiment.MAISON_B || ch.bat == Batiment.HOTEL_DE_VILLE) ? litsDuPlan(ch).size() : 0;
+	}
+
 	/** Tous les lits des maisons finies ; un lit casse par le joueur ne compte plus. */
 	public static List<Lit> lits(ServerWorld w, Territoires.Cite c) {
 		List<Lit> l = new ArrayList<>();
@@ -144,8 +149,10 @@ public final class Habitants {
 	}
 
 	private static void seconde(MinecraftServer s, ServerWorld w, Territoires.Cite c) {
-		if (s.getTickCounter() % 100 < 20)
+		if (s.getTickCounter() % 100 < 20) {
 			Chantiers.changerLits(w, c);
+			Pancarte.seconde(w, c);
+		}
 		List<Lit> lits = lits(w, c);
 		loger(c, lits);
 		Metiers.seconde(s, w, c);

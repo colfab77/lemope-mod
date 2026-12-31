@@ -144,6 +144,14 @@ public final class EssaiVisuel {
 			log("essai visuel de la caravane");
 			return;
 		}
+		if ("corrections".equals(liste)) {
+			// le cortege, les lits, les pancartes, les reglages sur place, Veloria
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiCorrections.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des corrections de la cite");
+			return;
+		}
 		if ("raids".equals(liste)) {
 			// les murs et les raids des gobelins
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRaids.class);
