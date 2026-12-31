@@ -3028,6 +3028,10 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Le comptoir change aussi les pièces du joueur contre de plus grosses.
 - Code : `village/Caravane.java`, `TravailCaravanier.java`, `BeteCaravane.java`, `client/CaravaneScreen.java` ; plans : `outils/village/comptoir.py` ; essai : `sorts=caravane`.
 
+## Cité : plantage d'un habitant, et peuples qui n'arrivaient pas
+- Le jeu pouvait planter en dessinant un habitant qui changeait de visage (œuf « Aubain », accroupi et clic droit) : son animation repart maintenant de zéro.
+- Relais, Bibliothèque, Laboratoire, Fumoir, Filature, et les autres bâtiments réservés à un peuple : leur ouvrier arrive maintenant même s'il n'y a plus de lit libre, en une minute environ, de jour. Il dort à son poste en attendant un vrai lit. Un aventurier du même peuple ne prend plus sa place.
+
 ## Cité : la Filature des Arachnes
 - Nouveau bâtiment (âge du Village, un seul par cité, deux niveaux) : une araignée géante accroupie, on entre sous ses crochets. Au niveau 2, elle garde une haute tour de soie. Seule une Arachne peut le tenir ; dès qu'il est fini, le prochain arrivant en est une.
 - L'Arachne file 24 ficelles par jour et tisse ce qu'on lui demande : laine, tapis, lits, bannières de la cité, tentures. On choisit la couleur de la cité et le motif de la bannière (araignée, crâne, fleur, losange, globe ou uni).
@@ -3116,3 +3120,11 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - À droite de la grille, **tout le contenu des coffres reliés**, avec recherche et molette. Clic : une pile ; clic droit : un seul ; Maj : dans le sac.
   Un objet tenu à la souris, posé sur la liste, repart dans un coffre qui en a déjà.
 - Bouton **« Que fabriquer ? »** sur les deux établis : le guide des crafts s'ouvre sur ce qui est faisable tout de suite (coffres compris pour l'établi relié).
+
+## Fennecs : chasse sans pertes (30 décembre)
+- **Chef** : son glaive ne met plus le feu aux bêtes à capturer. Aucun fennec n'achève une bête quand un trappeur est à 32 blocs.
+- **Tirs** : flèches, bolas, harpons et jarres de braises du clan traversent les fennecs et leurs montures. La jarre des pirates
+  brûle toujours sa cible, mais ne laisse plus de feu au sol.
+- **Lézard de guerre sauvage** (et crapaud-tonnerre, libellule) : le trappeur le garde sous son filet même au corps à corps et chaque
+  coup l'affaiblit d'au moins un huitième de sa vie. Les fennecs reçoivent un tiers des dégâts des bêtes qu'ils chassent. Ces montures vont
+  toujours chez le marchand. Les fennecs n'y touchent pas si des lézards ou des grenouilles sont à 24 blocs.

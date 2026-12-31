@@ -425,7 +425,7 @@ public final class Bibliotheque {
 		t.putString("souci", souci.toString());
 		t.putString("copie", original.isEmpty() ? "" : nom(original));
 		t.putInt("copieAvance", total == 0 ? 0 : (total - reste) * 100 / total);
-		String etat = "La bibliothèque attend un Encrier : il lui faut un lit libre.";
+		String etat = "Un Encrier est en route : il arrive de jour, en une minute environ.";
 		StringBuilder gens = new StringBuilder();
 		for (Habitant h : c.habitants)
 			if (h.poste == ch.id)

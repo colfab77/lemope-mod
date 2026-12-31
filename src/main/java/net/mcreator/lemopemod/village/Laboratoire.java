@@ -397,7 +397,7 @@ public final class Laboratoire {
 		for (Habitant h : c.habitants)
 			if (h.poste == ch.id)
 				gens.append(gens.length() == 0 ? "" : "   ").append(h.nom).append(" : ").append(h.activite == Habitant.Activite.TRAVAILLE && !h.fait.isEmpty() ? h.fait : h.activite.titre);
-		t.putString("etat", gens.length() == 0 ? "Le laboratoire attend une Tortue : il lui faut un lit libre." : gens.toString());
+		t.putString("etat", gens.length() == 0 ? "Une Tortue est en route : elle arrive de jour, en une minute environ." : gens.toString());
 		GuildeReseau.envoyer(p, GuildeReseau.LABORATOIRE, t);
 	}
 }
