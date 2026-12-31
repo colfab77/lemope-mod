@@ -139,7 +139,7 @@ public final class EssaiCorrections {
 				if (p == null)
 					EssaiVisuel.log("ERREUR : rien a cliquer");
 				else
-					mc.playerController.func_217292_a_(mc.player, mc.world, net.minecraft.util.Hand.MAIN_HAND,
+					mc.playerController.func_217292_a(mc.player, mc.world, net.minecraft.util.Hand.MAIN_HAND,
 							new net.minecraft.util.math.BlockRayTraceResult(net.minecraft.util.math.vector.Vector3d.copyCentered(p), net.minecraft.util.Direction.UP, p, false));
 			});
 		});
@@ -250,7 +250,7 @@ public final class EssaiCorrections {
 		// accroupi, mains vides, dans la maison
 		cite(1160, (w, c) -> {
 			BlockPos p = trouver(c, Batiment.MAISON_A).devant();
-			EssaiVisuel.cmd(w.getServer(), "tp @a " + p.getX() + " " + p.getY() + " " + p.getZ());
+			EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), "tp @a " + p.getX() + " " + p.getY() + " " + p.getZ());
 		});
 		a(1165, () -> Minecraft.getInstance().gameSettings.keyBindSneak.setPressed(true));
 		clic(1185, (w, c) -> {
@@ -313,7 +313,7 @@ public final class EssaiCorrections {
 		cite(2750, (w, c) -> {
 			for (Habitant h : c.habitants)
 				if (w.getEntityByUuid(h.corps) instanceof net.minecraft.entity.LivingEntity && ((net.minecraft.entity.LivingEntity) w.getEntityByUuid(h.corps)).isSleeping()) {
-					EssaiVisuel.cmd(w.getServer(), "tp @a " + (h.pos.getX() + 2) + " " + (h.pos.getY() + 1) + " " + h.pos.getZ() + " 90 30");
+					EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), "tp @a " + (h.pos.getX() + 2) + " " + (h.pos.getY() + 1) + " " + h.pos.getZ() + " 90 30");
 					return;
 				}
 			EssaiVisuel.log("ERREUR : personne ne dort");
