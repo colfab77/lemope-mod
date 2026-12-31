@@ -210,10 +210,10 @@ public final class EssaiRetours {
 		monter("lemopemodv2:yack", "lemopemodv2:fleuredegivre", "12_yack", false);
 		serveur(5, p -> verdict("yack apprivoise", ((net.minecraft.entity.passive.TameableEntity) mob(p, "bete")).isTamed(), ""));
 		monter("lemopemodv2:louplicorn", "minecraft:cod", "13_loup", false);
-		monter("lemopemodv2:colibri", "minecraft:sugar", "14_colibri", true);
+		monter("lemopemodv2:feuillage_colibri", "minecraft:sugar", "14_colibri", true);
 		cote("lemopemodv2:yack", "15_yack", 7);
 		cote("lemopemodv2:louplicorn", "16_loup", 6);
-		cote("lemopemodv2:colibri", "17_colibri", 6);
+		cote("lemopemodv2:feuillage_colibri", "17_colibri", 6);
 		for (String s : new String[]{"serpent_sonnette", "serpent_plumes", "basilic", "serpent_glace", "serpent_collerette"})
 			cote("lemopemodv2:" + s, "18_" + s, 9);
 		// --- le pingouin

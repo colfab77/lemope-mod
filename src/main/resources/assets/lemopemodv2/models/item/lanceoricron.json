@@ -15,7 +15,7 @@
       "predicate": {
         "lemopemodv2:jetee": 1
       },
-      "model": "lemopemodv2:item/main_vide"
+      "model": "lemopemodv2:armes/main_vide"
     }
   ]
 }
