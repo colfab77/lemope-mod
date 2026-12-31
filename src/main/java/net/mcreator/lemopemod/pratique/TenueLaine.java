@@ -7,6 +7,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.api.distmarker.Dist;
@@ -35,10 +36,12 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.EntitySize;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.client.renderer.entity.model.BipedModel;
 import net.minecraft.block.material.Material;
+import net.minecraft.block.Blocks;
 
 import net.mcreator.lemopemod.item.CasquelaineverdoyanteItem;
 import net.mcreator.lemopemod.entity.MoutonverdoyantTonduEntity;
@@ -57,7 +60,8 @@ import java.util.EnumSet;
 /**
  * La tenue de berger en laine verdoyante (avec le casque de laine). Complete, elle a trois pouvoirs :
  * - la toison pousse quand on marche dans l'herbe, chaque couche absorbe un coup ou une chute, et elle se tond ;
- * - accroupi sans bouger, on se fait passer pour un mouton verdoyant : les monstres (sauf les boss) nous oublient ;
+ * - accroupi deux secondes sans bouger, on se change en mouton verdoyant : on marche, on broute, et les monstres (sauf les boss) nous
+ *   oublient ; frapper, etre blesse, se servir d'un objet ou s'accroupir de nouveau rend sa forme au berger ;
  * - les moutons verdoyants suivent le berger.
  * Le nombre de couches est ecrit sur la pelerine : le jeu l'envoie tout seul aux autres joueurs. Dessin : outils/pratique/tenue.py.
  */
@@ -69,6 +73,10 @@ public final class TenueLaine {
 	/** Temps sans bouger avant de ressembler a un mouton. */
 	private static final int CALME = 40;
 	private static final String TOISON = "toison";
+	/** Ecrit sur la pelerine, comme la toison : tous les joueurs voient le mouton, sans message de plus. */
+	private static final String MOUTON = "mouton";
+	/** Un mouton immobile dans l'herbe broute : une couche toutes les 8 secondes. */
+	private static final int BROUTE = 160;
 
 	private TenueLaine() {
 	}
@@ -144,7 +152,8 @@ public final class TenueLaine {
 			l.add(new StringTextComponent(TextFormatting.GOLD + "Tenue complète, avec le casque de laine :"));
 			l.add(new StringTextComponent(TextFormatting.GRAY + "- marche dans l'herbe : la toison pousse,"));
 			l.add(new StringTextComponent(TextFormatting.GRAY + "  chaque couche absorbe un coup ou une chute"));
-			l.add(new StringTextComponent(TextFormatting.GRAY + "- accroupi sans bouger : tu passes pour un mouton"));
+			l.add(new StringTextComponent(TextFormatting.GRAY + "- accroupi 2 secondes : tu te changes en mouton,"));
+			l.add(new StringTextComponent(TextFormatting.GRAY + "  les monstres t'ignorent ; accroupi : tu redeviens toi"));
 			l.add(new StringTextComponent(TextFormatting.GRAY + "- les moutons verdoyants te suivent"));
 			l.add(new StringTextComponent(TextFormatting.DARK_GRAY + "Accroupi + clic droit avec des cisailles : te tondre"));
 			l.add(new StringTextComponent(TextFormatting.DARK_RED + "Le feu brûle toute la toison."));
@@ -192,7 +201,7 @@ public final class TenueLaine {
 		if (!(e.getEntityLiving() instanceof PlayerEntity) || e.getEntityLiving().world.isRemote)
 			return;
 		PlayerEntity p = (PlayerEntity) e.getEntityLiving();
-		etat(p).calme = 0;
+		redevenir(p);
 		int n = toison(p);
 		if (n == 0 || !complete(p) || e.getAmount() <= 0)
 			return;
@@ -238,7 +247,8 @@ public final class TenueLaine {
 
 	private static class Etat {
 		double x, y, z, chemin;
-		int calme;
+		int calme, broute;
+		boolean etait, accroupi = true;
 	}
 
 	// un joueur du client et le meme joueur du serveur sont « egaux » pour Minecraft : une liste par cote
@@ -248,9 +258,42 @@ public final class TenueLaine {
 		return (p.world.isRemote ? CLIENT : SERVEUR).computeIfAbsent(p, x -> new Etat());
 	}
 
-	/** Ce joueur ressemble-t-il a un mouton en ce moment ? Chaque cote le calcule : rien a envoyer par le reseau. */
+	/** Ce joueur est-il change en mouton ? */
 	public static boolean mouton(PlayerEntity p) {
-		return etat(p).calme >= CALME;
+		ItemStack s = p.getItemStackFromSlot(EquipmentSlotType.CHEST);
+		return s.getItem() == Pratique.pelerine && s.hasTag() && s.getTag().getBoolean(MOUTON) && complete(p);
+	}
+
+	private static void devenir(PlayerEntity p) {
+		p.getItemStackFromSlot(EquipmentSlotType.CHEST).getOrCreateTag().putBoolean(MOUTON, true);
+		for (MobEntity m : p.world.getEntitiesWithinAABB(MobEntity.class, p.getBoundingBox().grow(40)))
+			if (m.getAttackTarget() == p && dupe(m))
+				oublier(m);
+		touffes(p, laine(), 60);
+		touffes(p, ParticleTypes.POOF, 15);
+		son(p, SoundEvents.ENTITY_SHEEP_AMBIENT, 1F);
+		Pratique.dire(p, TextFormatting.GREEN, "Bêêê ! Te voilà mouton : promène-toi, broute. Accroupi : tu redeviens toi.");
+	}
+
+	/** Il reprend sa forme (cote serveur ; sans effet s'il n'est pas un mouton). */
+	private static void redevenir(PlayerEntity p) {
+		etat(p).calme = 0;
+		ItemStack s = p.getItemStackFromSlot(EquipmentSlotType.CHEST);
+		if (s.getItem() != Pratique.pelerine || !s.hasTag() || !s.getTag().getBoolean(MOUTON))
+			return;
+		s.getTag().remove(MOUTON);
+		touffes(p, laine(), 40);
+		son(p, SoundEvents.BLOCK_WOOL_BREAK, 1.2F);
+	}
+
+	/** Un mouton est petit : il passe sous les barrieres basses et voit le monde d'en bas. */
+	@SubscribeEvent
+	public static void taille(EntityEvent.Size e) {
+		// le jeu demande aussi la taille pendant la creation du joueur, avant qu'il ait un inventaire
+		if (!(e.getEntity() instanceof PlayerEntity) || ((PlayerEntity) e.getEntity()).inventory == null || !mouton((PlayerEntity) e.getEntity()))
+			return;
+		e.setNewSize(EntitySize.flexible(0.6F, 1.3F));
+		e.setNewEyeHeight(1.1F);
 	}
 
 	@SubscribeEvent
@@ -259,35 +302,59 @@ public final class TenueLaine {
 			return;
 		PlayerEntity p = e.player;
 		Etat t = etat(p);
+		boolean mouton = mouton(p);
+		if (mouton != t.etait) {
+			t.etait = mouton;
+			p.recalculateSize();
+		}
+		if (p.world.isRemote)
+			return;
 		double dx = p.getPosX() - t.x, dy = p.getPosY() - t.y, dz = p.getPosZ() - t.z, pas = Math.sqrt(dx * dx + dz * dz);
 		t.x = p.getPosX();
 		t.y = p.getPosY();
 		t.z = p.getPosZ();
 		boolean complete = complete(p) && p.isAlive() && !p.isSpectator();
-		boolean etait = t.calme >= CALME;
-		if (complete && p.isSneaking() && pas < 0.01 && Math.abs(dy) < 0.01 && !p.isPassenger() && !p.isInWater() && !p.isSwingInProgress && !p.isHandActive()
-				&& p.hurtTime == 0)
-			t.calme++;
-		else
-			t.calme = 0;
-		if (p.world.isRemote)
-			return;
-		if (t.calme == CALME) {
-			for (MobEntity m : p.world.getEntitiesWithinAABB(MobEntity.class, p.getBoundingBox().grow(40)))
-				if (m.getAttackTarget() == p && dupe(m))
-					oublier(m);
-			touffes(p, laine(), 20);
-			son(p, SoundEvents.ENTITY_SHEEP_AMBIENT, 1F);
-			Pratique.dire(p, TextFormatting.GREEN, "Bêêê... On te prend pour un mouton. Ne bouge plus.");
-		} else if (etait && t.calme == 0)
-			touffes(p, laine(), 12);
-		if (!complete || pas <= 0 || pas > 1 || !p.isOnGround() || p.isPassenger() || toison(p) >= COUCHES
-				|| p.world.getBlockState(p.getPosition().down()).getMaterial() != Material.ORGANIC)
+		boolean calme = complete && !p.isPassenger() && !p.isSwingInProgress && !p.isHandActive() && p.hurtTime == 0;
+		boolean immobile = pas < 0.01 && Math.abs(dy) < 0.01;
+		boolean appuie = p.isSneaking() && !t.accroupi;
+		t.accroupi = p.isSneaking();
+		boolean herbe = p.isOnGround() && p.world.getBlockState(p.getPosition().down()).getMaterial() == Material.ORGANIC;
+		if (mouton || p.getItemStackFromSlot(EquipmentSlotType.CHEST).getItem() == Pratique.pelerine && !complete) {
+			if (!calme || appuie) {
+				redevenir(p);
+				t.accroupi = true;
+				t.calme = -20; // le meme appui ne le rechange pas aussitot
+			} else {
+				if (p.getRNG().nextInt(300) == 0)
+					son(p, SoundEvents.ENTITY_SHEEP_AMBIENT, 1F);
+				t.broute = immobile && herbe && toison(p) < COUCHES ? t.broute + 1 : 0;
+				if (t.broute > 0 && t.broute % 40 == 0) {
+					touffes(p, new BlockParticleData(ParticleTypes.BLOCK, Blocks.GRASS_BLOCK.getDefaultState()), 6);
+					son(p, SoundEvents.ENTITY_GENERIC_EAT, 0.8F);
+				}
+				if (t.broute >= BROUTE) {
+					t.broute = 0;
+					pousser(p);
+				}
+			}
+		} else if (calme && p.isSneaking() && immobile && !p.isInWater()) {
+			if (++t.calme >= CALME) {
+				t.calme = 0;
+				devenir(p);
+			}
+		} else
+			t.calme = Math.min(0, t.calme + 1);
+		if (!complete || pas <= 0 || pas > 1 || p.isPassenger() || toison(p) >= COUCHES || !herbe)
 			return;
 		t.chemin += pas;
 		if (t.chemin < CHEMIN)
 			return;
 		t.chemin = 0;
+		pousser(p);
+	}
+
+	/** Une couche de plus. */
+	private static void pousser(PlayerEntity p) {
 		int n = toison(p) + 1;
 		toison(p, n);
 		touffes(p, ParticleTypes.HAPPY_VILLAGER, 15);

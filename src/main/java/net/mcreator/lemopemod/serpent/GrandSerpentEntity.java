@@ -273,6 +273,7 @@ public class GrandSerpentEntity extends TameableEntity implements IAnimatable {
 				joueur.rotationYaw = this.rotationYaw;
 				this.dataManager.set(RESTE, false);
 				joueur.startRiding(this);
+				dire(joueur, "Clic droit ou R : son pouvoir. V : " + this.espece.capacite());
 			}
 			return ActionResultType.func_233537_a_(this.world.isRemote);
 		}

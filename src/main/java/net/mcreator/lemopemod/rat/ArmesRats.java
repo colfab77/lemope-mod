@@ -3,7 +3,6 @@ package net.mcreator.lemopemod.rat;
 import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.fml.network.FMLPlayMessages;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -21,7 +20,6 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.RayTraceContext;
 import net.minecraft.util.math.EntityRayTraceResult;
 import net.minecraft.util.SoundEvents;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.IndirectEntityDamageSource;
 import net.minecraft.util.Hand;
@@ -32,8 +30,6 @@ import net.minecraft.particles.ParticleTypes;
 import net.minecraft.network.IPacket;
 import net.minecraft.item.UseAction;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ItemModelsProperties;
-import net.minecraft.item.IItemPropertyGetter;
 import net.minecraft.item.Item;
 import net.minecraft.entity.projectile.ProjectileItemEntity;
 import net.minecraft.entity.projectile.ProjectileHelper;
@@ -48,7 +44,6 @@ import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.itemgroup.Onglets;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
-import net.mcreator.lemopemod.Lemopemodv2Mod;
 
 import javax.annotation.Nullable;
 
@@ -85,9 +80,14 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 		elements.entities.add(() -> lancee);
 	}
 
-	/** On epaule en gardant le clic droit, on tire en le lachant. Une cartouche par coup, puis il faut recharger. */
+	/**
+	 * Comme l'arbalete : on garde le clic droit pour charger (poudre, balle, baguette), la balle reste dans le canon, meme range, et le clic
+	 * suivant tire. Accroupi, le tir est precis. Gestes a l'ecran : client/MousquetEnMain.
+	 */
 	public static class Mousquet extends Item {
-		private static final int VISER = 10, RECHARGE = 45, PORTEE = 48;
+		public static final int CHARGER = 40;
+		private static final int PORTEE = 48;
+		private static final String CHARGE = "charge";
 		private static final float DEGATS = 13;
 
 		Mousquet() {
@@ -97,7 +97,7 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 
 		@Override
 		public UseAction getUseAction(ItemStack s) {
-			return UseAction.BOW;
+			return UseAction.CROSSBOW;
 		}
 
 		@Override
@@ -114,50 +114,88 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 			return ItemStack.EMPTY;
 		}
 
+		/** La balle est-elle dans le canon ? */
+		public static boolean charge(ItemStack s) {
+			return s.hasTag() && s.getTag().getBoolean(CHARGE);
+		}
+
+		/** Charger ou tirer ne fait pas sortir l'arme de l'ecran ; changer d'arme, si. */
+		@Override
+		public boolean shouldCauseReequipAnimation(ItemStack avant, ItemStack apres, boolean autreCase) {
+			return autreCase || avant.getItem() != apres.getItem();
+		}
+
+		private static void son(World w, LivingEntity e, net.minecraft.util.SoundEvent s, float volume, float ton) {
+			w.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), s, SoundCategory.PLAYERS, volume, ton);
+		}
+
 		@Override
 		public ActionResult<ItemStack> onItemRightClick(World w, PlayerEntity p, Hand main) {
 			ItemStack s = p.getHeldItem(main);
+			if (charge(s)) {
+				p.getCooldownTracker().setCooldown(this, 12);
+				if (!w.isRemote) {
+					s.getTag().remove(CHARGE);
+					p.addStat(Stats.ITEM_USED.get(this));
+					s.damageItem(1, p, x -> x.sendBreakAnimation(main));
+					tirer((ServerWorld) w, p, main);
+				}
+				return ActionResult.resultConsume(s);
+			}
 			if (cartouches(p).isEmpty() && !p.abilities.isCreativeMode) {
 				if (!w.isRemote)
 					p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Il te faut des cartouches : l'Atelier-terrier en fabrique."), true);
 				return ActionResult.resultFail(s);
 			}
 			p.setActiveHand(main);
-			if (!w.isRemote)
-				w.playSound(null, p.getPosition(), SoundEvents.ITEM_CROSSBOW_LOADING_END, SoundCategory.PLAYERS, 0.6F, 0.8F);
 			return ActionResult.resultConsume(s);
+		}
+
+		/** Les bruits du chargement : la poudre, la balle, la baguette deux fois, puis le chien qu'on arme. */
+		@Override
+		public void onUsingTick(ItemStack s, LivingEntity e, int reste) {
+			if (e.world.isRemote)
+				return;
+			int t = getUseDuration(s) - reste;
+			if (t == 3)
+				son(e.world, e, SoundEvents.BLOCK_SAND_PLACE, 0.6F, 1.6F);
+			else if (t == 12)
+				son(e.world, e, SoundEvents.ITEM_ARMOR_EQUIP_CHAIN, 0.7F, 1.6F);
+			else if (t == 20 || t == 29)
+				son(e.world, e, SoundEvents.ITEM_CROSSBOW_LOADING_MIDDLE, 0.8F, 1.2F);
+			else if (t == CHARGER) {
+				son(e.world, e, SoundEvents.ITEM_CROSSBOW_LOADING_END, 1F, 0.8F);
+				if (e instanceof PlayerEntity)
+					((PlayerEntity) e).sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Chargé : lâche, puis clic droit pour tirer."), true);
+			}
 		}
 
 		@Override
 		public void onPlayerStoppedUsing(ItemStack s, World w, LivingEntity e, int reste) {
-			if (!(e instanceof PlayerEntity) || getUseDuration(s) - reste < VISER)
+			if (!(e instanceof PlayerEntity) || w.isRemote || getUseDuration(s) - reste < CHARGER)
 				return;
 			PlayerEntity p = (PlayerEntity) e;
 			ItemStack balles = cartouches(p);
-			if (balles.isEmpty() && !p.abilities.isCreativeMode)
-				return;
-			p.getCooldownTracker().setCooldown(this, RECHARGE);
-			p.addStat(Stats.ITEM_USED.get(this));
-			if (w.isRemote)
-				return;
-			if (!p.abilities.isCreativeMode)
+			if (!p.abilities.isCreativeMode) {
+				if (balles.isEmpty())
+					return;
 				balles.shrink(1);
-			Hand main = p.getActiveHand();
-			s.damageItem(1, p, x -> x.sendBreakAnimation(main));
-			tirer((ServerWorld) w, p);
+			}
+			s.getOrCreateTag().putBoolean(CHARGE, true);
 		}
 
-		private static void tirer(ServerWorld w, PlayerEntity p) {
+		private static void tirer(ServerWorld w, PlayerEntity p, Hand main) {
 			Vector3d oeil = p.getEyePosition(1), vers = p.getLookVec();
 			// la poudre noire n'est pas precise : la balle s'ecarte un peu
-			vers = vers.add(p.getRNG().nextGaussian() * 0.006, p.getRNG().nextGaussian() * 0.006, p.getRNG().nextGaussian() * 0.006).normalize();
+			double ecart = p.isSneaking() ? 0.0005 : 0.006;
+			vers = vers.add(p.getRNG().nextGaussian() * ecart, p.getRNG().nextGaussian() * ecart, p.getRNG().nextGaussian() * ecart).normalize();
 			Vector3d fin = oeil.add(vers.scale(PORTEE));
 			RayTraceResult mur = w.rayTraceBlocks(new RayTraceContext(oeil, fin, RayTraceContext.BlockMode.COLLIDER, RayTraceContext.FluidMode.NONE, p));
 			if (mur.getType() != RayTraceResult.Type.MISS)
 				fin = mur.getHitVec();
 			EntityRayTraceResult vise = ProjectileHelper.rayTraceEntities(w, p, oeil, fin, p.getBoundingBox().expand(vers.scale(PORTEE)).grow(1),
 					x -> !x.isSpectator() && x.canBeCollidedWith() && x != p.getRidingEntity());
-			Vector3d cote = vers.crossProduct(new Vector3d(0, 1, 0)).normalize(), bouche = oeil.add(vers.scale(1.3)).add(cote.scale(p.getActiveHand() == Hand.MAIN_HAND ? 0.25 : -0.25)).add(0, -0.15, 0);
+			Vector3d cote = vers.crossProduct(new Vector3d(0, 1, 0)).normalize(), bouche = oeil.add(vers.scale(1.3)).add(cote.scale(main == Hand.MAIN_HAND ? 0.25 : -0.25)).add(0, -0.15, 0);
 			w.playSound(null, p.getPosition(), SoundEvents.ENTITY_GENERIC_EXPLODE, SoundCategory.PLAYERS, 0.8F, 1.9F);
 			w.playSound(null, p.getPosition(), SoundEvents.ENTITY_FIREWORK_ROCKET_BLAST, SoundCategory.PLAYERS, 1.4F, 0.5F);
 			w.spawnParticle(ParticleTypes.FLAME, bouche.x, bouche.y, bouche.z, 6, 0.05, 0.05, 0.05, 0.03);
@@ -189,7 +227,8 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 		@Override
 		@OnlyIn(Dist.CLIENT)
 		public void addInformation(ItemStack s, @Nullable World w, List<ITextComponent> l, ITooltipFlag f) {
-			l.add(new StringTextComponent(TextFormatting.GRAY + "Garde le clic droit pour viser, lâche pour tirer"));
+			l.add(new StringTextComponent(TextFormatting.GRAY + (charge(s) ? TextFormatting.GOLD + "Chargé : clic droit pour tirer" : "Garde le clic droit 2 secondes pour charger")));
+			l.add(new StringTextComponent(TextFormatting.GRAY + "La balle reste dans le canon. Accroupi : tir précis"));
 			l.add(new StringTextComponent(TextFormatting.BLUE + "" + (int) DEGATS + " de dégâts, une cartouche par coup"));
 		}
 	}
@@ -275,16 +314,6 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 		@SubscribeEvent
 		public static void rendus(FMLClientSetupEvent event) {
 			RenderingRegistry.registerEntityRenderingHandler(lancee, m -> new SpriteRenderer<Bombe>(m, Minecraft.getInstance().getItemRenderer()));
-			event.enqueueWork(() -> {
-				IItemPropertyGetter vise = (s, w, e) -> e != null && e.isHandActive() && e.getActiveItemStack() == s ? 1F : 0F;
-				try {
-					// registerProperty n'est pas public avec ces noms (voir ArcsSylve)
-					ObfuscationReflectionHelper.findMethod(ItemModelsProperties.class, "func_239418_a_", Item.class, ResourceLocation.class,
-							IItemPropertyGetter.class).invoke(null, mousquet, new ResourceLocation("lemopemodv2", "vise"), vise);
-				} catch (Exception ex) {
-					Lemopemodv2Mod.LOGGER.warn("Mousquet : image en joue non enregistree", ex);
-				}
-			});
 		}
 	}
 }

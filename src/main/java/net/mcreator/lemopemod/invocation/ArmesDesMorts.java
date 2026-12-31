@@ -52,8 +52,8 @@ public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 	/** Creature en vol : fleches deja recues, de qui, jusqu'a quand ; et le repit avant de pouvoir etre enchainee de nouveau. */
 	private static final String FLECHES = "lemope_os_fleches", FLECHES_DE = "lemope_os_de", FLECHES_FIN = "lemope_os_fin", REPIT = "lemope_os_repit";
 	private static final int FLECHES_MAX = 3, MEMOIRE = 200;
-	/** Au sol : 5 secondes, 2 pour un boss. Puis un repit de 10 secondes, 25 pour un boss. */
-	private static final int CLOUE = 100, CLOUE_BOSS = 40, REPOS = 200, REPOS_BOSS = 500;
+	/** Au sol : 8 secondes, 4 pour un boss. Puis les chaines se reforment en 4 secondes, 12 pour un boss. */
+	private static final int CLOUE = 160, CLOUE_BOSS = 80, REPOS = 80, REPOS_BOSS = 240;
 	public static final EntityType<ChainesOs> CHAINES = EntityType.Builder.<ChainesOs>create(ChainesOs::new, EntityClassification.MISC).size(1F, 1F)
 			.setTrackingRange(96).setUpdateInterval(20).disableSerialization().immuneToFire()
 			.setCustomClientFactory((spawn, w) -> new ChainesOs(ArmesDesMorts.CHAINES, w)).build("chaines_os");
@@ -98,8 +98,8 @@ public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 		public void addInformation(ItemStack pile, @Nullable World world, List<ITextComponent> lignes, ITooltipFlag drapeau) {
 			lignes.add(new StringTextComponent(TextFormatting.LIGHT_PURPLE + "Plus fort qu'un arc ordinaire."));
 			lignes.add(new StringTextComponent(TextFormatting.GRAY + "+30 % sur une créature en l'air."));
-			lignes.add(new StringTextComponent(TextFormatting.GOLD + "3 flèches sur une créature en vol :"));
-			lignes.add(new StringTextComponent(TextFormatting.GOLD + "des chaînes d'os la clouent au sol."));
+			lignes.add(new StringTextComponent(TextFormatting.GOLD + "3 flèches sur la même créature :"));
+			lignes.add(new StringTextComponent(TextFormatting.GOLD + "des chaînes d'os la clouent au sol, même en vol."));
 		}
 	}
 
@@ -120,9 +120,10 @@ public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 	@SubscribeEvent
 	public void enVol(LivingHurtEvent e) {
 		LivingEntity v = e.getEntityLiving();
-		if (!v.world.isRemote && !v.isOnGround() && !v.isInWater() && e.getSource().getImmediateSource() instanceof AbstractArrowEntity
+		if (!v.world.isRemote && e.getSource().getImmediateSource() instanceof AbstractArrowEntity
 				&& e.getSource().getImmediateSource().getPersistentData().getBoolean(FLECHE_OS)) {
-			e.setAmount(e.getAmount() * EN_VOL);
+			if (!v.isOnGround() && !v.isInWater())
+				e.setAmount(e.getAmount() * EN_VOL);
 			if (e.getSource().getTrueSource() instanceof PlayerEntity && v instanceof MobEntity)
 				compter((PlayerEntity) e.getSource().getTrueSource(), (MobEntity) v);
 		}
@@ -132,11 +133,16 @@ public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 	private static void compter(PlayerEntity j, MobEntity v) {
 		CompoundNBT d = v.getPersistentData();
 		long t = v.world.getGameTime();
-		if (v instanceof EnderDragonEntity || t < d.getLong(REPIT) || v instanceof TameableEntity && ((TameableEntity) v).isTamed())
+		if (v instanceof EnderDragonEntity || v instanceof TameableEntity && ((TameableEntity) v).isTamed())
 			return;
+		if (t < d.getLong(REPIT)) { // dit au joueur, sinon il croit que les chaines ne marchent qu'une fois
+			j.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Les chaînes se reforment : " + (d.getLong(REPIT) - t + 19) / 20 + " s"), true);
+			return;
+		}
 		Vector3d sol = ChainesOs.sol(v);
-		if (sol == null || v.getPosY() - sol.y < 1.5)
+		if (sol == null)
 			return;
+		boolean vole = v.getPosY() - sol.y >= 1.5;
 		int n = (t < d.getLong(FLECHES_FIN) && d.hasUniqueId(FLECHES_DE) && d.getUniqueId(FLECHES_DE).equals(j.getUniqueID()) ? d.getInt(FLECHES) : 0) + 1;
 		if (n < FLECHES_MAX) {
 			d.putInt(FLECHES, n);
@@ -149,9 +155,10 @@ public class ArmesDesMorts extends Lemopemodv2ModElements.ModElement {
 		boolean boss = !v.isNonBoss() || Puissance.vie(v) >= 400;
 		d.remove(FLECHES);
 		d.remove(FLECHES_FIN);
-		d.putLong(REPIT, t + (boss ? REPOS_BOSS : REPOS));
-		ChainesOs.enchainer(j, v, sol, boss ? CLOUE_BOSS : CLOUE);
-		j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + "Cloué au sol !"), true);
+		int tenue = boss ? CLOUE_BOSS : CLOUE;
+		d.putLong(REPIT, t + tenue + (boss ? REPOS_BOSS : REPOS));
+		ChainesOs.enchainer(j, v, sol, tenue);
+		j.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + (vole ? "Cloué au sol !" : "Enchaîné !")), true);
 	}
 
 	@SubscribeEvent

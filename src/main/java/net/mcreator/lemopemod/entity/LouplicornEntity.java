@@ -66,6 +66,7 @@ import net.minecraft.entity.CreatureAttribute;
 import net.minecraft.entity.AgeableEntity;
 
 import net.mcreator.lemopemod.itemgroup.ClanKoboldsItemGroup;
+import net.mcreator.lemopemod.nord.Conduite;
 import net.mcreator.lemopemod.kobold.KoboldEntity;
 import net.mcreator.lemopemod.Lemopemodv2ModElements;
 
@@ -159,8 +160,10 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 		public void livingTick() {
 			super.livingTick();
 			this.updateArmSwingProgress();
-			if (!this.world.isRemote() && this.isSprinting() != (this.getAttackTarget() != null))
-				this.setSprinting(this.getAttackTarget() != null); // galop quand il chasse
+			PlayerEntity cavalier = Conduite.cavalier(this);
+			boolean galop = cavalier != null ? cavalier.isSprinting() : this.getAttackTarget() != null;
+			if (!this.world.isRemote() && this.isSprinting() != galop)
+				this.setSprinting(galop); // quand il chasse, ou quand son cavalier sprinte
 			if (!this.world.isRemote() && this.isTamed()) {
 				if (this.isSneaking() != this.couche())
 					this.setSneaking(this.couche());
@@ -198,10 +201,40 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			return this.deFenrir() || !this.world.isDaytime() && !this.montrePoisson((PlayerEntity) e);
 		}
 
-		/** Un cavalier kobold s'assied sur son dos. */
+		/** Un cavalier kobold s'assied sur son dos ; son maitre aussi, un peu plus en arriere, derriere la criniere. */
 		@Override
 		public double getMountedYOffset() {
-			return 3.4D;
+			return Conduite.cavalier(this) != null ? 3.0D - Conduite.ASSISE : 3.4D;
+		}
+
+		@Override
+		public void updatePassenger(Entity passager) {
+			if (passager instanceof PlayerEntity && this.isPassenger(passager))
+				Conduite.asseoir(this, this.renderYawOffset, passager, 0.5);
+			else
+				super.updatePassenger(passager);
+		}
+
+		@Override
+		public Entity getControllingPassenger() {
+			return Conduite.cavalier(this);
+		}
+
+		@Override
+		public boolean canBeSteered() {
+			return Conduite.cavalier(this) != null;
+		}
+
+		/** Monte, il galope ou regarde son maitre ; sa gueule continue de mordre ce qui les menace. */
+		@Override
+		public void travel(net.minecraft.util.math.vector.Vector3d mouvement) {
+			PlayerEntity c = Conduite.cavalier(this);
+			if (this.isAlive() && c != null) {
+				mouvement = Conduite.pas(this, c, mouvement, 1.15, 0.75);
+				if (mouvement == null)
+					return;
+			}
+			super.travel(mouvement);
 		}
 
 		@Override
@@ -209,7 +242,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			return NetworkHooks.getEntitySpawningPacket(this);
 		}
 
-		/** Couche sur ordre de son maitre (clic droit). */
+		/** Couche sur ordre de son maitre (accroupi + clic droit). */
 		public boolean couche() {
 			return this.getPersistentData().getBoolean("mob_accroupi");
 		}
@@ -346,7 +379,7 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 						this.setAttackTarget(null);
 						this.coucher(false);
 						this.world.setEntityState(this, (byte) 7);
-						dire(p, "Il est à toi : il te suit et se bat pour toi. Clic droit : couché ou debout. Viande ou poisson : le soigner.");
+						dire(p, "Il est à toi : il te suit et se bat pour toi. Main vide : monter. Accroupi + clic droit : couché ou debout. Viande ou poisson : le soigner.");
 					} else
 						this.world.setEntityState(this, (byte) 6);
 				}
@@ -363,7 +396,14 @@ public class LouplicornEntity extends Lemopemodv2ModElements.ModElement {
 			}
 			if (this.isBreedingItem(s))
 				return super.func_230254_b_(p, main);
-			if (!client) {
+			if (!client && s.isEmpty() && !p.isSecondaryUseActive() && !this.isChild()) {
+				if (!this.isBeingRidden()) {
+					this.coucher(false);
+					this.getNavigator().clearPath();
+					p.rotationYaw = this.rotationYaw;
+					p.startRiding(this);
+				}
+			} else if (!client) {
 				this.coucher(!this.couche());
 				dire(p, this.couche() ? "Il se couche et t'attend ici." : "Il te suit.");
 			}

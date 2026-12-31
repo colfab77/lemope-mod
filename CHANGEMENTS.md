@@ -3094,6 +3094,18 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Victoire : une prime au trésor et des habitants plus heureux. Défaite : ils sont tristes quelque temps.
 - Code : `village/Raids.java`, `Combat.java`, `Murs.java`, `client/VueScreen.java` ; essai : `sorts=raids`.
 
+## Retours de test : armes et créatures
+- **Mousquet** : on garde le clic droit 2 secondes pour charger (geste à l'écran, bruits de poudre, de balle et de baguette) ; la balle reste dans le canon même rangé, et le clic suivant tire. Accroupi, le tir est précis.
+- **Griffes d'Igrogne** : bond toutes les 4 secondes.
+- **Lance-dard** : les dards suivent la cible visée, qui s'illumine ; le 5e dard fait tout éclater.
+- **Arc d'os** : les chaînes viennent au bout de 3 flèches, sur toute créature, et tiennent 8 secondes (4 sur un boss).
+- **Épée d'oricron** : chaque coup bien chargé allume un éclat (5 au plus), le clic droit les libère en croissant. **Lance d'oricron** : elle se lance, transperce et revient.
+- **Tenue de berger** : accroupi 2 secondes, on devient vraiment un mouton.
+- **Yack des neiges** : il s'apprivoise, suit, attend et se monte. **Loup à corne** et **colibri** : leur maître les monte à main nue.
+- **Pingouins** : plus d'œufs en cadeau, mais des nouveautés (plume, varech, fleur de givre, bouteille à la mer avec un petit mot…). Rends-lui son **beau galet** : il devient ton ami, te suit et fait deux fois plus de cadeaux.
+- **Serpents** : la touche V est expliquée en montant (pont de glace, etc.).
+- **Piquants** : trois quêtes d'histoire de plus ; un enfant du chef se choisit à 20 d'amitié au lieu de 25.
+
 ## Bâton d'architecte : la roue rapide (30 décembre)
 - **Alt gauche maintenu** : une roue s'ouvre sans quitter le jeu. On pointe, on relâche. Les 9 outils au milieu, les opérations sur la sélection autour.
 - Molette dans la roue : où les blocs se posent. Clic droit : le menu complet. Une pression brève : retour à l'outil d'avant.

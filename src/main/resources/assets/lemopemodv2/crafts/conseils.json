@@ -1,6 +1,7 @@
 {
  "_aide": "Textes du guide des crafts : où trouver ce qui ne se fabrique pas (obtenir), usages sans craft (utiliser), objets techniques hors de la liste (caches). Une clé peut contenir plusieurs objets séparés par des espaces, avec une étoile. Vérifier avec python3 outils/verifier_conseils.py.",
  "obtenir": {
+  "beau_galet bouteille_mer": "Un pingouin nourri de poisson te l'offre de temps en temps.",
   "tenture_veuve tenture_argiope": "Seule l'Arachne de la Filature de ta cité en tisse : passe-lui commande.",
   "tenture_fantome": "Seule l'Arachne de la Filature de ta cité en tisse, au niveau 2 de sa filature.",
   "bombe_rat cartouche_rat": "Seul le Rat de l'Atelier-terrier de ta cité en fabrique : passe-lui commande.",
@@ -114,6 +115,8 @@
   "minerai_oricron": "Tout au fond, sous la hauteur 14, dans la pierre d'Arcanum Mortem, la dimension du mod. Pioche en netherite obligatoire."
  },
  "utiliser": {
+  "beau_galet": "Rends-le à un pingouin : il devient ton ami, te suit et te fait plus de cadeaux.",
+  "bouteille_mer": "Clic droit pour l'ouvrir : un petit mot et une surprise.",
   "minecraft:glass_bottle": "Sert de fiole vide pour toutes les machines du mod.",
   "mithril_brut": "Clic droit sur un nain : il te rend des lingots contre une petite taxe.",
   "lingot_ferrocendre": "2 lingots à l'enclume runique : 2 places de runes sur une arme, un outil ou une armure.",

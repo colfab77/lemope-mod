@@ -194,6 +194,7 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 			this.goalSelector.addGoal(1, this.vie = new PecheEtCadeaux(this));
 			this.goalSelector.addGoal(2, new SwimGoal(this));
 			this.goalSelector.addGoal(3, new TemptGoal(this, 1, Ingredient.fromItems(Items.COD, Items.SALMON, Items.TROPICAL_FISH), false));
+			this.goalSelector.addGoal(3, this.vie.new Suivre());
 			this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.2, 60));
 			this.goalSelector.addGoal(5, new LookAtGoal(this, PlayerEntity.class, (float) 8));
 			this.goalSelector.addGoal(6, new LookAtGoal(this, BebepinguinEntity.CustomEntity.class, (float) 6));
@@ -254,6 +255,8 @@ public class PinguinEntity extends Lemopemodv2ModElements.ModElement {
 		public ActionResultType func_230254_b_(PlayerEntity sourceentity, Hand hand) {
 			ItemStack itemstack = sourceentity.getHeldItem(hand);
 			ActionResultType retval = ActionResultType.func_233537_a_(this.world.isRemote());
+			if (!this.world.isRemote() && this.vie.clic(sourceentity, hand))
+				return retval;
 			super.func_230254_b_(sourceentity, hand);
 			Item donne = sourceentity.getHeldItemMainhand().getItem();
 			if (!this.world.isRemote() && (donne == Items.COD || donne == Items.SALMON || donne == Items.TROPICAL_FISH))

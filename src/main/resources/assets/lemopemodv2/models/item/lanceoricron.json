@@ -10,6 +10,12 @@
         "custom_model_data": 1
       },
       "model": "lemopemodv2:item/lanceoricron_ancien"
+    },
+    {
+      "predicate": {
+        "lemopemodv2:jetee": 1
+      },
+      "model": "lemopemodv2:armes/main_vide"
     }
   ]
 }

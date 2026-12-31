@@ -405,6 +405,14 @@ public final class EssaiVisuel {
 			log("mesure des apparitions");
 			return;
 		}
+		if ("retours".equals(liste)) {
+			// mousquet, oricron, montures et pingouin
+			MinecraftForge.EVENT_BUS.register(EssaiRetours.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des armes et montures");
+			return;
+		}
 		if ("sanctuaire".equals(liste)) {
 			// les Griffes d'Igrogne et l'Aiguillon de Beezdardar
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSanctuaire.class);

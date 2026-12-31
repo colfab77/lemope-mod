@@ -25,7 +25,6 @@ import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.ai.goal.Goal;
@@ -39,6 +38,12 @@ import net.minecraft.entity.ai.goal.FollowParentGoal;
 import net.minecraft.entity.ai.goal.EatGrassGoal;
 import net.minecraft.entity.ai.goal.BreedGoal;
 import net.minecraft.entity.MobEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.ai.attributes.Attributes;
+import net.minecraft.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.AgeableEntity;
@@ -54,15 +59,18 @@ import java.util.EnumSet;
  * Yack de givre : une proie qui se fait passer pour un predateur.  Si on l'approche sans precaution, il se dresse, montre les crocs
  * et rugit ; si l'intrus reste, il s'enfuit : tout etait du bluff.  Il ne mord jamais.  A la cisaille il perd sa toison (2 a 4 blocs de laine) ;
  * elle repousse quand il broute, ou d'elle-meme au bout d'un moment. Se reproduit avec la fleur de givre.
+ * La fleur de givre l'apprivoise (le ble aussi, plus lentement) : il suit alors son maitre, se laisse chevaucher, et tient dans l'orbe des liens.
  */
-public class YackEntity extends AnimalEntity implements IAnimatable {
+public class YackEntity extends TameableEntity implements IAnimatable {
 	private static final DataParameter<Boolean> TONDU = EntityDataManager.createKey(YackEntity.class, DataSerializers.BOOLEAN);
 	/** Vrai pendant le grand bluff (pour l'animation « menace »). */
 	private static final DataParameter<Boolean> MENACE = EntityDataManager.createKey(YackEntity.class, DataSerializers.BOOLEAN);
 	private int reposBluff;
+	/** Apprivoise : il suit son maitre, ou l'attend. */
+	private boolean attend;
 	private final AnimationFactory factory = new AnimationFactory(this);
 
-	public YackEntity(EntityType<? extends AnimalEntity> type, World world) {
+	public YackEntity(EntityType<? extends TameableEntity> type, World world) {
 		super(type, world);
 		this.stepHeight = 1.1F;
 	}
@@ -85,10 +93,31 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new SwimGoal(this));
-		this.goalSelector.addGoal(1, new PanicGoal(this, 1.8));
+		this.goalSelector.addGoal(1, new PanicGoal(this, 1.8) {
+			@Override
+			public boolean shouldExecute() {
+				return !isBeingRidden() && super.shouldExecute();
+			}
+		});
+		this.goalSelector.addGoal(1, new Goal() {
+			{
+				setMutexFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP));
+			}
+
+			@Override
+			public boolean shouldExecute() {
+				return isTamed() && attend || isBeingRidden();
+			}
+
+			@Override
+			public void startExecuting() {
+				getNavigator().clearPath();
+			}
+		});
 		this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
 		this.goalSelector.addGoal(3, new TemptGoal(this, 1.1, Ingredient.fromItems(FleuredegivreBlock.block.asItem(), Items.WHEAT), false));
 		this.goalSelector.addGoal(3, new Bluff());
+		this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.5, 9F, 4F, false));
 		this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
 		this.goalSelector.addGoal(5, new EatGrassGoal(this));
 		this.goalSelector.addGoal(6, new WaterAvoidingRandomWalkingGoal(this, 1.0));
@@ -104,7 +133,24 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 
 	@Override
 	public AgeableEntity func_241840_a(ServerWorld world, AgeableEntity autre) {
-		return Yacks.yack.create(world);
+		YackEntity petit = Yacks.yack.create(world);
+		if (petit != null && this.isTamed() && this.getOwnerId() != null) {
+			petit.setTamed(true);
+			petit.setOwnerId(this.getOwnerId());
+			petit.enablePersistence();
+		}
+		return petit;
+	}
+
+	private static void dire(PlayerEntity p, String texte) {
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.AQUA + texte), true);
+	}
+
+	/** Apprivoise, il est mieux nourri. */
+	@Override
+	public void setTamed(boolean apprivoise) {
+		super.setTamed(apprivoise);
+		this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(apprivoise ? 80 : 50);
 	}
 
 	@Override
@@ -125,7 +171,87 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 			}
 			return ActionResultType.func_233537_a_(this.world.isRemote());
 		}
+		boolean client = this.world.isRemote();
+		if (isBreedingItem(objet) && !this.isTamed() && !this.isChild()) {
+			if (!client) {
+				this.consumeItemFromStack(joueur, objet);
+				this.enablePersistence();
+				boolean fleur = objet.getItem() == FleuredegivreBlock.block.asItem();
+				if (this.rand.nextInt(fleur ? 2 : 5) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, joueur)) {
+					this.setTamedBy(joueur);
+					this.setHealth(this.getMaxHealth());
+					this.dataManager.set(MENACE, false);
+					this.world.setEntityState(this, (byte) 7);
+					dire(joueur, "Il est à toi, il te suit ! Main vide : monter. Accroupi + clic droit : il t'attend ou te suit.");
+				} else {
+					this.world.setEntityState(this, (byte) 6);
+					dire(joueur, fleur ? "Il mâche, encore méfiant…" : "Il mâche, encore méfiant… La fleur de givre lui plairait davantage.");
+				}
+			}
+			return ActionResultType.func_233537_a_(client);
+		}
+		if (this.isTamed() && this.isOwner(joueur) && isBreedingItem(objet) && this.getHealth() < this.getMaxHealth()) {
+			if (!client) {
+				this.consumeItemFromStack(joueur, objet);
+				this.heal(10);
+			}
+			return ActionResultType.func_233537_a_(client);
+		}
+		if (this.isTamed() && this.isOwner(joueur) && objet.isEmpty() && main == Hand.MAIN_HAND && !this.isChild()) {
+			if (!client) {
+				if (joueur.isSecondaryUseActive()) {
+					this.attend = !this.attend;
+					dire(joueur, this.attend ? "Il t'attend ici." : "Il te suit.");
+				} else if (!this.isBeingRidden()) {
+					this.attend = false;
+					joueur.rotationYaw = this.rotationYaw;
+					joueur.startRiding(this);
+				}
+			}
+			return ActionResultType.func_233537_a_(client);
+		}
 		return super.func_230254_b_(joueur, main);
+	}
+
+	// ------------------------------------------------------------------ monture
+	@Override
+	@Nullable
+	public Entity getControllingPassenger() {
+		return Conduite.cavalier(this);
+	}
+
+	@Override
+	public boolean canBeSteered() {
+		return Conduite.cavalier(this) != null;
+	}
+
+	/** Derriere la bosse, dans la toison (outils/epique/yack2.py). */
+	@Override
+	public double getMountedYOffset() {
+		return (this.estTondu() ? 2.8 : 3.15) - Conduite.ASSISE;
+	}
+
+	@Override
+	public void updatePassenger(Entity passager) {
+		if (this.isPassenger(passager))
+			Conduite.asseoir(this, this.renderYawOffset, passager, 0.55);
+	}
+
+	@Override
+	public void travel(Vector3d mouvement) {
+		PlayerEntity c = Conduite.cavalier(this);
+		if (this.isAlive() && c != null) {
+			mouvement = Conduite.pas(this, c, mouvement, 1.25, 0.62);
+			if (mouvement == null)
+				return;
+		}
+		super.travel(mouvement);
+	}
+
+	/** Le pied sur : il descend une pente de quatre blocs sans se blesser. */
+	@Override
+	public boolean onLivingFall(float distance, float multiplicateur) {
+		return super.onLivingFall(Math.max(0, distance - 2), multiplicateur);
 	}
 
 	@Override
@@ -148,12 +274,14 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 	public void writeAdditional(CompoundNBT nbt) {
 		super.writeAdditional(nbt);
 		nbt.putBoolean("Tondu", this.estTondu());
+		nbt.putBoolean("Attend", this.attend);
 	}
 
 	@Override
 	public void readAdditional(CompoundNBT nbt) {
 		super.readAdditional(nbt);
 		this.setTondu(nbt.getBoolean("Tondu"));
+		this.attend = nbt.getBoolean("Attend");
 	}
 
 	@Override
@@ -206,7 +334,7 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 
 		@Override
 		public boolean shouldExecute() {
-			if (isChild() || isInLove() || reposBluff > 0 || ticksExisted % 10 != 0)
+			if (isTamed() || isChild() || isInLove() || reposBluff > 0 || ticksExisted % 10 != 0)
 				return false;
 			this.cible = intrus();
 			return this.cible != null;
@@ -261,7 +389,7 @@ public class YackEntity extends AnimalEntity implements IAnimatable {
 		else if (this.isInWater())
 			nom = "swim";
 		else if (event.isMoving())
-			nom = this.getMotion().lengthSquared() > 0.02 ? "run" : "walk";
+			nom = this.getMotion().mul(1, 0, 1).lengthSquared() > 0.02 ? "run" : "walk";
 		event.getController().setAnimation(new AnimationBuilder().addAnimation(nom, nom.equals("death") || nom.equals("menace") ? EDefaultLoopTypes.HOLD_ON_LAST_FRAME : EDefaultLoopTypes.LOOP));
 		return PlayState.CONTINUE;
 	}

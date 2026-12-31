@@ -1413,13 +1413,5 @@
         0.6
       ]
     }
-  },
-  "overrides": [
-    {
-      "predicate": {
-        "lemopemodv2:vise": 1
-      },
-      "model": "lemopemodv2:armes/mousquet_rat_vise"
-    }
-  ]
+  }
 }

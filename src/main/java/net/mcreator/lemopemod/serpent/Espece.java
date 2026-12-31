@@ -32,4 +32,20 @@ public enum Espece {
 		this.selleHaut = selleHaut;
 		this.selleDevant = selleDevant;
 	}
+
+	/** Ce que fait la touche V, dit au cavalier quand il monte (serpent/Monture.java). */
+	public String capacite() {
+		switch (this) {
+			case SONNETTE :
+				return "plonger sous le sable, puis surgir";
+			case PLUMES :
+				return "piquer du ciel comme la foudre";
+			case BASILIC :
+				return "laisser sa mue en leurre";
+			case GLACE :
+				return "un pont de glace sous lui, pour traverser les ravins";
+			default :
+				return "un blizzard qui renvoie les flèches";
+		}
+	}
 }

@@ -50,7 +50,7 @@ import io.netty.buffer.Unpooled;
  */
 @Lemopemodv2ModElements.ModElement.Tag
 public class ClanPiquants extends Lemopemodv2ModElements.ModElement {
-	public static final int ENNEMI = -5, AMI = 10, FRERE = 25, MIN = -20, MAX = 50;
+	public static final int ENNEMI = -5, AMI = 10, FRERE = 20, MIN = -20, MAX = 50;
 	private static final String CLE = "PiquantsAmitie";
 	private static final String RECUS = "PiquantsRecus", CHOISI = "PiquantsChoix";
 	private static final int TOUS = 7;

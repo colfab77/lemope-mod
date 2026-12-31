@@ -288,7 +288,9 @@ def poser():
                                               'textures': {'0': 'lemopemodv2:blocks/' + tex}, 'elements': elements, 'display': tenue}, serre=True)
         Image.fromarray(img).save(os.path.join(A.ASSETS, 'textures/blocks', tex + '.png'))
         ecrire('item/' + item + '.json', {'parent': 'lemopemodv2:custom/' + custom, 'textures': {k: 'lemopemodv2:blocks/' + tex for k in ('0', 'particle')},
-                                          'overrides': [{'predicate': {'custom_model_data': 1}, 'model': 'lemopemodv2:item/' + item + '_ancien'}]})
+                                          'overrides': [{'predicate': {'custom_model_data': 1}, 'model': 'lemopemodv2:item/' + item + '_ancien'}]
+                                          # la lance jetee (oricron/LanceJetee.java) : la main est vide jusqu'a son retour
+                                          + ([{'predicate': {'lemopemodv2:jetee': 1}, 'model': 'lemopemodv2:armes/main_vide'}] if item == 'lanceoricron' else [])})
 
 
 if __name__ == '__main__':

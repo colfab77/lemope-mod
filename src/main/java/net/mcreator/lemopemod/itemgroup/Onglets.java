@@ -107,7 +107,7 @@ public class Onglets extends Lemopemodv2ModElements.ModElement {
 			// clan de Noel
 			"noel_* grelot_traineau cadeau_noel grand_cadeau_noel", //
 			// betes
-			"fenrir_spawn_egg volf_spawn_egg louplicorn_spawn_egg abominotouffe* pinguin_spawn_egg bebepinguin_spawn_egg oeufpinguin", //
+			"fenrir_spawn_egg volf_spawn_egg louplicorn_spawn_egg abominotouffe* pinguin_spawn_egg bebepinguin_spawn_egg oeufpinguin beau_galet bouteille_mer", //
 			"escargotpolaire_spawn_egg polarpuffle_spawn_egg villageoisflake_spawn_egg roiflake_spawn_egg glacies_spawn_egg", //
 			"decharne_spawn_egg", //
 			// givrelithe
