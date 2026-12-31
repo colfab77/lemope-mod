@@ -66,7 +66,7 @@ final class TourLanterne {
 			}
 			m.addPotionEffect(new EffectInstance(Effects.GLOWING, 100, 0, false, false));
 		}
-		if (vu == null || w.getGameTime() - tour.alerte < SILENCE && tour.alerte != 0)
+		if (vu == null || c.registre.alerte.generale() || w.getGameTime() - tour.alerte < SILENCE && tour.alerte != 0)
 			return;
 		tour.alerte = w.getGameTime();
 		BlockPos p = tour.devant();

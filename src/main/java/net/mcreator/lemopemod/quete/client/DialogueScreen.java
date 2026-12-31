@@ -84,6 +84,7 @@ public class DialogueScreen extends Screen {
 		y = height - H - 14;
 		int by = y + H - 26;
 		int bx = x + w - 12;
+		guilde(by);
 		if (!derniere()) {
 			addButton(new LemopeButton(bx - 70, by, 70, 18, "Suite ▸", LemopeButton.Style.PRINCIPAL, t, b -> avancer()));
 		} else if (mode == QuetesServeur.OFFRE && !queteId.isEmpty()) {
@@ -95,6 +96,17 @@ public class DialogueScreen extends Screen {
 		} else {
 			addButton(new LemopeButton(bx - 70, by, 70, 18, "Au revoir", LemopeButton.Style.SECONDAIRE, t, b -> closeScreen()));
 		}
+	}
+
+	/** Chez l'hotesse : « Autre quete », et les missions quand c'est Veloria. */
+	private void guilde(int by) {
+		int gx = x + 90;
+		if (!derniere() || !d.getBoolean("guilde") || mode == QuetesServeur.RENDU)
+			return;
+		addButton(new LemopeButton(gx, by, 60, 18, "Autre quête", LemopeButton.Style.SECONDAIRE, t, b -> envoyer(QuetesReseau.AUTRE)));
+		Entity e = minecraft == null || minecraft.world == null ? null : minecraft.world.getEntityByID(entite);
+		if (e instanceof net.mcreator.lemopemod.guilde.VeloriaEntity && mode != QuetesServeur.OFFRE)
+			addButton(new LemopeButton(gx + 64, by, 60, 18, "Missions", LemopeButton.Style.PRINCIPAL, t, b -> envoyer(QuetesReseau.MISSIONS)));
 	}
 
 	private void envoyer(int action) {

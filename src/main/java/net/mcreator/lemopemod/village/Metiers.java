@@ -82,6 +82,13 @@ public final class Metiers {
 		public final Aventures aventures = new Aventures();
 		/** Les gobelins qui viennent piller la cite. */
 		public final Raids raids = new Raids();
+		/** Monstres et boss hors des raids. Pas sauvegarde. */
+		public final Alerte alerte = new Alerte();
+
+		/** Faut-il se battre, raid ou alerte generale ? */
+		boolean guerre() {
+			return raids.combat() || alerte.generale();
+		}
 
 		/** Pour les essais : les murs montent tout de suite. */
 		public void finirMurs(ServerWorld w, Territoires.Cite c) {

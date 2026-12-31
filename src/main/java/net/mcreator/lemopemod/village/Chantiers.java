@@ -743,8 +743,44 @@ public final class Chantiers {
 			}
 	}
 
+	/** Batiments finis avant : leurs lits deviennent ceux de la dimension, et la mairie recoit les siens la ou la place est libre. */
+	static void changerLits(ServerWorld w, Territoires.Cite c) {
+		for (Chantier ch : c.chantiers) {
+			Modele plan = !ch.fini || ch.litsPoses || ch.bat == Batiment.PERSO ? null : Modele.de(ch.bat, ch.niveau);
+			if (plan == null || !Terrain.charge(w, ch))
+				continue;
+			boolean attend = false;
+			for (Modele.Bloc b : plan.blocs) {
+				boolean lit = b.etat.getBlock() instanceof net.minecraft.block.BedBlock;
+				if (!lit && !(ch.bat == Batiment.HOTEL_DE_VILLE && b.etat.getBlock() == Blocks.BARREL))
+					continue;
+				BlockPos p = ch.monde(plan, b.p);
+				BlockState la = w.getBlockState(p), voulu = ch.etat(b.etat);
+				if (la.getBlock() == voulu.getBlock())
+					continue;
+				boolean vieux = lit && la.getBlock() instanceof net.minecraft.block.BedBlock;
+				if (vieux && la.get(net.minecraft.block.BedBlock.OCCUPIED))
+					attend = true; // on ne reveille personne
+				else if (vieux || ch.bat == Batiment.HOTEL_DE_VILLE && la.getMaterial() == Material.AIR && (!lit || moitieLibre(w, p, voulu)))
+					w.setBlockState(p, voulu, SANS_VOISINS);
+			}
+			ch.litsPoses = !attend;
+			Territoires.garder(w.getServer());
+		}
+	}
+
+	/** L'autre moitie du lit a-t-elle aussi sa place ? */
+	private static boolean moitieLibre(ServerWorld w, BlockPos p, BlockState lit) {
+		net.minecraft.util.Direction d = lit.get(net.minecraft.block.BedBlock.HORIZONTAL_FACING);
+		BlockState o = w.getBlockState(p.offset(lit.get(net.minecraft.block.BedBlock.PART) == net.minecraft.state.properties.BedPart.FOOT ? d : d.getOpposite()));
+		return o.getMaterial() == Material.AIR || o.getBlock() == lit.getBlock();
+	}
+
 	private static void finir(ServerWorld w, Territoires.Cite c, Chantier ch, Modele m) {
 		boolean agrandi = ch.agrandit;
+		ch.litsPoses = true;
+		if (ch.bat == Batiment.HOTEL_DE_VILLE && !agrandi)
+			Habitants.installer(w, ch);
 		ch.fini = true;
 		ch.agrandit = false;
 		if (agrandi) {

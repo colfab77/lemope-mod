@@ -38,6 +38,8 @@ public class Chantier {
 	public int plan, ptx = 1, ptz = 1;
 	public String pnom = "";
 	public Modele perso;
+	/** Les lits (et le tonneau de la mairie) ajoutes apres coup aux batiments deja finis : une seule fois. */
+	boolean litsPoses;
 	/** Mineur : le nombre de cases de sa mine deja creusees. */
 	public int mine;
 	/** Un builder construit ici : jusqu'a quand, et ce qu'il ajoute a la vitesse. */
@@ -219,6 +221,7 @@ public class Chantier {
 		t.putInt("niveau", niveau);
 		t.putBoolean("agrandit", agrandit);
 		t.putString("surface", surface);
+		t.putBoolean("litsPoses", litsPoses);
 		if (bat == Batiment.PERSO) {
 			t.putInt("plan", plan);
 			t.putString("pnom", pnom);
@@ -258,6 +261,7 @@ public class Chantier {
 			if (p != null)
 				c.adopter(p);
 		}
+		c.litsPoses = t.getBoolean("litsPoses");
 		if (t.contains("surface"))
 			c.surface = t.getString("surface");
 		return c;

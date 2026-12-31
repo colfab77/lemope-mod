@@ -145,6 +145,8 @@ public final class QuetesServeur {
 	}
 
 	public static String idDe(Entity e) {
+		if (e instanceof net.mcreator.lemopemod.guilde.VeloriaEntity)
+			return HOTESSE; // dans la cite, Veloria tient la guilde a sa place
 		ResourceLocation r = e.getType().getRegistryName();
 		return r == null ? "" : r.toString();
 	}
@@ -448,17 +450,44 @@ public final class QuetesServeur {
 		// 3. une nouvelle quete : chaque PNJ de la meme espece propose une quete differente
 		Quete offre = offrePour(p, pnj, id, null);
 		if (offre != null) {
-			ouvrir(p, pnj, offre, OFFRE, offre.dialogueDebut.isEmpty() ? Collections.singletonList("J'ai besoin de ton aide.") : offre.dialogueDebut);
+			ouvrir(p, pnj, offre, OFFRE, offre.dialogueDebut.isEmpty() ? Collections.singletonList(offre.resume.isEmpty() ? "J'ai besoin de ton aide." : offre.resume) : offre.dialogueDebut);
 			return;
 		}
 		// 5. rien pour l'instant
 		ouvrir(p, pnj, null, INFO, Collections.singletonList("Je n'ai rien à te demander pour le moment, voyageur. Reviens plus tard."));
 	}
 
+	/** La maitresse de la Grande Guilde : elle propose aussi, une par une, les affiches du tableau. */
+	private static final String HOTESSE = "lemopemodv2:maitresse_guilde";
+
+	private static boolean propose(Quete q, String id) {
+		return q.pnj.contains(id) || q.tableau && HOTESSE.equals(id);
+	}
+
+	/** « Autre quete » : la suivante apres celle-ci, dans l'ordre des rangs. */
+	private static void autre(ServerPlayerEntity p, Entity pnj, String apres) {
+		String id = idDe(pnj);
+		List<Quete> l = new ArrayList<>();
+		for (Quete q : QueteRegistre.liste())
+			if (propose(q, id) && disponible(p, q))
+				l.add(q);
+		if (l.isEmpty()) {
+			ouvrir(p, pnj, null, INFO, Collections.singletonList("Je n'ai pas d'autre quête pour toi aujourd'hui. Reviens demain, ou change de rang."));
+			return;
+		}
+		l.sort((a, b) -> net.mcreator.lemopemod.guilde.Guilde.indexRang(a.rang) - net.mcreator.lemopemod.guilde.Guilde.indexRang(b.rang));
+		int i = 0;
+		for (int k = 0; k < l.size(); k++)
+			if (l.get(k).id.equals(apres))
+				i = (k + 1) % l.size();
+		Quete q = l.get(i);
+		ouvrir(p, pnj, q, OFFRE, q.dialogueDebut.isEmpty() ? Collections.singletonList(q.resume.isEmpty() ? "J'ai besoin de ton aide." : q.resume) : q.dialogueDebut);
+	}
+
 	private static Quete offrePour(PlayerEntity p, Entity pnj, String id, Quete sauf) {
 		List<Quete> l = new ArrayList<>();
 		for (Quete q : QueteRegistre.liste())
-			if (q != sauf && q.pnj.contains(id) && disponible(p, q))
+			if (q != sauf && propose(q, id) && disponible(p, q))
 				l.add(q);
 		if (l.isEmpty())
 			return null;
@@ -473,8 +502,11 @@ public final class QuetesServeur {
 		CompoundNBT d = q == null ? new CompoundNBT() : decrire(p, q);
 		d.putInt("entite", pnj.getEntityId());
 		d.putInt("mode", mode);
+		d.putBoolean("guilde", HOTESSE.equals(idDe(pnj)));
+		if (pnj instanceof net.mcreator.lemopemod.guilde.VeloriaEntity)
+			d.putString("nom", "Véloria");
 		// un personnage croise en chemin (ni donneur ni receveur) parle en son propre nom
-		if (q != null && !q.pnj.contains(idDe(pnj)) && !q.rendu().contains(idDe(pnj)))
+		if (q != null && !propose(q, idDe(pnj)) && !q.rendu().contains(idDe(pnj)))
 			d.putString("nom", pnj.getDisplayName().getString().trim());
 		if (q == null) {
 			d.putString("faction", pnj.getType().getRegistryName() != null && pnj.getType().getRegistryName().getPath().contains("squelet") ? "necromancie"
@@ -629,6 +661,17 @@ public final class QuetesServeur {
 			synchroniser(p);
 			return;
 		}
+		if (action == QuetesReseau.AUTRE || action == QuetesReseau.MISSIONS) {
+			Entity h = p.world.getEntityByID(entite);
+			if (h == null || !h.isAlive() || p.getDistanceSq(h) > 12 * 12 || !HOTESSE.equals(idDe(h)))
+				return;
+			net.mcreator.lemopemod.guilde.Territoires.Cite c = action == QuetesReseau.MISSIONS ? net.mcreator.lemopemod.guilde.Territoires.citeA(p.world, h.getPosition()) : null;
+			if (action == QuetesReseau.AUTRE)
+				autre(p, h, id);
+			else if (c != null)
+				net.mcreator.lemopemod.village.Aventures.ouvrir(p, c, 1);
+			return;
+		}
 		Quete q = QueteRegistre.get(id);
 		if (q == null)
 			return;
@@ -642,7 +685,7 @@ public final class QuetesServeur {
 					envoyerTableau(p);
 					break;
 				}
-				if (proche && q.pnj.contains(idDe(pnj)) && disponible(p, q)) {
+				if (proche && propose(q, idDe(pnj)) && disponible(p, q)) {
 					racine(p).getCompound("donneurs").putUniqueId(q.id, pnj.getUniqueID());
 					racine(p).getCompound("positions").putIntArray(q.id, new int[]{(int) pnj.getPosX(), (int) pnj.getPosY(), (int) pnj.getPosZ()});
 					racine(p).getCompound("dims").putString(q.id, p.world.getDimensionKey().getLocation().toString());
