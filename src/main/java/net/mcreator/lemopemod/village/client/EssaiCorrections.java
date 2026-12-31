@@ -126,7 +126,7 @@ public final class EssaiCorrections {
 			}
 			net.minecraft.util.Direction f = w.getBlockState(p).get(Pancarte.FACING);
 			EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f facing %.1f %.1f %.1f", p.getX() + 0.5 + f.getXOffset() * recul + 0.8 * f.getZOffset(), p.getY(),
-					p.getZ() + 0.5 + f.getZOffset() * recul + 0.8 * f.getXOffset(), p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5));
+					p.getZ() + 0.5 + f.getZOffset() * recul + 0.8 * f.getXOffset(), p.getX() + 0.5, p.getY() - 0.7, p.getZ() + 0.5));
 		});
 	}
 
@@ -248,6 +248,7 @@ public final class EssaiCorrections {
 		devant(1125, Batiment.FERMIER, 2.6);
 		photo(1155, "c25_niveau2");
 		// accroupi, mains vides, dans la maison
+		cmds(1158, "clear @a");
 		cite(1160, (w, c) -> {
 			BlockPos p = trouver(c, Batiment.MAISON_A).devant();
 			EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), "tp @a " + p.getX() + " " + p.getY() + " " + p.getZ());

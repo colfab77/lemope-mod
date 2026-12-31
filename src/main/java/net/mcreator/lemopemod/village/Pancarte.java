@@ -130,7 +130,7 @@ public class Pancarte extends Block {
 				continue;
 			TileEntity t = w.getTileEntity(ch.pancarte);
 			if (t instanceof TE)
-				((TE) t).ecrire(ch.titre(), texte(c, ch));
+				((TE) t).ecrire(ch.bat == Batiment.MAISON_A || ch.bat == Batiment.MAISON_B ? "Maison" : ch.titre(), texte(c, ch));
 			else
 				ch.pancarte = null; // disparue sans qu'on l'ait cassee : on la remet
 		}
