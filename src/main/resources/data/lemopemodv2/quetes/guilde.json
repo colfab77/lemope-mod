@@ -15,7 +15,7 @@
         "Je t'inscris comme aventurier. Tu commences au rang F, comme tout le monde.",
         "Les affiches sont au panneau de guilde, sur le mur de gauche. Tu peux prendre celles de ton rang et du rang juste au-dessus.",
         "Rapporte-moi ce qu'elles demandent : tu gagneras des pièces et des points de guilde. Avec assez de points, ta carte change de rang.",
-        "Et quand tu seras de rang E, il y a une affiche un peu spéciale : fonder ta propre cité."
+        "Et quand tu seras de rang E, viens me parler : je t'aiderai à fonder ta propre cité."
       ],
       "dialogue_fin": [
         "Voilà ta première bourse. Bonne chance, aventurier."
@@ -355,6 +355,7 @@
         "guilde_bienvenue"
       ],
       "repetable": false,
+      "dialogue_debut": ["Tu as assez fait tes preuves pour fonder ta propre cité.", "Apporte-moi cinq pièces d'argent, de la pierre taillée et des bûches : je te donnerai le plan de l'hôtel de ville."],
       "dialogue_attente": [
         "L'affiche est toujours à ton nom. Reviens quand ce sera fait."
       ],

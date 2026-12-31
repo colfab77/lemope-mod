@@ -262,6 +262,24 @@ public final class EssaiRaids {
 		cmds(8605, "time set 5000", "tp @a 60 72 -60 45 25");
 		photo(9000, "r60_apres");
 		etat(9010, "rebati");
+		// l'alerte generale : un yeti a une corne entre dans la cite
+		cite(9015, (w, c) -> {
+			for (Habitant h : c.habitants) {
+				if (h.aventure != null)
+					h.aventure.repos = 0;
+				else if (h.voulu == -1)
+					h.voulu = trouver(c, Batiment.GARDE).id;
+			}
+		});
+		cmds(9040, "summon lemopemodv2:yeti_corne 14 60 -14", "gamemode spectator @a", "tp @a 28 68 -26 45 30");
+		for (int i = 0; i < 5; i++) {
+			photo(9080 + i * 160, "r7" + i + "_alerte");
+			cite(9085 + i * 160, (w, c) -> {
+				EssaiVisuel.log("ALERTE " + c.registre.alerte.bilan());
+				for (Habitant h : c.habitants)
+					EssaiVisuel.log("  " + h.nom + " " + h.activite.titre + " : " + h.fait + ", vie " + (int) h.vie + ", en " + h.pos);
+			});
+		}
 	}
 
 	private static void demande(String op) {
@@ -295,7 +313,7 @@ public final class EssaiRaids {
 		Runnable r = PLAN.get(tic);
 		if (r != null)
 			r.run();
-		if (tic == 9030) {
+		if (tic == 9900) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

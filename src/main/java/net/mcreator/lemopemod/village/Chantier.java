@@ -38,6 +38,11 @@ public class Chantier {
 	public int plan, ptx = 1, ptz = 1;
 	public String pnom = "";
 	public Modele perso;
+	/** Les lits (et le tonneau de la mairie) ajoutes apres coup aux batiments deja finis : une seule fois. */
+	boolean litsPoses;
+	/** Sa pancarte (voir Pancarte), et vrai si le joueur l'a cassee. */
+	BlockPos pancarte;
+	boolean sansPancarte;
 	/** Mineur : le nombre de cases de sa mine deja creusees. */
 	public int mine;
 	/** Un builder construit ici : jusqu'a quand, et ce qu'il ajoute a la vitesse. */
@@ -148,6 +153,12 @@ public class Chantier {
 		return TOURS[tour];
 	}
 
+	/** Le sol du terrain a cette place (x de gauche a droite, z = 0 devant la facade). */
+	BlockPos terrain(int x, int z) {
+		int[] q = tourner(x, z);
+		return new BlockPos(coin.getX() + q[0], coin.getY(), coin.getZ() + q[1]);
+	}
+
 	/** Juste devant la facade. */
 	public BlockPos devant() {
 		int[] q = tourner(tx() / 2, -1);
@@ -219,6 +230,10 @@ public class Chantier {
 		t.putInt("niveau", niveau);
 		t.putBoolean("agrandit", agrandit);
 		t.putString("surface", surface);
+		t.putBoolean("litsPoses", litsPoses);
+		if (pancarte != null)
+			t.putLong("pancarte", pancarte.toLong());
+		t.putBoolean("sansPancarte", sansPancarte);
 		if (bat == Batiment.PERSO) {
 			t.putInt("plan", plan);
 			t.putString("pnom", pnom);
@@ -258,6 +273,9 @@ public class Chantier {
 			if (p != null)
 				c.adopter(p);
 		}
+		c.litsPoses = t.getBoolean("litsPoses");
+		c.pancarte = t.contains("pancarte") ? BlockPos.fromLong(t.getLong("pancarte")) : null;
+		c.sansPancarte = t.getBoolean("sansPancarte");
 		if (t.contains("surface"))
 			c.surface = t.getString("surface");
 		return c;

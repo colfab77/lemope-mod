@@ -37,12 +37,12 @@ class TravailFumeur extends Travail {
 
 	@Override
 	boolean auTravail(long heure, boolean nuit) {
-		return c.registre.raids.combat() || super.auTravail(heure, nuit);
+		return c.registre.guerre() || super.auTravail(heure, nuit);
 	}
 
 	@Override
 	void tic() {
-		if (!c.registre.raids.combat()) {
+		if (!c.registre.guerre()) {
 			super.tic();
 			return;
 		}
@@ -51,7 +51,7 @@ class TravailFumeur extends Travail {
 		SanglierTrait b = c.registre.fumoir.bete();
 		if (b != null)
 			b.lacher(e);
-		if (c.registre.fumoir.peutSonner(w)) {
+		if (c.registre.raids.combat() && c.registre.fumoir.peutSonner(w)) {
 			fait("Sonne le cor");
 			outil(Items.BONE);
 			e.swingArm(net.minecraft.util.Hand.MAIN_HAND);

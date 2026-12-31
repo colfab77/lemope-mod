@@ -78,7 +78,7 @@ public final class Modele {
 		List<BlockState> palette = new ArrayList<>();
 		ListNBT pal = t.getList("palette", 10);
 		for (int i = 0; i < pal.size(); i++)
-			palette.add(NBTUtil.readBlockState(pal.getCompound(i)));
+			palette.add(litDuMod(NBTUtil.readBlockState(pal.getCompound(i))));
 		// les deux batiments du debut coutent moitie prix : la moitie se compte sur le total, pas bloc par bloc
 		boolean moitie = niveau == 1 && (b == Batiment.HOTEL_DE_VILLE || b == Batiment.BUILDER);
 		int[] somme = new int[FAMILLES], paye = new int[FAMILLES];
@@ -96,6 +96,15 @@ public final class Modele {
 			}
 		}
 		return new Modele(taille.getInt(0), taille.getInt(1), taille.getInt(2), b.sol, tous);
+	}
+
+	/** Les lits ordinaires ne servent a rien en Arcanum Mortem : nos plans posent ceux en laine de la dimension. */
+	private static BlockState litDuMod(BlockState s) {
+		if (!(s.getBlock() instanceof BedBlock) || s.getBlock() instanceof net.mcreator.lemopemod.pratique.LitLaine)
+			return s;
+		String n = String.valueOf(s.getBlock().getRegistryName().getPath());
+		Block b = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.util.ResourceLocation("lemopemodv2", n.startsWith("white") || n.contains("blue") || n.startsWith("cyan") || n.contains("gray") ? "lit_abominotouffe" : "lit_verdoyant"));
+		return !(b instanceof BedBlock) ? s : b.getDefaultState().with(BedBlock.HORIZONTAL_FACING, s.get(BedBlock.HORIZONTAL_FACING)).with(BedBlock.PART, s.get(BedBlock.PART));
 	}
 
 	/** tous : les blocs ranges du bas vers le haut. */
@@ -313,7 +322,7 @@ public final class Modele {
 		boolean bois = n.startsWith("oak_") || n.startsWith("spruce_");
 		if (n.endsWith("_log") || n.endsWith("_wood"))
 			c[BOIS] = 8;
-		else if (n.endsWith("_door") || n.endsWith("_bed")) {
+		else if (n.endsWith("_door") || s.getBlock() instanceof BedBlock) {
 			// deux moities : on ne paie que celle du bas (ou le pied)
 			boolean porte = n.endsWith("_door");
 			boolean payee = porte ? s.get(DoorBlock.HALF) == net.minecraft.state.properties.DoubleBlockHalf.LOWER

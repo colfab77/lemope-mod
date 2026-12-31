@@ -58,7 +58,7 @@ class TravailGarde extends Travail {
 		outil(niveau() >= 4 ? Items.DIAMOND_SWORD : niveau() >= 2 ? Items.IRON_SWORD : Items.STONE_SWORD);
 		if (e.ticksExisted % 100 < 5)
 			e.heal(2);
-		if (c.registre.raids.combat()) {
+		if (c.registre.guerre()) {
 			ennemi = null;
 			combat.tic(Combat.Art.LAME, 3 + 3 * niveau());
 			return;

@@ -46,7 +46,8 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 		return t;
 	}
 
-	public static net.minecraft.block.Block reverbere, boite, borne;
+	public static net.minecraft.block.Block reverbere, boite, borne, pancarte;
+	public static net.minecraft.tileentity.TileEntityType<Pancarte.TE> pancarteTE;
 	public static net.minecraft.tileentity.TileEntityType<BoiteRelais.TE> boiteTE;
 	public static net.minecraft.inventory.container.ContainerType<BoiteRelais.Menu> boiteMenu;
 
@@ -64,6 +65,7 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new BoiteRelais.Objet(boite, "À poser dans ta cité.", "Le Lièvre du relais y apporte ce que tu demandes,", "et emporte le reste à l'entrepôt."));
 		elements.blocks.add(() -> borne = new BorneRelais());
 		elements.items.add(() -> new BoiteRelais.Objet(borne, "À poser où tu veux : ton relais t'y emmène,", "et t'en ramène, pour quelques pièces.", "Renomme-la à l'enclume pour lui donner un nom."));
+		elements.blocks.add(() -> pancarte = new Pancarte()); // pas d'objet : la cite la pose elle-meme
 		for (String n : new String[]{"veuve", "argiope", "fantome"}) {
 			net.minecraft.block.Block[] t = new net.minecraft.block.Block[1];
 			elements.blocks.add(() -> t[0] = new Tenture("tenture_" + n));
@@ -82,6 +84,9 @@ public class VillageModule extends Lemopemodv2ModElements.ModElement {
 			boiteTE = net.minecraft.tileentity.TileEntityType.Builder.create(BoiteRelais.TE::new, boite).build(null);
 			boiteTE.setRegistryName("boite_relais");
 			event.getRegistry().register(boiteTE);
+			pancarteTE = net.minecraft.tileentity.TileEntityType.Builder.create(Pancarte.TE::new, pancarte).build(null);
+			pancarteTE.setRegistryName("pancarte_cite");
+			event.getRegistry().register(pancarteTE);
 		}
 
 		@SubscribeEvent

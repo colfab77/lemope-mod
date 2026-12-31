@@ -18,6 +18,7 @@ final class Combat {
 	private final Travail t;
 	private LivingEntity ennemi;
 	private int pret, voir;
+	private boolean repli;
 
 	Combat(Travail t) {
 		this.t = t;
@@ -40,6 +41,8 @@ final class Combat {
 	void tic(Art art, float degats) {
 		HabitantEntity e = t.e;
 		Raids raid = t.c.registre.raids;
+		Alerte alerte = t.c.registre.alerte;
+		boolean alarme = !raid.combat();
 		degats *= t.c.registre.fumoir.elan(t.w);
 		if (e.ticksExisted % 100 < 5)
 			e.heal(1);
@@ -58,19 +61,31 @@ final class Combat {
 				return;
 			}
 		}
+		if (alarme && !repli && e.getHealth() < e.getMaxHealth() * 0.3F && e.getDistanceSq(t.c.pos.getX() + 0.5, t.c.pos.getY(), t.c.pos.getZ() + 0.5) > 64) {
+			repli = true; // blesse : il se soigne avant de revenir
+			e.dire("Je suis blessé, couvrez-moi !", 60);
+		}
+		if (repli) {
+			repli = alarme && e.getHealth() < e.getMaxHealth() * 0.7F;
+			t.fait("Se soigne à l'hôtel de ville");
+			if (t.aller(t.c.pos, 7, 0.8) && e.ticksExisted % 40 < 5)
+				e.heal(2);
+			return;
+		}
 		if (ennemi != null && !ennemi.isAlive())
 			ennemi = null;
 		if (e.ticksExisted >= voir) {
 			voir = e.ticksExisted + 20;
 			ennemi = null;
-			boolean murs = Murs.fermes(t.c);
-			for (LivingEntity m : raid.ennemis(t.w)) // derriere un mur, on ne court pas dehors
-				if ((!murs || e.getDistanceSq(m) < 12 * 12 || e.canEntityBeSeen(m) && e.getDistanceSq(m) < 24 * 24 || raid.entre(t.c, m)) && e.getDistanceSq(m) < 64 * 64 && (ennemi == null || e.getDistanceSq(m) < e.getDistanceSq(ennemi)))
+			boolean murs = !alarme && Murs.fermes(t.c);
+			for (LivingEntity m : alarme ? alerte.ennemis() : raid.ennemis(t.w)) // derriere un mur, on ne court pas dehors
+				if ((!murs || e.getDistanceSq(m) < 12 * 12 || e.canEntityBeSeen(m) && e.getDistanceSq(m) < 24 * 24 || raid.entre(t.c, m)) && m.isAlive() && e.getDistanceSq(m) < (alarme ? 160 * 160 : 64 * 64) && (ennemi == null || e.getDistanceSq(m) < e.getDistanceSq(ennemi)))
 					ennemi = m;
 		}
-		if (ennemi == null) {
-			t.fait("Attend l'ennemi");
-			BlockPos p = raid.ralliement(t.w, t.c);
+		boolean ensemble = alarme && ennemi != null && alerte.rassemble(t.w, e, ennemi);
+		if (ennemi == null || ensemble) {
+			t.fait(ensemble ? "Attend les autres pour attaquer" : "Attend l'ennemi");
+			BlockPos p = alarme ? alerte.ralliement(t.w, t.c) : raid.ralliement(t.w, t.c);
 			t.aller(p.add(t.h.id % 5 - 2, 0, t.h.id / 5 % 3 - 1), 3, 0.7);
 			return;
 		}

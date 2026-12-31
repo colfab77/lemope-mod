@@ -132,10 +132,18 @@ public class VueScreen extends Screen {
 	private String message = "";
 	private long finMessage;
 	private boolean aTourne;
+	/** Ouverte depuis un batiment : celui qu'on montre en arrivant. */
+	private static Chantier depuis;
 	private int[][] frontiere;
 
 	public VueScreen() {
 		super(new StringTextComponent("Vue du dessus"));
+	}
+
+	/** Depuis la fenetre d'un batiment : la vue s'ouvre dessus. */
+	static void ouvrirSur(BlockPos hotel, Chantier c) {
+		depuis = c;
+		VillageReseau.ouvrir(hotel);
 	}
 
 	public static void recevoir(int type, CompoundNBT t) {
@@ -175,8 +183,14 @@ public class VueScreen extends Screen {
 				return;
 			v = new VueScreen();
 			v.lire(t);
+			v.choisi = depuis == null ? 0 : depuis.id;
 			mc.displayGuiScreen(v);
 			VueDuDessus.ouvrir(v.hotel, v.rayon);
+			if (depuis != null) {
+				VueDuDessus.fx = depuis.coin.getX() + depuis.largeur() / 2.0;
+				VueDuDessus.fz = depuis.coin.getZ() + depuis.profondeur() / 2.0;
+			}
+			depuis = null;
 		} else
 			v.lire(t);
 	}
@@ -352,7 +366,7 @@ public class VueScreen extends Screen {
 	}
 
 	/** Le bouton d'un batiment qui a sa propre fenetre, ou null. Une ligne ici, et une dans « ouvrir ». */
-	private static String bouton(Batiment b) {
+	static String bouton(Batiment b) {
 		switch (b) {
 			case COMPTOIR :
 				return "Choisir ce qu'on vend";
@@ -377,7 +391,7 @@ public class VueScreen extends Screen {
 		}
 	}
 
-	private static void ouvrir(Batiment b) {
+	static void ouvrir(Batiment b) {
 		switch (b) {
 			case COMPTOIR :
 				CaravaneScreen.demander("ouvrir", 0);
@@ -1758,7 +1772,7 @@ public class VueScreen extends Screen {
 		vignettes.computeIfAbsent(-1, k -> new Fantome()).vignette(ms, v, x - t, y + 4, t - 8);
 	}
 
-	private static String liste(int[] n, int debut) {
+	static String liste(int[] n, int debut) {
 		StringBuilder s = new StringBuilder();
 		for (int f = debut; f < debut + 2; f++)
 			s.append(s.length() > 0 ? "   " : "").append(FAMILLES[f]).append(" : ").append(compte(f, n[f]));
