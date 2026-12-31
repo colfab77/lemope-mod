@@ -432,6 +432,7 @@ def colibri():
             'queue': {'rot': onde(L, (-10, 0, 0), (6, 3, 0), n=12)}, 'filet': {'rot': onde(L, (0, 0, 0), (5, 7, 0), 0.25, n=12)},
         })
     A = {'vol': vol(1.2, 42, -22, -20)}
+    A['porte'] = vol(1.2, 8, -4, -4)  # monte : le dos presque a plat, le cavalier assis entre les ailes (feuille/Colibri.java)
     A['idle'] = A['walk'] = A['run'] = A['vol']
     A['attack'] = a(0.6, False, {
         'corps': {'rot': seq((0, 42, 0, 0), (0.15, 54, 0, 0), (0.3, 10, 0, 0), (0.6, 42, 0, 0)), 'pos': seq((0, 0, 6, 0), (0.15, 0, 6, 4), (0.3, 0, 6, -10), (0.6, 0, 6, 0))},

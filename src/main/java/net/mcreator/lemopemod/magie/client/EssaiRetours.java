@@ -108,7 +108,7 @@ public final class EssaiRetours {
 
 	/** Le meme cavalier (un zombie des sables, assis comme un joueur) vu de cote. */
 	private static void cote(String type, String nom, double recul) {
-		net("summon " + type + " 0.5 100 3 {PersistenceRequired:1b,Tags:[\"bete\"]}", "summon minecraft:husk 3 100 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"cavalier\"]}",
+		net("summon " + type + " 0.5 100 3 {PersistenceRequired:1b,Tags:[\"bete\"],Rotation:[0f,0f]}", "summon minecraft:husk 3 100 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"cavalier\"]}",
 				"tp @a " + (0.5 + recul) + " 101 4 90 0");
 		serveur(40, p -> {
 			mob(p, "cavalier").startRiding(mob(p, "bete"), true);
@@ -118,7 +118,7 @@ public final class EssaiRetours {
 	}
 
 	private static void monter(String type, String friandise, String nom, boolean vole) {
-		net("summon " + type + " 0.5 100 3 {PersistenceRequired:1b,Tags:[\"bete\"]}");
+		net("summon " + type + " 0.5 100 3 {PersistenceRequired:1b,Tags:[\"bete\"],Rotation:[0f,0f]}");
 		serveur(5, p -> {
 			LivingEntity b = mob(p, "bete");
 			for (int i = 0; i < 60 && friandise != null; i++) {
@@ -153,7 +153,7 @@ public final class EssaiRetours {
 				"fill -20 99 -10 20 99 60 minecraft:stone", "fill -20 100 -10 20 112 24 minecraft:air", "fill -20 100 25 20 112 60 minecraft:air", "tp @a 0.5 100 0.5 0 0");
 		// --- le mousquet
 		net("replaceitem entity @a hotbar.0 lemopemodv2:mousquet_rat", "replaceitem entity @a hotbar.1 lemopemodv2:cartouche_rat 5",
-				"summon minecraft:iron_golem 0.5 100 12.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"cible\"],Rotation:[180f,0f]}");
+				"summon minecraft:husk 0.5 100 12.5 {NoAI:1b,Health:100f,Attributes:[{Name:\"minecraft:generic.max_health\",Base:100}],PersistenceRequired:1b,Tags:[\"cible\"],Rotation:[180f,0f]}");
 		a(5, () -> Minecraft.getInstance().player.inventory.currentItem = 0);
 		photo("01_mousquet_vide");
 		touche(22, true);
@@ -179,8 +179,8 @@ public final class EssaiRetours {
 		photo("06_mousquet_tir");
 		serveur(10, p -> verdict("le tir touche", vie(p, "cible") < avant && !net.mcreator.lemopemod.rat.ArmesRats.Mousquet.charge(p.getHeldItemMainhand()), avant + " puis " + vie(p, "cible")));
 		// --- l'epee d'oricron
-		net("replaceitem entity @a hotbar.0 lemopemodv2:lame_oricron", "summon minecraft:iron_golem 0.5 100 3 {NoAI:1b,PersistenceRequired:1b,Tags:[\"cible\"],Rotation:[180f,0f]}",
-				"summon minecraft:iron_golem 0.5 100 9 {NoAI:1b,PersistenceRequired:1b,Tags:[\"fond\"],Rotation:[180f,0f]}");
+		net("replaceitem entity @a hotbar.0 lemopemodv2:lame_oricron", "summon minecraft:husk 0.5 100 3 {NoAI:1b,Health:100f,Attributes:[{Name:\"minecraft:generic.max_health\",Base:100}],PersistenceRequired:1b,Tags:[\"cible\"],Rotation:[180f,0f]}",
+				"summon minecraft:husk 0.5 100 9 {NoAI:1b,Health:100f,Attributes:[{Name:\"minecraft:generic.max_health\",Base:100}],PersistenceRequired:1b,Tags:[\"fond\"],Rotation:[180f,0f]}");
 		for (int i = 0; i < 5; i++)
 			serveur(16, p -> {
 				mob(p, "cible").setHealth(100);
@@ -196,8 +196,8 @@ public final class EssaiRetours {
 		});
 		serveur(5, p -> verdict("le croissant traverse", avant - vie(p, "fond") > 25, avant + " puis " + vie(p, "fond")));
 		// --- la lance d'oricron
-		net("replaceitem entity @a hotbar.0 lemopemodv2:lanceoricron", "summon minecraft:iron_golem 0.5 100 8 {NoAI:1b,PersistenceRequired:1b,Tags:[\"cible\"],Rotation:[180f,0f]}",
-				"summon minecraft:iron_golem 0.5 100 12 {NoAI:1b,PersistenceRequired:1b,Tags:[\"fond\"],Rotation:[180f,0f]}");
+		net("replaceitem entity @a hotbar.0 lemopemodv2:lanceoricron", "summon minecraft:husk 0.5 100 8 {NoAI:1b,Health:100f,Attributes:[{Name:\"minecraft:generic.max_health\",Base:100}],PersistenceRequired:1b,Tags:[\"cible\"],Rotation:[180f,0f]}",
+				"summon minecraft:husk 0.5 100 12 {NoAI:1b,Health:100f,Attributes:[{Name:\"minecraft:generic.max_health\",Base:100}],PersistenceRequired:1b,Tags:[\"fond\"],Rotation:[180f,0f]}");
 		touche(15, true);
 		photo("09_lance_armee");
 		touche(3, false);
@@ -217,7 +217,7 @@ public final class EssaiRetours {
 		for (String s : new String[]{"serpent_sonnette", "serpent_plumes", "basilic", "serpent_glace", "serpent_collerette"})
 			cote("lemopemodv2:" + s, "18_" + s, 9);
 		// --- le pingouin
-		net("summon lemopemodv2:pinguin 0.5 100 3 {PersistenceRequired:1b,Tags:[\"bete\"]}");
+		net("summon lemopemodv2:pinguin 0.5 100 3 {PersistenceRequired:1b,Tags:[\"bete\"],Rotation:[0f,0f]}");
 		serveur(5, p -> {
 			main(p, "lemopemodv2:beau_galet");
 			mob(p, "bete").processInitialInteract(p, Hand.MAIN_HAND);

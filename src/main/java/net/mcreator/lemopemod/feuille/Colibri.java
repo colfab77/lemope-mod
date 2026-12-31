@@ -97,6 +97,12 @@ public class Colibri extends RatTribuEntity {
 		return true;
 	}
 
+	/** Monte, il vole le dos presque a plat : le cavalier s'assied entre les ailes. */
+	@Override
+	protected String animVol() {
+		return this.isBeingRidden() ? "porte" : "vol";
+	}
+
 	@Override
 	public boolean onLivingFall(float distance, float multiplier) {
 		return false;
@@ -127,13 +133,13 @@ public class Colibri extends RatTribuEntity {
 
 	@Override
 	public double getMountedYOffset() {
-		return 1.72 - Conduite.ASSISE;
+		return 2.25 - Conduite.ASSISE;
 	}
 
 	@Override
 	public void updatePassenger(Entity passager) {
 		if (this.isPassenger(passager))
-			Conduite.asseoir(this, this.renderYawOffset, passager, 0.2);
+			Conduite.asseoir(this, this.renderYawOffset, passager, 0.05);
 	}
 
 	/** Vif et precis : moins rapide qu'une libellule, mais il s'arrete net et recule aussi bien qu'il avance. */

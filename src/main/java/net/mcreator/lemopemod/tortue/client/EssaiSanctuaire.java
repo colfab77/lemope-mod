@@ -221,7 +221,7 @@ public final class EssaiSanctuaire {
 		});
 		serveur(5, p -> verdict("le dard epargne la tortue", vie(p, "tortue2") == vieTortue, vie(p, "tortue2")));
 		clicDroit(25);
-		serveur(5, p -> verdict("le cinquieme dard fait tout eclater", avant - vie(p, "loin") > 25 && mob(p, "loin").getPersistentData().getInt("lemope_dards") == 0,
+		serveur(5, p -> verdict("le cinquieme dard fait tout eclater", avant - vie(p, "loin") > 25 && mob(p, "loin").getPersistentData().contains("lemope_dards_fin") == false,
 				avant + " puis " + vie(p, "loin")));
 		// --- l'arc d'os : trois fleches, une petite creature puis le Dragon squelette
 		cmds(20, "kill @e[type=!player]", "time set 6000", "tp @a 0.5 100 0.5 0 -10", "summon minecraft:phantom 0.5 110 12.5 {PersistenceRequired:1b,Tags:[\"vole\"]}");
