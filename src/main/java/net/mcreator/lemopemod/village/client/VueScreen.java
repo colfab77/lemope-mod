@@ -134,6 +134,8 @@ public class VueScreen extends Screen {
 	private boolean aTourne;
 	/** Ouverte depuis un batiment : celui qu'on montre en arrivant. */
 	private static Chantier depuis;
+	private static BlockPos arrivee;
+	private static java.util.function.Consumer<VueScreen> ensuite;
 	private int[][] frontiere;
 
 	public VueScreen() {
@@ -143,6 +145,16 @@ public class VueScreen extends Screen {
 	/** Depuis la fenetre d'un batiment : la vue s'ouvre dessus. */
 	static void ouvrirSur(BlockPos hotel, Chantier c) {
 		depuis = c;
+		arrivee = null;
+		ensuite = null;
+		VillageReseau.ouvrir(hotel);
+	}
+
+	/** Depuis le menu du royaume : la vue s'ouvre la (null : sur l'hotel de ville), puis fait ce geste (null : rien). */
+	static void ouvrirPuis(BlockPos hotel, BlockPos ou, java.util.function.Consumer<VueScreen> geste) {
+		depuis = null;
+		arrivee = ou;
+		ensuite = geste;
 		VillageReseau.ouvrir(hotel);
 	}
 
@@ -191,6 +203,15 @@ public class VueScreen extends Screen {
 				VueDuDessus.fz = depuis.coin.getZ() + depuis.profondeur() / 2.0;
 			}
 			depuis = null;
+			if (arrivee != null) {
+				VueDuDessus.fx = arrivee.getX() + 0.5;
+				VueDuDessus.fz = arrivee.getZ() + 0.5;
+			}
+			arrivee = null;
+			java.util.function.Consumer<VueScreen> geste = ensuite;
+			ensuite = null;
+			if (geste != null)
+				geste.accept(v);
 		} else
 			v.lire(t);
 	}
@@ -440,7 +461,7 @@ public class VueScreen extends Screen {
 	}
 
 	private boolean surInterface(double mx, double my) {
-		return my >= carteY() - 4 || mx < 6 + PG && my < 6 + HG + 82 || aDroite() && mx >= width - PD - 6 && my < 26 + hauteurDroite()
+		return my >= carteY() - 4 || mx < 6 + PG && my < 6 + HG + 54 || aDroite() && mx >= width - PD - 6 && my < 26 + hauteurDroite()
 				|| mx >= width - 70 && my < 24;
 	}
 
@@ -454,11 +475,7 @@ public class VueScreen extends Screen {
 		addButton(new LemopeButton(6 + PG / 2 + 1, gy, PG / 2 - 1, 14, "Mes plans", mesPlans ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, b -> onglet(true)));
 		addButton(new LemopeButton(6, gy + 16, PG / 2 - 1, 14, "Copier", copie ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, b -> commencerCopie()));
 		addButton(new LemopeButton(6 + PG / 2 + 1, gy + 16, PG / 2 - 1, 14, "Routes, murs", voirRoutes ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, b -> voirRoutes(!voirRoutes)));
-		addButton(new LemopeButton(6, gy + 64, PG, 14, "Cité" + (gens.isEmpty() ? "" : " : bonheur " + eco.getInt("bonheur") + " %"), voirCite ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, b -> voirCite(!voirCite)));
-		addButton(new LemopeButton(6, gy + 32, PG, 14, "Habitants : " + gens.size() + " / " + lits, voirGens ? LemopeButton.Style.PRINCIPAL : LemopeButton.Style.SECONDAIRE, T, b -> voirHabitants(!voirGens)));
-		addButton(new LemopeButton(6 + PG / 2 + 1, gy + 48, PG / 2 - 1, 14, "Défense", voirDefense ? LemopeButton.Style.PRINCIPAL : raids.getBoolean("alerte") ? LemopeButton.Style.DANGER : LemopeButton.Style.SECONDAIRE, T, b -> voirDefense(!voirDefense)));
-		addButton(new LemopeButton(6, gy + 48, PG / 2 - 1, 14, "Registre" + (soucis.isEmpty() ? "" : " (" + soucis.size() + ")"), voirRegistre ? LemopeButton.Style.PRINCIPAL : soucis.isEmpty() ? LemopeButton.Style.SECONDAIRE : LemopeButton.Style.OR, T,
-				b -> voirRegistre(!voirRegistre)));
+		addButton(new LemopeButton(6, gy + 32, PG, 16, "Menu du royaume", LemopeButton.Style.OR, T, b -> RoyaumeScreen.demander()));
 		champ = null;
 		int x = width - PD - 6, y = 26;
 		if (choix != null) {
@@ -499,11 +516,7 @@ public class VueScreen extends Screen {
 			addButton(new LemopeButton(x + 8, y + 86, PD - 16, 14, coinA == null ? "Fermer" : "Annuler", LemopeButton.Style.SECONDAIRE, T, b -> voirRoutes(coinA != null)));
 		} else if (voirDefense) {
 			addButton(new LemopeButton(x + 8, y + 106, PD - 16, 14, raids.getBoolean("exercice") ? "Arrêter l'exercice" : "Exercice d'attaque", LemopeButton.Style.OR, T, b -> raid("exercice")));
-			addButton(new LemopeButton(x + 8, y + 122, PD - 16, 14, "Tracer un mur", LemopeButton.Style.PRINCIPAL, T, b -> {
-				if (!revetement.mur)
-					revetement = niveau >= 3 ? Route.Revetement.REMPART : Route.Revetement.PALISSADE;
-				voirRoutes(true);
-			}));
+			addButton(new LemopeButton(x + 8, y + 122, PD - 16, 14, "Tracer un mur", LemopeButton.Style.PRINCIPAL, T, b -> tracerMur()));
 			addButton(new LemopeButton(x + 8, y + 138, PD - 16, 14, raids.getBoolean("actifs") ? "Raids : oui" : "Raids : non", LemopeButton.Style.SECONDAIRE, T, b -> raid("choix")));
 		} else if (voirCite) {
 			int i = Math.floorMod(eco.getInt("impot"), Economie.Impot.values().length);
@@ -592,6 +605,12 @@ public class VueScreen extends Screen {
 		toutFermer();
 		voirDefense = oui;
 		init(minecraft, width, height);
+	}
+
+	void tracerMur() {
+		if (!revetement.mur)
+			revetement = niveau >= 3 ? Route.Revetement.REMPART : Route.Revetement.PALISSADE;
+		voirRoutes(true);
 	}
 
 	public void raid(String op) {
@@ -1246,9 +1265,10 @@ public class VueScreen extends Screen {
 		RenderSystem.disableFog();
 		BufferBuilder b = Tessellator.getInstance().getBuffer();
 		b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-		// la frontiere : un ruban dore qui suit le relief
-		for (int[] f : frontiere)
-			ruban(b, m, f[0], f[1], f[2], f[3], f[4]);
+		// la frontiere : un ruban dore qui suit le relief, seulement pendant qu'on pose ou trace
+		if (choix != null || copie || trace != null || voirRoutes)
+			for (int[] f : frontiere)
+				ruban(b, m, f[0], f[1], f[2], f[3], f[4]);
 		Tessellator.getInstance().draw();
 		// un terrain deja plat : son cadre passe derriere les batiments ; sinon il se voit a travers les bosses
 		b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
@@ -1261,11 +1281,15 @@ public class VueScreen extends Screen {
 		RenderSystem.disableDepthTest();
 		b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
 		cadres(b, m, false);
+		// de quel cote est la porte de chaque batiment
+		for (Chantier c : chantiers)
+			if (c.bat != Batiment.PERSO)
+				fleche(b, m, c, c.id == choisi ? 0xFFFFFF : 0xFFD76A, choix == null && c.id != choisi ? 150 : 230);
 		if (choix != null && essai != null) {
 			int col = refus != null ? 0xFF4040 : ecart > Terrain.DIFFICILE ? 0xFFA030 : 0x50E070;
 			cadre(b, m, essai, col, 255, 50);
 			if (choix != Batiment.PERSO)
-				fleche(b, m, essai, col); // on ne sait pas ou est la facade d'une construction du joueur
+				fleche(b, m, essai, col, 255); // on ne sait pas ou est la facade d'une construction du joueur
 		}
 		if (copie || trace != null)
 			dessinerCopie(b, m);
@@ -1399,15 +1423,15 @@ public class VueScreen extends Screen {
 	}
 
 	/** Une fleche au sol, du cote de la porte. */
-	private static void fleche(BufferBuilder b, Matrix4f m, Chantier c, int col) {
+	private static void fleche(BufferBuilder b, Matrix4f m, Chantier c, int col, int a) {
 		BlockPos d = c.devant();
 		double cx = c.coin.getX() + c.largeur() / 2.0, cz = c.coin.getZ() + c.profondeur() / 2.0, y = c.coin.getY() + 1.06;
 		int vx = c.tour == 1 ? 1 : c.tour == 3 ? -1 : 0, vz = c.tour == 0 ? -1 : c.tour == 2 ? 1 : 0;
 		double bx = vx != 0 ? d.getX() + 0.5 : cx, bz = vz != 0 ? d.getZ() + 0.5 : cz;
-		point(b, m, bx - vz * 1.6, y, bz + vx * 1.6, col, 255);
-		point(b, m, bx + vz * 1.6, y, bz - vx * 1.6, col, 255);
-		point(b, m, bx + vx * 2.2, y, bz + vz * 2.2, col, 255);
-		point(b, m, bx + vx * 2.2, y, bz + vz * 2.2, col, 255);
+		point(b, m, bx - vz * 1.6, y, bz + vx * 1.6, col, a);
+		point(b, m, bx + vz * 1.6, y, bz - vx * 1.6, col, a);
+		point(b, m, bx + vx * 2.2, y, bz + vz * 2.2, col, a);
+		point(b, m, bx + vx * 2.2, y, bz + vz * 2.2, col, a);
 	}
 
 	// ---------------------------------------------------------------- l'interface
@@ -1445,7 +1469,7 @@ public class VueScreen extends Screen {
 		cartes(ms, mx, my);
 		String aide = voirRoutes ? revetement.mur ? "Clique au début du mur, puis à la fin. Une porte s'ouvre là où passe une route" : "Clique au début de la route, puis à la fin. Elle s'arrête au bord des bâtiments et des champs" : trace != null ? "Clique sur un coin du terrain, puis sur le coin opposé" : copie ? "Clique sur un coin de ta construction, puis sur le coin opposé" : choix != null ? "Clic : poser   Maj+clic : en poser plusieurs   R : tourner   Ctrl+molette : hauteur   Clic droit : annuler"
 				: "Clique sur un bâtiment pour le choisir   Molette : zoom   Clic droit maintenu : tourner la vue";
-		boolean serre = carteY() - 12 < 6 + HG + 82; // les boutons de gauche descendent jusque-la
+		boolean serre = carteY() - 12 < 6 + HG + 54; // les boutons de gauche descendent jusque-la
 		int gauche = serre ? PG + 12 : 6, place = (width - gauche - 6) * 4 / 3;
 		int coupe = aide.length();
 		while (font.getStringWidth(aide.substring(0, coupe)) > place && aide.lastIndexOf(' ', coupe - 1) > 0)

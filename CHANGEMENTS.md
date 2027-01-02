@@ -3164,6 +3164,21 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - Le tri de l'inventaire fonctionne aussi en créatif (onglet inventaire : bouton ou clic molette).
 - Mousquet : recharge en 1,2 seconde au lieu de 2, avec un indicateur sous le viseur (déplaçable avec la touche H).
 
+## Menu du royaume et carnet de la cité (2 janvier)
+- **Menu du royaume** : touche **B** dans sa cité, clic sur l'hôtel de ville, ou bouton de la vue du dessus. Sept pages.
+  - Aperçu : cinq cadrans (lits, métiers, nourriture, bonheur, défense), ce qu'il y a à faire maintenant avec un bouton pour le faire, la production du jour,
+    le prochain âge et le conseil du bras droit.
+  - Habitants : portraits, filtres (sans métier, sans lit, mécontents), fiche avec ce qui manque. On change de métier dans une liste, on libère, et
+    « Montrer » fait briller l'habitant à travers les murs.
+  - Bâtiments : niveau, qui y travaille, places vides. Filtre « À améliorer », prix comparé à ce que la cité possède, embauche en deux clics.
+  - Réserves : tous les coffres réunis, recherche sans souci des accents, où l'objet est rangé, production des sept derniers jours.
+  - Carnet : tout ce que les chantiers et les réserves attendent, et qui s'en occupe. Défense et Lois : attaques, impôt, décrets, trésor.
+- **Carnet partagé** : les métiers le lisent. Celui qui fabrique ce qui manque travaille plus vite, et le magasinier passe chez lui en premier.
+- **Dans la rue** : une petite bande donne l'état de la cité et une alerte au plus (déplaçable et masquable avec la touche H).
+- **Enseignes** : un médaillon avec un objet au-dessus de chaque pancarte. Un clic sur la pancarte ouvre la fiche du bâtiment.
+- **Vue du dessus** : une flèche montre le côté de la porte de chaque bâtiment posé.
+- **Frontières** : plus de particules ni de bouton. Le ruban doré n'apparaît que pendant qu'on pose ou trace.
+
 ## Armure de bronze antique et échelle des armures (2 janvier 2027)
 - **Armure de bronze** : nouveau modèle d'aventurier antique (crête rouge, une épaulière, jupon de cuir) et nouvelles icônes. Même recette, mêmes points.
 - **Cœurs en plus** : chaque pièce en porte un quart (l'infobulle les montre). Tenue complète : bronze, samouraï, os de base et Faucheur 2 ;
