@@ -330,8 +330,6 @@ public final class EssaiCorrections {
 		for (int i = 0; i < 8; i++) {
 			net.minecraft.client.gui.screen.Screen s = Minecraft.getInstance().currentScreen;
 			net.minecraft.client.gui.widget.button.Button b = null;
-			if (s instanceof RoyaumeScreen && ((RoyaumeScreen) s).appuyer(texte))
-				return;
 			if (s != null)
 				for (net.minecraft.client.gui.IGuiEventListener x : s.getEventListeners())
 					if (x instanceof net.minecraft.client.gui.widget.button.Button && ((net.minecraft.client.gui.widget.button.Button) x).getMessage().getString().startsWith("Suite"))
