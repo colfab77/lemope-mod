@@ -137,9 +137,9 @@ public final class EssaiRaids {
 	private static void preparer() {
 		cmds(5, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule doWeatherCycle false", "time set 5000", "difficulty normal",
 				"weather clear", "gamemode creative @a", "tp @a 4 60 14 180 10");
-		for (int x = -80; x < 80; x += 32)
-			for (int z = -80; z < 80; z += 32)
-				cmds(20 + (x + 80) / 16, "fill " + x + " 56 " + z + " " + (x + 31) + " 58 " + (z + 31) + " minecraft:dirt", "fill " + x + " 59 " + z + " " + (x + 31) + " 59 " + (z + 31) + " minecraft:grass_block",
+		for (int x = -112; x < 112; x += 32)
+			for (int z = -112; z < 112; z += 32)
+				cmds(20 + (x + 112) / 16, "fill " + x + " 56 " + z + " " + (x + 31) + " 58 " + (z + 31) + " minecraft:dirt", "fill " + x + " 59 " + z + " " + (x + 31) + " 59 " + (z + 31) + " minecraft:grass_block",
 						"fill " + x + " 60 " + z + " " + (x + 31) + " 74 " + (z + 31) + " minecraft:air");
 		cmds(55, "setblock 0 60 0 lemopemodv2:hotel_de_ville");
 		cmds(60, "tp @a 4 60 14 180 10", "execute as @a run guilde cite 0 60 0");
