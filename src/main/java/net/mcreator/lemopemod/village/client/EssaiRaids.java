@@ -137,9 +137,9 @@ public final class EssaiRaids {
 	private static void preparer() {
 		cmds(5, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule doWeatherCycle false", "time set 5000", "difficulty normal",
 				"weather clear", "gamemode creative @a", "tp @a 4 60 14 180 10");
-		for (int x = -80; x < 80; x += 32)
-			for (int z = -80; z < 80; z += 32)
-				cmds(20 + (x + 80) / 16, "fill " + x + " 56 " + z + " " + (x + 31) + " 58 " + (z + 31) + " minecraft:dirt", "fill " + x + " 59 " + z + " " + (x + 31) + " 59 " + (z + 31) + " minecraft:grass_block",
+		for (int x = -112; x < 112; x += 32)
+			for (int z = -112; z < 112; z += 32)
+				cmds(20 + (x + 112) / 16, "fill " + x + " 56 " + z + " " + (x + 31) + " 58 " + (z + 31) + " minecraft:dirt", "fill " + x + " 59 " + z + " " + (x + 31) + " 59 " + (z + 31) + " minecraft:grass_block",
 						"fill " + x + " 60 " + z + " " + (x + 31) + " 74 " + (z + 31) + " minecraft:air");
 		cmds(55, "setblock 0 60 0 lemopemodv2:hotel_de_ville");
 		cmds(60, "tp @a 4 60 14 180 10", "execute as @a run guilde cite 0 60 0");
@@ -245,6 +245,8 @@ public final class EssaiRaids {
 		cmds(4460, "time set 11200");
 		etat(4520, "seconde annonce");
 		cmds(4525, "time set 12700");
+		for (int i = 0; i < 20; i++) // increvables : on veut les voir voler et ressortir
+			cmds(4540 + i * 100, "effect give @e[type=!player,type=!lemopemodv2:habitant] minecraft:resistance 300 4 true");
 		for (int i = 0; i < 13; i++) {
 			suivre(4600 + i * 300);
 			photo(4615 + i * 300, String.format("r%02d_pillage", 40 + i));
@@ -288,6 +290,27 @@ public final class EssaiRaids {
 		VillageReseau.demander(VillageReseau.RAID, n);
 	}
 
+	/** Chaque gobelin : ou il apparait, quand il grimpe, quand il passe le mur, ou il disparait (murs a 44 et 46 blocs). */
+	private static final Map<java.util.UUID, String> VUS = new java.util.HashMap<>();
+
+	private static void surveiller(ServerWorld w) {
+		Map<java.util.UUID, String> la = new java.util.HashMap<>();
+		for (net.minecraft.entity.Entity e : w.getEntitiesWithinAABB(net.mcreator.lemopemod.gobelin.Gobelin.class, new net.minecraft.util.math.AxisAlignedBB(-130, 40, -130, 130, 120, 130))) {
+			BlockPos p = e.getPosition();
+			String ou = (p.getX() > -44 && p.getX() < 46 && p.getZ() > -44 && p.getZ() < 46 ? "DEDANS" : "dehors") + (e.getPersistentData().contains("lemope_grimpe") ? " grimpe" : "");
+			la.put(e.getUniqueID(), ou);
+			String avant = VUS.get(e.getUniqueID());
+			if (!ou.equals(avant))
+				EssaiVisuel.log((avant == null && ou.startsWith("DEDANS") ? "ERREUR : " : "") + tic + " " + e.getType().getRegistryName().getPath() + " " + (avant == null ? "apparait" : avant + " ->") + " " + ou + " en " + p);
+		}
+		VUS.forEach((id, ou) -> {
+			if (!la.containsKey(id))
+				EssaiVisuel.log(tic + " un gobelin s'en va ou meurt, " + ou);
+		});
+		VUS.clear();
+		VUS.putAll(la);
+	}
+
 	private static void suivre(int t) {
 		cite(t, (w, c) -> {
 			List<net.minecraft.entity.LivingEntity> l = c.registre.raids.vus(w);
@@ -310,6 +333,8 @@ public final class EssaiRaids {
 		if (++tic == 0)
 			preparer();
 		mc.gameSettings.hideGUI = false;
+		if (tic > 1100 && tic % 4 == 0)
+			mc.getIntegratedServer().execute(() -> surveiller(mc.getIntegratedServer().func_241755_D_()));
 		Runnable r = PLAN.get(tic);
 		if (r != null)
 			r.run();

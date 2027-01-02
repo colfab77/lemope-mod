@@ -44,6 +44,8 @@ import javax.annotation.Nullable;
  * naitre un petit entre deux adultes apprivoises. Main vide : son maitre monte dessus. Cisailles : sa laine, qui repousse.
  */
 public abstract class AbominoAdulte extends TameableEntity {
+	/** Marque d'une bete qui vit dans un enclos de la cite : son petit y reste, sans suivre le joueur. */
+	public static final String ENCLOS = "lemope_enclos";
 	private boolean suit;
 
 	protected AbominoAdulte(EntityType<? extends TameableEntity> type, World world) {
@@ -148,6 +150,8 @@ public abstract class AbominoAdulte extends TameableEntity {
 			p.setOwnerId(this.getOwnerId());
 			p.enablePersistence();
 		}
+		if (p != null && (this.getPersistentData().getBoolean(ENCLOS) || autre != null && autre.getPersistentData().getBoolean(ENCLOS)))
+			p.getPersistentData().putBoolean(ENCLOS, true);
 		return p;
 	}
 

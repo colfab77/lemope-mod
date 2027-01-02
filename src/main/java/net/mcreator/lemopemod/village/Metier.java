@@ -21,6 +21,7 @@ public enum Metier {
 	ELEVEUR("Élevage", Batiment.ELEVEUR, Apparence.ELEVEUR, Caractere.GOURMAND, Caractere.LEVE_TOT), //
 	GARDE("Garde", Batiment.GARDE, Apparence.ARKHAN, Caractere.BRAVE, Caractere.COUCHE_TARD), //
 	TAVERNIER("Taverne", Batiment.TAVERNE, null, Caractere.BAVARD, Caractere.GOURMAND), //
+	SOIGNEUR("Infirmerie", Batiment.INFIRMERIE, null, Caractere.BAVARD, Caractere.LEVE_TOT), //
 	/** Pas une embauche : on les engage a la taverne (voir Aventures). */
 	AVENTURIER("Guilde", Batiment.GUILDE, null, Caractere.BRAVE, Caractere.CURIEUX);
 
@@ -103,8 +104,12 @@ public enum Metier {
 
 	/** Ce metier lui plait-il ? Plus c'est haut, plus on le lui propose en premier. */
 	int gout(Habitant h) {
-		return (visage != null && h.peuple.isEmpty() && Apparence.de(h.visage) == visage ? 4 : 0) + (h.caractere == aime ? 2 : 0) + (h.caractere == aimeAussi ? 1 : 0)
-				- (this == GARDE && h.caractere == Caractere.CRAINTIF ? 3 : 0);
+		return gout(h.peuple, h.visage, h.caractere);
+	}
+
+	/** Le meme calcul pour le menu du royaume, qui n'a que ces trois informations. */
+	public int gout(String peuple, int v, Caractere c) {
+		return (visage != null && peuple.isEmpty() && Apparence.de(v) == visage ? 4 : 0) + (c == aime ? 2 : 0) + (c == aimeAussi ? 1 : 0) - (this == GARDE && c == Caractere.CRAINTIF ? 3 : 0);
 	}
 
 	Travail travail(HabitantEntity e, Habitant h, net.mcreator.lemopemod.guilde.Territoires.Cite c, Chantier ch) {
@@ -139,6 +144,8 @@ public enum Metier {
 				return new TravailMagasinier(e, h, c, ch);
 			case TAVERNIER :
 				return new TravailTavernier(e, h, c, ch);
+			case SOIGNEUR :
+				return new TravailSoigneur(e, h, c, ch);
 			case AVENTURIER :
 				return new TravailAventurier(e, h, c, ch);
 			case ELEVEUR :

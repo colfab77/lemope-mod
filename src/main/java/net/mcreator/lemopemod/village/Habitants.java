@@ -65,7 +65,7 @@ public final class Habitants {
 		}
 	}
 
-	private static List<BlockPos> litsDuPlan(Chantier ch) {
+	static List<BlockPos> litsDuPlan(Chantier ch) {
 		return LITS.computeIfAbsent(ch.bat.id + ch.niveauUtile(), k -> {
 			List<BlockPos> l = new ArrayList<>();
 			Modele m = Modele.de(ch.bat, ch.niveauUtile());
@@ -162,6 +162,8 @@ public final class Habitants {
 		Laboratoire.seconde(w, c);
 		c.registre.fumoir.seconde(w, c);
 		c.registre.filature.seconde(w, c);
+		Infirmerie.seconde(w, c);
+		Gardes.seconde(w, c);
 		c.registre.raids.seconde(w, c);
 		c.registre.alerte.seconde(w, c);
 		if (s.getTickCounter() % 200 < 20)
@@ -235,6 +237,7 @@ public final class Habitants {
 		h.joursFaim = h.aMange || h.faim > 30 ? 0 : h.joursFaim + 1;
 		h.joursDehors = h.maison != 0 || Metier.dortAuPoste(c, h) ? 0 : h.joursDehors + 1;
 		Economie.journee(w, c, h);
+		Gardes.journee(w, c, h);
 		h.aMange = h.aDormi = false;
 		if (h.joursFaim < 3 && h.joursDehors < 3) {
 			if (h.joursFaim == 2 || h.joursDehors == 2)
@@ -326,13 +329,13 @@ public final class Habitants {
 			return;
 		e.setUniqueId(h.corps);
 		e.adopter(c, h);
-		BlockPos lit = lit(c, h);
-		if (lit != null && w.isBlockLoaded(lit)) {
-			// un lit reste marque « occupe » si la zone s'est dechargee pendant la nuit
-			BlockState b = w.getBlockState(lit);
-			if (b.getBlock() instanceof BedBlock && b.get(BedBlock.OCCUPIED))
-				w.setBlockState(lit, b.with(BedBlock.OCCUPIED, false), 3);
-		}
+		for (BlockPos lit : new BlockPos[]{lit(c, h), Infirmerie.lit(c, h)})
+			if (lit != null && w.isBlockLoaded(lit)) {
+				// un lit reste marque « occupe » si la zone s'est dechargee pendant la nuit
+				BlockState b = w.getBlockState(lit);
+				if (b.getBlock() instanceof BedBlock && b.get(BedBlock.OCCUPIED))
+					w.setBlockState(lit, b.with(BedBlock.OCCUPIED, false), 3);
+			}
 		e.setLocationAndAngles(h.pos.getX() + 0.5, h.pos.getY(), h.pos.getZ() + 0.5, HASARD.nextFloat() * 360, 0);
 		w.addEntity(e);
 	}
@@ -343,6 +346,12 @@ public final class Habitants {
 			if (!s.isEmpty())
 				net.minecraft.block.Block.spawnAsEntity(w, h.pos, s);
 		h.sac.clear();
+		if (h.garde != null)
+			for (int i = 0; i < h.garde.tenue.length; i++) {
+				if (!h.garde.tenue[i].isEmpty())
+					net.minecraft.block.Block.spawnAsEntity(w, h.pos, h.garde.tenue[i]);
+				h.garde.tenue[i] = ItemStack.EMPTY;
+			}
 	}
 
 	static void mort(ServerWorld w, Territoires.Cite c, Habitant h, String cause) {
@@ -353,7 +362,7 @@ public final class Habitants {
 			o.humeur(-8);
 		c.registre.alerte.perte();
 		Territoires.garder(w.getServer());
-		dire(w.getServer(), c, TextFormatting.RED + "☠ " + cause);
+		dire(w.getServer(), c, TextFormatting.RED + "☠ " + cause + (h.garde != null && c.niveau >= Batiment.INFIRMERIE.age && trouver(c, Batiment.INFIRMERIE) == null ? TextFormatting.GRAY + " Une infirmerie l'aurait sauvé." : ""));
 	}
 
 	/** Un monstre tombe : l'alerte de la cite le compte. */
@@ -379,14 +388,19 @@ public final class Habitants {
 	}
 
 	static List<TileEntity> coffres(ServerWorld w, Chantier ch) {
+		return rangements(w, ch, t -> false);
+	}
+
+	/** Les coffres et les tonneaux de ce batiment, du sous-sol au dernier etage, et ce que le filtre accepte en plus. */
+	static List<TileEntity> rangements(ServerWorld w, Chantier ch, java.util.function.Predicate<TileEntity> aussi) {
 		List<TileEntity> l = new ArrayList<>();
 		int x1 = ch.coin.getX() + ch.largeur() - 1, z1 = ch.coin.getZ() + ch.profondeur() - 1;
 		for (int cx = ch.coin.getX() >> 4; cx <= x1 >> 4; cx++)
 			for (int cz = ch.coin.getZ() >> 4; cz <= z1 >> 4; cz++)
 				if (w.isBlockLoaded(new BlockPos(cx << 4, 64, cz << 4)))
 					for (TileEntity t : w.getChunk(cx, cz).getTileEntityMap().values())
-						if (!t.isRemoved() && ch.couvre(t.getPos().getX(), t.getPos().getZ()) && Math.abs(t.getPos().getY() - ch.coin.getY()) < 24
-								&& (t instanceof ChestTileEntity || t instanceof BarrelTileEntity || t instanceof CoffreBlock.TE && ((CoffreBlock.TE) t).coffre != Coffre.GUILDE))
+						if (!t.isRemoved() && ch.couvre(t.getPos().getX(), t.getPos().getZ()) && t.getPos().getY() > ch.coin.getY() - 24 && t.getPos().getY() < ch.coin.getY() + 72
+								&& (t instanceof ChestTileEntity || t instanceof BarrelTileEntity || t instanceof CoffreBlock.TE && ((CoffreBlock.TE) t).coffre != Coffre.GUILDE || aussi.test(t)))
 							l.add(t);
 		return l;
 	}

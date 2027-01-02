@@ -87,7 +87,7 @@ public final class Alerte {
 
 	/** Un volontaire : brave, et sans autre role dans le combat. */
 	static boolean volontaire(Territoires.Cite c, Habitant h, long heure) {
-		return c.registre.alerte.secours() && h.caractere == Habitant.Caractere.BRAVE && h.aventure == null && !Raids.defend(c, h, heure);
+		return c.registre.alerte.secours() && h.caractere == Habitant.Caractere.BRAVE && h.aventure == null && h.soins <= 0 && !Raids.defend(c, h, heure);
 	}
 
 	/** Dangereux pour la cite ? */
@@ -125,7 +125,10 @@ public final class Alerte {
 		if (h.aventure != null)
 			return force(h.vie, 2 + Aventurier.degats(h.aventure.arme, h.aventure.classe) * 0.5 + h.aventure.stat(h.aventure.classe.principale) * 0.35);
 		Chantier ch = Metiers.poste(c, h);
-		return force(h.vie, 3 + 3 * (ch == null ? 1 : ch.niveauUtile()));
+		int tour = ch == null ? 1 : ch.niveauUtile();
+		if (h.garde != null && ch != null && ch.bat == Batiment.GARDE) // un point d'armure allonge la vie d'environ 4 %
+			return force(h.vie * (1 + 0.04 * Math.min(25, h.garde.armure(tour))), h.garde.degats(tour));
+		return force(h.vie, 3 + 3 * tour);
 	}
 
 	/** Pres d'un batiment, et pas sous terre. */
@@ -175,7 +178,7 @@ public final class Alerte {
 					aventuriers++;
 				else if (Metiers.poste(c, h).bat == Batiment.GARDE)
 					gardes++;
-				else
+				else if (Metiers.poste(c, h).bat == Batiment.FUMOIR)
 					autres++;
 			}
 		int n = gardes + aventuriers + autres;

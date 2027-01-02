@@ -24,8 +24,10 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
+import net.mcreator.lemopemod.nord.AbominoAdulte;
 import net.mcreator.lemopemod.guilde.Territoires;
 import net.mcreator.lemopemod.entity.MoutonVerdoyantEntity;
+import net.mcreator.lemopemod.entity.AbominotouffepetEntity;
 import net.mcreator.lemopemod.entity.AbominotouffebEntity;
 
 import java.util.Set;
@@ -39,7 +41,7 @@ import java.util.HashSet;
 class TravailEleveur extends Travail {
 	private static final int BLE = 16;
 	private final Set<Integer> refus = new HashSet<>();
-	private int tour, prochainRepas;
+	private int tour, prochainRepas, prochainPetit, prochainFoin;
 	private MobEntity mene;
 	/** L'enclos dont il franchit le portail. */
 	private Zone passe;
@@ -179,14 +181,22 @@ class TravailEleveur extends Travail {
 			}
 			return true;
 		}
+		for (MobEntity m : betes)
+			m.getPersistentData().putBoolean(AbominoAdulte.ENCLOS, true); // leurs petits restent ici
+		MobEntity petit = betes.stream().filter(m -> m.getType() == AbominotouffepetEntity.entity).findFirst().orElse(null);
+		if (petit != null && e.ticksExisted >= prochainPetit)
+			return elever(z, b, (TameableEntity) petit);
 		if (betes.size() < 2)
 			return remplir(z, b);
 		MobEntity tondre = null, adulte = null, autre = null;
+		SheepEntity tondu = null;
 		int adultes = 0;
 		for (MobEntity m : betes) {
-			if (m.isChild())
+			if (m.isChild() || m == petit)
 				continue;
 			adultes++;
+			if (tondu == null && m instanceof SheepEntity && ((SheepEntity) m).getSheared() && w.getBlockState(m.getPosition().down()).getBlock() != Blocks.GRASS_BLOCK)
+				tondu = (SheepEntity) m;
 			if (tondre == null && aTondre(m))
 				tondre = m;
 			if (m instanceof AnimalEntity && ((AnimalEntity) m).getGrowingAge() == 0 && !((AnimalEntity) m).isInLove()) {
@@ -208,7 +218,19 @@ class TravailEleveur extends Travail {
 		}
 		if (niveau() >= 2 && b == Betail.VACHE && adultes > 0 && traire(betes))
 			return true;
-		if (betes.size() > max() - 2 && adultes > 4 && b.aVendre() != null) { // les betes du mod ne vont jamais a la boucherie
+		if (tondu != null && e.ticksExisted >= prochainFoin) { // sans herbe, sa laine ne repousserait jamais
+			fait("Donne du foin");
+			outil(Items.WHEAT);
+			if (aller(tondu.getPosition(), 2.8)) {
+				regarder(tondu.getPosition());
+				tondu.setSheared(false);
+				w.playSound(null, tondu.getPosition(), SoundEvents.ENTITY_GENERIC_EAT, SoundCategory.NEUTRAL, 0.7F, 1);
+				agir(25);
+				prochainFoin = e.ticksExisted + 1500;
+			}
+			return true;
+		}
+		if (adultes > 4 && b.aVendre() != null) { // les betes du mod ne vont jamais a la boucherie
 			MobEntity m = betes.stream().filter(x -> !x.isChild() && !x.hasCustomName()).findFirst().orElse(null);
 			if (m != null) {
 				fait("Prépare la viande");
@@ -224,6 +246,36 @@ class TravailEleveur extends Travail {
 		if (adulte != null && autre != null && betes.size() < max() && e.ticksExisted >= prochainRepas)
 			return nourrir(z, b, (AnimalEntity) adulte, (AnimalEntity) autre);
 		return false;
+	}
+
+	/** Le petit Abominotouffe ne grandit que nourri : un repas a la fois, six en tout. */
+	private boolean elever(Zone z, Betail b, TameableEntity petit) {
+		AnimalEntity grand = (AnimalEntity) AbominotouffebEntity.entity.create(w);
+		if (grand == null)
+			return false;
+		fait("Nourrit un petit");
+		ItemStack repas = trouver(s -> aime(grand, s));
+		if (repas.isEmpty()) {
+			int t = chercher(s -> aime(grand, s), 6);
+			if (t < 0) {
+				prochainPetit = e.ticksExisted + 600;
+				Metiers.souci(w, c, h, b.titre + " : plus rien à leur donner à manger.", z.milieu());
+			}
+			return t >= 0;
+		}
+		outil(repas.getItem());
+		if (!aller(petit.getPosition(), 3))
+			return true;
+		repas.shrink(1);
+		h.sac.removeIf(ItemStack::isEmpty);
+		w.setEntityState(petit, (byte) 7);
+		int n = petit.getPersistentData().getInt("lemope_repas") + 1;
+		petit.getPersistentData().putInt("lemope_repas", n);
+		if (n >= 6)
+			AbominoAdulte.grandir(petit);
+		agir(25);
+		prochainPetit = e.ticksExisted + 1200;
+		return true;
 	}
 
 	private static boolean aTondre(MobEntity m) {
@@ -272,7 +324,7 @@ class TravailEleveur extends Travail {
 		if (repas.isEmpty()) {
 			int t = chercher(s -> aime(un, s), 4);
 			if (t < 0) {
-				prochainRepas = e.ticksExisted + 1200;
+				prochainRepas = e.ticksExisted + 400;
 				Metiers.souci(w, c, h, b.titre + " : plus rien à leur donner à manger.", z.milieu());
 			}
 			return t >= 0;

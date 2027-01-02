@@ -46,6 +46,8 @@ class TravailAventurier extends Travail {
 		ItemStack voulu = enMain(h.aventure);
 		if (!ItemStack.areItemStacksEqual(e.getHeldItemMainhand(), voulu))
 			e.setHeldItem(net.minecraft.util.Hand.MAIN_HAND, voulu);
+		if (!ItemStack.areItemStacksEqual(e.getItemStackFromSlot(net.minecraft.inventory.EquipmentSlotType.CHEST), h.aventure.armure))
+			e.setItemStackToSlot(net.minecraft.inventory.EquipmentSlotType.CHEST, h.aventure.armure.copy());
 	}
 
 	/** Ce qu'il tient quand il n'a rien trouve de mieux. */

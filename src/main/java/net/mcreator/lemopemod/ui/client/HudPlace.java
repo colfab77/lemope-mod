@@ -155,6 +155,9 @@ public final class HudPlace {
 	/** Chargement du mousquet de rat : juste sous le viseur. */
 	public static final Element MOUSQUET = ajouter("mousquet", "Chargement du mousquet", 24, 7, (lw, lh) -> new int[]{lw / 2 - 12, lh / 2 + 11});
 
+	/** Etat de la cite (village/client/RoyaumeHud) : en haut a gauche, seulement dans sa cite. */
+	public static final Element ROYAUME = ajouter("royaume", "État de la cité", 170, 33, (lw, lh) -> new int[]{4, 4});
+
 	public static KeyBinding touche;
 	private static boolean charge;
 

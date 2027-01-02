@@ -12,11 +12,15 @@
     },
     {
       "titre": "Le territoire",
-      "texte": "Personne d'autre ne peut y casser ni y poser de blocs.\nClic droit sur l'hôtel de ville : voir les frontières, passer à l'âge suivant avec des pièces.\n6 âges : Fondation, Village, Bourg, Ville, Royaume, Empire."
+      "texte": "Personne d'autre ne peut y casser ni y poser de blocs.\nSes limites se voient sur la mini-carte, et d'en haut quand tu bâtis.\nL'âge suivant se paie avec des pièces, dans le menu du royaume.\n6 âges : Fondation, Village, Bourg, Ville, Royaume, Empire."
+    },
+    {
+      "titre": "Le menu du royaume",
+      "texte": "Touche §lB§r dans ta cité, ou clic droit sur l'hôtel de ville.\nL'aperçu dit ce qu'il y a à faire, avec un bouton pour le faire. Vert : tout va bien. Orange : pense-y. Rouge : c'est arrêté.\n§lRéserves§r : tous tes coffres réunis, avec une recherche.\n§lCarnet§r : ce que la cité attend, et qui s'en occupe."
     },
     {
       "titre": "Bâtir ta cité",
-      "texte": "Clic droit sur l'hôtel de ville, puis « §lBâtir ma cité§r » : tu vois ta cité d'en haut.\nChoisis un bâtiment en bas, tourne-le avec R, clique pour le poser. Vert : bonne place. Orange : terrain difficile, mais possible. Rouge : refusé."
+      "texte": "Dans le menu du royaume, bouton « §lBâtir§r » : tu vois ta cité d'en haut.\nChoisis un bâtiment en bas, tourne-le avec R, clique pour le poser. Vert : bonne place. Orange : terrain difficile, mais possible. Rouge : refusé."
     },
     {
       "titre": "Les chantiers",
@@ -24,7 +28,7 @@
     },
     {
       "titre": "Les bâtiments",
-      "texte": "§lFondation§r : hôtel de ville, builder, maisons, entrepôt, bûcheron, fermier.\n§lVillage§r : éleveur, mineur, pêcheur, tour de garde, Tour-lanterne.\nTu choisis le bois des murs et du toit. Clique sur un bâtiment du plan pour le réparer ou le retirer."
+      "texte": "§lFondation§r : hôtel de ville, builder, maisons, entrepôt, bûcheron, fermier.\n§lVillage§r : éleveur, mineur, pêcheur, tour de garde, infirmerie, Tour-lanterne.\nTu choisis le bois des murs et du toit. Clique sur un bâtiment du plan pour le réparer ou le retirer."
     },
     {
       "titre": "Améliorer un bâtiment",
@@ -32,11 +36,11 @@
     },
     {
       "titre": "Les pancartes",
-      "texte": "Devant chaque bâtiment fini, une pancarte dit qui y habite ou qui y travaille.\nClic droit dessus : ses §lréglages§r. Embaucher, libérer, améliorer, réparer.\nPareil dans le bâtiment : accroupi, mains vides, clic droit sur n'importe quel bloc.\nElle te gêne ? Casse-la. « Réparer » la remet."
+      "texte": "Devant chaque bâtiment fini, une pancarte dit qui y habite ou qui y travaille.\nLe médaillon montre son métier.\nClic droit dessus : sa §lfiche§r. Embaucher, libérer, améliorer, réparer.\nPareil dans le bâtiment : accroupi, mains vides, clic droit sur n'importe quel bloc.\nElle te gêne ? Casse-la. « Réparer » la remet."
     },
     {
       "titre": "Les habitants",
-      "texte": "§lTrois habitants§r te suivent dès que tu poses l'hôtel de ville. Ils aident à le bâtir et y dorment : il a quatre lits.\nEnsuite, chaque lit de tes maisons attire quelqu'un.\nChacun a un nom et un caractère. La nuit, ils dorment dans leur lit. Ils fuient les monstres.\nBouton « §lHabitants§r » de la vue du dessus : ce qu'ils font, leur ventre et leur moral."
+      "texte": "§lTrois habitants§r te suivent dès que tu poses l'hôtel de ville. Ils aident à le bâtir et y dorment : il a quatre lits.\nEnsuite, chaque lit de tes maisons attire quelqu'un.\nChacun a un nom et un caractère. La nuit, ils dorment dans leur lit. Ils fuient les monstres.\nPage « §lHabitants§r » du menu : ce qu'ils font, leur ventre et leur moral."
     },
     {
       "titre": "Nourrir la cité",
@@ -44,7 +48,7 @@
     },
     {
       "titre": "Les métiers",
-      "texte": "Chaque poste de travail embauche tout seul, selon les goûts de chacun. Pour choisir toi-même : « Habitants », clique sur quelqu'un, puis change son métier avec < et >.\nIls travaillent de jour, mangent, et rentrent le soir. Le garde veille la nuit.\nUn poste accueille deux personnes au niveau 2, et jusqu'à quatre au niveau 5."
+      "texte": "Chaque poste de travail embauche tout seul, selon les goûts de chacun. Pour choisir toi-même : page « Habitants », clique sur quelqu'un, puis « Changer de métier ».\nIls travaillent de jour, mangent, et rentrent le soir. Le garde veille la nuit.\nUn poste accueille deux personnes au niveau 2, et jusqu'à quatre au niveau 5."
     },
     {
       "titre": "La Tour-lanterne",
@@ -99,7 +103,7 @@
     },
     {
       "titre": "Ton bras droit",
-      "texte": "Le premier arrivé devient ton bras droit. Chaque matin, il résume la veille et te donne un conseil.\nBouton « §lRegistre§r » : son conseil, la production, et ce qui ne va pas. Clique sur un souci pour y aller.\nQuand tu es au loin, la cité continue à moitié de sa vitesse, pendant trois jours au plus."
+      "texte": "Le premier arrivé devient ton bras droit. Chaque matin, il résume la veille et te donne un conseil.\nMenu du royaume, page « §lCarnet§r » : ce qui manque et ce qui ne va pas. Clique pour y aller.\nQuand tu es au loin, la cité continue à moitié de sa vitesse, pendant trois jours au plus."
     },
     {
       "titre": "Les routes",
@@ -107,19 +111,19 @@
     },
     {
       "titre": "Les rangs",
-      "texte": "Bouton « §lCité§r » : le bonheur, les rangs et ce qui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et deux sortes de nourriture.\n§lNotable§r (âge du Village) : quatre sortes de nourriture, des livres dans l'entrepôt, un juke-box, la taverne.\nQuelques jours sans manquer de rien : on monte de rang."
+      "texte": "La fiche d'un habitant montre ce qui lui manque.\n§lNouveau venu§r : un lit et à manger.\n§lArtisan§r : aussi un métier, et deux sortes de nourriture.\n§lNotable§r (âge du Village) : quatre sortes de nourriture, des livres dans l'entrepôt, un juke-box, la taverne.\nQuelques jours sans manquer de rien : on monte de rang."
     },
     {
       "titre": "Une table variée",
-      "texte": "Sept sortes : pain, viande, poisson, légumes, fruits, fromage et douceurs.\nUn nouveau venu se contente de pain. Un artisan veut 2 sortes, puis 3 à partir du Bourg. Un notable en veut 4, puis 5 en Ville et 6 au Royaume.\nLe champ, l'enclos et le ponton en donnent déjà quatre. « §lCité§r » montre ce qu'il y a dans les réserves."
+      "texte": "Sept sortes : pain, viande, poisson, légumes, fruits, fromage et douceurs.\nUn nouveau venu se contente de pain. Un artisan veut 2 sortes, puis 3 à partir du Bourg. Un notable en veut 4, puis 5 en Ville et 6 au Royaume.\nLe champ, l'enclos et le ponton en donnent déjà quatre. Page « §lRéserves§r » : ce qu'il te reste."
     },
     {
       "titre": "Impôt et bonheur",
-      "texte": "Chaque matin, l'impôt remplit le §ltrésor§r. Un notable paie bien plus qu'un nouveau venu. « Prendre » te donne les pièces, utiles pour l'âge suivant.\nUn impôt lourd rapporte plus, mais rend triste. Un habitant heureux travaille plus vite, un malheureux paie mal et peut perdre son rang."
+      "texte": "Chaque matin, l'impôt remplit le §ltrésor§r. Un notable paie bien plus qu'un nouveau venu. Page « Lois » : « Prendre » te donne les pièces, utiles pour l'âge suivant.\nUn impôt lourd rapporte plus, mais rend triste. Un habitant heureux travaille plus vite, un malheureux paie mal et peut perdre son rang."
     },
     {
       "titre": "Les décrets",
-      "texte": "Dans « Cité » : une loi à la fois, deux au Bourg, trois au Royaume.\n§lDouble ration§r : ils mangent plus et travaillent plus vite.\n§lTravail de nuit§r : la journée est plus longue.\n§lPortes fermées§r : aucun monstre n'apparaît, mais personne n'arrive.\n§lFête§r : payée par le trésor.\nChaque loi plaît à certains et en agace d'autres."
+      "texte": "Page « Lois » : une loi à la fois, deux au Bourg, trois au Royaume.\n§lDouble ration§r : ils mangent plus et travaillent plus vite.\n§lTravail de nuit§r : la journée est plus longue.\n§lPortes fermées§r : aucun monstre n'apparaît, mais personne n'arrive.\n§lFête§r : payée par le trésor.\nChaque loi plaît à certains et en agace d'autres."
     },
     {
       "titre": "La taverne",
@@ -139,7 +143,15 @@
     },
     {
       "titre": "Défendre la cité",
-      "texte": "Les gardes et les aventuriers se battent, la tour de garde tire, les autres se cachent.\nBouton « §lDéfense§r » : la force de la bande, tes défenseurs, et l'§lexercice d'attaque§r, sans aucune perte. « Raids : non » les arrête.\nUne victoire rapporte une prime et rend heureux."
+      "texte": "Les gardes et les aventuriers se battent, la tour de garde tire, les autres se cachent.\nPage « §lDéfense§r » : la force de la bande, tes défenseurs, et l'§lexercice d'attaque§r, sans aucune perte. « Attaques : non » les arrête.\nUne victoire rapporte une prime et rend heureux."
+    },
+    {
+      "titre": "Équiper les gardes",
+      "texte": "Clic droit sur un garde, mains vides : sa vie, son §lniveau§r et sa tenue. Choisis une place, puis clique sur un objet. Toutes les armures et les armes vont, celles du mod aussi..\nSans rien, sa tour lui prête de quoi se battre, de mieux en mieux.\nIl apprend en combattant. Au niveau 10, son coup touche plusieurs ennemis."
+    },
+    {
+      "titre": "L'infirmerie",
+      "texte": "À partir de l'âge du Village. Tant qu'elle est là, garde, aventurier ou ouvrier qui tombe est seulement §lassommé§r : on le couche dans un de ses lits, et il se remet en quinze minutes.\nAvec un soigneur, c'est deux fois plus court. Mets des §lpommes dorées§r, du miel ou des potions de soin dans l'entrepôt : encore plus vite.\nSans elle, il meurt."
     },
     {
       "titre": "L'alerte générale",
@@ -147,7 +159,7 @@
     },
     {
       "titre": "Les murs",
-      "texte": "À partir du Bourg : « §lDéfense§r », puis « Tracer un mur ». §lPalissade§r en bois ou §lrempart§r en pierre, un clic à chaque bout.\nUne porte s'ouvre là où passe une route, sinon au milieu. Elle se ferme pendant l'attaque.\nLes gobelins peuvent l'enfoncer. Tout est réparé après."
+      "texte": "À partir du Bourg : page « §lDéfense§r », puis « Tracer un mur ». §lPalissade§r en bois ou §lrempart§r en pierre, un clic à chaque bout.\nUne porte s'ouvre là où passe une route, sinon au milieu. Elle se ferme pendant l'attaque.\nLes gobelins peuvent l'enfoncer. Tout est réparé après."
     },
     {
       "titre": "Tes propres plans",

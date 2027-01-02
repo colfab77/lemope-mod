@@ -20,7 +20,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.entity.player.ServerPlayerEntity;
 
-import net.mcreator.lemopemod.utilitaires.Voisins;
+import net.mcreator.lemopemod.stockage.CoffreBlock;
+import net.mcreator.lemopemod.stockage.Coffre;
 import net.mcreator.lemopemod.guilde.Territoires;
 
 import java.util.function.Predicate;
@@ -40,9 +41,12 @@ public final class Metiers {
 	public static final class Souci {
 		final String texte;
 		final BlockPos pos;
+		/** Qui le dit (0 : la cite). */
+		final int qui;
 		int fin;
 
-		Souci(String texte, BlockPos pos) {
+		Souci(String texte, BlockPos pos, int qui) {
+			this.qui = qui;
 			this.texte = texte;
 			this.pos = pos;
 		}
@@ -62,6 +66,11 @@ public final class Metiers {
 		/** Ce que quelqu'un a deja choisi de faire : { son numero, jusqu'a quand }. */
 		private final Map<BlockPos, int[]> pris = new HashMap<>();
 		public String conseil = "";
+		/** La production des derniers jours (le plus recent d'abord), et ce qu'il y avait dans les coffres ce matin. */
+		public final List<Map<String, Integer>> semaine = new ArrayList<>();
+		public final Map<String, Integer> veille = new LinkedHashMap<>();
+		/** Ce qui manque, et qui s'en occupe. */
+		public final Carnet carnet = new Carnet();
 		/** Les reverberes que le Veilleur allume. */
 		public final Reverberes rues = new Reverberes();
 		/** La caravane du Comptoir. */
@@ -109,6 +118,11 @@ public final class Metiers {
 			t.put("eco", e);
 			t.put("jour", compte(jour));
 			t.put("hier", compte(hier));
+			t.put("veille", compte(veille));
+			ListNBT s = new ListNBT();
+			for (Map<String, Integer> x : semaine)
+				s.add(compte(x));
+			t.put("semaine", s);
 			t.putLong("jourNumero", numero);
 			t.putLong("vu", vu);
 			rues.ecrire(t);
@@ -142,6 +156,16 @@ public final class Metiers {
 				jour.put(k, j.getInt(k));
 			for (String k : h.keySet())
 				hier.put(k, h.getInt(k));
+			CompoundNBT v = t.getCompound("veille");
+			for (String k : v.keySet())
+				veille.put(k, v.getInt(k));
+			for (int i = 0; i < t.getList("semaine", 10).size(); i++) {
+				CompoundNBT x = t.getList("semaine", 10).getCompound(i);
+				Map<String, Integer> m = new LinkedHashMap<>();
+				for (String k : x.keySet())
+					m.put(k, x.getInt(k));
+				semaine.add(m);
+			}
 			if (t.contains("jourNumero"))
 				numero = t.getLong("jourNumero");
 			if (t.contains("vu"))
@@ -158,7 +182,7 @@ public final class Metiers {
 			raids.lire(t);
 		}
 
-		private static CompoundNBT compte(Map<String, Integer> m) {
+		static CompoundNBT compte(Map<String, Integer> m) {
 			CompoundNBT t = new CompoundNBT();
 			m.forEach(t::putInt);
 			return t;
@@ -187,7 +211,7 @@ public final class Metiers {
 		String cle = texte; // deux fermiers qui disent la meme chose : une seule ligne
 		Souci s = c.registre.soucis.get(cle);
 		if (s == null)
-			c.registre.soucis.put(cle, s = new Souci(texte, pos));
+			c.registre.soucis.put(cle, s = new Souci(texte, pos, h == null ? 0 : h.id));
 		s.fin = tic(w) + 1300;
 	}
 
@@ -274,14 +298,15 @@ public final class Metiers {
 
 	// ---------------------------------------------------------------- les coffres
 
-	private static BlockPos centre(Chantier ch) {
-		return ch.coin.add(ch.largeur() / 2, 3, ch.profondeur() / 2);
+	/** Le garde-manger ne garde que de la nourriture. */
+	private static boolean gardeManger(TileEntity t) {
+		return t instanceof CoffreBlock.TE && ((CoffreBlock.TE) t).coffre == Coffre.GARDE_MANGER;
 	}
 
 	/** Les inventaires d'un batiment (pour l'entrepot : aussi les tiroirs). */
 	static List<IItemHandler> stocks(ServerWorld w, Chantier ch) {
 		if (ch.bat == Batiment.ENTREPOT)
-			return Voisins.inventaires(Voisins.autour(w, centre(ch)));
+			return Entrepot.stocks(w, ch);
 		List<IItemHandler> l = new ArrayList<>();
 		for (TileEntity t : Habitants.coffres(w, ch))
 			l.add(Habitants.cases(t));
@@ -303,9 +328,9 @@ public final class Metiers {
 	/** Range une pile dans ce batiment ; rend ce qui n'a pas trouve de place. */
 	static ItemStack ranger(ServerWorld w, Chantier ch, ItemStack s) {
 		if (ch.bat == Batiment.ENTREPOT)
-			s = Voisins.ranger(Voisins.autour(w, centre(ch)), s);
+			return Entrepot.ranger(w, ch, s);
 		for (TileEntity t : Habitants.coffres(w, ch))
-			if (!s.isEmpty()) {
+			if (!s.isEmpty() && (s.isFood() || !gardeManger(t))) {
 				int n = s.getCount();
 				s = ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s, false);
 				if (s.getCount() != n)
@@ -316,8 +341,10 @@ public final class Metiers {
 
 	/** Reste-t-il de la place pour cet objet ? */
 	static boolean place(ServerWorld w, Chantier ch, ItemStack s) {
+		if (ch.bat == Batiment.ENTREPOT)
+			return Entrepot.place(w, ch, s);
 		for (TileEntity t : Habitants.coffres(w, ch))
-			if (ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s.copy(), true).getCount() < s.getCount())
+			if ((s.isFood() || !gardeManger(t)) && ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s.copy(), true).getCount() < s.getCount())
 				return true;
 		return false;
 	}
@@ -398,11 +425,14 @@ public final class Metiers {
 			r.hier.clear();
 			r.hier.putAll(r.jour);
 			r.jour.clear();
+			Royaume.matin(w, c, r.hier);
 			r.conseil = conseil(w, c);
 			matin(s, c);
 		}
 		if (tic % 100 < 20)
 			Economie.compter(w, c);
+		if (tic % 100 < 20)
+			r.carnet.relire(w, c);
 		if (tic % 100 < 20 || r.conseil.isEmpty())
 			r.conseil = conseil(w, c);
 	}
@@ -565,6 +595,7 @@ public final class Metiers {
 			CompoundNBT y = new CompoundNBT();
 			y.putString("texte", x.texte);
 			y.putLong("pos", x.pos.toLong());
+			y.putInt("qui", x.qui);
 			l.add(y);
 		}
 		t.put("soucis", l);

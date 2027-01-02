@@ -19,6 +19,8 @@ final class Combat {
 	private LivingEntity ennemi;
 	private int pret, voir;
 	private boolean repli;
+	/** Ses coups touchent aussi les ennemis colles a sa cible. */
+	boolean balaye;
 
 	Combat(Travail t) {
 		this.t = t;
@@ -35,6 +37,13 @@ final class Combat {
 			default :
 				return Art.LAME;
 		}
+	}
+
+	/** A plusieurs sur la meme cible, chaque coup compte (sauf contre un boss). */
+	private void frapper(LivingEntity m, float degats) {
+		if (m.isNonBoss() && !net.mcreator.lemopemod.LemopeBossIA.estBoss(m))
+			m.hurtResistantTime = 0;
+		m.attackEntityFrom(DamageSource.causeMobDamage(t.e), degats);
 	}
 
 	/** Un bout du combat (toutes les cinq images). */
@@ -60,6 +69,18 @@ final class Combat {
 				t.fait("Soigne les blessés");
 				return;
 			}
+		}
+		if (art == Art.SOIN && t.h.aventure == null) { // quelqu'un de l'infirmerie : il suit les blesses, il ne se bat pas
+			LivingEntity loin = null;
+			for (HabitantEntity h : t.w.getEntitiesWithinAABB(HabitantEntity.class, e.getBoundingBox().grow(40, 8, 40), h -> h != e && h.defend() && h.isAlive() && h.getHealth() < h.getMaxHealth() * 0.7F))
+				if (loin == null || e.getDistanceSq(h) < e.getDistanceSq(loin))
+					loin = h;
+			t.fait(loin == null ? "Attend les blessés" : "Rejoint un blessé");
+			if (loin == null)
+				t.aller(t.ch.devant(), 4, 0.6);
+			else if (e.getDistanceSq(loin) > 8 * 8 && e.ticksExisted % 10 < 5)
+				e.getNavigator().tryMoveToEntityLiving(loin, 0.75);
+			return;
 		}
 		if (alarme && !repli && e.getHealth() < e.getMaxHealth() * 0.3F && e.getDistanceSq(t.c.pos.getX() + 0.5, t.c.pos.getY(), t.c.pos.getZ() + 0.5) > 64) {
 			repli = true; // blesse : il se soigne avant de revenir
@@ -116,7 +137,13 @@ final class Combat {
 				e.playSound(SoundEvents.ENTITY_EVOKER_CAST_SPELL, 0.8F, 1.3F);
 			} else
 				e.playSound(SoundEvents.ENTITY_PLAYER_ATTACK_STRONG, 0.8F, 1);
-			ennemi.attackEntityFrom(DamageSource.causeMobDamage(e), ennemi instanceof CreeperEntity ? 40 : degats);
+			frapper(ennemi, ennemi instanceof CreeperEntity ? 40 : degats);
+			if (balaye && art == Art.LAME) {
+				t.w.spawnParticle(ParticleTypes.SWEEP_ATTACK, ennemi.getPosX(), ennemi.getPosY() + 1, ennemi.getPosZ(), 1, 0, 0, 0, 0);
+				for (LivingEntity m : alarme ? alerte.ennemis() : raid.ennemis(t.w))
+					if (m != ennemi && m.isAlive() && m.getDistanceSq(ennemi) < 7)
+						frapper(m, degats / 2);
+			}
 		}
 	}
 }

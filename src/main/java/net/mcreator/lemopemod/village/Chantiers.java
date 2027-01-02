@@ -35,6 +35,11 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Block;
 
+import net.mcreator.lemopemod.stockage.TiroirTE;
+import net.mcreator.lemopemod.stockage.TiroirBlock;
+import net.mcreator.lemopemod.stockage.CoffreBlock;
+import net.mcreator.lemopemod.stockage.Coffre;
+import net.mcreator.lemopemod.stockage.AmeliorationItem;
 import net.mcreator.lemopemod.guilde.Territoires;
 import net.mcreator.lemopemod.guilde.HotelDeVilleBlock;
 import net.mcreator.lemopemod.guilde.GuildeReseau;
@@ -79,7 +84,7 @@ public final class Chantiers {
 		}
 		Territoires.Cite c = Territoires.citeDe(p.getServer(), p.getUniqueID());
 		if (c == null || !c.contient(p.world.getDimensionKey().getLocation().toString(), p.getPosition(), 8)) {
-			dire(p, TextFormatting.RED + "Tu dois être dans ta cité.");
+			dire(p, c == null ? TextFormatting.YELLOW + "Tu n'as pas encore de cité : pose un hôtel de ville dans Arcanum Mortem." : TextFormatting.RED + "Tu dois être dans ta cité.");
 			return;
 		}
 		ServerWorld w = p.getServerWorld();
@@ -90,8 +95,8 @@ public final class Chantiers {
 				envoyer(p, c, true);
 				envoyerGraines(p, w, c);
 				return;
-			case VillageReseau.BATIMENT :
-				Pancarte.demande(p, c, t);
+			case VillageReseau.ROYAUME :
+				Royaume.demande(p, w, c, t);
 				return;
 			case VillageReseau.AVENTURE :
 				Aventures.demande(p, w, c, t);
@@ -104,6 +109,9 @@ public final class Chantiers {
 				return;
 			case VillageReseau.FILATURE :
 				Filature.demande(p, w, c, t);
+				return;
+			case VillageReseau.GARDES :
+				Gardes.demande(p, w, c, t);
 				return;
 			case VillageReseau.FUMOIR :
 				Fumoir.demande(p, w, c, t);
@@ -133,6 +141,7 @@ public final class Chantiers {
 						ch.averti = false;
 						Pancarte.retirer(w, ch); // elle revient a la fin, meme cassee
 						ch.sansPancarte = false;
+						ch.repare = true;
 						ch.etape = ch.colonnes(); // les blocs deja en place sont sautes
 					}
 				break;
@@ -211,7 +220,7 @@ public final class Chantiers {
 		envoyer(p, c, false);
 	}
 
-	private static void dire(ServerPlayerEntity p, String m) {
+	static void dire(ServerPlayerEntity p, String m) {
 		p.sendStatusMessage(new StringTextComponent(m), true);
 		CompoundNBT t = new CompoundNBT();
 		t.putString("message", m);
@@ -246,6 +255,7 @@ public final class Chantiers {
 		ch.fini = false;
 		ch.niveau = 1;
 		ch.agrandit = false;
+		ch.repare = false;
 		ch.garde.clear();
 		ch.mine = 0;
 		ch.surface = surface(w, ch);
@@ -268,6 +278,7 @@ public final class Chantiers {
 		}
 		ch.niveau = n;
 		ch.agrandit = true;
+		ch.repare = false;
 		Pancarte.retirer(w, ch);
 		ch.fini = false;
 		ch.averti = false;
@@ -278,6 +289,8 @@ public final class Chantiers {
 
 	/** Enleve un bloc en gardant ce qui en tombe (contenu des coffres, bloc pose par le joueur) pour le batiment agrandi. */
 	private static void mettreDeCote(ServerWorld w, Chantier ch, BlockPos p, BlockState la, boolean duPlan) {
+		if (w.getTileEntity(p) instanceof TiroirTE)
+			viderTiroir(ch, (TiroirTE) w.getTileEntity(p), duPlan);
 		w.destroyBlock(p, true);
 		boolean lui = duPlan; // le bloc du plan lui-meme ressert deja au chantier
 		for (ItemEntity e : w.getEntitiesWithinAABB(ItemEntity.class, new AxisAlignedBB(p).grow(1.5), i -> i.isAlive() && i.ticksExisted == 0)) {
@@ -287,29 +300,105 @@ public final class Chantiers {
 				s.shrink(1);
 				lui = false;
 			}
-			for (ItemStack g : ch.garde)
-				if (!s.isEmpty() && ItemHandlerHelper.canItemStacksStack(g, s) && g.getCount() < g.getMaxStackSize()) {
-					int n = Math.min(s.getCount(), g.getMaxStackSize() - g.getCount());
-					g.grow(n);
-					s.shrink(n);
-				}
-			if (!s.isEmpty())
-				ch.garde.add(s);
+			garder(ch, s);
 		}
+	}
+
+	private static void garder(Chantier ch, ItemStack s) {
+		for (ItemStack g : ch.garde)
+			if (!s.isEmpty() && ItemHandlerHelper.canItemStacksStack(g, s) && g.getCount() < g.getMaxStackSize()) {
+				int n = Math.min(s.getCount(), g.getMaxStackSize() - g.getCount());
+				g.grow(n);
+				s.shrink(n);
+			}
+		if (!s.isEmpty())
+			ch.garde.add(s);
+	}
+
+	/** Un tiroir casse plein devient un objet qui garde tout dedans : on sort d'abord son contenu et ses ameliorations. */
+	private static void viderTiroir(Chantier ch, TiroirTE t, boolean duPlan) {
+		for (int c = 0; c < t.cases; c++) {
+			for (int n = t.nombre[c]; n > 0 && !t.type[c].isEmpty();) {
+				ItemStack s = t.type[c].copy();
+				s.setCount(Math.min(n, s.getMaxStackSize()));
+				n -= s.getCount();
+				garder(ch, s);
+			}
+			t.type[c] = ItemStack.EMPTY;
+			t.nombre[c] = 0;
+		}
+		garder(ch, AmeliorationItem.capacite(t.multiplicateur));
+		if (t.verrou)
+			garder(ch, AmeliorationItem.objet("amelioration_verrou"));
+		if (t.videTout)
+			garder(ch, AmeliorationItem.objet("amelioration_vide_tout"));
+		if (t.fermier)
+			garder(ch, AmeliorationItem.objet("amelioration_fermier"));
+		t.multiplicateur = 1;
+		t.verrou = t.videTout = t.fermier = false;
+		if (duPlan)
+			t.bois = "";
+	}
+
+	/** La place qu'offre un rangement ; 0 pour tout le reste. */
+	private static int place(BlockState s) {
+		Block b = s.getBlock();
+		if (b instanceof CoffreBlock)
+			return ((CoffreBlock) b).coffre == Coffre.GARDE_MANGER || ((CoffreBlock) b).coffre == Coffre.GUILDE ? 0 : ((CoffreBlock) b).coffre.taille;
+		return b instanceof TiroirBlock ? 1000 : b == Blocks.CHEST || b == Blocks.BARREL ? 27 : 0;
+	}
+
+	/** Le joueur a mis ici un meilleur rangement que celui du plan : il reste. */
+	private static boolean mieux(BlockState voulu, BlockState la) {
+		return place(voulu) > 0 && place(la) > place(voulu);
+	}
+
+	/** Travaux finis : rien ne doit rester de l'ancien batiment, ni de ce qui gene portes et fenetres. Ce qu'on enleve va dans les coffres. */
+	private static void nettoyer(ServerWorld w, Territoires.Cite c, Chantier ch) {
+		Modele plan = Modele.de(ch.bat, ch.niveau), avant = ch.niveau > 1 ? Modele.de(ch.bat, ch.niveau - 1) : null;
+		if (plan == null)
+			return;
+		Set<BlockPos> plein = new HashSet<>();
+		for (Modele.Bloc b : plan.blocs)
+			if (b.etat.getMaterial() != Material.AIR)
+				plein.add(ch.monde(plan, b.p));
+		int haut = Math.max(plan.sy, avant == null ? 0 : avant.sy) - ch.sol();
+		for (int y = haut; y >= 1; y--)
+			for (int x = 0; x < ch.largeur(); x++)
+				for (int z = 0; z < ch.profondeur(); z++) {
+					BlockPos p = ch.coin.add(x, y, z);
+					BlockState s = w.getBlockState(p);
+					if (s.getMaterial() == Material.AIR || plein.contains(p) || reste(w, c, p, s))
+						continue;
+					if (s.isIn(BlockTags.LOGS) || s.isIn(BlockTags.LEAVES)) {
+						c.stock[Modele.BOIS] += s.isIn(BlockTags.LOGS) ? 8 : 0;
+						w.setBlockState(p, Blocks.AIR.getDefaultState(), SANS_VOISINS);
+					} else
+						mettreDeCote(w, ch, p, s, false);
+				}
+	}
+
+	/** Ce bloc, qui n'est pas dans le plan, peut-il rester ? Les herbes, torches et tapis qui tiennent, et les meubles du joueur qui ne bouchent rien. */
+	private static boolean reste(ServerWorld w, Territoires.Cite c, BlockPos p, BlockState s) {
+		if (p.equals(c.pos) || s.getBlock() instanceof HotelDeVilleBlock || s.getBlock() instanceof Pancarte || s.getBlock() instanceof Reverbere || s.getMaterial().isLiquid() || s.getBlockHardness(w, p) < 0)
+			return true;
+		if (!s.getMaterial().blocksMovement())
+			return s.isValidPosition(w, p);
+		if (!s.hasTileEntity() || s.getBlock() instanceof net.minecraft.block.BedBlock || !w.getBlockState(p.down()).getMaterial().blocksMovement())
+			return false;
+		for (net.minecraft.util.Direction d : net.minecraft.util.Direction.Plane.HORIZONTAL) {
+			Block b = w.getBlockState(p.offset(d)).getBlock();
+			if (b instanceof net.minecraft.block.DoorBlock || b instanceof net.minecraft.block.LadderBlock || b instanceof net.minecraft.block.PaneBlock || b instanceof net.minecraft.block.AbstractGlassBlock)
+				return false;
+		}
+		return true;
 	}
 
 	/** Remet les affaires du joueur dans les coffres du batiment, et le reste devant la porte (sans jamais disparaitre). */
 	private static void ranger(ServerWorld w, Chantier ch) {
-		java.util.List<net.minecraft.tileentity.TileEntity> l = ch.garde.isEmpty() ? java.util.Collections.emptyList() : Habitants.coffres(w, ch);
-		for (int i = 0; i < ch.garde.size(); i++) {
-			ItemStack s = ch.garde.get(i);
-			for (net.minecraft.tileentity.TileEntity t : l)
-				if (!s.isEmpty()) {
-					s = ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s, false);
-					t.markDirty();
-				}
-			ch.garde.set(i, s);
-		}
+		ch.garde.removeIf(ItemStack::isEmpty);
+		for (int i = 0; i < ch.garde.size(); i++)
+			ch.garde.set(i, Metiers.ranger(w, ch, ch.garde.get(i)));
 		ch.garde.removeIf(ItemStack::isEmpty);
 		rendreGarde(w, ch);
 	}
@@ -518,7 +607,7 @@ public final class Chantiers {
 	}
 
 	/** Ce que la vue du dessus et la mini-carte ont besoin de savoir de la cite. */
-	private static CompoundNBT resume(CompoundNBT t, Territoires.Cite c) {
+	static CompoundNBT resume(CompoundNBT t, Territoires.Cite c) {
 		t.putString("dim", c.dim);
 		t.putLong("pos", c.pos.toLong());
 		t.putString("nom", c.nom());
@@ -541,6 +630,10 @@ public final class Chantiers {
 			x.putByte("faim", (byte) h.faim);
 			x.putByte("moral", (byte) h.moral);
 			x.putBoolean("lit", h.maison != 0);
+			x.putInt("maison", h.maison);
+			x.putByte("visage", (byte) h.visage);
+			x.putByte("vie", (byte) h.vie);
+			x.putBoolean("aventure", h.aventure != null);
 			x.putInt("poste", h.poste);
 			x.putString("peuple", h.peuple);
 			x.putInt("voulu", h.voulu);
@@ -667,9 +760,9 @@ public final class Chantiers {
 				ch.etape++;
 				continue;
 			}
-			if (ch.agrandit && la.getBlock() == voulu.getBlock() && la != voulu)
+			if ((ch.agrandit || ch.repare && la.getBlock() instanceof net.minecraft.block.DoorBlock) && la.getBlock() == voulu.getBlock() && la != voulu)
 				w.setBlockState(p, voulu, SANS_VOISINS); // le meme bloc, tourne autrement
-			if (la.getBlock() == voulu.getBlock() || p.equals(c.pos) || la.getBlockHardness(w, p) < 0) {
+			if (la.getBlock() == voulu.getBlock() || p.equals(c.pos) || la.getBlockHardness(w, p) < 0 || mieux(voulu, la)) {
 				ch.etape++;
 				continue;
 			}
@@ -691,7 +784,7 @@ public final class Chantiers {
 			}
 			for (int f = 0; f < b.cout.length; f++)
 				c.stock[f] -= b.cout[f];
-			if (ch.agrandit && la.getMaterial() != Material.AIR) {
+			if ((ch.agrandit || ch.repare) && la.getMaterial() != Material.AIR) {
 				boolean duPlan = b.ancien != null && la.getBlock() == Bois.changer(b.ancien.getDefaultState(), ch.murs, ch.toits).getBlock();
 				if (la.hasTileEntity() || !duPlan && b.p.getY() > ch.sol() && !la.getMaterial().isLiquid() && !la.getMaterial().isReplaceable()) {
 					mettreDeCote(w, ch, p, la, duPlan);
@@ -699,6 +792,9 @@ public final class Chantiers {
 				}
 			}
 			mettre(w, ch, p, voulu, la);
+			if (ch.agrandit && ch.bat.pilotis() && b.p.getY() == 0 && b.ancien != null && b.ancien.isIn(BlockTags.LOGS) && !b.etat.isIn(BlockTags.LOGS))
+				for (BlockPos q = p.down(); q.getY() > p.getY() - REMBLAI && w.getBlockState(q).isIn(BlockTags.LOGS); q = q.down()) // l'ancien pilotis, jusqu'au fond
+					w.setBlockState(q, dansLEau(w, q.north()) || dansLEau(w, q.south()) || dansLEau(w, q.east()) || dansLEau(w, q.west()) ? Blocks.WATER.getDefaultState() : Blocks.AIR.getDefaultState(), SANS_VOISINS);
 			if (ch.bat.pilotis() && b.p.getY() == 0 && b.etat.isIn(BlockTags.LOGS))
 				for (BlockPos q = p.down(); q.getY() > p.getY() - REMBLAI && !w.getBlockState(q).getMaterial().blocksMovement(); q = q.down())
 					w.setBlockState(q, voulu, SANS_VOISINS); // les pilotis descendent jusqu'au fond
@@ -713,12 +809,37 @@ public final class Chantiers {
 		return true;
 	}
 
+	/** Un bloc va se poser ici : ceux qui s'y trouvent sont mis a cote, du cote de ce point. Jamais mures dedans. */
+	static void ecarter(ServerWorld w, BlockPos p, BlockPos vers) {
+		for (LivingEntity e : w.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(p), v -> !v.isSpectator() && v.isAlive())) {
+			BlockPos d = libre(w, e, vers);
+			e.stopRiding();
+			e.setPositionAndUpdate(d.getX() + 0.5, d.getY(), d.getZ() + 0.5);
+		}
+	}
+
+	/** La place libre la plus proche, de preference du cote de ce point. */
+	private static BlockPos libre(ServerWorld w, LivingEntity e, BlockPos vers) {
+		BlockPos ici = e.getPosition(), mieux = null;
+		double note = Double.MAX_VALUE;
+		for (int dx = -6; dx <= 6; dx++)
+			for (int dz = -6; dz <= 6; dz++) {
+				int x = ici.getX() + dx, z = ici.getZ() + dz;
+				if (dx == 0 && dz == 0 || !w.isBlockLoaded(new BlockPos(x, 64, z)))
+					continue;
+				BlockPos q = new BlockPos(x, Terrain.sol(w, x, z) + 1, z);
+				double n = Math.sqrt(q.distanceSq(ici)) + Math.sqrt(q.distanceSq(vers));
+				if (n < note && Math.abs(q.getY() - ici.getY()) <= 4 && w.getFluidState(q).isEmpty() && w.hasNoCollisions(e, e.getBoundingBox().offset(x + 0.5 - e.getPosX(), q.getY() + 0.01 - e.getPosY(), z + 0.5 - e.getPosZ()))) {
+					note = n;
+					mieux = q;
+				}
+			}
+		return mieux != null ? mieux : new BlockPos(vers.getX(), Terrain.sol(w, vers.getX(), vers.getZ()) + 1, vers.getZ());
+	}
+
 	private static void mettre(ServerWorld w, Chantier ch, BlockPos p, BlockState voulu, BlockState la) {
 		if (voulu.getMaterial().blocksMovement())
-			for (LivingEntity e : w.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(p), v -> !v.isSpectator())) {
-				BlockPos d = ch.devant();
-				e.setPositionAndUpdate(d.getX() + 0.5, Terrain.sol(w, d.getX(), d.getZ()) + 1, d.getZ() + 0.5); // jamais mure dedans
-			}
+			ecarter(w, p, ch.devant());
 		if (la.hasTileEntity())
 			w.destroyBlock(p, true); // un coffre pose entre-temps : son contenu tombe
 		w.setBlockState(p, voulu, SANS_VOISINS);
@@ -753,6 +874,10 @@ public final class Chantiers {
 			}
 	}
 
+	/** Ou etaient les lits de l'hotel de ville, au rez-de-chaussee, avant qu'on les monte (par niveau : x, z dans le plan). */
+	private static final int[][][] VIEUX_LITS = {{}, {}, {}, {{2, 18}, {3, 18}, {4, 16}, {4, 17}, {7, 17}, {7, 18}, {8, 17}, {8, 18}},
+			{{5, 12}, {5, 13}, {7, 11}, {8, 11}, {7, 16}, {7, 17}, {8, 6}, {8, 7}}, {{1, 19}, {2, 19}, {1, 20}, {2, 20}, {2, 16}, {2, 17}, {2, 21}, {3, 21}}};
+
 	/** Batiments finis avant : leurs lits deviennent ceux de la dimension, et la mairie recoit les siens la ou la place est libre. */
 	static void changerLits(ServerWorld w, Territoires.Cite c) {
 		for (Chantier ch : c.chantiers) {
@@ -760,6 +885,22 @@ public final class Chantiers {
 			if (plan == null || !Terrain.charge(w, ch))
 				continue;
 			boolean attend = false;
+			if (ch.bat == Batiment.HOTEL_DE_VILLE) { // ses lits sont montes a l'etage : ceux du bas s'en vont
+				Set<BlockPos> prevus = new HashSet<>();
+				for (Modele.Bloc b : plan.blocs)
+					if (b.etat.getBlock() instanceof net.minecraft.block.BedBlock)
+						prevus.add(ch.monde(plan, b.p));
+				for (int[] v : ch.niveau < VIEUX_LITS.length ? VIEUX_LITS[ch.niveau] : new int[0][]) { // un lit mis ailleurs par le joueur reste
+					BlockPos q = ch.monde(plan, new BlockPos(v[0], 1, v[1]));
+					BlockState s = w.getBlockState(q);
+					if (!(s.getBlock() instanceof net.mcreator.lemopemod.pratique.LitLaine) || prevus.contains(q))
+						continue;
+					if (s.get(net.minecraft.block.BedBlock.OCCUPIED))
+						attend = true;
+					else
+						w.setBlockState(q, Blocks.AIR.getDefaultState(), SANS_VOISINS);
+				}
+			}
 			for (Modele.Bloc b : plan.blocs) {
 				boolean lit = b.etat.getBlock() instanceof net.minecraft.block.BedBlock;
 				if (!lit && !(ch.bat == Batiment.HOTEL_DE_VILLE && b.etat.getBlock() == Blocks.BARREL))
@@ -787,14 +928,18 @@ public final class Chantiers {
 	}
 
 	private static void finir(ServerWorld w, Territoires.Cite c, Chantier ch, Modele m) {
-		boolean agrandi = ch.agrandit;
+		boolean agrandi = ch.agrandit, repare = ch.repare;
 		ch.litsPoses = true;
 		if (ch.bat == Batiment.HOTEL_DE_VILLE && !agrandi)
 			Habitants.installer(w, ch);
 		ch.fini = true;
 		ch.agrandit = false;
-		if (agrandi) {
-			completer(w, ch);
+		ch.repare = false;
+		if (agrandi || repare) {
+			if (ch.bat != Batiment.PERSO) {
+				nettoyer(w, c, ch);
+				completer(w, ch);
+			}
 			ranger(w, ch);
 		}
 		BlockPos d = ch.devant();

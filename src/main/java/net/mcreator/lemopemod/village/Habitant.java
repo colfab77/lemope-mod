@@ -28,7 +28,7 @@ public class Habitant {
 	/** Ce qu'il est en train de faire, montre au joueur. */
 	public enum Activite {
 		ARRIVE("Arrive en ville"), DORT("Dort"), RENTRE("Rentre se coucher"), VEILLE("Sans lit pour la nuit"), REPAS("Va chercher à manger"), MANGE("Mange"),
-		FAIM("Rien à manger !"), PLACE("Sur la place"), FLANE("Se promène"), CHANTIER("Regarde le chantier"), BAVARDE("Bavarde"), MAISON("Chez soi"), FUIT("Fuit un monstre"), TRAVAILLE("Travaille"), VOYAGE("En voyage"), TAVERNE("À la taverne");
+		FAIM("Rien à manger !"), PLACE("Sur la place"), FLANE("Se promène"), CHANTIER("Regarde le chantier"), BAVARDE("Bavarde"), MAISON("Chez soi"), FUIT("Fuit un monstre"), TRAVAILLE("Travaille"), VOYAGE("En voyage"), TAVERNE("À la taverne"), SOINS("Se remet à l'infirmerie");
 
 		public final String titre;
 
@@ -69,6 +69,11 @@ public class Habitant {
 	public long soiree = -100;
 	/** S'il part a l'aventure : sa classe, son niveau... null pour tous les autres. */
 	public Aventurier aventure;
+	/** S'il monte la garde, ou l'a deja fait : son niveau et sa tenue. null pour tous les autres. */
+	public Garde garde;
+	/** Assomme : les secondes de repos qui lui restent (0 : en forme), son lit a l'infirmerie (-1 : aucun), et s'il a deja eu un remede. */
+	public int soins, litSoin = -1;
+	public boolean remede;
 	/** Ce qu'il fait en ce moment a son poste (pas sauvegarde). */
 	public String fait = "";
 
@@ -128,6 +133,13 @@ public class Habitant {
 		t.putLong("soiree", soiree);
 		if (aventure != null)
 			t.put("aventure", aventure.ecrire());
+		if (garde != null)
+			t.put("garde", garde.ecrire());
+		if (soins > 0) {
+			t.putInt("soins", soins);
+			t.putInt("litSoin", litSoin);
+			t.putBoolean("remede", remede);
+		}
 		net.minecraft.nbt.ListNBT l = new net.minecraft.nbt.ListNBT();
 		for (net.minecraft.item.ItemStack s : sac)
 			if (!s.isEmpty())
@@ -171,6 +183,13 @@ public class Habitant {
 			h.soiree = t.getLong("soiree");
 		if (t.contains("aventure"))
 			h.aventure = Aventurier.lire(t.getCompound("aventure"));
+		if (t.contains("garde"))
+			h.garde = Garde.lire(t.getCompound("garde"));
+		if (t.contains("soins")) {
+			h.soins = t.getInt("soins");
+			h.litSoin = t.getInt("litSoin");
+			h.remede = t.getBoolean("remede");
+		}
 		net.minecraft.nbt.ListNBT l = t.getList("sac", 10);
 		for (int i = 0; i < l.size(); i++) {
 			net.minecraft.item.ItemStack s = net.minecraft.item.ItemStack.read(l.getCompound(i));

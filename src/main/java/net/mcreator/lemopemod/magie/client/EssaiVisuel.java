@@ -152,6 +152,30 @@ public final class EssaiVisuel {
 			log("essai visuel des corrections de la cite");
 			return;
 		}
+		if ("royaume".equals(liste)) {
+			// le menu du royaume, le carnet, les enseignes
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRoyaume.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du menu du royaume");
+			return;
+		}
+		if ("retours_cite".equals(liste)) {
+			// une cite dans le desert : ameliorations, entrepot, champ, peche
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRetoursCite.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des retours de la cite");
+			return;
+		}
+		if ("gardes".equals(liste)) {
+			// les gardes : armures, fenetre, infirmerie, deux attaques
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiGardes.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des gardes");
+			return;
+		}
 		if ("raids".equals(liste)) {
 			// les murs et les raids des gobelins
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRaids.class);
@@ -443,6 +467,14 @@ public final class EssaiVisuel {
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
 			guilde = true;
 			log("essai visuel du voyageur au lotus");
+			return;
+		}
+		if ("armures".equals(liste)) {
+			// l'armure de bronze, et les coeurs et la garde de chaque tenue
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.equilibre.client.EssaiArmures.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des armures");
 			return;
 		}
 		if ("samourai".equals(liste)) {

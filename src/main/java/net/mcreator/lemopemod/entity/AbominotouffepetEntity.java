@@ -164,7 +164,7 @@ public class AbominotouffepetEntity extends Lemopemodv2ModElements.ModElement {
 					double y = CustomEntity.this.getPosY();
 					double z = CustomEntity.this.getPosZ();
 					Entity entity = CustomEntity.this;
-					return super.shouldExecute()
+					return !entity.getPersistentData().getBoolean(net.mcreator.lemopemod.nord.AbominoAdulte.ENCLOS) && super.shouldExecute()
 							&& ProcedureentiteapprivoisebougepasProcedure.executeProcedure(Stream.of(new AbstractMap.SimpleEntry<>("entity", entity))
 									.collect(HashMap::new, (_m, _e) -> _m.put(_e.getKey(), _e.getValue()), Map::putAll));
 				}
@@ -255,7 +255,10 @@ public class AbominotouffepetEntity extends Lemopemodv2ModElements.ModElement {
 				} else
 					texte = "Encore " + this.fleurs + " fleur" + (this.fleurs > 1 ? "s" : "") + " de givre et il sera adulte.";
 			} else {
-				boolean assis = !this.getPersistentData().getBoolean("mob_accroupi");
+				// un petit de l'enclos qu'on caresse : il suit son maitre
+				boolean enclos = this.getPersistentData().getBoolean(net.mcreator.lemopemod.nord.AbominoAdulte.ENCLOS);
+				this.getPersistentData().remove(net.mcreator.lemopemod.nord.AbominoAdulte.ENCLOS);
+				boolean assis = !enclos && !this.getPersistentData().getBoolean("mob_accroupi");
 				this.getPersistentData().putBoolean("mob_accroupi", assis);
 				this.setSneaking(assis);
 				this.navigator.clearPath();
