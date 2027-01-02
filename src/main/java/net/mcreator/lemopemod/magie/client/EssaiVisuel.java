@@ -152,6 +152,14 @@ public final class EssaiVisuel {
 			log("essai visuel des corrections de la cite");
 			return;
 		}
+		if ("royaume".equals(liste)) {
+			// le menu du royaume, le carnet, les enseignes
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRoyaume.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel du menu du royaume");
+			return;
+		}
 		if ("retours_cite".equals(liste)) {
 			// une cite dans le desert : ameliorations, entrepot, champ, peche
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRetoursCite.class);

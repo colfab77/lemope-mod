@@ -15,7 +15,6 @@ import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
-import net.minecraft.particles.RedstoneParticleData;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.nbt.CompoundNBT;
@@ -410,9 +409,6 @@ public final class Territoires {
 		Cite c = citeDuBloc(p.world, pos);
 		if (c == null)
 			return;
-		if (action == GuildeReseau.LIMITES) {
-				return;
-		}
 		if (action == GuildeReseau.AGRANDIR)
 			agrandir(p, c);
 	}

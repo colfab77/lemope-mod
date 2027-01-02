@@ -270,7 +270,7 @@ public class RoyaumeScreen extends Screen {
 	}
 
 	private static boolean embauche(Chantier c) {
-		return Metier.de(c.bat) != null && c.bat != Batiment.GUILDE;
+		return Metier.de(c.bat) != null && c.bat != Batiment.GUILDE && c.sert();
 	}
 
 	private int places(Chantier c) {
@@ -363,7 +363,7 @@ public class RoyaumeScreen extends Screen {
 		if (trouver(Batiment.HOTEL_DE_VILLE) == null)
 			taches.add(new Tache(ROUGE, "Pas d'hôtel de ville", "C'est lui qui attire les habitants", "Le poser", () -> poser(Batiment.HOTEL_DE_VILLE)).avec(Batiment.HOTEL_DE_VILLE.icone()));
 		if (civils > 0 && repas < civils)
-			taches.add(new Tache(ROUGE, "Presque plus rien à manger", repas + (repas > 1 ? " repas" : " repas") + " pour " + civils + " habitants", "Réserves", () -> {
+			taches.add(new Tache(ROUGE, "Presque plus rien à manger", repas + " repas pour " + civils + " habitants", "Réserves", () -> {
 				filtreObjets = 1;
 				aller(Page.RESERVES);
 			}).avec(new ItemStack(Items.BREAD)));
@@ -1096,7 +1096,7 @@ public class RoyaumeScreen extends Screen {
 		int bx = px + w - bw - 3;
 		if (!c.fini) {
 			double part = c.etape / (double) Math.max(1, c.total());
-			LemopeUI.smallCentered(ms, font, (int) (100 * part) + " %", bx + bw / 2, py + 5, ORANGE);
+			LemopeUI.smallCentered(ms, font, (int) (100 * Math.min(1, part)) + " %", bx + bw / 2, py + 5, ORANGE);
 			barre(ms, bx, py + 14, bw, 6, part, T.accent);
 		} else if (peutGrandir(c))
 			bouton(ms, bx, py + 6, bw, 15, "Améliorer", null, Genre.OR, true, "Niveau " + (c.niveau + 1) + " : " + c.bat.apport(c.niveau + 1) + "\n" + prix(c), () -> {
@@ -1120,7 +1120,7 @@ public class RoyaumeScreen extends Screen {
 		vignette(ms, c.bat, px + 4, py + 3, 40);
 		font.drawStringWithShadow(ms, LemopeUI.couper(font, c.titre(), w - 52), px + 47, py + 7, Theme.OR_CLAIR);
 		int total = Math.max(1, c.total());
-		petit(ms, c.fini ? "Niveau " + c.niveau : (c.agrandit ? "Vers le niveau " + c.niveau : c.etape == 0 ? "En attente" : "En construction") + " : " + 100 * c.etape / total + " %", px + 47, py + 18, w - 52, c.fini ? VERT : ORANGE);
+		petit(ms, c.fini ? "Niveau " + c.niveau : (c.agrandit ? "Vers le niveau " + c.niveau : c.etape == 0 ? "En attente" : "En construction") + " : " + Math.min(100, 100 * c.etape / total) + " %", px + 47, py + 18, w - 52, c.fini ? VERT : ORANGE);
 		niveaux(ms, c, px + 47, py + 28);
 		int fy = py + 45 + lignes(ms, c.bat.apport(c.niveauUtile()), px + 7, py + 45, w - 14, 3, T.muted) + 3;
 		// les gens
@@ -1455,8 +1455,6 @@ public class RoyaumeScreen extends Screen {
 		defileListe = Math.max(0, Math.min(maxListe, defileListe));
 		ms.push();
 		ms.translate(0, 0, 300);
-		float z = itemRenderer.zLevel;
-		itemRenderer.zLevel = 320;
 		LemopeUI.rect(ms, x + 2, y + 2, W - 4, H - 4, 0xB0060A14);
 		panneau(ms, px, py, w, h, T.frame);
 		touche(px, py, w, h, "", "", null);
@@ -1483,7 +1481,6 @@ public class RoyaumeScreen extends Screen {
 			int c = Math.max(10, n * 25 * n / liste.size());
 			LemopeUI.rect(ms, px + w - 5, py + 22 + (n * 25 - c) * defileListe / maxListe, 2, c, T.accent);
 		}
-		itemRenderer.zLevel = z;
 		ms.pop();
 	}
 
@@ -1563,6 +1560,12 @@ public class RoyaumeScreen extends Screen {
 				return true;
 			}
 		return false;
+	}
+
+	/** Choisit une ligne de la petite liste ouverte. */
+	public void choisirLigne(int i) {
+		if (liste != null && i < liste.size())
+			liste.get(i).action.run();
 	}
 
 	/** Ce sur quoi on peut cliquer en ce moment. */

@@ -103,8 +103,12 @@ public enum Metier {
 
 	/** Ce metier lui plait-il ? Plus c'est haut, plus on le lui propose en premier. */
 	int gout(Habitant h) {
-		return (visage != null && h.peuple.isEmpty() && Apparence.de(h.visage) == visage ? 4 : 0) + (h.caractere == aime ? 2 : 0) + (h.caractere == aimeAussi ? 1 : 0)
-				- (this == GARDE && h.caractere == Caractere.CRAINTIF ? 3 : 0);
+		return gout(h.peuple, h.visage, h.caractere);
+	}
+
+	/** Le meme calcul pour le menu du royaume, qui n'a que ces trois informations. */
+	public int gout(String peuple, int v, Caractere c) {
+		return (visage != null && peuple.isEmpty() && Apparence.de(v) == visage ? 4 : 0) + (c == aime ? 2 : 0) + (c == aimeAussi ? 1 : 0) - (this == GARDE && c == Caractere.CRAINTIF ? 3 : 0);
 	}
 
 	Travail travail(HabitantEntity e, Habitant h, net.mcreator.lemopemod.guilde.Territoires.Cite c, Chantier ch) {
