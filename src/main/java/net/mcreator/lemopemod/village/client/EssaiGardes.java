@@ -215,7 +215,7 @@ public final class EssaiGardes {
 				if (h.soins > 0) {
 					net.minecraft.entity.Entity e = w.getEntityByUuid(h.corps);
 					if (e != null)
-						EssaiVisuel.cmd(w.getServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f facing %.1f %.1f %.1f", e.getPosX() + 2.5, e.getPosY() + 2, e.getPosZ() + 0.5, e.getPosX(), e.getPosY(), e.getPosZ()));
+						EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f facing %.1f %.1f %.1f", e.getPosX() + 2.5, e.getPosY() + 2, e.getPosZ() + 0.5, e.getPosX(), e.getPosY(), e.getPosZ()));
 				}
 		});
 		photo(3520, "g30_lit");
@@ -275,7 +275,7 @@ public final class EssaiGardes {
 		cite(t, (w, c) -> {
 			net.minecraft.entity.Entity e = w.getEntityByUuid(c.habitants.get(n).corps);
 			if (e != null)
-				EssaiVisuel.cmd(w.getServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f facing %.1f %.1f %.1f", e.getPosX() + 2.5, e.getPosY() + 1.2, e.getPosZ() + 3, e.getPosX(), e.getPosY() + 0.6, e.getPosZ()));
+				EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f facing %.1f %.1f %.1f", e.getPosX() + 2.5, e.getPosY() + 1.2, e.getPosZ() + 3, e.getPosX(), e.getPosY() + 0.6, e.getPosZ()));
 		});
 	}
 
