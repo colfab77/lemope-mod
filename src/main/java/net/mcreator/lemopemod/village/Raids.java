@@ -367,10 +367,10 @@ public final class Raids {
 		murs = new Murs.Enceinte(c);
 		// toujours dehors : au bord du territoire, et jamais derriere un mur
 		boolean enceinte = Murs.fermes(c);
-		for (int i = 0; i < (enceinte ? 16 : 1) && ou == null; i++) { // pas de place de ce cote : le cote voisin
-			double a = angle + (i + 1) / 2 * (i % 2 == 0 ? 1 : -1) * Math.PI / 8;
+		for (int i = 0; i < 32 && ou == null; i++) { // pas de place de ce cote : le cote voisin ; d'abord a la hauteur de la cite, puis n'importe ou
+			double a = angle + (i % 16 + 1) / 2 * (i % 2 == 0 ? 1 : -1) * Math.PI / 8;
 			for (int r = enceinte ? c.rayon() + 10 : Math.min(c.rayon() + 6, 72); r >= 24 && ou == null; r -= 6)
-				ou = place(w, c, a, r);
+				ou = place(w, c, a, r, i < 16 ? 14 : 400);
 			if (ou != null)
 				angle = a;
 		}
@@ -408,13 +408,13 @@ public final class Raids {
 		return n > 0;
 	}
 
-	private BlockPos place(ServerWorld w, Territoires.Cite c, double angle, int r) {
+	private BlockPos place(ServerWorld w, Territoires.Cite c, double angle, int r, int denivele) {
 		for (int i = 0; i < 12; i++) {
 			double a = angle + (HASARD.nextDouble() - 0.5) * 0.12 * i;
 			int x = c.pos.getX() + (int) (Math.cos(a) * r), z = c.pos.getZ() + (int) (Math.sin(a) * r);
 			if (murs.dehors(x, z) && c.chantiers.stream().noneMatch(ch -> ch.couvre(x, z))) {
 				BlockPos p = debout(w, x, z, -1);
-				if (p != null)
+				if (p != null && Math.abs(p.getY() - c.pos.getY()) <= denivele)
 					return p;
 			}
 		}
