@@ -87,7 +87,11 @@ public final class RoyaumeHud {
 		}
 		// une seule alerte a la fois
 		boolean alerte = raids.getBoolean("alerte");
-		String t = alerte ? raids.getString("etat") : cite.getList("soucis", 10).isEmpty() ? "" : cite.getList("soucis", 10).getCompound(0).getString("texte");
+		String t = alerte ? raids.getString("etat") : "";
+		ListNBT soucis = cite.getList("soucis", 10);
+		for (int i = soucis.size() - 1; i >= 0 && !alerte; i--)
+			if (!soucis.getCompound(i).getString("texte").contains("en route"))
+				t = soucis.getCompound(i).getString("texte");
 		if (t.isEmpty())
 			return;
 		String b = touche.func_238171_j_().getString().toUpperCase(java.util.Locale.ROOT) + " : ouvrir le royaume";

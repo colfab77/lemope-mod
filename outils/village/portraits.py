@@ -70,7 +70,7 @@ def tete(nom):
 
 
 def medaillon():
-    """L'enseigne au-dessus de la pancarte (village/client/PancarteRendu.java) : un rond de bois sombre cercle d'or. L'objet du metier est dessine devant par le jeu."""
+    """L'enseigne au-dessus de la pancarte (village/client/PancarteRendu.java) : un rond de bois clair cercle d'or. L'objet du metier est dessine devant par le jeu."""
     n = 32
     o = Image.new('RGBA', (n, n))
     h = np.random.RandomState(5).randint(-7, 8, (n, n))
@@ -88,7 +88,7 @@ def medaillon():
                 c = (40, 26, 14)
             else:
                 k = h[y, x] + (-10 if x % 6 == 2 else 0) + jour * 10
-                c = (66 + k, 46 + k, 32 + k)
+                c = (222 + k, 202 + k, 162 + k)
             o.putpixel((x, y), tuple(int(max(0, min(255, v))) for v in c) + (255,))
     o.save(A + '/textures/entities/enseigne.png')
 

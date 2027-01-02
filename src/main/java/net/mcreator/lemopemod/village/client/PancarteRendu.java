@@ -58,13 +58,13 @@ public class PancarteRendu extends TileEntityRenderer<Pancarte.TE> {
 				haut -= pas;
 			}
 			if (te.bat != null)
-				enseigne(ms, buf, te.bat.icone(), lumiere, overlay);
+				enseigne(ms, buf, te.bat.icone(), lumiere);
 			ms.pop();
 		}
 	}
 
 	/** Le medaillon au-dessus de la planche : on reconnait le batiment de loin, sans lire. */
-	private static void enseigne(MatrixStack ms, IRenderTypeBuffer buf, ItemStack icone, int lumiere, int overlay) {
+	private static void enseigne(MatrixStack ms, IRenderTypeBuffer buf, ItemStack icone, int lumiere) {
 		ms.push();
 		ms.translate(0, 21 / 16.0 + 0.4, -0.05);
 		MatrixStack.Entry e = ms.getLast();
@@ -76,8 +76,8 @@ public class PancarteRendu extends TileEntityRenderer<Pancarte.TE> {
 		sommet(v, e, -r, r, 0, 0, lumiere);
 		// l'objet est aplati sans toucher aux normales, pour garder son eclairage d'inventaire
 		ms.translate(0, 0, 0.02);
-		ms.getLast().getMatrix().mul(Matrix4f.makeScale(0.5F, 0.5F, 0.01F));
-		Minecraft.getInstance().getItemRenderer().renderItem(icone, ItemCameraTransforms.TransformType.GUI, lumiere, OverlayTexture.NO_OVERLAY, ms, buf);
+		ms.getLast().getMatrix().mul(Matrix4f.makeScale(0.56F, 0.56F, 0.01F));
+		Minecraft.getInstance().getItemRenderer().renderItem(icone, ItemCameraTransforms.TransformType.GUI, 0xF000F0, OverlayTexture.NO_OVERLAY, ms, buf);
 		ms.pop();
 	}
 

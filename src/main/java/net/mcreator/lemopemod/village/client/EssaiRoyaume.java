@@ -228,10 +228,11 @@ public final class EssaiRoyaume {
 		photo(910, "r11_habitants");
 		appuyer(915, "Changer de métier");
 		photo(925, "r12_choix_metier");
-		appuyer(930, "Sans métier");
+		menu(930, m -> m.choisirLigne(-1));
 		photo(960, "r13_libere");
 		page(965, RoyaumeScreen.Page.BATIMENTS);
-		appuyer(970, "Fermier");
+		menu(970, m -> m.voirFiche(Batiment.BUCHERON));
+		appuyer(973, "x");
 		photo(980, "r14_batiments");
 		appuyer(985, "+");
 		photo(995, "r15_embaucher");
@@ -242,7 +243,7 @@ public final class EssaiRoyaume {
 		menu(1050, m -> m.appuyer("Améliorer"));
 		photo(1080, "r18_travaux");
 		page(1085, RoyaumeScreen.Page.RESERVES);
-		appuyer(1090, "Bread");
+		appuyer(1090, "Oak Log");
 		photo(1100, "r19_reserves");
 		menu(1105, m -> m.chercher("òak"));
 		photo(1115, "r20_recherche");
@@ -253,19 +254,18 @@ public final class EssaiRoyaume {
 		photo(1205, "r22_defense");
 		page(1210, RoyaumeScreen.Page.LOIS);
 		photo(1220, "r23_lois");
-		// la meme chose sur un petit ecran
-		echelle(1225, 3);
+		// la meme chose sur un grand ecran
+		echelle(1225, 1);
 		int t = 1230;
 		for (RoyaumeScreen.Page p : RoyaumeScreen.Page.values()) {
 			page(t, p);
-			photo(t + 10, "r3" + p.ordinal() + "_petit");
+			photo(t + 10, "r3" + p.ordinal() + "_grand");
 			t += 15;
 		}
 		echelle(1345, 2);
 		// la fenetre d'un batiment, et retour au menu
 		page(1350, RoyaumeScreen.Page.BATIMENTS);
-		appuyer(1352, "Tous");
-		appuyer(1355, "Comptoir");
+		menu(1355, m -> m.voirFiche(Batiment.COMPTOIR));
 		appuyer(1360, "Choisir ce qu'on vend");
 		a(1385, () -> EssaiVisuel.log("fenetre : " + Minecraft.getInstance().currentScreen));
 		fermer(1390);

@@ -373,8 +373,8 @@ public class RoyaumeScreen extends Screen {
 			CompoundNBT g = gens(x.getInt("qui"));
 			String t = x.getString("texte");
 			BlockPos ou = BlockPos.fromLong(x.getLong("pos"));
-			boolean champ = t.contains("pas de champ"), enclos = t.contains("pas d'enclos"), caravane = t.contains("quoi vendre");
-			taches.add(new Tache(ORANGE, g == null ? "La cité" : g.getString("nom") + ", " + metier(g).toLowerCase(Locale.ROOT), t, champ || enclos ? "Tracer" : caravane ? "Choisir" : "Voir", () -> {
+			boolean attente = t.contains("en route"), champ = t.contains("pas de champ"), enclos = t.contains("pas d'enclos"), caravane = t.contains("quoi vendre");
+			taches.add(new Tache(attente ? BLEU : ORANGE, g == null ? attente ? "Bientôt" : "La cité" : g.getString("nom") + ", " + metier(g).toLowerCase(Locale.ROOT), champ ? "Il lui faut un champ." : enclos ? "Il lui faut un enclos." : caravane ? "Choisis ce qu'il vend." : t, attente ? "" : champ || enclos ? "Tracer" : caravane ? "Choisir" : "Voir", () -> {
 				if (caravane)
 					fenetre(Batiment.COMPTOIR);
 				else
@@ -391,16 +391,16 @@ public class RoyaumeScreen extends Screen {
 				continue;
 			Batiment b = Batiment.de(x.getString("bat"));
 			Chantier ch = b == null ? null : trouver(b);
-			String quoi = nomDemande(x) + " : il en manque " + x.getInt("n");
+			String quoi = nomDemande(x) + " × " + x.getInt("n");
 			if (b != null)
-				taches.add(new Tache(ORANGE, quoi, ch == null ? "Il faudrait : " + b.titre : "Personne au travail : " + b.titre, ch == null ? "Bâtir" : "Embaucher", () -> {
+				taches.add(new Tache(ORANGE, quoi, ch == null ? "À bâtir : " + b.titre : "Poste vide : " + b.titre, ch == null ? "Bâtir" : "Embaucher", () -> {
 					if (ch == null)
 						poser(b);
 					else
 						choisirQuelquun(ch);
 				}).avec(objet(x.getString("objet"))));
 			else
-				taches.add(new Tache(ORANGE, quoi, "Personne n'en fait : mets-en dans l'entrepôt", "Déposer", () -> agir(VillageReseau.DEPOSER, new CompoundNBT())).avec(objet(x.getString("objet"))));
+				taches.add(new Tache(ORANGE, quoi, "À apporter toi-même", "Déposer", () -> agir(VillageReseau.DEPOSER, new CompoundNBT())).avec(objet(x.getString("objet"))));
 		}
 		int dehors = 0, oisifs = 0;
 		CompoundNBT sans = null, oisif = null;
@@ -418,6 +418,8 @@ public class RoyaumeScreen extends Screen {
 			taches.add(new Tache(ORANGE, dehors > 1 ? dehors + " habitants sans lit" : sans.getString("nom") + " n'a pas de lit", "Il faut une maison", "Poser", () -> poser(Batiment.MAISON_A)).de(sans));
 		if (oisifs > 0 && pris < postes)
 			taches.add(new Tache(ORANGE, oisifs > 1 ? oisifs + " habitants sans métier" : oisif.getString("nom") + " n'a pas de métier", postes - pris > 1 ? postes - pris + " postes sont vides" : "Un poste est vide", "Les placer", () -> VillageReseau.royaume("placer", 0, 0)).de(oisif));
+		else if (oisifs > 0)
+			taches.add(new Tache(BLEU, oisifs > 1 ? oisifs + " habitants sans métier" : oisif.getString("nom") + " n'a pas de métier", "Tous les postes sont pris", "Bâtir", () -> VueScreen.ouvrirPuis(hotel, null, null)).de(oisif));
 		else if (pris < postes && dehors == 0)
 			taches.add(new Tache(BLEU, postes - pris > 1 ? postes - pris + " postes vides" : "Un poste vide", "Une maison de plus amènera du monde", "Poser", () -> poser(Batiment.MAISON_A)).avec(Batiment.MAISON_A.icone()));
 		int n = 0;
@@ -672,7 +674,9 @@ public class RoyaumeScreen extends Screen {
 			case CARNET :
 				for (int i = 0; i < d.getList("carnet", 10).size(); i++)
 					n += d.getList("carnet", 10).getCompound(i).getByte("etat") == Carnet.Etat.JOUEUR.ordinal() ? 1 : 0;
-				return n + d.getList("soucis", 10).size();
+				for (int i = 0; i < d.getList("soucis", 10).size(); i++)
+					n += d.getList("soucis", 10).getCompound(i).getString("texte").contains("en route") ? 0 : 1;
+				return n;
 			case DEFENSE :
 				return d.getCompound("raids").getBoolean("alerte") ? 1 : 0;
 			default :
@@ -758,6 +762,8 @@ public class RoyaumeScreen extends Screen {
 		RenderSystem.defaultBlendFunc();
 		RenderSystem.color4f(1, 1, 1, 1);
 		blit(ms, px, py, t, t, 0, 0, 96, 96, 96, 96);
+		if (t >= 18) // les toits se ressemblent : son objet, dans le coin
+			objet(b.icone(), px + t - t * 9 / 20, py + t - t * 9 / 20, t * 9 / 20);
 	}
 
 	private void objet(ItemStack s, int px, int py, int t) {
@@ -851,7 +857,7 @@ public class RoyaumeScreen extends Screen {
 			filtreGens = 3;
 			aller(Page.HABITANTS);
 		});
-		cadran(ms, gx + 4 * (gw + 4), gy, cw() - 4 * (gw + 4), gh, new ItemStack(Items.SHIELD), def + " / " + besoin, def / (double) besoin, "Défense", raids.getBoolean("alerte") ? "Alerte !" : def >= besoin ? "Solide" : "Trop faible", raids.getBoolean("alerte") || def * 2 < besoin ? ROUGE : def < besoin ? ORANGE : VERT, "Défenseurs, et combien il en faudrait contre la prochaine bande.", () -> aller(Page.DEFENSE));
+		cadran(ms, gx + 4 * (gw + 4), gy, cw() - 4 * (gw + 4), gh, new ItemStack(Items.IRON_SWORD), def + " / " + besoin, def / (double) besoin, "Défense", raids.getBoolean("alerte") ? "Alerte !" : def >= besoin ? "Solide" : "Trop faible", raids.getBoolean("alerte") || def * 2 < besoin ? ROUGE : def < besoin ? ORANGE : VERT, "Défenseurs, et combien il en faudrait contre la prochaine bande.", () -> aller(Page.DEFENSE));
 		int by = gy + gh + 5, bh = cy() + ch() - by, dw = Math.max(112, cw() * 3 / 10), lw = cw() - dw - 5;
 		// a faire
 		panneau(ms, gx, by, lw, bh, T.slotEdge);
@@ -873,6 +879,7 @@ public class RoyaumeScreen extends Screen {
 			portrait(ms, bras, gx + 6, ky + 2, 19, T.frame);
 		String c = d.getString("conseil");
 		lignes(ms, (bras == null ? "Conseil : " : bras.getString("nom") + ", ton bras droit : ") + c, gx + (bras == null ? 7 : 29), ky + 4, lw - 36, 2, T.text);
+		touche(gx, ky, lw, conseil, "conseil", c, null);
 		// ce matin
 		int px = gx + lw + 5;
 		panneau(ms, px, by, dw, bh, T.slotEdge);
@@ -936,6 +943,7 @@ public class RoyaumeScreen extends Screen {
 		else
 			font.drawString(ms, t.titre, px + 30, py + 2, 0xFFFFFFFF);
 		lignes(ms, t.detail, px + 30, py + 11, tw, 2, T.muted);
+		touche(px, py, w, 27, "tache", t.detail, null);
 		if (bw > 0)
 			bouton(ms, px + w - bw - 4, py + 6, bw, 15, t.bouton, null, t.couleur == BLEU ? Genre.BLEU : Genre.OR, true, t.detail, t.action);
 	}
@@ -994,7 +1002,7 @@ public class RoyaumeScreen extends Screen {
 		portrait(ms, g, px + 6, gy + 6, 40, T.frame);
 		font.drawStringWithShadow(ms, LemopeUI.couper(font, g.getString("nom"), pw - 58), px + 51, gy + 7, 0xFFFFFFFF);
 		petit(ms, metier(g), px + 51, gy + 18, pw - 56, libre(g) ? ORANGE : BLEU);
-		petit(ms, Economie.Rang.de(g.getByte("rang")).titre + ", " + Habitant.Caractere.values()[Math.floorMod(g.getByte("car"), Habitant.Caractere.values().length)].titre.toLowerCase(Locale.ROOT), px + 51, gy + 27, pw - 56, T.muted);
+		petit(ms, Economie.Rang.de(g.getByte("rang")).titre, px + 51, gy + 27, pw - 56, T.muted);
 		petit(ms, faire(g), px + 51, gy + 36, pw - 56, T.text);
 		int fy = gy + 51;
 		String[] noms = {"Ventre", "Moral"};
@@ -1003,7 +1011,8 @@ public class RoyaumeScreen extends Screen {
 			petit(ms, noms[i], px + 7, fy + 1 + i * 9, 32, T.muted);
 			barre(ms, px + 40, fy + i * 9, pw - 48, 7, v, humeur(v));
 		}
-		fy += 22;
+		petit(ms, Habitant.Caractere.values()[Math.floorMod(g.getByte("car"), Habitant.Caractere.values().length)].titre, px + 7, fy + 20, pw - 14, T.text);
+		fy += 32;
 		font.drawStringWithShadow(ms, "Ce qu'il lui faut", px + 7, fy, Theme.OR_CLAIR);
 		Economie.Besoin[] b = Economie.Rang.de(g.getByte("rang")).besoins;
 		StringBuilder manque = new StringBuilder();
@@ -1186,8 +1195,8 @@ public class RoyaumeScreen extends Screen {
 				continue;
 			int a = i < dispo.length ? dispo[i] : 0;
 			objet(FAMILLES[i], px + 6 + k * pas, by, 12);
-			petit(ms, "" + compte(i, prix[i]), px + 19 + k * pas, by + 1, pas - 13, a >= prix[i] ? VERT : ORANGE);
-			petit(ms, "/" + compte(i, a), px + 19 + k * pas, by + 8, pas - 13, T.muted);
+			LemopeUI.small(ms, font, nombre(compte(i, a)), px + 19 + k * pas, by, a >= prix[i] ? VERT : ORANGE);
+			LemopeUI.small(ms, font, "/" + compte(i, prix[i]), px + 19 + k * pas, by + 8, T.text);
 			touche(px + 6 + k * pas, by, pas, 16, "prix", "Il en faut " + compte(i, prix[i]) + ", la cité en a " + compte(i, a) + ".", null);
 			k++;
 		}
@@ -1322,7 +1331,7 @@ public class RoyaumeScreen extends Screen {
 			objet(objet(t.getString("objet")), gx + 10, py + 7, 16);
 			petit(ms, nomDemande(t) + " : " + t.getInt("n"), gx + 30, py + 3, lw - 62, 0xFFFFFFFF);
 			petit(ms, "Pour : " + t.getString("pour"), gx + 30, py + 11, lw - 62, T.muted);
-			petit(ms, etat == Carnet.Etat.JOUEUR.ordinal() ? "Personne ne peut : à toi !" : g == null ? "" : g.getString("nom") + (etat == Carnet.Etat.METIER.ordinal() ? " s'y met d'abord" : " l'apporte"), gx + 30, py + 20, lw - 62, c);
+			petit(ms, etat == Carnet.Etat.JOUEUR.ordinal() ? "À toi de l'apporter" : g == null ? "" : g.getString("nom") + (etat == Carnet.Etat.METIER.ordinal() ? " s'en occupe" : " l'apporte"), gx + 30, py + 20, lw - 62, c);
 			if (g != null)
 				portrait(ms, g, gx + lw - 29, py + 4, 22, T.frame);
 		}
@@ -1359,7 +1368,7 @@ public class RoyaumeScreen extends Screen {
 		}
 		fy += 42;
 		petit(ms, def >= besoin ? "De quoi tenir." : "Il en faudrait " + besoin + " : embauche des gardes.", gx + 7, fy, lw - 14, def >= besoin ? VERT : ORANGE);
-		petit(ms, portes == 0 ? "Pas de mur : ils entrent par où ils veulent." : portes + (portes > 1 ? " portes se ferment" : " porte se ferme") + " pendant l'attaque.", gx + 7, fy + 10, lw - 14, portes == 0 ? ORANGE : VERT);
+		petit(ms, portes == 0 ? "Pas de mur autour de la cité." : portes + (portes > 1 ? " portes se ferment" : " porte se ferme") + " pendant l'attaque.", gx + 7, fy + 10, lw - 14, portes == 0 ? ORANGE : VERT);
 		petit(ms, "Repoussées : " + r.getInt("gagnes") + "   Subies : " + r.getInt("perdus"), gx + 7, fy + 20, lw - 14, T.muted);
 		if (fy + 48 < gy + ch() - 20)
 			lignes(ms, r.getString("dernier"), gx + 7, fy + 30, lw - 14, 2, T.muted);
@@ -1437,7 +1446,9 @@ public class RoyaumeScreen extends Screen {
 			LemopeUI.rect(ms, px + 5, py, rw - 10, h - 2, oui ? LIGNE_VUE : LIGNE);
 			LemopeUI.rect(ms, px + 5, py, 2, h - 2, oui ? T.accent : T.slotEdge);
 			font.drawString(ms, e.titre, px + 11, py + 3, 0xFFFFFFFF);
-			String t = e.effet + (e == Economie.Decret.FETE ? " Prix : " + Territoires.montant(Economie.prixFete(gens.size())) + "." : "");
+			String t = e.effet;
+			if (e == Economie.Decret.FETE)
+				LemopeUI.smallCentered(ms, font, Territoires.montant(Economie.prixFete(gens.size())), px + rw - 33, py + 24, Theme.OR_CLAIR);
 			int l = lignes(ms, t, px + 11, py + 13, rw - 72, 2, T.text);
 			if (h >= 44)
 				lignes(ms, e.avis(), px + 11, py + 14 + l, rw - 22, 1, T.muted);
@@ -1562,10 +1573,14 @@ public class RoyaumeScreen extends Screen {
 		return false;
 	}
 
-	/** Choisit une ligne de la petite liste ouverte. */
+	public void voirFiche(Batiment b) {
+		voirBat(trouver(b) == null ? 0 : trouver(b).id, 0);
+	}
+
+	/** Choisit une ligne de la petite liste ouverte (-1 : la derniere). */
 	public void choisirLigne(int i) {
-		if (liste != null && i < liste.size())
-			liste.get(i).action.run();
+		if (liste != null && !liste.isEmpty())
+			liste.get(Math.floorMod(i, liste.size())).action.run();
 	}
 
 	/** Ce sur quoi on peut cliquer en ce moment. */
