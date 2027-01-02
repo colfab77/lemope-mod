@@ -109,8 +109,10 @@ public class Garde {
 	public static float note(ItemStack s, int place) {
 		if (s.isEmpty())
 			return 0;
-		if (place != ARME)
-			return somme(s, place, Attributes.ARMOR) + somme(s, place, Attributes.ARMOR_TOUGHNESS) + 0.5F * EnchantmentHelper.getEnchantmentLevel(Enchantments.PROTECTION, s);
+		if (place != ARME) {
+			net.mcreator.lemopemod.equilibre.Armures.Serie serie = net.mcreator.lemopemod.equilibre.Armures.serie(s); // ses coeurs en plus comptent aussi
+			return (serie == null ? 0 : serie.coeurs / 4F + 4 * serie.garde) + somme(s, place, Attributes.ARMOR) + somme(s, place, Attributes.ARMOR_TOUGHNESS) + 0.5F * EnchantmentHelper.getEnchantmentLevel(Enchantments.PROTECTION, s);
+		}
 		if (tire(s))
 			return 6 + 1.5F * EnchantmentHelper.getEnchantmentLevel(Enchantments.POWER, s);
 		return somme(s, ARME, Attributes.ATTACK_DAMAGE) + EnchantmentHelper.getModifierForCreature(s, CreatureAttribute.UNDEFINED);

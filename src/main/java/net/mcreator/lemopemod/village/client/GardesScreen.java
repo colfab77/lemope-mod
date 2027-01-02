@@ -231,7 +231,7 @@ public class GardesScreen extends Screen {
 			LemopeUI.slot(ms, x + 206, yy, T, i == place);
 			itemRenderer.renderItemAndEffectIntoGUI(s, x + 207, yy + 1);
 			LemopeUI.small(ms, font, LemopeUI.couper(font, s.getDisplayName().getString(), 138), x + 228, yy + 2, donne ? T.text : T.muted);
-			LemopeUI.small(ms, font, (i == 0 ? "+" + un(Garde.note(s, i)) + " dégâts" : "+" + un(Garde.note(s, i)) + " armure") + (donne ? "" : " · prêté par la tour"), x + 228, yy + 11, donne ? Theme.OR_CLAIR : T.muted);
+			LemopeUI.small(ms, font, (i == 0 ? "+" + un(Garde.note(s, i)) + " dégâts" : "+" + un(Garde.note(s, i)) + " protection") + (donne ? "" : " · prêté par la tour"), x + 228, yy + 11, donne ? Theme.OR_CLAIR : T.muted);
 			if (dans(mx, my, x + 206, yy, 18, 18))
 				bulle = getTooltipFromItem(s);
 		}

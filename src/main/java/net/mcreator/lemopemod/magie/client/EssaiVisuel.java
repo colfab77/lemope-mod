@@ -453,6 +453,14 @@ public final class EssaiVisuel {
 			log("essai visuel du voyageur au lotus");
 			return;
 		}
+		if ("armures".equals(liste)) {
+			// l'armure de bronze, et les coeurs et la garde de chaque tenue
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.equilibre.client.EssaiArmures.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des armures");
+			return;
+		}
 		if ("samourai".equals(liste)) {
 			// la tenue du samourai des tortues : modele, abri du lotus et jardins
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.tortue.client.EssaiSamourai.class);

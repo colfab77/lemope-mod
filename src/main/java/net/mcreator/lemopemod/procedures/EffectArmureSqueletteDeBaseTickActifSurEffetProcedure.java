@@ -17,8 +17,7 @@ public class EffectArmureSqueletteDeBaseTickActifSurEffetProcedure {
 				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency entity for procedure EffectArmureSqueletteDeBaseTickActifSurEffet!");
 			return;
 		}
+		// coeurs et resistance de la tenue : equilibre/Armures
 		Entity entity = (Entity) dependencies.get("entity");
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.ABSORPTION, (int) 666666, (int) 2, (false), (false)));
 	}
 }
