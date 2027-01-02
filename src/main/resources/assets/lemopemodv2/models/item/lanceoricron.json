@@ -13,6 +13,19 @@
     },
     {
       "predicate": {
+        "lemopemodv2:charge": 1
+      },
+      "model": "lemopemodv2:armes/lanceoricron_charge"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "lemopemodv2:charge": 1
+      },
+      "model": "lemopemodv2:armes/lanceoricron_ancien_charge"
+    },
+    {
+      "predicate": {
         "lemopemodv2:jetee": 1
       },
       "model": "lemopemodv2:armes/main_vide"

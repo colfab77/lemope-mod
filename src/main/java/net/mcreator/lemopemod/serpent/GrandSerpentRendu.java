@@ -61,6 +61,12 @@ public class GrandSerpentRendu extends GeoEntityRenderer<GrandSerpentEntity> imp
 	}
 
 	@Override
+	protected void applyRotations(GrandSerpentEntity bete, MatrixStack stack, float age, float yaw, float partialTicks) {
+		super.applyRotations(bete, stack, age, yaw, partialTicks);
+		net.mcreator.lemopemod.monture.Inclinaison.appliquer(stack, bete, partialTicks, bete.taille());
+	}
+
+	@Override
 	public ResourceLocation getEntityTexture(GrandSerpentEntity e) {
 		return texture(e, "");
 	}

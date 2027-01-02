@@ -236,7 +236,7 @@ public abstract class MontureFeuille extends MontureTribu {
 			}
 			LivingEntity c = (LivingEntity) this.getControllingPassenger();
 			boolean monter = this.world.isRemote && DragonTouches.monter();
-			if (this.onGround && !monter || this.isInWater()) {
+			if ((this.onGround || this.isInWater()) && !monter) {
 				this.setNoGravity(false);
 				super.travel(mouvement);
 				return;

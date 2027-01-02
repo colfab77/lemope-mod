@@ -30,6 +30,8 @@ import net.mcreator.lemopemod.oricron.Croissant;
 import net.mcreator.lemopemod.item.LanceoricronItem;
 import net.mcreator.lemopemod.Lemopemodv2Mod;
 
+import java.lang.reflect.Method;
+
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
@@ -44,12 +46,16 @@ public final class OricronRendus {
 		RenderingRegistry.registerEntityRenderingHandler(PouvoirsOricron.LANCE, RenduLance::new);
 		event.enqueueWork(() -> {
 			IItemPropertyGetter jetee = (s, w, e) -> e instanceof PlayerEntity && ((PlayerEntity) e).getCooldownTracker().hasCooldown(s.getItem()) ? 1F : 0F;
+			// lance armee (clic droit garde) : le modele bascule pour rester pointe devant en vue exterieure
+			IItemPropertyGetter charge = (s, w, e) -> e != null && e.isHandActive() && e.getActiveItemStack() == s ? 1F : 0F;
 			try {
 				// registerProperty n'est pas public avec ces noms (voir ArcsSylve)
-				ObfuscationReflectionHelper.findMethod(ItemModelsProperties.class, "func_239418_a_", Item.class, ResourceLocation.class, IItemPropertyGetter.class)
-						.invoke(null, LanceoricronItem.block, new ResourceLocation("lemopemodv2", "jetee"), jetee);
+				Method poser = ObfuscationReflectionHelper.findMethod(ItemModelsProperties.class, "func_239418_a_", Item.class, ResourceLocation.class,
+						IItemPropertyGetter.class);
+				poser.invoke(null, LanceoricronItem.block, new ResourceLocation("lemopemodv2", "jetee"), jetee);
+				poser.invoke(null, LanceoricronItem.block, new ResourceLocation("lemopemodv2", "charge"), charge);
 			} catch (Exception ex) {
-				Lemopemodv2Mod.LOGGER.warn("Lance d'oricron : main vide non enregistree", ex);
+				Lemopemodv2Mod.LOGGER.warn("Lance d'oricron : tenues non enregistrees", ex);
 			}
 		});
 	}

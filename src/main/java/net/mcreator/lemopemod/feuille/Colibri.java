@@ -283,7 +283,7 @@ public class Colibri extends RatTribuEntity {
 	}
 
 	private static boolean friandise(ItemStack s) {
-		return s.getItem() == Items.SUGAR || s.getItem() == Items.HONEY_BOTTLE || s.getItem().isIn(ItemTags.FLOWERS);
+		return s.getItem() == Items.SUGAR || net.mcreator.lemopemod.agriculture.Nourriture.miel(s) || s.getItem().isIn(ItemTags.FLOWERS);
 	}
 
 	@Override

@@ -59,6 +59,12 @@ public class MontureRendu extends GeoEntityRenderer<MontureTribu> implements net
 	}
 
 	@Override
+	protected void applyRotations(MontureTribu bete, MatrixStack stack, float age, float yaw, float partialTicks) {
+		super.applyRotations(bete, stack, age, yaw, partialTicks);
+		net.mcreator.lemopemod.monture.Inclinaison.appliquer(stack, bete, partialTicks, 1F);
+	}
+
+	@Override
 	public ResourceLocation getEntityTexture(MontureTribu entity) {
 		return modele.getTextureLocation(entity);
 	}

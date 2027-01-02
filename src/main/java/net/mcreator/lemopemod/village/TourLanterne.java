@@ -57,7 +57,7 @@ final class TourLanterne {
 	private static void alerter(ServerWorld w, Territoires.Cite c, Chantier tour, Habitant h) {
 		LivingEntity vu = null;
 		int n = 0, r = c.rayon();
-		for (LivingEntity m : w.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(c.pos).grow(r, 24, r), x -> x instanceof IMob && x.isAlive())) {
+		for (LivingEntity m : w.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(c.pos).grow(r, 24, r), x -> x instanceof IMob && Alerte.menace(x))) {
 			if (!w.canSeeSky(m.getPosition())) // ceux des grottes ne derangent personne
 				continue;
 			if (!m.isPotionActive(Effects.GLOWING)) {

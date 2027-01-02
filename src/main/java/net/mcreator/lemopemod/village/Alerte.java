@@ -43,6 +43,11 @@ import java.util.ArrayList;
 public final class Alerte {
 	/** Ce qui n'attaque personne, meme si le jeu le range parmi les monstres (sorts, montures, œufs, bêtes apprivoisees). */
 	private static final Set<String> PAISIBLES = new HashSet<>(Arrays.asList("oeufpapillon", "cadopet", "tortuegeant", "squelettepacifie", "champi"));
+	/** Montures, élémentaires et squelettes tranquilles : inoffensifs tant qu'ils ne s'en prennent à personne. */
+	private static final Set<String> NEUTRES = new HashSet<>(Arrays.asList("char_wylkroms", "charsquelettique", "chevalier_dromaxe", "chevalier_wylkroms",
+			"dromaxe", "dromaxe_squelettique", "wylkroms", "wylkroms_squelettique", "monturesquelettiquenonsquelettique", "monturesquelletique",
+			"elementairedair", "elementairedebois", "elementairedemort", "elementairedetemps", "elementairedetenebre", "elementairedeterre",
+			"elemetaireacier", "elementaireeau", "elementairedespectresecondversion", "empereurdessquelettespassif", "minisquelettefermier"));
 	/** Temps pour se rassembler ; au-dela de LONG, on arrete de se cacher ; entre deux grands messages. */
 	private static final int RASSEMBLER = 200, LONG = 4800, SILENCE = 1200;
 	/** En dessous de cette force, le garde de service suffit. */
@@ -86,7 +91,7 @@ public final class Alerte {
 	}
 
 	/** Dangereux pour la cite ? */
-	static boolean menace(LivingEntity m) {
+	public static boolean menace(LivingEntity m) {
 		if (!(m instanceof MobEntity) || !m.isAlive() || m instanceof HabitantEntity || m.getType().getRegistryName() == null)
 			return false;
 		LivingEntity cible = ((MobEntity) m).getAttackTarget();
@@ -98,7 +103,7 @@ public final class Alerte {
 			return false;
 		if (LemopeBossIA.estBoss(m) || !m.isNonBoss())
 			return true;
-		if (m instanceof RatTribuEntity || m instanceof IAngerable) // un peuple ou une bete paisible tant qu'on ne l'enerve pas
+		if (m instanceof RatTribuEntity || m instanceof IAngerable || NEUTRES.contains(n) || n.contains("tortue")) // un peuple ou une bete paisible tant qu'on ne l'enerve pas
 			return vise;
 		return m instanceof IMob || cible instanceof HabitantEntity;
 	}

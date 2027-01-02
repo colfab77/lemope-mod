@@ -73,6 +73,12 @@ public class EpiqueRendu<T extends LivingEntity & IAnimatable> extends GeoEntity
 	}
 
 	@Override
+	protected void applyRotations(T bete, MatrixStack stack, float age, float yaw, float partialTicks) {
+		super.applyRotations(bete, stack, age, yaw, partialTicks);
+		net.mcreator.lemopemod.monture.Inclinaison.appliquer(stack, bete, partialTicks, 1F);
+	}
+
+	@Override
 	public ResourceLocation getEntityTexture(T e) {
 		return modele.getTextureLocation(e);
 	}

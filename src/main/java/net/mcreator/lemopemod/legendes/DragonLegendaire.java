@@ -861,7 +861,11 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 						Vector3d av = avant().scale(sautAvant() * Math.max(0, avant));
 						this.setMotion(m0.x + av.x, saut(), m0.z + av.z);
 						this.isAirBorne = true;
-					} else if (monter && peutVoler() && !this.onGround && !this.isInWater() && this.getMotion().y < 0.2) {
+					} else if (monter && peutVoler() && this.isInWater()) {
+						// il decolle aussi de l'eau
+						this.setMotion(this.getMotion().x, 0.6, this.getMotion().z);
+						changerVol(true);
+					} else if (monter && peutVoler() && !this.onGround && this.getMotion().y < 0.2) {
 						changerVol(true);
 					}
 					if (!vole()) {
@@ -884,7 +888,7 @@ public abstract class DragonLegendaire extends TameableEntity implements IAnimat
 				Vector3d m = this.getMotion();
 				this.setMotion(m.x * 0.7 + vx * 0.3, m.y * 0.5 + vy * 0.5, m.z * 0.7 + vz * 0.3);
 				this.move(MoverType.SELF, this.getMotion());
-				if ((this.onGround && vy <= 0) || this.isInWater())
+				if ((this.onGround && vy <= 0) || this.isInWater() && !monter)
 					changerVol(false);
 			} else if (cavalier instanceof PlayerEntity) {
 				this.setMotion(Vector3d.ZERO);

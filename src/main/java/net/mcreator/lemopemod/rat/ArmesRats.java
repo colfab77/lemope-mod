@@ -85,7 +85,7 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 	 * suivant tire. Accroupi, le tir est precis. Gestes a l'ecran : client/MousquetEnMain.
 	 */
 	public static class Mousquet extends Item {
-		public static final int CHARGER = 40;
+		public static final int CHARGER = 24;
 		private static final int PORTEE = 48;
 		private static final String CHARGE = "charge";
 		private static final float DEGATS = 13;
@@ -157,11 +157,11 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 			if (e.world.isRemote)
 				return;
 			int t = getUseDuration(s) - reste;
-			if (t == 3)
+			if (t == 2)
 				son(e.world, e, SoundEvents.BLOCK_SAND_PLACE, 0.6F, 1.6F);
-			else if (t == 12)
+			else if (t == 7)
 				son(e.world, e, SoundEvents.ITEM_ARMOR_EQUIP_CHAIN, 0.7F, 1.6F);
-			else if (t == 20 || t == 29)
+			else if (t == 12 || t == 18)
 				son(e.world, e, SoundEvents.ITEM_CROSSBOW_LOADING_MIDDLE, 0.8F, 1.2F);
 			else if (t == CHARGER) {
 				son(e.world, e, SoundEvents.ITEM_CROSSBOW_LOADING_END, 1F, 0.8F);
@@ -227,7 +227,7 @@ public class ArmesRats extends Lemopemodv2ModElements.ModElement {
 		@Override
 		@OnlyIn(Dist.CLIENT)
 		public void addInformation(ItemStack s, @Nullable World w, List<ITextComponent> l, ITooltipFlag f) {
-			l.add(new StringTextComponent(TextFormatting.GRAY + (charge(s) ? TextFormatting.GOLD + "Chargé : clic droit pour tirer" : "Garde le clic droit 2 secondes pour charger")));
+			l.add(new StringTextComponent(TextFormatting.GRAY + (charge(s) ? TextFormatting.GOLD + "Chargé : clic droit pour tirer" : "Garde le clic droit un instant pour charger")));
 			l.add(new StringTextComponent(TextFormatting.GRAY + "La balle reste dans le canon. Accroupi : tir précis"));
 			l.add(new StringTextComponent(TextFormatting.BLUE + "" + (int) DEGATS + " de dégâts, une cartouche par coup"));
 		}

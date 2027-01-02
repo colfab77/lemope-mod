@@ -64,7 +64,7 @@ public class ClocheBlock extends Block {
 		if (w.isRemote)
 			return;
 		for (LivingEntity e : w.getEntitiesWithinAABB(LivingEntity.class, new AxisAlignedBB(pos).grow(32)))
-			if (e instanceof IMob)
+			if (net.mcreator.lemopemod.village.Alerte.menace(e))
 				e.addPotionEffect(new EffectInstance(Effects.GLOWING, 300, 0, false, false));
 	}
 
