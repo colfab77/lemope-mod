@@ -152,6 +152,14 @@ public final class EssaiVisuel {
 			log("essai visuel des corrections de la cite");
 			return;
 		}
+		if ("retours_cite".equals(liste)) {
+			// une cite dans le desert : ameliorations, entrepot, champ, peche
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRetoursCite.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des retours de la cite");
+			return;
+		}
 		if ("raids".equals(liste)) {
 			// les murs et les raids des gobelins
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRaids.class);

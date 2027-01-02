@@ -218,8 +218,8 @@ def maison_b():
         p.set(x, 5, 2, A + '_fence')
     for x in (3, 6):
         p.set(x, 6, 1, 'lantern', hanging=False, waterlogged=False)
-    p.porte(4, 1, 3, B, 'south')
-    p.porte(5, 1, 3, B, 'south', 'right')
+    p.porte(4, 1, 3, B, 'south', 'right')
+    p.porte(5, 1, 3, B, 'south')
     p.porte(4, 5, 3, B, 'south')
     p.set(4, 7, 3, A + '_log', axis='x')
     lanterne(p, 2, 3, 2)

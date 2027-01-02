@@ -96,6 +96,8 @@ final class Murs {
 			BlockState la = w.getBlockState(p), veut = bloc(m, k, h, porte);
 			if (!libre(w, p, la) && !(porte && h <= PASSAGE && A_NOUS.contains(la.getBlock())))
 				continue; // un bloc du joueur reste en place
+			if (veut != null && veut.getMaterial().blocksMovement())
+				Chantiers.ecarter(w, p, c.pos); // personne ne finit dans le mur
 			if (veut != null || porte && h <= PASSAGE && !la.isAir(w, p))
 				w.setBlockState(p, veut == null ? Blocks.AIR.getDefaultState() : veut, 3);
 		}
@@ -215,6 +217,76 @@ final class Murs {
 		return l;
 	}
 
+	/** Le dedans et le dehors des murs, vus d'en haut. Un trou de quatre blocs ou moins ne compte pas : les gobelins n'arrivent jamais par la. */
+	static final class Enceinte {
+		private static final byte MUR = 1, DEDANS = 2;
+		private static final int EPAIS = 2;
+		private final BlockPos centre;
+		private final int r, n;
+		private final byte[] cases;
+		private boolean fermee = true, vide = true;
+
+		Enceinte(Territoires.Cite c) {
+			centre = c.pos;
+			r = c.rayon() + 16;
+			n = 2 * r + 1;
+			cases = new byte[n * n];
+			for (Route m : c.registre.routes)
+				if (m.sol.mur && !(m.posees.isEmpty() && m.brisees.isEmpty()))
+					for (int[] k : m.cases()) {
+						vide = false;
+						for (int dx = -EPAIS; dx <= EPAIS; dx++)
+							for (int dz = -EPAIS; dz <= EPAIS; dz++)
+								if (lieu(k[0] + dx, k[1] + dz) >= 0)
+									cases[lieu(k[0] + dx, k[1] + dz)] = MUR;
+					}
+			if (vide)
+				return;
+			java.util.ArrayDeque<Integer> file = new java.util.ArrayDeque<>();
+			file.add(r * n + r);
+			cases[r * n + r] = DEDANS;
+			while (!file.isEmpty()) {
+				int q = file.poll(), x = q / n, z = q % n;
+				if (x == 0 || z == 0 || x == n - 1 || z == n - 1) {
+					fermee = false;
+					continue;
+				}
+				for (int v : new int[]{q - n, q + n, q - 1, q + 1})
+					if (cases[v] == 0) {
+						cases[v] = DEDANS;
+						file.add(v);
+					}
+			}
+		}
+
+		private int lieu(int x, int z) {
+			int a = x - centre.getX() + r, b = z - centre.getZ() + r;
+			return a < 0 || b < 0 || a >= n || b >= n ? -1 : a * n + b;
+		}
+
+		/** Vraiment dehors : ni dans l'enceinte, ni contre un mur, ni avec un mur plus loin derriere. */
+		boolean dehors(int x, int z) {
+			if (vide)
+				return true;
+			int q = lieu(x, z);
+			if (q < 0)
+				return true;
+			if (cases[q] == MUR || fermee && cases[q] == DEDANS)
+				return false;
+			if (fermee)
+				return true;
+			double dx = x - centre.getX(), dz = z - centre.getZ(), d = Math.max(1, Math.sqrt(dx * dx + dz * dz));
+			for (double i = d; i < d + 2 * r; i++) {
+				int v = lieu(centre.getX() + (int) Math.round(dx / d * i), centre.getZ() + (int) Math.round(dz / d * i));
+				if (v < 0)
+					return true;
+				if (cases[v] == MUR)
+					return false;
+			}
+			return true;
+		}
+	}
+
 	static boolean fermes(Territoires.Cite c) {
 		for (Route m : c.registre.routes)
 			if (m.sol.mur && !m.posees.isEmpty())
@@ -237,6 +309,8 @@ final class Murs {
 				for (int h = 1; h <= PASSAGE; h++) {
 					BlockPos p = new BlockPos(k[0], la.y + h, k[1]);
 					BlockState s = w.getBlockState(p);
+					if (fermer && s.isAir(w, p))
+						Chantiers.ecarter(w, p, c.pos);
 					if (fermer ? s.isAir(w, p) : s.getBlock() == herse.getBlock())
 						w.setBlockState(p, fermer ? Block.getValidBlockForPosition(herse, w, p) : Blocks.AIR.getDefaultState(), 3);
 					son = p;

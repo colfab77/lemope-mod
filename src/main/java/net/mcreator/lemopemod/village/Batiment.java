@@ -78,7 +78,7 @@ public enum Batiment {
 			case MAISON_B :
 				return "Quatre lits pour quatre habitants.";
 			case ENTREPOT :
-				return "Deux étages de coffres, et deux personnes pour les ranger.";
+				return "Deux étages de coffres en cuivre, huit tiroirs, et deux personnes pour les ranger.";
 			case BUCHERON :
 				return "Une scierie : la moitié du bois devient des planches. Deux bûcherons.";
 			case FERMIER :
@@ -124,7 +124,7 @@ public enum Batiment {
 			case MAISON_B :
 				return new String[]{"Cinq", "Six", "Huit"}[n - 3] + " lits pour autant d'habitants.";
 			case ENTREPOT :
-				return new String[]{"22", "28", "36"}[n - 3] + " coffres et " + Metier.places(n) + " personnes pour les ranger.";
+				return new String[]{"22", "28", "36"}[n - 3] + " coffres " + new String[]{"en fer, 18", "en or, 24", "en mithril, 32"}[n - 3] + " tiroirs, et " + Metier.places(n) + " personnes pour les ranger.";
 			case FERMIER :
 				return gens + ", et des champs de " + Zone.max(n) + " de côté.";
 			case ELEVEUR :

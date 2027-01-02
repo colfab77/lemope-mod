@@ -33,6 +33,28 @@ public final class PortesDoubles {
 				&& o.get(DoorBlock.HINGE) != s.get(DoorBlock.HINGE) ? q : null;
 	}
 
+	/** Deux portes cote a cote et dans le meme sens, mais dont les gonds ne vont pas ensemble : l'autre battant, sinon null. */
+	private static BlockPos malPosee(World w, BlockPos pos, BlockState s) {
+		Direction f = s.get(DoorBlock.FACING);
+		for (Direction d : new Direction[]{f.rotateY(), f.rotateYCCW()}) {
+			BlockPos q = pos.offset(d);
+			BlockState o = w.getBlockState(q);
+			if (aLaMain(o) && o.getBlock() == s.getBlock() && o.get(DoorBlock.FACING) == f && o.get(DoorBlock.HALF) == s.get(DoorBlock.HALF) && autre(w, q, o) == null)
+				return q;
+		}
+		return null;
+	}
+
+	/** Remet les gonds d'un battant vers l'exterieur, et l'ouvre ou le ferme. */
+	private static void regler(World w, BlockPos pos, DoorHingeSide gonds, boolean ouvert) {
+		BlockPos bas = w.getBlockState(pos).get(DoorBlock.HALF) == net.minecraft.state.properties.DoubleBlockHalf.LOWER ? pos : pos.down();
+		for (BlockPos p : new BlockPos[]{bas, bas.up()}) {
+			BlockState s = w.getBlockState(p);
+			if (s.getBlock() instanceof DoorBlock)
+				w.setBlockState(p, s.with(DoorBlock.HINGE, gonds).with(DoorBlock.OPEN, ouvert), 2 | 16);
+		}
+	}
+
 	private static boolean aLaMain(BlockState s) {
 		return s.getBlock() instanceof DoorBlock && s.getMaterial() != Material.IRON;
 	}
@@ -50,8 +72,18 @@ public final class PortesDoubles {
 				|| p.getHeldItemMainhand().getItem() instanceof Ligavox)
 			return;
 		BlockPos q = autre(w, e.getPos(), s);
-		if (q == null)
+		if (q == null) {
+			q = malPosee(w, e.getPos(), s);
+			if (q == null)
+				return;
+			boolean ouvre = !s.get(DoorBlock.OPEN), droite = q.equals(e.getPos().offset(s.get(DoorBlock.FACING).rotateY()));
+			regler(w, e.getPos(), droite ? DoorHingeSide.LEFT : DoorHingeSide.RIGHT, ouvre);
+			regler(w, q, droite ? DoorHingeSide.RIGHT : DoorHingeSide.LEFT, ouvre);
+			w.playEvent(p, ouvre ? 1006 : 1012, e.getPos(), 0);
+			e.setCancellationResult(net.minecraft.util.ActionResultType.func_233537_a_(w.isRemote));
+			e.setCanceled(true);
 			return;
+		}
 		BlockState o = w.getBlockState(q);
 		boolean ouvrir = !s.get(DoorBlock.OPEN);
 		if (o.get(DoorBlock.OPEN) != ouvrir)
