@@ -54,7 +54,7 @@ public class DragonLumiere extends DragonPattes {
 			return 4;
 		if (s.getItem() == Items.GOLDEN_CARROT || s.getItem() == Items.GLOWSTONE_DUST || s.getItem() == Items.GLISTERING_MELON_SLICE)
 			return 2;
-		if (s.getItem() == Items.HONEYCOMB || s.getItem() == Items.HONEY_BOTTLE || s.getItem() == Items.SUNFLOWER)
+		if (s.getItem() == Items.HONEYCOMB || net.mcreator.lemopemod.agriculture.Nourriture.miel(s) || s.getItem() == Items.SUNFLOWER)
 			return 1;
 		return 0;
 	}

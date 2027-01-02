@@ -54,9 +54,9 @@ public final class MousquetEnMain {
 		ms.push();
 		ms.translate(c * 0.56, -0.52 - e.getEquipProgress() * 0.6, -0.72);
 		if (p.isHandActive() && p.getActiveHand() == e.getHand()) {
-			float u = s.getUseDuration() - (p.getItemInUseCount() - e.getPartialTicks() + 1), k = doux(u / 8);
+			float u = s.getUseDuration() - (p.getItemInUseCount() - e.getPartialTicks() + 1), k = doux(u / 5);
 			// canon vers le haut, ramene devant soi ; la baguette tasse a petits coups
-			float tasse = u > 14 && u < 36 ? MathHelper.sin((u - 14) * 0.7F) * 0.05F : 0, fini = doux((u - 36) / 5);
+			float tasse = u > 8 && u < 21 ? MathHelper.sin((u - 8) * 1.1F) * 0.05F : 0, fini = doux((u - 21) / 3);
 			k *= 1 - 0.6F * fini;
 			ms.translate(-c * 0.22 * k, -0.1 * k + tasse, 0.1 * k);
 			ms.rotate(Vector3f.XP.rotationDegrees(52 * k));

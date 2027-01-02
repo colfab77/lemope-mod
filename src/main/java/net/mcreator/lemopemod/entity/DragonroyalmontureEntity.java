@@ -662,7 +662,11 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 							Vector3d m0 = this.getMotion();
 							this.setMotion(m0.x, 0.75 + 0.2 * croissance(), m0.z);
 							this.isAirBorne = true;
-						} else if (monter && !this.onGround && !this.isInWater() && this.getMotion().y < 0.15) {
+						} else if (monter && this.isInWater()) {
+							// il decolle aussi de l'eau
+							this.setMotion(this.getMotion().x, 0.6, this.getMotion().z);
+							changerVol(true);
+						} else if (monter && !this.onGround && this.getMotion().y < 0.15) {
 							changerVol(true);
 						}
 						if (!vole()) {
@@ -686,7 +690,7 @@ public class DragonroyalmontureEntity extends Lemopemodv2ModElements.ModElement 
 					Vector3d m = this.getMotion();
 					this.setMotion(m.x * 0.6 + vx * 0.4, m.y * 0.5 + vy * 0.5, m.z * 0.6 + vz * 0.4);
 					this.move(net.minecraft.entity.MoverType.SELF, this.getMotion());
-					if ((this.onGround && vy <= 0) || this.isInWater())
+					if ((this.onGround && vy <= 0) || this.isInWater() && !monter)
 						changerVol(false);
 				} else if (cavalier instanceof PlayerEntity) {
 					this.setMotion(Vector3d.ZERO);

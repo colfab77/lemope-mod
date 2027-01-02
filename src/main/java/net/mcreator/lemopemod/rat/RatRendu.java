@@ -50,6 +50,12 @@ public class RatRendu extends GeoEntityRenderer<RatTribuEntity> implements net.m
 	}
 
 	@Override
+	protected void applyRotations(RatTribuEntity bete, MatrixStack stack, float age, float yaw, float partialTicks) {
+		super.applyRotations(bete, stack, age, yaw, partialTicks);
+		net.mcreator.lemopemod.monture.Inclinaison.appliquer(stack, bete, partialTicks, 1F);
+	}
+
+	@Override
 	public ResourceLocation getEntityTexture(RatTribuEntity entity) {
 		return textures[entity.getVariante()];
 	}

@@ -46,7 +46,7 @@ public class DragonFleur extends DragonPattes {
 	protected int nourriture(ItemStack s) {
 		if (s.getItem() == Items.HONEY_BLOCK || s.getItem() == Items.GLISTERING_MELON_SLICE)
 			return 4;
-		if (s.getItem() == Items.HONEY_BOTTLE || s.getItem() == Items.HONEYCOMB || s.getItem() == Items.SWEET_BERRIES)
+		if (net.mcreator.lemopemod.agriculture.Nourriture.miel(s) || s.getItem() == Items.HONEYCOMB || s.getItem() == Items.SWEET_BERRIES)
 			return 2;
 		if (s.getItem() == Items.APPLE || s.getItem() == Items.BONE_MEAL || s.getItem().isIn(ItemTags.FLOWERS))
 			return 1;

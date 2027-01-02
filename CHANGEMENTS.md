@@ -3140,3 +3140,13 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - **Vue du dessus** : les nuages sont cachés.
 - **Alerte générale** hors raid : la cité mesure la menace, prévient, envoie gardes et aventuriers ensemble, abrite les autres. Les habitants
   courageux aident en dernier recours.
+
+## Montures, lance, colibri, lueur, tri et mousquet (2 janvier 2027)
+- Les montures montées flottent et nagent au lieu de couler.
+- Les dragons (dragon royal compris) et le moineau géant redécollent de l'eau en gardant Espace.
+- Les montures volantes penchent dans les virages.
+- Lance d'oricron : en vue extérieure (F5), elle reste pointée devant pendant qu'on l'arme.
+- Colibri géant (et dragons qui aiment le miel) : tous les miels du mod sont acceptés.
+- La lueur des « monstres » (Tour-lanterne, cloche, Yeux de nuit, tambour, papillon violet) ne touche plus les montures, les bêtes apprivoisées ni les peuples tranquilles.
+- Le tri de l'inventaire fonctionne aussi en créatif (onglet inventaire : bouton ou clic molette).
+- Mousquet : recharge en 1,2 seconde au lieu de 2, avec un indicateur sous le viseur (déplaçable avec la touche H).

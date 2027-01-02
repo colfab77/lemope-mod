@@ -79,7 +79,7 @@ public final class Instruments {
 	/** Effet donné aux monstres autour de l'instrument. */
 	private static BiConsumer<ServerPlayerEntity, BlockPos> monstres(Effect effet, int secondes, int niveau) {
 		return (p, pos) -> {
-			for (MobEntity m : p.world.getEntitiesWithinAABB(MobEntity.class, zone(pos), e -> e instanceof IMob))
+			for (MobEntity m : p.world.getEntitiesWithinAABB(MobEntity.class, zone(pos), e -> e instanceof IMob && (effet != Effects.GLOWING || net.mcreator.lemopemod.village.Alerte.menace(e))))
 				m.addPotionEffect(new EffectInstance(effet, secondes * 20, niveau));
 		};
 	}
