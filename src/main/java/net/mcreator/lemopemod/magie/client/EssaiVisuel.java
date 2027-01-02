@@ -160,6 +160,14 @@ public final class EssaiVisuel {
 			log("essai visuel des retours de la cite");
 			return;
 		}
+		if ("gardes".equals(liste)) {
+			// les gardes : armures, fenetre, infirmerie, deux attaques
+			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiGardes.class);
+			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
+			guilde = true;
+			log("essai visuel des gardes");
+			return;
+		}
 		if ("raids".equals(liste)) {
 			// les murs et les raids des gobelins
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.village.client.EssaiRaids.class);

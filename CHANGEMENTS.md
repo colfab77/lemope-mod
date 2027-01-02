@@ -3163,3 +3163,12 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - La lueur des « monstres » (Tour-lanterne, cloche, Yeux de nuit, tambour, papillon violet) ne touche plus les montures, les bêtes apprivoisées ni les peuples tranquilles.
 - Le tri de l'inventaire fonctionne aussi en créatif (onglet inventaire : bouton ou clic molette).
 - Mousquet : recharge en 1,2 seconde au lieu de 2, avec un indicateur sous le viseur (déplaçable avec la touche H).
+
+## Gardes : infirmerie, niveaux et équipement (2 janvier 2027)
+- **Infirmerie** (nouveau bâtiment, âge du Village, deux niveaux : quatre puis huit lits) : un habitant, un garde ou un aventurier qui devrait mourir est
+  seulement assommé. Il se remet dans un lit en 15 minutes, plus vite avec un soigneur et des remèdes dans l'entrepôt (pomme dorée, miel, potion).
+- **Niveaux** : un garde gagne de l'expérience en combattant, en repoussant un raid et un peu chaque jour (niveau 20 au plus). Plus de vie, des coups plus
+  forts, et dès le niveau 10 un coup qui touche plusieurs ennemis.
+- **Équipement** : les gardes portent vraiment les armures et les armes, celles du mod comprises, et cela se voit sur eux. Clic droit sur un garde : sa fenêtre.
+  La tour prête une tenue de base selon son niveau. Un arc ou une arbalète en fait un tireur.
+- **Combat** : les coups de plusieurs défenseurs sur le même ennemi comptent tous (avant, la plupart étaient perdus).
