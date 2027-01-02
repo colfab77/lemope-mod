@@ -1,5 +1,9 @@
 package net.mcreator.lemopemod.compagnon.client;
 
+import java.util.TreeMap;
+import java.util.Map;
+import java.util.Collection;
+
 import org.lwjgl.opengl.GL11;
 
 import net.minecraftforge.fml.common.Mod;
@@ -34,32 +38,55 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 public final class MissionClient {
 	static final Decor.Icone[] ICONES = {Decor.Icone.PIOCHE, Decor.Icone.HACHE, Decor.Icone.BLE};
 	private static final String[] MOTS = {"Mine", "Coupe", "Récolte"};
-	private static CompoundNBT d = new CompoundNBT();
-	private static long recu;
+	/** Un message par compagnon, sinon celui de l'un effacerait celui de l'autre. */
+	private static final Map<Integer, CompoundNBT> SIGNAUX = new TreeMap<>();
 
 	private MissionClient() {
 	}
 
 	public static void recevoir(CompoundNBT t) {
-		d = t == null ? new CompoundNBT() : t;
-		recu = System.currentTimeMillis();
+		if (t == null)
+			return;
+		t.putLong("recu", System.currentTimeMillis());
+		SIGNAUX.put(t.getInt("id"), t);
 	}
 
 	/** Le serveur repete son message toutes les 10 secondes : plus de nouvelles, plus rien a montrer. */
-	private static boolean frais() {
-		return System.currentTimeMillis() - recu < 15000;
+	private static Collection<CompoundNBT> signaux() {
+		long t = System.currentTimeMillis();
+		SIGNAUX.values().removeIf(d -> t - d.getLong("recu") > 15000);
+		return SIGNAUX.values();
+	}
+
+	/** Combien de filons sont montres (pour l'essai). */
+	static int filons() {
+		int n = 0;
+		for (CompoundNBT d : signaux())
+			n += d.getList("filons", 10).size();
+		return n;
+	}
+
+	/** La mission du bandeau : celle qui avance, sinon celle en pause. */
+	private static CompoundNBT mission() {
+		CompoundNBT m = null;
+		for (CompoundNBT d : signaux())
+			if (d.contains("mission") && (m == null || m.getBoolean("pause") && !d.getCompound("mission").getBoolean("pause")))
+				m = d.getCompound("mission");
+		return m;
 	}
 
 	@SubscribeEvent
 	public static void hud(RenderGameOverlayEvent.Post e) {
 		Minecraft mc = Minecraft.getInstance();
-		if (e.getType() != RenderGameOverlayEvent.ElementType.ALL || !frais() || !d.contains("mission") || mc.player == null || mc.currentScreen != null
+		if (e.getType() != RenderGameOverlayEvent.ElementType.ALL || mc.player == null || mc.currentScreen != null
 				|| mc.gameSettings.hideGUI)
+			return;
+		CompoundNBT m = mission();
+		if (m == null)
 			return;
 		MatrixStack ms = e.getMatrixStack();
 		if (!HudPlace.debut(ms, HudPlace.MISSION, e.getWindow().getScaledWidth(), e.getWindow().getScaledHeight()))
 			return;
-		CompoundNBT m = d.getCompound("mission");
 		int type = Math.max(0, Math.min(2, m.getInt("type"))), part = m.getInt("part");
 		boolean pause = m.getBoolean("pause");
 		int c = pause ? 0xFFFFA84A : 0xFF4FD0B0;
@@ -76,8 +103,14 @@ public final class MissionClient {
 	@SubscribeEvent
 	public static void monde(RenderWorldLastEvent e) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!frais() || mc.world == null || mc.player == null || !mc.world.getDimensionKey().getLocation().toString().equals(d.getString("monde")))
+		if (mc.world == null || mc.player == null)
 			return;
+		for (CompoundNBT d : signaux())
+			if (mc.world.getDimensionKey().getLocation().toString().equals(d.getString("monde")))
+				contours(e, mc, d);
+	}
+
+	private static void contours(RenderWorldLastEvent e, Minecraft mc, CompoundNBT d) {
 		ListNBT filons = d.getList("filons", 10);
 		boolean zone = d.contains("mission")
 				&& (mc.player.getHeldItemMainhand().getItem() instanceof Ligavox || mc.player.getHeldItemOffhand().getItem() instanceof Ligavox);

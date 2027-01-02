@@ -69,6 +69,7 @@ final class Marqueurs {
 			l.add(e);
 		}
 		t.put("filons", l);
+		t.putInt("id", c.getEntityId());
 		t.putString("monde", Mission.cle(c.world));
 		Mission m = c.mission();
 		if (m != null) {

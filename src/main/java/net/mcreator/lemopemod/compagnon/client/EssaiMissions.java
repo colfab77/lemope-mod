@@ -194,6 +194,7 @@ public final class EssaiMissions {
 				if (p.world.getBlockState(q).getBlock() == Blocks.STONE && Math.floorMod(q.getX() / 2 * 3 + q.getZ() / 2 * 5 + q.getY() / 2 * 7, 11) < 2)
 					p.world.setBlockState(q, (q.getY() > 9 ? Blocks.DIAMOND_ORE : Blocks.IRON_ORE).getDefaultState(), 2);
 		});
+		a(1, () -> verdict("filons montres", MissionClient.filons() > 0, MissionClient.filons()));
 		photo("07_contours");
 		serveur(5, p -> ELLES[1].commander(p, Compagnon.MISSION_REPRENDRE, 0, null));
 		cmds(200, "difficulty normal", "execute in minecraft:the_nether run tp @a 0 90 0");
