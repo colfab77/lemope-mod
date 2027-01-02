@@ -71,6 +71,7 @@ public final class MiniCarte {
 	}
 
 	public static void recevoir(CompoundNBT t) {
+		net.mcreator.lemopemod.village.client.RoyaumeHud.recevoir(t);
 		if (!t.contains("pos")) {
 			cite = null;
 			return;

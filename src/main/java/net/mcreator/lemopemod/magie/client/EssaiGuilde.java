@@ -26,7 +26,7 @@ import net.mcreator.lemopemod.guilde.GuildeModule;
 
 /**
  * Essai visuel de la Grande Guilde (seulement avec -Dlemope.essai=1 -Dlemope.essai.sorts=guilde, sur GitHub) :
- * voyage vers la guilde, captures de la salle, du tableau des quetes, de la carte, puis de la cite et de ses frontieres.
+ * voyage vers la guilde, captures de la salle, du tableau des quetes, de la carte, puis de la cite.
  */
 @OnlyIn(Dist.CLIENT)
 public final class EssaiGuilde {
@@ -53,7 +53,6 @@ public final class EssaiGuilde {
 					"execute as @a at @s run tp @s 0.5 100 3.5 180 20", "give @a lemopemodv2:piece_or 3", "execute as @a run guilde cite 0 100 0"}, "g09_cite_ecran"},
 			{560, new String[]{"execute as @a at @s run tp @s 0.5 100 3.5 180 25"}, "g10_hotel_de_ville"},
 			{580, new String[]{"execute as @a at @s run tp @s 0.5 101 5.5 180 20"}, "g10b_veloria"},
-			{600, new String[]{"gamemode spectator @a", "execute as @a at @s run tp @s 26.5 101 26.5 -45 10", "execute as @a run guilde frontieres"}, "g11_frontieres"},
 			// le panneau de guilde dans ses quatre directions, de pres, de dos, et en main
 			{660, new String[]{"gamemode creative @a", "time set day", "fill 90 99 -10 110 99 10 minecraft:grass_block", "clear @a",
 					"give @a lemopemodv2:tableau_quetes", "execute as @a at @s run tp @s 100.5 100 4.5 180 0"}, null},

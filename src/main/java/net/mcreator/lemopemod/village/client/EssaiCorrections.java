@@ -96,6 +96,8 @@ public final class EssaiCorrections {
 	private static void bouton(int t, String texte) {
 		a(t, () -> {
 			net.minecraft.client.gui.screen.Screen s = Minecraft.getInstance().currentScreen;
+			if (s instanceof RoyaumeScreen && ((RoyaumeScreen) s).appuyer(texte))
+				return;
 			if (s != null)
 				for (net.minecraft.client.gui.IGuiEventListener x : new java.util.ArrayList<>(s.getEventListeners()))
 					if (x instanceof net.minecraft.client.gui.widget.button.Button && ((net.minecraft.client.gui.widget.button.Button) x).getMessage().getString().contains(texte)) {
@@ -229,17 +231,18 @@ public final class EssaiCorrections {
 		// la fenetre, par un vrai clic sur la pancarte
 		devant(740, Batiment.FERMIER, 2.6);
 		clic(760, (w, c) -> pancarte(w, trouver(c, Batiment.FERMIER)));
-		fenetre(785, "BatimentScreen");
+		fenetre(785, "RoyaumeScreen");
 		photo(790, "c20_fermier");
-		bouton(795, "Libérer");
+		bouton(795, "x");
 		photo(825, "c21_libere");
-		bouton(830, "Embaucher");
+		bouton(830, "+");
+		a(835, () -> ((RoyaumeScreen) Minecraft.getInstance().currentScreen).choisirLigne(0));
 		photo(860, "c22_embauche");
 		bouton(865, "Améliorer");
 		photo(895, "c23_travaux");
 		bouton(900, "Déposer");
 		etat(930, "le fermier s'agrandit");
-		bouton(935, "Vue du dessus");
+		bouton(935, "D'en haut");
 		fenetre(965, "VueScreen");
 		photo(970, "c24_vue_dessus");
 		fermer(975);
@@ -262,7 +265,7 @@ public final class EssaiCorrections {
 			return null;
 		});
 		a(1195, () -> Minecraft.getInstance().gameSettings.keyBindSneak.setPressed(false));
-		fenetre(1210, "BatimentScreen");
+		fenetre(1210, "RoyaumeScreen");
 		photo(1215, "c30_maison");
 		fermer(1220);
 		// une pancarte cassee ne revient qu'apres « Reparer » ; un batiment retire n'en a plus

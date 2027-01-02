@@ -10,9 +10,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.MobEntity;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
-import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.ai.attributes.ModifiableAttributeInstance;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -48,7 +45,7 @@ import java.util.UUID;
  * Ce que la givrelithe a de special (le reste, degats et solidite, est dans ses classes item/Givrelithe...) :
  * - les outils avalent les blocs de Minecraft, vont a vitesse normale sur ceux du mod et peinent sur les plus durs ;
  * - l'epee, clic droit : une fracture de glace court sur le sol ;
- * - l'armure complete : le coeur du yeti bat en permanence.
+ * - l'armure complete : le coeur du yeti donne la force et garde du froid (coeurs et resistance : Armures).
  */
 @Mod.EventBusSubscriber
 public final class Givrelithe {
@@ -58,8 +55,6 @@ public final class Givrelithe {
 	/** Fracture : longueur en blocs, degats, recharge en ticks. */
 	private static final int PORTEE = 10, RECHARGE = 100;
 	private static final float DEGATS = 18F;
-	private static final UUID VIE = UUID.fromString("6b1f0a52-3c1e-4d0c-9a57-9d0f5f6c2a11");
-	private static final double VIE_EN_PLUS = 6;
 
 	private Givrelithe() {
 	}
@@ -94,23 +89,11 @@ public final class Givrelithe {
 		PlayerEntity p = event.player;
 		if (event.phase != TickEvent.Phase.END || p.world.isRemote || p.ticksExisted % 10 != 0)
 			return;
-		boolean porte = complete(p);
-		ModifiableAttributeInstance vie = p.getAttribute(Attributes.MAX_HEALTH);
-		if (vie != null && porte != (vie.getModifier(VIE) != null)) {
-			if (porte) {
-				vie.applyNonPersistentModifier(new AttributeModifier(VIE, "coeur de givrelithe", VIE_EN_PLUS, AttributeModifier.Operation.ADDITION));
-			} else {
-				vie.removeModifier(VIE);
-				if (p.getHealth() > p.getMaxHealth())
-					p.setHealth(p.getMaxHealth());
-			}
-		}
-		if (!porte)
+		if (!complete(p))
 			return;
 		p.removePotionEffect(Effects.SLOWNESS);
 		p.removePotionEffect(Effects.MINING_FATIGUE);
 		p.addPotionEffect(new EffectInstance(Effects.STRENGTH, 50, 0, true, false, true));
-		p.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 50, 0, true, false, true));
 	}
 
 	/** Le froid ne ralentit plus celui qui porte l'armure complete. */

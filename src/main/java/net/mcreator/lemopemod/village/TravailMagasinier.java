@@ -99,7 +99,7 @@ class TravailMagasinier extends Travail {
 			int mieux = e.ticksExisted - derniere > 1200 ? 0 : 7; // quelques objets seulement : ils attendent une minute au plus
 			for (Chantier x : c.chantiers)
 				if (x != ch && x.sert() && Metier.de(x.bat) != null && x.bat != Batiment.BUILDER && x.bat != Batiment.TAVERNE && x.bat != Batiment.BIBLIOTHEQUE && Terrain.charge(w, x) && c.registre.libre(h, x.coin, Metiers.tic(w))) {
-					int n = aRamasser(x);
+					int n = aRamasser(x) * (c.registre.carnet.presse(x.bat) ? 4 : 1); // d'abord ce que la cite attend
 					if (n > mieux) {
 						mieux = n;
 						chez = x;

@@ -106,9 +106,6 @@ def main():
     objets = ['lingot_bronze', 'epee_bronze', 'pioche_bronze', 'hache_bronze', 'pelle_bronze', 'houe_bronze', 'casque_bronze',
               'plastron_bronze', 'jambieres_bronze', 'bottes_bronze']
     cases = [(icone(A, 'items/cuivre/' + o, 112), o.replace('_', ' ')) for o in objets]
-    for c in (1, 2):
-        im = Image.open(os.path.join(A, 'textures/models/armor/bronze_layer_%d.png' % c)).convert('RGBA')
-        cases.append((im.resize((256, 128), Image.NEAREST), 'armure (couche %d)' % c))
     planche(cases, os.path.join(sortie, 'bronze_objets.png'), 6, 160, 'Bronze : cuivre + étain')
     print('apercus dans', sortie)
 

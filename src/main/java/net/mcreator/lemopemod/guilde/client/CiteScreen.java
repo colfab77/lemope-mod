@@ -17,7 +17,7 @@ import net.mcreator.lemopemod.guilde.GuildeReseau;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 
-/** La fenetre de l'hotel de ville : age de la cite, taille du territoire, agrandir, montrer les frontieres. */
+/** La fenetre de l'hotel de ville : age de la cite, taille du territoire, agrandir. Les visiteurs la voient ; le fondateur a le menu du royaume. */
 @OnlyIn(Dist.CLIENT)
 public class CiteScreen extends Screen {
 	private static final int W = 270, H = 170;
@@ -40,10 +40,6 @@ public class CiteScreen extends Screen {
 		y = (height - H) / 2;
 		BlockPos pos = BlockPos.fromLong(d.getLong("pos"));
 		Theme t = Theme.GUILDE;
-		addButton(new LemopeButton(x + 12, y + H - 28, 120, 16, "Voir les frontières", LemopeButton.Style.SECONDAIRE, t, b -> {
-			GuildeReseau.action(GuildeReseau.LIMITES, pos);
-			closeScreen();
-		}));
 		if (d.getBoolean("moi"))
 			addButton(new LemopeButton(x + W / 2 - 75, y + H + 4, 150, 18, "Bâtir ma cité (vue du dessus)", LemopeButton.Style.PRINCIPAL, t,
 					b -> net.mcreator.lemopemod.village.VillageReseau.ouvrir(pos)));

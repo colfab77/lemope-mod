@@ -16,8 +16,8 @@ import java.util.function.Supplier;
 
 /** Messages de la guilde entre le serveur et le joueur (carte, tableau des quetes, fenetre de la cite). */
 public final class GuildeReseau {
-	public static final int CARTE = 0, CITE = 1, TABLEAU = 2, VUE = 3, VUE_MESSAGE = 4, VUE_PLAN = 5, CARTE_CITE = 6, CARAVANE = 7, AVENTURES = 8, ATELIER = 9, RELAIS = 10, BIBLIOTHEQUE = 11, LABORATOIRE = 12, FUMOIR = 13, FILATURE = 14, BATIMENT = 15;
-	public static final int AGRANDIR = 0, LIMITES = 1;
+	public static final int CARTE = 0, CITE = 1, TABLEAU = 2, VUE = 3, VUE_MESSAGE = 4, VUE_PLAN = 5, CARTE_CITE = 6, CARAVANE = 7, AVENTURES = 8, ATELIER = 9, RELAIS = 10, BIBLIOTHEQUE = 11, LABORATOIRE = 12, FUMOIR = 13, FILATURE = 14, ROYAUME = 15;
+	public static final int AGRANDIR = 0;
 
 	private GuildeReseau() {
 	}

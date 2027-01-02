@@ -274,34 +274,6 @@ def epee():
     return contour(im, (34, 22, 10, 255))
 
 
-def icone_armure(lignes):
-    im = nouv()
-    cles = {'5': 5, '4': 4, '3': 3, '2': 2, '1': 1, '0': 0}
-    for y, l in enumerate(lignes):
-        for x, ch in enumerate(l):
-            if ch in cles:
-                px(im, x, y, BRONZE[cles[ch]])
-    return contour(im, (34, 22, 10, 255))
-
-
-CASQUE = ['................', '................', '................', '....44444444....', '...4555555543...', '..455333333342..',
-          '..453222222232..', '..432......232..', '..432......232..', '..32........21..', '..21........11..']
-PLASTRON = ['................', '..444......444..', '.45543....34543.', '.4533444444332..', '.4533555555332..', '..2333344333322.',
-            '...233344333.2..', '...2333443332...', '...2333443332...', '...2333333332...', '...2333333332...', '...2223333222...',
-            '....22222222....']
-JAMBIERES = ['................', '...4444444444...', '...4555555553...', '...4333333332...', '...4333223332...',
-             '...4332..2332...', '...4332..2332...', '...4332..2332...', '...4332..2332...', '...4332..2332...', '...3221..2221...',
-             '...2221..2221...']
-BOTTES = ['................', '................', '................', '................', '................', '................',
-          '...453....453...', '...432....432...', '...432....432...', '..4432...4432...', '.45332..45332...', '.43322..43322...',
-          '.22221..22221...']
-
-
-def couche_armure(src):
-    """Repeint une couche d'armure (64x32) en bronze, avec un liseré de cuivre sur les bords."""
-    return recolorer(src, BRONZE, lambda p: True)
-
-
 # --------------------------------------------------------------------------- objets en cuivre
 
 def veilleuse():
@@ -476,12 +448,7 @@ def fabriquer_textures():
     for nom, src in [('pioche', 'givrelithe_pickaxe'), ('hache', 'givrelithe_axe'), ('pelle', 'givrelithe_shovel'), ('houe', 'givrelithe_hoe')]:
         sauver(recolorer(T + '/items/%s.png' % src, BRONZE, cyan), 'items/cuivre/%s_bronze' % nom)
     sauver(epee(), 'items/cuivre/epee_bronze')
-    sauver(icone_armure(CASQUE), 'items/cuivre/casque_bronze')
-    sauver(icone_armure(PLASTRON), 'items/cuivre/plastron_bronze')
-    sauver(icone_armure(JAMBIERES), 'items/cuivre/jambieres_bronze')
-    sauver(icone_armure(BOTTES), 'items/cuivre/bottes_bronze')
-    sauver(couche_armure(T + '/models/armor/diamond__layer_1.png'), 'models/armor/bronze_layer_1')
-    sauver(couche_armure(T + '/models/armor/diamond__layer_2.png'), 'models/armor/bronze_layer_2')
+    # armure de bronze (modele, texture, icones) : outils/bronze/fabriquer.py
     sauver(lanterne(), 'blocks/cuivre/lanterne')
     sauver(veilleuse(), 'blocks/cuivre/veilleuse')
     sauver(cloche_bois(), 'blocks/cuivre/cloche_bois')

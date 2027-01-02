@@ -36,7 +36,6 @@ import net.minecraft.block.Block;
 
 import net.mcreator.lemopemod.guilde.Territoires;
 import net.mcreator.lemopemod.guilde.HotelDeVilleBlock;
-import net.mcreator.lemopemod.guilde.GuildeReseau;
 
 import java.util.List;
 import java.util.Collections;
@@ -44,7 +43,7 @@ import java.util.ArrayList;
 
 /**
  * La pancarte devant chaque batiment fini : son nom, et qui y habite ou y travaille. La cite la pose et la tient a jour toute seule.
- * Un clic dessus, ou accroupi et mains vides sur n'importe quel bloc du batiment, ouvre ses reglages (client/BatimentScreen).
+ * Un clic dessus, ou accroupi et mains vides sur n'importe quel bloc du batiment, ouvre sa fiche dans le menu du royaume (client/RoyaumeScreen).
  */
 public class Pancarte extends Block {
 	public static final DirectionProperty FACING = HorizontalBlock.HORIZONTAL_FACING;
@@ -130,7 +129,7 @@ public class Pancarte extends Block {
 				continue;
 			TileEntity t = w.getTileEntity(ch.pancarte);
 			if (t instanceof TE)
-				((TE) t).ecrire(ch.bat == Batiment.MAISON_A || ch.bat == Batiment.MAISON_B ? "Maison" : ch.titre(), texte(c, ch));
+				((TE) t).ecrire(ch.bat == Batiment.MAISON_A || ch.bat == Batiment.MAISON_B ? "Maison" : ch.titre(), texte(c, ch), ch.bat.id);
 			else
 				ch.pancarte = null; // disparue sans qu'on l'ait cassee : on la remet
 		}
@@ -232,93 +231,42 @@ public class Pancarte extends Block {
 			p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + ch.titre() + TextFormatting.GRAY + " · " + c.nom()), true);
 			return;
 		}
-		envoyer(p, c, ch, true, "");
-	}
-
-	/** Les deux boutons de la fenetre qui ne sont pas deja ceux de la vue du dessus. Rend ce qu'il faut dire. */
-	static void demande(ServerPlayerEntity p, Territoires.Cite c, CompoundNBT t) {
-		Chantier ch = null;
-		for (Chantier o : c.chantiers)
-			if (o.id == t.getInt("id"))
-				ch = o;
-		if (ch == null)
-			return;
-		String m = "";
-		if (t.getString("op").equals("embaucher")) {
-			Habitant h = libre(c, ch);
-			if (h == null || gens(c, ch).size() >= Metier.places(ch))
-				m = TextFormatting.RED + "Personne n'est libre pour ce travail.";
-			else {
-				Metiers.affecter(c, h.id, ch.id);
-				m = TextFormatting.GREEN + h.nom + " travaille maintenant ici.";
-			}
-		} else if (t.getString("op").equals("liberer"))
-			for (Habitant h : gens(c, ch))
-				if (h.id == t.getInt("n") && h.aventure == null && Metier.de(ch.bat) != null) {
-					Metiers.affecter(c, h.id, -1);
-					m = TextFormatting.YELLOW + h.nom + " reste sans métier jusqu'à ce que tu l'embauches.";
-				}
-		if (!m.isEmpty())
-			Territoires.garder(p.getServer());
-		envoyer(p, c, ch, false, m);
-	}
-
-	/** Le premier habitant sans travail que ce batiment accepte. */
-	private static Habitant libre(Territoires.Cite c, Chantier ch) {
-		for (Habitant h : c.habitants)
-			if (h.poste == 0 && h.aventure == null && Metier.peut(ch.bat, h.peuple))
-				return h;
-		return null;
-	}
-
-	private static void envoyer(ServerPlayerEntity p, Territoires.Cite c, Chantier ch, boolean ouvre, String message) {
-		CompoundNBT t = new CompoundNBT();
-		t.putBoolean("ouvre", ouvre);
-		t.putString("message", message);
-		t.put("chantier", ch.ecrire());
-		t.putLong("hotel", c.pos.toLong());
-		t.putInt("niveau", c.niveau);
-		t.putBoolean("libre", libre(c, ch) != null);
-		t.putInt("places", Metier.de(ch.bat) != null ? Metier.places(ch) : Habitants.places(ch));
-		if (ch.bat == Batiment.PERSO) // le joueur n'a pas forcement recu ses plans
-			t.putInt("total", ch.total());
-		t.putIntArray("reste", ch.reste());
-		ListNBT l = new ListNBT();
-		for (Habitant h : gens(c, ch)) {
-			CompoundNBT x = new CompoundNBT();
-			x.putInt("id", h.id);
-			x.putString("nom", h.nom);
-			x.putString("fait", h.activite == Habitant.Activite.TRAVAILLE && !h.fait.isEmpty() ? h.fait : h.activite.titre);
-			x.putBoolean("fixe", h.aventure != null);
-			l.add(x);
-		}
-		t.put("gens", l);
-		GuildeReseau.envoyer(p, GuildeReseau.BATIMENT, t);
+		Royaume.envoyer(p, p.getServerWorld(), c, true, "batiments", ch.id, "");
 	}
 
 	// ---------------------------------------------------------------- le texte
 
 	public static class TE extends TileEntity {
 		public String titre = "";
+		/** Le batiment, pour le dessin de l'enseigne. */
+		public Batiment bat;
 		public List<String> lignes = Collections.emptyList();
 
 		public TE() {
 			super(VillageModule.pancarteTE);
 		}
 
-		void ecrire(String titre, List<String> lignes) {
-			if (this.titre.equals(titre) && this.lignes.equals(lignes))
+		void ecrire(String titre, List<String> lignes, String bat) {
+			if (this.titre.equals(titre) && this.lignes.equals(lignes) && this.bat == Batiment.de(bat))
 				return;
+			this.bat = Batiment.de(bat);
 			this.titre = titre;
 			this.lignes = lignes;
 			markDirty();
 			world.notifyBlockUpdate(pos, getBlockState(), getBlockState(), 2);
 		}
 
+		/** L'enseigne depasse au-dessus du bloc. */
+		@Override
+		public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox() {
+			return new net.minecraft.util.math.AxisAlignedBB(pos.add(-1, 0, -1), pos.add(2, 3, 2));
+		}
+
 		@Override
 		public void read(BlockState s, CompoundNBT n) {
 			super.read(s, n);
 			titre = n.getString("titre");
+			bat = Batiment.de(n.getString("bat"));
 			lignes = new ArrayList<>();
 			for (int i = 0; i < n.getList("lignes", 8).size(); i++)
 				lignes.add(n.getList("lignes", 8).getString(i));
@@ -328,6 +276,8 @@ public class Pancarte extends Block {
 		public CompoundNBT write(CompoundNBT n) {
 			super.write(n);
 			n.putString("titre", titre);
+			if (bat != null)
+				n.putString("bat", bat.id);
 			ListNBT l = new ListNBT();
 			for (String x : lignes)
 				l.add(StringNBT.valueOf(x));
