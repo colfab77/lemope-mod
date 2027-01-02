@@ -3,6 +3,7 @@ package net.mcreator.lemopemod.village;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
@@ -33,6 +34,7 @@ import net.minecraft.entity.Entity;
 
 import net.mcreator.lemopemod.guilde.Territoires;
 import net.mcreator.lemopemod.gobelin.Gobelins;
+import net.mcreator.lemopemod.gobelin.Gobelin;
 
 import java.util.UUID;
 import java.util.Random;
@@ -50,8 +52,10 @@ import java.util.ArrayList;
 @Mod.EventBusSubscriber
 public final class Raids {
 	private static final Random HASARD = new Random();
-	private static final String MARQUE = "lemope_raid", FAUX = "lemope_exercice";
+	private static final String MARQUE = "lemope_raid", FAUX = "lemope_exercice", GRIMPE = "lemope_grimpe";
 	/** Heures du jour : la bande est vue, puis elle attaque. */
+	/** Secondes pour fouiller l'entrepot avant de se servir. */
+	private static final int FOUILLE = 15;
 	private static final int VUE = 11000, ASSAUT = 12600, FIN = 6000;
 	private static final int CALME = 0, ANNONCE = 1, COMBAT = 2;
 
@@ -63,7 +67,7 @@ public final class Raids {
 		boolean fuit;
 		/** Pas sauvegarde : ou il etait, depuis combien de secondes il n'avance pas, est absent, ou fouille. */
 		BlockPos avant;
-		int arret, absent, fouille;
+		int arret, absent, fouille, fuite, grimpe;
 
 		Pillard(UUID id) {
 			this.id = id;
@@ -79,6 +83,9 @@ public final class Raids {
 	private int vague, vagues, force, debut, tombes, enfuis;
 	/** Le moment ou le combat a commence, et ou la derniere vague est arrivee (heure du monde). */
 	private long commence, derniere;
+	/** Le dedans et le dehors des murs, relu a chaque vague. Et la derniere fois qu'on a crie au voleur. */
+	private Murs.Enceinte murs;
+	private long crie;
 	private final Map<UUID, Pillard> bande = new LinkedHashMap<>();
 	public int gagnes, perdus;
 	private String dernier = "";
@@ -352,8 +359,16 @@ public final class Raids {
 			}
 		}
 		BlockPos ou = null;
-		for (int r = Math.min(c.rayon() + 6, 72); r >= 24 && ou == null; r -= 6)
-			ou = place(w, c, angle, r);
+		murs = new Murs.Enceinte(c);
+		// toujours dehors : au bord du territoire, et jamais derriere un mur
+		boolean enceinte = Murs.fermes(c);
+		for (int i = 0; i < (enceinte ? 16 : 1) && ou == null; i++) { // pas de place de ce cote : le cote voisin
+			double a = angle + (i + 1) / 2 * (i % 2 == 0 ? 1 : -1) * Math.PI / 8;
+			for (int r = enceinte ? c.rayon() + 10 : Math.min(c.rayon() + 6, 72); r >= 24 && ou == null; r -= 6)
+				ou = place(w, c, a, r);
+			if (ou != null)
+				angle = a;
+		}
 		if (ou == null)
 			return vague > 1;
 		int n = 0;
@@ -361,6 +376,8 @@ public final class Raids {
 			BlockPos p = null;
 			for (int i = 0; i < 12 && p == null; i++)
 				p = debout(w, ou.getX() + HASARD.nextInt(9) - 4, ou.getZ() + HASARD.nextInt(9) - 4, ou.getY());
+			if (p != null && !murs.dehors(p.getX(), p.getZ()))
+				p = null;
 			MobEntity m = t.create(w);
 			if (m == null)
 				continue;
@@ -386,11 +403,11 @@ public final class Raids {
 		return n > 0;
 	}
 
-	private static BlockPos place(ServerWorld w, Territoires.Cite c, double angle, int r) {
+	private BlockPos place(ServerWorld w, Territoires.Cite c, double angle, int r) {
 		for (int i = 0; i < 12; i++) {
 			double a = angle + (HASARD.nextDouble() - 0.5) * 0.12 * i;
 			int x = c.pos.getX() + (int) (Math.cos(a) * r), z = c.pos.getZ() + (int) (Math.sin(a) * r);
-			if (Murs.mur(c, x, z) == null && c.chantiers.stream().noneMatch(ch -> ch.couvre(x, z))) {
+			if (murs.dehors(x, z) && c.chantiers.stream().noneMatch(ch -> ch.couvre(x, z))) {
 				BlockPos p = debout(w, x, z, -1);
 				if (p != null)
 					return p;
@@ -495,24 +512,53 @@ public final class Raids {
 	/** Une seconde de la vie d'un pillard. Vrai quand il a quitte la cite. */
 	private boolean agir(ServerWorld w, Territoires.Cite c, Pillard p, MobEntity m, BlockPos but, List<BlockPos> portes) {
 		BlockPos ici = m.getPosition();
+		if (m.getPersistentData().contains(GRIMPE)) { // en train de passer le mur
+			p.arret = 0;
+			return false;
+		}
+		if (murs == null)
+			murs = new Murs.Enceinte(c);
+		boolean bouge = p.avant == null || p.avant.distanceSq(ici) > 2.5;
+		p.arret = bouge ? 0 : p.arret + 1;
+		if (bouge)
+			p.avant = ici;
 		if (p.fuit) {
 			m.setAttackTarget(null);
+			boolean dehors = murs.dehors(ici.getX(), ici.getZ());
+			p.fuite++;
 			double dx = ici.getX() - c.pos.getX(), dz = ici.getZ() - c.pos.getZ(), d = Math.max(1, Math.sqrt(dx * dx + dz * dz));
-			if (d > Math.min(c.rayon(), 66) || ++p.arret > 45) {
+			// il ne disparait que dehors ; enferme trop longtemps, il laisse son butin
+			if (dehors && (d > Math.min(c.rayon(), 66) || p.fuite > 45) || p.fuite > 240) {
+				if (!dehors)
+					rendre(w, c, p, ici);
 				w.spawnParticle(ParticleTypes.POOF, m.getPosX(), m.getPosY() + 0.6, m.getPosZ(), 12, 0.3, 0.4, 0.3, 0.01);
 				m.remove();
 				return true;
 			}
 			// enferme dans les murs : il ressort par une porte enfoncee
-			BlockPos sortie = null;
-			for (BlockPos q : portes)
-				if (Murs.ouverte(w, q) && q.distanceSq(c.pos) > d * d && (sortie == null || q.distanceSq(ici) < sortie.distanceSq(ici)))
-					sortie = q;
-			if (sortie != null && sortie.distanceSq(ici) > 6) {
-				marcher(w, m, sortie, 1.35);
-				return false;
+			if (!dehors) {
+				BlockPos mur = Murs.devant(w, c, ici, 2, true);
+				if (mur == null && p.arret >= 6)
+					mur = Murs.devant(w, c, ici, 3, false);
+				if (mur != null) { // plus d'issue : il cogne, ou il grimpe
+					forcer(w, c, p, m, mur);
+					return false;
+				}
+				BlockPos sortie = null;
+				double mieux = Double.MAX_VALUE;
+				for (BlockPos q : portes) {
+					double n = Math.sqrt(q.distanceSq(ici)) + (Murs.ouverte(w, q) ? 0 : 30);
+					if (n < mieux) {
+						mieux = n;
+						sortie = q;
+					}
+				}
+				if (sortie != null && sortie.distanceSq(ici) > 6) {
+					marcher(w, m, sortie, 1.2);
+					return false;
+				}
 			}
-			marcher(w, m, new BlockPos(c.pos.getX() + dx / d * 75, 0, c.pos.getZ() + dz / d * 75), 1.35);
+			marcher(w, m, new BlockPos(c.pos.getX() + dx / d * (c.rayon() + 12), 0, c.pos.getZ() + dz / d * (c.rayon() + 12)), 1.2);
 			return false;
 		}
 		if (Filature.pris(m)) { // empetre dans un filet : il ne cogne pas sur le mur
@@ -528,14 +574,17 @@ public final class Raids {
 					t = h;
 		if (t != null && t != m.getAttackTarget())
 			m.setAttackTarget(t);
-		boolean bouge = p.avant == null || p.avant.distanceSq(ici) > 2.5;
-		p.arret = bouge ? 0 : p.arret + 1;
-		if (bouge)
-			p.avant = ici;
 		if (t != null && m.canEntityBeSeen(t) && p.arret < 8)
 			return false; // il se bat
 		if (ici.distanceSq(but) < 20 && Math.abs(ici.getY() - but.getY()) < 5) {
-			if (++p.fouille >= 6)
+			if (p.fouille == 0 && w.getGameTime() - crie > 400) {
+				crie = w.getGameTime();
+				dire(w, c, TextFormatting.RED + "Un gobelin fouille l'entrepôt : arrête-le avant qu'il ne se serve !");
+			}
+			m.swingArm(net.minecraft.util.Hand.MAIN_HAND);
+			if (p.fouille % 3 == 0)
+				w.playSound(null, ici, SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.HOSTILE, 1, 0.7F);
+			if (++p.fouille >= FOUILLE)
 				piller(w, c, p, m);
 			return false;
 		}
@@ -544,10 +593,7 @@ public final class Raids {
 		if (mur == null && p.arret >= 10)
 			mur = Murs.devant(w, c, ici, 2, false);
 		if (mur != null) {
-			m.getLookController().setLookPosition(mur.getX() + 0.5, mur.getY() + 1, mur.getZ() + 0.5);
-			m.swingArm(net.minecraft.util.Hand.MAIN_HAND);
-			if (Murs.frapper(w, c, mur, 2 + (int) m.getAttributeValue(Attributes.ATTACK_DAMAGE) / 2))
-				p.arret = 0;
+			forcer(w, c, p, m, mur);
 			return false;
 		}
 		if (p.arret > 25) { // coince dans un trou : il se retrouve un peu plus loin
@@ -578,6 +624,52 @@ public final class Raids {
 		}
 		marcher(w, m, vers, 1.05);
 		return false;
+	}
+
+	/** Devant un mur ou une porte fermee : les plus agiles grimpent, les autres cognent. */
+	private static void forcer(ServerWorld w, Territoires.Cite c, Pillard p, MobEntity m, BlockPos mur) {
+		BlockPos ici = m.getPosition();
+		m.getLookController().setLookPosition(mur.getX() + 0.5, mur.getY() + 1, mur.getZ() + 0.5);
+		m.swingArm(net.minecraft.util.Hand.MAIN_HAND);
+		EntityType<?> t = m.getType();
+		boolean agile = t == Gobelins.rodeur || t == Gobelins.egorgeur || t == Gobelins.larbin && (m.getUniqueID().getLeastSignificantBits() & 3) == 0;
+		if (agile && ++p.grimpe >= 4) {
+			p.grimpe = 0;
+			int dx = mur.getX() - ici.getX(), dz = mur.getZ() - ici.getZ();
+			boolean enX = Math.abs(dx) >= Math.abs(dz);
+			CompoundNBT g = new CompoundNBT();
+			g.putLong("fin", w.getGameTime() + 240);
+			g.putInt("dx", enX ? Integer.signum(dx) : 0);
+			g.putInt("dz", enX ? 0 : Integer.signum(dz));
+			g.putDouble("x", m.getPosX());
+			g.putDouble("y", m.getPosY());
+			g.putDouble("z", m.getPosZ());
+			if (dx != 0 || dz != 0)
+				m.getPersistentData().put(GRIMPE, g);
+			w.playSound(null, ici, SoundEvents.BLOCK_LADDER_STEP, SoundCategory.HOSTILE, 1.5F, 0.7F);
+			return;
+		}
+		if (Murs.frapper(w, c, mur, 2 + (int) m.getAttributeValue(Attributes.ATTACK_DAMAGE) / 2))
+			p.arret = 0;
+	}
+
+	/** Celui qui grimpe : il monte le long du mur, passe par-dessus et retombe de l'autre cote. */
+	@SubscribeEvent
+	public static void grimper(LivingEvent.LivingUpdateEvent e) {
+		LivingEntity m = e.getEntityLiving();
+		if (m.world.isRemote || !(m instanceof Gobelin) || !m.getPersistentData().contains(GRIMPE))
+			return;
+		CompoundNBT g = m.getPersistentData().getCompound(GRIMPE);
+		int dx = g.getInt("dx"), dz = g.getInt("dz");
+		double fait = (m.getPosX() - g.getDouble("x")) * dx + (m.getPosZ() - g.getDouble("z")) * dz;
+		if (m.world.getGameTime() > g.getLong("fin") || fait > 2 && m.isOnGround() && m.getPosY() < g.getDouble("y") + 2.5) {
+			m.getPersistentData().remove(GRIMPE);
+			return;
+		}
+		((MobEntity) m).getNavigator().clearPath();
+		m.fallDistance = 0;
+		boolean mur = !m.world.hasNoCollisions(m, m.getBoundingBox().offset(dx * 0.35, 0, dz * 0.35));
+		m.setMotion(dx * 0.16, mur ? 0.18 : Math.min(0, m.getMotion().y), dz * 0.16);
 	}
 
 	/** Avance vers la, par bouts de vingt blocs : un chemin plus long ne se calcule pas. */

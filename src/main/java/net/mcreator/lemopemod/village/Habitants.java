@@ -379,14 +379,19 @@ public final class Habitants {
 	}
 
 	static List<TileEntity> coffres(ServerWorld w, Chantier ch) {
+		return rangements(w, ch, t -> false);
+	}
+
+	/** Les coffres et les tonneaux de ce batiment, du sous-sol au dernier etage, et ce que le filtre accepte en plus. */
+	static List<TileEntity> rangements(ServerWorld w, Chantier ch, java.util.function.Predicate<TileEntity> aussi) {
 		List<TileEntity> l = new ArrayList<>();
 		int x1 = ch.coin.getX() + ch.largeur() - 1, z1 = ch.coin.getZ() + ch.profondeur() - 1;
 		for (int cx = ch.coin.getX() >> 4; cx <= x1 >> 4; cx++)
 			for (int cz = ch.coin.getZ() >> 4; cz <= z1 >> 4; cz++)
 				if (w.isBlockLoaded(new BlockPos(cx << 4, 64, cz << 4)))
 					for (TileEntity t : w.getChunk(cx, cz).getTileEntityMap().values())
-						if (!t.isRemoved() && ch.couvre(t.getPos().getX(), t.getPos().getZ()) && Math.abs(t.getPos().getY() - ch.coin.getY()) < 24
-								&& (t instanceof ChestTileEntity || t instanceof BarrelTileEntity || t instanceof CoffreBlock.TE && ((CoffreBlock.TE) t).coffre != Coffre.GUILDE))
+						if (!t.isRemoved() && ch.couvre(t.getPos().getX(), t.getPos().getZ()) && t.getPos().getY() > ch.coin.getY() - 24 && t.getPos().getY() < ch.coin.getY() + 72
+								&& (t instanceof ChestTileEntity || t instanceof BarrelTileEntity || t instanceof CoffreBlock.TE && ((CoffreBlock.TE) t).coffre != Coffre.GUILDE || aussi.test(t)))
 							l.add(t);
 		return l;
 	}
