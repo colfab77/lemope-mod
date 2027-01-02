@@ -21,6 +21,7 @@ public enum Metier {
 	ELEVEUR("Élevage", Batiment.ELEVEUR, Apparence.ELEVEUR, Caractere.GOURMAND, Caractere.LEVE_TOT), //
 	GARDE("Garde", Batiment.GARDE, Apparence.ARKHAN, Caractere.BRAVE, Caractere.COUCHE_TARD), //
 	TAVERNIER("Taverne", Batiment.TAVERNE, null, Caractere.BAVARD, Caractere.GOURMAND), //
+	SOIGNEUR("Infirmerie", Batiment.INFIRMERIE, null, Caractere.BAVARD, Caractere.LEVE_TOT), //
 	/** Pas une embauche : on les engage a la taverne (voir Aventures). */
 	AVENTURIER("Guilde", Batiment.GUILDE, null, Caractere.BRAVE, Caractere.CURIEUX);
 
@@ -139,6 +140,8 @@ public enum Metier {
 				return new TravailMagasinier(e, h, c, ch);
 			case TAVERNIER :
 				return new TravailTavernier(e, h, c, ch);
+			case SOIGNEUR :
+				return new TravailSoigneur(e, h, c, ch);
 			case AVENTURIER :
 				return new TravailAventurier(e, h, c, ch);
 			case ELEVEUR :

@@ -96,8 +96,11 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		this.h = h;
 		setCustomName(new StringTextComponent(h.nom));
 		dataManager.set(VISAGE, h.visage);
+		if (h.garde != null && h.vie > 20) // sinon un garde revient toujours blesse
+			getAttribute(net.minecraft.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(h.garde.vie());
 		setHealth(h.vie);
-		setDropChance(net.minecraft.inventory.EquipmentSlotType.MAINHAND, 0);
+		for (net.minecraft.inventory.EquipmentSlotType s : net.minecraft.inventory.EquipmentSlotType.values())
+			setDropChance(s, 0);
 	}
 
 	@Override
@@ -298,7 +301,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (travail != null && (travail.ch != ch || travail instanceof TravailVolontaire)) {
 			travail.quitter();
 			travail = null;
-			setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
+			for (net.minecraft.inventory.EquipmentSlotType s : net.minecraft.inventory.EquipmentSlotType.values())
+				setItemStackToSlot(s, ItemStack.EMPTY);
 			getAttribute(net.minecraft.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(20);
 			setHealth(Math.min(getHealth(), 20));
 		}
@@ -386,6 +390,10 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	}
 
 	private void decider() {
+		if (h.soins > 0) {
+			seRemettre();
+			return;
+		}
 		if (raid())
 			return;
 		LivingEntity danger = danger();
@@ -492,6 +500,69 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			dire(fete ? FETE[rand.nextInt(FETE.length)] : BAVARDAGES[rand.nextInt(BAVARDAGES.length)], 50);
 		if (ticksExisted >= fin)
 			choisir();
+	}
+
+	// ---------------------------------------------------------------- a l'infirmerie
+
+	Habitant habitant() {
+		return h;
+	}
+
+	/** Assomme : on le porte dans ce lit, ou devant l'infirmerie s'il n'y a plus de lit. */
+	void tomber(BlockPos lit, BlockPos devant) {
+		if (isSleeping())
+			wakeUp();
+		if (travail != null)
+			travail.quitter();
+		setHeldItem(Hand.MAIN_HAND, ItemStack.EMPTY);
+		clearActivePotions();
+		extinguish();
+		fallDistance = 0;
+		finRepas = 0;
+		setHealth(1);
+		h.activite = Activite.SOINS;
+		but = null;
+		getNavigator().clearPath();
+		setPositionAndUpdate(devant.getX() + 0.5, devant.getY(), devant.getZ() + 0.5);
+		if (lit != null && world.isBlockLoaded(lit) && world.getBlockState(lit).getBlock() instanceof BedBlock)
+			startSleeping(lit);
+	}
+
+	/** Gueri. */
+	void relever() {
+		if (isSleeping())
+			wakeUp();
+		setHealth(getMaxHealth());
+		commencer(Activite.PLACE, null, 60);
+		dire("Me voilà sur pied !", 80);
+	}
+
+	private void seRemettre() {
+		BlockPos lit = Infirmerie.lit(cite, h);
+		if (isSleeping()) {
+			if (lit != null && lit.equals(getBedPosition().orElse(null))) {
+				h.activite = Activite.SOINS;
+				return;
+			}
+			wakeUp();
+		}
+		Chantier ch = Habitants.trouver(cite, Batiment.INFIRMERIE);
+		BlockPos ou = lit != null ? lit : ch == null ? null : ch.devant();
+		if (ou == null)
+			return;
+		double d = getDistanceSq(ou.getX() + 0.5, ou.getY(), ou.getZ() + 0.5);
+		if (lit != null && d < 6.3 && world.getBlockState(lit).getBlock() instanceof BedBlock) {
+			getNavigator().clearPath();
+			but = null;
+			startSleeping(lit);
+			h.activite = Activite.SOINS;
+			return;
+		}
+		if (d < 9)
+			return;
+		if (h.activite != Activite.SOINS || !ou.equals(but))
+			commencer(Activite.SOINS, ou, 0);
+		marcher(0.4);
 	}
 
 	/** Il quitte la cite pour une mission : son corps disparait au bord du territoire. */
@@ -657,7 +728,7 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (but == null)
 			return true;
 		double d = getDistanceSq(but.getX() + 0.5, but.getY(), but.getZ() + 0.5);
-		boolean bloc = h.activite == Activite.REPAS || but.equals(cite.pos) || h.activite == Activite.MAISON || h.activite == Activite.RENTRE || h.activite == Activite.FUIT && cite.registre.guerre();
+		boolean bloc = h.activite == Activite.REPAS || but.equals(cite.pos) || h.activite == Activite.MAISON || h.activite == Activite.RENTRE || h.activite == Activite.SOINS || h.activite == Activite.FUIT && cite.registre.guerre();
 		double pres = h.activite == Activite.BAVARDE ? 5 : but.equals(cite.pos) ? 30 : bloc ? 6.3 : 2.5;
 		if (d < pres && (!bloc || Math.abs(but.getY() - getPosY()) < 2.6)) {
 			getNavigator().clearPath();
@@ -784,7 +855,9 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 		if (!world.isRemote && h != null) {
 			ItemStack s = p.getHeldItem(main);
 			if (isSleeping())
-				p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + h.nom + " dort."), true);
+				p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + h.nom + (h.soins > 0 ? " se remet : encore " + Infirmerie.minutes(cite, h) + " min environ." : " dort.")), true);
+			else if (Gardes.tendre((net.minecraft.entity.player.ServerPlayerEntity) p, cite, h, s))
+				dire("Merci, j'en prendrai soin !", 60);
 			else if (finRepas == 0 && h.faim < 85 && Habitants.mangeable(s)) {
 				ItemStack part = s.copy();
 				part.setCount(1);
@@ -796,6 +869,9 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 			} else if ((h.aventure != null || metier() == Metier.TAVERNIER) && Aventures.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite, h.aventure != null && h.aventure.jours == 0 ? 2 : 0)) {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire(h.aventure == null ? "Il y a du monde, ce soir." : h.aventure.jours > 0 ? "Tu cherches quelqu'un pour ta guilde ?" : "Une mission pour nous ?", 60);
+			} else if (metier() == Metier.GARDE && s.isEmpty() && !cite.registre.guerre() && Gardes.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite, h.id)) {
+				getLookController().setLookPositionWithEntity(p, 30, 30);
+				dire("Rien à signaler !", 60);
 			} else if (metier() == Metier.CARAVANIER && Caravane.ouvrir((net.minecraft.entity.player.ServerPlayerEntity) p, cite)) {
 				getLookController().setLookPositionWithEntity(p, 30, 30);
 				dire("Qu'est-ce qu'on vend ?", 60);
@@ -886,6 +962,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	public boolean attackEntityFrom(DamageSource source, float n) {
 		if (source.getTrueSource() instanceof PlayerEntity && !((PlayerEntity) source.getTrueSource()).isCreative())
 			return false; // un coup parti trop vite ne doit pas tuer un habitant
+		if (h != null && h.soins > 0 && source != DamageSource.OUT_OF_WORLD)
+			return false; // on ne frappe pas quelqu'un a terre
 		if (source == DamageSource.IN_WALL && !world.isRemote && cite != null) { // pris dans un bloc : il se degage, il n'etouffe jamais
 			if (!sauterPres(getPosition(), 5))
 				setPositionAndUpdate(cite.pos.getX() + 0.5, cite.pos.getY() + 1, cite.pos.getZ() + 0.5);
@@ -896,6 +974,8 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 
 	@Override
 	public void onDeath(DamageSource source) {
+		if (!world.isRemote && h != null && Infirmerie.assommer((ServerWorld) world, cite, this, h, source))
+			return;
 		String cause = getCombatTracker().getDeathMessage().getString();
 		super.onDeath(source);
 		if (!world.isRemote && h != null)

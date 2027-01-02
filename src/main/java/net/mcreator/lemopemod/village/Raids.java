@@ -185,7 +185,7 @@ public final class Raids {
 	/** Un defenseur va au combat, les autres se cachent. */
 	static boolean defend(Territoires.Cite c, Habitant h, long heure) {
 		Chantier ch = Metiers.poste(c, h);
-		return ch != null && (ch.bat == Batiment.GARDE || ch.bat == Batiment.FUMOIR || h.aventure != null && h.aventure.mission == 0 && h.aventure.repos <= heure);
+		return h.soins <= 0 && ch != null && (ch.bat == Batiment.GARDE || ch.bat == Batiment.INFIRMERIE || ch.bat == Batiment.FUMOIR || h.aventure != null && h.aventure.mission == 0 && h.aventure.repos <= heure);
 	}
 
 	private static int defenseurs(Territoires.Cite c, long heure) {
@@ -768,6 +768,8 @@ public final class Raids {
 		else
 			perdus++;
 		c.registre.eco.tresor += prime;
+		if (gagne)
+			Gardes.victoire(w, c, force);
 		for (Habitant h : c.habitants)
 			h.humeur(gagne ? 8 : -8);
 		dire(w, c, (gagne ? TextFormatting.GREEN + "⚔ Ta cité a tenu bon ! " : TextFormatting.RED + "⚔ Ta cité a été pillée. ") + TextFormatting.WHITE + tombes + " gobelins tombés, " + enfuis + " enfuis."
@@ -778,7 +780,7 @@ public final class Raids {
 
 	// ---------------------------------------------------------------- les gobelins des raids
 
-	private static boolean faux(Entity e) {
+	static boolean faux(Entity e) {
 		return e != null && e.getPersistentData().getBoolean(FAUX);
 	}
 

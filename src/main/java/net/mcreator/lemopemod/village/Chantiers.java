@@ -110,6 +110,9 @@ public final class Chantiers {
 			case VillageReseau.FILATURE :
 				Filature.demande(p, w, c, t);
 				return;
+			case VillageReseau.GARDES :
+				Gardes.demande(p, w, c, t);
+				return;
 			case VillageReseau.FUMOIR :
 				Fumoir.demande(p, w, c, t);
 				return;

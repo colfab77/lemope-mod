@@ -374,6 +374,8 @@ public class VueScreen extends Screen {
 				return "Passer commande au Rat";
 			case FILATURE :
 				return "Commander un tissage";
+			case GARDE :
+				return "Équiper les gardes";
 			case FUMOIR :
 				return "Choisir la viande";
 			case LABORATOIRE :
@@ -401,6 +403,9 @@ public class VueScreen extends Screen {
 				break;
 			case FILATURE :
 				FilatureScreen.demander("ouvrir", 0);
+				break;
+			case GARDE :
+				GardesScreen.ouvrir(0);
 				break;
 			case FUMOIR :
 				FumoirScreen.demander("ouvrir", 0);

@@ -55,11 +55,13 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 	private Matrix4f main;
 	private Matrix3f mainNormale;
 	private boolean tient;
+	private final ArmureHabitant armure = new ArmureHabitant();
 
 	@Override
 	public void renderRecursively(GeoBone os, MatrixStack ms, IVertexBuilder b, int lumiere, int overlay, float r, float v, float bl, float a) {
 		if (tient && os.getName().equals("arme"))
 			return; // son outil de tous les jours laisse la place a ce qu'il a en main
+		armure.noter(os, ms);
 		if (os.getName().equals("main_r")) {
 			ms.push();
 			ms.translate(-os.getPositionX() / 16, os.getPositionY() / 16, os.getPositionZ() / 16);
@@ -128,8 +130,10 @@ public class HabitantRendu extends GeoEntityRenderer<HabitantEntity> implements 
 	@Override
 	public void render(HabitantEntity e, float yaw, float pt, MatrixStack ms, IRenderTypeBuffer buf, int lumiere) {
 		main = null;
+		armure.preparer(e);
 		tient = !e.getHeldItemMainhand().isEmpty();
 		super.render(e, yaw, pt, ms, buf, lumiere);
+		armure.dessiner(e, ms, buf, lumiere);
 		objet(e, ms, buf, lumiere);
 		String t = e.bulle();
 		Minecraft mc = Minecraft.getInstance();
