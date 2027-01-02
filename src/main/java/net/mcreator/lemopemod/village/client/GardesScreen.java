@@ -217,7 +217,7 @@ public class GardesScreen extends Screen {
 			Decor.plaque(ms, x + 9, yy, 98, RANG - 2, i == k ? Theme.OR : T.slotEdge, T.slotBg, i == k || dans(mx, my, x + 9, yy, 98, RANG - 2) ? LemopeUI.mix(T.slotBg, T.accent, 0.35F) : T.slotBg);
 			font.drawString(ms, LemopeUI.couper(font, h.nom, 62), x + 13, yy + 3, h.soins > 0 ? 0xFFFF9070 : T.text);
 			LemopeUI.small(ms, font, "Niv. " + h.garde.niveau, x + 79, yy + 4, Theme.OR_CLAIR);
-			LemopeUI.bar(ms, x + 13, yy + 13, 90, 4, h.vie / h.garde.vie(), 0xFFFF9A8A, 0xFFD0453A, 0xFF8A2A24, 0xFF15100F);
+			LemopeUI.bar(ms, x + 13, yy + 13, 90, 4, h.vie / infos(i).getInt("vieMax"), 0xFFFF9A8A, 0xFFD0453A, 0xFF8A2A24, 0xFF15100F);
 		}
 		Habitant h = gardes.get(k);
 		Garde g = h.garde;
@@ -236,7 +236,7 @@ public class GardesScreen extends Screen {
 				bulle = getTooltipFromItem(s);
 		}
 		Decor.jauge(ms, font, x + 112, y + 120, 108, g.niveau >= Garde.NIVEAU_MAX ? 1 : (double) g.xp / g.seuil(), 0xFF5FA8D8, "Niveau " + g.niveau + (g.niveau >= Garde.NIVEAU_MAX ? " (max)" : "  " + g.xp + "/" + g.seuil()));
-		Decor.jauge(ms, font, x + 223, y + 120, 107, h.vie / g.vie(), 0xFFD0453A, "Vie " + Math.round(h.vie) + "/" + g.vie());
+		Decor.jauge(ms, font, x + 223, y + 120, 107, h.vie / infos(k).getInt("vieMax"), 0xFFD0453A, "Vie " + Math.round(h.vie) + "/" + infos(k).getInt("vieMax"));
 		LemopeUI.small(ms, font, "Frappe " + un(g.degats(tour)) + "   Armure " + g.armure(tour) + "   Raids repoussés " + g.victoires + (g.niveau >= Garde.BALAYAGE ? "   Coup circulaire" : "   Coup circulaire au niveau " + Garde.BALAYAGE), x + 113, y + 134, T.text);
 		LemopeUI.small(ms, font, LemopeUI.couper(font, infos(k).getString("etat") + (d.getBoolean("infirmerie") ? "" : "  ·  Sans infirmerie, il peut mourir."), 290), x + 113, y + 143, d.getBoolean("infirmerie") ? T.muted : 0xFFFFA050);
 		LemopeUI.small(ms, font, choix.isEmpty() ? Garde.NOMS[place] + " : rien à donner. Mets-en dans ton sac, la tour ou l'entrepôt."

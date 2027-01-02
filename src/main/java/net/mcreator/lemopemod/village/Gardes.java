@@ -257,6 +257,7 @@ public final class Gardes {
 			Entity e = w.getEntityByUuid(h.corps);
 			CompoundNBT x = h.ecrire();
 			x.putInt("tour", tour.niveauUtile());
+			x.putInt("vieMax", e instanceof LivingEntity ? Math.round(((LivingEntity) e).getMaxHealth()) : h.garde.vie()); // les armures du mod ajoutent des coeurs
 			x.putInt("entite", e == null ? -1 : e.getEntityId());
 			x.putString("etat", h.soins > 0 ? "À l'infirmerie, encore " + Infirmerie.minutes(c, h) + " min" : h.activite == Habitant.Activite.TRAVAILLE && !h.fait.isEmpty() ? h.fait : h.activite.titre);
 			l.add(x);
