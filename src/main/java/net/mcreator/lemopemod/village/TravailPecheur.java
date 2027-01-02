@@ -32,14 +32,16 @@ class TravailPecheur extends Travail {
 
 	@Override
 	int charge() {
-		return 8 * niveau();
+		return 12 * niveau();
 	}
 
 	@Override
 	void pas() {
 		outil(Items.FISHING_ROD);
 		if (places.isEmpty())
-			chercherPlaces();
+			chercherPlaces(true);
+		if (places.isEmpty())
+			chercherPlaces(false); // une mare peu profonde vaut mieux que rien
 		if (places.isEmpty()) {
 			souci("Il n'y a pas d'eau au bout du ponton : je ne peux pas pêcher.");
 			return;
@@ -61,7 +63,7 @@ class TravailPecheur extends Travail {
 			lance = true;
 			w.playSound(null, e.getPosition(), SoundEvents.ENTITY_FISHING_BOBBER_THROW, SoundCategory.NEUTRAL, 0.6F, 0.6F);
 			w.spawnParticle(ParticleTypes.FISHING, ici[1].getX() + 0.5, ici[1].getY() + 1, ici[1].getZ() + 0.5, 10, 0.2, 0, 0.2, 0.05);
-			attendre((niveau() >= 2 ? 320 - 30 * niveau() : 360) + r.nextInt(240));
+			attendre(200 - 20 * niveau() + r.nextInt(140));
 			return;
 		}
 		lance = false;
@@ -80,7 +82,7 @@ class TravailPecheur extends Travail {
 		ici = null;
 	}
 
-	private void chercherPlaces() {
+	private void chercherPlaces(boolean profond) {
 		for (int x = ch.coin.getX(); x < ch.coin.getX() + ch.largeur(); x++)
 			for (int z = ch.coin.getZ(); z < ch.coin.getZ() + ch.profondeur(); z++) {
 				BlockPos p = new BlockPos(x, ch.coin.getY() + 1, z);
@@ -91,7 +93,7 @@ class TravailPecheur extends Travail {
 					BlockPos q = p.add(dx, -1, dz);
 					while (q.getY() > ch.coin.getY() - 6 && w.isAirBlock(q))
 						q = q.down();
-					if (w.getFluidState(q).getFluid() == Fluids.WATER && w.getFluidState(q.down()).getFluid() == Fluids.WATER && w.isAirBlock(q.up())) {
+					if (w.getFluidState(q).getFluid() == Fluids.WATER && (!profond || w.getFluidState(q.down()).getFluid() == Fluids.WATER) && w.isAirBlock(q.up())) {
 						places.add(new BlockPos[]{p, q});
 						break;
 					}

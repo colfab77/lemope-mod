@@ -30,6 +30,8 @@ public class Chantier {
 	/** Son niveau, et vrai pendant le chantier qui l'y amene (il reste utilisable comme au niveau d'avant). */
 	public int niveau = 1;
 	public boolean agrandit;
+	/** « Reparer » : on remet le plan, et ce qui n'en fait pas partie est mis de cote. */
+	boolean repare;
 	/** Ce que le joueur avait range dans les coffres demontes : remis dans les nouveaux a la fin. */
 	final List<ItemStack> garde = new ArrayList<>();
 	/** Le bloc de surface du terrain (herbe, sable, neige...). */
@@ -229,8 +231,10 @@ public class Chantier {
 			t.putInt("mine", mine);
 		t.putInt("niveau", niveau);
 		t.putBoolean("agrandit", agrandit);
+		if (repare)
+			t.putBoolean("repare", true);
 		t.putString("surface", surface);
-		t.putBoolean("litsPoses", litsPoses);
+		t.putBoolean("litsPoses2", litsPoses);
 		if (pancarte != null)
 			t.putLong("pancarte", pancarte.toLong());
 		t.putBoolean("sansPancarte", sansPancarte);
@@ -257,6 +261,7 @@ public class Chantier {
 		c.mine = Math.max(0, t.getInt("mine"));
 		c.niveau = Math.max(1, Math.min(b.niveaux(), t.getInt("niveau")));
 		c.agrandit = t.getBoolean("agrandit") && c.niveau > 1 && !c.fini;
+		c.repare = t.getBoolean("repare") && !c.fini && !c.agrandit;
 		ListNBT l = t.getList("garde", 10);
 		for (int i = 0; i < l.size(); i++) {
 			ItemStack s = ItemStack.read(l.getCompound(i));
@@ -273,7 +278,7 @@ public class Chantier {
 			if (p != null)
 				c.adopter(p);
 		}
-		c.litsPoses = t.getBoolean("litsPoses");
+		c.litsPoses = t.getBoolean("litsPoses2"); // « litsPoses » : avant que ceux de la mairie ne montent a l'etage
 		c.pancarte = t.contains("pancarte") ? BlockPos.fromLong(t.getLong("pancarte")) : null;
 		c.sansPancarte = t.getBoolean("sansPancarte");
 		if (t.contains("surface"))

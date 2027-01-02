@@ -20,7 +20,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
 import net.minecraft.entity.player.ServerPlayerEntity;
 
-import net.mcreator.lemopemod.utilitaires.Voisins;
+import net.mcreator.lemopemod.stockage.CoffreBlock;
+import net.mcreator.lemopemod.stockage.Coffre;
 import net.mcreator.lemopemod.guilde.Territoires;
 
 import java.util.function.Predicate;
@@ -274,14 +275,15 @@ public final class Metiers {
 
 	// ---------------------------------------------------------------- les coffres
 
-	private static BlockPos centre(Chantier ch) {
-		return ch.coin.add(ch.largeur() / 2, 3, ch.profondeur() / 2);
+	/** Le garde-manger ne garde que de la nourriture. */
+	private static boolean gardeManger(TileEntity t) {
+		return t instanceof CoffreBlock.TE && ((CoffreBlock.TE) t).coffre == Coffre.GARDE_MANGER;
 	}
 
 	/** Les inventaires d'un batiment (pour l'entrepot : aussi les tiroirs). */
 	static List<IItemHandler> stocks(ServerWorld w, Chantier ch) {
 		if (ch.bat == Batiment.ENTREPOT)
-			return Voisins.inventaires(Voisins.autour(w, centre(ch)));
+			return Entrepot.stocks(w, ch);
 		List<IItemHandler> l = new ArrayList<>();
 		for (TileEntity t : Habitants.coffres(w, ch))
 			l.add(Habitants.cases(t));
@@ -303,9 +305,9 @@ public final class Metiers {
 	/** Range une pile dans ce batiment ; rend ce qui n'a pas trouve de place. */
 	static ItemStack ranger(ServerWorld w, Chantier ch, ItemStack s) {
 		if (ch.bat == Batiment.ENTREPOT)
-			s = Voisins.ranger(Voisins.autour(w, centre(ch)), s);
+			return Entrepot.ranger(w, ch, s);
 		for (TileEntity t : Habitants.coffres(w, ch))
-			if (!s.isEmpty()) {
+			if (!s.isEmpty() && (s.isFood() || !gardeManger(t))) {
 				int n = s.getCount();
 				s = ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s, false);
 				if (s.getCount() != n)
@@ -316,8 +318,10 @@ public final class Metiers {
 
 	/** Reste-t-il de la place pour cet objet ? */
 	static boolean place(ServerWorld w, Chantier ch, ItemStack s) {
+		if (ch.bat == Batiment.ENTREPOT)
+			return Entrepot.place(w, ch, s);
 		for (TileEntity t : Habitants.coffres(w, ch))
-			if (ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s.copy(), true).getCount() < s.getCount())
+			if ((s.isFood() || !gardeManger(t)) && ItemHandlerHelper.insertItemStacked(Habitants.cases(t), s.copy(), true).getCount() < s.getCount())
 				return true;
 		return false;
 	}

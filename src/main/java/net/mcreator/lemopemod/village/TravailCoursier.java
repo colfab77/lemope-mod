@@ -71,7 +71,8 @@ class TravailCoursier extends Travail {
 		}
 		if (boite == null) {
 			if (e.ticksExisted < prochain || !choisir(stock)) {
-				attendreIci();
+				if (!relever())
+					attendreIci();
 				return;
 			}
 		}
@@ -175,6 +176,23 @@ class TravailCoursier extends Travail {
 		else
 			souci("L'entrepôt est plein !");
 		agir(12);
+	}
+
+	/** Ce qu'on a depose dans les coffres du relais part aussi a l'entrepot. Vrai s'il s'en occupe. */
+	private boolean relever() {
+		if (!Metiers.contient(w, ch, s -> true))
+			return false;
+		fait("Ramasse les dépôts du relais");
+		BlockPos p = Metiers.coffre(w, ch, e.getPosition());
+		if (p == null || !aller(p, 2.8, COURSE))
+			return p != null;
+		regarder(p);
+		for (ItemStack s : Metiers.prendre(w, ch, x -> true, 128 * niveau()))
+			ajouter(s);
+		retour = !h.sac.isEmpty();
+		w.playSound(null, p, SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.BLOCKS, 0.4F, 1.3F);
+		agir(12);
+		return true;
 	}
 
 	/** Entre deux courses, il attend devant son guichet. */
