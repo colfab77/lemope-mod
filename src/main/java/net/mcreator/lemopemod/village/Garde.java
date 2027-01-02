@@ -105,6 +105,11 @@ public class Garde {
 		return n;
 	}
 
+	/** Combien de gardes debutants il vaut, avec son niveau et sa tenue. */
+	float valeur(int tour) {
+		return Math.max(1, (float) Math.sqrt(degats(tour) * vie() * (1 + 0.04F * Math.min(25, armure(tour))) / (6 * 50 * 1.28F)));
+	}
+
 	/** Ce que vaut cet objet a cette place, enchantements compris. */
 	public static float note(ItemStack s, int place) {
 		if (s.isEmpty())

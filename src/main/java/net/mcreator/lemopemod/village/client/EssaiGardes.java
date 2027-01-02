@@ -137,7 +137,7 @@ public final class EssaiGardes {
 			for (int i = 0; i < 4; i++) {
 				int q = k < 6 ? k / 2 * 4 + i : i * 3;
 				int lacet = k < 6 && k % 2 == 1 ? 235 : 190;
-				l[i] = q >= qui.length ? "say" : mannequin(qui[q], 303.3 - i * 1.9, 4.6, lacet, k < 6 ? tenues[0] : tenues[1 + (k - 6) * 2 + i % 2], k == 7 ? "minecraft:bow" : "minecraft:iron_sword");
+				l[i] = q >= qui.length ? "say" : mannequin(qui[q], 3.35 - i * 1.9, 4.6, lacet, k < 6 ? tenues[0] : tenues[1 + (k - 6) * 2 + i % 2], k == 7 ? "minecraft:bow" : "minecraft:iron_sword");
 			}
 			cmds(40 + k * 40, "kill @e[type=lemopemodv2:habitant]");
 			cmds(44 + k * 40, l);
@@ -148,10 +148,10 @@ public final class EssaiGardes {
 
 	private static void preparer() {
 		cmds(5, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule doWeatherCycle false", "time set 5000", "difficulty normal",
-				"weather clear", "gamemode creative @a", "tp @a 300.5 101 0.5 0 5");
-		cmds(15, "fill 285 99 -10 315 99 30 minecraft:grass_block", "tp @a 300.5 100 0.5 0 5");
+				"weather clear", "gamemode creative @a", "tp @a 0.5 110 0.5 0 5");
+		cmds(15, "fill -15 99 -10 15 99 30 minecraft:grass_block", "tp @a 0.5 100 0.5 0 5");
 		galerie();
-		cmds(410, "tp @a 4 60 14 180 10");
+		cmds(410, "fill -15 99 -10 15 99 30 minecraft:air", "tp @a 4 60 14 180 10");
 		for (int x = -80; x < 80; x += 32)
 			for (int z = -80; z < 80; z += 32)
 				cmds(420 + (x + 80) / 16, "fill " + x + " 56 " + z + " " + (x + 31) + " 58 " + (z + 31) + " minecraft:dirt", "fill " + x + " 59 " + z + " " + (x + 31) + " 59 " + (z + 31) + " minecraft:grass_block",
@@ -175,7 +175,7 @@ public final class EssaiGardes {
 			for (Chantier ch : c.chantiers)
 				if (ch.bat == Batiment.GARDE) {
 					CompoundNBT n = new CompoundNBT();
-					n.putInt("n", ch.id);
+					n.putInt("id", ch.id);
 					VillageReseau.demander(VillageReseau.AMELIORER, n);
 				}
 		});
@@ -209,35 +209,36 @@ public final class EssaiGardes {
 		a(1086, () -> ecran(s -> s.closeScreen()));
 		cite(1087, (w, c) -> {
 			String nom = c.habitants.get(0).nom;
-			Minecraft.getInstance().execute(() -> menu(1094, m -> m.appuyer(nom)));
+			Minecraft.getInstance().execute(() -> menu(1105, m -> m.appuyer(nom)));
 		});
-		photo(1097, "g09_fiche");
-		a(1099, () -> Minecraft.getInstance().displayGuiScreen(null));
-		suivreGarde(1100, 0);
-		photo(1106, "g13_garde");
+		menu(1100, m -> m.voir(RoyaumeScreen.Page.HABITANTS));
+		photo(1110, "g09_fiche");
+		a(1112, () -> Minecraft.getInstance().displayGuiScreen(null));
+		suivreGarde(1115, 0);
+		photo(1121, "g13_garde");
 		// premiere attaque : gardes debutants, sans rien de donne
-		attaque(1110, "raid A, gardes debutants");
+		attaque(1130, "raid A, gardes debutants");
 		// les memes, mieux equipes et aguerris
-		cmds(3500, "time set 5000");
-		cite(3505, (w, c) -> {
+		cmds(4600, "time set 5000", "kill @e[type=!minecraft:player,type=!lemopemodv2:habitant]");
+		cite(4605, (w, c) -> {
 			for (Habitant h : c.habitants)
 				if (h.soins > 0) {
 					net.minecraft.entity.Entity e = w.getEntityByUuid(h.corps);
 					if (e != null)
-						EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f facing %.1f %.1f %.1f", e.getPosX() + 2.5, e.getPosY() + 2, e.getPosZ() + 0.5, e.getPosX(), e.getPosY(), e.getPosZ()));
+						EssaiVisuel.cmd(Minecraft.getInstance().getIntegratedServer(), String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f facing %.1f %.1f %.1f", 8.5, 61.2, 26.5, e.getPosX(), e.getPosY(), e.getPosZ()));
 				}
 		});
-		photo(3520, "g30_lit");
-		cmds(3525, "tp @a 8 62 24 0 20");
-		photo(3545, "g31_infirmerie");
-		etat(3550, "apres le raid A");
-		cite(3555, (w, c) -> {
+		photo(4620, "g30_lit");
+		cmds(4625, "tp @a 8 62 24 0 20");
+		photo(4645, "g31_infirmerie");
+		etat(4650, "apres le raid A");
+		cite(4655, (w, c) -> {
 			for (Habitant h : c.habitants)
 				if (h.soins > 30)
 					h.soins = 30;
 		});
-		etat(4260, "remis sur pied");
-		cite(4265, (w, c) -> {
+		etat(5360, "remis sur pied");
+		cite(5365, (w, c) -> {
 			Item[] fer = {Items.IRON_SWORD, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS};
 			for (Habitant h : c.habitants)
 				if (h.garde != null) {
@@ -249,7 +250,7 @@ public final class EssaiGardes {
 						((net.minecraft.entity.LivingEntity) e).heal(100);
 				}
 		});
-		attaque(4280, "raid B, niveau 8 en fer");
+		attaque(5380, "raid B, niveau 8 en fer");
 	}
 
 	private static void attaque(int t, String nom) {
@@ -265,9 +266,9 @@ public final class EssaiGardes {
 		cmds(t + 5, "time set 11200");
 		etat(t + 80, nom);
 		cmds(t + 90, "time set 12700");
-		for (int i = 0; i < 11; i++) {
+		for (int i = 0; i < 16; i++) {
 			suivre(t + 190 + i * 200);
-			if (i % 2 == 0)
+			if (i % 3 == 0)
 				photo(t + 200 + i * 200, "g" + (t < 2000 ? 2 : 4) + i + "_raid");
 			etat(t + 202 + i * 200, "raid");
 		}
@@ -322,7 +323,7 @@ public final class EssaiGardes {
 		Runnable r = PLAN.get(tic);
 		if (r != null)
 			r.run();
-		if (tic == 6700) {
+		if (tic == 8900) {
 			EssaiVisuel.log("FIN");
 			mc.shutdown();
 		}

@@ -79,6 +79,7 @@ public final class Infirmerie {
 		w.playSound(null, e.getPosition(), SoundEvents.ENTITY_PLAYER_ATTACK_KNOCKBACK, SoundCategory.NEUTRAL, 1, 0.7F);
 		w.spawnParticle(ParticleTypes.POOF, e.getPosX(), e.getPosY() + 0.8, e.getPosZ(), 20, 0.4, 0.5, 0.4, 0.02);
 		h.soins = DUREE;
+		h.fait = "";
 		h.remede = false;
 		h.litSoin = -1;
 		h.litSoin = libre(w, c, ch);

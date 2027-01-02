@@ -87,6 +87,9 @@ public final class Gardes {
 
 	/** Chaque seconde : celui qui n'est plus garde rend ses affaires. */
 	static void seconde(ServerWorld w, Territoires.Cite c) {
+		for (Habitant h : c.habitants) // meme endormi, il a la vie de son niveau
+			if (h.garde != null && tour(c, h) != null && w.getEntityByUuid(h.corps) instanceof HabitantEntity)
+				((HabitantEntity) w.getEntityByUuid(h.corps)).getAttribute(net.minecraft.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(h.garde.vie());
 		for (Habitant h : c.habitants)
 			if (h.garde != null && tour(c, h) == null)
 				for (int i = 0; i < h.garde.tenue.length; i++)

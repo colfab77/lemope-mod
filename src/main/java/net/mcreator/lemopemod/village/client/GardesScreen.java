@@ -16,6 +16,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.village.VillageReseau;
+import net.mcreator.lemopemod.village.HabitantEntity;
 import net.mcreator.lemopemod.village.Habitant;
 import net.mcreator.lemopemod.village.Garde;
 import net.mcreator.lemopemod.ui.client.Theme;
@@ -223,7 +224,7 @@ public class GardesScreen extends Screen {
 		Garde g = h.garde;
 		int tour = infos(k).getInt("tour");
 		Entity e = minecraft.world.getEntityByID(infos(k).getInt("entite"));
-		Decor.portrait(ms, e instanceof LivingEntity ? (LivingEntity) e : null, x + 112, y + 17, 90, 100, 1, T, mx, my);
+		Decor.portrait(ms, e instanceof LivingEntity ? (LivingEntity) e : null, x + 112, y + 17, 90, 100, e instanceof HabitantEntity ? 0.95F * e.getHeight() / ((HabitantEntity) e).apparence().corps.haut : 1, T, mx, my);
 		for (int i = 0; i < Garde.PLACES.length; i++) {
 			int yy = y + 17 + i * 20;
 			ItemStack s = g.porte(i, tour);
@@ -231,13 +232,13 @@ public class GardesScreen extends Screen {
 			LemopeUI.slot(ms, x + 206, yy, T, i == place);
 			itemRenderer.renderItemAndEffectIntoGUI(s, x + 207, yy + 1);
 			LemopeUI.small(ms, font, LemopeUI.couper(font, s.getDisplayName().getString(), 138), x + 228, yy + 2, donne ? T.text : T.muted);
-			LemopeUI.small(ms, font, (i == 0 ? "+" + un(Garde.note(s, i)) + " dégâts" : "+" + un(Garde.note(s, i)) + " protection") + (donne ? "" : " · prêté par la tour"), x + 228, yy + 11, donne ? Theme.OR_CLAIR : T.muted);
+			LemopeUI.small(ms, font, (i == 0 ? "+" + un(Garde.note(s, i)) + " dégâts" : "+" + un(Garde.note(s, i)) + " protection") + (donne ? "" : " · prêté"), x + 228, yy + 11, donne ? Theme.OR_CLAIR : T.muted);
 			if (dans(mx, my, x + 206, yy, 18, 18))
 				bulle = getTooltipFromItem(s);
 		}
 		Decor.jauge(ms, font, x + 112, y + 120, 108, g.niveau >= Garde.NIVEAU_MAX ? 1 : (double) g.xp / g.seuil(), 0xFF5FA8D8, "Niveau " + g.niveau + (g.niveau >= Garde.NIVEAU_MAX ? " (max)" : "  " + g.xp + "/" + g.seuil()));
 		Decor.jauge(ms, font, x + 223, y + 120, 107, h.vie / infos(k).getInt("vieMax"), 0xFFD0453A, "Vie " + Math.round(h.vie) + "/" + infos(k).getInt("vieMax"));
-		LemopeUI.small(ms, font, "Frappe " + un(g.degats(tour)) + "   Armure " + g.armure(tour) + "   Raids repoussés " + g.victoires + (g.niveau >= Garde.BALAYAGE ? "   Coup circulaire" : "   Coup circulaire au niveau " + Garde.BALAYAGE), x + 113, y + 134, T.text);
+		LemopeUI.small(ms, font, "Frappe " + un(g.degats(tour)) + "   Armure " + g.armure(tour) + "   Victoires " + g.victoires + (g.niveau >= Garde.BALAYAGE ? "   Coup large" : "   Coup large : niv. " + Garde.BALAYAGE), x + 113, y + 134, T.text);
 		LemopeUI.small(ms, font, LemopeUI.couper(font, infos(k).getString("etat") + (d.getBoolean("infirmerie") ? "" : "  ·  Sans infirmerie, il peut mourir."), 290), x + 113, y + 143, d.getBoolean("infirmerie") ? T.muted : 0xFFFFA050);
 		LemopeUI.small(ms, font, choix.isEmpty() ? Garde.NOMS[place] + " : rien à donner. Mets-en dans ton sac, la tour ou l'entrepôt."
 				: Garde.NOMS[place] + " : clique pour donner (ton sac, la tour, l'entrepôt)" + (choix.size() > COLONNES * LIGNES ? "  ·  molette : suite" : ""), x + 18, y + GRILLE - 9, Theme.OR_CLAIR);

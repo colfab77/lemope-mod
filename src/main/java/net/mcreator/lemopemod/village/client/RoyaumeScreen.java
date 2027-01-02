@@ -1384,7 +1384,7 @@ public class RoyaumeScreen extends Screen {
 			barre(ms, gx + 7, fy + 8 + i * 20, lw - 14, 8, v[i] / (double) haut, c[i]);
 		}
 		fy += 42;
-		petit(ms, def >= besoin ? "De quoi tenir." : "Il en faudrait " + besoin + " : embauche des gardes.", gx + 7, fy, lw - 14, def >= besoin ? VERT : ORANGE);
+		petit(ms, def >= besoin ? "De quoi tenir." : "Il en faudrait " + besoin + " : embauche ou équipe des gardes.", gx + 7, fy, lw - 14, def >= besoin ? VERT : ORANGE);
 		petit(ms, portes == 0 ? "Pas de mur autour de la cité." : portes + (portes > 1 ? " portes se ferment" : " porte se ferme") + " pendant l'attaque.", gx + 7, fy + 10, lw - 14, portes == 0 ? ORANGE : VERT);
 		petit(ms, "Repoussées : " + r.getInt("gagnes") + "   Subies : " + r.getInt("perdus"), gx + 7, fy + 20, lw - 14, T.muted);
 		if (fy + 48 < gy + ch() - 20)
