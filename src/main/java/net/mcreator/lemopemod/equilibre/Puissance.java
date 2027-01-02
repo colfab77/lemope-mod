@@ -231,7 +231,8 @@ public final class Puissance {
 				return Etape.NEIGE.rang() + 0.5;
 			if (n.startsWith("armureroidessquelette") || n.startsWith("armureguerriernecomancien"))
 				return Etape.VALSE.rang() + 0.5;
-			if (n.startsWith("armuresquelette_") || n.startsWith("robenecromancien") || n.startsWith("tetedragon") || n.startsWith("armure_maudit"))
+			if (n.startsWith("armuresquelette_") || n.startsWith("robenecromancien") || n.startsWith("tetedragon") || n.startsWith("armure_maudit")
+					|| n.startsWith("armure_briseur") || n.startsWith("armure_porte_serment") || n.startsWith("armure_faucheur"))
 				return Etape.VALSE.rang();
 			if (n.startsWith("armurepapillon") || n.startsWith("samourai_tortue") || n.startsWith("voyageur_tortue")) // faites pour leur pouvoir, pas pour se battre
 				return Etape.TORTUES.rang();
