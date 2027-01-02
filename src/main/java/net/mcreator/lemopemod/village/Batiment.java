@@ -30,6 +30,7 @@ public enum Batiment {
 	FILATURE("filature", "Filature", 13, 13, 0, 2, 1, "Une Arachne tisse laine, tapis, bannières et tentures. Ses filets tombent sur les pillards qui touchent aux murs."),
 	TAVERNE("taverne", "Taverne", 15, 13, 0, 2, 1, "On y dîne le soir, et des voyageurs s'y arrêtent. Certains cherchent une guilde."),
 	GUILDE("guilde", "Maison de guilde", 17, 17, 0, 3, 1, "Trois aventuriers y logent. Forme une équipe et envoie-la en mission."),
+	INFIRMERIE("infirmerie", "Infirmerie", 13, 13, 0, 2, 1, "Tant qu'elle est là, un habitant qui tombe au combat est seulement assommé : il se remet dans un de ses quatre lits."),
 	/** Une construction copiee par le joueur : sa taille et son nom viennent du plan (voir PlanJoueur). */
 	PERSO("perso", "Ma construction", 1, 1, 0, 1, 0, "Ta propre construction, refaite par le builder.");
 
@@ -38,7 +39,7 @@ public enum Batiment {
 
 	/** Le plus haut niveau dessine pour ce batiment-la. */
 	public int niveaux() {
-		return this == PERSO ? 1 : this == TOUR_LANTERNE || this == COMPTOIR || this == ATELIER || this == RELAIS || this == BIBLIOTHEQUE || this == LABORATOIRE || this == FUMOIR || this == FILATURE ? 2 : NIVEAUX;
+		return this == PERSO ? 1 : this == TOUR_LANTERNE || this == COMPTOIR || this == ATELIER || this == RELAIS || this == BIBLIOTHEQUE || this == LABORATOIRE || this == FUMOIR || this == FILATURE || this == INFIRMERIE ? 2 : NIVEAUX;
 	}
 
 	public final String id, titre, description;
@@ -94,7 +95,9 @@ public enum Batiment {
 			case PECHEUR :
 				return "Deux personnes à la pêche, et le poisson est fumé.";
 			case GARDE :
-				return "Deux gardes, qui frappent plus fort et voient plus loin.";
+				return "Deux gardes mieux équipés par la tour, qui frappent plus fort et voient plus loin.";
+			case INFIRMERIE :
+				return "Huit lits, et deux personnes pour soigner : on se remet trois fois plus vite que tout seul.";
 			case COMPTOIR :
 				return "Deux Fennecs : dix piles par voyage au lieu de quatre, et de meilleurs prix.";
 			case ATELIER :
@@ -134,7 +137,7 @@ public enum Batiment {
 			case ELEVEUR :
 				return gens + ", enclos de " + Zone.max(n) + ", troupeaux de " + Metier.troupeau(n) + ".";
 			case GARDE :
-				return Metier.places(n) + " gardes, qui frappent plus fort et voient à " + (10 + 10 * n) + " blocs.";
+				return Metier.places(n) + " gardes mieux équipés par la tour, qui frappent plus fort et voient à " + (10 + 10 * n) + " blocs.";
 			default :
 				return gens + ".";
 		}
@@ -173,6 +176,8 @@ public enum Batiment {
 				return Items.COD;
 			case GARDE :
 				return Items.IRON_SWORD;
+			case INFIRMERIE :
+				return Items.GLISTERING_MELON_SLICE;
 			case TOUR_LANTERNE :
 				return Items.LANTERN;
 			case COMPTOIR :

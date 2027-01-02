@@ -185,14 +185,19 @@ public final class Raids {
 	/** Un defenseur va au combat, les autres se cachent. */
 	static boolean defend(Territoires.Cite c, Habitant h, long heure) {
 		Chantier ch = Metiers.poste(c, h);
-		return ch != null && (ch.bat == Batiment.GARDE || ch.bat == Batiment.FUMOIR || h.aventure != null && h.aventure.mission == 0 && h.aventure.repos <= heure);
+		return h.soins <= 0 && ch != null && (ch.bat == Batiment.GARDE || ch.bat == Batiment.INFIRMERIE || ch.bat == Batiment.FUMOIR || h.aventure != null && h.aventure.mission == 0 && h.aventure.repos <= heure);
 	}
 
+	/** Ce que valent tous les defenseurs, en gardes debutants. */
 	private static int defenseurs(Territoires.Cite c, long heure) {
-		int n = 0;
-		for (Habitant h : c.habitants)
-			n += defend(c, h, heure) ? 1 : 0;
-		return n;
+		float n = 0;
+		for (Habitant h : c.habitants) {
+			Chantier ch = Metiers.poste(c, h);
+			if (!defend(c, h, heure) || ch.bat == Batiment.INFIRMERIE && h.aventure == null)
+				continue; // l'infirmier soigne, il ne se bat pas
+			n += h.garde == null || ch.bat != Batiment.GARDE ? 1 : h.garde.valeur(ch.niveauUtile());
+		}
+		return Math.round(n);
 	}
 
 	/** La taille des bandes : l'age, la population, et les victoires passees. */
@@ -768,6 +773,8 @@ public final class Raids {
 		else
 			perdus++;
 		c.registre.eco.tresor += prime;
+		if (gagne)
+			Gardes.victoire(w, c, force);
 		for (Habitant h : c.habitants)
 			h.humeur(gagne ? 8 : -8);
 		dire(w, c, (gagne ? TextFormatting.GREEN + "⚔ Ta cité a tenu bon ! " : TextFormatting.RED + "⚔ Ta cité a été pillée. ") + TextFormatting.WHITE + tombes + " gobelins tombés, " + enfuis + " enfuis."
@@ -778,7 +785,7 @@ public final class Raids {
 
 	// ---------------------------------------------------------------- les gobelins des raids
 
-	private static boolean faux(Entity e) {
+	static boolean faux(Entity e) {
 		return e != null && e.getPersistentData().getBoolean(FAUX);
 	}
 

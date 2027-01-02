@@ -3190,3 +3190,12 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
   la squelettique de 6 cœurs et 8 jaunes à 4 cœurs ; l'os de base de 6 cœurs jaunes à 2 cœurs.
 - Les armures des chevaliers comptent comme des armures de la Valse face aux boss. Les cœurs en plus ne se perdent plus à la reconnexion.
 - Papillon inchangée : vol illimité, peu de protection, 3 cœurs en moins. Tout se règle dans `equilibre/Armures.java`.
+
+## Gardes : infirmerie, niveaux et équipement (2 janvier 2027)
+- **Infirmerie** (nouveau bâtiment, âge du Village, deux niveaux : quatre puis huit lits) : un habitant, un garde ou un aventurier qui devrait mourir est
+  seulement assommé. Il se remet dans un lit en 15 minutes, plus vite avec un soigneur et des remèdes dans l'entrepôt (pomme dorée, miel, potion).
+- **Niveaux** : un garde gagne de l'expérience en combattant, en repoussant un raid et un peu chaque jour (niveau 20 au plus). Plus de vie, des coups plus
+  forts, et dès le niveau 10 un coup qui touche plusieurs ennemis.
+- **Équipement** : les gardes portent vraiment les armures et les armes, celles du mod comprises, et cela se voit sur eux. Clic droit sur un garde : sa fenêtre.
+  La tour prête une tenue de base selon son niveau. Un arc ou une arbalète en fait un tireur.
+- **Combat** : les coups de plusieurs défenseurs sur le même ennemi comptent tous (avant, la plupart étaient perdus).

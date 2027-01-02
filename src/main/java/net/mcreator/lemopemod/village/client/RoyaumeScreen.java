@@ -473,6 +473,16 @@ public class RoyaumeScreen extends Screen {
 		VueScreen.ouvrir(b);
 	}
 
+	private boolean garde(CompoundNBT g) {
+		Chantier ch = g.getBoolean("aventure") ? null : bat(g.getInt("poste"));
+		return ch != null && ch.bat == Batiment.GARDE;
+	}
+
+	private void equiper(int id) {
+		RoyaumeHud.revenir();
+		GardesScreen.ouvrir(id);
+	}
+
 	private void demande(String op, int id, int n) {
 		liste = null;
 		VillageReseau.royaume(op, id, n);
@@ -1039,6 +1049,9 @@ public class RoyaumeScreen extends Screen {
 			else
 				choisirMetier(g);
 		});
+		boolean garde = garde(g);
+		if (garde)
+			bouton(ms, px + 6, by - 36, pw - 12, 15, "Équiper", Icone.BOUCLIER, Genre.OR, true, "Son niveau, son arme et son armure.", () -> equiper(id));
 		int m = (pw - 14) / 2;
 		bouton(ms, px + 6, by - 18, m, 15, "Montrer", Icone.BOUSSOLE, Genre.BLEU, true, "Il brille à travers les murs pendant 20 secondes.", () -> {
 			VillageReseau.royaume("montrer", id, 0);
@@ -1371,7 +1384,7 @@ public class RoyaumeScreen extends Screen {
 			barre(ms, gx + 7, fy + 8 + i * 20, lw - 14, 8, v[i] / (double) haut, c[i]);
 		}
 		fy += 42;
-		petit(ms, def >= besoin ? "De quoi tenir." : "Il en faudrait " + besoin + " : embauche des gardes.", gx + 7, fy, lw - 14, def >= besoin ? VERT : ORANGE);
+		petit(ms, def >= besoin ? "De quoi tenir." : "Il en faudrait " + besoin + " : embauche ou équipe des gardes.", gx + 7, fy, lw - 14, def >= besoin ? VERT : ORANGE);
 		petit(ms, portes == 0 ? "Pas de mur autour de la cité." : portes + (portes > 1 ? " portes se ferment" : " porte se ferme") + " pendant l'attaque.", gx + 7, fy + 10, lw - 14, portes == 0 ? ORANGE : VERT);
 		petit(ms, "Repoussées : " + r.getInt("gagnes") + "   Subies : " + r.getInt("perdus"), gx + 7, fy + 20, lw - 14, T.muted);
 		if (fy + 48 < gy + ch() - 20)
@@ -1394,13 +1407,16 @@ public class RoyaumeScreen extends Screen {
 			int py = gy + 18 + (i - debut) * 23;
 			LemopeUI.rect(ms, px + 5, py, rw - 11, 21, sous(px + 5, py, rw - 11, 21) ? 0xFF1F2D50 : LIGNE);
 			portrait(ms, g, px + 7, py + 1, 19, T.frame);
-			petit(ms, g.getString("nom"), px + 30, py + 3, rw - 40, 0xFFFFFFFF);
-			petit(ms, metier(g) + ", " + faire(g).toLowerCase(Locale.ROOT), px + 30, py + 12, rw - 40, T.muted);
+			int place = garde(g) ? rw - 92 : rw - 40;
+			petit(ms, g.getString("nom"), px + 30, py + 3, place, 0xFFFFFFFF);
+			petit(ms, metier(g) + ", " + faire(g).toLowerCase(Locale.ROOT), px + 30, py + 12, place, T.muted);
 			touche(px + 5, py, rw - 11, 21, g.getString("nom"), "", () -> {
 				vuGens = g.getInt("id");
 				filtreGens = 0;
 				aller(Page.HABITANTS);
 			});
+			if (garde(g))
+				bouton(ms, px + rw - 58, py + 3, 50, 15, "Équiper", null, Genre.OR, true, "Son niveau, son arme et son armure.", () -> equiper(g.getInt("id")));
 		}
 		if (l.isEmpty())
 			vide(ms, "Personne ! Il faut une tour de garde, ou des aventuriers à la guilde.", px, gy + 12, rw);
