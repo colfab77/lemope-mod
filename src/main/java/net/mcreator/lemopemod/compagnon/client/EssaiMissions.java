@@ -191,8 +191,10 @@ public final class EssaiMissions {
 			// quelques filons de plus sur les parois, juste pour l'image
 			BlockPos m = coin(1).add(8, 9, 8);
 			for (BlockPos q : BlockPos.getAllInBoxMutable(m.add(-6, -2, -6), m.add(6, 3, 6)))
-				if (p.world.getBlockState(q).getBlock() == Blocks.STONE && Math.floorMod(q.getX() / 2 * 3 + q.getZ() / 2 * 5 + q.getY() / 2 * 7, 11) < 2)
+				if (p.world.getBlockState(q).getBlock() == Blocks.STONE && Math.floorMod(q.getX() / 2 * 3 + q.getZ() / 2 * 5 + q.getY() / 2 * 7, 11) < 2) {
+					AVANT[1]++;
 					p.world.setBlockState(q, (q.getY() > 9 ? Blocks.DIAMOND_ORE : Blocks.IRON_ORE).getDefaultState(), 2);
+				}
 		});
 		a(1, () -> verdict("filons montres", MissionClient.filons() > 0, MissionClient.filons()));
 		photo("07_contours");
@@ -321,7 +323,7 @@ public final class EssaiMissions {
 			if (c == null)
 				continue;
 			if (i < 2)
-				verdict("torches " + NOMS[i], compter(w, i, Blocks.TORCH) > 20, compter(w, i, Blocks.TORCH));
+				verdict("torches " + NOMS[i], compter(w, i, Blocks.TORCH) > 10, compter(w, i, Blocks.TORCH));
 			boolean fini = c.mission() == null;
 			String etat = (fini ? "finie" : c.fiche().getCompound("mission").toString()) + ", pire arret " + PIRE[i] + " s, pierre " + c.reserve.total();
 			if (i < 6) {

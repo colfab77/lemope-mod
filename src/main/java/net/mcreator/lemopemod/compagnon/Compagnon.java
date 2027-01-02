@@ -560,7 +560,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	/** Un de ses compagnons parti travailler loin de lui (-1 : n'importe lequel). */
 	static Compagnon auLoin(PlayerEntity p, int id) {
 		for (Compagnon c : AU_LOIN)
-			if (c.isAlive() && c.isTamed() && p.getUniqueID().equals(c.getOwnerId()) && (id < 0 || c.getEntityId() == id))
+			if (c.isAlive() && c.isAddedToWorld() && c.isTamed() && p.getUniqueID().equals(c.getOwnerId()) && (id < 0 || c.getEntityId() == id))
 				return c;
 		return null;
 	}
@@ -633,12 +633,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	/**
 	 * Pendant une mission ou une tache, elle garde sa zone eveillee, comme une petite ancre : elle continue quand son maitre
 	 * s'en va. Forge retient ces troncons avec le monde : elle reprend aussi apres un redemarrage.
+	 * En pause loin de lui, elle ne garde que son troncon : sinon elle s'endort et le Ligavox ne la trouve plus.
 	 */
 	private void garderZone() {
 		if (!(this.world instanceof ServerWorld))
 			return;
 		int[] veut = missionActive() ? this.mission.tenir(this)
-				: isTamed() && aUneTache() && this.tacheType != TACHE_COFFRE ? new int[]{getPosition().getX() >> 4, getPosition().getZ() >> 4, 1} : null;
+				: isTamed() && aUneTache() && this.tacheType != TACHE_COFFRE ? new int[]{getPosition().getX() >> 4, getPosition().getZ() >> 4, 1}
+				: this.mission != null && maitreLoin() ? new int[]{getPosition().getX() >> 4, getPosition().getZ() >> 4, 0} : null;
 		if (veut != null || this.mission != null)
 			AU_LOIN.add(this);
 		else
@@ -649,6 +651,12 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		this.tenue = veut;
 		forcer(veut, null, true);
 		forcer(avant, veut, false);
+	}
+
+	/** Son maitre joue, mais trop loin pour garder lui-meme ce coin eveille. */
+	private boolean maitreLoin() {
+		ServerPlayerEntity p = maitrePartout();
+		return isTamed() && p != null && (p.world != this.world || getDistanceSq(p) > 48 * 48);
 	}
 
 	private void forcer(int[] z, int[] sauf, boolean tenir) {
@@ -1438,7 +1446,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	 * @param lieu   pour ALLER et TACHE : le bloc vise
 	 */
 	public void commander(ServerPlayerEntity joueur, int action, int cible, BlockPos lieu) {
-		if (!isTamed() || !isOwner(joueur) || horsService())
+		if (!isTamed() || !isOwner(joueur) || horsService() || !isAddedToWorld())
 			return;
 		if (action >= APTITUDE && action < APTITUDE + APTITUDES.length) {
 			int i = action - APTITUDE;
