@@ -169,9 +169,67 @@ public final class EssaiMissions {
 		verdict("depart " + NOMS[i], c.mission() != null, AVANT[i] + " minerais");
 	}
 
+	/** Essai court (sorts=missions2) : deux mines seulement, le joueur dans le Nether, des zombies, et une pioche qui casse. */
+	private static final boolean COURT = "missions2".equals(System.getProperty("lemope.essai.sorts", ""));
+
+	private static void court() {
+		for (int i = 0; i < 2; i++) {
+			final int n = i;
+			cmds(60, "tp @a " + (coin(i).getX() + 8) + " 60 " + (coin(i).getZ() + 8));
+			serveur(20, p -> terrain(p, n));
+			serveur(10, p -> embaucher(p, n));
+		}
+		a(20, () -> CompagnonModule.demander(-1));
+		a(5, () -> cliquer("Missions"));
+		a(5, () -> cliquer("Pause"));
+		photo("06_pause");
+		a(25, () -> Minecraft.getInstance().displayGuiScreen(null));
+		// les contours : dans la grotte, avec elle
+		cmds(5, "effect give @a minecraft:night_vision 1000 0 true", "gamemode spectator @a", "tp @a " + (coin(1).getX() + 8) + " 9 " + (coin(1).getZ() + 8) + " 30 0");
+		serveur(100, p -> ELLES[1].setPositionAndUpdate(coin(1).getX() + 9.5, 7, coin(1).getZ() + 8.5));
+		photo("07_contours");
+		serveur(5, p -> ELLES[1].commander(p, Compagnon.MISSION_REPRENDRE, 0, null));
+		cmds(200, "difficulty normal", "execute in minecraft:the_nether run tp @a 0 90 0");
+		serveur(300, p -> {
+			verdict("le joueur est dans le Nether", p.world != ELLES[0].world, "");
+			for (int i = 0; i < 2; i++)
+				for (int k = 0; k < 2; k++) {
+					net.minecraft.entity.monster.ZombieEntity z = new net.minecraft.entity.monster.ZombieEntity(net.minecraft.entity.EntityType.ZOMBIE, ELLES[i].world);
+					z.setPosition(ELLES[i].getPosX(), ELLES[i].getPosY(), ELLES[i].getPosZ());
+					z.enablePersistence();
+					z.setAttackTarget(ELLES[i]);
+					ELLES[i].world.addEntity(z);
+					ZOMBIES.add(z);
+				}
+		});
+		serveur(5, p -> {
+			int vivants = 0;
+			for (net.minecraft.entity.LivingEntity z : ZOMBIES)
+				if (z.isAlive())
+					vivants++;
+			verdict("elle se defend", vivants == 0, vivants + " zombies restants, vie " + ELLES[0].getHealth() + " " + ELLES[1].getHealth());
+		});
+	}
+
+	private static final List<net.minecraft.entity.LivingEntity> ZOMBIES = new ArrayList<>();
+
+	/** La pioche a casse : on lui en donne une autre et elle reprend. */
+	private static void nouvellePioche(ServerPlayerEntity p) {
+		Compagnon c = ELLES[0];
+		if (c.mission() == null || !c.fiche().getCompound("mission").getString("motif").contains("pioche"))
+			return;
+		verdict("pioche cassee : en pause", true, c.fiche().getCompound("mission").getInt("part"));
+		c.sac.setInventorySlotContents(0, new ItemStack(Items.DIAMOND_PICKAXE));
+		c.commander(p, Compagnon.MISSION_REPRENDRE, 0, null);
+	}
+
 	private static void preparer() {
 		cmds(20, "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
 				"gamerule doWeatherCycle false", "gamerule randomTickSpeed 0", "difficulty peaceful", "time set 6000", "weather clear", "gamemode creative @a");
+		if (COURT) {
+			court();
+			return;
+		}
 		for (int i = 0; i < NOMS.length; i++) {
 			final int n = i;
 			cmds(60, "tp @a " + (coin(i).getX() + 8) + " 60 " + (coin(i).getZ() + 8));
@@ -224,6 +282,8 @@ public final class EssaiMissions {
 		StringBuilder sb = new StringBuilder();
 		for (int i = 0; i < ELLES.length; i++) {
 			Compagnon c = ELLES[i];
+			if (c == null)
+				continue;
 			boolean active = c.mission() != null && !c.fiche().getCompound("mission").getBoolean("pause");
 			fini &= !active;
 			int part = c.mission() == null ? 1000 : c.fiche().getCompound("mission").getInt("part");
@@ -237,14 +297,22 @@ public final class EssaiMissions {
 		}
 		if (tic % 600 < 20)
 			EssaiVisuel.log("MISSIONS suivi " + sb);
+		if (fini && ELLES[0].mission() != null && tic < fin + 16000) {
+			fini = false;
+			Minecraft.getInstance().getIntegratedServer().execute(() -> nouvellePioche(Minecraft.getInstance().getIntegratedServer().getPlayerList().getPlayers().get(0)));
+		}
 		if (fini || tic > fin + 16000)
 			suite = tic;
 	}
 
 	private static void bilan(ServerPlayerEntity p) {
-		ServerWorld w = (ServerWorld) p.world;
+		ServerWorld w = (ServerWorld) ELLES[0].world;
 		for (int i = 0; i < ELLES.length; i++) {
 			Compagnon c = ELLES[i];
+			if (c == null)
+				continue;
+			if (i < 2)
+				verdict("torches " + NOMS[i], compter(w, i, Blocks.TORCH) > 20, compter(w, i, Blocks.TORCH));
 			boolean fini = c.mission() == null;
 			String etat = (fini ? "finie" : c.fiche().getCompound("mission").toString()) + ", pire arret " + PIRE[i] + " s, pierre " + c.reserve.total();
 			if (i < 6) {
@@ -270,7 +338,7 @@ public final class EssaiMissions {
 						+ compter(w, 6, Blocks.OAK_SAPLING) + " pousses replantees");
 			if (i == 7)
 				verdict("champ", fini && dansSac(c, Items.WHEAT) == 80, etat + " ; " + dansSac(c, Items.WHEAT) + " bles");
-			verdict(NOMS[i] + " : elle est revenue", !fini || c.getDistanceSq(p) < 24 * 24, c.getPosition());
+			verdict(NOMS[i] + (COURT ? " : elle attend" : " : elle est revenue"), !fini || COURT && c.getPosY() > SOL || c.getDistanceSq(p) < 24 * 24, c.getPosition());
 		}
 		verdict("zones rendormies", !net.minecraftforge.common.world.ForgeChunkManager.hasForcedChunks(w), "");
 	}
@@ -296,6 +364,7 @@ public final class EssaiMissions {
 				}
 			});
 		if (suite > 0 && tic == suite + 110) {
+			EssaiVisuel.cmd(mc.getIntegratedServer(), "execute in minecraft:overworld run tp @a 0 100 0");
 			EssaiVisuel.cmd(mc.getIntegratedServer(), "gamemode spectator @a");
 			EssaiVisuel.cmd(mc.getIntegratedServer(), "effect give @a minecraft:night_vision 1000 0 true");
 			EssaiVisuel.cmd(mc.getIntegratedServer(), "tp @a " + (coin(0).getX() + 1.5) + " 11 " + (coin(0).getZ() + 3.5) + " -90 10");

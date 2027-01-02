@@ -21,7 +21,6 @@ import net.minecraft.client.Minecraft;
 
 import net.mcreator.lemopemod.ui.client.HudPlace;
 import net.mcreator.lemopemod.ui.client.Decor;
-import net.mcreator.lemopemod.compagnon.Mission;
 import net.mcreator.lemopemod.compagnon.Ligavox;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -34,6 +33,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 @Mod.EventBusSubscriber(modid = "lemopemodv2", value = Dist.CLIENT)
 public final class MissionClient {
 	static final Decor.Icone[] ICONES = {Decor.Icone.PIOCHE, Decor.Icone.HACHE, Decor.Icone.BLE};
+	private static final String[] MOTS = {"Mine", "Coupe", "Récolte"};
 	private static CompoundNBT d = new CompoundNBT();
 	private static long recu;
 
@@ -65,7 +65,7 @@ public final class MissionClient {
 		int c = pause ? 0xFFFFA84A : 0xFF4FD0B0;
 		AbstractGui.fill(ms, 0, 0, 130, 24, 0x90000000);
 		Decor.iconeOmbre(ms, ICONES[type], 4, 4, 16, c);
-		mc.fontRenderer.drawStringWithShadow(ms, pause ? "En pause" : Mission.NOMS[type], 24, 4, 0xFFFFFFFF);
+		mc.fontRenderer.drawStringWithShadow(ms, pause ? "En pause" : MOTS[type], 24, 4, 0xFFFFFFFF);
 		String pc = part / 10 + " %";
 		mc.fontRenderer.drawStringWithShadow(ms, pc, 126 - mc.fontRenderer.getStringWidth(pc), 4, c);
 		AbstractGui.fill(ms, 24, 16, 126, 19, 0xFF202824);

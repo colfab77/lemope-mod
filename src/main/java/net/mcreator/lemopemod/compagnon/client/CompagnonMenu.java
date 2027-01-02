@@ -219,12 +219,16 @@ public class CompagnonMenu extends EcranCreature {
 
 	private void missions(MatrixStack ms) {
 		if (!d.contains("mission")) {
-			explication(ms, 80, AIDE_MISSIONS[type]);
+			if (type == Mission.CHUNK) {
+				int n = new int[]{650, 650, 1300, 4500}[hauteur] * (taille + 1) * (taille + 1);
+				explication(ms, 80, "Des galeries vers tous les minerais.", "≈ " + n + " blocs : " + (n + 249) / 250 + " pioches en fer, ou " + (n + 1560) / 1561 + " en diamant");
+			} else
+				explication(ms, 80, LemopeUI.wrap(font, AIDE_MISSIONS[type], DW - 14).toArray(new String[0]));
 			boolean pioche = d.contains("pioche");
 			String o = type != Mission.CHUNK ? "Aucun outil obligatoire" : pioche ? d.getString("pioche") : "Il lui faut une pioche dans son sac";
 			Decor.encart(ms, x + DX, y + 132, DW, 28, t);
 			font.drawStringWithShadow(ms, LemopeUI.couper(font, o, DW - 14), x + DX + 7, y + 137, type == Mission.CHUNK && !pioche ? 0xFFFF8A6A : t.text);
-			font.drawStringWithShadow(ms, d.getBoolean("coffre") ? "Elle videra son sac dans ton coffre" : "Montre-lui un coffre au Ligavox pour son sac", x + DX + 7, y + 148,
+			font.drawStringWithShadow(ms, d.getBoolean("coffre") ? "Son sac ira dans ton coffre" : "Pas de coffre : montre-lui-en un", x + DX + 7, y + 148,
 					t.muted);
 			return;
 		}
@@ -237,7 +241,7 @@ public class CompagnonMenu extends EcranCreature {
 		Decor.jauge(ms, font, x + DX + 7, y + 67, DW - 14, part / 1000.0, pause ? 0xFFB0702A : 0xFF2E9A78, part / 10 + " %");
 		String s = pause ? "En pause : " + m.getString("motif") : m.getInt("reste") <= 0 ? "Elle repère la zone" : "Encore " + duree(m.getInt("reste"));
 		font.drawStringWithShadow(ms, LemopeUI.couper(font, s, DW - 14), x + DX + 7, y + 86, pause ? 0xFFFFC07A : t.text);
-		explication(ms, 105, m.getString("bilan"));
+		explication(ms, 105, LemopeUI.wrap(font, m.getString("bilan"), DW - 14).toArray(new String[0]));
 	}
 
 	@Override

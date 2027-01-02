@@ -389,7 +389,7 @@ public final class EssaiVisuel {
 			log("essai visuel des outils de construction");
 			return;
 		}
-		if ("missions".equals(liste)) {
+		if ("missions".equals(liste) || "missions2".equals(liste)) {
 			// les missions d'Aetheria sur huit terrains
 			MinecraftForge.EVENT_BUS.register(net.mcreator.lemopemod.compagnon.client.EssaiMissions.class);
 			MinecraftForge.EVENT_BUS.register(EssaiVisuel.class);
