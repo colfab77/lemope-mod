@@ -66,7 +66,7 @@ public class CompagnonMenu extends EcranCreature {
 			m.init(mc, m.width, m.height);
 		} else {
 			CompagnonMenu m = new CompagnonMenu(entite, d);
-			m.page = mc.currentScreen instanceof CompagnonMenu && ((CompagnonMenu) mc.currentScreen).page;
+			m.page = mc.currentScreen instanceof CompagnonMenu ? ((CompagnonMenu) mc.currentScreen).page : ORDRES;
 			mc.displayGuiScreen(m);
 		}
 	}

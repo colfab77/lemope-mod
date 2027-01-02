@@ -3150,3 +3150,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - La lueur des « monstres » (Tour-lanterne, cloche, Yeux de nuit, tambour, papillon violet) ne touche plus les montures, les bêtes apprivoisées ni les peuples tranquilles.
 - Le tri de l'inventaire fonctionne aussi en créatif (onglet inventaire : bouton ou clic molette).
 - Mousquet : recharge en 1,2 seconde au lieu de 2, avec un indicateur sous le viseur (déplaçable avec la touche H).
+
+## Aetheria : des missions qu'elle finit (2 janvier 2027)
+- **Ligavox, page « Missions »** : « Miner » (des galeries régulières vers tous les minerais du chunk, sur 1, 4 ou 9 chunks et à la hauteur choisie),
+  « Couper » (tous les arbres de la zone, et elle replante), « Récolter » (tout ce qui est mûr, et elle replante). Pause, reprise au bloc exact, avancement et durée.
+- **Elle continue sans toi** : loin, dans une autre dimension, ou après avoir relancé le jeu. Elle se défend, puis reprend.
+- **Mine** : elle bouche l'eau et la lave, comble les trous, prend les filons en entier et contourne les constructions. Il lui faut une vraie pioche, qui s'use :
+  plus de diamant à mains nues.
+- **Réserve de pierre** : 4 096 blocs qui ne prennent aucune place. Près de toi, elle te débarrasse de ta pierre (jamais celle de la barre rapide).
+- **Silence** : elle ne parle que pour un danger, un sac plein, un outil cassé, une mission finie ou bloquée, ou pour répondre à un ordre. Réglable.
+- **Minerais** : un contour de couleur sur ceux que vous avez vus, sans message. Les minerais cachés ne sont plus annoncés.
+- Elle garde son butin dans son sac au lieu de remplir ton inventaire. Un coffre double compte en entier.
