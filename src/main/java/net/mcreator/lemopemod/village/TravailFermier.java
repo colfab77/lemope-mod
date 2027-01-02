@@ -18,6 +18,7 @@ import net.minecraft.block.Block;
 import net.mcreator.lemopemod.outils.Cultures;
 import net.mcreator.lemopemod.invocation.GoalFermier;
 import net.mcreator.lemopemod.guilde.Territoires;
+import net.mcreator.lemopemod.deco.SolsBiomes;
 import net.mcreator.lemopemod.agriculture.TuteurBlock;
 import net.mcreator.lemopemod.agriculture.Recolte;
 import net.mcreator.lemopemod.agriculture.PlanteBlock;
@@ -72,7 +73,7 @@ class TravailFermier extends Travail {
 
 	private void choisir() {
 		sol = null;
-		int mieux = Integer.MAX_VALUE, champs = 0;
+		int mieux = Integer.MAX_VALUE, champs = 0, bons = 0;
 		for (Zone z : c.registre.zones) {
 			if (z.sorte != Zone.Sorte.CHAMP)
 				continue;
@@ -86,6 +87,7 @@ class TravailFermier extends Travail {
 						continue;
 					BlockPos p = new BlockPos(x, y, k);
 					int t = aFaire(z, p);
+					bons += t >= 0 || plante(w.getBlockState(p.up())) ? 1 : 0;
 					if (t < 0 || t == SEMER && e.ticksExisted < sansGraine)
 						continue;
 					// le plus utile d'abord, puis le plus pres
@@ -100,6 +102,8 @@ class TravailFermier extends Travail {
 		}
 		if (champs == 0)
 			souci("Je n'ai pas de champ : trace-m'en un depuis mon poste, dans la vue du dessus.");
+		else if (sol == null && bons == 0 && !aRanger())
+			souci("Rien ne pousse sur le sol de mon champ : efface-le et trace-le ailleurs.");
 		else if (sol == null && !rangerDeja())
 			repos = e.ticksExisted + 200;
 		else if (sol != null)
@@ -126,7 +130,9 @@ class TravailFermier extends Travail {
 			return -1;
 		if (b instanceof FarmlandBlock)
 			return SEMER;
-		return b == Blocks.GRASS_BLOCK || b == Blocks.DIRT || b == Blocks.COARSE_DIRT || b == Blocks.GRASS_PATH || b == Blocks.PODZOL ? BECHER : -1;
+		// le sable, l'argile ou la neige tassee d'une cite au desert ou dans le Nord : il y met de la bonne terre
+		Material g = t.getMaterial();
+		return g == Material.EARTH || g == Material.ORGANIC || g == Material.SAND || g == Material.CLAY || b == Blocks.GRASS_PATH || SolsBiomes.naturel(t) ? BECHER : -1;
 	}
 
 	private void travailler() {
@@ -149,6 +155,8 @@ class TravailFermier extends Travail {
 			case BECHER :
 				if (!w.isAirBlock(haut))
 					w.destroyBlock(haut, false);
+				if (SolsBiomes.naturel(w.getBlockState(sol.down())) || w.getBlockState(sol.down()).getMaterial() == Material.SAND)
+					w.setBlockState(sol.down(), Blocks.DIRT.getDefaultState(), 2); // le sable ne coule plus dessous
 				w.setBlockState(sol, Blocks.FARMLAND.getDefaultState().with(FarmlandBlock.MOISTURE, 7), 3);
 				w.playSound(null, sol, SoundEvents.ITEM_HOE_TILL, SoundCategory.BLOCKS, 1, 1);
 				break;

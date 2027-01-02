@@ -886,6 +886,11 @@ public class HabitantEntity extends CreatureEntity implements IAnimatable {
 	public boolean attackEntityFrom(DamageSource source, float n) {
 		if (source.getTrueSource() instanceof PlayerEntity && !((PlayerEntity) source.getTrueSource()).isCreative())
 			return false; // un coup parti trop vite ne doit pas tuer un habitant
+		if (source == DamageSource.IN_WALL && !world.isRemote && cite != null) { // pris dans un bloc : il se degage, il n'etouffe jamais
+			if (!sauterPres(getPosition(), 5))
+				setPositionAndUpdate(cite.pos.getX() + 0.5, cite.pos.getY() + 1, cite.pos.getZ() + 0.5);
+			return false;
+		}
 		return super.attackEntityFrom(source, n);
 	}
 

@@ -17,6 +17,8 @@ import java.util.ArrayList;
 class TravailMagasinier extends Travail {
 	private Chantier chez;
 	private boolean charge;
+	/** Quand il a fini sa derniere tournee, et quand il remettra de l'ordre dans les coffres. */
+	private int derniere, prochainOrdre;
 
 	TravailMagasinier(HabitantEntity e, Habitant h, Territoires.Cite c, Chantier ch) {
 		super(e, h, c, ch);
@@ -94,7 +96,7 @@ class TravailMagasinier extends Travail {
 	void pas() {
 		if (chez == null) {
 			outil(Items.AIR);
-			int mieux = 7; // moins que ca, ce n'est pas la peine
+			int mieux = e.ticksExisted - derniere > 1200 ? 0 : 7; // quelques objets seulement : ils attendent une minute au plus
 			for (Chantier x : c.chantiers)
 				if (x != ch && x.sert() && Metier.de(x.bat) != null && x.bat != Batiment.BUILDER && x.bat != Batiment.TAVERNE && x.bat != Batiment.BIBLIOTHEQUE && Terrain.charge(w, x) && c.registre.libre(h, x.coin, Metiers.tic(w))) {
 					int n = aRamasser(x);
@@ -104,7 +106,21 @@ class TravailMagasinier extends Travail {
 					}
 				}
 			if (chez == null) {
-				repos = e.ticksExisted + 300;
+				if (e.ticksExisted < prochainOrdre) {
+					repos = e.ticksExisted + 300;
+					return;
+				}
+				fait("Range l'entrepôt");
+				BlockPos q = Metiers.coffre(w, ch, e.getPosition());
+				if (q != null && !aller(q, 2.8))
+					return;
+				if (q == null || !Entrepot.enOrdre(w, ch)) {
+					prochainOrdre = e.ticksExisted + 1200;
+					return;
+				}
+				regarder(q);
+				w.playSound(null, q, SoundEvents.BLOCK_BARREL_OPEN, SoundCategory.BLOCKS, 0.4F, 1.1F);
+				agir(25);
 				return;
 			}
 			c.registre.reserver(h, chez.coin, Metiers.tic(w));
@@ -122,6 +138,7 @@ class TravailMagasinier extends Travail {
 		w.playSound(null, p, SoundEvents.BLOCK_CHEST_OPEN, SoundCategory.BLOCKS, 0.4F, 1.1F);
 		agir(30);
 		charge = true;
+		derniere = e.ticksExisted;
 		pause = e.ticksExisted + 30;
 		chez = null;
 	}

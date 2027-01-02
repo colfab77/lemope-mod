@@ -3150,3 +3150,16 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - La lueur des « monstres » (Tour-lanterne, cloche, Yeux de nuit, tambour, papillon violet) ne touche plus les montures, les bêtes apprivoisées ni les peuples tranquilles.
 - Le tri de l'inventaire fonctionne aussi en créatif (onglet inventaire : bouton ou clic molette).
 - Mousquet : recharge en 1,2 seconde au lieu de 2, avec un indicateur sous le viseur (déplaçable avec la touche H).
+
+## Cité : retours de test (2 janvier)
+- **Améliorer un bâtiment** : à la fin du chantier, tout bloc qui n'est pas dans le nouveau plan est enlevé (passages, fenêtres, portes). « Réparer » fait le
+  même ménage sur un bâtiment déjà amélioré. Le contenu des coffres et des tiroirs est gardé, et un meilleur coffre posé par le joueur reste.
+- **Entrepôt** : le garde-manger ne prend que la nourriture, les objets en plusieurs piles vont dans les tiroirs, le reste dans les coffres. Le magasinier range
+  quand il n'a rien à ramasser. Niveaux 2 à 5 : coffres en cuivre, fer, or, mithril, et de vrais tiroirs.
+- **Gobelins** : ils arrivent toujours dehors. Ils cassent une porte ou un mur, et les plus agiles grimpent. Fouiller l'entrepôt leur prend 15 secondes, avec une
+  alerte. Ils ressortent à pied : aucun ne disparaît dans l'enceinte avec le butin.
+- **Étouffement** : un mur, une herse ou un chantier pousse ceux qui sont à sa place. Un habitant pris dans un bloc se dégage.
+- **Désert et neige** : fermier et bûcheron posent de la terre là où rien ne pousse. Le pêcheur pêche plus vite et se contente d'une eau peu profonde.
+- **Éleveur** : il nourrit les petits Abominotouffes, qui restent dans l'enclos sans suivre le joueur (une caresse, et ils le suivent). Il abat les bêtes en trop.
+- **Lits de la mairie** : à l'étage dès le niveau 3. **Relais** : le coursier ramasse aussi ce qu'on dépose dans les coffres du relais.
+- **Portes doubles** : deux portes posées côte à côte avec les gonds du même côté se corrigent et s'ouvrent ensemble.

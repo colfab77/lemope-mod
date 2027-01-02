@@ -27,6 +27,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.common.Tags;
 
 import net.mcreator.lemopemod.guilde.Territoires;
+import net.mcreator.lemopemod.deco.SolsBiomes;
 import net.mcreator.lemopemod.agriculture.FeuillesFruitierBlock;
 
 import java.util.Set;
@@ -256,6 +257,10 @@ class TravailBucheron extends Travail {
 				return;
 			}
 			plants.add(p);
+			if (SolsBiomes.naturel(w.getBlockState(p.down()))) // desert ou neige : un trou de bonne terre
+				w.setBlockState(p.down(), Blocks.DIRT.getDefaultState(), 3);
+			if (!w.isAirBlock(p))
+				w.destroyBlock(p, false);
 			Block b = ch.murs.bloc("sapling");
 			w.setBlockState(p, (b instanceof SaplingBlock ? b : Blocks.OAK_SAPLING).getDefaultState(), 3);
 			if (!w.getBlockState(p).isValidPosition(w, p))
@@ -291,7 +296,7 @@ class TravailBucheron extends Travail {
 				continue;
 			p = new BlockPos(x, Terrain.sol(monde, x, z) + 1, z);
 			Block sol = monde.getBlockState(p.down()).getBlock();
-			boolean libre = sol == Blocks.GRASS_BLOCK || sol == Blocks.DIRT || sol == Blocks.PODZOL || sol.isIn(Tags.Blocks.DIRT);
+			boolean libre = sol == Blocks.GRASS_BLOCK || sol == Blocks.DIRT || sol == Blocks.PODZOL || sol.isIn(Tags.Blocks.DIRT) || SolsBiomes.naturel(monde.getBlockState(p.down()));
 			for (int y = 0; y < 8 && libre; y++)
 				libre = monde.isAirBlock(p.up(y)) || y == 0 && monde.getBlockState(p).getMaterial().isReplaceable() && monde.getFluidState(p).isEmpty();
 			if (libre)

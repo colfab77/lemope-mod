@@ -352,7 +352,10 @@ public final class Modele {
 		else if (n.equals("chest") || n.equals("barrel") || n.equals("lectern") || n.equals("bookshelf") || n.startsWith("tiroir") || n.equals("garde_manger")
 				|| n.equals("controleur_tiroirs"))
 			c[BOIS] = 16;
-		else if (n.endsWith("_table") || n.equals("loom") || n.equals("target") || n.equals("composter") || n.equals("campfire"))
+		else if (n.startsWith("coffre_")) { // les coffres ameliores de l'entrepot
+			c[BOIS] = 16;
+			c[PIERRE] = 16;
+		} else if (n.endsWith("_table") || n.equals("loom") || n.equals("target") || n.equals("composter") || n.equals("campfire"))
 			c[BOIS] = 8;
 		else if (n.equals("ladder"))
 			c[BOIS] = 1;
