@@ -146,7 +146,7 @@ final class ArmureHabitant {
 		if (tete == null || torse == null || bd == null || bg == null)
 			return;
 		// la carrure, mesuree entre les deux epaules
-		float epaule = Math.abs(bd.os.rotationPointX), large = Math.max(0.5F, 1.65F * epaule / 8), haut = (tete.os.rotationPointY - torse.os.rotationPointY) / 11.5F;
+		float epaule = Math.abs(bd.os.rotationPointX), large = Math.min(e.apparence().corps == Apparence.Corps.FELE ? 1.25F : 2, Math.max(0.5F, 1.65F * epaule / 8)), haut = (tete.os.rotationPointY - torse.os.rotationPointY) / 11.5F;
 		if (p == EquipmentSlotType.HEAD) {
 			float[] t = tete(e.apparence().corps);
 			for (ModelRenderer x : new ModelRenderer[]{m.bipedHead, m.bipedHeadwear})
