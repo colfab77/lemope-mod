@@ -3150,3 +3150,14 @@ Rien ne baisse. Repères de Minecraft : fer 250, diamant 1 561, netherite 2 031 
 - La lueur des « monstres » (Tour-lanterne, cloche, Yeux de nuit, tambour, papillon violet) ne touche plus les montures, les bêtes apprivoisées ni les peuples tranquilles.
 - Le tri de l'inventaire fonctionne aussi en créatif (onglet inventaire : bouton ou clic molette).
 - Mousquet : recharge en 1,2 seconde au lieu de 2, avec un indicateur sous le viseur (déplaçable avec la touche H).
+
+## Armure de bronze antique et échelle des armures (2 janvier 2027)
+- **Armure de bronze** : nouveau modèle d'aventurier antique (crête rouge, une épaulière, jupon de cuir) et nouvelles icônes. Même recette, mêmes points.
+- **Cœurs en plus** : chaque pièce en porte un quart (l'infobulle les montre). Tenue complète : bronze, samouraï, os de base et Faucheur 2 ;
+  robe de nécromancien, squelettique, Briseur, Porte-Serment et Chevalier Maudit 4 ; guerrier nécromancien et roi des squelettes 6 ; givrelithe 8 (avant 3) ; oricron 12 (avant 0).
+- **Dégâts reçus en moins**, tenue complète : squelettique et Maudit 5 %, guerrier 10 %, roi 20 %, givrelithe 25 % (avant 20), oricron 50 % (avant 0).
+- **Ce qui baisse** : les armures de la Valse donnaient des potions cachées qui les rendaient plus fortes que l'oricron. Le roi passe de 12 cœurs, 8 cœurs jaunes et -60 %
+  à 6 cœurs et -20 % ; le guerrier de 12 cœurs, 6 jaunes et Régénération III à 6 cœurs et Régénération I ; la robe de 8 cœurs et 4 jaunes à 4 cœurs ;
+  la squelettique de 6 cœurs et 8 jaunes à 4 cœurs ; l'os de base de 6 cœurs jaunes à 2 cœurs.
+- Les armures des chevaliers comptent comme des armures de la Valse face aux boss. Les cœurs en plus ne se perdent plus à la reconnexion.
+- Papillon inchangée : vol illimité, peu de protection, 3 cœurs en moins. Tout se règle dans `equilibre/Armures.java`.

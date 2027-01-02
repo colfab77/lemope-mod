@@ -17,12 +17,7 @@ public class EffectArmureRoiSqueletteQuandLeffetCommenceEstAppliqueProcedure {
 				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency entity for procedure EffectArmureRoiSqueletteQuandLeffetCommenceEstApplique!");
 			return;
 		}
+		// coeurs et resistance de la tenue : equilibre/Armures
 		Entity entity = (Entity) dependencies.get("entity");
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.HEALTH_BOOST, (int) 66666, (int) 5, (false), (false)));
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.ABSORPTION, (int) 66666, (int) 3, (false), (false)));
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.RESISTANCE, (int) 66666, (int) 2, (false), (false)));
 	}
 }
