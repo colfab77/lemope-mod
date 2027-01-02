@@ -17,6 +17,7 @@ public class EffectNecromancienTickActifSurEffetProcedure {
 				Lemopemodv2Mod.LOGGER.warn("Failed to load dependency entity for procedure EffectNecromancienTickActifSurEffet!");
 			return;
 		}
+		// coeurs et resistance de la tenue : equilibre/Armures
 		Entity entity = (Entity) dependencies.get("entity");
 		// plus de Mauvais présage : il déclenchait des raids dans chaque village visité.
 		// On retire celui donné par les anciennes versions (durée 666 666).
@@ -25,9 +26,5 @@ public class EffectNecromancienTickActifSurEffetProcedure {
 			if (presage != null && presage.getDuration() > 200000)
 				((LivingEntity) entity).removePotionEffect(Effects.BAD_OMEN);
 		}
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.ABSORPTION, (int) 666666, (int) 1, (false), (false)));
-		if (entity instanceof LivingEntity)
-			((LivingEntity) entity).addPotionEffect(new EffectInstance(Effects.HEALTH_BOOST, (int) 666666, (int) 3, (false), (false)));
 	}
 }

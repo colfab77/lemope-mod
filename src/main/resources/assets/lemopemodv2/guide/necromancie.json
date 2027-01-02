@@ -695,11 +695,11 @@
       "titre": "Armures de pouvoir",
       "texte": [
         "Chaque armure complète donne un pouvoir :",
-        "- Squelettique : force",
-        "- Guerrier nécromancien",
-        "- Roi des squelettes",
-        "",
-        "Porte-la entière pour l'activer."
+        "- Robe : 4 cœurs en plus",
+        "- Squelettique : 4 cœurs, dégâts -5 %",
+        "- Guerrier : 6 cœurs, dégâts -10 %, régénération",
+        "- Roi : 6 cœurs, dégâts -20 %",
+        "Chaque pièce porte un quart des cœurs."
       ],
       "objets": [
         "armureguerriernecomancien_helmet",

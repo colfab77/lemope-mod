@@ -41,9 +41,11 @@ import net.minecraft.item.ArmorItem;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.entity.effect.LightningBoltEntity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.client.renderer.RenderTypeLookup;
+import net.minecraft.client.renderer.entity.model.BipedModel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.SoundType;
@@ -107,10 +109,10 @@ public class Cuivre extends Lemopemodv2ModElements.ModElement {
 		elements.items.add(() -> new AxeItem(BRONZE, 6.5f, -3.1f, p()).setRegistryName("hache_bronze"));
 		elements.items.add(() -> new ShovelItem(BRONZE, 1.5f, -3f, p()).setRegistryName("pelle_bronze"));
 		elements.items.add(() -> new HoeItem(BRONZE, -2, -1.5f, p()).setRegistryName("houe_bronze"));
-		elements.items.add(() -> new ArmorItem(ARMURE, EquipmentSlotType.HEAD, p()).setRegistryName("casque_bronze"));
-		elements.items.add(() -> new ArmorItem(ARMURE, EquipmentSlotType.CHEST, p()).setRegistryName("plastron_bronze"));
-		elements.items.add(() -> new ArmorItem(ARMURE, EquipmentSlotType.LEGS, p()).setRegistryName("jambieres_bronze"));
-		elements.items.add(() -> new ArmorItem(ARMURE, EquipmentSlotType.FEET, p()).setRegistryName("bottes_bronze"));
+		elements.items.add(() -> new Piece(EquipmentSlotType.HEAD).setRegistryName("casque_bronze"));
+		elements.items.add(() -> new Piece(EquipmentSlotType.CHEST).setRegistryName("plastron_bronze"));
+		elements.items.add(() -> new Piece(EquipmentSlotType.LEGS).setRegistryName("jambieres_bronze"));
+		elements.items.add(() -> new Piece(EquipmentSlotType.FEET).setRegistryName("bottes_bronze"));
 		// objets en cuivre
 		elements.blocks.add(() -> lanterne = new Lanterne().setRegistryName("lanterne_cuivre"));
 		elements.items.add(() -> new InfoItem(lanterne, p(), "Éclaire fort. Se pose ou se suspend.", null).setRegistryName("lanterne_cuivre"));
@@ -258,6 +260,25 @@ public class Cuivre extends Lemopemodv2ModElements.ModElement {
 			return 0f;
 		}
 	};
+
+	/** L'armure d'aventurier antique. Ses coeurs en plus sont dans equilibre/Armures. Modele, texture et icones : outils/bronze/fabriquer.py. */
+	public static class Piece extends ArmorItem {
+		Piece(EquipmentSlotType place) {
+			super(ARMURE, place, p());
+		}
+
+		@Override
+		@OnlyIn(Dist.CLIENT)
+		@SuppressWarnings("unchecked")
+		public <A extends BipedModel<?>> A getArmorModel(LivingEntity porteur, ItemStack pile, EquipmentSlotType place, A defaut) {
+			return (A) net.mcreator.lemopemod.cuivre.client.BronzeModele.pour(place);
+		}
+
+		@Override
+		public String getArmorTexture(ItemStack pile, Entity e, EquipmentSlotType place, String type) {
+			return "lemopemodv2:textures/entities/armure_bronze.png";
+		}
+	}
 
 	static Item item(String id) {
 		Item i = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation("lemopemodv2", id));
