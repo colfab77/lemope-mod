@@ -51,6 +51,12 @@ public class DragonsqueletteroyalRenderer<T extends LivingEntity & IAnimatable> 
 	}
 
 	@Override
+	protected void applyRotations(T bete, MatrixStack stack, float age, float yaw, float partialTicks) {
+		super.applyRotations(bete, stack, age, yaw, partialTicks);
+		net.mcreator.lemopemod.monture.Inclinaison.appliquer(stack, bete, partialTicks, this.echelle.apply(bete));
+	}
+
+	@Override
 	public ResourceLocation getEntityTexture(T entity) {
 		return this.texture;
 	}

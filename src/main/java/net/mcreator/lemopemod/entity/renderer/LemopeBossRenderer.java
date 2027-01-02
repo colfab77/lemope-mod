@@ -37,6 +37,12 @@ public class LemopeBossRenderer<T extends LivingEntity & IAnimatable> extends Ge
 	}
 
 	@Override
+	protected void applyRotations(T bete, MatrixStack stack, float age, float yaw, float partialTicks) {
+		super.applyRotations(bete, stack, age, yaw, partialTicks);
+		net.mcreator.lemopemod.monture.Inclinaison.appliquer(stack, bete, partialTicks, bete instanceof net.minecraft.entity.passive.TameableEntity && ((net.minecraft.entity.passive.TameableEntity) bete).isTamed() ? PapillonRenderer.ECHELLE_APPRIVOISE : 1F);
+	}
+
+	@Override
 	public ResourceLocation getEntityTexture(T entity) {
 		return texture;
 	}

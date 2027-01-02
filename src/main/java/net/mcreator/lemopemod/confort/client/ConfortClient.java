@@ -1,5 +1,7 @@
 package net.mcreator.lemopemod.confort.client;
 
+import net.minecraft.item.ItemGroup;
+import net.minecraft.client.gui.screen.inventory.CreativeScreen;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
@@ -75,6 +77,8 @@ public final class ConfortClient {
 	@Mod.EventBusSubscriber(modid = "lemopemodv2", value = Dist.CLIENT)
 	public static class Fenetres {
 		private static Recherche recherche;
+		/** Fin a droite et haut des trois lignes du joueur, dans l'onglet inventaire du mode creatif. */
+		private static final int SAC_CREATIF_DROITE = 170, SAC_CREATIF_HAUT = 54;
 
 		@SubscribeEvent
 		public static void ouverture(GuiScreenEvent.InitGuiEvent.Post e) {
@@ -82,6 +86,14 @@ public final class ConfortClient {
 				return;
 			ContainerScreen<?> g = (ContainerScreen<?>) e.getGui();
 			Container c = g.getContainer();
+			if (g instanceof CreativeScreen) {
+				// l'inventaire en creatif : le bouton n'apparait que sur son onglet (voir Bouton.render)
+				if (PlaceBoutons.INVENTAIRE.visible()) {
+					int[] p = PlaceBoutons.INVENTAIRE.place(PlaceBoutons.INVENTAIRE.origine(0, 0, SAC_CREATIF_DROITE, SAC_CREATIF_HAUT), g.getXSize(), g.getYSize());
+					e.addWidget(new Bouton(g, p[0], p[1], PlaceBoutons.INVENTAIRE.nom, true));
+				}
+				return;
+			}
 			boolean coffre = Tri.triable(c);
 			if (!coffre && !(g instanceof InventoryScreen))
 				return;
@@ -134,13 +146,14 @@ public final class ConfortClient {
 			Container c = g.getContainer();
 			boolean coffre = Tri.triable(c);
 			double x = e.getMouseX() - g.getGuiLeft(), y = e.getMouseY() - g.getGuiTop();
-			if (!coffre && !(g instanceof InventoryScreen) || x < 0 || y < 0 || x >= g.getXSize() || y >= g.getYSize())
+			boolean creatif = g instanceof CreativeScreen && ongletInventaire((CreativeScreen) g);
+			if (!coffre && !creatif && !(g instanceof InventoryScreen) || x < 0 || y < 0 || x >= g.getXSize() || y >= g.getYSize())
 				return;
 			if (mc.player.abilities.isCreativeMode)
 				for (Slot s : c.inventorySlots)
 					if (s.getHasStack() && x >= s.xPos - 1 && x < s.xPos + 17 && y >= s.yPos - 1 && y < s.yPos + 17)
 						return;
-			int[] r = reperes(c);
+			int[] r = creatif ? null : reperes(c);
 			Tri.demander(c, !coffre || r != null && y >= r[3] - 13);
 			mc.getSoundHandler().play(SimpleSound.master(SoundEvents.UI_BUTTON_CLICK, 1));
 			e.setCanceled(true);
@@ -180,6 +193,10 @@ public final class ConfortClient {
 				if (b instanceof Bouton && ((Bouton) b).isHovered())
 					e.getGui().renderTooltip(e.getMatrixStack(), new StringTextComponent(((Bouton) b).aide), e.getMouseX(), e.getMouseY());
 		}
+	}
+
+	private static boolean ongletInventaire(CreativeScreen g) {
+		return g.getSelectedTabIndex() == ItemGroup.INVENTORY.getIndex();
 	}
 
 	/** Sans accents ni majuscules. */
@@ -243,6 +260,8 @@ public final class ConfortClient {
 		@Override
 		public void render(MatrixStack ms, int sx, int sy, float pt) {
 			x = fenetre.getGuiLeft() + dx; // le livre de recettes de Minecraft decale la fenetre
+			if (fenetre instanceof CreativeScreen)
+				visible = ongletInventaire((CreativeScreen) fenetre);
 			super.render(ms, sx, sy, pt);
 		}
 

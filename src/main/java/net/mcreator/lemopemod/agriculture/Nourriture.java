@@ -76,6 +76,13 @@ public final class Nourriture {
 		return menus.get(sorte);
 	}
 
+	/** Du miel : la fiole de Minecraft ou n'importe quel miel du mod (miel de fleurs, de lavande...). */
+	public static boolean miel(ItemStack s) {
+		net.minecraft.util.ResourceLocation id = s.getItem().getRegistryName();
+		return s.getItem() == net.minecraft.item.Items.HONEY_BOTTLE
+				|| id != null && id.getNamespace().equals("lemopemodv2") && id.getPath().startsWith("miel_");
+	}
+
 	public static Ingredient tentation(String sorte) {
 		return Ingredient.fromItems(menu(sorte).toArray(new Item[0]));
 	}

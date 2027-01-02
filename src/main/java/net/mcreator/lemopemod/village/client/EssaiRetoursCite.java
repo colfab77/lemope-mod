@@ -35,14 +35,14 @@ import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
 
-/** Essai visuel (sorts=retours) : une cite dans le desert. Blocs parasites avant une amelioration, entrepot, champ et peche sur le sable, portes mal posees, lits de la mairie. */
+/** Essai visuel (sorts=retours_cite) : une cite dans le desert. Blocs parasites avant une amelioration, entrepot, champ et peche sur le sable, portes mal posees, lits de la mairie. */
 @OnlyIn(Dist.CLIENT)
-public final class EssaiRetours {
+public final class EssaiRetoursCite {
 	private static final BlockPos HOTEL = new BlockPos(0, 60, 0);
 	private static final Map<Integer, Runnable> PLAN = new TreeMap<>();
 	private static int tic = -1;
 
-	private EssaiRetours() {
+	private EssaiRetoursCite() {
 	}
 
 	private static void a(int t, Runnable r) {

@@ -302,7 +302,8 @@ public final class Sorts2 {
 			case YEUX_NUIT : {
 				c.p.addPotionEffect(Sorts.fx(Effects.NIGHT_VISION, (int) (1200 * c.f), 0));
 				for (LivingEntity m : c.ennemis(c.p.getPositionVec(), 24 * Math.min(1.3F, c.f)))
-					m.addPotionEffect(new EffectInstance(Effects.GLOWING, 300, 0, false, false));
+					if (net.mcreator.lemopemod.village.Alerte.menace(m))
+						m.addPotionEffect(new EffectInstance(Effects.GLOWING, 300, 0, false, false));
 				c.particules(ParticleTypes.SQUID_INK, c.oeil(), 10, 0.2, 0.1, 0.2, 0.01);
 				c.son(SoundEvents.ENTITY_PHANTOM_AMBIENT, c.p.getPositionVec(), 0.6F, 1.5F);
 				return true;

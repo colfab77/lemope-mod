@@ -133,7 +133,8 @@ public class PapillonPouvoirs {
 				cav.addPotionEffect(new EffectInstance(Effects.NIGHT_VISION, 260, 0, true, false));
 				cav.addPotionEffect(new EffectInstance(Effects.SLOW_FALLING, 60, 0, true, false));
 				for (LivingEntity x : ennemis(e, 12, cav))
-					x.addPotionEffect(new EffectInstance(Effects.GLOWING, 40, 0, true, false));
+					if (net.mcreator.lemopemod.village.Alerte.menace(x))
+						x.addPotionEffect(new EffectInstance(Effects.GLOWING, 40, 0, true, false));
 				particules(sw, ParticleTypes.WITCH, e, 2, 1.0);
 				break;
 			}

@@ -188,6 +188,12 @@ public class DragonLegendeRendu {
 		}
 
 		@Override
+		protected void applyRotations(T bete, MatrixStack stack, float age, float yaw, float partialTicks) {
+			super.applyRotations(bete, stack, age, yaw, partialTicks);
+			net.mcreator.lemopemod.monture.Inclinaison.appliquer(stack, bete, partialTicks, bete.taille() * this.echelle);
+		}
+
+		@Override
 		public ResourceLocation getEntityTexture(T e) {
 			return textures[Math.floorMod(e.getPelage(), textures.length)];
 		}

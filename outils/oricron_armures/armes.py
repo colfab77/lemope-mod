@@ -274,6 +274,19 @@ def vue_a_la_main(prise, taille, rotation=(70, 0, -120)):
     return {'rotation': list(rotation), 'translation': [round(float(k), 2) for k in t], 'scale': [taille] * 3}
 
 
+def tenue_de_charge(display):
+    """Lance armee (clic droit garde) : le bras monte au-dessus de l'epaule (-180 degres au lieu de -18), ce qui retournait la
+    lance vers l'arriere vue de l'exterieur (F5). On la fait basculer d'autant autour du poing, pour qu'elle reste pointee devant."""
+    d = dict(display)
+    angle = -162
+    c, s = np.cos(np.radians(angle)), np.sin(np.radians(angle))
+    for cle in ('thirdperson_righthand', 'thirdperson_lefthand'):
+        v = d[cle]
+        (rx, ry, rz), (tx, ty, tz) = v['rotation'], v['translation']
+        d[cle] = dict(v, rotation=[rx + angle, ry, rz], translation=[tx, round(float(ty * c - tz * s), 2), round(float(ty * s + tz * c), 2)])
+    return d
+
+
 def poser():
     """Ecrit les deux armes dans le mod. Vue de l'exterieur, la tenue reste celle des anciens modeles (lance un peu plus longue)."""
     for item, custom, tex, f, vue in (('lame_oricron', 'lame_oricron', 'texture_lame_oricron', epee, vue_a_la_main((7.5, 1, 21.5), 0.5)),
@@ -287,11 +300,19 @@ def poser():
         ecrire('custom/' + custom + '.json', {'credit': 'outils/oricron_armures/armes.py', 'parent': 'block/block', 'texture_size': [TAILLE, TAILLE],
                                               'textures': {'0': 'lemopemodv2:blocks/' + tex}, 'elements': elements, 'display': tenue}, serre=True)
         Image.fromarray(img).save(os.path.join(A.ASSETS, 'textures/blocks', tex + '.png'))
+        overrides = [{'predicate': {'custom_model_data': 1}, 'model': 'lemopemodv2:item/' + item + '_ancien'}]
+        if item == 'lanceoricron':
+            # la lance armee (charge) puis jetee (oricron/LanceJetee.java : la main est vide jusqu'a son retour)
+            ancien = A.charger_json('custom/' + custom + '_ancien')
+            for suffixe, base, affichage in (('', custom, tenue), ('_ancien', custom + '_ancien', ancien['display'])):
+                ecrire('armes/' + item + suffixe + '_charge.json', {'parent': 'lemopemodv2:custom/' + base,
+                                                                    'textures': {k: 'lemopemodv2:blocks/' + tex + suffixe for k in ('0', 'particle')},
+                                                                    'display': tenue_de_charge(affichage)})
+            overrides += [{'predicate': {'lemopemodv2:charge': 1}, 'model': 'lemopemodv2:armes/' + item + '_charge'},
+                          {'predicate': {'custom_model_data': 1, 'lemopemodv2:charge': 1}, 'model': 'lemopemodv2:armes/' + item + '_ancien_charge'},
+                          {'predicate': {'lemopemodv2:jetee': 1}, 'model': 'lemopemodv2:armes/main_vide'}]
         ecrire('item/' + item + '.json', {'parent': 'lemopemodv2:custom/' + custom, 'textures': {k: 'lemopemodv2:blocks/' + tex for k in ('0', 'particle')},
-                                          'overrides': [{'predicate': {'custom_model_data': 1}, 'model': 'lemopemodv2:item/' + item + '_ancien'}]
-                                          # la lance jetee (oricron/LanceJetee.java) : la main est vide jusqu'a son retour
-                                          + ([{'predicate': {'lemopemodv2:jetee': 1}, 'model': 'lemopemodv2:armes/main_vide'}] if item == 'lanceoricron' else [])})
-
+                                          'overrides': overrides})
 
 if __name__ == '__main__':
     if len(sys.argv) > 1:

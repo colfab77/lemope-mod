@@ -245,6 +245,8 @@ public final class EssaiRaids {
 		cmds(4460, "time set 11200");
 		etat(4520, "seconde annonce");
 		cmds(4525, "time set 12700");
+		for (int i = 0; i < 20; i++) // increvables : on veut les voir voler et ressortir
+			cmds(4540 + i * 100, "effect give @e[type=!player,type=!lemopemodv2:habitant] minecraft:resistance 300 4 true");
 		for (int i = 0; i < 13; i++) {
 			suivre(4600 + i * 300);
 			photo(4615 + i * 300, String.format("r%02d_pillage", 40 + i));
