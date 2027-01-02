@@ -138,6 +138,9 @@ public final class HudPlace {
 	/** Outil de construction tenu (batisseur/) : a gauche, au milieu. */
 	public static final Element OUTIL = ajouter("outil", "Outil de construction", 118, 46, (lw, lh) -> new int[]{4, lh / 2 - 23});
 
+	/** Mission du compagnon (compagnon/) : en haut a gauche. */
+	public static final Element MISSION = ajouter("mission", "Mission du compagnon", 130, 24, (lw, lh) -> new int[]{4, 4});
+
 	/** Mini-carte (carte/) : en haut a droite. */
 	public static final Element CARTE = ajouter("carte", "Mini-carte", 86, 95, (lw, lh) -> {
 		// les effets de potion s'affichent en haut a droite : la carte descend pour ne pas les cacher

@@ -265,7 +265,10 @@ public class Cerveau extends Goal {
 
 	/** Note d'une cible possible (0 = ne pas l'attaquer). */
 	private double noter(LivingEntity e, LivingEntity maitre, LivingEntity assist, LivingEntity vengeance, LivingEntity agresseur) {
-		if (interdit(e, maitre))
+		if (interdit(e, maitre) || c.ignore(e))
+			return 0;
+		// en mission : un monstre enferme derriere la roche ne compte pas
+		if (c.missionActive() && e != agresseur && e != c.cibleOrdonnee && !c.getEntitySenses().canSee(e))
 			return 0;
 		byte att = c.ordre();
 		LivingEntity sa = e instanceof MobEntity ? ((MobEntity) e).getAttackTarget() : null;

@@ -43,6 +43,7 @@ public final class Actions {
 		l.add(new Suivre(c));
 		l.add(new Garder(c));
 		l.add(new Deposer(c));
+		l.add(new FaireMission(c));
 		l.add(new Travailler(c));
 		l.add(new Eclairer(c));
 		l.add(new Apporter(c));
@@ -115,7 +116,7 @@ public final class Actions {
 				return 0.95F;
 			LivingEntity m = c.getOwner();
 			boolean combat = c.getAttackTarget() != null || c.ticksExisted - c.getRevengeTimer() < 60;
-			return m != null && combat && c.ticksExisted >= this.prochain && c.getHealth() < c.getMaxHealth() * 0.25F ? 0.95F : 0;
+			return (m != null || c.missionActive()) && combat && c.ticksExisted >= this.prochain && c.getHealth() < c.getMaxHealth() * 0.25F ? 0.95F : 0;
 		}
 
 		@Override
@@ -129,7 +130,7 @@ public final class Actions {
 		@Override
 		public boolean tick() {
 			LivingEntity m = c.getOwner();
-			if (m == null || ++this.duree > 200 || c.getHealth() > c.getMaxHealth() * 0.6F)
+			if (m == null && !c.missionActive() || ++this.duree > 200 || c.getHealth() > c.getMaxHealth() * 0.6F)
 				return false;
 			// auto-reparation : 2 PV par seconde
 			if (this.duree % 10 == 0) {
@@ -137,6 +138,8 @@ public final class Actions {
 				if (c.world instanceof ServerWorld)
 					((ServerWorld) c.world).spawnParticle(ParticleTypes.HAPPY_VILLAGER, c.getPosX(), c.getPosY() + 1.2, c.getPosZ(), 2, 0.3, 0.4, 0.3, 0);
 			}
+			if (c.missionActive())
+				return true; // loin de toi : elle se repare sur place
 			Vector3d v = m.getLookVec();
 			if (this.duree % 10 == 1)
 				aller(c, m.getPosX() - v.x * 2.5, m.getPosY(), m.getPosZ() - v.z * 2.5, 1.35);
@@ -156,7 +159,7 @@ public final class Actions {
 
 		@Override
 		public BlockPos but() {
-			LivingEntity m = c.getOwner();
+			LivingEntity m = c.missionActive() ? null : c.getOwner();
 			return m == null ? null : m.getPosition();
 		}
 	}
@@ -257,7 +260,7 @@ public final class Actions {
 		@Override
 		public float note() {
 			LivingEntity m = c.getOwner();
-			if (m == null || c.ordre() == Compagnon.TENIR || c.aUneTache())
+			if (m == null || c.ordre() == Compagnon.TENIR || c.aUneTache() || c.missionActive())
 				return 0;
 			double d = Math.sqrt(c.getDistanceSq(m));
 			switch (c.ordre()) {
@@ -515,7 +518,7 @@ public final class Actions {
 
 		@Override
 		public float note() {
-			if (c.getAttackTarget() != null || c.sacVide())
+			if (c.getAttackTarget() != null || c.sacVide() || c.missionActive())
 				return 0;
 			boolean ordonne = c.tache() == Compagnon.TACHE_COFFRE;
 			if (!ordonne && !(c.remplissage() >= 0.7F && (c.aUneTache() || c.ordre() == Compagnon.AUTONOME)))
@@ -557,16 +560,8 @@ public final class Actions {
 			if (c.getDistanceSq(k.getX() + 0.5, k.getY() + 0.5, k.getZ() + 0.5) < 2.6 * 2.6) {
 				TileEntity te = c.world.getTileEntity(k);
 				if (te instanceof IInventory) {
-					boolean pontGarde = false;
-					for (int i = Compagnon.RESERVE; i < c.sac.getSizeInventory(); i++) {
-						ItemStack st = c.sac.getStackInSlot(i);
-						if (!pontGarde && Terrain.blocDePont(st)) {
-							pontGarde = true; // elle garde un stack de blocs pour ses ponts
-							continue;
-						}
-						if (!st.isEmpty() && !Compagnon.outilDeTravail(st))
-							c.sac.setInventorySlotContents(i, HopperTileEntity.putStackInInventoryAllSlots(null, (IInventory) te, st, null));
-					}
+					IInventory entier = HopperTileEntity.getInventoryAtPosition(c.world, k); // un coffre double compte en entier
+					vider(c, entier == null ? (IInventory) te : entier, true);
 					c.swingArm(Hand.MAIN_HAND);
 					c.world.playSound(null, k, SoundEvents.BLOCK_CHEST_CLOSE, SoundCategory.NEUTRAL, 0.5F, 1.1F);
 					c.memoriserCoffre(k);
@@ -589,6 +584,51 @@ public final class Actions {
 		@Override
 		public BlockPos but() {
 			return this.coffre;
+		}
+	}
+
+	// ====================================================================== missions
+	/** Suit le plan de sa {@link Mission}. Seuls les reflexes et le combat passent avant ; puis elle reprend au meme bloc. */
+	static class FaireMission extends Cerveau.Action {
+		FaireMission(Compagnon c) {
+			super(c);
+		}
+
+		@Override
+		public float note() {
+			return c.missionActive() && c.getAttackTarget() == null && c.maitrePartout() != null ? 0.8F : 0;
+		}
+
+		@Override
+		public boolean tick() {
+			if (!c.missionActive())
+				return false;
+			c.mission().tick(c);
+			return c.missionActive();
+		}
+
+		@Override
+		public void fin() {
+			if (c.mission() != null)
+				c.mission().lacher(c);
+		}
+
+		@Override
+		public byte intention() {
+			return c.mission() == null ? Cerveau.I_MINE : c.mission().intention();
+		}
+	}
+
+	/** Vide le sac (hors reserve, outils et torches) dans un coffre. */
+	static void vider(Compagnon c, IInventory coffre, boolean gardePont) {
+		for (int i = Compagnon.RESERVE; i < c.sac.getSizeInventory(); i++) {
+			ItemStack st = c.sac.getStackInSlot(i);
+			if (gardePont && Terrain.blocDePont(st)) {
+				gardePont = false; // elle garde un stack de blocs pour ses ponts
+				continue;
+			}
+			if (!st.isEmpty() && !Compagnon.outilDeTravail(st))
+				c.sac.setInventorySlotContents(i, HopperTileEntity.putStackInInventoryAllSlots(null, coffre, st, null));
 		}
 	}
 
@@ -625,6 +665,8 @@ public final class Actions {
 
 		/** Le metier voulu maintenant et sa note (0 si aucun). */
 		private float vouloir() {
+			if (c.missionActive())
+				return 0;
 			if (c.ordre() == Compagnon.TENIR && !c.aUneTache())
 				return 0;
 			int t = c.tache();
@@ -697,7 +739,7 @@ public final class Actions {
 
 		private boolean cible(BlockPos p, BlockState s) {
 			if (this.metier.cible(c.world, p, s))
-				return true;
+				return this.metier != Metier.MINEUR || c.saitRecolter(s);
 			if (p.equals(this.galerieBloc) && Terrain.naturel(c.world, p, s))
 				return true;
 			// tache de bucheron : tout le tronc de l'arbre montre, meme loin des feuilles
@@ -789,7 +831,7 @@ public final class Actions {
 				if (this.rates.contains(p))
 					continue;
 				BlockState s = c.world.getBlockState(p);
-				if (s.isAir(c.world, p) || !this.metier.cible(c.world, p, s))
+				if (s.isAir(c.world, p) || !this.metier.cible(c.world, p, s) || this.metier == Metier.MINEUR && !c.saitRecolter(s))
 					continue;
 				double d = c.getDistanceSq(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
 				if (d < bd) {
@@ -929,12 +971,7 @@ public final class Actions {
 						c.ranger(st, !galerie); // la pierre des galeries : 64 au plus (pour ses ponts), le reste disparait
 			if (this.metier == Metier.MINEUR && !galerie)
 				this.dernier = b.toImmutable();
-			// l'outil de son sac s'use (comme pour un joueur)
-			if (!outil.isEmpty() && outil.isDamageable() && outil.attemptDamageItem(1, c.getRNG(), null)) {
-				outil.shrink(1);
-				c.world.playSound(null, c.getPosition(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.NEUTRAL, 0.8F, 1.0F);
-				c.dire("outil");
-			}
+			c.user(outil);
 			c.world.sendBlockBreakProgress(c.getEntityId(), b, -1);
 			c.world.destroyBlock(b, false, c);
 			this.metier.apres(c, b, s);
@@ -1027,7 +1064,7 @@ public final class Actions {
 
 		@Override
 		public float note() {
-			LivingEntity m = c.getOwner();
+			LivingEntity m = c.missionActive() ? null : c.getOwner();
 			if (m == null || c.ordre() == Compagnon.TENIR || c.getAttackTarget() != null || c.ticksExisted < this.prochain || c.ticksExisted % 20 != 0)
 				return this.duree > 0 ? 0.45F : 0;
 			BlockPos p = m.getPosition();

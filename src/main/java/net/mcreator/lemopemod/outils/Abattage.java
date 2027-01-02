@@ -55,7 +55,7 @@ public final class Abattage {
 	private Abattage() {
 	}
 
-	static boolean estBuche(BlockState s) {
+	public static boolean estBuche(BlockState s) {
 		if (s.isIn(BlockTags.LOGS))
 			return true;
 		ResourceLocation id = s.getBlock().getRegistryName();
@@ -72,7 +72,7 @@ public final class Abattage {
 	}
 
 	/** Feuille poussee naturellement (pas posee a la main). */
-	static boolean estFeuilleNaturelle(BlockState s) {
+	public static boolean estFeuilleNaturelle(BlockState s) {
 		if (!estFeuille(s))
 			return false;
 		if (s.getBlock() == CocotierLeavesBlock.block)
@@ -118,6 +118,17 @@ public final class Abattage {
 						continue; // pas de feuilles naturelles : une construction, on n'y touche pas
 					faireTomber(sw, coupe, morceau, feuilles, joueur);
 				}
+	}
+
+	/** Un arbre entier, encore debout : {ses buches, ses feuilles} ; null si ce n'est pas un vrai arbre (les compagnons s'en servent). */
+	@SuppressWarnings("unchecked")
+	public static List<BlockPos>[] arbre(ServerWorld sw, BlockPos pied) {
+		List<BlockPos> buches = relies(sw, pied, new HashSet<>());
+		List<BlockPos> feuilles = buches == null ? null : feuillesQuiTombent(sw, buches);
+		if (feuilles == null)
+			return null;
+		buches.sort((a, b) -> Integer.compare(a.getY(), b.getY()));
+		return new List[]{buches, feuilles};
 	}
 
 	/** Toutes les buches reliees (y compris en diagonale) ; null si c'est trop grand. */

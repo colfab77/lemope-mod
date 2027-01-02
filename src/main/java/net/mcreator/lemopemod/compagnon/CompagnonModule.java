@@ -26,6 +26,7 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 		elements.addNetworkMessage(Demande.class, Demande::encode, Demande::new, Demande::handle);
 		elements.addNetworkMessage(Ordre.class, Ordre::encode, Ordre::new, Ordre::handle);
 		elements.addNetworkMessage(Etat.class, Etat::encode, Etat::new, Etat::handle);
+		elements.addNetworkMessage(Signal.class, Signal::encode, Signal::new, Signal::handle);
 	}
 
 	@Override
@@ -50,6 +51,8 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 					c = k;
 				}
 		}
+		if (c == null)
+			c = Compagnon.auLoin(p, id); // partie travailler loin d'ici
 		if (c == null) {
 			p.sendStatusMessage(new StringTextComponent(TextFormatting.GRAY + "Le Ligavox grésille : aucun compagnon ne répond."), true);
 			return;
@@ -120,12 +123,15 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 					return;
 				Entity e = p.world.getEntityByID(m.entite);
 				if (!(e instanceof Compagnon) || p.getDistanceSq(e) > 160 * 160)
+					e = Compagnon.auLoin(p, m.entite);
+				if (e == null)
 					return;
 				Compagnon k = (Compagnon) e;
 				// seuls les ordres et actions sans parametre passent par le menu
 				if (m.action >= 0 && m.action < Compagnon.ORDRES.length || m.action == Compagnon.VIENS || m.action == Compagnon.SAC
 						|| m.action == Compagnon.TENUE_SUIVANTE || m.action == Compagnon.RETIRER_ARMURE || m.action == Compagnon.ANNULER_TACHE
-						|| m.action == Compagnon.OUBLIER_MONTURE || m.action >= Compagnon.APTITUDE && m.action < Compagnon.APTITUDE + Compagnon.APTITUDES.length) {
+						|| m.action == Compagnon.OUBLIER_MONTURE || m.action >= Compagnon.MISSION_PAUSE && m.action <= Compagnon.REGLE_PIERRE
+						|| m.action >= Mission.ORDRE && m.action < Mission.ORDRE + 300 || m.action >= Compagnon.APTITUDE && m.action < Compagnon.APTITUDE + Compagnon.APTITUDES.length) {
 					k.commander(p, m.action, 0, null);
 					if (m.action != Compagnon.SAC)
 						ouvrirMenu(p, k.getEntityId());
@@ -159,6 +165,30 @@ public class CompagnonModule extends Lemopemodv2ModElements.ModElement {
 			NetworkEvent.Context c = ctx.get();
 			c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 					() -> () -> net.mcreator.lemopemod.compagnon.client.CompagnonMenu.recevoir(m.entite, m.fiche)));
+			c.setPacketHandled(true);
+		}
+	}
+
+	/** Serveur -> joueur : avancement de la mission et contours des minerais. */
+	public static class Signal {
+		final CompoundNBT d;
+
+		public Signal(CompoundNBT d) {
+			this.d = d;
+		}
+
+		public Signal(PacketBuffer b) {
+			this.d = b.readCompoundTag();
+		}
+
+		public static void encode(Signal m, PacketBuffer b) {
+			b.writeCompoundTag(m.d);
+		}
+
+		public static void handle(Signal m, Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context c = ctx.get();
+			c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+					() -> () -> net.mcreator.lemopemod.compagnon.client.MissionClient.recevoir(m.d)));
 			c.setPacketHandled(true);
 		}
 	}
