@@ -547,6 +547,12 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	}
 
 	/** Le maitre, ou qu'il soit (getOwner ne le voit que dans la meme dimension) ; null s'il n'est pas connecte. */
+	/** Son maitre, meme dans une autre dimension : celle de Minecraft ne le reconnait que dans le meme monde. */
+	@Override
+	public boolean isOwner(LivingEntity e) {
+		return e != null && e.getUniqueID().equals(getOwnerId());
+	}
+
 	ServerPlayerEntity maitrePartout() {
 		return getOwnerId() == null || this.world.getServer() == null ? null : this.world.getServer().getPlayerList().getPlayerByUUID(getOwnerId());
 	}

@@ -186,7 +186,14 @@ public final class EssaiMissions {
 		a(25, () -> Minecraft.getInstance().displayGuiScreen(null));
 		// les contours : dans la grotte, avec elle
 		cmds(5, "effect give @a minecraft:night_vision 1000 0 true", "gamemode spectator @a", "tp @a " + (coin(1).getX() + 8) + " 9 " + (coin(1).getZ() + 8) + " 30 0");
-		serveur(100, p -> ELLES[1].setPositionAndUpdate(coin(1).getX() + 9.5, 7, coin(1).getZ() + 8.5));
+		serveur(100, p -> {
+			ELLES[1].setPositionAndUpdate(coin(1).getX() + 9.5, 7, coin(1).getZ() + 8.5);
+			// quelques filons de plus sur les parois, juste pour l'image
+			BlockPos m = coin(1).add(8, 9, 8);
+			for (BlockPos q : BlockPos.getAllInBoxMutable(m.add(-6, -2, -6), m.add(6, 3, 6)))
+				if (p.world.getBlockState(q).getBlock() == Blocks.STONE && Math.floorMod(q.getX() / 2 * 3 + q.getZ() / 2 * 5 + q.getY() / 2 * 7, 11) < 2)
+					p.world.setBlockState(q, (q.getY() > 9 ? Blocks.DIAMOND_ORE : Blocks.IRON_ORE).getDefaultState(), 2);
+		});
 		photo("07_contours");
 		serveur(5, p -> ELLES[1].commander(p, Compagnon.MISSION_REPRENDRE, 0, null));
 		cmds(200, "difficulty normal", "execute in minecraft:the_nether run tp @a 0 90 0");
@@ -221,6 +228,7 @@ public final class EssaiMissions {
 		verdict("pioche cassee : en pause", true, c.fiche().getCompound("mission").getInt("part"));
 		c.sac.setInventorySlotContents(0, new ItemStack(Items.DIAMOND_PICKAXE));
 		c.commander(p, Compagnon.MISSION_REPRENDRE, 0, null);
+		verdict("nouvelle pioche : elle reprend, toi dans " + p.world.getDimensionKey().getLocation(), !c.fiche().getCompound("mission").getBoolean("pause"), "");
 	}
 
 	private static void preparer() {
