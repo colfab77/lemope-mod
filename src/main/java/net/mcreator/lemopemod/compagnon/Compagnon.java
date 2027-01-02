@@ -10,7 +10,6 @@ import software.bernie.geckolib3.core.PlayState;
 import software.bernie.geckolib3.core.IAnimatable;
 
 import net.minecraftforge.fml.network.NetworkHooks;
-import net.minecraftforge.common.Tags;
 
 import net.minecraft.world.server.ServerWorld;
 import net.minecraft.world.World;
@@ -92,6 +91,10 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	/** Actions du menu (en plus des attitudes 0-3). */
 	public static final int VIENS = 20, SAC = 21, TENUE_SUIVANTE = 22, ATTAQUER = 23, ALLER = 24, RETIRER_ARMURE = 25, ANNULER_TACHE = 26, TACHE = 27,
 			MONTURE = 28, OUBLIER_MONTURE = 29, APTITUDE = 40;
+	/** Missions et reglages (voir {@link Mission} ; une mission se lance avec Mission.ORDRE + ses reglages). */
+	public static final int MISSION_PAUSE = 30, MISSION_REPRENDRE = 31, MISSION_ABANDON = 32, PIERRE_PILE = 33, REGLE_PAROLES = 34, REGLE_MARQUEURS = 35,
+			REGLE_PIERRE = 36;
+	public static final String[] PAROLES = {"muette", "rares", "bavarde"};
 	/** Aptitudes : un point par niveau, plus les noyaux d'aptitude (butin des boss). 10 rangs chacune. */
 	public static final String[] APTITUDES = {"Vigueur", "Force", "Carapace", "Vivacité"};
 	public static final String[] AIDE_APTITUDES = {"+15 points de vie par rang", "+0,5 dégât par rang", "+1,5 défense par rang",
@@ -120,7 +123,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	private final AnimationFactory factory = new AnimationFactory(this);
 	private BlockPos poste = null;
 	private int xp, finCombat, repos, prochainSoin, prochaineReplique, prochainOubli;
-	private boolean iaActive = true, butinNeuf, repli;
+	private boolean iaActive = true, repli;
 	/** Ce que le maitre a designe au Ligavox (attaquee en priorite). */
 	LivingEntity cibleOrdonnee;
 	private int tacheType = -1;
@@ -137,6 +140,19 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	/** Sa monture (choisie au Ligavox), et les portillons qu'elle a ouverts. */
 	private java.util.UUID monture;
 	final Terrain.Portillons portillons = new Terrain.Portillons();
+	/** Les missions (voir {@link Mission}), la reserve de pierre et les contours de minerais. */
+	private Mission mission;
+	public final ReservePierre reserve = new ReservePierre();
+	private final Marqueurs marqueurs = new Marqueurs();
+	private int paroles = 1, finSansPierre;
+	private boolean montreMinerais = true, prendPierre = true;
+	/** La zone qu'elle garde en marche {troncon x, troncon z, rayon} ; null si aucune. */
+	private int[] tenue;
+	private LivingEntity ignoree;
+	private int finIgnoree, tVieCible;
+	private float vieCible;
+	/** Les compagnons partis travailler, pour que le Ligavox les retrouve de loin. */
+	private static final java.util.Set<Compagnon> AU_LOIN = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
 	protected Compagnon(EntityType<? extends TameableEntity> type, World world) {
 		super(type, world);
@@ -271,18 +287,37 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		dire("point");
 	}
 
-	/** Le meilleur outil de son sac pour ce bloc (vide si aucun ne va plus vite que ses mains). */
+	/** Un outil enchante n'est jamais casse : il reste au sac quand il n'a plus que 10 coups. */
+	private static boolean utilisable(ItemStack st) {
+		return !st.isEmpty() && !(st.isEnchanted() && st.isDamageable() && st.getMaxDamage() - st.getDamage() <= 10);
+	}
+
+	/** Le meilleur outil de son sac pour ce bloc (vide si aucun ne va plus vite que ses mains, ou n'est assez solide). */
 	ItemStack outilPour(BlockState s) {
 		ItemStack best = ItemStack.EMPTY;
 		float v = 1.0F;
 		for (int i = 0; i < this.sac.getSizeInventory(); i++) {
 			ItemStack st = this.sac.getStackInSlot(i);
-			if (!st.isEmpty() && st.getDestroySpeed(s) > v) {
+			if (utilisable(st) && st.getDestroySpeed(s) > v && (!s.getRequiresTool() || st.canHarvestBlock(s))) {
 				v = st.getDestroySpeed(s);
 				best = st;
 			}
 		}
 		return best;
+	}
+
+	/** Peut-elle recolter ce bloc avec ce qu'elle a (comme un joueur : pas de diamant a la pioche en pierre) ? */
+	boolean saitRecolter(BlockState s) {
+		return !s.getRequiresTool() || !outilPour(s).isEmpty();
+	}
+
+	/** L'outil s'use, comme pour un joueur. */
+	void user(ItemStack outil) {
+		if (!outil.isEmpty() && outil.isDamageable() && outil.attemptDamageItem(1, this.rand, null)) {
+			outil.shrink(1);
+			this.world.playSound(null, getPosition(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.NEUTRAL, 0.8F, 1.0F);
+			dire("outil");
+		}
 	}
 
 	/** A-t-il une attaque a distance (dans {@link #combat}) ? Alors il peut viser un creeper pres du maitre. */
@@ -502,6 +537,252 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		return true;
 	}
 
+	// ====================================================================== missions
+	public Mission mission() {
+		return this.mission;
+	}
+
+	boolean missionActive() {
+		return this.mission != null && !this.mission.pause && isTamed();
+	}
+
+	/** Son maitre, meme dans une autre dimension : celle de Minecraft ne le reconnait que dans le meme monde. */
+	@Override
+	public boolean isOwner(LivingEntity e) {
+		return e != null && e.getUniqueID().equals(getOwnerId());
+	}
+
+	/** Le maitre, ou qu'il soit (getOwner ne le voit que dans la meme dimension) ; null s'il n'est pas connecte. */
+	ServerPlayerEntity maitrePartout() {
+		return getOwnerId() == null || this.world.getServer() == null ? null : this.world.getServer().getPlayerList().getPlayerByUUID(getOwnerId());
+	}
+
+	/** Un de ses compagnons parti travailler loin de lui (-1 : n'importe lequel). */
+	static Compagnon auLoin(PlayerEntity p, int id) {
+		for (Compagnon c : AU_LOIN)
+			if (c.isAlive() && c.isAddedToWorld() && c.isTamed() && p.getUniqueID().equals(c.getOwnerId()) && (id < 0 || c.getEntityId() == id))
+				return c;
+		return null;
+	}
+
+	private void lancer(ServerPlayerEntity joueur, int type, int hauteur, int taille) {
+		if (joueur.world != this.world) {
+			direMission("missionbloquee", "je suis dans une autre dimension");
+			return;
+		}
+		if (type == Mission.CHUNK && !saitRecolter(net.minecraft.block.Blocks.STONE.getDefaultState()) && !reprendrePioche()) {
+			direMission("sansoutil", "");
+			return;
+		}
+		suspendreMission();
+		if (enVoyage())
+			finVoyage(joueur.getPosX(), joueur.getPosY(), joueur.getPosZ());
+		if (isPassenger()) {
+			poserMonture(getRidingEntity());
+			stopRiding();
+		}
+		this.fileTaches.clear();
+		finirTache(null);
+		if (ordre() == TENIR)
+			this.dataManager.set(ORDRE, EQUILIBREE);
+		this.poste = null;
+		setAttackTarget(null);
+		getNavigator().clearPath();
+		this.mission = Mission.creer(this.world, type, hauteur, taille, joueur.getPosition());
+		jouer(ANIM_ANALYSE);
+		garderZone();
+	}
+
+	/** Toute autre demande met la mission en pause : elle reprendra au bloc exact. */
+	private void suspendreMission() {
+		if (missionActive())
+			this.mission.suspendre(this, "rappelée");
+	}
+
+	void finirMission() {
+		Mission m = this.mission;
+		this.mission = null;
+		if (!sacVide() && this.coffre != null)
+			expedierAuCoffre();
+		// elle te rejoint ; si tu es dans une autre dimension, elle attend au coffre ou au point de depart
+		LivingEntity maitre = getOwner();
+		String ou = "";
+		if (maitre != null) {
+			if (getDistanceSq(maitre) > 16 * 16 && !teleporterPres(maitre.getPosition()))
+				allerDunTrait(maitre.getPosition());
+		} else {
+			if (this.coffre == null || !teleporterContre(this.coffre))
+				allerDunTrait(m.depart);
+			ou = ". Je vous attends en " + getPosition().getX() + ", " + getPosition().getY() + ", " + getPosition().getZ();
+		}
+		direMission("missionfinie", m.bilan() + ou);
+		garderZone();
+	}
+
+	/** Une phrase de mission : dans le chat, car le maitre est peut-etre loin. */
+	void direMission(String cle, String detail) {
+		ServerPlayerEntity p = maitrePartout();
+		String r = replique(cle);
+		if (p == null || r == null)
+			return;
+		p.sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom() + " : " + TextFormatting.WHITE + r
+				+ (detail.isEmpty() ? "" : " " + Character.toUpperCase(detail.charAt(0)) + detail.substring(1) + ".")), false);
+		p.playSound(SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.NEUTRAL, 0.7F, cle.equals("missionfinie") ? 1.5F : 0.9F);
+	}
+
+	/**
+	 * Pendant une mission ou une tache, elle garde sa zone eveillee, comme une petite ancre : elle continue quand son maitre
+	 * s'en va. Forge retient ces troncons avec le monde : elle reprend aussi apres un redemarrage.
+	 * En pause loin de lui, elle ne garde que son troncon : sinon elle s'endort et le Ligavox ne la trouve plus.
+	 */
+	private void garderZone() {
+		if (!(this.world instanceof ServerWorld))
+			return;
+		int[] veut = missionActive() ? this.mission.tenir(this)
+				: isTamed() && aUneTache() && this.tacheType != TACHE_COFFRE ? new int[]{getPosition().getX() >> 4, getPosition().getZ() >> 4, 1}
+				: this.mission != null && maitreLoin() ? new int[]{getPosition().getX() >> 4, getPosition().getZ() >> 4, 0} : null;
+		if (veut != null || this.mission != null)
+			AU_LOIN.add(this);
+		else
+			AU_LOIN.remove(this);
+		if (java.util.Arrays.equals(veut, this.tenue))
+			return;
+		int[] avant = this.tenue;
+		this.tenue = veut;
+		forcer(veut, null, true);
+		forcer(avant, veut, false);
+	}
+
+	/** Son maitre joue, mais trop loin pour garder lui-meme ce coin eveille. */
+	private boolean maitreLoin() {
+		ServerPlayerEntity p = maitrePartout();
+		return isTamed() && p != null && (p.world != this.world || getDistanceSq(p) > 48 * 48);
+	}
+
+	private void forcer(int[] z, int[] sauf, boolean tenir) {
+		if (z == null)
+			return;
+		for (int x = z[0] - z[2]; x <= z[0] + z[2]; x++)
+			for (int y = z[1] - z[2]; y <= z[1] + z[2]; y++)
+				if (sauf == null || Math.abs(x - sauf[0]) > sauf[2] || Math.abs(y - sauf[1]) > sauf[2])
+					net.minecraftforge.common.world.ForgeChunkManager.forceChunk((ServerWorld) this.world, "lemopemodv2", this, x, y, tenir, true);
+	}
+
+	@Override
+	public void remove() {
+		if (this.world instanceof ServerWorld) {
+			forcer(this.tenue, null, false);
+			this.tenue = null;
+			AU_LOIN.remove(this);
+		}
+		super.remove();
+	}
+
+	/** Un saut de mana jusqu'a une case precise qu'elle vient d'ouvrir. */
+	void allerDunTrait(BlockPos p) {
+		Cerveau.lueur(this, getPosX(), getPosY(), getPosZ());
+		getNavigator().clearPath();
+		setMotion(Vector3d.ZERO);
+		this.fallDistance = 0;
+		setPositionAndUpdate(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+		Cerveau.lueur(this, getPosX(), getPosY(), getPosZ());
+		this.world.playSound(null, p, SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.NEUTRAL, 0.3F, 1.6F);
+	}
+
+	/** Un saut de mana juste a cote d'un bloc ; faux s'il n'y a pas de place. */
+	boolean teleporterContre(BlockPos b) {
+		for (int dy = 0; dy >= -2; dy--)
+			for (net.minecraft.util.Direction d : net.minecraft.util.Direction.Plane.HORIZONTAL)
+				if (Cerveau.posable(this, b.offset(d).up(dy))) {
+					allerDunTrait(b.offset(d).up(dy));
+					return true;
+				}
+		return false;
+	}
+
+	/** Le butin d'un bloc : la roche dans la reserve (le surplus est perdu quand elle est pleine), le reste dans le sac. */
+	void empocher(ItemStack st) {
+		if (st.isEmpty())
+			return;
+		if (ReservePierre.deblai(st.getItem()) && !st.hasTag())
+			this.reserve.ajouter(st);
+		else
+			ranger(st, true);
+	}
+
+	private net.minecraft.inventory.IInventory leCoffre() {
+		return this.coffre != null && Actions.rangement(this.world.getTileEntity(this.coffre))
+				? net.minecraft.tileentity.HopperTileEntity.getInventoryAtPosition(this.world, this.coffre) : null;
+	}
+
+	/** En mission, le sac part au coffre d'un trait de mana ; faux s'il reste plein. */
+	boolean expedierAuCoffre() {
+		net.minecraft.inventory.IInventory k = leCoffre();
+		if (k == null)
+			return false;
+		Actions.vider(this, k, false);
+		Cerveau.lueur(this, getPosX(), getPosY(), getPosZ());
+		Cerveau.lueur(this, this.coffre.getX() + 0.5, this.coffre.getY(), this.coffre.getZ() + 0.5);
+		this.world.playSound(null, this.coffre, SoundEvents.BLOCK_CHEST_CLOSE, SoundCategory.NEUTRAL, 0.5F, 1.1F);
+		return !sacPlein();
+	}
+
+	/** Plus de pioche : elle en reprend une dans son coffre, s'il y en a. */
+	boolean reprendrePioche() {
+		net.minecraft.inventory.IInventory k = leCoffre();
+		if (k == null)
+			return false;
+		BlockState roche = net.minecraft.block.Blocks.STONE.getDefaultState();
+		for (int i = 0; i < k.getSizeInventory(); i++) {
+			ItemStack st = k.getStackInSlot(i);
+			if (!utilisable(st) || !st.canHarvestBlock(roche))
+				continue;
+			for (int j = 0; j < this.sac.getSizeInventory(); j++)
+				if (this.sac.getStackInSlot(j).isEmpty()) {
+					this.sac.setInventorySlotContents(j, k.removeStackFromSlot(i));
+					k.markDirty();
+					return true;
+				}
+		}
+		return false;
+	}
+
+	/** A moins de 8 blocs, elle te debarrasse de ta pierre, jamais de celle de ta barre rapide ni d'un objet renomme. */
+	private void prendrePierre(PlayerEntity p) {
+		if (!this.prendPierre || this.ticksExisted < this.finSansPierre || p.abilities.isCreativeMode || getDistanceSq(p) > 8 * 8 || p.openContainer != p.container)
+			return;
+		boolean pris = false;
+		for (int i = 9; i < 36; i++) {
+			ItemStack st = p.inventory.getStackInSlot(i);
+			if (st.isEmpty() || st.hasTag() || !ReservePierre.pierre(st.getItem()))
+				continue;
+			int n = st.getCount();
+			this.reserve.ajouter(st);
+			pris |= st.getCount() != n;
+			if (st.isEmpty())
+				p.inventory.setInventorySlotContents(i, ItemStack.EMPTY);
+		}
+		if (pris)
+			this.world.playSound(null, getPosition(), SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.NEUTRAL, 0.3F, 0.8F);
+	}
+
+	/** Contre un ennemi qu'elle n'arrive pas a blesser (derriere un mur...), elle retourne travailler. */
+	private void surveillerCombat(LivingEntity cible) {
+		if (cible.getHealth() < this.vieCible || this.ignoree != cible) {
+			this.ignoree = cible;
+			this.vieCible = cible.getHealth();
+			this.tVieCible = this.ticksExisted;
+			this.finIgnoree = 0;
+		} else if (this.ticksExisted - this.tVieCible > 200) {
+			this.finIgnoree = this.ticksExisted + 600;
+			setAttackTarget(null);
+		}
+	}
+
+	boolean ignore(LivingEntity e) {
+		return e == this.ignoree && this.ticksExisted < this.finIgnoree;
+	}
+
 	/** Teleportation discrete (eclair de mana) a 2-4 blocs d'un point, sur un sol sur. */
 	public boolean teleporterPres(BlockPos b) {
 		for (int i = 0; i < 16; i++) {
@@ -512,7 +793,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			if (!Cerveau.posable(this, p))
 				continue;
 			Cerveau.lueur(this, getPosX(), getPosY(), getPosZ());
-			setLocationAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, this.rotationYaw, this.rotationPitch);
+			setPositionAndUpdate(p.getX() + 0.5, p.getY(), p.getZ() + 0.5); // charge aussi l'arrivee, si elle vient de loin
 			getNavigator().clearPath();
 			Cerveau.lueur(this, getPosX(), getPosY(), getPosZ());
 			this.world.playSound(null, p, SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.NEUTRAL, 0.4F, 1.6F);
@@ -525,6 +806,11 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	public boolean dansSaZone(Entity e) {
 		if (ordre() == TENIR && this.poste != null)
 			return e.getPosition().distanceSq(this.poste) < 12 * 12;
+		// en mission, elle se defend sans poursuivre ; pres de toi, te proteger passe avant
+		if (missionActive() && getDistanceSq(e) > 8 * 8) {
+			LivingEntity m = getOwner();
+			return m != null && getDistanceSq(m) < 16 * 16 && e.getDistanceSq(m) < 12 * 12;
+		}
 		return true;
 	}
 
@@ -553,7 +839,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 
 	/** Elle a un chantier en cours (zone a finir) : les monstres de passage ne la distraient pas. */
 	boolean engageeAuTravail() {
-		return this.cerveau != null && this.cerveau.auTravail();
+		return missionActive() || this.cerveau != null && this.cerveau.auTravail();
 	}
 
 	@Override
@@ -591,6 +877,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		boolean doitPenser = actif() && !isPassenger();
 		if (doitPenser != this.iaActive)
 			reglerIA(doitPenser);
+		if (this.ticksExisted % 20 == 0)
+			garderZone();
 		if (inerte()) {
 			// a genoux, immobile, impossible a pousser
 			setMotion(0, Math.min(0, getMotion().y), 0);
@@ -607,9 +895,12 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		LivingEntity maitre = getOwner();
 		if (this.ticksExisted % 20 == 0)
 			Terrain.refermer(this);
-		if (chevaucher(maitre))
-			return;
-		voyage(maitre);
+		// en mission, elle ne te suit pas quand tu pars sur ta monture
+		if (!missionActive()) {
+			if (chevaucher(maitre))
+				return;
+			voyage(maitre);
+		}
 		if (enVoyage())
 			return;
 		LivingEntity cible = getAttackTarget();
@@ -622,6 +913,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				dire("combat");
 			this.finCombat = this.ticksExisted + 80;
 			combat(cible);
+			if (missionActive())
+				surveillerCombat(cible);
 		}
 		boolean enCombat = this.ticksExisted < this.finCombat;
 		if (armee() != enCombat)
@@ -632,16 +925,20 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			this.memoire.oublier();
 			this.prochainOubli = this.ticksExisted + 1200;
 		}
-		// une tache qui ne peut plus avancer (sac plein sans coffre) ou qui dure trop (5 min) s'arrete
+		// une tache qui ne peut plus avancer (sac plein sans coffre) ou qui dure trop (20 min) s'arrete
 		if (aUneTache() && this.ticksExisted % 100 == 0) {
 			boolean coffreOk = this.coffre != null && Actions.rangement(this.world.getTileEntity(this.coffre));
 			if (sacPlein() && !coffreOk)
 				finirTache("plein");
-			else if (this.world.getGameTime() - this.tTache > (remplirCoffre() ? 24000 : 6000))
+			else if (this.world.getGameTime() - this.tTache > 24000)
 				finirTache("fini");
 		}
+		if (this.ticksExisted % 20 == 0)
+			this.marqueurs.signaler(this, this.montreMinerais);
 		if (maitre == null)
 			return;
+		if (this.ticksExisted % 40 == 0 && maitre instanceof PlayerEntity)
+			prendrePierre((PlayerEntity) maitre);
 		// maitre en danger : pouvoir d'aide (plus tot si elle a appris qu'il prend des risques)
 		if (this.ticksExisted >= this.prochainSoin && maitre.isAlive() && getDistanceSq(maitre) < 16 * 16
 				&& maitre.getHealth() < maitre.getMaxHealth() * this.memoire.seuilSoin()) {
@@ -650,14 +947,10 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			this.prochainSoin = this.ticksExisted + 1200;
 		}
 		veille(maitre, enCombat);
-		// rend le butin quand le maitre est tout pres (sauf pendant un metier : elle le garde pour le coffre)
-		if (this.butinNeuf && this.ticksExisted % 20 == 0 && maitre instanceof PlayerEntity && !aUneTache() && ordre() != AUTONOME
-				&& getDistanceSq(maitre) < 3.5 * 3.5)
-			rendreButin((PlayerEntity) maitre);
 		if (this.ticksExisted >= this.prochaineReplique) {
 			if (this.prochaineReplique > 0 && !enCombat && getDistanceSq(maitre) < 10 * 10)
 				dire("flane");
-			this.prochaineReplique = this.ticksExisted + 6000 + this.rand.nextInt(6000);
+			this.prochaineReplique = this.ticksExisted + (this.paroles == 2 ? 6000 : 18000) + this.rand.nextInt(6000);
 		}
 	}
 
@@ -888,7 +1181,6 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	// ====================================================================== sac et butin
 	/** Range un objet dans le sac ; ce qui ne rentre pas tombe par terre (si jeter) ou est rendu. */
 	public ItemStack ranger(ItemStack st, boolean jeter) {
-		int avant = st.getCount();
 		// le butin va dans le sac, hors de sa reserve (sauf pour completer une pile deja dans la reserve)
 		for (int i = 0; i < RESERVE && !st.isEmpty(); i++) {
 			ItemStack r = this.sac.getStackInSlot(i);
@@ -911,8 +1203,6 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		}
 		this.sac.markDirty();
 		ItemStack reste = st;
-		if (reste.getCount() != avant)
-			this.butinNeuf = true;
 		if (jeter && !reste.isEmpty()) {
 			this.world.addEntity(new ItemEntity(this.world, getPosX(), getPosY() + 0.5, getPosZ(), reste));
 			return ItemStack.EMPTY;
@@ -950,16 +1240,6 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 
 	public static boolean dansReserve(int slot) {
 		return slot < RESERVE;
-	}
-
-	private void rendreButin(PlayerEntity p) {
-		for (int i = RESERVE; i < this.sac.getSizeInventory(); i++) {
-			ItemStack st = this.sac.getStackInSlot(i);
-			if (!st.isEmpty() && p.inventory.addItemStackToInventory(st))
-				this.sac.setInventorySlotContents(i, ItemStack.EMPTY);
-		}
-		this.butinNeuf = false;
-		this.world.playSound(null, getPosition(), SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.NEUTRAL, 0.4F, 1.4F);
 	}
 
 	// ====================================================================== progression
@@ -1080,6 +1360,8 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		reglerIA(false);
 		if (!bruit)
 			return;
+		if (missionActive())
+			this.mission.chute(this);
 		dire("panne");
 		this.world.playSound(null, getPosition(), SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.NEUTRAL, 0.8F, 1.3F);
 		this.world.playSound(null, getPosition(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.NEUTRAL, 0.5F, 0.8F);
@@ -1164,7 +1446,7 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	 * @param lieu   pour ALLER et TACHE : le bloc vise
 	 */
 	public void commander(ServerPlayerEntity joueur, int action, int cible, BlockPos lieu) {
-		if (!isTamed() || !isOwner(joueur) || horsService())
+		if (!isTamed() || !isOwner(joueur) || horsService() || !isAddedToWorld())
 			return;
 		if (action >= APTITUDE && action < APTITUDE + APTITUDES.length) {
 			int i = action - APTITUDE;
@@ -1186,12 +1468,67 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			finirTache(null);
 			this.poste = o == TENIR ? getPosition() : null;
 			dire(new String[]{"prudente", "equilibree", "autonome", "tenir"}[o]);
+			if (o == TENIR)
+				suspendreMission();
 			if (o == TENIR || o == AUTONOME)
 				jouer(ANIM_ANALYSE);
 			return;
 		}
+		if (action >= Mission.ORDRE && action < Mission.ORDRE + 300) {
+			int r = action - Mission.ORDRE;
+			if (r / 10 % 10 < Mission.HAUTEURS.length && r % 10 < 3)
+				lancer(joueur, r / 100, r / 10 % 10, r % 10);
+			return;
+		}
+		if (action == VIENS || action == ALLER || action == TACHE || action == ATTAQUER && !missionActive())
+			suspendreMission();
 		switch (action) {
+			case MISSION_PAUSE :
+				suspendreMission();
+				garderZone();
+				break;
+			case MISSION_REPRENDRE :
+				if (this.mission != null) {
+					this.fileTaches.clear();
+					finirTache(null);
+					if (ordre() == TENIR)
+						this.dataManager.set(ORDRE, EQUILIBREE);
+					this.poste = null;
+					if (enVoyage())
+						finVoyage(getPosX(), getPosY(), getPosZ());
+					this.mission.reprendre();
+					garderZone();
+				}
+				break;
+			case MISSION_ABANDON :
+				suspendreMission();
+				this.mission = null;
+				garderZone();
+				break;
+			case PIERRE_PILE : {
+				ItemStack pile = this.reserve.pile();
+				if (!pile.isEmpty()) {
+					this.finSansPierre = this.ticksExisted + 6000; // tu viens de la demander : elle ne la reprend pas tout de suite
+					if (!joueur.inventory.addItemStackToInventory(pile))
+						joueur.dropItem(pile, false);
+				}
+				break;
+			}
+			case REGLE_PAROLES :
+				this.paroles = (this.paroles + 1) % PAROLES.length;
+				break;
+			case REGLE_MARQUEURS :
+				this.montreMinerais = !this.montreMinerais;
+				break;
+			case REGLE_PIERRE :
+				this.prendPierre = !this.prendPierre;
+				this.finSansPierre = 0;
+				break;
 			case VIENS :
+				if (joueur.world != this.world) {
+					direMission("missionbloquee", "je suis dans une autre dimension, près de " + getPosition().getX() + ", " + getPosition().getY() + ", " + getPosition().getZ());
+					break;
+				}
 				if (ordre() == TENIR)
 					this.dataManager.set(ORDRE, EQUILIBREE);
 				this.poste = null;
@@ -1206,7 +1543,6 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				dire("viens");
 				break;
 			case SAC :
-				this.butinNeuf = false;
 				joueur.openContainer(new SimpleNamedContainerProvider((id, inv, p) -> new net.mcreator.lemopemod.confort.Tri.SacMenu(ContainerType.GENERIC_9X3, id, inv, this.sac, 3, 9),
 						new StringTextComponent("Sac de " + nom() + " (1re ligne : sa réserve, elle la garde)")));
 				this.world.playSound(null, getPosition(), SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, SoundCategory.NEUTRAL, 0.8F, 1.2F);
@@ -1278,6 +1614,10 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 						dire("coffre");
 						break;
 					}
+					if (cible == Memoire.MINE && !saitRecolter(this.world.getBlockState(lieu)) && !(reprendrePioche() && saitRecolter(this.world.getBlockState(lieu)))) {
+						direMission("sansoutil", "");
+						break;
+					}
 					if (aUneTache() && !lieu.equals(this.tacheLieu)) {
 						// elle travaille deja : la nouvelle tache attend son tour (taches en chaine)
 						if (this.fileTaches.size() < 5) {
@@ -1328,6 +1668,16 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		d.putString("observe", this.memoire.resume());
 		d.putInt("points", this.points);
 		d.putIntArray("aptitudes", this.aptitudes);
+		if (this.mission != null)
+			d.put("mission", this.mission.fiche());
+		d.putInt("pierre", this.reserve.total());
+		d.putInt("paroles", this.paroles);
+		d.putBoolean("marqueurs", this.montreMinerais);
+		d.putBoolean("prendPierre", this.prendPierre);
+		ItemStack pioche = outilPour(net.minecraft.block.Blocks.STONE.getDefaultState());
+		if (!pioche.isEmpty())
+			d.putString("pioche", pioche.getDisplayName().getString() + (pioche.isDamageable() ? " (" + (pioche.getMaxDamage() - pioche.getDamage()) + " coups)" : ""));
+		d.putBoolean("coffre", this.coffre != null);
 		return d;
 	}
 
@@ -1340,13 +1690,11 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 	}
 
 	// ====================================================================== veille (atouts de machine)
-	private int prochaineAlerte, prochainFilon;
-	private final java.util.Set<Long> filonsVus = new java.util.HashSet<>();
+	private int prochaineAlerte;
 
 	/**
 	 * Ce qu'un joueur ne voit pas, elle le voit : un monstre qui arrive dans le dos du maitre (elle le marque en
-	 * surbrillance et le dit), un minerai precieux cache dans la roche pres d'elle (elle dit lequel et ou, et le fait
-	 * scintiller). Leger : une recherche toutes les 2 a 3 secondes.
+	 * surbrillance et le dit). Les minerais, eux, n'ont qu'un contour ({@link Marqueurs}), sans un mot.
 	 */
 	private void veille(LivingEntity maitre, boolean enCombat) {
 		if (horsService() || enVoyage() || !(maitre instanceof PlayerEntity))
@@ -1361,34 +1709,6 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 				direAvec("alerte", m.getDisplayName().getString() + " (" + (int) Math.sqrt(m.getDistanceSq(maitre)) + " blocs)");
 				this.prochaineAlerte = this.ticksExisted + 200;
 				break;
-			}
-		}
-		// minerais : seulement sous terre (grotte, mine), a 6 blocs, comme un mineur attentif (retour : « un peu triche »)
-		if (!enCombat && this.ticksExisted >= this.prochainFilon && getDistanceSq(maitre) < 24 * 24
-				&& !this.world.canSeeSky(maitre.getPosition().up()) && !this.world.canSeeSky(getPosition().up())) {
-			this.prochainFilon = this.ticksExisted + 60;
-			BlockPos centre = getPosition();
-			BlockPos meilleur = null;
-			int valeurMax = 0;
-			for (BlockPos p : BlockPos.getAllInBoxMutable(centre.add(-6, -4, -6), centre.add(6, 3, 6))) {
-				BlockState b = this.world.getBlockState(p);
-				int v = valeurFilon(b);
-				if (v > valeurMax && !this.filonsVus.contains(p.toLong())) {
-					valeurMax = v;
-					meilleur = p.toImmutable();
-				}
-			}
-			if (meilleur != null) {
-				// tout le filon est marque comme vu, pour ne pas le repeter bloc par bloc
-				for (BlockPos p : BlockPos.getAllInBoxMutable(meilleur.add(-3, -3, -3), meilleur.add(3, 3, 3)))
-					if (valeurFilon(this.world.getBlockState(p)) > 0)
-						this.filonsVus.add(p.toLong());
-				if (this.filonsVus.size() > 512)
-					this.filonsVus.clear();
-				((ServerWorld) this.world).spawnParticle(ParticleTypes.HAPPY_VILLAGER, meilleur.getX() + 0.5, meilleur.getY() + 0.5, meilleur.getZ() + 0.5,
-						25, 0.6, 0.6, 0.6, 0.0);
-				this.world.playSound(null, getPosition(), SoundEvents.BLOCK_NOTE_BLOCK_CHIME, SoundCategory.NEUTRAL, 0.7F, 1.4F);
-				direAvec("filon", this.world.getBlockState(meilleur).getBlock().getTranslatedName().getString() + ", " + ou(maitre, meilleur));
 			}
 		}
 	}
@@ -1471,48 +1791,38 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		}
 	}
 
-	/** Les minerais qui valent la peine d'etre signales (le charbon et le fer, trop communs, non). */
-	private static int valeurFilon(BlockState b) {
-		if (!b.isIn(Tags.Blocks.ORES))
-			return 0;
-		net.minecraft.block.Block k = b.getBlock();
-		if (k == net.minecraft.block.Blocks.COAL_ORE || k == net.minecraft.block.Blocks.IRON_ORE || k == net.minecraft.block.Blocks.NETHER_QUARTZ_ORE)
-			return 0;
-		if (k == net.minecraft.block.Blocks.DIAMOND_ORE || k == net.minecraft.block.Blocks.ANCIENT_DEBRIS || k == net.minecraft.block.Blocks.EMERALD_ORE)
-			return 3;
-		return k.getRegistryName() != null && !"minecraft".equals(k.getRegistryName().getNamespace()) ? 2 : 1;
-	}
-
-	/** « 6 blocs sous toi, au nord-est » : ou est ce bloc par rapport au maitre. */
-	private static String ou(LivingEntity maitre, BlockPos p) {
-		double dx = p.getX() + 0.5 - maitre.getPosX(), dz = p.getZ() + 0.5 - maitre.getPosZ(), dy = p.getY() - maitre.getPosY();
-		int d = (int) Math.round(Math.sqrt(dx * dx + dz * dz + dy * dy));
-		String haut = dy < -1.5 ? " sous toi" : dy > 1.5 ? " au-dessus" : "";
-		String dir = "";
-		if (dx * dx + dz * dz > 4) {
-			String[] noms = {"au sud", "au sud-ouest", "à l'ouest", "au nord-ouest", "au nord", "au nord-est", "à l'est", "au sud-est"};
-			double a = Math.toDegrees(Math.atan2(-dx, dz)); // 0 = sud, 90 = ouest
-			dir = ", " + noms[Math.floorMod((int) Math.round(a / 45.0), 8)];
-		}
-		return d + " blocs" + haut + dir;
-	}
-
 	/** Une replique suivie d'un detail (nom, distance...). */
 	protected void direAvec(String cle, String detail) {
 		if (this.world.isRemote)
 			return;
-		String r = replique(cle);
+		String r = parle(cle) ? replique(cle) : null;
 		LivingEntity m = getOwner();
 		if (r != null && m instanceof PlayerEntity)
 			((PlayerEntity) m).sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom() + " : " + TextFormatting.WHITE + r + " "
 					+ TextFormatting.AQUA + detail), true);
 	}
 
-	/** Envoie une replique au maitre (barre d'action). */
+	/** Ce qu'elle dit toujours : un danger, et la reponse a un ordre que tu viens de donner. */
+	private static final java.util.Set<String> TOUJOURS = new java.util.HashSet<>(java.util.Arrays.asList("alerte", "panne", "recrue", "inerte", "prudente",
+			"equilibree", "autonome", "tenir", "bois", "mine", "champs", "coffre", "file", "filepleine", "viens", "aller", "cible", "monture", "point", "armure"));
+	/** Ce qui te concerne : une fois toutes les 30 secondes au plus. Tout le reste se lit sur l'icone au-dessus de sa tete. */
+	private static final java.util.Set<String> UTILES = new java.util.HashSet<>(java.util.Arrays.asList("plein", "outil", "fini", "niveau"));
+	private final java.util.Map<String, Integer> dits = new java.util.HashMap<>();
+
+	private boolean parle(String cle) {
+		if (this.paroles == 2 || TOUJOURS.contains(cle) || "flane".equals(cle) && this.paroles == 1)
+			return true;
+		if (!UTILES.contains(cle) || this.dits.containsKey(cle) && this.ticksExisted - this.dits.get(cle) < 600)
+			return false;
+		this.dits.put(cle, this.ticksExisted);
+		return true;
+	}
+
+	/** Envoie une replique au maitre (barre d'action), si elle en vaut la peine. */
 	protected void dire(String cle) {
 		if (this.world.isRemote)
 			return;
-		String r = replique(cle);
+		String r = parle(cle) ? replique(cle) : null;
 		LivingEntity m = getOwner();
 		if (r != null && m instanceof PlayerEntity)
 			((PlayerEntity) m).sendStatusMessage(new StringTextComponent(TextFormatting.GOLD + nom() + " : " + TextFormatting.WHITE + r), true);
@@ -1527,6 +1837,14 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 		nbt.putByte("Tenue", (byte) tenue());
 		nbt.putBoolean("Armure", armure());
 		nbt.putInt("Cerveau", 3);
+		if (this.mission != null)
+			nbt.put("Mission", this.mission.ecrire());
+		if (this.tenue != null)
+			nbt.putIntArray("Zone", this.tenue);
+		nbt.put("Pierre", this.reserve.ecrire());
+		nbt.putInt("Paroles", this.paroles);
+		nbt.putBoolean("SansMarqueurs", !this.montreMinerais);
+		nbt.putBoolean("LaissePierre", !this.prendPierre);
 		nbt.putIntArray("Aptitudes", this.aptitudes);
 		nbt.putInt("Points", this.points);
 		if (this.monture != null)
@@ -1576,6 +1894,12 @@ public abstract class Compagnon extends TameableEntity implements IAnimatable {
 			o = o >= 0 && o < conv.length ? conv[o] : EQUILIBREE;
 		}
 		this.dataManager.set(ORDRE, (byte) Math.max(0, Math.min(ORDRES.length - 1, o)));
+		this.mission = nbt.contains("Mission") ? Mission.lire(nbt.getCompound("Mission")) : null;
+		this.tenue = nbt.getIntArray("Zone").length == 3 ? nbt.getIntArray("Zone") : null;
+		this.reserve.lire(nbt.getList("Pierre", 10));
+		this.paroles = nbt.contains("Paroles") ? Math.max(0, Math.min(2, nbt.getInt("Paroles"))) : 1;
+		this.montreMinerais = !nbt.getBoolean("SansMarqueurs");
+		this.prendPierre = !nbt.getBoolean("LaissePierre");
 		if (nbt.contains("TacheType")) {
 			this.tacheType = nbt.getInt("TacheType");
 			this.tacheLieu = BlockPos.fromLong(nbt.getLong("TacheLieu"));

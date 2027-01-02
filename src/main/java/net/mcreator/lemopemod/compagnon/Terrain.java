@@ -59,6 +59,24 @@ public final class Terrain {
 				|| net.mcreator.lemopemod.deco.SolsBiomes.naturel(s);
 	}
 
+	static boolean minerai(BlockState s) {
+		return Tags.Blocks.ORES.contains(s.getBlock());
+	}
+
+	/** Une construction tout pres : coffre ou machine, planches, porte, lit, laine, barriere. Le coffre qu'on lui a montre ne compte pas. */
+	static boolean construit(World w, BlockPos centre, BlockPos sonCoffre, int r) {
+		for (BlockPos p : BlockPos.getAllInBoxMutable(centre.add(-r, -Math.min(r, 2), -r), centre.add(r, r, r))) {
+			BlockState s = w.getBlockState(p);
+			Block b = s.getBlock();
+			if (b == Blocks.AIR || b == Blocks.STONE || b == Blocks.SPAWNER || sonCoffre != null && p.distanceSq(sonCoffre) < 2.5)
+				continue;
+			if (s.hasTileEntity() || BlockTags.PLANKS.contains(b) || BlockTags.DOORS.contains(b) || BlockTags.BEDS.contains(b) || BlockTags.WOOL.contains(b)
+					|| BlockTags.FENCES.contains(b) || BlockTags.STONE_BRICKS.contains(b))
+				return true;
+		}
+		return false;
+	}
+
 	/** Un objet de son sac qui fait un bon bloc de pont (plein, qui ne tombe pas). */
 	static boolean blocDePont(ItemStack st) {
 		if (st.isEmpty() || !(st.getItem() instanceof BlockItem))
