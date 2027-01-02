@@ -371,6 +371,8 @@ public class RoyaumeScreen extends Screen {
 		for (int i = 0; i < s.size(); i++) {
 			CompoundNBT x = s.getCompound(i);
 			CompoundNBT g = gens(x.getInt("qui"));
+			if (g != null && libre(g))
+				continue; // il vient de quitter ce poste
 			String t = x.getString("texte");
 			BlockPos ou = BlockPos.fromLong(x.getLong("pos"));
 			boolean attente = t.contains("en route"), champ = t.contains("pas de champ"), enclos = t.contains("pas d'enclos"), caravane = t.contains("quoi vendre");
@@ -674,8 +676,10 @@ public class RoyaumeScreen extends Screen {
 			case CARNET :
 				for (int i = 0; i < d.getList("carnet", 10).size(); i++)
 					n += d.getList("carnet", 10).getCompound(i).getByte("etat") == Carnet.Etat.JOUEUR.ordinal() ? 1 : 0;
-				for (int i = 0; i < d.getList("soucis", 10).size(); i++)
-					n += d.getList("soucis", 10).getCompound(i).getString("texte").contains("en route") ? 0 : 1;
+				for (int i = 0; i < d.getList("soucis", 10).size(); i++) {
+					CompoundNBT s = d.getList("soucis", 10).getCompound(i), g = gens(s.getInt("qui"));
+					n += s.getString("texte").contains("en route") || g != null && libre(g) ? 0 : 1;
+				}
 				return n;
 			case DEFENSE :
 				return d.getCompound("raids").getBoolean("alerte") ? 1 : 0;
@@ -1129,7 +1133,7 @@ public class RoyaumeScreen extends Screen {
 		vignette(ms, c.bat, px + 4, py + 3, 40);
 		font.drawStringWithShadow(ms, LemopeUI.couper(font, c.titre(), w - 52), px + 47, py + 7, Theme.OR_CLAIR);
 		int total = Math.max(1, c.total());
-		petit(ms, c.fini ? "Niveau " + c.niveau : (c.agrandit ? "Vers le niveau " + c.niveau : c.etape == 0 ? "En attente" : "En construction") + " : " + Math.min(100, 100 * c.etape / total) + " %", px + 47, py + 18, w - 52, c.fini ? VERT : ORANGE);
+		petit(ms, c.fini ? "Niveau " + c.niveau : (c.agrandit ? "Niveau " + c.niveau : c.etape == 0 ? "En attente" : "En construction") + " : " + Math.min(100, 100 * c.etape / total) + " %", px + 47, py + 18, w - 52, c.fini ? VERT : ORANGE);
 		niveaux(ms, c, px + 47, py + 28);
 		int fy = py + 45 + lignes(ms, c.bat.apport(c.niveauUtile()), px + 7, py + 45, w - 14, 3, T.muted) + 3;
 		// les gens
@@ -1156,7 +1160,7 @@ public class RoyaumeScreen extends Screen {
 					LemopeUI.rect(ms, fx, fy + 9, t, t, sous(fx, fy + 9, t, t) ? 0xFF3A3020 : FOND);
 					LemopeUI.outline(ms, fx, fy + 9, t, t, ORANGE);
 					font.drawString(ms, "+", fx + 8, fy + 15, ORANGE);
-					touche(fx, fy + 9, t, t, "Embaucher", "Embaucher quelqu'un", () -> choisirQuelquun(c));
+					touche(fx, fy + 9, t, t, "+", "Embaucher quelqu'un", () -> choisirQuelquun(c));
 				}
 			}
 			fy += 33;
@@ -1331,7 +1335,7 @@ public class RoyaumeScreen extends Screen {
 			objet(objet(t.getString("objet")), gx + 10, py + 7, 16);
 			petit(ms, nomDemande(t) + " : " + t.getInt("n"), gx + 30, py + 3, lw - 62, 0xFFFFFFFF);
 			petit(ms, "Pour : " + t.getString("pour"), gx + 30, py + 11, lw - 62, T.muted);
-			petit(ms, etat == Carnet.Etat.JOUEUR.ordinal() ? "À toi de l'apporter" : g == null ? "" : g.getString("nom") + (etat == Carnet.Etat.METIER.ordinal() ? " s'en occupe" : " l'apporte"), gx + 30, py + 20, lw - 62, c);
+			petit(ms, etat == Carnet.Etat.JOUEUR.ordinal() ? Batiment.de(t.getString("bat")) == null ? "À toi de l'apporter" : "Il manque : " + Batiment.de(t.getString("bat")).titre : g == null ? "" : g.getString("nom") + (etat == Carnet.Etat.METIER.ordinal() ? " s'en occupe" : " l'apporte"), gx + 30, py + 20, lw - 62, c);
 			if (g != null)
 				portrait(ms, g, gx + lw - 29, py + 4, 22, T.frame);
 		}
