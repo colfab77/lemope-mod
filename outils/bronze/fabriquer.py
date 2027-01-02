@@ -118,7 +118,7 @@ def armure():
     deux[0].enfants.append(Piece('epaule', (-1.0, -2.4, 0), (0, 0, 0.16), boites=[
         (-2.9, -1.1, -3.1, 4.6, 2.4, 6.2, 'bronze'), (-3.5, 0.6, -3.3, 3.2, 2.0, 6.6, 'lame'), (-3.8, 2.3, -3.0, 2.8, 2.0, 6.0, 'lame'),
         (1.0, -2.7, -2.7, 0.8, 2.6, 5.4, 'poli'), (-1.6, -1.6, -0.8, 1.6, 0.7, 1.6, 'poli')]))
-    deux[1].boites = list(deux[1].boites) + [('miroir', (-3.4, 1.4, -2.5, 5.0, 1.0, 5.0, 'cuir'))]  # simple lien de cuir a gauche
+    deux[1].enfants.append(Piece('lien', (0, 0, 0), boites=[(-1.6, 1.4, -2.5, 5.0, 1.0, 5.0, 'cuir')]))  # simple lien de cuir a gauche
     ceint = Piece('armorBelt', (0, 0, 0), boites=[(-4.7, 9.0, -2.9, 9.4, 2.0, 5.8, 'cuir_s'), (-1.3, 8.8, -3.5, 2.6, 2.4, 0.8, 'poli'), (-0.6, 9.5, -3.7, 1.2, 1.0, 0.4, 'noir')])
     for k in range(4):
         x = -3.45 + 2.3 * k
@@ -152,16 +152,30 @@ ICONES = {
 JAVA = os.path.join(R, 'src/main/java/net/mcreator/lemopemod/cuivre/client/BronzeModele.java')
 
 
-def construire():
+def retourner(p):
+    b = [(-(x + w), y, z, w, h, d, m) for x, y, z, w, h, d, m in p.boites]
+    return Piece(p.nom, (-p.pivot[0],) + tuple(p.pivot[1:]), (p.rot[0], -p.rot[1], -p.rot[2]), boites=b)
+
+
+def en_jeu(pieces):
+    """La planche montre le modele comme dans un miroir : pour garder en jeu l'image validee, l'epauliere et la sangle changent de cote."""
+    par = {p.nom: p for p in pieces}
+    d, g, c = par['armorRightArm'], par['armorLeftArm'], par['armorBody']
+    d.enfants, g.enfants = [retourner(e) for e in g.enfants], [retourner(e) for e in d.enfants]
+    c.enfants = [retourner(e) for e in c.enfants]
+    return pieces
+
+
+def construire(jeu=False):
     F.TW, F.TH = 256, 256
-    pieces = armure()
+    pieces = en_jeu(armure()) if jeu else armure()
     pos = F.ranger(F.toutes(pieces))
     return pieces, pos, F.peindre(pieces, pos)
 
 
 def ecrire():
     """Le modele Java reprend l'habillage de celui du samourai (sans son cimier)."""
-    pieces, pos, img = construire()
+    pieces, pos, img = construire(True)
     Image.fromarray(img).save(os.path.join(S.TEX, 'entities/armure_bronze.png'))
     for nom, l in ICONES.items():
         S.dessin(l).save(os.path.join(S.TEX, 'items/cuivre', nom + '.png'))
