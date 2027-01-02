@@ -131,7 +131,7 @@ abstract class Travail {
 
 	/** Il s'affaire pendant ce temps (le geste se voit). */
 	final void agir(int tics) {
-		attendre(tics * 100 / (100 + Metier.vitesse(niveau()) + c.registre.bibliotheque.gain(Bibliotheque.Recherche.OUTILS)));
+		attendre(tics * 100 / (100 + Metier.vitesse(niveau()) + c.registre.bibliotheque.gain(Bibliotheque.Recherche.OUTILS) + (c.registre.carnet.presse(ch.bat) ? Carnet.ELAN : 0)));
 		agit = true;
 		e.getNavigator().clearPath();
 	}

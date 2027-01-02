@@ -84,7 +84,7 @@ public final class Chantiers {
 		}
 		Territoires.Cite c = Territoires.citeDe(p.getServer(), p.getUniqueID());
 		if (c == null || !c.contient(p.world.getDimensionKey().getLocation().toString(), p.getPosition(), 8)) {
-			dire(p, TextFormatting.RED + "Tu dois être dans ta cité.");
+			dire(p, c == null ? TextFormatting.YELLOW + "Tu n'as pas encore de cité : pose un hôtel de ville dans Arcanum Mortem." : TextFormatting.RED + "Tu dois être dans ta cité.");
 			return;
 		}
 		ServerWorld w = p.getServerWorld();
@@ -95,8 +95,8 @@ public final class Chantiers {
 				envoyer(p, c, true);
 				envoyerGraines(p, w, c);
 				return;
-			case VillageReseau.BATIMENT :
-				Pancarte.demande(p, c, t);
+			case VillageReseau.ROYAUME :
+				Royaume.demande(p, w, c, t);
 				return;
 			case VillageReseau.AVENTURE :
 				Aventures.demande(p, w, c, t);
@@ -220,7 +220,7 @@ public final class Chantiers {
 		envoyer(p, c, false);
 	}
 
-	private static void dire(ServerPlayerEntity p, String m) {
+	static void dire(ServerPlayerEntity p, String m) {
 		p.sendStatusMessage(new StringTextComponent(m), true);
 		CompoundNBT t = new CompoundNBT();
 		t.putString("message", m);
@@ -607,7 +607,7 @@ public final class Chantiers {
 	}
 
 	/** Ce que la vue du dessus et la mini-carte ont besoin de savoir de la cite. */
-	private static CompoundNBT resume(CompoundNBT t, Territoires.Cite c) {
+	static CompoundNBT resume(CompoundNBT t, Territoires.Cite c) {
 		t.putString("dim", c.dim);
 		t.putLong("pos", c.pos.toLong());
 		t.putString("nom", c.nom());
@@ -630,6 +630,10 @@ public final class Chantiers {
 			x.putByte("faim", (byte) h.faim);
 			x.putByte("moral", (byte) h.moral);
 			x.putBoolean("lit", h.maison != 0);
+			x.putInt("maison", h.maison);
+			x.putByte("visage", (byte) h.visage);
+			x.putByte("vie", (byte) h.vie);
+			x.putBoolean("aventure", h.aventure != null);
 			x.putInt("poste", h.poste);
 			x.putString("peuple", h.peuple);
 			x.putInt("voulu", h.voulu);

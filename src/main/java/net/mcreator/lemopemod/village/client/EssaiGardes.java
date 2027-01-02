@@ -199,11 +199,20 @@ public final class EssaiGardes {
 		cmds(1000, "gamemode spectator @a", "tp @a 8 66 8 0 15");
 		photo(1040, "g10_infirmerie");
 		etat(1045, "en place");
-		a(1050, () -> GardesScreen.ouvrir(0));
-		photo(1075, "g11_fenetre");
+		a(1046, RoyaumeScreen::demander);
+		menu(1062, m -> m.voir(RoyaumeScreen.Page.DEFENSE));
+		photo(1066, "g08_defense");
+		menu(1068, m -> EssaiVisuel.log(m.appuyer("Équiper") ? "clic Equiper" : "ERREUR : pas de bouton dans " + m.noms()));
+		photo(1078, "g11_fenetre");
 		a(1080, () -> ecran(s -> s.essai(1)));
-		photo(1090, "g12_casque");
-		a(1095, () -> Minecraft.getInstance().displayGuiScreen(null));
+		photo(1084, "g12_casque");
+		a(1086, () -> ecran(s -> s.closeScreen()));
+		cite(1087, (w, c) -> {
+			String nom = c.habitants.get(0).nom;
+			Minecraft.getInstance().execute(() -> menu(1094, m -> m.appuyer(nom)));
+		});
+		photo(1097, "g09_fiche");
+		a(1099, () -> Minecraft.getInstance().displayGuiScreen(null));
 		suivreGarde(1100, 0);
 		photo(1106, "g13_garde");
 		// premiere attaque : gardes debutants, sans rien de donne
@@ -262,6 +271,15 @@ public final class EssaiGardes {
 				photo(t + 200 + i * 200, "g" + (t < 2000 ? 2 : 4) + i + "_raid");
 			etat(t + 202 + i * 200, "raid");
 		}
+	}
+
+	private static void menu(int t, Consumer<RoyaumeScreen> f) {
+		a(t, () -> {
+			if (Minecraft.getInstance().currentScreen instanceof RoyaumeScreen)
+				f.accept((RoyaumeScreen) Minecraft.getInstance().currentScreen);
+			else
+				EssaiVisuel.log("ERREUR : pas de menu du royaume, mais " + Minecraft.getInstance().currentScreen);
+		});
 	}
 
 	private static void ecran(Consumer<GardesScreen> f) {

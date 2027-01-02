@@ -1,5 +1,9 @@
 package net.mcreator.lemopemod.village;
 
+import net.minecraft.item.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Item;
+
 /**
  * Les batiments du village. Les plans sortent de outils/village/fabriquer.py (niveau 1) et niveau2.py : meme identifiant, meme taille de terrain.
  * Nouveau batiment : une ligne juste avant PERSO, son plan « id_1.nbt » et sa vignette « id.png » (fabriques par le meme script).
@@ -142,6 +146,61 @@ public enum Batiment {
 	/** Le pecheur est sur pilotis : on ne touche pas au terrain sous lui. */
 	public boolean pilotis() {
 		return this == PECHEUR;
+	}
+
+	/** L'objet qui le represente : sur son enseigne et dans les menus. */
+	public ItemStack icone() {
+		return new ItemStack(objet());
+	}
+
+	private Item objet() {
+		switch (this) {
+			case HOTEL_DE_VILLE :
+				return Items.BELL;
+			case BUILDER :
+				return Items.BRICKS;
+			case MAISON_A :
+			case MAISON_B :
+				return Items.RED_BED;
+			case ENTREPOT :
+				return Items.CHEST;
+			case BUCHERON :
+				return Items.IRON_AXE;
+			case FERMIER :
+				return Items.WHEAT;
+			case ELEVEUR :
+				return Items.EGG;
+			case MINEUR :
+				return Items.IRON_PICKAXE;
+			case PECHEUR :
+				return Items.COD;
+			case GARDE :
+				return Items.IRON_SWORD;
+			case INFIRMERIE :
+				return Items.GLISTERING_MELON_SLICE;
+			case TOUR_LANTERNE :
+				return Items.LANTERN;
+			case COMPTOIR :
+				return Items.EMERALD;
+			case ATELIER :
+				return Items.ANVIL;
+			case RELAIS :
+				return Items.SADDLE;
+			case BIBLIOTHEQUE :
+				return Items.BOOK;
+			case LABORATOIRE :
+				return Items.BREWING_STAND;
+			case FUMOIR :
+				return Items.COOKED_PORKCHOP;
+			case FILATURE :
+				return Items.STRING;
+			case TAVERNE :
+				return Items.HONEY_BOTTLE;
+			case GUILDE :
+				return Items.COMPASS;
+			default :
+				return Items.PAINTING;
+		}
 	}
 
 	public static Batiment de(String id) {

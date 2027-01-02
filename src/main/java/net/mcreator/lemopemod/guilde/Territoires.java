@@ -15,7 +15,6 @@ import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.SoundCategory;
-import net.minecraft.particles.RedstoneParticleData;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.nbt.CompoundNBT;
@@ -302,7 +301,6 @@ public final class Territoires {
 			if (c.habitants.isEmpty() && c.chantiers.isEmpty())
 				net.mcreator.lemopemod.village.Habitants.cortege((ServerWorld) w, c);
 		}
-		montrer(p);
 		return c;
 	}
 
@@ -335,6 +333,10 @@ public final class Territoires {
 				return;
 			}
 			c = fonder(p, p.world, pos);
+		}
+		if (c.proprietaire.equals(p.getUniqueID())) {
+			net.mcreator.lemopemod.village.Royaume.envoyer(p, p.getServerWorld(), c, true, "apercu", 0, "");
+			return;
 		}
 		CompoundNBT t = new CompoundNBT();
 		t.putString("nom", c.nom());
@@ -407,12 +409,15 @@ public final class Territoires {
 		Cite c = citeDuBloc(p.world, pos);
 		if (c == null)
 			return;
-		if (action == GuildeReseau.LIMITES) {
-			montrer(p);
+		if (action == GuildeReseau.AGRANDIR)
+			agrandir(p, c);
+	}
+
+	/** Paie et passe a l'age suivant (depuis l'hotel de ville ou le menu du royaume). */
+	public static void agrandir(ServerPlayerEntity p, Cite c) {
+		if (!c.proprietaire.equals(p.getUniqueID()) || c.niveau >= AGES.length)
 			return;
-		}
-		if (action != GuildeReseau.AGRANDIR || !c.proprietaire.equals(p.getUniqueID()) || c.niveau >= AGES.length)
-			return;
+		BlockPos pos = c.pos;
 		Cite g = gene(p.getServer(), c.dim, c.pos, RAYONS[c.niveau], c);
 		if (g != null) {
 			p.sendStatusMessage(new StringTextComponent(TextFormatting.RED + "Impossible de s'agrandir : la " + g.nom() + " est trop proche."), true);
@@ -428,36 +433,10 @@ public final class Territoires {
 				+ ". Territoire de " + (c.rayon() * 2 + 1) + " × " + (c.rayon() * 2 + 1) + " blocs. ✦"), p.getUniqueID());
 		p.world.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.BLOCKS, 1f, 1.1f);
 		((ServerWorld) p.world).spawnParticle(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 80, 0.5, 1, 0.5, 0.4);
-		montrer(p);
-		ouvrir(p, pos);
 	}
 
-	// ---------------------------------------------------------------- frontieres visibles
-
-	private static final Map<UUID, Long> MONTRER = new HashMap<>();
+	/** La cite dont le joueur a ete prevenu en dernier. */
 	private static final Map<UUID, BlockPos> DERNIERE = new HashMap<>();
-
-	public static void montrer(ServerPlayerEntity p) {
-		MONTRER.put(p.getUniqueID(), p.world.getGameTime() + 600);
-	}
-
-	private static void dessinerFrontiere(ServerPlayerEntity p, Cite c) {
-		ServerWorld w = p.getServerWorld();
-		int r = c.rayon();
-		int x0 = c.pos.getX() - r, x1 = c.pos.getX() + r + 1, z0 = c.pos.getZ() - r, z1 = c.pos.getZ() + r + 1;
-		RedstoneParticleData or = new RedstoneParticleData(1f, 0.82f, 0.25f, 1.6f);
-		double y = p.getPosY() + 0.3;
-		for (int i = 0; i <= 2 * r + 1; i += 2) {
-			double[][] pts = {{x0 + i, z0}, {x0 + i, z1}, {x0, z0 + i}, {x1, z0 + i}};
-			for (double[] q : pts) {
-				double dx = q[0] - p.getPosX(), dz = q[1] - p.getPosZ();
-				if (dx * dx + dz * dz > 56 * 56)
-					continue;
-				w.spawnParticle(p, or, true, q[0], y, q[1], 1, 0, 0.6, 0, 0);
-				w.spawnParticle(p, or, true, q[0], y + 1.2, q[1], 1, 0, 0.6, 0, 0);
-			}
-		}
-	}
 
 	// ---------------------------------------------------------------- evenements
 
@@ -509,23 +488,13 @@ public final class Territoires {
 		return true;
 	}
 
-	/** Messages quand on entre ou sort d'un territoire, et frontieres dorees quand on les demande. */
+	/** Messages quand on entre ou sort d'un territoire. */
 	@SubscribeEvent
 	public static void onTick(TickEvent.PlayerTickEvent e) {
 		if (e.phase != TickEvent.Phase.END || e.player.world.isRemote() || !(e.player instanceof ServerPlayerEntity) || e.player.ticksExisted % 10 != 0)
 			return;
 		ServerPlayerEntity p = (ServerPlayerEntity) e.player;
 		Cite c = citeA(p.world, p.getPosition());
-		Long jusqua = MONTRER.get(p.getUniqueID());
-		if (jusqua != null) {
-			if (p.world.getGameTime() > jusqua)
-				MONTRER.remove(p.getUniqueID());
-			else {
-				Cite m = c != null ? c : citeDe(p.getServer(), p.getUniqueID());
-				if (m != null && m.dim.equals(dimDe(p.world)))
-					dessinerFrontiere(p, m);
-			}
-		}
 		if (p.ticksExisted % 20 != 0)
 			return;
 		BlockPos avant = DERNIERE.get(p.getUniqueID());

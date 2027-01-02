@@ -259,9 +259,6 @@ public final class Guilde {
 				})).then(Commands.literal("carte").executes(ctx -> {
 					GuildeReseau.envoyerCarte(ctx.getSource().asPlayer());
 					return 1;
-				})).then(Commands.literal("frontieres").executes(ctx -> {
-					Territoires.montrer(ctx.getSource().asPlayer());
-					return 1;
 				})).then(Commands.literal("batir").executes(ctx -> { // finit d'un coup les chantiers de sa cite
 					ServerPlayerEntity p = ctx.getSource().asPlayer();
 					Territoires.Cite c = Territoires.citeDe(p.getServer(), p.getUniqueID());
